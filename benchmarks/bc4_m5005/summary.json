@@ -1,0 +1,1961 @@
+{
+  "schema_version": "bc4_mass_legal_summary_v1",
+  "record_type": "local_legal_sim_block_stacker",
+  "pinned_baseline_commit": "939cb506a2e5fb9e86f289b86a51162d05afbf2d",
+  "pinned_model_name": "models/spatial_bc4.txt",
+  "pinned_model_sha256": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
+  "files_processed": 225,
+  "manifests_processed": 225,
+  "raw_records": 5005,
+  "unique_valid_records": 5005,
+  "duplicates_removed": 0,
+  "consistency_mismatches": 0,
+  "invalid_records": 0,
+  "missing_seeds_from_manifests": [],
+  "overall": {
+    "total_games": 5005,
+    "completed_100l": 5005,
+    "topouts": 0,
+    "topout_rate": 0.0,
+    "mean_pieces": 187.1019,
+    "min_pieces": 168,
+    "max_pieces": 208,
+    "median_pieces": 187.0,
+    "p1_pieces": 175.0,
+    "p5_pieces": 178.0,
+    "p95_pieces": 196.0,
+    "p99_pieces": 200.0,
+    "count_le_161": 0,
+    "count_le_170": 3,
+    "count_le_175": 65,
+    "count_le_180": 556,
+    "top10_seeds": [
+      {
+        "seed": 102015,
+        "pieces": 168,
+        "lines_cleared": 156,
+        "ds_cleared": 100,
+        "elapsed_sec": 547.41,
+        "batch_id": "batch-006",
+        "shard_id": 0,
+        "runner_job_id": "45942090826/shard-0"
+      },
+      {
+        "seed": 101833,
+        "pieces": 169,
+        "lines_cleared": 157,
+        "ds_cleared": 100,
+        "elapsed_sec": 769.3,
+        "batch_id": "batch-005",
+        "shard_id": 13,
+        "runner_job_id": "45942085219/shard-13"
+      },
+      {
+        "seed": 104985,
+        "pieces": 170,
+        "lines_cleared": 157,
+        "ds_cleared": 100,
+        "elapsed_sec": 741.14,
+        "batch_id": "batch-011",
+        "shard_id": 19,
+        "runner_job_id": "45942117993/shard-19"
+      },
+      {
+        "seed": 101148,
+        "pieces": 171,
+        "lines_cleared": 157,
+        "ds_cleared": 100,
+        "elapsed_sec": 672.73,
+        "batch_id": "batch-004",
+        "shard_id": 5,
+        "runner_job_id": "45942079694/shard-5"
+      },
+      {
+        "seed": 100066,
+        "pieces": 172,
+        "lines_cleared": 157,
+        "ds_cleared": 100,
+        "elapsed_sec": 809.84,
+        "batch_id": "batch-001",
+        "shard_id": 6,
+        "runner_job_id": "45923298337/shard-6"
+      },
+      {
+        "seed": 100086,
+        "pieces": 172,
+        "lines_cleared": 157,
+        "ds_cleared": 100,
+        "elapsed_sec": 858.85,
+        "batch_id": "batch-001",
+        "shard_id": 8,
+        "runner_job_id": "45923298337/shard-8"
+      },
+      {
+        "seed": 101862,
+        "pieces": 172,
+        "lines_cleared": 158,
+        "ds_cleared": 100,
+        "elapsed_sec": 799.23,
+        "batch_id": "batch-005",
+        "shard_id": 14,
+        "runner_job_id": "45942085219/shard-14"
+      },
+      {
+        "seed": 102275,
+        "pieces": 172,
+        "lines_cleared": 158,
+        "ds_cleared": 100,
+        "elapsed_sec": 336.04,
+        "batch_id": "batch-006",
+        "shard_id": 10,
+        "runner_job_id": "45942090826/shard-10"
+      },
+      {
+        "seed": 102298,
+        "pieces": 172,
+        "lines_cleared": 158,
+        "ds_cleared": 100,
+        "elapsed_sec": 619.82,
+        "batch_id": "batch-006",
+        "shard_id": 11,
+        "runner_job_id": "45942090826/shard-11"
+      },
+      {
+        "seed": 102396,
+        "pieces": 172,
+        "lines_cleared": 158,
+        "ds_cleared": 100,
+        "elapsed_sec": 511.77,
+        "batch_id": "batch-006",
+        "shard_id": 15,
+        "runner_job_id": "45942090826/shard-15"
+      }
+    ],
+    "pb_progression": [
+      {
+        "games_seen": 1,
+        "seed": 101,
+        "pieces": 180,
+        "batch_id": "smoke-calib-5"
+      },
+      {
+        "games_seen": 3,
+        "seed": 103,
+        "pieces": 176,
+        "batch_id": "smoke-calib-5"
+      },
+      {
+        "games_seen": 71,
+        "seed": 100066,
+        "pieces": 172,
+        "batch_id": "batch-001"
+      },
+      {
+        "games_seen": 1153,
+        "seed": 101148,
+        "pieces": 171,
+        "batch_id": "batch-004"
+      },
+      {
+        "games_seen": 1838,
+        "seed": 101833,
+        "pieces": 169,
+        "batch_id": "batch-005"
+      },
+      {
+        "games_seen": 2020,
+        "seed": 102015,
+        "pieces": 168,
+        "batch_id": "batch-006"
+      }
+    ]
+  },
+  "batches": {
+    "batch-001": {
+      "total_games": 200,
+      "completed_100l": 200,
+      "topouts": 0,
+      "topout_rate": 0.0,
+      "mean_pieces": 186.82,
+      "min_pieces": 172,
+      "max_pieces": 202,
+      "median_pieces": 187.0,
+      "p1_pieces": 172.99,
+      "p5_pieces": 177.0,
+      "p95_pieces": 196.0,
+      "p99_pieces": 201.0,
+      "count_le_161": 0,
+      "count_le_170": 0,
+      "count_le_175": 5,
+      "count_le_180": 29,
+      "top10_seeds": [
+        {
+          "seed": 100066,
+          "pieces": 172,
+          "lines_cleared": 157,
+          "ds_cleared": 100,
+          "elapsed_sec": 809.84,
+          "batch_id": "batch-001",
+          "shard_id": 6,
+          "runner_job_id": "45923298337/shard-6"
+        },
+        {
+          "seed": 100086,
+          "pieces": 172,
+          "lines_cleared": 157,
+          "ds_cleared": 100,
+          "elapsed_sec": 858.85,
+          "batch_id": "batch-001",
+          "shard_id": 8,
+          "runner_job_id": "45923298337/shard-8"
+        },
+        {
+          "seed": 100127,
+          "pieces": 173,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 580.44,
+          "batch_id": "batch-001",
+          "shard_id": 12,
+          "runner_job_id": "45923298337/shard-12"
+        },
+        {
+          "seed": 100103,
+          "pieces": 175,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 783.72,
+          "batch_id": "batch-001",
+          "shard_id": 10,
+          "runner_job_id": "45923298337/shard-10"
+        },
+        {
+          "seed": 100165,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 466.86,
+          "batch_id": "batch-001",
+          "shard_id": 16,
+          "runner_job_id": "45923298337/shard-16"
+        },
+        {
+          "seed": 100013,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 635.39,
+          "batch_id": "batch-001",
+          "shard_id": 1,
+          "runner_job_id": "45923298337/shard-1"
+        },
+        {
+          "seed": 100076,
+          "pieces": 176,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 584.21,
+          "batch_id": "batch-001",
+          "shard_id": 7,
+          "runner_job_id": "45923298337/shard-7"
+        },
+        {
+          "seed": 100133,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 839.59,
+          "batch_id": "batch-001",
+          "shard_id": 13,
+          "runner_job_id": "45923298337/shard-13"
+        },
+        {
+          "seed": 100163,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 489.6,
+          "batch_id": "batch-001",
+          "shard_id": 16,
+          "runner_job_id": "45923298337/shard-16"
+        },
+        {
+          "seed": 100012,
+          "pieces": 177,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 608.64,
+          "batch_id": "batch-001",
+          "shard_id": 1,
+          "runner_job_id": "45923298337/shard-1"
+        }
+      ],
+      "pb_progression": [
+        {
+          "games_seen": 1,
+          "seed": 100001,
+          "pieces": 180,
+          "batch_id": "batch-001"
+        },
+        {
+          "games_seen": 12,
+          "seed": 100012,
+          "pieces": 177,
+          "batch_id": "batch-001"
+        },
+        {
+          "games_seen": 13,
+          "seed": 100013,
+          "pieces": 176,
+          "batch_id": "batch-001"
+        },
+        {
+          "games_seen": 66,
+          "seed": 100066,
+          "pieces": 172,
+          "batch_id": "batch-001"
+        }
+      ]
+    },
+    "batch-002": {
+      "total_games": 400,
+      "completed_100l": 400,
+      "topouts": 0,
+      "topout_rate": 0.0,
+      "mean_pieces": 187.125,
+      "min_pieces": 173,
+      "max_pieces": 204,
+      "median_pieces": 187.0,
+      "p1_pieces": 176.0,
+      "p5_pieces": 178.95,
+      "p95_pieces": 195.0,
+      "p99_pieces": 200.0,
+      "count_le_161": 0,
+      "count_le_170": 0,
+      "count_le_175": 3,
+      "count_le_180": 38,
+      "top10_seeds": [
+        {
+          "seed": 100216,
+          "pieces": 173,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 780.3,
+          "batch_id": "batch-002",
+          "shard_id": 0,
+          "runner_job_id": "45926538527/shard-0"
+        },
+        {
+          "seed": 100242,
+          "pieces": 175,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 642.01,
+          "batch_id": "batch-002",
+          "shard_id": 2,
+          "runner_job_id": "45926538527/shard-2"
+        },
+        {
+          "seed": 100339,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 766.33,
+          "batch_id": "batch-002",
+          "shard_id": 6,
+          "runner_job_id": "45926538527/shard-6"
+        },
+        {
+          "seed": 100208,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 827.48,
+          "batch_id": "batch-002",
+          "shard_id": 0,
+          "runner_job_id": "45926538527/shard-0"
+        },
+        {
+          "seed": 100415,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 824.05,
+          "batch_id": "batch-002",
+          "shard_id": 10,
+          "runner_job_id": "45926538527/shard-10"
+        },
+        {
+          "seed": 100461,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 570.49,
+          "batch_id": "batch-002",
+          "shard_id": 13,
+          "runner_job_id": "45926538527/shard-13"
+        },
+        {
+          "seed": 100471,
+          "pieces": 176,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 571.81,
+          "batch_id": "batch-002",
+          "shard_id": 13,
+          "runner_job_id": "45926538527/shard-13"
+        },
+        {
+          "seed": 100522,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 600.32,
+          "batch_id": "batch-002",
+          "shard_id": 16,
+          "runner_job_id": "45926538527/shard-16"
+        },
+        {
+          "seed": 100599,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 824.55,
+          "batch_id": "batch-002",
+          "shard_id": 19,
+          "runner_job_id": "45926538527/shard-19"
+        },
+        {
+          "seed": 100283,
+          "pieces": 177,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 513.23,
+          "batch_id": "batch-002",
+          "shard_id": 4,
+          "runner_job_id": "45926538527/shard-4"
+        }
+      ],
+      "pb_progression": [
+        {
+          "games_seen": 1,
+          "seed": 100201,
+          "pieces": 193,
+          "batch_id": "batch-002"
+        },
+        {
+          "games_seen": 2,
+          "seed": 100202,
+          "pieces": 189,
+          "batch_id": "batch-002"
+        },
+        {
+          "games_seen": 3,
+          "seed": 100203,
+          "pieces": 187,
+          "batch_id": "batch-002"
+        },
+        {
+          "games_seen": 4,
+          "seed": 100204,
+          "pieces": 184,
+          "batch_id": "batch-002"
+        },
+        {
+          "games_seen": 8,
+          "seed": 100208,
+          "pieces": 176,
+          "batch_id": "batch-002"
+        },
+        {
+          "games_seen": 16,
+          "seed": 100216,
+          "pieces": 173,
+          "batch_id": "batch-002"
+        }
+      ]
+    },
+    "batch-003": {
+      "total_games": 400,
+      "completed_100l": 400,
+      "topouts": 0,
+      "topout_rate": 0.0,
+      "mean_pieces": 187.1,
+      "min_pieces": 175,
+      "max_pieces": 201,
+      "median_pieces": 187.0,
+      "p1_pieces": 176.0,
+      "p5_pieces": 180.0,
+      "p95_pieces": 195.0,
+      "p99_pieces": 199.0,
+      "count_le_161": 0,
+      "count_le_170": 0,
+      "count_le_175": 3,
+      "count_le_180": 45,
+      "top10_seeds": [
+        {
+          "seed": 100643,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 468.23,
+          "batch_id": "batch-003",
+          "shard_id": 2,
+          "runner_job_id": "45927509339/shard-2"
+        },
+        {
+          "seed": 100789,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 485.98,
+          "batch_id": "batch-003",
+          "shard_id": 9,
+          "runner_job_id": "45927509339/shard-9"
+        },
+        {
+          "seed": 100830,
+          "pieces": 175,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 796.6,
+          "batch_id": "batch-003",
+          "shard_id": 11,
+          "runner_job_id": "45927509339/shard-11"
+        },
+        {
+          "seed": 100609,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 845.67,
+          "batch_id": "batch-003",
+          "shard_id": 0,
+          "runner_job_id": "45927509339/shard-0"
+        },
+        {
+          "seed": 100749,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 833.66,
+          "batch_id": "batch-003",
+          "shard_id": 7,
+          "runner_job_id": "45927509339/shard-7"
+        },
+        {
+          "seed": 100876,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 825.6,
+          "batch_id": "batch-003",
+          "shard_id": 13,
+          "runner_job_id": "45927509339/shard-13"
+        },
+        {
+          "seed": 100628,
+          "pieces": 177,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 607.48,
+          "batch_id": "batch-003",
+          "shard_id": 1,
+          "runner_job_id": "45927509339/shard-1"
+        },
+        {
+          "seed": 100651,
+          "pieces": 177,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 486.75,
+          "batch_id": "batch-003",
+          "shard_id": 2,
+          "runner_job_id": "45927509339/shard-2"
+        },
+        {
+          "seed": 100841,
+          "pieces": 177,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 606.29,
+          "batch_id": "batch-003",
+          "shard_id": 12,
+          "runner_job_id": "45927509339/shard-12"
+        },
+        {
+          "seed": 100797,
+          "pieces": 178,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 490.98,
+          "batch_id": "batch-003",
+          "shard_id": 9,
+          "runner_job_id": "45927509339/shard-9"
+        }
+      ],
+      "pb_progression": [
+        {
+          "games_seen": 1,
+          "seed": 100601,
+          "pieces": 183,
+          "batch_id": "batch-003"
+        },
+        {
+          "games_seen": 3,
+          "seed": 100603,
+          "pieces": 180,
+          "batch_id": "batch-003"
+        },
+        {
+          "games_seen": 9,
+          "seed": 100609,
+          "pieces": 176,
+          "batch_id": "batch-003"
+        },
+        {
+          "games_seen": 43,
+          "seed": 100643,
+          "pieces": 175,
+          "batch_id": "batch-003"
+        }
+      ]
+    },
+    "batch-004": {
+      "total_games": 500,
+      "completed_100l": 500,
+      "topouts": 0,
+      "topout_rate": 0.0,
+      "mean_pieces": 187.05,
+      "min_pieces": 171,
+      "max_pieces": 204,
+      "median_pieces": 187.0,
+      "p1_pieces": 174.0,
+      "p5_pieces": 178.0,
+      "p95_pieces": 197.0,
+      "p99_pieces": 200.0,
+      "count_le_161": 0,
+      "count_le_170": 0,
+      "count_le_175": 10,
+      "count_le_180": 60,
+      "top10_seeds": [
+        {
+          "seed": 101148,
+          "pieces": 171,
+          "lines_cleared": 157,
+          "ds_cleared": 100,
+          "elapsed_sec": 672.73,
+          "batch_id": "batch-004",
+          "shard_id": 5,
+          "runner_job_id": "45942079694/shard-5"
+        },
+        {
+          "seed": 101101,
+          "pieces": 173,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 497.19,
+          "batch_id": "batch-004",
+          "shard_id": 4,
+          "runner_job_id": "45942079694/shard-4"
+        },
+        {
+          "seed": 101144,
+          "pieces": 173,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 620.4,
+          "batch_id": "batch-004",
+          "shard_id": 5,
+          "runner_job_id": "45942079694/shard-5"
+        },
+        {
+          "seed": 101096,
+          "pieces": 174,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 639.78,
+          "batch_id": "batch-004",
+          "shard_id": 3,
+          "runner_job_id": "45942079694/shard-3"
+        },
+        {
+          "seed": 101111,
+          "pieces": 174,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 499.96,
+          "batch_id": "batch-004",
+          "shard_id": 4,
+          "runner_job_id": "45942079694/shard-4"
+        },
+        {
+          "seed": 101123,
+          "pieces": 174,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 490.93,
+          "batch_id": "batch-004",
+          "shard_id": 4,
+          "runner_job_id": "45942079694/shard-4"
+        },
+        {
+          "seed": 101131,
+          "pieces": 174,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 648.45,
+          "batch_id": "batch-004",
+          "shard_id": 5,
+          "runner_job_id": "45942079694/shard-5"
+        },
+        {
+          "seed": 101170,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 601.94,
+          "batch_id": "batch-004",
+          "shard_id": 6,
+          "runner_job_id": "45942079694/shard-6"
+        },
+        {
+          "seed": 101355,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 818.51,
+          "batch_id": "batch-004",
+          "shard_id": 14,
+          "runner_job_id": "45942079694/shard-14"
+        },
+        {
+          "seed": 101472,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 621.84,
+          "batch_id": "batch-004",
+          "shard_id": 18,
+          "runner_job_id": "45942079694/shard-18"
+        }
+      ],
+      "pb_progression": [
+        {
+          "games_seen": 1,
+          "seed": 101001,
+          "pieces": 187,
+          "batch_id": "batch-004"
+        },
+        {
+          "games_seen": 2,
+          "seed": 101002,
+          "pieces": 186,
+          "batch_id": "batch-004"
+        },
+        {
+          "games_seen": 5,
+          "seed": 101005,
+          "pieces": 180,
+          "batch_id": "batch-004"
+        },
+        {
+          "games_seen": 6,
+          "seed": 101006,
+          "pieces": 176,
+          "batch_id": "batch-004"
+        },
+        {
+          "games_seen": 96,
+          "seed": 101096,
+          "pieces": 174,
+          "batch_id": "batch-004"
+        },
+        {
+          "games_seen": 101,
+          "seed": 101101,
+          "pieces": 173,
+          "batch_id": "batch-004"
+        },
+        {
+          "games_seen": 148,
+          "seed": 101148,
+          "pieces": 171,
+          "batch_id": "batch-004"
+        }
+      ]
+    },
+    "batch-005": {
+      "total_games": 500,
+      "completed_100l": 500,
+      "topouts": 0,
+      "topout_rate": 0.0,
+      "mean_pieces": 187.104,
+      "min_pieces": 169,
+      "max_pieces": 202,
+      "median_pieces": 187.0,
+      "p1_pieces": 175.0,
+      "p5_pieces": 178.0,
+      "p95_pieces": 195.04999999999995,
+      "p99_pieces": 198.0,
+      "count_le_161": 0,
+      "count_le_170": 1,
+      "count_le_175": 8,
+      "count_le_180": 53,
+      "top10_seeds": [
+        {
+          "seed": 101833,
+          "pieces": 169,
+          "lines_cleared": 157,
+          "ds_cleared": 100,
+          "elapsed_sec": 769.3,
+          "batch_id": "batch-005",
+          "shard_id": 13,
+          "runner_job_id": "45942085219/shard-13"
+        },
+        {
+          "seed": 101862,
+          "pieces": 172,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 799.23,
+          "batch_id": "batch-005",
+          "shard_id": 14,
+          "runner_job_id": "45942085219/shard-14"
+        },
+        {
+          "seed": 101774,
+          "pieces": 173,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 790.26,
+          "batch_id": "batch-005",
+          "shard_id": 10,
+          "runner_job_id": "45942085219/shard-10"
+        },
+        {
+          "seed": 101587,
+          "pieces": 174,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 768.41,
+          "batch_id": "batch-005",
+          "shard_id": 3,
+          "runner_job_id": "45942085219/shard-3"
+        },
+        {
+          "seed": 101595,
+          "pieces": 175,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 795.27,
+          "batch_id": "batch-005",
+          "shard_id": 3,
+          "runner_job_id": "45942085219/shard-3"
+        },
+        {
+          "seed": 101826,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 792.53,
+          "batch_id": "batch-005",
+          "shard_id": 13,
+          "runner_job_id": "45942085219/shard-13"
+        },
+        {
+          "seed": 101971,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 793.83,
+          "batch_id": "batch-005",
+          "shard_id": 18,
+          "runner_job_id": "45942085219/shard-18"
+        },
+        {
+          "seed": 101974,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 803.52,
+          "batch_id": "batch-005",
+          "shard_id": 18,
+          "runner_job_id": "45942085219/shard-18"
+        },
+        {
+          "seed": 101504,
+          "pieces": 176,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 598.97,
+          "batch_id": "batch-005",
+          "shard_id": 0,
+          "runner_job_id": "45942085219/shard-0"
+        },
+        {
+          "seed": 101632,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 616.39,
+          "batch_id": "batch-005",
+          "shard_id": 5,
+          "runner_job_id": "45942085219/shard-5"
+        }
+      ],
+      "pb_progression": [
+        {
+          "games_seen": 1,
+          "seed": 101501,
+          "pieces": 194,
+          "batch_id": "batch-005"
+        },
+        {
+          "games_seen": 3,
+          "seed": 101503,
+          "pieces": 182,
+          "batch_id": "batch-005"
+        },
+        {
+          "games_seen": 4,
+          "seed": 101504,
+          "pieces": 176,
+          "batch_id": "batch-005"
+        },
+        {
+          "games_seen": 87,
+          "seed": 101587,
+          "pieces": 174,
+          "batch_id": "batch-005"
+        },
+        {
+          "games_seen": 274,
+          "seed": 101774,
+          "pieces": 173,
+          "batch_id": "batch-005"
+        },
+        {
+          "games_seen": 333,
+          "seed": 101833,
+          "pieces": 169,
+          "batch_id": "batch-005"
+        }
+      ]
+    },
+    "batch-006": {
+      "total_games": 500,
+      "completed_100l": 500,
+      "topouts": 0,
+      "topout_rate": 0.0,
+      "mean_pieces": 186.546,
+      "min_pieces": 168,
+      "max_pieces": 204,
+      "median_pieces": 186.0,
+      "p1_pieces": 174.98,
+      "p5_pieces": 177.0,
+      "p95_pieces": 195.04999999999995,
+      "p99_pieces": 201.0,
+      "count_le_161": 0,
+      "count_le_170": 1,
+      "count_le_175": 10,
+      "count_le_180": 58,
+      "top10_seeds": [
+        {
+          "seed": 102015,
+          "pieces": 168,
+          "lines_cleared": 156,
+          "ds_cleared": 100,
+          "elapsed_sec": 547.41,
+          "batch_id": "batch-006",
+          "shard_id": 0,
+          "runner_job_id": "45942090826/shard-0"
+        },
+        {
+          "seed": 102275,
+          "pieces": 172,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 336.04,
+          "batch_id": "batch-006",
+          "shard_id": 10,
+          "runner_job_id": "45942090826/shard-10"
+        },
+        {
+          "seed": 102298,
+          "pieces": 172,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 619.82,
+          "batch_id": "batch-006",
+          "shard_id": 11,
+          "runner_job_id": "45942090826/shard-11"
+        },
+        {
+          "seed": 102396,
+          "pieces": 172,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 511.77,
+          "batch_id": "batch-006",
+          "shard_id": 15,
+          "runner_job_id": "45942090826/shard-15"
+        },
+        {
+          "seed": 102286,
+          "pieces": 173,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 597.41,
+          "batch_id": "batch-006",
+          "shard_id": 11,
+          "runner_job_id": "45942090826/shard-11"
+        },
+        {
+          "seed": 102098,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 588.48,
+          "batch_id": "batch-006",
+          "shard_id": 3,
+          "runner_job_id": "45942090826/shard-3"
+        },
+        {
+          "seed": 102419,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 603.75,
+          "batch_id": "batch-006",
+          "shard_id": 16,
+          "runner_job_id": "45942090826/shard-16"
+        },
+        {
+          "seed": 102452,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 824.68,
+          "batch_id": "batch-006",
+          "shard_id": 18,
+          "runner_job_id": "45942090826/shard-18"
+        },
+        {
+          "seed": 102466,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 740.43,
+          "batch_id": "batch-006",
+          "shard_id": 18,
+          "runner_job_id": "45942090826/shard-18"
+        },
+        {
+          "seed": 102470,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 778.3,
+          "batch_id": "batch-006",
+          "shard_id": 18,
+          "runner_job_id": "45942090826/shard-18"
+        }
+      ],
+      "pb_progression": [
+        {
+          "games_seen": 1,
+          "seed": 102001,
+          "pieces": 185,
+          "batch_id": "batch-006"
+        },
+        {
+          "games_seen": 2,
+          "seed": 102002,
+          "pieces": 180,
+          "batch_id": "batch-006"
+        },
+        {
+          "games_seen": 15,
+          "seed": 102015,
+          "pieces": 168,
+          "batch_id": "batch-006"
+        }
+      ]
+    },
+    "batch-007": {
+      "total_games": 500,
+      "completed_100l": 500,
+      "topouts": 0,
+      "topout_rate": 0.0,
+      "mean_pieces": 187.278,
+      "min_pieces": 174,
+      "max_pieces": 203,
+      "median_pieces": 187.0,
+      "p1_pieces": 175.99,
+      "p5_pieces": 178.0,
+      "p95_pieces": 197.0,
+      "p99_pieces": 200.01,
+      "count_le_161": 0,
+      "count_le_170": 0,
+      "count_le_175": 5,
+      "count_le_180": 58,
+      "top10_seeds": [
+        {
+          "seed": 102796,
+          "pieces": 174,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 863.03,
+          "batch_id": "batch-007",
+          "shard_id": 11,
+          "runner_job_id": "45942096242/shard-11"
+        },
+        {
+          "seed": 102506,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 666.2,
+          "batch_id": "batch-007",
+          "shard_id": 0,
+          "runner_job_id": "45942096242/shard-0"
+        },
+        {
+          "seed": 102635,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 590.36,
+          "batch_id": "batch-007",
+          "shard_id": 5,
+          "runner_job_id": "45942096242/shard-5"
+        },
+        {
+          "seed": 102650,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 444.96,
+          "batch_id": "batch-007",
+          "shard_id": 5,
+          "runner_job_id": "45942096242/shard-5"
+        },
+        {
+          "seed": 102807,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 776.74,
+          "batch_id": "batch-007",
+          "shard_id": 12,
+          "runner_job_id": "45942096242/shard-12"
+        },
+        {
+          "seed": 102525,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 470.4,
+          "batch_id": "batch-007",
+          "shard_id": 0,
+          "runner_job_id": "45942096242/shard-0"
+        },
+        {
+          "seed": 102684,
+          "pieces": 176,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 652.01,
+          "batch_id": "batch-007",
+          "shard_id": 7,
+          "runner_job_id": "45942096242/shard-7"
+        },
+        {
+          "seed": 102711,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 593.83,
+          "batch_id": "batch-007",
+          "shard_id": 8,
+          "runner_job_id": "45942096242/shard-8"
+        },
+        {
+          "seed": 102953,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 797.16,
+          "batch_id": "batch-007",
+          "shard_id": 18,
+          "runner_job_id": "45942096242/shard-18"
+        },
+        {
+          "seed": 102581,
+          "pieces": 177,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 800.31,
+          "batch_id": "batch-007",
+          "shard_id": 3,
+          "runner_job_id": "45942096242/shard-3"
+        }
+      ],
+      "pb_progression": [
+        {
+          "games_seen": 1,
+          "seed": 102501,
+          "pieces": 188,
+          "batch_id": "batch-007"
+        },
+        {
+          "games_seen": 2,
+          "seed": 102502,
+          "pieces": 185,
+          "batch_id": "batch-007"
+        },
+        {
+          "games_seen": 6,
+          "seed": 102506,
+          "pieces": 175,
+          "batch_id": "batch-007"
+        },
+        {
+          "games_seen": 296,
+          "seed": 102796,
+          "pieces": 174,
+          "batch_id": "batch-007"
+        }
+      ]
+    },
+    "batch-008": {
+      "total_games": 500,
+      "completed_100l": 500,
+      "topouts": 0,
+      "topout_rate": 0.0,
+      "mean_pieces": 187.58,
+      "min_pieces": 173,
+      "max_pieces": 203,
+      "median_pieces": 187.0,
+      "p1_pieces": 175.0,
+      "p5_pieces": 179.0,
+      "p95_pieces": 197.0,
+      "p99_pieces": 199.01,
+      "count_le_161": 0,
+      "count_le_170": 0,
+      "count_le_175": 6,
+      "count_le_180": 51,
+      "top10_seeds": [
+        {
+          "seed": 103208,
+          "pieces": 173,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 673.19,
+          "batch_id": "batch-008",
+          "shard_id": 8,
+          "runner_job_id": "45942101747/shard-8"
+        },
+        {
+          "seed": 103082,
+          "pieces": 174,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 798.25,
+          "batch_id": "batch-008",
+          "shard_id": 3,
+          "runner_job_id": "45942101747/shard-3"
+        },
+        {
+          "seed": 103483,
+          "pieces": 174,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 457.24,
+          "batch_id": "batch-008",
+          "shard_id": 19,
+          "runner_job_id": "45942101747/shard-19"
+        },
+        {
+          "seed": 103002,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 487.33,
+          "batch_id": "batch-008",
+          "shard_id": 0,
+          "runner_job_id": "45942101747/shard-0"
+        },
+        {
+          "seed": 103036,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 781.89,
+          "batch_id": "batch-008",
+          "shard_id": 1,
+          "runner_job_id": "45942101747/shard-1"
+        },
+        {
+          "seed": 103155,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 820.5,
+          "batch_id": "batch-008",
+          "shard_id": 6,
+          "runner_job_id": "45942101747/shard-6"
+        },
+        {
+          "seed": 103013,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 481.53,
+          "batch_id": "batch-008",
+          "shard_id": 0,
+          "runner_job_id": "45942101747/shard-0"
+        },
+        {
+          "seed": 103188,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 810.03,
+          "batch_id": "batch-008",
+          "shard_id": 7,
+          "runner_job_id": "45942101747/shard-7"
+        },
+        {
+          "seed": 103143,
+          "pieces": 177,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 830.81,
+          "batch_id": "batch-008",
+          "shard_id": 5,
+          "runner_job_id": "45942101747/shard-5"
+        },
+        {
+          "seed": 103204,
+          "pieces": 177,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 777.26,
+          "batch_id": "batch-008",
+          "shard_id": 8,
+          "runner_job_id": "45942101747/shard-8"
+        }
+      ],
+      "pb_progression": [
+        {
+          "games_seen": 1,
+          "seed": 103001,
+          "pieces": 195,
+          "batch_id": "batch-008"
+        },
+        {
+          "games_seen": 2,
+          "seed": 103002,
+          "pieces": 175,
+          "batch_id": "batch-008"
+        },
+        {
+          "games_seen": 82,
+          "seed": 103082,
+          "pieces": 174,
+          "batch_id": "batch-008"
+        },
+        {
+          "games_seen": 208,
+          "seed": 103208,
+          "pieces": 173,
+          "batch_id": "batch-008"
+        }
+      ]
+    },
+    "batch-009": {
+      "total_games": 500,
+      "completed_100l": 500,
+      "topouts": 0,
+      "topout_rate": 0.0,
+      "mean_pieces": 187.308,
+      "min_pieces": 173,
+      "max_pieces": 208,
+      "median_pieces": 187.0,
+      "p1_pieces": 175.0,
+      "p5_pieces": 178.0,
+      "p95_pieces": 197.0,
+      "p99_pieces": 202.0,
+      "count_le_161": 0,
+      "count_le_170": 0,
+      "count_le_175": 6,
+      "count_le_180": 61,
+      "top10_seeds": [
+        {
+          "seed": 103829,
+          "pieces": 173,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 754.68,
+          "batch_id": "batch-009",
+          "shard_id": 13,
+          "runner_job_id": "45942107133/shard-13"
+        },
+        {
+          "seed": 103884,
+          "pieces": 174,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 817.94,
+          "batch_id": "batch-009",
+          "shard_id": 15,
+          "runner_job_id": "45942107133/shard-15"
+        },
+        {
+          "seed": 103544,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 481.04,
+          "batch_id": "batch-009",
+          "shard_id": 1,
+          "runner_job_id": "45942107133/shard-1"
+        },
+        {
+          "seed": 103617,
+          "pieces": 175,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 822.51,
+          "batch_id": "batch-009",
+          "shard_id": 4,
+          "runner_job_id": "45942107133/shard-4"
+        },
+        {
+          "seed": 103799,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 574.41,
+          "batch_id": "batch-009",
+          "shard_id": 11,
+          "runner_job_id": "45942107133/shard-11"
+        },
+        {
+          "seed": 103908,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 598.21,
+          "batch_id": "batch-009",
+          "shard_id": 16,
+          "runner_job_id": "45942107133/shard-16"
+        },
+        {
+          "seed": 103781,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 606.14,
+          "batch_id": "batch-009",
+          "shard_id": 11,
+          "runner_job_id": "45942107133/shard-11"
+        },
+        {
+          "seed": 103857,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 810.36,
+          "batch_id": "batch-009",
+          "shard_id": 14,
+          "runner_job_id": "45942107133/shard-14"
+        },
+        {
+          "seed": 103881,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 832.23,
+          "batch_id": "batch-009",
+          "shard_id": 15,
+          "runner_job_id": "45942107133/shard-15"
+        },
+        {
+          "seed": 103894,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 807.48,
+          "batch_id": "batch-009",
+          "shard_id": 15,
+          "runner_job_id": "45942107133/shard-15"
+        }
+      ],
+      "pb_progression": [
+        {
+          "games_seen": 1,
+          "seed": 103501,
+          "pieces": 192,
+          "batch_id": "batch-009"
+        },
+        {
+          "games_seen": 2,
+          "seed": 103502,
+          "pieces": 184,
+          "batch_id": "batch-009"
+        },
+        {
+          "games_seen": 6,
+          "seed": 103506,
+          "pieces": 180,
+          "batch_id": "batch-009"
+        },
+        {
+          "games_seen": 10,
+          "seed": 103510,
+          "pieces": 178,
+          "batch_id": "batch-009"
+        },
+        {
+          "games_seen": 44,
+          "seed": 103544,
+          "pieces": 175,
+          "batch_id": "batch-009"
+        },
+        {
+          "games_seen": 329,
+          "seed": 103829,
+          "pieces": 173,
+          "batch_id": "batch-009"
+        }
+      ]
+    },
+    "batch-010": {
+      "total_games": 500,
+      "completed_100l": 500,
+      "topouts": 0,
+      "topout_rate": 0.0,
+      "mean_pieces": 187.218,
+      "min_pieces": 173,
+      "max_pieces": 207,
+      "median_pieces": 187.0,
+      "p1_pieces": 176.0,
+      "p5_pieces": 178.0,
+      "p95_pieces": 195.04999999999995,
+      "p99_pieces": 202.0,
+      "count_le_161": 0,
+      "count_le_170": 0,
+      "count_le_175": 4,
+      "count_le_180": 53,
+      "top10_seeds": [
+        {
+          "seed": 104292,
+          "pieces": 173,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 480.28,
+          "batch_id": "batch-010",
+          "shard_id": 11,
+          "runner_job_id": "45942112416/shard-11"
+        },
+        {
+          "seed": 104095,
+          "pieces": 174,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 555.97,
+          "batch_id": "batch-010",
+          "shard_id": 3,
+          "runner_job_id": "45942112416/shard-3"
+        },
+        {
+          "seed": 104150,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 501.98,
+          "batch_id": "batch-010",
+          "shard_id": 5,
+          "runner_job_id": "45942112416/shard-5"
+        },
+        {
+          "seed": 104428,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 814.58,
+          "batch_id": "batch-010",
+          "shard_id": 17,
+          "runner_job_id": "45942112416/shard-17"
+        },
+        {
+          "seed": 104065,
+          "pieces": 176,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 595.22,
+          "batch_id": "batch-010",
+          "shard_id": 2,
+          "runner_job_id": "45942112416/shard-2"
+        },
+        {
+          "seed": 104110,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 599.87,
+          "batch_id": "batch-010",
+          "shard_id": 4,
+          "runner_job_id": "45942112416/shard-4"
+        },
+        {
+          "seed": 104130,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 790.41,
+          "batch_id": "batch-010",
+          "shard_id": 5,
+          "runner_job_id": "45942112416/shard-5"
+        },
+        {
+          "seed": 104196,
+          "pieces": 176,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 633.33,
+          "batch_id": "batch-010",
+          "shard_id": 7,
+          "runner_job_id": "45942112416/shard-7"
+        },
+        {
+          "seed": 104231,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 804.28,
+          "batch_id": "batch-010",
+          "shard_id": 9,
+          "runner_job_id": "45942112416/shard-9"
+        },
+        {
+          "seed": 104495,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 604.1,
+          "batch_id": "batch-010",
+          "shard_id": 19,
+          "runner_job_id": "45942112416/shard-19"
+        }
+      ],
+      "pb_progression": [
+        {
+          "games_seen": 1,
+          "seed": 104001,
+          "pieces": 195,
+          "batch_id": "batch-010"
+        },
+        {
+          "games_seen": 2,
+          "seed": 104002,
+          "pieces": 190,
+          "batch_id": "batch-010"
+        },
+        {
+          "games_seen": 4,
+          "seed": 104004,
+          "pieces": 180,
+          "batch_id": "batch-010"
+        },
+        {
+          "games_seen": 14,
+          "seed": 104014,
+          "pieces": 178,
+          "batch_id": "batch-010"
+        },
+        {
+          "games_seen": 18,
+          "seed": 104018,
+          "pieces": 177,
+          "batch_id": "batch-010"
+        },
+        {
+          "games_seen": 65,
+          "seed": 104065,
+          "pieces": 176,
+          "batch_id": "batch-010"
+        },
+        {
+          "games_seen": 95,
+          "seed": 104095,
+          "pieces": 174,
+          "batch_id": "batch-010"
+        },
+        {
+          "games_seen": 292,
+          "seed": 104292,
+          "pieces": 173,
+          "batch_id": "batch-010"
+        }
+      ]
+    },
+    "batch-011": {
+      "total_games": 500,
+      "completed_100l": 500,
+      "topouts": 0,
+      "topout_rate": 0.0,
+      "mean_pieces": 186.856,
+      "min_pieces": 170,
+      "max_pieces": 205,
+      "median_pieces": 187.0,
+      "p1_pieces": 175.99,
+      "p5_pieces": 179.0,
+      "p95_pieces": 195.0,
+      "p99_pieces": 198.01,
+      "count_le_161": 0,
+      "count_le_170": 1,
+      "count_le_175": 5,
+      "count_le_180": 48,
+      "top10_seeds": [
+        {
+          "seed": 104985,
+          "pieces": 170,
+          "lines_cleared": 157,
+          "ds_cleared": 100,
+          "elapsed_sec": 741.14,
+          "batch_id": "batch-011",
+          "shard_id": 19,
+          "runner_job_id": "45942117993/shard-19"
+        },
+        {
+          "seed": 104963,
+          "pieces": 172,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 488.42,
+          "batch_id": "batch-011",
+          "shard_id": 18,
+          "runner_job_id": "45942117993/shard-18"
+        },
+        {
+          "seed": 104519,
+          "pieces": 173,
+          "lines_cleared": 158,
+          "ds_cleared": 100,
+          "elapsed_sec": 800.38,
+          "batch_id": "batch-011",
+          "shard_id": 0,
+          "runner_job_id": "45942117993/shard-0"
+        },
+        {
+          "seed": 104802,
+          "pieces": 174,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 836.1,
+          "batch_id": "batch-011",
+          "shard_id": 12,
+          "runner_job_id": "45942117993/shard-12"
+        },
+        {
+          "seed": 104998,
+          "pieces": 175,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 831.33,
+          "batch_id": "batch-011",
+          "shard_id": 19,
+          "runner_job_id": "45942117993/shard-19"
+        },
+        {
+          "seed": 104538,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 621.65,
+          "batch_id": "batch-011",
+          "shard_id": 1,
+          "runner_job_id": "45942117993/shard-1"
+        },
+        {
+          "seed": 104679,
+          "pieces": 176,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 826.19,
+          "batch_id": "batch-011",
+          "shard_id": 7,
+          "runner_job_id": "45942117993/shard-7"
+        },
+        {
+          "seed": 104612,
+          "pieces": 177,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 769.29,
+          "batch_id": "batch-011",
+          "shard_id": 4,
+          "runner_job_id": "45942117993/shard-4"
+        },
+        {
+          "seed": 104703,
+          "pieces": 177,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 838.71,
+          "batch_id": "batch-011",
+          "shard_id": 8,
+          "runner_job_id": "45942117993/shard-8"
+        },
+        {
+          "seed": 104882,
+          "pieces": 177,
+          "lines_cleared": 160,
+          "ds_cleared": 100,
+          "elapsed_sec": 502.82,
+          "batch_id": "batch-011",
+          "shard_id": 15,
+          "runner_job_id": "45942117993/shard-15"
+        }
+      ],
+      "pb_progression": [
+        {
+          "games_seen": 1,
+          "seed": 104501,
+          "pieces": 188,
+          "batch_id": "batch-011"
+        },
+        {
+          "games_seen": 2,
+          "seed": 104502,
+          "pieces": 185,
+          "batch_id": "batch-011"
+        },
+        {
+          "games_seen": 3,
+          "seed": 104503,
+          "pieces": 184,
+          "batch_id": "batch-011"
+        },
+        {
+          "games_seen": 6,
+          "seed": 104506,
+          "pieces": 183,
+          "batch_id": "batch-011"
+        },
+        {
+          "games_seen": 9,
+          "seed": 104509,
+          "pieces": 181,
+          "batch_id": "batch-011"
+        },
+        {
+          "games_seen": 19,
+          "seed": 104519,
+          "pieces": 173,
+          "batch_id": "batch-011"
+        },
+        {
+          "games_seen": 463,
+          "seed": 104963,
+          "pieces": 172,
+          "batch_id": "batch-011"
+        },
+        {
+          "games_seen": 485,
+          "seed": 104985,
+          "pieces": 170,
+          "batch_id": "batch-011"
+        }
+      ]
+    },
+    "smoke-calib-5": {
+      "total_games": 5,
+      "completed_100l": 5,
+      "topouts": 0,
+      "topout_rate": 0.0,
+      "mean_pieces": 184.2,
+      "min_pieces": 176,
+      "max_pieces": 193,
+      "median_pieces": 184.0,
+      "p1_pieces": 176.16,
+      "p5_pieces": 176.8,
+      "p95_pieces": 192.0,
+      "p99_pieces": 192.8,
+      "count_le_161": 0,
+      "count_le_170": 0,
+      "count_le_175": 0,
+      "count_le_180": 2,
+      "top10_seeds": [
+        {
+          "seed": 103,
+          "pieces": 176,
+          "lines_cleared": 159,
+          "ds_cleared": 100,
+          "elapsed_sec": 476.99,
+          "batch_id": "smoke-calib-5",
+          "shard_id": 2,
+          "runner_job_id": "45922368524/shard-2"
+        },
+        {
+          "seed": 101,
+          "pieces": 180,
+          "lines_cleared": 161,
+          "ds_cleared": 100,
+          "elapsed_sec": 429.73,
+          "batch_id": "smoke-calib-5",
+          "shard_id": 0,
+          "runner_job_id": "45922368524/shard-0"
+        },
+        {
+          "seed": 102,
+          "pieces": 184,
+          "lines_cleared": 162,
+          "ds_cleared": 100,
+          "elapsed_sec": 416.43,
+          "batch_id": "smoke-calib-5",
+          "shard_id": 1,
+          "runner_job_id": "45922368524/shard-1"
+        },
+        {
+          "seed": 104,
+          "pieces": 188,
+          "lines_cleared": 164,
+          "ds_cleared": 100,
+          "elapsed_sec": 409.9,
+          "batch_id": "smoke-calib-5",
+          "shard_id": 3,
+          "runner_job_id": "45922368524/shard-3"
+        },
+        {
+          "seed": 105,
+          "pieces": 193,
+          "lines_cleared": 166,
+          "ds_cleared": 100,
+          "elapsed_sec": 415.74,
+          "batch_id": "smoke-calib-5",
+          "shard_id": 4,
+          "runner_job_id": "45922368524/shard-4"
+        }
+      ],
+      "pb_progression": [
+        {
+          "games_seen": 1,
+          "seed": 101,
+          "pieces": 180,
+          "batch_id": "smoke-calib-5"
+        },
+        {
+          "games_seen": 3,
+          "seed": 103,
+          "pieces": 176,
+          "batch_id": "smoke-calib-5"
+        }
+      ]
+    }
+  }
+}

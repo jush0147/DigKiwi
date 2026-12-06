@@ -4,6 +4,10 @@ version = "0.1.0"
 authors = ["iitalics <iitalics@gmail.com>"]
 edition = "2018"
 
+[[bin]]
+name = "digkiwi-client"
+path = "src/main.rs"
+
 [features]
 default = []
 

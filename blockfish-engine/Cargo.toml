@@ -5,6 +5,16 @@ authors = ["iitalics <iitalics@gmail.com>", "mystery <mystery#3553>"]
 edition = "2018"
 
 [[bin]]
+name = "digkiwi"
+path = "src/bin/digkiwi.rs"
+required-features = ["block-stacker"]
+
+[[bin]]
+name = "digkiwi-replay"
+path = "src/bin/digkiwi_replay.rs"
+required-features = ["block-stacker"]
+
+[[bin]]
 name = "blockfish-race"
 path = "src/bin/race.rs"
 required-features = ["race"]

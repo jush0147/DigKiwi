@@ -1,56 +1,154 @@
-# Blockfish
+# DigKiwi
 
-Blockfish is a bot dedicated to *Cheese Race*, a niche game mode where one must clear 100
-lines of garbage with randomly placed gaps ("cheese"). The goal of cheese race is to clear
-all 100 lines using as few tetromino's as possible. Blockfish is meant to be a practice
-tool for evaluating placements during a cheese race, spotting mistakes, and helping the
-user get better at recognizing more efficient ways of utilizing every piece.
+**DigKiwi** is a standalone, **pure-CPU Rust** Tetris engine dedicated to minimizing piece count in **100-Line Cheese Race** under strict legal Guideline SRS rules (`p=5` next previews, Hold, 10×20 visible board, `min_height=4`, `max_height=9`).
 
-Currently, Blockfish tends to outperform even highly skilled players, and has already
-[beaten](https://jstris.jezevec10.com/replay/53445238) the [world
-record](https://jstris.jezevec10.com/replay/54532835) for least-pieces 100L cheese
-race. However, there are still improvements to be made to the underlying algorithms. We
-hope to see Blockfish reaching before-unheard piece counts as low as 160 or 150.
+> **A Big Shout-Out to [Blockfish](https://github.com/iitalics/blockfish)!**
+> DigKiwi is proudly built on top of the original **Blockfish** engine, SRS movement/finesse solver, `block-stacker` simulator, and native SDL2 client created by **iitalics** and **mystery**. Without Blockfish's rock-solid bitboard foundations and open-source LGPL-2.1 codebase, DigKiwi would not exist. All original copyright notices, author attributions, and the **LGPL-2.1** license (`LICENSE.txt`) are preserved intact.
 
-![screenshot of the Blockfish client](https://raw.githubusercontent.com/iitalics/blockfish/dev/support/readme-screenshot.png)
+---
 
-Blockfish is under development by `iitalics`, with lots of help from cheese race legend
-`mystery` in designing and fine-tuning the algorithms that make it perform so well.
+## Benchmark Highlights (5,005 Legal Games, Local Simulation)
 
-## Getting Blockfish
+> **Scope & Transparency**: All results below are from **local legal simulation** using `block-stacker` (`support/guideline.json`, Guideline SRS, `p=5` previews, 100L cheese `min_h=4, max_h=9`, PRNG `rand_pcg::Pcg64Mcg::seed_from_u64(seed)`). They are **not** Jstris official leaderboard runs and do not claim to break the official Jstris world record.
 
-Blockfish is still in early development, but latest builds of the Blockfish GUI can be
-downloaded from the public [GitHub repository](https://github.com/iitalics/blockfish/releases).
+Pinned baseline: **BC-4 (`models/spatial_bc4.txt`)**, originally evaluated at commit `939cb506` across 5 calibration seeds (`101..=105`) and 5,000 official seeds (`100001..=105000`):
 
-## Controls and theme configuration
+| Metric | Result (`N = 5,005`) |
+|---|---:|
+| Completed 100L / Top-outs | **5,005 / 0 (100.0% completion)** |
+| **Mean Pieces** | **187.10** |
+| **Median (P50)** | **187.0** |
+| **Best Game (PB)** | **168 pieces** (`seed 102015`, 156 lines, 100 downstack) |
+| Worst Game (Max) | 208 pieces |
+| P1 / P5 | 175.0 / 178.0 |
+| P95 / P99 | 196.0 / 200.0 |
+| `<= 180` pieces | **556** (11.11%) |
+| `<= 175` pieces | **65** (1.30%) |
+| `<= 170` pieces | **3** (`102015: 168`, `101833: 169`, `104985: 170`) |
 
-The Blockfish client looks in `./config/controls.json` for your personal controls
-configuration, and `./config/themes.json` for the theme. The default controls file can be
-found in `support/default-controls.json`; edit this file to specify your own controls.
+Full benchmark summaries, checksums, and the 168-piece PB replay are included in [`benchmarks/bc4_m5005/`](benchmarks/bc4_m5005/). The complete 5,005-game per-seed JSONL, replay archive, and shard manifests are attached as **GitHub Release `v0.1.0`** assets.
 
-There are example themes in `support/themes` that you may use to change the colors in the
-client. See `support/themes/README.md` for more information.
+---
 
-## Compiling Blockfish
+## Architecture
 
-Blockfish is written primarily in Rust. You can build it with the `cargo` tool.
+DigKiwi runs **100% on CPU** with **zero Python, PyTorch, CUDA, or external inference server dependencies**:
 
-* Requires: `rust` version 1.48
-* Requires SDL2 and SDL2_ttf dev libraries.
+1. **Bitboard Beam & Legal PIMC Searcher (`blockfish-engine/src/ai/beam.rs`)**:
+   - **Stage 1**: Legal root move generation (`FastPlaceGen` + SRS kicks + Hold) and beam pre-screening (`beam_width=80, max_per_root=16`).
+   - **Stage 2**: 8-ply, 16-world Perfect-Information Monte Carlo (PIMC) search (`W=16, H=8, B=28, CVaR=+25`) using Common Random Numbers (CRN) across candidate root moves, stratified 7-bag piece completion beyond the legal `p=5` horizon, and simulated cheese garbage spawning (`min_h=4, max_h=9`).
+   - **Endgame Solver**: Exact full-visibility endgame search once all remaining garbage rows are visible on the board.
+2. **BC-4 Spatial Value Network (`blockfish-engine/src/ai/spatial_val.rs`, `models/spatial_bc4.txt`)**:
+   - Compact pure-Rust `64×32` Spatial MLP evaluated directly on bitboard features with fast pre-folded weights (`prepare_fast()`).
+   - Model integrity is enforced at startup via built-in FIPS 180-4 SHA-256 verification:
+     `d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412`.
+3. **Legal Simulator (`block-stacker/`)**:
+   - Deterministic Guideline SRS (`support/guideline.json`), strict `p=5` preview visibility (`queue.len() <= 6` asserted on every move), Hold, and 100L Cheese Race garbage spawning.
 
-  On MacOS, the dev libraries can be installed with [homebrew](https://brew.sh/).
-  Once homebrew has been installed, the following commands are used to installed the libraries
-  ```sh
-  brew install sdl2
-  brew install sld2_ttf
-  ```
+---
 
-The following command should be used to build the client:
+## Quick Start
 
-```sh
-cargo build --manifest-path blockfish-client/Cargo.toml --release --features msgbox
+### Prerequisites
+- Rust toolchain (`cargo`, `rustc` — tested with Rust 1.75+)
+- Optional (only for the native GUI client `digkiwi-client`): `libsdl2-dev`, `libsdl2-ttf-dev`, `libfontconfig1-dev`
+
+### 1. Build the Engine & Replay Tools (Pure CPU)
+
+```bash
+cargo build --release -p blockfish --features block-stacker --bin digkiwi --bin digkiwi-replay
 ```
 
-Note that on Windows you must have the `.LIB` files for SDL2 and SDL2_ttf placed in the
-same directory that you run this command in. Running Blockfish requires the associated
-`.DLL` files for these depencies.
+### 2. Play a Single 100L Cheese Race Game
+
+```bash
+# Reproduce the 168-piece PB seed (102015) and save its replay
+./target/release/digkiwi \
+  --seed 102015 \
+  --replay-dir ./replays \
+  --replay-threshold 200 \
+  --threads 1
+```
+
+### 3. Run a Batch Evaluation (with Crash-Safe Resume)
+
+```bash
+./target/release/digkiwi \
+  --seed-start 100001 \
+  --seed-end 100010 \
+  --output ./out/games.jsonl \
+  --manifest ./out/manifest.json \
+  --replay-dir ./out/replays \
+  --replay-threshold 176 \
+  --resume
+```
+
+Aggregate batch results into JSON + Markdown reports:
+
+```bash
+python3 scripts/mass_legal/aggregate.py \
+  --inputs ./out/games.jsonl \
+  --out-json ./out/summary.json \
+  --out-md ./out/summary.md
+```
+
+### 4. Verify & Watch Replays (`digkiwi-replay`)
+
+Verify move-by-move legal rules, queue parity, garbage holes, and line clears on the bundled 168-piece PB replay:
+
+```bash
+./target/release/digkiwi-replay benchmarks/bc4_m5005/seed_102015_pcs_168.replay.json --verify
+```
+
+Watch the 168-piece game in your terminal:
+
+```bash
+# Animated playback (120ms per move)
+./target/release/digkiwi-replay benchmarks/bc4_m5005/seed_102015_pcs_168.replay.json --animate --delay-ms 120
+
+# Inspect a single step (e.g., final piece #168)
+./target/release/digkiwi-replay benchmarks/bc4_m5005/seed_102015_pcs_168.replay.json --step 168
+```
+
+Verify full deterministic search reproduction of any replay:
+
+```bash
+python3 scripts/mass_legal/verify_replay.py benchmarks/bc4_m5005/seed_102015_pcs_168.replay.json
+```
+
+### 5. Native GUI Client (Optional)
+
+```bash
+cargo run --release -p blockfish-client --bin digkiwi-client -- 100
+```
+
+### 6. Large-Scale GitHub Actions Evaluation (Manual Dispatch)
+
+[`.github/workflows/mass-legal-sim.yml`](.github/workflows/mass-legal-sim.yml) supports sharded parallel CPU evaluation on GitHub Actions via `workflow_dispatch` only (never triggered automatically on push). See [`scripts/mass_legal/README.md`](scripts/mass_legal/README.md) for usage.
+
+---
+
+## Repository Structure
+
+```text
+DigKiwi/
+├── blockfish-engine/          # Pure-Rust CPU engine, BC-4 Spatial MLP, digkiwi & digkiwi-replay CLIs
+├── block-stacker/             # Deterministic Guideline SRS & 100L Cheese Race simulator
+├── blockfish-client/          # Original Blockfish native SDL2 GUI client (digkiwi-client)
+├── models/
+│   └── spatial_bc4.txt        # Pinned BC-4 Spatial MLP weights (SHA-256 verified)
+├── benchmarks/bc4_m5005/      # M5005 summary, provenance/checksums, and 168-piece PB replay
+├── scripts/mass_legal/        # Batch aggregation, artifact collection, and replay determinism verifier
+├── support/                   # Guideline ruleset JSON, themes, fonts, and test shape table
+├── .github/workflows/         # Manual workflow_dispatch mass legal evaluation workflow
+└── LICENSE.txt                # GNU Lesser General Public License v2.1 (LGPL-2.1)
+```
+
+---
+
+## License & Attribution
+
+DigKiwi is licensed under the **GNU Lesser General Public License v2.1 (LGPL-2.1)** — see [`LICENSE.txt`](LICENSE.txt).
+
+- Original **Blockfish** engine, `block-stacker`, and client: **iitalics** & **mystery** ([iitalics/blockfish](https://github.com/iitalics/blockfish)).
+- **DigKiwi** BC-4 Spatial MLP, 8-ply Legal PIMC search configuration, mass legal evaluation pipeline, and replay tools: **jush0147**.

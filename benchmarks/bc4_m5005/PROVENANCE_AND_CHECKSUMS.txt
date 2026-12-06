@@ -1,0 +1,38 @@
+BC-4 Mass Legal 100L Cheese Race Simulation — Milestone m5005 Archive
+=========================================================================
+
+Record Type: local_legal_sim_block_stacker (distinct from Jstris official leaderboard)
+Experiment Branch: experiment/bc4-mass-legal-seeds
+Experiment Commit: b4d9ebbee8e807099f9dcd3a880ec6bb3a2baa77
+Pinned Baseline Commit (read-only from rescue/independent-validation-20261116):
+  939cb506a2e5fb9e86f289b86a51162d05afbf2d
+
+Pinned Core File SHA-256 Checksums:
+  d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412  models/spatial_bc4.txt
+  31ae4072dfe51ac9e3cd6aaed13bf329c028553a32af3384c7f6f116e99fb09f  blockfish-engine/src/ai/beam.rs
+  5cc76e71265aba86c065957e6f5226b9b676503e149ee92bf5e010a36e7077c1  blockfish-engine/src/ai/spatial_val.rs
+  b196f65f0a1a748f2194c9b36a7006259a1cb0fa6ee5321f1fb9ef6197115c5e  support/guideline.json
+
+Locked Search Configuration:
+  Engine: beam.rs (REAL FULL-MLP; spatial_rerank_only=false, spatial_no_pe_internal=false)
+  Legal Preview: p=5 (assert snap.queue.len() <= 6 on every move)
+  Root PIMC: w=16, h=8, b=28, roots=32, fine_roots=10, cvar_pct=25, margin=500, weight_pct=100
+  Base Beam: beam_width=80, max_per_root=16, bag_det_extend=true, endgame_solver=true, simulate_cheese_spawn=true
+  Simulator: block-stacker (Ruleset::guideline, 10x25, 20 visible, 100L cheese min_h=4 max_h=9, Pcg64Mcg::seed_from_u64)
+
+Included GitHub Actions Run IDs: 45922368524,45923298337,45926538527,45927509339,45942079694,45942085219,45942090826,45942096242,45942101747,45942107133,45942112416,45942117993
+Total Valid Unique Seeds: 5005 | Manifests: 225 | Replays: 233 | PB: 168 pieces
+
+Reproducibility Instructions:
+  1. git checkout b4d9ebbee8e807099f9dcd3a880ec6bb3a2baa77
+  2. Verify core file SHA-256 checksums above.
+  3. cargo build --release -p blockfish --features race --example bc4_mass_legal
+  4. Verify any replay move-for-move:
+       python3 scripts/bc4_mass_legal/verify_replay.py replays/<replay_file>.replay.json
+
+Release Asset SHA-256 Checksums:
+290d9db96219541ee4d6bc230435f0376034a6486d5f72f2c3333205eda43a38  bc4_mass_legal_m5005_merged.jsonl
+832e2b18cadf44479733710bf37610072d4c95237b4093978f7627c4ee71392f  bc4_mass_legal_m5005_summary.json
+783de5d5b0589b001a1e3c457fa9fb5416404d2c8329279286ff1142a058e884  bc4_mass_legal_m5005_summary.md
+7da6f8ccea070c10e19f632582a2508c611871ec1418846fadc0dd5ec2d081fe  bc4_mass_legal_m5005_manifests.tar.gz
+b7919c5683245166129bd13188cbd6e1e20c6d8b3d6173239d4d20433dbd7781  bc4_mass_legal_m5005_replays.tar.gz
