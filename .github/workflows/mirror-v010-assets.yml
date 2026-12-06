@@ -1,0 +1,62 @@
+name: Mirror BC-4 M5005 Assets to v0.1.0 (One-Shot)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download BC-4 M5005 assets from blockfish release & verify SHA-256
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/m5005_mirror
+          cd /tmp/m5005_mirror
+          BASE="https://github.com/jush0147/blockfish/releases/download/bc4-mass-legal-m5005"
+          for f in \
+            bc4_mass_legal_m5005_merged.jsonl \
+            bc4_mass_legal_m5005_summary.json \
+            bc4_mass_legal_m5005_summary.md \
+            bc4_mass_legal_m5005_manifests.tar.gz \
+            bc4_mass_legal_m5005_replays.tar.gz \
+            PROVENANCE_AND_CHECKSUMS.txt
+          do
+            echo "Downloading $f ..."
+            curl -fsSL "$BASE/$f" -o "$f"
+          done
+
+          # Verify PROVENANCE_AND_CHECKSUMS.txt matches repo copy byte-for-byte
+          cmp -s PROVENANCE_AND_CHECKSUMS.txt "$GITHUB_WORKSPACE/benchmarks/bc4_m5005/PROVENANCE_AND_CHECKSUMS.txt"
+
+          # Verify all 5 archive SHA-256 checksums strictly
+          grep -E '^[0-9a-f]{64}  ' PROVENANCE_AND_CHECKSUMS.txt | sha256sum -c -
+
+          # Verify replay count == 233 and seed_102015_pcs_168.replay.json matches repo copy
+          REPLAY_CNT=$(tar -tzf bc4_mass_legal_m5005_replays.tar.gz | grep -c '\.replay\.json$')
+          echo "Verified replay count in archive: $REPLAY_CNT"
+          test "$REPLAY_CNT" -eq 233
+          tar -xzf bc4_mass_legal_m5005_replays.tar.gz replays/seed_102015_pcs_168.replay.json
+          cmp -s replays/seed_102015_pcs_168.replay.json "$GITHUB_WORKSPACE/benchmarks/bc4_m5005/seed_102015_pcs_168.replay.json"
+          cp replays/seed_102015_pcs_168.replay.json ./seed_102015_pcs_168.replay.json
+
+          ls -lh /tmp/m5005_mirror
+
+      - name: Upload verified assets to DigKiwi v0.1.0 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd /tmp/m5005_mirror
+          gh release upload v0.1.0 --repo "$GITHUB_REPOSITORY" --clobber \
+            bc4_mass_legal_m5005_merged.jsonl \
+            bc4_mass_legal_m5005_summary.json \
+            bc4_mass_legal_m5005_summary.md \
+            bc4_mass_legal_m5005_manifests.tar.gz \
+            bc4_mass_legal_m5005_replays.tar.gz \
+            PROVENANCE_AND_CHECKSUMS.txt \
+            seed_102015_pcs_168.replay.json
