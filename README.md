@@ -26,7 +26,12 @@ Pinned baseline: **BC-4 (`models/spatial_bc4.txt`)**, originally evaluated at co
 | `<= 175` pieces | **65** (1.30%) |
 | `<= 170` pieces | **3** (`102015: 168`, `101833: 169`, `104985: 170`) |
 
-Full benchmark summaries, checksums, and the 168-piece PB replay are included in [`benchmarks/bc4_m5005/`](benchmarks/bc4_m5005/). The complete 5,005-game per-seed JSONL, replay archive, and shard manifests are attached as **GitHub Release `v0.1.0`** assets.
+Full benchmark summaries, SHA-256 provenance checksums, and the 168-piece PB replay are included in [`benchmarks/bc4_m5005/`](benchmarks/bc4_m5005/). The complete benchmark artifacts are attached to **GitHub Release [`v0.1.0`](https://github.com/jush0147/DigKiwi/releases/tag/v0.1.0)**:
+
+- `bc4_mass_legal_m5005_merged.jsonl` — All **5,005 per-seed game records** (5 calibration seeds `101..=105` + 5,000 official seeds `100001..=105000`).
+- `bc4_mass_legal_m5005_replays.tar.gz` — **233 saved full move-by-move replays** (all games meeting the `<= 176` piece threshold plus each shard's best game; any other seed among the 5,005 can be deterministically reproduced via `digkiwi --seed <SEED>`).
+- `bc4_mass_legal_m5005_manifests.tar.gz` — All 225 per-shard manifests.
+- `bc4_mass_legal_m5005_summary.json`, `bc4_mass_legal_m5005_summary.md`, `PROVENANCE_AND_CHECKSUMS.txt`, and standalone `seed_102015_pcs_168.replay.json`.
 
 ---
 
