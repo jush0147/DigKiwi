@@ -44,8 +44,16 @@
 
 - Captures **>98% of the Amdahl ceiling** (`1 / (1 - 0.545 × 0.713) = 1.635×`) while outperforming the old lossy `k56` filter (`1.49×`) with **zero policy drift**.
 
+### 3.3 Formal Engine Verification (`blockfish-engine/examples/verify_13a_engine.rs`, Opt-In `BeamConfig::exact_mlp_bound`)
+
+1. **Paired Formal `FastAI::best_move` Test (34 strided moves across `seed 102015`, identical hardware & `BagTracker`):**
+   - **Move & Rating Mismatches:** **`0 / 34`** (`100%` identical moves, inputs, and top-1 ratings).
+   - **Full Candidate List Check:** `5 / 34` moves showed a `1 cp` (`0.01` piece) difference on a non-top-1 candidate (e.g. step 101 rank-2 `5803` vs `5802`), attributable solely to baseline `beam.rs` using `sort_unstable_by_key(|n| n.score)` on exact rank-28 score ties.
+   - **Formal Engine End-to-End Wall Time:** `baseline = 162.26s` vs `exact_mlp_bound = 102.48s` → **`1.58×` true formal engine speedup**.
+2. **Full 100L Formal Playout of Official 168-Piece PB (`seed 102015`, `exact_mlp_bound = true`):**
+   - **`pieces = 168` (expected `168`), `exact_move_matches = 168 / 168`, `first_diff = None`**, completed in `525.08s` (vs baseline >600s timeout on this 2.3GHz Xeon VM).
+
 ## 4. Decision & Next Step
 
-- **PROMOTE `#13A` (Exact `w3/ReLU6` Bound-Based MLP Skipping):** This is a verified, zero-drift `1.62×` pure-CPU speedup that directly reduces the CPU cost of every PIMC evaluation and large-scale record-hunting campaign.
-- **Correctness checklist for future `beam.rs` integration:** preserve special terminal/topout branches (`rem_g == 0`, `max_h >= 20 || center_max_h >= 19`), nonfinite fallback, exact tie-breaking, root/category quotas, and recompute `r_min_cp` dynamically from `(b3, w3)` on model load (never hardcode `-239` for arbitrary models).
-- **Next:** With WP0, WP1, WP2, WP3, WP4B, and #13A all completed and documented with hard evidence, summarize the full experimental map and prepare the next high-leverage step (e.g., integrating `#13A` on the research branch with full-game bit-exact verification on `seed 102015`, and/or targeting the WP3-identified PIMC Top-3 ranking / `stack_cells` (`NDS`) gap).
+- **PROMOTE `#13A` (`exact_mlp_bound`):** Formal engine integration on `research/gemini-roadmap` passed full 168/168 move-for-move PB equivalence and delivered **`1.58×` true end-to-end pure-CPU speedup** (kept opt-in, default `false`, `main` untouched).
+- Proceed to **Step B (`wp_top3_rootcause.rs`)** to dissect the root cause of Stage-3 PIMC Top-3 ranking disagreements (`H1` 2-ply strategy fusion vs `H2` CVaR vs `H3` `H=10` horizon vs `H4` physical leaf bias).

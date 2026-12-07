@@ -5,7 +5,7 @@ use super::{
         EMPTY_ROW,
     },
     fast_eval::{eval_fast_with_bag, EvalWeights},
-    spatial_val::SpatialValueModel,
+    spatial_val::{extract_spatial_features_ex, SpatialValueModel, DENSE_DIM, SPARSE_DIM},
     Snapshot,
 };
 use crate::{finesse::FinesseFinder, shape::ShapeTable, BasicMatrix, Color, Input};
@@ -190,6 +190,7 @@ pub struct BeamConfig {
     pub stage1_weights: Option<EvalWeights>,
     pub root_pimc_d2_top_k: usize,
     pub root_pimc_opaque_after_d: usize,
+    pub exact_mlp_bound: bool,
 }
 
 impl Default for BeamConfig {
@@ -246,6 +247,7 @@ impl Default for BeamConfig {
             stage1_weights: None,
             root_pimc_d2_top_k: 0,
             root_pimc_opaque_after_d: 0,
+            exact_mlp_bound: false,
         }
     }
 }
@@ -276,6 +278,19 @@ pub struct BeamResult {
     pub nodes_evaluated: usize,
 }
 
+#[derive(Clone, Copy)]
+struct BoundChild {
+    node: BeamNode,
+    lin_f32: f32,
+    lin_lb: i64,
+    special_sc: Option<i64>,
+    score_bias: i64, // (nds_new * nds_pen) - ng_bonus
+    act_off: u32,
+    n_act: u16,
+    dense_idx: u32,
+    orig_idx: u32,
+}
+
 pub struct BeamSearcher {
     fst: FastShapeTable,
     pgen: FastPlaceGen,
@@ -294,6 +309,11 @@ pub struct BeamSearcher {
     pimc_beam: Vec<BeamNode>,
     pimc_next: Vec<BeamNode>,
     pimc_seen: HashSet<DedupKey, FxBuildHasher>,
+    bound_entries: Vec<BoundChild>,
+    bound_act_arena: Vec<u16>,
+    bound_dense_arena: Vec<[f32; DENSE_DIM]>,
+    bound_top_keys: HashMap<DedupKey, i64, FxBuildHasher>,
+    bound_cutoff_scratch: Vec<i64>,
     last_top: Vec<(char, i16, i16, u8, bool, i64)>,
     last_top_leaves: Vec<(u16, u16, i64, u8, u8)>,
     last_q: [u8; 16],
@@ -321,6 +341,11 @@ impl BeamSearcher {
             pimc_beam: Vec::with_capacity(64),
             pimc_next: Vec::with_capacity(512),
             pimc_seen: HashSet::with_capacity_and_hasher(512, FxBuildHasher::default()),
+            bound_entries: Vec::with_capacity(2048),
+            bound_act_arena: Vec::with_capacity(2048 * 64),
+            bound_dense_arena: Vec::with_capacity(2048),
+            bound_top_keys: HashMap::with_capacity_and_hasher(256, FxBuildHasher::default()),
+            bound_cutoff_scratch: Vec::with_capacity(256),
             last_top: Vec::with_capacity(16),
             last_top_leaves: Vec::with_capacity(16),
             last_q: [0u8; 16],
@@ -3800,11 +3825,257 @@ impl BeamSearcher {
         let width = width.max(4);
         let wq_len = world_q.len();
 
+        let exact_bound_sm = if cfg.exact_mlp_bound
+            && !cfg.spatial_rerank_only
+            && !cfg.fog_spawn
+            && cfg.root_pimc_opaque_after_d == 0
+        {
+            cfg.spatial_model
+                .as_ref()
+                .and_then(|sm| sm.mlp_residual_exact_bound_cp().map(|r_min_cp| (sm, r_min_cp)))
+        } else {
+            None
+        };
+
         for step in start_step..=horizon {
             if self.pimc_beam.is_empty() {
                 break;
             }
             self.pimc_next.clear();
+
+            if let Some((sm, r_min_cp)) = exact_bound_sm {
+                let compute_pe = !sm.fast_ready || sm.needs_pe;
+                let keep_w = if step == horizon && !(allow_rollout && cfg.root_pimc_nc_steps > 0) {
+                    1
+                } else {
+                    width
+                };
+                self.bound_entries.clear();
+                self.bound_act_arena.clear();
+                self.bound_dense_arena.clear();
+                let mut active_bits = [0u16; SPARSE_DIM];
+                let mut dense = [0.0f32; DENSE_DIM];
+
+                for i in 0..self.pimc_beam.len() {
+                    let node = self.pimc_beam[i];
+                    if node.rem_garbage == 0 {
+                        continue;
+                    }
+                    let qc = node.q_cursor as usize;
+                    let (c_nh, c_h) = if node.held.is_some() {
+                        let c1 = if qc < wq_len { Some(world_q[qc]) } else { None };
+                        (c1, node.held)
+                    } else {
+                        let c1 = if qc < wq_len { Some(world_q[qc]) } else { None };
+                        let c2 = if qc + 1 < wq_len {
+                            Some(world_q[qc + 1])
+                        } else {
+                            None
+                        };
+                        (c1, c2)
+                    };
+
+                    self.pgen
+                        .generate_for_state(&self.fst, &node.board, c_nh, c_h, &mut self.tmp_places);
+
+                    let ng = node
+                        .no_g_moves
+                        .saturating_add(u8::from(node.board.garbage_rows == 0 && node.rem_garbage > 0));
+                    let ng_bonus = cfg.no_g_credit * (ng as i64);
+
+                    for &fp in &self.tmp_places {
+                        let mut b2 = node.board;
+                        let orient = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
+                        let (lines, ds, _) = b2.place_and_sift(orient, fp.norm_i, fp.norm_j);
+                        let rem2 = node.rem_garbage.saturating_sub(ds as u16);
+                        let nds_new = node.nds_used.saturating_add(lines.saturating_sub(ds) as u16);
+
+                        if rem2 == 0 && b2.rows < 20 {
+                            let g_sc = -15_000_000 + ((step as i64) + 1) * 100 + (b2.rows as i64) * 5;
+                            if g_sc < best_done {
+                                best_done = g_sc;
+                            }
+                        }
+
+                        if rem2 > 0 {
+                            let spawn_ok = Self::spawn_cheese_from_stream(
+                                &mut b2,
+                                rem2,
+                                lines,
+                                cfg.root_pimc_steady_g4,
+                                unspawned_0,
+                                world_holes,
+                            );
+                            if !spawn_ok {
+                                continue;
+                            }
+                        }
+
+                        let (new_held, next_qc) = if node.held.is_some() {
+                            if fp.did_hold {
+                                (c_nh, if c_nh.is_some() { qc + 1 } else { qc })
+                            } else {
+                                (node.held, qc + 1)
+                            }
+                        } else if fp.did_hold {
+                            (c_nh, qc + 2)
+                        } else {
+                            (None, qc + 1)
+                        };
+
+                        let in_hand2 = Self::hand_piece(new_held, next_qc, world_q);
+                        let avail2 = Self::avail_mask_from_q(new_held, next_qc, world_q, end_bag);
+                        let score_bias = (nds_new as i64) * cfg.nds_pen - ng_bonus;
+                        let orig_idx = self.bound_entries.len() as u32;
+
+                        // Exact special terminal / topout branches matching SpatialValueModel::evaluate_board_with_bag
+                        let col_h = b2.col_heights();
+                        let max_h = *col_h.iter().max().unwrap() as i64;
+                        let center_max_h = col_h[3..=6].iter().copied().max().unwrap() as i64;
+                        let child_node = BeamNode {
+                            board: b2,
+                            held: new_held,
+                            q_cursor: next_qc as u8,
+                            rem_garbage: rem2,
+                            nds_used: nds_new,
+                            no_g_moves: ng,
+                            first_idx: 0,
+                            score: 0,
+                        };
+                        if max_h >= 20 || center_max_h >= 19 {
+                            let s = 5_000_000 + max_h * 10_000 + center_max_h * 10_000 + score_bias;
+                            self.bound_entries.push(BoundChild {
+                                node: child_node,
+                                lin_f32: 0.0,
+                                lin_lb: s,
+                                special_sc: Some(s),
+                                score_bias,
+                                act_off: 0,
+                                n_act: 0,
+                                dense_idx: 0,
+                                orig_idx,
+                            });
+                        } else if rem2 == 0 {
+                            let s = -10_000_000 + (b2.rows as i64) * 5 + score_bias;
+                            self.bound_entries.push(BoundChild {
+                                node: child_node,
+                                lin_f32: 0.0,
+                                lin_lb: s,
+                                special_sc: Some(s),
+                                score_bias,
+                                act_off: 0,
+                                n_act: 0,
+                                dense_idx: 0,
+                                orig_idx,
+                            });
+                        } else {
+                            let n_act = extract_spatial_features_ex(
+                                &b2,
+                                rem2,
+                                in_hand2,
+                                avail2,
+                                compute_pe,
+                                &mut active_bits,
+                                &mut dense,
+                            );
+                            let lin = sm.predict_linear_extracted(&active_bits[..n_act], &dense);
+                            let lb = if lin.is_finite() {
+                                (lin * 100.0).floor() as i64 + r_min_cp + score_bias
+                            } else {
+                                i64::MIN
+                            };
+                            let act_off = self.bound_act_arena.len() as u32;
+                            self.bound_act_arena.extend_from_slice(&active_bits[..n_act]);
+                            let dense_idx = self.bound_dense_arena.len() as u32;
+                            self.bound_dense_arena.push(dense);
+                            self.bound_entries.push(BoundChild {
+                                node: child_node,
+                                lin_f32: lin,
+                                lin_lb: lb,
+                                special_sc: None,
+                                score_bias,
+                                act_off,
+                                n_act: n_act as u16,
+                                dense_idx,
+                                orig_idx,
+                            });
+                        }
+                    }
+                }
+
+                if self.bound_entries.is_empty() {
+                    self.pimc_beam.clear();
+                    break;
+                }
+
+                self.bound_entries.sort_unstable_by_key(|e| (e.lin_lb, e.orig_idx));
+                self.bound_top_keys.clear();
+                let mut cutoff = i64::MAX;
+
+                for ei in 0..self.bound_entries.len() {
+                    let e = self.bound_entries[ei];
+                    if self.bound_top_keys.len() >= keep_w && e.lin_lb > cutoff {
+                        // Mathematically guaranteed: all remaining entries have true_score > cutoff,
+                        // and we already have `keep_w` distinct DedupKeys with score <= cutoff.
+                        break;
+                    }
+                    let sc = match e.special_sc {
+                        Some(s) => s,
+                        None => {
+                            let a_off = e.act_off as usize;
+                            let a_slice = &self.bound_act_arena[a_off..(a_off + e.n_act as usize)];
+                            let pred = sm.predict_mlp_with_lin_extracted(
+                                a_slice,
+                                &self.bound_dense_arena[e.dense_idx as usize],
+                                e.lin_f32,
+                            );
+                            (pred * 100.0).round() as i64 + e.score_bias
+                        }
+                    };
+                    evals += 1;
+                    let mut bn = e.node;
+                    bn.score = sc;
+                    self.pimc_next.push(bn);
+
+                    let key = DedupKey {
+                        board: bn.board,
+                        held: bn.held,
+                        rem_garbage: bn.rem_garbage,
+                    };
+                    let prev_len = self.bound_top_keys.len();
+                    let entry = self.bound_top_keys.entry(key).or_insert(i64::MAX);
+                    if sc < *entry {
+                        *entry = sc;
+                        let cur_len = self.bound_top_keys.len();
+                        if cur_len >= keep_w && (prev_len < keep_w || sc < cutoff) {
+                            self.bound_cutoff_scratch.clear();
+                            self.bound_cutoff_scratch
+                                .extend(self.bound_top_keys.values().copied());
+                            self.bound_cutoff_scratch.select_nth_unstable(keep_w - 1);
+                            cutoff = self.bound_cutoff_scratch[keep_w - 1];
+                        }
+                    }
+                }
+
+                self.pimc_next.sort_unstable_by_key(|n| n.score);
+                self.pimc_beam.clear();
+                self.pimc_seen.clear();
+                for i in 0..self.pimc_next.len() {
+                    if self.pimc_beam.len() >= keep_w {
+                        break;
+                    }
+                    let ch = self.pimc_next[i];
+                    let key = DedupKey {
+                        board: ch.board,
+                        held: ch.held,
+                        rem_garbage: ch.rem_garbage,
+                    };
+                    if self.pimc_seen.insert(key) {
+                        self.pimc_beam.push(ch);
+                    }
+                }
+                continue;
+            }
 
             for i in 0..self.pimc_beam.len() {
                 let node = self.pimc_beam[i];
