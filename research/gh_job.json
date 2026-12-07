@@ -1,14 +1,14 @@
 {
-  "job_id": "stage1-reachability-180-64g-v1",
-  "example": "wp_stage1_reachability",
+  "job_id": "stage2-infocut-180-128st",
+  "example": "wp_stage2_infocut",
   "shards": [
-    { "shard": "s0", "args": "370001 8 4" },
-    { "shard": "s1", "args": "370009 8 4" },
-    { "shard": "s2", "args": "370017 8 4" },
-    { "shard": "s3", "args": "370025 8 4" },
-    { "shard": "s4", "args": "370033 8 4" },
-    { "shard": "s5", "args": "370041 8 4" },
-    { "shard": "s6", "args": "370049 8 4" },
-    { "shard": "s7", "args": "370057 8 4" }
+    { "shard": "s0", "args": "380001 4 4" },
+    { "shard": "s1", "args": "380005 4 4" },
+    { "shard": "s2", "args": "380009 4 4" },
+    { "shard": "s3", "args": "380013 4 4" },
+    { "shard": "s4", "args": "380017 4 4" },
+    { "shard": "s5", "args": "380021 4 4" },
+    { "shard": "s6", "args": "380025 4 4" },
+    { "shard": "s7", "args": "380029 4 4" }
   ]
 }
