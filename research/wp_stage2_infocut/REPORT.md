@@ -43,5 +43,24 @@
 
 1. **首次在官方 180° 中盤取得無混淆因子的策略融合正面見證：** 單只消除第 2 手對未揭露未來的預知（從 $Q_{\text{pimc}}$ 改為 $Q_{\text{legal}}$），即於 `15.6%` 中盤狀態翻轉根動作，並在全新 64 世界取得 **`+0.457 DS / 12 鎖`**（`11W/4L/5T`）的統計正向收益；同時解釋了為何舊版 `root_pimc_d2_top_k`（$Q_{\text{blind}}$）表現不佳（損失 `-0.1088 DS` 合法適應力）。
 2. **自主推進至實戰驗證（opt-in `root_pimc_obs_d2_top_k`）：**
-   - 在 [beam.rs](file:///home/antigravity/jush0147/DigKiwi/blockfish-engine/src/ai/beam.rs) 新增 opt-in 旗標 `root_pimc_obs_d2_top_k`（預設 `0`，零影響 Legacy 與凍結 `BC-4`），於 Stage-4 接近的 Top-K 根候選上執行 **1-step 觀測一致 Expectimax**（依真實揭露 `O_g = (p_new, h_new)` 分組，組內於條件世界 `M` 上取最佳 `a_2(O_g)`，再對 `O_g` 取平均）。
-   - 於 GitHub Actions 執行 **32-seed 官方 100L 180° 保留集配對 A/B**（`390001..=390032`），直接檢驗該機制在真實完整 100L 正式引擎上是否降低 `nonO_Z`、拉低顆數均值與左尾（`P10` / `Min`），並記錄 `U_nonO == 0` 里程碑變化。
+   - 在 [beam.rs](file:///home/antigravity/jush0147/DigKiwi/blockfish-engine/src/ai/beam.rs) 新增 opt-in 旗標 `root_pimc_obs_d2_top_k`（預設 `0`，零影響 Legacy 與凍結 `BC-4`），於 Stage-4 接近的 Top-K 根候選上執行 **1-step 觀測一致 Expectimax**。
+
+---
+
+## 4. Stage 2B：正式引擎 32-Seed 官方 100L（180°）配對 A/B 結果（Run `47911380642`）
+
+- **實驗程式：** [wp_stage2_obs_d2_ab.rs](file:///home/antigravity/jush0147/DigKiwi/blockfish-engine/examples/wp_stage2_obs_d2_ab.rs)（32 局未見過種子 `390001..=390032`，依奇偶交錯執行順序以排除快取／熱偏差）
+- **原始數據：** [obs_d2_ab_32g.csv](file:///home/antigravity/jush0147/DigKiwi/research/wp_stage2_infocut/obs_d2_ab_32g.csv)
+
+| Arm（皆為官方 180° + `#13A` + `noHG`） | 完賽 / Top-out | Mean Pieces | P10 | Median | Min / Max | `<=180` | 平均 `nonO_Z` | 平均耗時 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`Base` (`obs_d2=0`)** | `32/32` (`0`) | **`185.750`** | `181.0` | `186.0` | `177 / 196` | `3` | `59.53` | `647.1s` |
+| `ObsD2` (`obs_d2=3`, `G=4×M=4, K2=5, H=8, B=16`) | `32/32` (`0`) | `187.969` | `182.1` | `187.0` | `179 / 198` | `2` | `61.31` | `838.4s` (`1.296×`) |
+
+- **Paired Delta（`ObsD2 - Base`）：** **`+2.219 ± 1.135` 顆**（`t = +1.96`, 95% CI `[-0.096, +4.533]`, `14W / 16L / 2T`），`nonO_Z = +1.781 ± 0.999`。
+
+### 歸因與停止決策
+- **為何局部 1-ply 切面為正（`+0.457 DS`），但正式引擎實戰退步 `+2.219` 顆？**
+  - 正式引擎中 `Base` 以 **`H=10, B=36, W=16, CVaR-25`** 完整探索第 2 手全動作集；而受限於算力，`ObsD2` 以較淺較窄的 **`H=8, B=16, G=4×M=4, K2=5`**（且拿掉 `CVaR-25`）覆寫 `pimc_scores`。僅 `H=10/B=36 -> H=8/B=16` 的地平線／寬度退化與 `G=4` 抽樣方差本身即造成 `~2` 顆損失，遠大於消除單步 ply-2 預知所能收回的邊際收益。
+- **決策（STOP / DEFER 該實作，不否定概念）：** 保留 `root_pimc_obs_d2_top_k` 為預設關閉（`0`）的實驗旗標，**不投入昂貴的 2-ply 網格調參**；確認在現行算力預算下，以淺層 2-ply 樹替換 `H10/B36` 得不償失。
+
