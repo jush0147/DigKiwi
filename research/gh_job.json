@@ -1,22 +1,14 @@
 {
-  "job_id": "jstris-transfer-32",
-  "example": "jstris_transfer_bench",
+  "job_id": "step3-hidden-hole-r4g3",
+  "example": "wp_step3_hidden_hole",
   "shards": [
-    { "shard": "s00", "args": "310001 2 4" },
-    { "shard": "s01", "args": "310003 2 4" },
-    { "shard": "s02", "args": "310005 2 4" },
-    { "shard": "s03", "args": "310007 2 4" },
-    { "shard": "s04", "args": "310009 2 4" },
-    { "shard": "s05", "args": "310011 2 4" },
-    { "shard": "s06", "args": "310013 2 4" },
-    { "shard": "s07", "args": "310015 2 4" },
-    { "shard": "s08", "args": "310017 2 4" },
-    { "shard": "s09", "args": "310019 2 4" },
-    { "shard": "s10", "args": "310021 2 4" },
-    { "shard": "s11", "args": "310023 2 4" },
-    { "shard": "s12", "args": "310025 2 4" },
-    { "shard": "s13", "args": "310027 2 4" },
-    { "shard": "s14", "args": "310029 2 4" },
-    { "shard": "s15", "args": "310031 2 4" }
+    { "shard": "s0", "args": "340001 4 4" },
+    { "shard": "s1", "args": "340501 4 4" },
+    { "shard": "s2", "args": "341001 4 4" },
+    { "shard": "s3", "args": "341501 4 4" },
+    { "shard": "s4", "args": "342001 4 4" },
+    { "shard": "s5", "args": "342501 4 4" },
+    { "shard": "s6", "args": "343001 4 4" },
+    { "shard": "s7", "args": "343501 4 4" }
   ]
 }
