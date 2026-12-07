@@ -48,28 +48,28 @@ fn upper_bound_non_o(
         return 1.0;
     }
     let b = (r as usize) + (w as usize);
-    let total_drawn = b + if hold.is_some() { 0 } else { 1 };
+    // In `b` locks:
+    // - If `hold.is_some()`: every locked piece comes from `{hold} U source[0..b]` (pool size `b + 1`).
+    // - If `hold.is_none()`: on lock 1 we may hold `source[0]` and lock `source[1]`, so every locked
+    //   piece comes from `source[0..(b + 1)]` (pool size `b + 1`).
+    // In both cases, at most `max_q_used = b + usize::from(hold.is_none())` pieces can be drawn from
+    // `queue` followed by the unknown tail governed by `bag_mask` (which starts immediately AFTER `queue`).
+    let max_q_used = b + usize::from(hold.is_none());
     let mut known_non_o = 0usize;
-    let mut known_total = 0usize;
     if let Some(h) = hold {
-        known_total += 1;
         if h != O_IDX {
             known_non_o += 1;
         }
     }
-    for &p in queue
-        .iter()
-        .take(total_drawn.saturating_sub(if hold.is_some() { 1 } else { 0 }))
-    {
-        known_total += 1;
+    for &p in queue.iter().take(max_q_used) {
         if p != O_IDX {
             known_non_o += 1;
         }
     }
-    let unknown_draws = (b + 1).saturating_sub(known_total);
     if known_non_o >= r as usize {
         return 1.0;
     }
+    let unknown_draws = max_q_used.saturating_sub(queue.len());
     if unknown_draws == 0 {
         return 0.0;
     }
@@ -614,8 +614,18 @@ struct RowOut {
 }
 
 fn main() {
+    // Regression assertions for upper_bound_non_o (including independent review counterexample):
+    // 1. r=1, w=0, b=1, hold=O, queue=[I,T,S,Z,J,L], bag_mask={O} -> I is immediately playable => 1.0
+    assert_eq!(upper_bound_non_o(&[0, 2, 3, 4, 5, 6], Some(O_IDX), 1 << O_IDX, 1, 0), 1.0);
+    // 2. r=1, w=0, b=1, hold=O, queue=[O, I], bag_mask={I} -> only {O, O} reachable in 1 lock => 0.0
+    assert_eq!(upper_bound_non_o(&[O_IDX, 0], Some(O_IDX), 1 << 0, 1, 0), 0.0);
+    // 3. r=1, w=0, b=1, hold=None, queue=[O, I], bag_mask={O} -> can hold O and lock I => 1.0
+    assert_eq!(upper_bound_non_o(&[O_IDX, 0], None, 1 << O_IDX, 1, 0), 1.0);
+    // 4. r=1, w=1, b=2, hold=O, queue=[O], bag_mask={O, I} -> 1 unknown draw from {O, I} => 0.5
+    assert!((upper_bound_non_o(&[O_IDX], Some(O_IDX), (1 << O_IDX) | (1 << 0), 1, 1) - 0.5).abs() < 1e-12);
+
     fs::create_dir_all("research/wp_step3_budget").expect("mkdir");
-    println!("=== Report §12 Step 3 (Corrected Interval-Bounded): Exact F(s, r, w) vs BC-4 ===\n");
+    println!("=== Report §12 Step 3 (Corrected Interval-Bounded + Fixed Non-O Bound): Exact F(s, r, w) vs BC-4 ===\n");
 
     let mut sm = SpatialValueModel::load_from_file("models/spatial_bc4.txt").expect("load bc4");
     sm.prepare_fast();
