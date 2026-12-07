@@ -61,7 +61,7 @@ Recovered directly from [sample_100l_cheese_replay_2.txt](file:///home/antigravi
 - **Lock pose:** `x=2, y=10, rot=2`, occupied cells `[[12,2], [12,3], [12,4], [13,2]]` (`lines_cleared=1, ds=1`).
 - **Exact recorded Jstris input sequence (`turn_actions`):**
   `SOFT_DROP_BEGIN_END` → `GRAVITY_STEP` → `SOFT_DROP_BEGIN_END` → `MOVE_LEFT` → **`ROTATE_180`** → `HARD_DROP`.
-- **Verdict:** The player rested `L` in `rot=0` on row 13 at `x=2` and executed Jstris **`ROTATE_180`** to flip directly into `rot=2` under the `J` overhang at `(11, 2)`. Guideline 90° SRS (`block-stacker` `Input` enum and `FastPlaceGen`) does **not** include 180° rotation, and standard JLSTZ 90° kick tables (`1→2` / `3→2`) have no downward `dy=-2` kick into this pocket.
+- **Verdict:** The external world-record bot (playing under legal Jstris rules) rested `L` in `rot=0` on row 13 at `x=2` and executed Jstris **`ROTATE_180`** to flip directly into `rot=2` under the `J` overhang at `(11, 2)`. Guideline 90° SRS (`block-stacker` `Input` enum and `FastPlaceGen`) does **not** include 180° rotation, and standard JLSTZ 90° kick tables (`1→2` / `3→2`) have no downward `dy=-2` kick into this pocket.
 - **Consequence:** No Guideline SRS omission in `FastPlaceGen` is established by this witness. Continue with certificates labeled **relative to the Guideline 90° SRS `FastPlaceGen` action set**, and keep #7 closed unless a genuine Guideline 90° SRS witness appears.
 
 ---
