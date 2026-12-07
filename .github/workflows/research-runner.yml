@@ -1,0 +1,72 @@
+name: Research Runner (research/gemini-roadmap only)
+
+on:
+  push:
+    branches:
+      - research/gemini-roadmap
+    paths:
+      - research/gh_job.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-runner-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      job_id: ${{ steps.parse.outputs.job_id }}
+      example: ${{ steps.parse.outputs.example }}
+      matrix: ${{ steps.parse.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: parse
+        shell: python3 {0}
+        run: |
+          import json, os
+          with open("research/gh_job.json") as f:
+              cfg = json.load(f)
+          job_id = cfg["job_id"]
+          example = cfg["example"]
+          shards = cfg["shards"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"job_id={job_id}\n")
+              out.write(f"example={example}\n")
+              out.write(f"matrix={json.dumps({'include': shards})}\n")
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: research-cargo-${{ runner.os }}-${{ hashFiles('**/Cargo.lock', '**/Cargo.toml') }}
+          restore-keys: |
+            research-cargo-${{ runner.os }}-
+      - name: Build example
+        run: cargo build --release --example "${{ needs.plan.outputs.example }}"
+      - name: Run shard
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          "./target/release/examples/${{ needs.plan.outputs.example }}" ${{ matrix.args }} | tee "out/shard_${{ matrix.shard }}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-${{ needs.plan.outputs.job_id }}-shard-${{ matrix.shard }}
+          path: out/shard_${{ matrix.shard }}.log
+          retention-days: 14

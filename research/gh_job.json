@@ -1,0 +1,10 @@
+{
+  "job_id": "stepb-natural-cv-64",
+  "example": "wp_top3_natural_cv",
+  "shards": [
+    { "shard": "0", "args": "281001 16" },
+    { "shard": "1", "args": "281017 16" },
+    { "shard": "2", "args": "281033 16" },
+    { "shard": "3", "args": "281049 16" }
+  ]
+}
