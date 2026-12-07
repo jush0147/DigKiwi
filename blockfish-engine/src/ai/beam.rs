@@ -193,6 +193,7 @@ pub struct BeamConfig {
     pub exact_mlp_bound: bool,
     pub jstris_official_rules: bool,
     pub no_hallucinated_goal: bool,
+    pub root_pimc_obs_d2_top_k: usize,
 }
 
 impl Default for BeamConfig {
@@ -252,6 +253,7 @@ impl Default for BeamConfig {
             exact_mlp_bound: false,
             jstris_official_rules: false,
             no_hallucinated_goal: false,
+            root_pimc_obs_d2_top_k: 0,
         }
     }
 }
@@ -1666,6 +1668,277 @@ impl BeamSearcher {
                             for ai in 0..eval_k {
                                 if !d2_mask[ai] && pimc_scores[ai] <= d2_max {
                                     pimc_scores[ai] = d2_max + 200;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Phase 4C: 1-Step Observation-Consistent Expectimax Rerank (opt-in `root_pimc_obs_d2_top_k`)
+                // Computes E_O[ min_{a_2 in A_2(O)} E_m[ V(a_1, O, a_2, w_m) ] ], preserving exact
+                // 1-step legal adaptivity to revealed O = (p_new, h_new) while removing ply-2 clairvoyance.
+                if cfg.root_pimc_obs_d2_top_k > 0
+                    && cfg.root_pimc_d2_top_k == 0
+                    && eval_k >= 2
+                    && h >= 2
+                    && root_board.garbage_rows > 0
+                {
+                    let mut order: Vec<usize> = (0..eval_k).collect();
+                    order.sort_unstable_by_key(|&ai| (pimc_scores[ai], ai));
+                    let best_p1 = pimc_scores[order[0]];
+                    if best_p1 > -10_000_000 && pimc_scores[order[1]] - best_p1 <= 120 {
+                        let d2_k = cfg.root_pimc_obs_d2_top_k.min(eval_k);
+                        let mut obs_active: Vec<usize> = Vec::with_capacity(d2_k);
+                        for &ai in order.iter().take(d2_k) {
+                            if ai == order[0] || pimc_scores[ai] - best_p1 <= 120 {
+                                obs_active.push(ai);
+                            }
+                        }
+                        if obs_active.len() >= 2 {
+                            let g_obs = 4usize;
+                            let m_in = 4usize;
+                            let h_d2 = h.min(8);
+                            let width_d2 = 16usize;
+                            let d2_m = 5usize;
+                            let mut obs_mask = vec![false; eval_k];
+                            let mut obs_max = i64::MIN;
+
+                            for &ai in &obs_active {
+                                let fp = self.root_places[candidates[fine_roots[ai].0].0 as usize];
+                                let mut b_base = root_board;
+                                let o0 = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
+                                let (lines0, ds0, _) = b_base.place_and_sift(o0, fp.norm_i, fp.norm_j);
+                                let rem0 = rem_g0.saturating_sub(ds0 as u16);
+                                if rem0 == 0 || b_base.rows >= 20 {
+                                    continue;
+                                }
+                                let (held0, qc0) = if hold0.is_some() {
+                                    if fp.did_hold {
+                                        (cur0, if cur0.is_some() { 1 } else { 0 })
+                                    } else {
+                                        (hold0, 1.min(q_len))
+                                    }
+                                } else if fp.did_hold {
+                                    (cur0, 2.min(q_len))
+                                } else {
+                                    (None, 1.min(q_len))
+                                };
+
+                                let mut sum_g: i64 = 0;
+                                let mut valid_g = 0usize;
+                                let mut obs_rng = crn_seed ^ 0xA24BAED4963EE407;
+
+                                for g in 0..g_obs {
+                                    // 1. Sample revealed piece p_new (stratified across bag_mask)
+                                    let mut bag_o = bag_mask;
+                                    let p_new = if bag_n > 0 {
+                                        let p = bag_bits[g % bag_n];
+                                        bag_o &= !(1u8 << p);
+                                        if bag_o == 0 { bag_o = 0x7F; }
+                                        p
+                                    } else {
+                                        Self::draw_from_bag(&mut bag_o, &mut obs_rng)
+                                    };
+
+                                    // 2. Sample revealed hole(s) for step-1 refill
+                                    let mut obs_holes = [0u16; 48];
+                                    let mut prev_h = if b_base.garbage_rows > 0 {
+                                        let h0 = (!b_base.data[0] & 0x3FF).trailing_zeros() as u16;
+                                        if h0 < 10 { Some(h0) } else { None }
+                                    } else {
+                                        None
+                                    };
+                                    let mut b_o = b_base;
+                                    let g_before = b_o.garbage_rows as usize;
+                                    for k in 0..8 {
+                                        let nh = if cfg.jstris_official_rules {
+                                            FastBoard::sample_jstris_hole(prev_h, &mut obs_rng)
+                                        } else {
+                                            obs_rng = obs_rng.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                                            let off = (((obs_rng >> 32) as u16) % 9) + 1;
+                                            (prev_h.unwrap_or(0) + off) % 10
+                                        };
+                                        prev_h = Some(nh);
+                                        obs_holes[k] = nh;
+                                    }
+                                    if !Self::spawn_cheese_from_stream_ex(
+                                        &mut b_o,
+                                        rem0,
+                                        lines0,
+                                        ds0,
+                                        cfg.root_pimc_steady_g4,
+                                        cfg.jstris_official_rules,
+                                        unspawned_0,
+                                        &obs_holes,
+                                    ) {
+                                        sum_g += 5_000_000;
+                                        valid_g += 1;
+                                        continue;
+                                    }
+                                    let num_new = (b_o.garbage_rows as usize).saturating_sub(g_before);
+
+                                    // 3. Build observed queue with p_new at index q_len
+                                    let mut q_o = [0u8; 64];
+                                    let mut bags_o = [0x7Fu8; 64];
+                                    for i in 0..q_len {
+                                        q_o[i] = q[i];
+                                        bags_o[i] = bag_mask;
+                                    }
+                                    if q_len < need_q_len {
+                                        q_o[q_len] = p_new;
+                                        bags_o[q_len] = bag_o;
+                                    }
+                                    let (c_nh2, c_h2) = if held0.is_some() {
+                                        (if qc0 < need_q_len { Some(q_o[qc0]) } else { None }, held0)
+                                    } else {
+                                        (
+                                            if qc0 < need_q_len { Some(q_o[qc0]) } else { None },
+                                            if qc0 + 1 < need_q_len { Some(q_o[qc0 + 1]) } else { None },
+                                        )
+                                    };
+                                    self.pgen.generate_for_state(&self.fst, &b_o, c_nh2, c_h2, &mut self.tmp_places);
+                                    if self.tmp_places.is_empty() {
+                                        sum_g += 5_000_000;
+                                        valid_g += 1;
+                                        continue;
+                                    }
+
+                                    // 4. Score legal step-2 moves on exact observed b_o (no bottom-row skipping needed!)
+                                    let mut d2_scored: Vec<(FastPlace, i64, u8)> = Vec::with_capacity(self.tmp_places.len());
+                                    for &fp2 in &self.tmp_places {
+                                        let mut b2 = b_o;
+                                        let o2 = &self.fst.shapes[fp2.color_idx as usize].orients[fp2.tf.2 as usize];
+                                        let (_l2, ds2, _) = b2.place_and_sift(o2, fp2.norm_i, fp2.norm_j);
+                                        if b2.rows >= 20 { continue; }
+                                        let r2 = rem0.saturating_sub(ds2 as u16);
+                                        if r2 == 0 {
+                                            d2_scored.push((fp2, -15_000_000 + 200 + (b2.rows as i64) * 5, ds2));
+                                            continue;
+                                        }
+                                        let (nh2, nqc2) = if held0.is_some() {
+                                            if fp2.did_hold { (c_nh2, if c_nh2.is_some() { qc0 + 1 } else { qc0 }) }
+                                            else { (held0, qc0 + 1) }
+                                        } else if fp2.did_hold { (c_nh2, qc0 + 2) } else { (None, qc0 + 1) };
+                                        let nqc2 = nqc2.min(q_len + 1).min(need_q_len);
+                                        let ih2 = Self::hand_piece(nh2, nqc2, &q_o[..need_q_len]);
+                                        let av2 = Self::avail_mask_from_q(nh2, nqc2, &q_o[..need_q_len], bag_o);
+                                        let sc2 = Self::eval_state(&b2, r2, ih2, av2, cfg);
+                                        nodes_evaluated += 1;
+                                        d2_scored.push((fp2, sc2, ds2));
+                                    }
+                                    if d2_scored.is_empty() {
+                                        sum_g += 5_000_000;
+                                        valid_g += 1;
+                                        continue;
+                                    }
+                                    d2_scored.sort_unstable_by_key(|x| x.1);
+                                    let mut picked: Vec<FastPlace> = Vec::with_capacity(d2_m + 1);
+                                    let (mut p0, mut p1) = (false, false);
+                                    for &(fp2, _, ds2) in d2_scored.iter().take(d2_m) {
+                                        if ds2 == 0 { p0 = true; } else { p1 = true; }
+                                        picked.push(fp2);
+                                    }
+                                    if !p0 || !p1 {
+                                        for &(fp2, _, ds2) in d2_scored.iter().skip(d2_m) {
+                                            if !p0 && ds2 == 0 { picked.push(fp2); p0 = true; }
+                                            else if !p1 && ds2 > 0 { picked.push(fp2); p1 = true; }
+                                            if p0 && p1 { break; }
+                                        }
+                                    }
+
+                                    // 5. Generate M conditional futures sharing exact prefix O_g = (p_new, obs_holes[..num_new])
+                                    let mut cond_qs = [[0u8; 64]; 4];
+                                    let mut cond_bags = [[0x7Fu8; 64]; 4];
+                                    let mut cond_end_bags = [0x7Fu8; 4];
+                                    let mut cond_holes = [[0u16; 48]; 4];
+                                    for m in 0..m_in {
+                                        cond_qs[m] = q_o;
+                                        cond_bags[m] = bags_o;
+                                        let mut tb = bag_o;
+                                        let mut m_rng = crn_seed
+                                            ^ (((g * m_in + m) as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15)
+                                            ^ 0xD6E8FEB86659FD93;
+                                        for step in (q_len + 1)..need_q_len {
+                                            cond_qs[m][step] = Self::draw_from_bag(&mut tb, &mut m_rng);
+                                            cond_bags[m][step] = tb;
+                                        }
+                                        cond_end_bags[m] = tb;
+                                        for k in 0..num_new.min(48) {
+                                            cond_holes[m][k] = obs_holes[k];
+                                        }
+                                        let mut th = if num_new > 0 {
+                                            Some(obs_holes[num_new - 1])
+                                        } else if b_base.garbage_rows > 0 {
+                                            let h0 = (!b_base.data[0] & 0x3FF).trailing_zeros() as u16;
+                                            if h0 < 10 { Some(h0) } else { None }
+                                        } else {
+                                            None
+                                        };
+                                        for k in num_new..48 {
+                                            let nh = if cfg.jstris_official_rules {
+                                                FastBoard::sample_jstris_hole(th, &mut m_rng)
+                                            } else {
+                                                m_rng = m_rng.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                                                let off = (((m_rng >> 32) as u16) % 9) + 1;
+                                                (th.unwrap_or(0) + off) % 10
+                                            };
+                                            th = Some(nh);
+                                            cond_holes[m][k] = nh;
+                                        }
+                                    }
+
+                                    // 6. Choose best a_2(O_g) = argmin_{fp2} Mean_m[ V(a_1, O_g, fp2, w_m) ]
+                                    let mut best_a2_sc = i64::MAX;
+                                    for fp2 in picked {
+                                        let mut sum_m: i64 = 0;
+                                        for m in 0..m_in {
+                                            let w_seed = crn_seed ^ (((g * m_in + m) as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15);
+                                            let (w_sc, evals) = self.root_pimc_eval_world(
+                                                &root_board,
+                                                hold0,
+                                                cur0,
+                                                q_len,
+                                                rem_g0,
+                                                unspawned_0,
+                                                fp,
+                                                Some(fp2),
+                                                &cond_qs[m][..need_q_len],
+                                                &cond_bags[m][..need_q_len],
+                                                cond_end_bags[m],
+                                                &cond_holes[m],
+                                                h_d2,
+                                                width_d2,
+                                                true,
+                                                w_seed,
+                                                cfg,
+                                            );
+                                            nodes_evaluated += evals;
+                                            sum_m += w_sc;
+                                        }
+                                        let mean_m = sum_m / (m_in as i64);
+                                        if mean_m < best_a2_sc {
+                                            best_a2_sc = mean_m;
+                                        }
+                                    }
+                                    sum_g += best_a2_sc;
+                                    valid_g += 1;
+                                }
+
+                                if valid_g > 0 {
+                                    let q_obs_sc = sum_g / (valid_g as i64);
+                                    obs_mask[ai] = true;
+                                    pimc_scores[ai] = q_obs_sc;
+                                    if q_obs_sc > obs_max {
+                                        obs_max = q_obs_sc;
+                                    }
+                                }
+                            }
+
+                            if obs_max > i64::MIN {
+                                for ai in 0..eval_k {
+                                    if !obs_mask[ai] && pimc_scores[ai] <= obs_max {
+                                        pimc_scores[ai] = obs_max + 200;
+                                    }
                                 }
                             }
                         }
