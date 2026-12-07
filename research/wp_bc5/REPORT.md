@@ -21,14 +21,14 @@
 
 ## 2. Official Paired Full-100L A/B Results (`300101..=300140`, `H=10, B=36, #13A`)
 
-| Candidate vs `BC-4` | Completed Pairs | `BC-4` Mean (SD) | Candidate Mean (SD) | Paired Delta (`Cand - BC4`) | W / L / T | Min / P10 / P50 (`BC4 -> Cand`) | Avg Sec (`BC4 -> Cand`) |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| **`BC-5-rank`** | 36/40 | 185.222 (4.49) | **184.667** (5.22) | **`-0.556 ± 1.152`** (`t=-0.48`, `p_1s=0.315`) | **20 / 14 / 2** | `178/180.0/185.5` → **`175/179.0/184.5`** | `622.9s → 652.9s` (`1.05×`) |
-| `BC-5-joint` | 24/40 | 186.000 (4.34) | 186.667 (4.84) | `+0.667 ± 1.157` (`t=+0.58`, `p_1s=0.718`) | 8 / 14 / 2 | `180/180.3/186.0` → `178/181.3/187.0` | `515.6s → 700.2s` (`1.36×`) |
+| Candidate vs `BC-4` | Completed Pairs | `BC-4` Mean (SD) | Candidate Mean (SD) | Paired Delta (`Cand - BC4`) | W / L / T | Min / P10 / P50 (`BC4 -> Cand`) | `<=175` / `<=180` | Avg Sec (`BC4 -> Cand`) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`BC-5-rank`** | **40/40** | 185.350 (4.44) | **184.625** (5.09) | **`-0.725 ± 1.091`** (`t=-0.66`, `p_1s=0.253`) | **23 / 15 / 2** | `178/180.0/185.5` → **`175/179.0/184.5`** | `0/8` → **`1/10`** | `643.6s → 677.2s` (`1.05×`) |
+| `BC-5-joint` | **40/40** | 185.350 (4.44) | 186.125 (4.82) | `+0.775 ± 0.926` (`t=+0.84`, `p_1s=0.799`) | 16 / 22 / 2 | `178/180.0/185.5` → `178/180.0/186.0` | `0/8` → `0/5` | `612.4s → 833.7s` (`1.36×`) |
 
 ---
 
 ## 3. Key Takeaways
-1. **Why `BC-5-joint` failed (`+0.67 pcs`, `1.36×` slower):** Regressing `BC-4` (which internally predicts `~1.62 * rem_g`) directly toward raw `L_rem` (`~1.85 * rem_g`) distorted its relative feature balance and inflated `fast_r_min_cp` (`-239 → -386`), degrading both move quality and `#13A` pruning speed.
-2. **Why `BC-5-rank` improved (`-0.56 pcs`, `20W/14L/2T`, `min 175 vs 178`, `P10 179 vs 180`):** Pure pairwise ranking distillation preserved `BC-4`'s internal scale and `#13A` bound (`-245`), yielding a consistent directional gain across mean, median, P10, and min on top of `H=10, B=36` (cumulative **`187.10 → ~184.67` pcs**, `~ -2.4 pcs` over original BC-4 baseline at `~1.05×` runtime).
-3. **Strategic Ceiling Assessment:** Fine-tuning the same `64×32` feature architecture on its own `H=10` self-play produces diminishing incremental returns (`~ -0.56 pcs`), leaving ~3–4 pieces to bridge to reach `<= 161` reliably. Breaking past `~184–185` requires a structural step (larger neural architecture / GPU training, non-clairvoyant belief search, or WP4A `#2` multi-exit macro search).
+1. **Why `BC-5-joint` failed (`+0.78 pcs`, `1.36×` slower):** Regressing `BC-4` (which internally predicts `~1.62 * rem_g`) directly toward raw `L_rem` (`~1.85 * rem_g`) distorted its relative feature balance and inflated `fast_r_min_cp` (`-239 → -386`), degrading both move quality and `#13A` pruning speed.
+2. **Why `BC-5-rank` improved (`-0.725 pcs`, `23W/15L/2T`, `min 175 vs 178`, `P10 179 vs 180`, `<=180: 10 vs 8`):** Pure pairwise ranking distillation preserved `BC-4`'s internal scale and `#13A` bound (`-245`), yielding a consistent directional gain across mean, median, P10, and min on top of `H=10, B=36` (cumulative **`187.10 → ~184.63` pcs**, `~ -2.5 pcs` over original BC-4 baseline at `~1.05×` runtime).
+3. **Paused pending Official Jstris Rule Alignment:** Further model training and search-scaling experiments are paused while we align simulation rules with official Jstris (`cheese_first_principles_zh_TW.md` §2 & §12 Step 1).
