@@ -57,6 +57,7 @@ fn parse_input_name(s: &str) -> Input {
         "Right" => Input::Right,
         "CW" => Input::CW,
         "CCW" => Input::CCW,
+        "Rot180" => Input::Rot180,
         "SD" => Input::SD,
         "HD" => Input::HD,
         "Hold" => Input::Hold,

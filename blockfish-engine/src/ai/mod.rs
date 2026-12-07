@@ -125,7 +125,11 @@ pub struct FastAI {
 
 impl FastAI {
     pub fn new(beam_config: BeamConfig) -> Self {
-        let shape_table = srs();
+        let shape_table = if beam_config.jstris_official_rules {
+            crate::shape::jstris_180()
+        } else {
+            srs()
+        };
         let searcher = BeamSearcher::new(&shape_table);
         Self {
             shape_table,

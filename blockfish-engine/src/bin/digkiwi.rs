@@ -123,6 +123,7 @@ fn input_name(inp: Input) -> &'static str {
         Input::Right => "Right",
         Input::CW => "CW",
         Input::CCW => "CCW",
+        Input::Rot180 => "Rot180",
         Input::SD => "SD",
         Input::HD => "HD",
         Input::Hold => "Hold",

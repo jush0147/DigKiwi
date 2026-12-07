@@ -1486,11 +1486,13 @@ impl BeamSearcher {
                                     break;
                                 }
                                 let g_before_spawn = b0.garbage_rows as usize;
-                                if !Self::spawn_cheese_from_stream(
+                                if !Self::spawn_cheese_from_stream_ex(
                                     &mut b0,
                                     rem0,
                                     lines0,
+                                    ds0,
                                     cfg.root_pimc_steady_g4,
+                                    cfg.jstris_official_rules,
                                     unspawned_0,
                                     &world_holes[0],
                                 ) {
@@ -1538,11 +1540,13 @@ impl BeamSearcher {
                                         d2_scored.push((fp2, -15_000_000 + 200 + (b2.rows as i64) * 5, ds2));
                                         continue;
                                     }
-                                    if !Self::spawn_cheese_from_stream(
+                                    if !Self::spawn_cheese_from_stream_ex(
                                         &mut b2,
                                         r2,
                                         l2,
+                                        ds2,
                                         cfg.root_pimc_steady_g4,
+                                        cfg.jstris_official_rules,
                                         unspawned_0,
                                         &world_holes[0],
                                     ) {
@@ -2881,7 +2885,7 @@ impl BeamSearcher {
                 &mut self.roll_places,
             );
             let mut best_sc = i64::MAX;
-            let mut best_state: Option<(FastBoard, u8, u16, u8)> = None;
+            let mut best_state: Option<(FastBoard, u8, u16, u8, u8)> = None;
             for &fp in &self.roll_places {
                 let mut b2 = board;
                 let orient = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
@@ -2892,14 +2896,19 @@ impl BeamSearcher {
                 evals += 1;
                 if sc < best_sc {
                     best_sc = sc;
-                    best_state = Some((b2, new_hand, rem2, lines));
+                    best_state = Some((b2, new_hand, rem2, lines, ds));
                 }
             }
             match best_state {
-                Some((mut b2, nh, r2, lines)) => {
+                Some((mut b2, nh, r2, lines, ds)) => {
                     if r2 > 0 {
                         if cfg.simulate_cheese_spawn || cfg.fog_spawn {
-                            if !b2.spawn_cheese_rows(r2, lines, &mut rng) {
+                            let ok = if cfg.jstris_official_rules {
+                                b2.spawn_cheese_rows_jstris(r2, lines, ds, &mut rng)
+                            } else {
+                                b2.spawn_cheese_rows(r2, lines, &mut rng)
+                            };
+                            if !ok {
                                 return (5_000_000, evals);
                             }
                         }
@@ -2963,8 +2972,8 @@ impl BeamSearcher {
 
             let mut best_for_p = i64::MAX;
             let mut second_for_p = i64::MAX;
-            let mut best1: Option<(FastBoard, u8, u16, u8)> = None;
-            let mut best2: Option<(FastBoard, u8, u16, u8)> = None;
+            let mut best1: Option<(FastBoard, u8, u16, u8, u8)> = None;
+            let mut best2: Option<(FastBoard, u8, u16, u8, u8)> = None;
             for &fp in &self.tmp_places {
                 let mut b2 = board;
                 let orient = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
@@ -2986,7 +2995,11 @@ impl BeamSearcher {
                             if cfg.fog_spawn {
                                 b2.materialize_fog_holes(&mut spawn_rng);
                             }
-                            b2.spawn_cheese_rows(rem2, lines, &mut spawn_rng)
+                            if cfg.jstris_official_rules {
+                                b2.spawn_cheese_rows_jstris(rem2, lines, ds, &mut spawn_rng)
+                            } else {
+                                b2.spawn_cheese_rows(rem2, lines, &mut spawn_rng)
+                            }
                         } else {
                             true
                         };
@@ -3006,11 +3019,11 @@ impl BeamSearcher {
                     best2 = best1;
                     best_for_p = sc;
                     if horizon > 0 {
-                        best1 = Some((b2, new_hand, rem2, lines));
+                        best1 = Some((b2, new_hand, rem2, lines, ds));
                     }
                 } else if horizon > 0 && sc < second_for_p {
                     second_for_p = sc;
-                    best2 = Some((b2, new_hand, rem2, lines));
+                    best2 = Some((b2, new_hand, rem2, lines, ds));
                 }
             }
             if best_for_p == i64::MAX {
@@ -3018,7 +3031,7 @@ impl BeamSearcher {
             } else if horizon > 0 {
                 let rem_mask = bag_mask & !(1u8 << next_p);
                 let mut best_deep = i64::MAX;
-                for (b7, h7, r7, lines7) in best1.into_iter().chain(best2) {
+                for (b7, h7, r7, lines7, ds7) in best1.into_iter().chain(best2) {
                     let deep_val = if r7 == 0 && b7.rows < 20 {
                         -15_000_000 + (b7.rows as i64) * 5
                     } else {
@@ -3034,7 +3047,12 @@ impl BeamSearcher {
                                 b_start.materialize_fog_holes(&mut spawn_rng);
                             }
                             if cfg.simulate_cheese_spawn || cfg.fog_spawn {
-                                if !b_start.spawn_cheese_rows(r7, lines7, &mut spawn_rng) {
+                                let ok = if cfg.jstris_official_rules {
+                                    b_start.spawn_cheese_rows_jstris(r7, lines7, ds7, &mut spawn_rng)
+                                } else {
+                                    b_start.spawn_cheese_rows(r7, lines7, &mut spawn_rng)
+                                };
+                                if !ok {
                                     sum_s += 5_000_000;
                                     valid_s += 1;
                                     continue;
@@ -3176,7 +3194,12 @@ impl BeamSearcher {
                     };
                     if cfg.pimc_spawn && rem2 > 0 {
                         let mut r_post = step_rng_base;
-                        if !b2.spawn_cheese_rows(rem2, lines, &mut r_post) {
+                        let ok = if cfg.jstris_official_rules {
+                            b2.spawn_cheese_rows_jstris(rem2, lines, ds, &mut r_post)
+                        } else {
+                            b2.spawn_cheese_rows(rem2, lines, &mut r_post)
+                        };
+                        if !ok {
                             continue;
                         }
                     }
@@ -3228,27 +3251,6 @@ impl BeamSearcher {
 
         let beam_best = self.pimc_beam.first().map_or(5_000_000, |n| n.score);
         (best_done.min(beam_best), evals)
-    }
-
-    #[inline]
-    fn spawn_cheese_from_stream(
-        b: &mut FastBoard,
-        rem_g: u16,
-        lines_cleared: u8,
-        steady_g4: bool,
-        unspawned_0: usize,
-        holes: &[u16],
-    ) -> bool {
-        Self::spawn_cheese_from_stream_ex(
-            b,
-            rem_g,
-            lines_cleared,
-            0,
-            steady_g4,
-            false,
-            unspawned_0,
-            holes,
-        )
     }
 
     #[inline]
@@ -3337,11 +3339,13 @@ impl BeamSearcher {
             return (-15_000_000 + 100 + (b0.rows as i64) * 5, 1);
         }
         if rem0 > 0
-            && !Self::spawn_cheese_from_stream(
+            && !Self::spawn_cheese_from_stream_ex(
                 &mut b0,
                 rem0,
                 lines0,
+                ds0,
                 cfg.root_pimc_steady_g4,
+                cfg.jstris_official_rules,
                 unspawned_0,
                 world_holes,
             )
@@ -3523,11 +3527,13 @@ impl BeamSearcher {
                         }
 
                         if rem2 > 0
-                            && !Self::spawn_cheese_from_stream(
+                            && !Self::spawn_cheese_from_stream_ex(
                                 &mut b2,
                                 rem2,
                                 lines,
+                                ds,
                                 cfg.root_pimc_steady_g4,
+                                cfg.jstris_official_rules,
                                 unspawned_0,
                                 world_holes,
                             )

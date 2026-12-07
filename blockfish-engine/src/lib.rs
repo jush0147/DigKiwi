@@ -1,9 +1,9 @@
 mod common;
 mod config;
-mod finesse;
+pub mod finesse;
 mod matrix;
 mod place;
-mod shape;
+pub mod shape;
 
 pub mod ai;
 

@@ -78,8 +78,15 @@ impl FinesseFinder {
             return Ok(Some(tf0));
         }
 
-        // try moving in every direction (including sonic-drop)
-        let neighbors = [Input::CW, Input::CCW, Input::Left, Input::Right, Input::SD]
+        // try moving in every direction (including sonic-drop and 180° when enabled by kick table)
+        let neighbors = [
+            Input::CW,
+            Input::CCW,
+            Input::Rot180,
+            Input::Left,
+            Input::Right,
+            Input::SD,
+        ]
             .iter()
             .filter_map(|&input| {
                 match input {

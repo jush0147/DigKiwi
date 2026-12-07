@@ -9,6 +9,9 @@ pub struct Stacker {
     rules: Rc<Ruleset>,
     rng_seed: u64,
     matrix: Matrix,
+    deadline: Line,
+    jstris_ceiling: bool,
+    top_out: bool,
     cheese: Cheese,
     current: Option<Piece>,
     next: Next,
@@ -41,14 +44,17 @@ pub struct Config {
     pub jstris_first_bag: bool,
     /// Decouple garbage PRNG stream from piece PRNG stream (avoids legacy #8 RNG clone).
     pub independent_rngs: bool,
+    /// Official Jstris §2.4 ceiling / deadline (row 20), spawn shift, lock-out & block-out semantics.
+    pub jstris_ceiling: bool,
 }
 
 impl Config {
-    /// Official Jstris 100L Cheese Race configuration (§2.1–§2.3):
+    /// Official Jstris 100L Cheese Race configuration (§2.1–§2.4):
     /// - Initial 9 garbage rows, continuous dig down to 3 (`min_height=3, max_height=9, total=100`)
     /// - Official §2.1 refill semantics (`CheeseRefillMode::JstrisOfficial`)
     /// - Official §2.2 rounded hole transition kernel (`HoleKernel::JstrisRounded`)
     /// - Official §2.3 first-bag (S,Z)/(Z,S) rejection + independent piece/garbage RNG streams
+    /// - Official §2.4 20-row visible matrix + 1-row `deadline` (y=20) lock-out / block-out semantics
     pub fn jstris_100l(seed: Option<u64>) -> Self {
         Self {
             garbage: GarbageConfig {
@@ -61,6 +67,7 @@ impl Config {
             prng_seed: seed,
             jstris_first_bag: true,
             independent_rngs: true,
+            jstris_ceiling: true,
         }
     }
 }
@@ -100,8 +107,12 @@ impl Stacker {
         } else {
             Next::new(&rules, prng)
         };
+        let cols = rules.cols as u16;
         let mut stacker = Stacker {
-            matrix: Matrix::new(rules.cols as u16),
+            matrix: Matrix::new(cols),
+            deadline: Line::new(cols),
+            jstris_ceiling: cfg.jstris_ceiling,
+            top_out: false,
             cheese: Cheese::new(&rules, cfg.garbage, cheese_prng),
             current: None,
             next,
@@ -111,6 +122,57 @@ impl Stacker {
         };
         stacker.cheese(0, 0);
         stacker.spawn_from_queue();
+        stacker
+    }
+
+    /// Constructs a Jstris-ceiling `Stacker` initialized from an explicit board, deadline,
+    /// active piece, hold piece, and next preview slice (for deterministic replay verification).
+    pub fn from_jstris_state(
+        rules: Rc<Ruleset>,
+        occupied: &[((u16, u16), CellColor)],
+        deadline_cells: &[(u16, CellColor)],
+        cur: PieceType,
+        held: Option<PieceType>,
+        previews: &[PieceType],
+    ) -> Self {
+        let cols = rules.cols as u16;
+        let mut matrix = Matrix::new(cols);
+        for &((r, c), cc) in occupied {
+            if r < 20 {
+                matrix.set((r as i16, c as i16), cc);
+            }
+        }
+        let mut deadline = Line::new(cols);
+        for &(c, cc) in deadline_cells {
+            if c < cols && cc != ' ' {
+                deadline.set(c, cc);
+            }
+        }
+        let (_, prng) = random::prng(Some(0));
+        let cheese_prng = prng.clone();
+        let mut next = Next::new(&rules, prng);
+        next.previews.clear();
+        next.previews.extend_from_slice(previews);
+        if next.previews.is_empty() {
+            next.refill(rules.previews);
+        }
+        let mut gcfg = GarbageConfig::default();
+        gcfg.total_lines = Some(0);
+        gcfg.refill_mode = CheeseRefillMode::JstrisOfficial;
+        gcfg.hole_kernel = random::HoleKernel::JstrisRounded;
+        let mut stacker = Stacker {
+            matrix,
+            deadline,
+            jstris_ceiling: true,
+            top_out: false,
+            cheese: Cheese::new(&rules, gcfg, cheese_prng),
+            current: None,
+            next,
+            held,
+            rules,
+            rng_seed: 0,
+        };
+        stacker.spawn(cur);
         stacker
     }
 
@@ -131,12 +193,23 @@ impl Stacker {
             garbage: self.cheese.cfg.clone(),
             jstris_first_bag: false,
             independent_rngs: false,
+            jstris_ceiling: self.jstris_ceiling,
         }
     }
 
     /// Returns a list of all occupied cells in the matrix.
     pub fn matrix<'a>(&'a self) -> impl Iterator<Item = ((u16, u16), PieceType)> + 'a {
         self.matrix.iter()
+    }
+
+    /// Returns the 1-row Jstris `deadline` (y=20) cells (`' '` for empty).
+    pub fn deadline(&self) -> &[CellColor] {
+        &self.deadline.cells
+    }
+
+    /// Returns `true` if the game ended by Jstris lock-out or deadline block-out.
+    pub fn is_top_out(&self) -> bool {
+        self.top_out
     }
 
     /// Returns the current number of visible garbage rows at the bottom of the matrix.
@@ -154,9 +227,39 @@ impl Stacker {
         self.matrix.garbage_rows() == self.matrix.rows()
     }
 
+    /// Inserts a concrete garbage line with hole at `hole_col` (respecting Jstris §2.4 deadline push).
+    pub fn push_garbage_line(&mut self, hole_col: u16) {
+        let cols = self.rules.cols as u16;
+        if self.jstris_ceiling {
+            if self.matrix.lines.len() < 20 {
+                self.matrix.lines.resize_with(20, || Line::new(cols));
+            }
+            self.matrix.insert_below(Line::garbage(cols, hole_col));
+            self.deadline = self.matrix.lines[20].clone();
+            self.matrix.lines.truncate(20);
+            self.matrix.trim_empty_top();
+        } else {
+            self.matrix.insert_below(Line::garbage(cols, hole_col));
+        }
+    }
+
     /// Inserts the appropriate number of cheese rows to the bottom of the matrix.
     fn cheese(&mut self, lines_cleared: usize, ds_cleared: usize) {
-        self.cheese.generate(&mut self.matrix, lines_cleared, ds_cleared)
+        if self.jstris_ceiling {
+            let cols = self.rules.cols as u16;
+            let prev_count = self.cheese.count;
+            if self.matrix.lines.len() < 20 {
+                self.matrix.lines.resize_with(20, || Line::new(cols));
+            }
+            self.cheese.generate(&mut self.matrix, lines_cleared, ds_cleared);
+            if self.cheese.count > prev_count && self.matrix.lines.len() > 20 {
+                self.deadline = self.matrix.lines[20].clone();
+            }
+            self.matrix.lines.truncate(20);
+            self.matrix.trim_empty_top();
+        } else {
+            self.cheese.generate(&mut self.matrix, lines_cleared, ds_cleared);
+        }
     }
 
     /// Returns the current piece's typ, if any.
@@ -224,18 +327,68 @@ impl Stacker {
 
     /// Hard drop the current piece. Returns `(lines_cleared, garbage_cleared)`.
     pub fn hard_drop(&mut self) -> (usize, usize) {
+        if !self.jstris_ceiling {
+            let (n, ds) = match self.current.take() {
+                Some(mut pc) => {
+                    pc.sonic_drop(&self.matrix, &self.rules);
+                    for coord in pc.coords(&self.rules) {
+                        self.matrix.set(coord, pc.typ);
+                    }
+                    self.matrix.sift()
+                }
+                None => (0, 0),
+            };
+            self.cheese(n, ds);
+            self.spawn_from_queue();
+            return (n, ds);
+        }
+
+        // Official Jstris §2.4 hard-drop lock-out + 20-row visible matrix + 1-row deadline (y=20)
+        let cols = self.rules.cols as u16;
         let (n, ds) = match self.current.take() {
             Some(mut pc) => {
                 pc.sonic_drop(&self.matrix, &self.rules);
-                for coord in pc.coords(&self.rules) {
-                    self.matrix.set(coord, pc.typ);
+                let mut above_top = 0usize;
+                let mut total = 0usize;
+                for (i, j) in pc.coords(&self.rules) {
+                    total += 1;
+                    if i >= 0 && i < 20 {
+                        self.matrix.set((i, j), pc.typ);
+                    } else {
+                        above_top += 1;
+                        if i == 20 && j >= 0 && (j as u16) < cols {
+                            if self.deadline.get(j as u16).is_none() {
+                                self.deadline.set(j as u16, pc.typ);
+                            }
+                        }
+                    }
                 }
-                self.matrix.sift()
+                if total > 0 && above_top == total {
+                    self.top_out = true;
+                }
+                // Sift rows 0..20 together with deadline at row 20 (exact match to Jstris GameCore)
+                if self.matrix.lines.len() < 20 {
+                    self.matrix.lines.resize_with(20, || Line::new(cols));
+                }
+                self.matrix.lines.truncate(20);
+                self.matrix
+                    .lines
+                    .push(std::mem::replace(&mut self.deadline, Line::new(cols)));
+                let cleared = self.matrix.sift();
+                if self.matrix.lines.len() > 20 {
+                    self.deadline = self.matrix.lines.remove(20);
+                }
+                self.matrix.trim_empty_top();
+                cleared
             }
             None => (0, 0),
         };
         self.cheese(n, ds);
-        self.spawn_from_queue();
+        if self.top_out {
+            self.current = None;
+        } else {
+            self.spawn_from_queue();
+        }
         (n, ds)
     }
 
@@ -271,8 +424,29 @@ impl Stacker {
 
     /// Sets the current piece to a new piece of type `typ`. Checks for top out conditions.
     fn spawn(&mut self, typ: PieceType) {
-        let pc = Piece::new(&self.rules, typ);
-        if !pc.coords(&self.rules).any(|c| self.matrix.get(c).is_some()) {
+        if !self.jstris_ceiling {
+            let pc = Piece::new(&self.rules, typ);
+            if !pc.coords(&self.rules).any(|c| self.matrix.get(c).is_some()) {
+                self.current = Some(pc);
+            }
+            return;
+        }
+        // Official Jstris §2.4 spawn: shift up by 1 if row 19 (matrix[0]) overlaps;
+        // top-out if any spawned cell overlaps `deadline` (row 20).
+        let mut pc = Piece::new(&self.rules, typ);
+        if pc
+            .coords(&self.rules)
+            .any(|(i, j)| i == 19 && self.matrix.get((19, j)).is_some())
+        {
+            pc.origin.0 += 1;
+        }
+        let cols = self.rules.cols as u16;
+        if pc.coords(&self.rules).any(|(i, j)| {
+            i == 20 && j >= 0 && (j as u16) < cols && self.deadline.get(j as u16).is_some()
+        }) {
+            self.top_out = true;
+            self.current = None;
+        } else {
             self.current = Some(pc);
         }
     }
@@ -367,6 +541,17 @@ impl Matrix {
     /// Inserts a line, `line` onto the bottom of the matrix.
     fn insert_below(&mut self, line: Line) {
         self.lines.insert(0, line);
+    }
+
+    /// Removes trailing empty lines from the top of the matrix.
+    fn trim_empty_top(&mut self) {
+        while let Some(last) = self.lines.last() {
+            if last.cells.iter().all(|&c| c == ' ') {
+                self.lines.pop();
+            } else {
+                break;
+            }
+        }
     }
 
     fn rows(&self) -> usize {
