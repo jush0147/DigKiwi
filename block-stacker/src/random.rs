@@ -12,6 +12,10 @@ pub fn prng(seed: Option<u64>) -> (u64, PRNG) {
     (seed, prng)
 }
 
+pub fn prng_from_seed(seed: u64) -> PRNG {
+    PRNG::seed_from_u64(seed)
+}
+
 //////////////////////////////////////////////////////////////////////////////////////////
 // Piece generator
 
@@ -20,16 +24,60 @@ pub struct Pieces {
     prng: PRNG,
     bag: Vec<PieceType>,
     pos: usize,
+    first_bag: Option<Vec<PieceType>>,
+    first_pos: usize,
 }
 
 impl Pieces {
     pub fn with_random_bag(prng: PRNG, bag: impl IntoIterator<Item = PieceType>) -> Self {
         let mut bag = bag.into_iter().collect::<Vec<_>>();
         bag.sort();
-        Self { prng, bag, pos: 0 }
+        Self {
+            prng,
+            bag,
+            pos: 0,
+            first_bag: None,
+            first_pos: 0,
+        }
+    }
+
+    /// Official Jstris 100L Cheese first-bag rule (§2.3):
+    /// Standard 7-bag without replacement, retrying the first bag up to 1000 times
+    /// if the first two pieces are (S, Z) or (Z, S). Subsequent bags are unconditional.
+    pub fn with_jstris_first_bag(mut prng: PRNG, bag: impl IntoIterator<Item = PieceType>) -> Self {
+        let mut base = bag.into_iter().collect::<Vec<_>>();
+        base.sort();
+        let mut first = base.clone();
+        for _ in 0..1000 {
+            first.clone_from(&base);
+            for pos in 0..first.len() {
+                let idx = prng.gen_range(pos, first.len());
+                first.swap(pos, idx);
+            }
+            let bad = first.len() >= 2
+                && ((first[0] == 'S' && first[1] == 'Z') || (first[0] == 'Z' && first[1] == 'S'));
+            if !bad {
+                break;
+            }
+        }
+        Self {
+            prng,
+            bag: base,
+            pos: 0,
+            first_bag: Some(first),
+            first_pos: 0,
+        }
     }
 
     pub fn next(&mut self) -> PieceType {
+        if let Some(ref first) = self.first_bag {
+            let typ = first[self.first_pos];
+            self.first_pos += 1;
+            if self.first_pos >= first.len() {
+                self.first_bag = None;
+            }
+            return typ;
+        }
         let idx = self.prng.gen_range(self.pos, self.bag.len());
         let typ = self.bag[idx];
         self.bag.swap(self.pos, idx);
@@ -41,19 +89,40 @@ impl Pieces {
 //////////////////////////////////////////////////////////////////////////////////////////
 // Cheese column generator
 
+#[derive(Copy, Clone, Debug, Eq, PartialEq)]
+pub enum HoleKernel {
+    /// Legacy DigKiwi: uniform 1/9 over all columns != prev.
+    Uniform,
+    /// Official Jstris (§2.2): Math.round(U * 9) with rejection of prev
+    /// (q_0 = q_9 = 1/18, q_1..8 = 1/9; stationary mu_0=mu_9=17/290, mu_1..8=32/290).
+    JstrisRounded,
+}
+
+impl Default for HoleKernel {
+    fn default() -> Self {
+        HoleKernel::Uniform
+    }
+}
+
 #[derive(Clone)]
 pub struct CheeseCols {
     prng: PRNG,
     cols: u16,
     prev: Option<u16>,
+    kernel: HoleKernel,
 }
 
 impl CheeseCols {
     pub fn new(prng: PRNG, cols: u16) -> Self {
+        Self::with_kernel(prng, cols, HoleKernel::Uniform)
+    }
+
+    pub fn with_kernel(prng: PRNG, cols: u16, kernel: HoleKernel) -> Self {
         Self {
             prng,
             cols,
             prev: None,
+            kernel,
         }
     }
 
@@ -61,13 +130,38 @@ impl CheeseCols {
         self.cols
     }
 
-    pub fn next_col(&mut self) -> u16 {
-        let col = match self.prev {
-            None => self.prng.gen_range(0, self.cols),
-            Some(prev) => {
-                let off = self.prng.gen_range(0, self.cols - 1);
-                (prev + 1 + off) % self.cols
+    fn sample_jstris_candidate(&mut self) -> u16 {
+        if self.cols == 10 {
+            // Exact integer realization of Math.round(U * 9) for U ~ Uniform[0, 1):
+            // 0 -> [0, 0.5/9) = 1/18; 1..8 -> 2/18 = 1/9 each; 9 -> [8.5/9, 1) = 1/18.
+            let u: u16 = self.prng.gen_range(0, 18);
+            if u == 0 {
+                0
+            } else if u == 17 {
+                9
+            } else {
+                (u + 1) / 2
             }
+        } else {
+            self.prng.gen_range(0, self.cols)
+        }
+    }
+
+    pub fn next_col(&mut self) -> u16 {
+        let col = match self.kernel {
+            HoleKernel::Uniform => match self.prev {
+                None => self.prng.gen_range(0, self.cols),
+                Some(prev) => {
+                    let off = self.prng.gen_range(0, self.cols - 1);
+                    (prev + 1 + off) % self.cols
+                }
+            },
+            HoleKernel::JstrisRounded => loop {
+                let c = self.sample_jstris_candidate();
+                if Some(c) != self.prev {
+                    break c;
+                }
+            },
         };
         self.prev = Some(col);
         col

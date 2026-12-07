@@ -234,6 +234,74 @@ impl FastBoard {
         true
     }
 
+    /// Official Jstris §2.2 hole sampling (`q_0=q_9=1/18`, `q_1..8=1/9`, rejecting `prev_hole`).
+    #[inline(always)]
+    pub fn sample_jstris_hole(prev_hole: Option<u16>, rng: &mut u64) -> u16 {
+        loop {
+            *rng = rng.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            let u = ((*rng >> 32) as u16) % 18;
+            let c = if u == 0 {
+                0
+            } else if u == 17 {
+                9
+            } else {
+                (u + 1) / 2
+            };
+            if Some(c) != prev_hole {
+                return c;
+            }
+        }
+    }
+
+    /// Official Jstris 100L Cheese §2.1 refill + §2.2 rounded hole kernel:
+    /// - `lines_cleared == 0`: refill `min(9 - G, unspawned)`
+    /// - `lines_cleared > 0 && ds_cleared == 0`: refill `0`
+    /// - `ds_cleared > 0`: refill `1` iff `G < 3 && unspawned > 0`
+    #[inline]
+    pub fn spawn_cheese_rows_jstris(
+        &mut self,
+        rem_garbage: u16,
+        lines_cleared: u8,
+        ds_cleared: u8,
+        rng: &mut u64,
+    ) -> bool {
+        let g = self.garbage_rows as usize;
+        let unspawned = (rem_garbage as usize).saturating_sub(g);
+        let num = if lines_cleared == 0 {
+            9usize.saturating_sub(g).min(unspawned)
+        } else if ds_cleared == 0 {
+            0
+        } else if g < 3 && unspawned > 0 {
+            1
+        } else {
+            0
+        };
+        if num == 0 {
+            return true;
+        }
+        let old_rows = self.rows as usize;
+        if old_rows + num >= MAX_ROWS {
+            return false;
+        }
+        let mut prev_hole = if g > 0 {
+            let h = (!self.data[0] & 0x3FF).trailing_zeros() as u16;
+            if h < 10 { Some(h) } else { None }
+        } else {
+            None
+        };
+        for r in (0..old_rows).rev() {
+            self.data[r + num] = self.data[r];
+        }
+        for r in (0..num).rev() {
+            let hole = Self::sample_jstris_hole(prev_hole, rng);
+            prev_hole = Some(hole);
+            self.data[r] = EMPTY_ROW | (0x3FF & !(1u16 << hole));
+        }
+        self.rows = (old_rows + num) as u8;
+        self.garbage_rows = (g + num) as u8;
+        true
+    }
+
     /// Returns `true` if the topmost garbage row (`h1`) is an opaque unspawned row.
     #[inline(always)]
     pub fn has_opaque_top_garbage(&self) -> bool {

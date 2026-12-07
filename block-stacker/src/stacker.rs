@@ -15,10 +15,54 @@ pub struct Stacker {
     held: Option<PieceType>,
 }
 
+#[derive(Copy, Clone, Debug, Eq, PartialEq)]
+pub enum CheeseRefillMode {
+    /// Legacy DigKiwi: any line clear refills up to `min_height` (4); no line clear refills up to `max_height` (9).
+    Legacy,
+    /// Official Jstris 100L Cheese (§2.1):
+    /// - `lines == 0`: refill `min(max_height - G, unspawned)` (up to 9)
+    /// - `lines > 0 && ds == 0`: refill `0` (normal line clear does NOT spawn garbage)
+    /// - `ds > 0`: if `G < min_height` (3) and `unspawned > 0`, refill `1` row
+    /// - `unspawned == 0`: refill `0`
+    JstrisOfficial,
+}
+
+impl Default for CheeseRefillMode {
+    fn default() -> Self {
+        CheeseRefillMode::Legacy
+    }
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct Config {
     pub garbage: GarbageConfig,
     pub prng_seed: Option<u64>,
+    /// Official Jstris §2.3 first-bag rule: reject (S, Z) or (Z, S) as first two pieces.
+    pub jstris_first_bag: bool,
+    /// Decouple garbage PRNG stream from piece PRNG stream (avoids legacy #8 RNG clone).
+    pub independent_rngs: bool,
+}
+
+impl Config {
+    /// Official Jstris 100L Cheese Race configuration (§2.1–§2.3):
+    /// - Initial 9 garbage rows, continuous dig down to 3 (`min_height=3, max_height=9, total=100`)
+    /// - Official §2.1 refill semantics (`CheeseRefillMode::JstrisOfficial`)
+    /// - Official §2.2 rounded hole transition kernel (`HoleKernel::JstrisRounded`)
+    /// - Official §2.3 first-bag (S,Z)/(Z,S) rejection + independent piece/garbage RNG streams
+    pub fn jstris_100l(seed: Option<u64>) -> Self {
+        Self {
+            garbage: GarbageConfig {
+                min_height: 3,
+                max_height: 9,
+                total_lines: Some(100),
+                refill_mode: CheeseRefillMode::JstrisOfficial,
+                hole_kernel: random::HoleKernel::JstrisRounded,
+            },
+            prng_seed: seed,
+            jstris_first_bag: true,
+            independent_rngs: true,
+        }
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -26,6 +70,8 @@ pub struct GarbageConfig {
     pub min_height: usize,
     pub max_height: usize,
     pub total_lines: Option<usize>,
+    pub refill_mode: CheeseRefillMode,
+    pub hole_kernel: random::HoleKernel,
 }
 
 impl Default for GarbageConfig {
@@ -34,6 +80,8 @@ impl Default for GarbageConfig {
             min_height: 4,
             max_height: 9,
             total_lines: None,
+            refill_mode: CheeseRefillMode::Legacy,
+            hole_kernel: random::HoleKernel::Uniform,
         }
     }
 }
@@ -42,16 +90,26 @@ impl Stacker {
     /// Constructs a new stacker game state with ruleset `rules`.
     pub fn new(rules: Rc<Ruleset>, cfg: Config) -> Self {
         let (rng_seed, prng) = random::prng(cfg.prng_seed);
+        let cheese_prng = if cfg.independent_rngs {
+            random::prng_from_seed(rng_seed ^ 0x9E3779B97F4A7C15)
+        } else {
+            prng.clone()
+        };
+        let next = if cfg.jstris_first_bag {
+            Next::new_jstris(&rules, prng)
+        } else {
+            Next::new(&rules, prng)
+        };
         let mut stacker = Stacker {
             matrix: Matrix::new(rules.cols as u16),
-            cheese: Cheese::new(&rules, cfg.garbage, prng.clone()),
+            cheese: Cheese::new(&rules, cfg.garbage, cheese_prng),
             current: None,
-            next: Next::new(&rules, prng),
+            next,
             held: None,
             rules,
             rng_seed,
         };
-        stacker.cheese(false);
+        stacker.cheese(0, 0);
         stacker.spawn_from_queue();
         stacker
     }
@@ -71,6 +129,8 @@ impl Stacker {
         Config {
             prng_seed: Some(self.rng_seed),
             garbage: self.cheese.cfg.clone(),
+            jstris_first_bag: false,
+            independent_rngs: false,
         }
     }
 
@@ -79,14 +139,24 @@ impl Stacker {
         self.matrix.iter()
     }
 
+    /// Returns the current number of visible garbage rows at the bottom of the matrix.
+    pub fn garbage_rows(&self) -> usize {
+        self.matrix.garbage_rows()
+    }
+
+    /// Returns total garbage lines spawned so far.
+    pub fn garbage_spawned(&self) -> usize {
+        self.cheese.count
+    }
+
     /// Returns `true` if the matrix is colorless.
     pub fn is_matrix_colorless(&self) -> bool {
         self.matrix.garbage_rows() == self.matrix.rows()
     }
 
     /// Inserts the appropriate number of cheese rows to the bottom of the matrix.
-    fn cheese(&mut self, combo: bool) {
-        self.cheese.generate(&mut self.matrix, combo)
+    fn cheese(&mut self, lines_cleared: usize, ds_cleared: usize) {
+        self.cheese.generate(&mut self.matrix, lines_cleared, ds_cleared)
     }
 
     /// Returns the current piece's typ, if any.
@@ -164,7 +234,7 @@ impl Stacker {
             }
             None => (0, 0),
         };
-        self.cheese(n > 0);
+        self.cheese(n, ds);
         self.spawn_from_queue();
         (n, ds)
     }
@@ -506,6 +576,15 @@ impl Next {
         next
     }
 
+    fn new_jstris(rules: &Ruleset, prng: random::PRNG) -> Self {
+        let mut next = Self {
+            previews: Vec::with_capacity(rules.previews),
+            source: random::Pieces::with_jstris_first_bag(prng, rules.types()),
+        };
+        next.refill(rules.previews);
+        next
+    }
+
     fn refill(&mut self, n: usize) {
         while self.previews.len() < n {
             self.previews.push(self.source.next());
@@ -540,10 +619,11 @@ struct Cheese {
 
 impl Cheese {
     fn new(rules: &Ruleset, cfg: GarbageConfig, prng: random::PRNG) -> Self {
+        let kernel = cfg.hole_kernel;
         Self {
             cfg,
             count: 0,
-            source: random::CheeseCols::new(prng, rules.cols as _),
+            source: random::CheeseCols::with_kernel(prng, rules.cols as _, kernel),
         }
     }
 
@@ -551,19 +631,31 @@ impl Cheese {
         self.cfg.total_lines = Some(n);
     }
 
-    /// Generate cheese lines, adding them to the bottom of matrix `tgt`. Different number
-    /// of lines are added depending on if the last line clear was part of a combo,
-    /// indicated by `comboing`.
-    fn generate(&mut self, tgt: &mut Matrix, comboing: bool) {
-        // target garbage height depending on if last piece was a combo
-        let height = if comboing {
-            std::cmp::min(self.cfg.min_height, self.cfg.max_height)
-        } else {
-            self.cfg.max_height
+    /// Generate cheese lines, adding them to the bottom of matrix `tgt`.
+    fn generate(&mut self, tgt: &mut Matrix, lines_cleared: usize, ds_cleared: usize) {
+        let g = tgt.garbage_rows();
+        let mut num = match self.cfg.refill_mode {
+            CheeseRefillMode::Legacy => {
+                let height = if lines_cleared > 0 {
+                    std::cmp::min(self.cfg.min_height, self.cfg.max_height)
+                } else {
+                    self.cfg.max_height
+                };
+                height.saturating_sub(g)
+            }
+            CheeseRefillMode::JstrisOfficial => {
+                if lines_cleared == 0 {
+                    self.cfg.max_height.saturating_sub(g)
+                } else if ds_cleared == 0 {
+                    0
+                } else if g < self.cfg.min_height {
+                    1
+                } else {
+                    0
+                }
+            }
         };
 
-        // compute number of lines to add, from garbage rows present & total lines
-        let mut num = height.saturating_sub(tgt.garbage_rows());
         if let Some(total) = self.cfg.total_lines {
             num = std::cmp::min(num, total.saturating_sub(self.count));
         }
@@ -586,6 +678,7 @@ mod test {
         let cfg = Config {
             prng_seed: Some(17549539402897300681),
             garbage: GarbageConfig::default(),
+            ..Default::default()
         };
         let st1 = Stacker::new(Ruleset::guideline().into(), cfg.clone());
         assert_eq!(st1.next(), &['S', 'I', 'O', 'L', 'T']);

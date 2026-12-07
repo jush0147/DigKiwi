@@ -9,5 +9,6 @@ pub type PieceType = char;
 /// One of `"ILJSZTOGH "`
 pub type CellColor = char;
 
+pub use random::HoleKernel;
 pub use ruleset::Ruleset;
-pub use stacker::{Config, Stacker};
+pub use stacker::{CheeseRefillMode, Config, GarbageConfig, Stacker};

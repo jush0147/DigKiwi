@@ -14,6 +14,9 @@ pub struct Ruleset {
     pub visible_rows: usize,
     /// Number of preview pieces the player sees.
     pub previews: usize,
+    /// Whether Jstris 180-degree rotation kicks are enabled (default false for Guideline).
+    #[serde(default)]
+    pub allow_180: bool,
     /// The available poly-mino shapes in this ruleset.
     minos: HashMap<PieceType, PolyMino>,
 }
@@ -57,10 +60,23 @@ impl<'de> Deserialize<'de> for Kick {
 
 static GUIDELINE_BYTES: &[u8] = include_bytes!("../../support/guideline.json");
 
+const JSTRIS_180_KICKS_0: [(i16, i16); 2] = [(0, 0), (1, 0)];
+const JSTRIS_180_KICKS_1: [(i16, i16); 2] = [(0, 0), (0, 1)];
+const JSTRIS_180_KICKS_2: [(i16, i16); 2] = [(0, 0), (-1, 0)];
+const JSTRIS_180_KICKS_3: [(i16, i16); 2] = [(0, 0), (0, -1)];
+const SINGLE_ZERO_KICK: [(i16, i16); 1] = [(0, 0)];
+
 impl Ruleset {
-    /// Returns a copy of the guideline rules.
+    /// Returns a copy of the guideline rules (90-degree SRS only).
     pub fn guideline() -> Ruleset {
         serde_json::from_slice(GUIDELINE_BYTES).expect("BUG: guideline data is malformed!")
+    }
+
+    /// Returns a copy of Jstris SRS + official Jstris 180-spin kick rules.
+    pub fn jstris_180() -> Ruleset {
+        let mut r = Self::guideline();
+        r.allow_180 = true;
+        r
     }
 
     fn mino(&self, typ: PieceType) -> &PolyMino {
@@ -89,6 +105,19 @@ impl Ruleset {
         rot0: i32,
         rot: i32,
     ) -> impl Iterator<Item = (i16, i16)> + 'a {
+        if self.allow_180 && (rot - rot0).rem_euclid(4) == 2 {
+            let slice: &[(i16, i16)] = if typ == 'O' {
+                &SINGLE_ZERO_KICK
+            } else {
+                match normalize_rot(rot0) {
+                    0 => &JSTRIS_180_KICKS_0,
+                    1 => &JSTRIS_180_KICKS_1,
+                    2 => &JSTRIS_180_KICKS_2,
+                    _ => &JSTRIS_180_KICKS_3,
+                }
+            };
+            return slice.iter().cloned();
+        }
         let kick = if rot0 < rot {
             Kick::CW(normalize_rot(rot))
         } else {
@@ -97,7 +126,7 @@ impl Ruleset {
         match self.mino(typ).kicks.get(&kick) {
             Some(kicks) => kicks.as_slice(),
             // in SRS the O kick table is empty, so this fallback case is used.
-            None => &[(0, 0)],
+            None => &SINGLE_ZERO_KICK,
         }
         .iter()
         .cloned()
