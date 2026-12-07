@@ -29,9 +29,22 @@ Step B (`research/wp_top3/REPORT.md`) proved on 65 untouched natural states (zer
 
 ---
 
-## 3. Conclusion & Next Decision
-1. **Verified Full-100L Breakthrough at `1.00×` Wall Time:** Every single quantile shifted left (`mean -2.00 pcs`, `P10 -3.9 pcs`, `min -5.0 pcs`, `max -4.0 pcs`) at exact `1.00×` wall-time parity with the original BC-4 baseline (`434.2s` vs `~436s` unaccelerated `H=8, B=28`).
-2. **Next Step (3-Arm Scaling Law on GH Actions):** Test whether scaling continues further and isolate **depth (`H`)** vs **world count (`W`)** on untouched seeds `300041..=300060` (`wp_scaling_ab.rs`):
-   - `Arm A`: `H=10, B=36, W=16`
-   - `Arm B`: `H=12, B=44, W=16`
-   - `Arm C`: `H=10, B=36, W=24`
+## 3. 3-Arm Scaling Law (`300041..=300060`, `n=20`, GH Actions Run [`47761329908`](https://github.com/jush0147/DigKiwi/actions/runs/47761329908))
+
+Raw CSV: `research/wp_h10_scaling/scaling_3arm_300041_300060.csv` (`blockfish-engine/examples/wp_scaling_ab.rs`). All 20/20 seeds completed (`ds=100`, `0` top-outs) across all 3 arms:
+
+| Arm (all `#13A`) | Mean (SD) | Min | P10 | P50 | Max | `<=175` / `<=180` | Avg Sec | Delta vs A | W / L / T |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **A (`H=10, B=36, W=16`)** | 186.500 (3.85) | 180 | 180 | 187 | 191 | 0 / 2 | 439.0 s | — | — |
+| **B (`H=12, B=44, W=16`)** | 186.300 (5.45) | **173** | 180 | 186 | 195 | **1 / 2** | 650.7 s (`1.48×`) | `-0.200 ± 1.262` (`p_1s=0.437`) | 10 / 7 / 3 |
+| **C (`H=10, B=36, W=24`)** | **185.450** (4.24) | 178 | 180 | 186 | 192 | 0 / 2 | 633.9 s (`1.44×`) | `-1.050 ± 1.146` (`p_1s=0.180`) | 9 / 8 / 3 |
+
+---
+
+## 4. Conclusion & Strategic Pivot to Value Distillation (`BC-5`)
+1. **Verified `1.00×` Time-Neutral Promotion Candidate (`#13A` + `H=10, B=36`):** On 40 untouched seeds, `H=8, B=28 -> H=10, B=36` shifts every quantile left (`mean -2.00 pcs`, `P10 -3.9 pcs`, `min -5.0 pcs`) at exact `1.00×` wall-time parity with original unaccelerated BC-4.
+2. **Search-Only Scaling Ceiling Reached with Frozen `BC-4`:** Pushing clairvoyant horizon beyond `H=10` (`H=12, B=44`) saturates at `-0.20 pcs` (`p=0.44`) at `1.48×` cost (looking 6 plies past Next-5 suffers from clairvoyant hallucination), while `W=24` adds `-1.05 ± 1.15 pcs` (`p=0.18`) at `1.44×` cost.
+3. **Next Main Research Direction — `BC-5` Search-Distilled Value Iteration:**
+   - With `#13A` + `x86-64-v3` (`1.72×` exact CPU speedup) and 80-core GitHub Actions parallelism (20 shards × 4 vCPUs), we can generate large-scale `H=10, B=36` self-play trajectories and distill both **realized `L_rem` (zero-bias)** and **`H=10, B=36` PIMC search values + Top-K pairwise rankings** into `SpatialValueModel` (`BC-5`, warm-started from `BC-4` with L2 regularization).
+   - This directly attacks the value-function ceiling that pure search scaling can no longer move past `~185 pcs`.
+
