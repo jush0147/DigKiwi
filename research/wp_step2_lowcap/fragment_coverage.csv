@@ -1,0 +1,13 @@
+K,start_cap,p_z0_pct,p_z1_pct,escape_pct,implied_pcs_per_ds_if_covered
+1,empty_cap,0.00,0.00,100.00,0.000
+1,avg_top_interfaces,0.00,0.00,100.00,0.000
+16,empty_cap,9.30,9.30,90.70,1.000
+16,avg_top_interfaces,0.58,0.58,99.42,1.000
+64,empty_cap,90.24,90.24,9.76,1.000
+64,avg_top_interfaces,2.82,2.82,97.18,1.000
+256,empty_cap,90.24,94.72,5.28,1.047
+256,avg_top_interfaces,11.61,11.75,88.25,1.012
+1024,empty_cap,90.24,96.64,3.36,1.066
+1024,avg_top_interfaces,41.84,42.04,57.96,1.005
+4096,empty_cap,90.24,96.68,3.32,1.067
+4096,avg_top_interfaces,62.06,71.16,28.84,1.128
