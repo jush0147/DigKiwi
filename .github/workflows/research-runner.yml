@@ -58,6 +58,8 @@ jobs:
           restore-keys: |
             research-cargo-${{ runner.os }}-
       - name: Build example
+        env:
+          RUSTFLAGS: "-C target-cpu=x86-64-v3"
         run: cargo build --release --example "${{ needs.plan.outputs.example }}"
       - name: Run shard
         run: |
@@ -68,5 +70,5 @@ jobs:
         if: always()
         with:
           name: research-${{ needs.plan.outputs.job_id }}-shard-${{ matrix.shard }}
-          path: out/shard_${{ matrix.shard }}.log
+          path: out/
           retention-days: 14
