@@ -1,10 +1,26 @@
 {
-  "job_id": "stepb-natural-cv-64",
-  "example": "wp_top3_natural_cv",
+  "job_id": "h10-b36-paired-40",
+  "example": "wp_h10_ab",
   "shards": [
-    { "shard": "0", "args": "281001 16" },
-    { "shard": "1", "args": "281017 16" },
-    { "shard": "2", "args": "281033 16" },
-    { "shard": "3", "args": "281049 16" }
+    { "shard": "00", "args": "300001 2" },
+    { "shard": "01", "args": "300003 2" },
+    { "shard": "02", "args": "300005 2" },
+    { "shard": "03", "args": "300007 2" },
+    { "shard": "04", "args": "300009 2" },
+    { "shard": "05", "args": "300011 2" },
+    { "shard": "06", "args": "300013 2" },
+    { "shard": "07", "args": "300015 2" },
+    { "shard": "08", "args": "300017 2" },
+    { "shard": "09", "args": "300019 2" },
+    { "shard": "10", "args": "300021 2" },
+    { "shard": "11", "args": "300023 2" },
+    { "shard": "12", "args": "300025 2" },
+    { "shard": "13", "args": "300027 2" },
+    { "shard": "14", "args": "300029 2" },
+    { "shard": "15", "args": "300031 2" },
+    { "shard": "16", "args": "300033 2" },
+    { "shard": "17", "args": "300035 2" },
+    { "shard": "18", "args": "300037 2" },
+    { "shard": "19", "args": "300039 2" }
   ]
 }
