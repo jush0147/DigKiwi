@@ -192,6 +192,7 @@ pub struct BeamConfig {
     pub root_pimc_opaque_after_d: usize,
     pub exact_mlp_bound: bool,
     pub jstris_official_rules: bool,
+    pub no_hallucinated_goal: bool,
 }
 
 impl Default for BeamConfig {
@@ -250,6 +251,7 @@ impl Default for BeamConfig {
             root_pimc_opaque_after_d: 0,
             exact_mlp_bound: false,
             jstris_official_rules: false,
+            no_hallucinated_goal: false,
         }
     }
 }
@@ -654,7 +656,7 @@ impl BeamSearcher {
                         (None, qc + 1)
                     };
 
-                    if rem_g == 0 && b.rows < 20 {
+                    if rem_g == 0 && b.rows < 20 && (!cfg.no_hallucinated_goal || rem_g0 <= garbage_rows) {
                         let res_cells: i64 = (0..b.rows as usize)
                             .map(|r| (b.data[r] & 0x3FF).count_ones() as i64)
                             .sum();
@@ -781,7 +783,10 @@ impl BeamSearcher {
         }
 
         // Also check deterministic final-piece goal if near endgame (e.g. <= 4 garbage lines left)
-        if rem_g0 <= (total_known as u16) + 1 && best_goal.is_none() {
+        if rem_g0 <= (total_known as u16) + 1
+            && best_goal.is_none()
+            && (!cfg.no_hallucinated_goal || rem_g0 <= garbage_rows)
+        {
             for i in 0..self.cur_beam.len() {
                 let node = self.cur_beam[i];
                 if node.rem_garbage == 0 || node.rem_garbage > 1 {
@@ -1174,6 +1179,8 @@ impl BeamSearcher {
             }
 
             let best_s1 = candidates[0].1;
+            let hallucinated_s1_win =
+                cfg.no_hallucinated_goal && rem_g0 > garbage_rows && best_s1 <= -5_000_000;
             let max_k = if cfg.root_pimc_prescreen_worlds > 0 { 48 } else { 14 };
             let k_limit = cfg.root_pimc_roots.clamp(1, max_k).min(candidates.len());
             let mut active_roots: Vec<(usize, i64)> = Vec::with_capacity(k_limit + 2);
@@ -1186,6 +1193,7 @@ impl BeamSearcher {
                 let o_tmp = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
                 let (_, ds_tmp, _) = b_tmp.place_and_sift(o_tmp, fp.norm_i, fp.norm_j);
                 let within_margin = cfg.root_pimc_prescreen_worlds > 0
+                    || hallucinated_s1_win
                     || ci == 0
                     || s1_sc - best_s1 <= cfg.root_pimc_margin;
                 if active_roots.len() < k_limit && within_margin {

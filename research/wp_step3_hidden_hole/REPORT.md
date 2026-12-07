@@ -1,7 +1,7 @@
-# Report §12 第三步上游延伸：`r > G` 隱藏垃圾洞域（`r=4, G=3`）精確合法策略 vs `BC-4` 決策差距報告
+# Report §12 第三步上游延伸：`r > G` 隱藏垃圾洞域（真實 `G=3` 盤面構造之假想 `r=4` 殘局）精確合法策略 vs `BC-4` 決策差距報告
 
 - **對應文件：** `cheese_first_principles_zh_TW.md`（§8.1 平均顆數 vs 預算達標機率、§8.2 雙預算遞迴、§8.4 資訊差、§12 第三步）
-- **分支與執行：** `research/gemini-roadmap`（[`86fe37b`](https://github.com/jush0147/DigKiwi/commit/86fe37b)），GitHub Actions Run [`47829581236`](https://github.com/jush0147/DigKiwi/actions/runs/47829581236)（8 shards × 4 states = 32 組真實 `BC-4` Official Jstris 100L `G=3` 狀態，3 分鐘完成）
+- **分支與執行：** `research/gemini-roadmap`（[`86fe37b`](https://github.com/jush0147/DigKiwi/commit/86fe37b)），GitHub Actions Run [`47829581236`](https://github.com/jush0147/DigKiwi/actions/runs/47829581236)（8 shards × 4 states = 32 組**由真實 `G=3, rem_g>3` 盤面構造之假想 `r=4` 殘局**，3 分鐘完成）
 - **實驗程式：** `blockfish-engine/examples/wp_step3_hidden_hole.rs`
 - **原始數據：** `research/wp_step3_hidden_hole/hidden_hole_r4g3_eval.csv`（64 筆完整紀錄，**`0/64` 截斷、`0/64` 矛盾**）
 
@@ -9,7 +9,7 @@
 
 ## 1. 實驗設計（純隱藏洞不確定性 + 100% 精確解）
 
-- **狀態來源：** 從真實 `BC-4` Official Jstris 100L 對局（`Ruleset::jstris_180()`, `BSConfig::jstris_100l`, `#13A`, `jstris_official_rules=true`）收集 **32 組**自然到達 `G = 3` 且 `hold != None` 的真實狀態，設為 `r = 4, G = 3`（恰好存在 **1 條未揭露隱藏垃圾洞 `h_new`**）。
+- **狀態來源（明確標記為假想殘局構造）：** 從真實 `BC-4` Official Jstris 100L 對局（`Ruleset::jstris_180()`, `BSConfig::jstris_100l`, `#13A`, `jstris_official_rules=true`）收集 **32 組**自然到達 `G = 3, rem_g > 3` 且 `hold != None` 的真實中盤盤面，再將剩餘垃圾設為 `r = 4` 構成**假想 `r = 4, G = 3` 殘局**（恰好存在 **1 條未揭露隱藏垃圾洞 `h_new`**；非自然對局的 `r = 4` 殘局）。
 - **純隱藏洞隔離：** 測 `w = 1`（`b = 5` 顆）與 `w = 2`（`b = 6` 顆），此時所有方塊皆在合法 `cur + Next-5 + Hold` 內完全已知，**唯一的隨機不確定性就是 1 條未生成的隱藏垃圾洞**，於官方 §2.1 規則觸發補行時依精確 9 分枝 §2.2 洞核 $P(h_{\text{new}} \mid h_{\text{bot}})$ 揭露（零蒙地卡羅雜訊）。
 - **嚴格區間與四項對照：** `node_cap = 1,500,000`，強制斷言 `lb_legal <= ub_omni`、`lb_bc4_1step <= ub_legal`、`BC4_full <= ub_bc4_1step`，並區分 `BC4_1step`（首手 `BC-4` + 後續精確合法最優）與 `BC4_full`（完整 `BC-4` 策略在全部 9 個具體 `h_new` 實現上的精確 §2.2 加權成功率）。
 

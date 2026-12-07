@@ -1,14 +1,14 @@
 {
-  "job_id": "step3-hidden-hole-r4g3",
-  "example": "wp_step3_hidden_hole",
+  "job_id": "step3-nohg-heldout-ab",
+  "example": "wp_step3_nohg_ab",
   "shards": [
-    { "shard": "s0", "args": "340001 4 4" },
-    { "shard": "s1", "args": "340501 4 4" },
-    { "shard": "s2", "args": "341001 4 4" },
-    { "shard": "s3", "args": "341501 4 4" },
-    { "shard": "s4", "args": "342001 4 4" },
-    { "shard": "s5", "args": "342501 4 4" },
-    { "shard": "s6", "args": "343001 4 4" },
-    { "shard": "s7", "args": "343501 4 4" }
+    { "shard": "s0", "args": "360001 4 4" },
+    { "shard": "s1", "args": "360005 4 4" },
+    { "shard": "s2", "args": "360009 4 4" },
+    { "shard": "s3", "args": "360013 4 4" },
+    { "shard": "s4", "args": "360017 4 4" },
+    { "shard": "s5", "args": "360021 4 4" },
+    { "shard": "s6", "args": "360025 4 4" },
+    { "shard": "s7", "args": "360029 4 4" }
   ]
 }
