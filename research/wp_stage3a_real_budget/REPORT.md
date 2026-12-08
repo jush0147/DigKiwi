@@ -89,16 +89,21 @@ Stage 3A cleanly triggers the **stop gate** for Top-6 single-step reranking and 
 
 ---
 
-## 4. Independent Code-Review Audit & Caveats
+## 4. Independent Code-Review Audit & Scope Qualification
 
-An independent audit of [`wp_stage3a_real_budget_audit.rs`](../../blockfish-engine/examples/wp_stage3a_real_budget_audit.rs) identified two implementation discrepancies in midgame continuation reconstruction:
+Independent code reviews of [`wp_stage3a_real_budget_audit.rs`](../../blockfish-engine/examples/wp_stage3a_real_budget_audit.rs) identified **three** implementation discrepancies in midgame continuation reconstruction (`rollout_full_to_100l`):
 
-1. **7-Bag Phase Reset on Continuation Reconstruction (Lines 288–289):**
+1. **Refill-Rule Mismatch in `jstris_refill_count` (Lines 166–173) — Most Substantive:**
+   - Although entry states were collected by exact Official §2.1 `9/3` `Stacker` and `cont_ai` internally simulated `jstris_official_rules = true`, the outer continuation loop's `jstris_refill_count` used `target = if lines > 0 && ds > 0 { 4 } else { 9 }` (`4/9` target refill), rather than Official Jstris §2.1 (`lines == 0 => up to 9`, `lines > 0 && ds == 0 => 0`, `ds > 0 && g < 3 => +1`, else `0`).
+   - *Impact:* Non-dig clears (`lines > 0, ds == 0`) refilled up to 9 instead of 0, and dig clears (`ds > 0`) refilled up to 4 instead of `+1` only when `g < 3`. Consequently, Stage 3A's continuation rollouts (`sel_mean_tot`, `Fresh-32`, `P_surv10`, and `BC-4` calibration numbers) were measured in a **hybrid `4/9`-refill continuation environment** rather than exact Official §2.1 `9/3` — and also partially explains why `g_after <= 3` appeared in only 1 of 64 checkpoints.
+2. **7-Bag Phase Reset on Continuation Reconstruction (Lines 288–289):**
    - Calling `cont_ai.reset_bag()` and `BagTracker::new()` after reconstructing the post-`a_1` `Stacker` discards the known 7-bag phase from moves `1..n_root` until `BagTracker` re-synchronizes (typically within 1–7 moves).
-   - *Impact:* Symmetric across `rank 0` and `alt` in paired CRN rollouts, so it does not systematically favor `rank 0` over `alt`, but means the first few plies of continuation slightly differ from an uninterrupted phase-synchronized game, and `P_surv10`'s `U_nonO` mask could be slightly conservative if `BagTracker` had not fully re-synced.
-2. **Manual Garbage Refill Timing vs `hard_drop()` Internal Spawn (Lines 323–333):**
+3. **Manual Garbage Refill Timing vs `hard_drop()` Internal Spawn (Lines 323–333):**
    - Because `Stacker::from_jstris_state` initializes without internal cheese refill, `st.hard_drop()` spawns the next piece *before* the loop calls `st.push_garbage_line(...)`, whereas Official Jstris (`Stacker::hard_drop` lines 386–390) refills garbage *before* `spawn_from_queue()`.
-   - *Impact:* Affects only high-stack spawn-collision block-out near rows 18–20 (not normal midgame placement at heights ~10–14).
 
-Because both caveats are symmetric across paired CRN candidates and small relative to the `+0.730 ± 0.579` Fresh-32 gap, we keep the Stage 3A data archived with these explicit qualifications rather than re-running Stage 3A.
+**Qualified Scope of Stage 3A:**
+- Stage 3A's empirical results apply strictly to **Top-6 single-step reranking under the `B=24` hybrid `4/9`-refill continuation** (where all three caveats were symmetric across paired CRN candidates).
+- They **do not** constitute an exact Official §2.1 `9/3` calibration audit or a proof that Top-6 reranking / value retraining has zero headroom under exact Official §2.1 `9/3` rules.
+- Subsequent Stage 3B (`wp_stage3b_ab_diag.rs`) eliminates all three defects by running uninterrupted end-to-end `Stacker::new(..., BSConfig::jstris_100l(Some(seed)))` games and exact §2.1 `9/3` refill inside the oracle beam.
+
 
