@@ -1,14 +1,13 @@
 {
-  "job_id": "phase7a-formal-h6-h8-diag-16g",
-  "example": "wp_phase6b_formal_scale",
+  "job_id": "phase7b-action-certs-gate-budget-32w",
+  "example": "wp_phase7b_action_certs",
   "shards": [
-    { "shard": "s0", "args": "H0_H6_B36_F10 430001 4 4" },
-    { "shard": "s1", "args": "H0_H6_B36_F10 430005 4 4" },
-    { "shard": "s2", "args": "H0_H6_B36_F10 430009 4 4" },
-    { "shard": "s3", "args": "H0_H6_B36_F10 430013 4 4" },
-    { "shard": "s4", "args": "H0_H8_B36_F10 430001 4 4" },
-    { "shard": "s5", "args": "H0_H8_B36_F10 430005 4 4" },
-    { "shard": "s6", "args": "H0_H8_B36_F10 430009 4 4" },
-    { "shard": "s7", "args": "H0_H8_B36_F10 430013 4 4" }
+    { "shard": "s0", "args": "0 32 32 4 0 6" },
+    { "shard": "s1", "args": "0 32 32 4 6 6" },
+    { "shard": "s2", "args": "1 32 32 4 0 6" },
+    { "shard": "s3", "args": "1 32 32 4 6 6" },
+    { "shard": "s4", "args": "2 32 32 4 0 4" },
+    { "shard": "s5", "args": "2 32 32 4 4 4" },
+    { "shard": "s6", "args": "2 32 32 4 8 4" }
   ]
 }

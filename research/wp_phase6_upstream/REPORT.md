@@ -51,3 +51,30 @@
 3. **Implication for the Stage 3C `F_both → A2` (`-9.34`-Piece) Gap (`[E]`):**
    - Together, Phase 6A and 6B empirically establish that Stage 3C's `-9.34`-piece `F_both (180.84) → A2 (171.50)` search-architecture gap (measured under 100% full info) is **NOT recoverable** by widening (`W1: -0.62`), deepening (`H1: +2.75`), or unpruning (`S1/S2: +4.00/+5.62`) single-world clairvoyant PIMC under strict legal Next-5 with `BC-4`.
 
+---
+
+## 3. Phase 7A: Complete Horizon U-Curve (`H ∈ {6, 8, 10, 14}`) Inside `FastAI_Formal`
+
+- **Tool:** [`wp_phase6b_formal_scale.rs`](../../blockfish-engine/examples/wp_phase6b_formal_scale.rs) — GH Actions Run [`48041084197`](https://github.com/jush0147/DigKiwi/actions/runs/48041084197) (8/8 shards PASS, ~11m wall; `root_pimc_d2_top_k` NOT enabled).
+- **Archived Data:** [`phase7a_h6_h8_16g.csv`](./phase7a_h6_h8_16g.csv)
+
+| Horizon (`FastAI_Formal`, `B=36, F=10, W=16`, `N=16`) | Unseen Plies | Mean Pcs | Min / Max | `dead_g` | Mean `s/game` | $\Delta$ vs `H=10` (95% CI, $t$) | Paired (`W/L/T`) |
+| --- | ---: | ---: | :---: | ---: | ---: | :---: | :---: |
+| `H0_H6_B36_F10` (`H=6`) | 0 | 189.56 | 183 / 209 | 62.9 | `346.8s` (`0.51×`) | **`+6.31 ± 2.79`** ($t = +4.43$) | `0W / 14L / 2T` |
+| `H0_H8_B36_F10` (`H=8`) | 2 | 183.88 | 175 / 194 | 66.6 | `543.6s` (`0.79×`) | `+0.62 ± 2.38` ($t = +0.51$) | `8W / 8L / 0T` |
+| `B0_cvar_p25` (`H=10`, baseline) | 4 | **183.25** | 176 / 192 | **68.4** | `685.1s` (`1.00×`) | — | — |
+| `H1_H14_B36_F10` (`H=14`) | 8 | 186.00 | 176 / 197 | 64.6 | `925.2s` (`1.35×`) | **`+2.75 ± 2.21`** ($t = +2.44$) | `5W / 10L / 1T` |
+
+- **Conclusion (`[E]`):** Under strict legal Next-5 with `BC-4`, single-step PIMC exhibits a textbook U-shaped horizon curve: `H=6` suffers severe horizon truncation (`+6.31`, `0W/14L`), `H=14` suffers Strategy Fusion (`+2.75`), and **`H=8..10`** is the interior optimum (with `H=8` statistically tied with `H=10` at 21% lower CPU).
+
+---
+
+## 4. §9.5 Low-Cap Geometric Interface Reuse Measurement on Certified `161` / `160` Witnesses
+
+- **Data:** [`cert_430004_161pcs.csv`](../wp_phase5_compat/cert_430004_161pcs.csv) (`161` pcs) and [`cert_500425_160pcs.csv`](../wp_phase5_compat/cert_500425_160pcs.csv) (`160` pcs).
+- **Return Frequency:** `cap <= 3` occurs on `70.8%` (`114/161`) and `75.0%` (`120/160`) of locks; `cap <= 4` on `87.0%` and `93.1%` (max excursion `6–8` locks).
+- **Exact Interface Reuse (even after stripping Hold, Next-5, bag, and garbage holes, and folding left-right mirror symmetry at `cap <= 2`):**
+  - `430004`: `72 / 75` unique (`96.0%`); `500425`: `60 / 61` unique (`98.4%`); **cross-game overlap = `2 / 130` (`1.5%`)**.
+- **Stopping Decision (`§9.5`):** Exact low-cap geometric interface libraries fail the state-space compression gate (`< 4%` reuse even before conditioning on Hold/queue/holes/bag). Do not expand static interface-fragment engines.
+
+
