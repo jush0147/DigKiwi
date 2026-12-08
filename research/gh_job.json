@@ -1,14 +1,14 @@
 {
-  "job_id": "stage3c-info-decomp-witness-32g",
-  "example": "wp_stage3c_info_decomp",
+  "job_id": "stage4a-oracle180-collect-512g-witness",
+  "example": "wp_stage4_oracle_collect",
   "shards": [
-    { "shard": "s0", "args": "430001 4 4 430004" },
-    { "shard": "s1", "args": "430005 4 4 430024" },
-    { "shard": "s2", "args": "430009 4 4 430029" },
-    { "shard": "s3", "args": "430013 4 4 430002" },
-    { "shard": "s4", "args": "430017 4 4 430020" },
-    { "shard": "s5", "args": "430021 4 4 430007" },
-    { "shard": "s6", "args": "430025 4 4 430010" },
-    { "shard": "s7", "args": "430029 4 4 430012" }
+    { "shard": "s0", "args": "500001 64 4 430004" },
+    { "shard": "s1", "args": "500065 64 4" },
+    { "shard": "s2", "args": "500129 64 4" },
+    { "shard": "s3", "args": "500193 64 4" },
+    { "shard": "s4", "args": "500257 64 4" },
+    { "shard": "s5", "args": "500321 64 4" },
+    { "shard": "s6", "args": "500385 64 4" },
+    { "shard": "s7", "args": "500449 64 4" }
   ]
 }
