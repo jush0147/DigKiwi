@@ -1,13 +1,10 @@
 {
-  "job_id": "phase7b-action-certs-gate-budget-32w",
+  "job_id": "phase7b-r16-slots0to7-4s",
   "example": "wp_phase7b_action_certs",
   "shards": [
-    { "shard": "s0", "args": "0 32 32 4 0 6" },
-    { "shard": "s1", "args": "0 32 32 4 6 6" },
-    { "shard": "s2", "args": "1 32 32 4 0 6" },
-    { "shard": "s3", "args": "1 32 32 4 6 6" },
-    { "shard": "s4", "args": "2 32 32 4 0 4" },
-    { "shard": "s5", "args": "2 32 32 4 4 4" },
-    { "shard": "s6", "args": "2 32 32 4 8 4" }
+    { "shard": "s0", "args": "2 32 32 4 0 2" },
+    { "shard": "s1", "args": "2 32 32 4 2 2" },
+    { "shard": "s2", "args": "2 32 32 4 4 2" },
+    { "shard": "s3", "args": "2 32 32 4 6 2" }
   ]
 }
