@@ -1,5 +1,5 @@
 {
-  "job_id": "phase6a-legal-shared-pimc-scale-16g",
+  "job_id": "phase6a-legal-shared-pimc-scale-16g-v2",
   "example": "wp_phase6a_legal_scale",
   "shards": [
     { "shard": "s0", "args": "S1_H12_B160_W10 430001 4 12 160 10 4" },

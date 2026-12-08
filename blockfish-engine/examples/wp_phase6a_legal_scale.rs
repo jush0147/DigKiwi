@@ -364,17 +364,58 @@ fn shared_pimc_ranked_roots(
         }
     }
 
-    // Aggregate across worlds using #13A Upper-CVaR (+25% -> best 75% of worlds)
-    let keep = ((worlds * 3) + 3) / 4; // e.g. 9 of 12
+    // Aggregate across worlds using exact beam.rs #13A formula (`cvar_pct = +25`):
+    // 75% * mean(all W worlds) + 25% * mean(worst quartile = highest-cost ceil(W/4) worlds).
+    let w_cnt = worlds.max(1);
+    let cvar_pct: i64 = 25;
+    let tail_k = (w_cnt + 3) / 4;
     let mut ranked: Vec<(i64, usize)> = Vec::with_capacity(n_roots);
     for ri in 0..n_roots {
         let v = &mut per_root_worlds[ri];
-        v.sort_unstable();
-        let sum: i64 = v.iter().take(keep.max(1)).sum();
-        ranked.push((sum / (keep.max(1) as i64), ri));
+        let sum_w: i64 = v.iter().sum();
+        let mean_sc = sum_w / (w_cnt as i64);
+        let agg_sc = if w_cnt >= 4 {
+            v.sort_unstable_by(|a, b| b.cmp(a)); // descending: worst (highest-cost) first
+            let tail_sum: i64 = v[..tail_k].iter().sum();
+            let tail_sc = tail_sum / (tail_k as i64);
+            ((100 - cvar_pct) * mean_sc + cvar_pct * tail_sc) / 100
+        } else {
+            mean_sc
+        };
+        ranked.push((agg_sc, ri));
     }
     ranked.sort_unstable_by_key(|&(sc, ri)| (sc, ri));
     ranked.into_iter().map(|(_, ri)| root_places[ri]).collect()
+}
+
+/// Derive CRN planner RNG seed purely from strictly observable legal state
+/// (board bitmap, hold, visible Next-5 queue, bag_mask, rem_g, pcs) — decoupled from hidden game seed.
+#[inline]
+fn legal_obs_crn_seed(
+    b: &FastBoard,
+    hold: Option<u8>,
+    legal_q6: &[u8],
+    bag_mask: u8,
+    rem_g: u16,
+    pcs: usize,
+) -> u64 {
+    let mut h: u64 = 0xcbf29ce484222325;
+    for r in 0..(b.rows as usize) {
+        h ^= b.data[r] as u64;
+        h = h.wrapping_mul(0x100000001b3);
+    }
+    for &p in legal_q6.iter().take(6) {
+        h ^= (p as u64) + 1;
+        h = h.wrapping_mul(0x100000001b3);
+    }
+    h ^= ((b.rows as u64) << 40)
+        | ((b.garbage_rows as u64) << 32)
+        | ((hold.map(|x| x + 1).unwrap_or(0) as u64) << 24)
+        | ((bag_mask as u64) << 16)
+        | (rem_g as u64);
+    h = h.wrapping_mul(0x100000001b3);
+    h ^= (pcs as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+    h
 }
 
 fn run_game(
@@ -421,7 +462,7 @@ fn run_game(
         }
 
         let fb = FastBoard::from_basic_matrix(&snap.matrix, g_rows);
-        let step_seed = seed.wrapping_mul(1315423911) ^ ((pcs as u64) << 17) ^ (rem_g as u64);
+        let step_seed = legal_obs_crn_seed(&fb, h_i, &q_i, mask, rem_g, pcs);
         let ranked = shared_pimc_ranked_roots(
             fst, &sm, &fb, h_i, &q_i, mask, rem_g, horizon, width, worlds, step_seed,
         );
