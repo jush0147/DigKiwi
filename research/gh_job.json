@@ -1,5 +1,5 @@
 {
-  "job_id": "stage4a-oracle180-collect-512g-witness",
+  "job_id": "stage4a-oracle180-collect-512g-v2",
   "example": "wp_stage4_oracle_collect",
   "shards": [
     { "shard": "s0", "args": "500001 64 4 430004" },

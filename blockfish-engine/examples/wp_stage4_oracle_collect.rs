@@ -17,7 +17,7 @@ use block_stacker::{Config as BSConfig, Ruleset, Stacker};
 use blockfish::{
     ai::{
         fast::{color_to_idx, FastBoard, FastPlace, FastPlaceGen, FastShapeTable},
-        BeamConfig, FastAI, SpatialValueModel,
+        BagTracker, BeamConfig, FastAI, SpatialValueModel,
     },
     Input, StackerExt as _,
 };
@@ -291,7 +291,12 @@ fn clairvoyant_beam_top2(
         return Some((root_places[ri], -100_000 + (gd as i64) * 100 + tie, None));
     }
 
-    // Best score per distinct root_idx in final beam
+    // Deterministic best_root matching Stage 3C (`beam.iter().min_by_key(|n| n.score)`),
+    // plus deterministic runner-up sorted by `(score, root_idx)` (zero HashMap tie-break drift).
+    let best_node = match beam.iter().min_by_key(|n| n.score) {
+        Some(n) => *n,
+        None => return Some((root_places[0], 0, None)),
+    };
     let mut best_by_root: HashMap<u16, i64> = HashMap::new();
     for n in &beam {
         let e = best_by_root.entry(n.root_idx).or_insert(i64::MAX);
@@ -299,18 +304,15 @@ fn clairvoyant_beam_top2(
             *e = n.score;
         }
     }
-    let mut ranked: Vec<(u16, i64)> = best_by_root.into_iter().collect();
-    ranked.sort_unstable_by_key(|&(_, sc)| sc);
-    if ranked.is_empty() {
-        return Some((root_places[0], 0, None));
-    }
-    let (r0, sc0) = ranked[0];
-    let runner = if ranked.len() >= 2 {
-        Some((root_places[ranked[1].0 as usize], ranked[1].1))
-    } else {
-        None
-    };
-    Some((root_places[r0 as usize], sc0, runner))
+    let mut ranked: Vec<(u16, i64)> = best_by_root
+        .into_iter()
+        .filter(|&(ri, _)| ri != best_node.root_idx)
+        .collect();
+    ranked.sort_unstable_by_key(|&(ri, sc)| (sc, ri));
+    let runner = ranked
+        .first()
+        .map(|&(ri, sc)| (root_places[ri as usize], sc));
+    Some((root_places[best_node.root_idx as usize], best_node.score, runner))
 }
 
 fn input_str(inp: Input) -> &'static str {
@@ -388,12 +390,45 @@ fn dump_witness_game(seed: u64, sm: Arc<SpatialValueModel>, fst: &FastShapeTable
     out
 }
 
-/// Compute strictly legal Next-5 `(in_hand, avail_mask)` for a post-move state.
+/// Exact match to `beam.rs::hand_piece` and `beam.rs::avail_mask_from_q` (lines 3146–3169):
+/// - `hand_piece(held, q_cursor, q)` = `held` if `held.is_some()` else `q[q_cursor]`
+/// - `avail_mask_from_q(held, q_cursor, q, bag_mask)` = bits of `q[start..min(len, start+3)]`
+///   where `start = if held.is_some() { q_cursor } else { q_cursor + 1 }`, OR `bag_mask` if `< 2` left.
 #[inline]
-fn legal_next5_hand_and_avail(
+fn beam_hand_and_avail(
+    held: Option<u8>,
+    q_cursor: usize,
+    q: &[u8],
+    bag_mask: u8,
+) -> (i8, u8) {
+    let ih = if let Some(h) = held {
+        h as i8
+    } else {
+        q.get(q_cursor).map(|&x| x as i8).unwrap_or(-1)
+    };
+    let start = if held.is_some() { q_cursor } else { q_cursor + 1 };
+    let av = if start >= q.len() {
+        bag_mask
+    } else {
+        let end = q.len().min(start + 3);
+        let mut m = 0u8;
+        for &p in &q[start..end] {
+            m |= 1u8 << p;
+        }
+        if q.len() - start < 2 {
+            m |= bag_mask;
+        }
+        m
+    };
+    (ih, av)
+}
+
+#[inline]
+fn post_move_hand_and_avail(
     hold0: Option<u8>,
     legal_q: &[u8],
     did_hold: bool,
+    bag_mask: u8,
 ) -> (i8, u8) {
     let cur0 = legal_q[0];
     let (nh, nq_idx) = if did_hold {
@@ -401,16 +436,7 @@ fn legal_next5_hand_and_avail(
     } else {
         (hold0, 1usize)
     };
-    let next_cur = legal_q.get(nq_idx).copied();
-    let in_hand = next_cur.map(|x| x as i8).unwrap_or(-1);
-    let mut avail = nh.map(|h| 1u8 << h).unwrap_or(0);
-    for &p in legal_q.iter().skip(nq_idx) {
-        avail |= 1u8 << p;
-    }
-    if avail == 0 {
-        avail = 0x7F;
-    }
-    (in_hand, avail)
+    beam_hand_and_avail(nh, nq_idx, legal_q, bag_mask)
 }
 
 struct PendingVal {
@@ -426,6 +452,7 @@ fn collect_oracle_game(seed: u64, sm: Arc<SpatialValueModel>, fst: &FastShapeTab
     let t0 = Instant::now();
     let mut st = Stacker::new(Ruleset::jstris_180().into(), BSConfig::jstris_100l(Some(seed)));
     let mut ai = FastAI::new(build_input_helper_cfg(sm.clone()));
+    let mut tracker = BagTracker::new();
 
     let mut ds_tot = 0usize;
     let mut pcs = 0usize;
@@ -434,6 +461,7 @@ fn collect_oracle_game(seed: u64, sm: Arc<SpatialValueModel>, fst: &FastShapeTab
 
     while ds_tot < 100 && st.current_piece_type().is_some() && pcs < 240 {
         let snap = match st.snapshot() { Some(s) => s, None => break };
+        let bag_mask = tracker.observe(snap.hold, &snap.queue);
         let g_rows = st.garbage_rows() as u16;
         let rem_g = 100usize.saturating_sub(ds_tot) as u16;
         let fb = FastBoard::from_basic_matrix(&snap.matrix, g_rows);
@@ -441,6 +469,7 @@ fn collect_oracle_game(seed: u64, sm: Arc<SpatialValueModel>, fst: &FastShapeTab
         let h_i = snap.hold.map(|c| color_to_idx(c) as u8);
         let fut_p: Vec<u8> = st.peek_future_pieces(20).into_iter().map(piece_char_to_idx).collect();
         let fut_h = st.peek_future_holes(48);
+        let unspawned_0 = (rem_g as usize).saturating_sub(fb.garbage_rows as usize);
 
         let (fp0, sc0, runner_opt) = match clairvoyant_beam_top2(fst, &sm, &fb, h_i, &fut_p, &fut_h, rem_g, 16, 256) {
             Some(x) => x,
@@ -453,17 +482,23 @@ fn collect_oracle_game(seed: u64, sm: Arc<SpatialValueModel>, fst: &FastShapeTab
             if margin_cp >= 100 && margin_cp <= 10_000 && rem_g >= 5 {
                 let mut b0 = fb;
                 let o0 = &fst.shapes[fp0.color_idx as usize].orients[fp0.tf.2 as usize];
-                let (_, ds0, _) = b0.place_and_sift(o0, fp0.norm_i, fp0.norm_j);
+                let (l0, ds0, _) = b0.place_and_sift(o0, fp0.norm_i, fp0.norm_j);
                 let rem0 = rem_g.saturating_sub(ds0 as u16);
+                let ok0 = rem0 > 0
+                    && b0.rows < 20
+                    && spawn_jstris_official_holes(&mut b0, rem0, l0, ds0, unspawned_0, &fut_h);
 
                 let mut b1 = fb;
                 let o1 = &fst.shapes[fp1.color_idx as usize].orients[fp1.tf.2 as usize];
-                let (_, ds1, _) = b1.place_and_sift(o1, fp1.norm_i, fp1.norm_j);
+                let (l1, ds1, _) = b1.place_and_sift(o1, fp1.norm_i, fp1.norm_j);
                 let rem1 = rem_g.saturating_sub(ds1 as u16);
+                let ok1 = rem1 > 0
+                    && b1.rows < 20
+                    && spawn_jstris_official_holes(&mut b1, rem1, l1, ds1, unspawned_0, &fut_h);
 
-                if rem0 > 0 && rem1 > 0 && b0.rows < 20 && b1.rows < 20 {
-                    let (ih0, av0) = legal_next5_hand_and_avail(h_i, &legal_q, fp0.did_hold);
-                    let (ih1, av1) = legal_next5_hand_and_avail(h_i, &legal_q, fp1.did_hold);
+                if ok0 && ok1 {
+                    let (ih0, av0) = post_move_hand_and_avail(h_i, &legal_q, fp0.did_hold, bag_mask);
+                    let (ih1, av1) = post_move_hand_and_avail(h_i, &legal_q, fp1.did_hold, bag_mask);
                     pair_lines.push(format!(
                         "PAIR\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
                         seed, pcs, margin_cp,
@@ -486,18 +521,14 @@ fn collect_oracle_game(seed: u64, sm: Arc<SpatialValueModel>, fst: &FastShapeTab
 
         if ds_tot < 100 && st.current_piece_type().is_some() {
             if let Some(snap_after) = st.snapshot() {
+                let mut t_peek = tracker.clone();
+                let mask_after = t_peek.observe(snap_after.hold, &snap_after.queue);
                 let g_after = st.garbage_rows() as u16;
                 let rem_after = 100usize.saturating_sub(ds_tot) as u16;
                 let fb_after = FastBoard::from_basic_matrix(&snap_after.matrix, g_after);
                 let q_after: Vec<u8> = snap_after.queue.iter().take(6).map(|&c| color_to_idx(c) as u8).collect();
-                let ih_after = q_after.first().map(|&x| x as i8).unwrap_or(-1);
-                let mut av_after = snap_after.hold.map(|c| 1u8 << (color_to_idx(c) as u8)).unwrap_or(0);
-                for &p in &q_after {
-                    av_after |= 1u8 << p;
-                }
-                if av_after == 0 {
-                    av_after = 0x7F;
-                }
+                let h_after = snap_after.hold.map(|c| color_to_idx(c) as u8);
+                let (ih_after, av_after) = beam_hand_and_avail(h_after, 0, &q_after, mask_after);
                 vals.push(PendingVal {
                     pcs_after: pcs,
                     rem_g: rem_after,

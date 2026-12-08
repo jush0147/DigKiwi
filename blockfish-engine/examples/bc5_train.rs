@@ -474,6 +474,7 @@ fn main() {
     let mut grads = Grads::zeros();
     let batch_size = 128usize;
     let mut best_acc = acc0;
+    let mut best_huber = h0;
     let mut best_model_saved = false;
 
     let mut v_idx: Vec<usize> = (0..train_vals.len()).collect();
@@ -530,8 +531,20 @@ fn main() {
         }
 
         let (vh, vmae, vacc) = eval_metrics(&model, &val_vals, &val_pairs);
-        let mark = if vacc > best_acc {
+        let is_best = if w_rank <= 0.0 {
+            if vh < best_huber {
+                best_huber = vh;
+                true
+            } else {
+                false
+            }
+        } else if vacc > best_acc {
             best_acc = vacc;
+            true
+        } else {
+            false
+        };
+        let mark = if is_best {
             model.save_to_file(out_model).expect("save best model");
             best_model_saved = true;
             " *BEST*"
