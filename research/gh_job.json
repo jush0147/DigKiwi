@@ -1,12 +1,14 @@
 {
-  "job_id": "phase5d-fair-h2h-formal-fastai-r16-6s",
-  "example": "wp_phase5d_fair_head2head",
+  "job_id": "phase6a-legal-shared-pimc-scale-16g",
+  "example": "wp_phase6a_legal_scale",
   "shards": [
-    { "shard": "s0", "args": "0 64 16 160 4 0 32" },
-    { "shard": "s1", "args": "0 64 16 160 4 32 32" },
-    { "shard": "s2", "args": "1 64 16 160 4 0 32" },
-    { "shard": "s3", "args": "1 64 16 160 4 32 32" },
-    { "shard": "s4", "args": "3 64 16 160 4 0 32" },
-    { "shard": "s5", "args": "3 64 16 160 4 32 32" }
+    { "shard": "s0", "args": "S1_H12_B160_W10 430001 4 12 160 10 4" },
+    { "shard": "s1", "args": "S1_H12_B160_W10 430005 4 12 160 10 4" },
+    { "shard": "s2", "args": "S1_H12_B160_W10 430009 4 12 160 10 4" },
+    { "shard": "s3", "args": "S1_H12_B160_W10 430013 4 12 160 10 4" },
+    { "shard": "s4", "args": "S2_H16_B256_W10 430001 4 16 256 10 4" },
+    { "shard": "s5", "args": "S2_H16_B256_W10 430005 4 16 256 10 4" },
+    { "shard": "s6", "args": "S2_H16_B256_W10 430009 4 16 256 10 4" },
+    { "shard": "s7", "args": "S2_H16_B256_W10 430013 4 16 256 10 4" }
   ]
 }

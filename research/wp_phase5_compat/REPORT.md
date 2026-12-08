@@ -73,3 +73,31 @@ Per-world catalogs used a budget-bounded (`<= b`) exact-§2.1-`9/3` beam (`width
 2. **Horizon Attenuation at `r = 24, b = 37` (`[E]`):** At `b = 37` plies, a single width-128 multi-root beam (`max_per_root = 10`) rarely penetrates to `rem_g == 0`, collapsing to `1/64` (identical to fallback) at `21.4 s/w`.
 3. **Baseline Fairness Audit (`§11.2 C` & `§11.4`, Motivating Phase 5D):** The Phase 5C baseline `legal_bc4_move` was a lightweight 4-world 3-ply beam (`width = 10`), NOT the full production `FastAI_Formal` (`BC-4 + H=10, B=36 + W=16 + #13A cvar=+25 + endgame_solver`). Before attributing the 3.0× gain solely to the `max_a Pr(∃ <= b_t)` objective, **Phase 5D** (`wp_phase5d_fair_head2head.rs`) runs a strictly fair head-to-head against production `FastAI_Formal` on the exact same `M_test = 64` held-out worlds for `r <= 16`, with exact per-arm CPU core-seconds and `ms/move` accounting.
 
+---
+
+## 5. Phase 5D: Strictly Fair Head-to-Head vs Production `FastAI_Formal` (`§11.2 C` & `§11.4`)
+
+- **Tool:** [`wp_phase5d_fair_head2head.rs`](../../blockfish-engine/examples/wp_phase5d_fair_head2head.rs) — GH Actions Run [`48020474067`](https://github.com/jush0147/DigKiwi/actions/runs/48020474067) (6/6 shards PASS, 28m 14s wall)
+- **Archived Data:** [`phase5d_fair_h2h_r16.csv`](./phase5d_fair_h2h_r16.csv)
+- **Protocol:** On the **exact same `M_test = 64` independent held-out conditional futures** per prefix (`N = 192` total), directly compare:
+  - **Arm A (`FastAI_Formal`)**: Production strict legal Next-5 `FastAI` (`BC-4 + H=10, B=36 + W=16 + #13A cvar=+25 + endgame_solver=true + bag_det_extend=true`).
+  - **Arm B (`Online_Budget`)**: Online receding-horizon binary feasibility voting (`M_online = 16, beam_w = 160`, falling back to identical `FastAI_Formal` when `max_c == 0`).
+
+| Prefix (`N=64`) | $r$ | $b$ | $w$ | **`FastAI_Formal`** | `Online_Budget` | Both | Paired (`Onl W / FA W`) | Exact McNemar $p$ | `FastAI` CPU (`s/mv`) | `Online` CPU (`s/mv`) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: | ---: |
+| `500425_r10` | 10 | 13 | 3 | **11 (17.2%)** | **11 (17.2%)** | 9 | `2W / 2L` | `1.000` | `2584.6s` (`3.90s`) | `1725.0s` (`2.59s`, `-33.3%`) |
+| `430004_r10` | 10 | 16 | 6 | **22 (34.4%)** | 20 (31.2%) | 19 | `1W / 3L` | `0.625` | `3326.4s` (`3.71s`) | `2074.5s` (`2.39s`, `-37.6%`) |
+| `430004_r16` | 16 | 25 | 9 | **15 (23.4%)** | 6 (9.4%) | 3 | `3W / 12L` | **`0.0352`** | `6247.8s` (`4.40s`) | `5736.6s` (`4.39s`, `-8.2%`) |
+| **Total (`N=192`)** | — | — | — | **48 (25.0%)** | **37 (19.3%)** | 31 | **`6W / 17L`** | **`0.0347`** | `12158.8s` (`4.08s`) | `9536.1s` (`3.36s`, `-21.6%`) |
+
+### Phase 5D Findings & Stopping Decision
+1. **Phase 5C Confounder Exposed & Standalone Binary Feasibility Voting Stopped (`§11.2 C`, `[E]`):**
+   - Phase 5C's `3.0×` jump (`13/192 → 39/192`) was an artifact of comparing against lightweight 3-ply `legal_bc4_move`. Against production `FastAI_Formal`, standalone shared-beam binary feasibility voting (`Online_Budget`) is **significantly worse** (`37/192` vs `48/192`, `6W / 17L`, exact McNemar $p = 0.0347$), especially at `430004_r16` (`6/64` vs `15/64`, `3W / 12L`, $p = 0.0352$), where a single shared width-160 multi-root beam (`max_per_root = 13`) is too narrow per root across 25 plies.
+   - **Decision:** **STOP** standalone shared-beam binary feasibility voting (`wp_phase5c`/`5d`). (Note: this stops this specific narrow-beam binary-voting prototype, not all real-budget control formulations.)
+2. **Critical Bottleneck Discovery (`[E]`):**
+   - Production strict legal Next-5 `FastAI_Formal` **already converts `23.4%` (`15/64`)** of independent held-out conditional futures at `430004_r16` (`r=16, w=9`) and **`34.4%` (`22/64`)** at `430004_r10` (`r=10, w=6`) into `<= 161` wins (~60–68% of the Phase 5B oracle-feasible rates).
+   - Yet from move 1 (`r = 100`), `FastAI_Formal` averages `184.53` pieces (`Min = 172`) and hits `U_nonO == 0` at mean `g = 66.5` (`r = 33.5`), never reaching `r = 16` with `w >= 9`.
+   - **Conclusion:** The primary bottleneck for strict legal Next-5 `<= 161` is **NOT** `r <= 16` endgame conversion — it is **upstream (`r = 100 → 16`) piece efficiency**, where `FastAI_Formal` (`H=10, B=36`) trails `430004` by ~19 pieces (`155` vs `136`) and even under 100% full info (`F_both = 180.84`) trails `A2_oracle_16` (`H=16, B=256`, `171.50`) by `9.34` pieces.
+   - **Next Step (Phase 6A):** Directly test **Strict Legal Next-5 Upstream Search-Architecture Scaling** (replacing `FastAI_Formal`'s Stage-0-pruned `H=10, B=36` with unpruned shared-root CRN-PIMC at `H=14/B192` and `H=16/B256` at comparable CPU cost) on full uninterrupted 100L games from move 1, measuring how much of the `-9.34`-piece `F_both → A2` search-architecture gap is genuinely recoverable under strict legal Next-5.
+
+
