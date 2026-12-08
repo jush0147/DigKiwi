@@ -1,14 +1,14 @@
 {
-  "job_id": "stage4a-oracle180-collect-512g-v2",
-  "example": "wp_stage4_oracle_collect",
+  "job_id": "stage4b-o180-models-legal-abc-32g",
+  "example": "wp_stage4b_eval_ab",
   "shards": [
-    { "shard": "s0", "args": "500001 64 4 430004" },
-    { "shard": "s1", "args": "500065 64 4" },
-    { "shard": "s2", "args": "500129 64 4" },
-    { "shard": "s3", "args": "500193 64 4" },
-    { "shard": "s4", "args": "500257 64 4" },
-    { "shard": "s5", "args": "500321 64 4" },
-    { "shard": "s6", "args": "500385 64 4" },
-    { "shard": "s7", "args": "500449 64 4" }
+    { "shard": "s0", "args": "450001 4 4" },
+    { "shard": "s1", "args": "450005 4 4" },
+    { "shard": "s2", "args": "450009 4 4" },
+    { "shard": "s3", "args": "450013 4 4" },
+    { "shard": "s4", "args": "450017 4 4" },
+    { "shard": "s5", "args": "450021 4 4" },
+    { "shard": "s6", "args": "450025 4 4" },
+    { "shard": "s7", "args": "450029 4 4" }
   ]
 }
