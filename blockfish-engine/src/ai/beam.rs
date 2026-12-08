@@ -194,6 +194,7 @@ pub struct BeamConfig {
     pub jstris_official_rules: bool,
     pub no_hallucinated_goal: bool,
     pub root_pimc_obs_d2_top_k: usize,
+    pub local_seg_goal_ds: Option<u16>,
 }
 
 impl Default for BeamConfig {
@@ -254,6 +255,7 @@ impl Default for BeamConfig {
             jstris_official_rules: false,
             no_hallucinated_goal: false,
             root_pimc_obs_d2_top_k: 0,
+            local_seg_goal_ds: None,
         }
     }
 }
@@ -1179,7 +1181,8 @@ impl BeamSearcher {
 
         // Stage 4: Root-Level CRN-PIMC (evaluate top candidate roots directly from depth 1 across
         // W deterministic (hole-stream, bag-tail) worlds with true Cheese spawn at every step).
-        let skip_root_pimc = is_endgame_exact || (rem_g0 <= (total_known as u16) && rem_g0 == garbage_rows);
+        let skip_root_pimc = cfg.local_seg_goal_ds.is_none()
+            && (is_endgame_exact || (rem_g0 <= (total_known as u16) && rem_g0 == garbage_rows));
         if cfg.root_pimc_worlds > 0
             && cfg.root_pimc_horizon > 0
             && total_known > 1
@@ -4128,11 +4131,14 @@ impl BeamSearcher {
                 cfg,
             );
         }
+        let seg_floor = cfg
+            .local_seg_goal_ds
+            .map_or(0u16, |k| rem_g0.saturating_sub(k));
         let mut b0 = *root_board;
         let orient0 = &self.fst.shapes[root_fp.color_idx as usize].orients[root_fp.tf.2 as usize];
         let (lines0, ds0, _) = b0.place_and_sift(orient0, root_fp.norm_i, root_fp.norm_j);
         let rem0 = rem_g0.saturating_sub(ds0 as u16);
-        if rem0 == 0 && b0.rows < 20 {
+        if rem0 <= seg_floor && b0.rows < 20 {
             return (-15_000_000 + 100 + (b0.rows as i64) * 5, 1);
         }
         if rem0 > 0
@@ -4252,7 +4258,7 @@ impl BeamSearcher {
         };
 
         for step in start_step..=horizon {
-            if self.pimc_beam.is_empty() {
+            if self.pimc_beam.is_empty() || (seg_floor > 0 && best_done != i64::MAX) {
                 break;
             }
             self.pimc_next.clear();
@@ -4272,7 +4278,7 @@ impl BeamSearcher {
 
                 for i in 0..self.pimc_beam.len() {
                     let node = self.pimc_beam[i];
-                    if node.rem_garbage == 0 {
+                    if node.rem_garbage <= seg_floor {
                         continue;
                     }
                     let qc = node.q_cursor as usize;
@@ -4304,10 +4310,13 @@ impl BeamSearcher {
                         let rem2 = node.rem_garbage.saturating_sub(ds as u16);
                         let nds_new = node.nds_used.saturating_add(lines.saturating_sub(ds) as u16);
 
-                        if rem2 == 0 && b2.rows < 20 {
+                        if rem2 <= seg_floor && b2.rows < 20 {
                             let g_sc = -15_000_000 + ((step as i64) + 1) * 100 + (b2.rows as i64) * 5;
                             if g_sc < best_done {
                                 best_done = g_sc;
+                            }
+                            if seg_floor > 0 {
+                                continue;
                             }
                         }
 
@@ -4527,10 +4536,13 @@ impl BeamSearcher {
                     let rem2 = node.rem_garbage.saturating_sub(ds as u16);
                     let nds_new = node.nds_used.saturating_add(lines.saturating_sub(ds) as u16);
 
-                    if rem2 == 0 && b2.rows < 20 {
+                    if rem2 <= seg_floor && b2.rows < 20 {
                         let g_sc = -15_000_000 + ((step as i64) + 1) * 100 + (b2.rows as i64) * 5;
                         if g_sc < best_done {
                             best_done = g_sc;
+                        }
+                        if seg_floor > 0 {
+                            continue;
                         }
                     }
 

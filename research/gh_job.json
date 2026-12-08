@@ -1,10 +1,14 @@
 {
-  "job_id": "phase7b-r16-slots0to7-4s",
-  "example": "wp_phase7b_action_certs",
+  "job_id": "phase8a-9l-100l-local-transfer-16e",
+  "example": "wp_phase8a_local_transfer",
   "shards": [
-    { "shard": "s0", "args": "2 32 32 4 0 2" },
-    { "shard": "s1", "args": "2 32 32 4 2 2" },
-    { "shard": "s2", "args": "2 32 32 4 4 2" },
-    { "shard": "s3", "args": "2 32 32 4 6 2" }
+    { "shard": "s0", "args": "0 2 16 4" },
+    { "shard": "s1", "args": "2 2 16 4" },
+    { "shard": "s2", "args": "4 2 16 4" },
+    { "shard": "s3", "args": "6 2 16 4" },
+    { "shard": "s4", "args": "8 2 16 4" },
+    { "shard": "s5", "args": "10 2 16 4" },
+    { "shard": "s6", "args": "12 2 16 4" },
+    { "shard": "s7", "args": "14 2 16 4" }
   ]
 }
