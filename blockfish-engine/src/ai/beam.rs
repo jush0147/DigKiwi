@@ -196,6 +196,7 @@ pub struct BeamConfig {
     pub root_pimc_obs_d2_top_k: usize,
     pub local_seg_goal_ds: Option<u16>,
     pub local_seg_exit_eval: bool,
+    pub force_root_pimc: bool,
 }
 
 impl Default for BeamConfig {
@@ -258,6 +259,7 @@ impl Default for BeamConfig {
             root_pimc_obs_d2_top_k: 0,
             local_seg_goal_ds: None,
             local_seg_exit_eval: false,
+            force_root_pimc: false,
         }
     }
 }
@@ -1183,7 +1185,8 @@ impl BeamSearcher {
 
         // Stage 4: Root-Level CRN-PIMC (evaluate top candidate roots directly from depth 1 across
         // W deterministic (hole-stream, bag-tail) worlds with true Cheese spawn at every step).
-        let skip_root_pimc = cfg.local_seg_goal_ds.is_none()
+        let skip_root_pimc = !cfg.force_root_pimc
+            && cfg.local_seg_goal_ds.is_none()
             && (is_endgame_exact || (rem_g0 <= (total_known as u16) && rem_g0 == garbage_rows));
         if cfg.root_pimc_worlds > 0
             && cfg.root_pimc_horizon > 0

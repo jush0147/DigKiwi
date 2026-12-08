@@ -1,14 +1,14 @@
 {
-  "job_id": "phase9a-full-9l-benchmark-96g",
-  "example": "wp_phase9a_9l_benchmark",
+  "job_id": "phase9b-9l-improve-and-100l-transfer",
+  "example": "wp_phase9b_9l_improve_and_transfer",
   "shards": [
     { "shard": "s0", "args": "0 16 4" },
     { "shard": "s1", "args": "16 16 4" },
     { "shard": "s2", "args": "32 16 4" },
     { "shard": "s3", "args": "48 16 4" },
-    { "shard": "s4", "args": "64 8 4" },
-    { "shard": "s5", "args": "72 8 4" },
-    { "shard": "s6", "args": "80 8 4" },
-    { "shard": "s7", "args": "88 8 4" }
+    { "shard": "s4", "args": "64 4 4" },
+    { "shard": "s5", "args": "68 4 4" },
+    { "shard": "s6", "args": "72 4 4" },
+    { "shard": "s7", "args": "76 4 4" }
   ]
 }
