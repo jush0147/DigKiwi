@@ -1,14 +1,12 @@
 {
-  "job_id": "stage4b-o180-models-legal-abc-32g",
-  "example": "wp_stage4b_eval_ab",
+  "job_id": "phase5b-multipath-compat-6pref-64w",
+  "example": "wp_phase5b_path_compat",
   "shards": [
-    { "shard": "s0", "args": "450001 4 4" },
-    { "shard": "s1", "args": "450005 4 4" },
-    { "shard": "s2", "args": "450009 4 4" },
-    { "shard": "s3", "args": "450013 4 4" },
-    { "shard": "s4", "args": "450017 4 4" },
-    { "shard": "s5", "args": "450021 4 4" },
-    { "shard": "s6", "args": "450025 4 4" },
-    { "shard": "s7", "args": "450029 4 4" }
+    { "shard": "s0", "args": "0 64 64 4" },
+    { "shard": "s1", "args": "1 64 64 4" },
+    { "shard": "s2", "args": "2 64 64 4" },
+    { "shard": "s3", "args": "3 64 64 4" },
+    { "shard": "s4", "args": "4 64 64 4" },
+    { "shard": "s5", "args": "5 64 64 4" }
   ]
 }
