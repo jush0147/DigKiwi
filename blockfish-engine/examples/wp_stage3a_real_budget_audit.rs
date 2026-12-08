@@ -292,10 +292,13 @@ fn rollout_full_to_100l(
     let mut surv_u10 = false;
 
     while ds_tot < 100 && st.current_piece_type().is_some() && pcs < 260 {
-        let snap = match st.snapshot() {
+        let mut snap = match st.snapshot() {
             Some(s) => s,
             None => return (500, surv_u10, false),
         };
+        // Enforce strict legal Next-5 visibility (current + 5 previews = 6 pieces max)
+        snap.queue.truncate(6);
+        assert!(snap.queue.len() <= 6);
         let mask = tracker.observe(snap.hold, &snap.queue);
         let g_rows = st.garbage_rows() as u16;
         let rem_g = 100usize.saturating_sub(ds_tot) as u16;
