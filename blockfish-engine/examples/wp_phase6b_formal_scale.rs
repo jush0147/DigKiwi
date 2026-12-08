@@ -87,6 +87,12 @@ fn build_arm_cfg(arm: &str, sm: Arc<SpatialValueModel>) -> BeamConfig {
         "H1_H14_B36_F10" => {
             c.root_pimc_horizon = 14;
         }
+        "H0_H6_B36_F10" => {
+            c.root_pimc_horizon = 6;
+        }
+        "H0_H8_B36_F10" => {
+            c.root_pimc_horizon = 8;
+        }
         other => panic!("unknown arm: {}", other),
     }
     c

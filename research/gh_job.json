@@ -1,14 +1,14 @@
 {
-  "job_id": "phase6b-formal-width-vs-horizon-16g",
+  "job_id": "phase7a-formal-h6-h8-diag-16g",
   "example": "wp_phase6b_formal_scale",
   "shards": [
-    { "shard": "s0", "args": "W1_H10_B72_F14 430001 4 4" },
-    { "shard": "s1", "args": "W1_H10_B72_F14 430005 4 4" },
-    { "shard": "s2", "args": "W1_H10_B72_F14 430009 4 4" },
-    { "shard": "s3", "args": "W1_H10_B72_F14 430013 4 4" },
-    { "shard": "s4", "args": "H1_H14_B36_F10 430001 4 4" },
-    { "shard": "s5", "args": "H1_H14_B36_F10 430005 4 4" },
-    { "shard": "s6", "args": "H1_H14_B36_F10 430009 4 4" },
-    { "shard": "s7", "args": "H1_H14_B36_F10 430013 4 4" }
+    { "shard": "s0", "args": "H0_H6_B36_F10 430001 4 4" },
+    { "shard": "s1", "args": "H0_H6_B36_F10 430005 4 4" },
+    { "shard": "s2", "args": "H0_H6_B36_F10 430009 4 4" },
+    { "shard": "s3", "args": "H0_H6_B36_F10 430013 4 4" },
+    { "shard": "s4", "args": "H0_H8_B36_F10 430001 4 4" },
+    { "shard": "s5", "args": "H0_H8_B36_F10 430005 4 4" },
+    { "shard": "s6", "args": "H0_H8_B36_F10 430009 4 4" },
+    { "shard": "s7", "args": "H0_H8_B36_F10 430013 4 4" }
   ]
 }
