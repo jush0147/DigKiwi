@@ -9,7 +9,10 @@
   "compiler_flags": "Cargo release defaults, locked dependencies",
   "model_path": "models/spatial_bc4.txt",
   "model_sha256": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
-  "maximum_locks": {"9": 45, "100": 240},
+  "maximum_locks": {
+    "9": 45,
+    "100": 240
+  },
   "machine_timing": "User plus system process CPU via procfs; phases shared the 4-CPU quota. Wall times include scheduling.",
   "workers": {
     "screen": 4,
@@ -24,5 +27,31 @@
     "transfer100_candidate": 2,
     "native100_reference": 1,
     "native100_candidate": 1
+  },
+  "date_utc": "2026-12-08",
+  "calibration": {
+    "completed_smoke_archive": "data/smoke.jsonl.gz",
+    "timed_out_baseline_probe": {
+      "binary": "wp_phase6b_formal_scale",
+      "args": [
+        "H0_H8_B36_F10",
+        "1310993301",
+        "1",
+        "1"
+      ],
+      "wall_limit_seconds": 180,
+      "cpu_seconds": 179.131,
+      "finished_games": 0
+    },
+    "replay_checks": [
+      {
+        "task": "fresh9",
+        "seed": 1901090321
+      },
+      {
+        "task": "cap9",
+        "seed": 1903370448
+      }
+    ]
   }
 }

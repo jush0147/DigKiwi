@@ -70,6 +70,25 @@ def cpu_per_lock(games, hz):
     return sum(g["cpu_ticks"] for g in games) / hz / sum(len(g["turns"]) for g in games)
 
 
+def observed_geometry(games, task):
+    # Restrict the 100L context comparison to states with refill still available.
+    turns = [
+        turn for game in games for turn in game["turns"]
+        if task != "100" or turn["before"]["spawned"] < 100
+    ]
+    heights = Counter(
+        len(turn["before"]["board_bottom_up"]) - 9 for turn in turns
+        if turn["before"]["garbage"] == 9
+    )
+    return {
+        "visible_garbage_before_lock": dict(sorted(Counter(
+            turn["before"]["garbage"] for turn in turns
+        ).items())),
+        "cap_height_when_nine_visible": dict(sorted(heights.items())),
+        "locks_with_refill": sum(turn["added"] > 0 for turn in turns),
+    }
+
+
 def group_stats(games, hz, task):
     counts = [len(g["turns"]) for g in games if g["finish"] == "finished"]
     thresholds = [161, 170, 175, 180, 185] if task == "100" else [9, 10, 11, 12, 13, 14]
@@ -82,6 +101,7 @@ def group_stats(games, hz, task):
         "tail_cumulative": {n: sum(value <= n for value in counts) for n in thresholds},
         "cpu_seconds": sum(g["cpu_ticks"] for g in games) / hz,
         "cpu_seconds_per_lock": cpu_per_lock(games, hz),
+        "observed_geometry": observed_geometry(games, task),
         "average_ordinary_lines": mean(map(ordinary_lines, games)),
         "average_final_cells": mean(map(final_cells, games)),
         "search_nodes": sum(t["nodes"] for g in games for t in g["turns"]),
