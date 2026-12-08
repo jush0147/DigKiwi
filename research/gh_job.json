@@ -1,10 +1,12 @@
 {
-  "job_id": "phase5c-online-budget-feas-4pref-64w",
-  "example": "wp_phase5c_online_budget",
+  "job_id": "phase5d-fair-h2h-formal-fastai-r16-6s",
+  "example": "wp_phase5d_fair_head2head",
   "shards": [
-    { "shard": "s0", "args": "0 64 16 160 4" },
-    { "shard": "s1", "args": "1 64 16 160 4" },
-    { "shard": "s2", "args": "2 64 16 128 4" },
-    { "shard": "s3", "args": "3 64 16 160 4" }
+    { "shard": "s0", "args": "0 64 16 160 4 0 32" },
+    { "shard": "s1", "args": "0 64 16 160 4 32 32" },
+    { "shard": "s2", "args": "1 64 16 160 4 0 32" },
+    { "shard": "s3", "args": "1 64 16 160 4 32 32" },
+    { "shard": "s4", "args": "3 64 16 160 4 0 32" },
+    { "shard": "s5", "args": "3 64 16 160 4 32 32" }
   ]
 }

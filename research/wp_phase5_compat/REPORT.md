@@ -49,4 +49,27 @@ Per-world catalogs used a budget-bounded (`<= b`) exact-§2.1-`9/3` beam (`width
    - **Decision:** **STOP** expanding static offline exact-`ObsKey` lookup tables (directly honoring §11.2 B).
 3. **Sharp New Quantitative Target Exposed for Online Real-Budget Control (`[E]`):**
    - On `430004_r10`, `430004_r16`, and `430004_r24`, the oracle-feasible rate on conditional futures is **`57.8%`, `34.4%`, `31.2%`**, whereas the legal `BC-4` fallback only converts **`18.8%` (`12/64`), `1.6%` (`1/64`), `1.6%` (`1/64`)**!
-   - **Next Step (Phase 5C):** Test an **Online Receding-Horizon Real-Budget Feasibility Controller** (at every move `t`, directly maximize `Pr_ω(∃ verified <= b_t continuation)` over `M_online` CRN conditional futures consistent with current `(I_t, b_t)`!) on the exact same independent `M_test` conditional futures to test how much of that `1.6% → 34.4%` (`r16`) and `18.8% → 57.8%` (`r10`) gap is genuinely recoverable online under strict legal Next-5!
+   - **Next Step (Phase 5C):** Test an **Online Receding-Horizon Real-Budget Feasibility Controller** (at every move `t`, directly maximize `Pr_ω(∃ verified <= b_t continuation)` over `M_online` CRN conditional futures consistent with current `(I_t, b_t)`!) on the exact same independent `M_test` conditional futures.
+
+---
+
+## 4. Phase 5C: Online Receding-Horizon Real-Budget Feasibility Controller (`max_a Pr(∃ <= b_t)`)
+
+- **Tool:** [`wp_phase5c_online_budget.rs`](../../blockfish-engine/examples/wp_phase5c_online_budget.rs) — GH Actions Run [`48015716774`](https://github.com/jush0147/DigKiwi/actions/runs/48015716774) (4/4 shards PASS)
+- **Archived Data:** [`phase5c_online_budget_4pref.csv`](./phase5c_online_budget_4pref.csv)
+- **Protocol:** On the **exact same `M_test = 64` independent held-out conditional futures** per prefix (zero leakage, strict legal Next-5 at every ply), at each move `t` sample `M_online = 16` CRN conditional futures consistent with `(I_t, bag_mask_t, b_t)`, run ONE shared multi-root budget-bounded (`<= b_t`) beam per sampled world (`beam_w = 160` for `r10/r16`, `128` for `r24`, exact §2.1 `9/3` + lossless non-O pruning) to obtain the set `S_w` of feasible legal root actions, and select `a* = argmax_a |{w : a ∈ S_w}|` (tie-broken by 1-ply `BC-4`, fallback to 3-ply `legal_bc4_move` if `max_c == 0`).
+
+| Prefix | $r$ | $b$ | $w$ | `beam_w` | `BC4_3ply` (`/64`) | **`Online_Budget`** (`/64`) | Both | Paired (`W / L`) | Exact McNemar $p$ | Wall (`s` / `s/w`, 4T) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: |
+| `500425_r10` | 10 | 13 | 3 | 160 | 0 (0.0%) | **13 (20.3%)** | 0 | **13W / 0L** | **`2.44 × 10^-4`** | 81.4s (`1.27 s/w`) |
+| `430004_r10` | 10 | 16 | 6 | 160 | 12 (18.8%) | **18 (28.1%)** | 11 | **7W / 1L** | `7.03 × 10^-2` | 298.2s (`4.66 s/w`) |
+| `430004_r16` | 16 | 25 | 9 | 160 | 1 (1.6%) | **8 (12.5%)** | 0 | **8W / 1L** | **`3.91 × 10^-2`** | 708.1s (`11.06 s/w`) |
+| `430004_r24` | 24 | 37 | 13 | 128 | 1 (1.6%) | 1 (1.6%) | 0 | `1W / 1L` | `1.00` | 1370.6s (`21.42 s/w`) |
+| **Subtotal `r <= 16` (`N=192`)** | — | — | — | 160 | **13 (6.8%)** | **39 (20.3%, 3.00×)** | 11 | **28W / 2L** | **`8.68 × 10^-7`** | — |
+| **Total All 4 (`N=256`)** | — | — | — | — | **14 (5.5%)** | **40 (15.6%, 2.86×)** | 11 | **29W / 3L** | **`2.56 × 10^-6`** | — |
+
+### Phase 5C Findings & Necessary Fairness Control (Phase 5D)
+1. **Online Real-Budget Feasibility Control Works Strongly at `r <= 16` (`[E]`):** On held-out conditional futures with `r <= 16` (`N = 192`), `Online_Budget` tripled `<= 161` completion from `6.8% → 20.3%` (`28W / 2L`, exact McNemar $p = 8.68 \times 10^{-7}$), including `0/64 → 13/64` (`13W / 0L`) on ultra-tight `500425_r10` (`w = 3`) and `1/64 → 8/64` (`8W / 1L`) on `430004_r16` (`w = 9`), where static offline exact-`ObsKey` tables failed (`1/64`).
+2. **Horizon Attenuation at `r = 24, b = 37` (`[E]`):** At `b = 37` plies, a single width-128 multi-root beam (`max_per_root = 10`) rarely penetrates to `rem_g == 0`, collapsing to `1/64` (identical to fallback) at `21.4 s/w`.
+3. **Baseline Fairness Audit (`§11.2 C` & `§11.4`, Motivating Phase 5D):** The Phase 5C baseline `legal_bc4_move` was a lightweight 4-world 3-ply beam (`width = 10`), NOT the full production `FastAI_Formal` (`BC-4 + H=10, B=36 + W=16 + #13A cvar=+25 + endgame_solver`). Before attributing the 3.0× gain solely to the `max_a Pr(∃ <= b_t)` objective, **Phase 5D** (`wp_phase5d_fair_head2head.rs`) runs a strictly fair head-to-head against production `FastAI_Formal` on the exact same `M_test = 64` held-out worlds for `r <= 16`, with exact per-arm CPU core-seconds and `ms/move` accounting.
+
