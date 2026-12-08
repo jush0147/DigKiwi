@@ -294,6 +294,41 @@ impl Stacker {
         &self.next
     }
 
+    /// Read-only oracle helper: returns `[current, next_0, next_1, ...]` up to `count` pieces
+    /// by cloning the piece generator without mutating game state.
+    pub fn peek_future_pieces(&self, count: usize) -> Vec<PieceType> {
+        let mut out = Vec::with_capacity(count);
+        if let Some(ref cur) = self.current {
+            if out.len() < count {
+                out.push(cur.typ);
+            }
+        }
+        for &p in &self.next.previews {
+            if out.len() >= count {
+                break;
+            }
+            out.push(p);
+        }
+        if out.len() < count {
+            let mut src = self.next.source.clone();
+            while out.len() < count {
+                out.push(src.next());
+            }
+        }
+        out
+    }
+
+    /// Read-only oracle helper: returns the next `count` unspawned garbage hole columns
+    /// by cloning the cheese hole generator without mutating game state.
+    pub fn peek_future_holes(&self, count: usize) -> Vec<u16> {
+        let mut out = Vec::with_capacity(count);
+        let mut src = self.cheese.source.clone();
+        for _ in 0..count {
+            out.push(src.next_col());
+        }
+        out
+    }
+
     /// Move the current piece horizontally by `dx` squares. Returns `true` if the piece
     /// moved without being obstructed.
     pub fn move_horizontal(&mut self, dx: i16) -> bool {

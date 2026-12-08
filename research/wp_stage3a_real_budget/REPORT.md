@@ -77,13 +77,28 @@ To directly test GPT-6 Pro's real-budget main axis without repeating Stage 2's p
 
 ## 3. Decision Gate Conclusion & Narrowing of the `186.2 → <= 161` Gap
 
-Stage 3A cleanly triggers the **null decision gate** for single-step Top-6 reranking and naive `BC-5` self-distillation:
-1. **What is ruled out:**
-   - **Single-step reranking over `BC-4`'s retained Top-6** under `BC-4` continuation has **zero recoverable headroom** (`Fresh-32: +0.730 ± 0.579` pcs worse).
-   - **Naive `BC-5` value distillation on `BC-4`'s Official 180° rollouts** is low-leverage: `BC-4 + H10/B36 + #13A` already ranks its own Top-6 strictly monotonically (`r = 0.757`) with no systematic 180° or setup-vs-dig relative bias.
+Stage 3A cleanly triggers the **stop gate** for Top-6 single-step reranking and speculative `BC-5` self-distillation under the current `B=24` continuation:
+1. **What is supported (and its exact scope):**
+   - **Single-step reranking over `BC-4`'s retained Top-6** under `B=24` `BC-4` continuation showed **no net gain on independent Fresh-32 worlds** (`+0.730 ± 0.579` pcs worse), supporting stopping further Top-6 reranker work.
+   - **Speculative `BC-5` value distillation on `BC-4`'s Official 180° rollouts** is low-priority: `BC-4 + H10/B36 + #13A` already ranks its own Top-6 strictly monotonically (`r = 0.757`) with no detected 180° or setup-vs-dig relative bias.
+   - *Scope qualification:* This does **not** prove that the theoretical improvement upper bound of reranking or value retraining is strictly zero under all stronger continuations or wider candidate pools — only that the current `B=24` Top-6 continuation audit provides no evidence to justify investing in them now.
 2. **What remains logically open (the three remaining hypotheses for the `186.2 → <= 161` gap):**
-   - **Hypothesis A — Intrinsic Official 180° Rule / Information Floor:** Legacy baseline is `~173` pcs whereas Official 180° is `~186.2` pcs (`+13` pcs). We have **not yet measured** how much of the `186.2 → <= 161` gap is even achievable under **Full-Queue / Deep-Beam Official 180° Oracle** (separating the legal Next-5 information cost from the search/policy cost and seed-luck tail).
-   - **Hypothesis B — Multi-Step Objective Mismatch (Risk-Averse `E[N]`/`CVaR-25` vs Risk-Seeking `P(N <= 161)`):** Both `#13A` (`CVaR-25` upper tail) and Stage 3A's `B=24` continuation minimize expected/worst-case pieces (`SD ≈ 5.7`, putting `161` at `4.4σ`). A single-step deviation followed by a risk-averse continuation cannot test whether a **multi-step risk-seeking / lower-tail objective** (`Min` / lower-quantile across worlds, or budget-conditioned pruning) shifts the left tail (`Min`, `P05`, `P_161`) downward even at the expense of mean.
+   - **Hypothesis A — Intrinsic Official 180° Rule / Information Floor:** Legacy baseline is `~173` pcs whereas Official 180° is `~186.2` pcs (`+13` pcs). We have **not yet measured** what feasible scores a **Full-Queue / Deep-Beam Official 180° Oracle** achieves (note: a beam oracle's feasible score is an *achievable upper bound on optimal pieces*, not an optimality certificate).
+   - **Hypothesis B — Multi-Step Objective Mismatch (Risk-Averse `E[N]`/`CVaR-25` vs Risk-Seeking `P(N <= 161)`):** Both `#13A` (`CVaR-25` upper tail) and Stage 3A's `B=24` continuation minimize expected/worst-case pieces (`SD ≈ 5.7`, putting `161` at `4.4σ`). A single-step deviation followed by a risk-averse continuation cannot test whether a **multi-step risk-seeking / lower-tail objective** (`Lower-CVaR / Min`) shifts the left tail downward — though lower-tail aggregation must also be audited for *optimism / lucky-world over-reliance*.
    - **Hypothesis C — Candidate Proposal / Policy-Class Ceiling (Outside `BC-4`'s Legacy-Trained Beam):** Because `BC-4` was trained on Legacy trajectories (no 180° kicks), multi-move Official 180° spin/downstack structures that temporarily look suboptimal to `BC-4` may be pruned before ever entering Top-6.
 
-Per the Stage 3A decision gate, we **stop before launching any speculative `BC-5` training or reranker**, archive all Stage 3A data, and present concrete diagnostic next steps to separate Hypotheses A, B, and C.
+---
+
+## 4. Independent Code-Review Audit & Caveats
+
+An independent audit of [`wp_stage3a_real_budget_audit.rs`](../../blockfish-engine/examples/wp_stage3a_real_budget_audit.rs) identified two implementation discrepancies in midgame continuation reconstruction:
+
+1. **7-Bag Phase Reset on Continuation Reconstruction (Lines 288–289):**
+   - Calling `cont_ai.reset_bag()` and `BagTracker::new()` after reconstructing the post-`a_1` `Stacker` discards the known 7-bag phase from moves `1..n_root` until `BagTracker` re-synchronizes (typically within 1–7 moves).
+   - *Impact:* Symmetric across `rank 0` and `alt` in paired CRN rollouts, so it does not systematically favor `rank 0` over `alt`, but means the first few plies of continuation slightly differ from an uninterrupted phase-synchronized game, and `P_surv10`'s `U_nonO` mask could be slightly conservative if `BagTracker` had not fully re-synced.
+2. **Manual Garbage Refill Timing vs `hard_drop()` Internal Spawn (Lines 323–333):**
+   - Because `Stacker::from_jstris_state` initializes without internal cheese refill, `st.hard_drop()` spawns the next piece *before* the loop calls `st.push_garbage_line(...)`, whereas Official Jstris (`Stacker::hard_drop` lines 386–390) refills garbage *before* `spawn_from_queue()`.
+   - *Impact:* Affects only high-stack spawn-collision block-out near rows 18–20 (not normal midgame placement at heights ~10–14).
+
+Because both caveats are symmetric across paired CRN candidates and small relative to the `+0.730 ± 0.579` Fresh-32 gap, we keep the Stage 3A data archived with these explicit qualifications rather than re-running Stage 3A.
+

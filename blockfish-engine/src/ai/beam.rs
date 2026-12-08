@@ -1133,13 +1133,20 @@ impl BeamSearcher {
                         w_scores[w] = w_sc;
                     }
                     let mean_sc = sum_w / (w_lim as i64);
-                    let cvar_pct = cfg.root_pimc_cvar_pct.clamp(0, 100);
+                    let cvar_pct = cfg.root_pimc_cvar_pct.clamp(-100, 100);
                     pimc_scores[ci] = if cvar_pct > 0 && w_lim >= 4 {
                         let tail_k = (w_lim + 3) / 4;
                         w_scores[..w_lim].sort_unstable_by(|a, b| b.cmp(a));
                         let tail_sum: i64 = w_scores[..tail_k].iter().sum();
                         let tail_sc = tail_sum / (tail_k as i64);
                         ((100 - cvar_pct) * mean_sc + cvar_pct * tail_sc) / 100
+                    } else if cvar_pct < 0 && w_lim >= 4 {
+                        let p = -cvar_pct;
+                        let tail_k = (w_lim + 3) / 4;
+                        w_scores[..w_lim].sort_unstable_by(|a, b| a.cmp(b));
+                        let tail_sum: i64 = w_scores[..tail_k].iter().sum();
+                        let tail_sc = tail_sum / (tail_k as i64);
+                        ((100 - p) * mean_sc + p * tail_sc) / 100
                     } else {
                         mean_sc
                     };
@@ -1423,7 +1430,7 @@ impl BeamSearcher {
                 let eval_k = fine_roots.len();
                 let mut pimc_scores = vec![0i64; eval_k];
                 let width_fine = cfg.root_pimc_width.max(4);
-                let cvar_pct = cfg.root_pimc_cvar_pct.clamp(0, 100);
+                let cvar_pct = cfg.root_pimc_cvar_pct.clamp(-100, 100);
                 for (ai, &(ci, _)) in fine_roots.iter().enumerate() {
                     let root_idx = candidates[ci].0;
                     let fp = self.root_places[root_idx as usize];
@@ -1461,6 +1468,13 @@ impl BeamSearcher {
                         let tail_sum: i64 = w_scores[..tail_k].iter().sum();
                         let tail_sc = tail_sum / (tail_k as i64);
                         ((100 - cvar_pct) * mean_sc + cvar_pct * tail_sc) / 100
+                    } else if cvar_pct < 0 && w_cnt >= 4 {
+                        let p = -cvar_pct;
+                        let tail_k = (w_cnt + 3) / 4;
+                        w_scores[..w_cnt].sort_unstable_by(|a, b| a.cmp(b));
+                        let tail_sum: i64 = w_scores[..tail_k].iter().sum();
+                        let tail_sc = tail_sum / (tail_k as i64);
+                        ((100 - p) * mean_sc + p * tail_sc) / 100
                     } else {
                         mean_sc
                     };
@@ -1653,6 +1667,13 @@ impl BeamSearcher {
                                         let tail_sum: i64 = w_scores[..tail_k].iter().sum();
                                         let tail_sc = tail_sum / (tail_k as i64);
                                         ((100 - cvar_pct) * mean_sc + cvar_pct * tail_sc) / 100
+                                    } else if cvar_pct < 0 && w_cnt >= 4 {
+                                        let p = -cvar_pct;
+                                        let tail_k = (w_cnt + 3) / 4;
+                                        w_scores[..w_cnt].sort_unstable_by(|a, b| a.cmp(b));
+                                        let tail_sum: i64 = w_scores[..tail_k].iter().sum();
+                                        let tail_sc = tail_sum / (tail_k as i64);
+                                        ((100 - p) * mean_sc + p * tail_sc) / 100
                                     } else {
                                         mean_sc
                                     };

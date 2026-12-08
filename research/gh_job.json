@@ -1,14 +1,14 @@
 {
-  "job_id": "stage3a-real-budget-audit-32g-v3",
-  "example": "wp_stage3a_real_budget_audit",
+  "job_id": "stage3b-hyp-ab-diag-32g",
+  "example": "wp_stage3b_ab_diag",
   "shards": [
-    { "shard": "s0", "args": "410001 4 4" },
-    { "shard": "s1", "args": "410005 4 4" },
-    { "shard": "s2", "args": "410009 4 4" },
-    { "shard": "s3", "args": "410013 4 4" },
-    { "shard": "s4", "args": "410017 4 4" },
-    { "shard": "s5", "args": "410021 4 4" },
-    { "shard": "s6", "args": "410025 4 4" },
-    { "shard": "s7", "args": "410029 4 4" }
+    { "shard": "s0", "args": "430001 4 4" },
+    { "shard": "s1", "args": "430005 4 4" },
+    { "shard": "s2", "args": "430009 4 4" },
+    { "shard": "s3", "args": "430013 4 4" },
+    { "shard": "s4", "args": "430017 4 4" },
+    { "shard": "s5", "args": "430021 4 4" },
+    { "shard": "s6", "args": "430025 4 4" },
+    { "shard": "s7", "args": "430029 4 4" }
   ]
 }
