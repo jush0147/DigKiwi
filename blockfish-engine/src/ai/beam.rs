@@ -195,6 +195,7 @@ pub struct BeamConfig {
     pub no_hallucinated_goal: bool,
     pub root_pimc_obs_d2_top_k: usize,
     pub local_seg_goal_ds: Option<u16>,
+    pub local_seg_exit_eval: bool,
 }
 
 impl Default for BeamConfig {
@@ -256,6 +257,7 @@ impl Default for BeamConfig {
             no_hallucinated_goal: false,
             root_pimc_obs_d2_top_k: 0,
             local_seg_goal_ds: None,
+            local_seg_exit_eval: false,
         }
     }
 }
@@ -4138,7 +4140,7 @@ impl BeamSearcher {
         let orient0 = &self.fst.shapes[root_fp.color_idx as usize].orients[root_fp.tf.2 as usize];
         let (lines0, ds0, _) = b0.place_and_sift(orient0, root_fp.norm_i, root_fp.norm_j);
         let rem0 = rem_g0.saturating_sub(ds0 as u16);
-        if rem0 <= seg_floor && b0.rows < 20 {
+        if rem0 <= seg_floor && b0.rows < 20 && !(seg_floor > 0 && cfg.local_seg_exit_eval) {
             return (-15_000_000 + 100 + (b0.rows as i64) * 5, 1);
         }
         if rem0 > 0
@@ -4167,6 +4169,11 @@ impl BeamSearcher {
         } else {
             (None, 1.min(q_len))
         };
+        if seg_floor > 0 && cfg.local_seg_exit_eval && rem0 <= seg_floor && b0.rows < 20 {
+            let ih = Self::hand_piece(held0, qc0, world_q);
+            let av = Self::avail_mask_from_q(held0, qc0, world_q, end_bag);
+            return (100 + Self::eval_state(&b0, rem0, ih, av, cfg), 1);
+        }
 
         let mut rem_cur = rem0;
         let mut nds_cur = lines0.saturating_sub(ds0) as u16;
@@ -4258,7 +4265,9 @@ impl BeamSearcher {
         };
 
         for step in start_step..=horizon {
-            if self.pimc_beam.is_empty() || (seg_floor > 0 && best_done != i64::MAX) {
+            if self.pimc_beam.is_empty()
+                || (seg_floor > 0 && !cfg.local_seg_exit_eval && best_done != i64::MAX)
+            {
                 break;
             }
             self.pimc_next.clear();
@@ -4310,7 +4319,7 @@ impl BeamSearcher {
                         let rem2 = node.rem_garbage.saturating_sub(ds as u16);
                         let nds_new = node.nds_used.saturating_add(lines.saturating_sub(ds) as u16);
 
-                        if rem2 <= seg_floor && b2.rows < 20 {
+                        if rem2 <= seg_floor && b2.rows < 20 && !(seg_floor > 0 && cfg.local_seg_exit_eval) {
                             let g_sc = -15_000_000 + ((step as i64) + 1) * 100 + (b2.rows as i64) * 5;
                             if g_sc < best_done {
                                 best_done = g_sc;
@@ -4350,6 +4359,17 @@ impl BeamSearcher {
 
                         let in_hand2 = Self::hand_piece(new_held, next_qc, world_q);
                         let avail2 = Self::avail_mask_from_q(new_held, next_qc, world_q, end_bag);
+                        if seg_floor > 0 && cfg.local_seg_exit_eval && rem2 <= seg_floor && b2.rows < 20 {
+                            let g_sc = ((step as i64) + 1) * 100
+                                + (nds_new as i64) * cfg.nds_pen
+                                + Self::eval_state(&b2, rem2, in_hand2, avail2, cfg)
+                                - ng_bonus;
+                            if g_sc < best_done {
+                                best_done = g_sc;
+                            }
+                            evals += 1;
+                            continue;
+                        }
                         let score_bias = (nds_new as i64) * cfg.nds_pen - ng_bonus;
                         let orig_idx = self.bound_entries.len() as u32;
 
@@ -4536,7 +4556,7 @@ impl BeamSearcher {
                     let rem2 = node.rem_garbage.saturating_sub(ds as u16);
                     let nds_new = node.nds_used.saturating_add(lines.saturating_sub(ds) as u16);
 
-                    if rem2 <= seg_floor && b2.rows < 20 {
+                    if rem2 <= seg_floor && b2.rows < 20 && !(seg_floor > 0 && cfg.local_seg_exit_eval) {
                         let g_sc = -15_000_000 + ((step as i64) + 1) * 100 + (b2.rows as i64) * 5;
                         if g_sc < best_done {
                             best_done = g_sc;
@@ -4587,6 +4607,14 @@ impl BeamSearcher {
                         - ng_bonus;
                     evals += 1;
 
+                    if seg_floor > 0 && cfg.local_seg_exit_eval && rem2 <= seg_floor && b2.rows < 20 {
+                        let g_sc = ((step as i64) + 1) * 100 + sc;
+                        if g_sc < best_done {
+                            best_done = g_sc;
+                        }
+                        continue;
+                    }
+
                     self.pimc_next.push(BeamNode {
                         board: b2,
                         held: new_held,
@@ -4623,6 +4651,15 @@ impl BeamSearcher {
             }
         }
 
+        if seg_floor > 0 && cfg.local_seg_exit_eval {
+            let leaf_sc = if self.pimc_beam.is_empty() {
+                i64::MAX
+            } else {
+                ((horizon as i64) + 1) * 100 + self.pimc_beam[0].score
+            };
+            let best = best_done.min(leaf_sc);
+            return (if best == i64::MAX { 5_000_000 } else { best }, evals);
+        }
         if best_done != i64::MAX {
             return (best_done, evals);
         }
