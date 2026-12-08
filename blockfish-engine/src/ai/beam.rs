@@ -194,6 +194,13 @@ pub struct BeamConfig {
     pub jstris_official_rules: bool,
     pub no_hallucinated_goal: bool,
     pub root_pimc_obs_d2_top_k: usize,
+    /// Research opt-in. Centipieces per unit of deeper-hole clearance debt.
+    pub deep_hole_debt: i64,
+    /// Score completed worlds in centipieces relative to the horizon in the fine root ranking.
+    pub root_pimc_finish_cost: bool,
+    /// Allow the regular PIMC fallback when the finite task fits within the
+    /// initially known piece count but the known-piece search found no finish.
+    pub root_pimc_retry_finite: bool,
 }
 
 impl Default for BeamConfig {
@@ -254,6 +261,9 @@ impl Default for BeamConfig {
             jstris_official_rules: false,
             no_hallucinated_goal: false,
             root_pimc_obs_d2_top_k: 0,
+            deep_hole_debt: 0,
+            root_pimc_finish_cost: false,
+            root_pimc_retry_finite: false,
         }
     }
 }
@@ -421,6 +431,17 @@ impl BeamSearcher {
         ctx: GameContext,
         cfg: &BeamConfig,
     ) -> Option<BeamResult> {
+        self.search_with_hold(shtb, snapshot, ctx, cfg, true)
+    }
+
+    pub(crate) fn search_with_hold(
+        &mut self,
+        shtb: &ShapeTable,
+        snapshot: &Snapshot,
+        ctx: GameContext,
+        cfg: &BeamConfig,
+        hold_available: bool,
+    ) -> Option<BeamResult> {
         let garbage_rows = ctx
             .garbage_rows
             .unwrap_or_else(|| FastBoard::infer_garbage_rows(&snapshot.matrix));
@@ -483,7 +504,9 @@ impl BeamSearcher {
 
         // Generate root moves
         let cur0 = if q_len > 0 { Some(q[0]) } else { None };
-        let alt0 = if hold0.is_some() {
+        let alt0 = if !hold_available {
+            None
+        } else if hold0.is_some() {
             hold0
         } else if q_len > 1 {
             Some(q[1])
@@ -1179,7 +1202,10 @@ impl BeamSearcher {
 
         // Stage 4: Root-Level CRN-PIMC (evaluate top candidate roots directly from depth 1 across
         // W deterministic (hole-stream, bag-tail) worlds with true Cheese spawn at every step).
-        let skip_root_pimc = is_endgame_exact || (rem_g0 <= (total_known as u16) && rem_g0 == garbage_rows);
+        let skip_root_pimc = is_endgame_exact
+            || (!cfg.root_pimc_retry_finite
+                && rem_g0 <= total_known as u16
+                && rem_g0 == garbage_rows);
         if cfg.root_pimc_worlds > 0
             && cfg.root_pimc_horizon > 0
             && total_known > 1
@@ -1504,6 +1530,17 @@ impl BeamSearcher {
                             cfg,
                         );
                         nodes_evaluated += evals;
+                        let w_sc = if cfg.root_pimc_finish_cost
+                            && (-15_000_000..-14_990_000).contains(&w_sc)
+                        {
+                            // A finished world encodes 100 * locks plus a sub-100
+                            // stack-height tiebreak. The live score is cost to go
+                            // after the root and h additional locks.
+                            let locks = (w_sc + 15_000_000) / 100;
+                            (locks - h as i64 - 1) * 100
+                        } else {
+                            w_sc
+                        };
                         sum_w += w_sc;
                         w_scores[w] = w_sc;
                     }
@@ -2115,6 +2152,46 @@ impl BeamSearcher {
     }
 
     #[inline]
+    fn deep_hole_cost(board: &FastBoard, weight: i64) -> i64 {
+        let g = board.garbage_rows as usize;
+        let n = board.rows as usize;
+        if weight == 0 || g < 3 || g == n {
+            return 0;
+        }
+        const CELLS: u16 = 0x3ff;
+        let mut seen = !(board.data[g - 1] & board.data[g - 2]) & CELLS;
+        let mut columns = [0u16; 3];
+        for (depth, &row) in board.data[..g - 2].iter().rev().enumerate() {
+            let hole = !row & CELLS;
+            if hole.is_power_of_two() && hole & seen == 0 {
+                columns[(depth / 2).min(2)] |= hole;
+                seen |= hole;
+            }
+        }
+        let mut debt = 0;
+        for &row in &board.data[g..n] {
+            let cells = row & CELLS;
+            // Charge a row once at its earliest projected obstruction. A nearly
+            // full row costs less to remove than a sparse one. Side entry may
+            // avoid the projected obstruction.
+            let urgency = columns.iter().position(|mask| mask & cells != 0);
+            if let Some(tier) = urgency {
+                debt += (10 - cells.count_ones() as i64) * (4 - tier as i64);
+            }
+        }
+        weight * debt / 16
+    }
+
+    #[inline]
+    fn with_deep_hole_cost(score: i64, board: &FastBoard, cfg: &BeamConfig) -> i64 {
+        if (-5_000_000..4_000_000).contains(&score) {
+            score + Self::deep_hole_cost(board, cfg.deep_hole_debt)
+        } else {
+            score
+        }
+    }
+
+    #[inline]
     fn eval_state_ex(
         board: &FastBoard,
         rem_g: u16,
@@ -2129,11 +2206,13 @@ impl BeamSearcher {
             let mut b_tmp = *board;
             for c in 0..10u16 {
                 b_tmp.data[g - 1] = EMPTY_ROW | (0x3FF & !(1u16 << c));
-                sum += Self::eval_core_ex(&b_tmp, rem_g, in_hand, avail_mask, cfg, allow_spatial);
+                let score = Self::eval_core_ex(&b_tmp, rem_g, in_hand, avail_mask, cfg, allow_spatial);
+                sum += Self::with_deep_hole_cost(score, &b_tmp, cfg);
             }
             return sum / 10;
         }
-        Self::eval_core_ex(board, rem_g, in_hand, avail_mask, cfg, allow_spatial)
+        let score = Self::eval_core_ex(board, rem_g, in_hand, avail_mask, cfg, allow_spatial);
+        Self::with_deep_hole_cost(score, board, cfg)
     }
 
     #[inline]
@@ -2240,7 +2319,7 @@ impl BeamSearcher {
         end_w: &EvalWeights,
         cfg: &BeamConfig,
     ) -> i64 {
-        if let Some(ref sm) = cfg.spatial_model {
+        let score = if let Some(ref sm) = cfg.spatial_model {
             if let Some(ref sm2) = cfg.spatial_model_2 {
                 let use_mlp = !cfg.spatial_rerank_only && (sm.has_mlp || sm2.has_mlp);
                 sm.evaluate_board_with_bag_ensemble2(sm2, board, rem_g, in_hand, avail_mask, use_mlp)
@@ -2253,7 +2332,8 @@ impl BeamSearcher {
             }
         } else {
             eval_fast_with_bag(board, rem_g, in_hand, avail_mask, end_w)
-        }
+        };
+        Self::with_deep_hole_cost(score, board, cfg)
     }
 
     fn endgame_world_ds(
@@ -4394,6 +4474,7 @@ impl BeamSearcher {
                                 &mut active_bits,
                                 &mut dense,
                             );
+                            let score_bias = score_bias + Self::deep_hole_cost(&b2, cfg.deep_hole_debt);
                             let lin = sm.predict_linear_extracted(&active_bits[..n_act], &dense);
                             let lb = if lin.is_finite() {
                                 (lin * 100.0).floor() as i64 + r_min_cp + score_bias
@@ -4845,6 +4926,49 @@ mod test {
     use super::*;
     use crate::{shape::srs, StackerExt};
     use block_stacker::{Config as BSConfig, Ruleset, Stacker};
+
+    #[test]
+    fn test_deep_hole_cost_uses_the_ninth_hole() {
+        let mut board = FastBoard::empty();
+        board.garbage_rows = 9;
+        board.rows = 10;
+        for r in 0..9 {
+            board.data[r] = EMPTY_ROW | (0x3ff ^ (1 << (8 - r)));
+        }
+        board.data[9] = EMPTY_ROW | (1 << 8);
+        assert_eq!(BeamSearcher::deep_hole_cost(&board, 16), 18);
+        assert_eq!(BeamSearcher::deep_hole_cost(&board, 0), 0);
+        board.data[0] = EMPTY_ROW | (0x3ff ^ (1 << 9));
+        assert_eq!(BeamSearcher::deep_hole_cost(&board, 16), 0);
+        board.data[0] = EMPTY_ROW | (0x3ff ^ (1 << 8));
+        board.data[8] = board.data[0];
+        assert_eq!(BeamSearcher::deep_hole_cost(&board, 16), 0);
+    }
+
+    #[test]
+    fn test_search_after_hold_uses_current_without_swapping_again() {
+        let mut stacker = Stacker::new(Ruleset::jstris_180().into(), BSConfig::jstris_100l(Some(42)));
+        let first = stacker.snapshot().unwrap();
+        assert!(stacker.hold());
+        let second = stacker.snapshot().unwrap();
+        assert_eq!(second.hold, Some(first.queue[0]));
+        assert_eq!(second.queue[..5], first.queue[1..]);
+        let mut ai = super::super::FastAI::new(BeamConfig {
+            jstris_official_rules: true,
+            beam_width: 8,
+            rollout_top_k: 0,
+            ..BeamConfig::default()
+        });
+        let action = ai.search_after_hold(&second, GameContext {
+            garbage_rows: Some(9),
+            remaining_garbage: Some(100),
+            next_bag_mask: Some(0x7f),
+        }).unwrap();
+        assert!(!action.inputs.contains(&Input::Hold));
+        assert_eq!(action.best_place.color_idx as usize, color_to_idx(second.queue[0]));
+        stacker.run(action.inputs);
+        assert_eq!(stacker.held(), Some(first.queue[0].as_char()));
+    }
 
     #[test]
     fn test_bag_tracker_matches_7bag_invariants() {

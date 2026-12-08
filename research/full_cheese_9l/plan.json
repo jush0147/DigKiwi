@@ -1,0 +1,321 @@
+{
+  "baseline_revision": "bfc186798747584cffdf763546c7742dbbec1b01",
+  "selection_rule": "Minimize equally weighted fresh9 and cap9 paired mean piece cost on screen, with failures assigned 46. Require a positive reduction in each stratum for promotion. A \u2265 0.25 reduction on both pooled independent 9L profiles with \u2264 15% CPU/lock overhead would motivate a larger confirmation before curriculum.",
+  "phases": {
+    "screen": {
+      "seed_starts": {
+        "fresh9": 1813700130,
+        "cap9": 1827900230
+      },
+      "n_per_task": 24,
+      "debts": [
+        0,
+        12,
+        32,
+        -12
+      ],
+      "profiles": [
+        "screen"
+      ],
+      "reveals": [
+        "adaptive"
+      ],
+      "gates": [
+        1
+      ],
+      "order_seed": 20713913,
+      "wall_seconds": 360,
+      "game_seconds": 70
+    },
+    "screen2": {
+      "seed_starts": {
+        "fresh9": 1813700130,
+        "cap9": 1827900230
+      },
+      "n_per_task": 24,
+      "arms": [
+        [
+          0,
+          1,
+          "base"
+        ],
+        [
+          0,
+          1,
+          "skim40"
+        ],
+        [
+          0,
+          1,
+          "blend55"
+        ],
+        [
+          0,
+          1,
+          "piece_cost"
+        ]
+      ],
+      "profiles": [
+        "screen"
+      ],
+      "reveals": [
+        "adaptive"
+      ],
+      "order_seed": 20715529,
+      "wall_seconds": 360,
+      "game_seconds": 70
+    },
+    "native9_reference": {
+      "seed_starts": {
+        "fresh9": 1901090310,
+        "cap9": 1903370420
+      },
+      "n_per_task": 4,
+      "arms": [
+        [
+          0,
+          1,
+          "base"
+        ]
+      ],
+      "profiles": [
+        "formal",
+        "shared"
+      ],
+      "reveals": [
+        "atomic"
+      ],
+      "order_seed": 29906631,
+      "wall_seconds": 510,
+      "game_seconds": 110
+    },
+    "native100_reference": {
+      "seed_starts": {
+        "100": 1942010930
+      },
+      "n_per_task": 1,
+      "arms": [
+        [
+          0,
+          1,
+          "base"
+        ]
+      ],
+      "profiles": [
+        "formal"
+      ],
+      "reveals": [
+        "atomic"
+      ],
+      "order_seed": 47039102,
+      "wall_seconds": 800,
+      "game_seconds": 790
+    },
+    "screen3": {
+      "seed_starts": {
+        "fresh9": 1813700130,
+        "cap9": 1827900230
+      },
+      "n_per_task": 24,
+      "arms": [
+        [
+          0,
+          1,
+          "long12"
+        ],
+        [
+          0,
+          1,
+          "late12"
+        ]
+      ],
+      "profiles": [
+        "screen"
+      ],
+      "reveals": [
+        "adaptive"
+      ],
+      "order_seed": 2121359,
+      "wall_seconds": 420,
+      "game_seconds": 85
+    },
+    "validation9_control": {
+      "seed_starts": {
+        "fresh9": 1901090310,
+        "cap9": 1903370420
+      },
+      "n_per_task": 32,
+      "arms": [
+        [
+          0,
+          1,
+          "base"
+        ]
+      ],
+      "profiles": [
+        "screen"
+      ],
+      "reveals": [
+        "adaptive"
+      ],
+      "order_seed": 31428107,
+      "wall_seconds": 330,
+      "game_seconds": 70
+    },
+    "transfer100_control": {
+      "seed_starts": {
+        "100": 1930790110
+      },
+      "n_per_task": 12,
+      "arms": [
+        [
+          0,
+          1,
+          "base"
+        ]
+      ],
+      "profiles": [
+        "screen"
+      ],
+      "reveals": [
+        "adaptive"
+      ],
+      "order_seed": 20891001,
+      "wall_seconds": 890,
+      "game_seconds": 290
+    },
+    "validation9_candidate": {
+      "seed_starts": {
+        "fresh9": 1901090310,
+        "cap9": 1903370420
+      },
+      "n_per_task": 32,
+      "arms": [
+        [
+          0,
+          1,
+          "blend55"
+        ]
+      ],
+      "profiles": [
+        "screen"
+      ],
+      "reveals": [
+        "adaptive"
+      ],
+      "order_seed": 82731201,
+      "wall_seconds": 330,
+      "game_seconds": 70
+    },
+    "validation9_early_diagnostic": {
+      "seed_starts": {
+        "fresh9": 1901090310,
+        "cap9": 1903370420
+      },
+      "n_per_task": 16,
+      "arms": [
+        [
+          0,
+          8,
+          "blend55"
+        ]
+      ],
+      "profiles": [
+        "screen"
+      ],
+      "reveals": [
+        "adaptive"
+      ],
+      "order_seed": 61229031,
+      "wall_seconds": 330,
+      "game_seconds": 70
+    },
+    "shared9_candidate": {
+      "seed_starts": {
+        "fresh9": 1901090310,
+        "cap9": 1903370420
+      },
+      "n_per_task": 4,
+      "arms": [
+        [
+          0,
+          1,
+          "blend55"
+        ]
+      ],
+      "profiles": [
+        "shared"
+      ],
+      "reveals": [
+        "atomic"
+      ],
+      "order_seed": 21946642,
+      "wall_seconds": 510,
+      "game_seconds": 110
+    },
+    "transfer100_candidate": {
+      "seed_starts": {
+        "100": 1930790110
+      },
+      "n_per_task": 12,
+      "arms": [
+        [
+          0,
+          1,
+          "blend55"
+        ]
+      ],
+      "profiles": [
+        "screen"
+      ],
+      "reveals": [
+        "adaptive"
+      ],
+      "order_seed": 13122017,
+      "wall_seconds": 890,
+      "game_seconds": 290
+    },
+    "native100_candidate": {
+      "seed_starts": {
+        "100": 1942010930
+      },
+      "n_per_task": 1,
+      "arms": [
+        [
+          0,
+          1,
+          "blend55"
+        ]
+      ],
+      "profiles": [
+        "formal"
+      ],
+      "reveals": [
+        "atomic"
+      ],
+      "order_seed": 47039102,
+      "wall_seconds": 800,
+      "game_seconds": 790
+    }
+  },
+  "validation_seed_reservations": {
+    "fresh9": 1901090310,
+    "cap9": 1903370420,
+    "screen_100": 1930790110,
+    "formal_100": 1942010930
+  },
+  "validation_protocol": {
+    "primary": "Compare one frozen candidate in 32 pairs per stratum, with a stage-gated diagnostic and matched profile. Reserve full 100L sources before selecting the candidate.",
+    "exploratory_fallback": "If all candidates miss the screen promotion rule, freeze the lowest equal-weight mean candidate for a falsification run. Interpret any positive outcome as exploratory.",
+    "transfer": "12 complete 100L pairs with official refill under the screen profile. Include 1 formal 100L reference, with a matched variant only when a same-profile port is available. Grade transfer only if independent full-9L estimates support a gain."
+  },
+  "selected_candidate": {
+    "variant": "blend55",
+    "status": "exploratory fallback",
+    "development_delta_pieces": {
+      "fresh9": 0.0,
+      "cap9": -0.125,
+      "equally_weighted": -0.0625
+    }
+  }
+}

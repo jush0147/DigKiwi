@@ -1,0 +1,28 @@
+{
+  "schema": "full_cheese_9l_v1",
+  "cpu": "AMD EPYC 9V74 x86_64",
+  "linux_cpu_quota": "400000 / 100000 usec (4 CPUs)",
+  "cpu_ticks_per_second": 100,
+  "rustc": "1.85.0 (4d91de4e4 2025-02-17)",
+  "cargo": "1.85.0 (d73d2caf9 2024-12-31)",
+  "python": "3.12.14",
+  "compiler_flags": "Cargo release defaults, locked dependencies",
+  "model_path": "models/spatial_bc4.txt",
+  "model_sha256": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
+  "maximum_locks": {"9": 45, "100": 240},
+  "machine_timing": "User plus system process CPU via procfs; phases shared the 4-CPU quota. Wall times include scheduling.",
+  "workers": {
+    "screen": 4,
+    "screen2": 4,
+    "screen3": 4,
+    "native9_reference": 2,
+    "validation9_control": 2,
+    "validation9_candidate": 2,
+    "validation9_early_diagnostic": 2,
+    "shared9_candidate": 1,
+    "transfer100_control": 2,
+    "transfer100_candidate": 2,
+    "native100_reference": 1,
+    "native100_candidate": 1
+  }
+}

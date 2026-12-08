@@ -194,4 +194,11 @@ impl FastAI {
         self.searcher
             .search(&self.shape_table, snapshot, ctx, &self.beam_config)
     }
+
+    /// Replan a placement after a committed Hold has revealed a new preview.
+    /// Hold is unavailable at the root and becomes available again after the lock.
+    pub fn search_after_hold(&mut self, snapshot: &Snapshot, ctx: GameContext) -> Option<BeamResult> {
+        self.searcher
+            .search_with_hold(&self.shape_table, snapshot, ctx, &self.beam_config, false)
+    }
 }

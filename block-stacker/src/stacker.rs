@@ -222,6 +222,12 @@ impl Stacker {
         self.cheese.count
     }
 
+    /// Make the current visible garbage the entire remaining task, preserving the board,
+    /// deadline, active piece, previews, Hold and both generator states.
+    pub fn stop_garbage_refill(&mut self) {
+        self.cheese.set_total(self.cheese.count);
+    }
+
     /// Returns `true` if the matrix is colorless.
     pub fn is_matrix_colorless(&self) -> bool {
         self.matrix.garbage_rows() == self.matrix.rows()
