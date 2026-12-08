@@ -1,0 +1,9 @@
+cohort,index,seed,prefix,search,arm,cleared,pieces,status,locks_to_r4,cpu_s,wall_s,nodes
+bridge,0,15438847225972752174,0,visible,base,9,12,finish,7,0.95,2.356,198086
+bridge,0,15438847225972752174,0,visible,debt,9,12,finish,7,0.97,2.415,197114
+bridge,1,10881243971493705725,1,visible,debt,9,14,finish,10,1.11,2.708,228531
+bridge,1,10881243971493705725,1,visible,base,9,14,finish,10,1.17,2.913,233137
+bridge,2,2999462886809731280,2,visible,base,9,20,finish,16,0.85,2.076,299606
+bridge,2,2999462886809731280,2,visible,debt,9,22,finish,16,1.9,4.791,359148
+bridge,3,9757566784469518785,3,visible,debt,9,32,finish,25,2.74,6.34,518036
+bridge,3,9757566784469518785,3,visible,base,9,31,finish,25,2.75,5.588,540901

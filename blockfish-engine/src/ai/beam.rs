@@ -137,6 +137,12 @@ impl BagTracker {
     }
 }
 
+#[derive(Clone, Copy, Debug)]
+pub enum CapGeometry {
+    Vacancies,
+    SafeColumns,
+}
+
 #[derive(Clone, Debug)]
 pub struct BeamConfig {
     pub beam_width: usize,
@@ -170,6 +176,10 @@ pub struct BeamConfig {
     pub bag_det_extend: bool,
     pub fog_spawn: bool,
     pub endgame_solver: bool,
+    /// Optional visible-garbage geometry residual, in centipieces.
+    pub cap_geometry: Option<CapGeometry>,
+    /// Expand the last known piece when running the visible-only beam.
+    pub spend_known_hand: bool,
     pub rollout_per_root: usize,
     pub weights: EvalWeights,
     pub value_model: Option<Arc<LearnedValueModel>>,
@@ -230,6 +240,8 @@ impl Default for BeamConfig {
             bag_det_extend: false,
             fog_spawn: false,
             endgame_solver: false,
+            cap_geometry: None,
+            spend_known_hand: false,
             rollout_per_root: 1,
             weights: EvalWeights::default(),
             value_model: None,
@@ -472,8 +484,8 @@ impl BeamSearcher {
             return None;
         }
         // Stop main beam with 1 known piece left in hand so 7-bag rollout can test it with piece #7,
-        // unless there is only 1 piece total or we are in exact endgame solver mode.
-        let target_depth = if is_endgame_exact {
+        // Exact endgame and the visible-only hand experiment consume every known piece.
+        let target_depth = if is_endgame_exact || cfg.spend_known_hand {
             total_known.max(1)
         } else if total_known > 1 {
             total_known - 1
@@ -2183,9 +2195,46 @@ impl BeamSearcher {
                 return eval_fast_with_bag(board, rem_g, in_hand, avail_mask, s1w);
             }
         }
-        Self::eval_state(board, rem_g, in_hand, avail_mask, cfg)
+        let score = Self::eval_state(board, rem_g, in_hand, avail_mask, cfg);
+        score + Self::cap_residual(board, cfg.cap_geometry)
     }
 
+    fn cap_residual(board: &FastBoard, geometry: Option<CapGeometry>) -> i64 {
+        match geometry {
+            None => 0,
+            Some(CapGeometry::Vacancies) => Self::cap_vacancies(board),
+            Some(CapGeometry::SafeColumns) => {
+                let g = board.garbage_rows as usize;
+                if g == 0 {
+                    return 0;
+                }
+                // Columns solid in every visible garbage row can accept cap
+                // material without directly covering any currently known hole.
+                let safe = board.data[..g].iter().fold(0x3ff, |mask, row| mask & row);
+                let cap = &board.data[g..board.rows as usize];
+                let safe_cells: u32 = cap.iter().take(4).map(|row| (row & safe).count_ones()).sum();
+                -25 * i64::from(safe_cells)
+            }
+        }
+    }
+
+    /// For each player row, find the nearest garbage hole it obstructs.
+    /// Charge its unfilled cells once, discounted by hole depth. A tuck can
+    /// bypass a blocker, so this is a heuristic, not a feasibility bound.
+    fn cap_vacancies(board: &FastBoard) -> i64 {
+        let g = board.garbage_rows as usize;
+        let mut cost = 0;
+        for &row in &board.data[g..board.rows as usize] {
+            for (depth, &garbage) in board.data[..g].iter().rev().enumerate() {
+                if row & !garbage & 0x3ff != 0 {
+                    let empty = (!row & 0x3ff).count_ones() as i64;
+                    cost += 25 * empty / (1 + depth as i64);
+                    break;
+                }
+            }
+        }
+        cost
+    }
 
     fn endgame_eval_weights() -> EvalWeights {
         let mut w = EvalWeights::default();
@@ -2240,7 +2289,7 @@ impl BeamSearcher {
         end_w: &EvalWeights,
         cfg: &BeamConfig,
     ) -> i64 {
-        if let Some(ref sm) = cfg.spatial_model {
+        let score = if let Some(ref sm) = cfg.spatial_model {
             if let Some(ref sm2) = cfg.spatial_model_2 {
                 let use_mlp = !cfg.spatial_rerank_only && (sm.has_mlp || sm2.has_mlp);
                 sm.evaluate_board_with_bag_ensemble2(sm2, board, rem_g, in_hand, avail_mask, use_mlp)
@@ -2253,7 +2302,8 @@ impl BeamSearcher {
             }
         } else {
             eval_fast_with_bag(board, rem_g, in_hand, avail_mask, end_w)
-        }
+        };
+        score + Self::cap_residual(board, cfg.cap_geometry)
     }
 
     fn endgame_world_ds(
@@ -4845,6 +4895,22 @@ mod test {
     use super::*;
     use crate::{shape::srs, StackerExt};
     use block_stacker::{Config as BSConfig, Ruleset, Stacker};
+
+    #[test]
+    fn cap_geometry_reads_the_bottom_garbage_hole() {
+        let mut board = FastBoard::empty();
+        board.rows = 10;
+        board.garbage_rows = 9;
+        for r in 0..9 {
+            board.data[r] |= 0x3ff ^ (1 << (r % 2));
+        }
+        board.data[9] |= 4;
+        assert_eq!(BeamSearcher::cap_vacancies(&board), 0);
+        assert_eq!(BeamSearcher::cap_residual(&board, Some(CapGeometry::SafeColumns)), -25);
+        board.data[0] = EMPTY_ROW | (0x3ff ^ 4);
+        assert_eq!(BeamSearcher::cap_vacancies(&board), 25);
+        assert_eq!(BeamSearcher::cap_residual(&board, Some(CapGeometry::SafeColumns)), 0);
+    }
 
     #[test]
     fn test_bag_tracker_matches_7bag_invariants() {
