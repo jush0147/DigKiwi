@@ -153,7 +153,7 @@ fn build_cont_cfg(sm: Arc<SpatialValueModel>) -> BeamConfig {
     c.beam_width = 24;
     c.max_per_root = 8;
     c.bag_det_extend = true;
-    c.endgame_solver = true;
+    c.endgame_solver = false;
     c.simulate_cheese_spawn = true;
     c.jstris_official_rules = true;
     c.exact_mlp_bound = true;
