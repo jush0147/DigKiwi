@@ -325,6 +325,8 @@ pub struct BeamSearcher {
     last_q: [u8; 16],
     last_q_len: usize,
     last_bag_mask: u8,
+    oracle_future_pieces: Option<Vec<u8>>,
+    oracle_future_holes: Option<Vec<u16>>,
 }
 
 impl BeamSearcher {
@@ -357,7 +359,20 @@ impl BeamSearcher {
             last_q: [0u8; 16],
             last_q_len: 0,
             last_bag_mask: 0x7F,
+            oracle_future_pieces: None,
+            oracle_future_holes: None,
         }
+    }
+
+    /// Opt-in research diagnostic hook: override Stage-4 PIMC sampled future pieces and/or holes
+    /// while keeping the exact same search architecture (for 2x2 information-value decomposition).
+    pub fn set_oracle_overrides(
+        &mut self,
+        pieces: Option<Vec<u8>>,
+        holes: Option<Vec<u16>>,
+    ) {
+        self.oracle_future_pieces = pieces;
+        self.oracle_future_holes = holes;
     }
 
     pub fn last_top_candidates(&self) -> &[(char, i16, i16, u8, bool, i64)] {
@@ -1230,7 +1245,13 @@ impl BeamSearcher {
             }
 
             if active_roots.len() > 1 {
-                let w_cnt = cfg.root_pimc_worlds.clamp(1, 24);
+                let w_cnt = if self.oracle_future_pieces.is_some()
+                    && self.oracle_future_holes.is_some()
+                {
+                    1
+                } else {
+                    cfg.root_pimc_worlds.clamp(1, 24)
+                };
                 let h = if cfg.root_pimc_horizon == 99 {
                     target_depth.saturating_sub(1).max(1)
                 } else {
@@ -1302,7 +1323,21 @@ impl BeamSearcher {
                         ^ ((w as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15)
                         ^ 0xBF58476D1CE4E5B9;
                     if q_len < need_q_len {
-                        if bag_n > 0 {
+                        if let Some(ref op) = self.oracle_future_pieces {
+                            for step in q_len..need_q_len {
+                                let p = if step < op.len() {
+                                    op[step]
+                                } else {
+                                    Self::draw_from_bag(&mut bag, &mut w_rng)
+                                };
+                                world_qs[w][step] = p;
+                                bag &= !(1u8 << p);
+                                if bag == 0 {
+                                    bag = 0x7F;
+                                }
+                                world_bags[w][step] = bag;
+                            }
+                        } else if bag_n > 0 {
                             let p0 = bag_bits[w % bag_n];
                             world_qs[w][q_len] = p0;
                             bag &= !(1u8 << p0);
@@ -1324,7 +1359,18 @@ impl BeamSearcher {
                     world_end_bags[w] = bag;
 
                     let mut h_rng = w_rng ^ 0xD6E8FEB86659FD93;
-                    if cfg.jstris_official_rules {
+                    if let Some(ref oh) = self.oracle_future_holes {
+                        for k in 0..48 {
+                            world_holes[w][k] = if k < oh.len() {
+                                oh[k]
+                            } else {
+                                FastBoard::sample_jstris_hole(
+                                    if k > 0 { Some(world_holes[w][k - 1]) } else { init_prev_hole },
+                                    &mut h_rng,
+                                )
+                            };
+                        }
+                    } else if cfg.jstris_official_rules {
                         let mut prev_h = init_prev_hole;
                         for k in 0..48 {
                             let h = FastBoard::sample_jstris_hole(prev_h, &mut h_rng);

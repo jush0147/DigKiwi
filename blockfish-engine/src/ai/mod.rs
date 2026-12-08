@@ -143,6 +143,10 @@ impl FastAI {
         self.bag_tracker = BagTracker::new();
     }
 
+    pub fn set_oracle_overrides(&mut self, pieces: Option<Vec<u8>>, holes: Option<Vec<u16>>) {
+        self.searcher.set_oracle_overrides(pieces, holes);
+    }
+
     pub fn last_top_candidates(&self) -> &[(char, i16, i16, u8, bool, i64)] {
         self.searcher.last_top_candidates()
     }
