@@ -178,6 +178,8 @@ pub struct BeamConfig {
     pub endgame_solver: bool,
     /// The finite task is a surrogate before the physical endgame. Keep regular search gates.
     pub suppress_finite_shortcuts: bool,
+    /// Hold was already consumed before this root. Later locks may use Hold normally.
+    pub root_hold_used: bool,
     /// Optional visible-garbage geometry residual, in centipieces.
     pub cap_geometry: Option<CapGeometry>,
     /// Expand the last known piece when running the visible-only beam.
@@ -243,6 +245,7 @@ impl Default for BeamConfig {
             fog_spawn: false,
             endgame_solver: false,
             suppress_finite_shortcuts: false,
+            root_hold_used: false,
             cap_geometry: None,
             spend_known_hand: false,
             rollout_per_root: 1,
@@ -498,7 +501,9 @@ impl BeamSearcher {
 
         // Generate root moves
         let cur0 = if q_len > 0 { Some(q[0]) } else { None };
-        let alt0 = if hold0.is_some() {
+        let alt0 = if cfg.root_hold_used {
+            None
+        } else if hold0.is_some() {
             hold0
         } else if q_len > 1 {
             Some(q[1])

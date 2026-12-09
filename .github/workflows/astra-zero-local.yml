@@ -1,4 +1,4 @@
-name: Astra zero-training 100L branch-controlled comparison
+name: Astra zero-training 100L empty-Hold reveal comparison
 on:
   push:
     branches: [research/astra-codex-local-experts]
@@ -24,7 +24,7 @@ jobs:
           mkdir -p out
           lscpu > "out/cpu-${INDEX}.txt"
           cargo build --locked --release -p blockfish --features block-stacker,zero-profile --example zero_local
-          python3 research/zero_local/run_seed.py "$INDEX" target/release/examples/zero_local out
+          python3 research/zero_local/run_seed.py "$INDEX" target/release/examples/zero_local out react-all
       - uses: actions/upload-artifact@v4
         if: always()
         with:

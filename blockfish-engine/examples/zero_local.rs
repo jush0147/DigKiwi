@@ -44,7 +44,8 @@ fn main() {
     let seed: u64 = args[0].parse().unwrap();
     let arm = &args[1];
     assert!(matches!(arm.as_str(), "A" | "B" | "C"));
-    let probe = args.get(2).map(String::as_str) == Some("probe");
+    let probe = args.iter().skip(2).any(|s| s == "probe");
+    let reactive = args.iter().skip(2).any(|s| s == "react");
     let mut reference = Vec::new();
     if probe {
         for line in io::stdin().lock().lines() {
@@ -76,7 +77,7 @@ fn main() {
     let mut status = "cap";
     println!(
         "{}",
-        json!({"args":[seed.to_string(),"100","0","zero",arm.clone()],"probe":probe})
+        json!({"args":[seed.to_string(),"100","0","zero",arm.clone()],"probe":probe,"reactive":reactive})
     );
     for turn in 0..260 {
         let snap = match st.snapshot() {
@@ -142,6 +143,39 @@ fn main() {
             let profile = prof::finish(mv.nodes_evaluated);
             inputs = mv.inputs;
             assert_eq!(inputs.pop(), Some(Input::HD));
+            if reactive && snap.hold.is_none() && inputs.first() == Some(&Input::Hold) {
+                // The Hold decision has been made from the original observation.
+                let mut post = st.clone();
+                assert!(post.hold());
+                let obs = post.snapshot().unwrap();
+                assert_eq!(&obs.queue[..5], &snap.queue[1..]);
+                assert_eq!(obs.hold, Some(snap.queue[0]));
+                let bit = 1u8 << blockfish::ai::fast::color_to_idx(obs.queue[5]);
+                assert_ne!(mask & bit, 0);
+                let rest = mask & !bit;
+                let revealed_mask = if rest == 0 { 127 } else { rest };
+                ai.beam_config.root_hold_used = true;
+                prof::begin();
+                let next = ai
+                    .search_with_ctx(
+                        &obs,
+                        GameContext {
+                            next_bag_mask: Some(revealed_mask),
+                            ..ctx
+                        },
+                    )
+                    .expect("a precommitted reachable placement exists");
+                let post_profile = prof::finish(next.nodes_evaluated);
+                ai.beam_config.root_hold_used = false;
+                let mut next_path = next.inputs;
+                assert_eq!(next_path.pop(), Some(Input::HD));
+                assert!(!next_path.contains(&Input::Hold));
+                record["after_hold"] = json!({"q":post.next(),"cur":post.current_piece_type(),"hold":post.held(),
+                    "mask":revealed_mask,"prior_path":format!("{:?}",inputs),"nodes":next.nodes_evaluated,
+                    "profile":post_profile});
+                inputs.truncate(1);
+                inputs.extend(next_path);
+            }
             record["proposal"] = json!(format!("{:?}", inputs));
             record["nodes"] = json!(mv.nodes_evaluated);
             record["profile"] = json!(profile);

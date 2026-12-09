@@ -8,6 +8,8 @@ import subprocess
 import sys
 
 index, binary, dest = int(sys.argv[1]), Path(sys.argv[2]).resolve(), Path(sys.argv[3])
+mode = sys.argv[4] if len(sys.argv)>4 else "original"
+assert mode in ("original","react","probe-react","react-all")
 dest.mkdir(parents=True, exist_ok=True)
 seed = int.from_bytes(hashlib.sha256(f"DigKiwi/zero-local/20261209/{index}".encode()).digest()[:8], "big")
 
@@ -15,6 +17,8 @@ seed = int.from_bytes(hashlib.sha256(f"DigKiwi/zero-local/20261209/{index}".enco
 def game(arm, probe=False):
     suffix = "-probe" if probe else ""
     cmd = ["prlimit", "--cpu=3000:3000", "--", binary, str(seed), arm]
+    if mode!="original" and arm!="A":
+        cmd.append("react")
     source = None
     if probe:
         cmd.append("probe")
@@ -40,6 +44,8 @@ def game(arm, probe=False):
 
 
 with concurrent.futures.ThreadPoolExecutor(3) as pool:
-    list(pool.map(game, "ABC"))
+    if mode!="probe-react":
+        list(pool.map(game, "BC" if mode=="react" else "ABC"))
 with concurrent.futures.ThreadPoolExecutor(2) as pool:
-    list(pool.map(lambda arm: game(arm, True), "BC"))
+    if mode!="react":
+        list(pool.map(lambda arm: game(arm, True), "BC"))
