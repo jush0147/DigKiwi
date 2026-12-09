@@ -117,6 +117,7 @@ version = "0.1.0"
 dependencies = [
  "argh",
  "block-stacker",
+ "libc",
  "log",
  "pretty_env_logger",
  "protobuf",

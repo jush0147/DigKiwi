@@ -1,0 +1,174 @@
+//! Full 100L, one single-threaded game per process. Optional matched-state
+//! probes run on the trajectory of A; only the recorded A inputs advance it.
+#[path = "support/formal.rs"]
+mod formal;
+use block_stacker::{Config, Ruleset, Stacker};
+use blockfish::{
+    ai::{zero_profile as prof, BagTracker, BeamConfig, FastAI, GameContext, SpatialValueModel},
+    Input, StackerExt,
+};
+use serde_json::{json, Value};
+use std::{
+    collections::HashSet,
+    env,
+    io::{self, BufRead},
+    sync::Arc,
+};
+
+fn path(s: &str) -> Vec<Input> {
+    s.trim_start_matches('[')
+        .trim_end_matches(']')
+        .split(", ")
+        .filter(|p| !p.is_empty())
+        .map(|p| match p {
+            "Left" => Input::Left,
+            "Right" => Input::Right,
+            "CW" => Input::CW,
+            "CCW" => Input::CCW,
+            "Rot180" => Input::Rot180,
+            "SD" => Input::SD,
+            "Hold" => Input::Hold,
+            _ => panic!("invalid input {}", p),
+        })
+        .collect()
+}
+
+fn main() {
+    let args: Vec<_> = env::args().skip(1).collect();
+    let seed: u64 = args[0].parse().unwrap();
+    let arm = &args[1];
+    assert!(matches!(arm.as_str(), "A" | "B" | "C"));
+    let probe = args.get(2).map(String::as_str) == Some("probe");
+    let mut reference = Vec::new();
+    if probe {
+        for line in io::stdin().lock().lines() {
+            let row: Value = serde_json::from_str(&line.unwrap()).unwrap();
+            if row.get("turn").is_some() {
+                reference.push(row);
+            }
+        }
+        assert!(!reference.is_empty());
+    }
+    let start = prof::cpu_us();
+    let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap();
+    model.prepare_fast();
+    let mut cfg = BeamConfig::default();
+    formal::configure(&mut cfg);
+    cfg.spatial_model = Some(Arc::new(model));
+    let mut ai = FastAI::new(cfg);
+    let mut tracker = BagTracker::new();
+    let mut st = Stacker::new(
+        Ruleset::jstris_180().into(),
+        Config::jstris_100l(Some(seed)),
+    );
+    let mut cleared = 0usize;
+    let mut pieces = 0usize;
+    let mut draws = 0;
+    let mut reveal = 6;
+    let mut seen = HashSet::new();
+    let mut prev = Vec::new();
+    let mut status = "cap";
+    println!(
+        "{}",
+        json!({"args":[seed.to_string(),"100","0","zero",arm.clone()],"probe":probe})
+    );
+    for turn in 0..260 {
+        let snap = match st.snapshot() {
+            Some(s) => s,
+            None => {
+                status = "topout";
+                break;
+            }
+        };
+        assert_eq!(snap.queue.len(), 6);
+        if turn > 0 {
+            assert_eq!(prev[reveal..], snap.queue[..6 - reveal]);
+        }
+        let mask = tracker.observe(snap.hold, &snap.queue);
+        draws += reveal;
+        assert_eq!(mask.count_ones() as usize, 7 - draws % 7);
+        let g = st.garbage_rows();
+        let remaining = 100 - cleared;
+        assert!(g <= 9 && g <= remaining && g > 0);
+        let terminal = g == remaining;
+        let plan = if arm == "A" { remaining } else { g };
+        ai.beam_config.simulate_cheese_spawn = arm == "A";
+        ai.beam_config.suppress_finite_shortcuts = arm == "B" && !terminal;
+        let mut rows = [0u16; 20];
+        for ((r, c), _) in st.matrix() {
+            rows[r as usize] |= 1 << c;
+        }
+        let mut record = json!({"turn":turn,"remaining":remaining,"g":g,"plan":plan,"terminal":terminal,
+            "rows":rows,"deadline":st.deadline(),"spawned":st.garbage_spawned(),"cur":st.current_piece_type(),
+            "hold":st.held(),"q":st.next(),"mask":mask,"draws":draws});
+        if probe {
+            for key in [
+                "rows",
+                "deadline",
+                "remaining",
+                "g",
+                "spawned",
+                "cur",
+                "hold",
+                "q",
+                "mask",
+                "draws",
+            ] {
+                assert_eq!(record[key], reference[turn][key]);
+            }
+        }
+        let sampled = !probe || seen.insert((g, terminal));
+        let mut inputs = Vec::new();
+        if sampled {
+            let ctx = GameContext {
+                garbage_rows: Some(g as u16),
+                remaining_garbage: Some(plan as u16),
+                next_bag_mask: Some(mask),
+            };
+            prof::begin();
+            let mv = match ai.search_with_ctx(&snap, ctx) {
+                Some(m) => m,
+                None => {
+                    status = "no_move";
+                    break;
+                }
+            };
+            let profile = prof::finish(mv.nodes_evaluated);
+            inputs = mv.inputs;
+            assert_eq!(inputs.pop(), Some(Input::HD));
+            record["proposal"] = json!(format!("{:?}", inputs));
+            record["nodes"] = json!(mv.nodes_evaluated);
+            record["profile"] = json!(profile);
+        }
+        if probe {
+            inputs = path(reference[turn]["path"].as_str().unwrap());
+        }
+        record["path"] = json!(format!("{:?}", inputs));
+        if sampled {
+            println!("{}", record);
+        }
+        prev = snap.queue;
+        reveal = 1 + usize::from(snap.hold.is_none() && inputs.first() == Some(&Input::Hold));
+        st.run(inputs);
+        cleared += st.hard_drop().1;
+        pieces += 1;
+        if st.is_top_out() {
+            status = "topout";
+            break;
+        }
+        if cleared == 100 {
+            status = "finish";
+            break;
+        }
+    }
+    let mut usage = std::mem::MaybeUninit::<libc::rusage>::uninit();
+    assert_eq!(
+        unsafe { libc::getrusage(libc::RUSAGE_SELF, usage.as_mut_ptr()) },
+        0
+    );
+    println!(
+        "{}",
+        json!({"status":status,"pieces":pieces,"cleared":cleared,"cpu_us":prof::cpu_us()-start,
+        "peak_kib":unsafe{usage.assume_init()}.ru_maxrss})
+    );
+}

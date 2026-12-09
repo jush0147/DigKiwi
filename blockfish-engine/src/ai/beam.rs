@@ -176,6 +176,8 @@ pub struct BeamConfig {
     pub bag_det_extend: bool,
     pub fog_spawn: bool,
     pub endgame_solver: bool,
+    /// The finite task is a surrogate before the physical endgame. Keep regular search gates.
+    pub suppress_finite_shortcuts: bool,
     /// Optional visible-garbage geometry residual, in centipieces.
     pub cap_geometry: Option<CapGeometry>,
     /// Expand the last known piece when running the visible-only beam.
@@ -240,6 +242,7 @@ impl Default for BeamConfig {
             bag_det_extend: false,
             fog_spawn: false,
             endgame_solver: false,
+            suppress_finite_shortcuts: false,
             cap_geometry: None,
             spend_known_hand: false,
             rollout_per_root: 1,
@@ -441,9 +444,9 @@ impl BeamSearcher {
             .remaining_garbage
             .unwrap_or(garbage_rows)
             .max(garbage_rows);
-        let is_endgame_exact = cfg.endgame_solver && rem_g0 > 0 && rem_g0 == garbage_rows && rem_g0 <= 9;
+        let is_endgame_exact = !cfg.suppress_finite_shortcuts && cfg.endgame_solver && rem_g0 > 0 && rem_g0 == garbage_rows && rem_g0 <= 9;
         let is_pure_endgame =
-            is_endgame_exact || (cfg.endgame_wide && rem_g0 <= 9 && rem_g0 == garbage_rows);
+            is_endgame_exact || (!cfg.suppress_finite_shortcuts && cfg.endgame_wide && rem_g0 <= 9 && rem_g0 == garbage_rows);
         let eff_beam_width = if is_endgame_exact {
             cfg.beam_width.max(360)
         } else if is_pure_endgame {
@@ -515,7 +518,11 @@ impl BeamSearcher {
             crn_seed = crn_seed.rotate_left(7) ^ (root_board.data[r] as u64);
         }
 
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::flags(is_endgame_exact, is_pure_endgame, target_depth);
         if is_endgame_exact {
+            #[cfg(feature = "zero-profile")]
+            super::zero_profile::stage("ds_known", 0);
             if let Some(res) = self.solve_endgame_ds(
                 shtb,
                 snapshot,
@@ -531,6 +538,8 @@ impl BeamSearcher {
             }
         }
 
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::stage("beam", 0);
         let mut nodes_evaluated = 0usize;
         let mut best_goal: Option<(usize, u16, i64)> = None; // (depth, root_idx, rating)
 
@@ -1191,7 +1200,9 @@ impl BeamSearcher {
 
         // Stage 4: Root-Level CRN-PIMC (evaluate top candidate roots directly from depth 1 across
         // W deterministic (hole-stream, bag-tail) worlds with true Cheese spawn at every step).
-        let skip_root_pimc = is_endgame_exact || (rem_g0 <= (total_known as u16) && rem_g0 == garbage_rows);
+        let skip_root_pimc = is_endgame_exact || (!cfg.suppress_finite_shortcuts && rem_g0 <= (total_known as u16) && rem_g0 == garbage_rows);
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::gate(skip_root_pimc, best_goal.is_some());
         if cfg.root_pimc_worlds > 0
             && cfg.root_pimc_horizon > 0
             && total_known > 1
@@ -1257,6 +1268,8 @@ impl BeamSearcher {
             }
 
             if active_roots.len() > 1 {
+                #[cfg(feature = "zero-profile")]
+                super::zero_profile::stage("pimc", nodes_evaluated);
                 let w_cnt = if self.oracle_future_pieces.is_some()
                     && self.oracle_future_holes.is_some()
                 {
@@ -1370,6 +1383,9 @@ impl BeamSearcher {
                     }
                     world_end_bags[w] = bag;
 
+                    if rem_g0 == garbage_rows && !cfg.simulate_cheese_spawn {
+                        continue;
+                    }
                     let mut h_rng = w_rng ^ 0xD6E8FEB86659FD93;
                     if let Some(ref oh) = self.oracle_future_holes {
                         for k in 0..48 {
@@ -2866,6 +2882,8 @@ impl BeamSearcher {
             }
         }
 
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::stage("ds_worlds", nodes_evaluated);
         // Step 2: Not finishable within known queue -> CRN bag-stratified DS endgame solver
         let mut root_order: Vec<(u16, i64)> = (0..n_roots)
             .filter(|&ri| root_best_prog[ri] != i64::MAX)
@@ -3698,6 +3716,8 @@ impl BeamSearcher {
             b.data[dst_r] = 0xFC00 | (0x3FF & !(1u16 << hole));
         }
         b.rows = (old_rows + num) as u8;
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::increment(4, num as u64);
         b.garbage_rows = (g + num) as u8;
         true
     }

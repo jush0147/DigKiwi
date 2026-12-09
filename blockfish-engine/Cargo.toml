@@ -30,6 +30,7 @@ path = "src/bin/service.rs"
 required-features = ["service"]
 
 [features]
+zero-profile = ["libc"]
 default = []
 gen-shtb = ["block-stacker"]
 protos = ["protobuf", "protoc-rust"]
@@ -38,6 +39,7 @@ service = ["protos", "pretty_env_logger"]
 slow-tests = []
 
 [dependencies]
+libc = { version = "0.2", optional = true }
 thiserror = "1.0"
 log = "0.4.8"
 red_union_find = "0.2.5"
@@ -54,3 +56,6 @@ optional = true
 
 [build-dependencies]
 protoc-rust = { version = "2.20", optional = true }
+[[example]]
+name = "zero_local"
+required-features = ["block-stacker", "zero-profile"]

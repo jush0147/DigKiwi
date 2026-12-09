@@ -40,6 +40,8 @@ pub fn extract_spatial_features_ex(
     active_bits: &mut [u16; SPARSE_DIM],
     dense: &mut [f32; DENSE_DIM],
 ) -> usize {
+    #[cfg(feature = "zero-profile")]
+    if rem_garbage != u16::from(board.garbage_rows) { super::zero_profile::increment(3, 1); }
     dense.fill(0.0);
     let mut n_act = 0usize;
 
@@ -1340,6 +1342,8 @@ impl SpatialValueModel {
         dense: &[f32; DENSE_DIM],
         lin: f32,
     ) -> f32 {
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::prediction(1);
         debug_assert!(self.fast_ready && self.has_mlp);
         let ah1 = self.active_h1;
         let ah2 = self.active_h2;
@@ -1395,6 +1399,8 @@ impl SpatialValueModel {
         active_bits: &[u16],
         dense: &[f32; DENSE_DIM],
     ) -> f32 {
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::prediction(2);
         if self.fast_ready && !self.has_mlp {
             return self.predict_linear_extracted(active_bits, dense);
         }
@@ -1484,6 +1490,8 @@ impl SpatialValueModel {
         active_bits: &[u16],
         dense: &[f32; DENSE_DIM],
     ) -> f32 {
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::prediction(0);
         let mut lin = if self.fast_ready { self.fast_lin_bias } else { self.lin_bias };
         for &bit in active_bits {
             lin += self.lin_sparse[bit as usize];

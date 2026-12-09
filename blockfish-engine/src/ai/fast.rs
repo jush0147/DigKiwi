@@ -298,6 +298,8 @@ impl FastBoard {
             self.data[r] = EMPTY_ROW | (0x3FF & !(1u16 << hole));
         }
         self.rows = (old_rows + num) as u8;
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::increment(4, num as u64);
         self.garbage_rows = (g + num) as u8;
         true
     }

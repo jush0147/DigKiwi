@@ -1,4 +1,6 @@
 //! CPU paired trial. Run from the repository root. stdout is a JSONL replay.
+#[path = "support/formal.rs"]
+mod formal;
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::{BagTracker, BeamConfig, CapGeometry, FastAI, GameContext, SpatialValueModel},
@@ -136,23 +138,7 @@ fn main() {
         "safe" => Some(CapGeometry::SafeColumns),
         _ => None,
     };
-    cfg.rollout_top_k = 0;
-    cfg.beam_width = 80;
-    cfg.max_per_root = 16;
-    cfg.bag_det_extend = true;
-    cfg.simulate_cheese_spawn = true;
-    cfg.jstris_official_rules = true;
-    cfg.root_pimc_prescreen_worlds = 0;
-    cfg.root_pimc_roots = 32;
-    cfg.root_pimc_fine_roots = 10;
-    cfg.root_pimc_worlds = 16;
-    cfg.root_pimc_horizon = 10;
-    cfg.root_pimc_width = 36;
-    cfg.root_pimc_margin = 500;
-    cfg.root_pimc_weight_pct = 100;
-    cfg.root_pimc_cvar_pct = 25;
-    cfg.exact_mlp_bound = true;
-    cfg.no_hallucinated_goal = true;
+    formal::configure(&mut cfg);
     match args[3].as_str() {
         "formal" => cfg.endgame_solver = true,
         "visible" => {

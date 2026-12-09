@@ -1,0 +1,33 @@
+name: Astra zero-training 100L control
+on:
+  push:
+    branches: [research/astra-codex-local-experts]
+    paths: [.github/workflows/astra-zero-local.yml]
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        seed_index: [1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.75.0
+      - name: Build and run paired full games and matched-state probes
+        env:
+          RUSTFLAGS: -C target-cpu=x86-64-v3
+          INDEX: ${{ matrix.seed_index }}
+        run: |
+          mkdir -p out
+          lscpu > "out/cpu-${INDEX}.txt"
+          cargo build --locked --release -p blockfish --features block-stacker,zero-profile --example zero_local
+          python3 research/zero_local/run_seed.py "$INDEX" target/release/examples/zero_local out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zero-local-${{ matrix.seed_index }}
+          path: out/
+          retention-days: 14

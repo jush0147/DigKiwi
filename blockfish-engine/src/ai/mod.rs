@@ -12,6 +12,8 @@ mod eval;
 pub mod fast;
 pub mod fast_eval;
 pub mod spatial_val;
+#[cfg(feature = "zero-profile")]
+pub mod zero_profile;
 mod state;
 
 pub use beam::{BagTracker, BeamConfig, CapGeometry, BeamResult, BeamSearcher, GameContext};
