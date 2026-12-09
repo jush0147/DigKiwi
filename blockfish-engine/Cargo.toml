@@ -60,3 +60,7 @@ protoc-rust = { version = "2.20", optional = true }
 [[example]]
 name = "zero_local"
 required-features = ["block-stacker", "zero-profile"]
+
+[[example]]
+name = "finite_duel"
+required-features = ["block-stacker", "zero-profile"]

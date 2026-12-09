@@ -45,7 +45,7 @@ fn parse_path(path: &str) -> Vec<Input> {
 }
 
 // Independent execution of the recorded inputs, with no policy or search.
-fn verify_replay() {
+fn verify_replay(expect_cap: bool) {
     let stdin = io::stdin();
     let mut lines = stdin
         .lock()
@@ -63,10 +63,15 @@ fn verify_replay() {
     for t in lines {
         assert!(!ended);
         if t.get("status").is_some() {
-            assert_eq!(t["status"], "finish");
+            assert_eq!(t["status"], if expect_cap { "cap" } else { "finish" });
             assert_eq!(t["pieces"], json!(locks - prefix));
             assert_eq!(t["cleared"], json!(cleared));
-            assert_eq!(cleared, goal);
+            if expect_cap {
+                assert_eq!(locks - prefix, 48);
+                assert!(cleared < goal);
+            } else {
+                assert_eq!(cleared, goal);
+            }
             assert!(!st.is_top_out());
             ended = true;
             continue;
@@ -88,8 +93,8 @@ fn verify_replay() {
 
 fn main() {
     let args: Vec<_> = env::args().skip(1).collect();
-    if args == ["--replay"] {
-        verify_replay();
+    if args == ["--replay"] || args == ["--replay-cap"] {
+        verify_replay(args == ["--replay-cap"]);
         return;
     }
     let natural = args.get(5).map(String::as_str) == Some("natural");
