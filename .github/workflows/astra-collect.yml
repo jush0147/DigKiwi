@@ -1,0 +1,41 @@
+name: Archive completed Astra CPU measurements
+on:
+  push:
+    branches: [research/astra-codex-local-experts]
+    paths: [.github/workflows/astra-collect.yml]
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48199739584
+          pattern: zero-local-*
+          merge-multiple: true
+          path: research/zero_local/raw
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48200405967
+          pattern: zero-local-*
+          merge-multiple: true
+          path: research/zero_local/react
+      - run: |
+          for dir in raw react; do
+            for i in {1..7}; do
+              for x in A B C B-probe C-probe; do
+                gzip -t "research/zero_local/$dir/$i-$x.jsonl.gz"
+              done
+            done
+          done
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/zero_local/{raw,react}
+          git commit -m 'Archive seven paired runner shards for each hold timing'
+          git push origin HEAD:refs/heads/research/astra-codex-local-experts
