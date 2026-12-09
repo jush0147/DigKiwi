@@ -68,3 +68,7 @@ required-features = ["block-stacker", "zero-profile"]
 [[example]]
 name = "known_window"
 required-features = ["block-stacker", "zero-profile"]
+
+[[example]]
+name = "window_count"
+required-features = ["block-stacker"]
