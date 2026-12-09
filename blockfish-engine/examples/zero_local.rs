@@ -206,9 +206,18 @@ fn main() {
         unsafe { libc::getrusage(libc::RUSAGE_SELF, usage.as_mut_ptr()) },
         0
     );
+    // VmHWM measures the current Linux process image after exec.
+    let status_text = std::fs::read_to_string("/proc/self/status").unwrap();
+    let peak_image_kib: u64 = status_text
+        .lines()
+        .find_map(|line| line.strip_prefix("VmHWM:"))
+        .and_then(|line| line.split_whitespace().next())
+        .unwrap()
+        .parse()
+        .unwrap();
     println!(
         "{}",
         json!({"status":status,"pieces":pieces,"cleared":cleared,"cpu_us":prof::cpu_us()-start,
-        "peak_kib":unsafe{usage.assume_init()}.ru_maxrss})
+        "image_peak_kib":peak_image_kib,"peak_kib":unsafe{usage.assume_init()}.ru_maxrss})
     );
 }

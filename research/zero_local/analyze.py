@@ -15,20 +15,20 @@ ROOT = Path(__file__).resolve().parent
 ARMS = "ABC"
 
 
-def load(index, arm, probe=False):
+def load(folder, index, arm, probe=False):
     suffix = "-probe" if probe else ""
-    with gzip.open(ROOT / "raw" / f"{index}-{arm}{suffix}.jsonl.gz", "rt") as stream:
+    with gzip.open(folder / f"{index}-{arm}{suffix}.jsonl.gz", "rt") as stream:
         return list(map(json.loads, stream))
 
 
-def save(name, rows):
-    with (ROOT / name).open("w", newline="") as stream:
+def save(folder, name, rows):
+    with (folder / name).open("w", newline="") as stream:
         writer = csv.DictWriter(stream, rows[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
 
-def count(t, arm):
+def single_count(t, arm):
     p = t["profile"]
     assert t["plan"] == (t["remaining"] if arm == "A" else t["g"])
     assert t["terminal"] == (t["remaining"] == t["g"])
@@ -49,6 +49,19 @@ def count(t, arm):
                 ds_worlds=int("ds_worlds" in stages))
 
 
+def count(t, arm):
+    report = Counter(single_count(t, arm))
+    post = t.get("after_hold")
+    report.update(searches=1, reveal_calls=0, reveal_us=0, reveal_changed_path=0)
+    if post is not None:
+        extra = single_count({**t, **post},arm)
+        extra.pop("locks")
+        report.update(extra)
+        report.update(searches=1, reveal_calls=1, reveal_us=extra["search_us"],
+                      reveal_changed_path=int(post["prior_path"] != t["proposal"]))
+    return report
+
+
 def interval(values):
     rng = random.Random(100913)
     draws = sorted(stat.mean(rng.choices(values,k=len(values))) for _ in range(10000))
@@ -58,19 +71,33 @@ def interval(values):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("binary", type=Path)
+    parser.add_argument("--control", action="store_true", help="both local policies use original lock timing")
     args = parser.parse_args()
+    folder = ROOT / ("raw" if args.control else "react")
+    outdir = ROOT / "control" if args.control else ROOT
+    outdir.mkdir(exist_ok=True)
     games, matches, milestones = [], [], []
     per_g, stages, branches = defaultdict(Counter), defaultdict(Counter), defaultdict(Counter)
+    # A separate uninstrumented build of the parent decision engine.
+    with gzip.open(ROOT / "reference-f603261.jsonl.gz", "rt") as stream:
+        baseline = list(map(json.loads, stream))
+    instrumented = load(folder, 0, "A")
+    assert len(baseline) == len(instrumented)
+    for original, measured in zip(baseline[1:-1], instrumented[1:-1]):
+        for key in ("turn","rows","deadline","cur","hold","q","g","remaining","draws","mask","spawned","nodes","path"):
+            assert original[key] == measured[key]
+    for key in ("status","pieces","cleared"):
+        assert baseline[-1][key] == instrumented[-1][key]
     for index in range(8):
-        reference_seed = load(index, "A")[0]["args"][0]
+        reference_seed = load(folder, index, "A")[0]["args"][0]
         for arm in ARMS:
-            data = load(index, arm)
+            data = load(folder, index, arm)
             assert data[0]["args"][0] == reference_seed
             payload = {"game": data}
             side = {}
             if arm == "A":
                 for other in "BC":
-                    other_data = load(index, other, True)
+                    other_data = load(folder, index, other, True)
                     assert other_data[-1]["status"] == data[-1]["status"]
                     payload[other] = other_data
                     side[other] = {r["turn"]: r for r in other_data[1:-1]}
@@ -90,7 +117,7 @@ def main():
                 total.update(metrics)
                 per_g[arm,t["g"]].update(metrics)
                 branches[arm,int(t["terminal"])].update(metrics)
-                for stage,us,n,(lin,res,full,nonlocal_calls,spawned) in t["profile"]["stages"]:
+                for stage,us,n,(lin,res,full,nonlocal_calls,spawned) in (t["profile"]["stages"] + t.get("after_hold",{}).get("profile",{}).get("stages",[])):
                     stages[arm,stage].update(calls=1,cpu_us=us,nodes=n,linear=lin+full,mlp=res+full,
                                               nonlocal_calls=nonlocal_calls,spawned=spawned)
                 if 100-t["remaining"]+out["dig"] >= at:
@@ -108,11 +135,11 @@ def main():
             games.append(dict(index=index,seed=reference_seed,arm=arm,status=end["status"],
                               pieces=end["pieces"],cleared=end["cleared"],cpu_s=end["cpu_us"]/1e6,
                               peak_mib=end["peak_kib"]/1024,**total))
-    save("games.csv",games)
-    save("same_state.csv",matches)
-    save("milestones.csv",milestones)
+    save(outdir, "games.csv",games)
+    save(outdir, "same_state.csv",matches)
+    save(outdir, "milestones.csv",milestones)
     for filename,mapping,label in [("visible",per_g,"g"),("stages",stages,"stage"),("branches",branches,"terminal")]:
-        save(f"{filename}.csv",[{"arm":k[0],label:k[1],**v} for k,v in sorted(mapping.items())])
+        save(outdir, f"{filename}.csv",[{"arm":k[0],label:k[1],**v} for k,v in sorted(mapping.items())])
     summary={"arms":{},"paired":{}}
     for arm in ARMS:
         rows=[r for r in games if r["arm"]==arm]
@@ -121,7 +148,8 @@ def main():
         mean=lambda key:stat.mean(r[key] for r in rows)
         summary["arms"][arm]=dict(status=dict(Counter(r["status"] for r in rows)),pcs=pcs,
             avg=stat.mean(pcs) if pcs else None,p10=pcs[math.ceil(.1*len(pcs))-1] if pcs else None,
-            hit161=sum(p<=161 for p in pcs),cpu_game=mean("cpu_s"),
+            hit161=sum(p<=161 for p in pcs),
+            left_tail={str(k):sum(p<=k for p in pcs) for k in (161,180,185,190)},cpu_game=mean("cpu_s"),
             search_ms_per_lock=sum(r["search_us"] for r in rows)/locks/1000,
             cpu_ms_per_lock=1000*sum(r["cpu_s"] for r in rows)/locks,
             peak_mib=mean("peak_mib"),max_mib=max(r["peak_mib"] for r in rows),
@@ -135,7 +163,7 @@ def main():
             ci=interval(diffs) if diffs else None,wins=sum(d<0 for d in diffs),ties=diffs.count(0),
             losses=sum(d>0 for d in diffs),cpu_ratio=math.exp(stat.mean(ratios)),
             cpu_ratio_ci=list(map(math.exp,interval(ratios))))
-    (ROOT/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+    (outdir/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
 
 
 if __name__=="__main__":

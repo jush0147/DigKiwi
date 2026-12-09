@@ -80,6 +80,9 @@ pub(crate) fn gate(skip: bool, goal: bool) {
 pub(crate) fn stage(name: &'static str, nodes: usize) {
     TRACE.with(|t| {
         let mut t = t.borrow_mut();
+        if t.current.is_empty() {
+            return;
+        }
         let now = cpu_us();
         let row = (
             t.current,

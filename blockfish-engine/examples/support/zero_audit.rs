@@ -24,6 +24,28 @@ fn apply(st: &mut Stacker, p: &str) -> Value {
            "deadline":st.deadline(),"topout":st.is_top_out()})
 }
 
+fn check_hold(t: &Value, st: &Stacker, mask: u8, reactive: bool) {
+    let proposed = t["proposal"].as_str().unwrap();
+    let did_empty_hold = st.held().is_none() && proposed.starts_with("[Hold");
+    assert_eq!(t.get("after_hold").is_some(), reactive && did_empty_hold);
+    if let Some(observation) = t.get("after_hold") {
+        let mut post = st.clone();
+        assert!(post.hold());
+        assert_eq!(observation["q"], json!(post.next()));
+        assert_eq!(observation["hold"], json!(post.held()));
+        assert_eq!(observation["cur"], json!(post.current_piece_type()));
+        assert!(observation["prior_path"]
+            .as_str()
+            .unwrap()
+            .starts_with("[Hold"));
+        let bit = 1u8 << "IOTSZJL".find(*post.next().last().unwrap()).unwrap();
+        assert_ne!(mask & bit, 0);
+        let rest = mask & !bit;
+        assert_eq!(observation["mask"], if rest == 0 { 127 } else { rest });
+        assert_eq!(proposed.matches("Hold").count(), 1);
+    }
+}
+
 pub fn run() {
     let input: Value = serde_json::from_reader(io::stdin()).unwrap();
     let run = input["game"].as_array().unwrap();
@@ -69,6 +91,7 @@ pub fn run() {
         assert_eq!(t["spawned"], st.garbage_spawned());
         assert_eq!(t["rows"], json!(rows(&st)));
         assert_eq!(t["deadline"], json!(st.deadline()));
+        check_hold(t, &st, bag, run[0]["reactive"].as_bool().unwrap_or(false));
         let start = st.clone();
         let p = t["path"].as_str().unwrap();
         reveal = 1 + usize::from(st.held().is_none() && p.starts_with("[Hold"));
@@ -81,6 +104,12 @@ pub fn run() {
             let mut outcomes = vec![actual.clone()];
             for arm in ["B", "C"] {
                 let other = pair[arm];
+                check_hold(
+                    other,
+                    &start,
+                    bag,
+                    input[arm][0]["reactive"].as_bool().unwrap_or(false),
+                );
                 for k in [
                     "turn",
                     "mask",
