@@ -333,6 +333,9 @@ pub struct BeamSearcher {
     last_bag_mask: u8,
     oracle_future_pieces: Option<Vec<u8>>,
     oracle_future_holes: Option<Vec<u16>>,
+    last_branch: &'static str,
+    last_s1_nodes: usize,
+    last_pimc_nodes: usize,
 }
 
 impl BeamSearcher {
@@ -367,6 +370,9 @@ impl BeamSearcher {
             last_bag_mask: 0x7F,
             oracle_future_pieces: None,
             oracle_future_holes: None,
+            last_branch: "none",
+            last_s1_nodes: 0,
+            last_pimc_nodes: 0,
         }
     }
 
@@ -387,6 +393,10 @@ impl BeamSearcher {
 
     pub fn last_top_leaf_info(&self) -> &[(u16, u16, i64, u8, u8)] {
         &self.last_top_leaves
+    }
+
+    pub fn last_search_stats(&self) -> (&'static str, usize, usize) {
+        (self.last_branch, self.last_s1_nodes, self.last_pimc_nodes)
     }
 
     pub fn diverse_beam_leaves(&self, max_siblings: usize) -> Vec<(FastBoard, Option<u8>, u16, u8)> {
@@ -1183,6 +1193,14 @@ impl BeamSearcher {
             }
         }
 
+        self.last_s1_nodes = nodes_evaluated;
+        self.last_pimc_nodes = 0;
+        self.last_branch = if best_goal.is_some() {
+            "s1_goal_only"
+        } else {
+            "s1_only"
+        };
+
         // Stage 4: Root-Level CRN-PIMC (evaluate top candidate roots directly from depth 1 across
         // W deterministic (hole-stream, bag-tail) worlds with true Cheese spawn at every step).
         let skip_root_pimc = !cfg.force_root_pimc
@@ -1195,6 +1213,7 @@ impl BeamSearcher {
             && !skip_root_pimc
             && (candidates.len() > 1 || self.unique_root_idxs.len() > 1)
         {
+            self.last_branch = "s1_plus_pimc";
             if cfg.root_pimc_prescreen_worlds > 0 && self.unique_root_idxs.len() > candidates.len() {
                 let tail_base = candidates.last().map_or(0, |x| x.1) + 500;
                 let min_d1 = self.unique_root_idxs.iter().map(|x| x.1).min().unwrap_or(0);
@@ -2042,6 +2061,7 @@ impl BeamSearcher {
                 candidates.extend_from_slice(&reranked_list);
                 candidates.extend_from_slice(&rest_list);
             }
+            self.last_pimc_nodes = nodes_evaluated.saturating_sub(self.last_s1_nodes);
         }
 
         self.last_top.clear();
@@ -2806,6 +2826,7 @@ impl BeamSearcher {
             }
         }
 
+        let s1_ds_nodes = nodes_evaluated;
         if let Some((wp, res_cells, _, win_ri)) = best_win {
             let fp = self.root_places[win_ri as usize];
             if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
@@ -2815,6 +2836,9 @@ impl BeamSearcher {
                 let c = idx_to_color(fp.color_idx as usize).as_char();
                 self.last_top
                     .push((c, fp.norm_i, fp.norm_j, fp.tf.2 as u8, fp.did_hold, rating));
+                self.last_branch = "solve_endgame_ds_win";
+                self.last_s1_nodes = s1_ds_nodes;
+                self.last_pimc_nodes = 0;
                 return Some(BeamResult {
                     best_place: fp,
                     inputs,
@@ -2962,6 +2986,9 @@ impl BeamSearcher {
         for &(ri, sc) in &scored_roots {
             let fp = self.root_places[ri as usize];
             if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                self.last_branch = "solve_endgame_ds_crn";
+                self.last_s1_nodes = s1_ds_nodes;
+                self.last_pimc_nodes = nodes_evaluated.saturating_sub(s1_ds_nodes);
                 return Some(BeamResult {
                     best_place: fp,
                     inputs,

@@ -194,4 +194,8 @@ impl FastAI {
         self.searcher
             .search(&self.shape_table, snapshot, ctx, &self.beam_config)
     }
+
+    pub fn last_search_stats(&self) -> (&'static str, usize, usize) {
+        self.searcher.last_search_stats()
+    }
 }
