@@ -1,0 +1,485 @@
+//! Replay an archived opening and solve the entire remaining finite task independently.
+use block_stacker::{Config, Ruleset, Stacker};
+use blockfish::ai::{
+    fast::{color_to_idx, idx_to_color, FastBoard, FastPlace, FastPlaceGen, FastShapeTable},
+    zero_profile::cpu_us,
+    Snapshot,
+};
+use blockfish::{finesse::FinesseFinder, shape, Input, StackerExt};
+use serde_json::{json, Value};
+use std::{
+    collections::HashSet,
+    io::{self, BufRead},
+    rc::Rc,
+};
+
+#[derive(Clone)]
+struct Node {
+    board: FastBoard,
+    pos: usize,
+    hold: Option<u8>,
+    plan: Vec<FastPlace>,
+}
+
+impl Node {
+    fn key(&self) -> (u8, usize) {
+        (self.board.garbage_rows, self.plan.len())
+    }
+}
+
+struct Search {
+    gen: FastPlaceGen,
+    shapes: FastShapeTable,
+    nodes: usize,
+    width: usize,
+}
+
+// None at the cursor denotes an unrevealed current. Only a previously
+// known held piece can then be locked, by committing a swap.
+fn sources(
+    pos: usize,
+    hold: Option<u8>,
+    q: &[u8],
+    used: bool,
+) -> Vec<(u8, bool, usize, Option<u8>)> {
+    let cur = q.get(pos).copied();
+    let mut out = Vec::new();
+    if let Some(p) = cur {
+        out.push((p, false, pos + 1, hold));
+    }
+    if !used {
+        if let Some(p) = hold {
+            out.push((p, true, pos + 1, cur));
+        } else if let (Some(p), Some(h)) = (q.get(pos + 1), cur) {
+            out.push((*p, true, pos + 2, Some(h)));
+        }
+    }
+    out
+}
+
+fn same(a: &FastPlace, b: &FastPlace) -> bool {
+    a.did_hold == b.did_hold
+        && a.color_idx == b.color_idx
+        && a.norm_i == b.norm_i
+        && a.norm_j == b.norm_j
+        && a.tf.2 == b.tf.2
+}
+
+impl Search {
+    fn children(&mut self, n: &Node, q: &[u8], used: bool) -> Vec<Node> {
+        let mut out = Vec::new();
+        for (piece, swap, pos, hold) in sources(n.pos, n.hold, q, used) {
+            let mut places = Vec::new();
+            self.gen
+                .generate_for_state(&self.shapes, &n.board, Some(piece), None, &mut places);
+            self.nodes += places.len();
+            for mut fp in places {
+                fp.did_hold = swap;
+                let mut board = n.board;
+                let orient = &self.shapes.shapes[piece as usize].orients[fp.tf.2 as usize];
+                // Keep candidate witnesses below spawn/deadline ambiguity.
+                if fp.norm_i + orient.mat_rows as i16 > 18 {
+                    continue;
+                }
+                board.place_and_sift(orient, fp.norm_i, fp.norm_j);
+                let mut plan = n.plan.clone();
+                plan.push(fp);
+                out.push(Node {
+                    board,
+                    pos,
+                    hold,
+                    plan,
+                });
+            }
+        }
+        out
+    }
+
+    fn extend(&mut self, start: Node, q: &[u8], used: bool) -> Option<Node> {
+        let mut best = if start.plan.is_empty() {
+            None
+        } else {
+            Some(start.clone())
+        };
+        let root = start.clone();
+        let mut deepest = None;
+        let mut layer = vec![start];
+        while !layer.is_empty() {
+            let mut next = Vec::new();
+            let mut seen = HashSet::new();
+            for n in layer {
+                if n.board.garbage_rows == 0 {
+                    continue;
+                }
+                let blocked = used && n.plan.is_empty();
+                for c in self.children(&n, q, blocked) {
+                    if seen.insert((c.board, c.pos, c.hold)) {
+                        next.push(c);
+                    }
+                }
+            }
+            next.sort_by_cached_key(|c| (c.board.garbage_rows, rating(&c.board)));
+            if let Some(first) = next.first() {
+                deepest = first.plan.first().copied();
+                if best.as_ref().map_or(true, |b| first.key() < b.key()) {
+                    best = Some(first.clone());
+                }
+                if first.board.garbage_rows == 0 {
+                    break;
+                }
+            }
+            next.truncate(self.width);
+            layer = next;
+        }
+        // No productive route was found. Use the first setup placement of
+        // the deepest surviving line; only commit this single fallback lock.
+        if root.plan.is_empty()
+            && best
+                .as_ref()
+                .map_or(false, |b| b.board.garbage_rows == root.board.garbage_rows)
+        {
+            let fp = deepest?;
+            return self
+                .children(&root, q, used)
+                .into_iter()
+                .find(|c| same(&c.plan[0], &fp));
+        }
+        best
+    }
+
+    fn choose(
+        &mut self,
+        snap: &Snapshot,
+        g: u16,
+        used: bool,
+        saved: &mut Vec<FastPlace>,
+        rec: &mut Value,
+        deadline: &[char],
+    ) -> Option<FastPlace> {
+        let q: Vec<u8> = snap.queue.iter().map(|&c| color_to_idx(c) as u8).collect();
+        let root = Node {
+            board: FastBoard::from_basic_matrix(&snap.matrix, g),
+            pos: 0,
+            hold: snap.hold.map(|c| color_to_idx(c) as u8),
+            plan: vec![],
+        };
+        let mut incumbent = root.clone();
+        for fp in saved.iter() {
+            let blocked = used && incumbent.plan.is_empty();
+            incumbent = self
+                .children(&incumbent, &q, blocked)
+                .into_iter()
+                .find(|c| same(c.plan.last().unwrap(), fp))
+                .expect("previously verified suffix must remain executable");
+        }
+        let old_key = incumbent.key();
+        let old = if saved.is_empty() {
+            None
+        } else {
+            self.extend(incumbent, &q, false)
+        };
+        let fresh = self.extend(root.clone(), &q, used);
+        let fresh_key = fresh.as_ref().map(Node::key);
+        let old_extended = old.as_ref().map(Node::key);
+        let keep = old
+            .as_ref()
+            .map_or(false, |o| fresh_key.map_or(true, |k| o.key() <= k));
+        let chosen = if keep { old.unwrap() } else { fresh? };
+        let keys = verify_plan(&root, &chosen, &q, used, deadline, &self.shapes);
+        let digs = g as u8 - chosen.board.garbage_rows;
+        let non_o = q
+            .iter()
+            .copied()
+            .chain(root.hold)
+            .filter(|&p| idx_to_color(p as usize).as_char() != 'O')
+            .count();
+        let upper = (g as usize).min(non_o);
+        // Adjacent distinct single-hole rows imply <=1 garbage line per lock.
+        let certified = usize::from(digs) == upper && chosen.plan.len() == upper;
+        let entry = json!({"old":old_key,"extended":old_extended,"fresh":fresh_key,"kept":keep,
+            "digs":digs,"locks":chosen.plan.len(),"upper":upper,"certified":certified,"keys":keys});
+        if !rec["plans"].is_array() {
+            rec["plans"] = json!([]);
+        }
+        rec["plans"].as_array_mut().unwrap().push(entry);
+        *saved = chosen.plan;
+        saved.first().copied()
+    }
+}
+
+// Recreate the finite environment only from public cells and sources. Unknown
+// padding may spawn, but the source-state check forbids locking those pieces.
+fn verify_plan(
+    root: &Node,
+    n: &Node,
+    q: &[u8],
+    used: bool,
+    deadline: &[char],
+    shapes: &FastShapeTable,
+) -> Vec<String> {
+    assert!(deadline.iter().all(|&c| c == ' '));
+    let mut cells = Vec::new();
+    for y in 0..root.board.rows {
+        for x in 0..10 {
+            if root.board.data[y as usize] & (1 << x) != 0 {
+                cells.push((
+                    (u16::from(y), x),
+                    if y < root.board.garbage_rows {
+                        'G'
+                    } else {
+                        'T'
+                    },
+                ));
+            }
+        }
+    }
+    let color = |p: u8| idx_to_color(p as usize).as_char();
+    let next: Vec<_> = q[1..].iter().copied().map(color).collect();
+    let mut st = Stacker::from_jstris_state(
+        Rc::new(Ruleset::jstris_180()),
+        &cells,
+        &[],
+        color(q[0]),
+        root.hold.map(color),
+        &next,
+    );
+    let table = shape::jstris_180();
+    let mut finder = FinesseFinder::new();
+    let mut board = root.board;
+    let mut keys = Vec::new();
+    let (mut pos, mut hold) = (0, root.hold);
+    for (i, fp) in n.plan.iter().enumerate() {
+        let (_, _, p, h) = sources(pos, hold, q, used && i == 0)
+            .into_iter()
+            .find(|v| v.0 == fp.color_idx && v.1 == fp.did_hold)
+            .unwrap();
+        pos = p;
+        hold = h;
+        let snap = st.snapshot().unwrap();
+        let sr = table.shape(idx_to_color(fp.color_idx as usize)).unwrap();
+        let mut path = finder
+            .find(&snap.matrix, sr, sr.normalize(fp.tf))
+            .expect("candidate has input path");
+        if fp.did_hold {
+            path.insert(0, Input::Hold);
+        }
+        st.run(path.iter().copied());
+        assert_eq!(st.current_piece_type(), Some(color(fp.color_idx)));
+        let orient = &shapes.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
+        board.place_and_sift(orient, fp.norm_i, fp.norm_j);
+        st.hard_drop();
+        assert!(!st.is_top_out());
+        assert_eq!(st.garbage_rows(), board.garbage_rows as usize);
+        let actual =
+            FastBoard::from_basic_matrix(&st.snapshot().unwrap().matrix, board.garbage_rows.into());
+        assert!(actual == board);
+        keys.push(format!("{:?}", path));
+    }
+    keys
+}
+
+// Rank by remaining digs, cap geometry and buried cells over each visible hole.
+fn rating(b: &FastBoard) -> i32 {
+    let g = b.garbage_rows as usize;
+    let h = b.rows as usize;
+    let cap = &b.data[g..h];
+    let mut blocks = 0u16;
+    let mut voids = 0;
+    for &row in cap.iter().rev() {
+        voids += (blocks & !row & 1023).count_ones() as i32;
+        blocks |= row;
+    }
+    let mut cover = 0;
+    for (distance, &row) in b.data[..g].iter().rev().enumerate() {
+        let hole = !row & 1023;
+        let above = cap.iter().filter(|&&r| r & hole != 0).count() as i32;
+        cover += above * [28, 14, 8, 5, 4, 3, 2, 2, 1][distance];
+    }
+    120 * g as i32 + cover + 15 * voids + 4 * (h - g) as i32
+}
+
+fn parse(s: &str) -> Vec<Input> {
+    s.trim_start_matches('[')
+        .trim_end_matches(']')
+        .split(", ")
+        .filter(|s| !s.is_empty())
+        .map(|s| match s {
+            "CW" => Input::CW,
+            "CCW" => Input::CCW,
+            "Rot180" => Input::Rot180,
+            "Left" => Input::Left,
+            "Right" => Input::Right,
+            "SD" => Input::SD,
+            "Hold" => Input::Hold,
+            _ => panic!("bad input"),
+        })
+        .collect()
+}
+
+fn main() {
+    let records: Vec<Value> = io::stdin()
+        .lock()
+        .lines()
+        .map(|l| serde_json::from_str(&l.unwrap()).unwrap())
+        .collect();
+    let args = &records[0]["args"];
+    let seed = args[0].as_str().unwrap().parse().unwrap();
+    let goal: usize = args[1].as_str().unwrap().parse().unwrap();
+    let prefix: usize = std::env::args().nth(1).unwrap().parse().unwrap();
+    let mut cfg = Config::jstris_100l(Some(seed));
+    cfg.garbage.total_lines = Some(goal);
+    let mut game = Stacker::new(Ruleset::jstris_180().into(), cfg);
+    let mut solver = Search {
+        gen: FastPlaceGen::new(),
+        shapes: FastShapeTable::jstris_180(),
+        nodes: 0,
+        width: std::env::args()
+            .nth(2)
+            .map(|s| s.parse().unwrap())
+            .unwrap_or(96),
+    };
+    let table = shape::jstris_180();
+    let mut finder = FinesseFinder::new();
+    let mut cleared = 0;
+    let mut elapsed = 0;
+    let mut saved = Vec::new();
+    println!(
+        "{}",
+        json!({"args":[args[0],goal.to_string(),prefix.to_string(),"finite","known-window"]})
+    );
+    let mut status = "cap";
+    let mut pieces = 0;
+    for turn in 0..prefix + 48 {
+        let snap = game.snapshot().unwrap();
+        let g = game.garbage_rows();
+        let mut rows = [0u16; 20];
+        for ((r, c), _) in game.matrix() {
+            rows[r as usize] |= 1 << c;
+        }
+        let mut rec = json!({"turn":turn,"rows":rows,"deadline":game.deadline(),"cur":game.current_piece_type(),
+            "hold":game.held(),"q":game.next(),"spawned":game.garbage_spawned(),"remaining":goal-cleared,"g":g});
+        if turn <= prefix {
+            for key in [
+                "rows",
+                "deadline",
+                "cur",
+                "hold",
+                "q",
+                "spawned",
+                "remaining",
+                "g",
+            ] {
+                assert_eq!(rec[key], records[turn + 1][key]);
+            }
+        }
+        let mut path = Vec::new();
+        if turn < prefix {
+            path = parse(records[turn + 1]["path"].as_str().unwrap());
+            game.run(path.clone());
+        } else {
+            assert_eq!(g, goal - cleared);
+            let start = cpu_us();
+            solver.nodes = 0;
+            let mut obs = snap;
+            loop {
+                let fp = match solver.choose(
+                    &obs,
+                    g as u16,
+                    !path.is_empty(),
+                    &mut saved,
+                    &mut rec,
+                    game.deadline(),
+                ) {
+                    Some(p) => p,
+                    None => {
+                        status = "no_move";
+                        break;
+                    }
+                };
+                if fp.did_hold && obs.hold.is_none() {
+                    assert!(game.hold());
+                    path.push(Input::Hold);
+                    let revealed = game.snapshot().unwrap();
+                    assert_eq!(&revealed.queue[..5], &obs.queue[1..]);
+                    rec["after_hold_queue"] = json!(game.next());
+                    saved[0].did_hold = false;
+                    obs = revealed;
+                    continue;
+                }
+                saved.remove(0);
+                let sr = table.shape(idx_to_color(fp.color_idx as usize)).unwrap();
+                let moves = match finder.find(&obs.matrix, sr, sr.normalize(fp.tf)) {
+                    Ok(p) => p,
+                    Err(_) => {
+                        status = "unreachable";
+                        break;
+                    }
+                };
+                if fp.did_hold {
+                    game.input(Input::Hold);
+                    path.push(Input::Hold);
+                }
+                game.run(moves.iter().copied());
+                path.extend(moves);
+                break;
+            }
+            elapsed += cpu_us() - start;
+            rec["nodes"] = json!(solver.nodes);
+            if status != "cap" {
+                break;
+            }
+            pieces += 1;
+        }
+        rec["path"] = json!(format!("{:?}", path));
+        println!("{}", rec);
+        cleared += game.hard_drop().1;
+        if game.is_top_out() {
+            status = "topout";
+            break;
+        }
+        if cleared == goal {
+            status = "finish";
+            break;
+        }
+    }
+    println!(
+        "{}",
+        json!({"status":status,"pieces":pieces,"cleared":cleared,"policy_cpu_us":elapsed})
+    );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::sources;
+
+    #[test]
+    fn exhaust_distinct_known_tokens_without_reusing_one() {
+        fn walk(pos: usize, hold: Option<u8>, mask: u8, count: usize) {
+            let q = [0, 1, 2, 3, 4, 5];
+            let choices = sources(pos, hold, &q, false);
+            if choices.is_empty() {
+                assert_eq!(mask.count_ones() as usize, count);
+            }
+            for (p, _, j, h) in choices {
+                let bit = 1 << p;
+                assert_eq!(mask & bit, 0);
+                walk(j, h, mask | bit, count);
+            }
+        }
+        walk(0, Some(6), 0, 7);
+        walk(0, None, 0, 6);
+    }
+
+    #[test]
+    fn last_known_hold_can_be_played_over_an_unknown_current() {
+        assert_eq!(
+            sources(6, Some(2), &[0; 6], false),
+            vec![(2, true, 7, None)]
+        );
+        assert!(sources(7, None, &[0; 6], false).is_empty());
+        assert_eq!(
+            sources(0, Some(1), &[2, 3], true),
+            vec![(2, false, 1, Some(1))]
+        );
+    }
+}

@@ -64,3 +64,7 @@ required-features = ["block-stacker", "zero-profile"]
 [[example]]
 name = "finite_duel"
 required-features = ["block-stacker", "zero-profile"]
+
+[[example]]
+name = "known_window"
+required-features = ["block-stacker", "zero-profile"]
