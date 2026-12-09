@@ -1438,6 +1438,10 @@ impl BeamSearcher {
 
                 let unspawned_0 = (rem_g0 as usize).saturating_sub(root_board.garbage_rows as usize);
 
+                #[cfg(feature = "numeric-probe")]
+                super::numeric_probe::worlds(crn_seed, &world_qs[..w_cnt], &world_bags[..w_cnt],
+                    &world_end_bags[..w_cnt], &world_holes[..w_cnt]);
+
                 // Phase 4A: Coarse prescreen over all active_roots -> prune to fine_k before deep eval
                 let fine_k = cfg.root_pimc_fine_roots.clamp(2, 16);
                 let mut fine_roots = active_roots;
@@ -4470,6 +4474,8 @@ impl BeamSearcher {
                                 &mut active_bits,
                                 &mut dense,
                             );
+                            #[cfg(feature = "numeric-probe")]
+                            super::numeric_probe::leaf(sm, &active_bits[..n_act], &dense);
                             let lin = sm.predict_linear_extracted(&active_bits[..n_act], &dense);
                             let lb = if lin.is_finite() {
                                 (lin * 100.0).floor() as i64 + r_min_cp + score_bias

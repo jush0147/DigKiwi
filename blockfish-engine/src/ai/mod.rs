@@ -197,3 +197,6 @@ impl FastAI {
             .search(&self.shape_table, snapshot, ctx, &self.beam_config)
     }
 }
+
+#[cfg(feature = "numeric-probe")]
+pub mod numeric_probe;

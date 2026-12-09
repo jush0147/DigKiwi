@@ -30,6 +30,7 @@ path = "src/bin/service.rs"
 required-features = ["service"]
 
 [features]
+numeric-probe = ["zero-profile"]
 zero-profile = ["libc"]
 default = []
 gen-shtb = ["block-stacker"]

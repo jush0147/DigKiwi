@@ -628,6 +628,8 @@ pub fn extract_spatial_features_ex(
 
     let ex13 = (max_h - 13).max(0);
     dense[0] = rem_garbage as f32;
+    #[cfg(feature = "numeric-probe")]
+    { dense[0] += super::numeric_probe::offset(); }
     dense[1] = g as f32;
     dense[2] = pe_net as f32;
     dense[3] = stack_cells as f32;

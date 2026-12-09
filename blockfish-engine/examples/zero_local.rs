@@ -45,6 +45,10 @@ fn main() {
     let arm = &args[1];
     assert!(matches!(arm.as_str(), "A" | "B" | "C"));
     let probe = args.iter().skip(2).any(|s| s == "probe");
+    #[cfg(feature = "numeric-probe")]
+    let numeric = args.iter().find_map(|s| s.strip_prefix("numeric=").map(|v| v.parse::<u16>().unwrap()));
+    #[cfg(feature = "numeric-probe")]
+    if numeric.is_some() { assert!(probe && arm == "A"); }
     let reactive = args.iter().skip(2).any(|s| s == "react");
     let mut reference = Vec::new();
     if probe {
@@ -59,6 +63,11 @@ fn main() {
     let start = prof::cpu_us();
     let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap();
     model.prepare_fast();
+    #[cfg(feature = "numeric-probe")]
+    if numeric.is_some() {
+        assert!(model.w_dense[0].iter().all(|&w| w == 0.0));
+        assert!((model.fast_lin_dense[0] - 1.6797075).abs() < 1e-6);
+    }
     let mut cfg = BeamConfig::default();
     formal::configure(&mut cfg);
     cfg.spatial_model = Some(Arc::new(model));
@@ -125,6 +134,8 @@ fn main() {
             }
         }
         let sampled = !probe || seen.insert((g, terminal));
+        #[cfg(feature = "numeric-probe")]
+        let sampled = if numeric.is_some() { [24, 60, 96].contains(&turn) } else { sampled };
         let mut inputs = Vec::new();
         if sampled {
             let ctx = GameContext {
@@ -132,6 +143,11 @@ fn main() {
                 remaining_garbage: Some(plan as u16),
                 next_bag_mask: Some(mask),
             };
+            #[cfg(feature = "numeric-probe")]
+            if let Some(anchor) = numeric {
+                assert!(remaining > 20 && !terminal && snap.hold.is_some());
+                blockfish::ai::numeric_probe::begin(remaining as u16, anchor);
+            }
             prof::begin();
             let mv = match ai.search_with_ctx(&snap, ctx) {
                 Some(m) => m,
@@ -141,6 +157,11 @@ fn main() {
                 }
             };
             let profile = prof::finish(mv.nodes_evaluated);
+            #[cfg(feature = "numeric-probe")]
+            if numeric.is_some() {
+                record["numeric"] = blockfish::ai::numeric_probe::finish();
+                record["top"] = json!(ai.last_top_candidates());
+            }
             inputs = mv.inputs;
             assert_eq!(inputs.pop(), Some(Input::HD));
             if reactive && snap.hold.is_none() && inputs.first() == Some(&Input::Hold) {
