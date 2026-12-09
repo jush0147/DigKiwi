@@ -1,0 +1,126 @@
+//! Independent physical replay and comparison of counterfactual proposals.
+//! Called only after policy evaluation has finished.
+use super::{path, Config, Ruleset, Stacker, StackerExt};
+use serde_json::{json, Value};
+use std::{collections::BTreeMap, io};
+
+fn rows(st: &Stacker) -> [u16; 20] {
+    let mut bits = [0; 20];
+    for ((r, c), _) in st.matrix() {
+        bits[r as usize] |= 1 << c;
+    }
+    bits
+}
+
+fn apply(st: &mut Stacker, p: &str) -> Value {
+    let before = st.garbage_spawned();
+    st.run(path(p));
+    let (lines, dig) = st.hard_drop();
+    let board = rows(st);
+    let g = st.garbage_rows();
+    let cap: u32 = board[g..].iter().map(|r| r.count_ones()).sum();
+    json!({"rows":board,"g":g,"cap":cap,"hold":st.held(),"cur":st.current_piece_type(),"q":st.next(),
+           "lines":lines,"dig":dig,"refill":st.garbage_spawned()-before,
+           "deadline":st.deadline(),"topout":st.is_top_out()})
+}
+
+pub fn run() {
+    let input: Value = serde_json::from_reader(io::stdin()).unwrap();
+    let run = input["game"].as_array().unwrap();
+    let seed = run[0]["args"][0].as_str().unwrap().parse().unwrap();
+    let mut st = Stacker::new(
+        Ruleset::jstris_180().into(),
+        Config::jstris_100l(Some(seed)),
+    );
+    let mut cleared = 0usize;
+    let mut probes = BTreeMap::new();
+    for arm in ["B", "C"] {
+        if let Some(events) = input[arm].as_array() {
+            for t in events.iter().filter(|t| t.get("turn").is_some()) {
+                probes
+                    .entry(t["turn"].as_u64().unwrap())
+                    .or_insert_with(BTreeMap::new)
+                    .insert(arm, t);
+            }
+        }
+    }
+    let mut bag = 127u8;
+    let mut reveal = 6;
+    let mut draws = 0;
+    for (turn, t) in run[1..run.len() - 1].iter().enumerate() {
+        assert_eq!(t["turn"], turn);
+        let snap = st.snapshot().unwrap();
+        for c in &snap.queue[6 - reveal..] {
+            let b = 1u8 << "IOTSZJL".find(c.as_char()).unwrap();
+            assert_ne!(bag & b, 0);
+            bag &= !b;
+            if bag == 0 {
+                bag = 127;
+            }
+        }
+        draws += reveal;
+        assert_eq!(t["draws"], draws);
+        assert_eq!(t["mask"], bag);
+        assert_eq!(t["cur"], json!(st.current_piece_type()));
+        assert_eq!(t["hold"], json!(st.held()));
+        assert_eq!(t["q"], json!(st.next()));
+        assert_eq!(t["g"], st.garbage_rows());
+        assert_eq!(t["remaining"], 100 - cleared);
+        assert_eq!(t["spawned"], st.garbage_spawned());
+        assert_eq!(t["rows"], json!(rows(&st)));
+        assert_eq!(t["deadline"], json!(st.deadline()));
+        let start = st.clone();
+        let p = t["path"].as_str().unwrap();
+        reveal = 1 + usize::from(st.held().is_none() && p.starts_with("[Hold"));
+        let actual = apply(&mut st, p);
+        cleared += actual["dig"].as_u64().unwrap() as usize;
+        let mut summary = json!({"turn":turn,"dig":actual["dig"],"refill":actual["refill"],
+            "lines":actual["lines"],"cap":actual["cap"]});
+        if let Some(pair) = probes.remove(&(turn as u64)) {
+            assert_eq!(pair.len(), 2);
+            let mut outcomes = vec![actual.clone()];
+            for arm in ["B", "C"] {
+                let other = pair[arm];
+                for k in [
+                    "turn",
+                    "mask",
+                    "cur",
+                    "q",
+                    "hold",
+                    "draws",
+                    "remaining",
+                    "rows",
+                    "g",
+                    "deadline",
+                    "path",
+                    "spawned",
+                ] {
+                    assert_eq!(other[k], t[k]);
+                }
+                outcomes.push(apply(
+                    &mut start.clone(),
+                    other["proposal"].as_str().unwrap(),
+                ));
+            }
+            summary["agree"] = json!([
+                outcomes[0] == outcomes[1],
+                outcomes[0] == outcomes[2],
+                outcomes[1] == outcomes[2]
+            ]);
+            summary["probe_dig"] = json!(outcomes.iter().map(|o| &o["dig"]).collect::<Vec<_>>());
+            summary["probe_cap"] = json!(outcomes.iter().map(|o| &o["cap"]).collect::<Vec<_>>());
+        }
+        println!("{}", summary);
+    }
+    let end = run.last().unwrap();
+    assert_eq!(end["pieces"], run.len() - 2);
+    assert_eq!(end["cleared"], cleared);
+    match end["status"].as_str().unwrap() {
+        "finish" => assert!(cleared == 100 && !st.is_top_out()),
+        "topout" => assert!(st.is_top_out()),
+        "cap" => assert_eq!(end["pieces"], 260),
+        "no_move" => assert!(cleared < 100),
+        s => panic!("unknown status {}", s),
+    }
+    assert!(probes.is_empty());
+}

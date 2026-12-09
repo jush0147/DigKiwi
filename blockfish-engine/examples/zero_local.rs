@@ -2,6 +2,8 @@
 //! probes run on the trajectory of A; only the recorded A inputs advance it.
 #[path = "support/formal.rs"]
 mod formal;
+#[path = "support/zero_audit.rs"]
+mod zero_audit;
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::{zero_profile as prof, BagTracker, BeamConfig, FastAI, GameContext, SpatialValueModel},
@@ -35,6 +37,10 @@ fn path(s: &str) -> Vec<Input> {
 
 fn main() {
     let args: Vec<_> = env::args().skip(1).collect();
+    if args == ["audit"] {
+        zero_audit::run();
+        return;
+    }
     let seed: u64 = args[0].parse().unwrap();
     let arm = &args[1];
     assert!(matches!(arm.as_str(), "A" | "B" | "C"));

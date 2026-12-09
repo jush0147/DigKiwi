@@ -1,4 +1,4 @@
-name: Astra zero-training 100L control
+name: Astra zero-training 100L branch-controlled comparison
 on:
   push:
     branches: [research/astra-codex-local-experts]

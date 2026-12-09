@@ -60,7 +60,7 @@ pub struct GameContext {
     /// Number of bottom rows that are garbage lines (gray 'G' rows).
     /// If `None`, inferred as contiguous bottom rows with 9 cells.
     pub garbage_rows: Option<u16>,
-    /// Remaining garbage lines in the Cheese Race (HUD counter, e.g. `100 - ds`).
+    /// Planning target. Normally the Cheese Race HUD counter; finite surrogate runs pass visible rows.
     /// If `None`, defaults to `garbage_rows`.
     pub remaining_garbage: Option<u16>,
     /// Bitmask (bits 0..7) of pieces still remaining in the current 7-bag after visible queue.
@@ -821,7 +821,8 @@ impl BeamSearcher {
         }
 
         // Also check deterministic final-piece goal if near endgame (e.g. <= 4 garbage lines left)
-        if rem_g0 <= (total_known as u16) + 1
+        if !cfg.suppress_finite_shortcuts
+            && rem_g0 <= (total_known as u16) + 1
             && best_goal.is_none()
             && (!cfg.no_hallucinated_goal || rem_g0 <= garbage_rows)
         {
