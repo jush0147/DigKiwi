@@ -37,6 +37,7 @@ struct Search {
     width: usize,
     certify: bool,
     audit_limit: Option<usize>,
+    retain_setup: bool,
     proof_limit: usize,
 }
 
@@ -101,7 +102,7 @@ impl Search {
         out
     }
 
-    fn extend(&mut self, start: Node, q: &[u8], used: bool) -> Option<Node> {
+    fn extend(&mut self, start: Node, q: &[u8], used: bool, initial_g: u8) -> Option<Node> {
         let mut best = if start.plan.is_empty() {
             None
         } else {
@@ -126,7 +127,7 @@ impl Search {
             }
             next.sort_by_cached_key(|c| (c.board.garbage_rows, rating(&c.board)));
             if let Some(first) = next.first() {
-                deepest = first.plan.first().copied();
+                deepest = Some(first.clone());
                 if best.as_ref().map_or(true, |b| first.key() < b.key()) {
                     best = Some(first.clone());
                 }
@@ -137,14 +138,17 @@ impl Search {
             next.truncate(self.width);
             layer = next;
         }
-        // No productive route was found. Use the first setup placement of
-        // the deepest surviving line; only commit this single fallback lock.
-        if root.plan.is_empty()
+        // If no route dug garbage, rank setup by its deepest surviving endpoint.
+        // The historical control discarded everything after its first placement.
+        if (root.plan.is_empty() || self.retain_setup)
             && best
                 .as_ref()
-                .map_or(false, |b| b.board.garbage_rows == root.board.garbage_rows)
+                .map_or(false, |b| b.board.garbage_rows == initial_g)
         {
-            let fp = deepest?;
+            if self.retain_setup {
+                return deepest.or(best);
+            }
+            let fp = deepest?.plan.first().copied()?;
             return self
                 .children(&root, q, used)
                 .into_iter()
@@ -183,14 +187,55 @@ impl Search {
         let old = if saved.is_empty() {
             None
         } else {
-            self.extend(incumbent, &q, false)
+            self.extend(incumbent, &q, false, root.board.garbage_rows)
         };
-        let fresh = self.extend(root.clone(), &q, used);
+        let fresh = self.extend(root.clone(), &q, used, root.board.garbage_rows);
+        // Compare executable endpoints. In particular a long, unreachable
+        // setup suffix must not displace a verified incumbent.
+        let mut shortened = 0;
+        let mut checked = |route: Option<Node>| -> Option<Node> {
+            let route = route?;
+            if !self.retain_setup || route.board.garbage_rows != root.board.garbage_rows {
+                return Some(route);
+            }
+            let count = verify_plan(&root, &route, &q, used, deadline, &self.shapes).len();
+            if count == route.plan.len() {
+                return Some(route);
+            }
+            shortened += 1;
+            if count == 0 {
+                return None;
+            }
+            let mut n = root.clone();
+            for fp in &route.plan[..count] {
+                let blocked = used && n.plan.is_empty();
+                n = self
+                    .children(&n, &q, blocked)
+                    .into_iter()
+                    .find(|c| same(c.plan.last().unwrap(), fp))
+                    .unwrap();
+            }
+            Some(n)
+        };
+        let old = checked(old);
+        let fresh = checked(fresh);
         let fresh_key = fresh.as_ref().map(Node::key);
         let old_extended = old.as_ref().map(Node::key);
-        let keep = old
+        let mut keep = old
             .as_ref()
             .map_or(false, |o| fresh_key.map_or(true, |k| o.key() <= k));
+        if self.retain_setup {
+            if let (Some(o), Some(f)) = (&old, &fresh) {
+                if o.board.garbage_rows == root.board.garbage_rows
+                    && f.board.garbage_rows == root.board.garbage_rows
+                {
+                    // Neither route reached a dig. Compare the setup at the same
+                    // horizon where possible, retaining the incumbent on a tie.
+                    let setup_key = |n: &Node| (std::cmp::Reverse(n.plan.len()), rating(&n.board));
+                    keep = setup_key(o) <= setup_key(f);
+                }
+            }
+        }
         let chosen = if keep { old.unwrap() } else { fresh? };
         let initial_key = chosen.key();
         let (chosen, closed, queries) = if self.certify {
@@ -201,6 +246,11 @@ impl Search {
         let exact_switch = chosen.key() < initial_key;
         let keep = keep && !exact_switch;
         let keys = verify_plan(&root, &chosen, &q, used, deadline, &self.shapes);
+        assert_eq!(
+            keys.len(),
+            chosen.plan.len(),
+            "candidate must replay in full"
+        );
         let digs = g as u8 - chosen.board.garbage_rows;
         let non_o = q
             .iter()
@@ -214,6 +264,9 @@ impl Search {
         let entry = json!({"old":old_key,"extended":old_extended,"fresh":fresh_key,"kept":keep,
             "digs":digs,"locks":chosen.plan.len(),"upper":upper,"certified":certified,"keys":keys});
         let mut entry = entry;
+        if self.retain_setup {
+            entry["shortened_routes"] = json!(shortened);
+        }
         if self.certify {
             entry["cpu_us"] = json!(cpu_us() - started.unwrap());
             entry["queries"] = queries;
@@ -224,6 +277,7 @@ impl Search {
                 let (alt, optimal, tests) =
                     window_proof::improve(self, &root, &q, used, chosen.clone(), limit);
                 let keys = verify_plan(&root, &alt, &q, used, deadline, &self.shapes);
+                assert_eq!(keys.len(), alt.plan.len());
                 entry["audit"] = json!({"limit":limit,"digs":g as u8-alt.board.garbage_rows,
                     "locks":alt.plan.len(),"keys":keys,"certified":optimal,"queries":tests,"cpu_us":cpu_us()-start});
             }
@@ -293,16 +347,66 @@ fn verify_plan(
         if fp.did_hold {
             path.insert(0, Input::Hold);
         }
-        st.run(path.iter().copied());
-        assert_eq!(st.current_piece_type(), Some(color(fp.color_idx)));
         let orient = &shapes.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
         board.place_and_sift(orient, fp.norm_i, fp.norm_j);
-        st.hard_drop();
-        assert!(!st.is_top_out());
-        assert_eq!(st.garbage_rows(), board.garbage_rows as usize);
-        let actual =
-            FastBoard::from_basic_matrix(&st.snapshot().unwrap().matrix, board.garbage_rows.into());
-        assert!(actual == board);
+        let matches = |s: &Stacker| {
+            if s.is_top_out() || s.garbage_rows() != board.garbage_rows as usize {
+                return false;
+            }
+            FastBoard::from_basic_matrix(&s.snapshot().unwrap().matrix, board.garbage_rows.into())
+                == board
+        };
+        let mut trial = st.clone();
+        trial.run(path.iter().copied());
+        assert_eq!(trial.current_piece_type(), Some(color(fp.color_idx)));
+        trial.hard_drop();
+        if matches(&trial) {
+            st = trial;
+        } else {
+            // The matrix finesse path can miss the target from the real spawn.
+            // Recover an executable input path in the simulator's movement graph.
+            path.clear();
+            if fp.did_hold {
+                assert!(st.hold());
+                path.push(Input::Hold);
+            }
+            let mut queue = std::collections::VecDeque::from([(st.clone(), path)]);
+            let mut seen = HashSet::new();
+            let recovered = loop {
+                let Some((state, moves)) = queue.pop_front() else {
+                    break None;
+                };
+                let (_, y, x, rot, _) = state.current_piece().unwrap();
+                if !seen.insert((y, x, rot.rem_euclid(4))) {
+                    continue;
+                }
+                let mut locked = state.clone();
+                locked.hard_drop();
+                if matches(&locked) {
+                    break Some((locked, moves));
+                }
+                for key in [
+                    Input::Left,
+                    Input::Right,
+                    Input::CW,
+                    Input::CCW,
+                    Input::Rot180,
+                    Input::SD,
+                ] {
+                    let mut next = state.clone();
+                    next.input(key);
+                    let mut sequence = moves.clone();
+                    sequence.push(key);
+                    queue.push_back((next, sequence));
+                }
+            };
+            if let Some((locked, moves)) = recovered {
+                st = locked;
+                path = moves;
+            } else {
+                break;
+            }
+        }
         keys.push(format!("{:?}", path));
     }
     keys
@@ -360,7 +464,11 @@ fn main() {
     cfg.garbage.total_lines = Some(goal);
     let mut game = Stacker::new(Ruleset::jstris_180().into(), cfg);
     let mut solver = Search {
-        audit_limit: std::env::args().nth(4).map(|s| s.parse().unwrap()),
+        retain_setup: std::env::args().nth(4).as_deref() == Some("retain-setup"),
+        audit_limit: std::env::args()
+            .nth(4)
+            .filter(|s| s != "retain-setup")
+            .map(|s| s.parse().unwrap()),
         proof_limit: if std::env::args().nth(3).as_deref() == Some("certify-high") {
             240_000
         } else {
@@ -378,8 +486,6 @@ fn main() {
             .map(|s| s.parse().unwrap())
             .unwrap_or(96),
     };
-    let table = shape::jstris_180();
-    let mut finder = FinesseFinder::new();
     let mut cleared = 0;
     let mut elapsed = 0;
     let mut saved = Vec::new();
@@ -447,18 +553,11 @@ fn main() {
                     continue;
                 }
                 saved.remove(0);
-                let sr = table.shape(idx_to_color(fp.color_idx as usize)).unwrap();
-                let moves = match finder.find(&obs.matrix, sr, sr.normalize(fp.tf)) {
-                    Ok(p) => p,
-                    Err(_) => {
-                        status = "unreachable";
-                        break;
-                    }
-                };
-                if fp.did_hold {
-                    game.input(Input::Hold);
-                    path.push(Input::Hold);
-                }
+                let moves = parse(
+                    rec["plans"].as_array().unwrap().last().unwrap()["keys"][0]
+                        .as_str()
+                        .unwrap(),
+                );
                 game.run(moves.iter().copied());
                 path.extend(moves);
                 break;
