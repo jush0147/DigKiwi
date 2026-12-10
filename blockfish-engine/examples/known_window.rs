@@ -13,6 +13,9 @@ use std::{
     rc::Rc,
 };
 
+#[path = "support/window_proof.rs"]
+mod window_proof;
+
 #[derive(Clone)]
 struct Node {
     board: FastBoard,
@@ -32,6 +35,7 @@ struct Search {
     shapes: FastShapeTable,
     nodes: usize,
     width: usize,
+    certify: bool,
 }
 
 // None at the cursor denotes an unrevealed current. Only a previously
@@ -156,6 +160,7 @@ impl Search {
         rec: &mut Value,
         deadline: &[char],
     ) -> Option<FastPlace> {
+        let started = self.certify.then(cpu_us);
         let q: Vec<u8> = snap.queue.iter().map(|&c| color_to_idx(c) as u8).collect();
         let root = Node {
             board: FastBoard::from_basic_matrix(&snap.matrix, g),
@@ -185,6 +190,14 @@ impl Search {
             .as_ref()
             .map_or(false, |o| fresh_key.map_or(true, |k| o.key() <= k));
         let chosen = if keep { old.unwrap() } else { fresh? };
+        let initial_key = chosen.key();
+        let (chosen, closed, queries) = if self.certify {
+            window_proof::improve(self, &root, &q, used, chosen)
+        } else {
+            (chosen, false, Value::Null)
+        };
+        let exact_switch = chosen.key() < initial_key;
+        let keep = keep && !exact_switch;
         let keys = verify_plan(&root, &chosen, &q, used, deadline, &self.shapes);
         let digs = g as u8 - chosen.board.garbage_rows;
         let non_o = q
@@ -198,6 +211,13 @@ impl Search {
         let certified = usize::from(digs) == upper && chosen.plan.len() == upper;
         let entry = json!({"old":old_key,"extended":old_extended,"fresh":fresh_key,"kept":keep,
             "digs":digs,"locks":chosen.plan.len(),"upper":upper,"certified":certified,"keys":keys});
+        let mut entry = entry;
+        if self.certify {
+            entry["cpu_us"] = json!(cpu_us() - started.unwrap());
+            entry["queries"] = queries;
+            entry["exact_improved"] = json!(exact_switch);
+            entry["certified"] = json!(certified || closed);
+        }
         if !rec["plans"].is_array() {
             rec["plans"] = json!([]);
         }
@@ -330,6 +350,7 @@ fn main() {
     cfg.garbage.total_lines = Some(goal);
     let mut game = Stacker::new(Ruleset::jstris_180().into(), cfg);
     let mut solver = Search {
+        certify: std::env::args().nth(3).as_deref() == Some("certify"),
         gen: FastPlaceGen::new(),
         shapes: FastShapeTable::jstris_180(),
         nodes: 0,
@@ -345,7 +366,7 @@ fn main() {
     let mut saved = Vec::new();
     println!(
         "{}",
-        json!({"args":[args[0],goal.to_string(),prefix.to_string(),"finite","known-window"]})
+        json!({"args":[args[0],goal.to_string(),prefix.to_string(),"finite",if solver.certify {"rolling-exact"} else {"known-window"}]})
     );
     let mut status = "cap";
     let mut pieces = 0;
