@@ -98,18 +98,21 @@ fn main() {
         return;
     }
     let natural = args.get(5).map(String::as_str) == Some("natural");
+    let continuation = args.get(5).map(String::as_str) == Some("continuation");
+    let scripted = natural || continuation;
     assert_eq!(
         args.len(),
-        5 + usize::from(natural),
-        "seed supply prefix_length search arm [natural]"
+        5 + usize::from(scripted),
+        "seed supply prefix_length search arm [natural|continuation]"
     );
     let seed: u64 = args[0].parse().unwrap();
     let goal: usize = args[1].parse().unwrap();
     let prefix: usize = args[2].parse().unwrap();
-    let warmup: Vec<String> = if natural {
+    let warmup: Vec<String> = if scripted {
         let paths: Vec<String> = serde_json::from_reader(io::stdin()).unwrap();
         assert_eq!(paths.len(), prefix);
         assert!((9..100).contains(&goal));
+        if continuation { assert_eq!(goal, 9); }
         paths
     } else {
         assert!(matches!(goal, 9 | 100) && prefix <= 3);
@@ -191,7 +194,7 @@ fn main() {
         if natural && turn == prefix {
             assert_eq!((visible, goal - cleared), (9, 9));
         }
-        let (mut inputs, nodes) = if natural && turn < prefix {
+        let (mut inputs, nodes) = if scripted && turn < prefix {
             (parse_path(&warmup[turn]), 0)
         } else if turn < prefix {
             // Fixed legal stress openings. Place away from the surface hole.
@@ -230,7 +233,7 @@ fn main() {
         let (_, ds) = st.hard_drop();
         if turn >= prefix {
             pieces += 1;
-        } else if !natural {
+        } else if !scripted {
             assert_eq!(ds, 0);
         }
         cleared += ds;

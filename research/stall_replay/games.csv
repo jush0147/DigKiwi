@@ -1,0 +1,8 @@
+i,source,turn,remaining,policy,status,locks,cleared_total,original_suffix,original_status
+0,bc4,6,5,bc4,finish,7,9,7,finish
+0,bc4,6,5,certify-high,finish,7,9,7,finish
+0,certify-high,6,5,bc4,finish,26,9,22,finish
+0,certify-high,6,5,certify-high,finish,22,9,22,finish
+2,certify-high,5,7,bc4,finish,26,9,45,cap
+5,certify-high,8,5,bc4,finish,15,9,41,cap
+7,certify-high,8,5,bc4,finish,26,9,43,cap

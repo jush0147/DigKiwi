@@ -1,0 +1,5 @@
+index,turn,search_digs,search_locks,certified,bc4_known_digs,bc4_known_locks,zero_plans
+0,6,1,1,False,1,2,10
+2,5,0,1,False,0,0,45
+5,8,0,1,False,0,0,17
+7,8,0,1,False,0,0,43
