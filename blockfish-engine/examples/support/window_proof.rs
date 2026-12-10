@@ -1,10 +1,11 @@
 //! Bounded exact-value checks. Only a complete relaxed negative can exclude
 //! physical solutions; every positive plan is replayed by the caller.
 use super::{idx_to_color, rating, sources, FastBoard, FastShapeTable, Node, Search};
+use blockfish::ai::fast::{FastOrient, EMPTY_ROW, FULL_ROW};
 use serde_json::{json, Value};
 use std::collections::HashMap;
 
-const STATE_LIMIT: usize = 24_000;
+pub(super) const STATE_LIMIT: usize = 24_000;
 type Key = (FastBoard, usize, Option<u8>, usize);
 
 struct Query<'a> {
@@ -13,7 +14,56 @@ struct Query<'a> {
     cap: usize,
     used: bool,
     work: usize,
+    limit: usize,
     cache: HashMap<Key, bool>,
+}
+
+// Stacker uses visible cells for motion, then sifts the visible matrix and
+// deadline together on lock. Ignore spawn reachability for a safe superset.
+fn grounded_lock(b: FastBoard, o: &FastOrient, y: usize, x: u16) -> Option<FastBoard> {
+    if y >= 20 {
+        return None;
+    }
+    let mut next = b;
+    let mut supported = y == 0;
+    let mut clear = false;
+    for k in 0..usize::from(o.mat_rows) {
+        let row = y + k;
+        let mask = o.row_masks[k] << x;
+        if row < 20 && b.row(row) & mask != 0 {
+            return None;
+        }
+        if row > 0 && row <= 20 && b.row(row - 1) & mask != 0 {
+            supported = true;
+        }
+        if row <= 20 {
+            next.data[row] = b.row(row) | mask;
+            clear |= next.data[row] == FULL_ROW;
+        }
+    }
+    if !supported {
+        return None;
+    }
+    next.rows = b.rows.max((y + usize::from(o.mat_rows)).min(21) as u8);
+    if clear {
+        let mut dst = 0;
+        for src in 0..usize::from(next.rows) {
+            if next.data[src] == FULL_ROW {
+                if src < usize::from(b.garbage_rows) {
+                    next.garbage_rows -= 1;
+                }
+            } else {
+                next.data[dst] = next.data[src];
+                dst += 1;
+            }
+        }
+        next.data[dst..usize::from(next.rows)].fill(EMPTY_ROW);
+        while dst > 0 && next.data[dst - 1] == EMPTY_ROW {
+            dst -= 1;
+        }
+        next.rows = dst as u8;
+    }
+    Some(next)
 }
 
 impl Query<'_> {
@@ -50,7 +100,7 @@ impl Query<'_> {
             return Ok(v);
         }
         self.work += 1;
-        if self.work > STATE_LIMIT {
+        if self.work > self.limit {
             return Err(());
         }
         let mut ok = false;
@@ -68,27 +118,10 @@ impl Query<'_> {
                     usize::from(b.rows)
                 };
                 for y in bottom..=top {
-                    if y + usize::from(o.mat_rows) > 32 {
-                        continue;
-                    }
                     for x in 0..=10 - o.mat_cols {
-                        let mut supported = y == 0;
-                        let mut fits = true;
-                        for k in 0..usize::from(o.mat_rows) {
-                            let mask = o.row_masks[k] << x;
-                            if b.row(y + k) & mask != 0 {
-                                fits = false;
-                                break;
-                            }
-                            if y + k > 0 && b.row(y + k - 1) & mask != 0 {
-                                supported = true;
-                            }
-                        }
-                        if !fits || !supported {
+                        let Some(next) = grounded_lock(b, o, y, x) else {
                             continue;
-                        }
-                        let mut next = b;
-                        next.place_and_sift(o, y as i16, x as i16);
+                        };
                         if self.possible(shapes, next, j, held, depth + 1)? {
                             ok = true;
                             break 'source;
@@ -110,7 +143,7 @@ impl Query<'_> {
             return Ok(None);
         }
         self.work += 1;
-        if self.work > STATE_LIMIT {
+        if self.work > self.limit {
             return Err(());
         }
         let mut cs = engine.children(&n, self.q, self.used && depth == 0);
@@ -130,6 +163,7 @@ pub(super) fn improve(
     q: &[u8],
     used: bool,
     mut best: Node,
+    limit: usize,
 ) -> (Node, bool, Value) {
     let g = usize::from(root.board.garbage_rows);
     let horizon = q.len() + usize::from(root.hold.is_some());
@@ -156,12 +190,12 @@ pub(super) fn improve(
                 cap,
                 used,
                 work: 0,
+                limit,
                 cache: HashMap::new(),
             };
-            let safe_height = g + (usize::from(root.board.rows) - g).max(3) + 4 * (cap - digs) < 19;
             let mut reason = None;
             let result = match test.possible(&engine.shapes, root.board, 0, root.hold, 0) {
-                Ok(false) if safe_height => {
+                Ok(false) => {
                     excluded[digs] = cap;
                     "PROVED-UNSAT"
                 }
@@ -179,10 +213,6 @@ pub(super) fn improve(
                         "UNKNOWN"
                     }
                 },
-                Ok(false) => {
-                    reason = Some("ceiling_bound");
-                    "UNKNOWN"
-                }
                 Err(()) => {
                     reason = Some("geometry_limit");
                     "UNKNOWN"
@@ -199,4 +229,176 @@ pub(super) fn improve(
         && (digs == upper || excluded[digs + 1] == horizon)
         && (best.plan.len() == digs || excluded[digs] >= best.plan.len() - 1);
     (best, optimal, json!(logs))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use block_stacker::{Ruleset, Stacker};
+    use std::rc::Rc;
+
+    fn board(s: &Stacker) -> FastBoard {
+        let mut b = FastBoard::empty();
+        for ((y, x), _) in s.matrix() {
+            b.data[y as usize] |= 1 << x;
+            b.rows = b.rows.max(y as u8 + 1);
+        }
+        for (x, &c) in s.deadline().iter().enumerate() {
+            if c != ' ' {
+                b.data[20] |= 1 << x;
+                b.rows = 21;
+            }
+        }
+        b.garbage_rows = s.garbage_rows() as u8;
+        b
+    }
+
+    #[test]
+    fn partial_o_locks_match_stacker_with_deadline_overlap_and_clears() {
+        let shapes = FastShapeTable::jstris_180();
+        let piece = 1;
+        assert_eq!(idx_to_color(piece).as_char(), 'O');
+        for full_visible in [false, true] {
+            for fill in [vec![], vec![0], vec![0, 1, 6, 7, 8, 9]] {
+                let mut cells = vec![];
+                for y in 0..19 {
+                    cells.push(((y, 0), 'T'));
+                }
+                if full_visible {
+                    for x in 2..10 {
+                        cells.push(((19, x), 'T'));
+                    }
+                }
+                let deadline: Vec<_> = fill.into_iter().map(|x| (x, 'Z')).collect();
+                let mut st = Stacker::from_jstris_state(
+                    Rc::new(Ruleset::jstris_180()),
+                    &cells,
+                    &deadline,
+                    'O',
+                    None,
+                    &['I', 'T', 'L', 'J', 'S'],
+                );
+                assert!(!st.is_top_out());
+                for _ in 0..4 {
+                    st.move_horizontal(-1);
+                }
+                let (p, y, x, r) = st.current_piece_ghost().unwrap();
+                let coords: Vec<_> = st
+                    .ruleset()
+                    .coords(p, r)
+                    .map(|(dy, dx)| (y + dy as i16, x + dx as i16))
+                    .collect();
+                let low = coords.iter().map(|v| v.0).min().unwrap();
+                let left = coords.iter().map(|v| v.1).min().unwrap();
+                assert_eq!((low, left), (19, 0));
+                let next =
+                    grounded_lock(board(&st), &shapes.shapes[piece].orients[0], 19, 0).unwrap();
+                st.hard_drop();
+                assert!(next == board(&st));
+            }
+        }
+    }
+
+    #[test]
+    fn compare_ghost_locks_for_all_seven_shapes() {
+        let shapes = FastShapeTable::jstris_180();
+        let mut partial = 0;
+        let mut clipped = 0;
+        for piece in 0..7 {
+            let typ = idx_to_color(piece).as_char();
+            for height in [2, 16, 18, 19, 20] {
+                let mut cells: Vec<_> = (1..10).map(|x| ((0, x), 'G')).collect();
+                for y in 1..height {
+                    for x in 0..3 {
+                        cells.push(((y, x), 'T'));
+                    }
+                }
+                // Trigger the one-row I spawn shift on the right while leaving
+                // a passage to the tower on the left for a vertical lock.
+                if height >= 18 {
+                    cells.push(((19, 6), 'T'));
+                }
+                for rot in 0..4 {
+                    let mut st = Stacker::from_jstris_state(
+                        Rc::new(Ruleset::jstris_180()),
+                        &cells,
+                        &[(1, 'Z')],
+                        typ,
+                        None,
+                        &['I', 'T', 'O', 'J', 'L'],
+                    );
+                    for _ in 0..rot {
+                        st.rotate(1);
+                    }
+                    for _ in 0..6 {
+                        st.move_horizontal(-1);
+                    }
+                    let (_, y, x, r) = st.current_piece_ghost().unwrap();
+                    let coords: Vec<_> = st
+                        .ruleset()
+                        .coords(typ, r)
+                        .map(|(i, j)| (i as i16 + y, j as i16 + x))
+                        .collect();
+                    let low = coords.iter().map(|v| v.0).min().unwrap();
+                    let left = coords.iter().map(|v| v.1).min().unwrap();
+                    let high = coords.iter().map(|v| v.0).max().unwrap();
+                    let mut masks = [0u16; 4];
+                    for (i, j) in coords {
+                        masks[(i - low) as usize] |= 1 << (j - left);
+                    }
+                    let orient = shapes.shapes[piece]
+                        .orients
+                        .iter()
+                        .find(|o| o.row_masks == masks)
+                        .unwrap();
+                    let predicted = grounded_lock(board(&st), orient, low as usize, left as u16);
+                    st.hard_drop();
+                    if low >= 20 {
+                        assert!(predicted.is_none() && st.is_top_out());
+                    } else {
+                        assert!(predicted.unwrap() == board(&st));
+                        partial += usize::from(high >= 20);
+                        clipped += usize::from(high > 20);
+                    }
+                }
+            }
+        }
+        assert!(partial > 0 && clipped > 0);
+    }
+
+    #[test]
+    fn deadline_and_visible_row_sift_together() {
+        let shapes = FastShapeTable::jstris_180();
+        let mut b = FastBoard::empty();
+        b.rows = 21;
+        b.data[18] |= 1;
+        b.data[19] = FULL_ROW ^ 3;
+        b.data[20] = FULL_ROW ^ 2;
+        let next = grounded_lock(b, &shapes.shapes[1].orients[0], 19, 0).unwrap();
+        assert_eq!(next.rows, 19);
+        assert_eq!(next.row(18) & 1023, 1);
+        assert_eq!(next.row(17), EMPTY_ROW);
+        assert_eq!(next.row(19), EMPTY_ROW);
+    }
+
+    #[test]
+    fn vertical_i_is_clipped_before_sifting_and_deadline_does_not_support() {
+        let shapes = FastShapeTable::jstris_180();
+        let vertical = shapes.shapes[0]
+            .orients
+            .iter()
+            .find(|o| o.mat_rows == 4)
+            .unwrap();
+        let mut b = FastBoard::empty();
+        b.rows = 21;
+        b.data[17] |= 1;
+        b.data[18] = FULL_ROW ^ 1;
+        b.data[20] |= 1;
+        let next = grounded_lock(b, vertical, 18, 0).unwrap();
+        assert_eq!(next.rows, 20);
+        assert_eq!(next.row(18) & 1023, 1);
+        assert_eq!(next.row(19) & 1023, 1);
+        assert_eq!(next.row(20), EMPTY_ROW);
+        assert!(grounded_lock(b, vertical, 20, 0).is_none());
+    }
 }

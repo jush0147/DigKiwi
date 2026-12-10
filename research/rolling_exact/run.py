@@ -10,10 +10,10 @@ import sys
 out=Path(__file__).resolve().parent
 bins=Path(sys.argv[1]).resolve()
 
-def run(case,source,prefix):
+def run(case,source,prefix,mode="certify"):
     data=gzip.decompress(source.read_bytes())
     before=resource.getrusage(resource.RUSAGE_CHILDREN)
-    result=subprocess.check_output(["prlimit","--cpu=180:180","--",bins/"known_window",str(prefix),"96","certify"],input=data)
+    result=subprocess.check_output(["prlimit","--cpu=180:180","--",bins/"known_window",str(prefix),"96",mode],input=data)
     after=resource.getrusage(resource.RUSAGE_CHILDREN)
     cpu=after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime
     (out/f"{case}.jsonl.gz").write_bytes(gzip.compress(result,mtime=0))

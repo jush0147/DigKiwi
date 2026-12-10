@@ -36,6 +36,8 @@ struct Search {
     nodes: usize,
     width: usize,
     certify: bool,
+    audit_limit: Option<usize>,
+    proof_limit: usize,
 }
 
 // None at the cursor denotes an unrevealed current. Only a previously
@@ -192,7 +194,7 @@ impl Search {
         let chosen = if keep { old.unwrap() } else { fresh? };
         let initial_key = chosen.key();
         let (chosen, closed, queries) = if self.certify {
-            window_proof::improve(self, &root, &q, used, chosen)
+            window_proof::improve(self, &root, &q, used, chosen, self.proof_limit)
         } else {
             (chosen, false, Value::Null)
         };
@@ -217,6 +219,14 @@ impl Search {
             entry["queries"] = queries;
             entry["exact_improved"] = json!(exact_switch);
             entry["certified"] = json!(certified || closed);
+            if let Some(limit) = self.audit_limit.filter(|_| !certified && !closed) {
+                let start = cpu_us();
+                let (alt, optimal, tests) =
+                    window_proof::improve(self, &root, &q, used, chosen.clone(), limit);
+                let keys = verify_plan(&root, &alt, &q, used, deadline, &self.shapes);
+                entry["audit"] = json!({"limit":limit,"digs":g as u8-alt.board.garbage_rows,
+                    "locks":alt.plan.len(),"keys":keys,"certified":optimal,"queries":tests,"cpu_us":cpu_us()-start});
+            }
         }
         if !rec["plans"].is_array() {
             rec["plans"] = json!([]);
@@ -350,7 +360,16 @@ fn main() {
     cfg.garbage.total_lines = Some(goal);
     let mut game = Stacker::new(Ruleset::jstris_180().into(), cfg);
     let mut solver = Search {
-        certify: std::env::args().nth(3).as_deref() == Some("certify"),
+        audit_limit: std::env::args().nth(4).map(|s| s.parse().unwrap()),
+        proof_limit: if std::env::args().nth(3).as_deref() == Some("certify-high") {
+            240_000
+        } else {
+            window_proof::STATE_LIMIT
+        },
+        certify: matches!(
+            std::env::args().nth(3).as_deref(),
+            Some("certify" | "certify-high")
+        ),
         gen: FastPlaceGen::new(),
         shapes: FastShapeTable::jstris_180(),
         nodes: 0,
