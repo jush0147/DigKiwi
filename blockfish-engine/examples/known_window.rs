@@ -35,6 +35,7 @@ struct Search {
     shapes: FastShapeTable,
     nodes: usize,
     width: usize,
+    clearance_probe: bool,
     certify: bool,
     audit_limit: Option<usize>,
     retain_setup: bool,
@@ -73,6 +74,24 @@ fn same(a: &FastPlace, b: &FastPlace) -> bool {
 }
 
 impl Search {
+    fn setup_rating(&self, b: &FastBoard) -> i32 {
+        let mut score = rating(b);
+        if self.clearance_probe && b.garbage_rows > 0 {
+            let g = b.garbage_rows as usize;
+            let hole = !b.data[g - 1] & 1023;
+            // At equal lock depth and garbage count, fewer cap cells
+            // means more ordinary lines were cleared on the way.
+            score += cap_material(b) * 200;
+            // Finishing an ordinary row that covers the hole removes a blocker.
+            for &row in &b.data[g..b.rows as usize] {
+                if row & hole != 0 {
+                    score += 40 * ((!row & 1023).count_ones() as i32);
+                }
+            }
+        }
+        score
+    }
+
     fn children(&mut self, n: &Node, q: &[u8], used: bool) -> Vec<Node> {
         let mut out = Vec::new();
         for (piece, swap, pos, hold) in sources(n.pos, n.hold, q, used) {
@@ -125,7 +144,7 @@ impl Search {
                     }
                 }
             }
-            next.sort_by_cached_key(|c| (c.board.garbage_rows, rating(&c.board)));
+            next.sort_by_cached_key(|c| (c.board.garbage_rows, self.setup_rating(&c.board)));
             if let Some(first) = next.first() {
                 deepest = Some(first.clone());
                 if best.as_ref().map_or(true, |b| first.key() < b.key()) {
@@ -231,7 +250,8 @@ impl Search {
                 {
                     // Neither route reached a dig. Compare the setup at the same
                     // horizon where possible, retaining the incumbent on a tie.
-                    let setup_key = |n: &Node| (std::cmp::Reverse(n.plan.len()), rating(&n.board));
+                    let setup_key =
+                        |n: &Node| (std::cmp::Reverse(n.plan.len()), self.setup_rating(&n.board));
                     keep = setup_key(o) <= setup_key(f);
                 }
             }
@@ -264,6 +284,12 @@ impl Search {
         let entry = json!({"old":old_key,"extended":old_extended,"fresh":fresh_key,"kept":keep,
             "digs":digs,"locks":chosen.plan.len(),"upper":upper,"certified":certified,"keys":keys});
         let mut entry = entry;
+        if self.clearance_probe {
+            entry["endpoint_rows"] = json!(chosen.board.data[..chosen.board.rows as usize]
+                .iter()
+                .map(|row| row & 1023)
+                .collect::<Vec<_>>());
+        }
         if self.retain_setup {
             entry["shortened_routes"] = json!(shortened);
         }
@@ -412,6 +438,13 @@ fn verify_plan(
     keys
 }
 
+fn cap_material(b: &FastBoard) -> i32 {
+    b.data[b.garbage_rows as usize..b.rows as usize]
+        .iter()
+        .map(|row| (row & 1023).count_ones() as i32)
+        .sum()
+}
+
 // Rank by remaining digs, cap geometry and buried cells over each visible hole.
 fn rating(b: &FastBoard) -> i32 {
     let g = b.garbage_rows as usize;
@@ -463,20 +496,25 @@ fn main() {
     let mut cfg = Config::jstris_100l(Some(seed));
     cfg.garbage.total_lines = Some(goal);
     let mut game = Stacker::new(Ruleset::jstris_180().into(), cfg);
+    let mode = std::env::args().nth(3);
+    let probe = mode.as_deref() == Some("clearance-probe");
     let mut solver = Search {
+        clearance_probe: probe || mode.as_deref() == Some("clearance-race"),
         retain_setup: std::env::args().nth(4).as_deref() == Some("retain-setup"),
         audit_limit: std::env::args()
             .nth(4)
             .filter(|s| s != "retain-setup")
             .map(|s| s.parse().unwrap()),
-        proof_limit: if std::env::args().nth(3).as_deref() == Some("certify-high") {
+        proof_limit: if std::env::args().nth(3).as_deref() == Some("clearance-probe") {
+            2_000_000
+        } else if std::env::args().nth(3).as_deref() == Some("certify-high") {
             240_000
         } else {
             window_proof::STATE_LIMIT
         },
         certify: matches!(
             std::env::args().nth(3).as_deref(),
-            Some("certify" | "certify-high")
+            Some("certify" | "certify-high" | "clearance-probe" | "clearance-race")
         ),
         gen: FastPlaceGen::new(),
         shapes: FastShapeTable::jstris_180(),
@@ -558,6 +596,33 @@ fn main() {
                         .as_str()
                         .unwrap(),
                 );
+                if probe {
+                    let plan = rec["plans"].as_array().unwrap().last().unwrap();
+                    let mut audit = game.clone();
+                    let mut labels: Vec<usize> = (0..21).collect();
+                    let mut removed = Vec::new();
+                    for keys in plan["keys"].as_array().unwrap() {
+                        audit.run(parse(keys.as_str().unwrap()));
+                        let (piece, y, x, rot) = audit.current_piece_ghost().unwrap();
+                        let mut masks = [0u16; 21];
+                        for ((r, c), _) in audit.matrix() {
+                            masks[r as usize] |= 1 << c;
+                        }
+                        assert!(audit.deadline().iter().all(|&v| v == ' '));
+                        for (dy, dx) in audit.ruleset().coords(piece, rot) {
+                            masks[(y + dy as i16) as usize] |= 1 << (x + dx as i16);
+                        }
+                        let full: Vec<_> = (0..21).filter(|&y| masks[y] == 1023).collect();
+                        let ids: Vec<_> = full.iter().map(|&y| labels[y]).collect();
+                        assert_eq!(audit.hard_drop().0, full.len());
+                        for y in full.into_iter().rev() {
+                            labels.remove(y);
+                        }
+                        labels.resize(21, usize::MAX);
+                        removed.push(ids);
+                    }
+                    rec["cleared_initial_rows_by_lock"] = json!(removed);
+                }
                 game.run(moves.iter().copied());
                 path.extend(moves);
                 break;
@@ -571,6 +636,9 @@ fn main() {
         }
         rec["path"] = json!(format!("{:?}", path));
         println!("{}", rec);
+        if probe && turn == prefix {
+            return;
+        }
         cleared += game.hard_drop().1;
         if game.is_top_out() {
             status = "topout";

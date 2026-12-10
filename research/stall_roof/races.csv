@@ -1,0 +1,10 @@
+case,initial_g,status,locks,total_dug,first_dig,cpu_us
+0,9,finish,38,9,1,10784619
+1,9,finish,16,9,1,309780
+2,9,finish,32,9,1,4137569
+3,9,finish,34,9,1,6944208
+4,9,finish,15,9,3,172003
+5,9,finish,23,9,4,1065179
+6,9,finish,14,9,2,368815
+7,9,finish,35,9,1,7225773
+fork,7,finish,29,9,11,4113647

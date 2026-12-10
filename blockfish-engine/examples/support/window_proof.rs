@@ -10,6 +10,7 @@ type Key = (FastBoard, usize, Option<u8>, usize);
 
 struct Query<'a> {
     q: &'a [u8],
+    roof_bound: bool,
     goal: u8, // desired remaining rows
     cap: usize,
     used: bool,
@@ -66,6 +67,35 @@ fn grounded_lock(b: FastBoard, o: &FastOrient, y: usize, x: u16) -> Option<FastB
     Some(next)
 }
 
+// A one-cell garbage hole plus at most one cell above it cannot contain
+// a connected tetromino. Contiguous occupied roofs in that column must
+// disappear before a piece can reach the hole. Clearing other rows cannot
+// separate the roofs. Use only visible rows below the deadline.
+fn required_roof_cells(b: FastBoard) -> usize {
+    let g = usize::from(b.garbage_rows);
+    if g == 0 || g >= 19 {
+        return 0;
+    }
+    let hole = !b.row(g - 1) & 1023;
+    if hole.count_ones() != 1 || (g > 1 && b.row(g - 2) & hole == 0) {
+        return 0;
+    }
+    let above = b.row(g);
+    let start = if above & hole != 0 {
+        g
+    } else {
+        let sides = ((hole << 1) | (hole >> 1)) & 1023;
+        if above & sides != sides {
+            return 0;
+        }
+        g + 1
+    };
+    (start..20)
+        .take_while(|&y| b.row(y) & hole != 0)
+        .map(|y| (!b.row(y) & 1023).count_ones() as usize)
+        .sum()
+}
+
 impl Query<'_> {
     fn possible(
         &mut self,
@@ -81,6 +111,9 @@ impl Query<'_> {
         let need = usize::from(b.garbage_rows - self.goal);
         let left = self.cap - depth;
         if need > left {
+            return Ok(false);
+        }
+        if self.roof_bound && required_roof_cells(b) > 4 * (left - need) {
             return Ok(false);
         }
         let non_o = self
@@ -186,6 +219,7 @@ pub(super) fn improve(
             }
             let mut test = Query {
                 q,
+                roof_bound: engine.clearance_probe,
                 goal: (g - digs) as u8,
                 cap,
                 used,
@@ -236,6 +270,20 @@ mod tests {
     use super::*;
     use block_stacker::{Ruleset, Stacker};
     use std::rc::Rc;
+
+    #[test]
+    fn two_cell_pocket_requires_both_roofs_to_clear() {
+        let mut b = FastBoard::empty();
+        let rows = [1019, 1021, 767, 1007, 991, 1007, 767, 704, 832, 384];
+        b.rows = rows.len() as u8;
+        b.garbage_rows = 7;
+        for (i, bits) in rows.iter().enumerate() {
+            b.data[i] |= *bits;
+        }
+        assert_eq!(required_roof_cells(b), 15);
+        b.data[7] &= !(1 << 9); // Side entrance opens.
+        assert_eq!(required_roof_cells(b), 0);
+    }
 
     fn board(s: &Stacker) -> FastBoard {
         let mut b = FastBoard::empty();
