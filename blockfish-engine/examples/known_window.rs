@@ -498,6 +498,10 @@ fn main() {
         .lines()
         .map(|l| serde_json::from_str(&l.unwrap()).unwrap())
         .collect();
+    if std::env::args().nth(1).as_deref() == Some("--finish-branch") {
+        println!("{}", window_proof::finish_branch(&records[0]));
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--audit-query") {
         let args: Vec<_> = std::env::args()
             .skip(2)

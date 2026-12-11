@@ -1,0 +1,459 @@
+{
+  "root": {
+    "rows": [
+      895,
+      767,
+      742,
+      239,
+      7,
+      6,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cur": "I",
+    "hold": "T",
+    "q": [
+      "O",
+      "Z",
+      "L",
+      "O",
+      "S"
+    ],
+    "g": 2
+  },
+  "first": "[Hold, CW, CW]",
+  "branches": {
+    "IJ": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[CW, CW, Right, Right]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "IL": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Hold, Right, SD, Right, CCW]",
+        "[Left]",
+        "[Hold, Right, SD, Right, Rot180, Right, Right, CW]",
+        "[Left, Left, SD, CCW, Left]",
+        "[Right, SD, Right, CCW]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "IT": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[CW, CW, Right, CW, Right, Right]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "IZ": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[Hold, CW, SD, Right, Right]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "JI": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[Hold, CW, CW, Right, Right]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "JL": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[Hold, CW, CW, Right, Right]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "JT": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[CW, CW, Right, CW, Right, Right]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "JZ": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[Hold, CW, CW, Right, Right]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "LI": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[CW, SD, Right, Right]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "LJ": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[CW, CW, Right, Right]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "LT": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[CW, CW, Right, CW, Right, Right]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "LZ": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[Hold, Right, SD, Right, CCW]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "TI": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Right, SD, Right, Right, Right, CCW]",
+        "[Hold, CW, CW, Right, CW, Right, Rot180]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "TJ": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Right, SD, Right, Right, Right, CCW]",
+        "[CW, CW, Right, Right]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "TL": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Right, SD, Right, Right, Right, CCW]",
+        "[Hold, CW, CW, Right, CW, Right, Rot180]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "TZ": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Right, SD, Right, Right, Right, CCW]",
+        "[Hold, CW, CW, Right, CW, Right, Rot180]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "ZI": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[CW, SD, Right, Right]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "ZJ": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[CW, CW, Right, Right]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "ZL": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[Right, SD, Right, CCW]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "ZT": {
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[CW, CW, Right, CW, Right, Right]"
+      ],
+      "remaining": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    }
+  }
+}

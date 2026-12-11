@@ -525,3 +525,130 @@ pub(super) fn audit_geometry(r: Value, digs: usize, cap: usize) -> Value {
     };
     json!({"turn":r["turn"],"digs":digs,"cap":cap,"runs":[run(2_000_000),run(8_000_000)]})
 }
+
+/// Fixed first lock, followed by a finite source list. The caller manages
+/// when each source is revealed and joins branch witnesses nonanticipatively.
+pub(super) fn finish_branch(r: &Value) -> Value {
+    use super::{cpu_us, parse, public_stacker, verify_plan, FastPlaceGen, StackerExt};
+    let start = cpu_us();
+    let piece = |v: &Value| {
+        let c = v.as_str().unwrap().chars().next().unwrap();
+        (0..7).find(|&i| idx_to_color(i).as_char() == c).unwrap() as u8
+    };
+    let mut board = FastBoard::empty();
+    for (y, row) in r["rows"].as_array().unwrap().iter().enumerate() {
+        let bits = row.as_u64().unwrap();
+        if bits != 0 {
+            board.data[y] |= bits as u16;
+            board.rows = (y + 1) as u8;
+        }
+    }
+    board.garbage_rows = r["g"].as_u64().unwrap() as u8;
+    let obs = Node {
+        board,
+        hold: Some(piece(&r["hold"])),
+        pos: 0,
+        plan: vec![],
+    };
+    let mut q: Vec<_> = std::iter::once(&r["cur"])
+        .chain(r["q"].as_array().unwrap())
+        .map(piece)
+        .collect();
+    assert_eq!(q.len(), 6);
+    if let Some(keys) = r["replay"].as_array() {
+        // Only the verifier gets the draws in advance. The client checks that
+        // the selected inputs agree for histories indistinguishable at a lock.
+        q.extend(r["draws"].as_array().unwrap().iter().map(piece));
+        let mut st = public_stacker(&obs, &q);
+        let mut garbage = Vec::new();
+        for path in std::iter::once(&r["action"]).chain(keys) {
+            assert!(st.garbage_rows() > 0);
+            st.run(parse(path.as_str().unwrap()));
+            st.hard_drop();
+            assert!(!st.is_top_out());
+            garbage.push(st.garbage_rows());
+        }
+        assert!(garbage.len() <= r["budget"].as_u64().unwrap() as usize);
+        assert_eq!(garbage.last(), Some(&0));
+        return json!({"remaining":garbage});
+    }
+    let mut st = public_stacker(&obs, &q);
+    st.run(parse(r["action"].as_str().unwrap()));
+    st.hard_drop();
+    assert!(!st.is_top_out() && st.deadline().iter().all(|&c| c == ' '));
+    q.remove(0);
+    q.extend(r["draws"].as_array().unwrap().iter().map(piece));
+    let mut cap = r["budget"].as_u64().unwrap() as usize - 1;
+    if let Some(action) = r["second"].as_str() {
+        st.run(parse(action));
+        st.hard_drop();
+        assert!(!st.is_top_out() && st.deadline().iter().all(|&c| c == ' '));
+        q.remove(0);
+        cap -= 1;
+    }
+    let root = Node {
+        board: FastBoard::from_basic_matrix(
+            &st.snapshot().unwrap().matrix,
+            st.garbage_rows() as u16,
+        ),
+        pos: 0,
+        hold: Some(piece(&json!(st.held().unwrap()))),
+        plan: vec![],
+    };
+    assert_eq!(cap, q.len());
+    let limit = r["limit"].as_u64().unwrap_or(2_000_000) as usize;
+    let mut s = Search {
+        gen: FastPlaceGen::new(),
+        shapes: FastShapeTable::jstris_180(),
+        nodes: 0,
+        width: 1024,
+        clearance_probe: true,
+        certify: false,
+        audit_limit: None,
+        retain_setup: true,
+        proof_limit: limit,
+    };
+    let mut test = Query {
+        q: &q,
+        goal: 0,
+        cap,
+        used: false,
+        work: 0,
+        limit,
+        cache: HashMap::new(),
+        roof_bound: true,
+    };
+    let check = |n: &Node| {
+        if n.board.garbage_rows != 0 || n.plan.len() > cap {
+            return None;
+        }
+        let keys = verify_plan(&root, n, &q, false, &[], &FastShapeTable::jstris_180());
+        (keys.len() == n.plan.len()).then_some(keys)
+    };
+    let mut keys = if root.board.garbage_rows == 0 {
+        Some(vec![])
+    } else {
+        s.extend(root.clone(), &q, false, root.board.garbage_rows)
+            .as_ref()
+            .and_then(check)
+    };
+    let status = if keys.is_some() {
+        "FOUND"
+    } else {
+        match test.possible(&s.shapes, root.board, 0, root.hold, 0) {
+            Ok(false) => "PROVED-UNSAT",
+            Ok(true) => {
+                if let Ok(Some(n)) = test.witness(&mut s, root.clone()) {
+                    keys = check(&n);
+                }
+                if keys.is_some() {
+                    "FOUND"
+                } else {
+                    "UNKNOWN"
+                }
+            }
+            Err(()) => "UNKNOWN",
+        }
+    };
+    json!({"status":status,"keys":keys,"work":test.work,"cpu_us":cpu_us()-start})
+}

@@ -1,0 +1,644 @@
+[
+  {
+    "arm": "BC4",
+    "draws": "I",
+    "budget": 7,
+    "cpu_us": 887866,
+    "keys": null,
+    "status": "PROVED-UNSAT",
+    "work": 415114
+  },
+  {
+    "arm": "BC4",
+    "draws": "J",
+    "budget": 7,
+    "cpu_us": 806322,
+    "keys": null,
+    "status": "PROVED-UNSAT",
+    "work": 415114
+  },
+  {
+    "arm": "BC4",
+    "draws": "L",
+    "budget": 7,
+    "cpu_us": 518095,
+    "keys": null,
+    "status": "PROVED-UNSAT",
+    "work": 415114
+  },
+  {
+    "arm": "BC4",
+    "draws": "T",
+    "budget": 7,
+    "cpu_us": 565576,
+    "keys": null,
+    "status": "PROVED-UNSAT",
+    "work": 415114
+  },
+  {
+    "arm": "BC4",
+    "draws": "Z",
+    "budget": 7,
+    "cpu_us": 711360,
+    "keys": null,
+    "status": "PROVED-UNSAT",
+    "work": 415114
+  },
+  {
+    "arm": "search",
+    "draws": "I",
+    "budget": 7,
+    "cpu_us": 659453,
+    "keys": null,
+    "status": "PROVED-UNSAT",
+    "work": 122989
+  },
+  {
+    "arm": "search",
+    "draws": "J",
+    "budget": 7,
+    "cpu_us": 424015,
+    "keys": null,
+    "status": "PROVED-UNSAT",
+    "work": 122989
+  },
+  {
+    "arm": "search",
+    "draws": "L",
+    "budget": 7,
+    "cpu_us": 630939,
+    "keys": null,
+    "status": "PROVED-UNSAT",
+    "work": 122989
+  },
+  {
+    "arm": "search",
+    "draws": "T",
+    "budget": 7,
+    "cpu_us": 444375,
+    "keys": null,
+    "status": "PROVED-UNSAT",
+    "work": 122989
+  },
+  {
+    "arm": "search",
+    "draws": "Z",
+    "budget": 7,
+    "cpu_us": 446391,
+    "keys": null,
+    "status": "PROVED-UNSAT",
+    "work": 122989
+  },
+  {
+    "arm": "BC4",
+    "draws": "IJ",
+    "budget": 8,
+    "cpu_us": 197888,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+      "[CW, CW, Right, Right]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "IL",
+    "budget": 8,
+    "cpu_us": 199793,
+    "keys": [
+      "[Hold, Right, SD, Right, CCW]",
+      "[Hold, Right, Right]",
+      "[CW, CW, Right, CW, Right, CCW, CCW, Right, Right, Rot180, Right]",
+      "[Left]",
+      "[CW]",
+      "[CW, CW, Left, CW, Left, CCW, Left, CW, Rot180, Left, Rot180]",
+      "[CW, CW, Right, Right, Right, CW, Rot180, Right, Rot180, CCW]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "IT",
+    "budget": 8,
+    "cpu_us": 121886,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+      "[CW, CW, Right, CW, Right, Right]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "IZ",
+    "budget": 8,
+    "cpu_us": 123627,
+    "keys": [
+      "[Hold, Right, SD, Right, CCW]",
+      "[Hold, Right, Right]",
+      "[CW, CW, Right, CW, Right, CCW, CCW, Right, Right, Rot180, Right]",
+      "[Left]",
+      "[CW]",
+      "[CW, CW, Left, CW, Left, CCW, Left, CW, Rot180, Left, Rot180]",
+      "[Right, CW, Rot180, Right, Right, Rot180]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "JI",
+    "budget": 8,
+    "cpu_us": 194767,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+      "[Hold, CW, CW, Right, Right]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "JL",
+    "budget": 8,
+    "cpu_us": 200136,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+      "[Hold, CW, CW, Right, Right]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "JT",
+    "budget": 8,
+    "cpu_us": 158023,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+      "[CW, CW, Right, CW, Right, Right]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "JZ",
+    "budget": 8,
+    "cpu_us": 122741,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+      "[Hold, CW, CW, Right, Right]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "LI",
+    "budget": 8,
+    "cpu_us": 135827,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+      "[CW, SD, Right, Right]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "LJ",
+    "budget": 8,
+    "cpu_us": 155986,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+      "[CW, CW, Right, Right]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "LT",
+    "budget": 8,
+    "cpu_us": 151953,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+      "[CW, CW, Right, CW, Right, Right]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "LZ",
+    "budget": 8,
+    "cpu_us": 122980,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+      "[Hold, Right, SD, Right, CCW]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "TI",
+    "budget": 8,
+    "cpu_us": 141301,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Right, SD, Right, Right, Right, CCW]",
+      "[Hold, CW, CW, Right, CW, Right, Rot180]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "TJ",
+    "budget": 8,
+    "cpu_us": 130468,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Right, SD, Right, Right, Right, CCW]",
+      "[CW, CW, Right, Right]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "TL",
+    "budget": 8,
+    "cpu_us": 203884,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Right, SD, Right, Right, Right, CCW]",
+      "[Hold, CW, CW, Right, CW, Right, Rot180]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "TZ",
+    "budget": 8,
+    "cpu_us": 192013,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Right, SD, Right, Right, Right, CCW]",
+      "[Hold, CW, CW, Right, CW, Right, Rot180]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "ZI",
+    "budget": 8,
+    "cpu_us": 127463,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+      "[CW, SD, Right, Right]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "ZJ",
+    "budget": 8,
+    "cpu_us": 118924,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+      "[CW, CW, Right, Right]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "ZL",
+    "budget": 8,
+    "cpu_us": 183993,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+      "[Right, SD, Right, CCW]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "BC4",
+    "draws": "ZT",
+    "budget": 8,
+    "cpu_us": 179876,
+    "keys": [
+      "[Right, Right, Right, Right]",
+      "[Right, Right]",
+      "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+      "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+      "[CW, CW, Right, CW, Right, Right]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "search",
+    "draws": "IJ",
+    "budget": 8,
+    "cpu_us": 149468,
+    "keys": [
+      "[Hold, CW, CW]",
+      "[Hold, Right, Right]",
+      "[CW, CW, Right, CW, Right, CCW, CCW, Right, Right, Rot180, Right]",
+      "[Left]",
+      "[CW]",
+      "[CW, CW, Left, CW, Left, CCW, Left, CW, Rot180, Left, Rot180]",
+      "[Hold, Right, CW, Rot180, Right, Right, Rot180]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "search",
+    "draws": "IL",
+    "budget": 8,
+    "cpu_us": 123510,
+    "keys": [
+      "[Hold, CW, CW]",
+      "[Hold, Right, Right]",
+      "[CW, CW, Right, CW, Right, CCW, CCW, Right, Right, Rot180, Right]",
+      "[Left]",
+      "[CW]",
+      "[CW, CW, Left, CW, Left, CCW, Left, CW, Rot180, Left, Rot180]",
+      "[CW, CW, Right, Right, Right, CW, Rot180, Right, Rot180, CCW]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "search",
+    "draws": "IT",
+    "budget": 8,
+    "cpu_us": 170265,
+    "keys": [
+      "[Hold, CW, CW]",
+      "[Hold, Right, Right]",
+      "[CW, CW, Right, CW, Right, CCW, CCW, Right, Right, Rot180, Right]",
+      "[Left]",
+      "[CW]",
+      "[CW, CW, Left, CW, Left, CCW, Left, CW, Rot180, Left, Rot180]",
+      "[Right, CW, Rot180, Right, CCW, Right, CCW, Rot180]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "search",
+    "draws": "IZ",
+    "budget": 8,
+    "cpu_us": 155988,
+    "keys": [
+      "[Hold, CW, CW]",
+      "[Hold, Right, Right]",
+      "[CW, CW, Right, CW, Right, CCW, CCW, Right, Right, Rot180, Right]",
+      "[Left]",
+      "[CW]",
+      "[CW, CW, Left, CW, Left, CCW, Left, CW, Rot180, Left, Rot180]",
+      "[Right, CW, Rot180, Right, Right, Rot180]"
+    ],
+    "status": "FOUND",
+    "work": 0
+  },
+  {
+    "arm": "search",
+    "draws": "JI",
+    "budget": 8,
+    "cpu_us": 10851040,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "JL",
+    "budget": 8,
+    "cpu_us": 10399801,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "JT",
+    "budget": 8,
+    "cpu_us": 11352235,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "JZ",
+    "budget": 8,
+    "cpu_us": 8589990,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "LI",
+    "budget": 8,
+    "cpu_us": 12670418,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "LJ",
+    "budget": 8,
+    "cpu_us": 11307939,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "LT",
+    "budget": 8,
+    "cpu_us": 12672864,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "LZ",
+    "budget": 8,
+    "cpu_us": 13331304,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "TI",
+    "budget": 8,
+    "cpu_us": 9298415,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "TJ",
+    "budget": 8,
+    "cpu_us": 10956799,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "TL",
+    "budget": 8,
+    "cpu_us": 9555820,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "TZ",
+    "budget": 8,
+    "cpu_us": 10506915,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "ZI",
+    "budget": 8,
+    "cpu_us": 7709437,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "ZJ",
+    "budget": 8,
+    "cpu_us": 10112071,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "ZL",
+    "budget": 8,
+    "cpu_us": 8546734,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  },
+  {
+    "arm": "search",
+    "draws": "ZT",
+    "budget": 8,
+    "cpu_us": 7076185,
+    "keys": null,
+    "status": "UNKNOWN",
+    "work": 2000001
+  }
+]

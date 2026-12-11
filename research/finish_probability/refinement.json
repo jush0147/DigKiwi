@@ -1,0 +1,70 @@
+{
+  "bounds": {
+    "BC4": [
+      "1",
+      "1"
+    ],
+    "search": [
+      "1/5",
+      "9/10"
+    ]
+  },
+  "runs": [
+    {
+      "arm": "BC4",
+      "draws": "IL",
+      "second": "[Right, Right, Right, Right]",
+      "limit": 2000000,
+      "cpu_us": 121873,
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Hold, Right, SD, Right, CCW]",
+        "[Left]",
+        "[Hold, Right, SD, Right, Rot180, Right, Right, CW]",
+        "[Left, Left, SD, CCW, Left]",
+        "[Right, SD, Right, CCW]"
+      ],
+      "status": "FOUND",
+      "work": 0
+    },
+    {
+      "arm": "BC4",
+      "draws": "IZ",
+      "second": "[Right, Right, Right, Right]",
+      "limit": 2000000,
+      "cpu_us": 101947,
+      "keys": [
+        "[Right, Right, Right, Right]",
+        "[Right, Right]",
+        "[Right, Right, Right, Rot180, CCW, Right, Rot180]",
+        "[Left]",
+        "[Hold, CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]",
+        "[Hold, CW, CW, Right, Right, Right, CW, Right, CCW, CCW]",
+        "[Hold, CW, SD, Right, Right]"
+      ],
+      "status": "FOUND",
+      "work": 0
+    },
+    {
+      "arm": "search",
+      "draws": "JI",
+      "second": null,
+      "limit": 8000000,
+      "cpu_us": 17085953,
+      "keys": null,
+      "status": "PROVED-UNSAT",
+      "work": 3110318
+    },
+    {
+      "arm": "search",
+      "draws": "JL",
+      "second": null,
+      "limit": 8000000,
+      "cpu_us": 18192688,
+      "keys": null,
+      "status": "PROVED-UNSAT",
+      "work": 3110318
+    }
+  ]
+}
