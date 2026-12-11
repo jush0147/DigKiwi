@@ -510,6 +510,10 @@ fn main() {
         train_pair::generate(records);
         return;
     }
+    if std::env::args().nth(1).as_deref() == Some("--offline-physical") {
+        println!("{}", window_proof::offline_physical(&records[0]));
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--offline-lower") {
         println!("{}", window_proof::offline_lower(&records[0]));
         return;

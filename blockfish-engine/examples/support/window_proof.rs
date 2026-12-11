@@ -672,6 +672,15 @@ pub(super) fn finish_branch(r: &Value) -> Value {
 /// The relaxed solver only prunes certified negatives. Positive branches are
 /// resolved in Stacker's movement graph from spawn, including kick rotations.
 pub(super) fn bounded_finish(r: &Value) -> Value {
+    search_finish(r, false)
+}
+
+/// Offline diagnostic with the complete realized stream, never a policy.
+pub(super) fn offline_physical(r: &Value) -> Value {
+    search_finish(r, true)
+}
+
+fn search_finish(r: &Value, offline: bool) -> Value {
     use super::{cpu_us, public_stacker};
     use block_stacker::Stacker;
     use blockfish::Input;
@@ -699,6 +708,7 @@ pub(super) fn bounded_finish(r: &Value) -> Value {
         depth: usize,
         visited: &mut HashSet<Key>,
         motion: &mut usize,
+        empty_start: bool,
     ) -> Result<Option<Vec<String>>, ()> {
         if st.garbage_rows() == 0 {
             return Ok(Some(vec![]));
@@ -707,8 +717,10 @@ pub(super) fn bounded_finish(r: &Value) -> Value {
         let held = st
             .held()
             .map(|v| (0..7).find(|&i| idx_to_color(i).as_char() == v).unwrap() as u8);
-        let key = (b, depth, held, depth);
-        if !visited.insert(key) || !t.possible(shapes, b, depth, held, depth)? {
+        // Empty Hold advances the queue by an extra piece exactly once.
+        let pos = depth + usize::from(empty_start && held.is_some());
+        let key = (b, pos, held, depth);
+        if !visited.insert(key) || !t.possible(shapes, b, pos, held, depth)? {
             return Ok(None);
         }
         for swap in [false, true] {
@@ -749,7 +761,7 @@ pub(super) fn bounded_finish(r: &Value) -> Value {
                     }
                     if !child.is_top_out() {
                         if let Some(mut tail) =
-                            physical(t, shapes, child, depth + 1, visited, motion)?
+                            physical(t, shapes, child, depth + 1, visited, motion, empty_start)?
                         {
                             tail.insert(0, format!("{:?}", path));
                             return Ok(Some(tail));
@@ -789,12 +801,18 @@ pub(super) fn bounded_finish(r: &Value) -> Value {
             .find(|&i| Some(idx_to_color(i).as_char()) == v.as_str().unwrap().chars().next())
             .unwrap() as u8
     };
-    let q: Vec<_> = std::iter::once(&r["cur"])
-        .chain(r["q"].as_array().unwrap())
-        .map(piece)
-        .collect();
-    assert_eq!(q.len(), 6);
-    assert!(r["deadline"].as_array().unwrap().iter().all(|c| c == " "));
+    let (q, last, first, hold) = if offline {
+        let q: Vec<_> = r["stream"].as_array().unwrap().iter().map(piece).collect();
+        let cap = r["cap"].as_u64().unwrap() as usize;
+        assert!(q.len() >= cap + 2 && r["hold"].is_null());
+        (q, cap, cap, None)
+    } else {
+        let q: Vec<_> = std::iter::once(&r["cur"])
+            .chain(r["q"].as_array().unwrap()).map(piece).collect();
+        assert_eq!(q.len(), 6);
+        assert!(r["deadline"].as_array().unwrap().iter().all(|c| c == " "));
+        (q, 6, r["g"].as_u64().unwrap() as usize, Some(piece(&r["hold"])))
+    };
     let mut b = FastBoard::empty();
     for (y, v) in r["rows"].as_array().unwrap().iter().enumerate() {
         let bits = v.as_u64().unwrap() as u16;
@@ -807,14 +825,14 @@ pub(super) fn bounded_finish(r: &Value) -> Value {
     let obs = Node {
         board: b,
         pos: 0,
-        hold: Some(piece(&r["hold"])),
+        hold,
         plan: vec![],
     };
     let st = public_stacker(&obs, &q);
     let shapes = FastShapeTable::jstris_180();
     let mut logs = vec![];
     let mut route = None;
-    for cap in usize::from(b.garbage_rows)..=6 {
+    for cap in first..=last {
         let mut t = Query {
             q: &q,
             roof_bound: true,
@@ -833,6 +851,7 @@ pub(super) fn bounded_finish(r: &Value) -> Value {
             0,
             &mut HashSet::new(),
             &mut motion,
+            offline,
         );
         let status = match result {
             Ok(Some(p)) => {
@@ -884,7 +903,7 @@ pub(super) fn offline_lower(r: &Value) -> Value {
     for cap in 9..upper {
         let mut t = Query {
             q: &q,
-            roof_bound: true,
+            roof_bound: r["disable_roof"] != true,
             goal: 0,
             cap,
             used: false,
