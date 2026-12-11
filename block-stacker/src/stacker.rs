@@ -228,6 +228,17 @@ impl Stacker {
         self.cheese.set_total(self.cheese.count);
     }
 
+    /// Replace the unseen piece source in an offline simulation fork. The caller
+    /// supplies the bag remainder deduced after the five previews. All currently
+    /// visible state and the independent garbage source are preserved.
+    pub fn resample_unseen_piece_bag(&mut self, remaining: &[PieceType], seed: u64) {
+        self.next.source = random::Pieces::from_observed_remainder(
+            random::prng_from_seed(seed),
+            self.rules.types(),
+            remaining,
+        );
+    }
+
     /// Returns `true` if the matrix is colorless.
     pub fn is_matrix_colorless(&self) -> bool {
         self.matrix.garbage_rows() == self.matrix.rows()
@@ -898,6 +909,41 @@ impl Cheese {
 #[cfg(test)]
 mod test {
     use super::*;
+
+    #[test]
+    fn test_resampled_fork_keeps_visible_state_and_bag_phase() {
+        let game = Stacker::new(Ruleset::jstris_180().into(), Config::jstris_100l(Some(42)));
+        let visible = game.peek_future_pieces(6);
+        let types: Vec<_> = game.ruleset().types().collect();
+        let remainder: Vec<_> = types
+            .iter()
+            .copied()
+            .filter(|p| !visible.contains(p))
+            .collect();
+        assert_eq!(remainder.len(), 1);
+
+        for seed in [200, 201] {
+            let mut fork = game.clone();
+            fork.resample_unseen_piece_bag(&remainder, seed);
+            assert_eq!(fork.next(), game.next());
+            assert_eq!(fork.current_piece(), game.current_piece());
+            assert_eq!(
+                fork.matrix().collect::<Vec<_>>(),
+                game.matrix().collect::<Vec<_>>()
+            );
+            assert_eq!(fork.deadline(), game.deadline());
+            let draws = fork.peek_future_pieces(14);
+            assert_eq!(&draws[..6], &visible);
+            assert_eq!(&draws[6..7], &remainder);
+            let mut full_bag = draws[7..14].to_vec();
+            full_bag.sort_unstable();
+            let mut expected = types.clone();
+            expected.sort_unstable();
+            assert_eq!(full_bag, expected);
+            assert!(fork.hold());
+            assert_eq!(*fork.next().last().unwrap(), remainder[0]);
+        }
+    }
 
     #[test]
     fn test_prng() {

@@ -3,18 +3,18 @@ use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::{
         fast::{color_to_idx, idx_to_color, FastBoard, FastShapeTable},
-        BeamConfig, FastAI, GameContext, GarbagePlanning, Snapshot, SpatialValueModel,
+        BeamConfig, BeamResult, FastAI, GameContext, GarbagePlanning, Snapshot, SpatialValueModel,
     },
     Input, StackerExt as _,
 };
 use serde::{Deserialize, Serialize};
 
 #[cfg(feature = "research-profile")]
-use blockfish::ai::{
-    search_profile::{self, SearchProfile},
-    BeamResult,
-};
+use blockfish::ai::search_profile::{self, SearchProfile};
 use std::{fs, sync::Arc, time::Instant};
+
+#[path = "support/finite9_rank.rs"]
+mod finite9_rank;
 
 #[derive(Clone, Copy)]
 struct Spec<'a> {
@@ -29,7 +29,7 @@ struct Spec<'a> {
     cap_override: Option<usize>,
 }
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 struct SeenBag {
     revealed: usize,
     mask: u8,
@@ -99,6 +99,8 @@ struct Turn {
     nodes: usize,
     search_us: u128,
     ordinary_cells_after: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    rerank: Option<finite9_rank::DecisionLog>,
     #[cfg(feature = "research-profile")]
     performance: TurnPerformance,
 }
@@ -143,6 +145,8 @@ struct Game<'a> {
     gate: u16,
     #[serde(skip_serializing_if = "Option::is_none")]
     scope: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    finite9_head: Option<&'a str>,
     #[cfg(feature = "research-profile")]
     peak_rss_kib: u64,
     cap: usize,
@@ -202,6 +206,32 @@ fn act(
     remaining: u16,
     adaptive: bool,
 ) -> Option<Turn> {
+    act_with(
+        st,
+        snap,
+        bag,
+        ai,
+        shapes,
+        remaining,
+        adaptive,
+        |ai, snap, ctx| (ai.search_with_ctx(snap, ctx), None),
+    )
+}
+
+fn act_with(
+    st: &mut Stacker,
+    snap: Snapshot,
+    bag: &mut SeenBag,
+    ai: &mut FastAI,
+    shapes: &FastShapeTable,
+    remaining: u16,
+    adaptive: bool,
+    choose: impl FnOnce(
+        &mut FastAI,
+        &Snapshot,
+        GameContext,
+    ) -> (Option<BeamResult>, Option<finite9_rank::DecisionLog>),
+) -> Option<Turn> {
     #[cfg(feature = "research-profile")]
     let turn_cpu_start = search_profile::cpu_ns();
     let before = observe(st, &snap, bag);
@@ -212,10 +242,10 @@ fn act(
     };
     let start = Instant::now();
     #[cfg(feature = "research-profile")]
-    let (action, profile) =
-        search_profile::measure(|| ai.search_with_ctx(&snap, context(bag.mask)));
+    let ((action, rerank), profile) =
+        search_profile::measure(|| choose(ai, &snap, context(bag.mask)));
     #[cfg(not(feature = "research-profile"))]
-    let action = ai.search_with_ctx(&snap, context(bag.mask));
+    let (action, rerank) = choose(ai, &snap, context(bag.mask));
     let mut action = action?;
     #[cfg(feature = "research-profile")]
     let mut profiles = vec![profile];
@@ -311,6 +341,7 @@ fn act(
         nodes,
         search_us,
         ordinary_cells_after: normal,
+        rerank,
         #[cfg(feature = "research-profile")]
         performance: TurnPerformance {
             cpu_ns: search_profile::cpu_ns() - turn_cpu_start,
@@ -320,9 +351,15 @@ fn act(
     })
 }
 
-fn play(spec: Spec<'_>, model: Arc<SpatialValueModel>) -> Game<'_> {
-    let start = Instant::now();
-    let cpu_start = cpu_ticks();
+struct Entry {
+    st: Stacker,
+    shapes: FastShapeTable,
+    bag: SeenBag,
+    draws: usize,
+    roll_in: Vec<Turn>,
+}
+
+fn entry(spec: Spec<'_>, model: Arc<SpatialValueModel>) -> Entry {
     let total = if spec.task == "fresh9" { 9 } else { 100 };
     let mut cfg = Config::jstris_100l(Some(spec.seed));
     cfg.garbage.total_lines = Some(total);
@@ -330,9 +367,6 @@ fn play(spec: Spec<'_>, model: Arc<SpatialValueModel>) -> Game<'_> {
     assert_eq!(rules.previews, 5);
     let mut st = Stacker::new(rules.into(), cfg);
     let shapes = FastShapeTable::jstris_180();
-    let mut config = search_config(model.clone(), spec.profile);
-    config.garbage_planning = garbage_planning(spec.scope);
-    let mut engine = FastAI::new(config);
     let mut bag = SeenBag::default();
     let mut draws = 6;
     let mut dug = 0;
@@ -371,9 +405,34 @@ fn play(spec: Spec<'_>, model: Arc<SpatialValueModel>) -> Game<'_> {
             "cap roll-in did not reach a full 9-row position"
         );
         st.stop_garbage_refill();
-        dug = 0;
     }
+    Entry {
+        st,
+        shapes,
+        bag,
+        draws,
+        roll_in,
+    }
+}
 
+fn play<'a>(
+    spec: Spec<'a>,
+    model: Arc<SpatialValueModel>,
+    head: Option<(&'a str, &finite9_rank::Head)>,
+) -> Game<'a> {
+    let start = Instant::now();
+    let cpu_start = cpu_ticks();
+    let Entry {
+        mut st,
+        shapes,
+        mut bag,
+        mut draws,
+        roll_in,
+    } = entry(spec, model.clone());
+    let mut config = search_config(model, spec.profile);
+    config.garbage_planning = garbage_planning(spec.scope);
+    let mut engine = FastAI::new(config);
+    let mut dug = 0;
     let target = if spec.task == "100" { 100 } else { 9 };
     let cap = spec
         .cap_override
@@ -414,7 +473,7 @@ fn play(spec: Spec<'_>, model: Arc<SpatialValueModel>) -> Game<'_> {
             engine.beam_config.root_pimc_width = 18;
         }
 
-        let Some(turn) = act(
+        let Some(turn) = act_with(
             &mut st,
             snap,
             &mut bag,
@@ -422,6 +481,10 @@ fn play(spec: Spec<'_>, model: Arc<SpatialValueModel>) -> Game<'_> {
             &shapes,
             rem,
             spec.reveal == "adaptive",
+            |ai, snap, ctx| match head {
+                Some((_, head)) => head.choose(ai, snap, ctx, &shapes),
+                None => (ai.search_with_ctx(snap, ctx), None),
+            },
         ) else {
             break if st.is_top_out() {
                 "top_out"
@@ -454,6 +517,7 @@ fn play(spec: Spec<'_>, model: Arc<SpatialValueModel>) -> Game<'_> {
         variant: spec.variant,
         gate: spec.gate,
         scope: spec.scope,
+        finite9_head: head.map(|(name, _)| name),
         #[cfg(feature = "research-profile")]
         peak_rss_kib: peak_rss_kib(),
         cap,
@@ -640,6 +704,17 @@ fn main() {
     let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").expect("load BC-4");
     model.prepare_fast();
     let model = Arc::new(model);
+    match args.first().map(String::as_str) {
+        Some("--rank-collect") => {
+            finite9_rank::collect(&args, model);
+            return;
+        }
+        Some("--rank-play") => {
+            finite9_rank::play_ranked(&args, model);
+            return;
+        }
+        _ => {}
+    }
     #[cfg(feature = "research-profile")]
     if args.first().map(String::as_str) == Some("--probe") {
         probe(&args, model);
@@ -654,6 +729,6 @@ fn main() {
     } else {
         legacy_spec(&args)
     };
-    let game = play(spec, model);
+    let game = play(spec, model, None);
     println!("{}", serde_json::to_string(&game).unwrap());
 }

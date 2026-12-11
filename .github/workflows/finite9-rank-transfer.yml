@@ -1,0 +1,61 @@
+name: Frozen finite 9L head transfer
+
+on:
+  push:
+    branches: [research/sol-codex-local-experts]
+    paths: [research/finite9_rank/head.json]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      seeds: ${{ steps.choose.outputs.seeds }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: choose
+        run: |
+          python3 - <<'PY'
+          import json, os
+          with open("research/finite9_rank/plan.json") as source:
+              seeds = json.load(source)["modes"]["formal100"]["100"]
+          assert len(seeds) == len(set(seeds)) == 4
+          with open(os.environ["GITHUB_OUTPUT"], "a") as target:
+              print("seeds=" + json.dumps(seeds), file=target)
+          PY
+  paired:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 33
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        seed: ${{ fromJSON(needs.plan.outputs.seeds) }}
+    env:
+      RUSTFLAGS: "-C target-cpu=x86-64-v3"
+      CARGO_TARGET_DIR: target/finite9-rank
+      SEED: ${{ matrix.seed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.85.0
+      - name: Verify BC-4 and build
+        run: |
+          echo 'd99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412  models/spatial_bc4.txt' | sha256sum -c
+          cargo build --release --locked -p blockfish --features block-stacker,research-profile --example full_cheese
+      - name: Run one paired source
+        run: |
+          mkdir -p out
+          lscpu > out/cpu.txt
+          python3 research/finite9_rank/run.py formal100 out --head research/finite9_rank/head.json --jobs 2 --seed "$SEED"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: finite9-rank-${{ matrix.seed }}
+          path: out/
+          retention-days: 14

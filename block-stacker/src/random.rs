@@ -29,6 +29,23 @@ pub struct Pieces {
 }
 
 impl Pieces {
+    pub(crate) fn from_observed_remainder(
+        prng: PRNG,
+        types: impl IntoIterator<Item = PieceType>,
+        remaining: &[PieceType],
+    ) -> Self {
+        let mut source = Self::with_random_bag(prng, types);
+        assert!(!remaining.is_empty());
+        source.bag.sort_by_key(|piece| remaining.contains(piece));
+        source.pos = source
+            .bag
+            .iter()
+            .take_while(|piece| !remaining.contains(piece))
+            .count();
+        assert_eq!(source.bag.len() - source.pos, remaining.len());
+        source
+    }
+
     pub fn with_random_bag(prng: PRNG, bag: impl IntoIterator<Item = PieceType>) -> Self {
         let mut bag = bag.into_iter().collect::<Vec<_>>();
         bag.sort();
