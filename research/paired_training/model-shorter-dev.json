@@ -1,0 +1,50 @@
+[
+  {
+    "dev": 6,
+    "seed": "5929723207931678354",
+    "original": 15,
+    "shorter": 14,
+    "prefix": [],
+    "suffix": [
+      "[Hold, Left, SD, Rot180, CCW, Left, Left, Rot180]",
+      "[Hold, Right]",
+      "[CW, CW, Right, Right, CW, Right, Right, CCW]",
+      "[Left]",
+      "[Hold, Left, SD, Rot180, Left, CCW, Rot180, Left, Rot180, CW, SD, CCW]",
+      "[CW, SD, Right, Right]",
+      "[CW, CW, Left, CW]",
+      "[Right, Right, Right, Right]",
+      "[CW, CW, Left, CCW, Left]",
+      "[Hold, CW]",
+      "[Hold, SD, CCW]",
+      "[Hold, SD, CCW]",
+      "[Hold, Right, CW, Rot180, CCW, Right, CW, Right, Right, Rot180]",
+      "[CW, CW, CW, Left, SD, Rot180, CCW, Rot180, CW, Left]"
+    ]
+  },
+  {
+    "dev": 11,
+    "seed": "16736156604373760970",
+    "original": 18,
+    "shorter": 16,
+    "prefix": [],
+    "suffix": [
+      "[Right, CW, Rot180, CCW, Right, CW, Right, Right, Rot180]",
+      "[Hold, Right, SD, Right]",
+      "[Hold, CW, CW, Right, Right, Right, Right]",
+      "[CW, CW, Left]",
+      "[Right, SD, Right]",
+      "[CW, SD, Left, Left, CW, SD, CCW, Left]",
+      "[Hold, CW]",
+      "[Right, Right, SD, Right, Rot180, CCW, Rot180, Right, Right]",
+      "[Hold, CW, CW, Left, CCW, Left, CW]",
+      "[CW, CW, Left, Left, CW, Left]",
+      "[Left]",
+      "[Hold, CW, CW, Left, CW, Left]",
+      "[CW, CW, Right, CW, Rot180]",
+      "[SD, CW]",
+      "[Hold, CW, CW, Left, Left, CW, Left]",
+      "[Hold, Right, SD, Right, CCW, Right]"
+    ]
+  }
+]
