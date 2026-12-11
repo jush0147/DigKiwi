@@ -1,0 +1,12 @@
+{
+  "phase": "heldout",
+  "criteria": {
+    "both_strata": false,
+    "aggregate": false,
+    "paired_interval": false,
+    "completion": true,
+    "cpu": true
+  },
+  "passed": false,
+  "cpu_per_lock_ratio": 1.0551732302234362
+}

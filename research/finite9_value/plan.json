@@ -1,0 +1,28 @@
+{
+  "baseline_revision": "61d3e756f274296ffa4b6fb6f0261626ccd4808c",
+  "baseline_sha256": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
+  "trajectory_archives": [
+    "research/finite9_rank/data/fit.jsonl.gz",
+    "research/finite9_rank/data/heldout9.jsonl.gz",
+    "research/finite9_divergence/data/games.jsonl.gz",
+    "research/finite9_stability/data/validation.jsonl.gz",
+    "research/finite9_proposal_sampling/data/test.jsonl.gz"
+  ],
+  "fit": {
+    "dense_indices": [3,4,5,6,7,18,19,23,24,25,26,27,28,29,30,31,32,33,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,70,71,72,73,74,75,76,77,78,79,80,81,82,85,86,87,88,89],
+    "ridge": 0.24,
+    "clip_residual": 6.0,
+    "pair_weight": 0.5,
+    "regression_split_salt": 96187411,
+    "strengths": {"r25": 0.25, "r50": 0.5}
+  },
+  "phases": {
+    "develop": {"starts": {"fresh9": 9943146220, "cap9": 9954728210}, "n": 8, "profile": "screen", "cpu": 35, "wall": 95},
+    "heldout": {"starts": {"fresh9": 10021074031, "cap9": 10052916937}, "n": 24, "profile": "screen", "cpu": 35, "wall": 95},
+    "confirm_h10": {"starts": {"fresh9": 10089471813, "cap9": 10104664219}, "n": 4, "profile": "shared", "cpu": 120, "wall": 280},
+    "transfer": {"seeds": {"100": [10128010223, 10132208101]}, "profile": "formal", "cpu": 850, "wall": 1400}
+  },
+  "order_seed": 76933815,
+  "selection": "Fix one residual gain by lowest equally weighted penalized mean on full develop games, breaking ties toward r25. Then compare that frozen model to unmodified BC-4 on unseen full games.",
+  "transfer_gate": "Held-out H8 must improve both task means by at least 0.125 locks, improve the pooled mean by at least 0.25 with a paired 95 percent interval upper endpoint below zero, have no completion loss, and no more than 10 percent extra CPU per lock. If H10 direction on new sources is favorable pooled with neither stratum worse and no completion loss, run the specified low-n full official 100L paired transfer with exactly the same weights and the original full-race scope."
+}

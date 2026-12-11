@@ -1,0 +1,8 @@
+{
+  "arm": "r50",
+  "model_sha256": "19df9f58bb3e24fc95d8ac705165b7a27496f98087ff60eb6281adbd7e406d38",
+  "develop_deltas": {
+    "r25": 0.125,
+    "r50": -0.0625
+  }
+}

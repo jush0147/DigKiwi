@@ -1,0 +1,452 @@
+{
+  "cap9": {
+    "base": {
+      "n": 8,
+      "outcomes": {
+        "finished": 8
+      },
+      "score_histogram": {
+        "15": 1,
+        "16": 2,
+        "17": 4,
+        "18": 1
+      },
+      "complete_mean": 16.625,
+      "complete_median": 17.0,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0
+      },
+      "cpu_seconds": 15.22,
+      "cpu_seconds_per_lock": 0.11443609022556392,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 9,
+          "2": 15,
+          "3": 11,
+          "4": 16,
+          "5": 12,
+          "6": 25,
+          "7": 15,
+          "8": 16,
+          "9": 14
+        },
+        "cap_height_when_nine_visible": {
+          "2": 6,
+          "3": 4,
+          "4": 4
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 6.25,
+      "average_final_cells": 11.5,
+      "search_nodes": 3490807,
+      "empty_holds": 1,
+      "locks": 133,
+      "peak_rss_kib_median": 7072.0,
+      "mlp_evals": 3486504
+    },
+    "r25": {
+      "n": 8,
+      "outcomes": {
+        "finished": 8
+      },
+      "score_histogram": {
+        "15": 1,
+        "16": 2,
+        "17": 3,
+        "18": 1,
+        "20": 1
+      },
+      "complete_mean": 17,
+      "complete_median": 17.0,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0
+      },
+      "cpu_seconds": 15.53,
+      "cpu_seconds_per_lock": 0.11419117647058823,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 10,
+          "2": 18,
+          "3": 12,
+          "4": 14,
+          "5": 16,
+          "6": 22,
+          "7": 15,
+          "8": 16,
+          "9": 13
+        },
+        "cap_height_when_nine_visible": {
+          "2": 6,
+          "3": 4,
+          "4": 3
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 6.5,
+      "average_final_cells": 10.5,
+      "search_nodes": 3772707,
+      "empty_holds": 1,
+      "locks": 136,
+      "peak_rss_kib_median": 7146.0,
+      "mlp_evals": 3767915,
+      "paired": {
+        "mean": 0.375,
+        "median": 0.0,
+        "interval_95": [
+          0,
+          0.875
+        ],
+        "win_tie_loss": [
+          0,
+          6,
+          2
+        ],
+        "sign_p_two_sided": 0.5
+      },
+      "changed_games": 4,
+      "by_seed": {
+        "9954728210": 0,
+        "9954728211": 0,
+        "9954728212": 2,
+        "9954728213": 0,
+        "9954728214": 0,
+        "9954728215": 0,
+        "9954728216": 0,
+        "9954728217": 1
+      },
+      "delta_at_dig_checkpoints": {
+        "3": -0.125,
+        "6": -0.25,
+        "9": 0.375
+      }
+    },
+    "r50": {
+      "n": 8,
+      "outcomes": {
+        "finished": 8
+      },
+      "score_histogram": {
+        "15": 1,
+        "16": 2,
+        "17": 3,
+        "19": 1,
+        "20": 1
+      },
+      "complete_mean": 17.125,
+      "complete_median": 17.0,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0
+      },
+      "cpu_seconds": 15.66,
+      "cpu_seconds_per_lock": 0.1143065693430657,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 11,
+          "2": 20,
+          "3": 11,
+          "4": 14,
+          "5": 17,
+          "6": 20,
+          "7": 15,
+          "8": 16,
+          "9": 13
+        },
+        "cap_height_when_nine_visible": {
+          "2": 6,
+          "3": 4,
+          "4": 3
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 6.5,
+      "average_final_cells": 11,
+      "search_nodes": 3966296,
+      "empty_holds": 1,
+      "locks": 137,
+      "peak_rss_kib_median": 7132.0,
+      "mlp_evals": 3961422,
+      "paired": {
+        "mean": 0.5,
+        "median": 0.0,
+        "interval_95": [
+          0,
+          1.25
+        ],
+        "win_tie_loss": [
+          0,
+          6,
+          2
+        ],
+        "sign_p_two_sided": 0.5
+      },
+      "changed_games": 5,
+      "by_seed": {
+        "9954728210": 0,
+        "9954728211": 0,
+        "9954728212": 2,
+        "9954728213": 2,
+        "9954728214": 0,
+        "9954728215": 0,
+        "9954728216": 0,
+        "9954728217": 0
+      },
+      "delta_at_dig_checkpoints": {
+        "3": -0.125,
+        "6": -0.375,
+        "9": 0.5
+      }
+    }
+  },
+  "fresh9": {
+    "base": {
+      "n": 8,
+      "outcomes": {
+        "finished": 8
+      },
+      "score_histogram": {
+        "12": 1,
+        "13": 1,
+        "15": 1,
+        "16": 1,
+        "17": 3,
+        "20": 1
+      },
+      "complete_mean": 15.875,
+      "complete_median": 16.5,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 1,
+        "13": 2,
+        "14": 2
+      },
+      "cpu_seconds": 15.03,
+      "cpu_seconds_per_lock": 0.11834645669291338,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 8,
+          "2": 13,
+          "3": 13,
+          "4": 12,
+          "5": 17,
+          "6": 26,
+          "7": 14,
+          "8": 10,
+          "9": 14
+        },
+        "cap_height_when_nine_visible": {
+          "0": 8,
+          "2": 4,
+          "3": 1,
+          "4": 1
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 4.375,
+      "average_final_cells": 10.75,
+      "search_nodes": 3458377,
+      "empty_holds": 8,
+      "locks": 127,
+      "peak_rss_kib_median": 7038.0,
+      "mlp_evals": 3454384
+    },
+    "r25": {
+      "n": 8,
+      "outcomes": {
+        "finished": 8
+      },
+      "score_histogram": {
+        "12": 1,
+        "13": 1,
+        "15": 1,
+        "16": 1,
+        "17": 3,
+        "19": 1
+      },
+      "complete_mean": 15.75,
+      "complete_median": 16.5,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 1,
+        "13": 2,
+        "14": 2
+      },
+      "cpu_seconds": 16.01,
+      "cpu_seconds_per_lock": 0.12706349206349207,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 8,
+          "2": 11,
+          "3": 15,
+          "4": 16,
+          "5": 16,
+          "6": 22,
+          "7": 12,
+          "8": 12,
+          "9": 14
+        },
+        "cap_height_when_nine_visible": {
+          "0": 8,
+          "2": 4,
+          "3": 1,
+          "4": 1
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 4.125,
+      "average_final_cells": 12.75,
+      "search_nodes": 3735889,
+      "empty_holds": 8,
+      "locks": 126,
+      "peak_rss_kib_median": 7138.0,
+      "mlp_evals": 3731434,
+      "paired": {
+        "mean": -0.125,
+        "median": 0.0,
+        "interval_95": [
+          -0.5,
+          0.25
+        ],
+        "win_tie_loss": [
+          2,
+          5,
+          1
+        ],
+        "sign_p_two_sided": 1.0
+      },
+      "changed_games": 3,
+      "by_seed": {
+        "9943146220": 0,
+        "9943146221": 1,
+        "9943146222": 0,
+        "9943146223": -1,
+        "9943146224": 0,
+        "9943146225": 0,
+        "9943146226": -1,
+        "9943146227": 0
+      },
+      "delta_at_dig_checkpoints": {
+        "3": 0,
+        "6": -0.125,
+        "9": -0.125
+      }
+    },
+    "r50": {
+      "n": 8,
+      "outcomes": {
+        "finished": 8
+      },
+      "score_histogram": {
+        "12": 1,
+        "13": 1,
+        "14": 1,
+        "15": 1,
+        "16": 3,
+        "20": 1
+      },
+      "complete_mean": 15.25,
+      "complete_median": 15.5,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 1,
+        "13": 2,
+        "14": 3
+      },
+      "cpu_seconds": 16.69,
+      "cpu_seconds_per_lock": 0.1368032786885246,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 8,
+          "2": 11,
+          "3": 8,
+          "4": 19,
+          "5": 17,
+          "6": 20,
+          "7": 10,
+          "8": 13,
+          "9": 16
+        },
+        "cap_height_when_nine_visible": {
+          "0": 8,
+          "2": 5,
+          "3": 3
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 3.875,
+      "average_final_cells": 13.25,
+      "search_nodes": 4107561,
+      "empty_holds": 8,
+      "locks": 122,
+      "peak_rss_kib_median": 7206.0,
+      "mlp_evals": 4102926,
+      "paired": {
+        "mean": -0.625,
+        "median": -0.5,
+        "interval_95": [
+          -1.125,
+          -0.125
+        ],
+        "win_tie_loss": [
+          4,
+          4,
+          0
+        ],
+        "sign_p_two_sided": 0.125
+      },
+      "changed_games": 5,
+      "by_seed": {
+        "9943146220": -1,
+        "9943146221": -2,
+        "9943146222": 0,
+        "9943146223": -1,
+        "9943146224": 0,
+        "9943146225": -1,
+        "9943146226": 0,
+        "9943146227": 0
+      },
+      "delta_at_dig_checkpoints": {
+        "3": 0.125,
+        "6": 0.25,
+        "9": -0.625
+      }
+    }
+  },
+  "pooled": {
+    "r25": {
+      "mean": 0.125,
+      "interval_95": [
+        -0.1875,
+        0.4375
+      ]
+    },
+    "r50": {
+      "mean": -0.0625,
+      "interval_95": [
+        -0.4375,
+        0.3125
+      ]
+    }
+  }
+}

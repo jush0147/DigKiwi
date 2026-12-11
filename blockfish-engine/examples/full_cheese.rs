@@ -426,6 +426,15 @@ fn play<'a>(
     model: Arc<SpatialValueModel>,
     head: Option<(&'a str, &finite9_rank::Head)>,
 ) -> Game<'a> {
+    play_with_value(spec, model.clone(), model, head)
+}
+
+fn play_with_value<'a>(
+    spec: Spec<'a>,
+    roll_in_model: Arc<SpatialValueModel>,
+    model: Arc<SpatialValueModel>,
+    head: Option<(&'a str, &finite9_rank::Head)>,
+) -> Game<'a> {
     let start = Instant::now();
     let cpu_start = cpu_ticks();
     let Entry {
@@ -434,7 +443,7 @@ fn play<'a>(
         mut bag,
         mut draws,
         roll_in,
-    } = entry(spec, model.clone());
+    } = entry(spec, roll_in_model);
     let mut config = search_config(model, spec.profile);
     config.garbage_planning = garbage_planning(spec.scope);
     let mut engine = FastAI::new(config);
@@ -710,6 +719,85 @@ fn probe(args: &[String], model: Arc<SpatialValueModel>) {
     }
 }
 
+fn finite_value_features(args: &[String], model: &SpatialValueModel) {
+    use blockfish::{
+        ai::{
+            fast::EMPTY_ROW,
+            spatial_val::{extract_spatial_features_ex, DENSE_DIM, SPARSE_DIM},
+        },
+        Color,
+    };
+    use std::{
+        convert::TryFrom,
+        io::{BufRead, BufReader, BufWriter, Write},
+    };
+
+    assert_eq!(
+        args.len(),
+        2,
+        "full_cheese --9l-value-features <observations.jsonl>"
+    );
+    let mut output = BufWriter::new(std::io::stdout().lock());
+    let piece = |ch| color_to_idx(Color::try_from(ch).expect("valid piece")) as u8;
+    for line in BufReader::new(fs::File::open(&args[1]).unwrap()).lines() {
+        let obs: Observation = serde_json::from_str(&line.unwrap()).expect("finite observed state");
+        let mut board = FastBoard::empty();
+        assert!((1..=9).contains(&obs.garbage) && obs.board_bottom_up.len() >= obs.garbage);
+        assert!(obs.board_bottom_up.len() < 20 && obs.deadline.trim().is_empty());
+        board.garbage_rows = obs.garbage as u8;
+        board.rows = obs.board_bottom_up.len() as u8;
+        for (i, row) in obs.board_bottom_up.iter().enumerate() {
+            assert_eq!(row.len(), 10);
+            board.data[i] = row.bytes().enumerate().fold(EMPTY_ROW, |mask, (c, ch)| {
+                mask | (u16::from(ch != b'.') << c)
+            });
+        }
+        let queue: Vec<_> = obs.current_and_next_five.chars().map(piece).collect();
+        assert_eq!(queue.len(), 6);
+        // Match the in-hand and available-piece convention of the ordinary beam.
+        let held = obs.hold.map(piece);
+        let hand = held.or_else(|| queue.first().copied());
+        let avail = queue[usize::from(held.is_none())..]
+            .iter()
+            .take(3)
+            .fold(0, |mask, &p| mask | (1 << p));
+        let mut bits = [0; SPARSE_DIM];
+        let mut dense = [0.0; DENSE_DIM];
+        let count = extract_spatial_features_ex(
+            &board,
+            obs.garbage as u16,
+            hand,
+            avail,
+            model.needs_pe,
+            &mut bits,
+            &mut dense,
+        );
+        let base = model.predict_extracted(&bits[..count], &dense);
+        serde_json::to_writer(&mut output, &(base, dense.as_slice())).unwrap();
+        writeln!(output).unwrap();
+    }
+}
+
+fn finite_value_game(args: &[String], baseline: Arc<SpatialValueModel>) {
+    assert_eq!(args.len(), 5, "full_cheese --value-game <fresh9|cap9|100> <seed> <screen|shared|formal> <base|model-path>");
+    let profile = match args[3].as_str() {
+        "screen" => "screen",
+        "shared" => "shared",
+        "formal" => "formal",
+        _ => panic!("unknown profile"),
+    };
+    let model = if args[4] == "base" {
+        baseline.clone()
+    } else {
+        Arc::new(SpatialValueModel::load_from_file(&args[4]).expect("load tested value model"))
+    };
+    let spec = finite9_rank::spec(&args[1], args[2].parse().unwrap(), profile);
+    println!(
+        "{}",
+        serde_json::to_string(&play_with_value(spec, baseline, model, None)).unwrap()
+    );
+}
+
 fn main() {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").expect("load BC-4");
@@ -726,6 +814,14 @@ fn main() {
         return;
     }
     match args.first().map(String::as_str) {
+        Some("--9l-value-features") => {
+            finite_value_features(&args, &model);
+            return;
+        }
+        Some("--value-game") => {
+            finite_value_game(&args, model);
+            return;
+        }
         Some("--rank-collect") => {
             finite9_rank::collect(&args, model);
             return;
