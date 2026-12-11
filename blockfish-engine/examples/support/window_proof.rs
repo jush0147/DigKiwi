@@ -652,3 +652,262 @@ pub(super) fn finish_branch(r: &Value) -> Value {
     };
     json!({"status":status,"keys":keys,"work":test.work,"cpu_us":cpu_us()-start})
 }
+
+/// Increasing lock budgets in the six-lock deterministic nonempty-hold window.
+/// The relaxed solver only prunes certified negatives. Positive branches are
+/// resolved in Stacker's movement graph from spawn, including kick rotations.
+pub(super) fn bounded_finish(r: &Value) -> Value {
+    use super::{cpu_us, public_stacker};
+    use block_stacker::Stacker;
+    use blockfish::Input;
+    use std::collections::{HashSet, VecDeque};
+
+    fn board(st: &Stacker) -> FastBoard {
+        let mut b = FastBoard::empty();
+        for ((y, x), _) in st.matrix() {
+            b.data[y as usize] |= 1 << x;
+            b.rows = b.rows.max(y as u8 + 1);
+        }
+        for (x, c) in st.deadline().iter().enumerate() {
+            if *c != ' ' {
+                b.data[20] |= 1 << x;
+                b.rows = 21;
+            }
+        }
+        b.garbage_rows = st.garbage_rows() as u8;
+        b
+    }
+    fn physical(
+        t: &mut Query<'_>,
+        shapes: &FastShapeTable,
+        st: Stacker,
+        depth: usize,
+        visited: &mut HashSet<Key>,
+        motion: &mut usize,
+    ) -> Result<Option<Vec<String>>, ()> {
+        if st.garbage_rows() == 0 {
+            return Ok(Some(vec![]));
+        }
+        let b = board(&st);
+        let held = st
+            .held()
+            .map(|v| (0..7).find(|&i| idx_to_color(i).as_char() == v).unwrap() as u8);
+        let key = (b, depth, held, depth);
+        if !visited.insert(key) || !t.possible(shapes, b, depth, held, depth)? {
+            return Ok(None);
+        }
+        for swap in [false, true] {
+            let mut start = st.clone();
+            let mut inputs = vec![];
+            if swap {
+                if st.held() == st.current_piece_type() {
+                    continue;
+                }
+                start.hold();
+                inputs.push(Input::Hold);
+                if start.is_top_out() {
+                    continue;
+                }
+            }
+            let mut queue = VecDeque::from([(start, inputs)]);
+            let mut seen = HashSet::new();
+            let mut landings = HashSet::new();
+            while let Some((state, path)) = queue.pop_front() {
+                let (_, y, x, rot, ghost) = state.current_piece().unwrap();
+                if !seen.insert((y, x, rot.rem_euclid(4))) {
+                    continue;
+                }
+                *motion += 1;
+                if *motion > 2_000_000 {
+                    return Err(());
+                }
+                if landings.insert((ghost, x, rot.rem_euclid(4))) {
+                    let mut child = state.clone();
+                    child.hard_drop();
+                    // At the sixth lock the next spawn is not in the root
+                    // preview. Never use synthetic padding to decide survival.
+                    if depth + 1 == t.q.len()
+                        && child.garbage_rows() == 0
+                        && child.deadline().iter().any(|&c| c != ' ')
+                    {
+                        return Err(());
+                    }
+                    if !child.is_top_out() {
+                        if let Some(mut tail) =
+                            physical(t, shapes, child, depth + 1, visited, motion)?
+                        {
+                            tail.insert(0, format!("{:?}", path));
+                            return Ok(Some(tail));
+                        }
+                    }
+                }
+                for input in [
+                    Input::Left,
+                    Input::Right,
+                    Input::CW,
+                    Input::CCW,
+                    Input::Rot180,
+                    Input::SD,
+                ] {
+                    let mut next = state.clone();
+                    let ok = match input {
+                        Input::Left => next.move_horizontal(-1),
+                        Input::Right => next.move_horizontal(1),
+                        Input::CW => next.rotate(1),
+                        Input::CCW => next.rotate(-1),
+                        Input::Rot180 => next.rotate(2),
+                        _ => next.sonic_drop(),
+                    };
+                    if ok {
+                        let mut p = path.clone();
+                        p.push(input);
+                        queue.push_back((next, p));
+                    }
+                }
+            }
+        }
+        Ok(None)
+    }
+    let started = cpu_us();
+    let piece = |v: &Value| {
+        (0..7)
+            .find(|&i| Some(idx_to_color(i).as_char()) == v.as_str().unwrap().chars().next())
+            .unwrap() as u8
+    };
+    let q: Vec<_> = std::iter::once(&r["cur"])
+        .chain(r["q"].as_array().unwrap())
+        .map(piece)
+        .collect();
+    assert_eq!(q.len(), 6);
+    assert!(r["deadline"].as_array().unwrap().iter().all(|c| c == " "));
+    let mut b = FastBoard::empty();
+    for (y, v) in r["rows"].as_array().unwrap().iter().enumerate() {
+        let bits = v.as_u64().unwrap() as u16;
+        if bits != 0 {
+            b.data[y] |= bits;
+            b.rows = y as u8 + 1;
+        }
+    }
+    b.garbage_rows = r["g"].as_u64().unwrap() as u8;
+    let obs = Node {
+        board: b,
+        pos: 0,
+        hold: Some(piece(&r["hold"])),
+        plan: vec![],
+    };
+    let st = public_stacker(&obs, &q);
+    let shapes = FastShapeTable::jstris_180();
+    let mut logs = vec![];
+    let mut route = None;
+    for cap in usize::from(b.garbage_rows)..=6 {
+        let mut t = Query {
+            q: &q,
+            roof_bound: true,
+            goal: 0,
+            cap,
+            used: false,
+            work: 0,
+            limit: 2_000_000,
+            cache: HashMap::new(),
+        };
+        let mut motion = 0;
+        let result = physical(
+            &mut t,
+            &shapes,
+            st.clone(),
+            0,
+            &mut HashSet::new(),
+            &mut motion,
+        );
+        let status = match result {
+            Ok(Some(p)) => {
+                route = Some(p);
+                "FOUND"
+            }
+            Ok(None) => "PROVED-UNSAT",
+            Err(()) => "UNKNOWN",
+        };
+        logs.push(json!([cap, status, t.work, motion]));
+        if route.is_some() {
+            break;
+        }
+    }
+    json!({"tests":logs,"route":route,"cpu_us":cpu_us()-started})
+}
+
+/// Offline lower bound on a *fixed realized stream*. Never called by a policy.
+pub(super) fn offline_lower(r: &Value) -> Value {
+    let piece = |v: &Value| {
+        (0..7)
+            .find(|&i| Some(idx_to_color(i).as_char()) == v.as_str().unwrap().chars().next())
+            .unwrap() as u8
+    };
+    let q: Vec<_> = r["stream"].as_array().unwrap().iter().map(piece).collect();
+    let h = r["hold"].as_str().map(|_| piece(&r["hold"]));
+    let upper = r["witness"].as_u64().unwrap() as usize;
+    assert!(q.len() >= upper); // Testing <=upper-1 locks, including the empty hold draw.
+    let mut b = FastBoard::empty();
+    for (i, row) in r["rows"].as_array().unwrap().iter().enumerate() {
+        let v = row.as_u64().unwrap() as u16;
+        if v != 0 {
+            b.data[i] |= v;
+            b.rows = (i + 1) as u8;
+        }
+    }
+    b.garbage_rows = 9;
+    for i in 0..9 {
+        let hole = (!b.row(i)) & 1023;
+        assert_eq!(hole.count_ones(), 1);
+        if i > 0 {
+            assert_ne!(b.row(i), b.row(i - 1));
+        }
+    }
+    let shapes = FastShapeTable::jstris_180();
+    let mut lower = 9;
+    let mut logs = vec![];
+    let start = super::cpu_us();
+    for cap in 9..upper {
+        let mut t = Query {
+            q: &q,
+            roof_bound: true,
+            goal: 0,
+            cap,
+            used: false,
+            work: 0,
+            limit: r["limit"].as_u64().unwrap_or(2_000_000) as usize,
+            cache: HashMap::new(),
+        };
+        let status = match t.possible(&shapes, b, 0, h, 0) {
+            Ok(false) => "PROVED-UNSAT",
+            Ok(true) => "RELAXED-POSSIBLE",
+            Err(()) => "UNKNOWN",
+        };
+        logs.push(json!([cap, status, t.work]));
+        if status != "PROVED-UNSAT" {
+            break;
+        }
+        lower = cap + 1;
+    }
+    json!({"lower":lower,"witness":upper,"tests":logs,"cpu_us":super::cpu_us()-start})
+}
+
+#[cfg(test)]
+mod bounded_finish_tests {
+    use super::*;
+    #[test]
+    fn vertical_i_is_a_one_lock_finish() {
+        let root = json!({"cur":"I","hold":"O","q":["J","S","Z","L","T"],"g":1,
+                           "rows":[1022],"deadline":vec![" ";10]});
+        let found = bounded_finish(&root);
+        assert_eq!(found["tests"][0][1], "FOUND");
+        assert_eq!(found["route"].as_array().unwrap().len(), 1);
+    }
+
+    #[test]
+    fn neither_available_o_can_dig_in_one_lock() {
+        let root = json!({"cur":"O","hold":"O","q":["I","T","Z","L","J"],"g":1,
+                        "rows":[1022],"deadline":vec![" ";10]});
+        let found = bounded_finish(&root);
+        assert_eq!(found["tests"][0][1], "PROVED-UNSAT");
+    }
+}

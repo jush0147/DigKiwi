@@ -500,6 +500,14 @@ fn main() {
         .lines()
         .map(|l| serde_json::from_str(&l.unwrap()).unwrap())
         .collect();
+    if std::env::args().nth(1).as_deref() == Some("--offline-lower") {
+        println!("{}", window_proof::offline_lower(&records[0]));
+        return;
+    }
+    if std::env::args().nth(1).as_deref() == Some("--bounded-finish") {
+        println!("{}", window_proof::bounded_finish(&records[0]));
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--finish-branch") {
         println!("{}", window_proof::finish_branch(&records[0]));
         return;

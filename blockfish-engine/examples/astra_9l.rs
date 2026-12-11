@@ -91,8 +91,92 @@ fn verify_replay(expect_cap: bool) {
     assert!(ended);
 }
 
+// Enumerate all distinct first locks in the declared input graph. Hold is
+// committed before the placement; the newly exposed preview is not required.
+fn opening_locks() {
+    use std::collections::{BTreeMap, HashSet, VecDeque};
+    let r: serde_json::Value = serde_json::from_reader(io::stdin()).unwrap();
+    let g = r["g"].as_u64().unwrap();
+    let mut cells = vec![];
+    for (y, row) in r["rows"].as_array().unwrap().iter().enumerate() {
+        for x in 0..10 {
+            if row.as_u64().unwrap() & (1 << x) != 0 {
+                cells.push(((y as u16, x), if (y as u64) < g { 'G' } else { 'T' }));
+            }
+        }
+    }
+    assert!(r["deadline"].as_array().unwrap().iter().all(|c| c == " "));
+    let color = |v: &serde_json::Value| v.as_str().unwrap().chars().next().unwrap();
+    let q: Vec<_> = r["q"].as_array().unwrap().iter().map(color).collect();
+    let st = Stacker::from_jstris_state(
+        Ruleset::jstris_180().into(),
+        &cells,
+        &[],
+        color(&r["cur"]),
+        r["hold"].as_str().map(|_| color(&r["hold"])),
+        &q,
+    );
+    let mut locks = BTreeMap::new();
+    for swap in [false, true] {
+        let mut root = st.clone();
+        let mut path = vec![];
+        if swap {
+            root.hold();
+            path.push(Input::Hold);
+        }
+        if root.is_top_out() {
+            continue;
+        }
+        let mut queue = VecDeque::from([(root, path)]);
+        let mut seen = HashSet::new();
+        while let Some((s, path)) = queue.pop_front() {
+            let (p, y, x, r, ghost) = s.current_piece().unwrap();
+            if !seen.insert((y, x, r.rem_euclid(4))) {
+                continue;
+            }
+            let mut footprint: Vec<_> = s
+                .ruleset()
+                .coords(p, r)
+                .map(|(dy, dx)| (ghost + dy as i16, x + dx as i16))
+                .collect();
+            footprint.sort_unstable();
+            locks
+                .entry((swap, footprint))
+                .or_insert_with(|| format!("{:?}", path));
+            for input in [
+                Input::Left,
+                Input::Right,
+                Input::CW,
+                Input::CCW,
+                Input::Rot180,
+                Input::SD,
+            ] {
+                let mut next = s.clone();
+                next.input(input);
+                let (_, ny, nx, nr, _) = next.current_piece().unwrap();
+                if !seen.contains(&(ny, nx, nr.rem_euclid(4))) {
+                    let mut moves = path.clone();
+                    moves.push(input);
+                    queue.push_back((next, moves));
+                }
+            }
+        }
+    }
+    println!(
+        "{}",
+        json!(locks
+            .into_iter()
+            .map(|((swap, cells), path)| json!({"hold":swap,"cells":cells,"path":path}))
+            .collect::<Vec<_>>())
+    );
+}
+
 fn main() {
     let args: Vec<_> = env::args().skip(1).collect();
+    if args == ["--opening-locks"] {
+        opening_locks();
+        return;
+    }
     if args == ["--replay"] || args == ["--replay-cap"] {
         verify_replay(args == ["--replay-cap"]);
         return;
@@ -149,7 +233,11 @@ fn main() {
     formal::configure(&mut cfg);
     match args[3].as_str() {
         "formal" => cfg.endgame_solver = true,
-        "visible" => {
+        "visible" | "quick" => {
+            if args[3] == "quick" {
+                cfg.beam_width = 12;
+                cfg.max_per_root = 3;
+            }
             if args[4] == "hand" {
                 cfg.spend_known_hand = true;
                 cfg.beam_width = 72;

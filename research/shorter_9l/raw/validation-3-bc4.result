@@ -1,0 +1,1 @@
+{"case": "validation-3-bc4", "seed": "18362507446568207981", "prefix": 3, "base": 27, "base_file": "ceiling_proof/validation-3-bc4.jsonl.gz", "base_cpu": "", "visible_base": 26, "cpu_base": 1.747, "visible_debt": 23, "cpu_debt": 1.492, "formal_finish": 27, "visible-base_finish": 26, "visible-debt_finish": 23}
