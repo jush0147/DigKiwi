@@ -56,6 +56,7 @@ fn verify_replay(expect_cap: bool) {
     let seed = args[0].as_str().unwrap().parse().unwrap();
     let goal = args[1].as_str().unwrap().parse().unwrap();
     let prefix: usize = args[2].as_str().unwrap().parse().unwrap();
+    let prefix = if args[5] == "fork9" { 0 } else { prefix };
     let mut st = new_game(seed, goal);
     let mut cleared = 0;
     let mut locks = 0;
@@ -201,7 +202,8 @@ fn main() {
     let trained = args.get(4).map(String::as_str) == Some("trained");
     let natural = args.get(5).map(String::as_str) == Some("natural");
     let continuation = args.get(5).map(String::as_str) == Some("continuation");
-    let scripted = natural || continuation;
+    let fork = args.get(5).map(String::as_str) == Some("fork9");
+    let scripted = natural || continuation || fork;
     assert_eq!(
         args.len(),
         5 + usize::from(scripted || trained),
@@ -214,7 +216,7 @@ fn main() {
         let paths: Vec<String> = serde_json::from_reader(io::stdin()).unwrap();
         assert_eq!(paths.len(), prefix);
         assert!((9..100).contains(&goal));
-        if continuation { assert_eq!(goal, 9); }
+        if continuation || fork { assert_eq!(goal, 9); }
         paths
     } else {
         assert!(matches!(goal, 9 | 100) && prefix <= 3);
@@ -277,7 +279,7 @@ fn main() {
     let mut reveal = 6;
     println!("{}", json!({"args":args}));
     let mut status = "cap";
-    for turn in 0..(prefix + if goal == 9 || natural { 48 } else { 260 }) {
+    for turn in 0..(if fork { 0 } else { prefix } + if goal == 9 || natural { 48 } else { 260 }) {
         let snap = match st.snapshot() {
             Some(s) => s,
             None => {
@@ -338,7 +340,7 @@ fn main() {
         // Commit the pre-hold placement, then observe both newly revealed pieces at next lock.
         st.run(inputs.drain(..));
         let (_, ds) = st.hard_drop();
-        if turn >= prefix {
+        if fork || turn >= prefix {
             pieces += 1;
         } else if !scripted {
             assert_eq!(ds, 0);

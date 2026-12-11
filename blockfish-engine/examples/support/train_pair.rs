@@ -138,3 +138,36 @@ fn label(
     }
     None
 }
+
+// Independent stream reconstruction is performed by the Python auditor.
+pub(super) fn audit_streams(records: Vec<Value>) {
+    let mut judge = route::Judge::new();
+    for record in records {
+        let r = &record["public"];
+        let mut board = FastBoard::empty();
+        for (i, row) in r["rows"].as_array().unwrap().iter().enumerate() {
+            let bits = row.as_u64().unwrap() as u16;
+            if bits != 0 {
+                board.rows = i as u8 + 1;
+                board.data[i] |= bits;
+            }
+        }
+        board.garbage_rows = r["g"].as_u64().unwrap() as u8;
+        let root = Node {
+            board, pos: 0, plan: vec![],
+            hold: Some("IOTSZJL".find(r["hold"].as_str().unwrap()).unwrap() as u8),
+        };
+        let stream: Vec<u8> = record["stream"].as_array().unwrap().iter()
+            .map(|p| p.as_u64().unwrap() as u8).collect();
+        let st = public_stacker(&root, &stream);
+        let mask = r["mask"].as_u64().unwrap() as u8;
+        let mut costs = Vec::new();
+        for action in record["actions"].as_array().unwrap() {
+            let game = st.clone();
+            let queue = game.snapshot().unwrap().queue;
+            assert!(queue.iter().map(|&c| color_to_idx(c) as u8).eq(stream.iter().copied()));
+            costs.push(judge.rollout(game, mask, &[parse(action.as_str().unwrap())]));
+        }
+        println!("{}", json!(costs));
+    }
+}

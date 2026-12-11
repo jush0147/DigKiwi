@@ -502,6 +502,10 @@ fn main() {
         .lines()
         .map(|l| serde_json::from_str(&l.unwrap()).unwrap())
         .collect();
+    if std::env::args().nth(1).as_deref() == Some("--audit-streams") {
+        train_pair::audit_streams(records);
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--train-pairs") {
         train_pair::generate(records);
         return;
