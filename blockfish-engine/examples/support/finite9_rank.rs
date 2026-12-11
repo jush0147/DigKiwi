@@ -1,7 +1,7 @@
 //! Whole-task counterfactual labels and a small portable root-ranking head.
 use super::{act, act_with, cpu_ticks, entry, play, search_config, Entry, Spec, Turn};
 use blockfish::ai::{
-    fast::{color_to_idx, idx_to_color, FastBoard, FastPlace, FastShapeTable},
+    fast::{color_to_idx, idx_to_color, FastBoard, FastPlace, FastPlaceGen, FastShapeTable},
     spatial_val::{extract_spatial_features_ex, DENSE_DIM, SPARSE_DIM},
     BeamResult, FastAI, GameContext, Snapshot, SpatialValueModel,
 };
@@ -181,6 +181,124 @@ fn shortlist(
     candidates
 }
 
+fn projected_column_obstructions(board: &FastBoard) -> u32 {
+    let g = board.garbage_rows as usize;
+    board.data[..g]
+        .iter()
+        .rev()
+        .enumerate()
+        .map(|(depth, row)| {
+            let hole = !row & 0x3ff;
+            let blockers = board.data[g..board.rows as usize]
+                .iter()
+                .filter(|&&stack_row| stack_row & hole != 0)
+                .count() as u32;
+            blockers * (9 - depth as u32)
+        })
+        .sum()
+}
+
+fn diverse_proposals(
+    ai: &mut FastAI,
+    snapshot: &Snapshot,
+    ctx: GameContext,
+    shapes: &FastShapeTable,
+    ranked: &[Candidate],
+) -> Vec<(&'static str, Candidate)> {
+    let g = ctx.garbage_rows.unwrap();
+    let board = FastBoard::from_basic_matrix(&snapshot.matrix, g);
+    let current = color_to_idx(snapshot.queue[0]) as u8;
+    let held = snapshot.hold.map(|piece| color_to_idx(piece) as u8);
+    let hold_piece = held.unwrap_or_else(|| color_to_idx(snapshot.queue[1]) as u8);
+    let mut places = Vec::new();
+    FastPlaceGen::new().generate_for_state(
+        shapes,
+        &board,
+        Some(current),
+        Some(hold_piece),
+        &mut places,
+    );
+    let model = ai.beam_config.spatial_model.as_ref().unwrap();
+    let orientation =
+        |fp: FastPlace| &shapes.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
+    let mut proposals = Vec::new();
+    for fp in places {
+        let orient = orientation(fp);
+        if ranked.iter().any(|alt| {
+            let other = alt.action.best_place;
+            (
+                other.color_idx,
+                other.did_hold,
+                other.norm_i,
+                other.norm_j,
+                orientation(other).local_mat_idx,
+            ) == (
+                fp.color_idx,
+                fp.did_hold,
+                fp.norm_i,
+                fp.norm_j,
+                orient.local_mat_idx,
+            )
+        }) {
+            continue;
+        }
+        let mut after = board;
+        after.place_and_sift(orient, fp.norm_i, fp.norm_j);
+        let next_held = if fp.did_hold { Some(current) } else { held };
+        let cursor = 1 + usize::from(fp.did_hold && held.is_none());
+        let next_hand =
+            next_held.or_else(|| snapshot.queue.get(cursor).map(|&p| color_to_idx(p) as u8));
+        let mask = snapshot.queue[cursor + usize::from(next_held.is_none())..]
+            .iter()
+            .take(3)
+            .fold(0, |mask, &piece| mask | (1u8 << color_to_idx(piece)));
+        let score =
+            model.evaluate_board_with_bag(&after, after.garbage_rows as u16, next_hand, mask);
+        if score < 5_000_000 {
+            proposals.push((fp, score, projected_column_obstructions(&after)));
+        }
+    }
+    proposals.sort_by_key(|&(_, score, _)| score);
+    let baseline_hold = ranked[0].action.best_place.did_hold;
+    let opposite: Vec<_> = proposals
+        .iter()
+        .filter(|&&(fp, _, _)| fp.did_hold != baseline_hold)
+        .collect();
+    let mut routes: Vec<_> = proposals
+        .iter()
+        .filter(|&&(fp, _, _)| fp.did_hold == baseline_hold)
+        .take(12)
+        .collect();
+    routes.sort_by_key(|&&(_, score, obstruction)| (obstruction, score));
+    let mut result = Vec::new();
+    for (name, candidates) in [("opposite_hold", opposite), ("open_columns", routes)] {
+        if let Some((fp, score, inputs)) = candidates.into_iter().find_map(|&(fp, score, _)| {
+            ai.inputs_for_place(&snapshot.matrix, fp)
+                .map(|inputs| (fp, score, inputs))
+        }) {
+            result.push((
+                name,
+                Candidate {
+                    features: feature_vector(
+                        snapshot,
+                        board,
+                        fp,
+                        shapes,
+                        ranked.len() + result.len(),
+                    ),
+                    action: BeamResult {
+                        best_place: fp,
+                        inputs,
+                        rating: score,
+                        nodes_evaluated: ranked[0].action.nodes_evaluated,
+                    },
+                },
+            ));
+        }
+    }
+    result
+}
+
 impl Head {
     pub(super) fn choose(
         &self,
@@ -265,6 +383,8 @@ impl Fork {
 
 #[derive(Serialize)]
 struct Label {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    proposal: Option<&'static str>,
     features: [f64; DIM],
     forecast_rating: i64,
     inputs: Vec<String>,
@@ -364,23 +484,33 @@ fn continuation(
 pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
     assert!(
         matches!(args.len(), 4 | 5),
-        "full_cheese --rank-collect <fresh9|cap9> <seed> <suffix-count> [outside|first-actual]"
+        "full_cheese --rank-collect <fresh9|cap9> <seed> <suffix-count> [outside|first-actual|diverse|confirm-hold]"
     );
     let mode = args.get(4).map_or("top", String::as_str);
-    assert!(matches!(mode, "top" | "outside" | "first-actual"));
+    assert!(matches!(
+        mode,
+        "top" | "outside" | "first-actual" | "diverse" | "confirm-hold"
+    ));
     let outside = mode == "outside";
+    let confirm_hold = mode == "confirm-hold";
+    let diverse = mode == "diverse" || confirm_hold;
     let cpu = cpu_ticks();
     let seed = args[2].parse::<u64>().unwrap();
     let task = &args[1];
     assert!(matches!(task.as_str(), "fresh9" | "cap9"));
     let worlds = args[3].parse::<usize>().unwrap();
-    assert!((1..=4).contains(&worlds));
+    let max_worlds = match mode {
+        "confirm-hold" => 8,
+        "diverse" => 6,
+        _ => 4,
+    };
+    assert!((1..=max_worlds).contains(&worlds));
     assert!(mode != "first-actual" || worlds == 1);
     let mut source = entry(spec(task, seed, "screen"), model.clone());
     let mut prefix = Vec::new();
     let mut remaining = 9;
     let mut policy = FastAI::new(search_config(model.clone(), "screen"));
-    let prefix_locks = if mode == "first-actual" {
+    let prefix_locks = if diverse || mode == "first-actual" {
         0
     } else {
         (seed >> 14) % 4
@@ -413,7 +543,7 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
     let base = policy
         .search_with_ctx(&snapshot, ctx)
         .expect("baseline action");
-    let candidates = if g >= MIN_GARBAGE && base.rating > KNOWN_FINISH {
+    let ranked = if g >= MIN_GARBAGE && base.rating > KNOWN_FINISH {
         let limit = if outside { 7 } else { SHORTLIST };
         let ranked = shortlist(&mut policy, &snapshot, g, &source.shapes, base, limit);
         if outside {
@@ -428,9 +558,27 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
     } else {
         Vec::new()
     };
+    let additions = if diverse && !ranked.is_empty() {
+        diverse_proposals(&mut policy, &snapshot, ctx, &source.shapes, &ranked)
+    } else {
+        Vec::new()
+    };
+    let candidates: Vec<_> = ranked
+        .into_iter()
+        .enumerate()
+        .map(|(rank, candidate)| (diverse.then(|| ["base", "rank2", "rank3"][rank]), candidate))
+        .chain(
+            additions
+                .into_iter()
+                .map(|(name, candidate)| (Some(name), candidate)),
+        )
+        .filter(|(name, _)| !confirm_hold || matches!(name, Some("base" | "opposite_hold")))
+        .collect();
     let mut labels = Vec::new();
     if candidates.len() >= 2 {
-        let suffixes: Vec<_> = (1..=worlds)
+        // The confirmation reuses the position and proposals, with disjoint suffixes.
+        let offset = if confirm_hold { 6 } else { 0 };
+        let suffixes: Vec<_> = (1 + offset..=worlds + offset)
             .map(|i| {
                 (mode != "first-actual").then(|| {
                     seed.wrapping_mul(0x9e3779b97f4a7c15)
@@ -438,7 +586,7 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
                 })
             })
             .collect();
-        for candidate in candidates {
+        for (proposal, candidate) in candidates {
             let rollouts: Vec<_> = suffixes
                 .iter()
                 .map(|&suffix| {
@@ -446,6 +594,7 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
                 })
                 .collect();
             labels.push(Label {
+                proposal,
                 features: candidate.features,
                 forecast_rating: candidate.action.rating,
                 inputs: candidate

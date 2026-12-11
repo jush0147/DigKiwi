@@ -303,13 +303,36 @@
         5671903506,
         5543700204
       ]
+    },
+    "diverse": {
+      "fresh9": [
+        4566384235,
+        7718879630,
+        5563383214,
+        6462937898,
+        5987786965,
+        6475578724,
+        4119815474,
+        7913108961
+      ],
+      "cap9": [
+        5625794197,
+        5186655218,
+        7980719597,
+        6779402769,
+        7568970063,
+        7129538462,
+        7717358267,
+        4955817741
+      ]
     }
   },
   "worlds": {
     "pilot": 2,
     "fit": 3,
     "diagnostic": 3,
-    "outside": 3
+    "outside": 3,
+    "diverse": 6
   },
   "search": {
     "collection": "screen",
@@ -332,7 +355,8 @@
     "heldout9": 45,
     "formal100": 1050,
     "heldout9_h10": 105,
-    "outside": 60
+    "outside": 60,
+    "diverse": 140
   },
   "job_wall_seconds": {
     "pilot": 90,
@@ -341,11 +365,21 @@
     "heldout9": 110,
     "formal100": 1700,
     "heldout9_h10": 240,
-    "outside": 150
+    "outside": 150,
+    "diverse": 280
   },
   "binary": "target/finite9-rank/release/examples/full_cheese",
   "rustflags": "-C target-cpu=x86-64-v3",
   "order_seed": 130676787,
   "h10_diagnostic": "Prespecified first eight held-out sources per stratum, using H10/B36 without the finite endgame branch.",
-  "outside_diagnostic": "After evaluating the frozen head, probe feasible ordinal ranks 4 and 7 on the first eight diagnostic sources per stratum, paired with the same fixed suffixes and base continuation. This is a diagnostic of candidate availability, not an additional training or validation split."
+  "outside_diagnostic": "After evaluating the frozen head, probe feasible ordinal ranks 4 and 7 on the first eight diagnostic sources per stratum, paired with the same fixed suffixes and base continuation. This is a diagnostic of candidate availability, not an additional training or validation split.",
+  "diverse_protocol": {
+    "seed_draw": 7761031,
+    "screen_worlds": 3,
+    "minimum_screen_gain": 0.6666666666666666,
+    "projected_route_static_pool": 12,
+    "initial_cpu_seconds": 90,
+    "initial_wall_seconds": 220,
+    "purpose": "Compare matched candidate sets of at most three at the full finite 9L entrance. Score the move selected on the first three futures using three different conditional futures; continuation is always the same BC-4. No model fit or deploy."
+  }
 }

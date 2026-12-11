@@ -46,11 +46,11 @@ def trajectory_queue(turns):
     return known
 
 
-def audit_labels(row, worlds):
+def audit_labels(row, worlds, max_candidates=3):
     labels = row["labels"]
     if not labels:
         return
-    assert 2 <= len(labels) <= 3 and row["remaining"] >= 5
+    assert 2 <= len(labels) <= max_candidates and row["remaining"] >= 5
     first_suffixes = [fork["suffix_seed"] for fork in labels[0]["rollouts"]]
     assert len(first_suffixes) == len(set(first_suffixes)) == worlds
     common_streams = [{} for _ in range(worlds)]
@@ -79,8 +79,8 @@ def run_case(phase, output, task, seed, arm, head):
         return json.loads(path.read_text())
     if worlds:
         argv = ["--rank-collect", task, str(seed), str(worlds)]
-        if phase == "outside":
-            argv.append("outside")
+        if phase in {"outside", "diverse"}:
+            argv.append(phase)
     else:
         argv = ["--rank-play", task, str(seed), PLAN["search"][phase], "base" if arm == "base" else str(head)]
     cpu = PLAN["job_cpu_seconds"][phase]
@@ -91,7 +91,7 @@ def run_case(phase, output, task, seed, arm, head):
     row = json.loads(run.stdout)
     assert (row["task"], row["seed"]) == (task, seed)
     if worlds:
-        audit_labels(row, worlds)
+        audit_labels(row, worlds, max_candidates=5 if phase == "diverse" else 3)
     else:
         audited_game(row)
     temporary = path.with_suffix(".tmp")

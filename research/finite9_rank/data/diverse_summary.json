@@ -1,0 +1,4881 @@
+{
+  "all": {
+    "sources": 16,
+    "comparable_sources": 16,
+    "candidate_counts": {
+      "base": 16,
+      "rank2": 16,
+      "rank3": 16,
+      "opposite_hold": 16,
+      "open_columns": 16
+    },
+    "finish": {
+      "finished": 480
+    },
+    "cpu_seconds": 1118.07,
+    "base_audit_mean_cost": 15.020833333333334,
+    "ordinal": {
+      "choices": {
+        "base": 15,
+        "rank3": 1
+      },
+      "screen_mean_delta": -0.041666666666666664,
+      "audit_mean_delta": -0.020833333333333332,
+      "audit_paired_interval_95": [
+        -0.0625,
+        0
+      ],
+      "audit_source_win_tie_loss": [
+        1,
+        15,
+        0
+      ],
+      "audit_hindsight_delta": -0.16666666666666666
+    },
+    "diverse": {
+      "choices": {
+        "base": 15,
+        "opposite_hold": 1
+      },
+      "screen_mean_delta": -0.08333333333333333,
+      "audit_mean_delta": -0.125,
+      "audit_paired_interval_95": [
+        -0.375,
+        0
+      ],
+      "audit_source_win_tie_loss": [
+        1,
+        15,
+        0
+      ],
+      "audit_hindsight_delta": -0.14583333333333334
+    },
+    "diverse_minus_ordinal": {
+      "audit_mean_delta": -0.10416666666666667,
+      "audit_paired_interval_95": [
+        -0.375,
+        0.0625
+      ]
+    }
+  },
+  "fresh9": {
+    "sources": 8,
+    "comparable_sources": 8,
+    "candidate_counts": {
+      "base": 8,
+      "rank2": 8,
+      "rank3": 8,
+      "opposite_hold": 8,
+      "open_columns": 8
+    },
+    "finish": {
+      "finished": 240
+    },
+    "cpu_seconds": 539.01,
+    "base_audit_mean_cost": 14.875,
+    "ordinal": {
+      "choices": {
+        "base": 8
+      },
+      "screen_mean_delta": 0,
+      "audit_mean_delta": 0,
+      "audit_paired_interval_95": [
+        0,
+        0
+      ],
+      "audit_source_win_tie_loss": [
+        0,
+        8,
+        0
+      ],
+      "audit_hindsight_delta": -0.125
+    },
+    "diverse": {
+      "choices": {
+        "base": 7,
+        "opposite_hold": 1
+      },
+      "screen_mean_delta": -0.16666666666666666,
+      "audit_mean_delta": -0.25,
+      "audit_paired_interval_95": [
+        -0.75,
+        0
+      ],
+      "audit_source_win_tie_loss": [
+        1,
+        7,
+        0
+      ],
+      "audit_hindsight_delta": -0.25
+    },
+    "diverse_minus_ordinal": {
+      "audit_mean_delta": -0.25,
+      "audit_paired_interval_95": [
+        -0.75,
+        0
+      ]
+    },
+    "by_seed": [
+      {
+        "seed": 4566384235,
+        "cpu_seconds": 70.61,
+        "candidates": {
+          "base": {
+            "piece": "O",
+            "inputs": [
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              14,
+              14,
+              15,
+              15,
+              14,
+              14
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              4,
+              4,
+              4,
+              3,
+              3,
+              3
+            ],
+            "residual_cells": [
+              7,
+              7,
+              11,
+              21,
+              17,
+              17
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "Z",
+            "inputs": [
+              "Hold",
+              "Right",
+              "Right",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              15,
+              16,
+              17,
+              17,
+              14,
+              15
+            ],
+            "delta": [
+              1,
+              2,
+              2,
+              2,
+              0,
+              1
+            ],
+            "ordinary_lines": [
+              4,
+              4,
+              5,
+              5,
+              4,
+              4
+            ],
+            "residual_cells": [
+              11,
+              15,
+              9,
+              9,
+              7,
+              11
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "O",
+            "inputs": [
+              "HD"
+            ],
+            "cost": [
+              16,
+              19,
+              17,
+              16,
+              16,
+              15
+            ],
+            "delta": [
+              2,
+              5,
+              2,
+              1,
+              2,
+              1
+            ],
+            "ordinary_lines": [
+              4,
+              6,
+              5,
+              4,
+              4,
+              4
+            ],
+            "residual_cells": [
+              15,
+              7,
+              9,
+              15,
+              15,
+              11
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "Z",
+            "inputs": [
+              "Hold",
+              "Left",
+              "SD",
+              "Rot180",
+              "CCW",
+              "Left",
+              "Rot180",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              15,
+              15,
+              19,
+              17,
+              15,
+              15
+            ],
+            "delta": [
+              1,
+              1,
+              4,
+              2,
+              1,
+              1
+            ],
+            "ordinary_lines": [
+              4,
+              4,
+              5,
+              5,
+              4,
+              4
+            ],
+            "residual_cells": [
+              11,
+              11,
+              17,
+              9,
+              11,
+              11
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "O",
+            "inputs": [
+              "Left",
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              18,
+              17,
+              17,
+              17,
+              16,
+              16
+            ],
+            "delta": [
+              4,
+              3,
+              2,
+              2,
+              2,
+              2
+            ],
+            "ordinary_lines": [
+              5,
+              5,
+              5,
+              4,
+              4,
+              4
+            ],
+            "residual_cells": [
+              13,
+              9,
+              9,
+              19,
+              15,
+              15
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          }
+        }
+      },
+      {
+        "seed": 7718879630,
+        "cpu_seconds": 90.54,
+        "candidates": {
+          "base": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              16,
+              14,
+              15,
+              15,
+              13,
+              15
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              5,
+              4,
+              4,
+              4,
+              3,
+              4
+            ],
+            "residual_cells": [
+              5,
+              7,
+              11,
+              11,
+              13,
+              11
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "Z",
+            "inputs": [
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              18,
+              17,
+              15,
+              15,
+              16,
+              15
+            ],
+            "delta": [
+              2,
+              3,
+              0,
+              0,
+              3,
+              0
+            ],
+            "ordinary_lines": [
+              5,
+              5,
+              3,
+              4,
+              5,
+              4
+            ],
+            "residual_cells": [
+              13,
+              9,
+              21,
+              11,
+              5,
+              11
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "Right",
+              "CW",
+              "Rot180",
+              "CCW",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              15,
+              15,
+              15,
+              14,
+              15,
+              15
+            ],
+            "delta": [
+              -1,
+              1,
+              0,
+              -1,
+              2,
+              0
+            ],
+            "ordinary_lines": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "residual_cells": [
+              11,
+              11,
+              11,
+              7,
+              11,
+              11
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "Z",
+            "inputs": [
+              "Right",
+              "Right",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              16,
+              14,
+              15,
+              15,
+              13,
+              15
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              5,
+              4,
+              4,
+              4,
+              3,
+              4
+            ],
+            "residual_cells": [
+              5,
+              7,
+              11,
+              11,
+              13,
+              11
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "Right",
+              "CW",
+              "Rot180",
+              "CCW",
+              "Right",
+              "Right",
+              "SD",
+              "CW",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              18,
+              16,
+              17,
+              21,
+              19,
+              17
+            ],
+            "delta": [
+              2,
+              2,
+              2,
+              6,
+              6,
+              2
+            ],
+            "ordinary_lines": [
+              5,
+              4,
+              5,
+              6,
+              6,
+              5
+            ],
+            "residual_cells": [
+              13,
+              15,
+              9,
+              15,
+              7,
+              9
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          }
+        }
+      },
+      {
+        "seed": 5563383214,
+        "cpu_seconds": 50.77,
+        "candidates": {
+          "base": {
+            "piece": "Z",
+            "inputs": [
+              "Right",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              12,
+              12,
+              13,
+              15,
+              14,
+              14
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              3,
+              3,
+              3,
+              4,
+              4,
+              3
+            ],
+            "residual_cells": [
+              9,
+              9,
+              13,
+              11,
+              7,
+              17
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "J",
+            "inputs": [
+              "Hold",
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              14,
+              14,
+              14,
+              15,
+              14,
+              13
+            ],
+            "delta": [
+              2,
+              2,
+              1,
+              0,
+              0,
+              -1
+            ],
+            "ordinary_lines": [
+              4,
+              4,
+              3,
+              4,
+              4,
+              3
+            ],
+            "residual_cells": [
+              7,
+              7,
+              17,
+              11,
+              7,
+              13
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "J",
+            "inputs": [
+              "Hold",
+              "SD",
+              "Rot180",
+              "CCW",
+              "CW",
+              "CW",
+              "Left",
+              "Rot180",
+              "HD"
+            ],
+            "cost": [
+              15,
+              16,
+              16,
+              16,
+              15,
+              16
+            ],
+            "delta": [
+              3,
+              4,
+              3,
+              1,
+              1,
+              2
+            ],
+            "ordinary_lines": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "residual_cells": [
+              11,
+              15,
+              15,
+              15,
+              11,
+              15
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "J",
+            "inputs": [
+              "Hold",
+              "Right",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              17,
+              18,
+              21,
+              20,
+              18,
+              20
+            ],
+            "delta": [
+              5,
+              6,
+              8,
+              5,
+              4,
+              6
+            ],
+            "ordinary_lines": [
+              4,
+              4,
+              6,
+              6,
+              5,
+              6
+            ],
+            "residual_cells": [
+              19,
+              23,
+              15,
+              11,
+              13,
+              11
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "Z",
+            "inputs": [
+              "CW",
+              "CW",
+              "CW",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              17,
+              17,
+              16,
+              16,
+              16,
+              16
+            ],
+            "delta": [
+              5,
+              5,
+              3,
+              1,
+              2,
+              2
+            ],
+            "ordinary_lines": [
+              5,
+              5,
+              4,
+              4,
+              5,
+              4
+            ],
+            "residual_cells": [
+              9,
+              9,
+              15,
+              15,
+              5,
+              15
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": -0.3333333333333333
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          }
+        }
+      },
+      {
+        "seed": 6462937898,
+        "cpu_seconds": 85.63,
+        "candidates": {
+          "base": {
+            "piece": "T",
+            "inputs": [
+              "Left",
+              "SD",
+              "Rot180",
+              "CCW",
+              "Left",
+              "Left",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              15,
+              18,
+              16,
+              16,
+              20,
+              17
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              4,
+              5,
+              4,
+              4,
+              6,
+              5
+            ],
+            "residual_cells": [
+              11,
+              13,
+              15,
+              15,
+              11,
+              9
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              17,
+              17,
+              18,
+              16,
+              18,
+              22
+            ],
+            "delta": [
+              2,
+              -1,
+              2,
+              0,
+              -2,
+              5
+            ],
+            "ordinary_lines": [
+              5,
+              5,
+              5,
+              4,
+              5,
+              6
+            ],
+            "residual_cells": [
+              9,
+              9,
+              13,
+              15,
+              13,
+              19
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "T",
+            "inputs": [
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              17,
+              15,
+              18,
+              17,
+              17,
+              17
+            ],
+            "delta": [
+              2,
+              -3,
+              2,
+              1,
+              -3,
+              0
+            ],
+            "ordinary_lines": [
+              5,
+              4,
+              5,
+              5,
+              5,
+              5
+            ],
+            "residual_cells": [
+              9,
+              11,
+              13,
+              9,
+              9,
+              9
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "Left",
+              "SD",
+              "Rot180",
+              "CCW",
+              "Left",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              15,
+              15,
+              15,
+              16,
+              15,
+              16
+            ],
+            "delta": [
+              0,
+              -3,
+              -1,
+              0,
+              -5,
+              -1
+            ],
+            "ordinary_lines": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "residual_cells": [
+              11,
+              11,
+              11,
+              15,
+              11,
+              15
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "T",
+            "inputs": [
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              15,
+              18,
+              15,
+              16,
+              18,
+              16
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0,
+              -2,
+              -1
+            ],
+            "ordinary_lines": [
+              4,
+              5,
+              4,
+              4,
+              5,
+              5
+            ],
+            "residual_cells": [
+              11,
+              13,
+              11,
+              15,
+              13,
+              5
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": -0.6666666666666666
+          },
+          "diverse": {
+            "choice": "opposite_hold",
+            "screen_deltas": [
+              0,
+              -3,
+              -1
+            ],
+            "audit_deltas": [
+              0,
+              -5,
+              -1
+            ],
+            "audit_hindsight": -2
+          }
+        }
+      },
+      {
+        "seed": 5987786965,
+        "cpu_seconds": 63.47,
+        "candidates": {
+          "base": {
+            "piece": "Z",
+            "inputs": [
+              "Right",
+              "Right",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              15,
+              15,
+              14,
+              15,
+              15,
+              16
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              4,
+              4,
+              3,
+              4,
+              4,
+              5
+            ],
+            "residual_cells": [
+              11,
+              11,
+              17,
+              11,
+              11,
+              5
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              15,
+              17,
+              14,
+              16,
+              14,
+              20
+            ],
+            "delta": [
+              0,
+              2,
+              0,
+              1,
+              -1,
+              4
+            ],
+            "ordinary_lines": [
+              4,
+              5,
+              4,
+              4,
+              3,
+              6
+            ],
+            "residual_cells": [
+              11,
+              9,
+              7,
+              15,
+              17,
+              11
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "Z",
+            "inputs": [
+              "HD"
+            ],
+            "cost": [
+              15,
+              17,
+              16,
+              19,
+              16,
+              17
+            ],
+            "delta": [
+              0,
+              2,
+              2,
+              4,
+              1,
+              1
+            ],
+            "ordinary_lines": [
+              4,
+              4,
+              4,
+              6,
+              4,
+              5
+            ],
+            "residual_cells": [
+              11,
+              19,
+              15,
+              7,
+              15,
+              9
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "Right",
+              "CW",
+              "Rot180",
+              "CCW",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              15,
+              16,
+              16,
+              17,
+              17,
+              16
+            ],
+            "delta": [
+              0,
+              1,
+              2,
+              2,
+              2,
+              0
+            ],
+            "ordinary_lines": [
+              4,
+              4,
+              4,
+              4,
+              5,
+              4
+            ],
+            "residual_cells": [
+              11,
+              15,
+              15,
+              19,
+              9,
+              15
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "Z",
+            "inputs": [
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              16,
+              18,
+              16,
+              22,
+              16,
+              16
+            ],
+            "delta": [
+              1,
+              3,
+              2,
+              7,
+              1,
+              0
+            ],
+            "ordinary_lines": [
+              4,
+              5,
+              4,
+              7,
+              4,
+              4
+            ],
+            "residual_cells": [
+              15,
+              13,
+              15,
+              9,
+              15,
+              15
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          }
+        }
+      },
+      {
+        "seed": 6475578724,
+        "cpu_seconds": 63.97,
+        "candidates": {
+          "base": {
+            "piece": "O",
+            "inputs": [
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              13,
+              14,
+              13,
+              13,
+              12,
+              13
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              3,
+              4,
+              3,
+              3,
+              3,
+              3
+            ],
+            "residual_cells": [
+              13,
+              7,
+              13,
+              13,
+              9,
+              13
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "Z",
+            "inputs": [
+              "Hold",
+              "Right",
+              "Right",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              13,
+              14,
+              13,
+              13,
+              12,
+              13
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              3,
+              4,
+              3,
+              3,
+              3,
+              3
+            ],
+            "residual_cells": [
+              13,
+              7,
+              13,
+              13,
+              9,
+              13
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "O",
+            "inputs": [
+              "Left",
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              17,
+              18,
+              16,
+              15,
+              15,
+              21
+            ],
+            "delta": [
+              4,
+              4,
+              3,
+              2,
+              3,
+              8
+            ],
+            "ordinary_lines": [
+              5,
+              5,
+              4,
+              4,
+              4,
+              7
+            ],
+            "residual_cells": [
+              9,
+              13,
+              15,
+              11,
+              11,
+              5
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "Z",
+            "inputs": [
+              "Hold",
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              18,
+              18,
+              18,
+              17,
+              18,
+              21
+            ],
+            "delta": [
+              5,
+              4,
+              5,
+              4,
+              6,
+              8
+            ],
+            "ordinary_lines": [
+              5,
+              5,
+              6,
+              5,
+              5,
+              7
+            ],
+            "residual_cells": [
+              13,
+              13,
+              3,
+              9,
+              13,
+              5
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "O",
+            "inputs": [
+              "Left",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              20,
+              20,
+              17,
+              17,
+              17,
+              22
+            ],
+            "delta": [
+              7,
+              6,
+              4,
+              4,
+              5,
+              9
+            ],
+            "ordinary_lines": [
+              5,
+              6,
+              5,
+              5,
+              5,
+              7
+            ],
+            "residual_cells": [
+              21,
+              11,
+              9,
+              9,
+              9,
+              9
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          }
+        }
+      },
+      {
+        "seed": 4119815474,
+        "cpu_seconds": 54.08,
+        "candidates": {
+          "base": {
+            "piece": "O",
+            "inputs": [
+              "Hold",
+              "Left",
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              17,
+              15,
+              15,
+              15,
+              17,
+              16
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              5,
+              4,
+              4,
+              4,
+              5,
+              4
+            ],
+            "residual_cells": [
+              9,
+              11,
+              11,
+              11,
+              9,
+              15
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "T",
+            "inputs": [
+              "Right",
+              "CW",
+              "Rot180",
+              "CCW",
+              "HD"
+            ],
+            "cost": [
+              18,
+              17,
+              16,
+              19,
+              17,
+              17
+            ],
+            "delta": [
+              1,
+              2,
+              1,
+              4,
+              0,
+              1
+            ],
+            "ordinary_lines": [
+              6,
+              5,
+              4,
+              5,
+              5,
+              5
+            ],
+            "residual_cells": [
+              3,
+              9,
+              15,
+              17,
+              9,
+              9
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "T",
+            "inputs": [
+              "Right",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              17,
+              17,
+              15,
+              16,
+              15,
+              18
+            ],
+            "delta": [
+              0,
+              2,
+              0,
+              1,
+              -2,
+              2
+            ],
+            "ordinary_lines": [
+              5,
+              5,
+              4,
+              4,
+              4,
+              5
+            ],
+            "residual_cells": [
+              9,
+              9,
+              11,
+              15,
+              11,
+              13
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "T",
+            "inputs": [
+              "Right",
+              "SD",
+              "CCW",
+              "HD"
+            ],
+            "cost": [
+              18,
+              21,
+              16,
+              15,
+              19,
+              18
+            ],
+            "delta": [
+              1,
+              6,
+              1,
+              0,
+              2,
+              2
+            ],
+            "ordinary_lines": [
+              4,
+              7,
+              5,
+              4,
+              6,
+              5
+            ],
+            "residual_cells": [
+              23,
+              5,
+              5,
+              11,
+              7,
+              13
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "O",
+            "inputs": [
+              "Hold",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              19,
+              17,
+              16,
+              15,
+              19,
+              18
+            ],
+            "delta": [
+              2,
+              2,
+              1,
+              0,
+              2,
+              2
+            ],
+            "ordinary_lines": [
+              6,
+              4,
+              4,
+              4,
+              6,
+              5
+            ],
+            "residual_cells": [
+              7,
+              19,
+              15,
+              11,
+              7,
+              13
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          }
+        }
+      },
+      {
+        "seed": 7913108961,
+        "cpu_seconds": 59.94,
+        "candidates": {
+          "base": {
+            "piece": "S",
+            "inputs": [
+              "Left",
+              "SD",
+              "Rot180",
+              "CCW",
+              "Left",
+              "Left",
+              "Rot180",
+              "HD"
+            ],
+            "cost": [
+              14,
+              15,
+              15,
+              15,
+              13,
+              15
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              4,
+              4,
+              4,
+              4,
+              3,
+              4
+            ],
+            "residual_cells": [
+              7,
+              11,
+              11,
+              11,
+              13,
+              11
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "T",
+            "inputs": [
+              "Hold",
+              "Left",
+              "SD",
+              "Rot180",
+              "CCW",
+              "Left",
+              "Left",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              14,
+              15,
+              14,
+              15,
+              15,
+              17
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0,
+              2,
+              2
+            ],
+            "ordinary_lines": [
+              3,
+              4,
+              4,
+              4,
+              4,
+              5
+            ],
+            "residual_cells": [
+              17,
+              11,
+              7,
+              11,
+              11,
+              9
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "S",
+            "inputs": [
+              "CW",
+              "CW",
+              "CW",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              14,
+              15,
+              14,
+              15,
+              14,
+              16
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0,
+              1,
+              1
+            ],
+            "ordinary_lines": [
+              3,
+              4,
+              4,
+              3,
+              3,
+              4
+            ],
+            "residual_cells": [
+              17,
+              11,
+              7,
+              21,
+              17,
+              15
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "T",
+            "inputs": [
+              "Hold",
+              "Left",
+              "SD",
+              "Rot180",
+              "CCW",
+              "Left",
+              "Left",
+              "Rot180",
+              "HD"
+            ],
+            "cost": [
+              15,
+              14,
+              18,
+              16,
+              13,
+              14
+            ],
+            "delta": [
+              1,
+              -1,
+              3,
+              1,
+              0,
+              -1
+            ],
+            "ordinary_lines": [
+              3,
+              4,
+              5,
+              4,
+              3,
+              4
+            ],
+            "residual_cells": [
+              21,
+              7,
+              13,
+              15,
+              13,
+              7
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "S",
+            "inputs": [
+              "Right",
+              "CW",
+              "Rot180",
+              "CCW",
+              "Right",
+              "CW",
+              "Right",
+              "Right",
+              "Rot180",
+              "HD"
+            ],
+            "cost": [
+              20,
+              18,
+              19,
+              18,
+              18,
+              22
+            ],
+            "delta": [
+              6,
+              3,
+              4,
+              3,
+              5,
+              7
+            ],
+            "ordinary_lines": [
+              6,
+              5,
+              6,
+              5,
+              5,
+              7
+            ],
+            "residual_cells": [
+              11,
+              13,
+              7,
+              13,
+              13,
+              9
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          }
+        }
+      }
+    ]
+  },
+  "cap9": {
+    "sources": 8,
+    "comparable_sources": 8,
+    "candidate_counts": {
+      "base": 8,
+      "rank2": 8,
+      "rank3": 8,
+      "opposite_hold": 8,
+      "open_columns": 8
+    },
+    "finish": {
+      "finished": 240
+    },
+    "cpu_seconds": 579.0600000000001,
+    "base_audit_mean_cost": 15.166666666666666,
+    "ordinal": {
+      "choices": {
+        "base": 7,
+        "rank3": 1
+      },
+      "screen_mean_delta": -0.08333333333333333,
+      "audit_mean_delta": -0.041666666666666664,
+      "audit_paired_interval_95": [
+        -0.125,
+        0
+      ],
+      "audit_source_win_tie_loss": [
+        1,
+        7,
+        0
+      ],
+      "audit_hindsight_delta": -0.20833333333333331
+    },
+    "diverse": {
+      "choices": {
+        "base": 8
+      },
+      "screen_mean_delta": 0,
+      "audit_mean_delta": 0,
+      "audit_paired_interval_95": [
+        0,
+        0
+      ],
+      "audit_source_win_tie_loss": [
+        0,
+        8,
+        0
+      ],
+      "audit_hindsight_delta": -0.041666666666666664
+    },
+    "diverse_minus_ordinal": {
+      "audit_mean_delta": 0.041666666666666664,
+      "audit_paired_interval_95": [
+        0,
+        0.125
+      ]
+    },
+    "by_seed": [
+      {
+        "seed": 5625794197,
+        "cpu_seconds": 71.04,
+        "candidates": {
+          "base": {
+            "piece": "S",
+            "inputs": [
+              "CW",
+              "CW",
+              "Right",
+              "CCW",
+              "Rot180",
+              "Right",
+              "Rot180",
+              "HD"
+            ],
+            "cost": [
+              13,
+              13,
+              15,
+              14,
+              14,
+              14
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              4,
+              5,
+              5,
+              5,
+              5,
+              5
+            ],
+            "residual_cells": [
+              19,
+              9,
+              17,
+              13,
+              13,
+              13
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "J",
+            "inputs": [
+              "Hold",
+              "CW",
+              "CW",
+              "Right",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              16,
+              13,
+              16,
+              14,
+              15,
+              15
+            ],
+            "delta": [
+              3,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "ordinary_lines": [
+              6,
+              5,
+              6,
+              5,
+              5,
+              5
+            ],
+            "residual_cells": [
+              11,
+              9,
+              11,
+              13,
+              17,
+              17
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "J",
+            "inputs": [
+              "Hold",
+              "Right",
+              "SD",
+              "Right",
+              "CCW",
+              "CW",
+              "Right",
+              "Rot180",
+              "CW",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              16,
+              16,
+              20,
+              19,
+              19,
+              18
+            ],
+            "delta": [
+              3,
+              3,
+              5,
+              5,
+              5,
+              4
+            ],
+            "ordinary_lines": [
+              6,
+              6,
+              8,
+              8,
+              7,
+              6
+            ],
+            "residual_cells": [
+              11,
+              11,
+              7,
+              3,
+              13,
+              19
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "J",
+            "inputs": [
+              "Hold",
+              "CW",
+              "CW",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              17,
+              18,
+              16,
+              19,
+              16,
+              16
+            ],
+            "delta": [
+              4,
+              5,
+              1,
+              5,
+              2,
+              2
+            ],
+            "ordinary_lines": [
+              7,
+              7,
+              6,
+              7,
+              6,
+              6
+            ],
+            "residual_cells": [
+              5,
+              9,
+              11,
+              13,
+              11,
+              11
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "S",
+            "inputs": [
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              16,
+              20,
+              18,
+              20,
+              18,
+              16
+            ],
+            "delta": [
+              3,
+              7,
+              3,
+              6,
+              4,
+              2
+            ],
+            "ordinary_lines": [
+              6,
+              8,
+              7,
+              7,
+              7,
+              6
+            ],
+            "residual_cells": [
+              11,
+              7,
+              9,
+              17,
+              9,
+              11
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          }
+        }
+      },
+      {
+        "seed": 5186655218,
+        "cpu_seconds": 69.94,
+        "candidates": {
+          "base": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "CW",
+              "CW",
+              "Right",
+              "CW",
+              "Right",
+              "Right",
+              "CCW",
+              "HD"
+            ],
+            "cost": [
+              14,
+              14,
+              14,
+              15,
+              14,
+              14
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              5,
+              5,
+              5,
+              6,
+              5,
+              5
+            ],
+            "residual_cells": [
+              10,
+              10,
+              10,
+              4,
+              10,
+              10
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "O",
+            "inputs": [
+              "Right",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              21,
+              15,
+              15,
+              17,
+              16,
+              16
+            ],
+            "delta": [
+              7,
+              1,
+              1,
+              2,
+              2,
+              2
+            ],
+            "ordinary_lines": [
+              8,
+              6,
+              5,
+              6,
+              6,
+              6
+            ],
+            "residual_cells": [
+              8,
+              4,
+              14,
+              12,
+              8,
+              8
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "SD",
+              "CCW",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              21,
+              15,
+              15,
+              17,
+              16,
+              16
+            ],
+            "delta": [
+              7,
+              1,
+              1,
+              2,
+              2,
+              2
+            ],
+            "ordinary_lines": [
+              8,
+              6,
+              5,
+              6,
+              6,
+              6
+            ],
+            "residual_cells": [
+              8,
+              4,
+              14,
+              12,
+              8,
+              8
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "O",
+            "inputs": [
+              "Left",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              17,
+              17,
+              17,
+              18,
+              18,
+              17
+            ],
+            "delta": [
+              3,
+              3,
+              3,
+              3,
+              4,
+              3
+            ],
+            "ordinary_lines": [
+              6,
+              6,
+              6,
+              7,
+              6,
+              6
+            ],
+            "residual_cells": [
+              12,
+              12,
+              12,
+              6,
+              16,
+              12
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "Right",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              21,
+              18,
+              19,
+              18,
+              19,
+              19
+            ],
+            "delta": [
+              7,
+              4,
+              5,
+              3,
+              5,
+              5
+            ],
+            "ordinary_lines": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "residual_cells": [
+              18,
+              6,
+              10,
+              6,
+              10,
+              10
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          }
+        }
+      },
+      {
+        "seed": 7980719597,
+        "cpu_seconds": 53.86,
+        "candidates": {
+          "base": {
+            "piece": "T",
+            "inputs": [
+              "Hold",
+              "Right",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              16,
+              17,
+              16,
+              14,
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              6,
+              6,
+              6,
+              5,
+              6,
+              6
+            ],
+            "residual_cells": [
+              7,
+              11,
+              7,
+              9,
+              7,
+              7
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "L",
+            "inputs": [
+              "CW",
+              "CW",
+              "CW",
+              "Left",
+              "Left",
+              "CCW",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              16,
+              17,
+              16,
+              14,
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              6,
+              6,
+              6,
+              5,
+              6,
+              6
+            ],
+            "residual_cells": [
+              7,
+              11,
+              7,
+              9,
+              7,
+              7
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "L",
+            "inputs": [
+              "Left",
+              "Left",
+              "Left",
+              "SD",
+              "CCW",
+              "Rot180",
+              "HD"
+            ],
+            "cost": [
+              16,
+              14,
+              17,
+              14,
+              15,
+              16
+            ],
+            "delta": [
+              0,
+              -3,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "ordinary_lines": [
+              6,
+              5,
+              6,
+              5,
+              5,
+              6
+            ],
+            "residual_cells": [
+              7,
+              9,
+              11,
+              9,
+              13,
+              7
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "L",
+            "inputs": [
+              "Right",
+              "CW",
+              "Rot180",
+              "CCW",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              14,
+              19,
+              19,
+              17,
+              15,
+              16
+            ],
+            "delta": [
+              -2,
+              2,
+              3,
+              3,
+              -1,
+              0
+            ],
+            "ordinary_lines": [
+              5,
+              7,
+              7,
+              6,
+              5,
+              5
+            ],
+            "residual_cells": [
+              9,
+              9,
+              9,
+              11,
+              13,
+              17
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "T",
+            "inputs": [
+              "Hold",
+              "CW",
+              "CW",
+              "CW",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              19,
+              20,
+              22,
+              19,
+              20,
+              18
+            ],
+            "delta": [
+              3,
+              3,
+              6,
+              5,
+              4,
+              2
+            ],
+            "ordinary_lines": [
+              7,
+              7,
+              8,
+              7,
+              7,
+              7
+            ],
+            "residual_cells": [
+              9,
+              13,
+              11,
+              9,
+              13,
+              5
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "rank3",
+            "screen_deltas": [
+              0,
+              -3,
+              1
+            ],
+            "audit_deltas": [
+              0,
+              -1,
+              0
+            ],
+            "audit_hindsight": -0.3333333333333333
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          }
+        }
+      },
+      {
+        "seed": 6779402769,
+        "cpu_seconds": 47.1,
+        "candidates": {
+          "base": {
+            "piece": "L",
+            "inputs": [
+              "CW",
+              "CW",
+              "Left",
+              "Left",
+              "Left",
+              "CCW",
+              "Rot180",
+              "HD"
+            ],
+            "cost": [
+              14,
+              14,
+              14,
+              14,
+              13,
+              14
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "residual_cells": [
+              10,
+              10,
+              10,
+              10,
+              6,
+              10
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "L",
+            "inputs": [
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              16,
+              15,
+              15,
+              15,
+              16,
+              20
+            ],
+            "delta": [
+              2,
+              1,
+              1,
+              1,
+              3,
+              6
+            ],
+            "ordinary_lines": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "residual_cells": [
+              8,
+              4,
+              4,
+              4,
+              8,
+              24
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "L",
+            "inputs": [
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              16,
+              15,
+              17,
+              16,
+              16,
+              16
+            ],
+            "delta": [
+              2,
+              1,
+              3,
+              2,
+              3,
+              2
+            ],
+            "ordinary_lines": [
+              7,
+              6,
+              7,
+              7,
+              7,
+              7
+            ],
+            "residual_cells": [
+              8,
+              14,
+              12,
+              8,
+              8,
+              8
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "I",
+            "inputs": [
+              "Hold",
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              16,
+              16,
+              15,
+              15,
+              15,
+              17
+            ],
+            "delta": [
+              2,
+              2,
+              1,
+              1,
+              2,
+              3
+            ],
+            "ordinary_lines": [
+              6,
+              7,
+              5,
+              5,
+              6,
+              7
+            ],
+            "residual_cells": [
+              18,
+              8,
+              24,
+              24,
+              14,
+              12
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "L",
+            "inputs": [
+              "CW",
+              "CW",
+              "Right",
+              "CW",
+              "Right",
+              "Right",
+              "Rot180",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              18,
+              15,
+              14,
+              15,
+              15,
+              18
+            ],
+            "delta": [
+              4,
+              1,
+              0,
+              1,
+              2,
+              4
+            ],
+            "ordinary_lines": [
+              7,
+              6,
+              6,
+              6,
+              6,
+              7
+            ],
+            "residual_cells": [
+              16,
+              14,
+              10,
+              14,
+              14,
+              16
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          }
+        }
+      },
+      {
+        "seed": 7568970063,
+        "cpu_seconds": 76.18,
+        "candidates": {
+          "base": {
+            "piece": "T",
+            "inputs": [
+              "Left",
+              "Left",
+              "SD",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              14,
+              15,
+              15,
+              14,
+              13,
+              14
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              4,
+              5,
+              5,
+              5,
+              4,
+              5
+            ],
+            "residual_cells": [
+              18,
+              12,
+              12,
+              8,
+              14,
+              8
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "CW",
+              "CW",
+              "Left",
+              "Left",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              15,
+              15,
+              15,
+              21,
+              16,
+              18
+            ],
+            "delta": [
+              1,
+              0,
+              0,
+              7,
+              3,
+              4
+            ],
+            "ordinary_lines": [
+              5,
+              5,
+              5,
+              8,
+              6,
+              6
+            ],
+            "residual_cells": [
+              12,
+              12,
+              12,
+              6,
+              6,
+              14
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "Right",
+              "SD",
+              "Right",
+              "Right",
+              "CCW",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              16,
+              15,
+              16,
+              15,
+              17,
+              17
+            ],
+            "delta": [
+              2,
+              0,
+              1,
+              1,
+              4,
+              3
+            ],
+            "ordinary_lines": [
+              6,
+              5,
+              5,
+              5,
+              6,
+              6
+            ],
+            "residual_cells": [
+              6,
+              12,
+              16,
+              12,
+              10,
+              10
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "CW",
+              "CW",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              18,
+              17,
+              17,
+              14,
+              19,
+              14
+            ],
+            "delta": [
+              4,
+              2,
+              2,
+              0,
+              6,
+              0
+            ],
+            "ordinary_lines": [
+              6,
+              6,
+              6,
+              5,
+              7,
+              5
+            ],
+            "residual_cells": [
+              14,
+              10,
+              10,
+              8,
+              8,
+              8
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "T",
+            "inputs": [
+              "CW",
+              "CW",
+              "Left",
+              "Left",
+              "Left",
+              "CCW",
+              "Rot180",
+              "HD"
+            ],
+            "cost": [
+              20,
+              21,
+              21,
+              21,
+              20,
+              22
+            ],
+            "delta": [
+              6,
+              6,
+              6,
+              7,
+              7,
+              8
+            ],
+            "ordinary_lines": [
+              7,
+              8,
+              8,
+              8,
+              7,
+              8
+            ],
+            "residual_cells": [
+              12,
+              6,
+              6,
+              6,
+              12,
+              10
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          }
+        }
+      },
+      {
+        "seed": 7129538462,
+        "cpu_seconds": 72.82,
+        "candidates": {
+          "base": {
+            "piece": "S",
+            "inputs": [
+              "CW",
+              "CW",
+              "Left",
+              "CW",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              13,
+              13,
+              14,
+              14,
+              14,
+              17
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              5,
+              5,
+              6,
+              5,
+              5,
+              6
+            ],
+            "residual_cells": [
+              8,
+              8,
+              2,
+              12,
+              12,
+              14
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "Right",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              14,
+              15,
+              15,
+              14,
+              17,
+              13
+            ],
+            "delta": [
+              1,
+              2,
+              1,
+              0,
+              3,
+              -4
+            ],
+            "ordinary_lines": [
+              5,
+              5,
+              5,
+              5,
+              6,
+              4
+            ],
+            "residual_cells": [
+              12,
+              16,
+              16,
+              12,
+              14,
+              18
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "CW",
+              "CW",
+              "CW",
+              "HD"
+            ],
+            "cost": [
+              14,
+              18,
+              18,
+              17,
+              19,
+              18
+            ],
+            "delta": [
+              1,
+              5,
+              4,
+              3,
+              5,
+              1
+            ],
+            "ordinary_lines": [
+              5,
+              7,
+              6,
+              6,
+              7,
+              5
+            ],
+            "residual_cells": [
+              12,
+              8,
+              18,
+              14,
+              12,
+              28
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "L",
+            "inputs": [
+              "Hold",
+              "Left",
+              "SD",
+              "Left",
+              "Rot180",
+              "CCW",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              20,
+              18,
+              17,
+              18,
+              19,
+              17
+            ],
+            "delta": [
+              7,
+              5,
+              3,
+              4,
+              5,
+              0
+            ],
+            "ordinary_lines": [
+              8,
+              7,
+              6,
+              7,
+              7,
+              6
+            ],
+            "residual_cells": [
+              6,
+              8,
+              14,
+              8,
+              12,
+              14
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "S",
+            "inputs": [
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              20,
+              17,
+              20,
+              21,
+              19,
+              19
+            ],
+            "delta": [
+              7,
+              4,
+              6,
+              7,
+              5,
+              2
+            ],
+            "ordinary_lines": [
+              8,
+              7,
+              7,
+              8,
+              7,
+              7
+            ],
+            "residual_cells": [
+              6,
+              4,
+              16,
+              10,
+              12,
+              12
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": -0.3333333333333333
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          }
+        }
+      },
+      {
+        "seed": 7717358267,
+        "cpu_seconds": 116.06,
+        "candidates": {
+          "base": {
+            "piece": "S",
+            "inputs": [
+              "CW",
+              "CW",
+              "Right",
+              "CW",
+              "Right",
+              "Rot180",
+              "Right",
+              "Rot180",
+              "Right",
+              "Rot180",
+              "HD"
+            ],
+            "cost": [
+              19,
+              17,
+              19,
+              20,
+              18,
+              18
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              7,
+              7,
+              7,
+              8,
+              6,
+              7
+            ],
+            "residual_cells": [
+              15,
+              7,
+              15,
+              9,
+              21,
+              11
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "O",
+            "inputs": [
+              "Hold",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              19,
+              17,
+              19,
+              20,
+              18,
+              18
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              7,
+              7,
+              7,
+              8,
+              6,
+              7
+            ],
+            "residual_cells": [
+              15,
+              7,
+              15,
+              9,
+              21,
+              11
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "O",
+            "inputs": [
+              "Hold",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              21,
+              18,
+              20,
+              20,
+              20,
+              21
+            ],
+            "delta": [
+              2,
+              1,
+              1,
+              0,
+              2,
+              3
+            ],
+            "ordinary_lines": [
+              8,
+              7,
+              7,
+              8,
+              8,
+              8
+            ],
+            "residual_cells": [
+              13,
+              11,
+              19,
+              9,
+              9,
+              13
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "O",
+            "inputs": [
+              "Hold",
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              23,
+              22,
+              23,
+              22,
+              19,
+              22
+            ],
+            "delta": [
+              4,
+              5,
+              4,
+              2,
+              1,
+              4
+            ],
+            "ordinary_lines": [
+              9,
+              8,
+              10,
+              8,
+              8,
+              9
+            ],
+            "residual_cells": [
+              11,
+              17,
+              1,
+              17,
+              5,
+              7
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "S",
+            "inputs": [
+              "CW",
+              "CW",
+              "Right",
+              "CW",
+              "Rot180",
+              "HD"
+            ],
+            "cost": [
+              19,
+              18,
+              17,
+              20,
+              19,
+              20
+            ],
+            "delta": [
+              0,
+              1,
+              -2,
+              0,
+              1,
+              2
+            ],
+            "ordinary_lines": [
+              8,
+              7,
+              7,
+              8,
+              7,
+              7
+            ],
+            "residual_cells": [
+              5,
+              11,
+              7,
+              9,
+              15,
+              19
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": 0
+          }
+        }
+      },
+      {
+        "seed": 4955817741,
+        "cpu_seconds": 72.06,
+        "candidates": {
+          "base": {
+            "piece": "I",
+            "inputs": [
+              "CW",
+              "CW",
+              "Left",
+              "Left",
+              "CW",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            "cost": [
+              16,
+              18,
+              18,
+              17,
+              16,
+              17
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              6,
+              7,
+              7,
+              6,
+              7,
+              7
+            ],
+            "residual_cells": [
+              12,
+              10,
+              10,
+              16,
+              2,
+              6
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank2": {
+            "piece": "Z",
+            "inputs": [
+              "Hold",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              19,
+              18,
+              18,
+              15,
+              15,
+              17
+            ],
+            "delta": [
+              3,
+              0,
+              0,
+              -2,
+              -1,
+              0
+            ],
+            "ordinary_lines": [
+              7,
+              7,
+              7,
+              5,
+              6,
+              7
+            ],
+            "residual_cells": [
+              14,
+              10,
+              10,
+              18,
+              8,
+              6
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "rank3": {
+            "piece": "Z",
+            "inputs": [
+              "Hold",
+              "CW",
+              "CW",
+              "Right",
+              "CCW",
+              "HD"
+            ],
+            "cost": [
+              17,
+              17,
+              18,
+              19,
+              17,
+              16
+            ],
+            "delta": [
+              1,
+              -1,
+              0,
+              2,
+              1,
+              -1
+            ],
+            "ordinary_lines": [
+              7,
+              6,
+              7,
+              7,
+              6,
+              7
+            ],
+            "residual_cells": [
+              6,
+              16,
+              10,
+              14,
+              16,
+              2
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "opposite_hold": {
+            "piece": "Z",
+            "inputs": [
+              "Hold",
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              18,
+              19,
+              18,
+              16,
+              16,
+              17
+            ],
+            "delta": [
+              2,
+              1,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "ordinary_lines": [
+              7,
+              7,
+              7,
+              5,
+              6,
+              6
+            ],
+            "residual_cells": [
+              10,
+              14,
+              10,
+              22,
+              12,
+              16
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          },
+          "open_columns": {
+            "piece": "I",
+            "inputs": [
+              "Right",
+              "SD",
+              "Right",
+              "Rot180",
+              "CW",
+              "Right",
+              "Rot180",
+              "Right",
+              "HD"
+            ],
+            "cost": [
+              16,
+              18,
+              17,
+              17,
+              19,
+              16
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0,
+              3,
+              -1
+            ],
+            "ordinary_lines": [
+              6,
+              7,
+              6,
+              6,
+              7,
+              6
+            ],
+            "residual_cells": [
+              12,
+              10,
+              16,
+              16,
+              14,
+              12
+            ],
+            "finish": [
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished",
+              "finished"
+            ]
+          }
+        },
+        "decisions": {
+          "ordinal": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": -1
+          },
+          "diverse": {
+            "choice": "base",
+            "screen_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_deltas": [
+              0,
+              0,
+              0
+            ],
+            "audit_hindsight": -0.3333333333333333
+          }
+        }
+      }
+    ]
+  },
+  "confirmation": {
+    "seed": 6462937898,
+    "base_inputs": [
+      "Left",
+      "SD",
+      "Rot180",
+      "CCW",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+    ],
+    "opposite_inputs": [
+      "Hold",
+      "Left",
+      "SD",
+      "Rot180",
+      "CCW",
+      "Left",
+      "CW",
+      "HD"
+    ],
+    "base_piece": "T",
+    "opposite_piece": "L",
+    "base_costs": [
+      17,
+      16,
+      16,
+      18,
+      22,
+      19,
+      17,
+      19
+    ],
+    "opposite_costs": [
+      16,
+      16,
+      18,
+      19,
+      18,
+      15,
+      20,
+      19
+    ],
+    "deltas": [
+      -1,
+      0,
+      2,
+      1,
+      -4,
+      -4,
+      3,
+      0
+    ],
+    "mean_delta": -0.375,
+    "win_tie_loss": [
+      3,
+      2,
+      3
+    ],
+    "cpu_seconds": 39.69
+  }
+}
