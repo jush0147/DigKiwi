@@ -1,0 +1,1099 @@
+{
+  "selection_sha256": "099aa7b1dbc825234ddb39207e4c4d79f5a6d526e7a8cd8aa1115c5a0121244d",
+  "world_offsets": [
+    64,
+    70,
+    76,
+    82
+  ],
+  "sources_without_candidate": [],
+  "by_source": [
+    {
+      "cohort": "replication",
+      "task": "cap9",
+      "seed": 9418726361,
+      "lock": 3,
+      "rank": 1,
+      "kind": "divergence",
+      "teacher_supported": false,
+      "passes_screen": false,
+      "screen_deltas": [
+        1,
+        0,
+        0,
+        -2
+      ],
+      "validation_deltas": [
+        0,
+        -2,
+        -1,
+        -2,
+        -2,
+        -1,
+        -3,
+        2,
+        0,
+        -1,
+        -1,
+        -2,
+        -1,
+        0,
+        -1,
+        -2,
+        0,
+        -1,
+        -2,
+        -3,
+        0,
+        -3,
+        0,
+        -3
+      ],
+      "screen_mean": -0.25,
+      "validation_mean": -1.2083333333333333,
+      "paired_mean_95": [
+        -1.6666666666666667,
+        -0.7083333333333334
+      ],
+      "wins_ties_losses": [
+        17,
+        6,
+        1
+      ],
+      "large_losses": 0,
+      "large_loss_probability_upper_95": 0.11734615615493738,
+      "sign_p": 7.2479248046875e-05,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": true,
+      "supported": false,
+      "cpu_seconds": 34.38,
+      "holm_sign_p": 0.00115966796875
+    },
+    {
+      "cohort": "replication",
+      "task": "cap9",
+      "seed": 9435391867,
+      "lock": 4,
+      "rank": 1,
+      "kind": "divergence",
+      "teacher_supported": true,
+      "passes_screen": true,
+      "screen_deltas": [
+        -1,
+        1,
+        -3,
+        -2
+      ],
+      "validation_deltas": [
+        3,
+        0,
+        1,
+        3,
+        1,
+        -2,
+        -1,
+        0,
+        1,
+        -1,
+        -4,
+        -2,
+        0,
+        -2,
+        1,
+        0,
+        -2,
+        0,
+        0,
+        2,
+        0,
+        3,
+        -1,
+        2
+      ],
+      "screen_mean": -1.25,
+      "validation_mean": 0.08333333333333333,
+      "paired_mean_95": [
+        -0.625,
+        0.7916666666666666
+      ],
+      "wins_ties_losses": [
+        8,
+        7,
+        9
+      ],
+      "large_losses": 3,
+      "large_loss_probability_upper_95": 0.2922731965079919,
+      "sign_p": 0.6854705810546875,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 146.57,
+      "holm_sign_p": 1.0
+    },
+    {
+      "cohort": "replication",
+      "task": "cap9",
+      "seed": 9453074933,
+      "lock": 6,
+      "rank": 2,
+      "kind": "control",
+      "teacher_supported": false,
+      "passes_screen": true,
+      "screen_deltas": [
+        1,
+        0,
+        0,
+        -4
+      ],
+      "validation_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "screen_mean": -0.75,
+      "validation_mean": 0.4583333333333333,
+      "paired_mean_95": [
+        0.20833333333333334,
+        0.75
+      ],
+      "wins_ties_losses": [
+        0,
+        16,
+        8
+      ],
+      "large_losses": 0,
+      "large_loss_probability_upper_95": 0.11734615615493738,
+      "sign_p": 1.0,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 33.39,
+      "holm_sign_p": 1.0
+    },
+    {
+      "cohort": "replication",
+      "task": "cap9",
+      "seed": 9468158051,
+      "lock": 3,
+      "rank": 1,
+      "kind": "divergence",
+      "teacher_supported": false,
+      "passes_screen": true,
+      "screen_deltas": [
+        -3,
+        -3,
+        0,
+        -1
+      ],
+      "validation_deltas": [
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        -3,
+        1,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        -1,
+        0,
+        1,
+        -2
+      ],
+      "screen_mean": -1.75,
+      "validation_mean": -0.3333333333333333,
+      "paired_mean_95": [
+        -0.75,
+        0.041666666666666664
+      ],
+      "wins_ties_losses": [
+        6,
+        15,
+        3
+      ],
+      "large_losses": 0,
+      "large_loss_probability_upper_95": 0.11734615615493738,
+      "sign_p": 0.25390625,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 35.06,
+      "holm_sign_p": 1.0
+    },
+    {
+      "cohort": "replication",
+      "task": "fresh9",
+      "seed": 9376145209,
+      "lock": 2,
+      "rank": 1,
+      "kind": "divergence",
+      "teacher_supported": true,
+      "passes_screen": false,
+      "screen_deltas": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "validation_deltas": [
+        1,
+        2,
+        1,
+        1,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        -1,
+        1,
+        0,
+        4,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        3,
+        2,
+        0,
+        0
+      ],
+      "screen_mean": 1.5,
+      "validation_mean": 0.8333333333333334,
+      "paired_mean_95": [
+        0.4166666666666667,
+        1.3333333333333333
+      ],
+      "wins_ties_losses": [
+        2,
+        8,
+        14
+      ],
+      "large_losses": 2,
+      "large_loss_probability_upper_95": 0.23980101612879423,
+      "sign_p": 0.9997406005859375,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 85.61,
+      "holm_sign_p": 1.0
+    },
+    {
+      "cohort": "replication",
+      "task": "fresh9",
+      "seed": 9388950617,
+      "lock": 3,
+      "rank": 1,
+      "kind": "control",
+      "teacher_supported": false,
+      "passes_screen": false,
+      "screen_deltas": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "validation_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "screen_mean": 0,
+      "validation_mean": 0,
+      "paired_mean_95": [
+        0,
+        0
+      ],
+      "wins_ties_losses": [
+        0,
+        24,
+        0
+      ],
+      "large_losses": 0,
+      "large_loss_probability_upper_95": 0.11734615615493738,
+      "sign_p": 1.0,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 48.45,
+      "holm_sign_p": 1.0
+    },
+    {
+      "cohort": "replication",
+      "task": "fresh9",
+      "seed": 9396201789,
+      "lock": 2,
+      "rank": 1,
+      "kind": "divergence",
+      "teacher_supported": true,
+      "passes_screen": true,
+      "screen_deltas": [
+        0,
+        -1,
+        0,
+        -3
+      ],
+      "validation_deltas": [
+        -2,
+        1,
+        -1,
+        -1,
+        0,
+        -1,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        -1,
+        -2,
+        -2,
+        1,
+        0,
+        -2,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        -1,
+        1
+      ],
+      "screen_mean": -1,
+      "validation_mean": -0.5833333333333334,
+      "paired_mean_95": [
+        -0.9583333333333334,
+        -0.20833333333333334
+      ],
+      "wins_ties_losses": [
+        12,
+        9,
+        3
+      ],
+      "large_losses": 0,
+      "large_loss_probability_upper_95": 0.11734615615493738,
+      "sign_p": 0.017578125,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": true,
+      "supported": true,
+      "cpu_seconds": 36.56,
+      "holm_sign_p": 0.263671875
+    },
+    {
+      "cohort": "replication",
+      "task": "fresh9",
+      "seed": 9402763857,
+      "lock": 4,
+      "rank": 2,
+      "kind": "divergence",
+      "teacher_supported": false,
+      "passes_screen": false,
+      "screen_deltas": [
+        0,
+        -1,
+        1,
+        0
+      ],
+      "validation_deltas": [
+        -2,
+        -3,
+        2,
+        2,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        4,
+        0,
+        -2,
+        3,
+        0,
+        0,
+        2,
+        0,
+        2,
+        2,
+        -2,
+        -3,
+        -3,
+        -3
+      ],
+      "screen_mean": 0,
+      "validation_mean": 0.16666666666666666,
+      "paired_mean_95": [
+        -0.625,
+        0.9583333333333334
+      ],
+      "wins_ties_losses": [
+        7,
+        6,
+        11
+      ],
+      "large_losses": 2,
+      "large_loss_probability_upper_95": 0.23980101612879423,
+      "sign_p": 0.8810577392578125,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 35.3,
+      "holm_sign_p": 1.0
+    },
+    {
+      "cohort": "novel",
+      "task": "cap9",
+      "seed": 9664725073,
+      "lock": 3,
+      "rank": 2,
+      "kind": "divergence",
+      "teacher_supported": false,
+      "passes_screen": true,
+      "screen_deltas": [
+        0,
+        -1,
+        0,
+        -1
+      ],
+      "validation_deltas": [
+        -1,
+        1,
+        1,
+        -2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        -2,
+        1,
+        1,
+        1,
+        -2,
+        0,
+        -1,
+        0,
+        0,
+        -2,
+        1,
+        -1,
+        0,
+        -1
+      ],
+      "screen_mean": -0.5,
+      "validation_mean": 0.041666666666666664,
+      "paired_mean_95": [
+        -0.4583333333333333,
+        0.5416666666666666
+      ],
+      "wins_ties_losses": [
+        8,
+        5,
+        11
+      ],
+      "large_losses": 0,
+      "large_loss_probability_upper_95": 0.11734615615493738,
+      "sign_p": 0.8203582763671875,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 89.11,
+      "holm_sign_p": 1.0
+    },
+    {
+      "cohort": "novel",
+      "task": "cap9",
+      "seed": 9678056137,
+      "lock": 5,
+      "rank": 1,
+      "kind": "divergence",
+      "teacher_supported": false,
+      "passes_screen": false,
+      "screen_deltas": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "validation_deltas": [
+        2,
+        3,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        4,
+        3,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        3,
+        0
+      ],
+      "screen_mean": 0.75,
+      "validation_mean": 1.5,
+      "paired_mean_95": [
+        1.0833333333333333,
+        1.9166666666666667
+      ],
+      "wins_ties_losses": [
+        0,
+        4,
+        20
+      ],
+      "large_losses": 4,
+      "large_loss_probability_upper_95": 0.34180734940410673,
+      "sign_p": 1.0,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 52.19,
+      "holm_sign_p": 1.0
+    },
+    {
+      "cohort": "novel",
+      "task": "cap9",
+      "seed": 9691324459,
+      "lock": 5,
+      "rank": 2,
+      "kind": "control",
+      "teacher_supported": false,
+      "passes_screen": false,
+      "screen_deltas": [
+        4,
+        5,
+        4,
+        9
+      ],
+      "validation_deltas": [
+        4,
+        10,
+        7,
+        4,
+        7,
+        8,
+        5,
+        7,
+        7,
+        3,
+        9,
+        6,
+        6,
+        3,
+        4,
+        4,
+        5,
+        3,
+        4,
+        4,
+        7,
+        9,
+        7,
+        6
+      ],
+      "screen_mean": 5.5,
+      "validation_mean": 5.791666666666667,
+      "paired_mean_95": [
+        5,
+        6.625
+      ],
+      "wins_ties_losses": [
+        0,
+        0,
+        24
+      ],
+      "large_losses": 24,
+      "large_loss_probability_upper_95": 1.0,
+      "sign_p": 1.0,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 28.16,
+      "holm_sign_p": 1.0
+    },
+    {
+      "cohort": "novel",
+      "task": "cap9",
+      "seed": 9706283011,
+      "lock": 6,
+      "rank": 2,
+      "kind": "control",
+      "teacher_supported": false,
+      "passes_screen": false,
+      "screen_deltas": [
+        2,
+        2,
+        3,
+        3
+      ],
+      "validation_deltas": [
+        4,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        1,
+        5,
+        2,
+        3,
+        4,
+        3,
+        2,
+        2,
+        1,
+        2
+      ],
+      "screen_mean": 2.5,
+      "validation_mean": 2.1666666666666665,
+      "paired_mean_95": [
+        1.75,
+        2.5833333333333335
+      ],
+      "wins_ties_losses": [
+        0,
+        1,
+        23
+      ],
+      "large_losses": 5,
+      "large_loss_probability_upper_95": 0.38913934735988676,
+      "sign_p": 1.0,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 27.2,
+      "holm_sign_p": 1.0
+    },
+    {
+      "cohort": "novel",
+      "task": "fresh9",
+      "seed": 9631702897,
+      "lock": 2,
+      "rank": 1,
+      "kind": "divergence",
+      "teacher_supported": false,
+      "passes_screen": false,
+      "screen_deltas": [
+        0,
+        1,
+        0,
+        -2
+      ],
+      "validation_deltas": [
+        4,
+        3,
+        1,
+        1,
+        0,
+        -1,
+        6,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        2,
+        -3,
+        2,
+        3,
+        0,
+        1,
+        0,
+        3,
+        3,
+        2,
+        2
+      ],
+      "screen_mean": -0.25,
+      "validation_mean": 1.375,
+      "paired_mean_95": [
+        0.6666666666666666,
+        2.0833333333333335
+      ],
+      "wins_ties_losses": [
+        2,
+        6,
+        16
+      ],
+      "large_losses": 6,
+      "large_loss_probability_upper_95": 0.4346913789010074,
+      "sign_p": 0.9999275207519531,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 83.89,
+      "holm_sign_p": 1.0
+    },
+    {
+      "cohort": "novel",
+      "task": "fresh9",
+      "seed": 9639717481,
+      "lock": 6,
+      "rank": 2,
+      "kind": "control",
+      "teacher_supported": false,
+      "passes_screen": false,
+      "screen_deltas": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "validation_deltas": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "screen_mean": 1,
+      "validation_mean": 1.0833333333333333,
+      "paired_mean_95": [
+        1,
+        1.2083333333333333
+      ],
+      "wins_ties_losses": [
+        0,
+        0,
+        24
+      ],
+      "large_losses": 0,
+      "large_loss_probability_upper_95": 0.11734615615493738,
+      "sign_p": 1.0,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 29.96,
+      "holm_sign_p": 1.0
+    },
+    {
+      "cohort": "novel",
+      "task": "fresh9",
+      "seed": 9647282053,
+      "lock": 6,
+      "rank": 1,
+      "kind": "control",
+      "teacher_supported": false,
+      "passes_screen": false,
+      "screen_deltas": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "validation_deltas": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "screen_mean": 0,
+      "validation_mean": -0.08333333333333333,
+      "paired_mean_95": [
+        -0.20833333333333334,
+        0
+      ],
+      "wins_ties_losses": [
+        2,
+        22,
+        0
+      ],
+      "large_losses": 0,
+      "large_loss_probability_upper_95": 0.11734615615493738,
+      "sign_p": 0.25,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 23.83,
+      "holm_sign_p": 1.0
+    },
+    {
+      "cohort": "novel",
+      "task": "fresh9",
+      "seed": 9650491147,
+      "lock": 4,
+      "rank": 1,
+      "kind": "divergence",
+      "teacher_supported": true,
+      "passes_screen": false,
+      "screen_deltas": [
+        0,
+        -1,
+        1,
+        2
+      ],
+      "validation_deltas": [
+        2,
+        2,
+        0,
+        0,
+        -1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        -2,
+        1,
+        1,
+        0,
+        2,
+        -1,
+        2,
+        1,
+        1,
+        0,
+        -1,
+        1,
+        1
+      ],
+      "screen_mean": 0.5,
+      "validation_mean": 0.625,
+      "paired_mean_95": [
+        0.20833333333333334,
+        1.0416666666666667
+      ],
+      "wins_ties_losses": [
+        4,
+        5,
+        15
+      ],
+      "large_losses": 0,
+      "large_loss_probability_upper_95": 0.11734615615493738,
+      "sign_p": 0.9977874755859375,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 25.79,
+      "holm_sign_p": 1.0
+    }
+  ],
+  "exploratory_resplit": {
+    "4": {
+      "repeated_partitions": 6400,
+      "passing_partitions": 1178,
+      "screen_mean": -0.9543718166383701,
+      "complement_mean": -0.43862478777589137,
+      "complement_keeps_half_piece_share": 0.5135823429541596
+    },
+    "8": {
+      "repeated_partitions": 6400,
+      "passing_partitions": 980,
+      "screen_mean": -0.9089285714285714,
+      "complement_mean": -0.5623724489795918,
+      "complement_keeps_half_piece_share": 0.6071428571428571
+    },
+    "12": {
+      "repeated_partitions": 6400,
+      "passing_partitions": 869,
+      "screen_mean": -0.8982546988876102,
+      "complement_mean": -0.6705983889528193,
+      "complement_keeps_half_piece_share": 0.6869965477560415
+    }
+  },
+  "replication": {
+    "sources": 8,
+    "passing_screen": 4,
+    "passing_validation": 1,
+    "all_screen_mean": -0.4375,
+    "all_validation_mean": -0.07291666666666666,
+    "screened_mean": -1.1875,
+    "screened_validation_mean": -0.09375000000000001,
+    "screened_validation_95": [
+      -0.5416666666666666,
+      0.375
+    ],
+    "validation_worlds": 192,
+    "outcomes": {
+      "loss": 23,
+      "tie": 47,
+      "win": 26
+    },
+    "cpu_seconds": 455.32
+  },
+  "novel": {
+    "sources": 8,
+    "passing_screen": 1,
+    "passing_validation": 0,
+    "all_screen_mean": 1.1875,
+    "all_validation_mean": 1.5625,
+    "screened_mean": -0.5,
+    "screened_validation_mean": 0.041666666666666664,
+    "screened_validation_95": [
+      -0.4583333333333333,
+      0.5416666666666666
+    ],
+    "validation_worlds": 192,
+    "outcomes": {
+      "win": 8,
+      "loss": 11,
+      "tie": 5
+    },
+    "cpu_seconds": 360.13
+  }
+}

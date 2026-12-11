@@ -498,6 +498,10 @@ struct Collection<'a> {
 struct ContextLabels<'a> {
     lock: usize,
     origin_suffix: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    validation_rank: Option<usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    world_offset: Option<usize>,
     future_columns: [&'static str; 4],
     #[serde(flatten)]
     data: Collection<'a>,
@@ -768,18 +772,26 @@ pub(super) fn play_ranked(args: &[String], model: Arc<SpatialValueModel>) {
 }
 
 pub(super) fn label_context(args: &[String], model: Arc<SpatialValueModel>) {
-    assert_eq!(
-        args.len(),
-        6,
-        "full_cheese --9l-label-context <fresh9|cap9> <seed> <origin-suffix|actual> <lock> <worlds>"
+    assert!(
+        matches!(args.len(), 6 | 8),
+        "full_cheese --9l-label-context <fresh9|cap9> <seed> <origin-suffix|actual> <lock> <worlds> [validation-rank world-offset]"
     );
     let start = cpu_ticks();
     let (task, seed) = (args[1].as_str(), args[2].parse::<u64>().unwrap());
     let origin_suffix = (args[3] != "actual").then(|| args[3].parse::<u64>().unwrap());
     let lock: usize = args[4].parse().unwrap();
     let worlds: usize = args[5].parse().unwrap();
+    let validation = args.get(6).map(|rank| {
+        let rank = rank.parse::<usize>().unwrap();
+        let offset = args[7].parse::<usize>().unwrap();
+        assert!(origin_suffix.is_some() && (1..SHORTLIST).contains(&rank));
+        assert!((64..=10_000).contains(&offset));
+        (rank, offset)
+    });
     assert!(matches!(task, "fresh9" | "cap9") && (2..=6).contains(&lock));
-    assert!(if origin_suffix.is_some() {
+    assert!(if validation.is_some() {
+        (1..=8).contains(&worlds)
+    } else if origin_suffix.is_some() {
         (3..=4).contains(&worlds)
     } else {
         worlds == 1
@@ -817,7 +829,8 @@ pub(super) fn label_context(args: &[String], model: Arc<SpatialValueModel>) {
     let base = ai.search_with_ctx(&observation, ctx).unwrap();
     let mut labels = Vec::new();
     if remaining >= MIN_GARBAGE && base.rating > KNOWN_FINISH {
-        let future_seeds: Vec<_> = (1..=worlds)
+        let offset = validation.map_or(0, |(_, offset)| offset);
+        let future_seeds: Vec<_> = (offset + 1..=offset + worlds)
             .map(|i| {
                 origin_suffix.map(|origin| {
                     origin.rotate_left(19)
@@ -827,7 +840,7 @@ pub(super) fn label_context(args: &[String], model: Arc<SpatialValueModel>) {
                 })
             })
             .collect();
-        let ranked = shortlist(
+        let mut ranked = shortlist(
             &mut ai,
             &observation,
             remaining,
@@ -835,6 +848,11 @@ pub(super) fn label_context(args: &[String], model: Arc<SpatialValueModel>) {
             base,
             SHORTLIST,
         );
+        if let Some((rank, _)) = validation {
+            let alternate = ranked.remove(rank);
+            ranked.truncate(1);
+            ranked.push(alternate);
+        }
         let board = FastBoard::from_basic_matrix(&observation.matrix, remaining);
         if ranked.len() >= 2 {
             for candidate in ranked {
@@ -871,6 +889,8 @@ pub(super) fn label_context(args: &[String], model: Arc<SpatialValueModel>) {
     let row = ContextLabels {
         lock,
         origin_suffix,
+        validation_rank: validation.map(|(rank, _)| rank),
+        world_offset: validation.map(|(_, offset)| offset),
         future_columns: FUTURE_COLUMNS,
         data: Collection {
             task,

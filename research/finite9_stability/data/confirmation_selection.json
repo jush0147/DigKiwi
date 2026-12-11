@@ -1,0 +1,158 @@
+[
+  {
+    "cohort": "replication",
+    "task": "fresh9",
+    "seed": 9396201789,
+    "eligible": true,
+    "kind": "divergence",
+    "observation": {
+      "board_bottom_up": [
+        "GGGGG.GGGG",
+        "GGGG.GGGGG",
+        "GG.GGGGGGG",
+        "GGGG.GGGGG",
+        "GGGGGG.GGG",
+        "GG.GGGGGGG",
+        "GGGGGG.GGG",
+        "GGG.GGGGGG",
+        "........SS",
+        "........S."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "LIOZJS",
+      "hold": "T",
+      "revealed": 8,
+      "bag_mask": 119,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "origin_suffix": 7080168622717056007,
+    "lock": 2,
+    "rank": 1,
+    "prefix_inputs": [
+      [
+        "Hold",
+        "Right",
+        "CW",
+        "Rot180",
+        "CCW",
+        "Right",
+        "CW",
+        "Right",
+        "Right",
+        "Rot180",
+        "HD"
+      ]
+    ],
+    "control_inputs": [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "SD",
+      "Rot180",
+      "CCW",
+      "Rot180",
+      "Right",
+      "HD"
+    ],
+    "alternate_inputs": [
+      "CW",
+      "CW",
+      "HD"
+    ],
+    "teacher_supported": true,
+    "screen_suffixes": [
+      9108964500996426103,
+      11003834917284619646,
+      4233709494351905125,
+      6128448517926845804
+    ],
+    "screen_deltas": [
+      0,
+      -1,
+      0,
+      -3
+    ],
+    "passes_screen": true,
+    "primary_validation_mean": -0.5833333333333334
+  },
+  {
+    "cohort": "replication",
+    "task": "cap9",
+    "seed": 9418726361,
+    "eligible": true,
+    "kind": "divergence",
+    "observation": {
+      "board_bottom_up": [
+        "GGGG.GGGGG",
+        "GGGGGGGG.G",
+        "GGGG.GGGGG",
+        "GGG.GGGGGG",
+        "GGGG.GGGGG",
+        "GGG.GGGGGG",
+        "GGGG.GGGGG",
+        ".OO.....ZJ"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "IOJLTS",
+      "hold": "Z",
+      "revealed": 14,
+      "bag_mask": 127,
+      "garbage": 7,
+      "spawned": 11
+    },
+    "origin_suffix": 8524333839038381771,
+    "lock": 3,
+    "rank": 1,
+    "prefix_inputs": [
+      [
+        "CW",
+        "CW",
+        "Right",
+        "CW",
+        "Right",
+        "Rot180",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "HD"
+      ]
+    ],
+    "control_inputs": [
+      "Hold",
+      "CW",
+      "HD"
+    ],
+    "alternate_inputs": [
+      "Hold",
+      "CW",
+      "CW",
+      "Left",
+      "CW",
+      "Left",
+      "Left",
+      "HD"
+    ],
+    "teacher_supported": false,
+    "screen_suffixes": [
+      13249157115666403697,
+      5837374639879339384,
+      17543443157568510307,
+      11293730123131905386
+    ],
+    "screen_deltas": [
+      1,
+      0,
+      0,
+      -2
+    ],
+    "passes_screen": false,
+    "primary_validation_mean": -1.2083333333333333
+  }
+]

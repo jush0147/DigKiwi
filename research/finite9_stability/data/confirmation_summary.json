@@ -1,0 +1,140 @@
+{
+  "selection_sha256": "4e90ed095c71ebc46c784efc8a8c1c3b379ec20c8a8c1ea28e6f05da5a710f74",
+  "world_offsets": [
+    128,
+    134,
+    140,
+    146
+  ],
+  "sources_without_candidate": [],
+  "by_source": [
+    {
+      "cohort": "replication",
+      "task": "fresh9",
+      "seed": 9396201789,
+      "lock": 2,
+      "rank": 1,
+      "kind": "divergence",
+      "teacher_supported": true,
+      "passes_screen": true,
+      "screen_deltas": [
+        0,
+        -1,
+        0,
+        -3
+      ],
+      "validation_deltas": [
+        -2,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        -1,
+        -1,
+        0,
+        -2,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        -1,
+        0,
+        -1,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "screen_mean": -1,
+      "validation_mean": -0.4583333333333333,
+      "paired_mean_95": [
+        -0.7916666666666666,
+        -0.16666666666666666
+      ],
+      "wins_ties_losses": [
+        9,
+        14,
+        1
+      ],
+      "large_losses": 0,
+      "large_loss_probability_upper_95": 0.11734615615493738,
+      "sign_p": 0.0107421875,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": false,
+      "supported": false,
+      "cpu_seconds": 37.68,
+      "holm_sign_p": 0.021484375
+    },
+    {
+      "cohort": "replication",
+      "task": "cap9",
+      "seed": 9418726361,
+      "lock": 3,
+      "rank": 1,
+      "kind": "divergence",
+      "teacher_supported": false,
+      "passes_screen": false,
+      "screen_deltas": [
+        1,
+        0,
+        0,
+        -2
+      ],
+      "validation_deltas": [
+        0,
+        2,
+        -2,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        -4,
+        0,
+        -4,
+        -2,
+        -2,
+        1,
+        0,
+        -1,
+        -1,
+        0,
+        -1,
+        1,
+        -1,
+        1,
+        -2
+      ],
+      "screen_mean": -0.25,
+      "validation_mean": -0.7083333333333334,
+      "paired_mean_95": [
+        -1.2916666666666667,
+        -0.125
+      ],
+      "wins_ties_losses": [
+        14,
+        4,
+        6
+      ],
+      "large_losses": 0,
+      "large_loss_probability_upper_95": 0.11734615615493738,
+      "sign_p": 0.057659149169921875,
+      "finished": [
+        24,
+        24
+      ],
+      "passes_validation_conditions": true,
+      "supported": true,
+      "cpu_seconds": 33.06,
+      "holm_sign_p": 0.057659149169921875
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "baseline_revision": "faf431309a5ac36c84b6f2327ddf57fdeeea0416",
+  "model_sha256": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
+  "replication_archive": "research/finite9_divergence/data/diagnostic.jsonl.gz",
+  "new_seeds": {
+    "fresh9": [9631702897, 9639717481, 9647282053, 9650491147],
+    "cap9": [9664725073, 9678056137, 9691324459, 9706283011]
+  },
+  "lock_window": [2, 6],
+  "min_visible": 5,
+  "screen_worlds": 4,
+  "validation_worlds": 24,
+  "validation_offset": 64,
+  "confirmation_offset": 128,
+  "confirmation_rule": "After the primary result, choose at most one candidate per entrance type among those passing the independent mean, interval, finish and loss conditions even if they missed the original screen. Prefer the largest primary mean saving. Freeze the same moves and retest on 24 more disjoint suffixes; the old screen no longer gates this separate confirmation.",
+  "batch_worlds": 6,
+  "minimum_screen_gain": 0.5,
+  "minimum_validation_gain": 0.5,
+  "adverse_pieces": 3,
+  "max_adverse_worlds": 2,
+  "alpha": 0.05,
+  "exploratory_resplit_sizes": [4, 8, 12],
+  "exploratory_resplit_repetitions": 400,
+  "order_seed": 50676211,
+  "budget": {
+    "teacher": {"cpu": 90, "wall": 180},
+    "screen": {"cpu": 45, "wall": 115},
+    "validation": {"cpu": 50, "wall": 130}
+  },
+  "selection": "Freeze one ranked alternative per source using the best mean across its four paired screening tails. For novel sources use just one checkpoint chosen before screening, preferring an earliest teacher disagreement already in positions 2 or 3 of the ranking, then earliest remaining disagreement, then a fixed ordinary control. Replication uses all archived contexts per source. Validate all selected alternatives, even those not meeting the screening gate.",
+  "decision_rule": "Call an alternative supported for the tested continuation only if it passes screening, saves at least half a piece in mean on the independent tails with the nominal paired 95 percent bootstrap upper endpoint below zero, and has no finish-rate loss and at most two adverse worlds costing three or more pieces. Report exact one-sided sign tests with Holm adjustment separately. Do not train or claim general full-game improvement from conditional candidate tests."
+}
