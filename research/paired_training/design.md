@@ -25,3 +25,5 @@ python "$p/compare_routes.py" "$bin"
 ```
 
 eval.py 與 labels.py 會續用磁碟上的既有結果。從零重跑可在獨立的 checkout 移開本實驗的 dev/、final/ 與 labels/。通過開發門檻時，分別以 base 與 decision.json 的 selected 值執行 eval.py 的 final 模式。最後執行 summarize.py 匯出分布。每局有 240 CPU 秒的程序保護，程序超時是實驗錯誤，獨立於遊戲內設定的 48 顆停止線。
+
+分支診斷沿用同一組開發題，將 eval.py 的 dev 換為 quick 並各跑三組，以同一小搜尋比較權重。check_ranking.py 對照 300 筆版本在後續訓練來源的排序。這兩項結果不參與正式選模。compare_routes.py 在選模後只使用原版正式開發局重播檢查，輸出曾在實際 BC-4 路線上找到嚴格改善的接手點。

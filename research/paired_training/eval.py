@@ -39,5 +39,8 @@ def run(i):
     subprocess.run([bins/"astra_9l","--replay" if end["status"]=="finish" else "--replay-cap"],input=result,check=True)
     filename.write_bytes(gzip.compress(result,mtime=0))
     print(i,arm,end,round(time.monotonic()-started,1),flush=True)
+total = 200 if split == "final" else 12
+start, stop = map(int, sys.argv[4:6]) if len(sys.argv) == 6 else (0, total)
+assert 0 <= start < stop <= total
 with ThreadPoolExecutor(4) as pool:
-    list(pool.map(run,range(200 if split=="final" else 12)))
+    list(pool.map(run, range(start, stop)))
