@@ -1,0 +1,18 @@
+{
+  "fresh9": {
+    "seed": 9515508241,
+    "lock": 2,
+    "base": 14,
+    "only_first_change": 18,
+    "full_enriched": 18,
+    "cpu_seconds": 5.95
+  },
+  "cap9": {
+    "seed": 9577189293,
+    "lock": 2,
+    "base": 14,
+    "only_first_change": 18,
+    "full_enriched": 18,
+    "cpu_seconds": 3.26
+  }
+}

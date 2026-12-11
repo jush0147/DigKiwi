@@ -14,6 +14,12 @@ const MIN_GARBAGE: u16 = 5;
 const KNOWN_FINISH: i64 = -29_000_000;
 const SHORTLIST: usize = 3;
 const LOCK_CAP: usize = 45;
+const FUTURE_COLUMNS: [&str; 4] = [
+    "next_dig_max",
+    "next_hold_dig_max",
+    "next_dig_ways",
+    "next_hold_dig_ways",
+];
 const COLUMNS: [&str; DIM] = [
     "alternative_rank",
     "dug_here",
@@ -46,6 +52,9 @@ pub(super) struct Head {
     columns: Vec<String>,
     weights: [f64; DIM],
     intervention_margin: f64,
+    future_columns: Option<Vec<String>>,
+    future_weights: Option<[f64; 4]>,
+    lock_window: Option<[usize; 2]>,
 }
 
 #[derive(Serialize)]
@@ -119,6 +128,58 @@ fn feature_vector(
         f64::from(dense[82]),
         f64::from((cap_cols & deep_holes).count_ones()),
         f64::from(next_is_o),
+    ]
+}
+
+fn next_dig_features(
+    snapshot: &Snapshot,
+    mut board: FastBoard,
+    place: FastPlace,
+    shapes: &FastShapeTable,
+) -> [f64; 4] {
+    let orientation = |p: FastPlace| &shapes.shapes[p.color_idx as usize].orients[p.tf.2 as usize];
+    board.place_and_sift(orientation(place), place.norm_i, place.norm_j);
+    let cursor = 1 + usize::from(place.did_hold && snapshot.hold.is_none());
+    let Some(&current) = snapshot.queue.get(cursor) else {
+        return [0.0; 4];
+    };
+    let held = if place.did_hold {
+        snapshot.queue.first().copied()
+    } else {
+        snapshot.hold
+    };
+    let alternative = held.or_else(|| snapshot.queue.get(cursor + 1).copied());
+    let current = color_to_idx(current) as u8;
+    let alternative = alternative.map(|p| color_to_idx(p) as u8);
+    let mut choices = Vec::new();
+    FastPlaceGen::new().generate_for_state(
+        shapes,
+        &board,
+        Some(current),
+        alternative,
+        &mut choices,
+    );
+    let mut largest = [0u8; 2];
+    let mut ways = [0u8; 2];
+    for p in choices {
+        let mut after = board;
+        let (_, dug, _) = after.place_and_sift(orientation(p), p.norm_i, p.norm_j);
+        if after.rows >= 20 {
+            continue;
+        }
+        let held = usize::from(p.did_hold);
+        largest[held] = largest[held].max(dug);
+        ways[held] = (ways[held] + u8::from(dug > 0)).min(8);
+    }
+    if alternative == Some(current) {
+        largest[1] = largest[0];
+        ways[1] = ways[0];
+    }
+    [
+        largest[0] as f64,
+        largest[1] as f64,
+        ways[0] as f64,
+        ways[1] as f64,
     ]
 }
 
@@ -300,6 +361,11 @@ fn diverse_proposals(
 }
 
 impl Head {
+    pub(super) fn applies_at(&self, lock: usize) -> bool {
+        self.lock_window
+            .is_none_or(|[first, last]| (first..=last).contains(&lock))
+    }
+
     pub(super) fn choose(
         &self,
         ai: &mut FastAI,
@@ -320,15 +386,35 @@ impl Head {
 
         let mut candidates = shortlist(ai, snapshot, g, shapes, base, SHORTLIST);
         let baseline = candidates[0].features;
+        let future = self.future_weights.map(|weights| {
+            let board = FastBoard::from_basic_matrix(&snapshot.matrix, g);
+            let first = next_dig_features(snapshot, board, candidates[0].action.best_place, shapes);
+            (weights, first, board)
+        });
         let deltas: Vec<f64> = candidates
             .iter()
-            .map(|row| {
-                row.features
+            .enumerate()
+            .map(|(i, row)| {
+                let base_delta: f64 = row
+                    .features
                     .iter()
                     .zip(baseline)
                     .zip(self.weights)
                     .map(|((&feature, before), weight)| (feature - before) * weight)
-                    .sum()
+                    .sum();
+                if let Some((weights, before, board)) = future.filter(|_| i > 0) {
+                    let after = next_dig_features(snapshot, board, row.action.best_place, shapes);
+                    base_delta
+                        + after
+                            .iter()
+                            .copied()
+                            .zip(before)
+                            .zip(weights)
+                            .map(|((feature, base), weight)| (feature - base) * weight)
+                            .sum::<f64>()
+                } else {
+                    base_delta
+                }
             })
             .collect();
         let mut chosen = 0;
@@ -386,6 +472,8 @@ struct Label {
     #[serde(skip_serializing_if = "Option::is_none")]
     proposal: Option<&'static str>,
     features: [f64; DIM],
+    #[serde(skip_serializing_if = "Option::is_none")]
+    future_features: Option<[f64; 4]>,
     forecast_rating: i64,
     inputs: Vec<String>,
     piece: char,
@@ -404,6 +492,15 @@ struct Collection<'a> {
     observation: super::Observation,
     labels: Vec<Label>,
     cpu_ticks: u64,
+}
+
+#[derive(Serialize)]
+struct ContextLabels<'a> {
+    lock: usize,
+    origin_suffix: Option<u64>,
+    future_columns: [&'static str; 4],
+    #[serde(flatten)]
+    data: Collection<'a>,
 }
 
 fn duplicate_action(action: &BeamResult) -> BeamResult {
@@ -601,6 +698,7 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
             labels.push(Label {
                 proposal,
                 features: candidate.features,
+                future_features: None,
                 forecast_rating: candidate.action.rating,
                 inputs: candidate
                     .action
@@ -648,8 +746,143 @@ pub(super) fn play_ranked(args: &[String], model: Arc<SpatialValueModel>) {
         assert_eq!(head.columns, COLUMNS);
         assert!(head.intervention_margin.is_finite() && head.intervention_margin >= 0.0);
         assert!(head.weights.iter().all(|x| x.is_finite()));
+        if let Some(weights) = head.future_weights {
+            assert!(weights.iter().all(|x| x.is_finite()));
+            assert!(head
+                .future_columns
+                .as_ref()
+                .unwrap()
+                .iter()
+                .map(String::as_str)
+                .eq(FUTURE_COLUMNS));
+        } else {
+            assert!(head.future_columns.is_none());
+        }
+        if let Some([first, last]) = head.lock_window {
+            assert!((1..=last).contains(&first));
+        }
         Some(head)
     };
     let game = play(case, model, head.as_ref().map(|h| (args[4].as_str(), h)));
     println!("{}", serde_json::to_string(&game).unwrap());
+}
+
+pub(super) fn label_context(args: &[String], model: Arc<SpatialValueModel>) {
+    assert_eq!(
+        args.len(),
+        6,
+        "full_cheese --9l-label-context <fresh9|cap9> <seed> <origin-suffix|actual> <lock> <worlds>"
+    );
+    let start = cpu_ticks();
+    let (task, seed) = (args[1].as_str(), args[2].parse::<u64>().unwrap());
+    let origin_suffix = (args[3] != "actual").then(|| args[3].parse::<u64>().unwrap());
+    let lock: usize = args[4].parse().unwrap();
+    let worlds: usize = args[5].parse().unwrap();
+    assert!(matches!(task, "fresh9" | "cap9") && (2..=6).contains(&lock));
+    assert!(if origin_suffix.is_some() {
+        (3..=4).contains(&worlds)
+    } else {
+        worlds == 1
+    });
+    let mut source = entry(spec(task, seed, "screen"), model.clone());
+    source.bag.see(&source.st.snapshot().unwrap(), source.draws);
+    source.st = sampled_stacker(&source, origin_suffix);
+    let mut ai = FastAI::new(search_config(model.clone(), "screen"));
+    let mut prefix = Vec::new();
+    let mut remaining = 9;
+    for _ in 1..lock {
+        let snapshot = source.st.snapshot().expect("baseline prefix");
+        let turn = act(
+            &mut source.st,
+            snapshot,
+            &mut source.bag,
+            &mut ai,
+            &source.shapes,
+            remaining,
+            false,
+        )
+        .expect("legal baseline prefix");
+        remaining -= turn.dug as u16;
+        prefix.push(turn);
+        source
+            .bag
+            .see(&source.st.snapshot().expect("live context"), 1);
+    }
+    let observation = source.st.snapshot().expect("live context");
+    let ctx = GameContext {
+        garbage_rows: Some(remaining),
+        remaining_garbage: Some(remaining),
+        next_bag_mask: Some(source.bag.mask),
+    };
+    let base = ai.search_with_ctx(&observation, ctx).unwrap();
+    let mut labels = Vec::new();
+    if remaining >= MIN_GARBAGE && base.rating > KNOWN_FINISH {
+        let future_seeds: Vec<_> = (1..=worlds)
+            .map(|i| {
+                origin_suffix.map(|origin| {
+                    origin.rotate_left(19)
+                        ^ seed.rotate_right(9)
+                        ^ (lock as u64).wrapping_mul(0x9e3779b97f4a7c15)
+                        ^ (i as u64).wrapping_mul(0xa24baed4963ee407)
+                })
+            })
+            .collect();
+        let ranked = shortlist(
+            &mut ai,
+            &observation,
+            remaining,
+            &source.shapes,
+            base,
+            SHORTLIST,
+        );
+        let board = FastBoard::from_basic_matrix(&observation.matrix, remaining);
+        if ranked.len() >= 2 {
+            for candidate in ranked {
+                let rollouts: Vec<_> = future_seeds
+                    .iter()
+                    .map(|&suffix| {
+                        continuation(&source, remaining, &candidate.action, model.clone(), suffix)
+                    })
+                    .collect();
+                let place = candidate.action.best_place;
+                labels.push(Label {
+                    proposal: None,
+                    features: candidate.features,
+                    future_features: Some(next_dig_features(
+                        &observation,
+                        board,
+                        place,
+                        &source.shapes,
+                    )),
+                    forecast_rating: candidate.action.rating,
+                    inputs: candidate
+                        .action
+                        .inputs
+                        .iter()
+                        .map(|input| format!("{:?}", input))
+                        .collect(),
+                    piece: idx_to_color(place.color_idx as usize).as_char(),
+                    costs: rollouts.iter().map(Fork::cost).collect(),
+                    rollouts,
+                });
+            }
+        }
+    }
+    let row = ContextLabels {
+        lock,
+        origin_suffix,
+        future_columns: FUTURE_COLUMNS,
+        data: Collection {
+            task,
+            seed,
+            remaining,
+            columns: COLUMNS,
+            observation: super::observe(&source.st, &observation, &source.bag),
+            roll_in: source.roll_in,
+            prefix,
+            labels,
+            cpu_ticks: cpu_ticks() - start,
+        },
+    };
+    println!("{}", serde_json::to_string(&row).unwrap());
 }

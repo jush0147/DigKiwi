@@ -1,0 +1,32 @@
+{
+  "baseline_revision": "328b0a40eb77d57463c98641dfd7a377e27b2b37",
+  "bc4_sha256": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
+  "fit_teacher_archive": "research/finite9_teacher/data/main.jsonl.gz",
+  "diagnostic_seeds": {
+    "fresh9": [9376145209, 9388950617, 9396201789, 9402763857],
+    "cap9": [9418726361, 9435391867, 9453074933, 9468158051]
+  },
+  "heldout": {
+    "fresh9_start": 9515508241,
+    "cap9_start": 9577189293,
+    "count": 16
+  },
+  "lock_window": [2, 6],
+  "min_visible": 5,
+  "shortlist": 3,
+  "teacher_states_per_source": 2,
+  "control_states_per_source": 1,
+  "fit_worlds": 3,
+  "diagnostic_worlds": 4,
+  "minimum_predicted_gain": 0.55,
+  "ridge": 0.22,
+  "label_clip": 6,
+  "loss_tail_weight": 0.2,
+  "order_seed": 80394613,
+  "budget": {
+    "teacher": {"cpu": 80, "wall": 150},
+    "labels": {"cpu": 45, "wall": 110},
+    "games": {"cpu": 25, "wall": 65}
+  },
+  "rule": "Fit a controls-only head and a controls-plus-divergence head with identical features and fixed hyperparameters. Each source has equal fitting weight. Freeze both before seeing diagnostic labels or held-out games. Assess the same search engine with no head and the two heads on the full 9L held-out games, and report all outcomes. Promote only if the enriched head improves both strata and provides a defensible aggregate gain at no material CPU increase."
+}

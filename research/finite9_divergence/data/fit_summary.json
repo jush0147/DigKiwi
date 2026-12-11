@@ -1,0 +1,49 @@
+{
+  "contexts": 34,
+  "eligible": 34,
+  "teacher_contexts": 18,
+  "teacher_in_shortlist": 12,
+  "cpu_seconds": 342.65,
+  "label_outcomes": {
+    "finished": 306
+  },
+  "teacher_positive_zero_negative": [
+    6,
+    1,
+    5
+  ],
+  "teacher_matched_mean_delta": 0.0833333333333333,
+  "hindsight_delta": -0.20588235294117646,
+  "control": {
+    "picked": 4,
+    "mean_delta": 0.19607843137254902,
+    "mean_absolute_error": 1.2965855067819378,
+    "zero_delta_error": 1.6715686274509804,
+    "sign_correct_keep_base_comparisons": [
+      52,
+      51,
+      62
+    ],
+    "wins_ties_losses": [
+      0,
+      31,
+      3
+    ]
+  },
+  "enriched": {
+    "picked": 2,
+    "mean_delta": -0.00980392156862745,
+    "mean_absolute_error": 0.9774862358423867,
+    "zero_delta_error": 1.6715686274509804,
+    "sign_correct_keep_base_comparisons": [
+      51,
+      51,
+      62
+    ],
+    "wins_ties_losses": [
+      1,
+      33,
+      0
+    ]
+  }
+}

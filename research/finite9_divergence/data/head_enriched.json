@@ -1,0 +1,71 @@
+{
+  "columns": [
+    "alternative_rank",
+    "dug_here",
+    "normal_lines_here",
+    "used_hold",
+    "stack_cells",
+    "upper_cells",
+    "cap_height",
+    "over_two_squared",
+    "covered_stack_holes",
+    "above_stack_holes",
+    "h1_blocks",
+    "h1_height",
+    "h1_narrow",
+    "h2_blocks",
+    "h2_extra_empty",
+    "h3_blocks",
+    "h4_blocks",
+    "height_bump",
+    "i_dependency",
+    "o_spots",
+    "clearable_skims",
+    "h1_clean_fits",
+    "distinct_deep_holes_below_cap",
+    "next_piece_is_o"
+  ],
+  "weights": [
+    0.6866683354278137,
+    -0.929113828761079,
+    0.5744967317379276,
+    0.5908470123318268,
+    -0.020701754283130962,
+    -0.007114317421101101,
+    0.22476323173241303,
+    -0.022866266574432484,
+    -0.12465867173446134,
+    0.16487013931363578,
+    0.15915905037154618,
+    0.08262128108246962,
+    0.0,
+    0.401536218139881,
+    0.03829413092529608,
+    -0.042548277689995466,
+    0.3422067149210525,
+    0.18011898374422328,
+    0.570555988080709,
+    -0.3006226510420433,
+    -0.042658334631264574,
+    -0.37306459074238546,
+    -0.25316497482195865,
+    -0.15291743715276088
+  ],
+  "future_columns": [
+    "next_dig_max",
+    "next_hold_dig_max",
+    "next_dig_ways",
+    "next_hold_dig_ways"
+  ],
+  "future_weights": [
+    0.07943196770037442,
+    -0.34638123321782194,
+    0.38297798542371797,
+    0.3947315252366759
+  ],
+  "lock_window": [
+    2,
+    6
+  ],
+  "intervention_margin": 0.55
+}

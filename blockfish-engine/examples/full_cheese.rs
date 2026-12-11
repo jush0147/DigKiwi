@@ -491,8 +491,8 @@ fn play<'a>(
             rem,
             spec.reveal == "adaptive",
             |ai, snap, ctx| match head {
-                Some((_, head)) => head.choose(ai, snap, ctx, &shapes),
-                None => (ai.search_with_ctx(snap, ctx), None),
+                Some((_, head)) if head.applies_at(turns.len() + 1) => head.choose(ai, snap, ctx, &shapes),
+                _ => (ai.search_with_ctx(snap, ctx), None),
             },
         ) else {
             break if st.is_top_out() {
@@ -730,6 +730,10 @@ fn main() {
         }
         Some("--rank-play") => {
             finite9_rank::play_ranked(&args, model);
+            return;
+        }
+        Some("--9l-label-context") => {
+            finite9_rank::label_context(&args, model);
             return;
         }
         _ => {}

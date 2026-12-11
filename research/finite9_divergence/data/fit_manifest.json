@@ -1,0 +1,2212 @@
+[
+  {
+    "task": "fresh9",
+    "seed": 9161953133,
+    "kind": "divergence",
+    "lock": 2,
+    "origin_suffix": 6249474358099288818,
+    "observation": {
+      "board_bottom_up": [
+        "GG.GGGGGGG",
+        "GGGG.GGGGG",
+        "GGGGGGGGG.",
+        "GG.GGGGGGG",
+        "GGGGG.GGGG",
+        "GGGGGGG.GG",
+        "GGGGGGGG.G",
+        "GGGG.GGGGG",
+        "..ZZ......",
+        "...Z......"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "JLTOSI",
+      "hold": "I",
+      "revealed": 8,
+      "bag_mask": 126,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "Hold",
+      "CW",
+      "CW",
+      "CW",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "CW",
+        "Left",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "CW",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "fresh9",
+    "seed": 9161953133,
+    "kind": "control",
+    "lock": 5,
+    "origin_suffix": 6249474358099288818,
+    "observation": {
+      "board_bottom_up": [
+        "GG.GGGGGGG",
+        "GGGG.GGGGG",
+        "GGGGGGGGG.",
+        "GG.GGGGGGG",
+        "GGGGG.GGGG",
+        "GGGGGGG.GG",
+        "LLZZI...TT",
+        "L..ZI...T.",
+        "L...I....."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "OSIZJO",
+      "hold": "J",
+      "revealed": 11,
+      "bag_mask": 76,
+      "garbage": 6,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "Hold",
+      "SD",
+      "Rot180",
+      "CW",
+      "Right",
+      "Rot180",
+      "CW",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "CW",
+        "Left",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "CW",
+        "HD"
+      ],
+      [
+        "SD",
+        "Rot180",
+        "CCW",
+        "CW",
+        "SD",
+        "CW",
+        "Rot180",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Right",
+        "CW",
+        "Rot180",
+        "Right",
+        "CCW",
+        "Right",
+        "CW",
+        "Right",
+        "Rot180",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "fresh9",
+    "seed": 9179584637,
+    "kind": "divergence",
+    "lock": 2,
+    "origin_suffix": 10668053398283887426,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGG.GG",
+        "GGGGGGGGG.",
+        "G.GGGGGGGG",
+        "GGG.GGGGGG",
+        "GGGGGG.GGG",
+        "GGG.GGGGGG",
+        "GGGGGGGGG.",
+        "GGGG.GGGGG",
+        ".....TT...",
+        ".....T...."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "JSOLIZ",
+      "hold": null,
+      "revealed": 7,
+      "bag_mask": 127,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Right",
+        "CW",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "CW",
+        "CW",
+        "Left",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "fresh9",
+    "seed": 9179584637,
+    "kind": "control",
+    "lock": 6,
+    "origin_suffix": 10668053398283887426,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGG.GG",
+        "GGGGGGGGG.",
+        "G.GGGGGGGG",
+        "GGG.GGGGGG",
+        "GGGGGG.GGG",
+        "GGG.GGGGGG",
+        ".SS..T.OOI",
+        ".........I"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "ZTOLSI",
+      "hold": "L",
+      "revealed": 12,
+      "bag_mask": 48,
+      "garbage": 6,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "CW",
+      "CW",
+      "CW",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "SD",
+        "CCW",
+        "SD",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "CW",
+        "Right",
+        "Right",
+        "Rot180",
+        "Right",
+        "Right",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "fresh9",
+    "seed": 9180349949,
+    "kind": "divergence",
+    "lock": 2,
+    "origin_suffix": 13464606561509561287,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGG.GG",
+        "GGGGGG.GGG",
+        "GGGGGGG.GG",
+        "GGG.GGGGGG",
+        "GG.GGGGGGG",
+        "GGGG.GGGGG",
+        "GGG.GGGGGG",
+        ".GGGGGGGGG",
+        ".......LLL"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "IZTSOJ",
+      "hold": null,
+      "revealed": 7,
+      "bag_mask": 127,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "Hold",
+      "CW",
+      "CW",
+      "Left",
+      "Left",
+      "CW",
+      "Left",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Right",
+        "Right",
+        "CW",
+        "Right",
+        "Rot180",
+        "Right",
+        "Rot180",
+        "CW",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Left",
+        "Left",
+        "SD",
+        "Left",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "fresh9",
+    "seed": 9180349949,
+    "kind": "control",
+    "lock": 5,
+    "origin_suffix": 14412708492884108482,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGG.GG",
+        "GGGGGG.GGG",
+        "GGGGGGG.GG",
+        "GGG.GGGGGG",
+        "GG.GGGGGGG",
+        "GGGG.GGGGG",
+        "ZZTT.SSLLL",
+        ".Z.T..SS.."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "OJIZJS",
+      "hold": "I",
+      "revealed": 11,
+      "bag_mask": 70,
+      "garbage": 6,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Right",
+        "Right",
+        "CW",
+        "Right",
+        "Rot180",
+        "Right",
+        "Rot180",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "CW",
+        "Left",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "fresh9",
+    "seed": 9195242795,
+    "kind": "divergence",
+    "lock": 2,
+    "origin_suffix": 13651325829991193217,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGG.GGG",
+        "G.GGGGGGGG",
+        "GG.GGGGGGG",
+        "GGG.GGGGGG",
+        "GG.GGGGGGG",
+        "GGGGGGGGG.",
+        "GGGGGGG.GG",
+        "GG.GGGGGGG",
+        "....L.....",
+        "...LL....."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "OTSZJI",
+      "hold": null,
+      "revealed": 7,
+      "bag_mask": 127,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "Hold",
+      "CW",
+      "CW",
+      "CW",
+      "Left",
+      "Left",
+      "SD",
+      "Rot180",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "CW",
+        "CW",
+        "CW",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "SD",
+        "Rot180",
+        "CW",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "fresh9",
+    "seed": 9195242795,
+    "kind": "control",
+    "lock": 5,
+    "origin_suffix": 14964510298622029188,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGG.GGG",
+        "G.GGGGGGGG",
+        "GG.GGGGGGG",
+        "GGG.GGGGGG",
+        "GG.GGGGGGG",
+        "GGGGGGGGG.",
+        "GGGGGGG.GG",
+        "OOTTL...ZZ",
+        "OOTLL..ZZ."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "JISLOJ",
+      "hold": "S",
+      "revealed": 11,
+      "bag_mask": 21,
+      "garbage": 7,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "Right",
+      "SD",
+      "CW",
+      "SD",
+      "CCW",
+      "Rot180",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "CW",
+        "CW",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "SD",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "fresh9",
+    "seed": 9202384601,
+    "kind": "control",
+    "lock": 2,
+    "origin_suffix": 2792507766711234254,
+    "observation": {
+      "board_bottom_up": [
+        "G.GGGGGGGG",
+        "GGGGGG.GGG",
+        "GG.GGGGGGG",
+        "GGGGGGGG.G",
+        "GGGG.GGGGG",
+        "GGGGGGGG.G",
+        "GGGGG.GGGG",
+        "GGGG.GGGGG",
+        "..J.......",
+        "..JJ......"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "ZTLSIO",
+      "hold": null,
+      "revealed": 7,
+      "bag_mask": 127,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "Hold",
+      "Right",
+      "SD",
+      "Left",
+      "Rot180",
+      "CW",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Left",
+        "SD",
+        "CW",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "fresh9",
+    "seed": 9210668393,
+    "kind": "divergence",
+    "lock": 3,
+    "origin_suffix": 6421056145969166235,
+    "observation": {
+      "board_bottom_up": [
+        "GG.GGGGGGG",
+        "GGGG.GGGGG",
+        "GGG.GGGGGG",
+        "GGGGGG.GGG",
+        "GG.GGGGGGG",
+        "G.GGGGGGGG",
+        "GGGGG.GGGG",
+        ".GGGGGGGGG",
+        ".......IOO",
+        ".......IOO",
+        ".......I.."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "LTSJZS",
+      "hold": "Z",
+      "revealed": 9,
+      "bag_mask": 103,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "CW",
+      "CW",
+      "Left",
+      "Left",
+      "Left",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "SD",
+        "Right",
+        "Right",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "Right",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "fresh9",
+    "seed": 9210668393,
+    "kind": "divergence",
+    "lock": 6,
+    "origin_suffix": 10333903479936494228,
+    "observation": {
+      "board_bottom_up": [
+        "GG.GGGGGGG",
+        "GGGG.GGGGG",
+        "GGG.GGGGGG",
+        "GGGGGG.GGG",
+        "GG.GGGGGGG",
+        "G.GGGGGGGG",
+        "....SSZIOO",
+        ".......I.."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "JLOZJI",
+      "hold": "T",
+      "revealed": 12,
+      "bag_mask": 12,
+      "garbage": 6,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "Left",
+      "SD",
+      "Left",
+      "CW",
+      "Left",
+      "Left",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "SD",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "CW",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "fresh9",
+    "seed": 9210668393,
+    "kind": "control",
+    "lock": 3,
+    "origin_suffix": 3153631191163437214,
+    "observation": {
+      "board_bottom_up": [
+        "GG.GGGGGGG",
+        "GGGG.GGGGG",
+        "GGG.GGGGGG",
+        "GGGGGG.GGG",
+        "GG.GGGGGGG",
+        "G.GGGGGGGG",
+        "GGGGG.GGGG",
+        ".GGGGGGGGG",
+        ".......IOO",
+        ".......IOO",
+        ".......I.."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "LTSJOZ",
+      "hold": "Z",
+      "revealed": 9,
+      "bag_mask": 109,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "CW",
+      "CW",
+      "Left",
+      "Left",
+      "Left",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "SD",
+        "Right",
+        "Right",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "fresh9",
+    "seed": 9225822809,
+    "kind": "control",
+    "lock": 5,
+    "origin_suffix": 17642683123145588814,
+    "observation": {
+      "board_bottom_up": [
+        ".GGGGGGGGG",
+        "GGGG.GGGGG",
+        "GGGGGG.GGG",
+        "GG.GGGGGGG",
+        "GGGGG.GGGG",
+        "GGGGGGGG.G",
+        "GGGGGGG.GG",
+        "OOS...L..."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "IZOIJT",
+      "hold": "J",
+      "revealed": 11,
+      "bag_mask": 88,
+      "garbage": 7,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "Right",
+      "CW",
+      "Right",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "CW",
+        "CW",
+        "CW",
+        "Left",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "CCW",
+        "Right",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "Left",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Right",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "fresh9",
+    "seed": 9232084295,
+    "kind": "divergence",
+    "lock": 2,
+    "origin_suffix": 2699428591225249242,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGGG.G",
+        "GGGGGG.GGG",
+        "GGGGGGG.GG",
+        ".GGGGGGGGG",
+        "GGGGGG.GGG",
+        "GGGG.GGGGG",
+        ".GGGGGGGGG",
+        "GG.GGGGGGG",
+        "....LLL..."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "JTIOZS",
+      "hold": null,
+      "revealed": 7,
+      "bag_mask": 127,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "CW",
+        "CW",
+        "Right",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "Right",
+        "CW",
+        "Rot180",
+        "CCW",
+        "Right",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "fresh9",
+    "seed": 9232084295,
+    "kind": "control",
+    "lock": 3,
+    "origin_suffix": 9357592353674213328,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGGG.G",
+        "GGGGGG.GGG",
+        "GGGGGGG.GG",
+        ".GGGGGGGGG",
+        "GGGGGG.GGG",
+        "GGGG.GGGGG",
+        ".GGGGGGGGG",
+        "GG.GGGGGGG",
+        "....LLLJJJ",
+        ".......J.."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "TIOZSS",
+      "hold": null,
+      "revealed": 8,
+      "bag_mask": 119,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "control_inputs": [
+      "Left",
+      "SD",
+      "Left",
+      "CW",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "CW",
+        "CW",
+        "Right",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "cap9",
+    "seed": 9269254535,
+    "kind": "divergence",
+    "lock": 6,
+    "origin_suffix": 15040222731723477264,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGG.GGG",
+        "GG.GGGGGGG",
+        "GGGGGGG.GG",
+        "GGGGG.GGGG",
+        "GG.GGGGGGG",
+        "....SSZOOI",
+        ".........I"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "OSTZIJ",
+      "hold": "L",
+      "revealed": 21,
+      "bag_mask": 127,
+      "garbage": 5,
+      "spawned": 14
+    },
+    "control_inputs": [
+      "Left",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "CW",
+        "CW",
+        "CW",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "CW",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Rot180",
+        "SD",
+        "CW",
+        "Left",
+        "CCW",
+        "Left",
+        "HD"
+      ],
+      [
+        "Hold",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "Left",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "cap9",
+    "seed": 9269254535,
+    "kind": "control",
+    "lock": 2,
+    "origin_suffix": 15040222731723477264,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGG.GGG",
+        "GG.GGGGGGG",
+        "GGGGGGG.GG",
+        "GGGGG.GGGG",
+        "GG.GGGGGGG",
+        ".GGGGGGGGG",
+        "G.GGGGGGGG",
+        "GG.GGGGGGG",
+        "...SLZZJOO",
+        "...LLZZJJI",
+        ".....ZZOOI",
+        "......ZOOI",
+        ".........I"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "ITJLOS",
+      "hold": "S",
+      "revealed": 17,
+      "bag_mask": 53,
+      "garbage": 8,
+      "spawned": 14
+    },
+    "control_inputs": [
+      "CW",
+      "CW",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "CW",
+        "CW",
+        "CW",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "cap9",
+    "seed": 9277851701,
+    "kind": "divergence",
+    "lock": 2,
+    "origin_suffix": 2105519482025735514,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGG.GGGG",
+        "GGGGGGGG.G",
+        "GG.GGGGGGG",
+        "GGGGGGGG.G",
+        "GGG.GGGGGG",
+        "GGGG.GGGGG",
+        "GG.GGGGGGG",
+        "GGGG.GGGGG",
+        "G.GGGGGGGG",
+        "SSZZ.OOJLI",
+        "S.......LI",
+        "I......LLI",
+        "I.........",
+        "I.........",
+        "I........."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "SOJTZS",
+      "hold": "T",
+      "revealed": 15,
+      "bag_mask": 119,
+      "garbage": 9,
+      "spawned": 12
+    },
+    "control_inputs": [
+      "CW",
+      "CW",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "Rot180",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "Hold",
+        "Right",
+        "SD",
+        "Right",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "cap9",
+    "seed": 9277851701,
+    "kind": "control",
+    "lock": 5,
+    "origin_suffix": 2105519482025735514,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGG.GGGG",
+        "GGGGGGGG.G",
+        "GG.GGGGGGG",
+        "GGGGGGGG.G",
+        "GGG.GGGGGG",
+        "GGGG.GGGGG",
+        "GG.GGGGGGG",
+        "GGGG.GGGGG",
+        "G.GGGGGGGG",
+        "S..TTT..LI",
+        "I......LLI",
+        "I.......OO",
+        "I.......OO",
+        "IS........",
+        "SS........",
+        "S........."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "TZSLIZ",
+      "hold": "J",
+      "revealed": 18,
+      "bag_mask": 38,
+      "garbage": 9,
+      "spawned": 12
+    },
+    "control_inputs": [
+      "CW",
+      "SD",
+      "Left",
+      "Left",
+      "Left",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "Left",
+        "CCW",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "cap9",
+    "seed": 9288996583,
+    "kind": "divergence",
+    "lock": 3,
+    "origin_suffix": 9026091592673618416,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGGG.G",
+        "GGGGG.GGGG",
+        "G.GGGGGGGG",
+        "GGG.GGGGGG",
+        "G.GGGGGGGG",
+        "GGGGG.GGGG",
+        "GGGG.GGGGG",
+        "GGGGGG.GGG",
+        "I.Z......."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "JIOTOT",
+      "hold": "L",
+      "revealed": 16,
+      "bag_mask": 121,
+      "garbage": 8,
+      "spawned": 12
+    },
+    "control_inputs": [
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "CW",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "cap9",
+    "seed": 9288996583,
+    "kind": "divergence",
+    "lock": 3,
+    "origin_suffix": 15702234208579175418,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGGG.G",
+        "GGGGG.GGGG",
+        "G.GGGGGGGG",
+        "GGG.GGGGGG",
+        "G.GGGGGGGG",
+        "GGGGG.GGGG",
+        "GGGG.GGGGG",
+        "GGGGGG.GGG",
+        "I.Z......."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "JIOTOL",
+      "hold": "L",
+      "revealed": 16,
+      "bag_mask": 61,
+      "garbage": 8,
+      "spawned": 12
+    },
+    "control_inputs": [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "Rot180",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "CW",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "cap9",
+    "seed": 9288996583,
+    "kind": "control",
+    "lock": 5,
+    "origin_suffix": 9026091592673618416,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGGG.G",
+        "GGGGG.GGGG",
+        "G.GGGGGGGG",
+        "GGG.GGGGGG",
+        "G.GGGGGGGG",
+        "GGGGG.GGGG",
+        "GGGG.GGGGG",
+        "I.Z...LJJJ",
+        ".....LLJ.."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "OTOTIS",
+      "hold": "I",
+      "revealed": 18,
+      "bag_mask": 112,
+      "garbage": 7,
+      "spawned": 12
+    },
+    "control_inputs": [
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "CW",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "CCW",
+        "Rot180",
+        "Right",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "cap9",
+    "seed": 9294510781,
+    "kind": "divergence",
+    "lock": 3,
+    "origin_suffix": 15470606166968878983,
+    "observation": {
+      "board_bottom_up": [
+        ".GGGGGGGGG",
+        "GGGGGGG.GG",
+        "G.GGGGGGGG",
+        "GGGGGGGGG.",
+        "GG.GGGGGGG",
+        "G.GGGGGGGG",
+        "GGGGGGGG.G",
+        "SSZZIJJ..J",
+        "S.ZZI.....",
+        "...Z......"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "ILOSIT",
+      "hold": "S",
+      "revealed": 17,
+      "bag_mask": 114,
+      "garbage": 7,
+      "spawned": 14
+    },
+    "control_inputs": [
+      "CW",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "CW",
+        "CW",
+        "Right",
+        "CCW",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "CCW",
+        "Right",
+        "CW",
+        "CW",
+        "Right",
+        "Rot180",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "cap9",
+    "seed": 9294510781,
+    "kind": "control",
+    "lock": 4,
+    "origin_suffix": 11848262537891213442,
+    "observation": {
+      "board_bottom_up": [
+        ".GGGGGGGGG",
+        "GGGGGGG.GG",
+        "G.GGGGGGGG",
+        "GGGGGGGGG.",
+        "GG.GGGGGGG",
+        "G.GGGGGGGG",
+        "S.ZZI..S..",
+        "...Z......"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "LOSOIT",
+      "hold": "I",
+      "revealed": 18,
+      "bag_mask": 112,
+      "garbage": 6,
+      "spawned": 14
+    },
+    "control_inputs": [
+      "CW",
+      "CW",
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "CW",
+        "CW",
+        "Right",
+        "CCW",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "CCW",
+        "Right",
+        "CW",
+        "CW",
+        "Right",
+        "Rot180",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "cap9",
+    "seed": 9307621459,
+    "kind": "divergence",
+    "lock": 2,
+    "origin_suffix": 7020188306811987398,
+    "observation": {
+      "board_bottom_up": [
+        "G.GGGGGGGG",
+        "GGGGGG.GGG",
+        "GGGGGGGGG.",
+        "GGGGGG.GGG",
+        "GGGGGGGG.G",
+        "GGGG.GGGGG",
+        "GGG.GGGGGG",
+        ".GGGGGGGGG",
+        "GGGGGGG.GG",
+        "..OO.....L",
+        "........LL"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "OTZILS",
+      "hold": "Z",
+      "revealed": 20,
+      "bag_mask": 32,
+      "garbage": 9,
+      "spawned": 16
+    },
+    "control_inputs": [
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Right",
+        "Right",
+        "SD",
+        "CCW",
+        "Right",
+        "Right",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "Left",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "cap9",
+    "seed": 9307621459,
+    "kind": "divergence",
+    "lock": 3,
+    "origin_suffix": 13193843695368812745,
+    "observation": {
+      "board_bottom_up": [
+        "G.GGGGGGGG",
+        "GGGGGG.GGG",
+        "GGGGGGGGG.",
+        "GGGGGG.GGG",
+        "GGGGGGGG.G",
+        "GGGG.GGGGG",
+        "GGG.GGGGGG",
+        ".GGGGGGGGG",
+        "GGGGGGG.GG",
+        "..OOOO...L",
+        "....OO..LL"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "TZILJS",
+      "hold": "Z",
+      "revealed": 21,
+      "bag_mask": 127,
+      "garbage": 9,
+      "spawned": 16
+    },
+    "control_inputs": [
+      "Right",
+      "CW",
+      "Rot180",
+      "CCW",
+      "Right",
+      "CW",
+      "Right",
+      "SD",
+      "CW",
+      "Rot180",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Right",
+        "Right",
+        "SD",
+        "CCW",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "Right",
+        "CW",
+        "Rot180",
+        "CCW",
+        "Right",
+        "CW",
+        "Right",
+        "SD",
+        "Rot180",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "cap9",
+    "seed": 9307621459,
+    "kind": "control",
+    "lock": 6,
+    "origin_suffix": 14251127242578661324,
+    "observation": {
+      "board_bottom_up": [
+        "G.GGGGGGGG",
+        "GGGGGG.GGG",
+        "GGGGGGGGG.",
+        "GGGGGG.GGG",
+        "GGGGGGGG.G",
+        "GGGG.GGGGG",
+        "GGG.GGGGGG",
+        "I.OOOOTTTL",
+        "I...OOZZLL",
+        "I....ZZ..."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "LJSILJ",
+      "hold": "Z",
+      "revealed": 24,
+      "bag_mask": 30,
+      "garbage": 7,
+      "spawned": 16
+    },
+    "control_inputs": [
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Right",
+        "Right",
+        "SD",
+        "CCW",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "HD"
+      ],
+      [
+        "Right",
+        "CW",
+        "Rot180",
+        "CCW",
+        "Right",
+        "CW",
+        "Right",
+        "SD",
+        "CW",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "Left",
+        "SD",
+        "CCW",
+        "Rot180",
+        "CCW",
+        "SD",
+        "CCW",
+        "Rot180",
+        "Rot180",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "cap9",
+    "seed": 9315023857,
+    "kind": "divergence",
+    "lock": 4,
+    "origin_suffix": 507181712991567043,
+    "observation": {
+      "board_bottom_up": [
+        "GGG.GGGGGG",
+        "GGGGGGGG.G",
+        "GGGG.GGGGG",
+        "G.GGGGGGGG",
+        ".GGGGGGGGG",
+        "GG.GGGGGGG",
+        "...LLS.OOJ"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "TSIOJZ",
+      "hold": "Z",
+      "revealed": 20,
+      "bag_mask": 64,
+      "garbage": 6,
+      "spawned": 12
+    },
+    "control_inputs": [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Left",
+        "CCW",
+        "Left",
+        "CW",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "CW",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "CW",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "CW",
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "cap9",
+    "seed": 9315023857,
+    "kind": "divergence",
+    "lock": 4,
+    "origin_suffix": 15095104881028145612,
+    "observation": {
+      "board_bottom_up": [
+        "GGG.GGGGGG",
+        "GGGGGGGG.G",
+        "GGGG.GGGGG",
+        "G.GGGGGGGG",
+        ".GGGGGGGGG",
+        "GG.GGGGGGG",
+        "...LLS.OOJ"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "TSILOJ",
+      "hold": "Z",
+      "revealed": 20,
+      "bag_mask": 16,
+      "garbage": 6,
+      "spawned": 12
+    },
+    "control_inputs": [
+      "Right",
+      "Right",
+      "CW",
+      "Right",
+      "Rot180",
+      "Right",
+      "Right",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Left",
+        "CCW",
+        "Left",
+        "CW",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "CW",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "CW",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "cap9",
+    "seed": 9315023857,
+    "kind": "control",
+    "lock": 6,
+    "origin_suffix": 8490975538450041798,
+    "observation": {
+      "board_bottom_up": [
+        "GGG.GGGGGG",
+        "GGGGGGGG.G",
+        "GGGG.GGGGG",
+        "G.GGGGGGGG",
+        ".GGGGGGGGG",
+        ".TTLLSZOOJ",
+        "..T...ZZ..",
+        ".......Z.."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "IJZOLO",
+      "hold": "S",
+      "revealed": 22,
+      "bag_mask": 125,
+      "garbage": 5,
+      "spawned": 12
+    },
+    "control_inputs": [
+      "Left",
+      "SD",
+      "Left",
+      "CCW",
+      "Left",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Left",
+        "CCW",
+        "Left",
+        "CW",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "CW",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "CW",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "CW",
+        "Right",
+        "Rot180",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "cap9",
+    "seed": 9328443821,
+    "kind": "control",
+    "lock": 3,
+    "origin_suffix": 6064263798144320050,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGGG.G",
+        "GGG.GGGGGG",
+        ".GGGGGGGGG",
+        "GGGGGG.GGG",
+        ".GGGGGGGGG",
+        "GG.GGGGGGG",
+        "GGGGGGG.GG",
+        "GG.GGGGGGG",
+        "GGGGGGG.GG",
+        "OO.SS...ZI",
+        "...T.....I",
+        "...TT....I",
+        "...T......"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "SLTZJO",
+      "hold": "J",
+      "revealed": 13,
+      "bag_mask": 1,
+      "garbage": 9,
+      "spawned": 11
+    },
+    "control_inputs": [
+      "Hold",
+      "CW",
+      "CW",
+      "Right",
+      "CCW",
+      "Right",
+      "CW",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Hold",
+        "Left",
+        "SD",
+        "Rot180",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "CW",
+        "Right",
+        "Rot180",
+        "Right",
+        "Right",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  },
+  {
+    "task": "cap9",
+    "seed": 9336182911,
+    "kind": "divergence",
+    "lock": 4,
+    "origin_suffix": 18348543784372251496,
+    "observation": {
+      "board_bottom_up": [
+        "G.GGGGGGGG",
+        "GGGGG.GGGG",
+        "GGGGGG.GGG",
+        "GGGGGGGG.G",
+        "GG.GGGGGGG",
+        "GGGGGGGG.G",
+        "GGG.GGGGGG",
+        "SS..LLLL..",
+        "S........."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "IOZSJI",
+      "hold": "T",
+      "revealed": 15,
+      "bag_mask": 126,
+      "garbage": 7,
+      "spawned": 12
+    },
+    "control_inputs": [
+      "Hold",
+      "CW",
+      "CW",
+      "Left",
+      "CW",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "CCW",
+        "Left",
+        "Rot180",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "Left",
+        "SD",
+        "CCW",
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "cap9",
+    "seed": 9336182911,
+    "kind": "divergence",
+    "lock": 5,
+    "origin_suffix": 10123178320234454125,
+    "observation": {
+      "board_bottom_up": [
+        "G.GGGGGGGG",
+        "GGGGG.GGGG",
+        "GGGGGG.GGG",
+        "GGGGGGGG.G",
+        "GG.GGGGGGG",
+        "GGGGGGGG.G",
+        "SSTTLLLL..",
+        "S..T......"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "OZJSOT",
+      "hold": "I",
+      "revealed": 16,
+      "bag_mask": 121,
+      "garbage": 6,
+      "spawned": 12
+    },
+    "control_inputs": [
+      "Left",
+      "Left",
+      "Left",
+      "Left",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "CCW",
+        "Left",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": [
+      [
+        "HD"
+      ]
+    ]
+  },
+  {
+    "task": "cap9",
+    "seed": 9336182911,
+    "kind": "control",
+    "lock": 3,
+    "origin_suffix": 18348543784372251496,
+    "observation": {
+      "board_bottom_up": [
+        "G.GGGGGGGG",
+        "GGGGG.GGGG",
+        "GGGGGG.GGG",
+        "GGGGGGGG.G",
+        "GG.GGGGGGG",
+        "GGGGGGGG.G",
+        "GGG.GGGGGG",
+        "G.GGGGGGGG",
+        "....LLLL.."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "TIOZSJ",
+      "hold": "S",
+      "revealed": 14,
+      "bag_mask": 127,
+      "garbage": 8,
+      "spawned": 12
+    },
+    "control_inputs": [
+      "Hold",
+      "CW",
+      "CW",
+      "Left",
+      "Left",
+      "CCW",
+      "Left",
+      "Rot180",
+      "HD"
+    ],
+    "prefix_inputs": [
+      [
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "CW",
+        "Right",
+        "HD"
+      ]
+    ],
+    "teacher_inputs": []
+  }
+]
