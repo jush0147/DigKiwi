@@ -22,10 +22,13 @@ def key(game):
             game.get("variant", "base"))
 
 
-def run(case, seconds):
+def run(case, seconds, cpu_seconds=None):
+    command = [BINARY, *map(str, case)]
+    if cpu_seconds is not None:
+        command = ["prlimit", f"--cpu={cpu_seconds}:{cpu_seconds + 5}", "--", *command]
     try:
         child = subprocess.run(
-            [BINARY, *map(str, case)], cwd=ROOT, capture_output=True,
+            command, cwd=ROOT, capture_output=True,
             text=True, check=True, timeout=seconds,
         )
     except subprocess.CalledProcessError as error:
@@ -70,7 +73,7 @@ def main():
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             return None
-        return run(case, min(remaining, phase["game_seconds"]))
+        return run(case, min(remaining, phase["game_seconds"]), phase.get("cpu_seconds"))
 
     todo = [case for case in cases if case not in done]
     with args.output.open("a") as raw, ThreadPoolExecutor(max_workers=args.workers) as pool:

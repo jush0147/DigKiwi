@@ -3,7 +3,8 @@ use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::{
         fast::{color_to_idx, idx_to_color, FastBoard, FastShapeTable},
-        BeamConfig, BeamResult, FastAI, GameContext, GarbagePlanning, Snapshot, SpatialValueModel,
+        BeamConfig, BeamResult, FastAI, GameContext, GarbagePlanning, HoldReserve, Snapshot,
+        SpatialValueModel,
     },
     Input, StackerExt as _,
 };
@@ -465,6 +466,11 @@ fn play<'a>(
         };
         engine.beam_config.root_pimc_finish_cost = active && spec.variant == "piece_cost";
         engine.beam_config.root_pimc_retry_finite = active && spec.variant == "late12";
+        engine.beam_config.root_pimc_hold_reserve = match (active, spec.variant) {
+            (true, "hold_reserve") => HoldReserve::Missing,
+            (true, "hold_challenger") => HoldReserve::Shallow,
+            _ => HoldReserve::Off,
+        };
         if active && matches!(spec.variant, "long12" | "late12") {
             engine.beam_config.root_pimc_horizon = 12;
             engine.beam_config.root_pimc_width = if spec.variant == "long12" { 12 } else { 6 };
@@ -531,14 +537,14 @@ fn play<'a>(
 }
 
 fn legacy_spec(args: &[String]) -> Spec<'_> {
-    assert!(matches!(args.len(), 6 | 7), "full_cheese <fresh9|cap9|100> <seed> <debt-cp> <formal|shared|screen> <atomic|adaptive> <gate> [base|skim40|blend55|piece_cost|long12|late12]");
+    assert!(matches!(args.len(), 6 | 7), "full_cheese <fresh9|cap9|100> <seed> <debt-cp> <formal|shared|screen> <atomic|adaptive> <gate> [base|skim40|blend55|piece_cost|long12|late12|hold_reserve|hold_challenger]");
     assert!(matches!(args[0].as_str(), "fresh9" | "cap9" | "100"));
     assert!(matches!(args[3].as_str(), "formal" | "shared" | "screen"));
     assert!(matches!(args[4].as_str(), "atomic" | "adaptive"));
     let variant = args.get(6).map_or("base", String::as_str);
     assert!(matches!(
         variant,
-        "base" | "skim40" | "blend55" | "piece_cost" | "long12" | "late12"
+        "base" | "skim40" | "blend55" | "piece_cost" | "long12" | "late12" | "hold_reserve" | "hold_challenger"
     ));
     assert!(
         args[3] == "screen" || !matches!(variant, "long12" | "late12"),

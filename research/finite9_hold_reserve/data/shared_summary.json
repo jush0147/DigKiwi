@@ -1,0 +1,481 @@
+{
+  "fresh9": {
+    "base": {
+      "n": 4,
+      "outcomes": {
+        "finished": 4
+      },
+      "score_histogram": {
+        "13": 1,
+        "14": 1,
+        "16": 1,
+        "17": 1
+      },
+      "complete_mean": 15,
+      "complete_median": 15.0,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 1,
+        "14": 2
+      },
+      "cpu_seconds": 83.96,
+      "cpu_seconds_per_lock": 1.3993333333333333,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 4,
+          "2": 6,
+          "3": 7,
+          "4": 4,
+          "5": 11,
+          "6": 10,
+          "7": 5,
+          "8": 6,
+          "9": 7
+        },
+        "cap_height_when_nine_visible": {
+          "0": 4,
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 4.25,
+      "average_final_cells": 8.5,
+      "search_nodes": 9590794,
+      "empty_holds": 4,
+      "counts": {
+        "eligible_g_locks": 18,
+        "eligible_pimc_locks": 16,
+        "installed": 0,
+        "would_win": 0,
+        "confirmed": 0,
+        "played": 0,
+        "slot_worlds": 2384
+      },
+      "original_hold_mask": {
+        "3": 16
+      },
+      "installed_by_g": {},
+      "resources": {
+        "prepare": {
+          "cpu_ns": 932842,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        },
+        "endgame_known": {
+          "cpu_ns": 0,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        },
+        "endgame_sampled": {
+          "cpu_ns": 0,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        },
+        "main_beam": {
+          "cpu_ns": 2691609697,
+          "placement_simulations": 878688,
+          "linear_evals": 874025,
+          "mlp_evals": 874025
+        },
+        "root_pimc": {
+          "cpu_ns": 81259180690,
+          "placement_simulations": 35279385,
+          "linear_evals": 35246083,
+          "mlp_evals": 8713336
+        },
+        "output": {
+          "cpu_ns": 5135010,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        }
+      },
+      "median_peak_rss_kib": 7910.0
+    },
+    "treatment": {
+      "n": 4,
+      "outcomes": {
+        "finished": 4
+      },
+      "score_histogram": {
+        "13": 1,
+        "14": 1,
+        "16": 1,
+        "17": 1
+      },
+      "complete_mean": 15,
+      "complete_median": 15.0,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 1,
+        "14": 2
+      },
+      "cpu_seconds": 77.83,
+      "cpu_seconds_per_lock": 1.2971666666666666,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 4,
+          "2": 6,
+          "3": 7,
+          "4": 4,
+          "5": 11,
+          "6": 10,
+          "7": 5,
+          "8": 6,
+          "9": 7
+        },
+        "cap_height_when_nine_visible": {
+          "0": 4,
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 4.25,
+      "average_final_cells": 8.5,
+      "search_nodes": 9590794,
+      "empty_holds": 4,
+      "counts": {
+        "eligible_g_locks": 18,
+        "eligible_pimc_locks": 16,
+        "installed": 0,
+        "would_win": 0,
+        "confirmed": 0,
+        "played": 0,
+        "slot_worlds": 2384
+      },
+      "original_hold_mask": {
+        "3": 16
+      },
+      "installed_by_g": {},
+      "resources": {
+        "prepare": {
+          "cpu_ns": 686962,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        },
+        "endgame_known": {
+          "cpu_ns": 0,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        },
+        "endgame_sampled": {
+          "cpu_ns": 0,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        },
+        "main_beam": {
+          "cpu_ns": 2991948472,
+          "placement_simulations": 878688,
+          "linear_evals": 874025,
+          "mlp_evals": 874025
+        },
+        "root_pimc": {
+          "cpu_ns": 74838687493,
+          "placement_simulations": 35279385,
+          "linear_evals": 35246083,
+          "mlp_evals": 8713336
+        },
+        "output": {
+          "cpu_ns": 4896998,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        }
+      },
+      "median_peak_rss_kib": 7874.0
+    },
+    "paired": {
+      "mean": 0,
+      "median": 0.0,
+      "interval_95": [
+        0,
+        0
+      ],
+      "win_tie_loss": [
+        0,
+        4,
+        0
+      ],
+      "sign_p_two_sided": 1.0
+    },
+    "matched_observations": 60,
+    "by_seed": {
+      "8457528492": {
+        "delta": 0,
+        "first_difference": null
+      },
+      "8457528493": {
+        "delta": 0,
+        "first_difference": null
+      },
+      "8457528494": {
+        "delta": 0,
+        "first_difference": null
+      },
+      "8457528495": {
+        "delta": 0,
+        "first_difference": null
+      }
+    }
+  },
+  "cap9": {
+    "base": {
+      "n": 4,
+      "outcomes": {
+        "finished": 4
+      },
+      "score_histogram": {
+        "12": 1,
+        "13": 1,
+        "16": 1,
+        "18": 1
+      },
+      "complete_mean": 14.75,
+      "complete_median": 14.5,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 1,
+        "13": 2,
+        "14": 2
+      },
+      "cpu_seconds": 45.94,
+      "cpu_seconds_per_lock": 0.7786440677966101,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 4,
+          "2": 10,
+          "3": 5,
+          "4": 5,
+          "5": 6,
+          "6": 8,
+          "7": 9,
+          "8": 5,
+          "9": 7
+        },
+        "cap_height_when_nine_visible": {
+          "2": 1,
+          "3": 3,
+          "4": 3
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 5.75,
+      "average_final_cells": 10,
+      "search_nodes": 5582442,
+      "empty_holds": 0,
+      "counts": {
+        "eligible_g_locks": 21,
+        "eligible_pimc_locks": 10,
+        "installed": 0,
+        "would_win": 0,
+        "confirmed": 0,
+        "played": 0,
+        "slot_worlds": 1344
+      },
+      "original_hold_mask": {
+        "3": 9,
+        "1": 1
+      },
+      "installed_by_g": {},
+      "resources": {
+        "prepare": {
+          "cpu_ns": 599581,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        },
+        "endgame_known": {
+          "cpu_ns": 0,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        },
+        "endgame_sampled": {
+          "cpu_ns": 0,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        },
+        "main_beam": {
+          "cpu_ns": 3088382673,
+          "placement_simulations": 922562,
+          "linear_evals": 918966,
+          "mlp_evals": 918966
+        },
+        "root_pimc": {
+          "cpu_ns": 42431407933,
+          "placement_simulations": 19411770,
+          "linear_evals": 19393803,
+          "mlp_evals": 4660727
+        },
+        "output": {
+          "cpu_ns": 3812814,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        }
+      },
+      "median_peak_rss_kib": 8592.0
+    },
+    "treatment": {
+      "n": 4,
+      "outcomes": {
+        "finished": 4
+      },
+      "score_histogram": {
+        "12": 1,
+        "13": 1,
+        "16": 1,
+        "18": 1
+      },
+      "complete_mean": 14.75,
+      "complete_median": 14.5,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 1,
+        "13": 2,
+        "14": 2
+      },
+      "cpu_seconds": 47.53,
+      "cpu_seconds_per_lock": 0.8055932203389831,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 4,
+          "2": 10,
+          "3": 5,
+          "4": 5,
+          "5": 6,
+          "6": 8,
+          "7": 9,
+          "8": 5,
+          "9": 7
+        },
+        "cap_height_when_nine_visible": {
+          "2": 1,
+          "3": 3,
+          "4": 3
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 5.75,
+      "average_final_cells": 10,
+      "search_nodes": 5582442,
+      "empty_holds": 0,
+      "counts": {
+        "eligible_g_locks": 21,
+        "eligible_pimc_locks": 10,
+        "installed": 0,
+        "would_win": 0,
+        "confirmed": 0,
+        "played": 0,
+        "slot_worlds": 1344
+      },
+      "original_hold_mask": {
+        "3": 9,
+        "1": 1
+      },
+      "installed_by_g": {},
+      "resources": {
+        "prepare": {
+          "cpu_ns": 613224,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        },
+        "endgame_known": {
+          "cpu_ns": 0,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        },
+        "endgame_sampled": {
+          "cpu_ns": 0,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        },
+        "main_beam": {
+          "cpu_ns": 3243409303,
+          "placement_simulations": 922562,
+          "linear_evals": 918966,
+          "mlp_evals": 918966
+        },
+        "root_pimc": {
+          "cpu_ns": 43812505921,
+          "placement_simulations": 19411770,
+          "linear_evals": 19393803,
+          "mlp_evals": 4660727
+        },
+        "output": {
+          "cpu_ns": 4115564,
+          "placement_simulations": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        }
+      },
+      "median_peak_rss_kib": 8626.0
+    },
+    "paired": {
+      "mean": 0,
+      "median": 0.0,
+      "interval_95": [
+        0,
+        0
+      ],
+      "win_tie_loss": [
+        0,
+        4,
+        0
+      ],
+      "sign_p_two_sided": 1.0
+    },
+    "matched_observations": 59,
+    "by_seed": {
+      "8520627341": {
+        "delta": 0,
+        "first_difference": null
+      },
+      "8520627342": {
+        "delta": 0,
+        "first_difference": null
+      },
+      "8520627343": {
+        "delta": 0,
+        "first_difference": null
+      },
+      "8520627344": {
+        "delta": 0,
+        "first_difference": null
+      }
+    }
+  },
+  "pooled": {
+    "mean": 0,
+    "interval": [
+      0,
+      0
+    ],
+    "cpu_per_lock_ratio": 0.9650500384911469,
+    "cpu_seconds": 255.26
+  }
+}

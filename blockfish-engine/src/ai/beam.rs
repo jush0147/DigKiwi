@@ -257,6 +257,16 @@ pub struct BeamConfig {
     /// Allow the regular PIMC fallback when the finite task fits within the
     /// initially known piece count but the known-piece search found no finish.
     pub root_pimc_retry_finite: bool,
+    /// Optional Hold challenger within the finite-task PIMC budget.
+    pub root_pimc_hold_reserve: HoldReserve,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum HoldReserve {
+    #[default]
+    Off,
+    Missing,
+    Shallow,
 }
 
 impl Default for BeamConfig {
@@ -321,8 +331,13 @@ impl Default for BeamConfig {
             deep_hole_debt: 0,
             root_pimc_finish_cost: false,
             root_pimc_retry_finite: false,
+            root_pimc_hold_reserve: HoldReserve::Off,
         }
     }
+}
+
+fn hold_wins_both_splits(challenger: [i64; 2], incumbent: [i64; 2]) -> bool {
+    challenger[0] < incumbent[0] && challenger[1] < incumbent[1]
 }
 
 #[derive(Clone, Copy)]
@@ -1273,6 +1288,8 @@ impl BeamSearcher {
 
         // Stage 4: Root-Level CRN-PIMC (evaluate top candidate roots directly from depth 1 across
         // W deterministic (hole-stream, bag-tail) worlds with true Cheese spawn at every step).
+        #[cfg(feature = "research-profile")]
+        let mut reserved_for_profile = None;
         let skip_root_pimc = plan.skip_root_pimc(cfg, total_known);
         #[cfg(feature = "research-profile")]
         super::search_profile::branches(|b| {
@@ -1345,6 +1362,31 @@ impl BeamSearcher {
                 }
             }
 
+            #[cfg(feature = "research-profile")]
+            super::search_profile::branches(|b| {
+                b.root_pimc_original_hold_mask = active_roots.iter().fold(0, |mask, &(ci, _)| {
+                    mask | (1 << u8::from(self.root_places[candidates[ci].0 as usize].did_hold))
+                });
+            });
+            let reserved_ci = if cfg.root_pimc_hold_reserve != HoldReserve::Off
+                && hold_available
+                && actual_remaining == garbage_rows
+                && cfg.root_pimc_worlds >= 4
+                && cfg.root_pimc_prescreen_worlds == 0
+                && cfg.root_pimc_d2_top_k == 0
+                && cfg.root_pimc_obs_d2_top_k == 0
+                && cfg.root_pimc_weight_pct == 100
+                && self.oracle_future_pieces.is_none()
+                && self.oracle_future_holes.is_none()
+            {
+                self.reserve_opposite_hold(
+                    &root_board, &mut candidates, &mut active_roots, cfg.root_pimc_margin,
+                    cfg.root_pimc_hold_reserve,
+                )
+            } else {
+                None
+            };
+
             if active_roots.len() > 1 {
                 let w_cnt = if self.oracle_future_pieces.is_some()
                     && self.oracle_future_holes.is_some()
@@ -1357,6 +1399,7 @@ impl BeamSearcher {
                 super::search_profile::branches(|b| {
                     b.root_pimc_worlds = w_cnt;
                     b.garbage_worlds = if plan.forecast_refill { w_cnt } else { 0 };
+                    b.hold_reservation = reserved_ci.is_some();
                 });
                 let h = if cfg.root_pimc_horizon == 99 {
                     target_depth.saturating_sub(1).max(1)
@@ -1583,7 +1626,10 @@ impl BeamSearcher {
                 }
 
                 let eval_k = fine_roots.len();
+                #[cfg(feature = "research-profile")]
+                super::search_profile::branches(|b| b.root_pimc_slots = eval_k);
                 let mut pimc_scores = vec![0i64; eval_k];
+                let mut hold_split = reserved_ci.map(|_| vec![[0i64; 2]; eval_k]);
                 let width_fine = cfg.root_pimc_width.max(4);
                 let cvar_pct = cfg.root_pimc_cvar_pct.clamp(-100, 100);
                 for (ai, &(ci, _)) in fine_roots.iter().enumerate() {
@@ -1626,6 +1672,10 @@ impl BeamSearcher {
                         };
                         sum_w += w_sc;
                         w_scores[w] = w_sc;
+                    }
+                    if let Some(split) = hold_split.as_mut() {
+                        let half = w_cnt / 2;
+                        split[ai] = [w_scores[..half].iter().sum(), w_scores[half..w_cnt].iter().sum()];
                     }
                     let mean_sc = sum_w / (w_cnt as i64);
                     pimc_scores[ai] = if cvar_pct > 0 && w_cnt >= 4 {
@@ -2132,7 +2182,29 @@ impl BeamSearcher {
                     }
                 }
 
-                let min_pimc = pimc_scores.iter().copied().min().unwrap_or(0);
+                let rejected_ci = reserved_ci.filter(|&challenger| {
+                    let split = hold_split.as_ref().unwrap();
+                    let order = |ai: usize| (pimc_scores[ai], candidates[fine_roots[ai].0].0);
+                    let challenger_ai = fine_roots.iter().position(|&(ci, _)| ci == challenger).unwrap();
+                    let incumbent = (0..eval_k).filter(|&ai| ai != challenger_ai).min_by_key(|&ai| order(ai)).unwrap();
+                    let ahead = order(challenger_ai) < order(incumbent);
+                    let confirmed = ahead && hold_wins_both_splits(split[challenger_ai], split[incumbent]);
+                    #[cfg(feature = "research-profile")]
+                    {
+                        super::search_profile::branches(|b| {
+                            b.hold_reservation_would_win = ahead;
+                            b.hold_reservation_confirmed = confirmed;
+                        });
+                        reserved_for_profile = confirmed.then_some(candidates[challenger].0);
+                    }
+                    !confirmed
+                });
+                let min_pimc = if let Some(rejected) = rejected_ci {
+                    fine_roots.iter().enumerate().filter(|&(_, &(ci, _))| ci != rejected)
+                        .map(|(ai, _)| pimc_scores[ai]).min().unwrap()
+                } else {
+                    pimc_scores.iter().copied().min().unwrap_or(0)
+                };
                 let shift = best_s1 - min_pimc;
                 let pw = cfg.root_pimc_weight_pct.clamp(0, 100);
                 // Put reranked roots into a fresh sorted order and place unselected roots after them
@@ -2140,6 +2212,9 @@ impl BeamSearcher {
                 let mut reranked_list: Vec<(u16, i64)> = Vec::with_capacity(eval_k);
                 for (ai, &(ci, s1_sc)) in fine_roots.iter().enumerate() {
                     selected_mask[ci] = true;
+                    if Some(ci) == rejected_ci {
+                        continue;
+                    }
                     let comb = ((100 - pw) * s1_sc + pw * (pimc_scores[ai] + shift)) / 100;
                     reranked_list.push((candidates[ci].0, comb));
                 }
@@ -2179,6 +2254,10 @@ impl BeamSearcher {
         for (root_idx, rating) in candidates {
             let fp = self.root_places[root_idx as usize];
             if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                #[cfg(feature = "research-profile")]
+                if Some(root_idx) == reserved_for_profile {
+                    super::search_profile::branches(|b| b.hold_reservation_played = true);
+                }
                 return Some(BeamResult {
                     best_place: fp,
                     inputs,
@@ -2189,6 +2268,64 @@ impl BeamSearcher {
         }
 
         None
+    }
+
+    fn reserve_opposite_hold(
+        &self,
+        board: &FastBoard,
+        candidates: &mut Vec<(u16, i64)>,
+        active: &mut [(usize, i64)],
+        margin: i64,
+        variant: HoldReserve,
+    ) -> Option<usize> {
+        if active.len() < 2 {
+            return None;
+        }
+        let first = candidates[active[0].0];
+        let first_held = self.root_places[first.0 as usize].did_hold;
+        let opposite = |idx: u16| self.root_places[idx as usize].did_hold != first_held;
+        if variant == HoldReserve::Missing && active.iter().any(|&(ci, _)| opposite(candidates[ci].0)) {
+            return None;
+        }
+        let margin = margin.max(0).saturating_mul(2);
+        let near = candidates.iter().position(|&(idx, score)| {
+            opposite(idx) && score.saturating_sub(first.1) <= margin
+        });
+        let (root, score) = if let Some(ci) = near.filter(|_| variant == HoldReserve::Missing) {
+            candidates[ci]
+        } else {
+            let best = self.unique_root_idxs.iter().map(|&(_, score)| score).min()?;
+            let (root, shallow) = self.unique_root_idxs.iter().copied()
+                .filter(|&(idx, score)| opposite(idx) && score.saturating_sub(best) <= margin)
+                .min_by_key(|&(idx, score)| (score, idx))?;
+            (root, first.1.saturating_add(shallow.saturating_sub(best)))
+        };
+        if active.iter().any(|&(ci, _)| candidates[ci].0 == root) {
+            return None;
+        }
+        let digs = |idx: u16| {
+            let fp = self.root_places[idx as usize];
+            let orient = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
+            let mut after = *board;
+            after.place_and_sift(orient, fp.norm_i, fp.norm_j).1 > 0
+        };
+        let mut counts = [0usize; 2];
+        for &(ci, _) in active.iter() {
+            counts[usize::from(digs(candidates[ci].0))] += 1;
+        }
+        let challenger_digs = digs(root);
+        // Retain the best original root and the existing digging/setup coverage.
+        let slot = (1..active.len()).rev().find(|&slot| {
+            let displaced_digs = digs(candidates[active[slot].0].0);
+            displaced_digs == challenger_digs || counts[usize::from(displaced_digs)] > 1
+        })?;
+        let ci = candidates.iter().position(|&(idx, _)| idx == root).unwrap_or_else(|| {
+            let ci = candidates.len();
+            candidates.push((root, score));
+            ci
+        });
+        active[slot] = (ci, candidates[ci].1);
+        Some(ci)
     }
 
     #[inline]
@@ -5017,6 +5154,30 @@ mod test {
     use super::*;
     use crate::{shape::srs, StackerExt};
     use block_stacker::{Config as BSConfig, Ruleset, Stacker};
+
+    #[test]
+    fn hold_challenger_reuses_one_slot_and_needs_two_winning_batches() {
+        let board = FastBoard::empty();
+        let mut search = BeamSearcher::new(&srs());
+        search.pgen.generate_for_state(
+            &search.fst, &board, Some(0), Some(1), &mut search.root_places,
+        );
+        let roots = |hold| search.root_places.iter().enumerate()
+            .filter(|(_, fp)| fp.did_hold == hold).take(2)
+            .map(|(i, _)| i as u16).collect::<Vec<_>>();
+        let normal = roots(false);
+        let held = roots(true);
+        search.unique_root_idxs = vec![(normal[0], 0), (normal[1], 20), (held[0], 15), (held[1], 5)];
+        let mut candidates = vec![(normal[0], 0), (held[0], 15), (normal[1], 20)];
+        let mut slots = [(0, 0), (1, 15), (2, 20)];
+        assert_eq!(search.reserve_opposite_hold(&board, &mut candidates, &mut slots, 100, HoldReserve::Missing), None);
+        assert_eq!(search.reserve_opposite_hold(&board, &mut candidates, &mut slots, 100, HoldReserve::Shallow), Some(3));
+        assert_eq!(slots, [(0, 0), (1, 15), (3, 5)]);
+        assert_eq!(candidates[3].0, held[1]);
+        assert!(hold_wins_both_splits([10, 10], [20, 20]));
+        assert!(!hold_wins_both_splits([0, 21], [20, 20]));
+        assert!(!hold_wins_both_splits([0, 20], [20, 20]));
+    }
 
     #[test]
     fn test_visible_planner_keeps_true_endgame_triggers() {

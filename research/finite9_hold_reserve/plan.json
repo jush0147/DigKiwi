@@ -1,0 +1,40 @@
+{
+  "baseline_revision": "86a3f3417c619c188a194146aa8f88672440dd62",
+  "bc4_sha256": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
+  "selection_rule": "Two matched complete finite 9L profiles on disjoint source blocks. Promote only with at least 0.25 fewer pieces pooled in H8, improvement in both strata, no adverse H10 signal, no finish-rate loss, and no more than 5 percent extra pooled process CPU per lock. Never expand to 100L based on an exploratory positive outlier.",
+  "phases": {
+    "screen": {
+      "seed_starts": {"fresh9": 8249765301, "cap9": 8301958712},
+      "n_per_task": 24,
+      "arms": [[0, 1, "base"], [0, 7, "hold_reserve"]],
+      "profiles": ["screen"],
+      "reveals": ["atomic"],
+      "order_seed": 57055029,
+      "wall_seconds": 450,
+      "game_seconds": 45,
+      "cpu_seconds": 30
+    },
+    "challenger": {
+      "seed_starts": {"fresh9": 8635523880, "cap9": 8701469665},
+      "n_per_task": 16,
+      "arms": [[0, 1, "base"], [0, 7, "hold_challenger"]],
+      "profiles": ["screen"],
+      "reveals": ["atomic"],
+      "order_seed": 78956183,
+      "wall_seconds": 360,
+      "game_seconds": 45,
+      "cpu_seconds": 30
+    },
+    "shared": {
+      "seed_starts": {"fresh9": 8457528492, "cap9": 8520627341},
+      "n_per_task": 4,
+      "arms": [[0, 1, "base"], [0, 7, "hold_reserve"]],
+      "profiles": ["shared"],
+      "reveals": ["atomic"],
+      "order_seed": 65998313,
+      "wall_seconds": 520,
+      "game_seconds": 100,
+      "cpu_seconds": 80
+    }
+  }
+}

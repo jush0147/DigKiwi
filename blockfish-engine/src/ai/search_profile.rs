@@ -62,6 +62,12 @@ pub struct Branches {
     pub known_goal_before_pimc: bool,
     pub finite_pimc_skip: bool,
     pub root_pimc_worlds: usize,
+    pub root_pimc_slots: usize,
+    pub root_pimc_original_hold_mask: u8,
+    pub hold_reservation: bool,
+    pub hold_reservation_would_win: bool,
+    pub hold_reservation_confirmed: bool,
+    pub hold_reservation_played: bool,
     pub garbage_worlds: usize,
     pub endgame_worlds: usize,
 }

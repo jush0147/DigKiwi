@@ -14,7 +14,7 @@ pub mod fast_eval;
 pub mod spatial_val;
 mod state;
 
-pub use beam::{BagTracker, BeamConfig, BeamResult, BeamSearcher, GameContext, GarbagePlanning};
+pub use beam::{BagTracker, BeamConfig, BeamResult, BeamSearcher, GameContext, GarbagePlanning, HoldReserve};
 
 #[cfg(feature = "research-profile")]
 pub mod search_profile;
