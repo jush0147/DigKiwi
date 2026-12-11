@@ -33,7 +33,8 @@ blocks = [r for p in sorted((out/"labels").glob("*.gz")) for r in load(p)]
 summary = dict(attempts=len(blocks), label_cpu_s=sum(r["cpu_us"] for r in blocks)/1e6,
     sources=len({r["source"] for r in pairs}), rows=dict(Counter(r["label"]["public"]["g"] for r in pairs)),
     budget=dict(Counter(r["label"]["budget"] for r in pairs)),
-    dev=results("dev",12,("base","300","1000")))
+    dev=results("dev",12,("base","300","1000")),
+    quick=results("quick",12,("base","300","1000")))
 choice = json.loads((out/"decision.json").read_text())["selected"]
 if choice:
     summary["final"]=results("final",200,("base",choice))

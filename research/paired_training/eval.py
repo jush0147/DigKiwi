@@ -12,7 +12,7 @@ from splits import seed
 out=Path(__file__).resolve().parent
 bins=Path(sys.argv[1]).resolve()
 split,arm=sys.argv[2:4]
-assert split in ("dev","final") and arm in ("base","300","1000")
+assert split in ("dev","final","quick") and arm in ("base","300","1000")
 if split=="final":
     decision=json.loads((out/"decision.json").read_text())
     assert decision["selected"] and arm in ("base",decision["selected"])
@@ -21,7 +21,7 @@ dest.mkdir(exist_ok=True)
 def run(i):
     filename=dest/f"{i:03}-{arm}.gz"
     if filename.exists():return
-    args=[bins/"astra_9l",str(seed(split,i)),"9","0","formal","base" if arm=="base" else "trained"]
+    args=[bins/"astra_9l",str(seed("dev" if split=="quick" else split,i)),"9","0","quick" if split=="quick" else "formal","base" if arm=="base" else "trained"]
     if arm!="base":args.append(out/f"model-{arm}.txt")
     started=time.monotonic()
     with tempfile.TemporaryFile() as log:
@@ -40,4 +40,4 @@ def run(i):
     filename.write_bytes(gzip.compress(result,mtime=0))
     print(i,arm,end,round(time.monotonic()-started,1),flush=True)
 with ThreadPoolExecutor(4) as pool:
-    list(pool.map(run,range(12 if split=="dev" else 200)))
+    list(pool.map(run,range(200 if split=="final" else 12)))
