@@ -56,6 +56,7 @@ def audit_labels(row, worlds):
     common_streams = [{} for _ in range(worlds)]
     for label in labels:
         assert len(label["features"]) == len(row["columns"])
+        assert len(label["costs"]) == len(label["rollouts"]) == worlds
         for i, (cost, fork) in enumerate(zip(label["costs"], label["rollouts"])):
             assert fork["suffix_seed"] == first_suffixes[i]
             assert cost == (len(fork["turns"]) if fork["finish"] == "finished" else 46)

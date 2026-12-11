@@ -455,10 +455,11 @@ pub(super) fn play_ranked(args: &[String], model: Arc<SpatialValueModel>) {
     assert_eq!(
         args.len(),
         5,
-        "full_cheese --rank-play <fresh9|cap9|100> <seed> <screen|formal> <base|head-path>"
+        "full_cheese --rank-play <fresh9|cap9|100> <seed> <screen|shared|formal> <base|head-path>"
     );
     let profile = match args[3].as_str() {
         "screen" => "screen",
+        "shared" => "shared",
         "formal" => "formal",
         _ => panic!("unknown profile"),
     };

@@ -259,6 +259,28 @@
         4262795271,
         7430650557
       ]
+    },
+    "heldout9_h10": {
+      "fresh9": [
+        6390042814,
+        6318814995,
+        4803780409,
+        5406616794,
+        5087711962,
+        5748597301,
+        4211801461,
+        7024633476
+      ],
+      "cap9": [
+        6986424319,
+        6453325347,
+        5614481693,
+        5563014244,
+        4375105315,
+        5132077419,
+        7196634299,
+        5608819393
+      ]
     }
   },
   "worlds": {
@@ -269,7 +291,8 @@
   "search": {
     "collection": "screen",
     "heldout9": "screen",
-    "formal100": "formal"
+    "formal100": "formal",
+    "heldout9_h10": "shared"
   },
   "ridge_penalty": 0.12,
   "label_clip_pieces": 5,
@@ -284,16 +307,19 @@
     "fit": 60,
     "diagnostic": 60,
     "heldout9": 45,
-    "formal100": 1050
+    "formal100": 1050,
+    "heldout9_h10": 105
   },
   "job_wall_seconds": {
     "pilot": 90,
     "fit": 150,
     "diagnostic": 150,
     "heldout9": 110,
-    "formal100": 1700
+    "formal100": 1700,
+    "heldout9_h10": 240
   },
   "binary": "target/finite9-rank/release/examples/full_cheese",
   "rustflags": "-C target-cpu=x86-64-v3",
-  "order_seed": 130676787
+  "order_seed": 130676787,
+  "h10_diagnostic": "Prespecified first eight held-out sources per stratum, using H10/B36 without the finite endgame branch."
 }

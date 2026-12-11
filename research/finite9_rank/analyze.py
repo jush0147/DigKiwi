@@ -58,7 +58,7 @@ def describe(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("heldout9", "formal100"))
+    parser.add_argument("mode", choices=("heldout9", "heldout9_h10", "formal100"))
     parser.add_argument("inputs", nargs="+", type=Path)
     args = parser.parse_args()
     expected = PLAN["modes"][args.mode]
@@ -97,7 +97,7 @@ def main():
                 "cpu_per_game_ratio": median(b["cpu_ticks"] / a["cpu_ticks"] for a,b in pairs),
             },
         }
-    if args.mode == "heldout9" and len(groups) == 2:
+    if args.mode.startswith("heldout9") and len(groups) == 2:
         output["pooled"] = {"mean": mean(map(mean, groups)), "interval_95": interval(groups)}
     print(json.dumps(output, indent=2))
 

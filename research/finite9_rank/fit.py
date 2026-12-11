@@ -32,7 +32,8 @@ def differences(row, clip):
 
 def assess(rows, weights, margin):
     considered = [r for r in rows if r["labels"]]
-    errors, outcomes = [], []
+    errors, zero_errors, outcomes, hindsight = [], [], [], []
+    signed_correct = signed_positive = signed_total = 0
     wins = losses = ties = interventions = 0
     for row in considered:
         feature, _ = differences(row, PLAN["label_clip_pieces"])
@@ -42,6 +43,12 @@ def assess(rows, weights, margin):
         ])
         prediction = feature @ weights
         errors.extend(abs(actual - prediction))
+        zero_errors.extend(abs(actual))
+        signed = actual != 0
+        signed_correct += int(np.count_nonzero((np.sign(actual) == np.sign(prediction)) & signed))
+        signed_positive += int(np.count_nonzero(actual > 0))
+        signed_total += int(np.count_nonzero(signed))
+        hindsight.append(min(0.0, min(actual)))
         chosen = int(np.argmin(prediction))
         if prediction[chosen] < -margin:
             realized = float(actual[chosen])
@@ -56,7 +63,11 @@ def assess(rows, weights, margin):
         "sources": len(rows),
         "labeled_sources": len(considered),
         "paired_rollouts": sum(len(r["labels"][0]["costs"]) * (len(r["labels"]) - 1) for r in considered),
-        "counterfactual_labels_mae": float(mean(errors)),
+        "counterfactual_labels_mae": float(np.mean(errors)),
+        "zero_change_labels_mae": float(np.mean(zero_errors)),
+        "label_sign_agreement": [signed_correct, signed_total],
+        "keep_base_sign_agreement": [signed_positive, signed_total],
+        "hindsight_delta_on_same_rollouts": float(np.mean(hindsight)),
         "chosen_interventions": interventions,
         "intervention_win_tie_loss": [wins, ties, losses],
         "realized_delta_per_labeled_source": mean(outcomes),
@@ -68,8 +79,11 @@ def main():
     parser.add_argument("fit", type=Path)
     parser.add_argument("diagnostic", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--fit-only", action="store_true")
     args = parser.parse_args()
-    rows = {group: rows_at(getattr(args, group)) for group in ("fit", "diagnostic")}
+    rows = {"fit": rows_at(args.fit)}
+    if not args.fit_only:
+        rows["diagnostic"] = rows_at(args.diagnostic)
     columns = rows["fit"][0]["columns"]
     for group, data in rows.items():
         expected = {(task, seed) for task, seeds in PLAN["modes"][group].items() for seed in seeds}
