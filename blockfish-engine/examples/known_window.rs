@@ -17,6 +17,8 @@ use std::{
 mod challenger;
 #[path = "support/formal.rs"]
 mod formal;
+#[path = "support/route.rs"]
+mod route;
 #[path = "support/window_proof.rs"]
 mod window_proof;
 
@@ -522,7 +524,9 @@ fn main() {
     let mut game = Stacker::new(Ruleset::jstris_180().into(), cfg);
     let mode = std::env::args().nth(3);
     let probe = mode.as_deref() == Some("clearance-probe");
-    let hybrid = mode.as_deref() == Some("challenge");
+    let single = mode.as_deref() == Some("single-route");
+    let mut judge = single.then(route::Judge::new);
+    let hybrid = single || mode.as_deref() == Some("challenge");
     let mut bc = hybrid.then(challenger::baseline);
     let mut tracker = blockfish::ai::BagTracker::new();
     let mut audit_done = false;
@@ -544,7 +548,14 @@ fn main() {
         },
         certify: matches!(
             std::env::args().nth(3).as_deref(),
-            Some("certify" | "certify-high" | "clearance-probe" | "clearance-race" | "challenge")
+            Some(
+                "certify"
+                    | "certify-high"
+                    | "clearance-probe"
+                    | "clearance-race"
+                    | "challenge"
+                    | "single-route"
+            )
         ),
         gen: FastPlaceGen::new(),
         shapes: FastShapeTable::jstris_180(),
@@ -599,7 +610,11 @@ fn main() {
                 .as_mut()
                 .map(|ai| challenger::propose(ai, &snap, g, mask));
             let mut obs = snap;
+            let mut obs_mask = mask;
             loop {
+                if single {
+                    saved.clear();
+                }
                 let _proposal = match solver.choose(
                     &obs,
                     g as u16,
@@ -620,7 +635,23 @@ fn main() {
                         .as_str()
                         .unwrap(),
                 );
-                let moves = if let Some(base) = anchor_moves {
+                let moves = if let Some(j) = judge.as_mut() {
+                    let entry = j.select(
+                        &mut solver,
+                        &obs,
+                        obs_mask,
+                        g,
+                        anchor_moves.unwrap(),
+                        rec["plans"].as_array().unwrap().last().unwrap(),
+                        !path.is_empty(),
+                        turn,
+                    );
+                    if !rec["routes"].is_array() {
+                        rec["routes"] = json!([]);
+                    }
+                    rec["routes"].as_array_mut().unwrap().push(entry);
+                    j.route[0].clone()
+                } else if let Some(base) = anchor_moves {
                     let (take, same_first, verdict) = challenger::compare(
                         &solver,
                         &obs,
@@ -658,8 +689,18 @@ fn main() {
                     if hybrid {
                         anchor = Some(moves[1..].to_vec());
                     }
+                    if let Some(j) = judge.as_mut() {
+                        j.route[0].remove(0);
+                        obs_mask = route::consume(
+                            obs_mask,
+                            color_to_idx(*revealed.queue.last().unwrap()) as u8,
+                        );
+                    }
                     obs = revealed;
                     continue;
+                }
+                if let Some(j) = judge.as_mut() {
+                    j.route.remove(0);
                 }
                 if !saved.is_empty() {
                     saved.remove(0);
