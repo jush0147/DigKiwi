@@ -3,7 +3,7 @@ name: Visible 100L zero-training comparison
 on:
   push:
     branches: [research/sol-codex-local-experts]
-    paths: [research/visible100_baseline/plan.json]
+    paths: [research/visible100_baseline/plan.json, research/visible100_baseline/reveal_plan.json]
 
 permissions:
   contents: read
@@ -14,17 +14,26 @@ jobs:
     timeout-minutes: 3
     outputs:
       seeds: ${{ steps.seeds.outputs.value }}
+      reveal: ${{ steps.seeds.outputs.reveal }}
     steps:
       - uses: actions/checkout@v4
       - id: seeds
         run: |
           python3 - <<'PY'
           import json, os
-          with open("research/visible100_baseline/plan.json") as source:
+          supplement = "research/visible100_baseline/reveal_plan.json"
+          with open(os.environ["GITHUB_EVENT_PATH"]) as source:
+              event = json.load(source)
+          changed = {path for commit in event["commits"]
+                     for kind in ("added", "modified") for path in commit.get(kind, [])}
+          adaptive = supplement in changed
+          path = supplement if adaptive else "research/visible100_baseline/plan.json"
+          with open(path) as source:
               seeds = json.load(source)["github_actions_seeds"]
-          assert len(seeds) == len(set(seeds)) <= 6
+          assert len(seeds) == len(set(seeds)) <= (2 if adaptive else 6)
           with open(os.environ["GITHUB_OUTPUT"], "a") as target:
               print("value=" + json.dumps(seeds), file=target)
+              print("reveal=" + ("adaptive" if adaptive else "atomic"), file=target)
           PY
   paired:
     needs: plan
@@ -39,6 +48,7 @@ jobs:
       RUSTFLAGS: "-C target-cpu=x86-64-v3"
       CARGO_TARGET_DIR: target/visible100
       SEED: ${{ matrix.seed }}
+      REVEAL: ${{ needs.plan.outputs.reveal }}
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
@@ -52,10 +62,10 @@ jobs:
         run: |
           mkdir -p out
           lscpu > out/cpu.txt
-          python3 research/visible100_baseline/run.py out --jobs 3 --seed "$SEED"
+          python3 research/visible100_baseline/run.py out --jobs 3 --seed "$SEED" --reveal "$REVEAL"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: visible100-${{ matrix.seed }}
+          name: visible100-${{ needs.plan.outputs.reveal }}-${{ matrix.seed }}
           path: out/
           retention-days: 14

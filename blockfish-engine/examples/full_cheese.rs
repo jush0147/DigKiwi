@@ -495,17 +495,19 @@ fn legacy_spec(args: &[String]) -> Spec<'_> {
 
 fn visible100_spec(args: &[String]) -> Spec<'_> {
     assert!(
-        matches!(args.len(), 3 | 4),
-        "full_cheese --visible100 <A|B|C> <seed> [piece-cap=280]"
+        matches!(args.len(), 3..=5),
+        "full_cheese --visible100 <A|B|C> <seed> [piece-cap=280] [atomic|adaptive]"
     );
     let scope = Some(args[1].as_str());
     garbage_planning(scope);
+    let reveal = args.get(4).map_or("atomic", String::as_str);
+    assert!(matches!(reveal, "atomic" | "adaptive"));
     Spec {
         task: "100",
         seed: args[2].parse().unwrap(),
         debt: 0,
         profile: "formal",
-        reveal: "atomic",
+        reveal,
         variant: "base",
         gate: 1,
         scope,

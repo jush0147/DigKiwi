@@ -522,6 +522,7 @@ impl BeamSearcher {
         #[cfg(feature = "research-profile")]
         super::search_profile::branches(|b| {
             b.actual_remaining = actual_remaining;
+            b.root_hold_available = hold_available;
             b.planned_remaining = plan.remaining;
             b.branch_remaining = plan.branch_remaining;
             b.refill_forecast = plan.forecast_refill;

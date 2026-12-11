@@ -51,6 +51,7 @@ pub struct PhaseProfile {
 #[derive(Default, Serialize)]
 pub struct Branches {
     pub actual_remaining: u16,
+    pub root_hold_available: bool,
     pub planned_remaining: u16,
     pub branch_remaining: u16,
     pub refill_forecast: bool,

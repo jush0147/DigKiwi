@@ -1,0 +1,8 @@
+{
+  "github_actions_seeds": [
+    2428434550,
+    3142485212
+  ],
+  "policy": "A/B/C replan after the empty Hold reveals the next preview, root Hold disabled",
+  "purpose": "Paired sensitivity against atomic on two already reserved sources with the same primary engine settings."
+}
