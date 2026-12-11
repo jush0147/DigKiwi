@@ -1,6 +1,7 @@
 [
   {
-    "dev": 6,
+    "split": "dev",
+    "index": 6,
     "seed": "5929723207931678354",
     "original": 15,
     "shorter": 14,
@@ -23,7 +24,8 @@
     ]
   },
   {
-    "dev": 11,
+    "split": "dev",
+    "index": 11,
     "seed": "16736156604373760970",
     "original": 18,
     "shorter": 16,
