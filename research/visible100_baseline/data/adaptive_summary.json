@@ -1,0 +1,2483 @@
+{
+  "validation": {
+    "games": 6,
+    "locks": 1119,
+    "rotations_180": 481,
+    "empty_holds": 6
+  },
+  "scopes": {
+    "A": {
+      "games": 2,
+      "outcomes": {
+        "finished": 2
+      },
+      "score_distribution": {
+        "184": 1,
+        "187": 1
+      },
+      "score_mean": 185.5,
+      "score_median": 185.5,
+      "tail_le": {
+        "161": 0,
+        "165": 0,
+        "170": 0,
+        "175": 0,
+        "180": 0,
+        "185": 1,
+        "190": 2,
+        "200": 2
+      },
+      "cpu_seconds_per_game": {
+        "2428434550": 522.62,
+        "3142485212": 539.5
+      },
+      "peak_rss_kib_per_game": {
+        "2428434550": 10792,
+        "3142485212": 11032
+      },
+      "nondig_locks_per_game": {
+        "2428434550": 84,
+        "3142485212": 87
+      },
+      "ordinary_clears_per_game": {
+        "2428434550": 62,
+        "3142485212": 64
+      },
+      "all_locks": {
+        "locks": 371,
+        "cpu_seconds_per_lock": 2.8627868949838273,
+        "cpu_seconds_lock_p10_p50_p90": [
+          1.661408919,
+          2.913506373,
+          4.036906477
+        ],
+        "reported_nodes": 188029314,
+        "model_and_placement_work": {
+          "placement_simulations": 679810034,
+          "feature_extractions": 678368118,
+          "linear_evals": 678368118,
+          "mlp_evals": 188024627,
+          "features_with_unspawned": 627737575
+        },
+        "search_calls": 373,
+        "branch_searches": {
+          "dedicated_endgame": 23,
+          "wide_endgame": 23,
+          "final_piece_probe": 0,
+          "known_goal_before_pimc": 0,
+          "finite_pimc_skip": 0,
+          "root_pimc_worlds": 349,
+          "garbage_worlds": 349,
+          "endgame_worlds": 10
+        },
+        "phases": {
+          "prepare": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.003631042
+          },
+          "endgame_known": {
+            "placement_simulations": 2954559,
+            "feature_extractions": 2912914,
+            "linear_evals": 2912914,
+            "mlp_evals": 2912914,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 5.304706347
+          },
+          "endgame_sampled": {
+            "placement_simulations": 21153440,
+            "feature_extractions": 20402116,
+            "linear_evals": 20402116,
+            "mlp_evals": 20402116,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 35.870488436
+          },
+          "main_beam": {
+            "placement_simulations": 6110816,
+            "feature_extractions": 6106717,
+            "linear_evals": 6106717,
+            "mlp_evals": 6106717,
+            "features_with_unspawned": 5940489,
+            "cpu_seconds": 14.766006383
+          },
+          "root_pimc": {
+            "placement_simulations": 649591219,
+            "feature_extractions": 648946371,
+            "linear_evals": 648946371,
+            "mlp_evals": 158602880,
+            "features_with_unspawned": 621797086,
+            "cpu_seconds": 1006.118798877
+          },
+          "output": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.022669288
+          }
+        }
+      },
+      "midgame_by_visible": {
+        "3": {
+          "locks": 2,
+          "cpu_seconds_per_lock": 3.522313046,
+          "cpu_seconds_lock_p10_p50_p90": [
+            2.9792117092,
+            3.522313046,
+            4.0654143828
+          ],
+          "reported_nodes": 1254548,
+          "model_and_placement_work": {
+            "placement_simulations": 4874859,
+            "feature_extractions": 4872959,
+            "linear_evals": 4872959,
+            "mlp_evals": 1254548,
+            "features_with_unspawned": 4872959
+          },
+          "search_calls": 2,
+          "branch_searches": {
+            "dedicated_endgame": 0,
+            "wide_endgame": 0,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 2,
+            "garbage_worlds": 2,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 1.9138e-05
+            },
+            "endgame_known": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 31967,
+              "feature_extractions": 31967,
+              "linear_evals": 31967,
+              "mlp_evals": 31967,
+              "features_with_unspawned": 31967,
+              "cpu_seconds": 0.072240379
+            },
+            "root_pimc": {
+              "placement_simulations": 4842892,
+              "feature_extractions": 4840992,
+              "linear_evals": 4840992,
+              "mlp_evals": 1222581,
+              "features_with_unspawned": 4840992,
+              "cpu_seconds": 6.972159408
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.000164945
+            }
+          },
+          "non_dig_locks": 2,
+          "refill_locks": 2,
+          "average_cap_height": 2
+        },
+        "4": {
+          "locks": 8,
+          "cpu_seconds_per_lock": 3.072123257625,
+          "cpu_seconds_lock_p10_p50_p90": [
+            2.4591323853000002,
+            3.1977693055,
+            3.5667617636
+          ],
+          "reported_nodes": 4491567,
+          "model_and_placement_work": {
+            "placement_simulations": 17154533,
+            "feature_extractions": 17151885,
+            "linear_evals": 17151885,
+            "mlp_evals": 4491564,
+            "features_with_unspawned": 17049437
+          },
+          "search_calls": 8,
+          "branch_searches": {
+            "dedicated_endgame": 0,
+            "wide_endgame": 0,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 8,
+            "garbage_worlds": 8,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 6.8601e-05
+            },
+            "endgame_known": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 135040,
+              "feature_extractions": 135037,
+              "linear_evals": 135037,
+              "mlp_evals": 135037,
+              "features_with_unspawned": 135037,
+              "cpu_seconds": 0.31213082
+            },
+            "root_pimc": {
+              "placement_simulations": 17019493,
+              "feature_extractions": 17016848,
+              "linear_evals": 17016848,
+              "mlp_evals": 4356527,
+              "features_with_unspawned": 16914400,
+              "cpu_seconds": 24.264285086
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.000344884
+            }
+          },
+          "non_dig_locks": 6,
+          "refill_locks": 6,
+          "average_cap_height": 1.875
+        },
+        "5": {
+          "locks": 17,
+          "cpu_seconds_per_lock": 2.812874756529412,
+          "cpu_seconds_lock_p10_p50_p90": [
+            2.036844782,
+            2.879820748,
+            3.5713000314000003
+          ],
+          "reported_nodes": 7900195,
+          "model_and_placement_work": {
+            "placement_simulations": 29923981,
+            "feature_extractions": 29916243,
+            "linear_evals": 29916243,
+            "mlp_evals": 7900164,
+            "features_with_unspawned": 29034357
+          },
+          "search_calls": 17,
+          "branch_searches": {
+            "dedicated_endgame": 0,
+            "wide_endgame": 0,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 17,
+            "garbage_worlds": 17,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.000169573
+            },
+            "endgame_known": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 297288,
+              "feature_extractions": 297257,
+              "linear_evals": 297257,
+              "mlp_evals": 297257,
+              "features_with_unspawned": 295873,
+              "cpu_seconds": 0.729075915
+            },
+            "root_pimc": {
+              "placement_simulations": 29626693,
+              "feature_extractions": 29618986,
+              "linear_evals": 29618986,
+              "mlp_evals": 7602907,
+              "features_with_unspawned": 28738484,
+              "cpu_seconds": 47.088506944
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.000763561
+            }
+          },
+          "non_dig_locks": 9,
+          "refill_locks": 7,
+          "average_cap_height": 2.3529411764705883
+        },
+        "6": {
+          "locks": 35,
+          "cpu_seconds_per_lock": 2.9618033638285715,
+          "cpu_seconds_lock_p10_p50_p90": [
+            2.1890390944,
+            2.92718701,
+            3.8680411975999998
+          ],
+          "reported_nodes": 17353095,
+          "model_and_placement_work": {
+            "placement_simulations": 67328011,
+            "feature_extractions": 67302240,
+            "linear_evals": 67302240,
+            "mlp_evals": 17353018,
+            "features_with_unspawned": 63104473
+          },
+          "search_calls": 35,
+          "branch_searches": {
+            "dedicated_endgame": 0,
+            "wide_endgame": 0,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 35,
+            "garbage_worlds": 35,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.00032525
+            },
+            "endgame_known": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 609862,
+              "feature_extractions": 609785,
+              "linear_evals": 609785,
+              "mlp_evals": 609785,
+              "features_with_unspawned": 589519,
+              "cpu_seconds": 1.458485976
+            },
+            "root_pimc": {
+              "placement_simulations": 66718149,
+              "feature_extractions": 66692455,
+              "linear_evals": 66692455,
+              "mlp_evals": 16743233,
+              "features_with_unspawned": 62514954,
+              "cpu_seconds": 102.20196911
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.001622224
+            }
+          },
+          "non_dig_locks": 20,
+          "refill_locks": 17,
+          "average_cap_height": 2.6
+        },
+        "7": {
+          "locks": 51,
+          "cpu_seconds_per_lock": 2.902149878607843,
+          "cpu_seconds_lock_p10_p50_p90": [
+            1.946876077,
+            2.891888904,
+            3.738540245
+          ],
+          "reported_nodes": 24179976,
+          "model_and_placement_work": {
+            "placement_simulations": 93562191,
+            "feature_extractions": 93498608,
+            "linear_evals": 93498608,
+            "mlp_evals": 24179574,
+            "features_with_unspawned": 87851740
+          },
+          "search_calls": 51,
+          "branch_searches": {
+            "dedicated_endgame": 0,
+            "wide_endgame": 0,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 51,
+            "garbage_worlds": 51,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.00051201
+            },
+            "endgame_known": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 878176,
+              "feature_extractions": 877935,
+              "linear_evals": 877935,
+              "mlp_evals": 877935,
+              "features_with_unspawned": 836975,
+              "cpu_seconds": 2.108502912
+            },
+            "root_pimc": {
+              "placement_simulations": 92684015,
+              "feature_extractions": 92620673,
+              "linear_evals": 92620673,
+              "mlp_evals": 23301639,
+              "features_with_unspawned": 87014765,
+              "cpu_seconds": 145.896295541
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.003269859
+            }
+          },
+          "non_dig_locks": 19,
+          "refill_locks": 17,
+          "average_cap_height": 2.627450980392157
+        },
+        "8": {
+          "locks": 92,
+          "cpu_seconds_per_lock": 2.956708201326087,
+          "cpu_seconds_lock_p10_p50_p90": [
+            1.917461249,
+            2.9187511975,
+            3.9671407813000004
+          ],
+          "reported_nodes": 43837859,
+          "model_and_placement_work": {
+            "placement_simulations": 175178904,
+            "feature_extractions": 174975291,
+            "linear_evals": 174975291,
+            "mlp_evals": 43836924,
+            "features_with_unspawned": 168816442
+          },
+          "search_calls": 92,
+          "branch_searches": {
+            "dedicated_endgame": 0,
+            "wide_endgame": 0,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 92,
+            "garbage_worlds": 92,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.000898038
+            },
+            "endgame_known": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 1593953,
+              "feature_extractions": 1593159,
+              "linear_evals": 1593159,
+              "mlp_evals": 1593159,
+              "features_with_unspawned": 1549820,
+              "cpu_seconds": 3.805649724
+            },
+            "root_pimc": {
+              "placement_simulations": 173584951,
+              "feature_extractions": 173382132,
+              "linear_evals": 173382132,
+              "mlp_evals": 42243765,
+              "features_with_unspawned": 167266622,
+              "cpu_seconds": 268.201961375
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.006730431
+            }
+          },
+          "non_dig_locks": 43,
+          "refill_locks": 29,
+          "average_cap_height": 2.9239130434782608
+        },
+        "9": {
+          "locks": 143,
+          "cpu_seconds_per_lock": 2.9215927334265737,
+          "cpu_seconds_lock_p10_p50_p90": [
+            1.5723489686,
+            2.957018232,
+            4.2577641072
+          ],
+          "reported_nodes": 65696950,
+          "model_and_placement_work": {
+            "placement_simulations": 267679556,
+            "feature_extractions": 267335862,
+            "linear_evals": 267335862,
+            "mlp_evals": 65693805,
+            "features_with_unspawned": 257008167
+          },
+          "search_calls": 145,
+          "branch_searches": {
+            "dedicated_endgame": 0,
+            "wide_endgame": 0,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 144,
+            "garbage_worlds": 144,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.001453157
+            },
+            "endgame_known": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 2564530,
+              "feature_extractions": 2561577,
+              "linear_evals": 2561577,
+              "mlp_evals": 2561577,
+              "features_with_unspawned": 2501298,
+              "cpu_seconds": 6.279920657
+            },
+            "root_pimc": {
+              "placement_simulations": 265115026,
+              "feature_extractions": 264774285,
+              "linear_evals": 264774285,
+              "mlp_evals": 63132228,
+              "features_with_unspawned": 254506869,
+              "cpu_seconds": 411.493621413
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.009773384
+            }
+          },
+          "non_dig_locks": 65,
+          "refill_locks": 0,
+          "average_cap_height": 3.3076923076923075
+        }
+      },
+      "endgame": {
+        "locks": 23,
+        "cpu_seconds_per_lock": 1.7902512208695651,
+        "cpu_seconds_lock_p10_p50_p90": [
+          0.014765306600000012,
+          0.344361775,
+          5.3432082364
+        ],
+        "reported_nodes": 23315124,
+        "model_and_placement_work": {
+          "placement_simulations": 24107999,
+          "feature_extractions": 23315030,
+          "linear_evals": 23315030,
+          "mlp_evals": 23315030,
+          "features_with_unspawned": 0
+        },
+        "search_calls": 23,
+        "branch_searches": {
+          "dedicated_endgame": 23,
+          "wide_endgame": 23,
+          "final_piece_probe": 0,
+          "known_goal_before_pimc": 0,
+          "finite_pimc_skip": 0,
+          "root_pimc_worlds": 0,
+          "garbage_worlds": 0,
+          "endgame_worlds": 10
+        },
+        "phases": {
+          "prepare": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.000185275
+          },
+          "endgame_known": {
+            "placement_simulations": 2954559,
+            "feature_extractions": 2912914,
+            "linear_evals": 2912914,
+            "mlp_evals": 2912914,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 5.304706347
+          },
+          "endgame_sampled": {
+            "placement_simulations": 21153440,
+            "feature_extractions": 20402116,
+            "linear_evals": 20402116,
+            "mlp_evals": 20402116,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 35.870488436
+          },
+          "main_beam": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.0
+          },
+          "root_pimc": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.0
+          },
+          "output": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.0
+          }
+        }
+      }
+    },
+    "B": {
+      "games": 2,
+      "outcomes": {
+        "finished": 2
+      },
+      "score_distribution": {
+        "185": 2
+      },
+      "score_mean": 185,
+      "score_median": 185.0,
+      "tail_le": {
+        "161": 0,
+        "165": 0,
+        "170": 0,
+        "175": 0,
+        "180": 0,
+        "185": 2,
+        "190": 2,
+        "200": 2
+      },
+      "cpu_seconds_per_game": {
+        "2428434550": 402.86,
+        "3142485212": 391.0
+      },
+      "peak_rss_kib_per_game": {
+        "2428434550": 11132,
+        "3142485212": 10712
+      },
+      "nondig_locks_per_game": {
+        "2428434550": 85,
+        "3142485212": 85
+      },
+      "ordinary_clears_per_game": {
+        "2428434550": 63,
+        "3142485212": 63
+      },
+      "all_locks": {
+        "locks": 370,
+        "cpu_seconds_per_lock": 2.145530632437838,
+        "cpu_seconds_lock_p10_p50_p90": [
+          0.5651047311999999,
+          2.2118704605,
+          3.2609062923
+        ],
+        "reported_nodes": 185552959,
+        "model_and_placement_work": {
+          "placement_simulations": 666639848,
+          "feature_extractions": 665638340,
+          "linear_evals": 665638340,
+          "mlp_evals": 185486678,
+          "features_with_unspawned": 0
+        },
+        "search_calls": 372,
+        "branch_searches": {
+          "dedicated_endgame": 25,
+          "wide_endgame": 25,
+          "final_piece_probe": 0,
+          "known_goal_before_pimc": 18,
+          "finite_pimc_skip": 0,
+          "root_pimc_worlds": 328,
+          "garbage_worlds": 0,
+          "endgame_worlds": 11
+        },
+        "phases": {
+          "prepare": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.002913725
+          },
+          "endgame_known": {
+            "placement_simulations": 3228267,
+            "feature_extractions": 3224603,
+            "linear_evals": 3224603,
+            "mlp_evals": 3224603,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 5.925037309
+          },
+          "endgame_sampled": {
+            "placement_simulations": 21182093,
+            "feature_extractions": 20616386,
+            "linear_evals": 20616386,
+            "mlp_evals": 20616386,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 36.105706344
+          },
+          "main_beam": {
+            "placement_simulations": 5982909,
+            "feature_extractions": 5980087,
+            "linear_evals": 5980087,
+            "mlp_evals": 5980087,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 10.917855814
+          },
+          "root_pimc": {
+            "placement_simulations": 636246579,
+            "feature_extractions": 635817264,
+            "linear_evals": 635817264,
+            "mlp_evals": 155665602,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 740.870842273
+          },
+          "output": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.017410621
+          }
+        }
+      },
+      "midgame_by_visible": {
+        "3": {
+          "locks": 5,
+          "cpu_seconds_per_lock": 0.0268142016,
+          "cpu_seconds_lock_p10_p50_p90": [
+            0.0235857854,
+            0.025357938,
+            0.031225468
+          ],
+          "reported_nodes": 78654,
+          "model_and_placement_work": {
+            "placement_simulations": 78654,
+            "feature_extractions": 78320,
+            "linear_evals": 78320,
+            "mlp_evals": 78320,
+            "features_with_unspawned": 0
+          },
+          "search_calls": 5,
+          "branch_searches": {
+            "dedicated_endgame": 0,
+            "wide_endgame": 0,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 5,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 0,
+            "garbage_worlds": 0,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 3.5592e-05
+            },
+            "endgame_known": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 78654,
+              "feature_extractions": 78320,
+              "linear_evals": 78320,
+              "mlp_evals": 78320,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.133641351
+            },
+            "root_pimc": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.000333845
+            }
+          },
+          "non_dig_locks": 3,
+          "refill_locks": 4,
+          "average_cap_height": 2.6
+        },
+        "4": {
+          "locks": 12,
+          "cpu_seconds_per_lock": 0.5186236458333333,
+          "cpu_seconds_lock_p10_p50_p90": [
+            0.0263916262,
+            0.030119986,
+            1.9496299557
+          ],
+          "reported_nodes": 1566590,
+          "model_and_placement_work": {
+            "placement_simulations": 5402366,
+            "feature_extractions": 5390115,
+            "linear_evals": 5390115,
+            "mlp_evals": 1559400,
+            "features_with_unspawned": 0
+          },
+          "search_calls": 12,
+          "branch_searches": {
+            "dedicated_endgame": 0,
+            "wide_endgame": 0,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 9,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 3,
+            "garbage_worlds": 0,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 8.4996e-05
+            },
+            "endgame_known": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 200014,
+              "feature_extractions": 199864,
+              "linear_evals": 199864,
+              "mlp_evals": 199864,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.34650896
+            },
+            "root_pimc": {
+              "placement_simulations": 5202352,
+              "feature_extractions": 5190251,
+              "linear_evals": 5190251,
+              "mlp_evals": 1359536,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 5.876244173
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.000486684
+            }
+          },
+          "non_dig_locks": 10,
+          "refill_locks": 8,
+          "average_cap_height": 1.9166666666666667
+        },
+        "5": {
+          "locks": 15,
+          "cpu_seconds_per_lock": 1.6036789712,
+          "cpu_seconds_lock_p10_p50_p90": [
+            0.0350319648,
+            1.961611711,
+            2.396763163
+          ],
+          "reported_nodes": 5351834,
+          "model_and_placement_work": {
+            "placement_simulations": 21037715,
+            "feature_extractions": 21003186,
+            "linear_evals": 21003186,
+            "mlp_evals": 5328587,
+            "features_with_unspawned": 0
+          },
+          "search_calls": 15,
+          "branch_searches": {
+            "dedicated_endgame": 0,
+            "wide_endgame": 0,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 3,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 12,
+            "garbage_worlds": 0,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.000115642
+            },
+            "endgame_known": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 245299,
+              "feature_extractions": 245284,
+              "linear_evals": 245284,
+              "mlp_evals": 245284,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.440306019
+            },
+            "root_pimc": {
+              "placement_simulations": 20792416,
+              "feature_extractions": 20757902,
+              "linear_evals": 20757902,
+              "mlp_evals": 5083303,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 23.613612405
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.000897181
+            }
+          },
+          "non_dig_locks": 5,
+          "refill_locks": 5,
+          "average_cap_height": 2.1333333333333333
+        },
+        "6": {
+          "locks": 35,
+          "cpu_seconds_per_lock": 2.1201261118857144,
+          "cpu_seconds_lock_p10_p50_p90": [
+            1.4365897158,
+            2.14444676,
+            2.9360948078
+          ],
+          "reported_nodes": 16430278,
+          "model_and_placement_work": {
+            "placement_simulations": 63707112,
+            "feature_extractions": 63665007,
+            "linear_evals": 63665007,
+            "mlp_evals": 16406655,
+            "features_with_unspawned": 0
+          },
+          "search_calls": 35,
+          "branch_searches": {
+            "dedicated_endgame": 0,
+            "wide_endgame": 0,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 1,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 33,
+            "garbage_worlds": 0,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.000264653
+            },
+            "endgame_known": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 580133,
+              "feature_extractions": 580131,
+              "linear_evals": 580131,
+              "mlp_evals": 580131,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 1.050573409
+            },
+            "root_pimc": {
+              "placement_simulations": 63126979,
+              "feature_extractions": 63084876,
+              "linear_evals": 63084876,
+              "mlp_evals": 15826524,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 73.151384699
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.001544571
+            }
+          },
+          "non_dig_locks": 20,
+          "refill_locks": 15,
+          "average_cap_height": 2.4857142857142858
+        },
+        "7": {
+          "locks": 49,
+          "cpu_seconds_per_lock": 2.234963935877551,
+          "cpu_seconds_lock_p10_p50_p90": [
+            1.3283909356,
+            2.210159146,
+            3.1414009188
+          ],
+          "reported_nodes": 23988156,
+          "model_and_placement_work": {
+            "placement_simulations": 93526591,
+            "feature_extractions": 93509853,
+            "linear_evals": 93509853,
+            "mlp_evals": 23980480,
+            "features_with_unspawned": 0
+          },
+          "search_calls": 49,
+          "branch_searches": {
+            "dedicated_endgame": 0,
+            "wide_endgame": 0,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 49,
+            "garbage_worlds": 0,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.00037142
+            },
+            "endgame_known": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 854538,
+              "feature_extractions": 854538,
+              "linear_evals": 854538,
+              "mlp_evals": 854538,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 1.549979851
+            },
+            "root_pimc": {
+              "placement_simulations": 92672053,
+              "feature_extractions": 92655315,
+              "linear_evals": 92655315,
+              "mlp_evals": 23125942,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 107.959755137
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.002228651
+            }
+          },
+          "non_dig_locks": 19,
+          "refill_locks": 14,
+          "average_cap_height": 2.6530612244897958
+        },
+        "8": {
+          "locks": 86,
+          "cpu_seconds_per_lock": 2.343592495767442,
+          "cpu_seconds_lock_p10_p50_p90": [
+            1.7340581965,
+            2.2636721504999997,
+            3.142873189
+          ],
+          "reported_nodes": 43673523,
+          "model_and_placement_work": {
+            "placement_simulations": 172055406,
+            "feature_extractions": 172029543,
+            "linear_evals": 172029543,
+            "mlp_evals": 43672056,
+            "features_with_unspawned": 0
+          },
+          "search_calls": 87,
+          "branch_searches": {
+            "dedicated_endgame": 0,
+            "wide_endgame": 0,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 87,
+            "garbage_worlds": 0,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.000649241
+            },
+            "endgame_known": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 1498319,
+              "feature_extractions": 1498235,
+              "linear_evals": 1498235,
+              "mlp_evals": 1498235,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 2.732993899
+            },
+            "root_pimc": {
+              "placement_simulations": 170557087,
+              "feature_extractions": 170531308,
+              "linear_evals": 170531308,
+              "mlp_evals": 42173821,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 198.809553901
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.004207309
+            }
+          },
+          "non_dig_locks": 42,
+          "refill_locks": 35,
+          "average_cap_height": 2.8255813953488373
+        },
+        "9": {
+          "locks": 143,
+          "cpu_seconds_per_lock": 2.3505987844475524,
+          "cpu_seconds_lock_p10_p50_p90": [
+            1.4820839888000001,
+            2.340854258,
+            3.2486009996
+          ],
+          "reported_nodes": 70622790,
+          "model_and_placement_work": {
+            "placement_simulations": 286421644,
+            "feature_extractions": 286121327,
+            "linear_evals": 286121327,
+            "mlp_evals": 70620191,
+            "features_with_unspawned": 0
+          },
+          "search_calls": 144,
+          "branch_searches": {
+            "dedicated_endgame": 0,
+            "wide_endgame": 0,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 144,
+            "garbage_worlds": 0,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.001205446
+            },
+            "endgame_known": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 2525952,
+              "feature_extractions": 2523715,
+              "linear_evals": 2523715,
+              "mlp_evals": 2523715,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 4.663852325
+            },
+            "root_pimc": {
+              "placement_simulations": 283895692,
+              "feature_extractions": 283597612,
+              "linear_evals": 283597612,
+              "mlp_evals": 68096476,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 331.460291958
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.00771238
+            }
+          },
+          "non_dig_locks": 64,
+          "refill_locks": 0,
+          "average_cap_height": 3.3986013986013988
+        }
+      },
+      "endgame": {
+        "locks": 25,
+        "cpu_seconds_per_lock": 1.6812546836,
+        "cpu_seconds_lock_p10_p50_p90": [
+          0.0821203444,
+          0.292274925,
+          4.0420128444
+        ],
+        "reported_nodes": 23841134,
+        "model_and_placement_work": {
+          "placement_simulations": 24410360,
+          "feature_extractions": 23840989,
+          "linear_evals": 23840989,
+          "mlp_evals": 23840989,
+          "features_with_unspawned": 0
+        },
+        "search_calls": 25,
+        "branch_searches": {
+          "dedicated_endgame": 25,
+          "wide_endgame": 25,
+          "final_piece_probe": 0,
+          "known_goal_before_pimc": 0,
+          "finite_pimc_skip": 0,
+          "root_pimc_worlds": 0,
+          "garbage_worlds": 0,
+          "endgame_worlds": 11
+        },
+        "phases": {
+          "prepare": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.000186735
+          },
+          "endgame_known": {
+            "placement_simulations": 3228267,
+            "feature_extractions": 3224603,
+            "linear_evals": 3224603,
+            "mlp_evals": 3224603,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 5.925037309
+          },
+          "endgame_sampled": {
+            "placement_simulations": 21182093,
+            "feature_extractions": 20616386,
+            "linear_evals": 20616386,
+            "mlp_evals": 20616386,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 36.105706344
+          },
+          "main_beam": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.0
+          },
+          "root_pimc": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.0
+          },
+          "output": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.0
+          }
+        }
+      }
+    },
+    "C": {
+      "games": 2,
+      "outcomes": {
+        "finished": 2
+      },
+      "score_distribution": {
+        "188": 1,
+        "190": 1
+      },
+      "score_mean": 189,
+      "score_median": 189.0,
+      "tail_le": {
+        "161": 0,
+        "165": 0,
+        "170": 0,
+        "175": 0,
+        "180": 0,
+        "185": 0,
+        "190": 2,
+        "200": 2
+      },
+      "cpu_seconds_per_game": {
+        "2428434550": 839.58,
+        "3142485212": 788.15
+      },
+      "peak_rss_kib_per_game": {
+        "2428434550": 9216,
+        "3142485212": 8980
+      },
+      "nondig_locks_per_game": {
+        "2428434550": 90,
+        "3142485212": 88
+      },
+      "ordinary_clears_per_game": {
+        "2428434550": 64,
+        "3142485212": 64
+      },
+      "all_locks": {
+        "locks": 378,
+        "cpu_seconds_per_lock": 4.306119837616402,
+        "cpu_seconds_lock_p10_p50_p90": [
+          1.6693043739000002,
+          4.4381870590000005,
+          6.793960081600001
+        ],
+        "reported_nodes": 802325308,
+        "model_and_placement_work": {
+          "placement_simulations": 813699042,
+          "feature_extractions": 802092402,
+          "linear_evals": 802092402,
+          "mlp_evals": 802092402,
+          "features_with_unspawned": 0
+        },
+        "search_calls": 380,
+        "branch_searches": {
+          "dedicated_endgame": 380,
+          "wide_endgame": 380,
+          "final_piece_probe": 0,
+          "known_goal_before_pimc": 0,
+          "finite_pimc_skip": 0,
+          "root_pimc_worlds": 0,
+          "garbage_worlds": 0,
+          "endgame_worlds": 343
+        },
+        "phases": {
+          "prepare": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.00339694
+          },
+          "endgame_known": {
+            "placement_simulations": 57037631,
+            "feature_extractions": 56788906,
+            "linear_evals": 56788906,
+            "mlp_evals": 56788906,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 119.229284002
+          },
+          "endgame_sampled": {
+            "placement_simulations": 756661411,
+            "feature_extractions": 745303496,
+            "linear_evals": 745303496,
+            "mlp_evals": 745303496,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 1508.473092011
+          },
+          "main_beam": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.0
+          },
+          "root_pimc": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.0
+          },
+          "output": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.0
+          }
+        }
+      },
+      "midgame_by_visible": {
+        "3": {
+          "locks": 11,
+          "cpu_seconds_per_lock": 0.18720189045454547,
+          "cpu_seconds_lock_p10_p50_p90": [
+            0.166460143,
+            0.190245359,
+            0.207843698
+          ],
+          "reported_nodes": 1095072,
+          "model_and_placement_work": {
+            "placement_simulations": 1195428,
+            "feature_extractions": 1095072,
+            "linear_evals": 1095072,
+            "mlp_evals": 1095072,
+            "features_with_unspawned": 0
+          },
+          "search_calls": 11,
+          "branch_searches": {
+            "dedicated_endgame": 11,
+            "wide_endgame": 11,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 0,
+            "garbage_worlds": 0,
+            "endgame_worlds": 0
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 7.9626e-05
+            },
+            "endgame_known": {
+              "placement_simulations": 1195428,
+              "feature_extractions": 1095072,
+              "linear_evals": 1095072,
+              "mlp_evals": 1095072,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 2.058936723
+            },
+            "endgame_sampled": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "main_beam": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "root_pimc": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            }
+          },
+          "non_dig_locks": 5,
+          "refill_locks": 11,
+          "average_cap_height": 2.5454545454545454
+        },
+        "4": {
+          "locks": 9,
+          "cpu_seconds_per_lock": 0.9046379880000001,
+          "cpu_seconds_lock_p10_p50_p90": [
+            0.2238313898,
+            0.312805935,
+            2.186742262
+          ],
+          "reported_nodes": 4158293,
+          "model_and_placement_work": {
+            "placement_simulations": 4366931,
+            "feature_extractions": 4158293,
+            "linear_evals": 4158293,
+            "mlp_evals": 4158293,
+            "features_with_unspawned": 0
+          },
+          "search_calls": 9,
+          "branch_searches": {
+            "dedicated_endgame": 9,
+            "wide_endgame": 9,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 0,
+            "garbage_worlds": 0,
+            "endgame_worlds": 3
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 7.7007e-05
+            },
+            "endgame_known": {
+              "placement_simulations": 1128798,
+              "feature_extractions": 1126709,
+              "linear_evals": 1126709,
+              "mlp_evals": 1126709,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 2.25022867
+            },
+            "endgame_sampled": {
+              "placement_simulations": 3238133,
+              "feature_extractions": 3031584,
+              "linear_evals": 3031584,
+              "mlp_evals": 3031584,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 5.891269522
+            },
+            "main_beam": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "root_pimc": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            }
+          },
+          "non_dig_locks": 4,
+          "refill_locks": 3,
+          "average_cap_height": 2.7777777777777777
+        },
+        "5": {
+          "locks": 16,
+          "cpu_seconds_per_lock": 2.1937040685625,
+          "cpu_seconds_lock_p10_p50_p90": [
+            0.276855568,
+            2.4572834830000003,
+            3.573125315
+          ],
+          "reported_nodes": 17928487,
+          "model_and_placement_work": {
+            "placement_simulations": 18688385,
+            "feature_extractions": 17928487,
+            "linear_evals": 17928487,
+            "mlp_evals": 17928487,
+            "features_with_unspawned": 0
+          },
+          "search_calls": 16,
+          "branch_searches": {
+            "dedicated_endgame": 16,
+            "wide_endgame": 16,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 0,
+            "garbage_worlds": 0,
+            "endgame_worlds": 12
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.000132103
+            },
+            "endgame_known": {
+              "placement_simulations": 1954764,
+              "feature_extractions": 1952407,
+              "linear_evals": 1952407,
+              "mlp_evals": 1952407,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 3.9702525
+            },
+            "endgame_sampled": {
+              "placement_simulations": 16733621,
+              "feature_extractions": 15976080,
+              "linear_evals": 15976080,
+              "mlp_evals": 15976080,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 31.128572592
+            },
+            "main_beam": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "root_pimc": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            }
+          },
+          "non_dig_locks": 8,
+          "refill_locks": 7,
+          "average_cap_height": 2.625
+        },
+        "6": {
+          "locks": 30,
+          "cpu_seconds_per_lock": 3.6409935916333334,
+          "cpu_seconds_lock_p10_p50_p90": [
+            2.5373998372,
+            3.6717268905,
+            4.9718110888
+          ],
+          "reported_nodes": 54313032,
+          "model_and_placement_work": {
+            "placement_simulations": 56012975,
+            "feature_extractions": 54313032,
+            "linear_evals": 54313032,
+            "mlp_evals": 54313032,
+            "features_with_unspawned": 0
+          },
+          "search_calls": 30,
+          "branch_searches": {
+            "dedicated_endgame": 30,
+            "wide_endgame": 30,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 0,
+            "garbage_worlds": 0,
+            "endgame_worlds": 28
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.000248427
+            },
+            "endgame_known": {
+              "placement_simulations": 4168368,
+              "feature_extractions": 4168272,
+              "linear_evals": 4168272,
+              "mlp_evals": 4168272,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 8.632381861
+            },
+            "endgame_sampled": {
+              "placement_simulations": 51844607,
+              "feature_extractions": 50144760,
+              "linear_evals": 50144760,
+              "mlp_evals": 50144760,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 100.596555607
+            },
+            "main_beam": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "root_pimc": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            }
+          },
+          "non_dig_locks": 15,
+          "refill_locks": 13,
+          "average_cap_height": 2.5
+        },
+        "7": {
+          "locks": 55,
+          "cpu_seconds_per_lock": 4.407324713018181,
+          "cpu_seconds_lock_p10_p50_p90": [
+            3.2378907952,
+            4.211901795,
+            5.974469070800001
+          ],
+          "reported_nodes": 120668133,
+          "model_and_placement_work": {
+            "placement_simulations": 123573080,
+            "feature_extractions": 120668042,
+            "linear_evals": 120668042,
+            "mlp_evals": 120668042,
+            "features_with_unspawned": 0
+          },
+          "search_calls": 55,
+          "branch_searches": {
+            "dedicated_endgame": 55,
+            "wide_endgame": 55,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 0,
+            "garbage_worlds": 0,
+            "endgame_worlds": 55
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.00049429
+            },
+            "endgame_known": {
+              "placement_simulations": 8149766,
+              "feature_extractions": 8149761,
+              "linear_evals": 8149761,
+              "mlp_evals": 8149761,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 17.097649969
+            },
+            "endgame_sampled": {
+              "placement_simulations": 115423314,
+              "feature_extractions": 112518281,
+              "linear_evals": 112518281,
+              "mlp_evals": 112518281,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 225.303617332
+            },
+            "main_beam": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "root_pimc": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            }
+          },
+          "non_dig_locks": 27,
+          "refill_locks": 21,
+          "average_cap_height": 2.7818181818181817
+        },
+        "8": {
+          "locks": 88,
+          "cpu_seconds_per_lock": 4.968890811238636,
+          "cpu_seconds_lock_p10_p50_p90": [
+            3.1991582678,
+            4.7241601075,
+            6.944574759
+          ],
+          "reported_nodes": 212968275,
+          "model_and_placement_work": {
+            "placement_simulations": 215887708,
+            "feature_extractions": 212956720,
+            "linear_evals": 212956720,
+            "mlp_evals": 212956720,
+            "features_with_unspawned": 0
+          },
+          "search_calls": 88,
+          "branch_searches": {
+            "dedicated_endgame": 88,
+            "wide_endgame": 88,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 0,
+            "garbage_worlds": 0,
+            "endgame_worlds": 88
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.000837855
+            },
+            "endgame_known": {
+              "placement_simulations": 14109875,
+              "feature_extractions": 14108986,
+              "linear_evals": 14108986,
+              "mlp_evals": 14108986,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 30.22960191
+            },
+            "endgame_sampled": {
+              "placement_simulations": 201777833,
+              "feature_extractions": 198847734,
+              "linear_evals": 198847734,
+              "mlp_evals": 198847734,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 407.030143575
+            },
+            "main_beam": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "root_pimc": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            }
+          },
+          "non_dig_locks": 39,
+          "refill_locks": 26,
+          "average_cap_height": 2.9886363636363638
+        },
+        "9": {
+          "locks": 145,
+          "cpu_seconds_per_lock": 5.245763533820689,
+          "cpu_seconds_lock_p10_p50_p90": [
+            3.1401338916,
+            4.997860145,
+            7.5863475519999986
+          ],
+          "reported_nodes": 372560215,
+          "model_and_placement_work": {
+            "placement_simulations": 374840151,
+            "feature_extractions": 372339011,
+            "linear_evals": 372339011,
+            "mlp_evals": 372339011,
+            "features_with_unspawned": 0
+          },
+          "search_calls": 147,
+          "branch_searches": {
+            "dedicated_endgame": 147,
+            "wide_endgame": 147,
+            "final_piece_probe": 0,
+            "known_goal_before_pimc": 0,
+            "finite_pimc_skip": 0,
+            "root_pimc_worlds": 0,
+            "garbage_worlds": 0,
+            "endgame_worlds": 147
+          },
+          "phases": {
+            "prepare": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.001354269
+            },
+            "endgame_known": {
+              "placement_simulations": 23594395,
+              "feature_extractions": 23567318,
+              "linear_evals": 23567318,
+              "mlp_evals": 23567318,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 50.221518866
+            },
+            "endgame_sampled": {
+              "placement_simulations": 351245756,
+              "feature_extractions": 348771693,
+              "linear_evals": 348771693,
+              "mlp_evals": 348771693,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 710.409912663
+            },
+            "main_beam": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "root_pimc": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            },
+            "output": {
+              "placement_simulations": 0,
+              "feature_extractions": 0,
+              "linear_evals": 0,
+              "mlp_evals": 0,
+              "features_with_unspawned": 0,
+              "cpu_seconds": 0.0
+            }
+          },
+          "non_dig_locks": 70,
+          "refill_locks": 0,
+          "average_cap_height": 3.5448275862068965
+        }
+      },
+      "endgame": {
+        "locks": 24,
+        "cpu_seconds_per_lock": 1.3700958365416667,
+        "cpu_seconds_lock_p10_p50_p90": [
+          0.020112593200000018,
+          0.31182861,
+          3.8034830182999997
+        ],
+        "reported_nodes": 18633801,
+        "model_and_placement_work": {
+          "placement_simulations": 19134384,
+          "feature_extractions": 18633745,
+          "linear_evals": 18633745,
+          "mlp_evals": 18633745,
+          "features_with_unspawned": 0
+        },
+        "search_calls": 24,
+        "branch_searches": {
+          "dedicated_endgame": 24,
+          "wide_endgame": 24,
+          "final_piece_probe": 0,
+          "known_goal_before_pimc": 0,
+          "finite_pimc_skip": 0,
+          "root_pimc_worlds": 0,
+          "garbage_worlds": 0,
+          "endgame_worlds": 10
+        },
+        "phases": {
+          "prepare": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.000173363
+          },
+          "endgame_known": {
+            "placement_simulations": 2736237,
+            "feature_extractions": 2620381,
+            "linear_evals": 2620381,
+            "mlp_evals": 2620381,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 4.768713503
+          },
+          "endgame_sampled": {
+            "placement_simulations": 16398147,
+            "feature_extractions": 16013364,
+            "linear_evals": 16013364,
+            "mlp_evals": 16013364,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 28.11302072
+          },
+          "main_beam": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.0
+          },
+          "root_pimc": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.0
+          },
+          "output": {
+            "placement_simulations": 0,
+            "feature_extractions": 0,
+            "linear_evals": 0,
+            "mlp_evals": 0,
+            "features_with_unspawned": 0,
+            "cpu_seconds": 0.0
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "B-A": {
+      "n": 2,
+      "both_finished": 2,
+      "first_changed_input_by_seed": {
+        "2428434550": {
+          "lock": 1,
+          "visible": 9
+        },
+        "3142485212": {
+          "lock": 1,
+          "visible": 9
+        }
+      },
+      "ratios_by_seed": {
+        "2428434550": {
+          "game_cpu": 0.7708468868393862,
+          "cpu_per_lock": 0.7666801469105246,
+          "peak_rss": 1.031504818383988,
+          "control_cpu_seconds": 522.62,
+          "candidate_cpu_seconds": 402.86
+        },
+        "3142485212": {
+          "game_cpu": 0.7247451343836886,
+          "cpu_per_lock": 0.7325802169175664,
+          "peak_rss": 0.9709934735315446,
+          "control_cpu_seconds": 539.5,
+          "candidate_cpu_seconds": 391.0
+        }
+      },
+      "median_ratio": {
+        "game_cpu": 0.7477960106115373,
+        "cpu_per_lock": 0.7496301819140454,
+        "peak_rss": 1.0012491459577664
+      },
+      "score_delta": {
+        "2428434550": 1,
+        "3142485212": -2
+      },
+      "mean": -0.5,
+      "median": -0.5,
+      "interval_95": [
+        -2,
+        1
+      ],
+      "win_tie_loss": [
+        1,
+        0,
+        1
+      ],
+      "sign_p": 1.0,
+      "cumulative_deltas": {
+        "9": -1.5,
+        "25": -0.5,
+        "50": 0,
+        "75": 0,
+        "91": -1.5,
+        "100": -0.5
+      },
+      "nondig_delta": -0.5,
+      "ordinary_clear_delta": 0
+    },
+    "C-B": {
+      "n": 2,
+      "both_finished": 2,
+      "first_changed_input_by_seed": {
+        "2428434550": {
+          "lock": 1,
+          "visible": 9
+        },
+        "3142485212": {
+          "lock": 3,
+          "visible": 8
+        }
+      },
+      "ratios_by_seed": {
+        "2428434550": {
+          "game_cpu": 2.0840490492975228,
+          "cpu_per_lock": 2.0292056532633773,
+          "peak_rss": 0.8278835788717211,
+          "control_cpu_seconds": 402.86,
+          "candidate_cpu_seconds": 839.58
+        },
+        "3142485212": {
+          "game_cpu": 2.0157289002557546,
+          "cpu_per_lock": 1.9835630135495457,
+          "peak_rss": 0.8383121732636296,
+          "control_cpu_seconds": 391.0,
+          "candidate_cpu_seconds": 788.15
+        }
+      },
+      "median_ratio": {
+        "game_cpu": 2.0498889747766387,
+        "cpu_per_lock": 2.0063843334064613,
+        "peak_rss": 0.8330978760676754
+      },
+      "score_delta": {
+        "2428434550": 5,
+        "3142485212": 3
+      },
+      "mean": 4,
+      "median": 4.0,
+      "interval_95": [
+        3,
+        5
+      ],
+      "win_tie_loss": [
+        0,
+        0,
+        2
+      ],
+      "sign_p": 0.5,
+      "cumulative_deltas": {
+        "9": 1,
+        "25": 5,
+        "50": 2.5,
+        "75": 1.5,
+        "91": 3.5,
+        "100": 4
+      },
+      "nondig_delta": 4,
+      "ordinary_clear_delta": 1
+    },
+    "C-A": {
+      "n": 2,
+      "both_finished": 2,
+      "first_changed_input_by_seed": {
+        "2428434550": {
+          "lock": 6,
+          "visible": 5
+        },
+        "3142485212": {
+          "lock": 1,
+          "visible": 9
+        }
+      },
+      "ratios_by_seed": {
+        "2428434550": {
+          "game_cpu": 1.6064827216715778,
+          "cpu_per_lock": 1.555751688355633,
+          "peak_rss": 0.8539659006671608,
+          "control_cpu_seconds": 522.62,
+          "candidate_cpu_seconds": 839.58
+        },
+        "3142485212": {
+          "game_cpu": 1.4608897126969416,
+          "cpu_per_lock": 1.4531190227357877,
+          "peak_rss": 0.8139956490210297,
+          "control_cpu_seconds": 539.5,
+          "candidate_cpu_seconds": 788.15
+        }
+      },
+      "median_ratio": {
+        "game_cpu": 1.5336862171842598,
+        "cpu_per_lock": 1.5044353555457104,
+        "peak_rss": 0.8339807748440953
+      },
+      "score_delta": {
+        "2428434550": 6,
+        "3142485212": 1
+      },
+      "mean": 3.5,
+      "median": 3.5,
+      "interval_95": [
+        1,
+        6
+      ],
+      "win_tie_loss": [
+        0,
+        0,
+        2
+      ],
+      "sign_p": 0.5,
+      "cumulative_deltas": {
+        "9": -0.5,
+        "25": 4.5,
+        "50": 2.5,
+        "75": 1.5,
+        "91": 2,
+        "100": 3.5
+      },
+      "nondig_delta": 3.5,
+      "ordinary_clear_delta": 1
+    }
+  }
+}

@@ -521,6 +521,8 @@ struct Probe {
     id: String,
     before: Observation,
     remaining: u16,
+    #[serde(default)]
+    hold_committed: bool,
 }
 
 #[cfg(feature = "research-profile")]
@@ -530,6 +532,7 @@ struct ProbeResult {
     scope: String,
     visible: usize,
     action: Option<Placement>,
+    inputs: Option<Vec<String>>,
     nodes: usize,
     search: SearchProfile,
 }
@@ -579,8 +582,13 @@ fn probe(args: &[String], model: Arc<SpatialValueModel>) {
     let mut engine = FastAI::new(config);
     let shapes = FastShapeTable::jstris_180();
 
-    for probe in probes {
-        let obs = probe.before;
+    for Probe {
+        id,
+        before: obs,
+        remaining,
+        hold_committed,
+    } in probes
+    {
         assert_eq!(obs.current_and_next_five.len(), 6);
         assert!(obs.deadline.trim().is_empty());
         let mut matrix = BasicMatrix::with_cols(10);
@@ -598,16 +606,29 @@ fn probe(args: &[String], model: Arc<SpatialValueModel>) {
         };
         let ctx = GameContext {
             garbage_rows: Some(obs.garbage as u16),
-            remaining_garbage: Some(probe.remaining),
+            remaining_garbage: Some(remaining),
             next_bag_mask: Some(obs.bag_mask),
         };
-        let (result, search) = search_profile::measure(|| engine.search_with_ctx(&snapshot, ctx));
+        let (result, search) = search_profile::measure(|| {
+            if hold_committed {
+                engine.search_after_hold(&snapshot, ctx)
+            } else {
+                engine.search_with_ctx(&snapshot, ctx)
+            }
+        });
         let result = ProbeResult {
-            id: probe.id,
+            id,
             scope: scope.clone(),
             visible: obs.garbage,
             nodes: result.as_ref().map_or(0, |action| action.nodes_evaluated),
             action: result.as_ref().map(|action| placement(action, &shapes)),
+            inputs: result.as_ref().map(|action| {
+                action
+                    .inputs
+                    .iter()
+                    .map(|input| format!("{:?}", input))
+                    .collect()
+            }),
             search,
         };
         println!("{}", serde_json::to_string(&result).unwrap());

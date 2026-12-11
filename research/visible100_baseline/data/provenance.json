@@ -1,0 +1,85 @@
+{
+  "date_utc": "2026-12-11",
+  "rustc": "1.85.0",
+  "clock_ticks_per_second": 100,
+  "build_flags": "-C target-cpu=x86-64-v3",
+  "source_commits": {
+    "primary": "54ba32a71f0f416bfbc4fb3ce9c41782834e256d",
+    "adaptive": "9250995c0c904ca1b0f4bfbcd9a7b9b15f1807d0"
+  },
+  "github_actions": {
+    "primary": 48703534279,
+    "adaptive": 48704641320,
+    "cancelled_duplicate": 48704100395,
+    "cancelled_duplicate_reason": "The push event omitted changed-file lists, so the adaptive trigger selected the six main seeds again. It was cancelled and excluded; the corrected workflow checks the Git diff."
+  },
+  "local_cpu": {
+    "model": "AMD EPYC 7763 64-Core Processor",
+    "quota_cpus": 4,
+    "workers": 4
+  },
+  "github_cpu": {
+    "primary": {
+      "2428434550": "AMD EPYC 9V74 80-Core Processor",
+      "2442925211": "AMD EPYC 7763 64-Core Processor",
+      "2512563940": "Intel(R) Xeon(R) 6975P-C",
+      "2696361667": "AMD EPYC 7763 64-Core Processor",
+      "3142485212": "AMD EPYC 9V45 96-Core Processor",
+      "3919501073": "AMD EPYC 9V74 80-Core Processor"
+    },
+    "adaptive": {
+      "2428434550": "AMD EPYC 9V74 80-Core Processor",
+      "3142485212": "AMD EPYC 9V74 80-Core Processor"
+    }
+  },
+  "github_artifacts": [
+    {
+      "label": "adaptive",
+      "id": 48704641320,
+      "name": "visible100-adaptive-2428434550",
+      "digest": "sha256:ac223a0256464d9757d0a8d6a396c253b84b5faa666674c3375a9dd989c79e6a"
+    },
+    {
+      "label": "adaptive",
+      "id": 48704641320,
+      "name": "visible100-adaptive-3142485212",
+      "digest": "sha256:1795803b6e59496897d5d81dfde40cd1962483f4d88cb89e74c93c176697f720"
+    },
+    {
+      "label": "primary",
+      "id": 48703534279,
+      "name": "visible100-2428434550",
+      "digest": "sha256:b70f9cf41c946e18da5bcb15610e2f3de5b1ff28df2d9dce290b0cfe216ee5f4"
+    },
+    {
+      "label": "primary",
+      "id": 48703534279,
+      "name": "visible100-2442925211",
+      "digest": "sha256:e54573384fb6490d53dbc8ffc28208ebde5795af3cce6b1361ec31be88acc729"
+    },
+    {
+      "label": "primary",
+      "id": 48703534279,
+      "name": "visible100-2512563940",
+      "digest": "sha256:116044e577da18a30f930427355685746033ea5486c57e6b283673ec7c7bc367"
+    },
+    {
+      "label": "primary",
+      "id": 48703534279,
+      "name": "visible100-2696361667",
+      "digest": "sha256:8644224d0d13290c68d9fe7b0c6dae86a3eba0e9e73021b956aedd1a1665609b"
+    },
+    {
+      "label": "primary",
+      "id": 48703534279,
+      "name": "visible100-3142485212",
+      "digest": "sha256:b3cc819e8c79d51c201778799ede1f5470e64d8be35521885a0640237e44b458"
+    },
+    {
+      "label": "primary",
+      "id": 48703534279,
+      "name": "visible100-3919501073",
+      "digest": "sha256:f078534aa877d819809bcb24b3e2b5580035e7d921cf36eee055301a46558c59"
+    }
+  ]
+}

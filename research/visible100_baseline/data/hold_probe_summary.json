@@ -1,0 +1,22 @@
+{
+  "A": {
+    "count": 8,
+    "genuine_new_preview": 2,
+    "changed": [
+      "2442925211-A-4"
+    ],
+    "total_cpu_seconds": 22.72797935
+  },
+  "B": {
+    "count": 8,
+    "genuine_new_preview": 2,
+    "changed": [],
+    "total_cpu_seconds": 23.112692797
+  },
+  "C": {
+    "count": 8,
+    "genuine_new_preview": 2,
+    "changed": [],
+    "total_cpu_seconds": 54.99013284
+  }
+}
