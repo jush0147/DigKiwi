@@ -1,0 +1,47 @@
+{
+  "frozen_sha256": "cdb387ecbff26e4d32cc9e475010b0f4fce9715e7a63cdffa5da3927df9a937e",
+  "results": [
+    {
+      "task": "fresh9",
+      "seed": 9756842873,
+      "lock": 3,
+      "previous_test_delta": -2.25,
+      "cpu_seconds": 38.4,
+      "index": 1,
+      "roles": [
+        "native",
+        "h10"
+      ],
+      "test_deltas": [
+        -3,
+        -2,
+        -1,
+        -1,
+        -2,
+        -1,
+        -1,
+        -2,
+        -1,
+        -3,
+        -2,
+        -1,
+        0,
+        -2,
+        -3,
+        -3
+      ],
+      "mean_test_delta": -1.75,
+      "interval_95": [
+        -2.1875,
+        -1.3125
+      ],
+      "large_losses": 0,
+      "large_loss_upper_95": 0.17074972298247815,
+      "finished": [
+        16,
+        16
+      ],
+      "supported": true
+    }
+  ]
+}

@@ -63,8 +63,8 @@ pub(super) struct DecisionLog {
     predicted_deltas: Vec<f64>,
 }
 
-struct Candidate {
-    action: BeamResult,
+pub(super) struct Candidate {
+    pub(super) action: BeamResult,
     features: [f64; DIM],
 }
 
@@ -188,7 +188,7 @@ fn same_place(a: FastPlace, b: FastPlace) -> bool {
         == (b.color_idx, b.norm_i, b.norm_j, b.tf.2, b.did_hold)
 }
 
-fn shortlist(
+pub(super) fn shortlist(
     ai: &mut FastAI,
     snapshot: &Snapshot,
     g: u16,
@@ -435,7 +435,7 @@ impl Head {
     }
 }
 
-fn spec<'a>(task: &'a str, seed: u64, profile: &'static str) -> Spec<'a> {
+pub(super) fn spec<'a>(task: &'a str, seed: u64, profile: &'static str) -> Spec<'a> {
     assert!(matches!(task, "fresh9" | "cap9" | "100"));
     Spec {
         task,
@@ -507,7 +507,7 @@ struct ContextLabels<'a> {
     data: Collection<'a>,
 }
 
-fn duplicate_action(action: &BeamResult) -> BeamResult {
+pub(super) fn duplicate_action(action: &BeamResult) -> BeamResult {
     BeamResult {
         best_place: action.best_place,
         inputs: action.inputs.clone(),

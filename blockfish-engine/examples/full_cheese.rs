@@ -16,6 +16,8 @@ use std::{fs, sync::Arc, time::Instant};
 
 #[path = "support/finite9_rank.rs"]
 mod finite9_rank;
+#[path = "support/finite9_proposals.rs"]
+mod finite9_proposals;
 #[cfg(feature = "research-profile")]
 #[path = "support/finite9_teacher.rs"]
 mod finite9_teacher;
@@ -58,7 +60,7 @@ impl SeenBag {
     }
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Deserialize, PartialEq, Eq, Serialize)]
 struct Observation {
     board_bottom_up: Vec<String>,
     deadline: String,
@@ -734,6 +736,14 @@ fn main() {
         }
         Some("--9l-label-context") => {
             finite9_rank::label_context(&args, model);
+            return;
+        }
+        Some("--9l-propose") => {
+            finite9_proposals::propose(&args, model);
+            return;
+        }
+        Some("--9l-proposal-batch") => {
+            finite9_proposals::batch(&args, model);
             return;
         }
         _ => {}

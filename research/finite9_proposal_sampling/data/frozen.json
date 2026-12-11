@@ -1,0 +1,2343 @@
+[
+  {
+    "task": "cap9",
+    "seed": 9815601207,
+    "anchor": {
+      "task": "cap9",
+      "seed": 9815601207,
+      "lock": 2,
+      "observation": {
+        "board_bottom_up": [
+          "GG.GGGGGGG",
+          "GGGGGGGGG.",
+          "GGGGG.GGGG",
+          "GGGGGGGG.G",
+          "GGG.GGGGGG",
+          "GGGG.GGGGG",
+          "G.GGGGGGGG",
+          ".GGGGGGGGG",
+          "...ZZISJTT",
+          "....ZSSJJT",
+          ".....S..OO",
+          "........OO"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "LIOTZJ",
+        "hold": "Z",
+        "revealed": 18,
+        "bag_mask": 73,
+        "garbage": 8,
+        "spawned": 14
+      },
+      "prefix_inputs": [
+        [
+          "CW",
+          "CW",
+          "CW",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 6,
+            "row": 9,
+            "col": 1,
+            "rotation": 0,
+            "hold": false
+          },
+          "inputs": [
+            "Left",
+            "Left",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native",
+            "h10"
+          ],
+          "placement": {
+            "piece": 6,
+            "row": 7,
+            "col": 0,
+            "rotation": 2,
+            "hold": false
+          },
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "Left",
+            "CW",
+            "Left",
+            "CCW",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 1,
+    "cpu_ticks": 624,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "suffixes": [
+        10126383183061309308,
+        7661978285493517173,
+        14420668338589507438,
+        12100387545450193767,
+        412615000350213976,
+        16358646102982683473,
+        6832605905916071754,
+        4368205397267452739,
+        11126891061577987908,
+        8662490553332652861,
+        15529271524515577654,
+        13064868825837044527
+      ],
+      "cpu_seconds": 18.83,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 0,
+      "12": 0
+    }
+  },
+  {
+    "task": "cap9",
+    "seed": 9823258173,
+    "anchor": {
+      "task": "cap9",
+      "seed": 9823258173,
+      "lock": 3,
+      "observation": {
+        "board_bottom_up": [
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGGGG.",
+          ".GGGGGGGGG",
+          "G.GGGGGGGG",
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGGG.GGG",
+          ".TISZZOOOO",
+          "..I..ZOOJJ",
+          "........SJ",
+          ".......SSJ",
+          ".......S.."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "JLTIZL",
+        "hold": "Z",
+        "revealed": 16,
+        "bag_mask": 47,
+        "garbage": 8,
+        "spawned": 13
+      },
+      "prefix_inputs": [
+        [
+          "Right",
+          "Right",
+          "Right",
+          "CCW",
+          "CCW",
+          "CCW",
+          "HD"
+        ],
+        [
+          "CW",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 5,
+            "row": 10,
+            "col": 2,
+            "rotation": 1,
+            "hold": false
+          },
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "CCW",
+            "Left",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native",
+            "h10"
+          ],
+          "placement": {
+            "piece": 4,
+            "row": 8,
+            "col": 0,
+            "rotation": 3,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Left",
+            "CCW",
+            "Left",
+            "CW",
+            "Left",
+            "CCW",
+            "Rot180",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 2,
+    "cpu_ticks": 992,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          -2,
+          -1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "suffixes": [
+        5162700051672983025,
+        11635448922160810488,
+        219896764937383395,
+        7836419339654697450,
+        14885624555675547093,
+        2893613849600874972,
+        10808623010439577031,
+        17848680289313890766,
+        5856671787094574537,
+        12905877002041551280,
+        2066789041819798971,
+        9106849623927402914
+      ],
+      "cpu_seconds": 45.77,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 0,
+      "12": 0
+    }
+  },
+  {
+    "task": "cap9",
+    "seed": 9836194801,
+    "anchor": {
+      "task": "cap9",
+      "seed": 9836194801,
+      "lock": 2,
+      "observation": {
+        "board_bottom_up": [
+          "GGGGGG.GGG",
+          "GGGGGGG.GG",
+          "GGGG.GGGGG",
+          "G.GGGGGGGG",
+          "GGGGGGG.GG",
+          "GGGG.GGGGG",
+          "GGGGGG.GGG",
+          "GGGG.GGGGG",
+          "OOIT....L.",
+          "..I.....L."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "SIOZTJ",
+        "hold": "Z",
+        "revealed": 12,
+        "bag_mask": 72,
+        "garbage": 8,
+        "spawned": 11
+      },
+      "prefix_inputs": [
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "CW",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 4,
+            "row": 7,
+            "col": 4,
+            "rotation": 3,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "CW",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native"
+          ],
+          "placement": {
+            "piece": 3,
+            "row": 9,
+            "col": 2,
+            "rotation": 3,
+            "hold": false
+          },
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "CW",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 5,
+    "cpu_ticks": 640,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          1,
+          2,
+          -1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "suffixes": [
+        2041089692008196410,
+        18054820126114383155,
+        6411941609090212136,
+        3978505603476184353,
+        10764355934635997470,
+        8349355321836934423,
+        14846399047624487180,
+        12413521679279844613,
+        770647628518312194,
+        16783810647247168891,
+        5140935615588663664,
+        2708061272511905129
+      ],
+      "cpu_seconds": 27.44,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 0,
+      "12": 0
+    }
+  },
+  {
+    "task": "cap9",
+    "seed": 9845571141,
+    "anchor": {
+      "task": "cap9",
+      "seed": 9845571141,
+      "lock": 2,
+      "observation": {
+        "board_bottom_up": [
+          "GGGGGGGGG.",
+          "GGG.GGGGGG",
+          "GGGGG.GGGG",
+          ".GGGGGGGGG",
+          "GGGGGGG.GG",
+          "G.GGGGGGGG",
+          "GGGGGGG.GG",
+          "GGGGGGGG.G",
+          "SSL.IIIITT",
+          "SLL..OO..T",
+          ".....OO..."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "ZTSJZI",
+        "hold": "J",
+        "revealed": 12,
+        "bag_mask": 66,
+        "garbage": 8,
+        "spawned": 11
+      },
+      "prefix_inputs": [
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Left",
+          "CW",
+          "Rot180",
+          "Left",
+          "Rot180",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 4,
+            "row": 8,
+            "col": 3,
+            "rotation": 3,
+            "hold": false
+          },
+          "inputs": [
+            "CW",
+            "CW",
+            "CW",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native"
+          ],
+          "placement": {
+            "piece": 5,
+            "row": 11,
+            "col": 5,
+            "rotation": 3,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Right",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 5,
+    "cpu_ticks": 824,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          2,
+          1,
+          0,
+          2,
+          -1,
+          1,
+          1,
+          6,
+          2,
+          0
+        ]
+      ],
+      "suffixes": [
+        14364335093461499990,
+        2415246429480053855,
+        9507375891063310404,
+        17022844834831283277,
+        5650216923170328690,
+        12165885632433159291,
+        1513833645045291104,
+        8596957006868939881,
+        15112625715544825966,
+        3739997804940577815,
+        11264473947443193884,
+        18347596209218065413
+      ],
+      "cpu_seconds": 27.35,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 0,
+      "12": 0
+    }
+  },
+  {
+    "task": "cap9",
+    "seed": 9856034973,
+    "anchor": {
+      "task": "cap9",
+      "seed": 9856034973,
+      "lock": 2,
+      "observation": {
+        "board_bottom_up": [
+          "GG.GGGGGGG",
+          "GGGG.GGGGG",
+          "GG.GGGGGGG",
+          "GGGGGGGG.G",
+          "GGGGGG.GGG",
+          "G.GGGGGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGG.GG",
+          ".ZISTOO.ZL",
+          "..ITTT..LL"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "LOTSIJ",
+        "hold": "J",
+        "revealed": 14,
+        "bag_mask": 127,
+        "garbage": 8,
+        "spawned": 12
+      },
+      "prefix_inputs": [
+        [
+          "Left",
+          "SD",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Rot180",
+          "Left",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 6,
+            "row": 7,
+            "col": 6,
+            "rotation": 3,
+            "hold": false
+          },
+          "inputs": [
+            "Right",
+            "CW",
+            "Rot180",
+            "CCW",
+            "Right",
+            "Right",
+            "CW",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native"
+          ],
+          "placement": {
+            "piece": 5,
+            "row": 10,
+            "col": 4,
+            "rotation": 3,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "Right",
+            "CW",
+            "Rot180",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 4,
+    "cpu_ticks": 669,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          2,
+          5,
+          3,
+          -3,
+          4,
+          2
+        ]
+      ],
+      "suffixes": [
+        799626628760767262,
+        17132866518216451863,
+        5742224249376523020,
+        2341253504468778757,
+        9379059433704659770,
+        7247820129042249523,
+        15655270049273107240,
+        13478711140908486433,
+        2160130795366411046,
+        18421871711410489183,
+        5770225856907027284,
+        3665726743751614285
+      ],
+      "cpu_seconds": 25.63,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 0,
+      "12": 0
+    }
+  },
+  {
+    "task": "cap9",
+    "seed": 9860143679,
+    "anchor": {
+      "task": "cap9",
+      "seed": 9860143679,
+      "lock": 2,
+      "observation": {
+        "board_bottom_up": [
+          "GGGGGGGGG.",
+          "GGGGG.GGGG",
+          "GGGGGG.GGG",
+          "G.GGGGGGGG",
+          "GGGGGG.GGG",
+          ".GGGGGGGGG",
+          "GGGGGGG.GG",
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "LLTT..IIOO",
+          ".TTTT.IIOO",
+          "..TT..IIII"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "JLSZOL",
+        "hold": "Z",
+        "revealed": 22,
+        "bag_mask": 63,
+        "garbage": 9,
+        "spawned": 17
+      },
+      "prefix_inputs": [
+        [
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 4,
+            "row": 8,
+            "col": 4,
+            "rotation": 1,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "SD",
+            "CW",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native"
+          ],
+          "placement": {
+            "piece": 5,
+            "row": 12,
+            "col": 2,
+            "rotation": 1,
+            "hold": false
+          },
+          "inputs": [
+            "Left",
+            "SD",
+            "Rot180",
+            "CCW",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 5,
+    "cpu_ticks": 739,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          6,
+          10,
+          4,
+          5,
+          2,
+          2,
+          8,
+          5,
+          7,
+          5,
+          6
+        ]
+      ],
+      "suffixes": [
+        1544932138466916564,
+        17558480401803285725,
+        5897482615935856838,
+        4473664456896990415,
+        11259411841801201904,
+        8862245925811127545,
+        14351523529321701602,
+        11918332108406160619,
+        257329932981459180,
+        16271444986911634581,
+        5655287955899191454,
+        3222093243024665735
+      ],
+      "cpu_seconds": 60.77,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 0,
+      "12": 0
+    }
+  },
+  {
+    "task": "cap9",
+    "seed": 9879772303,
+    "anchor": {
+      "task": "cap9",
+      "seed": 9879772303,
+      "lock": 2,
+      "observation": {
+        "board_bottom_up": [
+          "GGGGG.GGGG",
+          "G.GGGGGGGG",
+          "GG.GGGGGGG",
+          ".GGGGGGGGG",
+          "GG.GGGGGGG",
+          "GGG.GGGGGG",
+          "G.GGGGGGGG",
+          "GGGGGGGG.G",
+          "...ZSOO..I",
+          ".....OO..."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "LSTJZO",
+        "hold": "I",
+        "revealed": 15,
+        "bag_mask": 125,
+        "garbage": 8,
+        "spawned": 13
+      },
+      "prefix_inputs": [
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "CW",
+          "Right",
+          "Rot180",
+          "SD",
+          "Rot180",
+          "CW",
+          "Rot180",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 6,
+            "row": 10,
+            "col": 5,
+            "rotation": 0,
+            "hold": false
+          },
+          "inputs": [
+            "Right",
+            "Right",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native"
+          ],
+          "placement": {
+            "piece": 6,
+            "row": 9,
+            "col": 4,
+            "rotation": 2,
+            "hold": false
+          },
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 5,
+    "cpu_ticks": 1349,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -1,
+          -2,
+          -1,
+          -3,
+          -1,
+          0,
+          1,
+          1,
+          -2,
+          0,
+          1,
+          0
+        ]
+      ],
+      "suffixes": [
+        8753246277795268676,
+        11503658415767184461,
+        4454453337730646102,
+        5916835569957747807,
+        17314093090620561504,
+        1654071431173567593,
+        12331891624500629618,
+        14514854676189842555,
+        8042105883590109308,
+        10216061186403025925,
+        2482304635544690702,
+        4665263293616823319
+      ],
+      "cpu_seconds": 26.97,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 1,
+      "12": 1
+    }
+  },
+  {
+    "task": "cap9",
+    "seed": 9884615039,
+    "anchor": {
+      "task": "cap9",
+      "seed": 9884615039,
+      "lock": 2,
+      "observation": {
+        "board_bottom_up": [
+          "GGGGGGGG.G",
+          "G.GGGGGGGG",
+          "GGGGG.GGGG",
+          "GGGGGGG.GG",
+          "GG.GGGGGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          ".GGGGGGGGG",
+          "GGGGGGG.GG",
+          "JJJ..Z...I",
+          ".........I"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "LISZJT",
+        "hold": "S",
+        "revealed": 20,
+        "bag_mask": 2,
+        "garbage": 9,
+        "spawned": 15
+      },
+      "prefix_inputs": [
+        [
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Right",
+          "Right",
+          "CCW",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 6,
+            "row": 9,
+            "col": 6,
+            "rotation": 0,
+            "hold": false
+          },
+          "inputs": [
+            "Right",
+            "Right",
+            "Right",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native"
+          ],
+          "placement": {
+            "piece": 3,
+            "row": 9,
+            "col": 3,
+            "rotation": 2,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 5,
+    "cpu_ticks": 1659,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "suffixes": [
+        9403526555780952212,
+        7231930980872068253,
+        14278850900511750278,
+        12242222027179803791,
+        842680447027781808,
+        17081519773881273529,
+        5826075239896869026,
+        3645331728782816427,
+        10692251647852040364,
+        8520655523187309781,
+        15675662933395478750,
+        13494920521255150791
+      ],
+      "cpu_seconds": 43.68,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 0,
+      "12": 0
+    }
+  },
+  {
+    "task": "fresh9",
+    "seed": 9749831001,
+    "anchor": {
+      "task": "fresh9",
+      "seed": 9749831001,
+      "lock": 3,
+      "observation": {
+        "board_bottom_up": [
+          "GG.GGGGGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGGGG.GGG",
+          "GGGGGGGG.G",
+          "GGGGGGG.GG",
+          "GGGGG.GGGG",
+          "SS..TTT...",
+          "S........."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "OZJLIT",
+        "hold": null,
+        "revealed": 8,
+        "bag_mask": 123,
+        "garbage": 7,
+        "spawned": 9
+      },
+      "prefix_inputs": [
+        [
+          "Right",
+          "CW",
+          "Rot180",
+          "CCW",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "CCW",
+          "Left",
+          "Rot180",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 1,
+            "row": 9,
+            "col": 0,
+            "rotation": 3,
+            "hold": false
+          },
+          "inputs": [
+            "Left",
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native",
+            "h10"
+          ],
+          "placement": {
+            "piece": 4,
+            "row": 7,
+            "col": 1,
+            "rotation": 2,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "Left",
+            "Left",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 2,
+    "cpu_ticks": 969,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "suffixes": [
+        25955834358168253,
+        16609492906319238836,
+        4968759123090223791,
+        3114559337775828646,
+        9902837529122499225,
+        8057362626809939600,
+        15133888829141983883,
+        12703228214752689794,
+        1638955243453323909,
+        17646031503249798908,
+        6581759374267077367,
+        4151097926116454126
+      ],
+      "cpu_seconds": 28.89,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 0,
+      "12": 0
+    }
+  },
+  {
+    "task": "fresh9",
+    "seed": 9756842873,
+    "anchor": {
+      "task": "fresh9",
+      "seed": 9756842873,
+      "lock": 3,
+      "observation": {
+        "board_bottom_up": [
+          "GGG.GGGGGG",
+          "GG.GGGGGGG",
+          "G.GGGGGGGG",
+          "GGG.GGGGGG",
+          "GGGGG.GGGG",
+          "GG.GGGGGGG",
+          "GGGGGG.GGG",
+          ".GGGGGGGGG",
+          "...OO..SS.",
+          "...OO..S.."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "TZLJIJ",
+        "hold": "I",
+        "revealed": 9,
+        "bag_mask": 94,
+        "garbage": 8,
+        "spawned": 9
+      },
+      "prefix_inputs": [
+        [
+          "Hold",
+          "Right",
+          "CW",
+          "Rot180",
+          "CCW",
+          "Right",
+          "CW",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Left",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 2,
+            "row": 8,
+            "col": 8,
+            "rotation": 3,
+            "hold": false
+          },
+          "inputs": [
+            "Right",
+            "Right",
+            "SD",
+            "Right",
+            "Rot180",
+            "Right",
+            "CW",
+            "SD",
+            "Right",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native",
+            "h10"
+          ],
+          "placement": {
+            "piece": 0,
+            "row": 8,
+            "col": 9,
+            "rotation": 3,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Right",
+            "Right",
+            "Right",
+            "Rot180",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 2,
+    "cpu_ticks": 1078,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -2,
+          -3,
+          1,
+          -3,
+          -2,
+          -2,
+          -2,
+          -2,
+          -2,
+          -3,
+          -4,
+          -3
+        ]
+      ],
+      "suffixes": [
+        8573584815977128477,
+        10387427791690583572,
+        3626487721049827855,
+        6745944129898452486,
+        18431747857820906041,
+        1834878026986839600,
+        11862785929837623851,
+        14334295189172397602,
+        6924836771720528421,
+        9386635693846294108,
+        3310233695594662487,
+        5709687829961094734
+      ],
+      "cpu_seconds": 32.83,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 1,
+      "12": 1
+    }
+  },
+  {
+    "task": "fresh9",
+    "seed": 9762946529,
+    "anchor": {
+      "task": "fresh9",
+      "seed": 9762946529,
+      "lock": 3,
+      "observation": {
+        "board_bottom_up": [
+          ".GGGGGGGGG",
+          "GGG.GGGGGG",
+          "GG.GGGGGGG",
+          "GGGGGGG.GG",
+          "GGG.GGGGGG",
+          "GGGGGGG.GG",
+          "GG.GGGGGGG",
+          "GGG.GGGGGG",
+          "....IIIIZZ",
+          ".........Z"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "OSLTOS",
+        "hold": "J",
+        "revealed": 9,
+        "bag_mask": 117,
+        "garbage": 8,
+        "spawned": 9
+      },
+      "prefix_inputs": [
+        [
+          "Hold",
+          "Right",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Right",
+          "Right",
+          "SD",
+          "CCW",
+          "Rot180",
+          "Right",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 1,
+            "row": 8,
+            "col": 0,
+            "rotation": 3,
+            "hold": false
+          },
+          "inputs": [
+            "Left",
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native"
+          ],
+          "placement": {
+            "piece": 5,
+            "row": 7,
+            "col": 1,
+            "rotation": 2,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "Left",
+            "SD",
+            "CW",
+            "CW",
+            "Left",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "h10"
+          ],
+          "placement": {
+            "piece": 1,
+            "row": 9,
+            "col": 4,
+            "rotation": 3,
+            "hold": false
+          },
+          "inputs": [
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 2,
+    "cpu_ticks": 1093,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -1,
+          1,
+          0,
+          -4,
+          0,
+          3,
+          1,
+          -1,
+          0,
+          -1,
+          0,
+          -1
+        ],
+        [
+          -1,
+          -2,
+          1,
+          -2,
+          1,
+          -1,
+          1,
+          2,
+          1,
+          5,
+          0,
+          -1
+        ]
+      ],
+      "suffixes": [
+        6798644707400293765,
+        13296121618497286540,
+        1941335106520962455,
+        8447828014039460254,
+        15521770075369213345,
+        3590518408630280616,
+        10089130051278325171,
+        17172079311979993530,
+        5240827649553071549,
+        12314769711939523012,
+        383525743912695247,
+        7466471704066476502
+      ],
+      "cpu_seconds": 55.61,
+      "finishes": [
+        12,
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 1,
+      "12": 0
+    }
+  },
+  {
+    "task": "fresh9",
+    "seed": 9770643621,
+    "anchor": {
+      "task": "fresh9",
+      "seed": 9770643621,
+      "lock": 2,
+      "observation": {
+        "board_bottom_up": [
+          "GGGGG.GGGG",
+          "GGGGGG.GGG",
+          "GGG.GGGGGG",
+          "GGGGG.GGGG",
+          "GGGGGG.GGG",
+          "G.GGGGGGGG",
+          "GGGGGG.GGG",
+          "GGGGGGG.GG",
+          "G.GGGGGGGG",
+          "...OO.....",
+          "...OO....."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "IZLJST",
+        "hold": null,
+        "revealed": 7,
+        "bag_mask": 127,
+        "garbage": 9,
+        "spawned": 9
+      },
+      "prefix_inputs": [
+        [
+          "Left",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 0,
+            "row": 9,
+            "col": 0,
+            "rotation": 3,
+            "hold": false
+          },
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "CW",
+            "Left",
+            "SD",
+            "Rot180",
+            "CCW",
+            "CCW",
+            "Left",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native"
+          ],
+          "placement": {
+            "piece": 4,
+            "row": 8,
+            "col": 1,
+            "rotation": 3,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "CW",
+            "Left",
+            "Left",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 4,
+    "cpu_ticks": 1109,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "suffixes": [
+        16931952396195046006,
+        875549368474963583,
+        12561315993592654436,
+        13951999330882868845,
+        7191021604695126610,
+        9617391725265821275,
+        4080272232625044032,
+        6551814480606422601,
+        18165527840442761806,
+        2181178628263226935,
+        12822114312391395900,
+        15221603640869123621
+      ],
+      "cpu_seconds": 34.24,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 0,
+      "12": 0
+    }
+  },
+  {
+    "task": "fresh9",
+    "seed": 9777938093,
+    "anchor": {
+      "task": "fresh9",
+      "seed": 9777938093,
+      "lock": 2,
+      "observation": {
+        "board_bottom_up": [
+          "GGGGGGGG.G",
+          "G.GGGGGGGG",
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGGG.GGG",
+          "G.GGGGGGGG",
+          "GGGGG.GGGG",
+          "GGGGGGGG.G",
+          "GGGGGG.GGG",
+          "....S.....",
+          "...SS.....",
+          "...S......"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "TJIOLZ",
+        "hold": null,
+        "revealed": 7,
+        "bag_mask": 127,
+        "garbage": 9,
+        "spawned": 9
+      },
+      "prefix_inputs": [
+        [
+          "CW",
+          "CW",
+          "CW",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 5,
+            "row": 8,
+            "col": 6,
+            "rotation": 1,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native"
+          ],
+          "placement": {
+            "piece": 2,
+            "row": 8,
+            "col": 5,
+            "rotation": 2,
+            "hold": false
+          },
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Rot180",
+            "Right",
+            "Rot180",
+            "CCW",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 5,
+    "cpu_ticks": 1488,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          7,
+          1,
+          0,
+          0,
+          1,
+          4,
+          1,
+          -2,
+          -2,
+          4,
+          2
+        ]
+      ],
+      "suffixes": [
+        130816555895552974,
+        16648738595962083271,
+        5005859149144568796,
+        3077600598030389205,
+        9863169076591881194,
+        7952643195607926755,
+        15243182747336975352,
+        12809953157382488049,
+        1671481266843425782,
+        17685559250307184527,
+        6547087067743638404,
+        4041804560969805725
+      ],
+      "cpu_seconds": 48.6,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 0,
+      "12": 0
+    }
+  },
+  {
+    "task": "fresh9",
+    "seed": 9781250729,
+    "anchor": {
+      "task": "fresh9",
+      "seed": 9781250729,
+      "lock": 2,
+      "observation": {
+        "board_bottom_up": [
+          "GG.GGGGGGG",
+          "G.GGGGGGGG",
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGGGGG.G",
+          "GGG.GGGGGG",
+          "GGGGG.GGGG",
+          "GG.GGGGGGG",
+          "SS........",
+          "S........."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "TOZIJS",
+        "hold": "L",
+        "revealed": 8,
+        "bag_mask": 119,
+        "garbage": 8,
+        "spawned": 9
+      },
+      "prefix_inputs": [
+        [
+          "Hold",
+          "Left",
+          "SD",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Left",
+          "Rot180",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 6,
+            "row": 7,
+            "col": 1,
+            "rotation": 3,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Left",
+            "Left",
+            "CW",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native"
+          ],
+          "placement": {
+            "piece": 6,
+            "row": 7,
+            "col": 2,
+            "rotation": 2,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Left",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 5,
+    "cpu_ticks": 610,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "suffixes": [
+        18279508212651998242,
+        1977406393710678059,
+        13332195826181043248,
+        15476846997300856889,
+        8402625281473489926,
+        10529536813879689231,
+        3456427889987413012,
+        5601074611522172957,
+        16955859577159408666,
+        653762224849891427,
+        12008556108919084136,
+        14153200633711782001
+      ],
+      "cpu_seconds": 14.82,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 0,
+      "12": 0
+    }
+  },
+  {
+    "task": "fresh9",
+    "seed": 9795938707,
+    "anchor": {
+      "task": "fresh9",
+      "seed": 9795938707,
+      "lock": 2,
+      "observation": {
+        "board_bottom_up": [
+          "G.GGGGGGGG",
+          "GGGGGGGG.G",
+          "GGG.GGGGGG",
+          "GG.GGGGGGG",
+          "GGGGGGGG.G",
+          "GGGGGG.GGG",
+          ".GGGGGGGGG",
+          "GGGGGGGG.G",
+          "...JJJ...."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "LTOZIS",
+        "hold": null,
+        "revealed": 7,
+        "bag_mask": 127,
+        "garbage": 8,
+        "spawned": 9
+      },
+      "prefix_inputs": [
+        [
+          "CW",
+          "CW",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 2,
+            "row": 7,
+            "col": 7,
+            "rotation": 2,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "Right",
+            "CW",
+            "Rot180",
+            "CCW",
+            "Right",
+            "CW",
+            "Right",
+            "Rot180",
+            "Right",
+            "CW",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native"
+          ],
+          "placement": {
+            "piece": 6,
+            "row": 9,
+            "col": 3,
+            "rotation": 0,
+            "hold": false
+          },
+          "inputs": [
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "h10"
+          ],
+          "placement": {
+            "piece": 6,
+            "row": 8,
+            "col": 1,
+            "rotation": 1,
+            "hold": false
+          },
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "SD",
+            "CCW",
+            "Left",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 1,
+    "cpu_ticks": 653,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -5,
+          -1,
+          -2,
+          0,
+          2,
+          -2,
+          0,
+          1,
+          -1,
+          0,
+          -1
+        ],
+        [
+          -1,
+          -3,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          -2,
+          -1,
+          0
+        ]
+      ],
+      "suffixes": [
+        17178355362288030448,
+        628591151143321337,
+        12307604986062740194,
+        14195577649373357803,
+        7445580334149550804,
+        9360856074495553245,
+        4341380067245165254,
+        6805817958214080207,
+        17908366565373522632,
+        1935067582022344369,
+        13073644986167720634,
+        15538078474929866403
+      ],
+      "cpu_seconds": 43.82,
+      "finishes": [
+        12,
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 1,
+      "12": 1
+    }
+  },
+  {
+    "task": "fresh9",
+    "seed": 9802045613,
+    "anchor": {
+      "task": "fresh9",
+      "seed": 9802045613,
+      "lock": 2,
+      "observation": {
+        "board_bottom_up": [
+          "GGGGGGG.GG",
+          "GGGGG.GGGG",
+          "GGG.GGGGGG",
+          "GGGGGGGG.G",
+          "GGGGG.GGGG",
+          "GGGGGG.GGG",
+          "GGG.GGGGGG",
+          ".GGGGGGGGG",
+          "..J.......",
+          "..JJ......"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "ZLTISZ",
+        "hold": "O",
+        "revealed": 8,
+        "bag_mask": 111,
+        "garbage": 8,
+        "spawned": 9
+      },
+      "prefix_inputs": [
+        [
+          "Hold",
+          "Left",
+          "SD",
+          "CW",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 4,
+            "row": 7,
+            "col": 0,
+            "rotation": 3,
+            "hold": false
+          },
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "CW",
+            "Left",
+            "Left",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native",
+            "h10"
+          ],
+          "placement": {
+            "piece": 1,
+            "row": 8,
+            "col": 8,
+            "rotation": 3,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 1,
+    "cpu_ticks": 633,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          -2,
+          -1,
+          -2,
+          0,
+          -1,
+          0,
+          0,
+          -1,
+          -2
+        ]
+      ],
+      "suffixes": [
+        1426217529499311566,
+        17660305414773731783,
+        6296687451473679836,
+        4084734967659669973,
+        11167578778727173610,
+        8955204889365602787,
+        13947815506468341240,
+        11807357649022097905,
+        371682092086803958,
+        16678390521218453903,
+        5242714156291913092,
+        3030199530113042845
+      ],
+      "cpu_seconds": 20.62,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 1,
+      "12": 1
+    }
+  }
+]

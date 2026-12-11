@@ -1,0 +1,160 @@
+[
+  {
+    "task": "fresh9",
+    "seed": 9756842873,
+    "anchor": {
+      "task": "fresh9",
+      "seed": 9756842873,
+      "lock": 3,
+      "observation": {
+        "board_bottom_up": [
+          "GGG.GGGGGG",
+          "GG.GGGGGGG",
+          "G.GGGGGGGG",
+          "GGG.GGGGGG",
+          "GGGGG.GGGG",
+          "GG.GGGGGGG",
+          "GGGGGG.GGG",
+          ".GGGGGGGGG",
+          "...OO..SS.",
+          "...OO..S.."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "TZLJIJ",
+        "hold": "I",
+        "revealed": 9,
+        "bag_mask": 94,
+        "garbage": 8,
+        "spawned": 9
+      },
+      "prefix_inputs": [
+        [
+          "Hold",
+          "Right",
+          "CW",
+          "Rot180",
+          "CCW",
+          "Right",
+          "CW",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Left",
+          "HD"
+        ]
+      ],
+      "proposals": [
+        {
+          "roles": [
+            "baseline"
+          ],
+          "placement": {
+            "piece": 2,
+            "row": 8,
+            "col": 8,
+            "rotation": 3,
+            "hold": false
+          },
+          "inputs": [
+            "Right",
+            "Right",
+            "SD",
+            "Right",
+            "Rot180",
+            "Right",
+            "CW",
+            "SD",
+            "Right",
+            "HD"
+          ]
+        },
+        {
+          "roles": [
+            "native",
+            "h10"
+          ],
+          "placement": {
+            "piece": 0,
+            "row": 8,
+            "col": 9,
+            "rotation": 3,
+            "hold": true
+          },
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Right",
+            "Right",
+            "Right",
+            "Rot180",
+            "HD"
+          ]
+        }
+      ]
+    },
+    "compared_roots": 2,
+    "cpu_ticks": 1078,
+    "screen": {
+      "deltas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -2,
+          -3,
+          1,
+          -3,
+          -2,
+          -2,
+          -2,
+          -2,
+          -2,
+          -3,
+          -4,
+          -3
+        ]
+      ],
+      "suffixes": [
+        8573584815977128477,
+        10387427791690583572,
+        3626487721049827855,
+        6745944129898452486,
+        18431747857820906041,
+        1834878026986839600,
+        11862785929837623851,
+        14334295189172397602,
+        6924836771720528421,
+        9386635693846294108,
+        3310233695594662487,
+        5709687829961094734
+      ],
+      "cpu_seconds": 32.83,
+      "finishes": [
+        12,
+        12
+      ]
+    },
+    "selected": {
+      "4": 1,
+      "12": 1
+    },
+    "original_index": 1,
+    "previous_test_delta": -2.25
+  }
+]

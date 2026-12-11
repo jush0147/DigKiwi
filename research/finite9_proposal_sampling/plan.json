@@ -1,0 +1,26 @@
+{
+  "baseline_revision": "8be135090e579785ae155f980aa0a94a5dbddacf",
+  "bc4_sha256": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
+  "seeds": {
+    "fresh9": [9749831001, 9756842873, 9762946529, 9770643621, 9777938093, 9781250729, 9795938707, 9802045613],
+    "cap9": [9815601207, 9823258173, 9836194801, 9845571141, 9856034973, 9860143679, 9879772303, 9884615039]
+  },
+  "anchors": "First legal BC-4 baseline checkpoint among locks 2 to 6 with at least five visible garbage rows where H10 differs from H8, otherwise the earliest eligible checkpoint with a native alternative. Retain H8 first, H8 next distinct feasible placement, and H10 first when different. Deduplicate identical placements and retain both source labels on overlaps.",
+  "screen_chunks": [[0, 4], [4, 4], [8, 4]],
+  "test_chunks": [[64, 8], [72, 8]],
+  "confirm_chunks": [[128, 8], [136, 8]],
+  "screen_window_sizes": [4, 12],
+  "selection_minimum_gain": 0.5,
+  "independent_minimum_gain": 0.5,
+  "large_loss_pieces": 3,
+  "maximum_large_losses": 1,
+  "confirmation": "From candidates passing the independent conditional criteria, retain up to one per entrance type with the largest test mean saving. Freeze those exact moves and run 16 further disjoint suffixes. Skip this stage when there is no passing candidate.",
+  "order_seed": 53497065,
+  "budgets": {
+    "propose": {"cpu": 45, "wall": 105},
+    "screen": {"cpu": 55, "wall": 125},
+    "test": {"cpu": 80, "wall": 170},
+    "confirm": {"cpu": 65, "wall": 145}
+  },
+  "decision_rule": "For each source and each screening budget, freeze the candidate with lowest screening mean if it saves at least half a piece. Compare both frozen policies on the same disjoint test suffixes, preserving zeros for sources where they keep BC-4. Also evaluate each proposed candidate on those test suffixes. A conditional candidate passes if the independent mean saving is at least 0.5, its paired 95% bootstrap upper endpoint is below zero, finish rate does not drop, and at most one test suffix costs three or more extra pieces. This stage does not infer entire-race improvement."
+}
