@@ -1,0 +1,98 @@
+{
+  "fit": {
+    "fresh9": {
+      "sources": 64,
+      "labeled_sources": 64,
+      "paired_rollouts": 384,
+      "counterfactual_labels_mae": 1.180303367301981,
+      "zero_change_labels_mae": 1.7526041666666667,
+      "label_sign_agreement": [
+        92,
+        115
+      ],
+      "keep_base_sign_agreement": [
+        93,
+        115
+      ],
+      "hindsight_delta_on_same_rollouts": -0.22916666666666669,
+      "chosen_interventions": 2,
+      "intervention_win_tie_loss": [
+        1,
+        1,
+        0
+      ],
+      "realized_delta_per_labeled_source": -0.03125
+    },
+    "cap9": {
+      "sources": 64,
+      "labeled_sources": 64,
+      "paired_rollouts": 384,
+      "counterfactual_labels_mae": 1.422178192071183,
+      "zero_change_labels_mae": 2.140625,
+      "label_sign_agreement": [
+        96,
+        113
+      ],
+      "keep_base_sign_agreement": [
+        98,
+        113
+      ],
+      "hindsight_delta_on_same_rollouts": -0.21875,
+      "chosen_interventions": 6,
+      "intervention_win_tie_loss": [
+        3,
+        0,
+        3
+      ],
+      "realized_delta_per_labeled_source": 0.005208333333333335
+    }
+  },
+  "diagnostic": {
+    "fresh9": {
+      "sources": 16,
+      "labeled_sources": 16,
+      "paired_rollouts": 96,
+      "counterfactual_labels_mae": 1.4231329257547174,
+      "zero_change_labels_mae": 1.65625,
+      "label_sign_agreement": [
+        19,
+        26
+      ],
+      "keep_base_sign_agreement": [
+        19,
+        26
+      ],
+      "hindsight_delta_on_same_rollouts": -0.29166666666666663,
+      "chosen_interventions": 0,
+      "intervention_win_tie_loss": [
+        0,
+        0,
+        0
+      ],
+      "realized_delta_per_labeled_source": 0.0
+    },
+    "cap9": {
+      "sources": 16,
+      "labeled_sources": 16,
+      "paired_rollouts": 96,
+      "counterfactual_labels_mae": 1.6241518175641612,
+      "zero_change_labels_mae": 2.520833333333333,
+      "label_sign_agreement": [
+        27,
+        32
+      ],
+      "keep_base_sign_agreement": [
+        29,
+        32
+      ],
+      "hindsight_delta_on_same_rollouts": -0.08333333333333333,
+      "chosen_interventions": 0,
+      "intervention_win_tie_loss": [
+        0,
+        0,
+        0
+      ],
+      "realized_delta_per_labeled_source": 0.0
+    }
+  }
+}

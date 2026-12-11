@@ -79,6 +79,8 @@ def run_case(phase, output, task, seed, arm, head):
         return json.loads(path.read_text())
     if worlds:
         argv = ["--rank-collect", task, str(seed), str(worlds)]
+        if phase == "outside":
+            argv.append("outside")
     else:
         argv = ["--rank-play", task, str(seed), PLAN["search"][phase], "base" if arm == "base" else str(head)]
     cpu = PLAN["job_cpu_seconds"][phase]

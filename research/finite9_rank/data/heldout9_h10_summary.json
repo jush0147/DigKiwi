@@ -1,0 +1,203 @@
+{
+  "fresh9": {
+    "pairs": 8,
+    "planned_pairs": 8,
+    "base": {
+      "n": 8,
+      "outcomes": {
+        "finished": 8
+      },
+      "complete_scores": {
+        "13": 1,
+        "14": 2,
+        "15": 3,
+        "17": 2
+      },
+      "complete_mean": 15,
+      "complete_median": 15.0,
+      "tail_le": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 1,
+        "14": 3,
+        "15": 6
+      },
+      "cpu_seconds": 135.45,
+      "cpu_seconds_per_lock": 1.12875,
+      "nodes": 18456387,
+      "logged_reranks": 0,
+      "changed_decisions": 0,
+      "changed_at_visible_g": {},
+      "changed_at_lock_median": null
+    },
+    "head": {
+      "n": 8,
+      "outcomes": {
+        "finished": 8
+      },
+      "complete_scores": {
+        "13": 1,
+        "14": 1,
+        "15": 4,
+        "17": 2
+      },
+      "complete_mean": 15.125,
+      "complete_median": 15.0,
+      "tail_le": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 1,
+        "14": 2,
+        "15": 6
+      },
+      "cpu_seconds": 140.15,
+      "cpu_seconds_per_lock": 1.1582644628099175,
+      "nodes": 19029133,
+      "logged_reranks": 64,
+      "changed_decisions": 3,
+      "changed_at_visible_g": {
+        "6": 1,
+        "9": 2
+      },
+      "changed_at_lock_median": 3
+    },
+    "delta": {
+      "mean": 0.125,
+      "interval_95": [
+        0,
+        0.375
+      ],
+      "win_tie_loss": [
+        0,
+        7,
+        1
+      ],
+      "by_seed": {
+        "6390042814": 0,
+        "6318814995": 0,
+        "4803780409": 0,
+        "5406616794": 0,
+        "5087711962": 1,
+        "5748597301": 0,
+        "4211801461": 0,
+        "7024633476": 0
+      },
+      "through": {
+        "3": 0,
+        "6": 0.125,
+        "9": 0.125
+      },
+      "cpu_per_lock_ratio": 1.0292376348621008,
+      "cpu_per_game_ratio": 1.0381623636429738
+    }
+  },
+  "cap9": {
+    "pairs": 8,
+    "planned_pairs": 8,
+    "base": {
+      "n": 8,
+      "outcomes": {
+        "finished": 8
+      },
+      "complete_scores": {
+        "13": 1,
+        "14": 2,
+        "15": 2,
+        "16": 2,
+        "19": 1
+      },
+      "complete_mean": 15.25,
+      "complete_median": 15.0,
+      "tail_le": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 1,
+        "14": 3,
+        "15": 5
+      },
+      "cpu_seconds": 121.71,
+      "cpu_seconds_per_lock": 0.9976229508196721,
+      "nodes": 15528313,
+      "logged_reranks": 0,
+      "changed_decisions": 0,
+      "changed_at_visible_g": {},
+      "changed_at_lock_median": null
+    },
+    "head": {
+      "n": 8,
+      "outcomes": {
+        "finished": 8
+      },
+      "complete_scores": {
+        "13": 1,
+        "15": 2,
+        "16": 2,
+        "18": 1,
+        "19": 1,
+        "23": 1
+      },
+      "complete_mean": 16.875,
+      "complete_median": 16.0,
+      "tail_le": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 1,
+        "14": 1,
+        "15": 3
+      },
+      "cpu_seconds": 122.51,
+      "cpu_seconds_per_lock": 0.9074814814814816,
+      "nodes": 16352974,
+      "logged_reranks": 73,
+      "changed_decisions": 8,
+      "changed_at_visible_g": {
+        "5": 1,
+        "6": 2,
+        "7": 1,
+        "8": 3,
+        "9": 1
+      },
+      "changed_at_lock_median": 6.5
+    },
+    "delta": {
+      "mean": 1.625,
+      "interval_95": [
+        0,
+        3.875
+      ],
+      "win_tie_loss": [
+        0,
+        6,
+        2
+      ],
+      "by_seed": {
+        "6986424319": 0,
+        "6453325347": 0,
+        "5614481693": 0,
+        "5563014244": 0,
+        "4375105315": 9,
+        "5132077419": 4,
+        "7196634299": 0,
+        "5608819393": 0
+      },
+      "through": {
+        "3": -0.375,
+        "6": 1,
+        "9": 1.625
+      },
+      "cpu_per_lock_ratio": 0.9143035365830169,
+      "cpu_per_game_ratio": 0.9692599531227084
+    }
+  },
+  "pooled": {
+    "mean": 0.875,
+    "interval_95": [
+      0,
+      2.0625
+    ]
+  }
+}

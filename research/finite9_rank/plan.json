@@ -281,12 +281,35 @@
         7196634299,
         5608819393
       ]
+    },
+    "outside": {
+      "fresh9": [
+        4525354768,
+        4301037700,
+        5082096789,
+        7728352423,
+        7522303673,
+        6525274442,
+        7806361034,
+        7510753525
+      ],
+      "cap9": [
+        7705294225,
+        7054477540,
+        5905468688,
+        4362643049,
+        4299957016,
+        5829733535,
+        5671903506,
+        5543700204
+      ]
     }
   },
   "worlds": {
     "pilot": 2,
     "fit": 3,
-    "diagnostic": 3
+    "diagnostic": 3,
+    "outside": 3
   },
   "search": {
     "collection": "screen",
@@ -308,7 +331,8 @@
     "diagnostic": 60,
     "heldout9": 45,
     "formal100": 1050,
-    "heldout9_h10": 105
+    "heldout9_h10": 105,
+    "outside": 60
   },
   "job_wall_seconds": {
     "pilot": 90,
@@ -316,10 +340,12 @@
     "diagnostic": 150,
     "heldout9": 110,
     "formal100": 1700,
-    "heldout9_h10": 240
+    "heldout9_h10": 240,
+    "outside": 150
   },
   "binary": "target/finite9-rank/release/examples/full_cheese",
   "rustflags": "-C target-cpu=x86-64-v3",
   "order_seed": 130676787,
-  "h10_diagnostic": "Prespecified first eight held-out sources per stratum, using H10/B36 without the finite endgame branch."
+  "h10_diagnostic": "Prespecified first eight held-out sources per stratum, using H10/B36 without the finite endgame branch.",
+  "outside_diagnostic": "After evaluating the frozen head, probe feasible ordinal ranks 4 and 7 on the first eight diagnostic sources per stratum, paired with the same fixed suffixes and base continuation. This is a diagnostic of candidate availability, not an additional training or validation split."
 }

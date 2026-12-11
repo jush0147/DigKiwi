@@ -1,0 +1,188 @@
+{
+  "100": {
+    "pairs": 4,
+    "planned_pairs": 4,
+    "base": {
+      "n": 4,
+      "outcomes": {
+        "finished": 4
+      },
+      "complete_scores": {
+        "184": 1,
+        "185": 1,
+        "190": 1,
+        "193": 1
+      },
+      "complete_mean": 188,
+      "complete_median": 187.5,
+      "tail_le": {
+        "161": 0,
+        "170": 0,
+        "175": 0,
+        "180": 0,
+        "185": 2,
+        "190": 3
+      },
+      "cpu_seconds": 1512.43,
+      "cpu_seconds_per_lock": 2.0112101063829786,
+      "nodes": 375606422,
+      "logged_reranks": 0,
+      "changed_decisions": 0,
+      "changed_at_visible_g": {},
+      "changed_at_lock_median": null,
+      "peak_rss_kib_median": 10994.0,
+      "search_phases": {
+        "prepare": {
+          "cpu_ns": 5513733,
+          "placement_simulations": 0,
+          "feature_extractions": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        },
+        "endgame_known": {
+          "cpu_ns": 10865903366,
+          "placement_simulations": 6462028,
+          "feature_extractions": 6436184,
+          "linear_evals": 6436184,
+          "mlp_evals": 6436184
+        },
+        "endgame_sampled": {
+          "cpu_ns": 63196597289,
+          "placement_simulations": 41829219,
+          "feature_extractions": 40568426,
+          "linear_evals": 40568426,
+          "mlp_evals": 40568426
+        },
+        "main_beam": {
+          "cpu_ns": 21056155910,
+          "placement_simulations": 12167062,
+          "feature_extractions": 12158514,
+          "linear_evals": 12158514,
+          "mlp_evals": 12158514
+        },
+        "root_pimc": {
+          "cpu_ns": 1417257161455,
+          "placement_simulations": 1289507615,
+          "feature_extractions": 1288175714,
+          "linear_evals": 1288175714,
+          "mlp_evals": 316432846
+        },
+        "output": {
+          "cpu_ns": 31571350,
+          "placement_simulations": 0,
+          "feature_extractions": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        }
+      }
+    },
+    "head": {
+      "n": 4,
+      "outcomes": {
+        "finished": 4
+      },
+      "complete_scores": {
+        "185": 1,
+        "187": 1,
+        "190": 1,
+        "204": 1
+      },
+      "complete_mean": 191.5,
+      "complete_median": 188.5,
+      "tail_le": {
+        "161": 0,
+        "170": 0,
+        "175": 0,
+        "180": 0,
+        "185": 1,
+        "190": 3
+      },
+      "cpu_seconds": 1585.96,
+      "cpu_seconds_per_lock": 2.070443864229765,
+      "nodes": 403915383,
+      "logged_reranks": 680,
+      "changed_decisions": 49,
+      "changed_at_visible_g": {
+        "5": 4,
+        "6": 4,
+        "7": 11,
+        "8": 8,
+        "9": 22
+      },
+      "changed_at_lock_median": 101,
+      "peak_rss_kib_median": 11064.0,
+      "search_phases": {
+        "prepare": {
+          "cpu_ns": 5485577,
+          "placement_simulations": 0,
+          "feature_extractions": 0,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        },
+        "endgame_known": {
+          "cpu_ns": 12640640262,
+          "placement_simulations": 7082866,
+          "feature_extractions": 7056774,
+          "linear_evals": 7056774,
+          "mlp_evals": 7056774
+        },
+        "endgame_sampled": {
+          "cpu_ns": 109609979627,
+          "placement_simulations": 65525327,
+          "feature_extractions": 64126353,
+          "linear_evals": 64126353,
+          "mlp_evals": 64126353
+        },
+        "main_beam": {
+          "cpu_ns": 21502610520,
+          "placement_simulations": 12261578,
+          "feature_extractions": 12248844,
+          "linear_evals": 12248844,
+          "mlp_evals": 12248844
+        },
+        "root_pimc": {
+          "cpu_ns": 1442088491343,
+          "placement_simulations": 1318773485,
+          "feature_extractions": 1317066505,
+          "linear_evals": 1317066505,
+          "mlp_evals": 320465290
+        },
+        "output": {
+          "cpu_ns": 86849883,
+          "placement_simulations": 2040,
+          "feature_extractions": 2040,
+          "linear_evals": 0,
+          "mlp_evals": 0
+        }
+      }
+    },
+    "delta": {
+      "mean": 3.5,
+      "interval_95": [
+        -3,
+        13.5
+      ],
+      "win_tie_loss": [
+        2,
+        0,
+        2
+      ],
+      "by_seed": {
+        "4920012877": 19,
+        "6136078304": -3,
+        "4262795271": 1,
+        "7430650557": -3
+      },
+      "through": {
+        "9": 0,
+        "25": 0,
+        "50": -1.25,
+        "75": 2.75,
+        "91": 1.75,
+        "100": 3.5
+      },
+      "cpu_per_lock_ratio": 1.027460666820584,
+      "cpu_per_game_ratio": 1.0216978827500671
+    }
+  }
+}

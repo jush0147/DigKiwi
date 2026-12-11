@@ -1,0 +1,292 @@
+{
+  "fresh9": {
+    "sources": 8,
+    "comparable": 8,
+    "near_hindsight_mean": -0.20833333333333331,
+    "expanded_hindsight_mean": -0.25,
+    "outside_improved": 1,
+    "by_seed": [
+      {
+        "seed": 4525354768,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          0.6666666666666666,
+          2.3333333333333335
+        ],
+        "outside_deltas": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "near_hindsight": 0,
+        "expanded_hindsight": 0
+      },
+      {
+        "seed": 4301037700,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          0,
+          0.3333333333333333
+        ],
+        "outside_deltas": [
+          -0.3333333333333333,
+          3
+        ],
+        "near_hindsight": 0,
+        "expanded_hindsight": -0.3333333333333333
+      },
+      {
+        "seed": 5082096789,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          3.3333333333333335,
+          3.3333333333333335
+        ],
+        "outside_deltas": [
+          3.3333333333333335,
+          5.333333333333333
+        ],
+        "near_hindsight": 0,
+        "expanded_hindsight": 0
+      },
+      {
+        "seed": 7728352423,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          -1,
+          0
+        ],
+        "outside_deltas": [
+          0,
+          3
+        ],
+        "near_hindsight": -1,
+        "expanded_hindsight": -1
+      },
+      {
+        "seed": 7522303673,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          1.3333333333333333,
+          1.3333333333333333
+        ],
+        "outside_deltas": [
+          1.6666666666666667,
+          1.3333333333333333
+        ],
+        "near_hindsight": 0,
+        "expanded_hindsight": 0
+      },
+      {
+        "seed": 6525274442,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          0,
+          8
+        ],
+        "outside_deltas": [
+          6.333333333333333,
+          8.333333333333334
+        ],
+        "near_hindsight": 0,
+        "expanded_hindsight": 0
+      },
+      {
+        "seed": 7806361034,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          -0.6666666666666666,
+          -0.3333333333333333
+        ],
+        "outside_deltas": [
+          0,
+          -0.3333333333333333
+        ],
+        "near_hindsight": -0.6666666666666666,
+        "expanded_hindsight": -0.6666666666666666
+      },
+      {
+        "seed": 7510753525,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          0,
+          0
+        ],
+        "outside_deltas": [
+          0.6666666666666666,
+          1.6666666666666667
+        ],
+        "near_hindsight": 0,
+        "expanded_hindsight": 0
+      }
+    ]
+  },
+  "cap9": {
+    "sources": 8,
+    "comparable": 8,
+    "near_hindsight_mean": -0.16666666666666666,
+    "expanded_hindsight_mean": -0.16666666666666666,
+    "outside_improved": 0,
+    "by_seed": [
+      {
+        "seed": 7705294225,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          3,
+          2
+        ],
+        "outside_deltas": [
+          2.3333333333333335,
+          4.666666666666667
+        ],
+        "near_hindsight": 0,
+        "expanded_hindsight": 0
+      },
+      {
+        "seed": 7054477540,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          -0.6666666666666666,
+          -0.6666666666666666
+        ],
+        "outside_deltas": [
+          0,
+          1.3333333333333333
+        ],
+        "near_hindsight": -0.6666666666666666,
+        "expanded_hindsight": -0.6666666666666666
+      },
+      {
+        "seed": 5905468688,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          1.6666666666666667,
+          2.3333333333333335
+        ],
+        "outside_deltas": [
+          1.3333333333333333,
+          2
+        ],
+        "near_hindsight": 0,
+        "expanded_hindsight": 0
+      },
+      {
+        "seed": 4362643049,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          -0.6666666666666666,
+          1.3333333333333333
+        ],
+        "outside_deltas": [
+          0,
+          0.3333333333333333
+        ],
+        "near_hindsight": -0.6666666666666666,
+        "expanded_hindsight": -0.6666666666666666
+      },
+      {
+        "seed": 4299957016,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          4,
+          3.6666666666666665
+        ],
+        "outside_deltas": [
+          4.666666666666667,
+          4
+        ],
+        "near_hindsight": 0,
+        "expanded_hindsight": 0
+      },
+      {
+        "seed": 5829733535,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          2,
+          2
+        ],
+        "outside_deltas": [
+          2.6666666666666665,
+          3.3333333333333335
+        ],
+        "near_hindsight": 0,
+        "expanded_hindsight": 0
+      },
+      {
+        "seed": 5671903506,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          4,
+          5.666666666666667
+        ],
+        "outside_deltas": [
+          5,
+          8.333333333333334
+        ],
+        "near_hindsight": 0,
+        "expanded_hindsight": 0
+      },
+      {
+        "seed": 5543700204,
+        "outside_ranks": [
+          4,
+          7
+        ],
+        "near_deltas": [
+          2,
+          2.6666666666666665
+        ],
+        "outside_deltas": [
+          4.666666666666667,
+          3
+        ],
+        "near_hindsight": 0,
+        "expanded_hindsight": 0
+      }
+    ]
+  }
+}

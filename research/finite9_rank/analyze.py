@@ -41,7 +41,7 @@ def describe(rows):
               if t.get("rerank", {}).get("chosen_rank", 0) > 0]
     cpu = sum(g["cpu_ticks"] for g in rows) / 100
     tails = (161, 170, 175, 180, 185, 190) if rows[0]["task"] == "100" else (10, 11, 12, 13, 14, 15)
-    return {
+    result = {
         "n": len(rows), "outcomes": dict(Counter(row["finish"] for row in rows)),
         "complete_scores": dict(sorted(Counter(scores).items())),
         "complete_mean": mean(scores) if scores else None,
@@ -54,6 +54,19 @@ def describe(rows):
         "changed_at_visible_g": dict(sorted(Counter(t["before"]["garbage"] for _, t in chosen).items())),
         "changed_at_lock_median": median(i for i, _ in chosen) if chosen else None,
     }
+
+    if turns and "performance" in turns[0]:
+        phases = {}
+        for t in turns:
+            for search in t["performance"]["searches"]:
+                for phase in search["phases"]:
+                    totals = phases.setdefault(phase["phase"], Counter())
+                    totals.update({k: phase[k] for k in
+                                   ("cpu_ns", "placement_simulations", "feature_extractions",
+                                    "linear_evals", "mlp_evals")})
+        result["peak_rss_kib_median"] = median(g["peak_rss_kib"] for g in rows)
+        result["search_phases"] = {k: dict(v) for k, v in phases.items()}
+    return result
 
 
 def main():

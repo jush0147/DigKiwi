@@ -133,6 +133,7 @@ fn shortlist(
     g: u16,
     shapes: &FastShapeTable,
     base: BeamResult,
+    limit: usize,
 ) -> Vec<Candidate> {
     let board = FastBoard::from_basic_matrix(&snapshot.matrix, g);
     let nodes = base.nodes_evaluated;
@@ -145,7 +146,7 @@ fn shortlist(
     // Preserve each policy's ordinal shortlist. These diagnostics can include
     // scores from different stages, so their numerical gaps are not compared.
     for (color, i, j, rot, held, rating) in ranked {
-        if candidates.len() == SHORTLIST || rating <= KNOWN_FINISH {
+        if candidates.len() == limit || rating <= KNOWN_FINISH {
             break;
         }
         let p = color_to_idx(Color::try_from(color).unwrap()) as u8;
@@ -199,7 +200,7 @@ impl Head {
             return (Some(base), None);
         }
 
-        let mut candidates = shortlist(ai, snapshot, g, shapes, base);
+        let mut candidates = shortlist(ai, snapshot, g, shapes, base, SHORTLIST);
         let baseline = candidates[0].features;
         let deltas: Vec<f64> = candidates
             .iter()
@@ -247,7 +248,7 @@ fn spec<'a>(task: &'a str, seed: u64, profile: &'static str) -> Spec<'a> {
 
 #[derive(Serialize)]
 struct Fork {
-    suffix_seed: u64,
+    suffix_seed: Option<u64>,
     turns: Vec<Turn>,
     finish: &'static str,
 }
@@ -299,7 +300,7 @@ fn continuation(
     remain: u16,
     first: &BeamResult,
     model: Arc<SpatialValueModel>,
-    suffix_seed: u64,
+    suffix_seed: Option<u64>,
 ) -> Fork {
     let mut st = source.st.clone();
     let mut bag = source.bag.clone();
@@ -307,7 +308,9 @@ fn continuation(
         .filter(|i| bag.mask & (1 << i) != 0)
         .map(|i| idx_to_color(i).as_char())
         .collect();
-    st.resample_unseen_piece_bag(&remainder, suffix_seed);
+    if let Some(seed) = suffix_seed {
+        st.resample_unseen_piece_bag(&remainder, seed);
+    }
     let mut ai = FastAI::new(search_config(model, "screen"));
     let mut turns = Vec::new();
     let mut remaining = remain;
@@ -359,22 +362,29 @@ fn continuation(
 }
 
 pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
-    assert_eq!(
-        args.len(),
-        4,
-        "full_cheese --rank-collect <fresh9|cap9> <seed> <suffix-count>"
+    assert!(
+        matches!(args.len(), 4 | 5),
+        "full_cheese --rank-collect <fresh9|cap9> <seed> <suffix-count> [outside|first-actual]"
     );
+    let mode = args.get(4).map_or("top", String::as_str);
+    assert!(matches!(mode, "top" | "outside" | "first-actual"));
+    let outside = mode == "outside";
     let cpu = cpu_ticks();
     let seed = args[2].parse::<u64>().unwrap();
     let task = &args[1];
     assert!(matches!(task.as_str(), "fresh9" | "cap9"));
     let worlds = args[3].parse::<usize>().unwrap();
     assert!((1..=4).contains(&worlds));
+    assert!(mode != "first-actual" || worlds == 1);
     let mut source = entry(spec(task, seed, "screen"), model.clone());
     let mut prefix = Vec::new();
     let mut remaining = 9;
     let mut policy = FastAI::new(search_config(model.clone(), "screen"));
-    let prefix_locks = (seed >> 14) % 4;
+    let prefix_locks = if mode == "first-actual" {
+        0
+    } else {
+        (seed >> 14) % 4
+    };
     while prefix.len() < prefix_locks as usize {
         let snapshot = source.st.snapshot().expect("live prefix");
         source.bag.see(&snapshot, source.draws);
@@ -404,7 +414,17 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
         .search_with_ctx(&snapshot, ctx)
         .expect("baseline action");
     let candidates = if g >= MIN_GARBAGE && base.rating > KNOWN_FINISH {
-        shortlist(&mut policy, &snapshot, g, &source.shapes, base)
+        let limit = if outside { 7 } else { SHORTLIST };
+        let ranked = shortlist(&mut policy, &snapshot, g, &source.shapes, base, limit);
+        if outside {
+            ranked
+                .into_iter()
+                .enumerate()
+                .filter_map(|(rank, candidate)| matches!(rank, 0 | 3 | 6).then_some(candidate))
+                .collect()
+        } else {
+            ranked
+        }
     } else {
         Vec::new()
     };
@@ -412,7 +432,10 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
     if candidates.len() >= 2 {
         let suffixes: Vec<_> = (1..=worlds)
             .map(|i| {
-                seed.wrapping_mul(0x9e3779b97f4a7c15) ^ (i as u64).wrapping_mul(0xbf58476d1ce4e5b9)
+                (mode != "first-actual").then(|| {
+                    seed.wrapping_mul(0x9e3779b97f4a7c15)
+                        ^ (i as u64).wrapping_mul(0xbf58476d1ce4e5b9)
+                })
             })
             .collect();
         for candidate in candidates {
