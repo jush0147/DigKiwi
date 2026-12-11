@@ -252,7 +252,20 @@ fn main() {
         _ => None,
     };
     formal::configure(&mut cfg);
+    let preview_only = matches!(args[3].as_str(), "preview512" | "preview2048");
     match args[3].as_str() {
+        "preview512" | "preview2048" => {
+            assert_eq!(goal, 9);
+            cfg.beam_width = if args[3] == "preview512" { 512 } else { 2048 };
+            cfg.max_per_root = cfg.beam_width / 4;
+            cfg.endgame_solver = false;
+            cfg.suppress_finite_shortcuts = true;
+            cfg.simulate_cheese_spawn = false;
+            cfg.root_pimc_worlds = 0;
+            cfg.pimc_worlds = 0;
+            cfg.rollout_top_k = 0;
+            cfg.rerank_roots = 0;
+        }
         "formal" => cfg.endgame_solver = true,
         "visible" | "quick" => {
             if args[3] == "quick" {
@@ -303,6 +316,7 @@ fn main() {
         if natural && turn == prefix {
             assert_eq!((visible, goal - cleared), (9, 9));
         }
+        let mut after_hold = None;
         let (mut inputs, nodes) = if scripted && turn < prefix {
             (parse_path(&warmup[turn]), 0)
         } else if turn < prefix {
@@ -330,14 +344,40 @@ fn main() {
             };
             let mut path = mv.inputs;
             assert_eq!(path.pop(), Some(Input::HD));
-            (path, mv.nodes_evaluated)
+            let mut work = mv.nodes_evaluated;
+            if preview_only && snap.hold.is_none() && path.first() == Some(&Input::Hold) {
+                let mut post = st.clone();
+                assert!(post.hold());
+                let obs = post.snapshot().unwrap();
+                assert_eq!(obs.queue.len(), 6);
+                assert_eq!(obs.queue[..5], snap.queue[1..]);
+                let bit = 1u8 << blockfish::ai::fast::color_to_idx(obs.queue[5]);
+                assert_ne!(mask & bit, 0);
+                let next_mask = if mask == bit { 127 } else { mask & !bit };
+                ai.beam_config.root_hold_used = true;
+                let next = ai.search_with_ctx(&obs, GameContext {
+                    next_bag_mask: Some(next_mask), ..ctx
+                }).unwrap();
+                ai.beam_config.root_hold_used = false;
+                let mut placement = next.inputs;
+                assert_eq!(placement.pop(), Some(Input::HD));
+                assert!(!placement.contains(&Input::Hold));
+                after_hold = Some(json!({"cur":post.current_piece_type(), "q":post.next(),
+                                         "mask":next_mask, "prior":format!("{:?}",path)}));
+                path.truncate(1);
+                path.extend(placement);
+                work += next.nodes_evaluated;
+            }
+            (path, work)
         };
         reveal = 1 + usize::from(snap.hold.is_none() && inputs.first() == Some(&Input::Hold));
         prev_queue = snap.queue.clone();
-        let record = json!({"turn":turn,"rows":rows,"deadline":st.deadline(),"hold":st.held(),"q":st.next(),
+        let mut record = json!({"turn":turn,"rows":rows,"deadline":st.deadline(),"hold":st.held(),"q":st.next(),
             "cur":st.current_piece_type(),"mask":mask,"draws":draws,"spawned":st.garbage_spawned(),
             "g":visible,"remaining":goal-cleared,"path":format!("{:?}",inputs),"nodes":nodes});
-        // Commit the pre-hold placement, then observe both newly revealed pieces at next lock.
+        if let Some(obs) = after_hold {
+            record["after_hold"] = obs;
+        }
         st.run(inputs.drain(..));
         let (_, ds) = st.hard_drop();
         if fork || turn >= prefix {
