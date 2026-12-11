@@ -1,0 +1,51 @@
+name: Astra full race incumbent search
+on:
+  push:
+    branches: [research/astra-codex-local-experts]
+    paths: [.github/workflows/astra-incumbent.yml]
+permissions:
+  contents: read
+jobs:
+  race:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.75.0
+      - run: RUSTFLAGS='-C target-cpu=x86-64-v3' cargo build --locked --release -p blockfish --features block-stacker,zero-profile --example astra_9l --example known_window
+      - run: |
+          first=${{ matrix.shard }}
+          for i in "$first" "$((first+12))"; do
+            python3 research/incumbent/search.py target/release/examples "$i"
+            python3 research/incumbent/prove.py target/release/examples "$i"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: incumbent-${{ matrix.shard }}
+          path: research/incumbent/raw/
+  archive:
+    needs: race
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: incumbent-*
+          merge-multiple: true
+          path: research/incumbent/raw
+      - run: |
+          gzip -t research/incumbent/raw/*.gz
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/incumbent/raw
+          git commit -m 'Archive opening enumerations and independent lower bounds'
+          git push origin HEAD:refs/heads/research/astra-codex-local-experts
