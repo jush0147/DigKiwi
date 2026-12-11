@@ -137,6 +137,61 @@ impl BagTracker {
     }
 }
 
+/// Scope of the garbage forecast. The caller always reports the actual race HUD.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub enum GarbagePlanning {
+    #[default]
+    FullRace,
+    /// Plan the visible rows and keep the race's finite-search branch triggers.
+    Visible,
+    /// Plan the visible rows and allow the dedicated solver on that local task.
+    VisibleWithSolver,
+}
+
+#[derive(Clone, Copy, Debug)]
+struct GarbagePlan {
+    remaining: u16,
+    branch_remaining: u16,
+    visible: u16,
+    forecast_refill: bool,
+}
+
+impl GarbagePlan {
+    fn new(scope: GarbagePlanning, visible: u16, actual: u16) -> Self {
+        let forecast_refill = scope == GarbagePlanning::FullRace;
+        Self {
+            remaining: if forecast_refill { actual } else { visible },
+            branch_remaining: if scope == GarbagePlanning::VisibleWithSolver {
+                visible
+            } else {
+                actual
+            },
+            visible,
+            forecast_refill,
+        }
+    }
+
+    fn exact_solver(self, cfg: &BeamConfig) -> bool {
+        cfg.endgame_solver && self.branch_remaining > 0 && self.wide_eligible()
+    }
+
+    fn wide_eligible(self) -> bool {
+        self.branch_remaining == self.visible && self.visible <= 9
+    }
+
+    fn skip_root_pimc(self, cfg: &BeamConfig, total_known: usize) -> bool {
+        self.exact_solver(cfg)
+            || (!cfg.root_pimc_retry_finite
+                && self.branch_remaining == self.visible
+                && usize::from(self.branch_remaining) <= total_known)
+    }
+
+    fn probe_final_piece(self, cfg: &BeamConfig, total_known: usize) -> bool {
+        usize::from(self.branch_remaining) <= total_known + 1
+            && (!cfg.no_hallucinated_goal || self.branch_remaining == self.visible)
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct BeamConfig {
     pub beam_width: usize,
@@ -170,6 +225,7 @@ pub struct BeamConfig {
     pub bag_det_extend: bool,
     pub fog_spawn: bool,
     pub endgame_solver: bool,
+    pub garbage_planning: GarbagePlanning,
     pub rollout_per_root: usize,
     pub weights: EvalWeights,
     pub value_model: Option<Arc<LearnedValueModel>>,
@@ -237,6 +293,7 @@ impl Default for BeamConfig {
             bag_det_extend: false,
             fog_spawn: false,
             endgame_solver: false,
+            garbage_planning: GarbagePlanning::FullRace,
             rollout_per_root: 1,
             weights: EvalWeights::default(),
             value_model: None,
@@ -446,13 +503,15 @@ impl BeamSearcher {
             .garbage_rows
             .unwrap_or_else(|| FastBoard::infer_garbage_rows(&snapshot.matrix));
         let root_board = FastBoard::from_basic_matrix(&snapshot.matrix, garbage_rows);
-        let rem_g0 = ctx
+        let actual_remaining = ctx
             .remaining_garbage
             .unwrap_or(garbage_rows)
             .max(garbage_rows);
-        let is_endgame_exact = cfg.endgame_solver && rem_g0 > 0 && rem_g0 == garbage_rows && rem_g0 <= 9;
+        let plan = GarbagePlan::new(cfg.garbage_planning, garbage_rows, actual_remaining);
+        let rem_g0 = plan.remaining;
+        let is_endgame_exact = plan.exact_solver(cfg);
         let is_pure_endgame =
-            is_endgame_exact || (cfg.endgame_wide && rem_g0 <= 9 && rem_g0 == garbage_rows);
+            is_endgame_exact || (cfg.endgame_wide && plan.wide_eligible());
         let eff_beam_width = if is_endgame_exact {
             cfg.beam_width.max(360)
         } else if is_pure_endgame {
@@ -460,6 +519,16 @@ impl BeamSearcher {
         } else {
             cfg.beam_width
         };
+        #[cfg(feature = "research-profile")]
+        super::search_profile::branches(|b| {
+            b.actual_remaining = actual_remaining;
+            b.planned_remaining = plan.remaining;
+            b.branch_remaining = plan.branch_remaining;
+            b.refill_forecast = plan.forecast_refill;
+            b.dedicated_endgame = is_endgame_exact;
+            b.wide_endgame = is_pure_endgame;
+            b.beam_width = eff_beam_width;
+        });
         let eff_max_per_root = if is_endgame_exact {
             cfg.max_per_root.max(80)
         } else if is_pure_endgame {
@@ -542,6 +611,8 @@ impl BeamSearcher {
             }
         }
 
+        #[cfg(feature = "research-profile")]
+        super::search_profile::mark(super::search_profile::Phase::MainBeam);
         let mut nodes_evaluated = 0usize;
         let mut best_goal: Option<(usize, u16, i64)> = None; // (depth, root_idx, rating)
 
@@ -556,7 +627,7 @@ impl BeamSearcher {
             let orient = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
             let (lines, ds, _) = b.place_and_sift(orient, fp.norm_i, fp.norm_j);
             let rem_g = rem_g0.saturating_sub(ds as u16);
-            if !is_endgame_exact && rem_g > 0 {
+            if plan.forecast_refill && !is_endgame_exact && rem_g > 0 {
                 if cfg.fog_spawn {
                     if !b.spawn_fog_rows(rem_g, lines) {
                         continue;
@@ -666,7 +737,7 @@ impl BeamSearcher {
                     let (lines, ds, _) = b.place_and_sift(orient, fp.norm_i, fp.norm_j);
                     let rem_g = node.rem_garbage.saturating_sub(ds as u16);
                     let nds_new = node.nds_used.saturating_add(lines.saturating_sub(ds) as u16);
-                    if !is_endgame_exact && rem_g > 0 {
+                    if plan.forecast_refill && !is_endgame_exact && rem_g > 0 {
                         if cfg.fog_spawn {
                             if !b.spawn_fog_rows(rem_g, lines) {
                                 continue;
@@ -823,10 +894,9 @@ impl BeamSearcher {
         }
 
         // Also check deterministic final-piece goal if near endgame (e.g. <= 4 garbage lines left)
-        if rem_g0 <= (total_known as u16) + 1
-            && best_goal.is_none()
-            && (!cfg.no_hallucinated_goal || rem_g0 <= garbage_rows)
-        {
+        if plan.probe_final_piece(cfg, total_known) && best_goal.is_none() {
+            #[cfg(feature = "research-profile")]
+            super::search_profile::branches(|b| b.final_piece_probe = true);
             for i in 0..self.cur_beam.len() {
                 let node = self.cur_beam[i];
                 if node.rem_garbage == 0 || node.rem_garbage > 1 {
@@ -1202,10 +1272,12 @@ impl BeamSearcher {
 
         // Stage 4: Root-Level CRN-PIMC (evaluate top candidate roots directly from depth 1 across
         // W deterministic (hole-stream, bag-tail) worlds with true Cheese spawn at every step).
-        let skip_root_pimc = is_endgame_exact
-            || (!cfg.root_pimc_retry_finite
-                && rem_g0 <= total_known as u16
-                && rem_g0 == garbage_rows);
+        let skip_root_pimc = plan.skip_root_pimc(cfg, total_known);
+        #[cfg(feature = "research-profile")]
+        super::search_profile::branches(|b| {
+            b.known_goal_before_pimc = best_goal.is_some();
+            b.finite_pimc_skip = skip_root_pimc;
+        });
         if cfg.root_pimc_worlds > 0
             && cfg.root_pimc_horizon > 0
             && total_known > 1
@@ -1213,6 +1285,8 @@ impl BeamSearcher {
             && !skip_root_pimc
             && (candidates.len() > 1 || self.unique_root_idxs.len() > 1)
         {
+            #[cfg(feature = "research-profile")]
+            super::search_profile::mark(super::search_profile::Phase::RootPimc);
             if cfg.root_pimc_prescreen_worlds > 0 && self.unique_root_idxs.len() > candidates.len() {
                 let tail_base = candidates.last().map_or(0, |x| x.1) + 500;
                 let min_d1 = self.unique_root_idxs.iter().map(|x| x.1).min().unwrap_or(0);
@@ -1278,6 +1352,11 @@ impl BeamSearcher {
                 } else {
                     cfg.root_pimc_worlds.clamp(1, 24)
                 };
+                #[cfg(feature = "research-profile")]
+                super::search_profile::branches(|b| {
+                    b.root_pimc_worlds = w_cnt;
+                    b.garbage_worlds = if plan.forecast_refill { w_cnt } else { 0 };
+                });
                 let h = if cfg.root_pimc_horizon == 99 {
                     target_depth.saturating_sub(1).max(1)
                 } else {
@@ -1384,6 +1463,9 @@ impl BeamSearcher {
                     }
                     world_end_bags[w] = bag;
 
+                    if !plan.forecast_refill {
+                        continue;
+                    }
                     let mut h_rng = w_rng ^ 0xD6E8FEB86659FD93;
                     if let Some(ref oh) = self.oracle_future_holes {
                         for k in 0..48 {
@@ -2073,6 +2155,8 @@ impl BeamSearcher {
             }
         }
 
+        #[cfg(feature = "research-profile")]
+        super::search_profile::mark(super::search_profile::Phase::Output);
         self.last_top.clear();
         self.last_top_leaves.clear();
         for &(root_idx, rating) in candidates.iter().take(10) {
@@ -2598,6 +2682,8 @@ impl BeamSearcher {
         crn_seed: u64,
         cfg: &BeamConfig,
     ) -> Option<BeamResult> {
+        #[cfg(feature = "research-profile")]
+        super::search_profile::mark(super::search_profile::Phase::EndgameKnown);
         let q_len = q.len();
         let target_ds = (rem_g0 as usize).min(9);
         if target_ds == 0 || self.root_places.is_empty() {
@@ -2897,6 +2983,8 @@ impl BeamSearcher {
         }
 
         // Step 2: Not finishable within known queue -> CRN bag-stratified DS endgame solver
+        #[cfg(feature = "research-profile")]
+        super::search_profile::mark(super::search_profile::Phase::EndgameSampled);
         let mut root_order: Vec<(u16, i64)> = (0..n_roots)
             .filter(|&ri| root_best_prog[ri] != i64::MAX)
             .map(|ri| (ri as u16, root_best_prog[ri]))
@@ -2952,6 +3040,8 @@ impl BeamSearcher {
         }
 
         let w_cnt = if bag_n <= 2 { 6 } else { 10 };
+        #[cfg(feature = "research-profile")]
+        super::search_profile::branches(|b| b.endgame_worlds = w_cnt);
         let need_q_len = (rem_g0 as usize + 8).clamp(total_known + 3, 15).min(16);
         let mut world_qs = [[0u8; 16]; 12];
         let mut world_end_bags = [0x7Fu8; 12];
@@ -4926,6 +5016,45 @@ mod test {
     use super::*;
     use crate::{shape::srs, StackerExt};
     use block_stacker::{Config as BSConfig, Ruleset, Stacker};
+
+    #[test]
+    fn test_visible_planner_keeps_true_endgame_triggers() {
+        let cfg = BeamConfig {
+            endgame_solver: true,
+            endgame_wide: true,
+            no_hallucinated_goal: true,
+            ..BeamConfig::default()
+        };
+        for actual in [6, 9, 45, 100] {
+            let full = GarbagePlan::new(GarbagePlanning::FullRace, 5, actual);
+            assert_eq!(full.remaining, actual);
+            assert!(full.forecast_refill);
+            let visible = GarbagePlan::new(GarbagePlanning::Visible, 5, actual);
+            assert_eq!(visible.remaining, 5);
+            assert!(!visible.forecast_refill);
+            assert!(!visible.exact_solver(&cfg));
+            assert!(!visible.wide_eligible());
+            assert!(!visible.skip_root_pimc(&cfg, 7));
+            assert!(!visible.probe_final_piece(&cfg, 7));
+            let dedicated = GarbagePlan::new(GarbagePlanning::VisibleWithSolver, 5, actual);
+            assert_eq!(dedicated.remaining, 5);
+            assert!(!dedicated.forecast_refill);
+            assert!(dedicated.exact_solver(&cfg));
+            assert!(dedicated.wide_eligible());
+        }
+        for scope in [
+            GarbagePlanning::FullRace,
+            GarbagePlanning::Visible,
+            GarbagePlanning::VisibleWithSolver,
+        ] {
+            let plan = GarbagePlan::new(scope, 5, 5);
+            assert_eq!(plan.remaining, 5);
+            assert!(plan.exact_solver(&cfg));
+            assert!(plan.wide_eligible());
+            assert!(plan.skip_root_pimc(&cfg, 7));
+            assert!(plan.probe_final_piece(&cfg, 7));
+        }
+    }
 
     #[test]
     fn test_deep_hole_cost_uses_the_ninth_hole() {

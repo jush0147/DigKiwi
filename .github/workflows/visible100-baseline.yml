@@ -1,0 +1,61 @@
+name: Visible 100L zero-training comparison
+
+on:
+  push:
+    branches: [research/sol-codex-local-experts]
+    paths: [research/visible100_baseline/plan.json]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      seeds: ${{ steps.seeds.outputs.value }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: seeds
+        run: |
+          python3 - <<'PY'
+          import json, os
+          with open("research/visible100_baseline/plan.json") as source:
+              seeds = json.load(source)["github_actions_seeds"]
+          assert len(seeds) == len(set(seeds)) <= 6
+          with open(os.environ["GITHUB_OUTPUT"], "a") as target:
+              print("value=" + json.dumps(seeds), file=target)
+          PY
+  paired:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 43
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        seed: ${{ fromJSON(needs.plan.outputs.seeds) }}
+    env:
+      RUSTFLAGS: "-C target-cpu=x86-64-v3"
+      CARGO_TARGET_DIR: target/visible100
+      SEED: ${{ matrix.seed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.85.0
+      - name: Verify model and build
+        run: |
+          echo 'd99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412  models/spatial_bc4.txt' | sha256sum -c
+          cargo build --release --locked -p blockfish --features block-stacker,research-profile --example full_cheese
+      - name: Run one paired source
+        run: |
+          mkdir -p out
+          lscpu > out/cpu.txt
+          python3 research/visible100_baseline/run.py out --jobs 3 --seed "$SEED"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visible100-${{ matrix.seed }}
+          path: out/
+          retention-days: 14

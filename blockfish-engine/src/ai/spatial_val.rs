@@ -40,6 +40,8 @@ pub fn extract_spatial_features_ex(
     active_bits: &mut [u16; SPARSE_DIM],
     dense: &mut [f32; DENSE_DIM],
 ) -> usize {
+    #[cfg(feature = "research-profile")]
+    super::search_profile::count_features(rem_garbage > board.garbage_rows as u16);
     dense.fill(0.0);
     let mut n_act = 0usize;
 
@@ -1340,6 +1342,8 @@ impl SpatialValueModel {
         dense: &[f32; DENSE_DIM],
         lin: f32,
     ) -> f32 {
+        #[cfg(feature = "research-profile")]
+        super::search_profile::count_mlp();
         debug_assert!(self.fast_ready && self.has_mlp);
         let ah1 = self.active_h1;
         let ah2 = self.active_h2;
@@ -1398,6 +1402,8 @@ impl SpatialValueModel {
         if self.fast_ready && !self.has_mlp {
             return self.predict_linear_extracted(active_bits, dense);
         }
+        #[cfg(feature = "research-profile")]
+        super::search_profile::count_full_model();
         let ah1 = if self.fast_ready { self.active_h1 } else { SPATIAL_H1 };
         let ah2 = if self.fast_ready { self.active_h2 } else { SPATIAL_H2 };
         let mut lin = if self.fast_ready { self.fast_lin_bias } else { self.lin_bias };
@@ -1484,6 +1490,8 @@ impl SpatialValueModel {
         active_bits: &[u16],
         dense: &[f32; DENSE_DIM],
     ) -> f32 {
+        #[cfg(feature = "research-profile")]
+        super::search_profile::count_linear();
         let mut lin = if self.fast_ready { self.fast_lin_bias } else { self.lin_bias };
         for &bit in active_bits {
             lin += self.lin_sparse[bit as usize];

@@ -3,11 +3,17 @@ use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::{
         fast::{color_to_idx, idx_to_color, FastBoard, FastShapeTable},
-        BeamConfig, FastAI, GameContext, Snapshot, SpatialValueModel,
+        BeamConfig, FastAI, GameContext, GarbagePlanning, Snapshot, SpatialValueModel,
     },
     Input, StackerExt as _,
 };
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
+
+#[cfg(feature = "research-profile")]
+use blockfish::ai::{
+    search_profile::{self, SearchProfile},
+    BeamResult,
+};
 use std::{fs, sync::Arc, time::Instant};
 
 #[derive(Clone, Copy)]
@@ -19,6 +25,8 @@ struct Spec<'a> {
     reveal: &'a str,
     variant: &'a str,
     gate: u16,
+    scope: Option<&'a str>,
+    cap_override: Option<usize>,
 }
 
 #[derive(Default)]
@@ -46,7 +54,7 @@ impl SeenBag {
     }
 }
 
-#[derive(Serialize)]
+#[derive(Deserialize, Serialize)]
 struct Observation {
     board_bottom_up: Vec<String>,
     deadline: String,
@@ -91,6 +99,37 @@ struct Turn {
     nodes: usize,
     search_us: u128,
     ordinary_cells_after: usize,
+    #[cfg(feature = "research-profile")]
+    performance: TurnPerformance,
+}
+
+#[cfg(feature = "research-profile")]
+#[derive(Serialize)]
+struct TurnPerformance {
+    cpu_ns: u64,
+    peak_rss_kib: u64,
+    searches: Vec<SearchProfile>,
+}
+
+#[cfg(feature = "research-profile")]
+fn peak_rss_kib() -> u64 {
+    fs::read_to_string("/proc/self/status")
+        .expect("Linux procfs")
+        .lines()
+        .find_map(|line| line.strip_prefix("VmHWM:"))
+        .and_then(|value| value.split_whitespace().next())
+        .expect("VmHWM field")
+        .parse()
+        .unwrap()
+}
+
+fn garbage_planning(scope: Option<&str>) -> GarbagePlanning {
+    match scope {
+        Some("B") => GarbagePlanning::Visible,
+        Some("C") => GarbagePlanning::VisibleWithSolver,
+        Some("A") | None => GarbagePlanning::FullRace,
+        Some(_) => panic!("unknown planning scope"),
+    }
 }
 
 #[derive(Serialize)]
@@ -102,6 +141,10 @@ struct Game<'a> {
     reveal: &'a str,
     variant: &'a str,
     gate: u16,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    scope: Option<&'a str>,
+    #[cfg(feature = "research-profile")]
+    peak_rss_kib: u64,
     cap: usize,
     roll_in: Vec<Turn>,
     turns: Vec<Turn>,
@@ -159,6 +202,8 @@ fn act(
     remaining: u16,
     adaptive: bool,
 ) -> Option<Turn> {
+    #[cfg(feature = "research-profile")]
+    let turn_cpu_start = search_profile::cpu_ns();
     let before = observe(st, &snap, bag);
     let context = |mask| GameContext {
         garbage_rows: Some(before.garbage as u16),
@@ -166,7 +211,14 @@ fn act(
         next_bag_mask: Some(mask),
     };
     let start = Instant::now();
-    let mut action = ai.search_with_ctx(&snap, context(bag.mask))?;
+    let decision = || ai.search_with_ctx(&snap, context(bag.mask));
+    #[cfg(feature = "research-profile")]
+    let (action, profile) = search_profile::measure(decision);
+    #[cfg(not(feature = "research-profile"))]
+    let action = decision();
+    let mut action = action?;
+    #[cfg(feature = "research-profile")]
+    let mut profiles = vec![profile];
     let mut nodes = action.nodes_evaluated;
     let empty_hold = snap.hold.is_none() && action.best_place.did_hold;
     let mut after_empty_hold = None;
@@ -182,7 +234,14 @@ fn act(
         after_empty_hold = Some(observe(st, &revealed, bag));
         inputs.push(Input::Hold);
         if adaptive {
-            if let Some(updated) = ai.search_after_hold(&revealed, context(bag.mask)) {
+            let decision = || ai.search_after_hold(&revealed, context(bag.mask));
+            #[cfg(feature = "research-profile")]
+            let (updated, profile) = search_profile::measure(decision);
+            #[cfg(not(feature = "research-profile"))]
+            let updated = decision();
+            #[cfg(feature = "research-profile")]
+            profiles.push(profile);
+            if let Some(updated) = updated {
                 assert!(!updated.best_place.did_hold);
                 nodes += updated.nodes_evaluated;
                 action = updated;
@@ -252,6 +311,12 @@ fn act(
         nodes,
         search_us,
         ordinary_cells_after: normal,
+        #[cfg(feature = "research-profile")]
+        performance: TurnPerformance {
+            cpu_ns: search_profile::cpu_ns() - turn_cpu_start,
+            peak_rss_kib: peak_rss_kib(),
+            searches: profiles,
+        },
     })
 }
 
@@ -265,7 +330,9 @@ fn play(spec: Spec<'_>, model: Arc<SpatialValueModel>) -> Game<'_> {
     assert_eq!(rules.previews, 5);
     let mut st = Stacker::new(rules.into(), cfg);
     let shapes = FastShapeTable::jstris_180();
-    let mut engine = FastAI::new(search_config(model.clone(), spec.profile));
+    let mut config = search_config(model.clone(), spec.profile);
+    config.garbage_planning = garbage_planning(spec.scope);
+    let mut engine = FastAI::new(config);
     let mut bag = SeenBag::default();
     let mut draws = 6;
     let mut dug = 0;
@@ -308,7 +375,9 @@ fn play(spec: Spec<'_>, model: Arc<SpatialValueModel>) -> Game<'_> {
     }
 
     let target = if spec.task == "100" { 100 } else { 9 };
-    let cap = if target == 100 { 240 } else { 45 };
+    let cap = spec
+        .cap_override
+        .unwrap_or(if target == 100 { 240 } else { 45 });
     let mut turns = Vec::new();
     let finish = loop {
         if st.is_top_out() {
@@ -363,6 +432,18 @@ fn play(spec: Spec<'_>, model: Arc<SpatialValueModel>) -> Game<'_> {
         draws = 1;
         dug += turn.dug;
         turns.push(turn);
+        if let Some(scope) = spec.scope {
+            if turns.len() % 25 == 0 {
+                eprintln!(
+                    "{} seed={} locks={} dug={} cpu_ticks={}",
+                    scope,
+                    spec.seed,
+                    turns.len(),
+                    dug,
+                    cpu_ticks() - cpu_start
+                );
+            }
+        }
     };
     Game {
         task: spec.task,
@@ -372,6 +453,9 @@ fn play(spec: Spec<'_>, model: Arc<SpatialValueModel>) -> Game<'_> {
         reveal: spec.reveal,
         variant: spec.variant,
         gate: spec.gate,
+        scope: spec.scope,
+        #[cfg(feature = "research-profile")]
+        peak_rss_kib: peak_rss_kib(),
         cap,
         roll_in,
         turns,
@@ -382,8 +466,7 @@ fn play(spec: Spec<'_>, model: Arc<SpatialValueModel>) -> Game<'_> {
     }
 }
 
-fn main() {
-    let args: Vec<_> = std::env::args().skip(1).collect();
+fn legacy_spec(args: &[String]) -> Spec<'_> {
     assert!(matches!(args.len(), 6 | 7), "full_cheese <fresh9|cap9|100> <seed> <debt-cp> <formal|shared|screen> <atomic|adaptive> <gate> [base|skim40|blend55|piece_cost|long12|late12]");
     assert!(matches!(args[0].as_str(), "fresh9" | "cap9" | "100"));
     assert!(matches!(args[3].as_str(), "formal" | "shared" | "screen"));
@@ -397,7 +480,7 @@ fn main() {
         args[3] == "screen" || !matches!(variant, "long12" | "late12"),
         "PIMC budget reallocation was defined against the screen profile"
     );
-    let spec = Spec {
+    Spec {
         task: &args[0],
         seed: args[1].parse().unwrap(),
         debt: args[2].parse().unwrap(),
@@ -405,9 +488,149 @@ fn main() {
         reveal: &args[4],
         variant,
         gate: args[5].parse().unwrap(),
-    };
+        scope: None,
+        cap_override: None,
+    }
+}
+
+fn visible100_spec(args: &[String]) -> Spec<'_> {
+    assert!(
+        matches!(args.len(), 3 | 4),
+        "full_cheese --visible100 <A|B|C> <seed> [piece-cap=280]"
+    );
+    let scope = Some(args[1].as_str());
+    garbage_planning(scope);
+    Spec {
+        task: "100",
+        seed: args[2].parse().unwrap(),
+        debt: 0,
+        profile: "formal",
+        reveal: "atomic",
+        variant: "base",
+        gate: 1,
+        scope,
+        cap_override: Some(args.get(3).map_or(280, |v| v.parse().unwrap())),
+    }
+}
+
+#[cfg(feature = "research-profile")]
+#[derive(Deserialize)]
+struct Probe {
+    id: String,
+    before: Observation,
+    remaining: u16,
+}
+
+#[cfg(feature = "research-profile")]
+#[derive(Serialize)]
+struct ProbeResult {
+    id: String,
+    scope: String,
+    visible: usize,
+    action: Option<Placement>,
+    nodes: usize,
+    search: SearchProfile,
+}
+
+#[cfg(feature = "research-profile")]
+#[derive(Serialize)]
+struct Placement {
+    piece: char,
+    use_hold: bool,
+    cells: Vec<(i16, i16)>,
+}
+
+#[cfg(feature = "research-profile")]
+fn placement(result: &BeamResult, shapes: &FastShapeTable) -> Placement {
+    let fp = result.best_place;
+    let orient = &shapes.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
+    let cells = (0..orient.mat_rows as usize)
+        .flat_map(|r| {
+            (0..orient.mat_cols).filter_map(move |c| {
+                let occupied = orient.row_masks[r] & (1 << c) != 0;
+                occupied.then(|| (fp.norm_i + r as i16, fp.norm_j + c as i16))
+            })
+        })
+        .collect();
+    Placement {
+        piece: idx_to_color(fp.color_idx as usize).as_char(),
+        use_hold: fp.did_hold,
+        cells,
+    }
+}
+
+#[cfg(feature = "research-profile")]
+fn probe(args: &[String], model: Arc<SpatialValueModel>) {
+    use blockfish::{BasicMatrix, Color};
+    use std::convert::TryFrom;
+
+    let color = |letter| Color::try_from(letter).expect("valid observed piece");
+    assert_eq!(
+        args.len(),
+        3,
+        "full_cheese --probe <A|B|C> <observations.json>"
+    );
+    let scope = &args[1];
+    let probes: Vec<Probe> = serde_json::from_slice(&fs::read(&args[2]).unwrap()).unwrap();
+    let mut config = search_config(model, "formal");
+    config.garbage_planning = garbage_planning(Some(scope));
+    let mut engine = FastAI::new(config);
+    let shapes = FastShapeTable::jstris_180();
+
+    for probe in probes {
+        let obs = probe.before;
+        assert_eq!(obs.current_and_next_five.len(), 6);
+        assert!(obs.deadline.trim().is_empty());
+        let mut matrix = BasicMatrix::with_cols(10);
+        for (r, row) in obs.board_bottom_up.iter().enumerate() {
+            for (c, cell) in row.chars().enumerate() {
+                if cell != '.' {
+                    matrix.set((r as u16, c as u16));
+                }
+            }
+        }
+        let snapshot = Snapshot {
+            hold: obs.hold.map(color),
+            queue: obs.current_and_next_five.chars().map(color).collect(),
+            matrix,
+        };
+        let ctx = GameContext {
+            garbage_rows: Some(obs.garbage as u16),
+            remaining_garbage: Some(probe.remaining),
+            next_bag_mask: Some(obs.bag_mask),
+        };
+        let (result, search) = search_profile::measure(|| engine.search_with_ctx(&snapshot, ctx));
+        let result = ProbeResult {
+            id: probe.id,
+            scope: scope.clone(),
+            visible: obs.garbage,
+            nodes: result.as_ref().map_or(0, |action| action.nodes_evaluated),
+            action: result.as_ref().map(|action| placement(action, &shapes)),
+            search,
+        };
+        println!("{}", serde_json::to_string(&result).unwrap());
+    }
+}
+
+fn main() {
+    let args: Vec<_> = std::env::args().skip(1).collect();
     let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").expect("load BC-4");
     model.prepare_fast();
-    let game = play(spec, Arc::new(model));
+    let model = Arc::new(model);
+    #[cfg(feature = "research-profile")]
+    if args.first().map(String::as_str) == Some("--probe") {
+        probe(&args, model);
+        return;
+    }
+    let spec = if args.first().map(String::as_str) == Some("--visible100") {
+        assert!(
+            cfg!(feature = "research-profile"),
+            "--visible100 requires research-profile"
+        );
+        visible100_spec(&args)
+    } else {
+        legacy_spec(&args)
+    };
+    let game = play(spec, model);
     println!("{}", serde_json::to_string(&game).unwrap());
 }

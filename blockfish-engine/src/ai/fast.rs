@@ -136,6 +136,8 @@ impl FastBoard {
         norm_i: i16,
         norm_j: i16,
     ) -> (u8, u8, bool) {
+        #[cfg(feature = "research-profile")]
+        super::search_profile::count_placement();
         let i0 = norm_i as usize;
         let j0 = norm_j as u16;
         let new_rows = (i0 + orient.mat_rows as usize).min(MAX_ROWS);

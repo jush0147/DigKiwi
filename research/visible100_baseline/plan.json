@@ -1,0 +1,44 @@
+{
+  "baseline_revision": "11979feb5e4eadac21305b5f041e3afd46bc60c9",
+  "model": "models/spatial_bc4.txt",
+  "model_sha256": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
+  "binary": "target/visible100/release/examples/full_cheese",
+  "rustflags": "-C target-cpu=x86-64-v3",
+  "profile": "formal H10/B36, 16 worlds, known beam 80/16, CVaR 25%, exact MLP bound and native endgame enabled",
+  "reveal": "atomic, matching original A; empty-Hold reveal audited before the next lock decision",
+  "scopes": {
+    "A": "real remaining, hypothetical refill, native branch on real finite endgame",
+    "B": "visible remaining, no hypothetical refill, native branch on real finite endgame",
+    "C": "visible remaining, no hypothetical refill, native branch on visible finite target"
+  },
+  "seeds": [
+    3385771141,
+    3173576083,
+    2428434550,
+    3142485212,
+    3919501073,
+    2512563940,
+    2696361667,
+    2442925211
+  ],
+  "order_seed": 9137109,
+  "pilot_seed": 2685136044,
+  "pilot_piece_cap": 12,
+  "piece_cap": 280,
+  "cpu_seconds_per_game": 1350,
+  "wall_seconds_per_game": 2200,
+  "maximum_workers": 4,
+  "analysis": "Eight fixed sources, all three arms. No score-driven stop or replacement. Stage and action probes are diagnostic.",
+  "local_seeds": [
+    3385771141,
+    3173576083
+  ],
+  "github_actions_seeds": [
+    2428434550,
+    3142485212,
+    3919501073,
+    2512563940,
+    2696361667,
+    2442925211
+  ]
+}

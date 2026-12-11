@@ -14,7 +14,10 @@ pub mod fast_eval;
 pub mod spatial_val;
 mod state;
 
-pub use beam::{BagTracker, BeamConfig, BeamResult, BeamSearcher, GameContext};
+pub use beam::{BagTracker, BeamConfig, BeamResult, BeamSearcher, GameContext, GarbagePlanning};
+
+#[cfg(feature = "research-profile")]
+pub mod search_profile;
 pub use cheese_val::LearnedValueModel;
 pub use fast_eval::EvalWeights;
 pub use spatial_val::SpatialValueModel;
