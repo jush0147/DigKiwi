@@ -600,6 +600,8 @@ impl BeamSearcher {
         };
         self.pgen
             .generate_for_state(&self.fst, &root_board, cur0, alt0, &mut self.root_places);
+        #[cfg(feature = "research-profile")]
+        super::search_profile::roots(|trace| trace.generated.extend_from_slice(&self.root_places));
         if self.root_places.is_empty() {
             return None;
         }
@@ -1085,6 +1087,10 @@ impl BeamSearcher {
         // Sort candidate root moves by best rating and verify finesse reachability
         let mut candidates: Vec<(u16, i64)> = self.best_per_root.iter().map(|(&k, &v)| (k, v)).collect();
         candidates.sort_unstable_by_key(|&(idx, r)| (r, idx));
+        #[cfg(feature = "research-profile")]
+        super::search_profile::roots(|trace| {
+            trace.main_beam.extend(candidates.iter().map(|&(ri, _)| self.root_places[ri as usize]));
+        });
 
         // Stage 2: Deep CRN multi-ply rollout reranking on close top roots
         if cfg.rerank_roots > 0
@@ -1626,6 +1632,12 @@ impl BeamSearcher {
                 }
 
                 let eval_k = fine_roots.len();
+                #[cfg(feature = "research-profile")]
+                super::search_profile::roots(|trace| {
+                    trace.sampled.extend(fine_roots.iter().map(|&(ci, _)| {
+                        self.root_places[candidates[ci].0 as usize]
+                    }));
+                });
                 #[cfg(feature = "research-profile")]
                 super::search_profile::branches(|b| b.root_pimc_slots = eval_k);
                 let mut pimc_scores = vec![0i64; eval_k];
@@ -2233,6 +2245,10 @@ impl BeamSearcher {
 
         #[cfg(feature = "research-profile")]
         super::search_profile::mark(super::search_profile::Phase::Output);
+        #[cfg(feature = "research-profile")]
+        super::search_profile::roots(|trace| {
+            trace.final_order.extend(candidates.iter().map(|&(ri, _)| self.root_places[ri as usize]));
+        });
         self.last_top.clear();
         self.last_top_leaves.clear();
         for &(root_idx, rating) in candidates.iter().take(10) {

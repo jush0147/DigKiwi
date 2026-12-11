@@ -16,6 +16,9 @@ use std::{fs, sync::Arc, time::Instant};
 
 #[path = "support/finite9_rank.rs"]
 mod finite9_rank;
+#[cfg(feature = "research-profile")]
+#[path = "support/finite9_teacher.rs"]
+mod finite9_teacher;
 
 #[derive(Clone, Copy)]
 struct Spec<'a> {
@@ -710,6 +713,16 @@ fn main() {
     let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").expect("load BC-4");
     model.prepare_fast();
     let model = Arc::new(model);
+    #[cfg(feature = "research-profile")]
+    if args.first().map(String::as_str) == Some("--9l-teacher") {
+        finite9_teacher::collect(&args, model);
+        return;
+    }
+    #[cfg(feature = "research-profile")]
+    if args.first().map(String::as_str) == Some("--9l-teacher-checkpoint") {
+        finite9_teacher::checkpoint(&args, model);
+        return;
+    }
     match args.first().map(String::as_str) {
         Some("--rank-collect") => {
             finite9_rank::collect(&args, model);

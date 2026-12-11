@@ -1,0 +1,20 @@
+{
+  "baseline_revision": "74fa735ec2ddfdef58f620850d531d4ee9b40ee8",
+  "model_sha256": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
+  "seeds": {
+    "fresh9": [9161953133, 9179584637, 9180349949, 9195242795, 9202384601, 9210668393, 9225822809, 9232084295],
+    "cap9": [9269254535, 9277851701, 9288996583, 9294510781, 9307621459, 9315023857, 9328443821, 9336182911]
+  },
+  "pilot": {"fresh9": [9148460521], "cap9": [9253899046]},
+  "checkpoints": {"fresh9": [9148460521, 2], "cap9": [9253899046, 2]},
+  "checkpoint_worlds": 8,
+  "width": 384,
+  "max_teacher_locks": 22,
+  "discovery_worlds": 3,
+  "validation_worlds": 4,
+  "minimum_screen_gain_total": 2,
+  "per_source_cpu_seconds": 80,
+  "per_source_wall_seconds": 150,
+  "order_seed": 837290,
+  "decision_rule": "Treat all full-information witnesses as offline upper bounds. Only compare the frozen first-move intervention with BC-4 on independent conditionally sampled suffixes. Report all planned sources, including those left on BC-4. Do not infer infeasibility from a missing witness or start 100L from this diagnostic."
+}

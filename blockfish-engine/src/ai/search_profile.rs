@@ -1,4 +1,5 @@
 //! Opt-in CPU and search counters for single-threaded benchmark calls.
+use super::fast::FastPlace;
 use serde::Serialize;
 use std::cell::{Cell, RefCell};
 
@@ -88,6 +89,31 @@ struct Capture {
 thread_local! {
     static COUNTS: Cell<[u64; 5]> = const { Cell::new([0; 5]) };
     static CAPTURE: RefCell<Option<Capture>> = const { RefCell::new(None) };
+    static ROOTS: RefCell<Option<RootTrace>> = const { RefCell::new(None) };
+}
+
+#[derive(Default)]
+pub struct RootTrace {
+    pub generated: Vec<FastPlace>,
+    pub main_beam: Vec<FastPlace>,
+    pub sampled: Vec<FastPlace>,
+    pub final_order: Vec<FastPlace>,
+}
+
+/// Capture the candidate stages of a single search, independently of CPU profiling.
+pub fn trace_roots<T>(run: impl FnOnce() -> T) -> (T, RootTrace) {
+    ROOTS.with(|state| assert!(state.borrow_mut().replace(RootTrace::default()).is_none()));
+    let result = run();
+    let trace = ROOTS.with(|state| state.borrow_mut().take().unwrap());
+    (result, trace)
+}
+
+pub(super) fn roots(update: impl FnOnce(&mut RootTrace)) {
+    ROOTS.with(|state| {
+        if let Some(trace) = state.borrow_mut().as_mut() {
+            update(trace);
+        }
+    });
 }
 
 #[inline]

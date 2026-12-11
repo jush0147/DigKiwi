@@ -1,0 +1,1021 @@
+{
+  "all": {
+    "sources": 16,
+    "cpu_seconds": 367.65,
+    "discovery_worlds": 48,
+    "validation_worlds": 64,
+    "free_witnesses": 26,
+    "forced_witnesses": 22,
+    "improved_worlds": 26,
+    "free_additional_gain_worlds": 7,
+    "forced_beats_free_worlds": 1,
+    "replay_rejections": 0,
+    "same_first_mean_gain": 0.7916666666666666,
+    "additional_free_mean_gain": 0.1875,
+    "total_mean_gain": 0.9791666666666666,
+    "first_disagreement": {
+      "free": {
+        "outside_main_beam": 2,
+        "sampled_but_ranked_lower": 17,
+        "known_search_ranked_lower": 7
+      },
+      "forced": {
+        "sampled_but_ranked_lower": 15,
+        "known_search_ranked_lower": 7
+      }
+    },
+    "first_disagreement_lock": {
+      "free": {
+        "1": 9,
+        "2": 7,
+        "6": 2,
+        "3": 4,
+        "4": 3,
+        "5": 1
+      },
+      "forced": {
+        "2": 11,
+        "3": 5,
+        "6": 2,
+        "4": 3,
+        "5": 1
+      }
+    },
+    "sources_with_alternative": 5,
+    "selected_sources": 2,
+    "screen_mean_delta": -0.16666666666666669,
+    "holdout_mean_delta": 0.03125,
+    "holdout_interval_95": [
+      -0.0625,
+      0.1875
+    ],
+    "holdout_win_tie_loss": [
+      1,
+      14,
+      1
+    ],
+    "selected_holdout_mean_delta": 0.25,
+    "validation_outcomes": {
+      "baseline": {
+        "finished": 64
+      },
+      "intervention": {
+        "finished": 64
+      }
+    }
+  },
+  "fresh9": {
+    "sources": 8,
+    "cpu_seconds": 150.28,
+    "discovery_worlds": 24,
+    "validation_worlds": 32,
+    "free_witnesses": 12,
+    "forced_witnesses": 10,
+    "improved_worlds": 12,
+    "free_additional_gain_worlds": 4,
+    "forced_beats_free_worlds": 0,
+    "replay_rejections": 0,
+    "same_first_mean_gain": 0.625,
+    "additional_free_mean_gain": 0.20833333333333334,
+    "total_mean_gain": 0.8333333333333334,
+    "first_disagreement": {
+      "free": {
+        "outside_main_beam": 2,
+        "sampled_but_ranked_lower": 9,
+        "known_search_ranked_lower": 1
+      },
+      "forced": {
+        "sampled_but_ranked_lower": 9,
+        "known_search_ranked_lower": 1
+      }
+    },
+    "first_disagreement_lock": {
+      "free": {
+        "1": 5,
+        "2": 6,
+        "6": 1
+      },
+      "forced": {
+        "2": 8,
+        "3": 1,
+        "6": 1
+      }
+    },
+    "sources_with_alternative": 3,
+    "selected_sources": 1,
+    "screen_mean_delta": -0.125,
+    "holdout_mean_delta": -0.0625,
+    "holdout_interval_95": [
+      -0.1875,
+      0
+    ],
+    "holdout_win_tie_loss": [
+      1,
+      7,
+      0
+    ],
+    "selected_holdout_mean_delta": -0.5,
+    "validation_outcomes": {
+      "baseline": {
+        "finished": 32
+      },
+      "intervention": {
+        "finished": 32
+      }
+    },
+    "by_seed": [
+      {
+        "task": "fresh9",
+        "seed": 9161953133,
+        "cpu_seconds": 23.78,
+        "worlds": [
+          {
+            "base": 15,
+            "free": 12,
+            "forced": 14,
+            "same_first_gain": 1,
+            "additional_free_gain": 2,
+            "total_gain": 3,
+            "stages": {
+              "free": "outside_main_beam",
+              "forced": "sampled_but_ranked_lower"
+            }
+          },
+          {
+            "base": 15,
+            "free": 14,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 1,
+            "total_gain": 1,
+            "stages": {
+              "free": "outside_main_beam"
+            }
+          },
+          {
+            "base": 14,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          }
+        ],
+        "candidate_count": 1,
+        "chosen": 0,
+        "screen_deltas": [
+          -3,
+          -1,
+          1
+        ],
+        "holdout_deltas": [
+          -1,
+          1,
+          -2,
+          0
+        ]
+      },
+      {
+        "task": "fresh9",
+        "seed": 9179584637,
+        "cpu_seconds": 26.54,
+        "worlds": [
+          {
+            "base": 14,
+            "free": 12,
+            "forced": 12,
+            "same_first_gain": 2,
+            "additional_free_gain": 0,
+            "total_gain": 2,
+            "stages": {
+              "free": "sampled_but_ranked_lower",
+              "forced": "sampled_but_ranked_lower"
+            }
+          },
+          {
+            "base": 14,
+            "free": 13,
+            "forced": 13,
+            "same_first_gain": 1,
+            "additional_free_gain": 0,
+            "total_gain": 1,
+            "stages": {
+              "free": "sampled_but_ranked_lower",
+              "forced": "sampled_but_ranked_lower"
+            }
+          },
+          {
+            "base": 16,
+            "free": 12,
+            "forced": 12,
+            "same_first_gain": 4,
+            "additional_free_gain": 0,
+            "total_gain": 4,
+            "stages": {
+              "free": "sampled_but_ranked_lower",
+              "forced": "sampled_but_ranked_lower"
+            }
+          }
+        ],
+        "candidate_count": 0,
+        "chosen": null,
+        "screen_deltas": [
+          0,
+          0,
+          0
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "task": "fresh9",
+        "seed": 9180349949,
+        "cpu_seconds": 19.26,
+        "worlds": [
+          {
+            "base": 15,
+            "free": 14,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 1,
+            "total_gain": 1,
+            "stages": {
+              "free": "sampled_but_ranked_lower"
+            }
+          },
+          {
+            "base": 15,
+            "free": 13,
+            "forced": 14,
+            "same_first_gain": 1,
+            "additional_free_gain": 1,
+            "total_gain": 2,
+            "stages": {
+              "free": "sampled_but_ranked_lower",
+              "forced": "sampled_but_ranked_lower"
+            }
+          },
+          {
+            "base": 13,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          }
+        ],
+        "candidate_count": 1,
+        "chosen": null,
+        "screen_deltas": [
+          0,
+          0,
+          0
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "task": "fresh9",
+        "seed": 9195242795,
+        "cpu_seconds": 13.81,
+        "worlds": [
+          {
+            "base": 14,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          },
+          {
+            "base": 14,
+            "free": 13,
+            "forced": 13,
+            "same_first_gain": 1,
+            "additional_free_gain": 0,
+            "total_gain": 1,
+            "stages": {
+              "free": "sampled_but_ranked_lower",
+              "forced": "sampled_but_ranked_lower"
+            }
+          },
+          {
+            "base": 16,
+            "free": 14,
+            "forced": 14,
+            "same_first_gain": 2,
+            "additional_free_gain": 0,
+            "total_gain": 2,
+            "stages": {
+              "free": "sampled_but_ranked_lower",
+              "forced": "sampled_but_ranked_lower"
+            }
+          }
+        ],
+        "candidate_count": 0,
+        "chosen": null,
+        "screen_deltas": [
+          0,
+          0,
+          0
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "task": "fresh9",
+        "seed": 9202384601,
+        "cpu_seconds": 7.83,
+        "worlds": [
+          {
+            "base": 12,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          },
+          {
+            "base": 13,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          },
+          {
+            "base": 11,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          }
+        ],
+        "candidate_count": 0,
+        "chosen": null,
+        "screen_deltas": [
+          0,
+          0,
+          0
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "task": "fresh9",
+        "seed": 9210668393,
+        "cpu_seconds": 28.51,
+        "worlds": [
+          {
+            "base": 15,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          },
+          {
+            "base": 15,
+            "free": 14,
+            "forced": 14,
+            "same_first_gain": 1,
+            "additional_free_gain": 0,
+            "total_gain": 1,
+            "stages": {
+              "free": "sampled_but_ranked_lower",
+              "forced": "sampled_but_ranked_lower"
+            }
+          },
+          {
+            "base": 14,
+            "free": 13,
+            "forced": 13,
+            "same_first_gain": 1,
+            "additional_free_gain": 0,
+            "total_gain": 1,
+            "stages": {
+              "free": "known_search_ranked_lower",
+              "forced": "known_search_ranked_lower"
+            }
+          }
+        ],
+        "candidate_count": 1,
+        "chosen": null,
+        "screen_deltas": [
+          0,
+          0,
+          0
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "task": "fresh9",
+        "seed": 9225822809,
+        "cpu_seconds": 11.91,
+        "worlds": [
+          {
+            "base": 12,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          },
+          {
+            "base": 11,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          },
+          {
+            "base": 12,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          }
+        ],
+        "candidate_count": 0,
+        "chosen": null,
+        "screen_deltas": [
+          0,
+          0,
+          0
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "task": "fresh9",
+        "seed": 9232084295,
+        "cpu_seconds": 18.64,
+        "worlds": [
+          {
+            "base": 13,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          },
+          {
+            "base": 14,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          },
+          {
+            "base": 14,
+            "free": 13,
+            "forced": 13,
+            "same_first_gain": 1,
+            "additional_free_gain": 0,
+            "total_gain": 1,
+            "stages": {
+              "free": "sampled_but_ranked_lower",
+              "forced": "sampled_but_ranked_lower"
+            }
+          }
+        ],
+        "candidate_count": 0,
+        "chosen": null,
+        "screen_deltas": [
+          0,
+          0,
+          0
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "cap9": {
+    "sources": 8,
+    "cpu_seconds": 217.37,
+    "discovery_worlds": 24,
+    "validation_worlds": 32,
+    "free_witnesses": 14,
+    "forced_witnesses": 12,
+    "improved_worlds": 14,
+    "free_additional_gain_worlds": 3,
+    "forced_beats_free_worlds": 1,
+    "replay_rejections": 0,
+    "same_first_mean_gain": 0.9583333333333334,
+    "additional_free_mean_gain": 0.16666666666666666,
+    "total_mean_gain": 1.125,
+    "first_disagreement": {
+      "free": {
+        "known_search_ranked_lower": 6,
+        "sampled_but_ranked_lower": 8
+      },
+      "forced": {
+        "known_search_ranked_lower": 6,
+        "sampled_but_ranked_lower": 6
+      }
+    },
+    "first_disagreement_lock": {
+      "free": {
+        "6": 1,
+        "1": 4,
+        "3": 4,
+        "2": 1,
+        "4": 3,
+        "5": 1
+      },
+      "forced": {
+        "6": 1,
+        "2": 3,
+        "3": 4,
+        "4": 3,
+        "5": 1
+      }
+    },
+    "sources_with_alternative": 2,
+    "selected_sources": 1,
+    "screen_mean_delta": -0.20833333333333334,
+    "holdout_mean_delta": 0.125,
+    "holdout_interval_95": [
+      0,
+      0.375
+    ],
+    "holdout_win_tie_loss": [
+      0,
+      7,
+      1
+    ],
+    "selected_holdout_mean_delta": 1,
+    "validation_outcomes": {
+      "baseline": {
+        "finished": 32
+      },
+      "intervention": {
+        "finished": 32
+      }
+    },
+    "by_seed": [
+      {
+        "task": "cap9",
+        "seed": 9269254535,
+        "cpu_seconds": 16.0,
+        "worlds": [
+          {
+            "base": 14,
+            "free": 13,
+            "forced": 13,
+            "same_first_gain": 1,
+            "additional_free_gain": 0,
+            "total_gain": 1,
+            "stages": {
+              "free": "known_search_ranked_lower",
+              "forced": "known_search_ranked_lower"
+            }
+          },
+          {
+            "base": 13,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          },
+          {
+            "base": 12,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          }
+        ],
+        "candidate_count": 0,
+        "chosen": null,
+        "screen_deltas": [
+          0,
+          0,
+          0
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "task": "cap9",
+        "seed": 9277851701,
+        "cpu_seconds": 67.8,
+        "worlds": [
+          {
+            "base": 17,
+            "free": 16,
+            "forced": 14,
+            "same_first_gain": 3,
+            "additional_free_gain": 0,
+            "total_gain": 3,
+            "stages": {
+              "free": "sampled_but_ranked_lower",
+              "forced": "sampled_but_ranked_lower"
+            }
+          },
+          {
+            "base": 16,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          },
+          {
+            "base": 21,
+            "free": 16,
+            "forced": 18,
+            "same_first_gain": 3,
+            "additional_free_gain": 2,
+            "total_gain": 5,
+            "stages": {
+              "free": "sampled_but_ranked_lower",
+              "forced": "sampled_but_ranked_lower"
+            }
+          }
+        ],
+        "candidate_count": 2,
+        "chosen": 0,
+        "screen_deltas": [
+          -3,
+          0,
+          -2
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          4
+        ]
+      },
+      {
+        "task": "cap9",
+        "seed": 9288996583,
+        "cpu_seconds": 25.32,
+        "worlds": [
+          {
+            "base": 20,
+            "free": 16,
+            "forced": 16,
+            "same_first_gain": 4,
+            "additional_free_gain": 0,
+            "total_gain": 4,
+            "stages": {
+              "free": "sampled_but_ranked_lower",
+              "forced": "sampled_but_ranked_lower"
+            }
+          },
+          {
+            "base": 16,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          },
+          {
+            "base": 17,
+            "free": 15,
+            "forced": 15,
+            "same_first_gain": 2,
+            "additional_free_gain": 0,
+            "total_gain": 2,
+            "stages": {
+              "free": "sampled_but_ranked_lower",
+              "forced": "sampled_but_ranked_lower"
+            }
+          }
+        ],
+        "candidate_count": 0,
+        "chosen": null,
+        "screen_deltas": [
+          0,
+          0,
+          0
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "task": "cap9",
+        "seed": 9294510781,
+        "cpu_seconds": 12.21,
+        "worlds": [
+          {
+            "base": 14,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          },
+          {
+            "base": 16,
+            "free": 14,
+            "forced": 14,
+            "same_first_gain": 2,
+            "additional_free_gain": 0,
+            "total_gain": 2,
+            "stages": {
+              "free": "known_search_ranked_lower",
+              "forced": "known_search_ranked_lower"
+            }
+          },
+          {
+            "base": 15,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          }
+        ],
+        "candidate_count": 0,
+        "chosen": null,
+        "screen_deltas": [
+          0,
+          0,
+          0
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "task": "cap9",
+        "seed": 9307621459,
+        "cpu_seconds": 29.24,
+        "worlds": [
+          {
+            "base": 17,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          },
+          {
+            "base": 19,
+            "free": 17,
+            "forced": 17,
+            "same_first_gain": 2,
+            "additional_free_gain": 0,
+            "total_gain": 2,
+            "stages": {
+              "free": "sampled_but_ranked_lower",
+              "forced": "sampled_but_ranked_lower"
+            }
+          },
+          {
+            "base": 18,
+            "free": 17,
+            "forced": 17,
+            "same_first_gain": 1,
+            "additional_free_gain": 0,
+            "total_gain": 1,
+            "stages": {
+              "free": "sampled_but_ranked_lower",
+              "forced": "sampled_but_ranked_lower"
+            }
+          }
+        ],
+        "candidate_count": 0,
+        "chosen": null,
+        "screen_deltas": [
+          0,
+          0,
+          0
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "task": "cap9",
+        "seed": 9315023857,
+        "cpu_seconds": 15.89,
+        "worlds": [
+          {
+            "base": 13,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          },
+          {
+            "base": 14,
+            "free": 13,
+            "forced": 13,
+            "same_first_gain": 1,
+            "additional_free_gain": 0,
+            "total_gain": 1,
+            "stages": {
+              "free": "known_search_ranked_lower",
+              "forced": "known_search_ranked_lower"
+            }
+          },
+          {
+            "base": 13,
+            "free": 12,
+            "forced": 12,
+            "same_first_gain": 1,
+            "additional_free_gain": 0,
+            "total_gain": 1,
+            "stages": {
+              "free": "known_search_ranked_lower",
+              "forced": "known_search_ranked_lower"
+            }
+          }
+        ],
+        "candidate_count": 0,
+        "chosen": null,
+        "screen_deltas": [
+          0,
+          0,
+          0
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "task": "cap9",
+        "seed": 9328443821,
+        "cpu_seconds": 31.44,
+        "worlds": [
+          {
+            "base": 16,
+            "free": 15,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 1,
+            "total_gain": 1,
+            "stages": {
+              "free": "sampled_but_ranked_lower"
+            }
+          },
+          {
+            "base": 18,
+            "free": 17,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 1,
+            "total_gain": 1,
+            "stages": {
+              "free": "sampled_but_ranked_lower"
+            }
+          },
+          {
+            "base": 18,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          }
+        ],
+        "candidate_count": 1,
+        "chosen": null,
+        "screen_deltas": [
+          0,
+          0,
+          0
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "task": "cap9",
+        "seed": 9336182911,
+        "cpu_seconds": 19.47,
+        "worlds": [
+          {
+            "base": 16,
+            "free": 14,
+            "forced": 14,
+            "same_first_gain": 2,
+            "additional_free_gain": 0,
+            "total_gain": 2,
+            "stages": {
+              "free": "known_search_ranked_lower",
+              "forced": "known_search_ranked_lower"
+            }
+          },
+          {
+            "base": 14,
+            "free": 13,
+            "forced": 13,
+            "same_first_gain": 1,
+            "additional_free_gain": 0,
+            "total_gain": 1,
+            "stages": {
+              "free": "known_search_ranked_lower",
+              "forced": "known_search_ranked_lower"
+            }
+          },
+          {
+            "base": 13,
+            "free": null,
+            "forced": null,
+            "same_first_gain": 0,
+            "additional_free_gain": 0,
+            "total_gain": 0,
+            "stages": {}
+          }
+        ],
+        "candidate_count": 0,
+        "chosen": null,
+        "screen_deltas": [
+          0,
+          0,
+          0
+        ],
+        "holdout_deltas": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

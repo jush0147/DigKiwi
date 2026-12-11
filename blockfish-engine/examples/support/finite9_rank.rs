@@ -365,14 +365,14 @@ fn spec<'a>(task: &'a str, seed: u64, profile: &'static str) -> Spec<'a> {
 }
 
 #[derive(Serialize)]
-struct Fork {
+pub(super) struct Fork {
     suffix_seed: Option<u64>,
     turns: Vec<Turn>,
     finish: &'static str,
 }
 
 impl Fork {
-    fn cost(&self) -> usize {
+    pub(super) fn cost(&self) -> usize {
         if self.finish == "finished" {
             self.turns.len()
         } else {
@@ -415,22 +415,27 @@ fn duplicate_action(action: &BeamResult) -> BeamResult {
     }
 }
 
-fn continuation(
+pub(super) fn sampled_stacker(source: &Entry, suffix_seed: Option<u64>) -> block_stacker::Stacker {
+    let mut st = source.st.clone();
+    let remainder: Vec<char> = (0..7)
+        .filter(|i| source.bag.mask & (1 << i) != 0)
+        .map(|i| idx_to_color(i).as_char())
+        .collect();
+    if let Some(seed) = suffix_seed {
+        st.resample_unseen_piece_bag(&remainder, seed);
+    }
+    st
+}
+
+pub(super) fn continuation(
     source: &Entry,
     remain: u16,
     first: &BeamResult,
     model: Arc<SpatialValueModel>,
     suffix_seed: Option<u64>,
 ) -> Fork {
-    let mut st = source.st.clone();
+    let mut st = sampled_stacker(source, suffix_seed);
     let mut bag = source.bag.clone();
-    let remainder: Vec<char> = (0..7)
-        .filter(|i| bag.mask & (1 << i) != 0)
-        .map(|i| idx_to_color(i).as_char())
-        .collect();
-    if let Some(seed) = suffix_seed {
-        st.resample_unseen_piece_bag(&remainder, seed);
-    }
     let mut ai = FastAI::new(search_config(model, "screen"));
     let mut turns = Vec::new();
     let mut remaining = remain;
