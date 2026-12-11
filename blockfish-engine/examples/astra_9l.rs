@@ -181,12 +181,30 @@ fn main() {
         verify_replay(args == ["--replay-cap"]);
         return;
     }
+    if args == ["--replay-finite-route"] {
+        let route: serde_json::Value = serde_json::from_reader(io::stdin()).unwrap();
+        let mut st = new_game(route["seed"].as_str().unwrap().parse().unwrap(), 9);
+        let mut count = 0;
+        for name in ["prefix", "suffix"].iter() {
+            for keys in route[*name].as_array().unwrap() {
+                assert!(st.garbage_rows() > 0);
+                st.run(parse_path(keys.as_str().unwrap()));
+                st.hard_drop();
+                assert!(!st.is_top_out());
+                count += 1;
+            }
+        }
+        assert_eq!(st.garbage_rows(), 0);
+        assert_eq!(route["shorter"], json!(count));
+        return;
+    }
+    let trained = args.get(4).map(String::as_str) == Some("trained");
     let natural = args.get(5).map(String::as_str) == Some("natural");
     let continuation = args.get(5).map(String::as_str) == Some("continuation");
     let scripted = natural || continuation;
     assert_eq!(
         args.len(),
-        5 + usize::from(scripted),
+        5 + usize::from(scripted || trained),
         "seed supply prefix_length search arm [natural|continuation]"
     );
     let seed: u64 = args[0].parse().unwrap();
@@ -204,7 +222,8 @@ fn main() {
         Vec::new()
     };
     let mut st = new_game(seed, goal);
-    let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap();
+    let weights = if trained { &args[5] } else { "models/spatial_bc4.txt" };
+    let mut model = SpatialValueModel::load_from_file(weights).unwrap();
     match args[4].as_str() {
         "cover" => {
             // Predicted pieces per additional block above holes 2, 3, 4.
@@ -219,7 +238,7 @@ fn main() {
             model.lin_dense[0] += 1.0 / model.dense_inv_std[0];
             model.lin_bias += model.dense_mean[0];
         }
-        "base" | "debt" | "hand" | "safe" => (),
+        "base" | "debt" | "hand" | "safe" | "trained" => (),
         _ => panic!("unknown arm"),
     }
     model.prepare_fast();

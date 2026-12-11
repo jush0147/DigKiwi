@@ -27,7 +27,7 @@ impl Judge {
         }
     }
 
-    fn rollout(&mut self, mut st: Stacker, mut mask: u8, route: &[Vec<Input>]) -> usize {
+    pub(super) fn rollout(&mut self, mut st: Stacker, mut mask: u8, route: &[Vec<Input>]) -> usize {
         for i in 0..48 {
             let mut obs = st.snapshot().unwrap();
             obs.queue.truncate(6);

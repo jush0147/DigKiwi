@@ -17,6 +17,8 @@ use std::{
 mod challenger;
 #[path = "support/formal.rs"]
 mod formal;
+#[path = "support/train_pair.rs"]
+mod train_pair;
 #[path = "support/route.rs"]
 mod route;
 #[path = "support/window_proof.rs"]
@@ -500,6 +502,10 @@ fn main() {
         .lines()
         .map(|l| serde_json::from_str(&l.unwrap()).unwrap())
         .collect();
+    if std::env::args().nth(1).as_deref() == Some("--train-pairs") {
+        train_pair::generate(records);
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--offline-lower") {
         println!("{}", window_proof::offline_lower(&records[0]));
         return;

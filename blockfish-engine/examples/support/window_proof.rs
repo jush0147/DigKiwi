@@ -595,6 +595,21 @@ pub(super) fn finish_branch(r: &Value) -> Value {
         hold: Some(piece(&json!(st.held().unwrap()))),
         plan: vec![],
     };
+    if r["verify_exclusion"] == true {
+        assert!(cap <= q.len());
+        let mut query = Query {
+            q: &q,
+            roof_bound: true,
+            goal: 0,
+            cap,
+            used: false,
+            work: 0,
+            limit: 24_000,
+            cache: HashMap::new(),
+        };
+        let answer = query.possible(&FastShapeTable::jstris_180(), root.board, 0, root.hold, 0);
+        return json!({"excluded":matches!(answer, Ok(false)),"work":query.work});
+    }
     assert_eq!(cap, q.len());
     let limit = r["limit"].as_u64().unwrap_or(2_000_000) as usize;
     let mut s = Search {
