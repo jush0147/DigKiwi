@@ -211,11 +211,11 @@ fn act(
         next_bag_mask: Some(mask),
     };
     let start = Instant::now();
-    let decision = || ai.search_with_ctx(&snap, context(bag.mask));
     #[cfg(feature = "research-profile")]
-    let (action, profile) = search_profile::measure(decision);
+    let (action, profile) =
+        search_profile::measure(|| ai.search_with_ctx(&snap, context(bag.mask)));
     #[cfg(not(feature = "research-profile"))]
-    let action = decision();
+    let action = ai.search_with_ctx(&snap, context(bag.mask));
     let mut action = action?;
     #[cfg(feature = "research-profile")]
     let mut profiles = vec![profile];
@@ -234,11 +234,11 @@ fn act(
         after_empty_hold = Some(observe(st, &revealed, bag));
         inputs.push(Input::Hold);
         if adaptive {
-            let decision = || ai.search_after_hold(&revealed, context(bag.mask));
             #[cfg(feature = "research-profile")]
-            let (updated, profile) = search_profile::measure(decision);
+            let (updated, profile) =
+                search_profile::measure(|| ai.search_after_hold(&revealed, context(bag.mask)));
             #[cfg(not(feature = "research-profile"))]
-            let updated = decision();
+            let updated = ai.search_after_hold(&revealed, context(bag.mask));
             #[cfg(feature = "research-profile")]
             profiles.push(profile);
             if let Some(updated) = updated {

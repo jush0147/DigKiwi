@@ -17,15 +17,19 @@ jobs:
       reveal: ${{ steps.seeds.outputs.reveal }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - id: seeds
         run: |
           python3 - <<'PY'
-          import json, os
+          import json, os, subprocess
           supplement = "research/visible100_baseline/reveal_plan.json"
           with open(os.environ["GITHUB_EVENT_PATH"]) as source:
               event = json.load(source)
-          changed = {path for commit in event["commits"]
-                     for kind in ("added", "modified") for path in commit.get(kind, [])}
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", event["before"], event["after"], "--"],
+              text=True,
+          ).splitlines()
           adaptive = supplement in changed
           path = supplement if adaptive else "research/visible100_baseline/plan.json"
           with open(path) as source:

@@ -4,5 +4,6 @@
     3142485212
   ],
   "policy": "A/B/C replan after the empty Hold reveals the next preview, root Hold disabled",
-  "purpose": "Paired sensitivity against atomic on two already reserved sources with the same primary engine settings."
+  "purpose": "Paired sensitivity against atomic on two already reserved sources with the same primary engine settings.",
+  "workflow_detection": "git diff of the triggering push"
 }
