@@ -450,3 +450,78 @@ mod tests {
         assert!(grounded_lock(b, vertical, 20, 0).is_none());
     }
 }
+
+/// Can any continuation of this fixed first lock reach the target? A relaxed
+/// positive admits the possibility; only a complete negative rules it out.
+pub(super) fn conditional(
+    shapes: &FastShapeTable,
+    q: &[u8],
+    goal: u8,
+    cap: usize,
+    board: FastBoard,
+    pos: usize,
+    hold: Option<u8>,
+    limit: usize,
+) -> (&'static str, usize) {
+    let mut test = Query {
+        q,
+        goal,
+        cap,
+        used: false,
+        work: 0,
+        limit,
+        cache: HashMap::new(),
+        roof_bound: true,
+    };
+    let result = match test.possible(shapes, board, pos, hold, 1) {
+        Ok(false) => "EXCLUDED",
+        Ok(true) => "POSSIBLE",
+        Err(()) => "UNKNOWN",
+    };
+    (result, test.work)
+}
+
+/// Budget sensitivity on a recorded public pre-hold observation. This only
+/// reruns the geometry query; a relaxed positive still needs a physical path.
+pub(super) fn audit_geometry(r: Value, digs: usize, cap: usize) -> Value {
+    let index = |v: &Value| {
+        let c = v.as_str().unwrap().chars().next().unwrap();
+        (0..7).find(|&i| idx_to_color(i).as_char() == c).unwrap() as u8
+    };
+    assert!(r["deadline"].as_array().unwrap().iter().all(|v| v == " "));
+    let mut b = FastBoard::empty();
+    for (y, row) in r["rows"].as_array().unwrap().iter().enumerate() {
+        let bits = row.as_u64().unwrap() as u16;
+        if bits != 0 {
+            b.rows = (y + 1) as u8;
+            b.data[y] |= bits;
+        }
+    }
+    b.garbage_rows = r["g"].as_u64().unwrap() as u8;
+    let q: Vec<_> = std::iter::once(&r["cur"])
+        .chain(r["q"].as_array().unwrap())
+        .map(index)
+        .collect();
+    let hold = r["hold"].as_str().map(|_| index(&r["hold"]));
+    let shapes = FastShapeTable::jstris_180();
+    let run = |limit| {
+        let start = super::cpu_us();
+        let mut query = Query {
+            q: &q,
+            roof_bound: true,
+            goal: b.garbage_rows - digs as u8,
+            cap,
+            used: false,
+            work: 0,
+            limit,
+            cache: HashMap::new(),
+        };
+        let result = match query.possible(&shapes, b, 0, hold, 0) {
+            Ok(false) => "EXCLUDED",
+            Ok(true) => "POSSIBLE",
+            Err(()) => "UNKNOWN",
+        };
+        json!({"limit":limit,"result":result,"work":query.work,"cpu_us":super::cpu_us()-start})
+    };
+    json!({"turn":r["turn"],"digs":digs,"cap":cap,"runs":[run(2_000_000),run(8_000_000)]})
+}

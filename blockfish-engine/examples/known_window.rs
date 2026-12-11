@@ -13,6 +13,10 @@ use std::{
     rc::Rc,
 };
 
+#[path = "support/challenger.rs"]
+mod challenger;
+#[path = "support/formal.rs"]
+mod formal;
 #[path = "support/window_proof.rs"]
 mod window_proof;
 
@@ -319,15 +323,7 @@ impl Search {
 
 // Recreate the finite environment only from public cells and sources. Unknown
 // padding may spawn, but the source-state check forbids locking those pieces.
-fn verify_plan(
-    root: &Node,
-    n: &Node,
-    q: &[u8],
-    used: bool,
-    deadline: &[char],
-    shapes: &FastShapeTable,
-) -> Vec<String> {
-    assert!(deadline.iter().all(|&c| c == ' '));
+fn public_stacker(root: &Node, q: &[u8]) -> Stacker {
     let mut cells = Vec::new();
     for y in 0..root.board.rows {
         for x in 0..10 {
@@ -345,14 +341,27 @@ fn verify_plan(
     }
     let color = |p: u8| idx_to_color(p as usize).as_char();
     let next: Vec<_> = q[1..].iter().copied().map(color).collect();
-    let mut st = Stacker::from_jstris_state(
+    Stacker::from_jstris_state(
         Rc::new(Ruleset::jstris_180()),
         &cells,
         &[],
         color(q[0]),
         root.hold.map(color),
         &next,
-    );
+    )
+}
+
+fn verify_plan(
+    root: &Node,
+    n: &Node,
+    q: &[u8],
+    used: bool,
+    deadline: &[char],
+    shapes: &FastShapeTable,
+) -> Vec<String> {
+    assert!(deadline.iter().all(|&c| c == ' '));
+    let mut st = public_stacker(root, q);
+    let color = |p: u8| idx_to_color(p as usize).as_char();
     let table = shape::jstris_180();
     let mut finder = FinesseFinder::new();
     let mut board = root.board;
@@ -489,6 +498,17 @@ fn main() {
         .lines()
         .map(|l| serde_json::from_str(&l.unwrap()).unwrap())
         .collect();
+    if std::env::args().nth(1).as_deref() == Some("--audit-query") {
+        let args: Vec<_> = std::env::args()
+            .skip(2)
+            .map(|v| v.parse::<usize>().unwrap())
+            .collect();
+        println!(
+            "{}",
+            window_proof::audit_geometry(records.into_iter().next().unwrap(), args[0], args[1])
+        );
+        return;
+    }
     let args = &records[0]["args"];
     let seed = args[0].as_str().unwrap().parse().unwrap();
     let goal: usize = args[1].as_str().unwrap().parse().unwrap();
@@ -498,14 +518,20 @@ fn main() {
     let mut game = Stacker::new(Ruleset::jstris_180().into(), cfg);
     let mode = std::env::args().nth(3);
     let probe = mode.as_deref() == Some("clearance-probe");
+    let hybrid = mode.as_deref() == Some("challenge");
+    let mut bc = hybrid.then(challenger::baseline);
+    let mut tracker = blockfish::ai::BagTracker::new();
+    let mut audit_done = false;
     let mut solver = Search {
-        clearance_probe: probe || mode.as_deref() == Some("clearance-race"),
+        clearance_probe: hybrid || probe || mode.as_deref() == Some("clearance-race"),
         retain_setup: std::env::args().nth(4).as_deref() == Some("retain-setup"),
         audit_limit: std::env::args()
             .nth(4)
             .filter(|s| s != "retain-setup")
             .map(|s| s.parse().unwrap()),
-        proof_limit: if std::env::args().nth(3).as_deref() == Some("clearance-probe") {
+        proof_limit: if hybrid {
+            2_000_000
+        } else if std::env::args().nth(3).as_deref() == Some("clearance-probe") {
             2_000_000
         } else if std::env::args().nth(3).as_deref() == Some("certify-high") {
             240_000
@@ -514,7 +540,7 @@ fn main() {
         },
         certify: matches!(
             std::env::args().nth(3).as_deref(),
-            Some("certify" | "certify-high" | "clearance-probe" | "clearance-race")
+            Some("certify" | "certify-high" | "clearance-probe" | "clearance-race" | "challenge")
         ),
         gen: FastPlaceGen::new(),
         shapes: FastShapeTable::jstris_180(),
@@ -535,6 +561,7 @@ fn main() {
     let mut pieces = 0;
     for turn in 0..prefix + 48 {
         let snap = game.snapshot().unwrap();
+        let mask = tracker.observe(snap.hold, &snap.queue);
         let g = game.garbage_rows();
         let mut rows = [0u16; 20];
         for ((r, c), _) in game.matrix() {
@@ -564,9 +591,12 @@ fn main() {
             assert_eq!(g, goal - cleared);
             let start = cpu_us();
             solver.nodes = 0;
+            let mut anchor = bc
+                .as_mut()
+                .map(|ai| challenger::propose(ai, &snap, g, mask));
             let mut obs = snap;
             loop {
-                let fp = match solver.choose(
+                let _proposal = match solver.choose(
                     &obs,
                     g as u16,
                     !path.is_empty(),
@@ -580,22 +610,56 @@ fn main() {
                         break;
                     }
                 };
-                if fp.did_hold && obs.hold.is_none() {
+                let anchor_moves = anchor.take();
+                let candidate = parse(
+                    rec["plans"].as_array().unwrap().last().unwrap()["keys"][0]
+                        .as_str()
+                        .unwrap(),
+                );
+                let moves = if let Some(base) = anchor_moves {
+                    let (take, same_first, verdict) = challenger::compare(
+                        &solver,
+                        &obs,
+                        g,
+                        &base,
+                        &candidate,
+                        &rec["plans"].as_array().unwrap().last().unwrap(),
+                        !path.is_empty(),
+                        &mut audit_done,
+                    );
+                    if !rec["comparisons"].is_array() {
+                        rec["comparisons"] = json!([]);
+                    }
+                    rec["comparisons"].as_array_mut().unwrap().push(verdict);
+                    if !take && !same_first {
+                        saved.clear();
+                    }
+                    if take {
+                        candidate
+                    } else {
+                        base
+                    }
+                } else {
+                    candidate
+                };
+                if moves.first() == Some(&Input::Hold) && obs.hold.is_none() {
                     assert!(game.hold());
                     path.push(Input::Hold);
                     let revealed = game.snapshot().unwrap();
                     assert_eq!(&revealed.queue[..5], &obs.queue[1..]);
                     rec["after_hold_queue"] = json!(game.next());
-                    saved[0].did_hold = false;
+                    if let Some(first) = saved.first_mut() {
+                        first.did_hold = false;
+                    }
+                    if hybrid {
+                        anchor = Some(moves[1..].to_vec());
+                    }
                     obs = revealed;
                     continue;
                 }
-                saved.remove(0);
-                let moves = parse(
-                    rec["plans"].as_array().unwrap().last().unwrap()["keys"][0]
-                        .as_str()
-                        .unwrap(),
-                );
+                if !saved.is_empty() {
+                    saved.remove(0);
+                }
                 if probe {
                     let plan = rec["plans"].as_array().unwrap().last().unwrap();
                     let mut audit = game.clone();
