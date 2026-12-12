@@ -1,0 +1,300 @@
+{
+  "development": {
+    "baseline": {
+      "n": 120,
+      "mean": 15.6,
+      "distribution": {
+        "16": 26,
+        "14": 22,
+        "15": 28,
+        "18": 9,
+        "13": 8,
+        "17": 17,
+        "19": 2,
+        "20": 5,
+        "12": 2,
+        "11": 1
+      },
+      "left": {
+        "12": 3,
+        "13": 11,
+        "14": 33
+      }
+    },
+    "played": {
+      "n": 120,
+      "mean": 15.591666666666667,
+      "distribution": {
+        "16": 25,
+        "14": 22,
+        "15": 29,
+        "18": 9,
+        "13": 8,
+        "17": 17,
+        "19": 2,
+        "20": 5,
+        "12": 2,
+        "11": 1
+      },
+      "left": {
+        "12": 3,
+        "13": 11,
+        "14": 33
+      }
+    },
+    "difference": {
+      "0": 119,
+      "-1": 1
+    },
+    "handoffs": {
+      "4": 58,
+      "5": 21,
+      "3": 25,
+      "2": 12,
+      "1": 4
+    }
+  },
+  "levels": {
+    "1": {
+      "locked": 120,
+      "baseline_tight": 120,
+      "improved": 0,
+      "unknown": 0,
+      "bound_gap": 0,
+      "counters": {
+        "nodes": 3530,
+        "hits": 779,
+        "dig_edges": 124,
+        "prep_edges": 4043,
+        "blocked": 2
+      },
+      "reasons": {
+        "match": 120
+      }
+    },
+    "2": {
+      "locked": 116,
+      "baseline_tight": 118,
+      "improved": 0,
+      "unknown": 2,
+      "bound_gap": 3,
+      "counters": {
+        "nodes": 17820,
+        "hits": 2404,
+        "dig_edges": 1403,
+        "prep_edges": 18638,
+        "blocked": 7
+      },
+      "reasons": {
+        "match": 116,
+        "prep_limit": 2,
+        "unrealized": 2
+      }
+    },
+    "3": {
+      "locked": 103,
+      "baseline_tight": 113,
+      "improved": 0,
+      "unknown": 7,
+      "bound_gap": 8,
+      "counters": {
+        "nodes": 123662,
+        "hits": 31557,
+        "dig_edges": 25257,
+        "prep_edges": 129733,
+        "blocked": 11
+      },
+      "reasons": {
+        "match": 103,
+        "prep_limit": 13,
+        "unrealized": 4
+      }
+    },
+    "4": {
+      "locked": 79,
+      "baseline_tight": 100,
+      "improved": 1,
+      "unknown": 19,
+      "bound_gap": 27,
+      "counters": {
+        "nodes": 393436,
+        "hits": 114964,
+        "dig_edges": 121062,
+        "prep_edges": 387059,
+        "blocked": 13
+      },
+      "reasons": {
+        "match": 79,
+        "prep_limit": 37,
+        "unrealized": 4
+      }
+    },
+    "5": {
+      "locked": 21,
+      "baseline_tight": 49,
+      "improved": 0,
+      "unknown": 71,
+      "bound_gap": 137,
+      "counters": {
+        "nodes": 25769,
+        "hits": 5043,
+        "dig_edges": 12673,
+        "prep_edges": 17905,
+        "blocked": 3
+      },
+      "reasons": {
+        "preview": 96,
+        "match": 21,
+        "unrealized": 3
+      }
+    }
+  },
+  "heldout": {
+    "baseline": {
+      "n": 32,
+      "mean": 15.21875,
+      "distribution": {
+        "14": 8,
+        "16": 8,
+        "15": 7,
+        "18": 2,
+        "11": 2,
+        "21": 1,
+        "17": 3,
+        "12": 1
+      },
+      "left": {
+        "12": 3,
+        "13": 3,
+        "14": 11
+      }
+    },
+    "played": {
+      "n": 32,
+      "mean": 15.21875,
+      "distribution": {
+        "14": 8,
+        "16": 8,
+        "15": 7,
+        "18": 2,
+        "11": 2,
+        "21": 1,
+        "17": 3,
+        "12": 1
+      },
+      "left": {
+        "12": 3,
+        "13": 3,
+        "14": 11
+      }
+    },
+    "difference": {
+      "0": 32
+    },
+    "handoffs": {
+      "4": 15,
+      "1": 2,
+      "3": 7,
+      "2": 3,
+      "5": 4,
+      "None": 1
+    }
+  },
+  "heldout_tasks": {
+    "fresh9": {
+      "baseline": {
+        "n": 16,
+        "mean": 14.4375,
+        "distribution": {
+          "14": 6,
+          "15": 5,
+          "11": 2,
+          "16": 1,
+          "17": 2
+        },
+        "left": {
+          "12": 2,
+          "13": 2,
+          "14": 8
+        }
+      },
+      "played": {
+        "n": 16,
+        "mean": 14.4375,
+        "distribution": {
+          "14": 6,
+          "15": 5,
+          "11": 2,
+          "16": 1,
+          "17": 2
+        },
+        "left": {
+          "12": 2,
+          "13": 2,
+          "14": 8
+        }
+      },
+      "difference": {
+        "0": 16
+      },
+      "handoffs": {
+        "4": 9,
+        "3": 3,
+        "2": 1,
+        "5": 2,
+        "None": 1
+      }
+    },
+    "cap9": {
+      "baseline": {
+        "n": 16,
+        "mean": 16.0,
+        "distribution": {
+          "16": 7,
+          "14": 2,
+          "18": 2,
+          "21": 1,
+          "17": 1,
+          "15": 2,
+          "12": 1
+        },
+        "left": {
+          "12": 1,
+          "13": 1,
+          "14": 3
+        }
+      },
+      "played": {
+        "n": 16,
+        "mean": 16.0,
+        "distribution": {
+          "16": 7,
+          "14": 2,
+          "18": 2,
+          "21": 1,
+          "17": 1,
+          "15": 2,
+          "12": 1
+        },
+        "left": {
+          "12": 1,
+          "13": 1,
+          "14": 3
+        }
+      },
+      "difference": {
+        "0": 16
+      },
+      "handoffs": {
+        "1": 2,
+        "3": 4,
+        "2": 2,
+        "4": 6,
+        "5": 2
+      }
+    }
+  },
+  "base_cpu": 64.11,
+  "base_peak_kib": 7548,
+  "base_nodes": 13276314
+}

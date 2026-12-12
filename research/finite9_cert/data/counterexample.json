@@ -1,0 +1,77 @@
+{
+  "seed": 13462831103,
+  "prefix": 9,
+  "root": {
+    "visible_queue": "ITLOZJ",
+    "excluded_through": 5,
+    "states_by_depth": [
+      1,
+      34,
+      88,
+      376,
+      101,
+      0
+    ]
+  },
+  "forced_base_after": {
+    "visible_queue": "TLOZJ",
+    "excluded_through": 5,
+    "states_by_depth": [
+      1,
+      51,
+      3038,
+      14397,
+      3023,
+      0
+    ]
+  },
+  "base_inputs": [
+    "CW",
+    "SD",
+    "Right",
+    "Right",
+    "HD"
+  ],
+  "shorter_route": [
+    [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+    ],
+    [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "HD"
+    ],
+    [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+    ],
+    [
+      "Hold",
+      "Rot180",
+      "SD",
+      "Left",
+      "HD"
+    ],
+    [
+      "CW",
+      "HD"
+    ],
+    [
+      "CCW",
+      "SD",
+      "Left",
+      "SD",
+      "CCW",
+      "HD"
+    ]
+  ]
+}
