@@ -21,7 +21,7 @@ w2 = np.stack(params[471:535])
 b3, w3 = params[535:]
 assert w2.shape==(64,32) and len(params)==537
 
-def features(binary, routes):
+def features(binary, routes, first_layer=None):
     # Omit only the last lock: terminal states have a fixed score in BC-4.
     targets, steps, weights = [], [], []
     for route in routes:
@@ -48,6 +48,8 @@ def features(binary, routes):
         bits = csr_matrix((np.ones(len(rows)),(rows,cols)),shape=(len(values),len(sparse)))
         z = (np.array(values)-mean)*inv
         layer1 = (bits@w1[:374]+z.clip(-3,3)@w1[374:]+b1).clip(0,6)
+        if first_layer is not None:
+            first_layer.append(layer1)
         layer2 = (layer1@w2+b2).clip(0,6)
         hidden.append(layer2)
         predicted = bits@sparse + z@dense + bias
