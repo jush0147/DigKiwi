@@ -98,7 +98,35 @@ fn replay(req: &Value) -> Value {
         assert!(st.garbage_rows() > 0);
         play(&mut st, t["inputs"].as_array().unwrap(), Some(t));
     }
-    if let Some(route) = req["route"].as_array() {
+    if let Some(branches) = req["branches"].as_object() {
+        check(&st, &ts[n]["before"]);
+        let common = &branches.values().next().unwrap()[0];
+        let empty = common[0] == "Hold" && st.held().is_none();
+        for route in branches.values() {
+            if empty {
+                assert_eq!(route[0][0], "Hold");
+            } else {
+                assert_eq!(&route[0], common);
+            }
+        }
+        if empty {
+            assert!(st.hold());
+        } else {
+            play(&mut st, common.as_array().unwrap(), None);
+        }
+        // Only the observation after the common input selects a continuation.
+        let revealed = st.next().last().unwrap().to_string();
+        let route = branches[&revealed].as_array().unwrap();
+        if empty {
+            let rest = &route[0].as_array().unwrap()[1..];
+            assert!(!rest.contains(&json!("Hold")));
+            play(&mut st, rest, None);
+        }
+        for keys in &route[1..] {
+            assert!(st.garbage_rows() > 0);
+            play(&mut st, keys.as_array().unwrap(), None);
+        }
+    } else if let Some(route) = req["route"].as_array() {
         check(&st, &ts[n]["before"]);
         for keys in route {
             assert!(st.garbage_rows() > 0);
@@ -160,15 +188,19 @@ fn realize(req: &Value) -> Value {
             }
         }
     }
-    let q: Vec<char> = o["current_and_next_five"]
+    let mut q: Vec<char> = o["current_and_next_five"]
         .as_str()
         .unwrap()
         .chars()
         .collect();
     assert_eq!(q.len(), 6);
+    // Scenario input for witness verification only.
+    if let Some(tail) = req.get("scenario") {
+        q.push(serde_json::from_value::<char>(tail.clone()).unwrap());
+    }
     let hold: Option<char> = serde_json::from_value(o["hold"].clone()).unwrap();
     let targets = req["targets"].as_array().unwrap();
-    assert!(targets.len() <= 6 - usize::from(hold.is_none()));
+    assert!(targets.len() <= q.len() - usize::from(hold.is_none()));
     let mut st = Stacker::from_jstris_state(
         Ruleset::jstris_180().into(),
         &cells,

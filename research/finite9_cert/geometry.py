@@ -75,13 +75,15 @@ class Limit(Exception):
     pass
 
 
-def solve(o, realize, limit=100000):
+def solve(o, realize, limit=100000, *, scenario="", max_prep=2):
     """Return bounds without consulting the actual continuation, even to stop early."""
     holes,cap = state(o)
     g = len(holes)
     queue = o["current_and_next_five"]
     assert len(queue)==6
-    known = 6-int(o["hold"] is None)
+    assert not scenario or scenario in SHAPES
+    queue += scenario
+    known = len(queue)-int(o["hold"] is None)
     result = dict(lower=g, nodes=0, hits=0, dig_edges=0, prep_edges=0,
                   excluded=[], blocked=0, status="UNKNOWN")
     banned = set()
@@ -113,7 +115,7 @@ def solve(o, realize, limit=100000):
             result["hits"] += visit.cache_info().hits
             visit.cache_clear()
 
-    for w in range(3):
+    for w in range(max_prep+1):
         if g+w>known:
             return dict(result,reason="preview")
         if g+max(3,len(cap))+4*w>=20:

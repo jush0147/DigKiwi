@@ -1,0 +1,160 @@
+{
+  "5": {
+    "counts": {
+      "prior_gap": 137,
+      "tested": 96,
+      "shared": 25,
+      "singleton": 13,
+      "singleton_shared": 5,
+      "certain_failure": 58,
+      "exact": 88,
+      "exact_mixed": 5,
+      "shared_different_routes": 17,
+      "public_gap": 79,
+      "observed_success": 28,
+      "nodes": 3442791,
+      "actual_gap": 74,
+      "excluded": 69,
+      "unknown": 2
+    },
+    "worlds": {
+      "MATCH": 114,
+      "prep_limit": 251,
+      "unrealized": 10,
+      "reach_limit": 6
+    },
+    "gaps": [
+      [
+        13462831065,
+        "shared",
+        8,
+        7,
+        6,
+        6,
+        6
+      ],
+      [
+        13462831103,
+        "shared",
+        8,
+        7,
+        3,
+        3,
+        3
+      ]
+    ],
+    "mean_bounds": [
+      0.3028769841269841,
+      0.3455357142857143
+    ]
+  },
+  "4": {
+    "counts": {
+      "prior_gap": 27,
+      "public_gap": 24,
+      "actual_gap": 22,
+      "tested": 37,
+      "unknown": 17,
+      "singleton": 8,
+      "singleton_shared": 5,
+      "certain_failure": 3,
+      "exact": 18,
+      "exact_mixed": 1,
+      "shared_different_routes": 9,
+      "observed_success": 22,
+      "nodes": 7184259,
+      "shared": 14,
+      "excluded": 5,
+      "disagree": 1
+    },
+    "worlds": {
+      "node_limit": 38,
+      "MATCH": 60,
+      "height": 30,
+      "prep_limit": 17,
+      "reach_limit": 1
+    },
+    "gaps": [
+      [
+        13462831011,
+        "shared",
+        8,
+        7,
+        1,
+        1,
+        1
+      ],
+      [
+        13462831088,
+        "shared",
+        8,
+        7,
+        1,
+        1,
+        1
+      ]
+    ],
+    "mean_bounds": [
+      0.44356499356499357,
+      0.8896396396396397
+    ]
+  },
+  "baseline": {
+    "11": 1,
+    "12": 2,
+    "13": 8,
+    "14": 22,
+    "15": 28,
+    "16": 26,
+    "17": 17,
+    "18": 9,
+    "19": 2,
+    "20": 5
+  },
+  "previous": {
+    "11": 1,
+    "12": 2,
+    "13": 8,
+    "14": 22,
+    "15": 29,
+    "16": 25,
+    "17": 17,
+    "18": 9,
+    "19": 2,
+    "20": 5
+  },
+  "played": {
+    "11": 1,
+    "12": 2,
+    "13": 8,
+    "14": 23,
+    "15": 29,
+    "16": 25,
+    "17": 16,
+    "18": 9,
+    "19": 2,
+    "20": 5
+  },
+  "changes": [
+    [
+      13462831011,
+      17,
+      16
+    ],
+    [
+      13462831065,
+      15,
+      14
+    ],
+    [
+      13462831088,
+      16,
+      15
+    ]
+  ],
+  "handoff": {
+    "5": 25,
+    "0": 81,
+    "4": 14
+  }
+}
