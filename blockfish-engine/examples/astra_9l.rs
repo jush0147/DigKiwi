@@ -45,7 +45,7 @@ fn parse_path(path: &str) -> Vec<Input> {
 }
 
 // Independent execution of the recorded inputs, with no policy or search.
-fn verify_replay(expect_cap: bool) {
+fn verify_replay(expect_cap: bool, export: bool) {
     let stdin = io::stdin();
     let mut lines = stdin
         .lock()
@@ -85,8 +85,36 @@ fn verify_replay(expect_cap: bool) {
         assert_eq!(t["spawned"], json!(st.garbage_spawned()));
         assert_eq!(t["g"], json!(st.garbage_rows()));
         assert_eq!(t["remaining"], json!(goal - cleared));
-        st.run(parse_path(t["path"].as_str().unwrap()));
-        cleared += st.hard_drop().1;
+        let path = parse_path(t["path"].as_str().unwrap());
+        if export {
+            let swap = path.first() == Some(&Input::Hold);
+            assert!(!path.iter().skip(1).any(|&key| key == Input::Hold));
+            if swap {
+                assert!(st.hold());
+            }
+            if let Some(reveal) = t.get("after_hold") {
+                assert!(swap && t["hold"].is_null());
+                assert_eq!(reveal["cur"], json!(st.current_piece_type()));
+                assert_eq!(reveal["q"], json!(st.next()));
+            }
+            st.run(path.into_iter().skip(usize::from(swap)));
+            let (piece, _, x, rot, ghost) = st.current_piece().unwrap();
+            let mut cells: Vec<_> = st.ruleset().coords(piece, rot)
+                .map(|(dy, dx)| (ghost + dy as i16, x + dx as i16))
+                .collect();
+            cells.sort_unstable();
+            let (lines, digs) = st.hard_drop();
+            cleared += digs;
+            println!("{}", json!({
+                "piece":piece, "swap":swap, "cells":cells,
+                "after_rows":board_rows(&st), "after_deadline":st.deadline(),
+                "after_hold":st.held(), "after_g":st.garbage_rows(),
+                "lines":lines, "digs":digs
+            }));
+        } else {
+            st.run(path);
+            cleared += st.hard_drop().1;
+        }
         locks += 1;
     }
     assert!(ended);
@@ -178,8 +206,8 @@ fn main() {
         opening_locks();
         return;
     }
-    if args == ["--replay"] || args == ["--replay-cap"] {
-        verify_replay(args == ["--replay-cap"]);
+    if args == ["--replay"] || args == ["--replay-cap"] || args == ["--training-replay"] {
+        verify_replay(args == ["--replay-cap"], args == ["--training-replay"]);
         return;
     }
     if args == ["--replay-finite-route"] {

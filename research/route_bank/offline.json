@@ -1,0 +1,1144 @@
+[
+  {
+    "index": 0,
+    "cap": 12,
+    "cpu_us": 1024057,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        295743,
+        3392
+      ]
+    ]
+  },
+  {
+    "index": 6,
+    "cap": 13,
+    "cpu_us": 6734035,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        15
+      ]
+    ]
+  },
+  {
+    "index": 11,
+    "cap": 12,
+    "cpu_us": 1765695,
+    "route": [
+      "[Left, Left, CW]",
+      "[Hold, Left, Left, Left, CCW]",
+      "[Left, Left]",
+      "[Right, Right, Right, Right, CW]",
+      "[Hold, Right, Rot180]",
+      "[Left]",
+      "[Hold, Right, Right, CW]",
+      "[Right, Right, Right, Right, CW]",
+      "[Hold, Right, CW]",
+      "[Right, Right, SD, Left, Left, CCW]",
+      "[Hold, Left, Left, Left, CCW, Left]",
+      "[Right, Right, CCW]"
+    ],
+    "tests": [
+      [
+        12,
+        "FOUND",
+        603889,
+        9561
+      ]
+    ]
+  },
+  {
+    "index": 15,
+    "cap": 12,
+    "cpu_us": 2615405,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        796737,
+        46294
+      ]
+    ]
+  },
+  {
+    "index": 16,
+    "cap": 12,
+    "cpu_us": 6207606,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1921643,
+        1318
+      ]
+    ]
+  },
+  {
+    "index": 18,
+    "cap": 12,
+    "cpu_us": 381783,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        413180,
+        6033
+      ]
+    ]
+  },
+  {
+    "index": 21,
+    "cap": 11,
+    "cpu_us": 55552,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        53701,
+        3688
+      ]
+    ]
+  },
+  {
+    "index": 25,
+    "cap": 13,
+    "cpu_us": 4765774,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        8
+      ]
+    ]
+  },
+  {
+    "index": 33,
+    "cap": 13,
+    "cpu_us": 5211993,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        1470
+      ]
+    ]
+  },
+  {
+    "index": 39,
+    "cap": 13,
+    "cpu_us": 4880597,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 41,
+    "cap": 12,
+    "cpu_us": 610529,
+    "route": [
+      "[Right, Right, Right, CW, Right]",
+      "[Hold, Left, Left, Left, CCW]",
+      "[Left, Rot180]",
+      "[Hold, Right, CW]",
+      "[Right, Right, Right]",
+      "[Left, CCW]",
+      "[Hold, Left, Left, Left, CW]",
+      "[Left]",
+      "[Hold]",
+      "[Right, Right, Right, SD, Left, CW, Left]",
+      "[Hold, Left, Left, Left, CW, Left]",
+      "[Right, Right, Right, Right, CCW]"
+    ],
+    "tests": [
+      [
+        12,
+        "FOUND",
+        450441,
+        16127
+      ]
+    ]
+  },
+  {
+    "index": 42,
+    "cap": 13,
+    "cpu_us": 2984105,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        2449
+      ]
+    ]
+  },
+  {
+    "index": 45,
+    "cap": 13,
+    "cpu_us": 3736408,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        9
+      ]
+    ]
+  },
+  {
+    "index": 47,
+    "cap": 12,
+    "cpu_us": 508076,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        562651,
+        1027
+      ]
+    ]
+  },
+  {
+    "index": 51,
+    "cap": 13,
+    "cpu_us": 3055674,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 53,
+    "cap": 13,
+    "cpu_us": 2167242,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        2
+      ]
+    ]
+  },
+  {
+    "index": 55,
+    "cap": 12,
+    "cpu_us": 1947560,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1538370,
+        1863
+      ]
+    ]
+  },
+  {
+    "index": 59,
+    "cap": 12,
+    "cpu_us": 2776327,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        65
+      ]
+    ]
+  },
+  {
+    "index": 60,
+    "cap": 13,
+    "cpu_us": 3324830,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        25
+      ]
+    ]
+  },
+  {
+    "index": 64,
+    "cap": 12,
+    "cpu_us": 2241323,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1625742,
+        781
+      ]
+    ]
+  },
+  {
+    "index": 65,
+    "cap": 12,
+    "cpu_us": 1856656,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1273986,
+        1374
+      ]
+    ]
+  },
+  {
+    "index": 73,
+    "cap": 12,
+    "cpu_us": 720922,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        488249,
+        3552
+      ]
+    ]
+  },
+  {
+    "index": 87,
+    "cap": 12,
+    "cpu_us": 3466182,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        116
+      ]
+    ]
+  },
+  {
+    "index": 91,
+    "cap": 12,
+    "cpu_us": 1997171,
+    "route": [
+      "[Hold, Left, Rot180]",
+      "[Hold, Right, CW]",
+      "[CW]",
+      "[Right, Right, Right, Right, Rot180]",
+      "[Left, Left, Left, Left]",
+      "[Left, CCW]",
+      "[Hold, Right, Right, Right, Right, CCW, Right]",
+      "[Right, Right, CW, SD, CW]",
+      "[Left, Left, Left, Rot180]",
+      "[Hold, Right, Right, CW]",
+      "[Left, Left, Left, CW]",
+      "[Right, Right, Right, CW]"
+    ],
+    "tests": [
+      [
+        12,
+        "FOUND",
+        1458943,
+        1042
+      ]
+    ]
+  },
+  {
+    "index": 96,
+    "cap": 13,
+    "cpu_us": 3343469,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        11
+      ]
+    ]
+  },
+  {
+    "index": 108,
+    "cap": 13,
+    "cpu_us": 3211740,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 110,
+    "cap": 13,
+    "cpu_us": 3561819,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 117,
+    "cap": 12,
+    "cpu_us": 505711,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        343592,
+        925
+      ]
+    ]
+  },
+  {
+    "index": 118,
+    "cap": 13,
+    "cpu_us": 3364302,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 125,
+    "cap": 14,
+    "cpu_us": 2901642,
+    "route": null,
+    "tests": [
+      [
+        14,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 130,
+    "cap": 12,
+    "cpu_us": 2086160,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1021069,
+        54475
+      ]
+    ]
+  },
+  {
+    "index": 137,
+    "cap": 14,
+    "cpu_us": 3507486,
+    "route": null,
+    "tests": [
+      [
+        14,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 139,
+    "cap": 12,
+    "cpu_us": 892886,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        683985,
+        2207
+      ]
+    ]
+  },
+  {
+    "index": 148,
+    "cap": 13,
+    "cpu_us": 3043331,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        4
+      ]
+    ]
+  },
+  {
+    "index": 151,
+    "cap": 11,
+    "cpu_us": 26541,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        25832,
+        2061
+      ]
+    ]
+  },
+  {
+    "index": 168,
+    "cap": 11,
+    "cpu_us": 9187,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        4286,
+        995
+      ]
+    ]
+  },
+  {
+    "index": 174,
+    "cap": 13,
+    "cpu_us": 2411239,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        14
+      ]
+    ]
+  },
+  {
+    "index": 178,
+    "cap": 12,
+    "cpu_us": 1987497,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1298378,
+        3028
+      ]
+    ]
+  },
+  {
+    "index": 180,
+    "cap": 13,
+    "cpu_us": 3453650,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 182,
+    "cap": 12,
+    "cpu_us": 1494281,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1004302,
+        2273
+      ]
+    ]
+  },
+  {
+    "index": 183,
+    "cap": 13,
+    "cpu_us": 2982949,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 188,
+    "cap": 11,
+    "cpu_us": 205645,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        143946,
+        6431
+      ]
+    ]
+  },
+  {
+    "index": 196,
+    "cap": 13,
+    "cpu_us": 3106441,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        1603
+      ]
+    ]
+  },
+  {
+    "index": 198,
+    "cap": 12,
+    "cpu_us": 1095419,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        976446,
+        5499
+      ]
+    ]
+  },
+  {
+    "index": 210,
+    "cap": 12,
+    "cpu_us": 574776,
+    "route": [
+      "[Right, Right, Right, Right, CW]",
+      "[CCW]",
+      "[Left, CCW]",
+      "[Hold, Right, CW]",
+      "[Left]",
+      "[Hold, Right, Right, CW]",
+      "[Right, Right, Right, Right, CCW, Right]",
+      "[Hold, Left, Left, Left, CW, Left]",
+      "[Left, Left, Left, CCW, SD, CW, SD, CCW]",
+      "[Right, CW, SD, Left]",
+      "[Hold, CW]",
+      "[Right, Right, CW]"
+    ],
+    "tests": [
+      [
+        12,
+        "FOUND",
+        373891,
+        11320
+      ]
+    ]
+  },
+  {
+    "index": 214,
+    "cap": 12,
+    "cpu_us": 812635,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        639706,
+        4078
+      ]
+    ]
+  },
+  {
+    "index": 223,
+    "cap": 12,
+    "cpu_us": 3818524,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        1417
+      ]
+    ]
+  },
+  {
+    "index": 224,
+    "cap": 13,
+    "cpu_us": 3671337,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        6802
+      ]
+    ]
+  },
+  {
+    "index": 226,
+    "cap": 13,
+    "cpu_us": 4299918,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        16
+      ]
+    ]
+  },
+  {
+    "index": 227,
+    "cap": 11,
+    "cpu_us": 51134,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        17165,
+        1937
+      ]
+    ]
+  },
+  {
+    "index": 231,
+    "cap": 13,
+    "cpu_us": 3508750,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 237,
+    "cap": 12,
+    "cpu_us": 575204,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        405167,
+        3485
+      ]
+    ]
+  },
+  {
+    "index": 245,
+    "cap": 13,
+    "cpu_us": 3236629,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 255,
+    "cap": 12,
+    "cpu_us": 214656,
+    "route": [
+      "[Left, Left, Left, Left]",
+      "[Right, Right, Right, Right, CCW, Right]",
+      "[Left, CCW]",
+      "[Hold, Left, Left, Left, CCW]",
+      "[Left, Left, Left, CCW]",
+      "[Right, Right, Rot180]",
+      "[Hold, CCW]",
+      "[Hold, Right, Right, Rot180]",
+      "[Hold, Right, Right, Right, CW]",
+      "[Hold, Right, Right, CW]",
+      "[Right, CCW]",
+      "[Left, CCW]"
+    ],
+    "tests": [
+      [
+        12,
+        "FOUND",
+        120124,
+        7713
+      ]
+    ]
+  },
+  {
+    "index": 258,
+    "cap": 11,
+    "cpu_us": 62182,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        54751,
+        4683
+      ]
+    ]
+  },
+  {
+    "index": 261,
+    "cap": 12,
+    "cpu_us": 926557,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        874493,
+        2782
+      ]
+    ]
+  },
+  {
+    "index": 263,
+    "cap": 13,
+    "cpu_us": 3535647,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 265,
+    "cap": 11,
+    "cpu_us": 84143,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        26740,
+        7578
+      ]
+    ]
+  },
+  {
+    "index": 266,
+    "cap": 13,
+    "cpu_us": 3524154,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        45
+      ]
+    ]
+  },
+  {
+    "index": 267,
+    "cap": 13,
+    "cpu_us": 2389356,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 269,
+    "cap": 12,
+    "cpu_us": 2526467,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1658085,
+        1644
+      ]
+    ]
+  },
+  {
+    "index": 271,
+    "cap": 13,
+    "cpu_us": 3695613,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 274,
+    "cap": 12,
+    "cpu_us": 498044,
+    "route": [
+      "[Hold, Left, Left, Left, CCW]",
+      "[Right, Right, Right, Right, CW]",
+      "[Right]",
+      "[Left, CCW]",
+      "[Right, Right, Right, Right, CW]",
+      "[Right, Right, Right, CCW]",
+      "[Hold, Right, Right]",
+      "[Left, Left, Left, CCW]",
+      "[SD, Right, Rot180]",
+      "[Hold, Left, CCW]",
+      "[Hold, CW]",
+      "[Right, Right, Right, CW]"
+    ],
+    "tests": [
+      [
+        12,
+        "FOUND",
+        303869,
+        2028
+      ]
+    ]
+  },
+  {
+    "index": 278,
+    "cap": 13,
+    "cpu_us": 3992698,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        14
+      ]
+    ]
+  },
+  {
+    "index": 280,
+    "cap": 13,
+    "cpu_us": 3738047,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 282,
+    "cap": 13,
+    "cpu_us": 2635592,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 291,
+    "cap": 13,
+    "cpu_us": 3167251,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        1
+      ]
+    ]
+  },
+  {
+    "index": 294,
+    "cap": 13,
+    "cpu_us": 2536114,
+    "route": null,
+    "tests": [
+      [
+        13,
+        "UNKNOWN",
+        2000001,
+        29
+      ]
+    ]
+  },
+  {
+    "index": 295,
+    "cap": 12,
+    "cpu_us": 3164899,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 298,
+    "cap": 12,
+    "cpu_us": 931776,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        621969,
+        1545
+      ]
+    ]
+  },
+  {
+    "index": 299,
+    "cap": 12,
+    "cpu_us": 3739739,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        12644
+      ]
+    ]
+  },
+  {
+    "index": 301,
+    "cap": 12,
+    "cpu_us": 1577821,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1047241,
+        798
+      ]
+    ]
+  },
+  {
+    "index": 311,
+    "cap": 12,
+    "cpu_us": 1047908,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        804061,
+        1963
+      ]
+    ]
+  },
+  {
+    "index": 316,
+    "cap": 12,
+    "cpu_us": 145519,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        154418,
+        2830
+      ]
+    ]
+  },
+  {
+    "index": 317,
+    "cap": 12,
+    "cpu_us": 2505675,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1800775,
+        500
+      ]
+    ]
+  },
+  {
+    "index": 318,
+    "cap": 12,
+    "cpu_us": 647130,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        420772,
+        13295
+      ]
+    ]
+  }
+]
