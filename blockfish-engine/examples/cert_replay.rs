@@ -98,7 +98,23 @@ fn replay(req: &Value) -> Value {
         assert!(st.garbage_rows() > 0);
         play(&mut st, t["inputs"].as_array().unwrap(), Some(t));
     }
-    if let Some(branches) = req["branches"].as_object() {
+    if let Some(tree) = req["tree"].as_object() {
+        check(&st, &ts[n]["before"]);
+        assert!(st.held().is_some());
+        let mut prefix = String::new();
+        for _ in 0..2 {
+            let mut paths = tree.iter().filter(|(k, _)| k.starts_with(&prefix));
+            let step = prefix.len();
+            let common = &paths.next().unwrap().1[step];
+            assert!(paths.all(|(_, r)| &r[step] == common));
+            play(&mut st, common.as_array().unwrap(), None);
+            prefix.push(*st.next().last().unwrap());
+        }
+        for keys in &tree[&prefix].as_array().unwrap()[2..] {
+            assert!(st.garbage_rows() > 0);
+            play(&mut st, keys.as_array().unwrap(), None);
+        }
+    } else if let Some(branches) = req["branches"].as_object() {
         check(&st, &ts[n]["before"]);
         let common = &branches.values().next().unwrap()[0];
         let empty = common[0] == "Hold" && st.held().is_none();
@@ -196,7 +212,9 @@ fn realize(req: &Value) -> Value {
     assert_eq!(q.len(), 6);
     // Scenario input for witness verification only.
     if let Some(tail) = req.get("scenario") {
-        q.push(serde_json::from_value::<char>(tail.clone()).unwrap());
+        let suffix = tail.as_str().unwrap();
+        assert!((1..=2).contains(&suffix.len()));
+        q.extend(suffix.chars());
     }
     let hold: Option<char> = serde_json::from_value(o["hold"].clone()).unwrap();
     let targets = req["targets"].as_array().unwrap();

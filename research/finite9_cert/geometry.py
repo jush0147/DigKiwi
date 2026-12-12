@@ -75,13 +75,13 @@ class Limit(Exception):
     pass
 
 
-def solve(o, realize, limit=100000, *, scenario="", max_prep=2):
+def solve(o, realize, limit=100000, *, scenario="", max_prep=2, root=None):
     """Return bounds without consulting the actual continuation, even to stop early."""
     holes,cap = state(o)
     g = len(holes)
     queue = o["current_and_next_five"]
     assert len(queue)==6
-    assert not scenario or scenario in SHAPES
+    assert len(scenario)<=2 and all(c in SHAPES for c in scenario)
     queue += scenario
     known = len(queue)-int(o["hold"] is None)
     result = dict(lower=g, nodes=0, hits=0, dig_edges=0, prep_edges=0,
@@ -101,6 +101,10 @@ def solve(o, realize, limit=100000, *, scenario="", max_prep=2):
                 for swap,p,rest,h in sources(q,held):
                     for after in placements(board,p,holes[i],dig):
                         result["dig_edges" if dig else "prep_edges"] += 1
+                        if root is not None and i==0 and left==w:
+                            masks = tuple(FULL^(1<<c) for c in reversed(holes[nxt:]))+after
+                            if (swap,masks)!=(root["swap"],tuple(root["masks"])):
+                                continue
                         edge = (i,board,p,nxt,after)
                         if edge in banned:
                             continue
