@@ -182,5 +182,9 @@ mod tests {
         net.head[1] = 3.;
         assert_eq!(net.evaluate(&b, 1, None, 0), 100);
         assert_eq!(net.evaluate(&b, 1, Some(0), 0), 250);
+        assert_eq!(net.continuing(&b, SUPPLY, Some(0), 0), 250 + 31 * 185);
+        assert_eq!(net.continuing(&b, SUPPLY - 1, Some(0), 0), 250 + 30 * 185);
+        b.rows = 20;
+        assert_eq!(net.continuing(&b, SUPPLY, None, 0), 5_000_000);
     }
 }

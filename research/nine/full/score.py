@@ -4,7 +4,7 @@ import json
 import sys
 from collections import Counter,defaultdict
 from statistics import mean
-from run import folder,arms,n,key,audit
+from run import folder,arms,n,key,audit,refill
 
 root = folder.parents[1]
 sys.path.insert(0,str(root/"zero_local"))
@@ -37,7 +37,7 @@ def inspect(events,arm):
         rest = g-digs
         refill = 9-rest if not out["lines"] else int(digs and rest<3)
         assert out["refill"]==min(100-t["spawned"],refill)
-        stats = Counter(single_count(t,"A" if arm=="A" else "C"))
+        stats = Counter(single_count(t,{"A":"A","R":"R","F":"B"}.get(arm,"C")))
         if arm!="A":
             assert stats["mlp"]==stats["linear"]==0
         del stats["mlp"],stats["linear"]
@@ -57,9 +57,9 @@ def inspect(events,arm):
 def main():
     assert len(list((folder/"raw").glob("*.gz")))==n*len(arms)
     seeds = {key(i) for i in range(n)}
-    assert len(seeds)==n and seeds.isdisjoint(map(str,range(430001,430017)))
+    assert len(seeds)==n and seeds.isdisjoint(map(str,range(430001,430017))) and "219020" not in seeds
     for p in [*folder.parent.rglob("*.gz"),*(root/"zero_local/raw").glob("*.gz")]:
-        if folder in p.parents or p.name=="tails.jsonl.gz":
+        if folder in p.parents or p.parent.name=="probes" or p.name=="tails.jsonl.gz":
             continue
         with gzip.open(p) as f:
             assert json.loads(next(f))["args"][0] not in seeds
@@ -125,10 +125,18 @@ def main():
             final_cells=avg("final_cells"),mean_cells=avg("cap")/avg("locks"),
             checkpoints={k:mean(p["locks"] for p in progress if p["arm"]==a and p["cleared"]==k)
                          for k in (9,25,50,75,91,100) if len(pcs)==n})
-    for a,b in (("D","A"),("N","A"),("D","N")):
+    pairs = (("R","F"),("R","D"),("R","A"),("F","D"),("D","A")) if refill else (("D","A"),("N","A"),("D","N"))
+    if refill:
+        assert all(r["refills_simulated"]>0 and r["pimc"]>0 for r in table["R"])
+        assert all(r["refills_simulated"]==0 for a in ("D","F") for r in table[a])
+    for a,b in pairs:
         delta = [x["cost"]-y["cost"] for x,y in zip(table[a],table[b])]
         report[a+"-"+b] = dict(delta=delta,difference=mean(delta),ci=interval(delta),
             wins=sum(d<0 for d in delta),ties=delta.count(0),losses=sum(d>0 for d in delta))
+        if refill:
+            cpu = [x["cpu_s"]-y["cpu_s"] for x,y in zip(table[a],table[b])]
+            report[a+"-"+b].update(cpu_difference=mean(cpu),cpu_ci=interval(cpu),
+                                    faster=sum(d<0 for d in cpu))
     (folder/"results.json").write_text(json.dumps(report,indent=2)+"\n")
     for a,row in report.items():
         print(a,row)

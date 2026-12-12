@@ -4958,6 +4958,60 @@ mod test {
     use block_stacker::{Config as BSConfig, Ruleset, Stacker};
 
     #[test]
+    fn official_refill_preserves_hole_order_and_reserve() {
+        // After one dig, two rows remain. One row is added, then a
+        // non-dig clear adds none, and a blank lock restores nine.
+        let mut b = FastBoard::empty();
+        b.rows = 2;
+        b.garbage_rows = 2;
+        b.data[0] = !(1u16 << 2);
+        b.data[1] = !(1u16 << 7);
+        let holes = [4, 5, 8, 0, 9, 5, 1];
+        for (lines, dig, expected) in [(1, 1, 3), (1, 0, 3), (0, 0, 9)] {
+            assert!(BeamSearcher::spawn_cheese_from_stream_ex(
+                &mut b, 31, lines, dig, false, true, 29, &holes
+            ));
+            assert_eq!(b.garbage_rows, expected);
+        }
+        for (i, &hole) in holes.iter().enumerate() {
+            assert_eq!(b.data[6 - i], !(1u16 << hole));
+        }
+        assert_eq!(b.data[7], !(1u16 << 2));
+        assert_eq!(b.data[8], !(1u16 << 7));
+    }
+
+    #[test]
+    fn official_draw_and_stream_agree() {
+        for g in 2..=9u8 {
+            for seed in 1..=48u64 {
+                let mut b = FastBoard::empty();
+                b.rows = g;
+                b.garbage_rows = g;
+                for i in 0..usize::from(g) {
+                    b.data[i] = !(1u16 << (i % 10));
+                }
+                let mut other = b;
+                let mut rng = seed;
+                let mut prev = 0;
+                let mut holes = Vec::new();
+                for _ in g..9 {
+                    let h = FastBoard::sample_jstris_hole(Some(prev), &mut rng);
+                    assert!(h < 10 && h != prev);
+                    holes.push(h);
+                    prev = h;
+                }
+                let mut direct = seed;
+                assert!(b.spawn_cheese_rows_jstris(32, 0, 0, &mut direct));
+                assert!(BeamSearcher::spawn_cheese_from_stream_ex(
+                    &mut other, 32, 0, 0, false, true, 32 - usize::from(g), &holes
+                ));
+                assert!(b == other);
+                assert_eq!(b.garbage_rows, 9);
+            }
+        }
+    }
+
+    #[test]
     fn cap_geometry_reads_the_bottom_garbage_hole() {
         let mut board = FastBoard::empty();
         board.rows = 10;

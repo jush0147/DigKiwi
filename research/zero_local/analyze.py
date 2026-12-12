@@ -30,14 +30,17 @@ def save(folder, name, rows):
 
 def single_count(t, arm):
     p = t["profile"]
-    assert t["plan"] == (t["remaining"] if arm == "A" else t["g"])
+    continuing = arm=="R" and not t["terminal"]
+    assert t["plan"] == (t["remaining"] if arm == "A" else 32 if continuing else t["g"])
     assert t["terminal"] == (t["remaining"] == t["g"])
     assert p["exact"] == p["wide"] == (arm == "C" or t["terminal"])
     stages = [s[0] for s in p["stages"]]
     assert ("ds_known" in stages) == p["exact"]
-    assert not (arm == "B" and not t["terminal"] and p["skip"] is not False)
+    assert not (arm in ("B","R") and not t["terminal"] and p["skip"] is not False)
+    if continuing:
+        assert not p["goal"] and all(s[3][3]==0 for s in p["stages"])
     assert sum(s[2] for s in p["stages"]) == t["nodes"]
-    if arm != "A":
+    if arm != "A" and not continuing:
         assert all(s[3][3:] == [0, 0] for s in p["stages"])
     return dict(locks=1, search_us=sum(s[1] for s in p["stages"]), nodes=t["nodes"],
                 linear=sum(s[3][0]+s[3][2] for s in p["stages"]),
