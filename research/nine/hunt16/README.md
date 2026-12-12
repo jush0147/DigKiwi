@@ -16,3 +16,9 @@ bin=target/release/examples
 for i in {0..15}; do python3 research/nine/full/run.py "$bin" "$i" hunt16; done
 python3 research/nine/full/score.py "$bin" --actions-only hunt16
 ```
+
+## 全部 16 個來源
+
+本機以相同策略補跑來源 14（7538740161567732701）。BC-4 185 顆完賽，695.93 CPU 秒，與 GitHub 中斷前輸出的顆數相同。Deep 沒有留下完整重播，記為 interrupted。當時 16 GiB cgroup 的 memory.events 顯示 oom=1、oom_kill=1。缺少事前計數和被終止程序的核心紀錄，不能據此確認是哪個程序耗盡記憶體，也不能推定遠端中斷原因。停止重跑，未另換種子。
+
+全樣本 BC-4 完賽 16/16，平均 186.56 顆。Deep 完賽 14/16，完賽平均 192.21 顆，另有 1 局頂出、1 局執行中斷。兩版各有 1 次 ≤180，未觀察到 ≤175。這是實際嘗試產出，中斷局的潛在成績未知。執行 python3 research/nine/hunt16/check_attempts.py target/release/examples hunt16 可重播 31 局並產生 attempts.json。其餘 CSV 和 results.json 僅報 GitHub 已完整配對的 15 組。
