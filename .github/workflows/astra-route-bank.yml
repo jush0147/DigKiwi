@@ -22,7 +22,7 @@ jobs:
   mine:
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 24
+    timeout-minutes: 32
     strategy:
       fail-fast: false
       matrix:
@@ -35,16 +35,22 @@ jobs:
           path: bin
       - run: |
           chmod +x bin/astra_9l bin/known_window
-          first=$((16 * ${{ matrix.shard }}))
-          stop=$((first+16))
-          if (( first == 0 )); then first=4; fi
+          first=$((320 + 24 * ${{ matrix.shard }}))
+          stop=$((first+24))
           python3 research/route_bank/mine.py bin "$first" "$stop"
-        timeout-minutes: 22
+      - if: always()
+        run: |
+          mkdir -p results
+          for path in research/route_bank/raw/*.gz; do
+            file=$(basename "$path" .gz)
+            if (( 10#$file >= 320 )); then cp "$path" results/; fi
+          done
+        timeout-minutes: 30
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: routes-${{ matrix.shard }}
-          path: research/route_bank/raw/*.gz
+          path: results/*.gz
   archive:
     needs: mine
     if: always()
