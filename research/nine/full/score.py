@@ -4,7 +4,7 @@ import json
 import sys
 from collections import Counter,defaultdict
 from statistics import mean
-from run import folder,arms,n,key,audit,refill
+from run import folder,arms,n,key,audit,refill,wide
 
 root = folder.parents[1]
 sys.path.insert(0,str(root/"zero_local"))
@@ -37,7 +37,9 @@ def inspect(events,arm):
         rest = g-digs
         refill = 9-rest if not out["lines"] else int(digs and rest<3)
         assert out["refill"]==min(100-t["spawned"],refill)
-        stats = Counter(single_count(t,{"A":"A","R":"R","F":"B"}.get(arm,"C")))
+        if wide:
+            assert t["world_width"]==(108 if arm=="W" and not t["terminal"] else 36)
+        stats = Counter(single_count(t,{"A":"A","R":"R","W":"R","F":"B"}.get(arm,"C")))
         if arm!="A":
             assert stats["mlp"]==stats["linear"]==0
         del stats["mlp"],stats["linear"]
@@ -125,15 +127,22 @@ def main():
             final_cells=avg("final_cells"),mean_cells=avg("cap")/avg("locks"),
             checkpoints={k:mean(p["locks"] for p in progress if p["arm"]==a and p["cleared"]==k)
                          for k in (9,25,50,75,91,100) if len(pcs)==n})
-    pairs = (("R","F"),("R","D"),("R","A"),("F","D"),("D","A")) if refill else (("D","A"),("N","A"),("D","N"))
-    if refill:
+    if wide:
+        pairs = (("W","R"),("W","A"),("R","A"))
+        for a in ("R","W"):
+            assert all(r["refills_simulated"]>0 and r["pimc"]>0 and r["exact"]==r["terminal_locks"]
+                       for r in table[a])
+    elif refill:
+        pairs = (("R","F"),("R","D"),("R","A"),("F","D"),("D","A"))
         assert all(r["refills_simulated"]>0 and r["pimc"]>0 for r in table["R"])
         assert all(r["refills_simulated"]==0 for a in ("D","F") for r in table[a])
+    else:
+        pairs = (("D","A"),("N","A"),("D","N"))
     for a,b in pairs:
         delta = [x["cost"]-y["cost"] for x,y in zip(table[a],table[b])]
         report[a+"-"+b] = dict(delta=delta,difference=mean(delta),ci=interval(delta),
             wins=sum(d<0 for d in delta),ties=delta.count(0),losses=sum(d>0 for d in delta))
-        if refill:
+        if refill or wide:
             cpu = [x["cpu_s"]-y["cpu_s"] for x,y in zip(table[a],table[b])]
             report[a+"-"+b].update(cpu_difference=mean(cpu),cpu_ci=interval(cpu),
                                     faster=sum(d<0 for d in cpu))
