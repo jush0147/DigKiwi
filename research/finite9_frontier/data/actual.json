@@ -1,0 +1,620 @@
+{
+  "stats": {
+    "base": {
+      "average": 15.458333333333334,
+      "distribution": {
+        "16": 6,
+        "21": 1,
+        "13": 3,
+        "14": 4,
+        "17": 6,
+        "15": 3,
+        "12": 1
+      },
+      "left14": 8,
+      "finish": {
+        "finished": 24
+      },
+      "switches": 0,
+      "ci": [
+        0,
+        0
+      ]
+    },
+    "gap": {
+      "average": 15.458333333333334,
+      "distribution": {
+        "17": 7,
+        "21": 1,
+        "13": 3,
+        "14": 4,
+        "16": 4,
+        "15": 4,
+        "12": 1
+      },
+      "left14": 8,
+      "finish": {
+        "finished": 24
+      },
+      "switches": 5,
+      "ci": [
+        -0.20833333333333334,
+        0.16666666666666666
+      ]
+    },
+    "structure": {
+      "average": 15.5,
+      "distribution": {
+        "16": 6,
+        "21": 1,
+        "13": 4,
+        "14": 3,
+        "17": 5,
+        "19": 1,
+        "15": 3,
+        "12": 1
+      },
+      "left14": 8,
+      "finish": {
+        "finished": 24
+      },
+      "switches": 6,
+      "ci": [
+        -0.16666666666666666,
+        0.29166666666666663
+      ]
+    },
+    "hold": {
+      "average": 15.5,
+      "distribution": {
+        "16": 6,
+        "21": 1,
+        "13": 4,
+        "14": 3,
+        "17": 5,
+        "19": 1,
+        "15": 3,
+        "12": 1
+      },
+      "left14": 8,
+      "finish": {
+        "finished": 24
+      },
+      "switches": 6,
+      "ci": [
+        -0.16666666666666666,
+        0.29166666666666663
+      ]
+    }
+  },
+  "records": [
+    {
+      "seed": 11416923701,
+      "task": "fresh9",
+      "ranks": {
+        "base": 0,
+        "gap": 1,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 16,
+        "gap": 17,
+        "structure": 16,
+        "hold": 16
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11451864021,
+      "task": "cap9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 21,
+        "gap": 21,
+        "structure": 21,
+        "hold": 21
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11416923702,
+      "task": "fresh9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 13,
+        "gap": 13,
+        "structure": 13,
+        "hold": 13
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11451864022,
+      "task": "cap9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 14,
+        "gap": 14,
+        "structure": 14,
+        "hold": 14
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11416923703,
+      "task": "fresh9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 16,
+        "gap": 16,
+        "structure": 16,
+        "hold": 16
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11451864023,
+      "task": "cap9",
+      "ranks": {
+        "base": 0,
+        "gap": 1,
+        "structure": 1,
+        "hold": 1
+      },
+      "costs": {
+        "base": 16,
+        "gap": 17,
+        "structure": 17,
+        "hold": 17
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11416923704,
+      "task": "fresh9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 2,
+        "hold": 2
+      },
+      "costs": {
+        "base": 17,
+        "gap": 17,
+        "structure": 19,
+        "hold": 19
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11451864024,
+      "task": "cap9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 17,
+        "gap": 17,
+        "structure": 17,
+        "hold": 17
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11416923705,
+      "task": "fresh9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 1,
+        "hold": 1
+      },
+      "costs": {
+        "base": 17,
+        "gap": 17,
+        "structure": 16,
+        "hold": 16
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11451864025,
+      "task": "cap9",
+      "ranks": {
+        "base": 0,
+        "gap": 1,
+        "structure": 1,
+        "hold": 1
+      },
+      "costs": {
+        "base": 13,
+        "gap": 13,
+        "structure": 13,
+        "hold": 13
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11416923706,
+      "task": "fresh9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 14,
+        "gap": 14,
+        "structure": 14,
+        "hold": 14
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11451864026,
+      "task": "cap9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 14,
+        "gap": 14,
+        "structure": 14,
+        "hold": 14
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11416923707,
+      "task": "fresh9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 13,
+        "gap": 13,
+        "structure": 13,
+        "hold": 13
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11451864027,
+      "task": "cap9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 16,
+        "gap": 16,
+        "structure": 16,
+        "hold": 16
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11416923708,
+      "task": "fresh9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 15,
+        "gap": 15,
+        "structure": 15,
+        "hold": 15
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11451864028,
+      "task": "cap9",
+      "ranks": {
+        "base": 0,
+        "gap": 1,
+        "structure": 1,
+        "hold": 1
+      },
+      "costs": {
+        "base": 16,
+        "gap": 16,
+        "structure": 16,
+        "hold": 16
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11416923709,
+      "task": "fresh9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 15,
+        "gap": 15,
+        "structure": 15,
+        "hold": 15
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11451864029,
+      "task": "cap9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 16,
+        "gap": 16,
+        "structure": 16,
+        "hold": 16
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11416923710,
+      "task": "fresh9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 12,
+        "gap": 12,
+        "structure": 12,
+        "hold": 12
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11451864030,
+      "task": "cap9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 15,
+        "gap": 15,
+        "structure": 15,
+        "hold": 15
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11416923711,
+      "task": "fresh9",
+      "ranks": {
+        "base": 0,
+        "gap": 1,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 17,
+        "gap": 15,
+        "structure": 17,
+        "hold": 17
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11451864031,
+      "task": "cap9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 1,
+        "hold": 1
+      },
+      "costs": {
+        "base": 14,
+        "gap": 14,
+        "structure": 13,
+        "hold": 13
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11416923712,
+      "task": "fresh9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 17,
+        "gap": 17,
+        "structure": 17,
+        "hold": 17
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    },
+    {
+      "seed": 11451864032,
+      "task": "cap9",
+      "ranks": {
+        "base": 0,
+        "gap": 0,
+        "structure": 0,
+        "hold": 0
+      },
+      "costs": {
+        "base": 17,
+        "gap": 17,
+        "structure": 17,
+        "hold": 17
+      },
+      "finish": {
+        "base": "finished",
+        "gap": "finished",
+        "structure": "finished",
+        "hold": "finished"
+      }
+    }
+  ]
+}

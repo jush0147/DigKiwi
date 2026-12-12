@@ -1161,11 +1161,18 @@ pub(super) fn probe_worlds(
         })
         .collect();
     let start = blockfish::ai::search_profile::cpu_ns();
-    let overlap = intersections(snap, ctx.garbage_rows.unwrap(), shapes, &candidates);
+    let mut frontier = Vec::new();
+    let overlap = visible_layers(
+        snap,
+        ctx.garbage_rows.unwrap(),
+        shapes,
+        &candidates,
+        Some(&mut frontier),
+    );
     let ns = blockfish::ai::search_profile::cpu_ns() - start;
     println!(
         "{}",
-        serde_json::json!({"id":id,"candidates":rows,"overlap":overlap,"overlap_cpu_ns":ns})
+        serde_json::json!({"id":id,"candidates":rows,"overlap":overlap,"frontier":frontier,"frontier_and_overlap_cpu_ns":ns})
     );
 }
 
@@ -1243,6 +1250,42 @@ fn intersections(
     shapes: &FastShapeTable,
     roots: &[Candidate],
 ) -> Vec<Vec<usize>> {
+    visible_layers(snap, g, shapes, roots, None)
+}
+
+// At equal lock count, prefer more garbage cleared and fewer ordinary
+// blocks above the holes in all remaining garbage rows. Track how many
+// different pieces can still be held among similarly good continuations.
+fn frontier_stats(group: &std::collections::HashSet<VisibleNode>) -> [u32; 5] {
+    let Some(g) = group.iter().map(|n| n.board.garbage_rows).min() else {
+        return [10, 500, 0, 0, 0];
+    };
+    let paths: Vec<_> = group
+        .iter()
+        .filter(|n| n.board.garbage_rows == g)
+        .map(|n| (projected_column_obstructions(&n.board), n.held))
+        .collect();
+    let best = paths.iter().map(|p| p.0).min().unwrap();
+    let mut near = 0;
+    let mut held = 0u32;
+    for &(score, h) in &paths {
+        if score <= best + 9 {
+            near += 1;
+            if let Some(piece) = h {
+                held |= 1 << piece;
+            }
+        }
+    }
+    [g as u32, best, paths.len() as u32, near, held.count_ones()]
+}
+
+fn visible_layers(
+    snap: &Snapshot,
+    g: u16,
+    shapes: &FastShapeTable,
+    roots: &[Candidate],
+    mut stats: Option<&mut Vec<[u32; 5]>>,
+) -> Vec<Vec<usize>> {
     use std::collections::HashSet;
     let q: Vec<_> = snap
         .queue
@@ -1275,6 +1318,9 @@ fn intersections(
                 .collect(),
         );
         if depth == 3 {
+            if let Some(output) = stats.take() {
+                output.extend(frontier.iter().map(frontier_stats));
+            }
             break;
         }
         for group in &mut frontier {
@@ -1293,4 +1339,45 @@ fn intersections(
         }
     }
     counts
+}
+
+#[test]
+fn frontier_counts_distinct_reserves_only_at_best_dig_depth() {
+    let mut board = FastBoard::empty();
+    board.rows = 1;
+    board.garbage_rows = 1;
+    board.data[0] |= 0x3fe;
+    let first = VisibleNode {
+        board,
+        cursor: 3,
+        held: Some(1),
+    };
+    let mut group = std::collections::HashSet::new();
+    group.insert(first);
+    group.insert(VisibleNode {
+        held: None,
+        ..first
+    });
+    board.rows = 2;
+    board.data[1] |= 1;
+    group.insert(VisibleNode {
+        board,
+        held: Some(2),
+        ..first
+    });
+    board.rows = 3;
+    board.data[2] |= 1;
+    group.insert(VisibleNode {
+        board,
+        held: Some(3),
+        ..first
+    });
+    board.garbage_rows = 2;
+    board.data[1] |= 0x3fd;
+    group.insert(VisibleNode {
+        board,
+        held: Some(4),
+        ..first
+    });
+    assert_eq!(frontier_stats(&group), [1, 0, 4, 3, 2]);
 }
