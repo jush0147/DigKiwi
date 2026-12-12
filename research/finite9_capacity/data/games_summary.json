@@ -1,0 +1,306 @@
+{
+  "fresh9": {
+    "paired": {
+      "mean": 0.875,
+      "median": 0.0,
+      "interval_95": [
+        -0.25,
+        2.125
+      ],
+      "win_tie_loss": [
+        5,
+        4,
+        7
+      ],
+      "sign_p_two_sided": 0.7744140625
+    },
+    "delta": [
+      -1,
+      0,
+      2,
+      -1,
+      0,
+      2,
+      -3,
+      1,
+      4,
+      0,
+      7,
+      -1,
+      -2,
+      0,
+      2,
+      4
+    ],
+    "base": {
+      "n": 16,
+      "outcomes": {
+        "finished": 16
+      },
+      "score_histogram": {
+        "12": 1,
+        "13": 3,
+        "14": 1,
+        "15": 3,
+        "16": 3,
+        "17": 4,
+        "20": 1
+      },
+      "complete_mean": 15.375,
+      "complete_median": 15.5,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 1,
+        "13": 4,
+        "14": 5
+      },
+      "cpu_seconds": 38.18,
+      "cpu_seconds_per_lock": 0.15520325203252033,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 21,
+          "2": 27,
+          "3": 23,
+          "4": 25,
+          "5": 33,
+          "6": 39,
+          "7": 25,
+          "8": 26,
+          "9": 27
+        },
+        "cap_height_when_nine_visible": {
+          "0": 16,
+          "2": 4,
+          "3": 2,
+          "4": 5
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 4.25,
+      "average_final_cells": 10,
+      "search_nodes": 6687962,
+      "empty_holds": 16,
+      "switches": 0,
+      "locks": 246,
+      "median_peak_rss_kib": 7080.0,
+      "mlp": 6677548
+    },
+    "linear": {
+      "n": 16,
+      "outcomes": {
+        "finished": 16
+      },
+      "score_histogram": {
+        "13": 2,
+        "14": 2,
+        "15": 1,
+        "16": 5,
+        "17": 2,
+        "18": 2,
+        "19": 1,
+        "22": 1
+      },
+      "complete_mean": 16.25,
+      "complete_median": 16.0,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 2,
+        "14": 4
+      },
+      "cpu_seconds": 40.48,
+      "cpu_seconds_per_lock": 0.15569230769230769,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 28,
+          "2": 21,
+          "3": 30,
+          "4": 24,
+          "5": 31,
+          "6": 37,
+          "7": 29,
+          "8": 29,
+          "9": 31
+        },
+        "cap_height_when_nine_visible": {
+          "0": 16,
+          "2": 4,
+          "3": 5,
+          "4": 4,
+          "5": 2
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 4.5625,
+      "average_final_cells": 10.375,
+      "search_nodes": 7038634,
+      "empty_holds": 16,
+      "switches": 15,
+      "locks": 260,
+      "median_peak_rss_kib": 7262.0,
+      "mlp": 7029601
+    }
+  },
+  "cap9": {
+    "paired": {
+      "mean": 2.0625,
+      "median": 1.0,
+      "interval_95": [
+        0.9375,
+        3.25
+      ],
+      "win_tie_loss": [
+        0,
+        8,
+        8
+      ],
+      "sign_p_two_sided": 0.0078125
+    },
+    "delta": [
+      4,
+      0,
+      0,
+      0,
+      0,
+      7,
+      5,
+      2,
+      6,
+      2,
+      0,
+      4,
+      0,
+      3,
+      0,
+      0
+    ],
+    "base": {
+      "n": 16,
+      "outcomes": {
+        "finished": 16
+      },
+      "score_histogram": {
+        "11": 1,
+        "12": 2,
+        "13": 2,
+        "14": 1,
+        "15": 4,
+        "16": 3,
+        "17": 2,
+        "18": 1
+      },
+      "complete_mean": 14.6875,
+      "complete_median": 15.0,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 1,
+        "12": 3,
+        "13": 5,
+        "14": 6
+      },
+      "cpu_seconds": 41.11,
+      "cpu_seconds_per_lock": 0.17493617021276595,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 17,
+          "2": 26,
+          "3": 18,
+          "4": 23,
+          "5": 30,
+          "6": 29,
+          "7": 28,
+          "8": 34,
+          "9": 30
+        },
+        "cap_height_when_nine_visible": {
+          "1": 1,
+          "2": 4,
+          "3": 12,
+          "4": 10,
+          "5": 1,
+          "6": 2
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 5.625,
+      "average_final_cells": 9.0625,
+      "search_nodes": 6573517,
+      "empty_holds": 0,
+      "switches": 0,
+      "locks": 235,
+      "median_peak_rss_kib": 7126.0,
+      "mlp": 6563639
+    },
+    "linear": {
+      "n": 16,
+      "outcomes": {
+        "finished": 16
+      },
+      "score_histogram": {
+        "13": 2,
+        "14": 1,
+        "15": 3,
+        "16": 2,
+        "17": 1,
+        "18": 3,
+        "19": 1,
+        "20": 2,
+        "21": 1
+      },
+      "complete_mean": 16.75,
+      "complete_median": 16.5,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 2,
+        "14": 3
+      },
+      "cpu_seconds": 47.13,
+      "cpu_seconds_per_lock": 0.1758582089552239,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 16,
+          "2": 26,
+          "3": 27,
+          "4": 27,
+          "5": 31,
+          "6": 31,
+          "7": 35,
+          "8": 39,
+          "9": 36
+        },
+        "cap_height_when_nine_visible": {
+          "1": 1,
+          "2": 2,
+          "3": 11,
+          "4": 9,
+          "5": 8,
+          "6": 5
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 6.25,
+      "average_final_cells": 11.0625,
+      "search_nodes": 7505915,
+      "empty_holds": 0,
+      "switches": 15,
+      "locks": 268,
+      "median_peak_rss_kib": 7294.0,
+      "mlp": 7494944
+    }
+  },
+  "pooled": {
+    "mean": 1.46875,
+    "interval": [
+      0.65625,
+      2.3125
+    ]
+  }
+}
