@@ -1,0 +1,134 @@
+[
+  {
+    "i": 161,
+    "j": 0,
+    "arm": "second",
+    "cpu_s": 4.885922000000001,
+    "nodes": 8933535,
+    "score": 15,
+    "cleared": 9,
+    "pieces": 15,
+    "status": "finish"
+  },
+  {
+    "i": 161,
+    "j": 1,
+    "arm": "second",
+    "cpu_s": 5.708812,
+    "nodes": 10271468,
+    "score": 16,
+    "cleared": 9,
+    "pieces": 16,
+    "status": "finish"
+  },
+  {
+    "i": 161,
+    "j": 2,
+    "arm": "second",
+    "cpu_s": 6.616656,
+    "nodes": 11737497,
+    "score": 16,
+    "cleared": 9,
+    "pieces": 16,
+    "status": "finish"
+  },
+  {
+    "i": 161,
+    "j": 3,
+    "arm": "second",
+    "cpu_s": 3.816163,
+    "nodes": 6965939,
+    "score": 14,
+    "cleared": 9,
+    "pieces": 14,
+    "status": "finish"
+  },
+  {
+    "i": 161,
+    "j": 4,
+    "arm": "second",
+    "cpu_s": 3.692111,
+    "nodes": 6682769,
+    "score": 14,
+    "cleared": 9,
+    "pieces": 14,
+    "status": "finish"
+  },
+  {
+    "i": 161,
+    "j": 5,
+    "arm": "second",
+    "cpu_s": 3.679069000000001,
+    "nodes": 6462768,
+    "score": 14,
+    "cleared": 9,
+    "pieces": 14,
+    "status": "finish"
+  },
+  {
+    "i": 161,
+    "j": 6,
+    "arm": "second",
+    "cpu_s": 5.959445000000001,
+    "nodes": 10660839,
+    "score": 15,
+    "cleared": 9,
+    "pieces": 15,
+    "status": "finish"
+  },
+  {
+    "i": 161,
+    "j": 7,
+    "arm": "second",
+    "cpu_s": 2.6592719999999987,
+    "nodes": 4712548,
+    "score": 14,
+    "cleared": 9,
+    "pieces": 14,
+    "status": "finish"
+  },
+  {
+    "i": 161,
+    "j": 8,
+    "arm": "second",
+    "cpu_s": 6.318407999999999,
+    "nodes": 11503487,
+    "score": 15,
+    "cleared": 9,
+    "pieces": 15,
+    "status": "finish"
+  },
+  {
+    "i": 161,
+    "j": 9,
+    "arm": "second",
+    "cpu_s": 5.1992809999999965,
+    "nodes": 9613884,
+    "score": 15,
+    "cleared": 9,
+    "pieces": 15,
+    "status": "finish"
+  },
+  {
+    "i": 161,
+    "j": 10,
+    "arm": "second",
+    "cpu_s": 4.9450410000000025,
+    "nodes": 9091403,
+    "score": 15,
+    "cleared": 9,
+    "pieces": 15,
+    "status": "finish"
+  },
+  {
+    "i": 161,
+    "j": 11,
+    "arm": "second",
+    "cpu_s": 8.791205999999999,
+    "nodes": 15824774,
+    "score": 19,
+    "cleared": 9,
+    "pieces": 19,
+    "status": "finish"
+  }
+]

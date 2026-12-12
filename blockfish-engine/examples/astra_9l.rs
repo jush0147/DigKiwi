@@ -19,6 +19,22 @@ fn new_game(seed: u64, goal: usize) -> Stacker {
     Stacker::new(Ruleset::jstris_180().into(), setup)
 }
 
+// Fixed full 9L board. Only the simulator owns the conditional bag stream.
+fn conditional_game(seed: u64, stream: &str) -> Stacker {
+    let base = new_game(seed, 9);
+    let q: Vec<_> = stream.chars().collect();
+    assert_eq!(q.len(), 56); // 48 locks + empty Hold + preview, rounded to bags
+    assert_eq!(base.current_piece_type(), Some(q[0]));
+    assert_eq!(base.next(), &q[1..6]);
+    for bag in q.chunks_exact(7) {
+        let mut sorted = bag.to_vec();
+        sorted.sort_unstable();
+        assert_eq!(sorted, ['I', 'J', 'L', 'O', 'S', 'T', 'Z']);
+    }
+    let cells: Vec<_> = base.matrix().collect();
+    Stacker::from_jstris_state(Ruleset::jstris_180().into(), &cells, &[], q[0], None, &q[1..])
+}
+
 fn board_rows(st: &Stacker) -> [u16; 20] {
     let mut rows = [0; 20];
     for ((r, c), _) in st.matrix() {
@@ -57,7 +73,12 @@ fn verify_replay(expect_cap: bool, export: bool) {
     let goal = args[1].as_str().unwrap().parse().unwrap();
     let prefix: usize = args[2].as_str().unwrap().parse().unwrap();
     let prefix = if args[5] == "fork9" { 0 } else { prefix };
-    let mut st = new_game(seed, goal);
+    let conditional = header["stream"].as_str();
+    assert_eq!(conditional.is_some(), args[6] == "conditional");
+    let mut st = match conditional {
+        Some(q) => conditional_game(seed, q),
+        None => new_game(seed, goal),
+    };
     let mut cleared = 0;
     let mut locks = 0;
     let mut ended = false;
@@ -81,8 +102,8 @@ fn verify_replay(expect_cap: bool, export: bool) {
         assert_eq!(t["deadline"], json!(st.deadline()));
         assert_eq!(t["cur"], json!(st.current_piece_type()));
         assert_eq!(t["hold"], json!(st.held()));
-        assert_eq!(t["q"], json!(st.next()));
-        assert_eq!(t["spawned"], json!(st.garbage_spawned()));
+        assert_eq!(t["q"], json!(&st.next()[..5]));
+        assert_eq!(t["spawned"], json!(if conditional.is_some() { 9 } else { st.garbage_spawned() }));
         assert_eq!(t["g"], json!(st.garbage_rows()));
         assert_eq!(t["remaining"], json!(goal - cleared));
         let path = parse_path(t["path"].as_str().unwrap());
@@ -236,9 +257,10 @@ fn main() {
     let continuation = args.get(5).map(String::as_str) == Some("continuation");
     let fork = args.get(5).map(String::as_str) == Some("fork9");
     let scripted = natural || continuation || fork;
+    let conditional = scratch && args.get(6).map(String::as_str) == Some("conditional");
     assert_eq!(
         args.len(),
-        5 + usize::from(scripted || trained),
+        5 + usize::from(scripted || trained) + usize::from(conditional),
         "seed supply prefix_length search arm [natural|continuation]"
     );
     let seed: u64 = args[0].parse().unwrap();
@@ -255,7 +277,16 @@ fn main() {
         assert!(goal == 9 || prefix == 0);
         Vec::new()
     };
-    let mut st = new_game(seed, goal);
+    let trial = if conditional {
+        assert!(scratch && goal == 9 && prefix == 0);
+        Some(serde_json::from_reader::<_, serde_json::Value>(io::stdin()).unwrap())
+    } else {
+        None
+    };
+    let mut st = match &trial {
+        Some(r) => conditional_game(seed, r["stream"].as_str().unwrap()),
+        None => new_game(seed, goal),
+    };
     let mut cfg = BeamConfig::default();
     if scratch {
         assert!(goal==9 && args[3]=="formal");
@@ -341,16 +372,24 @@ fn main() {
     let mut draws = 0;
     let mut prev_queue = Vec::new();
     let mut reveal = 6;
-    println!("{}", json!({"args":args}));
+    let mut header = json!({"args":args});
+    if let Some(r) = &trial {
+        header["stream"] = r["stream"].clone();
+    }
+    println!("{}", header);
     let mut status = "cap";
     for turn in 0..(if fork { 0 } else { prefix } + if goal == 9 || natural { 48 } else { 260 }) {
-        let snap = match st.snapshot() {
+        let mut snap = match st.snapshot() {
             Some(s) => s,
             None => {
                 status = "topout";
                 break;
             }
         };
+        if trial.is_some() {
+            // The policy and bag tracker only see Current + Next-5.
+            snap.queue = snap.queue[..6].to_vec();
+        }
         assert_eq!(snap.queue.len(), 6);
         if turn > 0 {
             assert_eq!(prev_queue[reveal..], snap.queue[..6 - reveal]);
@@ -368,7 +407,10 @@ fn main() {
             assert_eq!((visible, goal - cleared), (9, 9));
         }
         let mut after_hold = None;
-        let (mut inputs, nodes) = if scripted && turn < prefix {
+        let forced = trial.as_ref().and_then(|r| r["prefix"].get(turn));
+        let (mut inputs, nodes) = if let Some(keys) = forced {
+            (parse_path(keys.as_str().unwrap()), 0)
+        } else if scripted && turn < prefix {
             (parse_path(&warmup[turn]), 0)
         } else if turn < prefix {
             // Fixed legal stress openings. Place away from the surface hole.
@@ -423,8 +465,8 @@ fn main() {
         };
         reveal = 1 + usize::from(snap.hold.is_none() && inputs.first() == Some(&Input::Hold));
         prev_queue = snap.queue.clone();
-        let mut record = json!({"turn":turn,"rows":rows,"deadline":st.deadline(),"hold":st.held(),"q":st.next(),
-            "cur":st.current_piece_type(),"mask":mask,"draws":draws,"spawned":st.garbage_spawned(),
+        let mut record = json!({"turn":turn,"rows":rows,"deadline":st.deadline(),"hold":st.held(),"q":&st.next()[..5],
+            "cur":st.current_piece_type(),"mask":mask,"draws":draws,"spawned":if trial.is_some() { 9 } else { st.garbage_spawned() },
             "g":visible,"remaining":goal-cleared,"path":format!("{:?}",inputs),"nodes":nodes});
         if let Some(obs) = after_hold {
             record["after_hold"] = obs;

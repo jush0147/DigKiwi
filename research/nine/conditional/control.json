@@ -1,0 +1,46 @@
+[
+  {
+    "i": 188,
+    "j": -1,
+    "arm": "original",
+    "cpu_s": 3.608208,
+    "nodes": 6775118,
+    "score": 15,
+    "cleared": 9,
+    "pieces": 15,
+    "status": "finish"
+  },
+  {
+    "i": 254,
+    "j": -1,
+    "arm": "original",
+    "cpu_s": 3.486792,
+    "nodes": 8617556,
+    "score": 12,
+    "cleared": 9,
+    "pieces": 12,
+    "status": "finish"
+  },
+  {
+    "i": 25,
+    "j": -1,
+    "arm": "original",
+    "cpu_s": 8.430903,
+    "nodes": 21294085,
+    "score": 18,
+    "cleared": 9,
+    "pieces": 18,
+    "status": "finish"
+  },
+  {
+    "i": 161,
+    "j": -1,
+    "arm": "original",
+    "cpu_s": 5.534648,
+    "nodes": 14628481,
+    "score": 18,
+    "cleared": 9,
+    "pieces": 18,
+    "status": "finish"
+  }
+]
