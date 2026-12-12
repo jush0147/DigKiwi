@@ -11,7 +11,7 @@ from fit import features,w3,dense,b3,lines
 from multi_eval import replay
 
 
-def main():
+def main(folder=folder,n_test=n_test,weights=weights,key=key,pair=("small","selected")):
     games,rows = [],[]
     for i in range(n_test):
         meta,*turns,end = map(json.loads,gzip.open(folder/"test"/f"{i:03}-base.gz"))
@@ -27,7 +27,9 @@ def main():
     def sat(v):
         return v/(1+abs(v)/5)
     scores = {"base":base}
-    for arm in ("small","selected"):
+    for arm in weights:
+        if arm=="base":
+            continue
         txt = weights[arm].read_text().splitlines()
         assert len(txt)==len(lines)
         assert all(a==b for j,(a,b) in enumerate(zip(lines,txt)) if j not in (5,len(lines)-1))
@@ -36,8 +38,8 @@ def main():
     for row,j,a,b in zip(rows,y,starts,np.r_[starts[1:],len(base)],strict=True):
         for name,s in scores.items():
             row[name] = float(s[j])
-        row["changed"] = int(not np.any((scores["small"][a:b]==min(scores["small"][a:b])) &
-                                          (scores["selected"][a:b]==min(scores["selected"][a:b]))))
+        row["changed"] = int(not np.any((scores[pair[0]][a:b]==min(scores[pair[0]][a:b])) &
+                                          (scores[pair[1]][a:b]==min(scores[pair[1]][a:b]))))
     with (folder/"stages.csv").open("w") as f:
         writer = csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
         writer.writeheader()

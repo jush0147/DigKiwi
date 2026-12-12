@@ -54,3 +54,5 @@ python research/route_fit/evaluate.py "$bin"
 [多解訓練與開放第二隱藏層的 96 題比較](multi/README.md)
 
 [放寬微調限制、五折選模及 96 題驗收](reg/README.md)
+
+[分開訓練模仿與顆數預測的 120 題對照](loss/README.md)
