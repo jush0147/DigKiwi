@@ -1,0 +1,45 @@
+{
+  "extra_cpu": 59.52,
+  "average": 15.675,
+  "left14": 11,
+  "base": {
+    "paired": {
+      "mean": 0.4,
+      "median": 0.0,
+      "interval_95": [
+        0.075,
+        0.775
+      ],
+      "win_tie_loss": [
+        2,
+        28,
+        10
+      ],
+      "sign_p_two_sided": 0.03857421875
+    },
+    "ci": [
+      0.07499999999999998,
+      0.75
+    ]
+  },
+  "recurrent": {
+    "paired": {
+      "mean": -0.2,
+      "median": 0.0,
+      "interval_95": [
+        -0.475,
+        0
+      ],
+      "win_tie_loss": [
+        6,
+        32,
+        2
+      ],
+      "sign_p_two_sided": 0.2890625
+    },
+    "ci": [
+      -0.475,
+      0.0
+    ]
+  }
+}
