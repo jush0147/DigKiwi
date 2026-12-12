@@ -10,7 +10,7 @@ sys.path.insert(0,str(folder.parent))
 from races import race,weights as v1
 n_train,n_test = 320,80
 train = dict.fromkeys(("nine","resample","double"),v1["nine"])
-weights = dict(base=None,nine=v1["nine"],student=folder/"student.json",deep=folder/"student.json")
+weights = dict(base=None,nine=v1["nine"],student=folder/"student.json",prior_deep=v1["nine"],deep=folder/"student.json")
 stage = sys.argv[2] if len(sys.argv)>2 else None
 
 
@@ -25,7 +25,7 @@ def play(i):
     k = i%len(order)
     for arm in order[k:]+order[:k]:
         race(folder/stage/f"{i:03}-{arm}.gz",key(i,stage=="test"),
-             "nine" if arm=="student" else arm,arms[arm])
+             {"student":"nine","prior_deep":"deep"}.get(arm,arm),arms[arm])
 
 
 if __name__=="__main__":

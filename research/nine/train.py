@@ -29,9 +29,9 @@ def routes():
     return games
 
 
-def data(games):
+def data(games,expected=(523,603)):
     counts = Counter(g["index"] for g in games)
-    assert len(counts)==523 and len(games)==603
+    assert (len(counts),len(games))==expected
     payload,idx,weight,target = [],[],[],[]
     for r in games:
         i = r["index"]
@@ -126,29 +126,36 @@ def fit(data,train,valid,epochs):
     return p,points
 
 
-def main():
+def main(extra=None,dest=out):
     start = time.process_time()
-    data_set = data(routes())
+    games = routes()
+    if extra is None:
+        data_set = data(games)
+    else:
+        assert len(games)==603 and len({r["index"] for r in games})==523
+        data_set = data(games+extra,(843,603+len(extra)))
     ids = data_set[6]
     keys = sorted(set(ids),key=lambda i:hashlib.sha256(f"nine-v1/dev/{i}".encode()).digest())
-    mask = np.isin(ids,keys[:105])
+    keys = keys[:105] if extra is None else sorted(set(r["index"] for r in extra),
+        key=lambda i:hashlib.sha256(f"nine-self/dev/{i}".encode()).digest())[:64]
+    mask = np.isin(ids,keys)
     train,valid = np.where(~mask)[0],np.where(mask)[0]
     assert set(ids[train]).isdisjoint(ids[valid])
     _,curve = fit(data_set,train,valid,30)
     epoch = min(range(1,len(curve)),key=lambda j:curve[j]["loss"])
     p,_ = fit(data_set,np.arange(len(ids)),[],epoch)
     assert np.isfinite(p).all()
-    path = out/"nine.json"
+    path = dest/("nine.json" if extra is None else "student.json")
     path.write_text(json.dumps(dict(embeddings=p[:-1].tolist(),head=p[-1].tolist()),separators=(",",":"))+"\n")
     sample = np.arange(0,len(ids),47)
     raw = subprocess.check_output([binary,"--nine-features",path],input=b"\n".join(data_set[-1][i] for i in sample))
     rust = [s for _,options in map(json.loads,raw.splitlines()) for _,_,s in options]
     expected = output(*batch(data_set,sample)[:2],p)[0]
     np.testing.assert_allclose(expected,rust,atol=.0001,rtol=0)
-    info = dict(seed=seed,curve=curve,epoch=epoch,held=list(map(int,keys[:105])),steps=len(ids),
+    info = dict(seed=seed,curve=curve,epoch=epoch,held=list(map(int,keys)),steps=len(ids),
                 candidates=len(data_set[1]),parity=len(rust),python_cpu_s=time.process_time()-start,
                 sha256=hashlib.sha256(path.read_bytes()).hexdigest())
-    (out/"fit.json").write_text(json.dumps(info,indent=2)+"\n")
+    (dest/"fit.json").write_text(json.dumps(info,indent=2)+"\n")
     print("selected",epoch,info["sha256"])
 
 
