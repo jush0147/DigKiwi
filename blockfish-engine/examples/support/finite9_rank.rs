@@ -56,12 +56,35 @@ pub(super) struct Head {
     future_weights: Option<[f64; 4]>,
     lock_window: Option<[usize; 2]>,
     pub(super) max_switches: Option<usize>,
+    close_race: Option<CloseRace>,
+}
+
+// Ratings may originate in different search stages. This is an empirical
+// feature of the existing ordering, not an estimated number of locks.
+#[derive(Deserialize)]
+struct CloseRace {
+    exclusive_limit: i64,
+    intercept: f64,
+    slope: f64,
+}
+
+impl CloseRace {
+    fn score(&self, gap: i64, geometry: f64) -> f64 {
+        if (1..self.exclusive_limit).contains(&gap) {
+            geometry + self.intercept + self.slope * gap as f64
+        } else {
+            // Zero leaves the original action ahead under a strict margin.
+            0.0
+        }
+    }
 }
 
 #[derive(Serialize)]
 pub(super) struct DecisionLog {
     pub(super) chosen_rank: usize,
     predicted_deltas: Vec<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    rating_gaps: Option<Vec<i64>>,
 }
 
 pub(super) struct Candidate {
@@ -392,6 +415,13 @@ impl Head {
             let first = next_dig_features(snapshot, board, candidates[0].action.best_place, shapes);
             (weights, first, board)
         });
+        let rating_gaps = self.close_race.as_ref().map(|_| {
+            let best = candidates[0].action.rating;
+            candidates
+                .iter()
+                .map(|c| c.action.rating - best)
+                .collect::<Vec<_>>()
+        });
         let deltas: Vec<f64> = candidates
             .iter()
             .enumerate()
@@ -403,6 +433,9 @@ impl Head {
                     .zip(self.weights)
                     .map(|((&feature, before), weight)| (feature - before) * weight)
                     .sum();
+                if let (Some(rule), Some(gaps)) = (&self.close_race, &rating_gaps) {
+                    return rule.score(gaps[i], base_delta);
+                }
                 if let Some((weights, before, board)) = future.filter(|_| i > 0) {
                     let after = next_dig_features(snapshot, board, row.action.best_place, shapes);
                     base_delta
@@ -431,6 +464,7 @@ impl Head {
             Some(DecisionLog {
                 chosen_rank: chosen,
                 predicted_deltas: deltas,
+                rating_gaps,
             }),
         )
     }
@@ -591,12 +625,18 @@ pub(super) fn continuation(
 pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
     assert!(
         matches!(args.len(), 4 | 5),
-        "full_cheese --rank-collect <fresh9|cap9> <seed> <suffix-count> [outside|first-actual|diverse|confirm-hold]"
+        "full_cheese --rank-collect <fresh9|cap9> <seed> <suffix-count> [outside|first-actual|diverse|confirm-hold|repeat-top|blind-first]"
     );
     let mode = args.get(4).map_or("top", String::as_str);
     assert!(matches!(
         mode,
-        "top" | "outside" | "first-actual" | "diverse" | "confirm-hold"
+        "top"
+            | "outside"
+            | "first-actual"
+            | "diverse"
+            | "confirm-hold"
+            | "repeat-top"
+            | "blind-first"
     ));
     let outside = mode == "outside";
     let confirm_hold = mode == "confirm-hold";
@@ -607,7 +647,7 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
     assert!(matches!(task.as_str(), "fresh9" | "cap9"));
     let worlds = args[3].parse::<usize>().unwrap();
     let max_worlds = match mode {
-        "confirm-hold" => 8,
+        "confirm-hold" | "repeat-top" => 8,
         "diverse" => 6,
         _ => 4,
     };
@@ -617,7 +657,7 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
     let mut prefix = Vec::new();
     let mut remaining = 9;
     let mut policy = FastAI::new(search_config(model.clone(), "screen"));
-    let prefix_locks = if diverse || mode == "first-actual" {
+    let prefix_locks = if diverse || matches!(mode, "first-actual" | "blind-first") {
         0
     } else {
         (seed >> 14) % 4
@@ -684,11 +724,28 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
     let mut labels = Vec::new();
     if candidates.len() >= 2 {
         // The confirmation reuses the position and proposals, with disjoint suffixes.
-        let offset = if confirm_hold { 6 } else { 0 };
+        let offset = match mode {
+            "confirm-hold" => 6,
+            "repeat-top" => 4,
+            _ => 0,
+        };
+        // The prospective controller never seeds sampling from the environment.
+        // Use a fixed salt and the six already visible pieces only.
+        let sample_key = if mode == "blind-first" {
+            snapshot
+                .queue
+                .iter()
+                .take(6)
+                .fold(0x7d50d9ea1764c803_u64, |k, &p| {
+                    k.wrapping_mul(7).wrapping_add(color_to_idx(p) as u64)
+                })
+        } else {
+            seed
+        };
         let suffixes: Vec<_> = (1 + offset..=worlds + offset)
             .map(|i| {
                 (mode != "first-actual").then(|| {
-                    seed.wrapping_mul(0x9e3779b97f4a7c15)
+                    sample_key.wrapping_mul(0x9e3779b97f4a7c15)
                         ^ (i as u64).wrapping_mul(0xbf58476d1ce4e5b9)
                 })
             })
@@ -751,6 +808,10 @@ pub(super) fn play_ranked(args: &[String], model: Arc<SpatialValueModel>) {
         assert_eq!(head.columns, COLUMNS);
         assert!(head.intervention_margin.is_finite() && head.intervention_margin >= 0.0);
         assert!(head.weights.iter().all(|x| x.is_finite()));
+        if let Some(rule) = &head.close_race {
+            assert!(head.future_weights.is_none() && rule.exclusive_limit > 1);
+            assert!(rule.intercept.is_finite() && rule.slope.is_finite());
+        }
         if let Some(weights) = head.future_weights {
             assert!(weights.iter().all(|x| x.is_finite()));
             assert!(head
@@ -936,4 +997,19 @@ pub(super) fn label_context(args: &[String], model: Arc<SpatialValueModel>) {
         },
     };
     println!("{}", serde_json::to_string(&row).unwrap());
+}
+
+#[cfg(test)]
+#[test]
+fn close_race_excludes_ties_and_out_of_band_scores() {
+    let rule = CloseRace {
+        exclusive_limit: 100,
+        intercept: 0.25,
+        slope: 0.5,
+    };
+    for gap in [-1, 0, 100, 300] {
+        assert_eq!(rule.score(gap, -500.0), 0.0);
+    }
+    assert_eq!(rule.score(1, -1.0), -0.25);
+    assert_eq!(rule.score(99, -1.0), 48.75);
 }

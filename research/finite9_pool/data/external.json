@@ -1,0 +1,3303 @@
+[
+  {
+    "origin": "external",
+    "seed": 10621789211,
+    "task": "fresh9",
+    "lock": 3,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGG.GGGG",
+        "GGGGGG.GGG",
+        "GG.GGGGGGG",
+        "GGGGGGGG.G",
+        "GG.GGGGGGG",
+        "GGG.GGGGGG",
+        "GG.GGGGGGG",
+        "GGGGGGGG.G",
+        "....OOSS..",
+        "....OOS..."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "IZLTJT",
+      "hold": null,
+      "revealed": 8,
+      "bag_mask": 123,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "worlds": [
+      251078609390497678,
+      14021054865833607493,
+      9380034303769000732,
+      4703262638213962963
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Left",
+          "SD",
+          "CCW",
+          "Rot180",
+          "Left",
+          "CCW",
+          "CCW",
+          "Left",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          11.0,
+          9.0,
+          4.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          8.0,
+          0.0,
+          2.0,
+          0.0,
+          5.0,
+          2.0,
+          0.0
+        ],
+        "rating": 525,
+        "costs": [
+          13,
+          15,
+          14,
+          11
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "Right",
+          "SD",
+          "CCW",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          10.0,
+          4.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          4.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          3.0,
+          0.0
+        ],
+        "rating": 525,
+        "costs": [
+          15,
+          15,
+          14,
+          11
+        ],
+        "delta": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "average": 0.5,
+        "se": 0.5,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Right",
+          "SD",
+          "Right",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          11.0,
+          9.0,
+          4.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          8.0,
+          0.0,
+          3.0,
+          0.0,
+          2.0,
+          2.0,
+          0.0
+        ],
+        "rating": 655,
+        "costs": [
+          15,
+          13,
+          15,
+          14
+        ],
+        "delta": [
+          2,
+          -2,
+          1,
+          3
+        ],
+        "average": 1,
+        "se": 1.0801234497346435,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10652678109,
+    "task": "cap9",
+    "lock": 4,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGGGG.",
+        "GGG.GGGGGG",
+        "GGGGGG.GGG",
+        "GGGG.GGGGG",
+        "GG.GGGGGGG",
+        "GGG.GGGGGG",
+        "GGGGGGG.GG",
+        "GGGG.GGGGG",
+        "IOO...JJJL",
+        "I.........",
+        "I.........",
+        "I........."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "TSZOJL",
+      "hold": "L",
+      "revealed": 24,
+      "bag_mask": 29,
+      "garbage": 8,
+      "spawned": 16
+    },
+    "worlds": [
+      3293993642913137816,
+      17032143694583999059,
+      12458659636992659466,
+      8038862789349799877
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          3.0,
+          3.0,
+          3.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          0.0,
+          0.0
+        ],
+        "rating": 524,
+        "costs": [
+          12,
+          11,
+          12,
+          13
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "Rot180",
+          "Left",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          14.0,
+          13.0,
+          4.0,
+          8.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          3.0,
+          0.0,
+          2.0,
+          5.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          3.0,
+          0.0
+        ],
+        "rating": 590,
+        "costs": [
+          13,
+          12,
+          13,
+          13
+        ],
+        "delta": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "average": 0.75,
+        "se": 0.25,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "CW",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          13.0,
+          7.0,
+          4.0,
+          4.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          2.0,
+          7.0,
+          0.0,
+          3.0,
+          1.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "rating": 592,
+        "costs": [
+          12,
+          12,
+          12,
+          13
+        ],
+        "delta": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "average": 0.25,
+        "se": 0.25,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10621805595,
+    "task": "fresh9",
+    "lock": 4,
+    "observation": {
+      "board_bottom_up": [
+        "G.GGGGGGGG",
+        "GGGGGGG.GG",
+        "GGGGGGGG.G",
+        "GG.GGGGGGG",
+        "GGGGGGG.GG",
+        "G.GGGGGGGG",
+        "GGGG.GGGGG",
+        "..TT.ZZOO.",
+        "...T..ZOO."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "LJIISZ",
+      "hold": "S",
+      "revealed": 10,
+      "bag_mask": 102,
+      "garbage": 7,
+      "spawned": 9
+    },
+    "worlds": [
+      2723238465963569038,
+      16438749160902820165,
+      11860919968373308188,
+      7490533111697464531
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Right",
+          "SD",
+          "Right",
+          "CCW",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          14.0,
+          9.0,
+          3.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          1.0,
+          7.0,
+          0.0,
+          2.0,
+          0.0,
+          2.0,
+          3.0,
+          0.0
+        ],
+        "rating": 515,
+        "costs": [
+          13,
+          12,
+          12,
+          13
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          14.0,
+          9.0,
+          3.0,
+          1.0,
+          2.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          7.0,
+          2.0,
+          3.0,
+          8.0,
+          0.0,
+          3.0,
+          0.0,
+          2.0,
+          4.0,
+          0.0
+        ],
+        "rating": 533,
+        "costs": [
+          13,
+          13,
+          12,
+          13
+        ],
+        "delta": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "average": 0.25,
+        "se": 0.25,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          14.0,
+          13.0,
+          4.0,
+          6.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          1.0,
+          12.0,
+          2.0,
+          1.0,
+          0.0,
+          2.0,
+          3.0,
+          0.0
+        ],
+        "rating": 592,
+        "costs": [
+          13,
+          12,
+          13,
+          14
+        ],
+        "delta": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "average": 0.5,
+        "se": 0.28867513459481287,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10652694493,
+    "task": "cap9",
+    "lock": 1,
+    "observation": {
+      "board_bottom_up": [
+        ".GGGGGGGGG",
+        "GGG.GGGGGG",
+        "GGGGGGGG.G",
+        "GGGGGGGGG.",
+        "GGGGG.GGGG",
+        "GGGGGG.GGG",
+        ".GGGGGGGGG",
+        "GG.GGGGGGG",
+        "GGGG.GGGGG",
+        "IOOS..TJJZ",
+        "I.......JJ",
+        "I........J",
+        ".........J"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "ISLTZO",
+      "hold": "L",
+      "revealed": 14,
+      "bag_mask": 127,
+      "garbage": 9,
+      "spawned": 13
+    },
+    "worlds": [
+      14845409283109045400,
+      1147772086118083155,
+      5716735048674840586,
+      10104995437656618949
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          18.0,
+          15.0,
+          4.0,
+          6.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          6.0,
+          3.0,
+          1.0,
+          9.0,
+          0.0,
+          2.0,
+          1.0,
+          5.0,
+          5.0,
+          0.0
+        ],
+        "rating": 879,
+        "costs": [
+          14,
+          16,
+          20,
+          18
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Right",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          18.0,
+          14.0,
+          4.0,
+          5.0,
+          2.0,
+          2.0,
+          1.0,
+          2.0,
+          0.0,
+          1.0,
+          0.0,
+          3.0,
+          2.0,
+          5.0,
+          0.0,
+          3.0,
+          1.0,
+          0.0,
+          6.0,
+          0.0
+        ],
+        "rating": 882,
+        "costs": [
+          14,
+          16,
+          20,
+          18
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          0.0,
+          0.0,
+          1.0,
+          18.0,
+          13.0,
+          4.0,
+          5.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          3.0,
+          2.0,
+          7.0,
+          0.0,
+          3.0,
+          1.0,
+          2.0,
+          6.0,
+          0.0
+        ],
+        "rating": 888,
+        "costs": [
+          14,
+          16,
+          18,
+          16
+        ],
+        "delta": [
+          0,
+          0,
+          -2,
+          -2
+        ],
+        "average": -1,
+        "se": 0.5773502691896257,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10621821979,
+    "task": "fresh9",
+    "lock": 1,
+    "observation": {
+      "board_bottom_up": [
+        ".GGGGGGGGG",
+        "GGGG.GGGGG",
+        "GGGGG.GGGG",
+        "GG.GGGGGGG",
+        "GGGGG.GGGG",
+        "GGGGGG.GGG",
+        "GG.GGGGGGG",
+        "GGGGGG.GGG",
+        "GGGGGGG.GG"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "OITZJL",
+      "hold": null,
+      "revealed": 6,
+      "bag_mask": 8,
+      "garbage": 9,
+      "spawned": 9
+    },
+    "worlds": [
+      14292527466537742222,
+      554377844492583237,
+      5118854633979427612,
+      9538651327132441811
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.0,
+          2.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "rating": 747,
+        "costs": [
+          17,
+          17,
+          16,
+          17
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          3.0,
+          3.0,
+          3.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          6.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          0.0,
+          0.0
+        ],
+        "rating": 747,
+        "costs": [
+          15,
+          17,
+          16,
+          17
+        ],
+        "delta": [
+          -2,
+          0,
+          0,
+          0
+        ],
+        "average": -0.5,
+        "se": 0.5,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          0.0,
+          0.0,
+          1.0,
+          4.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          2.0,
+          0.0
+        ],
+        "rating": 747,
+        "costs": [
+          14,
+          15,
+          14,
+          20
+        ],
+        "delta": [
+          -3,
+          -2,
+          -2,
+          3
+        ],
+        "average": -1,
+        "se": 1.35400640077266,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10652710877,
+    "task": "cap9",
+    "lock": 2,
+    "observation": {
+      "board_bottom_up": [
+        "G.GGGGGGGG",
+        "GGGGGG.GGG",
+        "GGGGGGGGG.",
+        "GGG.GGGGGG",
+        "GGGGG.GGGG",
+        "GGGGGGGG.G",
+        "GGGGGGG.GG",
+        "GGGGGG.GGG",
+        "JS......ZZ",
+        "JJ.....ZZ."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "LITSOJ",
+      "hold": "O",
+      "revealed": 18,
+      "bag_mask": 81,
+      "garbage": 8,
+      "spawned": 14
+    },
+    "worlds": [
+      17335442534415795352,
+      3565466157846637139,
+      8197479348723732490,
+      12874251993668548549
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Left",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          12.0,
+          5.0,
+          2.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          8.0,
+          2.0,
+          0.0,
+          7.0,
+          0.0,
+          3.0,
+          0.0,
+          5.0,
+          4.0,
+          0.0
+        ],
+        "rating": 826,
+        "costs": [
+          15,
+          14,
+          18,
+          17
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "Right",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          12.0,
+          7.0,
+          2.0,
+          0.0,
+          3.0,
+          3.0,
+          1.0,
+          2.0,
+          0.0,
+          1.0,
+          0.0,
+          2.0,
+          1.0,
+          5.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "rating": 828,
+        "costs": [
+          15,
+          15,
+          15,
+          17
+        ],
+        "delta": [
+          0,
+          1,
+          -3,
+          0
+        ],
+        "average": -0.5,
+        "se": 0.8660254037844386,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          0.0,
+          0.0,
+          1.0,
+          12.0,
+          6.0,
+          2.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          8.0,
+          2.0,
+          0.0,
+          5.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          4.0,
+          0.0
+        ],
+        "rating": 828,
+        "costs": [
+          15,
+          15,
+          16,
+          16
+        ],
+        "delta": [
+          0,
+          1,
+          -2,
+          -1
+        ],
+        "average": -0.5,
+        "se": 0.6454972243679028,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10621838363,
+    "task": "fresh9",
+    "lock": 2,
+    "observation": {
+      "board_bottom_up": [
+        "GG.GGGGGGG",
+        "G.GGGGGGGG",
+        "GGGG.GGGGG",
+        "G.GGGGGGGG",
+        "GGGGGGGG.G",
+        "GGGGGGG.GG",
+        "GGGGG.GGGG",
+        "GGGGGGG.GG",
+        ".....TT...",
+        "......T..."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "ZIOLJS",
+      "hold": null,
+      "revealed": 7,
+      "bag_mask": 127,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "worlds": [
+      16732880676511788942,
+      3017389645170639173,
+      7595236625940085532,
+      12253864176514817235
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          7.0,
+          1.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          4.0,
+          0.0,
+          0.0,
+          4.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          3.0,
+          1.0
+        ],
+        "rating": 804,
+        "costs": [
+          18,
+          16,
+          18,
+          15
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "SD",
+          "Right",
+          "CCW",
+          "Right",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          7.0,
+          7.0,
+          4.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          7.0,
+          0.0,
+          0.0,
+          8.0,
+          0.0,
+          3.0,
+          0.0,
+          5.0,
+          0.0,
+          1.0
+        ],
+        "rating": 873,
+        "costs": [
+          15,
+          16,
+          16,
+          17
+        ],
+        "delta": [
+          -3,
+          0,
+          -2,
+          2
+        ],
+        "average": -0.75,
+        "se": 1.1086778913041726,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "Right",
+          "CW",
+          "Rot180",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          6.0,
+          2.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          6.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "rating": 877,
+        "costs": [
+          15,
+          16,
+          16,
+          16
+        ],
+        "delta": [
+          -3,
+          0,
+          -2,
+          1
+        ],
+        "average": -1,
+        "se": 0.9128709291752769,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10652727261,
+    "task": "cap9",
+    "lock": 3,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGGG.G",
+        "GGGG.GGGGG",
+        ".GGGGGGGGG",
+        "GGGG.GGGGG",
+        "GG.GGGGGGG",
+        "GGGGG.GGGG",
+        "GGGGGG.GGG",
+        "IJJZOO..LL",
+        "I.........",
+        "I........."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "SOZITS",
+      "hold": null,
+      "revealed": 12,
+      "bag_mask": 96,
+      "garbage": 7,
+      "spawned": 11
+    },
+    "worlds": [
+      10475862350795359384,
+      5803298215460006483,
+      1166762602534113290,
+      15229176765352818629
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          14.0,
+          9.0,
+          3.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0,
+          1.0,
+          1.0,
+          6.0,
+          0.0,
+          3.0,
+          1.0,
+          6.0,
+          4.0,
+          0.0
+        ],
+        "rating": 531,
+        "costs": [
+          10,
+          11,
+          10,
+          10
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          14.0,
+          11.0,
+          4.0,
+          6.0,
+          2.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0,
+          1.0,
+          1.0,
+          10.0,
+          0.0,
+          3.0,
+          1.0,
+          2.0,
+          4.0,
+          1.0
+        ],
+        "rating": 794,
+        "costs": [
+          14,
+          14,
+          14,
+          14
+        ],
+        "delta": [
+          4,
+          3,
+          4,
+          4
+        ],
+        "average": 3.75,
+        "se": 0.25,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "CW",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          14.0,
+          11.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0,
+          1.0,
+          3.0,
+          10.0,
+          0.0,
+          2.0,
+          1.0,
+          6.0,
+          4.0,
+          1.0
+        ],
+        "rating": 819,
+        "costs": [
+          15,
+          14,
+          15,
+          14
+        ],
+        "delta": [
+          5,
+          3,
+          5,
+          4
+        ],
+        "average": 4.25,
+        "se": 0.47871355387816905,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10621854747,
+    "task": "fresh9",
+    "lock": 3,
+    "observation": {
+      "board_bottom_up": [
+        ".GGGGGGGGG",
+        "GG.GGGGGGG",
+        "GGGGGGGGG.",
+        "GG.GGGGGGG",
+        "GGGG.GGGGG",
+        "GGG.GGGGGG",
+        "GGGGG.GGGG",
+        "GGGGGGG.GG",
+        "SS......OO",
+        "S.......OO"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "ZITJLI",
+      "hold": null,
+      "revealed": 8,
+      "bag_mask": 126,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "worlds": [
+      9981527621432799118,
+      5435083663147352389,
+      852608968655780636,
+      14464674309881666771
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "SD",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          10.0,
+          6.0,
+          3.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          6.0,
+          0.0,
+          1.0,
+          0.0,
+          6.0,
+          2.0,
+          0.0
+        ],
+        "rating": 360,
+        "costs": [
+          10,
+          11,
+          12,
+          10
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          11.0,
+          5.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          4.0,
+          0.0,
+          3.0,
+          0.0,
+          4.0,
+          4.0,
+          0.0
+        ],
+        "rating": 445,
+        "costs": [
+          10,
+          12,
+          11,
+          11
+        ],
+        "delta": [
+          0,
+          1,
+          -1,
+          1
+        ],
+        "average": 0.25,
+        "se": 0.47871355387816905,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Left",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          0.0,
+          0.0,
+          1.0,
+          11.0,
+          3.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0,
+          1.0,
+          1.0,
+          4.0,
+          0.0,
+          3.0,
+          1.0,
+          5.0,
+          5.0,
+          0.0
+        ],
+        "rating": 462,
+        "costs": [
+          11,
+          12,
+          11,
+          12
+        ],
+        "delta": [
+          1,
+          1,
+          -1,
+          2
+        ],
+        "average": 0.75,
+        "se": 0.6291528696058958,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10652743645,
+    "task": "cap9",
+    "lock": 4,
+    "observation": {
+      "board_bottom_up": [
+        "GGG.GGGGGG",
+        "GGGGGG.GGG",
+        "GGGGGGGG.G",
+        "GG.GGGGGGG",
+        "GGGGG.GGGG",
+        "GGGGGGGG.G",
+        "GGG.GGGGGG",
+        "SLLZZIOO..",
+        "OO..ZIOO..",
+        "OO........"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "ISLSJO",
+      "hold": "J",
+      "revealed": 18,
+      "bag_mask": 21,
+      "garbage": 7,
+      "spawned": 15
+    },
+    "worlds": [
+      12965896993670988952,
+      8221557693865634387,
+      3648073705123926026,
+      17422531709377181637
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "SD",
+          "Right",
+          "Right",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          10.0,
+          3.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          6.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          2.0,
+          0.0
+        ],
+        "rating": 366,
+        "costs": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "CW",
+          "Rot180",
+          "Left",
+          "Left",
+          "Rot180",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          20.0,
+          28.0,
+          7.0,
+          26.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          1.0,
+          9.0,
+          0.0,
+          3.0,
+          1.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "rating": 572,
+        "costs": [
+          13,
+          13,
+          13,
+          12
+        ],
+        "delta": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "average": 2.75,
+        "se": 0.25,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "SD",
+          "Right",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          20.0,
+          24.0,
+          6.0,
+          18.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          1.0,
+          13.0,
+          0.0,
+          2.0,
+          1.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "rating": 653,
+        "costs": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "delta": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "average": 5,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10621871131,
+    "task": "fresh9",
+    "lock": 4,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGG.GGG",
+        "GGGGG.GGGG",
+        "GG.GGGGGGG",
+        "G.GGGGGGGG",
+        "GGGG.GGGGG",
+        "GG.GGGGGGG",
+        "GGG.GGGGGG",
+        "GGGG.GGGGG",
+        "JJJ.....S.",
+        "OO.....SS.",
+        "OO.....S.."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "ZTILOS",
+      "hold": "L",
+      "revealed": 10,
+      "bag_mask": 53,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "worlds": [
+      12327587521663676302,
+      7709223847486030149,
+      3045826030238923548,
+      16802148801375263955
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Right",
+          "SD",
+          "Right",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          15.0,
+          12.0,
+          3.0,
+          3.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          9.0,
+          0.0,
+          2.0,
+          0.0,
+          1.0,
+          4.0,
+          0.0
+        ],
+        "rating": 674,
+        "costs": [
+          13,
+          12,
+          12,
+          12
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "Right",
+          "SD",
+          "Right",
+          "Right",
+          "CCW",
+          "Right",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          15.0,
+          15.0,
+          3.0,
+          5.0,
+          1.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          6.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          2.0,
+          0.0
+        ],
+        "rating": 717,
+        "costs": [
+          13,
+          15,
+          14,
+          12
+        ],
+        "delta": [
+          0,
+          3,
+          2,
+          0
+        ],
+        "average": 1.25,
+        "se": 0.75,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "Rot180",
+          "SD",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          0.0,
+          0.0,
+          1.0,
+          15.0,
+          13.0,
+          3.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          9.0,
+          0.0,
+          2.0,
+          0.0,
+          5.0,
+          3.0,
+          0.0
+        ],
+        "rating": 778,
+        "costs": [
+          15,
+          15,
+          18,
+          15
+        ],
+        "delta": [
+          2,
+          3,
+          6,
+          3
+        ],
+        "average": 3.5,
+        "se": 0.8660254037844386,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10652760029,
+    "task": "cap9",
+    "lock": 1,
+    "observation": {
+      "board_bottom_up": [
+        "GGGG.GGGGG",
+        "GGGGGGG.GG",
+        "GGG.GGGGGG",
+        "GGGGG.GGGG",
+        "GG.GGGGGGG",
+        "GGGG.GGGGG",
+        "GGGGGG.GGG",
+        "GGGG.GGGGG",
+        "GGG.GGGGGG",
+        "LI..TTZOOL",
+        "LI...T..LL",
+        ".I......OO",
+        "........OO"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "IJSZTL",
+      "hold": "S",
+      "revealed": 21,
+      "bag_mask": 127,
+      "garbage": 9,
+      "spawned": 17
+    },
+    "worlds": [
+      6075072958653351064,
+      10783366951455451731,
+      15356834381357846538,
+      1618943402113120197
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          11.0,
+          7.0,
+          3.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          8.0,
+          0.0,
+          1.0,
+          0.0,
+          6.0,
+          2.0,
+          0.0
+        ],
+        "rating": 526,
+        "costs": [
+          13,
+          12,
+          12,
+          12
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "CW",
+          "Left",
+          "CCW",
+          "CCW",
+          "Left",
+          "Rot180",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          22.0,
+          31.0,
+          6.0,
+          25.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0,
+          1.0,
+          1.0,
+          12.0,
+          0.0,
+          2.0,
+          1.0,
+          6.0,
+          4.0,
+          0.0
+        ],
+        "rating": 617,
+        "costs": [
+          13,
+          15,
+          13,
+          14
+        ],
+        "delta": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "average": 1.5,
+        "se": 0.6454972243679028,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Right",
+          "Right",
+          "Rot180",
+          "Right",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          22.0,
+          39.0,
+          8.0,
+          41.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0,
+          1.0,
+          1.0,
+          14.0,
+          0.0,
+          1.0,
+          1.0,
+          6.0,
+          4.0,
+          0.0
+        ],
+        "rating": 681,
+        "costs": [
+          14,
+          13,
+          13,
+          14
+        ],
+        "delta": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "average": 1.25,
+        "se": 0.25,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10621887515,
+    "task": "fresh9",
+    "lock": 1,
+    "observation": {
+      "board_bottom_up": [
+        ".GGGGGGGGG",
+        "GGGGGGGG.G",
+        "GGGGGGG.GG",
+        ".GGGGGGGGG",
+        "GGGGG.GGGG",
+        "GGGGGGGGG.",
+        "GGGG.GGGGG",
+        "GGGGGGGGG.",
+        "G.GGGGGGGG"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "TLSJZI",
+      "hold": null,
+      "revealed": 6,
+      "bag_mask": 2,
+      "garbage": 9,
+      "spawned": 9
+    },
+    "worlds": [
+      5612263435271925646,
+      10090889377680376133,
+      14749942927702735644,
+      1142675166790982867
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Left",
+          "SD",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Left",
+          "CW",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          3.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          1.0,
+          0.0
+        ],
+        "rating": 581,
+        "costs": [
+          16,
+          14,
+          15,
+          17
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          4.0,
+          1.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          4.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          2.0,
+          0.0
+        ],
+        "rating": 621,
+        "costs": [
+          14,
+          15,
+          15,
+          17
+        ],
+        "delta": [
+          -2,
+          1,
+          0,
+          0
+        ],
+        "average": -0.25,
+        "se": 0.6291528696058958,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Left",
+          "SD",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Left",
+          "Rot180",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          3.0,
+          1.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          1.0,
+          0.0
+        ],
+        "rating": 623,
+        "costs": [
+          15,
+          13,
+          14,
+          13
+        ],
+        "delta": [
+          -1,
+          -1,
+          -1,
+          -4
+        ],
+        "average": -1.75,
+        "se": 0.75,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10652776413,
+    "task": "cap9",
+    "lock": 2,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGG.GG",
+        "GGGGGGGG.G",
+        "GGG.GGGGGG",
+        "GGGGGGG.GG",
+        "GG.GGGGGGG",
+        "GGGGGG.GGG",
+        "GGGGGGGG.G",
+        "GGGG.GGGGG",
+        "LIJT.....I",
+        "LIJJ......",
+        "ZI........",
+        "ZZ........",
+        ".Z........"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "TSOIZT",
+      "hold": "Z",
+      "revealed": 17,
+      "bag_mask": 106,
+      "garbage": 8,
+      "spawned": 14
+    },
+    "worlds": [
+      8565106476247024792,
+      13201624196477037139,
+      17838142258425122826,
+      3811175774831867845
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          17.0,
+          19.0,
+          5.0,
+          13.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          9.0,
+          0.0,
+          1.0,
+          0.0,
+          5.0,
+          2.0,
+          0.0
+        ],
+        "rating": 494,
+        "costs": [
+          13,
+          12,
+          12,
+          12
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "Left",
+          "CCW",
+          "Left",
+          "CW",
+          "Left",
+          "CW",
+          "Rot180",
+          "Left",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          18.0,
+          38.0,
+          7.0,
+          41.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          8.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          2.0,
+          0.0
+        ],
+        "rating": 594,
+        "costs": [
+          13,
+          15,
+          14,
+          16
+        ],
+        "delta": [
+          0,
+          3,
+          2,
+          4
+        ],
+        "average": 2.25,
+        "se": 0.8539125638299665,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "Rot180",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          0.0,
+          0.0,
+          1.0,
+          18.0,
+          22.0,
+          5.0,
+          14.0,
+          1.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          2.0,
+          13.0,
+          0.0,
+          1.0,
+          0.0,
+          5.0,
+          4.0,
+          0.0
+        ],
+        "rating": 648,
+        "costs": [
+          14,
+          14,
+          14,
+          17
+        ],
+        "delta": [
+          1,
+          2,
+          2,
+          5
+        ],
+        "average": 2.5,
+        "se": 0.8660254037844386,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10621903899,
+    "task": "fresh9",
+    "lock": 2,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGG.GG",
+        "GGGG.GGGGG",
+        "GGGGGG.GGG",
+        "GGGGGGGG.G",
+        "G.GGGGGGGG",
+        "GGGGGGG.GG",
+        "GGGGG.GGGG",
+        "GGGGGGGGG.",
+        "......SS..",
+        "......S..."
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "JZLOTO",
+      "hold": "I",
+      "revealed": 8,
+      "bag_mask": 125,
+      "garbage": 8,
+      "spawned": 9
+    },
+    "worlds": [
+      7958040743834070926,
+      12652980060924248389,
+      17230828038256261916,
+      3191355855436504275
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          7.0,
+          1.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          5.0,
+          0.0,
+          3.0,
+          0.0,
+          5.0,
+          3.0,
+          0.0
+        ],
+        "rating": 712,
+        "costs": [
+          18,
+          15,
+          14,
+          15
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          7.0,
+          2.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0,
+          8.0,
+          0.0,
+          1.0,
+          0.0,
+          5.0,
+          3.0,
+          0.0
+        ],
+        "rating": 717,
+        "costs": [
+          13,
+          14,
+          16,
+          18
+        ],
+        "delta": [
+          -5,
+          -1,
+          2,
+          3
+        ],
+        "average": -0.25,
+        "se": 1.796988221070652,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "SD",
+          "Right",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          1.0,
+          0.0,
+          1.0,
+          6.0,
+          4.0,
+          3.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          7.0,
+          0.0,
+          0.0,
+          7.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          2.0,
+          0.0
+        ],
+        "rating": 722,
+        "costs": [
+          15,
+          14,
+          16,
+          18
+        ],
+        "delta": [
+          -3,
+          -1,
+          2,
+          3
+        ],
+        "average": 0.25,
+        "se": 1.3768926368215255,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  },
+  {
+    "origin": "external",
+    "seed": 10652792797,
+    "task": "cap9",
+    "lock": 3,
+    "observation": {
+      "board_bottom_up": [
+        "GGGGGGG.GG",
+        "GGG.GGGGGG",
+        "GG.GGGGGGG",
+        "GGGGG.GGGG",
+        "GGGG.GGGGG",
+        "G.GGGGGGGG",
+        "GGGGGGG.GG",
+        "G.GGGGGGGG",
+        "S......LLS",
+        "........SS",
+        "........SI",
+        ".........I",
+        ".........I",
+        ".........I"
+      ],
+      "deadline": "          ",
+      "current_and_next_five": "OIOLSJ",
+      "hold": "Z",
+      "revealed": 19,
+      "bag_mask": 20,
+      "garbage": 8,
+      "spawned": 15
+    },
+    "worlds": [
+      1777582675379405976,
+      15655629070623697491,
+      11095654711522136074,
+      6526389719416682437
+    ],
+    "candidates": [
+      {
+        "inputs": [
+          "Right",
+          "HD"
+        ],
+        "features": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          15.0,
+          20.0,
+          6.0,
+          17.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          4.0,
+          0.0,
+          0.0,
+          9.0,
+          0.0,
+          3.0,
+          0.0,
+          6.0,
+          2.0,
+          0.0
+        ],
+        "rating": 485,
+        "costs": [
+          11,
+          10,
+          11,
+          10
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Left",
+          "HD"
+        ],
+        "features": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          15.0,
+          20.0,
+          6.0,
+          17.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          4.0,
+          0.0,
+          2.0,
+          11.0,
+          0.0,
+          2.0,
+          0.0,
+          6.0,
+          3.0,
+          0.0
+        ],
+        "rating": 485,
+        "costs": [
+          11,
+          10,
+          11,
+          10
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "CW",
+          "HD"
+        ],
+        "features": [
+          2.0,
+          1.0,
+          0.0,
+          1.0,
+          14.0,
+          19.0,
+          6.0,
+          17.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          9.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0
+        ],
+        "rating": 485,
+        "costs": [
+          11,
+          10,
+          11,
+          10
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "average": 0,
+        "se": 0.0,
+        "outcomes": [
+          "finished",
+          "finished",
+          "finished",
+          "finished"
+        ]
+      }
+    ]
+  }
+]

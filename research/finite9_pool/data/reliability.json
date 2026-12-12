@@ -1,0 +1,3734 @@
+{
+  "train": {
+    "n": 200,
+    "outcomes": {
+      "finished": 1968
+    },
+    "options": 400,
+    "apparent_gains": 36,
+    "all": {
+      "rate": 0.19899999999999998,
+      "screen": -0.23541666666666666,
+      "independent": 0.02858333333333333,
+      "interval": [
+        -0.05916666666666668,
+        0.10250000000000001
+      ],
+      "records": [
+        {
+          "seed": 4125338716,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4132781672,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4162494854,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4193710585,
+          "task": "cap9",
+          "frequency": 1,
+          "screen": -1.3333333333333333,
+          "independent": -1.3333333333333333
+        },
+        {
+          "seed": 4262314134,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4319386895,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4386936877,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.3333333333333333,
+          "independent": 1
+        },
+        {
+          "seed": 4419287221,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4426823974,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4430752954,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4467062355,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4523693788,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.3333333333333333,
+          "independent": 1
+        },
+        {
+          "seed": 4537544102,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4637095568,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4722092246,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4766504746,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4890018797,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -1.3333333333333333,
+          "independent": 0
+        },
+        {
+          "seed": 4918748435,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.5,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 4945561912,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4956058648,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5108998179,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 5129906438,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5177666837,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5224103121,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5265565108,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5290301057,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.3333333333333333,
+          "independent": 0
+        },
+        {
+          "seed": 5446670634,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5507675255,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5612468999,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5732328776,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5874450817,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5911538561,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5945187756,
+          "task": "cap9",
+          "frequency": 1,
+          "screen": -1,
+          "independent": -1
+        },
+        {
+          "seed": 6006509513,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 6037416218,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6049570266,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6129272277,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6132930801,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6201454521,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6273602748,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6286118524,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 1.3333333333333333
+        },
+        {
+          "seed": 6318657548,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.3333333333333333,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 6417849015,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6464141800,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6496330996,
+          "task": "cap9",
+          "frequency": 1,
+          "screen": -1.3333333333333333,
+          "independent": 0
+        },
+        {
+          "seed": 6523234312,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6611462771,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.3333333333333333,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 6673689614,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6757540265,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 6817101980,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6848827924,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6878782850,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6917133401,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.3333333333333333,
+          "independent": 0
+        },
+        {
+          "seed": 6944741581,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7016478984,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7057096540,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7088546458,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 7113705671,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7219737608,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0
+        },
+        {
+          "seed": 7272288989,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -1.0,
+          "independent": 0
+        },
+        {
+          "seed": 7303067157,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7554575224,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0
+        },
+        {
+          "seed": 7812958099,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7896779020,
+          "task": "cap9",
+          "frequency": 1,
+          "screen": -5.666666666666667,
+          "independent": -5.666666666666667
+        },
+        {
+          "seed": 4275148452,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4295516019,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4297274915,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -1.6666666666666667,
+          "independent": -1.6666666666666667
+        },
+        {
+          "seed": 4349770185,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4354965941,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4389848831,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -1.0,
+          "independent": 0
+        },
+        {
+          "seed": 4468171137,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4472370230,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4486172137,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4570657475,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.5,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 4577872099,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4633471297,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4862534690,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4913068953,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 4924035251,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4940072999,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5181059412,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5294645534,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5315746296,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5357484531,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5552440462,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -1.3333333333333333,
+          "independent": -1.3333333333333333
+        },
+        {
+          "seed": 5555771323,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0
+        },
+        {
+          "seed": 5602389164,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.3333333333333333,
+          "independent": 0
+        },
+        {
+          "seed": 5698481026,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 5758275550,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5837378831,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5893559724,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6001463603,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6023725301,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6028784364,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -1,
+          "independent": -1
+        },
+        {
+          "seed": 6114219423,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 6210110130,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6216799828,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6337075208,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6475801735,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6546225834,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6627745511,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6679046938,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 1.6666666666666667
+        },
+        {
+          "seed": 6684271571,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 6751465746,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6780259834,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6793342736,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -2.3333333333333335,
+          "independent": -2.3333333333333335
+        },
+        {
+          "seed": 6850424462,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -1.0,
+          "independent": -1
+        },
+        {
+          "seed": 6993424517,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 1
+        },
+        {
+          "seed": 7006421223,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7029663670,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -0.8333333333333334,
+          "independent": 0
+        },
+        {
+          "seed": 7043391090,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7179771787,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7319863229,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -2.0,
+          "independent": -2
+        },
+        {
+          "seed": 7325358235,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7333239219,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.5,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 7396232645,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7403997482,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.3333333333333333,
+          "independent": 0
+        },
+        {
+          "seed": 7427967661,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 1
+        },
+        {
+          "seed": 7430935121,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7480101262,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 1
+        },
+        {
+          "seed": 7590111687,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7630310489,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7682981071,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7744354482,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0
+        },
+        {
+          "seed": 7840133744,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 7880502441,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7928889061,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.3333333333333333,
+          "independent": 0
+        },
+        {
+          "seed": 7961786440,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4242414647,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4297127565,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4299957016,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4362643049,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.8333333333333334,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 4969466200,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4977942786,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5400109323,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5543700204,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5671903506,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5829733535,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5905468688,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6182937746,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.5,
+          "independent": 1.3333333333333333
+        },
+        {
+          "seed": 6473720134,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7054477540,
+          "task": "cap9",
+          "frequency": 1,
+          "screen": -1,
+          "independent": 0
+        },
+        {
+          "seed": 7705294225,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7729075957,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4301037700,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4525354768,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4659016493,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5082096789,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5161666214,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5999455398,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0
+        },
+        {
+          "seed": 6079513408,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -1.0,
+          "independent": 0
+        },
+        {
+          "seed": 6525274442,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6816803853,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.8333333333333334,
+          "independent": 1
+        },
+        {
+          "seed": 7081709572,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -1,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 7510753525,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7522303673,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7728352423,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -1.0,
+          "independent": 0
+        },
+        {
+          "seed": 7743833041,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7789441189,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7806361034,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0
+        },
+        {
+          "seed": 4566384235,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7718879630,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.2,
+          "independent": 0.18333333333333332
+        },
+        {
+          "seed": 5563383214,
+          "task": "fresh9",
+          "frequency": 0.13333333333333333,
+          "screen": -0.06666666666666667,
+          "independent": 0.16666666666666666
+        },
+        {
+          "seed": 6462937898,
+          "task": "fresh9",
+          "frequency": 0.6,
+          "screen": -0.6666666666666666,
+          "independent": 0.3
+        },
+        {
+          "seed": 5987786965,
+          "task": "fresh9",
+          "frequency": 0.13333333333333333,
+          "screen": -0.06666666666666667,
+          "independent": 0.23333333333333334
+        },
+        {
+          "seed": 6475578724,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4119815474,
+          "task": "fresh9",
+          "frequency": 0.2,
+          "screen": -0.16666666666666666,
+          "independent": 0.23333333333333334
+        },
+        {
+          "seed": 7913108961,
+          "task": "fresh9",
+          "frequency": 0.2,
+          "screen": -0.1,
+          "independent": 0.2
+        },
+        {
+          "seed": 5625794197,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5186655218,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7980719597,
+          "task": "cap9",
+          "frequency": 0.5333333333333333,
+          "screen": -0.6,
+          "independent": -0.1
+        },
+        {
+          "seed": 6779402769,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7568970063,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7129538462,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.43333333333333335,
+          "independent": 0.4666666666666667
+        },
+        {
+          "seed": 7717358267,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4955817741,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.5333333333333333,
+          "independent": 0.36666666666666664
+        },
+        {
+          "seed": 9269254535,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9277851701,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9288996583,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9294510781,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9307621459,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.5,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 9315023857,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9328443821,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9336182911,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9161953133,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9179584637,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9180349949,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9195242795,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9202384601,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9210668393,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.3333333333333333,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 9225822809,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9232084295,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9418726361,
+          "task": "cap9",
+          "frequency": 0.5,
+          "screen": -0.25,
+          "independent": 0.5
+        },
+        {
+          "seed": 9435391867,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.4166666666666667,
+          "independent": 0.8333333333333334
+        },
+        {
+          "seed": 9453074933,
+          "task": "cap9",
+          "frequency": 0.5,
+          "screen": -0.9166666666666666,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 9468158051,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9376145209,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9388950617,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9396201789,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9402763857,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        }
+      ]
+    },
+    "near": {
+      "rate": 0.16466666666666666,
+      "screen": -0.20591666666666666,
+      "independent": -0.009583333333333336,
+      "interval": [
+        -0.09258333333333334,
+        0.059333333333333335
+      ],
+      "records": [
+        {
+          "seed": 4125338716,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4132781672,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4162494854,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4193710585,
+          "task": "cap9",
+          "frequency": 1,
+          "screen": -1.3333333333333333,
+          "independent": -1.3333333333333333
+        },
+        {
+          "seed": 4262314134,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4319386895,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4386936877,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.3333333333333333,
+          "independent": 1
+        },
+        {
+          "seed": 4419287221,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4426823974,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4430752954,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4467062355,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4523693788,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4537544102,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4637095568,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4722092246,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4766504746,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4890018797,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -1.3333333333333333,
+          "independent": 0
+        },
+        {
+          "seed": 4918748435,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.5,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 4945561912,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4956058648,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5108998179,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5129906438,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5177666837,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5224103121,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5265565108,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5290301057,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5446670634,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5507675255,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5612468999,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5732328776,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5874450817,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5911538561,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5945187756,
+          "task": "cap9",
+          "frequency": 1,
+          "screen": -1,
+          "independent": -1
+        },
+        {
+          "seed": 6006509513,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 6037416218,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6049570266,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6129272277,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6132930801,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6201454521,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6273602748,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6286118524,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6318657548,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6417849015,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6464141800,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6496330996,
+          "task": "cap9",
+          "frequency": 1,
+          "screen": -1.3333333333333333,
+          "independent": 0
+        },
+        {
+          "seed": 6523234312,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6611462771,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6673689614,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6757540265,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6817101980,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6848827924,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6878782850,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6917133401,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.3333333333333333,
+          "independent": 0
+        },
+        {
+          "seed": 6944741581,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7016478984,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7057096540,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7088546458,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 7113705671,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7219737608,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0
+        },
+        {
+          "seed": 7272288989,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -1.0,
+          "independent": 0
+        },
+        {
+          "seed": 7303067157,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7554575224,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0
+        },
+        {
+          "seed": 7812958099,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7896779020,
+          "task": "cap9",
+          "frequency": 1,
+          "screen": -5.666666666666667,
+          "independent": -5.666666666666667
+        },
+        {
+          "seed": 4275148452,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4295516019,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4297274915,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -1.6666666666666667,
+          "independent": -1.6666666666666667
+        },
+        {
+          "seed": 4349770185,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4354965941,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4389848831,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -1.0,
+          "independent": 0
+        },
+        {
+          "seed": 4468171137,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4472370230,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4486172137,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4570657475,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.5,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 4577872099,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4633471297,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4862534690,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4913068953,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 4924035251,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4940072999,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5181059412,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5294645534,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5315746296,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5357484531,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5552440462,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -1.3333333333333333,
+          "independent": -1.3333333333333333
+        },
+        {
+          "seed": 5555771323,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0
+        },
+        {
+          "seed": 5602389164,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.3333333333333333,
+          "independent": 0
+        },
+        {
+          "seed": 5698481026,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5758275550,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5837378831,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5893559724,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6001463603,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6023725301,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6028784364,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -1,
+          "independent": -1
+        },
+        {
+          "seed": 6114219423,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 6210110130,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6216799828,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6337075208,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6475801735,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6546225834,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6627745511,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6679046938,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 1.6666666666666667
+        },
+        {
+          "seed": 6684271571,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 6751465746,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6780259834,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6793342736,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -2.3333333333333335,
+          "independent": -2.3333333333333335
+        },
+        {
+          "seed": 6850424462,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.3333333333333333,
+          "independent": 0
+        },
+        {
+          "seed": 6993424517,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 1
+        },
+        {
+          "seed": 7006421223,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7029663670,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -0.8333333333333334,
+          "independent": 0
+        },
+        {
+          "seed": 7043391090,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7179771787,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7319863229,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -2.0,
+          "independent": -2
+        },
+        {
+          "seed": 7325358235,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7333239219,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7396232645,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7403997482,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7427967661,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 1
+        },
+        {
+          "seed": 7430935121,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7480101262,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 1
+        },
+        {
+          "seed": 7590111687,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7630310489,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7682981071,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7744354482,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0
+        },
+        {
+          "seed": 7840133744,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.16666666666666666,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 7880502441,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7928889061,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7961786440,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4242414647,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4297127565,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4299957016,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4362643049,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.8333333333333334,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 4969466200,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4977942786,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5400109323,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5543700204,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5671903506,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5829733535,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5905468688,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6182937746,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6473720134,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7054477540,
+          "task": "cap9",
+          "frequency": 1,
+          "screen": -0.6666666666666666,
+          "independent": -0.6666666666666666
+        },
+        {
+          "seed": 7705294225,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7729075957,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4301037700,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4525354768,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4659016493,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5082096789,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5161666214,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5999455398,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0
+        },
+        {
+          "seed": 6079513408,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -1.0,
+          "independent": 0
+        },
+        {
+          "seed": 6525274442,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 6816803853,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.8333333333333334,
+          "independent": 1
+        },
+        {
+          "seed": 7081709572,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -1,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 7510753525,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7522303673,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7728352423,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -1.0,
+          "independent": 0
+        },
+        {
+          "seed": 7743833041,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7789441189,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7806361034,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.6666666666666666,
+          "independent": 0
+        },
+        {
+          "seed": 4566384235,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7718879630,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.2,
+          "independent": 0.18333333333333332
+        },
+        {
+          "seed": 5563383214,
+          "task": "fresh9",
+          "frequency": 0.13333333333333333,
+          "screen": -0.06666666666666667,
+          "independent": 0.16666666666666666
+        },
+        {
+          "seed": 6462937898,
+          "task": "fresh9",
+          "frequency": 0.6,
+          "screen": -0.6666666666666666,
+          "independent": 0.3
+        },
+        {
+          "seed": 5987786965,
+          "task": "fresh9",
+          "frequency": 0.13333333333333333,
+          "screen": -0.06666666666666667,
+          "independent": 0.23333333333333334
+        },
+        {
+          "seed": 6475578724,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4119815474,
+          "task": "fresh9",
+          "frequency": 0.2,
+          "screen": -0.16666666666666666,
+          "independent": 0.23333333333333334
+        },
+        {
+          "seed": 7913108961,
+          "task": "fresh9",
+          "frequency": 0.2,
+          "screen": -0.1,
+          "independent": 0.2
+        },
+        {
+          "seed": 5625794197,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 5186655218,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7980719597,
+          "task": "cap9",
+          "frequency": 0.5333333333333333,
+          "screen": -0.6,
+          "independent": -0.1
+        },
+        {
+          "seed": 6779402769,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7568970063,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7129538462,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 7717358267,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 4955817741,
+          "task": "cap9",
+          "frequency": 0.4666666666666667,
+          "screen": -0.4,
+          "independent": 0.2
+        },
+        {
+          "seed": 9269254535,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9277851701,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9288996583,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9294510781,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9307621459,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.5,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 9315023857,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9328443821,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9336182911,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9161953133,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9179584637,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9180349949,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9195242795,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9202384601,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9210668393,
+          "task": "fresh9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.3333333333333333,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 9225822809,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9232084295,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9418726361,
+          "task": "cap9",
+          "frequency": 0.16666666666666666,
+          "screen": -0.08333333333333333,
+          "independent": 0.16666666666666666
+        },
+        {
+          "seed": 9435391867,
+          "task": "cap9",
+          "frequency": 0.3333333333333333,
+          "screen": -0.4166666666666667,
+          "independent": 0.8333333333333334
+        },
+        {
+          "seed": 9453074933,
+          "task": "cap9",
+          "frequency": 0.5,
+          "screen": -0.9166666666666666,
+          "independent": 0.3333333333333333
+        },
+        {
+          "seed": 9468158051,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9376145209,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9388950617,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9396201789,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 9402763857,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        }
+      ]
+    }
+  },
+  "external": {
+    "n": 16,
+    "outcomes": {
+      "finished": 192
+    },
+    "options": 32,
+    "apparent_gains": 8,
+    "all": {
+      "rate": 0.3020833333333333,
+      "screen": -0.4375,
+      "independent": -0.046875,
+      "interval": [
+        -0.2708333333333333,
+        0.13541666666666666
+      ],
+      "records": [
+        {
+          "seed": 10621789211,
+          "task": "fresh9",
+          "frequency": 0.16666666666666666,
+          "screen": -0.08333333333333333,
+          "independent": 0.4166666666666667
+        },
+        {
+          "seed": 10652678109,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10621805595,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10652694493,
+          "task": "cap9",
+          "frequency": 0.8333333333333334,
+          "screen": -1,
+          "independent": -0.6666666666666666
+        },
+        {
+          "seed": 10621821979,
+          "task": "fresh9",
+          "frequency": 0.6666666666666666,
+          "screen": -1.3333333333333333,
+          "independent": 0.16666666666666666
+        },
+        {
+          "seed": 10652710877,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.75,
+          "independent": 0.08333333333333333
+        },
+        {
+          "seed": 10621838363,
+          "task": "fresh9",
+          "frequency": 0.8333333333333334,
+          "screen": -1.0833333333333333,
+          "independent": -0.3333333333333333
+        },
+        {
+          "seed": 10652727261,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10621854747,
+          "task": "fresh9",
+          "frequency": 0.16666666666666666,
+          "screen": -0.08333333333333333,
+          "independent": 0.16666666666666666
+        },
+        {
+          "seed": 10652743645,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10621871131,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10652760029,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10621887515,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -1.75,
+          "independent": -1.25
+        },
+        {
+          "seed": 10652776413,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10621903899,
+          "task": "fresh9",
+          "frequency": 0.5,
+          "screen": -0.9166666666666666,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 10652792797,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        }
+      ]
+    },
+    "near": {
+      "rate": 0.25,
+      "screen": -0.3489583333333333,
+      "independent": -0.08333333333333333,
+      "interval": [
+        -0.29166666666666663,
+        0.09375
+      ],
+      "records": [
+        {
+          "seed": 10621789211,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10652678109,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10621805595,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10652694493,
+          "task": "cap9",
+          "frequency": 0.8333333333333334,
+          "screen": -1,
+          "independent": -0.6666666666666666
+        },
+        {
+          "seed": 10621821979,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10652710877,
+          "task": "cap9",
+          "frequency": 0.6666666666666666,
+          "screen": -0.75,
+          "independent": 0.08333333333333333
+        },
+        {
+          "seed": 10621838363,
+          "task": "fresh9",
+          "frequency": 0.8333333333333334,
+          "screen": -1.0833333333333333,
+          "independent": -0.3333333333333333
+        },
+        {
+          "seed": 10652727261,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10621854747,
+          "task": "fresh9",
+          "frequency": 0.16666666666666666,
+          "screen": -0.08333333333333333,
+          "independent": 0.16666666666666666
+        },
+        {
+          "seed": 10652743645,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10621871131,
+          "task": "fresh9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10652760029,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10621887515,
+          "task": "fresh9",
+          "frequency": 1,
+          "screen": -1.75,
+          "independent": -1.25
+        },
+        {
+          "seed": 10652776413,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        },
+        {
+          "seed": 10621903899,
+          "task": "fresh9",
+          "frequency": 0.5,
+          "screen": -0.9166666666666666,
+          "independent": 0.6666666666666666
+        },
+        {
+          "seed": 10652792797,
+          "task": "cap9",
+          "frequency": 0,
+          "screen": 0,
+          "independent": 0
+        }
+      ]
+    }
+  },
+  "head": {
+    "stats": {
+      "n": 16,
+      "switches": 0,
+      "mean": 0,
+      "wins": 0,
+      "losses": 0,
+      "eligible": 17,
+      "mae": 0.7492159818500602
+    },
+    "predictions": [
+      {
+        "seed": 10621789211,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10652678109,
+        "predictions": [
+          0.0,
+          0.5191443907644453,
+          0.39206884559329824
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.2308556092355547,
+          0.14206884559329824
+        ]
+      },
+      {
+        "seed": 10621805595,
+        "predictions": [
+          0.0,
+          0.5904039463541316,
+          0.5720824567889763
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.3404039463541316,
+          0.07208245678897629
+        ]
+      },
+      {
+        "seed": 10652694493,
+        "predictions": [
+          0.0,
+          0.43208010486696075,
+          0.22991298702914165
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.43208010486696075,
+          1.2299129870291416
+        ]
+      },
+      {
+        "seed": 10621821979,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10652710877,
+        "predictions": [
+          0.0,
+          0.3238216971266977,
+          0.02892451727383421
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.8238216971266977,
+          0.5289245172738342
+        ]
+      },
+      {
+        "seed": 10621838363,
+        "predictions": [
+          0.0,
+          0.8888608141893801,
+          0.8412071022435641
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          1.6388608141893801,
+          1.841207102243564
+        ]
+      },
+      {
+        "seed": 10652727261,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10621854747,
+        "predictions": [
+          0.0,
+          0.7225811539101683,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.4725811539101683
+        ]
+      },
+      {
+        "seed": 10652743645,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10621871131,
+        "predictions": [
+          0.0,
+          0.5066510511332148,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.7433489488667852
+        ]
+      },
+      {
+        "seed": 10652760029,
+        "predictions": [
+          0.0,
+          0.7919562939555382,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.7080437060444618
+        ]
+      },
+      {
+        "seed": 10621887515,
+        "predictions": [
+          0.0,
+          0.3518866921247442,
+          0.4158370245517935
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.6018866921247442,
+          2.1658370245517933
+        ]
+      },
+      {
+        "seed": 10652776413,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10621903899,
+        "predictions": [
+          0.0,
+          0.36269009075382413,
+          0.09793400550229252
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.6126900907538242,
+          0.15206599449770747
+        ]
+      },
+      {
+        "seed": 10652792797,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      }
+    ]
+  },
+  "zero": {
+    "stats": {
+      "n": 16,
+      "switches": 0,
+      "mean": 0,
+      "wins": 0,
+      "losses": 0,
+      "eligible": 17,
+      "mae": 0.7492159818500602
+    },
+    "predictions": [
+      {
+        "seed": 10621789211,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10652678109,
+        "predictions": [
+          0.0,
+          0.5191443907644453,
+          0.39206884559329824
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.2308556092355547,
+          0.14206884559329824
+        ]
+      },
+      {
+        "seed": 10621805595,
+        "predictions": [
+          0.0,
+          0.5904039463541316,
+          0.5720824567889763
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.3404039463541316,
+          0.07208245678897629
+        ]
+      },
+      {
+        "seed": 10652694493,
+        "predictions": [
+          0.0,
+          0.43208010486696075,
+          0.22991298702914165
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.43208010486696075,
+          1.2299129870291416
+        ]
+      },
+      {
+        "seed": 10621821979,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10652710877,
+        "predictions": [
+          0.0,
+          0.3238216971266977,
+          0.02892451727383421
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.8238216971266977,
+          0.5289245172738342
+        ]
+      },
+      {
+        "seed": 10621838363,
+        "predictions": [
+          0.0,
+          0.8888608141893801,
+          0.8412071022435641
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          1.6388608141893801,
+          1.841207102243564
+        ]
+      },
+      {
+        "seed": 10652727261,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10621854747,
+        "predictions": [
+          0.0,
+          0.7225811539101683,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.4725811539101683
+        ]
+      },
+      {
+        "seed": 10652743645,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10621871131,
+        "predictions": [
+          0.0,
+          0.5066510511332148,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.7433489488667852
+        ]
+      },
+      {
+        "seed": 10652760029,
+        "predictions": [
+          0.0,
+          0.7919562939555382,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.7080437060444618
+        ]
+      },
+      {
+        "seed": 10621887515,
+        "predictions": [
+          0.0,
+          0.3518866921247442,
+          0.4158370245517935
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.6018866921247442,
+          2.1658370245517933
+        ]
+      },
+      {
+        "seed": 10652776413,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10621903899,
+        "predictions": [
+          0.0,
+          0.36269009075382413,
+          0.09793400550229252
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.6126900907538242,
+          0.15206599449770747
+        ]
+      },
+      {
+        "seed": 10652792797,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      }
+    ]
+  },
+  "gap": {
+    "stats": {
+      "n": 16,
+      "switches": 0,
+      "mean": 0,
+      "wins": 0,
+      "losses": 0,
+      "eligible": 17,
+      "mae": 0.6929206249178269
+    },
+    "predictions": [
+      {
+        "seed": 10621789211,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10652678109,
+        "predictions": [
+          0.0,
+          0.6058607480366104,
+          0.619835642626491
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.14413925196338961,
+          0.36983564262649105
+        ]
+      },
+      {
+        "seed": 10621805595,
+        "predictions": [
+          0.0,
+          0.27046327787947566,
+          0.6827226682809537
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.02046327787947566,
+          0.18272266828095374
+        ]
+      },
+      {
+        "seed": 10652694493,
+        "predictions": [
+          0.0,
+          0.1656515684553711,
+          0.2075762522250129
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.1656515684553711,
+          1.2075762522250129
+        ]
+      },
+      {
+        "seed": 10621821979,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10652710877,
+        "predictions": [
+          0.0,
+          0.15866412116043077,
+          0.15866412116043077
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.6586641211604307,
+          0.6586641211604307
+        ]
+      },
+      {
+        "seed": 10621838363,
+        "predictions": [
+          0.0,
+          0.6268230899214313,
+          0.6547728791011925
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          1.3768230899214313,
+          1.6547728791011926
+        ]
+      },
+      {
+        "seed": 10652727261,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10621854747,
+        "predictions": [
+          0.0,
+          0.7386222466404763,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.48862224664047627
+        ]
+      },
+      {
+        "seed": 10652743645,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10621871131,
+        "predictions": [
+          0.0,
+          0.44514946025298335,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.8048505397470167
+        ]
+      },
+      {
+        "seed": 10652760029,
+        "predictions": [
+          0.0,
+          0.780546930410118,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.719453069589882
+        ]
+      },
+      {
+        "seed": 10621887515,
+        "predictions": [
+          0.0,
+          0.4241871183681624,
+          0.438162012958043
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.6741871183681625,
+          2.188162012958043
+        ]
+      },
+      {
+        "seed": 10652776413,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      },
+      {
+        "seed": 10621903899,
+        "predictions": [
+          0.0,
+          0.1796264630452517,
+          0.21456369951995324
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": [
+          0.4296264630452517,
+          0.035436300480046756
+        ]
+      },
+      {
+        "seed": 10652792797,
+        "predictions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": 0,
+        "delta": 0,
+        "errors": []
+      }
+    ]
+  }
+}

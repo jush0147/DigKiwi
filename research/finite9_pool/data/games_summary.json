@@ -1,0 +1,558 @@
+{
+  "fresh9": {
+    "base": {
+      "n": 16,
+      "outcomes": {
+        "finished": 16
+      },
+      "score_histogram": {
+        "13": 3,
+        "14": 4,
+        "15": 6,
+        "16": 1,
+        "17": 1,
+        "18": 1
+      },
+      "complete_mean": 14.75,
+      "complete_median": 15.0,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 3,
+        "14": 7
+      },
+      "cpu_seconds": 39.24,
+      "cpu_seconds_per_lock": 0.16627118644067798,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 20,
+          "2": 26,
+          "3": 17,
+          "4": 27,
+          "5": 28,
+          "6": 29,
+          "7": 30,
+          "8": 33,
+          "9": 26
+        },
+        "cap_height_when_nine_visible": {
+          "0": 16,
+          "1": 2,
+          "2": 6,
+          "3": 1,
+          "4": 1
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 3.9375,
+      "average_final_cells": 10.625,
+      "search_nodes": 7197688,
+      "empty_holds": 16,
+      "locks": 236,
+      "peak_rss_kib_median": 7170.0,
+      "mlp": 7187760
+    },
+    "head": {
+      "n": 16,
+      "outcomes": {
+        "finished": 16
+      },
+      "score_histogram": {
+        "13": 3,
+        "14": 4,
+        "15": 6,
+        "16": 1,
+        "17": 1,
+        "18": 1
+      },
+      "complete_mean": 14.75,
+      "complete_median": 15.0,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 3,
+        "14": 7
+      },
+      "cpu_seconds": 41.0,
+      "cpu_seconds_per_lock": 0.17372881355932204,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 20,
+          "2": 26,
+          "3": 17,
+          "4": 27,
+          "5": 28,
+          "6": 29,
+          "7": 30,
+          "8": 33,
+          "9": 26
+        },
+        "cap_height_when_nine_visible": {
+          "0": 16,
+          "1": 2,
+          "2": 6,
+          "3": 1,
+          "4": 1
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 3.9375,
+      "average_final_cells": 10.625,
+      "search_nodes": 7197688,
+      "empty_holds": 16,
+      "locks": 236,
+      "peak_rss_kib_median": 7264.0,
+      "mlp": 7187760,
+      "delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "switches": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "paired": {
+        "mean": 0,
+        "median": 0.0,
+        "interval_95": [
+          0,
+          0
+        ],
+        "win_tie_loss": [
+          0,
+          16,
+          0
+        ],
+        "sign_p_two_sided": 1.0
+      }
+    },
+    "zero": {
+      "n": 16,
+      "outcomes": {
+        "finished": 16
+      },
+      "score_histogram": {
+        "13": 3,
+        "14": 3,
+        "15": 7,
+        "16": 1,
+        "17": 1,
+        "18": 1
+      },
+      "complete_mean": 14.8125,
+      "complete_median": 15.0,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 3,
+        "14": 6
+      },
+      "cpu_seconds": 39.4,
+      "cpu_seconds_per_lock": 0.16624472573839663,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 20,
+          "2": 26,
+          "3": 18,
+          "4": 29,
+          "5": 26,
+          "6": 26,
+          "7": 32,
+          "8": 33,
+          "9": 27
+        },
+        "cap_height_when_nine_visible": {
+          "0": 16,
+          "1": 3,
+          "2": 6,
+          "3": 1,
+          "4": 1
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 3.9375,
+      "average_final_cells": 10.875,
+      "search_nodes": 7246289,
+      "empty_holds": 16,
+      "locks": 237,
+      "peak_rss_kib_median": 7268.0,
+      "mlp": 7236453,
+      "delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "switches": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        2,
+        null
+      ],
+      "paired": {
+        "mean": 0.0625,
+        "median": 0.0,
+        "interval_95": [
+          0,
+          0.1875
+        ],
+        "win_tie_loss": [
+          0,
+          15,
+          1
+        ],
+        "sign_p_two_sided": 1.0
+      }
+    }
+  },
+  "cap9": {
+    "base": {
+      "n": 16,
+      "outcomes": {
+        "finished": 16
+      },
+      "score_histogram": {
+        "11": 1,
+        "12": 2,
+        "13": 1,
+        "14": 3,
+        "15": 1,
+        "16": 1,
+        "17": 3,
+        "18": 2,
+        "20": 1,
+        "21": 1
+      },
+      "complete_mean": 15.5625,
+      "complete_median": 15.5,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 1,
+        "12": 3,
+        "13": 4,
+        "14": 7
+      },
+      "cpu_seconds": 38.92,
+      "cpu_seconds_per_lock": 0.15630522088353416,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 17,
+          "2": 24,
+          "3": 23,
+          "4": 30,
+          "5": 26,
+          "6": 25,
+          "7": 30,
+          "8": 45,
+          "9": 29
+        },
+        "cap_height_when_nine_visible": {
+          "1": 1,
+          "2": 6,
+          "3": 7,
+          "4": 11,
+          "5": 4
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 5.5,
+      "average_final_cells": 13,
+      "search_nodes": 7155471,
+      "empty_holds": 0,
+      "locks": 249,
+      "peak_rss_kib_median": 7144.0,
+      "mlp": 7145224
+    },
+    "head": {
+      "n": 16,
+      "outcomes": {
+        "finished": 16
+      },
+      "score_histogram": {
+        "11": 1,
+        "12": 2,
+        "13": 1,
+        "14": 3,
+        "15": 1,
+        "16": 1,
+        "17": 3,
+        "18": 2,
+        "20": 1,
+        "21": 1
+      },
+      "complete_mean": 15.5625,
+      "complete_median": 15.5,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 1,
+        "12": 3,
+        "13": 4,
+        "14": 7
+      },
+      "cpu_seconds": 40.37,
+      "cpu_seconds_per_lock": 0.1621285140562249,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 17,
+          "2": 24,
+          "3": 23,
+          "4": 30,
+          "5": 26,
+          "6": 25,
+          "7": 30,
+          "8": 45,
+          "9": 29
+        },
+        "cap_height_when_nine_visible": {
+          "1": 1,
+          "2": 6,
+          "3": 7,
+          "4": 11,
+          "5": 4
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 5.5,
+      "average_final_cells": 13,
+      "search_nodes": 7155471,
+      "empty_holds": 0,
+      "locks": 249,
+      "peak_rss_kib_median": 7312.0,
+      "mlp": 7145224,
+      "delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "switches": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "paired": {
+        "mean": 0,
+        "median": 0.0,
+        "interval_95": [
+          0,
+          0
+        ],
+        "win_tie_loss": [
+          0,
+          16,
+          0
+        ],
+        "sign_p_two_sided": 1.0
+      }
+    },
+    "zero": {
+      "n": 16,
+      "outcomes": {
+        "finished": 16
+      },
+      "score_histogram": {
+        "11": 1,
+        "12": 2,
+        "13": 1,
+        "14": 3,
+        "15": 1,
+        "16": 1,
+        "17": 3,
+        "18": 1,
+        "20": 1,
+        "21": 2
+      },
+      "complete_mean": 15.75,
+      "complete_median": 15.5,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 1,
+        "12": 3,
+        "13": 4,
+        "14": 7
+      },
+      "cpu_seconds": 40.13,
+      "cpu_seconds_per_lock": 0.15924603174603175,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 17,
+          "2": 22,
+          "3": 24,
+          "4": 33,
+          "5": 26,
+          "6": 28,
+          "7": 28,
+          "8": 46,
+          "9": 28
+        },
+        "cap_height_when_nine_visible": {
+          "1": 1,
+          "2": 5,
+          "3": 7,
+          "4": 11,
+          "5": 4
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 5.625,
+      "average_final_cells": 12.5,
+      "search_nodes": 7208261,
+      "empty_holds": 0,
+      "locks": 252,
+      "peak_rss_kib_median": 7314.0,
+      "mlp": 7198133,
+      "delta": [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "switches": [
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "paired": {
+        "mean": 0.1875,
+        "median": 0.0,
+        "interval_95": [
+          0,
+          0.5625
+        ],
+        "win_tie_loss": [
+          0,
+          15,
+          1
+        ],
+        "sign_p_two_sided": 1.0
+      }
+    }
+  },
+  "pooled": {
+    "head": {
+      "mean": 0,
+      "interval": [
+        0,
+        0
+      ]
+    },
+    "zero": {
+      "mean": 0.125,
+      "interval": [
+        0,
+        0.34375
+      ]
+    }
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "cpu": 213.07,
+  "offers": [
+    {
+      "seed": 10621821979,
+      "rank": 1,
+      "selected": false,
+      "screen": -0.5,
+      "confirmation": 0.5,
+      "paired": {
+        "mean": 0.5,
+        "median": 0.0,
+        "interval_95": [
+          0,
+          1.25
+        ],
+        "win_tie_loss": [
+          0,
+          6,
+          2
+        ],
+        "sign_p_two_sided": 0.5
+      },
+      "delta": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 10621821979,
+      "rank": 2,
+      "selected": true,
+      "screen": -1,
+      "confirmation": -0.75,
+      "paired": {
+        "mean": -0.75,
+        "median": -1.0,
+        "interval_95": [
+          -2,
+          0.625
+        ],
+        "win_tie_loss": [
+          5,
+          1,
+          2
+        ],
+        "sign_p_two_sided": 0.453125
+      },
+      "delta": [
+        -2,
+        -1,
+        -3,
+        -1,
+        1,
+        0,
+        -3,
+        3
+      ]
+    },
+    {
+      "seed": 10621838363,
+      "rank": 1,
+      "selected": false,
+      "screen": -0.75,
+      "confirmation": -1.25,
+      "paired": {
+        "mean": -1.25,
+        "median": -1.0,
+        "interval_95": [
+          -2.5,
+          -0.25
+        ],
+        "win_tie_loss": [
+          6,
+          1,
+          1
+        ],
+        "sign_p_two_sided": 0.125
+      },
+      "delta": [
+        -1,
+        0,
+        -5,
+        -1,
+        -1,
+        1,
+        -2,
+        -1
+      ]
+    },
+    {
+      "seed": 10621838363,
+      "rank": 2,
+      "selected": true,
+      "screen": -1,
+      "confirmation": -1.5,
+      "paired": {
+        "mean": -1.5,
+        "median": -1.0,
+        "interval_95": [
+          -2.625,
+          -0.5
+        ],
+        "win_tie_loss": [
+          7,
+          0,
+          1
+        ],
+        "sign_p_two_sided": 0.0703125
+      },
+      "delta": [
+        -1,
+        -5,
+        -1,
+        -1,
+        -2,
+        1,
+        -2,
+        -1
+      ]
+    },
+    {
+      "seed": 10621887515,
+      "rank": 2,
+      "selected": true,
+      "screen": -1.75,
+      "confirmation": -0.75,
+      "paired": {
+        "mean": -0.75,
+        "median": -1.0,
+        "interval_95": [
+          -1.375,
+          -0.125
+        ],
+        "win_tie_loss": [
+          5,
+          2,
+          1
+        ],
+        "sign_p_two_sided": 0.21875
+      },
+      "delta": [
+        -2,
+        -2,
+        1,
+        0,
+        -1,
+        -1,
+        -1,
+        0
+      ]
+    },
+    {
+      "seed": 10652694493,
+      "rank": 2,
+      "selected": true,
+      "screen": -1,
+      "confirmation": -1,
+      "paired": {
+        "mean": -1,
+        "median": -0.5,
+        "interval_95": [
+          -2.5,
+          0.375
+        ],
+        "win_tie_loss": [
+          4,
+          2,
+          2
+        ],
+        "sign_p_two_sided": 0.6875
+      },
+      "delta": [
+        1,
+        -2,
+        -1,
+        -5,
+        0,
+        -3,
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 10652710877,
+      "rank": 1,
+      "selected": true,
+      "screen": -0.5,
+      "confirmation": -0.5,
+      "paired": {
+        "mean": -0.5,
+        "median": 0.0,
+        "interval_95": [
+          -1.375,
+          0.125
+        ],
+        "win_tie_loss": [
+          3,
+          4,
+          1
+        ],
+        "sign_p_two_sided": 0.625
+      },
+      "delta": [
+        -3,
+        1,
+        0,
+        -1,
+        -1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 10652710877,
+      "rank": 2,
+      "selected": false,
+      "screen": -0.5,
+      "confirmation": 0.125,
+      "paired": {
+        "mean": 0.125,
+        "median": 0.5,
+        "interval_95": [
+          -1,
+          1.125
+        ],
+        "win_tie_loss": [
+          3,
+          1,
+          4
+        ],
+        "sign_p_two_sided": 1.0
+      },
+      "delta": [
+        -3,
+        1,
+        1,
+        -1,
+        -1,
+        0,
+        2,
+        2
+      ]
+    }
+  ],
+  "selected_screen": -1.05,
+  "selected_confirmation": -0.9,
+  "complete": 120
+}

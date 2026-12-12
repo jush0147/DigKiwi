@@ -1,0 +1,280 @@
+{
+  "pairs": [
+    {
+      "seed": 10826391911,
+      "task": "fresh9",
+      "rank": 0,
+      "screen": 0,
+      "delta": 0,
+      "base": 13,
+      "chosen": 13,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 19.09,
+      "base_tail_ns": 2137478133,
+      "chosen_tail_ns": 2137478133
+    },
+    {
+      "seed": 10826391912,
+      "task": "fresh9",
+      "rank": 0,
+      "screen": 0,
+      "delta": 0,
+      "base": 13,
+      "chosen": 13,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 30.59,
+      "base_tail_ns": 2307671811,
+      "chosen_tail_ns": 2307671811
+    },
+    {
+      "seed": 10826391913,
+      "task": "fresh9",
+      "rank": 1,
+      "screen": -1.5,
+      "delta": 1,
+      "base": 15,
+      "chosen": 16,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 22.93,
+      "base_tail_ns": 2364373325,
+      "chosen_tail_ns": 1889435793
+    },
+    {
+      "seed": 10826391914,
+      "task": "fresh9",
+      "rank": 0,
+      "screen": 0,
+      "delta": 0,
+      "base": 12,
+      "chosen": 12,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 23.57,
+      "base_tail_ns": 2112688393,
+      "chosen_tail_ns": 2112688393
+    },
+    {
+      "seed": 10826391915,
+      "task": "fresh9",
+      "rank": 0,
+      "screen": 0,
+      "delta": 0,
+      "base": 14,
+      "chosen": 14,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 20.26,
+      "base_tail_ns": 1668238846,
+      "chosen_tail_ns": 1668238846
+    },
+    {
+      "seed": 10826391916,
+      "task": "fresh9",
+      "rank": 0,
+      "screen": 0,
+      "delta": 0,
+      "base": 15,
+      "chosen": 15,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 24.33,
+      "base_tail_ns": 1648390973,
+      "chosen_tail_ns": 1648390973
+    },
+    {
+      "seed": 10826391917,
+      "task": "fresh9",
+      "rank": 1,
+      "screen": -2,
+      "delta": -1,
+      "base": 20,
+      "chosen": 19,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 35.81,
+      "base_tail_ns": 3693408247,
+      "chosen_tail_ns": 2563777257
+    },
+    {
+      "seed": 10826391918,
+      "task": "fresh9",
+      "rank": 2,
+      "screen": -0.5,
+      "delta": -2,
+      "base": 18,
+      "chosen": 16,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 39.94,
+      "base_tail_ns": 2828592649,
+      "chosen_tail_ns": 3143763674
+    },
+    {
+      "seed": 10872961317,
+      "task": "cap9",
+      "rank": 0,
+      "screen": 0,
+      "delta": 0,
+      "base": 15,
+      "chosen": 15,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 14.63,
+      "base_tail_ns": 1145160348,
+      "chosen_tail_ns": 1145160348
+    },
+    {
+      "seed": 10872961318,
+      "task": "cap9",
+      "rank": 0,
+      "screen": 0,
+      "delta": 0,
+      "base": 18,
+      "chosen": 18,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 35.85,
+      "base_tail_ns": 1343950721,
+      "chosen_tail_ns": 1343950721
+    },
+    {
+      "seed": 10872961319,
+      "task": "cap9",
+      "rank": 0,
+      "screen": 0,
+      "delta": 0,
+      "base": 15,
+      "chosen": 15,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 30.75,
+      "base_tail_ns": 1512040537,
+      "chosen_tail_ns": 1512040537
+    },
+    {
+      "seed": 10872961320,
+      "task": "cap9",
+      "rank": 0,
+      "screen": 0,
+      "delta": 0,
+      "base": 16,
+      "chosen": 16,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 29.68,
+      "base_tail_ns": 2061258470,
+      "chosen_tail_ns": 2061258470
+    },
+    {
+      "seed": 10872961321,
+      "task": "cap9",
+      "rank": 0,
+      "screen": 0,
+      "delta": 0,
+      "base": 14,
+      "chosen": 14,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 29.4,
+      "base_tail_ns": 1639168326,
+      "chosen_tail_ns": 1639168326
+    },
+    {
+      "seed": 10872961322,
+      "task": "cap9",
+      "rank": 0,
+      "screen": 0,
+      "delta": 0,
+      "base": 14,
+      "chosen": 14,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 27.23,
+      "base_tail_ns": 1818120780,
+      "chosen_tail_ns": 1818120780
+    },
+    {
+      "seed": 10872961323,
+      "task": "cap9",
+      "rank": 0,
+      "screen": 0,
+      "delta": 0,
+      "base": 17,
+      "chosen": 17,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 32.86,
+      "base_tail_ns": 1904005135,
+      "chosen_tail_ns": 1904005135
+    },
+    {
+      "seed": 10872961324,
+      "task": "cap9",
+      "rank": 0,
+      "screen": 0,
+      "delta": 0,
+      "base": 16,
+      "chosen": 16,
+      "finish": [
+        "finished",
+        "finished"
+      ],
+      "sample_cpu": 19.87,
+      "base_tail_ns": 1588855996,
+      "chosen_tail_ns": 1588855996
+    }
+  ],
+  "paired": {
+    "mean": -0.125,
+    "median": 0.0,
+    "interval_95": [
+      -0.4375,
+      0.125
+    ],
+    "win_tie_loss": [
+      2,
+      13,
+      1
+    ],
+    "sign_p_two_sided": 1.0
+  },
+  "interval": [
+    -0.4375,
+    0.125
+  ],
+  "screen_cpu": 436.79,
+  "actual_all_cpu": 112.38
+}
