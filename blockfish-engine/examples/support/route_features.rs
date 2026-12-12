@@ -26,9 +26,16 @@ pub(super) fn export(records: Vec<Value>) {
     let joins = std::env::args().nth(1).as_deref() == Some("--nine-joins");
     let scratch = std::env::args().nth(1).as_deref()==Some("--nine-features");
     let spatial = (!scratch && !joins).then(|| SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap());
-    let check: Option<blockfish::ai::nine::Nine> = if scratch {
+    use blockfish::ai::nine::Preview;
+    let mode = std::env::args().nth(2);
+    let check: Option<blockfish::ai::nine::Nine> = if scratch && !matches!(mode.as_deref(), Some("--ordered" | "--sorted")) {
         std::env::args().nth(2).map(|p| serde_json::from_slice(&std::fs::read(p).unwrap()).unwrap())
     } else { None };
+    let preview = match mode.as_deref() {
+        Some("--ordered") => Preview::Ordered,
+        Some("--sorted") => Preview::Sorted,
+        _ => check.as_ref().map_or(Preview::Legacy, |net| net.preview),
+    };
     let shapes = FastShapeTable::jstris_180();
     let mut generator = FastPlaceGen::new();
     for step in records {
@@ -109,7 +116,9 @@ pub(super) fn export(records: Vec<Value>) {
                 if scratch {
                     let mut ids = Vec::new();
                     blockfish::ai::nine::encode(&child,hand,avail,|id| ids.push(id));
-                    candidates.push(json!([child.garbage_rows,ids,check.as_ref().map(|m|m.predict(&child,hand,avail))]));
+                    preview.encode(hold.is_some(), &q[cursor..], |id| ids.push(id));
+                    let score = check.as_ref().map(|m| m.predict_queue(&child, hand, avail, hold.is_some(), &q[cursor..]));
+                    candidates.push(json!([child.garbage_rows,ids,score]));
                     continue;
                 }
                 let model = spatial.as_ref().unwrap();

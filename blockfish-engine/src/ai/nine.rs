@@ -1,8 +1,40 @@
 //! Finite cheese scorer. No spatial model or inherited feature transforms.
 use super::fast::FastBoard;
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Preview {
+    #[default]
+    Legacy,
+    Sorted,
+    Ordered,
+}
+
+impl Preview {
+    // The first unconsumed piece becomes current. Never invent padding or
+    // look past five unconsumed entries in the supplied search branch.
+    pub fn encode(self, held: bool, queue: &[u8], mut emit: impl FnMut(usize)) {
+        if self == Self::Legacy {
+            return;
+        }
+        let n = queue.len().min(5);
+        let mut pieces = [0; 5];
+        pieces[..n].copy_from_slice(&queue[..n]);
+        if self == Self::Sorted {
+            pieces[..n].sort_unstable();
+        }
+        emit(1952 + usize::from(held));
+        for (i, &p) in pieces[..n].iter().enumerate() {
+            debug_assert!(p < 7);
+            emit(1954 + 7 * i + p as usize);
+        }
+    }
+}
+
 #[derive(Debug, serde::Deserialize)]
 pub struct Nine {
+    #[serde(default)]
+    pub preview: Preview,
     pub embeddings: Vec<[f32; 16]>,
     #[serde(skip)]
     pub salt: u64,
@@ -94,12 +126,25 @@ pub fn encode(b: &FastBoard, hand: Option<u8>, avail: u8, mut emit: impl FnMut(u
 
 impl Nine {
     pub fn predict(&self, b: &FastBoard, hand: Option<u8>, avail: u8) -> f32 {
+        self.predict_queue(b, hand, avail, false, &[])
+    }
+
+    pub fn predict_queue(
+        &self,
+        b: &FastBoard,
+        hand: Option<u8>,
+        avail: u8,
+        held: bool,
+        queue: &[u8],
+    ) -> f32 {
         let mut state = [0f32; 16];
-        encode(b, hand, avail, |id| {
+        let mut add = |id: usize| {
             for (a, v) in state.iter_mut().zip(&self.embeddings[id]) {
                 *a += v;
             }
-        });
+        };
+        encode(b, hand, avail, &mut add);
+        self.preview.encode(held, queue, add);
         let mut cost = b.garbage_rows as f32 + state[0];
         for i in 1..16 {
             cost += self.head[i] * state[i] / (1. + state[i].abs());
@@ -127,6 +172,18 @@ impl Nine {
     }
 
     pub fn evaluate(&self, b: &FastBoard, rem: u16, hand: Option<u8>, avail: u8) -> i64 {
+        self.evaluate_queue(b, rem, hand, avail, false, &[])
+    }
+
+    pub fn evaluate_queue(
+        &self,
+        b: &FastBoard,
+        rem: u16,
+        hand: Option<u8>,
+        avail: u8,
+        held: bool,
+        queue: &[u8],
+    ) -> i64 {
         if b.rows >= 20 || (b.rows == 19 && b.data[18] & 0x78 != 0) {
             return 5_000_000;
         }
@@ -134,13 +191,39 @@ impl Nine {
             return -10_000_000 + 5 * b.rows as i64;
         }
         assert_eq!(b.garbage_rows as u16, rem);
-        (100. * self.predict(b, hand, avail)).round() as i64
+        (100. * self.predict_queue(b, hand, avail, held, queue)).round() as i64
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn preview_scope_and_order() {
+        let ids = |mode: Preview, held, q: &[u8]| {
+            let mut v = vec![];
+            mode.encode(held, q, |id| v.push(id));
+            v
+        };
+        let a = &[1, 2, 1, 4, 6, 3];
+        let b = &[2, 1, 1, 4, 6, 0];
+        assert_eq!(ids(Preview::Legacy, true, a), Vec::<usize>::new());
+        assert_eq!(ids(Preview::Sorted, true, a), ids(Preview::Sorted, true, b));
+        assert_ne!(
+            ids(Preview::Ordered, true, a),
+            ids(Preview::Ordered, true, b)
+        );
+        assert_eq!(
+            ids(Preview::Ordered, true, a),
+            ids(Preview::Ordered, true, &a[..5])
+        );
+        assert_eq!(
+            ids(Preview::Ordered, false, &a[..2]),
+            vec![1952, 1955, 1963]
+        );
+        assert_eq!(ids(Preview::Sorted, true, &[]), vec![1953]);
+    }
+
     #[test]
     fn full_stack_and_deep_hole() {
         let mut b = FastBoard::empty();
@@ -171,6 +254,7 @@ mod tests {
         let mut net = Nine {
             embeddings: vec![[0.; 16]; SIZE],
             head: [0.; 16],
+            preview: Preview::Legacy,
             salt: 0,
             extra_worlds: 0,
         };

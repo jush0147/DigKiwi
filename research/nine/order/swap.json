@@ -1,0 +1,21 @@
+{
+  "count": 1629,
+  "original": {
+    "hit": 1058,
+    "changed": 0,
+    "mae": 1.3334133468872478,
+    "mean_max_shift": 0.0
+  },
+  "sorted": {
+    "hit": 1060,
+    "changed": 0,
+    "mae": 1.3108517339875025,
+    "mean_max_shift": 0.0
+  },
+  "ordered": {
+    "hit": 1067,
+    "changed": 27,
+    "mae": 1.3254051858089302,
+    "mean_max_shift": 0.21687676088439678
+  }
+}

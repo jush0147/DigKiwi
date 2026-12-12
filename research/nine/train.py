@@ -29,7 +29,7 @@ def routes():
     return games
 
 
-def data(games,expected=(523,603)):
+def data(games,expected=(523,603),feature_args=()):
     counts = Counter(g["index"] for g in games)
     assert (len(counts),len(games))==expected
     payload,idx,weight,target = [],[],[],[]
@@ -42,7 +42,7 @@ def data(games,expected=(523,603)):
             target.append(r["pieces"]-t-1)
     x,g,y,ptr,starts = [],[],[],[0],[0]
     for t in range(0,len(payload),128):
-        raw = subprocess.check_output([binary,"--nine-features"],input=b"\n".join(payload[t:t+128]))
+        raw = subprocess.check_output([binary,"--nine-features",*feature_args],input=b"\n".join(payload[t:t+128]))
         for j,options in map(json.loads,raw.splitlines()):
             y.append(len(g)+j)
             for garbage,ids,score in options:

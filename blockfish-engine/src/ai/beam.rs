@@ -2376,12 +2376,14 @@ impl BeamSearcher {
         rem_g: u16,
         in_hand: Option<u8>,
         avail_mask: u8,
+        _held: bool,
+        _queue: &[u8],
         end_w: &EvalWeights,
         cfg: &BeamConfig,
     ) -> i64 {
         #[cfg(feature = "zero-profile")]
         if let Some(net) = &cfg.nine {
-            return net.evaluate(board, rem_g, in_hand, avail_mask);
+            return net.evaluate_queue(board, rem_g, in_hand, avail_mask, _held, _queue);
         }
         let score = if let Some(ref sm) = cfg.spatial_model {
             if let Some(ref sm2) = cfg.spatial_model_2 {
@@ -2442,7 +2444,7 @@ impl BeamSearcher {
 
         let in_hand0 = Self::hand_piece(held0, qc0, world_q);
         let avail0 = Self::avail_mask_from_q(held0, qc0, world_q, end_bag);
-        let sc0 = 100 + Self::eval_endgame_state(&b0, rem0, in_hand0, avail0, end_w, cfg);
+        let sc0 = 100 + Self::eval_endgame_state(&b0, rem0, in_hand0, avail0, held0.is_some(), &world_q[qc0..], end_w, cfg);
 
         let ds0_u = (ds0 as usize).min(target_ds);
         let mut buckets: [Vec<BeamNode>; 10] = Default::default();
@@ -2591,7 +2593,7 @@ impl BeamSearcher {
                         let in_hand2 = Self::hand_piece(new_held, next_qc, world_q);
                         let avail2 = Self::avail_mask_from_q(new_held, next_qc, world_q, end_bag);
                         let sc = (np as i64) * 100
-                            + Self::eval_endgame_state(&b2, rem2, in_hand2, avail2, end_w, cfg);
+                            + Self::eval_endgame_state(&b2, rem2, in_hand2, avail2, new_held.is_some(), &world_q[next_qc..], end_w, cfg);
                         evals += 1;
 
                         let out_node = BeamNode {
@@ -2720,7 +2722,7 @@ impl BeamSearcher {
             };
             let in_hand = Self::hand_piece(held, qc, q);
             let avail = Self::avail_mask_from_q(held, qc, q, bag_mask);
-            let sc = 100 + Self::eval_endgame_state(&b, rem_g, in_hand, avail, &end_w, cfg);
+            let sc = 100 + Self::eval_endgame_state(&b, rem_g, in_hand, avail, held.is_some(), &q[qc..], &end_w, cfg);
             nodes_evaluated += 1;
             #[cfg(feature = "zero-profile")]
             if let Some(scores) = &mut direct {
@@ -2896,7 +2898,7 @@ impl BeamSearcher {
                             let in_hand = Self::hand_piece(held, next_qc, q);
                             let avail = Self::avail_mask_from_q(held, next_qc, q, bag_mask);
                             let sc = (np as i64) * 100
-                                + Self::eval_endgame_state(&b, rem_g, in_hand, avail, &end_w, cfg);
+                                + Self::eval_endgame_state(&b, rem_g, in_hand, avail, held.is_some(), &q[next_qc..], &end_w, cfg);
                             nodes_evaluated += 1;
 
                             let ri = node.first_idx as usize;
