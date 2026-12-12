@@ -678,11 +678,11 @@ fn probe(args: &[String], model: Arc<SpatialValueModel>) {
     assert_eq!(
         args.len(),
         3,
-        "full_cheese --probe <A|B|C|worlds9> <observations.json>"
+        "full_cheese --probe <A|B|C|worlds9|imitate9> <observations.json>"
     );
     let scope = &args[1];
     let probes: Vec<Probe> = serde_json::from_slice(&fs::read(&args[2]).unwrap()).unwrap();
-    let worlds = scope == "worlds9";
+    let worlds = matches!(scope.as_str(), "worlds9" | "imitate9");
     let mut config = search_config(model, if worlds { "screen" } else { "formal" });
     if !worlds {
         config.garbage_planning = garbage_planning(Some(scope));
@@ -719,7 +719,11 @@ fn probe(args: &[String], model: Arc<SpatialValueModel>) {
         };
         if worlds {
             assert!(!hold_committed && obs.garbage == remaining as usize);
-            finite9_rank::probe_worlds(&mut engine, &snapshot, ctx, &shapes, &id);
+            if scope == "imitate9" {
+                finite9_rank::imitate(&snapshot, remaining, &shapes, &id);
+            } else {
+                finite9_rank::probe_worlds(&mut engine, &snapshot, ctx, &shapes, &id);
+            }
             continue;
         }
         let (result, search) = search_profile::measure(|| {

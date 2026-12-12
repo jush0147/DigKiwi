@@ -50,6 +50,7 @@ const COLUMNS: [&str; DIM] = [
 #[derive(Deserialize)]
 pub(super) struct Head {
     columns: Vec<String>,
+    imitation_gap: Option<f64>,
     weights: [f64; DIM],
     intervention_margin: f64,
     future_columns: Option<Vec<String>>,
@@ -412,7 +413,7 @@ impl Head {
         let Some(base) = result else {
             return (None, None);
         };
-        if g < MIN_GARBAGE
+        if (g < MIN_GARBAGE && self.imitation_gap.is_none())
             || base.rating <= KNOWN_FINISH
             || (ai.beam_config.endgame_solver && ctx.remaining_garbage == Some(g))
         {
@@ -426,7 +427,7 @@ impl Head {
             let first = next_dig_features(snapshot, board, candidates[0].action.best_place, shapes);
             (weights, first, board)
         });
-        let rating_gaps = self.close_race.as_ref().map(|_| {
+        let rating_gaps = (self.close_race.is_some() || self.imitation_gap.is_some()).then(|| {
             let best = candidates[0].action.rating;
             candidates
                 .iter()
@@ -466,6 +467,10 @@ impl Head {
                     .zip(self.weights)
                     .map(|((&feature, before), weight)| (feature - before) * weight)
                     .sum();
+                if let Some(scale) = self.imitation_gap {
+                    let gap = row.action.rating - candidates[0].action.rating;
+                    return base_delta + scale * gap.max(0) as f64;
+                }
                 if let (Some(rule), Some(gaps)) = (&self.close_race, &rating_gaps) {
                     return rule.score(gaps[i], base_delta);
                 }
@@ -906,6 +911,14 @@ pub(super) fn play_ranked(args: &[String], model: Arc<SpatialValueModel>) {
         assert_eq!(head.columns, COLUMNS);
         assert!(head.intervention_margin.is_finite() && head.intervention_margin >= 0.0);
         assert!(head.weights.iter().all(|x| x.is_finite()));
+        if let Some(scale) = head.imitation_gap {
+            assert!(scale.is_finite() && scale > 0. && head.weights[0] == 0.);
+            assert!(
+                head.world_weights.is_none()
+                    && head.close_race.is_none()
+                    && head.future_weights.is_none()
+            );
+        }
         if let Some(w) = head.world_weights {
             assert!(cfg!(feature = "research-profile") && profile == "screen");
             assert!(head.close_race.is_none() && head.future_weights.is_none());
@@ -1380,4 +1393,39 @@ fn frontier_counts_distinct_reserves_only_at_best_dig_depth() {
         ..first
     });
     assert_eq!(frontier_stats(&group), [1, 0, 4, 3, 2]);
+}
+
+// Offline choice sets. Match recorded moves by occupancy and Hold in Python.
+// No state beyond the observed queue enters the feature extractor.
+#[cfg(feature = "research-profile")]
+pub(super) fn imitate(snap: &Snapshot, g: u16, shapes: &FastShapeTable, id: &str) {
+    let board = FastBoard::from_basic_matrix(&snap.matrix, g);
+    let current = color_to_idx(snap.queue[0]) as u8;
+    let reserve = color_to_idx(snap.hold.unwrap_or(snap.queue[1])) as u8;
+    let mut places = Vec::new();
+    FastPlaceGen::new().generate_for_state(
+        shapes,
+        &board,
+        Some(current),
+        Some(reserve),
+        &mut places,
+    );
+    let rows: Vec<_> = places
+        .into_iter()
+        .map(|fp| {
+            let mut after = board;
+            let o = &shapes.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
+            after.place_and_sift(o, fp.norm_i, fp.norm_j);
+            let bits: Vec<_> = after.data[..after.rows as usize]
+                .iter()
+                .map(|r| r & 0x3ff)
+                .collect();
+            (
+                fp.did_hold,
+                bits,
+                feature_vector(snap, board, fp, shapes, 0),
+            )
+        })
+        .collect();
+    println!("{}", serde_json::to_string(&(id, rows)).unwrap());
 }

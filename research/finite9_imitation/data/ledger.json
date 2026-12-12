@@ -1,0 +1,34 @@
+{
+  "games": {
+    "uniform": {
+      "locks": 0,
+      "normal": -3,
+      "residue": 30,
+      "first_dug": 15,
+      "first_hold": 4
+    },
+    "elite": {
+      "locks": 1,
+      "normal": -3,
+      "residue": 34,
+      "first_dug": 14,
+      "first_hold": 4
+    }
+  },
+  "pure": {
+    "only": {
+      "locks": 18,
+      "normal": 4,
+      "residue": 32,
+      "first_dug": 15,
+      "first_hold": 0
+    },
+    "uniform": {
+      "locks": 9,
+      "normal": 1,
+      "residue": 26,
+      "first_dug": 15,
+      "first_hold": -1
+    }
+  }
+}
