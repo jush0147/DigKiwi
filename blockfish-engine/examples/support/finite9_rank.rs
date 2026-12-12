@@ -57,6 +57,7 @@ pub(super) struct Head {
     lock_window: Option<[usize; 2]>,
     pub(super) max_switches: Option<usize>,
     close_race: Option<CloseRace>,
+    world_weights: Option<[f64; 6]>,
 }
 
 // Ratings may originate in different search stages. This is an empirical
@@ -85,6 +86,8 @@ pub(super) struct DecisionLog {
     predicted_deltas: Vec<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     rating_gaps: Option<Vec<i64>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    world_inputs: Option<Vec<Option<[f64; 6]>>>,
 }
 
 pub(super) struct Candidate {
@@ -398,7 +401,15 @@ impl Head {
         shapes: &FastShapeTable,
     ) -> (Option<BeamResult>, Option<DecisionLog>) {
         let g = ctx.garbage_rows.expect("visible count");
-        let Some(base) = ai.search_with_ctx(snapshot, ctx) else {
+        #[cfg(feature = "research-profile")]
+        let (result, trace) = if self.world_weights.is_some() {
+            blockfish::ai::search_profile::trace_roots(|| ai.search_with_ctx(snapshot, ctx))
+        } else {
+            (ai.search_with_ctx(snapshot, ctx), Default::default())
+        };
+        #[cfg(not(feature = "research-profile"))]
+        let result = ai.search_with_ctx(snapshot, ctx);
+        let Some(base) = result else {
             return (None, None);
         };
         if g < MIN_GARBAGE
@@ -422,10 +433,32 @@ impl Head {
                 .map(|c| c.action.rating - best)
                 .collect::<Vec<_>>()
         });
+        #[cfg(feature = "research-profile")]
+        let world_inputs = self.world_weights.map(|_| {
+            candidates
+                .iter()
+                .map(|other| {
+                    let (u, x) = sampled_costs(&trace, &candidates[0])?;
+                    let (v, y) = sampled_costs(&trace, other)?;
+                    world_features(
+                        other.action.rating - candidates[0].action.rating,
+                        u,
+                        v,
+                        x,
+                        y,
+                    )
+                })
+                .collect::<Vec<_>>()
+        });
+        #[cfg(not(feature = "research-profile"))]
+        let world_inputs: Option<Vec<Option<[f64; 6]>>> = None;
         let deltas: Vec<f64> = candidates
             .iter()
             .enumerate()
             .map(|(i, row)| {
+                if let (Some(w), Some(values)) = (self.world_weights, &world_inputs) {
+                    return values[i].map_or(0., |x| x.iter().zip(w).map(|(a, b)| a * b).sum());
+                }
                 let base_delta: f64 = row
                     .features
                     .iter()
@@ -465,6 +498,7 @@ impl Head {
                 chosen_rank: chosen,
                 predicted_deltas: deltas,
                 rating_gaps,
+                world_inputs,
             }),
         )
     }
@@ -808,6 +842,11 @@ pub(super) fn play_ranked(args: &[String], model: Arc<SpatialValueModel>) {
         assert_eq!(head.columns, COLUMNS);
         assert!(head.intervention_margin.is_finite() && head.intervention_margin >= 0.0);
         assert!(head.weights.iter().all(|x| x.is_finite()));
+        if let Some(w) = head.world_weights {
+            assert!(cfg!(feature = "research-profile") && profile == "screen");
+            assert!(head.close_race.is_none() && head.future_weights.is_none());
+            assert!(w.iter().all(|x| x.is_finite()));
+        }
         if let Some(rule) = &head.close_race {
             assert!(head.future_weights.is_none() && rule.exclusive_limit > 1);
             assert!(rule.intercept.is_finite() && rule.slope.is_finite());
@@ -854,7 +893,7 @@ pub(super) fn label_context(args: &[String], model: Arc<SpatialValueModel>) {
             rank.parse::<usize>().unwrap()
         };
         let offset = args[7].parse::<usize>().unwrap();
-        assert!(route || (origin_suffix.is_some() && (1..SHORTLIST).contains(&rank)));
+        assert!(route || (1..SHORTLIST).contains(&rank));
         assert!((64..=10_000).contains(&offset));
         (rank, offset)
     });
@@ -862,7 +901,7 @@ pub(super) fn label_context(args: &[String], model: Arc<SpatialValueModel>) {
     if route {
         assert!(origin_suffix.is_none() && validation.is_some() && (1..=10).contains(&lock));
     } else {
-        assert!((2..=6).contains(&lock));
+        assert!((1..=6).contains(&lock));
     }
     assert!(if validation.is_some() {
         (1..=8).contains(&worlds)
@@ -908,7 +947,9 @@ pub(super) fn label_context(args: &[String], model: Arc<SpatialValueModel>) {
         let future_seeds: Vec<_> = (offset + 1..=offset + worlds)
             .map(|i| {
                 origin_suffix
-                    .or(route.then_some(0xabbacafe97201354))
+                    // With an actual prefix, a validation rank requests new
+                    // suffixes only after the observed decision point.
+                    .or(validation.is_some().then_some(0xabbacafe97201354))
                     .map(|origin| {
                         origin.rotate_left(19)
                             ^ seed.rotate_right(9)
@@ -1012,4 +1053,88 @@ fn close_race_excludes_ties_and_out_of_band_scores() {
     }
     assert_eq!(rule.score(1, -1.0), -0.25);
     assert_eq!(rule.score(99, -1.0), 48.75);
+}
+
+#[cfg(feature = "research-profile")]
+fn sampled_costs<'a>(
+    trace: &'a blockfish::ai::search_profile::RootTrace,
+    candidate: &Candidate,
+) -> Option<(i64, &'a [i64])> {
+    trace
+        .world_scores
+        .iter()
+        .find(|(p, _, _)| same_place(*p, candidate.action.best_place))
+        .map(|(_, prior, scores)| (*prior, scores.as_slice()))
+}
+
+#[cfg(feature = "research-profile")]
+pub(super) fn probe_worlds(
+    ai: &mut FastAI,
+    snap: &Snapshot,
+    ctx: GameContext,
+    shapes: &FastShapeTable,
+    id: &str,
+) {
+    let (base, trace) =
+        blockfish::ai::search_profile::trace_roots(|| ai.search_with_ctx(snap, ctx));
+    let candidates = shortlist(
+        ai,
+        snap,
+        ctx.garbage_rows.unwrap(),
+        shapes,
+        base.unwrap(),
+        SHORTLIST,
+    );
+    let rows: Vec<_> = candidates
+        .iter()
+        .map(|c| {
+            let inputs: Vec<_> = c.action.inputs.iter().map(|i| format!("{:?}", i)).collect();
+            serde_json::json!({
+                "rating": c.action.rating,
+                "inputs": inputs,
+                "sampled": sampled_costs(&trace,c),
+            })
+        })
+        .collect();
+    println!("{}", serde_json::json!({"id":id,"candidates":rows}));
+}
+
+// Preserve common world order until the paired differences have been formed.
+// Exclude sentinel costs for solved / unreachable leaves from regression.
+#[cfg(feature = "research-profile")]
+fn world_features(gap: i64, u: i64, v: i64, x: &[i64], y: &[i64]) -> Option<[f64; 6]> {
+    if x.len() != 4
+        || y.len() != 4
+        || x.iter()
+            .chain(y)
+            .chain([&u, &v])
+            .any(|n| n.unsigned_abs() >= 100_000)
+    {
+        return None;
+    }
+    let mut d = [0_i64; 4];
+    for i in 0..4 {
+        d[i] = y[i] - x[i];
+    }
+    d.sort_unstable();
+    Some([
+        gap as f64 / 100.,
+        (v - u) as f64 / 100.,
+        d.iter().sum::<i64>() as f64 / 400.,
+        (d[1] + d[2]) as f64 / 200.,
+        d.iter().map(|z| z.signum()).sum::<i64>() as f64 / 4.,
+        (y.iter().max()? - x.iter().max()?) as f64 / 100.,
+    ])
+}
+
+#[cfg(all(test, feature = "research-profile"))]
+#[test]
+fn paired_features_preserve_order_and_reverse() {
+    let x = [100, 200, 300, 400];
+    let y = [210, 110, 330, 400];
+    let a = world_features(32, 50, 80, &x, &y).unwrap();
+    assert_eq!(a, [0.32, 0.3, 0.125, 0.15, 0.25, 0.]);
+    assert_eq!(world_features(-32, 80, 50, &y, &x).unwrap(), a.map(|v| -v));
+    assert!(world_features(1, 1, 1, &x, &y[..3]).is_none());
+    assert!(world_features(1, 1, 1, &x, &[0, 0, 0, -14999100]).is_none());
 }

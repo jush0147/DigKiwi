@@ -678,12 +678,15 @@ fn probe(args: &[String], model: Arc<SpatialValueModel>) {
     assert_eq!(
         args.len(),
         3,
-        "full_cheese --probe <A|B|C> <observations.json>"
+        "full_cheese --probe <A|B|C|worlds9> <observations.json>"
     );
     let scope = &args[1];
     let probes: Vec<Probe> = serde_json::from_slice(&fs::read(&args[2]).unwrap()).unwrap();
-    let mut config = search_config(model, "formal");
-    config.garbage_planning = garbage_planning(Some(scope));
+    let worlds = scope == "worlds9";
+    let mut config = search_config(model, if worlds { "screen" } else { "formal" });
+    if !worlds {
+        config.garbage_planning = garbage_planning(Some(scope));
+    }
     let mut engine = FastAI::new(config);
     let shapes = FastShapeTable::jstris_180();
 
@@ -714,6 +717,11 @@ fn probe(args: &[String], model: Arc<SpatialValueModel>) {
             remaining_garbage: Some(remaining),
             next_bag_mask: Some(obs.bag_mask),
         };
+        if worlds {
+            assert!(!hold_committed && obs.garbage == remaining as usize);
+            finite9_rank::probe_worlds(&mut engine, &snapshot, ctx, &shapes, &id);
+            continue;
+        }
         let (result, search) = search_profile::measure(|| {
             if hold_committed {
                 engine.search_after_hold(&snapshot, ctx)

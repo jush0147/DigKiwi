@@ -1685,6 +1685,10 @@ impl BeamSearcher {
                         sum_w += w_sc;
                         w_scores[w] = w_sc;
                     }
+                    #[cfg(feature = "research-profile")]
+                    super::search_profile::roots(|trace| {
+                        trace.world_scores.push((fp, fine_roots[ai].1, w_scores[..w_cnt].to_vec()));
+                    });
                     if let Some(split) = hold_split.as_mut() {
                         let half = w_cnt / 2;
                         split[ai] = [w_scores[..half].iter().sum(), w_scores[half..w_cnt].iter().sum()];
