@@ -1,0 +1,924 @@
+{
+  "original": {
+    "base": {
+      "n": 24,
+      "avg": 15.666666666666666,
+      "hist": {
+        "16": 4,
+        "15": 4,
+        "17": 4,
+        "13": 4,
+        "18": 2,
+        "14": 4,
+        "19": 1,
+        "21": 1
+      },
+      "finish": {
+        "finished": 24
+      },
+      "left": {
+        "12": 0,
+        "13": 4,
+        "14": 8
+      },
+      "cpu": 60.36,
+      "peak_kib": 7280,
+      "nodes": 10338823
+    },
+    "alternative": {
+      "n": 24,
+      "avg": 15.583333333333334,
+      "hist": {
+        "18": 2,
+        "15": 4,
+        "14": 4,
+        "13": 5,
+        "16": 3,
+        "20": 2,
+        "19": 1,
+        "17": 1,
+        "21": 1,
+        "12": 1
+      },
+      "finish": {
+        "finished": 24
+      },
+      "left": {
+        "12": 1,
+        "13": 6,
+        "14": 10
+      },
+      "cpu": 39.28,
+      "peak_kib": 6660,
+      "nodes": 11014375
+    },
+    "delta_hist": {
+      "2": 1,
+      "0": 11,
+      "-1": 3,
+      "-2": 4,
+      "-4": 1,
+      "1": 2,
+      "3": 1,
+      "6": 1
+    }
+  },
+  "original_paired": {
+    "mean": -0.08333333333333333,
+    "median": 0.0,
+    "interval_95": [
+      -0.7916666666666666,
+      0.7083333333333334
+    ],
+    "win_tie_loss": [
+      8,
+      11,
+      5
+    ],
+    "sign_p_two_sided": 0.5810546875
+  },
+  "actual_deltas": [
+    2,
+    0,
+    -1,
+    -2,
+    -4,
+    0,
+    0,
+    -2,
+    0,
+    1,
+    3,
+    -1,
+    0,
+    -2,
+    0,
+    1,
+    0,
+    0,
+    6,
+    -1,
+    0,
+    -2,
+    0,
+    0
+  ],
+  "paired": {
+    "base": {
+      "n": 72,
+      "avg": 16.333333333333332,
+      "hist": {
+        "15": 8,
+        "14": 16,
+        "17": 7,
+        "16": 11,
+        "18": 10,
+        "12": 1,
+        "13": 5,
+        "19": 8,
+        "21": 1,
+        "20": 2,
+        "22": 2,
+        "23": 1
+      },
+      "finish": {
+        "finished": 72
+      },
+      "left": {
+        "12": 1,
+        "13": 6,
+        "14": 22
+      },
+      "cpu": 194.95,
+      "peak_kib": 7300,
+      "nodes": 33079388
+    },
+    "alternative": {
+      "n": 72,
+      "avg": 16.125,
+      "hist": {
+        "17": 11,
+        "15": 15,
+        "16": 11,
+        "18": 5,
+        "14": 11,
+        "12": 1,
+        "13": 7,
+        "19": 3,
+        "21": 3,
+        "20": 3,
+        "23": 2
+      },
+      "finish": {
+        "finished": 72
+      },
+      "left": {
+        "12": 1,
+        "13": 8,
+        "14": 19
+      },
+      "cpu": 172.39,
+      "peak_kib": 7732,
+      "nodes": 30466668
+    },
+    "delta_hist": {
+      "2": 4,
+      "1": 12,
+      "-2": 8,
+      "-1": 10,
+      "0": 29,
+      "-3": 4,
+      "3": 2,
+      "-4": 2,
+      "5": 1
+    }
+  },
+  "selected": [
+    12913915004,
+    12964832005
+  ],
+  "extra": {
+    "base": {
+      "n": 20,
+      "avg": 16.5,
+      "hist": {
+        "14": 3,
+        "15": 4,
+        "16": 3,
+        "13": 1,
+        "19": 3,
+        "18": 5,
+        "20": 1
+      },
+      "finish": {
+        "finished": 20
+      },
+      "left": {
+        "12": 0,
+        "13": 1,
+        "14": 4
+      },
+      "cpu": 62.38,
+      "peak_kib": 7256,
+      "nodes": 10627881
+    },
+    "alternative": {
+      "n": 20,
+      "avg": 15.8,
+      "hist": {
+        "14": 6,
+        "15": 3,
+        "13": 1,
+        "16": 4,
+        "19": 2,
+        "18": 4
+      },
+      "finish": {
+        "finished": 20
+      },
+      "left": {
+        "12": 0,
+        "13": 1,
+        "14": 7
+      },
+      "cpu": 56.13,
+      "peak_kib": 7712,
+      "nodes": 9682215
+    },
+    "delta_hist": {
+      "0": 8,
+      "-2": 4,
+      "2": 1,
+      "-1": 2,
+      "-3": 2,
+      "1": 1,
+      "3": 1,
+      "-4": 1
+    }
+  },
+  "events": [
+    {
+      "seed": 12913915001,
+      "task": "fresh9",
+      "lock": 1,
+      "visible": 9,
+      "kind": "placement",
+      "holds": [
+        true,
+        true
+      ],
+      "dug": [
+        0,
+        0
+      ],
+      "pimc": 4,
+      "actual_delta": 2,
+      "d": [
+        2,
+        1,
+        -2,
+        -2,
+        -1,
+        2
+      ],
+      "screen": 0.3333333333333333,
+      "validation": -0.3333333333333333,
+      "avg": 0,
+      "meet_after": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 12913915002,
+      "task": "fresh9",
+      "lock": 4,
+      "visible": 7,
+      "kind": "hold",
+      "holds": [
+        true,
+        false
+      ],
+      "dug": [
+        0,
+        0
+      ],
+      "pimc": 4,
+      "actual_delta": -1,
+      "d": [
+        -1,
+        -2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "screen": -0.6666666666666666,
+      "validation": 0.6666666666666666,
+      "avg": 0,
+      "meet_after": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 12964832002,
+      "task": "cap9",
+      "lock": 7,
+      "visible": 5,
+      "kind": "placement",
+      "holds": [
+        true,
+        true
+      ],
+      "dug": [
+        0,
+        0
+      ],
+      "pimc": 0,
+      "actual_delta": -2,
+      "d": [
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        0
+      ],
+      "screen": -0.3333333333333333,
+      "validation": -0.3333333333333333,
+      "avg": -0.3333333333333333,
+      "meet_after": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 12913915003,
+      "task": "fresh9",
+      "lock": 1,
+      "visible": 9,
+      "kind": "hold",
+      "holds": [
+        true,
+        false
+      ],
+      "dug": [
+        0,
+        1
+      ],
+      "pimc": 4,
+      "actual_delta": -4,
+      "d": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "screen": 0,
+      "validation": 0,
+      "avg": 0,
+      "meet_after": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "seed": 12913915004,
+      "task": "fresh9",
+      "lock": 3,
+      "visible": 8,
+      "kind": "placement",
+      "holds": [
+        true,
+        true
+      ],
+      "dug": [
+        0,
+        0
+      ],
+      "pimc": 4,
+      "actual_delta": 0,
+      "d": [
+        0,
+        -3,
+        -1,
+        0,
+        0,
+        -2
+      ],
+      "screen": -1.3333333333333333,
+      "validation": -0.6666666666666666,
+      "avg": -1,
+      "meet_after": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "confirm": [
+        0,
+        0,
+        0,
+        -2,
+        2,
+        -1,
+        0,
+        -2,
+        -2,
+        0
+      ],
+      "confirm_stats": {
+        "mean": -0.5,
+        "median": 0.0,
+        "interval_95": [
+          -1.2,
+          0.3
+        ],
+        "win_tie_loss": [
+          4,
+          5,
+          1
+        ],
+        "sign_p_two_sided": 0.375
+      }
+    },
+    {
+      "seed": 12964832004,
+      "task": "cap9",
+      "lock": 1,
+      "visible": 9,
+      "kind": "hold",
+      "holds": [
+        true,
+        false
+      ],
+      "dug": [
+        0,
+        0
+      ],
+      "pimc": 4,
+      "actual_delta": -2,
+      "d": [
+        -2,
+        1,
+        0,
+        -2,
+        -1,
+        0
+      ],
+      "screen": -0.3333333333333333,
+      "validation": -1,
+      "avg": -0.6666666666666666,
+      "meet_after": [
+        null,
+        null,
+        3,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 12964832005,
+      "task": "cap9",
+      "lock": 1,
+      "visible": 9,
+      "kind": "placement",
+      "holds": [
+        false,
+        false
+      ],
+      "dug": [
+        0,
+        0
+      ],
+      "pimc": 4,
+      "actual_delta": 1,
+      "d": [
+        -1,
+        -1,
+        -3,
+        -2,
+        -3,
+        2
+      ],
+      "screen": -1.6666666666666667,
+      "validation": -1,
+      "avg": -1.3333333333333333,
+      "meet_after": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "confirm": [
+        -3,
+        1,
+        0,
+        0,
+        -1,
+        -2,
+        0,
+        3,
+        -3,
+        -4
+      ],
+      "confirm_stats": {
+        "mean": -0.9,
+        "median": -0.5,
+        "interval_95": [
+          -2.1,
+          0.3
+        ],
+        "win_tie_loss": [
+          5,
+          3,
+          2
+        ],
+        "sign_p_two_sided": 0.453125
+      }
+    },
+    {
+      "seed": 12913915006,
+      "task": "fresh9",
+      "lock": 1,
+      "visible": 9,
+      "kind": "hold",
+      "holds": [
+        true,
+        false
+      ],
+      "dug": [
+        1,
+        0
+      ],
+      "pimc": 4,
+      "actual_delta": 3,
+      "d": [
+        3,
+        0,
+        -4,
+        0,
+        0,
+        1
+      ],
+      "screen": -0.3333333333333333,
+      "validation": 0.3333333333333333,
+      "avg": 0,
+      "meet_after": [
+        null,
+        4,
+        null,
+        null,
+        4,
+        null
+      ]
+    },
+    {
+      "seed": 12964832006,
+      "task": "cap9",
+      "lock": 4,
+      "visible": 8,
+      "kind": "placement",
+      "holds": [
+        false,
+        false
+      ],
+      "dug": [
+        0,
+        1
+      ],
+      "pimc": 4,
+      "actual_delta": -1,
+      "d": [
+        1,
+        2,
+        -1,
+        1,
+        -4,
+        -2
+      ],
+      "screen": 0.6666666666666666,
+      "validation": -1.6666666666666667,
+      "avg": -0.5,
+      "meet_after": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 12913915007,
+      "task": "fresh9",
+      "lock": 1,
+      "visible": 9,
+      "kind": "hold",
+      "holds": [
+        true,
+        false
+      ],
+      "dug": [
+        0,
+        1
+      ],
+      "pimc": 4,
+      "actual_delta": 0,
+      "d": [
+        1,
+        1,
+        -1,
+        0,
+        0,
+        -3
+      ],
+      "screen": 0.3333333333333333,
+      "validation": -1,
+      "avg": -0.3333333333333333,
+      "meet_after": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 12964832007,
+      "task": "cap9",
+      "lock": 2,
+      "visible": 9,
+      "kind": "hold",
+      "holds": [
+        true,
+        false
+      ],
+      "dug": [
+        0,
+        0
+      ],
+      "pimc": 4,
+      "actual_delta": -2,
+      "d": [
+        3,
+        0,
+        1,
+        0,
+        1,
+        5
+      ],
+      "screen": 1.3333333333333333,
+      "validation": 2,
+      "avg": 1.6666666666666667,
+      "meet_after": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 12913915008,
+      "task": "fresh9",
+      "lock": 2,
+      "visible": 8,
+      "kind": "hold",
+      "holds": [
+        true,
+        false
+      ],
+      "dug": [
+        1,
+        0
+      ],
+      "pimc": 4,
+      "actual_delta": 0,
+      "d": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "screen": 0,
+      "validation": 0,
+      "avg": 0,
+      "meet_after": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "seed": 12964832008,
+      "task": "cap9",
+      "lock": 1,
+      "visible": 9,
+      "kind": "placement",
+      "holds": [
+        false,
+        false
+      ],
+      "dug": [
+        1,
+        0
+      ],
+      "pimc": 4,
+      "actual_delta": 1
+    },
+    {
+      "seed": 12913915009,
+      "task": "fresh9",
+      "lock": 7,
+      "visible": 5,
+      "kind": "placement",
+      "holds": [
+        false,
+        false
+      ],
+      "dug": [
+        0,
+        0
+      ],
+      "pimc": 0,
+      "actual_delta": 0
+    },
+    {
+      "seed": 12913915010,
+      "task": "fresh9",
+      "lock": 1,
+      "visible": 9,
+      "kind": "hold",
+      "holds": [
+        false,
+        true
+      ],
+      "dug": [
+        0,
+        1
+      ],
+      "pimc": 4,
+      "actual_delta": 6
+    },
+    {
+      "seed": 12964832010,
+      "task": "cap9",
+      "lock": 1,
+      "visible": 9,
+      "kind": "placement",
+      "holds": [
+        true,
+        true
+      ],
+      "dug": [
+        0,
+        1
+      ],
+      "pimc": 4,
+      "actual_delta": -1
+    },
+    {
+      "seed": 12964832011,
+      "task": "cap9",
+      "lock": 2,
+      "visible": 8,
+      "kind": "hold",
+      "holds": [
+        false,
+        true
+      ],
+      "dug": [
+        0,
+        1
+      ],
+      "pimc": 4,
+      "actual_delta": -2
+    },
+    {
+      "seed": 12913915012,
+      "task": "fresh9",
+      "lock": 1,
+      "visible": 9,
+      "kind": "placement",
+      "holds": [
+        false,
+        false
+      ],
+      "dug": [
+        0,
+        0
+      ],
+      "pimc": 4,
+      "actual_delta": 0
+    },
+    {
+      "seed": 12964832012,
+      "task": "cap9",
+      "lock": 3,
+      "visible": 8,
+      "kind": "hold",
+      "holds": [
+        true,
+        false
+      ],
+      "dug": [
+        0,
+        0
+      ],
+      "pimc": 4,
+      "actual_delta": 0
+    }
+  ],
+  "all_summary": {
+    "n": 12,
+    "screen": -0.16666666666666669,
+    "validation": -0.25,
+    "paired": {
+      "mean": -0.20833333333333331,
+      "median": -0.16666666666666666,
+      "interval_95": [
+        -0.5694444444444444,
+        0.20833333333333337
+      ],
+      "win_tie_loss": [
+        6,
+        5,
+        1
+      ],
+      "sign_p_two_sided": 0.125
+    },
+    "meet": 15
+  },
+  "hold_summary": {
+    "n": 7,
+    "screen": 0.047619047619047616,
+    "validation": 0.14285714285714285,
+    "paired": {
+      "mean": 0.09523809523809526,
+      "median": 0,
+      "interval_95": [
+        -0.3333333333333333,
+        0.6666666666666667
+      ],
+      "win_tie_loss": [
+        2,
+        4,
+        1
+      ],
+      "sign_p_two_sided": 1.0
+    },
+    "meet": 15
+  },
+  "placement_summary": {
+    "n": 5,
+    "screen": -0.4666666666666667,
+    "validation": -0.8,
+    "paired": {
+      "mean": -0.6333333333333333,
+      "median": -0.5,
+      "interval_95": [
+        -1.0666666666666667,
+        -0.23333333333333334
+      ],
+      "win_tie_loss": [
+        4,
+        1,
+        0
+      ],
+      "sign_p_two_sided": 0.125
+    },
+    "meet": 0
+  },
+  "selected_summary": {
+    "n": 2,
+    "screen": -1.5,
+    "validation": -0.8333333333333333,
+    "paired": {
+      "mean": -1.1666666666666665,
+      "median": -1.1666666666666665,
+      "interval_95": [
+        -1.3333333333333333,
+        -1
+      ],
+      "win_tie_loss": [
+        2,
+        0,
+        0
+      ],
+      "sign_p_two_sided": 0.5
+    },
+    "meet": 0
+  }
+}

@@ -496,6 +496,18 @@ fn play_deal<'a>(
         }
         _ => {}
     }
+    let mut challenger = (spec.variant == "first_placement").then(|| {
+        let mut other = config.clone();
+        other.beam_width = 160;
+        other.max_per_root = 32;
+        other.root_pimc_worlds = 0;
+        FastAI::new(other)
+    });
+    let baseline = (
+        config.beam_width,
+        config.max_per_root,
+        config.root_pimc_worlds,
+    );
     let mut engine = FastAI::new(config);
     let mut switches = 0;
     let mut dug = 0;
@@ -525,6 +537,11 @@ fn play_deal<'a>(
             };
         }
         let fork = suffix.filter(|(lock, _)| *lock == turns.len() + 1);
+        if spec.variant == "once_plain160" {
+            let cfg = &mut engine.beam_config;
+            (cfg.beam_width, cfg.max_per_root, cfg.root_pimc_worlds) =
+                if fork.is_some() { (160, 32, 0) } else { baseline };
+        }
         if matches!(spec.variant, "once_main" | "once_world") {
             // Isolate the intervention: both continuations use baseline search.
             let main = fork.is_some() && spec.variant == "once_main";
@@ -581,6 +598,21 @@ fn play_deal<'a>(
             rem,
             spec.reveal == "adaptive",
             |ai, snap, ctx| match head {
+                _ if challenger.is_some() => {
+                    let mut base = ai.search_with_ctx(snap, ctx).expect("base move");
+                    let mut alt = challenger.as_mut().unwrap().search_with_ctx(snap, ctx)
+                        .expect("challenger move");
+                    let nodes = base.nodes_evaluated + alt.nodes_evaluated;
+                    if base.inputs != alt.inputs {
+                        // Only the first disagreement is eligible, even if vetoed.
+                        challenger = None;
+                        if base.best_place.did_hold == alt.best_place.did_hold {
+                            std::mem::swap(&mut base, &mut alt);
+                        }
+                    }
+                    base.nodes_evaluated = nodes;
+                    (Some(base), None)
+                }
                 Some((_, head))
                     if head.applies_at(turns.len() + 1)
                         && head.max_switches.is_none_or(|n| switches < n) =>
@@ -928,7 +960,7 @@ fn main() {
                 spec.variant,
                 "base" | "known80" | "plain160" | "strata160" | "two" | "entrance"
                     | "progress" | "reserve" | "world_reserve" | "combined"
-                    | "once_main" | "once_world"
+                    | "once_main" | "once_world" | "once_plain160" | "first_placement"
             ) || (cfg!(feature = "research-profile") && matches!(
                 spec.variant, "only_current" | "only_hold"
             )));
@@ -937,7 +969,10 @@ fn main() {
                 assert!((1..=45).contains(&lock));
                 (lock, args[4].parse::<u64>().unwrap())
             });
-            assert!(suffix.is_some() || !matches!(spec.variant, "once_main" | "once_world"));
+            assert!(
+                suffix.is_some()
+                    || !matches!(spec.variant, "once_main" | "once_world" | "once_plain160")
+            );
             let game = play_deal(spec, model.clone(), model, None, suffix);
             println!("{}", serde_json::to_string(&game).unwrap());
             return;
