@@ -1,0 +1,93 @@
+{
+  "historical": {
+    "by_height": {
+      "1": {
+        "n": 1,
+        "accepted": 0,
+        "delta": 0
+      },
+      "2": {
+        "n": 18,
+        "accepted": 1,
+        "delta": -1
+      },
+      "3": {
+        "n": 40,
+        "accepted": 6,
+        "delta": -8
+      },
+      "4": {
+        "n": 35,
+        "accepted": 8,
+        "delta": -12
+      },
+      "5": {
+        "n": 6,
+        "accepted": 2,
+        "delta": 0
+      }
+    },
+    "n": 100,
+    "taken": 17,
+    "mean_cells": 14.61,
+    "mean_height": 3.27,
+    "empty_hold": 2,
+    "top_covered": 24,
+    "total_delta": -21,
+    "total_skims": -11,
+    "total_residue": 26,
+    "skim_hist": {
+      "0": 8,
+      "-2": 4,
+      "-1": 4,
+      "1": 1
+    },
+    "per_take": -1.2352941176470589
+  },
+  "current": {
+    "by_height": {
+      "1": {
+        "n": 1,
+        "accepted": 0,
+        "delta": 0
+      },
+      "2": {
+        "n": 24,
+        "accepted": 5,
+        "delta": 5
+      },
+      "3": {
+        "n": 48,
+        "accepted": 7,
+        "delta": 5
+      },
+      "4": {
+        "n": 34,
+        "accepted": 3,
+        "delta": -1
+      },
+      "5": {
+        "n": 13,
+        "accepted": 3,
+        "delta": -10
+      }
+    },
+    "n": 120,
+    "taken": 18,
+    "mean_cells": 14.075,
+    "mean_height": 3.283333333333333,
+    "empty_hold": 3,
+    "top_covered": 27,
+    "total_delta": -1,
+    "total_skims": 1,
+    "total_residue": -14,
+    "skim_hist": {
+      "2": 1,
+      "0": 8,
+      "1": 5,
+      "-3": 1,
+      "-1": 3
+    },
+    "per_take": -0.05555555555555555
+  }
+}
