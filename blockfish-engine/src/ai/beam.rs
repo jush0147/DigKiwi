@@ -216,6 +216,9 @@ pub struct BeamConfig {
     pub stratify_reserve: bool,
     /// Apply reserve diversity inside intermediate sampled-world layers.
     pub world_reserve: bool,
+    /// Offline paired experiment, restrict the root only. None keeps both actions.
+    #[cfg(feature = "research-profile")]
+    pub root_hold_filter: Option<bool>,
     pub pimc_seed_leaves: usize,
     pub simulate_cheese_spawn: bool,
     pub no_g_credit: i64,
@@ -296,6 +299,8 @@ impl Default for BeamConfig {
             stratify_rem_g: false,
             stratify_reserve: false,
             world_reserve: false,
+            #[cfg(feature = "research-profile")]
+            root_hold_filter: None,
             pimc_seed_leaves: 3,
             simulate_cheese_spawn: false,
             no_g_credit: 0,
@@ -612,6 +617,10 @@ impl BeamSearcher {
         };
         self.pgen
             .generate_for_state(&self.fst, &root_board, cur0, alt0, &mut self.root_places);
+        #[cfg(feature = "research-profile")]
+        if let Some(hold) = cfg.root_hold_filter {
+            self.root_places.retain(|p| p.did_hold == hold);
+        }
         #[cfg(feature = "research-profile")]
         super::search_profile::roots(|trace| trace.generated.extend_from_slice(&self.root_places));
         if self.root_places.is_empty() {

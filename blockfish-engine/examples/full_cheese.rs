@@ -516,6 +516,14 @@ fn play_deal<'a>(
         }
         let snap = st.snapshot().expect("live game without an active piece");
         bag.see(&snap, draws);
+        #[cfg(feature = "research-profile")]
+        {
+            engine.beam_config.root_hold_filter = match (turns.len(), spec.variant) {
+                (0, "only_current") => Some(false),
+                (0, "only_hold") => Some(true),
+                _ => None,
+            };
+        }
         let fork = suffix.filter(|(lock, _)| *lock == turns.len() + 1);
         if matches!(spec.variant, "once_main" | "once_world") {
             // Isolate the intervention: both continuations use baseline search.
@@ -921,7 +929,9 @@ fn main() {
                 "base" | "known80" | "plain160" | "strata160" | "two" | "entrance"
                     | "progress" | "reserve" | "world_reserve" | "combined"
                     | "once_main" | "once_world"
-            ));
+            ) || (cfg!(feature = "research-profile") && matches!(
+                spec.variant, "only_current" | "only_hold"
+            )));
             let suffix = (args[4] != "actual").then(|| {
                 let lock = args.get(5).map_or(1, |s| s.parse::<usize>().unwrap());
                 assert!((1..=45).contains(&lock));
