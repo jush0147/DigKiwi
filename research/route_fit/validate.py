@@ -20,12 +20,12 @@ def play(i):
         race(out/"test"/f"{i:03}-{arm}.gz", seed(i), arm)
 
 
-def race(target, source, arm):
+def race(target, source, arm, model=out/"route-v1.txt"):
     if target.exists():
         return
     args = [binary,source,"9","0","formal",arm]
     if arm=="trained":
-        args.append(out/"route-v1.txt")
+        args.append(model)
     start = resource.getrusage(resource.RUSAGE_CHILDREN)
     raw = subprocess.check_output(["prlimit","--cpu=480:480","--",*args])
     stop = resource.getrusage(resource.RUSAGE_CHILDREN)
@@ -36,7 +36,7 @@ def race(target, source, arm):
     seconds = stop.ru_utime+stop.ru_stime-start.ru_utime-start.ru_stime
     meta = dict(json.loads(header),cpu_s=seconds)
     if arm=="trained":
-        meta["sha256"] = hashlib.sha256((out/"route-v1.txt").read_bytes()).hexdigest()
+        meta["sha256"] = hashlib.sha256(model.read_bytes()).hexdigest()
     tmp = target.with_suffix(".tmp")
     tmp.write_bytes(gzip.compress(json.dumps(meta).encode()+b"\n"+body,mtime=0))
     os.replace(tmp,target)

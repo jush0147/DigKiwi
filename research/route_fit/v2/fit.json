@@ -1,0 +1,19 @@
+{
+  "routes": 523,
+  "decisions": 6560,
+  "candidates": 307153,
+  "before": {
+    "cross_entropy": 1.4384945841107064,
+    "mae": 1.1877306938392582,
+    "first": 0.7119231066987219
+  },
+  "after": {
+    "cross_entropy": 1.5143052449603576,
+    "mae": 1.0856100983585606,
+    "first": 0.7091485761517248
+  },
+  "norm": 0.2780703736624933,
+  "pairs": 348,
+  "pair_weight": 1,
+  "sha256": "df53d1d7d89d68cda264885103a486b40dcd14e4b4fbc6c639e8d0ecc3181d3e"
+}

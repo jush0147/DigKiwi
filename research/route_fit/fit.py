@@ -59,8 +59,10 @@ def features(binary, routes):
     return (np.vstack(chunks),np.vstack(hidden),np.array(scores),np.array(starts),
             np.array(labels),np.array(targets),np.array(weights)/len(routes))
 
-def train(binary,routes):
+def train(binary,routes,contrast=None):
     z,h,base,starts,labels,targets,weight = features(binary,routes)
+    if contrast is not None:
+        original, demo = contrast(binary, routes, starts, labels, base)
     # Cache original engine scores. Recompute only the change in the last layer.
     raw = h@w3+b3
     lengths = np.diff(np.r_[starts,len(base)])
@@ -84,9 +86,21 @@ def train(binary,routes):
         # Huber loss on demonstrated remaining locks. Regularize toward BC-4.
         loss += weight@np.where(abs(error)<1,0.5*error**2,abs(error)-0.5)
         grad[labels] += weight*error.clip(-1,1)
+        if contrast is not None:
+            gap = cost[demo] - cost[original]
+            loss += np.logaddexp(0, gap).mean()
+            deriv = np.exp(-np.logaddexp(0, -gap)) / len(gap)
+            np.add.at(grad, demo, deriv)
+            np.add.at(grad, original, -deriv)
         gradient = np.r_[grad@z,(grad/(1+abs(value)/5)**2)@h]
         return loss+0.5*(delta@delta),gradient+delta
     zero = np.zeros(122)
+    if contrast is not None:
+        direction = np.random.default_rng(123).normal(size=122)
+        direction /= np.linalg.norm(direction)
+        eps = 1e-5
+        numeric = (evaluate(eps*direction)[0]-evaluate(-eps*direction)[0])/(2*eps)
+        np.testing.assert_allclose(numeric, evaluate(zero)[1]@direction, atol=1e-6)
     result = minimize(evaluate,zero,jac=True,method="L-BFGS-B",options={"maxiter":200,"ftol":1e-10})
     assert result.success,result.message
     delta = result.x
