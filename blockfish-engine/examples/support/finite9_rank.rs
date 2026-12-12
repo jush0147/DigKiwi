@@ -211,6 +211,60 @@ fn next_dig_features(
     ]
 }
 
+/// All inputs are computed before the move, including before an empty Hold reveal.
+#[derive(Serialize)]
+pub(super) struct Placement {
+    columns: Vec<&'static str>,
+    diff: Vec<f64>,
+    prediction: Option<f64>,
+    pub(super) take: bool,
+}
+
+pub(super) fn placement(
+    snapshot: &Snapshot,
+    g: u16,
+    shapes: &FastShapeTable,
+    base: FastPlace,
+    alt: FastPlace,
+    weights: Option<&[f64; 28]>,
+) -> Placement {
+    assert_eq!((base.color_idx, base.did_hold), (alt.color_idx, alt.did_hold));
+    let board = FastBoard::from_basic_matrix(&snapshot.matrix, g);
+    let features = |p| {
+        let mut x = feature_vector(snapshot, board, p, shapes, 0).to_vec();
+        x.extend(next_dig_features(snapshot, board, p, shapes));
+        x
+    };
+    let diff: Vec<_> = features(alt)
+        .into_iter()
+        .zip(features(base))
+        .map(|(a, b)| a - b)
+        .collect();
+    let prediction = weights.map(|w| placement_cost(w, &diff));
+    Placement {
+        columns: [COLUMNS.as_slice(), FUTURE_COLUMNS.as_slice()].concat(),
+        diff,
+        prediction,
+        take: prediction.is_none_or(|p| p < 0.0),
+    }
+}
+
+fn placement_cost(weights: &[f64; DIM + 4], diff: &[f64]) -> f64 {
+    assert_eq!(diff.len(), weights.len());
+    weights.iter().zip(diff).map(|(a, b)| a * b).sum()
+}
+
+#[test]
+fn placement_cost_preserves_sign_and_ties() {
+    let mut weights = [0.0; DIM + 4];
+    weights[DIM] = -0.5;
+    let mut diff = [0.0; DIM + 4];
+    assert_eq!(placement_cost(&weights, &diff), 0.0);
+    diff[DIM] = 2.0;
+    assert_eq!(placement_cost(&weights, &diff), -1.0);
+    assert_eq!(placement_cost(&weights, &diff.map(|x| -x)), 1.0);
+}
+
 fn same_place(a: FastPlace, b: FastPlace) -> bool {
     (a.color_idx, a.norm_i, a.norm_j, a.tf.2, a.did_hold)
         == (b.color_idx, b.norm_i, b.norm_j, b.tf.2, b.did_hold)

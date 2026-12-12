@@ -1,0 +1,50 @@
+{
+  "fit": {
+    "loo": {
+      "n": 7,
+      "nonzero": 5,
+      "correct": 3,
+      "mse": 0.7670295306372156,
+      "zero": 0.5873015873015873
+    },
+    "matched_seven": {
+      "n": 7,
+      "nonzero": 5,
+      "correct": 3,
+      "mse": 0.7670295306372156,
+      "zero": 0.5873015873015873
+    },
+    "train_mse": 0.08050768374163074,
+    "train_rank": 7,
+    "changing_features": 20,
+    "both_signs": 3,
+    "three_strict": 0,
+    "sign_repeat": 1,
+    "sign_reverse": 3,
+    "any_tie": 3
+  },
+  "expanded_fit": {
+    "loo": {
+      "n": 19,
+      "nonzero": 17,
+      "correct": 7,
+      "mse": 2.524100366999976,
+      "zero": 1.701754385964912
+    },
+    "matched_seven": {
+      "n": 7,
+      "nonzero": 5,
+      "correct": 1,
+      "mse": 1.3240734438057236,
+      "zero": 0.5873015873015873
+    },
+    "train_mse": 1.3087246972927722,
+    "train_rank": 19,
+    "changing_features": 24,
+    "both_signs": 5,
+    "three_strict": 4,
+    "sign_repeat": 7,
+    "sign_reverse": 4,
+    "any_tie": 8
+  }
+}

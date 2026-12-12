@@ -107,6 +107,8 @@ struct Turn {
     ordinary_cells_after: usize,
     #[serde(skip_serializing_if = "Option::is_none")]
     rerank: Option<finite9_rank::DecisionLog>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    placement: Option<finite9_rank::Placement>,
     #[cfg(feature = "research-profile")]
     performance: TurnPerformance,
 }
@@ -362,6 +364,7 @@ fn act_with(
         search_us,
         ordinary_cells_after: normal,
         rerank,
+        placement: None,
         #[cfg(feature = "research-profile")]
         performance: TurnPerformance {
             cpu_ns: search_profile::cpu_ns() - turn_cpu_start,
@@ -449,7 +452,7 @@ fn play_with_value<'a>(
     model: Arc<SpatialValueModel>,
     head: Option<(&'a str, &finite9_rank::Head)>,
 ) -> Game<'a> {
-    play_deal(spec, roll_in_model, model, head, None)
+    play_deal(spec, roll_in_model, model, head, None, None)
 }
 
 fn play_deal<'a>(
@@ -458,6 +461,7 @@ fn play_deal<'a>(
     model: Arc<SpatialValueModel>,
     head: Option<(&'a str, &finite9_rank::Head)>,
     suffix: Option<(usize, u64)>,
+    weights: Option<&[f64; 28]>,
 ) -> Game<'a> {
     let start = Instant::now();
     let cpu_start = cpu_ticks();
@@ -496,7 +500,8 @@ fn play_deal<'a>(
         }
         _ => {}
     }
-    let mut challenger = (spec.variant == "first_placement").then(|| {
+    let placement_mode = spec.variant == "placement";
+    let mut challenger = (placement_mode || spec.variant == "first_placement").then(|| {
         let mut other = config.clone();
         other.beam_width = 160;
         other.max_per_root = 32;
@@ -589,7 +594,8 @@ fn play_deal<'a>(
             engine.beam_config.root_pimc_width = 18;
         }
 
-        let Some(turn) = act_with(
+        let mut decision = None;
+        let Some(mut turn) = act_with(
             &mut st,
             snap,
             &mut bag,
@@ -604,10 +610,19 @@ fn play_deal<'a>(
                         .expect("challenger move");
                     let nodes = base.nodes_evaluated + alt.nodes_evaluated;
                     if base.inputs != alt.inputs {
-                        // Only the first disagreement is eligible, even if vetoed.
-                        challenger = None;
-                        if base.best_place.did_hold == alt.best_place.did_hold {
-                            std::mem::swap(&mut base, &mut alt);
+                        let same = base.best_place.did_hold == alt.best_place.did_hold;
+                        if same || !placement_mode {
+                            challenger = None;
+                        }
+                        if same {
+                            if placement_mode {
+                                decision = Some(finite9_rank::placement(
+                                    snap, rem, &shapes, base.best_place, alt.best_place, weights,
+                                ));
+                            }
+                            if decision.as_ref().is_none_or(|d| d.take) {
+                                std::mem::swap(&mut base, &mut alt);
+                            }
                         }
                     }
                     base.nodes_evaluated = nodes;
@@ -628,6 +643,7 @@ fn play_deal<'a>(
                 "no_action"
             };
         };
+        turn.placement = decision;
         draws = 1;
         dug += turn.dug;
         switches += usize::from(turn.rerank.as_ref().is_some_and(|d| d.chosen_rank > 0));
@@ -951,6 +967,18 @@ fn main() {
             finite_value_game(&args, model);
             return;
         }
+        Some("--placement") => {
+            assert_eq!(args.len(), 4);
+            assert!(matches!(args[1].as_str(), "fresh9" | "cap9"));
+            let mut spec = finite9_rank::spec(&args[1], args[2].parse().unwrap(), "screen");
+            spec.variant = "placement";
+            let weights: Option<[f64; 28]> = (args[3] != "always").then(|| {
+                serde_json::from_slice(&fs::read(&args[3]).unwrap()).unwrap()
+            });
+            let game = play_deal(spec, model.clone(), model, None, None, weights.as_ref());
+            println!("{}", serde_json::to_string(&game).unwrap());
+            return;
+        }
         Some("--9l-diversity") => {
             assert!(args.len() == 5 || (args.len() == 6 && args[4] != "actual"));
             assert!(matches!(args[1].as_str(), "fresh9" | "cap9"));
@@ -973,7 +1001,7 @@ fn main() {
                 suffix.is_some()
                     || !matches!(spec.variant, "once_main" | "once_world" | "once_plain160")
             );
-            let game = play_deal(spec, model.clone(), model, None, suffix);
+            let game = play_deal(spec, model.clone(), model, None, suffix, None);
             println!("{}", serde_json::to_string(&game).unwrap());
             return;
         }
