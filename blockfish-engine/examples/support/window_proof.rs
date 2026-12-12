@@ -872,7 +872,7 @@ fn search_finish(r: &Value, offline: bool) -> Value {
     for cap in first..=last {
         let mut t = Query {
             q: &q,
-            roof_bound: true,
+            roof_bound: r["disable_roof"] != true,
             goal: 0,
             cap,
             used: false,
@@ -975,6 +975,28 @@ mod bounded_finish_tests {
         let found = bounded_finish(&root);
         assert_eq!(found["tests"][0][1], "FOUND");
         assert_eq!(found["route"].as_array().unwrap().len(), 1);
+    }
+
+    #[test]
+    fn fixed_lock_consumes_one_turn_and_updates_hold() {
+        let mut root = json!({"cur":"I","hold":"O","q":["J","S","Z","L","T"],"g":1,
+                              "rows":[1022],"deadline":vec![" ";10],
+                              "force_first":"[Hold]","budget":2});
+        let answer = bounded_finish(&root);
+        assert_eq!(answer["tests"][0][1], "PROVED-UNSAT");
+        assert_eq!(answer["tests"][1][1], "FOUND");
+        assert_eq!(answer["route"][0], "[Hold]");
+        root["force_first"] = answer["route"][0].clone();
+        root["budget"] = json!(1);
+        assert!(bounded_finish(&root)["route"].is_null());
+    }
+
+    #[test]
+    fn fixed_stream_respects_nonempty_hold() {
+        let root = json!({"stream":["O","J","L"],"hold":"I","g":1,"rows":[1022],"cap":1});
+        let answer = offline_physical(&root);
+        assert_eq!(answer["tests"][0][1], "FOUND");
+        assert!(answer["route"][0].as_str().unwrap().starts_with("[Hold"));
     }
 
     #[test]

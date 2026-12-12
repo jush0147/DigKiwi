@@ -25,7 +25,7 @@ def verify(i, turns, t, route):
     run([game,"--replay-finite-route"],req)
 
 
-def offline(i):
+def offline(i, recheck=False):
     data = record(i)
     base,demo = data["original"],data["improved"]
     t = forks[i]+1
@@ -34,7 +34,7 @@ def offline(i):
     stream = seq[after["draws"]-6:]
     assert stream[:6]==after["cur"]+"".join(after["q"]) and set(after["deadline"])=={" "}
     cap = len(demo)-t
-    query = dict(try_witness=True,rows=after["rows"],g=after["g"],hold=after["hold"],stream=list(stream),cap=cap)
+    query = dict(try_witness=not recheck,disable_roof=recheck,rows=after["rows"],g=after["g"],hold=after["hold"],stream=list(stream),cap=cap)
     answer = json.loads(run([solver,"--offline-physical"],query))
     if answer["route"]:
         assert len(answer["route"])<=cap

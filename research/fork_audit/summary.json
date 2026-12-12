@@ -1,0 +1,71 @@
+{
+  "rechecked": {
+    "PROVED-UNSAT": 69,
+    "UNKNOWN": 13
+  },
+  "queries": 7271,
+  "found": 4783,
+  "games": 799,
+  "mistakes": [
+    [
+      106,
+      11
+    ],
+    [
+      352,
+      9
+    ]
+  ],
+  "public_cpu_s": 36.86299,
+  "fixed_cpu_s": 1119.143415,
+  "match": {
+    "count": 124,
+    "certified": 21,
+    "shorter": 11,
+    "v1": {
+      "base": 111,
+      "other": 10,
+      "demo": 3
+    },
+    "v2": {
+      "base": 109,
+      "demo": 4,
+      "other": 10,
+      "earlier": 1
+    }
+  },
+  "excluded": {
+    "count": 82,
+    "certified": 63,
+    "shorter": 0,
+    "v1": {
+      "base": 63,
+      "earlier": 6,
+      "demo": 5,
+      "other": 8
+    },
+    "v2": {
+      "base": 59,
+      "earlier": 6,
+      "demo": 11,
+      "other": 6
+    }
+  },
+  "unknown": {
+    "count": 142,
+    "certified": 22,
+    "shorter": 0,
+    "v1": {
+      "base": 122,
+      "other": 13,
+      "demo": 4,
+      "earlier": 3
+    },
+    "v2": {
+      "base": 107,
+      "other": 20,
+      "earlier": 5,
+      "demo": 10
+    }
+  }
+}

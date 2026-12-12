@@ -1,0 +1,1232 @@
+[
+  {
+    "index": 10,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 2051023,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1002116,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 22,
+    "fixed": 2,
+    "target": 11,
+    "cpu_us": 1230,
+    "route": null,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        943,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 42,
+    "fixed": 6,
+    "target": 15,
+    "cpu_us": 27263,
+    "route": null,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        18881,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 48,
+    "fixed": 1,
+    "target": 12,
+    "cpu_us": 317653,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        115348,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 51,
+    "fixed": 5,
+    "target": 14,
+    "cpu_us": 271600,
+    "route": null,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        186671,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 53,
+    "fixed": 2,
+    "target": 14,
+    "cpu_us": 5211936,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 57,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 4673058,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1944224,
+        3153
+      ]
+    ]
+  },
+  {
+    "index": 63,
+    "fixed": 2,
+    "target": 14,
+    "cpu_us": 4924154,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 70,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 1499445,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        699652,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 82,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 951020,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        887237,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 101,
+    "fixed": 3,
+    "target": 13,
+    "cpu_us": 652759,
+    "route": null,
+    "tests": [
+      [
+        10,
+        "PROVED-UNSAT",
+        505802,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 109,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 2441016,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 129,
+    "fixed": 1,
+    "target": 12,
+    "cpu_us": 180244,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        162744,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 132,
+    "fixed": 1,
+    "target": 12,
+    "cpu_us": 27115,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        42423,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 135,
+    "fixed": 2,
+    "target": 13,
+    "cpu_us": 447647,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        465193,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 141,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 655102,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        591969,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 157,
+    "fixed": 2,
+    "target": 12,
+    "cpu_us": 867252,
+    "route": null,
+    "tests": [
+      [
+        10,
+        "PROVED-UNSAT",
+        751115,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 163,
+    "fixed": 1,
+    "target": 12,
+    "cpu_us": 14669,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        23096,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 168,
+    "fixed": 2,
+    "target": 12,
+    "cpu_us": 4369,
+    "route": null,
+    "tests": [
+      [
+        10,
+        "PROVED-UNSAT",
+        4080,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 172,
+    "fixed": 3,
+    "target": 13,
+    "cpu_us": 12316,
+    "route": null,
+    "tests": [
+      [
+        10,
+        "PROVED-UNSAT",
+        18463,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 176,
+    "fixed": 2,
+    "target": 13,
+    "cpu_us": 1957737,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 185,
+    "fixed": 2,
+    "target": 13,
+    "cpu_us": 15890,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        16425,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 199,
+    "fixed": 5,
+    "target": 13,
+    "cpu_us": 212,
+    "route": null,
+    "tests": [
+      [
+        8,
+        "PROVED-UNSAT",
+        76,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 201,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 1283345,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1235960,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 212,
+    "fixed": 1,
+    "target": 12,
+    "cpu_us": 65324,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        56468,
+        2319
+      ]
+    ]
+  },
+  {
+    "index": 213,
+    "fixed": 1,
+    "target": 12,
+    "cpu_us": 58536,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        58126,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 218,
+    "fixed": 1,
+    "target": 11,
+    "cpu_us": 1052,
+    "route": null,
+    "tests": [
+      [
+        10,
+        "PROVED-UNSAT",
+        1043,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 228,
+    "fixed": 1,
+    "target": 12,
+    "cpu_us": 99227,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        99993,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 232,
+    "fixed": 1,
+    "target": 12,
+    "cpu_us": 397052,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        343136,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 240,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 1340557,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1089695,
+        1267
+      ]
+    ]
+  },
+  {
+    "index": 252,
+    "fixed": 8,
+    "target": 14,
+    "cpu_us": 461,
+    "route": null,
+    "tests": [
+      [
+        6,
+        "PROVED-UNSAT",
+        243,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 264,
+    "fixed": 1,
+    "target": 12,
+    "cpu_us": 101970,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        124000,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 272,
+    "fixed": 2,
+    "target": 12,
+    "cpu_us": 134710,
+    "route": null,
+    "tests": [
+      [
+        10,
+        "PROVED-UNSAT",
+        157035,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 301,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 2608437,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 328,
+    "fixed": 4,
+    "target": 15,
+    "cpu_us": 581252,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        394587,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 351,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 735046,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        561675,
+        4477
+      ]
+    ]
+  },
+  {
+    "index": 352,
+    "fixed": 9,
+    "target": 12,
+    "cpu_us": 4095,
+    "route": null,
+    "tests": [
+      [
+        3,
+        "PROVED-UNSAT",
+        3,
+        907
+      ]
+    ]
+  },
+  {
+    "index": 358,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 1018359,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1066069,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 370,
+    "fixed": 3,
+    "target": 13,
+    "cpu_us": 2343613,
+    "route": null,
+    "tests": [
+      [
+        10,
+        "UNKNOWN",
+        2000001,
+        621
+      ]
+    ]
+  },
+  {
+    "index": 374,
+    "fixed": 1,
+    "target": 12,
+    "cpu_us": 418578,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        375383,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 389,
+    "fixed": 2,
+    "target": 13,
+    "cpu_us": 1305063,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        1255245,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 391,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 1740940,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1399745,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 399,
+    "fixed": 3,
+    "target": 14,
+    "cpu_us": 441537,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        400115,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 402,
+    "fixed": 3,
+    "target": 14,
+    "cpu_us": 318768,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        440695,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 411,
+    "fixed": 2,
+    "target": 13,
+    "cpu_us": 310418,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        254489,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 419,
+    "fixed": 2,
+    "target": 14,
+    "cpu_us": 2606752,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 427,
+    "fixed": 7,
+    "target": 15,
+    "cpu_us": 12058,
+    "route": null,
+    "tests": [
+      [
+        8,
+        "PROVED-UNSAT",
+        14062,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 437,
+    "fixed": 2,
+    "target": 14,
+    "cpu_us": 1546709,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1227773,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 442,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 1966557,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 452,
+    "fixed": 2,
+    "target": 12,
+    "cpu_us": 315,
+    "route": null,
+    "tests": [
+      [
+        10,
+        "PROVED-UNSAT",
+        344,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 462,
+    "fixed": 1,
+    "target": 11,
+    "cpu_us": 499,
+    "route": null,
+    "tests": [
+      [
+        10,
+        "PROVED-UNSAT",
+        709,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 471,
+    "fixed": 6,
+    "target": 14,
+    "cpu_us": 11242,
+    "route": null,
+    "tests": [
+      [
+        8,
+        "PROVED-UNSAT",
+        18284,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 480,
+    "fixed": 7,
+    "target": 15,
+    "cpu_us": 1444335,
+    "route": null,
+    "tests": [
+      [
+        8,
+        "PROVED-UNSAT",
+        1797568,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 496,
+    "fixed": 1,
+    "target": 12,
+    "cpu_us": 1902495,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        1726946,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 507,
+    "fixed": 2,
+    "target": 12,
+    "cpu_us": 10435,
+    "route": null,
+    "tests": [
+      [
+        10,
+        "PROVED-UNSAT",
+        10203,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 522,
+    "fixed": 2,
+    "target": 12,
+    "cpu_us": 158444,
+    "route": null,
+    "tests": [
+      [
+        10,
+        "PROVED-UNSAT",
+        143529,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 523,
+    "fixed": 2,
+    "target": 13,
+    "cpu_us": 685573,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        532601,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 533,
+    "fixed": 2,
+    "target": 13,
+    "cpu_us": 2591403,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 537,
+    "fixed": 2,
+    "target": 12,
+    "cpu_us": 219335,
+    "route": null,
+    "tests": [
+      [
+        10,
+        "PROVED-UNSAT",
+        230890,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 562,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 2579986,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 567,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 272468,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        356358,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 574,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 1991157,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1631023,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 575,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 1430918,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1289390,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 594,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 2673234,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 595,
+    "fixed": 2,
+    "target": 13,
+    "cpu_us": 8747,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        8211,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 624,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 763459,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        908888,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 644,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 2800008,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 651,
+    "fixed": 6,
+    "target": 15,
+    "cpu_us": 11233,
+    "route": null,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        14555,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 661,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 2159489,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "UNKNOWN",
+        2000001,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 680,
+    "fixed": 2,
+    "target": 12,
+    "cpu_us": 8382,
+    "route": null,
+    "tests": [
+      [
+        10,
+        "PROVED-UNSAT",
+        14304,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 681,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 1144634,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        997280,
+        3843
+      ]
+    ]
+  },
+  {
+    "index": 684,
+    "fixed": 5,
+    "target": 14,
+    "cpu_us": 817,
+    "route": null,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        826,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 700,
+    "fixed": 2,
+    "target": 11,
+    "cpu_us": 636,
+    "route": null,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        568,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 704,
+    "fixed": 6,
+    "target": 15,
+    "cpu_us": 164746,
+    "route": null,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        140031,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 724,
+    "fixed": 6,
+    "target": 15,
+    "cpu_us": 4483,
+    "route": null,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        4300,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 733,
+    "fixed": 2,
+    "target": 11,
+    "cpu_us": 4514,
+    "route": null,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        4667,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 740,
+    "fixed": 1,
+    "target": 12,
+    "cpu_us": 738909,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        641919,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 741,
+    "fixed": 2,
+    "target": 13,
+    "cpu_us": 31224,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        29216,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 760,
+    "fixed": 5,
+    "target": 14,
+    "cpu_us": 16076,
+    "route": null,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        16901,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 761,
+    "fixed": 2,
+    "target": 12,
+    "cpu_us": 18493,
+    "route": null,
+    "tests": [
+      [
+        10,
+        "PROVED-UNSAT",
+        27353,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 781,
+    "fixed": 1,
+    "target": 12,
+    "cpu_us": 121366,
+    "route": null,
+    "tests": [
+      [
+        11,
+        "PROVED-UNSAT",
+        161857,
+        0
+      ]
+    ]
+  },
+  {
+    "index": 791,
+    "fixed": 1,
+    "target": 13,
+    "cpu_us": 1462675,
+    "route": null,
+    "tests": [
+      [
+        12,
+        "PROVED-UNSAT",
+        1611844,
+        5276
+      ]
+    ]
+  }
+]
