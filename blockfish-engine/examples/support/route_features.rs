@@ -23,7 +23,11 @@ fn board(rows: &Value, garbage: &Value) -> FastBoard {
 }
 
 pub(super) fn export(records: Vec<Value>) {
-    let model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap();
+    let scratch = std::env::args().nth(1).as_deref()==Some("--nine-features");
+    let spatial = (!scratch).then(|| SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap());
+    let check: Option<blockfish::ai::nine::Nine> = if scratch {
+        std::env::args().nth(2).map(|p| serde_json::from_slice(&std::fs::read(p).unwrap()).unwrap())
+    } else { None };
     let shapes = FastShapeTable::jstris_180();
     let mut generator = FastPlaceGen::new();
     for step in records {
@@ -54,6 +58,13 @@ pub(super) fn export(records: Vec<Value>) {
                 if child == target && step["swap"] == swap {
                     chosen = Some(candidates.len());
                 }
+                if scratch {
+                    let mut ids = Vec::new();
+                    blockfish::ai::nine::encode(&child,hand,avail,|id| ids.push(id));
+                    candidates.push(json!([child.garbage_rows,ids,check.as_ref().map(|m|m.predict(&child,hand,avail))]));
+                    continue;
+                }
+                let model = spatial.as_ref().unwrap();
                 let mut bits = [0; SPARSE_DIM];
                 let mut dense = [0.; DENSE_DIM];
                 let n = extract_spatial_features_ex(&child, child.garbage_rows.into(), hand,

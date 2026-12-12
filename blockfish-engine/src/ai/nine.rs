@@ -1,0 +1,113 @@
+//! Finite cheese scorer. No spatial model or inherited feature transforms.
+use super::fast::FastBoard;
+
+#[derive(Debug, serde::Deserialize)]
+pub struct Nine {
+    pub embeddings: Vec<[f32; 16]>,
+    pub head: [f32; 16],
+}
+
+pub const SIZE: usize = 2048;
+
+// IDs may repeat: the embedding sum includes multiplicity. Each garbage
+// hole is indexed from the surface; upper cells use surface-relative rows.
+#[inline]
+pub fn encode(b: &FastBoard, hand: Option<u8>, avail: u8, mut emit: impl FnMut(usize)) {
+    let g = b.garbage_rows as usize;
+    assert!((1..=9).contains(&g));
+    emit(0);
+    emit(g);
+    emit(10 + hand.unwrap_or(7) as usize);
+    for p in 0..7 {
+        if avail & (1 << p) != 0 {
+            emit(18 + p);
+        }
+    }
+    let mut cap = [0u16; 10];
+    let mut roof = 0;
+    let mut empty = 0;
+    let mut cells = 0;
+    for y in (g..b.rows as usize).rev() {
+        let row = b.data[y] & 1023;
+        empty += (!row & roof).count_ones() as usize;
+        roof |= row;
+        cells += row.count_ones() as usize;
+        emit(25 + row.count_ones() as usize);
+        let mut bits = row;
+        while bits != 0 {
+            let col = bits.trailing_zeros() as usize;
+            bits &= bits - 1;
+            cap[col] |= 1 << (y - g).min(15);
+            emit(40 + 10 * (y - g).min(9) + col);
+        }
+    }
+    emit(140 + empty.min(19));
+    emit(160 + cells.min(39));
+    let mut prev = 0;
+    for (col, &mask) in cap.iter().enumerate() {
+        let height = 16 - mask.leading_zeros() as usize;
+        emit(200 + height);
+        if col != 0 {
+            emit(220 + 16 + height - prev);
+        }
+        prev = height;
+    }
+    let mut above = 0;
+    for i in 0..g {
+        let col = (!b.data[g - 1 - i] & 1023).trailing_zeros() as usize;
+        assert!(col < 10);
+        emit(260 + 10 * i + col);
+        if i > 0 {
+            emit(350 + 20 * (i - 1) + 9 + col - above);
+        }
+        above = col;
+        let mask = cap[col];
+        emit(510 + 10 * i + (mask.count_ones() as usize).min(9));
+        if i < 3 {
+            emit(600 + 32 * i + (mask & 31) as usize);
+            let left = if col == 0 { 7 } else { cap[col - 1] & 7 };
+            let right = if col == 9 { 7 } else { cap[col + 1] & 7 };
+            // Two-bit vertical slices around the next three holes.
+            emit(700 + 64 * i + ((left & 3) | ((mask & 3) << 2) | ((right & 3) << 4)) as usize);
+            if i == 0 {
+                emit(900 + (left | ((mask & 7) << 3) | (right << 6)) as usize);
+                emit(
+                    1420 + 64 * hand.unwrap_or(7) as usize
+                        + ((left & 3) | ((mask & 3) << 2) | ((right & 3) << 4)) as usize,
+                );
+                for y in g..b.rows as usize {
+                    if b.data[y] & (1 << col) != 0 {
+                        emit(1940 + (!b.data[y] & 1023).count_ones() as usize);
+                    }
+                }
+            }
+        }
+    }
+}
+
+impl Nine {
+    pub fn predict(&self, b: &FastBoard, hand: Option<u8>, avail: u8) -> f32 {
+        let mut state = [0f32; 16];
+        encode(b, hand, avail, |id| {
+            for (a, v) in state.iter_mut().zip(&self.embeddings[id]) {
+                *a += v;
+            }
+        });
+        let mut cost = b.garbage_rows as f32 + state[0];
+        for i in 1..16 {
+            cost += self.head[i] * state[i] / (1. + state[i].abs());
+        }
+        cost
+    }
+
+    pub fn evaluate(&self, b: &FastBoard, rem: u16, hand: Option<u8>, avail: u8) -> i64 {
+        if b.rows >= 20 || (b.rows == 19 && b.data[18] & 0x78 != 0) {
+            return 5_000_000;
+        }
+        if rem == 0 {
+            return -10_000_000 + 5 * b.rows as i64;
+        }
+        assert_eq!(b.garbage_rows as u16, rem);
+        (100. * self.predict(b, hand, avail)).round() as i64
+    }
+}

@@ -227,7 +227,8 @@ fn main() {
         assert_eq!(route["shorter"], json!(count));
         return;
     }
-    let trained = args.get(4).map(String::as_str) == Some("trained");
+    let scratch = args.get(4).map(String::as_str)==Some("nine");
+    let trained = scratch || args.get(4).map(String::as_str) == Some("trained");
     let natural = args.get(5).map(String::as_str) == Some("natural");
     let continuation = args.get(5).map(String::as_str) == Some("continuation");
     let fork = args.get(5).map(String::as_str) == Some("fork9");
@@ -252,28 +253,41 @@ fn main() {
         Vec::new()
     };
     let mut st = new_game(seed, goal);
-    let weights = if trained { &args[5] } else { "models/spatial_bc4.txt" };
-    let mut model = SpatialValueModel::load_from_file(weights).unwrap();
-    match args[4].as_str() {
-        "cover" => {
-            // Predicted pieces per additional block above holes 2, 3, 4.
-            // Undo standardization to express the residual in physical units.
-            for (feature, cost) in [(36, 0.55), (42, 0.35), (44, 0.2)].iter().copied() {
-                model.lin_dense[feature] += cost / model.dense_inv_std[feature];
-                model.lin_bias += cost * model.dense_mean[feature];
-            }
-        }
-        "pace" => {
-            // Charge one extra piece for each garbage row still present at a leaf.
-            model.lin_dense[0] += 1.0 / model.dense_inv_std[0];
-            model.lin_bias += model.dense_mean[0];
-        }
-        "base" | "debt" | "hand" | "safe" | "trained" => (),
-        _ => panic!("unknown arm"),
-    }
-    model.prepare_fast();
     let mut cfg = BeamConfig::default();
-    cfg.spatial_model = Some(Arc::new(model));
+    if scratch {
+        assert!(goal==9 && args[3]=="formal");
+        #[cfg(feature="zero-profile")]
+        {
+            use blockfish::ai::nine::{Nine,SIZE};
+            let net:Nine=serde_json::from_slice(&std::fs::read(&args[5]).unwrap()).unwrap();
+            assert_eq!(net.embeddings.len(),SIZE);
+            cfg.nine=Some(Arc::new(net));
+        }
+        #[cfg(not(feature="zero-profile"))]
+        panic!("nine requires zero-profile");
+    } else {
+        let weights = if trained { &args[5] } else { "models/spatial_bc4.txt" };
+        let mut model = SpatialValueModel::load_from_file(weights).unwrap();
+        match args[4].as_str() {
+            "cover" => {
+                // Predicted pieces per additional block above holes 2, 3, 4.
+                // Undo standardization to express the residual in physical units.
+                for (feature, cost) in [(36, 0.55), (42, 0.35), (44, 0.2)].iter().copied() {
+                    model.lin_dense[feature] += cost / model.dense_inv_std[feature];
+                    model.lin_bias += cost * model.dense_mean[feature];
+                }
+            }
+            "pace" => {
+                // Charge one extra piece for each garbage row still present at a leaf.
+                model.lin_dense[0] += 1.0 / model.dense_inv_std[0];
+                model.lin_bias += model.dense_mean[0];
+            }
+            "base" | "debt" | "hand" | "safe" | "trained" => (),
+            _ => panic!("unknown arm"),
+        }
+        model.prepare_fast();
+        cfg.spatial_model = Some(Arc::new(model));
+    }
     cfg.cap_geometry = match args[4].as_str() {
         "debt" => Some(CapGeometry::Vacancies),
         "safe" => Some(CapGeometry::SafeColumns),

@@ -11,6 +11,8 @@ pub mod cheese_val;
 mod eval;
 pub mod fast;
 pub mod fast_eval;
+#[cfg(feature = "zero-profile")]
+pub mod nine;
 pub mod spatial_val;
 #[cfg(feature = "zero-profile")]
 pub mod zero_profile;

@@ -187,6 +187,8 @@ pub struct BeamConfig {
     pub rollout_per_root: usize,
     pub weights: EvalWeights,
     pub value_model: Option<Arc<LearnedValueModel>>,
+    #[cfg(feature = "zero-profile")]
+    pub nine: Option<Arc<super::nine::Nine>>,
     pub spatial_model: Option<Arc<SpatialValueModel>>,
     pub spatial_model_2: Option<Arc<SpatialValueModel>>,
     pub value_fast_micro: i64,
@@ -251,6 +253,8 @@ impl Default for BeamConfig {
             rollout_per_root: 1,
             weights: EvalWeights::default(),
             value_model: None,
+            #[cfg(feature = "zero-profile")]
+            nine: None,
             spatial_model: None,
             spatial_model_2: None,
             value_fast_micro: 0,
@@ -2116,6 +2120,10 @@ impl BeamSearcher {
         cfg: &BeamConfig,
         allow_spatial: bool,
     ) -> i64 {
+        #[cfg(feature = "zero-profile")]
+        if let Some(net) = &cfg.nine {
+            return net.evaluate(board, rem_g, in_hand, avail_mask);
+        }
         if allow_spatial {
             if let Some(ref sm) = cfg.spatial_model {
                 return sm.evaluate_board_with_bag(board, rem_g, in_hand, avail_mask);
@@ -2315,6 +2323,10 @@ impl BeamSearcher {
         end_w: &EvalWeights,
         cfg: &BeamConfig,
     ) -> i64 {
+        #[cfg(feature = "zero-profile")]
+        if let Some(net) = &cfg.nine {
+            return net.evaluate(board, rem_g, in_hand, avail_mask);
+        }
         let score = if let Some(ref sm) = cfg.spatial_model {
             if let Some(ref sm2) = cfg.spatial_model_2 {
                 let use_mlp = !cfg.spatial_rerank_only && (sm.has_mlp || sm2.has_mlp);
