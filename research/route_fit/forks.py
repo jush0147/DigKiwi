@@ -17,7 +17,7 @@ def action(s):
     return s["swap"], s["after_rows"], s["after_g"]
 
 
-def analyze():
+def analyze(model=out/"route-v1.txt", folder=out):
     demo, base = routes("routes"), routes("originals")
     records, batch = [], []
     for i, steps in base.items():
@@ -28,7 +28,7 @@ def analyze():
         # features ignores the last element and costs are unused here.
         batch.append(dict(pieces=3, steps=[a,b,None]))
     z,h,base_score,start,y,_,_ = features(Path(sys.argv[1])/"known_window", batch)
-    lines = (out/"route-v1.txt").read_text().splitlines()
+    lines = model.read_text().splitlines()
     new_dense = np.fromstring(lines[5], sep=" ")
     new_w3 = np.fromstring(lines[-1], sep=" ")
     def sat(x):
@@ -44,8 +44,11 @@ def analyze():
             row[name+"_gap"] = float(b-a)
             row[name+"_rank"] = 1+int(sum(candidates<b))
     assert len(records)==348
-    (out/"forks.json").write_text(json.dumps(records,indent=2)+"\n")
+    (folder/"forks.json").write_text(json.dumps(records,indent=2)+"\n")
 
 
 if __name__ == "__main__":
-    analyze()
+    if sys.argv[2:] == ["v2"]:
+        analyze(out/"v2/route-v2.txt", out/"v2")
+    else:
+        analyze()

@@ -6,7 +6,7 @@ import json
 import sys
 from collections import Counter
 
-from recall import dest, panel, bank, out
+from recall import panel, bank, out
 from forks import action, routes
 sys.path.insert(0, str(bank))
 from export import replay, source
@@ -17,9 +17,9 @@ def prefix(a,b):
                 min(len(a),len(b)))
 
 
-def audit():
-    digest = hashlib.sha256((out/"route-v1.txt").read_bytes()).hexdigest()
-    assert digest == json.loads((out/"evaluation.json").read_text())["hash"]
+def audit(dest, model, expected):
+    digest = hashlib.sha256(model.read_bytes()).hexdigest()
+    assert digest == expected
     examples = routes("routes")
     forks = {r["index"]:r for r in json.loads((out/"forks.json").read_text())}
     assert examples.keys()==panel().keys()=={int(p.stem) for p in dest.glob("*.gz")}
@@ -65,9 +65,10 @@ def stats(rows):
                    ("base","trained","demo","same_base","same_demo","cpu_s","nodes")})
 
 
-if __name__=="__main__":
-    rows = list(audit())
-    with (out/"recall.csv").open("w") as f:
+def summarize(folder, model, expected):
+    dest = folder/"recall"
+    rows = list(audit(dest, model, expected))
+    with (folder/"recall.csv").open("w") as f:
         writer = csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
@@ -85,7 +86,15 @@ if __name__=="__main__":
         lower = int(panel()[i]["lower"])
         updates.append(dict(index=i, pieces=len(steps), certified=len(steps)==lower, steps=steps))
     data = b"".join(json.dumps(r,separators=(",",":")).encode()+b"\n" for r in updates)
-    (out/"upgrades.jsonl.gz").write_bytes(gzip.compress(data,mtime=0))
+    (folder/"upgrades.jsonl.gz").write_bytes(gzip.compress(data,mtime=0))
     report = {name: stats(group) for name,group in groups.items()}
-    (out/"recall.json").write_text(json.dumps(report,indent=2)+"\n")
+    (folder/"recall.json").write_text(json.dumps(report,indent=2)+"\n")
     print(report)
+
+
+if __name__=="__main__":
+    if sys.argv[2:] == ["v2"]:
+        folder = out/"v2"
+        summarize(folder, folder/"route-v2.txt", json.loads((folder/"fit.json").read_text())["sha256"])
+    else:
+        summarize(out, out/"route-v1.txt", json.loads((out/"evaluation.json").read_text())["hash"])
