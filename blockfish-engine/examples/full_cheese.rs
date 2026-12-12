@@ -449,17 +449,58 @@ fn play_with_value<'a>(
     model: Arc<SpatialValueModel>,
     head: Option<(&'a str, &finite9_rank::Head)>,
 ) -> Game<'a> {
+    play_deal(spec, roll_in_model, model, head, None)
+}
+
+fn play_deal<'a>(
+    spec: Spec<'a>,
+    roll_in_model: Arc<SpatialValueModel>,
+    model: Arc<SpatialValueModel>,
+    head: Option<(&'a str, &finite9_rank::Head)>,
+    suffix: Option<u64>,
+) -> Game<'a> {
     let start = Instant::now();
     let cpu_start = cpu_ticks();
+    let mut source = entry(spec, roll_in_model);
+    if let Some(seed) = suffix {
+        // Only the environment sees this seed. Preserve the live bag cursor
+        // for the ordinary first-turn reveal in the loop below.
+        let mut seen = source.bag.clone();
+        seen.see(&source.st.snapshot().unwrap(), source.draws);
+        let remainder: Vec<char> = (0..7)
+            .filter(|i| seen.mask & (1 << i) != 0)
+            .map(|i| idx_to_color(i).as_char())
+            .collect();
+        source.st.resample_unseen_piece_bag(&remainder, seed);
+    }
     let Entry {
         mut st,
         shapes,
         mut bag,
         mut draws,
         roll_in,
-    } = entry(spec, roll_in_model);
+    } = source;
     let mut config = search_config(model, spec.profile);
     config.garbage_planning = garbage_planning(spec.scope);
+    match spec.variant {
+        "known80" => config.root_pimc_worlds = 0,
+        "strata160" => {
+            config.root_pimc_worlds = 0;
+            config.beam_width = 160;
+            config.max_per_root = 32;
+            config.stratify_rem_g = true;
+        }
+        "two" => config.root_pimc_worlds = 2,
+        // Frozen once at the nine-line entrance, using the observable stack.
+        "entrance" => {
+            config.root_pimc_worlds = if st.matrix().any(|(_, color)| color != 'G') {
+                2
+            } else {
+                0
+            };
+        }
+        _ => {}
+    }
     let mut engine = FastAI::new(config);
     let mut switches = 0;
     let mut dug = 0;
@@ -853,6 +894,20 @@ fn main() {
         }
         Some("--value-game") => {
             finite_value_game(&args, model);
+            return;
+        }
+        Some("--9l-diversity") => {
+            assert_eq!(args.len(), 5);
+            assert!(matches!(args[1].as_str(), "fresh9" | "cap9"));
+            let mut spec = finite9_rank::spec(&args[1], args[2].parse().unwrap(), "screen");
+            spec.variant = &args[3];
+            assert!(matches!(
+                spec.variant,
+                "base" | "known80" | "strata160" | "two" | "entrance"
+            ));
+            let suffix = (args[4] != "actual").then(|| args[4].parse::<u64>().unwrap());
+            let game = play_deal(spec, model.clone(), model, None, suffix);
+            println!("{}", serde_json::to_string(&game).unwrap());
             return;
         }
         Some("--rank-collect") => {

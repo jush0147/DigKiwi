@@ -1,0 +1,437 @@
+{
+  "base": [
+    {
+      "n": 16,
+      "avg": 14.9375,
+      "median": 14.5,
+      "distribution": {
+        "13": 3,
+        "12": 1,
+        "14": 4,
+        "18": 2,
+        "16": 4,
+        "17": 1,
+        "15": 1
+      },
+      "finish": {
+        "finished": 16
+      },
+      "left": {
+        "12": 1,
+        "13": 4,
+        "14": 8
+      },
+      "cpu": 43.41,
+      "cpu_per_game": 2.713125,
+      "ms_per_lock": 181.63179916317992,
+      "nodes": 6873402,
+      "mlp": 6863226,
+      "max_rss_kib": 7304,
+      "worlds": {
+        "4": 63,
+        "0": 176
+      },
+      "phase_cpu_s": {
+        "prepare": 0.002882797,
+        "endgame_known": 0.0,
+        "endgame_sampled": 0.0,
+        "main_beam": 13.980301766,
+        "root_pimc": 28.407093036,
+        "output": 0.020041246
+      }
+    },
+    {
+      "n": 16,
+      "avg": 15.75,
+      "median": 16.5,
+      "distribution": {
+        "16": 1,
+        "13": 2,
+        "18": 3,
+        "17": 5,
+        "14": 4,
+        "15": 1
+      },
+      "finish": {
+        "finished": 16
+      },
+      "left": {
+        "12": 0,
+        "13": 2,
+        "14": 6
+      },
+      "cpu": 45.64,
+      "cpu_per_game": 2.8525,
+      "ms_per_lock": 181.11111111111111,
+      "nodes": 7096952,
+      "mlp": 7087494,
+      "max_rss_kib": 7216,
+      "worlds": {
+        "4": 65,
+        "0": 187
+      },
+      "phase_cpu_s": {
+        "prepare": 0.003274344,
+        "endgame_known": 0.0,
+        "endgame_sampled": 0.0,
+        "main_beam": 14.927237282,
+        "root_pimc": 29.749737541,
+        "output": 0.023171264
+      }
+    }
+  ],
+  "two": [
+    {
+      "n": 16,
+      "avg": 15.0625,
+      "median": 14.5,
+      "distribution": {
+        "13": 3,
+        "12": 1,
+        "14": 4,
+        "18": 3,
+        "16": 3,
+        "17": 1,
+        "15": 1
+      },
+      "finish": {
+        "finished": 16
+      },
+      "left": {
+        "12": 1,
+        "13": 4,
+        "14": 8
+      },
+      "cpu": 29.05,
+      "cpu_per_game": 1.815625,
+      "ms_per_lock": 120.53941908713693,
+      "nodes": 5336803,
+      "mlp": 5327077,
+      "max_rss_kib": 7224,
+      "worlds": {
+        "2": 63,
+        "0": 178
+      },
+      "phase_cpu_s": {
+        "prepare": 0.005710247,
+        "endgame_known": 0.0,
+        "endgame_sampled": 0.0,
+        "main_beam": 13.978268232,
+        "root_pimc": 14.012339846,
+        "output": 0.019929264
+      }
+    },
+    {
+      "n": 16,
+      "avg": 15.6875,
+      "median": 16.5,
+      "distribution": {
+        "16": 1,
+        "13": 3,
+        "18": 3,
+        "17": 5,
+        "15": 1,
+        "14": 3
+      },
+      "finish": {
+        "finished": 16
+      },
+      "left": {
+        "12": 0,
+        "13": 3,
+        "14": 6
+      },
+      "cpu": 30.91,
+      "cpu_per_game": 1.931875,
+      "ms_per_lock": 123.14741035856574,
+      "nodes": 5501512,
+      "mlp": 5492252,
+      "max_rss_kib": 7260,
+      "worlds": {
+        "2": 63,
+        "0": 188
+      },
+      "phase_cpu_s": {
+        "prepare": 0.003125035,
+        "endgame_known": 0.0,
+        "endgame_sampled": 0.0,
+        "main_beam": 15.566976759,
+        "root_pimc": 14.344621515,
+        "output": 0.025708473
+      }
+    }
+  ],
+  "known80": [
+    {
+      "n": 16,
+      "avg": 15.3125,
+      "median": 15.5,
+      "distribution": {
+        "12": 2,
+        "13": 2,
+        "17": 1,
+        "14": 3,
+        "16": 4,
+        "15": 1,
+        "21": 1,
+        "18": 2
+      },
+      "finish": {
+        "finished": 16
+      },
+      "left": {
+        "12": 2,
+        "13": 4,
+        "14": 7
+      },
+      "cpu": 15.37,
+      "cpu_per_game": 0.960625,
+      "ms_per_lock": 62.734693877551024,
+      "nodes": 3938878,
+      "mlp": 3928956,
+      "max_rss_kib": 6216,
+      "worlds": {
+        "0": 245
+      },
+      "phase_cpu_s": {
+        "prepare": 0.003044793,
+        "endgame_known": 0.0,
+        "endgame_sampled": 0.0,
+        "main_beam": 14.463858514,
+        "root_pimc": 0.0,
+        "output": 0.021758245
+      }
+    },
+    {
+      "n": 16,
+      "avg": 16.25,
+      "median": 15.0,
+      "distribution": {
+        "14": 3,
+        "13": 3,
+        "18": 2,
+        "17": 1,
+        "15": 3,
+        "22": 1,
+        "20": 2,
+        "19": 1
+      },
+      "finish": {
+        "finished": 16
+      },
+      "left": {
+        "12": 0,
+        "13": 3,
+        "14": 6
+      },
+      "cpu": 17.32,
+      "cpu_per_game": 1.0825,
+      "ms_per_lock": 66.61538461538461,
+      "nodes": 4148588,
+      "mlp": 4138190,
+      "max_rss_kib": 6200,
+      "worlds": {
+        "0": 260
+      },
+      "phase_cpu_s": {
+        "prepare": 0.00336204,
+        "endgame_known": 0.0,
+        "endgame_sampled": 0.0,
+        "main_beam": 16.251027611,
+        "root_pimc": 0.0,
+        "output": 0.027613606
+      }
+    }
+  ],
+  "strata160": [
+    {
+      "n": 16,
+      "avg": 15.25,
+      "median": 15.5,
+      "distribution": {
+        "12": 2,
+        "13": 2,
+        "17": 2,
+        "14": 3,
+        "16": 3,
+        "15": 1,
+        "19": 1,
+        "18": 2
+      },
+      "finish": {
+        "finished": 16
+      },
+      "left": {
+        "12": 2,
+        "13": 4,
+        "14": 7
+      },
+      "cpu": 27.95,
+      "cpu_per_game": 1.746875,
+      "ms_per_lock": 114.54918032786885,
+      "nodes": 7439800,
+      "mlp": 7421387,
+      "max_rss_kib": 6676,
+      "worlds": {
+        "0": 244
+      },
+      "phase_cpu_s": {
+        "prepare": 0.003604639,
+        "endgame_known": 0.0,
+        "endgame_sampled": 0.0,
+        "main_beam": 26.923382311,
+        "root_pimc": 0.0,
+        "output": 0.021458577
+      }
+    },
+    {
+      "n": 16,
+      "avg": 16.0625,
+      "median": 15.0,
+      "distribution": {
+        "14": 3,
+        "13": 3,
+        "18": 1,
+        "17": 1,
+        "15": 3,
+        "21": 1,
+        "20": 2,
+        "16": 1,
+        "19": 1
+      },
+      "finish": {
+        "finished": 16
+      },
+      "left": {
+        "12": 0,
+        "13": 3,
+        "14": 6
+      },
+      "cpu": 30.76,
+      "cpu_per_game": 1.9225,
+      "ms_per_lock": 119.6887159533074,
+      "nodes": 7759164,
+      "mlp": 7739933,
+      "max_rss_kib": 6712,
+      "worlds": {
+        "0": 257
+      },
+      "phase_cpu_s": {
+        "prepare": 0.00329074,
+        "endgame_known": 0.0,
+        "endgame_sampled": 0.0,
+        "main_beam": 29.729807505,
+        "root_pimc": 0.0,
+        "output": 0.023738718
+      }
+    }
+  ],
+  "replay": {
+    "arms": [
+      "known80",
+      "base",
+      "known80",
+      "known80",
+      "base",
+      "base",
+      "known80",
+      "base",
+      "base",
+      "base",
+      "base",
+      "base",
+      "base",
+      "base",
+      "known80",
+      "base"
+    ],
+    "initial": {
+      "deltas": [
+        -1,
+        0,
+        -1,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0
+      ],
+      "mean": -0.375,
+      "ci": [
+        -0.6875,
+        -0.125
+      ],
+      "paired": {
+        "mean": -0.375,
+        "median": 0.0,
+        "interval_95": [
+          -0.6875,
+          -0.125
+        ],
+        "win_tie_loss": [
+          5,
+          11,
+          0
+        ],
+        "sign_p_two_sided": 0.0625
+      },
+      "cpu_ratio": 0.7578898871227828,
+      "different": 5,
+      "first": 4
+    },
+    "repeat": {
+      "deltas": [
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "mean": -0.125,
+      "ci": [
+        -0.5,
+        0.25
+      ],
+      "paired": {
+        "mean": -0.125,
+        "median": 0.0,
+        "interval_95": [
+          -0.5,
+          0.25
+        ],
+        "win_tie_loss": [
+          2,
+          13,
+          1
+        ],
+        "sign_p_two_sided": 1.0
+      },
+      "cpu_ratio": 0.7600788781770377,
+      "different": 4,
+      "first": 4
+    }
+  },
+  "rule": {
+    "empty": "known80",
+    "stack": "two"
+  }
+}
