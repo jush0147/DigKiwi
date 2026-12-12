@@ -50,3 +50,5 @@ python research/route_fit/evaluate.py "$bin"
 [523 道訓練題回測、分歧點與三條新解](RECALL.md)
 
 [第二版訓練與三版本獨立比較](v2/README.md)
+
+[多解訓練與開放第二隱藏層的 96 題比較](multi/README.md)
