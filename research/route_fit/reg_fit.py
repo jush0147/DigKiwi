@@ -38,7 +38,7 @@ def prepare():
     offset = base-sat(raw)
 
 
-def evaluate(d,wt=None,lam=0):
+def evaluate(d,wt=None,lam=0,imitation=1,value_loss=1):
     value = raw+h@d[90:]
     cost = offset+z@d[:90]+sat(value)
     peak = np.maximum.reduceat(-cost,starts)
@@ -50,16 +50,17 @@ def evaluate(d,wt=None,lam=0):
     if wt is None:
         return dict(loss=ce+huber,ce=ce,huber=huber,mae=abs(err),top=-cost[y]==peak),-cost==peak[group]
     grad = -ex/norm[group]*wt[group]
-    grad[y] += wt*(1+err.clip(-1,1))
+    grad *= imitation
+    grad[y] += wt*(imitation+value_loss*err.clip(-1,1))
     jac = np.r_[grad@z,(grad/(1+abs(value)/5)**2)@h]
-    return wt@(ce+huber)+.5*lam*(d@d),jac+lam*d
+    return wt@(imitation*ce+value_loss*huber)+.5*lam*(d@d),jac+lam*d
 
 
-def fit(mask,lam):
+def fit(mask,lam,imitation=1,value_loss=1):
     wt = weight*mask
     wt /= wt.sum()
     assert not np.any(wt[~mask])
-    res = minimize(evaluate,np.zeros(122),args=(wt,lam),jac=True,method="L-BFGS-B",
+    res = minimize(evaluate,np.zeros(122),args=(wt,lam,imitation,value_loss),jac=True,method="L-BFGS-B",
                    options=dict(maxiter=400,ftol=1e-10))
     assert res.success,res.message
     return res.x,res.nit
