@@ -38,6 +38,14 @@ pub(crate) fn worlds(
     ends: &[u8],
     holes: &[[u16; 48]],
 ) {
+    if BATCH.with(Cell::get).is_some() {
+        RECORD.with(|v| {
+            let mut out = v.borrow_mut();
+            out["seed"] = json!(seed);
+            out["queues"] = json!(queues.iter().map(|q| &q[..19]).collect::<Vec<_>>());
+            out["holes"] = json!(holes.iter().map(|h| &h[..19]).collect::<Vec<_>>());
+        });
+    }
     let mut hash = DefaultHasher::new();
     (seed, queues, bags, ends, holes).hash(&mut hash);
     WORLD.with(|v| v.set(Some(hash.finish())));
@@ -65,4 +73,49 @@ pub(crate) fn leaf(model: &SpatialValueModel, bits: &[u16], dense: &[f32; DENSE_
 
 pub fn finish() -> Value {
     json!({"offset":offset(), "world":WORLD.with(Cell::get), "leaves":SAMPLES.with(|v| v.take())})
+}
+
+// Diagnostic only. Randomize after candidate selection, never the initial beam.
+thread_local! {
+    static BATCH: Cell<Option<u64>> = const { Cell::new(None) };
+    static RECORD: RefCell<Value> = const { RefCell::new(Value::Null) };
+}
+
+pub fn start_batch(batch: u64) {
+    BATCH.with(|b| b.set(Some(batch)));
+    RECORD.with(|v| *v.borrow_mut() = json!({"scores": []}));
+}
+
+pub(crate) fn batch_seed(base: u64) -> u64 {
+    match BATCH.with(Cell::get) {
+        None | Some(0) => base,
+        Some(i) => {
+            let mut z = base.wrapping_add(i.wrapping_mul(0x9e3779b97f4a7c15));
+            z = (z ^ (z >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+            z = (z ^ (z >> 27)).wrapping_mul(0x94d049bb133111eb);
+            z ^ (z >> 31)
+        }
+    }
+}
+
+pub(crate) fn log_scores(idx: u16, scores: &[i64]) {
+    if BATCH.with(Cell::get).is_some() {
+        RECORD.with(|v| {
+            v.borrow_mut()["scores"]
+                .as_array_mut()
+                .unwrap()
+                .push(json!([idx, scores]))
+        });
+    }
+}
+
+pub(crate) fn chosen(idx: u16) {
+    if BATCH.with(Cell::get).is_some() {
+        RECORD.with(|v| v.borrow_mut()["chosen"] = json!(idx));
+    }
+}
+
+pub fn end_batch() -> Value {
+    BATCH.with(|b| b.set(None));
+    RECORD.with(|v| v.take())
 }

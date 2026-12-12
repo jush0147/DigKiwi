@@ -49,6 +49,10 @@ fn main() {
     let numeric = args.iter().find_map(|s| s.strip_prefix("numeric=").map(|v| v.parse::<u16>().unwrap()));
     #[cfg(feature = "numeric-probe")]
     if numeric.is_some() { assert!(probe && arm == "A"); }
+    #[cfg(feature = "numeric-probe")]
+    let batch = args.iter().find_map(|s| s.strip_prefix("batch=").map(|v| v.parse::<u64>().unwrap()));
+    #[cfg(feature = "numeric-probe")]
+    if batch.is_some() { assert!(probe && arm == "R" && numeric.is_none()); }
     let reactive = args.iter().skip(2).any(|s| s == "react");
     let mut reference = Vec::new();
     if probe {
@@ -156,6 +160,8 @@ fn main() {
         let sampled = !probe || seen.insert((g, terminal));
         #[cfg(feature = "numeric-probe")]
         let sampled = if numeric.is_some() { [24, 60, 96].contains(&turn) } else { sampled };
+        #[cfg(feature = "numeric-probe")]
+        let sampled = if batch.is_some() { turn < 144 && turn % 12 == 0 } else { sampled };
         let mut inputs = Vec::new();
         if sampled {
             let ctx = GameContext {
@@ -167,6 +173,11 @@ fn main() {
             if let Some(anchor) = numeric {
                 assert!(remaining > 20 && !terminal && snap.hold.is_some());
                 blockfish::ai::numeric_probe::begin(remaining as u16, anchor);
+            }
+            #[cfg(feature = "numeric-probe")]
+            if let Some(i) = batch {
+                assert!(!terminal);
+                blockfish::ai::numeric_probe::start_batch(i);
             }
             prof::begin();
             let mv = match ai.search_with_ctx(&snap, ctx) {
@@ -181,6 +192,10 @@ fn main() {
             if numeric.is_some() {
                 record["numeric"] = blockfish::ai::numeric_probe::finish();
                 record["top"] = json!(ai.last_top_candidates());
+            }
+            #[cfg(feature = "numeric-probe")]
+            if batch.is_some() {
+                record["draw"] = blockfish::ai::numeric_probe::end_batch();
             }
             inputs = mv.inputs;
             assert_eq!(inputs.pop(), Some(Input::HD));

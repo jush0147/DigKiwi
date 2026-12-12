@@ -1284,6 +1284,8 @@ impl BeamSearcher {
             }
 
             if active_roots.len() > 1 {
+                #[cfg(feature = "numeric-probe")]
+                let crn_seed = super::numeric_probe::batch_seed(crn_seed);
                 #[cfg(feature = "zero-profile")]
                 super::zero_profile::stage("pimc", nodes_evaluated);
                 let w_cnt = if self.oracle_future_pieces.is_some()
@@ -1556,6 +1558,8 @@ impl BeamSearcher {
                         w_scores[w] = w_sc;
                     }
                     let mean_sc = sum_w / (w_cnt as i64);
+                    #[cfg(feature = "numeric-probe")]
+                    super::numeric_probe::log_scores(root_idx, &w_scores[..w_cnt]);
                     pimc_scores[ai] = if cvar_pct > 0 && w_cnt >= 4 {
                         let tail_k = (w_cnt + 3) / 4;
                         w_scores[..w_cnt].sort_unstable_by(|a, b| b.cmp(a));
@@ -2105,6 +2109,8 @@ impl BeamSearcher {
         for (root_idx, rating) in candidates {
             let fp = self.root_places[root_idx as usize];
             if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                #[cfg(feature = "numeric-probe")]
+                super::numeric_probe::chosen(root_idx);
                 return Some(BeamResult {
                     best_place: fp,
                     inputs,
