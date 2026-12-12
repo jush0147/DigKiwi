@@ -2406,8 +2406,11 @@ impl BeamSearcher {
         let mut best_rem_g = rem0;
         let mut best_fb_score = sc0;
         let wq_len = world_q.len();
-        let beam_w = 36usize;
-        let sub_w = 20usize;
+        let scale = 1usize;
+        #[cfg(feature = "zero-profile")]
+        let scale = scale + usize::from(cfg.nine.as_ref().map_or(false, |n| n.extra_worlds == 2));
+        let beam_w = 36usize * scale;
+        let sub_w = 20usize * scale;
         let z_limit = 3usize;
 
         for ds_cur in ds0_u..target_ds {
@@ -2952,6 +2955,8 @@ impl BeamSearcher {
             bag_n += 1;
             bm &= bm - 1;
         }
+        #[cfg(feature = "zero-profile")]
+        let crn_seed = crn_seed ^ cfg.nine.as_ref().map_or(0, |n| n.salt);
         let mut shuffle_rng = crn_seed ^ 0xA0761D6478BD642F;
         for i in (1..bag_n).rev() {
             shuffle_rng = shuffle_rng
@@ -2962,9 +2967,12 @@ impl BeamSearcher {
         }
 
         let w_cnt = if bag_n <= 2 { 6 } else { 10 };
+        #[cfg(feature = "zero-profile")]
+        let w_cnt = w_cnt * (1 + cfg.nine.as_ref().map_or(0, |n| n.extra_worlds));
+        assert!(w_cnt <= 30);
         let need_q_len = (rem_g0 as usize + 8).clamp(total_known + 3, 15).min(16);
-        let mut world_qs = [[0u8; 16]; 12];
-        let mut world_end_bags = [0x7Fu8; 12];
+        let mut world_qs = [[0u8; 16]; 30];
+        let mut world_end_bags = [0x7Fu8; 30];
         for w in 0..w_cnt {
             for i in 0..q_len {
                 world_qs[w][i] = q[i];
@@ -3000,7 +3008,7 @@ impl BeamSearcher {
         }
 
         let mut scored_roots: Vec<(u16, i64)> = Vec::with_capacity(cand_roots.len());
-        let mut w_scores = [0i64; 12];
+        let mut w_scores = [0i64; 30];
         for &ri in &cand_roots {
             let fp = self.root_places[ri as usize];
             let mut sum_w: i64 = 0;

@@ -4,6 +4,10 @@ use super::fast::FastBoard;
 #[derive(Debug, serde::Deserialize)]
 pub struct Nine {
     pub embeddings: Vec<[f32; 16]>,
+    #[serde(skip)]
+    pub salt: u64,
+    #[serde(skip)]
+    pub extra_worlds: usize,
     pub head: [f32; 16],
 }
 
@@ -145,6 +149,8 @@ mod tests {
         let mut net = Nine {
             embeddings: vec![[0.; 16]; SIZE],
             head: [0.; 16],
+            salt: 0,
+            extra_worlds: 0,
         };
         assert_eq!(net.evaluate(&b, 0, None, 0), -10_000_000);
         b.garbage_rows = 1;

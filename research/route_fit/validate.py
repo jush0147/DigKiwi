@@ -24,7 +24,7 @@ def race(target, source, arm, model=out/"route-v1.txt"):
     if target.exists():
         return
     args = [binary,source,"9","0","formal",arm]
-    if arm in ("trained","nine"):
+    if arm in ("trained","nine","double","resample","deep"):
         args.append(model)
     start = resource.getrusage(resource.RUSAGE_CHILDREN)
     raw = subprocess.check_output(["prlimit","--cpu=480:480","--",*args])
@@ -35,7 +35,7 @@ def race(target, source, arm, model=out/"route-v1.txt"):
     subprocess.run([binary,verify],input=raw,check=True)
     seconds = stop.ru_utime+stop.ru_stime-start.ru_utime-start.ru_stime
     meta = dict(json.loads(header),cpu_s=seconds)
-    if arm in ("trained","nine"):
+    if arm in ("trained","nine","double","resample","deep"):
         meta["sha256"] = hashlib.sha256(model.read_bytes()).hexdigest()
     tmp = target.with_suffix(".tmp")
     tmp.write_bytes(gzip.compress(json.dumps(meta).encode()+b"\n"+body,mtime=0))

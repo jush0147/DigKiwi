@@ -227,7 +227,7 @@ fn main() {
         assert_eq!(route["shorter"], json!(count));
         return;
     }
-    let scratch = args.get(4).map(String::as_str)==Some("nine");
+    let scratch = matches!(args.get(4).map(String::as_str), Some("nine" | "resample" | "double" | "deep"));
     let trained = scratch || args.get(4).map(String::as_str) == Some("trained");
     let natural = args.get(5).map(String::as_str) == Some("natural");
     let continuation = args.get(5).map(String::as_str) == Some("continuation");
@@ -259,8 +259,14 @@ fn main() {
         #[cfg(feature="zero-profile")]
         {
             use blockfish::ai::nine::{Nine,SIZE};
-            let net:Nine=serde_json::from_slice(&std::fs::read(&args[5]).unwrap()).unwrap();
+            let mut net:Nine=serde_json::from_slice(&std::fs::read(&args[5]).unwrap()).unwrap();
             assert_eq!(net.embeddings.len(),SIZE);
+            match args[4].as_str() {
+                "resample" => net.salt = 0xd863_6923_4435_215a,
+                "double" => net.extra_worlds = 1,
+                "deep" => net.extra_worlds = 2,
+                _ => (),
+            }
             cfg.nine=Some(Arc::new(net));
         }
         #[cfg(not(feature="zero-profile"))]
