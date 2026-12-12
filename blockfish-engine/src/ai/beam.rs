@@ -520,8 +520,14 @@ impl BeamSearcher {
             return None;
         }
 
+        let world_key = rem_g0;
+        #[cfg(feature = "zero-profile")]
+        let world_key = if cfg.nine.is_some() && cfg.suppress_finite_shortcuts {
+            // F and R: same public state, same draws, even when F has no reserve.
+            super::nine::SUPPLY
+        } else { world_key };
         let mut crn_seed: u64 = 0x9E3779B97F4A7C15u64
-            ^ (rem_g0 as u64).wrapping_mul(0xBF58476D1CE4E5B9)
+            ^ (world_key as u64).wrapping_mul(0xBF58476D1CE4E5B9)
             ^ ((bag_mask as u64) << 16);
         for r in 0..(root_board.rows as usize) {
             crn_seed = crn_seed.rotate_left(7) ^ (root_board.data[r] as u64);
@@ -2122,6 +2128,9 @@ impl BeamSearcher {
     ) -> i64 {
         #[cfg(feature = "zero-profile")]
         if let Some(net) = &cfg.nine {
+            if cfg.simulate_cheese_spawn && cfg.suppress_finite_shortcuts {
+                return net.continuing(board, rem_g, in_hand, avail_mask);
+            }
             return net.evaluate(board, rem_g, in_hand, avail_mask);
         }
         if allow_spatial {

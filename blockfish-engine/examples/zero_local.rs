@@ -43,7 +43,7 @@ fn main() {
     }
     let seed: u64 = args[0].parse().unwrap();
     let arm = &args[1];
-    assert!(matches!(arm.as_str(), "A" | "B" | "C" | "N" | "D"));
+    assert!(matches!(arm.as_str(), "A" | "B" | "C" | "N" | "D" | "F" | "R"));
     let probe = args.iter().skip(2).any(|s| s == "probe");
     #[cfg(feature = "numeric-probe")]
     let numeric = args.iter().find_map(|s| s.strip_prefix("numeric=").map(|v| v.parse::<u16>().unwrap()));
@@ -63,13 +63,13 @@ fn main() {
     let start = prof::cpu_us();
     let mut cfg = BeamConfig::default();
     formal::configure(&mut cfg);
-    if matches!(arm.as_str(), "N" | "D") {
+    if matches!(arm.as_str(), "N" | "D" | "F" | "R") {
         use blockfish::ai::nine::{Nine, SIZE};
         let mut net: Nine = serde_json::from_slice(
             &std::fs::read("research/nine/nine.json").unwrap()
         ).unwrap();
         assert_eq!(net.embeddings.len(), SIZE);
-        net.extra_worlds = if arm == "D" { 2 } else { 0 };
+        net.extra_worlds = if matches!(arm.as_str(), "D" | "F" | "R") { 2 } else { 0 };
         cfg.nine = Some(Arc::new(net));
     } else {
         let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap();
@@ -117,9 +117,14 @@ fn main() {
         let remaining = 100 - cleared;
         assert!(g <= 9 && g <= remaining && g > 0);
         let terminal = g == remaining;
-        let plan = if arm == "A" { remaining } else { g };
-        ai.beam_config.simulate_cheese_spawn = arm == "A";
-        ai.beam_config.suppress_finite_shortcuts = arm == "B" && !terminal;
+        // Public switch only: once no unseen rows remain, both F and R use Nine Deep.
+        let continuing = arm == "R" && !terminal;
+        let plan = if arm == "A" { remaining } else if continuing {
+            blockfish::ai::nine::SUPPLY as usize
+        } else { g };
+        ai.beam_config.simulate_cheese_spawn = arm == "A" || continuing;
+        ai.beam_config.suppress_finite_shortcuts =
+            matches!(arm.as_str(), "B" | "F" | "R") && !terminal;
         let mut rows = [0u16; 20];
         for ((r, c), _) in st.matrix() {
             rows[r as usize] |= 1 << c;

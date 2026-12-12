@@ -11,6 +11,9 @@ pub struct Nine {
     pub head: [f32; 16],
 }
 
+// The longest rollout is 10 locks, at most one dig per lock, at most 9 visible.
+// This counter cannot bind and is reset on each real decision.
+pub const SUPPLY: u16 = 32;
 pub const SIZE: usize = 2048;
 
 // IDs may repeat: the embedding sum includes multiplicity. Each garbage
@@ -102,6 +105,25 @@ impl Nine {
             cost += self.head[i] * state[i] / (1. + state[i].abs());
         }
         cost
+    }
+
+    // Keep the visible-board predictor unchanged. Moving a row from the
+    // reserve to the board must not be charged a second time.
+    pub fn continuing(
+        &self,
+        b: &FastBoard,
+        reserve_plus_visible: u16,
+        hand: Option<u8>,
+        avail: u8,
+    ) -> i64 {
+        let g = u16::from(b.garbage_rows);
+        assert!((1..=9).contains(&g) && (g..=SUPPLY).contains(&reserve_plus_visible));
+        let score = self.evaluate(b, g, hand, avail);
+        if score >= 5_000_000 {
+            score
+        } else {
+            score + 185 * i64::from(reserve_plus_visible - g)
+        }
     }
 
     pub fn evaluate(&self, b: &FastBoard, rem: u16, hand: Option<u8>, avail: u8) -> i64 {
