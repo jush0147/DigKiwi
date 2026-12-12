@@ -273,7 +273,7 @@ fn main() {
         if continuation || fork { assert_eq!(goal, 9); }
         paths
     } else {
-        assert!(matches!(goal, 9 | 100) && prefix <= 3);
+        assert!(matches!(goal, 4..=9 | 100) && prefix <= 3);
         assert!(goal == 9 || prefix == 0);
         Vec::new()
     };
@@ -289,7 +289,7 @@ fn main() {
     };
     let mut cfg = BeamConfig::default();
     if scratch {
-        assert!(goal==9 && args[3]=="formal");
+        assert!((4..=9).contains(&goal) && args[3]=="formal");
         #[cfg(feature="zero-profile")]
         {
             use blockfish::ai::nine::{Nine,SIZE};
@@ -384,7 +384,7 @@ fn main() {
     }
     println!("{}", header);
     let mut status = "cap";
-    for turn in 0..(if fork { 0 } else { prefix } + if goal == 9 || natural { 48 } else { 260 }) {
+    for turn in 0..(if fork { 0 } else { prefix } + if goal <= 9 || natural { 48 } else { 260 }) {
         let mut snap = match st.snapshot() {
             Some(s) => s,
             None => {
@@ -405,7 +405,7 @@ fn main() {
         assert_eq!(mask.count_ones() as usize, 7 - draws % 7);
         let visible = st.garbage_rows();
         assert!(visible <= 9 && visible <= goal - cleared);
-        if goal == 9 {
+        if goal <= 9 {
             assert_eq!(visible, goal - cleared);
         }
         let rows = board_rows(&st);

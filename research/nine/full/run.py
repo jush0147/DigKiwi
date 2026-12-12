@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 panels = {
+    "hunt": (2, ("A","D"), "hunt-v1"),
     "full": (12, ("A","N","D"), "transfer-v1"),
     "refill": (12, ("A","D","F","R"), "refill-v1"),
     "width": (20, ("A","R","W"), "width-v1"),

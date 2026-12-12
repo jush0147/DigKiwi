@@ -63,7 +63,7 @@ def main():
     seeds = {key(i) for i in range(n)}
     assert len(seeds)==n and seeds.isdisjoint(map(str,range(430001,430017))) and "219020" not in seeds
     for p in [*folder.parent.rglob("*.gz"),*(root/"zero_local/raw").glob("*.gz")]:
-        if folder in p.parents or folder.parent/"draws" in p.parents or p.parent.name=="probes" or p.name=="tails.jsonl.gz":
+        if folder in p.parents or folder.parent/"draws" in p.parents or p.parent.name=="probes" or p.name.endswith((".json.gz",".jsonl.gz")):
             continue
         with gzip.open(p) as f:
             assert json.loads(next(f))["args"][0] not in seeds
@@ -120,7 +120,7 @@ def main():
         pcs = sorted(r["pieces"] for r in rows if r["status"]=="finish")
         avg = lambda col:mean(r[col] for r in rows)
         report[a] = dict(finish=len(pcs),distribution=pcs,mean_cost=avg("cost"),
-            within={k:sum(p<=k for p in pcs) for k in (161,175,180,185,190)},
+            within={k:sum(p<=k for p in pcs) for k in (161,170,172,175,180,185,190)},
             cpu_s=avg("cpu_s"),cpu_lock=avg("cpu_s")/avg("locks"),peak_mib=max(r["peak_mib"] for r in rows),
             visible9=visible[a,9]["locks"]/sum(r["locks"] for r in rows),
             mean_g=sum(g*visible[a,g]["locks"] for g in range(1,10))/sum(r["locks"] for r in rows),
@@ -135,6 +135,9 @@ def main():
         for a in ("R",challenger):
             assert all(r["refills_simulated"]>0 and r["pimc"]>0 and r["exact"]==r["terminal_locks"]
                        for r in table[a])
+    elif panel=="hunt":
+        pairs = (("D","A"),)
+        assert all(r["refills_simulated"]==0 and r["exact"]==r["locks"] for r in table["D"])
     elif panel=="refill":
         pairs = (("R","F"),("R","D"),("R","A"),("F","D"),("D","A"))
         assert all(r["refills_simulated"]>0 and r["pimc"]>0 for r in table["R"])

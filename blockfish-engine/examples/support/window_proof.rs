@@ -932,8 +932,10 @@ pub(super) fn offline_lower(r: &Value) -> Value {
             b.rows = (i + 1) as u8;
         }
     }
-    b.garbage_rows = 9;
-    for i in 0..9 {
+    let g = r["g"].as_u64().unwrap_or(9) as usize;
+    assert!((1..=9).contains(&g) && g <= upper);
+    b.garbage_rows = g as u8;
+    for i in 0..g {
         let hole = (!b.row(i)) & 1023;
         assert_eq!(hole.count_ones(), 1);
         if i > 0 {
@@ -941,10 +943,10 @@ pub(super) fn offline_lower(r: &Value) -> Value {
         }
     }
     let shapes = FastShapeTable::jstris_180();
-    let mut lower = 9;
+    let mut lower = g;
     let mut logs = vec![];
     let start = super::cpu_us();
-    for cap in 9..upper {
+    for cap in g..upper {
         let mut t = Query {
             q: &q,
             roof_bound: r["disable_roof"] != true,
