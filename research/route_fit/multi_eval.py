@@ -13,7 +13,7 @@ from forks import action
 from multi_fit import corpus
 
 
-def check_sources():
+def check_sources(key=key,folder=folder,n_test=n_test,arms=4):
     test = {key(i,True) for i in range(n_test)}
     assert len(test)==n_test
     assert test.isdisjoint(source(i) for i in range(800))
@@ -24,11 +24,15 @@ def check_sources():
     for path in (out.parent/"real_preview/fresh").glob("*.gz"):
         with gzip.open(path) as f:
             assert json.loads(next(f))["args"][0] not in test
-    assert len(list((folder/"test").glob("*.gz")))==4*n_test
+    assert len(list((folder/"test").glob("*.gz")))==arms*n_test
+
+
+def check_multi():
+    check_sources()
     assert len(list((folder/"recall").glob("*.gz")))==240
 
 
-def read(i,arm,test):
+def read(i,arm,test,key=key,folder=folder,weights=weights):
     k = key(i,test)
     file = folder/("test" if test else "recall")/f"{i:03}-{arm}.gz"
     cpu = None
@@ -61,9 +65,12 @@ def read(i,arm,test):
                 actions=list(map(action,steps)))
 
 
-def evaluate(group,ids,demos):
+comparisons = (("small","v1"),("wide","small"),("wide","base"),("small","base"),("v1","base"))
+
+
+def evaluate(group,ids,demos,key=key,folder=folder,weights=weights,pairs=comparisons):
     test = group=="test"
-    games = {arm:[read(i,arm,test) for i in ids] for arm in weights}
+    games = {arm:[read(i,arm,test,key,folder,weights) for i in ids] for arm in weights}
     for same in zip(*games.values()):
         longest = max((g["stream"] for g in same),key=len)
         assert all(g["opening"]==same[0]["opening"] and longest.startswith(g["stream"]) for g in same)
@@ -79,7 +86,7 @@ def evaluate(group,ids,demos):
                          copied=sum(r["actions"] in demos[i] for i,r in zip(ids,rows)))
         result[name] = stats
     if test:
-        for a,b in (("small","v1"),("wide","small"),("wide","base"),("small","base"),("v1","base")):
+        for a,b in pairs:
             pair = compare(games[a],games[b])
             pair["same_locks"] = sum(x["actions"]==y["actions"] for x,y in zip(games[a],games[b]))
             result[a+"_vs_"+b] = pair
@@ -92,7 +99,7 @@ def evaluate(group,ids,demos):
 
 
 if __name__=="__main__":
-    check_sources()
+    check_multi()
     demos = {}
     for r in corpus():
         demos.setdefault(r["index"],[]).append(list(map(action,r["steps"])))

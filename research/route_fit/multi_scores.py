@@ -10,7 +10,10 @@ from fit import features,b3,w3,dense
 from multi_eval import replay
 
 
-def run():
+comparisons = (("small","v1"),("wide","small"),("wide","base"),("small","base"))
+
+
+def run(n_test=n_test,folder=folder,weights=weights,key=key,pairs=comparisons):
     games = []
     for i in range(n_test):
         meta,*turns,end = map(json.loads,gzip.open(folder/"test"/f"{i:03}-base.gz"))
@@ -31,7 +34,7 @@ def run():
     scores = {k:predict(v) if v else original for k,v in weights.items()}
     report = dict(games=len(games),decisions=len(starts),candidates=len(original))
     end = np.r_[starts[1:],len(original)]
-    for a,b in (("small","v1"),("wide","small"),("wide","base"),("small","base")):
+    for a,b in pairs:
         changes = []
         spread = []
         for i,j in zip(starts,end):
