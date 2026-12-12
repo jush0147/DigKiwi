@@ -43,7 +43,7 @@ fn main() {
     }
     let seed: u64 = args[0].parse().unwrap();
     let arm = &args[1];
-    assert!(matches!(arm.as_str(), "A" | "B" | "C"));
+    assert!(matches!(arm.as_str(), "A" | "B" | "C" | "N" | "D"));
     let probe = args.iter().skip(2).any(|s| s == "probe");
     #[cfg(feature = "numeric-probe")]
     let numeric = args.iter().find_map(|s| s.strip_prefix("numeric=").map(|v| v.parse::<u16>().unwrap()));
@@ -61,16 +61,26 @@ fn main() {
         assert!(!reference.is_empty());
     }
     let start = prof::cpu_us();
-    let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap();
-    model.prepare_fast();
-    #[cfg(feature = "numeric-probe")]
-    if numeric.is_some() {
-        assert!(model.w_dense[0].iter().all(|&w| w == 0.0));
-        assert!((model.fast_lin_dense[0] - 1.6797075).abs() < 1e-6);
-    }
     let mut cfg = BeamConfig::default();
     formal::configure(&mut cfg);
-    cfg.spatial_model = Some(Arc::new(model));
+    if matches!(arm.as_str(), "N" | "D") {
+        use blockfish::ai::nine::{Nine, SIZE};
+        let mut net: Nine = serde_json::from_slice(
+            &std::fs::read("research/nine/nine.json").unwrap()
+        ).unwrap();
+        assert_eq!(net.embeddings.len(), SIZE);
+        net.extra_worlds = if arm == "D" { 2 } else { 0 };
+        cfg.nine = Some(Arc::new(net));
+    } else {
+        let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap();
+        model.prepare_fast();
+        #[cfg(feature = "numeric-probe")]
+        if numeric.is_some() {
+            assert!(model.w_dense[0].iter().all(|&w| w == 0.0));
+            assert!((model.fast_lin_dense[0] - 1.6797075).abs() < 1e-6);
+        }
+        cfg.spatial_model = Some(Arc::new(model));
+    }
     let mut ai = FastAI::new(cfg);
     let mut tracker = BagTracker::new();
     let mut st = Stacker::new(
