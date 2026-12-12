@@ -43,7 +43,7 @@ fn main() {
     }
     let seed: u64 = args[0].parse().unwrap();
     let arm = &args[1];
-    assert!(matches!(arm.as_str(), "A" | "B" | "C" | "N" | "D" | "F" | "R" | "W" | "S"));
+    assert!(matches!(arm.as_str(), "A" | "B" | "C" | "N" | "D" | "L4" | "L6" | "F" | "R" | "W" | "S"));
     let probe = args.iter().skip(2).any(|s| s == "probe");
     #[cfg(feature = "numeric-probe")]
     let numeric = args.iter().find_map(|s| s.strip_prefix("numeric=").map(|v| v.parse::<u16>().unwrap()));
@@ -67,13 +67,13 @@ fn main() {
     let start = prof::cpu_us();
     let mut cfg = BeamConfig::default();
     formal::configure(&mut cfg);
-    if matches!(arm.as_str(), "N" | "D" | "F" | "R" | "W" | "S") {
+    if matches!(arm.as_str(), "N" | "D" | "L4" | "L6" | "F" | "R" | "W" | "S") {
         use blockfish::ai::nine::{Nine, SIZE};
         let mut net: Nine = serde_json::from_slice(
             &std::fs::read("research/nine/nine.json").unwrap()
         ).unwrap();
         assert_eq!(net.embeddings.len(), SIZE);
-        net.extra_worlds = if matches!(arm.as_str(), "D" | "F" | "R" | "W" | "S") { 2 } else { 0 };
+        net.extra_worlds = if matches!(arm.as_str(), "D" | "L4" | "L6" | "F" | "R" | "W" | "S") { 2 } else { 0 };
         cfg.nine = Some(Arc::new(net));
     } else {
         let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap();
@@ -103,7 +103,7 @@ fn main() {
         json!({"args":[seed.to_string(),"100","0","zero",arm.clone()],"probe":probe,"reactive":reactive})
     );
     for turn in 0..260 {
-        let snap = match st.snapshot() {
+        let mut snap = match st.snapshot() {
             Some(s) => s,
             None => {
                 status = "topout";
@@ -130,9 +130,21 @@ fn main() {
             // W differs from R only in beam capacity inside each midgame world.
             ai.beam_config.root_pimc_width = if terminal { 36 } else { 108 };
         }
+        // Only the planner sees a shorter board. Preserve the topmost
+        // garbage, all cells above it and the entire public piece state.
+        let local = match arm.as_str() {
+            "L4" => g.min(4),
+            "L6" => g.min(6),
+            _ => g,
+        };
+        let cut = g - local;
+        if cut > 0 {
+            assert!(!reactive && !probe);
+            snap.matrix.remove_rows(0..cut as u16);
+        }
         let plan = if arm == "A" { remaining } else if continuing {
             blockfish::ai::nine::SUPPLY as usize
-        } else { g };
+        } else { local };
         ai.beam_config.simulate_cheese_spawn = arm == "A" || continuing;
         ai.beam_config.suppress_finite_shortcuts =
             matches!(arm.as_str(), "B" | "F" | "R" | "W" | "S") && !terminal;
@@ -169,7 +181,7 @@ fn main() {
         let mut inputs = Vec::new();
         if sampled {
             let ctx = GameContext {
-                garbage_rows: Some(g as u16),
+                garbage_rows: Some(local as u16),
                 remaining_garbage: Some(plan as u16),
                 next_bag_mask: Some(mask),
             };
@@ -239,6 +251,22 @@ fn main() {
             record["proposal"] = json!(format!("{:?}", inputs));
             record["nodes"] = json!(mv.nodes_evaluated);
             record["profile"] = json!(profile);
+        }
+        if arm == "L4" || arm == "L6" {
+            // Check that the physical placement lands where the planner intended.
+            let cells: Vec<_> = st.matrix()
+                .filter(|&((r, _), _)| r >= cut as u16)
+                .map(|((r, c), v)| ((r - cut as u16, c), v)).collect();
+            let mut small = Stacker::from_jstris_state(Ruleset::jstris_180().into(),
+                &cells, &[], st.current_piece_type().unwrap(), st.held(), st.next());
+            assert_eq!(small.snapshot().as_ref(), Some(&snap));
+            assert_eq!(small.garbage_rows(), local);
+            small.run(inputs.clone());
+            let mut real = st.clone();
+            real.run(inputs.clone());
+            let expected = small.current_piece_ghost().map(|(p,y,x,r)| (p,y+cut as i16,x,r));
+            record["cut"] = json!(cut);
+            record["landing_ok"] = json!(expected.is_some() && real.current_piece_ghost() == expected);
         }
         if probe {
             inputs = path(reference[turn]["path"].as_str().unwrap());

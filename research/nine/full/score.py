@@ -41,13 +41,22 @@ def inspect(events,arm):
             assert t["world_width"]==(108 if arm=="W" and not t["terminal"] else 36)
         if panel=="sample64":
             assert t["world_count"]==(64 if arm=="S" and not t["terminal"] else 16)
-        stats = Counter(single_count(t,{"A":"A","R":"R","W":"R","S":"R","F":"B"}.get(arm,"C")))
+        checked = t
+        if arm in ("L4","L6"):
+            local = min(g,int(arm[1]))
+            assert t["cut"]==g-local and t["plan"]==local
+            assert t["terminal"]==(t["remaining"]==g)
+            # Reuse finite C's branch checks on the planner's local task.
+            checked = dict(t,g=local,remaining=local,terminal=True)
+        stats = Counter(single_count(checked,{"A":"A","R":"R","W":"R","S":"R","F":"B"}.get(arm,"C")))
         if arm!="A":
             assert stats["mlp"]==stats["linear"]==0
         del stats["mlp"],stats["linear"]
         stats.update(digs=digs,refill=out["refill"],cap=out["cap"],
                      skims=out["lines"]-digs,blank=int(not out["lines"]),
                      refill_turn=int(out["refill"]>0),terminal_locks=int(t["terminal"]))
+        if panel=="rolling":
+            stats.update(cropped=int(t.get("cut",0)>0),landing_mismatch=int(not t.get("landing_ok",True)))
         total.update(stats)
         cleared += digs
         if end["status"]=="finish":
@@ -63,6 +72,9 @@ def main():
     seeds = {key(i) for i in range(n)}
     assert len(seeds)==n and seeds.isdisjoint(map(str,range(430001,430017))) and "219020" not in seeds
     for p in [*folder.parent.rglob("*.gz"),*(root/"zero_local/raw").glob("*.gz")]:
+        # These two panels intentionally share indices 0..7.
+        if panel in ("rolling","hunt16") and p.parent.parent.name in ("rolling","hunt16"):
+            continue
         if folder in p.parents or folder.parent/"draws" in p.parents or p.parent.name=="probes" or p.name.endswith((".json.gz",".jsonl.gz")):
             continue
         with gzip.open(p) as f:
@@ -135,6 +147,11 @@ def main():
         for a in ("R",challenger):
             assert all(r["refills_simulated"]>0 and r["pimc"]>0 and r["exact"]==r["terminal_locks"]
                        for r in table[a])
+    elif panel=="rolling":
+        pairs = (("L4","R"),("L6","R"),("L4","L6"))
+        assert all(r["refills_simulated"]>0 and r["exact"]==r["terminal_locks"] for r in table["R"])
+        for a in ("L4","L6"):
+            assert all(r["refills_simulated"]==0 and r["exact"]==r["locks"] and r["cropped"]>0 for r in table[a])
     elif panel in ("hunt","hunt16"):
         pairs = (("D","A"),)
         assert all(r["refills_simulated"]==0 and r["exact"]==r["locks"] for r in table["D"])

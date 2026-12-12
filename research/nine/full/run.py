@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 panels = {
+    "rolling": (8, ("L4","L6","R"), "horizon-v1"),
     "hunt16": (16, ("A","D"), "horizon-v1"),
     "hunt": (2, ("A","D"), "hunt-v1"),
     "full": (12, ("A","N","D"), "transfer-v1"),
