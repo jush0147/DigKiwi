@@ -1,0 +1,38 @@
+{
+  "2": {
+    "skip": {
+      "pairs": 151,
+      "worlds": 498,
+      "reunion": 62,
+      "early": 17,
+      "apparent_gains": 13,
+      "cpu_seconds": null
+    },
+    "keep": {
+      "pairs": 249,
+      "worlds": 814,
+      "reunion": 44,
+      "early": 0,
+      "apparent_gains": 23,
+      "cpu_seconds": null
+    }
+  },
+  "3": {
+    "skip": {
+      "pairs": 235,
+      "worlds": 788,
+      "reunion": 104,
+      "early": 65,
+      "apparent_gains": 21,
+      "cpu_seconds": null
+    },
+    "keep": {
+      "pairs": 165,
+      "worlds": 524,
+      "reunion": 2,
+      "early": 0,
+      "apparent_gains": 15,
+      "cpu_seconds": null
+    }
+  }
+}

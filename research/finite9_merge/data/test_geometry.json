@@ -1,0 +1,1331 @@
+[
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "CW",
+          "Rot180",
+          "CCW",
+          "Right",
+          "CW",
+          "Right",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        "rating": 608,
+        "sampled": [
+          608,
+          [
+            442,
+            382,
+            429,
+            309
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "HD"
+        ],
+        "rating": 709,
+        "sampled": [
+          720,
+          [
+            504,
+            456,
+            526,
+            505
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Left",
+          "SD",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "rating": 745,
+        "sampled": [
+          821,
+          [
+            615,
+            384,
+            485,
+            582
+          ]
+        ]
+      }
+    ],
+    "id": "0",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        68,
+        0,
+        0
+      ],
+      [
+        2833,
+        43,
+        43
+      ]
+    ],
+    "overlap_cpu_ns": 13656781
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        "rating": 1052,
+        "sampled": [
+          1085,
+          [
+            769,
+            549,
+            719,
+            709
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "rating": 1054,
+        "sampled": [
+          1140,
+          [
+            771,
+            549,
+            719,
+            709
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "CW",
+          "HD"
+        ],
+        "rating": 1084,
+        "sampled": [
+          1052,
+          [
+            771,
+            714,
+            719,
+            709
+          ]
+        ]
+      }
+    ],
+    "id": "1",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        27,
+        1,
+        1
+      ],
+      [
+        270,
+        9,
+        9
+      ]
+    ],
+    "overlap_cpu_ns": 1330164
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "Left",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "rating": 562,
+        "sampled": [
+          562,
+          [
+            235,
+            213,
+            447,
+            392
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "HD"
+        ],
+        "rating": 597,
+        "sampled": [
+          807,
+          [
+            341,
+            275,
+            454,
+            392
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        "rating": 601,
+        "sampled": [
+          754,
+          [
+            235,
+            213,
+            447,
+            511
+          ]
+        ]
+      }
+    ],
+    "id": "2",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        51,
+        0,
+        0
+      ],
+      [
+        2094,
+        26,
+        27
+      ]
+    ],
+    "overlap_cpu_ns": 4897375
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "Right",
+          "HD"
+        ],
+        "rating": 851,
+        "sampled": [
+          851,
+          [
+            697,
+            569,
+            532,
+            593
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "CW",
+          "HD"
+        ],
+        "rating": 1004,
+        "sampled": [
+          984,
+          [
+            770,
+            663,
+            829,
+            773
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "HD"
+        ],
+        "rating": 1032,
+        "sampled": [
+          1054,
+          [
+            853,
+            749,
+            773,
+            773
+          ]
+        ]
+      }
+    ],
+    "id": "3",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        51,
+        0,
+        0
+      ],
+      [
+        1611,
+        0,
+        1
+      ]
+    ],
+    "overlap_cpu_ns": 6676377
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "Right",
+          "Right",
+          "HD"
+        ],
+        "rating": 675,
+        "sampled": [
+          675,
+          [
+            492,
+            440,
+            418,
+            527
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        "rating": 675,
+        "sampled": [
+          787,
+          [
+            492,
+            440,
+            418,
+            528
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "HD"
+        ],
+        "rating": 778,
+        "sampled": [
+          762,
+          [
+            596,
+            585,
+            421,
+            654
+          ]
+        ]
+      }
+    ],
+    "id": "4",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        44,
+        0,
+        0
+      ],
+      [
+        2205,
+        62,
+        0
+      ]
+    ],
+    "overlap_cpu_ns": 6933006
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "HD"
+        ],
+        "rating": 881,
+        "sampled": [
+          926,
+          [
+            490,
+            810,
+            827,
+            494
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        "rating": 886,
+        "sampled": [
+          1004,
+          [
+            510,
+            766,
+            841,
+            513
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Left",
+          "HD"
+        ],
+        "rating": 949,
+        "sampled": [
+          932,
+          [
+            633,
+            836,
+            853,
+            633
+          ]
+        ]
+      }
+    ],
+    "id": "5",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        34,
+        0,
+        0
+      ],
+      [
+        1604,
+        0,
+        0
+      ]
+    ],
+    "overlap_cpu_ns": 4938663
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "Left",
+          "SD",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Left",
+          "CW",
+          "HD"
+        ],
+        "rating": 554,
+        "sampled": [
+          554,
+          [
+            439,
+            436,
+            298,
+            324
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Left",
+          "SD",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Left",
+          "Rot180",
+          "HD"
+        ],
+        "rating": 590,
+        "sampled": [
+          565,
+          [
+            419,
+            428,
+            429,
+            429
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Left",
+          "SD",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Left",
+          "Rot180",
+          "HD"
+        ],
+        "rating": 671,
+        "sampled": [
+          698,
+          [
+            538,
+            430,
+            522,
+            501
+          ]
+        ]
+      }
+    ],
+    "id": "6",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        51,
+        0,
+        0
+      ],
+      [
+        1708,
+        1,
+        0
+      ]
+    ],
+    "overlap_cpu_ns": 7273393
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "SD",
+          "CCW",
+          "HD"
+        ],
+        "rating": 871,
+        "sampled": [
+          871,
+          [
+            657,
+            570,
+            553,
+            522
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Right",
+          "Right",
+          "CCW",
+          "CCW",
+          "HD"
+        ],
+        "rating": 911,
+        "sampled": [
+          882,
+          [
+            657,
+            638,
+            570,
+            650
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "SD",
+          "Rot180",
+          "CW",
+          "Right",
+          "HD"
+        ],
+        "rating": 936,
+        "sampled": [
+          873,
+          [
+            670,
+            611,
+            678,
+            658
+          ]
+        ]
+      }
+    ],
+    "id": "7",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        51,
+        1,
+        0
+      ],
+      [
+        1287,
+        26,
+        0
+      ]
+    ],
+    "overlap_cpu_ns": 2466505
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        "rating": 693,
+        "sampled": [
+          693,
+          [
+            460,
+            406,
+            513,
+            414
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Left",
+          "SD",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Left",
+          "Rot180",
+          "HD"
+        ],
+        "rating": 714,
+        "sampled": [
+          743,
+          [
+            528,
+            491,
+            453,
+            414
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        "rating": 759,
+        "sampled": [
+          829,
+          [
+            537,
+            488,
+            557,
+            508
+          ]
+        ]
+      }
+    ],
+    "id": "8",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        51,
+        0,
+        0
+      ],
+      [
+        1709,
+        40,
+        0
+      ]
+    ],
+    "overlap_cpu_ns": 3961208
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "SD",
+          "CCW",
+          "HD"
+        ],
+        "rating": 738,
+        "sampled": [
+          738,
+          [
+            585,
+            566,
+            645,
+            390
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "HD"
+        ],
+        "rating": 832,
+        "sampled": [
+          828,
+          [
+            702,
+            683,
+            655,
+            571
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        "rating": 887,
+        "sampled": [
+          901,
+          [
+            750,
+            688,
+            780,
+            579
+          ]
+        ]
+      }
+    ],
+    "id": "9",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        68,
+        0,
+        1
+      ],
+      [
+        2814,
+        0,
+        51
+      ]
+    ],
+    "overlap_cpu_ns": 5538084
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "Left",
+          "SD",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Left",
+          "Rot180",
+          "HD"
+        ],
+        "rating": 562,
+        "sampled": [
+          562,
+          [
+            486,
+            289,
+            298,
+            289
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Left",
+          "HD"
+        ],
+        "rating": 710,
+        "sampled": [
+          562,
+          [
+            581,
+            490,
+            464,
+            490
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "Left",
+          "Rot180",
+          "Left",
+          "Rot180",
+          "HD"
+        ],
+        "rating": 741,
+        "sampled": [
+          773,
+          [
+            585,
+            507,
+            567,
+            527
+          ]
+        ]
+      }
+    ],
+    "id": "10",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        34,
+        0,
+        0
+      ],
+      [
+        1593,
+        46,
+        1
+      ]
+    ],
+    "overlap_cpu_ns": 4070641
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "Rot180",
+          "CW",
+          "Right",
+          "CCW",
+          "Right",
+          "HD"
+        ],
+        "rating": 746,
+        "sampled": [
+          746,
+          [
+            579,
+            577,
+            546,
+            568
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "CW",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "rating": 791,
+        "sampled": [
+          800,
+          [
+            563,
+            585,
+            666,
+            582
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "CW",
+          "Left",
+          "CCW",
+          "Left",
+          "CW",
+          "CW",
+          "Left",
+          "CCW",
+          "CCW",
+          "Left",
+          "HD"
+        ],
+        "rating": 795,
+        "sampled": [
+          1127,
+          [
+            599,
+            572,
+            548,
+            680
+          ]
+        ]
+      }
+    ],
+    "id": "11",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        68,
+        0,
+        1
+      ],
+      [
+        2840,
+        0,
+        53
+      ]
+    ],
+    "overlap_cpu_ns": 5723207
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "Rot180",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "rating": 669,
+        "sampled": [
+          669,
+          [
+            395,
+            436,
+            353,
+            502
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Right",
+          "CW",
+          "HD"
+        ],
+        "rating": 695,
+        "sampled": [
+          692,
+          [
+            521,
+            529,
+            422,
+            319
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "CW",
+          "Rot180",
+          "CCW",
+          "HD"
+        ],
+        "rating": 714,
+        "sampled": [
+          768,
+          [
+            337,
+            525,
+            519,
+            511
+          ]
+        ]
+      }
+    ],
+    "id": "12",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        52,
+        0,
+        0
+      ],
+      [
+        1317,
+        37,
+        0
+      ]
+    ],
+    "overlap_cpu_ns": 2480573
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "CW",
+          "HD"
+        ],
+        "rating": 980,
+        "sampled": [
+          980,
+          [
+            858,
+            824,
+            886,
+            767
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "CW",
+          "CW",
+          "Left",
+          "CW",
+          "Rot180",
+          "Left",
+          "Rot180",
+          "HD"
+        ],
+        "rating": 1027,
+        "sampled": [
+          1086,
+          [
+            937,
+            851,
+            895,
+            834
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Left",
+          "HD"
+        ],
+        "rating": 1027,
+        "sampled": [
+          1343,
+          [
+            937,
+            851,
+            895,
+            834
+          ]
+        ]
+      }
+    ],
+    "id": "13",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        51,
+        1,
+        0
+      ],
+      [
+        1625,
+        35,
+        0
+      ]
+    ],
+    "overlap_cpu_ns": 2450356
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "Left",
+          "SD",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Left",
+          "CW",
+          "HD"
+        ],
+        "rating": 710,
+        "sampled": [
+          710,
+          [
+            559,
+            380,
+            491,
+            381
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Left",
+          "SD",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Left",
+          "Rot180",
+          "HD"
+        ],
+        "rating": 732,
+        "sampled": [
+          710,
+          [
+            541,
+            482,
+            511,
+            415
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        "rating": 792,
+        "sampled": [
+          759,
+          [
+            570,
+            545,
+            578,
+            526
+          ]
+        ]
+      }
+    ],
+    "id": "14",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        34,
+        0,
+        0
+      ],
+      [
+        1786,
+        2,
+        0
+      ]
+    ],
+    "overlap_cpu_ns": 3531004
+  },
+  {
+    "candidates": [
+      {
+        "inputs": [
+          "Right",
+          "Right",
+          "Right",
+          "CW",
+          "Rot180",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        "rating": 883,
+        "sampled": [
+          883,
+          [
+            795,
+            623,
+            560,
+            518
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "HD"
+        ],
+        "rating": 883,
+        "sampled": [
+          944,
+          [
+            795,
+            623,
+            560,
+            518
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          "Hold",
+          "Right",
+          "CW",
+          "Rot180",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        "rating": 1057,
+        "sampled": [
+          1040,
+          [
+            879,
+            870,
+            761,
+            801
+          ]
+        ]
+      }
+    ],
+    "id": "15",
+    "overlap": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        17,
+        1,
+        0
+      ],
+      [
+        363,
+        26,
+        0
+      ]
+    ],
+    "overlap_cpu_ns": 1422727
+  }
+]

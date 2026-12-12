@@ -60,7 +60,7 @@ impl SeenBag {
     }
 }
 
-#[derive(Deserialize, PartialEq, Eq, Serialize)]
+#[derive(Deserialize, PartialEq, Eq, Hash, Serialize)]
 struct Observation {
     board_bottom_up: Vec<String>,
     deadline: String,

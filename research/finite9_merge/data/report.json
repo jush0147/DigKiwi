@@ -1,0 +1,1048 @@
+{
+  "cpu": {
+    "base": 49.47,
+    "full": 506.19949072500003,
+    "cache": 423.909490725,
+    "skip3": 283.170259124
+  },
+  "missed": {
+    "2": {
+      "0": 3,
+      "2": 2,
+      "-2": 1,
+      "-3": 1
+    },
+    "3": {
+      "2": 4,
+      "1": 2,
+      "0": 6,
+      "3": 1,
+      "-1": 2,
+      "-2": 2,
+      "-3": 1,
+      "5": 1
+    }
+  },
+  "prune_perf": {
+    "searches": 1575,
+    "raw_nodes": 42804444,
+    "raw_mlp": 42742840,
+    "cache_nodes": 39541714,
+    "cache_mlp": 39481004,
+    "hits": 53,
+    "same_candidate": 51,
+    "other_world": 51,
+    "other_candidate": 2,
+    "same_world": 2
+  },
+  "summary": {
+    "base": {
+      "average": 15.8125,
+      "distribution": {
+        "13": 2,
+        "16": 3,
+        "14": 1,
+        "17": 3,
+        "15": 5,
+        "18": 1,
+        "21": 1
+      },
+      "left14": 3,
+      "switches": 0,
+      "changes": 3,
+      "finish": {
+        "finished": 16
+      },
+      "paired": {
+        "mean": 0,
+        "median": 0.0,
+        "interval_95": [
+          0,
+          0
+        ],
+        "win_tie_loss": [
+          0,
+          16,
+          0
+        ],
+        "sign_p_two_sided": 1.0
+      },
+      "interval": [
+        0,
+        0
+      ]
+    },
+    "full": {
+      "average": 15.875,
+      "distribution": {
+        "13": 2,
+        "16": 2,
+        "14": 2,
+        "17": 3,
+        "15": 4,
+        "18": 2,
+        "21": 1
+      },
+      "left14": 4,
+      "switches": 3,
+      "changes": 0,
+      "finish": {
+        "finished": 16
+      },
+      "paired": {
+        "mean": 0.0625,
+        "median": 0.0,
+        "interval_95": [
+          -0.1875,
+          0.375
+        ],
+        "win_tie_loss": [
+          1,
+          14,
+          1
+        ],
+        "sign_p_two_sided": 1.0
+      },
+      "interval": [
+        -0.125,
+        0.375
+      ]
+    },
+    "cache": {
+      "average": 15.875,
+      "distribution": {
+        "13": 2,
+        "16": 2,
+        "14": 2,
+        "17": 3,
+        "15": 4,
+        "18": 2,
+        "21": 1
+      },
+      "left14": 4,
+      "switches": 3,
+      "changes": 0,
+      "finish": {
+        "finished": 16
+      },
+      "paired": {
+        "mean": 0.0625,
+        "median": 0.0,
+        "interval_95": [
+          -0.1875,
+          0.375
+        ],
+        "win_tie_loss": [
+          1,
+          14,
+          1
+        ],
+        "sign_p_two_sided": 1.0
+      },
+      "interval": [
+        -0.125,
+        0.375
+      ]
+    },
+    "skip2": {
+      "average": 15.75,
+      "distribution": {
+        "13": 2,
+        "16": 3,
+        "14": 2,
+        "17": 3,
+        "15": 4,
+        "18": 1,
+        "21": 1
+      },
+      "left14": 4,
+      "switches": 3,
+      "changes": 1,
+      "finish": {
+        "finished": 16
+      },
+      "paired": {
+        "mean": -0.0625,
+        "median": 0.0,
+        "interval_95": [
+          -0.1875,
+          0
+        ],
+        "win_tie_loss": [
+          1,
+          15,
+          0
+        ],
+        "sign_p_two_sided": 1.0
+      },
+      "interval": [
+        -0.1875,
+        0
+      ]
+    },
+    "skip3": {
+      "average": 15.75,
+      "distribution": {
+        "13": 2,
+        "16": 3,
+        "14": 2,
+        "17": 3,
+        "15": 4,
+        "18": 1,
+        "21": 1
+      },
+      "left14": 4,
+      "switches": 3,
+      "changes": 1,
+      "finish": {
+        "finished": 16
+      },
+      "paired": {
+        "mean": -0.0625,
+        "median": 0.0,
+        "interval_95": [
+          -0.1875,
+          0
+        ],
+        "win_tie_loss": [
+          1,
+          15,
+          0
+        ],
+        "sign_p_two_sided": 1.0
+      },
+      "interval": [
+        -0.1875,
+        0
+      ]
+    }
+  },
+  "perf": {
+    "searches": 2982,
+    "raw_nodes": 79346210,
+    "raw_mlp": 79228287,
+    "cache_nodes": 64289401,
+    "cache_mlp": 64185813,
+    "hits": 444,
+    "same_candidate": 113,
+    "other_world": 117,
+    "other_candidate": 331,
+    "same_world": 327
+  },
+  "cpu_ratio": 0.8242192506515146,
+  "records": [
+    {
+      "task": "fresh9",
+      "seed": 11026913701,
+      "ranks": {
+        "base": 0,
+        "full": 0,
+        "cache": 0,
+        "skip2": 0,
+        "skip3": 0
+      },
+      "searches": {
+        "searches": 175,
+        "raw_nodes": 4341009,
+        "raw_mlp": 4333932,
+        "cache_nodes": 3418059,
+        "cache_mlp": 3410982,
+        "hits": 12,
+        "same_candidate": 12,
+        "other_world": 12
+      },
+      "raw_cpu": 23.65,
+      "cache_cpu": 19.46,
+      "scores": {
+        "base": 13,
+        "full": 13,
+        "cache": 13,
+        "skip2": 13,
+        "skip3": 13
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [],
+        "3": [
+          2,
+          1
+        ]
+      },
+      "cpu": {
+        "base": 2.26,
+        "full": 25.318198192999997,
+        "cache": 21.128198193,
+        "skip3": 2.178198193
+      }
+    },
+    {
+      "task": "cap9",
+      "seed": 11061874021,
+      "ranks": {
+        "base": 0,
+        "full": 0,
+        "cache": 0,
+        "skip2": 0,
+        "skip3": 0
+      },
+      "searches": {
+        "searches": 214,
+        "raw_nodes": 6237980,
+        "raw_mlp": 6230319,
+        "cache_nodes": 5395621,
+        "cache_mlp": 5388636,
+        "hits": 26,
+        "same_candidate": 12,
+        "other_world": 12,
+        "other_candidate": 14,
+        "same_world": 14
+      },
+      "raw_cpu": 36.62,
+      "cache_cpu": 34.53,
+      "scores": {
+        "base": 16,
+        "full": 16,
+        "cache": 16,
+        "skip2": 16,
+        "skip3": 16
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [
+          0,
+          0
+        ],
+        "3": [
+          0,
+          0
+        ]
+      },
+      "cpu": {
+        "base": 4.09,
+        "full": 40.107729383,
+        "cache": 38.017729383,
+        "skip3": 4.097729383
+      }
+    },
+    {
+      "task": "fresh9",
+      "seed": 11026913702,
+      "ranks": {
+        "base": 0,
+        "full": 0,
+        "cache": 0,
+        "skip2": 0,
+        "skip3": 0
+      },
+      "searches": {
+        "searches": 153,
+        "raw_nodes": 3647649,
+        "raw_mlp": 3640867,
+        "cache_nodes": 2353220,
+        "cache_mlp": 2348693,
+        "hits": 53,
+        "same_candidate": 10,
+        "other_world": 11,
+        "other_candidate": 43,
+        "same_world": 42
+      },
+      "raw_cpu": 19.15,
+      "cache_cpu": 13.65,
+      "scores": {
+        "base": 14,
+        "full": 14,
+        "cache": 14,
+        "skip2": 14,
+        "skip3": 14
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [],
+        "3": [
+          2,
+          0
+        ]
+      },
+      "cpu": {
+        "base": 3.4,
+        "full": 22.103782161999998,
+        "cache": 16.603782162,
+        "skip3": 3.623782162
+      }
+    },
+    {
+      "task": "cap9",
+      "seed": 11061874022,
+      "ranks": {
+        "base": 0,
+        "full": 0,
+        "cache": 0,
+        "skip2": 0,
+        "skip3": 0
+      },
+      "searches": {
+        "searches": 211,
+        "raw_nodes": 6453276,
+        "raw_mlp": 6445729,
+        "cache_nodes": 4676906,
+        "cache_mlp": 4671307,
+        "hits": 55,
+        "same_candidate": 6,
+        "other_world": 6,
+        "other_candidate": 49,
+        "same_world": 49
+      },
+      "raw_cpu": 37.56,
+      "cache_cpu": 30.38,
+      "scores": {
+        "base": 17,
+        "full": 17,
+        "cache": 17,
+        "skip2": 17,
+        "skip3": 17
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [],
+        "3": [
+          3
+        ]
+      },
+      "cpu": {
+        "base": 2.88,
+        "full": 39.872772689,
+        "cache": 32.692772689,
+        "skip3": 23.982772689
+      }
+    },
+    {
+      "task": "fresh9",
+      "seed": 11026913703,
+      "ranks": {
+        "base": 0,
+        "full": 0,
+        "cache": 0,
+        "skip2": 0,
+        "skip3": 0
+      },
+      "searches": {
+        "searches": 181,
+        "raw_nodes": 5510191,
+        "raw_mlp": 5502730,
+        "cache_nodes": 4217226,
+        "cache_mlp": 4211733,
+        "hits": 45,
+        "same_candidate": 5,
+        "other_world": 5,
+        "other_candidate": 40,
+        "same_world": 40
+      },
+      "raw_cpu": 33.69,
+      "cache_cpu": 27.07,
+      "scores": {
+        "base": 17,
+        "full": 17,
+        "cache": 17,
+        "skip2": 17,
+        "skip3": 17
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [],
+        "3": [
+          0
+        ]
+      },
+      "cpu": {
+        "base": 3.88,
+        "full": 36.816605302,
+        "cache": 30.196605302000002,
+        "skip3": 23.676605302000002
+      }
+    },
+    {
+      "task": "cap9",
+      "seed": 11061874023,
+      "ranks": {
+        "base": 0,
+        "full": 1,
+        "cache": 1,
+        "skip2": 1,
+        "skip3": 1
+      },
+      "searches": {
+        "searches": 198,
+        "raw_nodes": 4967828,
+        "raw_mlp": 4959324,
+        "cache_nodes": 4457075,
+        "cache_mlp": 4449339,
+        "hits": 11,
+        "same_candidate": 9,
+        "other_world": 9,
+        "other_candidate": 2,
+        "same_world": 2
+      },
+      "raw_cpu": 29.18,
+      "cache_cpu": 26.76,
+      "scores": {
+        "base": 15,
+        "full": 15,
+        "cache": 15,
+        "skip2": 15,
+        "skip3": 15
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [],
+        "3": []
+      },
+      "cpu": {
+        "base": 2.58,
+        "full": 31.164432704,
+        "cache": 28.744432704,
+        "skip3": 29.134432703999998
+      }
+    },
+    {
+      "task": "fresh9",
+      "seed": 11026913704,
+      "ranks": {
+        "base": 0,
+        "full": 2,
+        "cache": 2,
+        "skip2": 2,
+        "skip3": 2
+      },
+      "searches": {
+        "searches": 148,
+        "raw_nodes": 3078002,
+        "raw_mlp": 3071783,
+        "cache_nodes": 2700429,
+        "cache_mlp": 2694211,
+        "hits": 6,
+        "same_candidate": 6,
+        "other_world": 6
+      },
+      "raw_cpu": 16.48,
+      "cache_cpu": 12.73,
+      "scores": {
+        "base": 15,
+        "full": 14,
+        "cache": 14,
+        "skip2": 14,
+        "skip3": 14
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [],
+        "3": [
+          -1
+        ]
+      },
+      "cpu": {
+        "base": 2.05,
+        "full": 17.405714886000002,
+        "cache": 13.655714886,
+        "skip3": 10.405714886
+      }
+    },
+    {
+      "task": "cap9",
+      "seed": 11061874024,
+      "ranks": {
+        "base": 0,
+        "full": 1,
+        "cache": 1,
+        "skip2": 2,
+        "skip3": 2
+      },
+      "searches": {
+        "searches": 191,
+        "raw_nodes": 4704947,
+        "raw_mlp": 4697732,
+        "cache_nodes": 4103201,
+        "cache_mlp": 4095992,
+        "hits": 12,
+        "same_candidate": 12,
+        "other_world": 12
+      },
+      "raw_cpu": 26.1,
+      "cache_cpu": 23.87,
+      "scores": {
+        "base": 16,
+        "full": 18,
+        "cache": 18,
+        "skip2": 16,
+        "skip3": 16
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [
+          2
+        ],
+        "3": [
+          2
+        ]
+      },
+      "cpu": {
+        "base": 2.9,
+        "full": 29.210714475000003,
+        "cache": 26.980714475,
+        "skip3": 17.331482874000002
+      }
+    },
+    {
+      "task": "fresh9",
+      "seed": 11026913705,
+      "ranks": {
+        "base": 0,
+        "full": 0,
+        "cache": 0,
+        "skip2": 0,
+        "skip3": 0
+      },
+      "searches": {
+        "searches": 168,
+        "raw_nodes": 5035535,
+        "raw_mlp": 5027968,
+        "cache_nodes": 4549748,
+        "cache_mlp": 4542181,
+        "hits": 6,
+        "same_candidate": 6,
+        "other_world": 6
+      },
+      "raw_cpu": 30.77,
+      "cache_cpu": 26.93,
+      "scores": {
+        "base": 15,
+        "full": 15,
+        "cache": 15,
+        "skip2": 15,
+        "skip3": 15
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [],
+        "3": [
+          1
+        ]
+      },
+      "cpu": {
+        "base": 2.57,
+        "full": 32.836137248,
+        "cache": 28.996137248,
+        "skip3": 22.246137248
+      }
+    },
+    {
+      "task": "cap9",
+      "seed": 11061874025,
+      "ranks": {
+        "base": 0,
+        "full": 0,
+        "cache": 0,
+        "skip2": 0,
+        "skip3": 0
+      },
+      "searches": {
+        "searches": 180,
+        "raw_nodes": 4464147,
+        "raw_mlp": 4456728,
+        "cache_nodes": 4252834,
+        "cache_mlp": 4245502,
+        "hits": 3,
+        "same_candidate": 3,
+        "other_world": 3
+      },
+      "raw_cpu": 27.55,
+      "cache_cpu": 26.32,
+      "scores": {
+        "base": 15,
+        "full": 15,
+        "cache": 15,
+        "skip2": 15,
+        "skip3": 15
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [
+          2
+        ],
+        "3": [
+          2
+        ]
+      },
+      "cpu": {
+        "base": 3.01,
+        "full": 29.54002757,
+        "cache": 28.31002757,
+        "skip3": 19.440027569999998
+      }
+    },
+    {
+      "task": "fresh9",
+      "seed": 11026913706,
+      "ranks": {
+        "base": 0,
+        "full": 0,
+        "cache": 0,
+        "skip2": 0,
+        "skip3": 0
+      },
+      "searches": {
+        "searches": 171,
+        "raw_nodes": 3685090,
+        "raw_mlp": 3677246,
+        "cache_nodes": 3200569,
+        "cache_mlp": 3192725,
+        "hits": 6,
+        "same_candidate": 6,
+        "other_world": 6
+      },
+      "raw_cpu": 18.99,
+      "cache_cpu": 15.3,
+      "scores": {
+        "base": 15,
+        "full": 15,
+        "cache": 15,
+        "skip2": 15,
+        "skip3": 15
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [],
+        "3": [
+          -1,
+          -2
+        ]
+      },
+      "cpu": {
+        "base": 1.87,
+        "full": 20.076260173999998,
+        "cache": 16.386260174,
+        "skip3": 1.7162601739999999
+      }
+    },
+    {
+      "task": "cap9",
+      "seed": 11061874026,
+      "ranks": {
+        "base": 0,
+        "full": 0,
+        "cache": 0,
+        "skip2": 0,
+        "skip3": 0
+      },
+      "searches": {
+        "searches": 202,
+        "raw_nodes": 4920326,
+        "raw_mlp": 4912106,
+        "cache_nodes": 3827637,
+        "cache_mlp": 3822061,
+        "hits": 59,
+        "other_candidate": 59,
+        "same_world": 59
+      },
+      "raw_cpu": 30.21,
+      "cache_cpu": 26.63,
+      "scores": {
+        "base": 18,
+        "full": 18,
+        "cache": 18,
+        "skip2": 18,
+        "skip3": 18
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [
+          -2
+        ],
+        "3": [
+          -2
+        ]
+      },
+      "cpu": {
+        "base": 3.95,
+        "full": 33.010958474,
+        "cache": 29.430958474,
+        "skip3": 24.410958474
+      }
+    },
+    {
+      "task": "fresh9",
+      "seed": 11026913707,
+      "ranks": {
+        "base": 0,
+        "full": 0,
+        "cache": 0,
+        "skip2": 0,
+        "skip3": 0
+      },
+      "searches": {
+        "searches": 176,
+        "raw_nodes": 4065311,
+        "raw_mlp": 4057802,
+        "cache_nodes": 3647588,
+        "cache_mlp": 3640079,
+        "hits": 5,
+        "same_candidate": 5,
+        "other_world": 5
+      },
+      "raw_cpu": 22.94,
+      "cache_cpu": 19.49,
+      "scores": {
+        "base": 16,
+        "full": 16,
+        "cache": 16,
+        "skip2": 16,
+        "skip3": 16
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [],
+        "3": [
+          0
+        ]
+      },
+      "cpu": {
+        "base": 2.71,
+        "full": 25.029202897,
+        "cache": 21.579202897,
+        "skip3": 15.319202897
+      }
+    },
+    {
+      "task": "cap9",
+      "seed": 11061874027,
+      "ranks": {
+        "base": 0,
+        "full": 0,
+        "cache": 0,
+        "skip2": 0,
+        "skip3": 0
+      },
+      "searches": {
+        "searches": 233,
+        "raw_nodes": 7284554,
+        "raw_mlp": 7278825,
+        "cache_nodes": 4267718,
+        "cache_mlp": 4263976,
+        "hits": 87,
+        "same_candidate": 12,
+        "other_world": 15,
+        "other_candidate": 75,
+        "same_world": 72
+      },
+      "raw_cpu": 45.99,
+      "cache_cpu": 26.15,
+      "scores": {
+        "base": 21,
+        "full": 21,
+        "cache": 21,
+        "skip2": 21,
+        "skip3": 21
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [
+          -3
+        ],
+        "3": [
+          -3
+        ]
+      },
+      "cpu": {
+        "base": 4.62,
+        "full": 49.910099583000004,
+        "cache": 30.070099582999998,
+        "skip3": 30.120099583
+      }
+    },
+    {
+      "task": "fresh9",
+      "seed": 11026913708,
+      "ranks": {
+        "base": 0,
+        "full": 0,
+        "cache": 0,
+        "skip2": 0,
+        "skip3": 0
+      },
+      "searches": {
+        "searches": 180,
+        "raw_nodes": 5055557,
+        "raw_mlp": 5048226,
+        "cache_nodes": 4701113,
+        "cache_mlp": 4693782,
+        "hits": 6,
+        "same_candidate": 6,
+        "other_world": 6
+      },
+      "raw_cpu": 31.96,
+      "cache_cpu": 27.46,
+      "scores": {
+        "base": 13,
+        "full": 13,
+        "cache": 13,
+        "skip2": 13,
+        "skip3": 13
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [],
+        "3": [
+          5
+        ]
+      },
+      "cpu": {
+        "base": 2.92,
+        "full": 34.017414874,
+        "cache": 29.517414874,
+        "skip3": 24.377414874
+      }
+    },
+    {
+      "task": "cap9",
+      "seed": 11061874028,
+      "ranks": {
+        "base": 0,
+        "full": 0,
+        "cache": 0,
+        "skip2": 0,
+        "skip3": 0
+      },
+      "searches": {
+        "searches": 201,
+        "raw_nodes": 5894808,
+        "raw_mlp": 5886970,
+        "cache_nodes": 4520457,
+        "cache_mlp": 4514614,
+        "hits": 52,
+        "same_candidate": 3,
+        "other_world": 3,
+        "other_candidate": 49,
+        "same_world": 49
+      },
+      "raw_cpu": 37.3,
+      "cache_cpu": 29.12,
+      "scores": {
+        "base": 17,
+        "full": 17,
+        "cache": 17,
+        "skip2": 17,
+        "skip3": 17
+      },
+      "finish": {
+        "base": "finished",
+        "full": "finished",
+        "cache": "finished",
+        "skip2": "finished",
+        "skip3": "finished"
+      },
+      "missed": {
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ]
+      },
+      "cpu": {
+        "base": 3.78,
+        "full": 39.779440111,
+        "cache": 31.599440111,
+        "skip3": 31.109440110999998
+      }
+    }
+  ]
+}

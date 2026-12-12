@@ -521,6 +521,8 @@ pub(super) fn spec<'a>(task: &'a str, seed: u64, profile: &'static str) -> Spec<
 
 #[derive(Serialize)]
 pub(super) struct Fork {
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    cache_hits: Vec<usize>,
     suffix_seed: Option<u64>,
     turns: Vec<Turn>,
     finish: &'static str,
@@ -604,6 +606,22 @@ pub(super) fn continuation(
     model: Arc<SpatialValueModel>,
     suffix_seed: Option<u64>,
 ) -> Fork {
+    simulate(source, remain, first, model, suffix_seed, None)
+}
+
+// Local to one root, one frozen model and the screen profile. Cache the
+// chosen action only. Each simulated bag continues independently after it.
+type ActionCache = std::collections::HashMap<(super::Observation, u16), BeamResult>;
+
+fn simulate(
+    source: &Entry,
+    remain: u16,
+    first: &BeamResult,
+    model: Arc<SpatialValueModel>,
+    suffix_seed: Option<u64>,
+    mut cache: Option<&mut ActionCache>,
+) -> Fork {
+    let mut cache_hits = Vec::new();
     let mut st = sampled_stacker(source, suffix_seed);
     let mut bag = source.bag.clone();
     let mut ai = FastAI::new(search_config(model, "screen"));
@@ -634,6 +652,30 @@ pub(super) fn continuation(
                 false,
                 |_, _, _| (Some(duplicate_action(first)), None),
             )
+        } else if let Some(table) = cache.as_deref_mut() {
+            let key = (super::observe(&st, &snapshot, &bag), remaining);
+            act_with(
+                &mut st,
+                snapshot,
+                &mut bag,
+                &mut ai,
+                &source.shapes,
+                remaining,
+                false,
+                |ai, snap, ctx| {
+                    if let Some(hit) = table.get(&key) {
+                        cache_hits.push(turns.len());
+                        let mut action = duplicate_action(hit);
+                        action.nodes_evaluated = 0;
+                        return (Some(action), None);
+                    }
+                    let result = ai.search_with_ctx(snap, ctx);
+                    if let Some(action) = &result {
+                        table.insert(key, duplicate_action(action));
+                    }
+                    (result, None)
+                },
+            )
         } else {
             act(
                 &mut st,
@@ -650,6 +692,7 @@ pub(super) fn continuation(
         turns.push(turn);
     };
     Fork {
+        cache_hits,
         suffix_seed,
         turns,
         finish,
@@ -659,7 +702,7 @@ pub(super) fn continuation(
 pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
     assert!(
         matches!(args.len(), 4 | 5),
-        "full_cheese --rank-collect <fresh9|cap9> <seed> <suffix-count> [outside|first-actual|diverse|confirm-hold|repeat-top|blind-first]"
+        "full_cheese --rank-collect <fresh9|cap9> <seed> <suffix-count> [outside|first-actual|diverse|confirm-hold|repeat-top|blind-first|merge-first|prune-first]"
     );
     let mode = args.get(4).map_or("top", String::as_str);
     assert!(matches!(
@@ -671,6 +714,8 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
             | "confirm-hold"
             | "repeat-top"
             | "blind-first"
+            | "merge-first"
+            | "prune-first"
     ));
     let outside = mode == "outside";
     let confirm_hold = mode == "confirm-hold";
@@ -691,7 +736,11 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
     let mut prefix = Vec::new();
     let mut remaining = 9;
     let mut policy = FastAI::new(search_config(model.clone(), "screen"));
-    let prefix_locks = if diverse || matches!(mode, "first-actual" | "blind-first") {
+    let prefix_locks = if diverse
+        || matches!(
+            mode,
+            "first-actual" | "blind-first" | "merge-first" | "prune-first"
+        ) {
         0
     } else {
         (seed >> 14) % 4
@@ -744,9 +793,15 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
     } else {
         Vec::new()
     };
+    let overlap = if mode == "prune-first" {
+        intersections(&snapshot, g, &source.shapes, &ranked)
+    } else {
+        Vec::new()
+    };
     let candidates: Vec<_> = ranked
         .into_iter()
         .enumerate()
+        .filter(|(rank, _)| *rank == 0 || !overlap.iter().any(|layer| layer[*rank] > 0))
         .map(|(rank, candidate)| (diverse.then(|| ["base", "rank2", "rank3"][rank]), candidate))
         .chain(
             additions
@@ -765,7 +820,7 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
         };
         // The prospective controller never seeds sampling from the environment.
         // Use a fixed salt and the six already visible pieces only.
-        let sample_key = if mode == "blind-first" {
+        let sample_key = if matches!(mode, "blind-first" | "merge-first" | "prune-first") {
             snapshot
                 .queue
                 .iter()
@@ -784,11 +839,19 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
                 })
             })
             .collect();
+        let mut cache = matches!(mode, "merge-first" | "prune-first").then(ActionCache::new);
         for (proposal, candidate) in candidates {
             let rollouts: Vec<_> = suffixes
                 .iter()
                 .map(|&suffix| {
-                    continuation(&source, remaining, &candidate.action, model.clone(), suffix)
+                    simulate(
+                        &source,
+                        remaining,
+                        &candidate.action,
+                        model.clone(),
+                        suffix,
+                        cache.as_mut(),
+                    )
                 })
                 .collect();
             labels.push(Label {
@@ -1096,7 +1159,13 @@ pub(super) fn probe_worlds(
             })
         })
         .collect();
-    println!("{}", serde_json::json!({"id":id,"candidates":rows}));
+    let start = blockfish::ai::search_profile::cpu_ns();
+    let overlap = intersections(snap, ctx.garbage_rows.unwrap(), shapes, &candidates);
+    let ns = blockfish::ai::search_profile::cpu_ns() - start;
+    println!(
+        "{}",
+        serde_json::json!({"id":id,"candidates":rows,"overlap":overlap,"overlap_cpu_ns":ns})
+    );
 }
 
 // Preserve common world order until the paired differences have been formed.
@@ -1137,4 +1206,90 @@ fn paired_features_preserve_order_and_reverse() {
     assert_eq!(world_features(-32, 80, 50, &y, &x).unwrap(), a.map(|v| -v));
     assert!(world_features(1, 1, 1, &x, &y[..3]).is_none());
     assert!(world_features(1, 1, 1, &x, &[0, 0, 0, -14999100]).is_none());
+}
+
+// This is a reachability diagnostic, not an equivalence relation for policies.
+// For a common root the cursor fixes both the remaining visible queue and
+// which draws will be revealed. No unseen pieces are filled in.
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+struct VisibleNode {
+    board: FastBoard,
+    cursor: usize,
+    held: Option<u8>,
+}
+
+impl VisibleNode {
+    fn advance(self, p: FastPlace, queue: &[u8], shapes: &FastShapeTable) -> Option<Self> {
+        let mut after = self;
+        if p.did_hold {
+            after.held = Some(queue[self.cursor]);
+            after.cursor += usize::from(self.held.is_none());
+        }
+        after.cursor += 1;
+        let orient = &shapes.shapes[p.color_idx as usize].orients[p.tf.2 as usize];
+        after.board.place_and_sift(orient, p.norm_i, p.norm_j);
+        if after.board.rows >= 20 || after.board.garbage_rows == 0 {
+            return None;
+        }
+        after.board.data[after.board.rows as usize..].fill(blockfish::ai::fast::EMPTY_ROW);
+        Some(after)
+    }
+}
+
+fn intersections(
+    snap: &Snapshot,
+    g: u16,
+    shapes: &FastShapeTable,
+    roots: &[Candidate],
+) -> Vec<Vec<usize>> {
+    use std::collections::HashSet;
+    let q: Vec<_> = snap
+        .queue
+        .iter()
+        .take(6)
+        .map(|&c| color_to_idx(c) as u8)
+        .collect();
+    assert_eq!(q.len(), 6);
+    let root = VisibleNode {
+        board: FastBoard::from_basic_matrix(&snap.matrix, g),
+        cursor: 0,
+        held: snap.hold.map(|c| color_to_idx(c) as u8),
+    };
+    let mut frontier: Vec<HashSet<VisibleNode>> = roots
+        .iter()
+        .map(|r| {
+            root.advance(r.action.best_place, &q, shapes)
+                .into_iter()
+                .collect()
+        })
+        .collect();
+    let mut counts = Vec::new();
+    let mut gen = FastPlaceGen::new();
+    let mut places = Vec::new();
+    for depth in 1..=3 {
+        counts.push(
+            frontier
+                .iter()
+                .map(|f| f.intersection(&frontier[0]).count())
+                .collect(),
+        );
+        if depth == 3 {
+            break;
+        }
+        for group in &mut frontier {
+            let mut next = HashSet::new();
+            for node in group.drain() {
+                let current = q[node.cursor];
+                let held = node.held.unwrap_or(q[node.cursor + 1]);
+                gen.generate_for_state(shapes, &node.board, Some(current), Some(held), &mut places);
+                for &p in &places {
+                    if let Some(child) = node.advance(p, &q, shapes) {
+                        next.insert(child);
+                    }
+                }
+            }
+            *group = next;
+        }
+    }
+    counts
 }
