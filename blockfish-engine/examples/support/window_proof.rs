@@ -877,7 +877,11 @@ fn search_finish(r: &Value, offline: bool) -> Value {
             cap,
             used: false,
             work: 0,
-            limit: 2_000_000,
+            limit: if offline {
+                r["limit"].as_u64().unwrap_or(2_000_000) as usize
+            } else {
+                2_000_000
+            },
             cache: HashMap::new(),
         };
         let mut motion = 0;

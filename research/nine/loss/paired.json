@@ -1,0 +1,322 @@
+[
+  {
+    "index": 0,
+    "seed": "70138725372280888",
+    "nine": {
+      "cpu_s": 10.914250000000001,
+      "nodes": 20696915,
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16
+    },
+    "mean": {
+      "cpu_s": 9.519459,
+      "nodes": 20696915,
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16
+    }
+  },
+  {
+    "index": 1,
+    "seed": "14644022001933581051",
+    "mean": {
+      "cpu_s": 4.563443,
+      "nodes": 12549994,
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13
+    },
+    "nine": {
+      "cpu_s": 10.098877,
+      "nodes": 19125691,
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16
+    }
+  },
+  {
+    "index": 2,
+    "seed": "11576739685042232067",
+    "nine": {
+      "cpu_s": 8.790142,
+      "nodes": 20243499,
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16
+    },
+    "mean": {
+      "cpu_s": 11.236550000000001,
+      "nodes": 20243499,
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16
+    }
+  },
+  {
+    "index": 3,
+    "seed": "8542482469411979351",
+    "mean": {
+      "cpu_s": 4.987852,
+      "nodes": 11618342,
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14
+    },
+    "nine": {
+      "cpu_s": 5.325334,
+      "nodes": 11618342,
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14
+    }
+  },
+  {
+    "index": 4,
+    "seed": "5268148735730605569",
+    "nine": {
+      "cpu_s": 9.484245999999997,
+      "nodes": 17061824,
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14
+    },
+    "mean": {
+      "cpu_s": 9.442620999999997,
+      "nodes": 17061824,
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14
+    }
+  },
+  {
+    "index": 5,
+    "seed": "889568054433574335",
+    "mean": {
+      "cpu_s": 7.250424,
+      "nodes": 19631038,
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17
+    },
+    "nine": {
+      "cpu_s": 7.168457999999998,
+      "nodes": 19631038,
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17
+    }
+  },
+  {
+    "index": 6,
+    "seed": "1241763169621375564",
+    "nine": {
+      "cpu_s": 5.774833999999999,
+      "nodes": 10685745,
+      "cleared": 9,
+      "pieces": 12,
+      "status": "finish",
+      "score": 12
+    },
+    "mean": {
+      "cpu_s": 5.814693,
+      "nodes": 10685745,
+      "cleared": 9,
+      "pieces": 12,
+      "status": "finish",
+      "score": 12
+    }
+  },
+  {
+    "index": 7,
+    "seed": "18174070150378926204",
+    "mean": {
+      "cpu_s": 9.169052,
+      "nodes": 16641418,
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15
+    },
+    "nine": {
+      "cpu_s": 6.614089000000003,
+      "nodes": 16641418,
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15
+    }
+  },
+  {
+    "index": 8,
+    "seed": "7657845574171871943",
+    "nine": {
+      "cpu_s": 4.80741,
+      "nodes": 11031852,
+      "cleared": 9,
+      "pieces": 12,
+      "status": "finish",
+      "score": 12
+    },
+    "mean": {
+      "cpu_s": 4.964296000000001,
+      "nodes": 11031852,
+      "cleared": 9,
+      "pieces": 12,
+      "status": "finish",
+      "score": 12
+    }
+  },
+  {
+    "index": 9,
+    "seed": "3442375986958379870",
+    "mean": {
+      "cpu_s": 6.334011999999997,
+      "nodes": 11559736,
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14
+    },
+    "nine": {
+      "cpu_s": 4.804316999999995,
+      "nodes": 11559736,
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14
+    }
+  },
+  {
+    "index": 10,
+    "seed": "2120691989823614344",
+    "nine": {
+      "cpu_s": 6.956484999999999,
+      "nodes": 15422521,
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13
+    },
+    "mean": {
+      "cpu_s": 6.455137,
+      "nodes": 15422521,
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13
+    }
+  },
+  {
+    "index": 11,
+    "seed": "9866553394873113950",
+    "mean": {
+      "cpu_s": 11.256094000000006,
+      "nodes": 20420563,
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15
+    },
+    "nine": {
+      "cpu_s": 9.953254999999997,
+      "nodes": 20420563,
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15
+    }
+  },
+  {
+    "index": 12,
+    "seed": "6207772614991529671",
+    "nine": {
+      "cpu_s": 9.125262000000001,
+      "nodes": 16482314,
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15
+    },
+    "mean": {
+      "cpu_s": 8.556306000000001,
+      "nodes": 16482314,
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15
+    }
+  },
+  {
+    "index": 13,
+    "seed": "915127645522813683",
+    "mean": {
+      "cpu_s": 6.811883000000008,
+      "nodes": 15276706,
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16
+    },
+    "nine": {
+      "cpu_s": 6.902379999999996,
+      "nodes": 15276706,
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16
+    }
+  },
+  {
+    "index": 14,
+    "seed": "8992470012241321576",
+    "nine": {
+      "cpu_s": 5.8673029999999935,
+      "nodes": 11926679,
+      "cleared": 9,
+      "pieces": 12,
+      "status": "finish",
+      "score": 12
+    },
+    "mean": {
+      "cpu_s": 5.733178999999998,
+      "nodes": 11926679,
+      "cleared": 9,
+      "pieces": 12,
+      "status": "finish",
+      "score": 12
+    }
+  },
+  {
+    "index": 15,
+    "seed": "7101487142426744607",
+    "mean": {
+      "cpu_s": 5.138598,
+      "nodes": 13531517,
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14
+    },
+    "nine": {
+      "cpu_s": 4.824254999999994,
+      "nodes": 13531517,
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14
+    }
+  }
+]

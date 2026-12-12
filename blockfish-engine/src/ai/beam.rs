@@ -3052,6 +3052,11 @@ impl BeamSearcher {
         }
 
         let mut scored_roots: Vec<(u16, i64)> = Vec::with_capacity(cand_roots.len());
+        #[cfg(feature = "zero-profile")]
+        let mean_only = cfg.nine.is_some() && std::env::var_os("NINE_DS_MEAN_ONLY").is_some();
+        #[cfg(feature = "zero-profile")]
+        let mut trace_scores = (cfg.nine.is_some() && std::env::var_os("NINE_TRACE_ROOTS").is_some())
+            .then(|| vec![Vec::new(); n_roots]);
         let mut w_scores = [0i64; 30];
         for &ri in &cand_roots {
             let fp = self.root_places[ri as usize];
@@ -3073,6 +3078,10 @@ impl BeamSearcher {
                 w_scores[w] = w_sc;
                 sum_w += w_sc;
             }
+            #[cfg(feature = "zero-profile")]
+            if let Some(scores) = &mut trace_scores {
+                scores[ri as usize].extend_from_slice(&w_scores[..w_cnt]);
+            }
             let mean_sc = sum_w / (w_cnt as i64);
             let slice = &mut w_scores[..w_cnt];
             slice.sort_unstable();
@@ -3080,9 +3089,27 @@ impl BeamSearcher {
             let tail_sum: i64 = slice[(w_cnt - tail_k)..].iter().sum();
             let cvar_sc = tail_sum / (tail_k as i64);
             let comb_sc = (mean_sc * 70 + cvar_sc * 30) / 100;
+            #[cfg(feature = "zero-profile")]
+            let comb_sc = if mean_only { mean_sc } else { comb_sc };
             scored_roots.push((ri, comb_sc));
         }
         scored_roots.sort_unstable_by_key(|&(ri, sc)| (sc, ri));
+        #[cfg(feature = "zero-profile")]
+        if let Some(scores) = trace_scores {
+            let mut trace = Vec::new();
+            for (i, fp) in self.root_places.iter().enumerate() {
+                let mut b = *root_board;
+                let orient = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
+                b.place_and_sift(orient, fp.norm_i, fp.norm_j);
+                let rows: Vec<_> = (0..20).map(|y| b.row(y) & 1023).collect();
+                let score = scored_roots.iter().find(|&&(ri, _)| ri as usize == i);
+                trace.push(serde_json::json!({
+                    "swap": fp.did_hold, "rows": rows, "progress": root_best_prog[i],
+                    "final": score.map(|&(_, sc)| sc), "id": i, "worlds": scores[i]
+                }));
+            }
+            eprintln!("NINE_ROOTS {}", serde_json::json!(trace));
+        }
 
         self.last_top.clear();
         self.last_top_leaves.clear();

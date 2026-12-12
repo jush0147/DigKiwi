@@ -221,6 +221,9 @@ fn main() {
                 st.hard_drop();
                 assert!(!st.is_top_out());
                 count += 1;
+                if name == &"suffix" && route["export"] == true {
+                    println!("{}", json!({"rows":board_rows(&st),"g":st.garbage_rows()}));
+                }
             }
         }
         assert_eq!(st.garbage_rows(), 0);
