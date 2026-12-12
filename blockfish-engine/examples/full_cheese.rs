@@ -309,6 +309,20 @@ fn act_with(
         st.current_piece_type(),
         Some(idx_to_color(fp.color_idx as usize).as_char())
     );
+    // Finesse starts above the stack, whereas the simulator has a fixed
+    // ceiling. Reject a mismatched landing before locking it. Symmetric
+    // rotations with the same normalized cells are equivalent.
+    let (_, row, col, rot) = st.current_piece_ghost()?;
+    let actual = &shapes.shapes[fp.color_idx as usize].orients[rot.rem_euclid(4) as usize];
+    if (row + actual.offset.0, col + actual.offset.1, actual.local_mat_idx)
+        != (fp.norm_i, fp.norm_j, orient.local_mat_idx)
+    {
+        eprintln!(
+            "unmatched landing: ghost={:?} planned={:?} inputs={:?} observation={}",
+            st.current_piece_ghost(), fp.tf, action.inputs, serde_json::to_string(&before).unwrap()
+        );
+        return None;
+    }
     let (lines, dug) = st.hard_drop();
     assert_eq!((lines, dug), (fast_lines as usize, fast_dug as usize));
     let added = st.garbage_spawned() - before.spawned;
@@ -447,6 +461,7 @@ fn play_with_value<'a>(
     let mut config = search_config(model, spec.profile);
     config.garbage_planning = garbage_planning(spec.scope);
     let mut engine = FastAI::new(config);
+    let mut switches = 0;
     let mut dug = 0;
     let target = if spec.task == "100" { 100 } else { 9 };
     let cap = spec
@@ -502,7 +517,12 @@ fn play_with_value<'a>(
             rem,
             spec.reveal == "adaptive",
             |ai, snap, ctx| match head {
-                Some((_, head)) if head.applies_at(turns.len() + 1) => head.choose(ai, snap, ctx, &shapes),
+                Some((_, head))
+                    if head.applies_at(turns.len() + 1)
+                        && head.max_switches.is_none_or(|n| switches < n) =>
+                {
+                    head.choose(ai, snap, ctx, &shapes)
+                }
                 _ => (ai.search_with_ctx(snap, ctx), None),
             },
         ) else {
@@ -514,6 +534,7 @@ fn play_with_value<'a>(
         };
         draws = 1;
         dug += turn.dug;
+        switches += usize::from(turn.rerank.as_ref().is_some_and(|d| d.chosen_rank > 0));
         turns.push(turn);
         if let Some(scope) = spec.scope {
             if turns.len() % 25 == 0 {
@@ -830,7 +851,7 @@ fn main() {
             finite9_rank::play_ranked(&args, model);
             return;
         }
-        Some("--9l-label-context") => {
+        Some("--9l-label-context" | "--9l-route-pair") => {
             finite9_rank::label_context(&args, model);
             return;
         }

@@ -55,11 +55,12 @@ pub(super) struct Head {
     future_columns: Option<Vec<String>>,
     future_weights: Option<[f64; 4]>,
     lock_window: Option<[usize; 2]>,
+    pub(super) max_switches: Option<usize>,
 }
 
 #[derive(Serialize)]
 pub(super) struct DecisionLog {
-    chosen_rank: usize,
+    pub(super) chosen_rank: usize,
     predicted_deltas: Vec<f64>,
 }
 
@@ -781,14 +782,27 @@ pub(super) fn label_context(args: &[String], model: Arc<SpatialValueModel>) {
     let origin_suffix = (args[3] != "actual").then(|| args[3].parse::<u64>().unwrap());
     let lock: usize = args[4].parse().unwrap();
     let worlds: usize = args[5].parse().unwrap();
+    // --9l-route-pair task seed actual lock worlds model-file offset
+    // Recreate both proposals from the same legal observation. Only the
+    // environment receives a new suffix, after the two actions are fixed.
+    let route = args[0] == "--9l-route-pair";
     let validation = args.get(6).map(|rank| {
-        let rank = rank.parse::<usize>().unwrap();
+        let rank = if route {
+            0
+        } else {
+            rank.parse::<usize>().unwrap()
+        };
         let offset = args[7].parse::<usize>().unwrap();
-        assert!(origin_suffix.is_some() && (1..SHORTLIST).contains(&rank));
+        assert!(route || (origin_suffix.is_some() && (1..SHORTLIST).contains(&rank)));
         assert!((64..=10_000).contains(&offset));
         (rank, offset)
     });
-    assert!(matches!(task, "fresh9" | "cap9") && (2..=6).contains(&lock));
+    assert!(matches!(task, "fresh9" | "cap9"));
+    if route {
+        assert!(origin_suffix.is_none() && validation.is_some() && (1..=10).contains(&lock));
+    } else {
+        assert!((2..=6).contains(&lock));
+    }
     assert!(if validation.is_some() {
         (1..=8).contains(&worlds)
     } else if origin_suffix.is_some() {
@@ -832,12 +846,14 @@ pub(super) fn label_context(args: &[String], model: Arc<SpatialValueModel>) {
         let offset = validation.map_or(0, |(_, offset)| offset);
         let future_seeds: Vec<_> = (offset + 1..=offset + worlds)
             .map(|i| {
-                origin_suffix.map(|origin| {
-                    origin.rotate_left(19)
-                        ^ seed.rotate_right(9)
-                        ^ (lock as u64).wrapping_mul(0x9e3779b97f4a7c15)
-                        ^ (i as u64).wrapping_mul(0xa24baed4963ee407)
-                })
+                origin_suffix
+                    .or(route.then_some(0xabbacafe97201354))
+                    .map(|origin| {
+                        origin.rotate_left(19)
+                            ^ seed.rotate_right(9)
+                            ^ (lock as u64).wrapping_mul(0x9e3779b97f4a7c15)
+                            ^ (i as u64).wrapping_mul(0xa24baed4963ee407)
+                    })
             })
             .collect();
         let mut ranked = shortlist(
@@ -848,7 +864,22 @@ pub(super) fn label_context(args: &[String], model: Arc<SpatialValueModel>) {
             base,
             SHORTLIST,
         );
-        if let Some((rank, _)) = validation {
+        if route {
+            let other = Arc::new(SpatialValueModel::load_from_file(&args[6]).unwrap());
+            let mut challenger = FastAI::new(search_config(other, "screen"));
+            let action = challenger.search_with_ctx(&observation, ctx).unwrap();
+            let place = action.best_place;
+            let rank = ranked
+                .iter()
+                .position(|c| same_place(c.action.best_place, place))
+                .unwrap_or(SHORTLIST);
+            let board = FastBoard::from_basic_matrix(&observation.matrix, remaining);
+            ranked.truncate(1);
+            ranked.push(Candidate {
+                features: feature_vector(&observation, board, place, &source.shapes, rank),
+                action,
+            });
+        } else if let Some((rank, _)) = validation {
             let alternate = ranked.remove(rank);
             ranked.truncate(1);
             ranked.push(alternate);
@@ -889,7 +920,7 @@ pub(super) fn label_context(args: &[String], model: Arc<SpatialValueModel>) {
     let row = ContextLabels {
         lock,
         origin_suffix,
-        validation_rank: validation.map(|(rank, _)| rank),
+        validation_rank: validation.filter(|_| !route).map(|(rank, _)| rank),
         world_offset: validation.map(|(_, offset)| offset),
         future_columns: FUTURE_COLUMNS,
         data: Collection {

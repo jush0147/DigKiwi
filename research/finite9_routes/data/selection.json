@@ -1,0 +1,1694 @@
+{
+  "sources": {
+    "9943146220": {
+      "task": "fresh9",
+      "seed": 9943146220,
+      "lock": 1,
+      "model": "research/finite9_value/data/r50.txt",
+      "observation": {
+        "board_bottom_up": [
+          "G.GGGGGGGG",
+          "GGGGGGGGG.",
+          "GGGGGGG.GG",
+          "GGGGGGGG.G",
+          "GGGGGGG.GG",
+          "GGGG.GGGGG",
+          "GGGGGG.GGG",
+          "GGGGGGG.GG",
+          "G.GGGGGGGG"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "IJTLZO",
+        "hold": null,
+        "revealed": 6,
+        "bag_mask": 8,
+        "garbage": 9,
+        "spawned": 9
+      },
+      "prefix": [],
+      "actions": [
+        [
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        17,
+        16
+      ]
+    },
+    "9943146221": {
+      "task": "fresh9",
+      "seed": 9943146221,
+      "lock": 2,
+      "model": "research/finite9_value/data/r50.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GGG.GGGGGG",
+          "GGGG.GGGGG",
+          "GG.GGGGGGG",
+          "GGGGGG.GGG",
+          "GGG.GGGGGG",
+          "GGGG.GGGGG",
+          "G.GGGGGGGG",
+          "GGG.GGGGGG",
+          "GG.GGGGGGG",
+          "........OO",
+          "........OO"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "SIJZLT",
+        "hold": null,
+        "revealed": 7,
+        "bag_mask": 127,
+        "garbage": 9,
+        "spawned": 9
+      },
+      "prefix": [
+        [
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ]
+      ],
+      "actions": [
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Left",
+          "CW",
+          "Left",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        16,
+        14
+      ]
+    },
+    "9943146223": {
+      "task": "fresh9",
+      "seed": 9943146223,
+      "lock": 3,
+      "model": "research/finite9_value/data/r25.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GGGGGGGG.G",
+          "GGGGGGG.GG",
+          "GGG.GGGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "G.GGGGGGGG",
+          "GG.GGGGGGG",
+          "...TTLLL..",
+          "....T....."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "SOJZII",
+        "hold": null,
+        "revealed": 8,
+        "bag_mask": 126,
+        "garbage": 7,
+        "spawned": 9
+      },
+      "prefix": [
+        [
+          "CW",
+          "CW",
+          "CW",
+          "HD"
+        ],
+        [
+          "Right",
+          "CW",
+          "Right",
+          "Rot180",
+          "CCW",
+          "HD"
+        ]
+      ],
+      "actions": [
+        [
+          "Hold",
+          "Right",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        17,
+        16
+      ]
+    },
+    "9943146225": {
+      "task": "fresh9",
+      "seed": 9943146225,
+      "lock": 8,
+      "model": "research/finite9_value/data/r50.txt",
+      "observation": {
+        "board_bottom_up": [
+          ".GGGGGGGGG",
+          "GGGGGGGG.G",
+          "GGGGGGG.GG",
+          "GGG.GGGGGG",
+          "GGGGG.GGGG",
+          "GGGGGGGG.G",
+          "LS.......I",
+          ".........I",
+          ".........I"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "LOZIST",
+        "hold": "J",
+        "revealed": 14,
+        "bag_mask": 127,
+        "garbage": 6,
+        "spawned": 9
+      },
+      "prefix": [
+        [
+          "Hold",
+          "Left",
+          "SD",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Left",
+          "CW",
+          "Left",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Right",
+          "SD",
+          "Right",
+          "Right",
+          "CW",
+          "HD"
+        ]
+      ],
+      "actions": [
+        [
+          "Left",
+          "HD"
+        ],
+        [
+          "Right",
+          "SD",
+          "Right",
+          "CCW",
+          "Right",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        17,
+        16
+      ]
+    },
+    "9943146226": {
+      "task": "fresh9",
+      "seed": 9943146226,
+      "lock": 10,
+      "model": "research/finite9_value/data/r25.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GGGGG.GGGG",
+          "GGGGGGGG.G",
+          "GGGGGG.GGG",
+          "GGGGGGG.GG",
+          "GG.GGGGGGG",
+          "...ZJI.SLL",
+          "....JJ...I",
+          ".........I",
+          ".........I",
+          ".........I"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "OTLSLZ",
+        "hold": "J",
+        "revealed": 16,
+        "bag_mask": 47,
+        "garbage": 5,
+        "spawned": 9
+      },
+      "prefix": [
+        [
+          "Hold",
+          "CW",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "CW",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "Right",
+          "CW",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Right",
+          "SD",
+          "Right",
+          "Right",
+          "Rot180",
+          "CW",
+          "Right",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "HD"
+        ],
+        [
+          "CW",
+          "HD"
+        ],
+        [
+          "Right",
+          "SD",
+          "Right",
+          "CW",
+          "Rot180",
+          "Right",
+          "Rot180",
+          "HD"
+        ]
+      ],
+      "actions": [
+        [
+          "Left",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        20,
+        19
+      ]
+    },
+    "10052916947": {
+      "task": "cap9",
+      "seed": 10052916947,
+      "lock": 8,
+      "model": "research/finite9_value/data/r50.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GG.GGGGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GGGGGGGG.G",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "ISSOOS...I",
+          "ZS.......I",
+          "ZZ........",
+          ".Z........"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "TJIOLT",
+        "hold": "L",
+        "revealed": 25,
+        "bag_mask": 56,
+        "garbage": 6,
+        "spawned": 15
+      },
+      "prefix": [
+        [
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Left",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "SD",
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        [
+          "Left",
+          "SD",
+          "Left",
+          "SD",
+          "CCW",
+          "HD"
+        ]
+      ],
+      "actions": [
+        [
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "Left",
+          "CCW",
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        17,
+        16
+      ]
+    },
+    "10052916950": {
+      "task": "cap9",
+      "seed": 10052916950,
+      "lock": 3,
+      "model": "research/finite9_value/data/r50.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GG.GGGGGGG",
+          "GGGGGGGG.G",
+          "GGGG.GGGGG",
+          "G.GGGGGGGG",
+          ".GGGGGGGGG",
+          "GGGGGGGGG.",
+          "GGGGGGG.GG",
+          "LLL..ZZ.S.",
+          "......Z..."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "OTZIJO",
+        "hold": "J",
+        "revealed": 12,
+        "bag_mask": 72,
+        "garbage": 7,
+        "spawned": 10
+      },
+      "prefix": [
+        [
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "Right",
+          "CW",
+          "Rot180",
+          "Right",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Rot180",
+          "HD"
+        ]
+      ],
+      "actions": [
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "CW",
+          "Rot180",
+          "Right",
+          "HD"
+        ],
+        [
+          "Left",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        14,
+        13
+      ]
+    },
+    "10052916960": {
+      "task": "cap9",
+      "seed": 10052916960,
+      "lock": 2,
+      "model": "research/finite9_value/data/r50.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGGGG.GGG",
+          "GGGGGGGGG.",
+          "GGGGG.GGGG",
+          "GG.GGGGGGG",
+          "GGGGGG.GGG",
+          "GGGGG.GGGG",
+          ".IZZ..SSOO",
+          ".I......OO",
+          ".I........"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "LJISOT",
+        "hold": "L",
+        "revealed": 13,
+        "bag_mask": 16,
+        "garbage": 8,
+        "spawned": 11
+      },
+      "prefix": [
+        [
+          "CW",
+          "CW",
+          "Left",
+          "CW",
+          "Left",
+          "Left",
+          "HD"
+        ]
+      ],
+      "actions": [
+        [
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "Right",
+          "CCW",
+          "Rot180",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        17,
+        16
+      ]
+    },
+    "10021074031": {
+      "task": "fresh9",
+      "seed": 10021074031,
+      "lock": 1,
+      "model": "research/finite9_value/data/r50.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGGGG.GGG",
+          "G.GGGGGGGG",
+          "GGGGGGG.GG",
+          "GGG.GGGGGG",
+          "GGGGG.GGGG",
+          "GGGGGGGG.G",
+          "GGGG.GGGGG"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "JOIZSL",
+        "hold": null,
+        "revealed": 6,
+        "bag_mask": 4,
+        "garbage": 9,
+        "spawned": 9
+      },
+      "prefix": [],
+      "actions": [
+        [
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Left",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        13,
+        12
+      ]
+    },
+    "10021074032": {
+      "task": "fresh9",
+      "seed": 10021074032,
+      "lock": 1,
+      "model": "research/finite9_value/data/r50.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GGGG.GGGGG",
+          "G.GGGGGGGG",
+          "GGGGG.GGGG",
+          "G.GGGGGGGG",
+          "GGGGG.GGGG",
+          "GGGGGGG.GG",
+          "GGGGGGGG.G",
+          "GGG.GGGGGG",
+          "GG.GGGGGGG"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "ILZTSJ",
+        "hold": null,
+        "revealed": 6,
+        "bag_mask": 2,
+        "garbage": 9,
+        "spawned": 9
+      },
+      "prefix": [],
+      "actions": [
+        [
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "SD",
+          "CCW",
+          "CCW",
+          "Rot180",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        15,
+        13
+      ]
+    },
+    "10021074038": {
+      "task": "fresh9",
+      "seed": 10021074038,
+      "lock": 1,
+      "model": "research/finite9_value/data/r50.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGG.GGGGG",
+          ".GGGGGGGGG",
+          "GGGGGGGGG.",
+          "GGGGGGGG.G",
+          "GGGG.GGGGG",
+          "GG.GGGGGGG",
+          "GGGGGGGG.G"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "JOSITL",
+        "hold": null,
+        "revealed": 6,
+        "bag_mask": 16,
+        "garbage": 9,
+        "spawned": 9
+      },
+      "prefix": [],
+      "actions": [
+        [
+          "HD"
+        ],
+        [
+          "Right",
+          "CW",
+          "Rot180",
+          "CCW",
+          "Right",
+          "CW",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        19,
+        17
+      ]
+    },
+    "10021074054": {
+      "task": "fresh9",
+      "seed": 10021074054,
+      "lock": 6,
+      "model": "research/finite9_value/data/r50.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GGG.GGGGGG",
+          ".GGGGGGGGG",
+          "GGG.GGGGGG",
+          "G.GGGGGGGG",
+          "GGG.GGGGGG",
+          "LL..ZZIJTT",
+          "L....ZIJJT",
+          "L.....I..."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "OLOSZI",
+        "hold": "S",
+        "revealed": 12,
+        "bag_mask": 36,
+        "garbage": 5,
+        "spawned": 9
+      },
+      "prefix": [
+        [
+          "Hold",
+          "Left",
+          "SD",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Right",
+          "SD",
+          "Right",
+          "Right",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        [
+          "CW",
+          "SD",
+          "Right",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "Rot180",
+          "CW",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "CW",
+          "HD"
+        ]
+      ],
+      "actions": [
+        [
+          "Right",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        17,
+        15
+      ]
+    },
+    "10251841021": {
+      "task": "cap9",
+      "seed": 10251841021,
+      "lock": 3,
+      "model": "research/finite9_balance/data/clear.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GGGGGG.GGG",
+          "GGGGGGG.GG",
+          "GGGGGG.GGG",
+          "GGGGGGGGG.",
+          "GGGG.GGGGG",
+          "GGGGGGG.GG",
+          "GGG.GGGGGG",
+          "GGGGGGGGG.",
+          "II.....ZOO",
+          "II........",
+          "I........."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "LJZTLO",
+        "hold": "S",
+        "revealed": 18,
+        "bag_mask": 41,
+        "garbage": 8,
+        "spawned": 14
+      },
+      "prefix": [
+        [
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Right",
+          "Rot180",
+          "HD"
+        ]
+      ],
+      "actions": [
+        [
+          "Left",
+          "SD",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "Left",
+          "CCW",
+          "Rot180",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        17,
+        15
+      ]
+    },
+    "10251841022": {
+      "task": "cap9",
+      "seed": 10251841022,
+      "lock": 3,
+      "model": "research/finite9_balance/data/clear.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GGGGGG.GGG",
+          "GGGGG.GGGG",
+          "GG.GGGGGGG",
+          "G.GGGGGGGG",
+          "GG.GGGGGGG",
+          "GGGGGGGG.G",
+          "GGGGG.GGGG",
+          "GGG.GGGGGG",
+          "IJJ...TTSS",
+          "I.....T..."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "TOIJZI",
+        "hold": "L",
+        "revealed": 15,
+        "bag_mask": 126,
+        "garbage": 8,
+        "spawned": 11
+      },
+      "prefix": [
+        [
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "Rot180",
+          "Right",
+          "Right",
+          "Rot180",
+          "SD",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Left",
+          "SD",
+          "Left",
+          "CW",
+          "HD"
+        ]
+      ],
+      "actions": [
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "CCW",
+          "Rot180",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        16,
+        13
+      ]
+    },
+    "10251841024": {
+      "task": "cap9",
+      "seed": 10251841024,
+      "lock": 5,
+      "model": "research/finite9_balance/data/clear.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GGG.GGGGGG",
+          "G.GGGGGGGG",
+          "GGGGGG.GGG",
+          "GG.GGGGGGG",
+          "GGGGG.GGGG",
+          "GG.GGGGGGG",
+          "GGG.GGGGGG",
+          "L...SSIZZJ",
+          "L.....I.ZJ",
+          "......I..."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "OITSOZ",
+        "hold": "T",
+        "revealed": 19,
+        "bag_mask": 96,
+        "garbage": 7,
+        "spawned": 13
+      },
+      "prefix": [
+        [
+          "Hold",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "CW",
+          "Right",
+          "HD"
+        ],
+        [
+          "Hold",
+          "SD",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "CCW",
+          "CCW",
+          "CCW",
+          "HD"
+        ]
+      ],
+      "actions": [
+        [
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        [
+          "HD"
+        ]
+      ],
+      "discovery": [
+        19,
+        18
+      ]
+    },
+    "10241846305": {
+      "task": "fresh9",
+      "seed": 10241846305,
+      "lock": 1,
+      "model": "research/finite9_balance/data/retain.txt",
+      "observation": {
+        "board_bottom_up": [
+          ".GGGGGGGGG",
+          "GGGGGGGGG.",
+          "GGGGGG.GGG",
+          "GGGGGGGG.G",
+          "GGGGGG.GGG",
+          "G.GGGGGGGG",
+          "GG.GGGGGGG",
+          "G.GGGGGGGG",
+          "GGGG.GGGGG"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "TOLZIS",
+        "hold": null,
+        "revealed": 6,
+        "bag_mask": 32,
+        "garbage": 9,
+        "spawned": 9
+      },
+      "prefix": [],
+      "actions": [
+        [
+          "Hold",
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        17,
+        15
+      ]
+    },
+    "10271841028": {
+      "task": "cap9",
+      "seed": 10271841028,
+      "lock": 5,
+      "model": "research/finite9_balance/data/clear.txt",
+      "observation": {
+        "board_bottom_up": [
+          ".GGGGGGGGG",
+          "GGGGGGGG.G",
+          "G.GGGGGGGG",
+          "GGGGGGGGG.",
+          ".GGGGGGGGG",
+          "GGGGG.GGGG",
+          "GGGGGGGG.G",
+          "..SJ...Z.I",
+          "..JJJ....I",
+          "JJJ......I"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "ZOTISI",
+        "hold": "L",
+        "revealed": 22,
+        "bag_mask": 126,
+        "garbage": 7,
+        "spawned": 15
+      },
+      "prefix": [
+        [
+          "CW",
+          "CW",
+          "Left",
+          "CW",
+          "HD"
+        ],
+        [
+          "SD",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "SD",
+          "CCW",
+          "CCW",
+          "Right",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "CW",
+          "Left",
+          "CCW",
+          "HD"
+        ]
+      ],
+      "actions": [
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "Rot180",
+          "SD",
+          "Right",
+          "CCW",
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Left",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        20,
+        18
+      ]
+    },
+    "10261846308": {
+      "task": "fresh9",
+      "seed": 10261846308,
+      "lock": 8,
+      "model": "research/finite9_balance/data/clear.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GGGGGGGGG.",
+          ".GGGGGGGGG",
+          "GGGGG.GGGG",
+          "GGGGGGGG.G",
+          "GGGGGGG.GG",
+          "OOTTZZI...",
+          "SST..ZI...",
+          ".SS......."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "SJITOL",
+        "hold": "Z",
+        "revealed": 14,
+        "bag_mask": 127,
+        "garbage": 5,
+        "spawned": 9
+      },
+      "prefix": [
+        [
+          "Left",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Left",
+          "SD",
+          "CW",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "Rot180",
+          "Right",
+          "Right",
+          "Rot180",
+          "CW",
+          "Right",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "SD",
+          "CCW",
+          "HD"
+        ],
+        [
+          "CW",
+          "HD"
+        ]
+      ],
+      "actions": [
+        [
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "CW",
+          "Right",
+          "Rot180",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        20,
+        18
+      ]
+    },
+    "10261846309": {
+      "task": "fresh9",
+      "seed": 10261846309,
+      "lock": 1,
+      "model": "research/finite9_balance/data/clear.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GG.GGGGGGG",
+          ".GGGGGGGGG",
+          "GG.GGGGGGG",
+          "GGGGGGGG.G",
+          "GGGGG.GGGG",
+          "GGGGGGG.GG",
+          "GGGGGGGGG.",
+          "GGGGG.GGGG",
+          "GGG.GGGGGG"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "IJTZLS",
+        "hold": null,
+        "revealed": 6,
+        "bag_mask": 2,
+        "garbage": 9,
+        "spawned": 9
+      },
+      "prefix": [],
+      "actions": [
+        [
+          "Hold",
+          "Left",
+          "SD",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "Rot180",
+          "CW",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        16,
+        15
+      ]
+    },
+    "10261846310": {
+      "task": "fresh9",
+      "seed": 10261846310,
+      "lock": 8,
+      "model": "research/finite9_balance/data/clear.txt",
+      "observation": {
+        "board_bottom_up": [
+          "GGGGGGGGG.",
+          "GGGGGGG.GG",
+          "GGGGGGGGG.",
+          "GGG.GGGGGG",
+          "GGGGGG.GGG",
+          "SZZ....LTL",
+          "OO....LLLL",
+          "OO........"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "OITJZS",
+        "hold": "J",
+        "revealed": 14,
+        "bag_mask": 127,
+        "garbage": 5,
+        "spawned": 9
+      },
+      "prefix": [
+        [
+          "Hold",
+          "Right",
+          "CW",
+          "Rot180",
+          "CCW",
+          "Right",
+          "CW",
+          "Right",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "CW",
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Right",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "Rot180",
+          "Right",
+          "SD",
+          "Right",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Right",
+          "Rot180",
+          "CW",
+          "SD",
+          "CW",
+          "Right",
+          "Right",
+          "HD"
+        ]
+      ],
+      "actions": [
+        [
+          "Hold",
+          "SD",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "HD"
+        ]
+      ],
+      "discovery": [
+        16,
+        15
+      ]
+    }
+  },
+  "screen": {
+    "9943146220": [
+      0,
+      1,
+      6,
+      0
+    ],
+    "9943146221": [
+      -2,
+      1,
+      -2,
+      -1
+    ],
+    "9943146223": [
+      0,
+      -1,
+      0,
+      0
+    ],
+    "9943146225": [
+      -1,
+      -1,
+      0,
+      -1
+    ],
+    "9943146226": [
+      0,
+      0,
+      -2,
+      -1
+    ],
+    "10021074031": [
+      -1,
+      -2,
+      0,
+      0
+    ],
+    "10021074032": [
+      0,
+      2,
+      -1,
+      -1
+    ],
+    "10021074038": [
+      3,
+      -1,
+      2,
+      -4
+    ],
+    "10021074054": [
+      -1,
+      -1,
+      0,
+      -1
+    ],
+    "10052916947": [
+      -2,
+      0,
+      -2,
+      -2
+    ],
+    "10052916950": [
+      -1,
+      -2,
+      -1,
+      -1
+    ],
+    "10052916960": [
+      -4,
+      1,
+      0,
+      1
+    ],
+    "10241846305": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "10251841021": [
+      -2,
+      0,
+      1,
+      -1
+    ],
+    "10251841022": [
+      2,
+      1,
+      1,
+      2
+    ],
+    "10251841024": [
+      -1,
+      2,
+      0,
+      0
+    ],
+    "10261846308": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "10261846309": [
+      1,
+      1,
+      0,
+      -1
+    ],
+    "10261846310": [
+      0,
+      0,
+      0,
+      -2
+    ],
+    "10271841028": [
+      -2,
+      0,
+      0,
+      0
+    ]
+  },
+  "winners": [
+    10052916947,
+    10052916950,
+    9943146221,
+    9943146225,
+    9943146226,
+    10021074031
+  ],
+  "confirm": {
+    "9943146221": [
+      3,
+      -1,
+      2,
+      -3,
+      -3,
+      1,
+      0,
+      -1,
+      -3,
+      0,
+      0,
+      0
+    ],
+    "9943146225": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "9943146226": [
+      -2,
+      -2,
+      0,
+      -1,
+      -2,
+      -1,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      -1
+    ],
+    "10021074031": [
+      -1,
+      3,
+      -1,
+      -1,
+      0,
+      2,
+      2,
+      3,
+      2,
+      0,
+      4,
+      0
+    ],
+    "10052916947": [
+      0,
+      0,
+      -1,
+      0,
+      -1,
+      -1,
+      -1,
+      -1,
+      0,
+      -1,
+      -2,
+      -1
+    ],
+    "10052916950": [
+      0,
+      2,
+      -1,
+      -1,
+      0,
+      1,
+      -3,
+      0,
+      -3,
+      -2,
+      0,
+      2
+    ]
+  },
+  "stable": [
+    10052916947,
+    9943146226
+  ]
+}

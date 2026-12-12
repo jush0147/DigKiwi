@@ -1,0 +1,184 @@
+{
+  "fresh9": {
+    "once": {
+      "n": 16,
+      "outcomes": {
+        "finished": 16
+      },
+      "score_histogram": {
+        "13": 4,
+        "14": 2,
+        "15": 1,
+        "16": 3,
+        "17": 3,
+        "18": 2,
+        "19": 1
+      },
+      "complete_mean": 15.5625,
+      "complete_median": 16.0,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 4,
+        "14": 6
+      },
+      "cpu_seconds": 38.03,
+      "cpu_seconds_per_lock": 0.1527309236947791,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 23,
+          "2": 19,
+          "3": 23,
+          "4": 38,
+          "5": 24,
+          "6": 36,
+          "7": 32,
+          "8": 27,
+          "9": 27
+        },
+        "cap_height_when_nine_visible": {
+          "0": 16,
+          "1": 1,
+          "2": 3,
+          "3": 3,
+          "4": 3,
+          "5": 1
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 4.125,
+      "average_final_cells": 12,
+      "search_nodes": 6990620,
+      "empty_holds": 16
+    },
+    "paired": {
+      "mean": 0.5625,
+      "median": 0.0,
+      "interval_95": [
+        0.0625,
+        1.1875
+      ],
+      "win_tie_loss": [
+        1,
+        10,
+        5
+      ],
+      "sign_p_two_sided": 0.21875
+    },
+    "deltas": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      3,
+      -1,
+      0,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "cap9": {
+    "once": {
+      "n": 16,
+      "outcomes": {
+        "finished": 16
+      },
+      "score_histogram": {
+        "12": 1,
+        "13": 2,
+        "14": 1,
+        "16": 4,
+        "17": 2,
+        "18": 1,
+        "19": 2,
+        "20": 3
+      },
+      "complete_mean": 16.625,
+      "complete_median": 16.5,
+      "tail_cumulative": {
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 1,
+        "13": 3,
+        "14": 4
+      },
+      "cpu_seconds": 45.58,
+      "cpu_seconds_per_lock": 0.17135338345864662,
+      "observed_geometry": {
+        "visible_garbage_before_lock": {
+          "1": 17,
+          "2": 19,
+          "3": 23,
+          "4": 35,
+          "5": 27,
+          "6": 34,
+          "7": 25,
+          "8": 44,
+          "9": 42
+        },
+        "cap_height_when_nine_visible": {
+          "1": 1,
+          "2": 6,
+          "3": 17,
+          "4": 11,
+          "5": 6,
+          "6": 1
+        },
+        "locks_with_refill": 0
+      },
+      "average_ordinary_lines": 6.125,
+      "average_final_cells": 10.25,
+      "search_nodes": 7888023,
+      "empty_holds": 2
+    },
+    "paired": {
+      "mean": 0.375,
+      "median": 0.0,
+      "interval_95": [
+        0,
+        0.9375
+      ],
+      "win_tie_loss": [
+        0,
+        13,
+        3
+      ],
+      "sign_p_two_sided": 0.25
+    },
+    "deltas": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      1
+    ]
+  },
+  "pooled": {
+    "mean": 0.46875,
+    "interval": [
+      0.125,
+      0.875
+    ]
+  }
+}

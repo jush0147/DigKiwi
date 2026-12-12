@@ -1,0 +1,7 @@
+ghost Some(('J', 15, 4, 5)) inputs [CW, CW, Right, CW, Rot180, Right] predicted (18, 5, R1) norm (18, 6) choice Some("{\"chosen_rank\":0,\"predicted_deltas\":[0.0,0.98279699503111,2.713583492254893]}") obs {"board_bottom_up":[".GGGGGGGGG","GG.GGGGGGG","GGGGG.GGGG",".GGGGGGGGG","GG.GGGGGGG","GGGGGGGG.G","GG.GGGGGGG","GGGGG.GGGG","LL.JI.SOOZ","LJJJI.JOOJ","L..OO.JJJJ","...OO.JJ..","...ZZ.TSS.",".TZZS.TTSS",".TTSS.TIZ.",".T.SL.LIZZ","J.ZZL.LI.Z","JJSOO..IOO",".SSOO..I..",".S.....I.."],"deadline":"          ","current_and_next_five":"JLIOTS","hold":"I","revealed":41,"bag_mask":16,"garbage":8,"spawned":16}
+
+thread 'main' panicked at blockfish-engine/examples/full_cheese.rs:314:5:
+assertion `left == right` failed
+  left: (1, 0)
+ right: (0, 0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
