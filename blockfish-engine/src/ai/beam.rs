@@ -351,6 +351,16 @@ pub struct BeamSearcher {
     oracle_future_holes: Option<Vec<u16>>,
 }
 
+const WORLD_CAP: usize = if cfg!(feature = "zero-profile") { 64 } else { 24 };
+
+pub(crate) fn panel_seed(base: u64, i: u64) -> u64 {
+    if i == 0 { return base; }
+    let mut z = base.wrapping_add(i.wrapping_mul(0x9e3779b97f4a7c15));
+    z = (z ^ (z >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94d049bb133111eb);
+    z ^ (z >> 31)
+}
+
 impl BeamSearcher {
     pub fn new(shtb: &ShapeTable) -> Self {
         Self {
@@ -1295,6 +1305,12 @@ impl BeamSearcher {
                 } else {
                     cfg.root_pimc_worlds.clamp(1, 24)
                 };
+                #[cfg(feature = "zero-profile")]
+                let w_cnt = if cfg.root_pimc_worlds == 64 && cfg.nine.is_some() {
+                    assert!(cfg.jstris_official_rules && cfg.root_pimc_prescreen_worlds == 0);
+                    assert!(self.oracle_future_pieces.is_none() && self.oracle_future_holes.is_none());
+                    64
+                } else { w_cnt };
                 let h = if cfg.root_pimc_horizon == 99 {
                     target_depth.saturating_sub(1).max(1)
                 } else {
@@ -1306,10 +1322,10 @@ impl BeamSearcher {
                     0
                 };
                 let need_q_len = (q_len + h.max(ds_q_need) + cfg.root_pimc_nc_steps + 3).min(64);
-                let mut world_qs = [[0u8; 64]; 24];
-                let mut world_bags = [[0x7Fu8; 64]; 24];
-                let mut world_holes = [[0u16; 48]; 24];
-                let mut world_end_bags = [0x7Fu8; 24];
+                let mut world_qs = [[0u8; 64]; WORLD_CAP];
+                let mut world_bags = [[0x7Fu8; 64]; WORLD_CAP];
+                let mut world_holes = [[0u16; 48]; WORLD_CAP];
+                let mut world_end_bags = [0x7Fu8; WORLD_CAP];
 
                 // Stratify first unknown piece across active bits of bag_mask
                 let mut bag_bits = [0u8; 7];
@@ -1320,13 +1336,27 @@ impl BeamSearcher {
                     bag_n += 1;
                     bm &= bm - 1;
                 }
-                let mut shuffle_rng = crn_seed ^ 0xA0761D6478BD642F;
-                for i in (1..bag_n).rev() {
-                    shuffle_rng = shuffle_rng
-                        .wrapping_mul(6364136223846793005)
-                        .wrapping_add(1442695040888963407);
-                    let j = ((shuffle_rng >> 32) as usize) % (i + 1);
-                    bag_bits.swap(i, j);
+                let mut world_keys = [0u64; WORLD_CAP];
+                let mut first_piece = [0u8; WORLD_CAP];
+                // Preserve the first batch exactly, including its bag stratification.
+                // Additional batches are independent re-shuffles of the same public bag.
+                let batch_len = if w_cnt == 64 { 16 } else { w_cnt };
+                let available = bag_bits;
+                for start in (0..w_cnt).step_by(batch_len) {
+                    let seed = panel_seed(crn_seed, (start / batch_len) as u64);
+                    bag_bits = available;
+                    let mut shuffle_rng = seed ^ 0xA0761D6478BD642F;
+                    for i in (1..bag_n).rev() {
+                        shuffle_rng = shuffle_rng
+                            .wrapping_mul(6364136223846793005)
+                            .wrapping_add(1442695040888963407);
+                        let j = ((shuffle_rng >> 32) as usize) % (i + 1);
+                        bag_bits.swap(i, j);
+                    }
+                    for k in 0..batch_len {
+                        world_keys[start + k] = seed ^ ((k as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15);
+                        first_piece[start + k] = bag_bits[k % bag_n.max(1)];
+                    }
                 }
 
                 let init_prev_hole = if root_board.garbage_rows > 0 {
@@ -1337,7 +1367,7 @@ impl BeamSearcher {
                 };
 
                 // Stratify 1st-hole offsets without replacement over shuffled 1..=9 blocks
-                let mut first_offs = [1u16; 24];
+                let mut first_offs = [1u16; WORLD_CAP];
                 let mut hole_shuf_rng = crn_seed ^ 0x94D049BB133111EB;
                 for blk in 0..3usize {
                     let mut perm = [1u16, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -1362,8 +1392,7 @@ impl BeamSearcher {
                         world_bags[w][i] = bag_mask;
                     }
                     let mut bag = bag_mask;
-                    let mut w_rng = crn_seed
-                        ^ ((w as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15)
+                    let mut w_rng = world_keys[w]
                         ^ 0xBF58476D1CE4E5B9;
                     if q_len < need_q_len {
                         if let Some(ref op) = self.oracle_future_pieces {
@@ -1381,7 +1410,7 @@ impl BeamSearcher {
                                 world_bags[w][step] = bag;
                             }
                         } else if bag_n > 0 {
-                            let p0 = bag_bits[w % bag_n];
+                            let p0 = first_piece[w];
                             world_qs[w][q_len] = p0;
                             bag &= !(1u8 << p0);
                             if bag == 0 {
@@ -1467,7 +1496,7 @@ impl BeamSearcher {
                         let fp = self.root_places[root_idx as usize];
                         let mut sum_w: i64 = 0;
                         for w in 0..w_pre {
-                            let w_seed = crn_seed ^ ((w as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15);
+                            let w_seed = world_keys[w];
                             let (w_sc, evals) = self.root_pimc_eval_world(
                                 &root_board,
                                 hold0,
@@ -1531,9 +1560,9 @@ impl BeamSearcher {
                     let root_idx = candidates[ci].0;
                     let fp = self.root_places[root_idx as usize];
                     let mut sum_w: i64 = 0;
-                    let mut w_scores = [0i64; 24];
+                    let mut w_scores = [0i64; WORLD_CAP];
                     for w in 0..w_cnt {
-                        let w_seed = crn_seed ^ ((w as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15);
+                        let w_seed = world_keys[w];
                         let (w_sc, evals) = self.root_pimc_eval_world(
                             &root_board,
                             hold0,
@@ -1732,9 +1761,9 @@ impl BeamSearcher {
                                 let mut best_a2_sc = i64::MAX;
                                 for fp2 in picked_a2 {
                                     let mut sum_w: i64 = 0;
-                                    let mut w_scores = [0i64; 24];
+                                    let mut w_scores = [0i64; WORLD_CAP];
                                     for w in 0..w_cnt {
-                                        let w_seed = crn_seed ^ ((w as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15);
+                                        let w_seed = world_keys[w];
                                         let (w_sc, evals) = self.root_pimc_eval_world(
                                             &root_board,
                                             hold0,

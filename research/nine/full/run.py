@@ -7,20 +7,21 @@ from pathlib import Path
 import subprocess
 import sys
 
-refill = sys.argv[-1]=="refill"
-wide = sys.argv[-1]=="width"
-folder = Path(__file__).resolve().parent
-if refill or wide:
-    folder = folder.parent/sys.argv[-1]
+panels = {
+    "full": (12, ("A","N","D"), "transfer-v1"),
+    "refill": (12, ("A","D","F","R"), "refill-v1"),
+    "width": (20, ("A","R","W"), "width-v1"),
+    "sample64": (20, ("A","R","S"), "sample64-v1"),
+}
+panel = sys.argv[-1] if sys.argv[-1] in panels else "full"
+folder = Path(__file__).resolve().parent.parent/panel
 binary = Path(sys.argv[1]).resolve()/"zero_local"
-n = 20 if wide else 12
-arms = ("A","R","W") if wide else ("A","D","F","R") if refill else ("A","N","D")
+n,arms,domain = panels[panel]
 models = {"models/spatial_bc4.txt":"d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
           "research/nine/nine.json":"e698810a5b8f988ce70d4ef00378dc7a09d5d16ad6660797c0c89a4d3a8f6025"}
 
 
 def key(i):
-    domain = "width-v1" if wide else "refill-v1" if refill else "transfer-v1"
     return str(int.from_bytes(hashlib.sha256(f"DigKiwi/nine-full/{domain}/{i}".encode()).digest()[:8],"big"))
 
 

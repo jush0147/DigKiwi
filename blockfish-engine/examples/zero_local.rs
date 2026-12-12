@@ -43,7 +43,7 @@ fn main() {
     }
     let seed: u64 = args[0].parse().unwrap();
     let arm = &args[1];
-    assert!(matches!(arm.as_str(), "A" | "B" | "C" | "N" | "D" | "F" | "R" | "W"));
+    assert!(matches!(arm.as_str(), "A" | "B" | "C" | "N" | "D" | "F" | "R" | "W" | "S"));
     let probe = args.iter().skip(2).any(|s| s == "probe");
     #[cfg(feature = "numeric-probe")]
     let numeric = args.iter().find_map(|s| s.strip_prefix("numeric=").map(|v| v.parse::<u16>().unwrap()));
@@ -52,7 +52,7 @@ fn main() {
     #[cfg(feature = "numeric-probe")]
     let batch = args.iter().find_map(|s| s.strip_prefix("batch=").map(|v| v.parse::<u64>().unwrap()));
     #[cfg(feature = "numeric-probe")]
-    if batch.is_some() { assert!(probe && arm == "R" && numeric.is_none()); }
+    if batch.is_some() { assert!(probe && matches!(arm.as_str(), "R" | "S") && numeric.is_none()); }
     let reactive = args.iter().skip(2).any(|s| s == "react");
     let mut reference = Vec::new();
     if probe {
@@ -67,13 +67,13 @@ fn main() {
     let start = prof::cpu_us();
     let mut cfg = BeamConfig::default();
     formal::configure(&mut cfg);
-    if matches!(arm.as_str(), "N" | "D" | "F" | "R" | "W") {
+    if matches!(arm.as_str(), "N" | "D" | "F" | "R" | "W" | "S") {
         use blockfish::ai::nine::{Nine, SIZE};
         let mut net: Nine = serde_json::from_slice(
             &std::fs::read("research/nine/nine.json").unwrap()
         ).unwrap();
         assert_eq!(net.embeddings.len(), SIZE);
-        net.extra_worlds = if matches!(arm.as_str(), "D" | "F" | "R" | "W") { 2 } else { 0 };
+        net.extra_worlds = if matches!(arm.as_str(), "D" | "F" | "R" | "W" | "S") { 2 } else { 0 };
         cfg.nine = Some(Arc::new(net));
     } else {
         let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap();
@@ -122,7 +122,10 @@ fn main() {
         assert!(g <= 9 && g <= remaining && g > 0);
         let terminal = g == remaining;
         // Public switch only: once no unseen rows remain, F, R and W use Nine Deep.
-        let continuing = matches!(arm.as_str(), "R" | "W") && !terminal;
+        let continuing = matches!(arm.as_str(), "R" | "W" | "S") && !terminal;
+        if arm == "S" {
+            ai.beam_config.root_pimc_worlds = if terminal { 16 } else { 64 };
+        }
         if arm == "W" {
             // W differs from R only in beam capacity inside each midgame world.
             ai.beam_config.root_pimc_width = if terminal { 36 } else { 108 };
@@ -132,7 +135,7 @@ fn main() {
         } else { g };
         ai.beam_config.simulate_cheese_spawn = arm == "A" || continuing;
         ai.beam_config.suppress_finite_shortcuts =
-            matches!(arm.as_str(), "B" | "F" | "R" | "W") && !terminal;
+            matches!(arm.as_str(), "B" | "F" | "R" | "W" | "S") && !terminal;
         let mut rows = [0u16; 20];
         for ((r, c), _) in st.matrix() {
             rows[r as usize] |= 1 << c;
@@ -140,6 +143,7 @@ fn main() {
         let mut record = json!({"turn":turn,"remaining":remaining,"g":g,"plan":plan,"terminal":terminal,
             "rows":rows,"deadline":st.deadline(),"spawned":st.garbage_spawned(),"cur":st.current_piece_type(),
             "hold":st.held(),"q":st.next(),"mask":mask,"draws":draws});
+        record["world_count"] = json!(ai.beam_config.root_pimc_worlds);
         record["world_width"] = json!(ai.beam_config.root_pimc_width);
         if probe {
             for key in [

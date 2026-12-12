@@ -87,15 +87,7 @@ pub fn start_batch(batch: u64) {
 }
 
 pub(crate) fn batch_seed(base: u64) -> u64 {
-    match BATCH.with(Cell::get) {
-        None | Some(0) => base,
-        Some(i) => {
-            let mut z = base.wrapping_add(i.wrapping_mul(0x9e3779b97f4a7c15));
-            z = (z ^ (z >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
-            z = (z ^ (z >> 27)).wrapping_mul(0x94d049bb133111eb);
-            z ^ (z >> 31)
-        }
-    }
+    super::beam::panel_seed(base, BATCH.with(Cell::get).unwrap_or(0))
 }
 
 pub(crate) fn log_scores(idx: u16, scores: &[i64]) {
