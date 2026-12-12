@@ -1,0 +1,399 @@
+[
+  {
+    "i": 0,
+    "seed": "4968943981760609407",
+    "first_change": null,
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "nodes": 14377040,
+      "cpu_s": 7.835225,
+      "log": []
+    },
+    "direct": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "nodes": 14377040,
+      "cpu_s": 7.809723,
+      "log": []
+    }
+  },
+  {
+    "i": 1,
+    "seed": "3419654343169611889",
+    "first_change": null,
+    "direct": {
+      "cleared": 9,
+      "pieces": 10,
+      "status": "finish",
+      "score": 10,
+      "nodes": 13589452,
+      "cpu_s": 7.440672,
+      "log": []
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 10,
+      "status": "finish",
+      "score": 10,
+      "nodes": 13589452,
+      "cpu_s": 7.516437000000002,
+      "log": []
+    }
+  },
+  {
+    "i": 2,
+    "seed": "8804709214025109772",
+    "first_change": 1,
+    "original": {
+      "cleared": 9,
+      "pieces": 18,
+      "status": "finish",
+      "score": 18,
+      "nodes": 25934726,
+      "cpu_s": 13.479811,
+      "log": []
+    },
+    "direct": {
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17,
+      "nodes": 26719303,
+      "cpu_s": 14.090009,
+      "log": [
+        "NINE_DIRECT 2 42 1275 1393"
+      ]
+    }
+  },
+  {
+    "i": 3,
+    "seed": "12158755293069692904",
+    "first_change": 2,
+    "direct": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "nodes": 17611863,
+      "cpu_s": 9.485304999999999,
+      "log": [
+        "NINE_DIRECT 2 33 1206 1216"
+      ]
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "nodes": 15330251,
+      "cpu_s": 5.8830990000000005,
+      "log": []
+    }
+  },
+  {
+    "i": 4,
+    "seed": "17448891230813133149",
+    "first_change": 1,
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "nodes": 16649528,
+      "cpu_s": 9.229001999999998,
+      "log": []
+    },
+    "direct": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "nodes": 16126324,
+      "cpu_s": 8.798269000000001,
+      "log": [
+        "NINE_DIRECT 2 50 1197 1449",
+        "NINE_DIRECT 2 4 1082 1262"
+      ]
+    }
+  },
+  {
+    "i": 5,
+    "seed": "2439503049278225650",
+    "first_change": 3,
+    "direct": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "nodes": 15562362,
+      "cpu_s": 8.337091000000001,
+      "log": [
+        "NINE_DIRECT 2 28 1152 1192"
+      ]
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "nodes": 20469084,
+      "cpu_s": 9.981173999999998,
+      "log": []
+    }
+  },
+  {
+    "i": 6,
+    "seed": "14216262954883260541",
+    "first_change": null,
+    "original": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "nodes": 16938456,
+      "cpu_s": 5.970668,
+      "log": []
+    },
+    "direct": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "nodes": 16938456,
+      "cpu_s": 5.984429,
+      "log": []
+    }
+  },
+  {
+    "i": 7,
+    "seed": "8403670473970781315",
+    "first_change": null,
+    "direct": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "nodes": 13257530,
+      "cpu_s": 6.289069000000004,
+      "log": []
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "nodes": 13257530,
+      "cpu_s": 4.4272990000000005,
+      "log": []
+    }
+  },
+  {
+    "i": 8,
+    "seed": "5614849957786982361",
+    "first_change": 2,
+    "original": {
+      "cleared": 9,
+      "pieces": 20,
+      "status": "finish",
+      "score": 20,
+      "nodes": 26080110,
+      "cpu_s": 13.760269999999993,
+      "log": []
+    },
+    "direct": {
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17,
+      "nodes": 23583228,
+      "cpu_s": 12.814801000000001,
+      "log": [
+        "NINE_DIRECT 2 42 1255 1297"
+      ]
+    }
+  },
+  {
+    "i": 9,
+    "seed": "8494110037611730071",
+    "first_change": 1,
+    "direct": {
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17,
+      "nodes": 21397742,
+      "cpu_s": 10.187422000000007,
+      "log": [
+        "NINE_DIRECT 2 17 1240 1345",
+        "NINE_DIRECT 2 6 1246 1643"
+      ]
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17,
+      "nodes": 23843618,
+      "cpu_s": 13.118233000000005,
+      "log": []
+    }
+  },
+  {
+    "i": 10,
+    "seed": "1340553015826411618",
+    "first_change": 1,
+    "original": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "nodes": 13077697,
+      "cpu_s": 5.379161999999999,
+      "log": []
+    },
+    "direct": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "nodes": 10755537,
+      "cpu_s": 3.6534569999999955,
+      "log": [
+        "NINE_DIRECT 3 12 1196 1280",
+        "NINE_DIRECT 2 43 1053 1083"
+      ]
+    }
+  },
+  {
+    "i": 11,
+    "seed": "7032160246794976266",
+    "first_change": 2,
+    "direct": {
+      "cleared": 9,
+      "pieces": 23,
+      "status": "finish",
+      "score": 23,
+      "nodes": 27931614,
+      "cpu_s": 9.363578,
+      "log": [
+        "NINE_DIRECT 3 50 1250 1275",
+        "NINE_DIRECT 3 47 1146 1170",
+        "NINE_DIRECT 3 15 1193 1415"
+      ]
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 18,
+      "status": "finish",
+      "score": 18,
+      "nodes": 19679584,
+      "cpu_s": 6.592338999999995,
+      "log": []
+    }
+  },
+  {
+    "i": 12,
+    "seed": "5674581102064458163",
+    "first_change": 4,
+    "original": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "nodes": 14178622,
+      "cpu_s": 4.994981000000008,
+      "log": []
+    },
+    "direct": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "nodes": 14292606,
+      "cpu_s": 6.012981999999997,
+      "log": [
+        "NINE_DIRECT 2 14 831 913"
+      ]
+    }
+  },
+  {
+    "i": 13,
+    "seed": "7564221733088554040",
+    "first_change": null,
+    "direct": {
+      "cleared": 9,
+      "pieces": 20,
+      "status": "finish",
+      "score": 20,
+      "nodes": 24761893,
+      "cpu_s": 11.039000000000003,
+      "log": []
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 20,
+      "status": "finish",
+      "score": 20,
+      "nodes": 24761893,
+      "cpu_s": 8.402649999999994,
+      "log": []
+    }
+  },
+  {
+    "i": 14,
+    "seed": "17925839735311268330",
+    "first_change": 2,
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "nodes": 19196453,
+      "cpu_s": 6.946955999999998,
+      "log": []
+    },
+    "direct": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "nodes": 17250762,
+      "cpu_s": 6.047113999999999,
+      "log": [
+        "NINE_DIRECT 3 6 1233 1427",
+        "NINE_DIRECT 2 4 1000 1010"
+      ]
+    }
+  },
+  {
+    "i": 15,
+    "seed": "4593759666834454454",
+    "first_change": 2,
+    "direct": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "nodes": 14270281,
+      "cpu_s": 6.553414999999998,
+      "log": [
+        "NINE_DIRECT 2 64 1141 1152",
+        "NINE_DIRECT 2 8 1048 1065"
+      ]
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "nodes": 12916187,
+      "cpu_s": 5.375730000000005,
+      "log": []
+    }
+  }
+]

@@ -365,6 +365,8 @@ fn main() {
         }
         _ => panic!("unknown search"),
     }
+    #[cfg(feature = "zero-profile")]
+    let direct = scratch && !conditional && env::var_os("NINE_DIRECT_TOP3").is_some();
     let mut ai = FastAI::new(cfg);
     let mut tracker = BagTracker::new();
     let mut cleared = 0;
@@ -428,6 +430,10 @@ fn main() {
                 remaining_garbage: Some((goal - cleared) as u16),
                 next_bag_mask: Some(mask),
             };
+            #[cfg(feature = "zero-profile")]
+            {
+                ai.beam_config.nine_direct_top3 = direct && turn < 4;
+            }
             let mv = match ai.search_with_ctx(&snap, ctx) {
                 Some(m) => m,
                 None => {

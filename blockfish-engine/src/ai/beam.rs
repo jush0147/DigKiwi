@@ -189,6 +189,8 @@ pub struct BeamConfig {
     pub value_model: Option<Arc<LearnedValueModel>>,
     #[cfg(feature = "zero-profile")]
     pub nine: Option<Arc<super::nine::Nine>>,
+    #[cfg(feature = "zero-profile")]
+    pub nine_direct_top3: bool,
     pub spatial_model: Option<Arc<SpatialValueModel>>,
     pub spatial_model_2: Option<Arc<SpatialValueModel>>,
     pub value_fast_micro: i64,
@@ -255,6 +257,8 @@ impl Default for BeamConfig {
             value_model: None,
             #[cfg(feature = "zero-profile")]
             nine: None,
+            #[cfg(feature = "zero-profile")]
+            nine_direct_top3: false,
             spatial_model: None,
             spatial_model_2: None,
             value_fast_micro: 0,
@@ -2665,6 +2669,9 @@ impl BeamSearcher {
 
         let mut buckets: [Vec<BeamNode>; 10] = Default::default();
         let mut root_best_prog = vec![i64::MAX; n_roots];
+        #[cfg(feature = "zero-profile")]
+        let mut direct = (cfg.nine_direct_top3 && cfg.nine.is_some())
+            .then(|| vec![i64::MAX; n_roots]);
         let mut root_ds0 = vec![0u8; n_roots];
         let mut best_win: Option<(u16, i64, u16, u16)> = None; // (pieces_used, res_cells, nds, root_idx)
         let mut nodes_evaluated = 0usize;
@@ -2707,6 +2714,10 @@ impl BeamSearcher {
             let avail = Self::avail_mask_from_q(held, qc, q, bag_mask);
             let sc = 100 + Self::eval_endgame_state(&b, rem_g, in_hand, avail, &end_w, cfg);
             nodes_evaluated += 1;
+            #[cfg(feature = "zero-profile")]
+            if let Some(scores) = &mut direct {
+                scores[idx] = sc;
+            }
             if sc < root_best_prog[idx] {
                 root_best_prog[idx] = sc;
             }
@@ -3118,6 +3129,28 @@ impl BeamSearcher {
             let c = idx_to_color(fp.color_idx as usize).as_char();
             self.last_top
                 .push((c, fp.norm_i, fp.norm_j, fp.tf.2 as u8, fp.did_hold, -20_000_000 + sc));
+        }
+
+        // Preserve the original ranking for diagnostics. Only override a strict
+        // direct winner already ranked second or third by the full search.
+        #[cfg(feature = "zero-profile")]
+        if let Some(scores) = direct {
+            for j in 1..scored_roots.len().min(3) {
+                let id = scored_roots[j].0 as usize;
+                if scores.iter().enumerate().all(|(i, &v)| i == id || v > scores[id]) {
+                    let fp = self.root_places[id];
+                    if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                        eprintln!("NINE_DIRECT {} {} {} {}", j + 1, id,
+                                  scores[id], scores[scored_roots[0].0 as usize]);
+                        return Some(BeamResult {
+                            best_place: fp,
+                            inputs,
+                            rating: -20_000_000 + scored_roots[j].1,
+                            nodes_evaluated,
+                        });
+                    }
+                }
+            }
         }
 
         for &(ri, sc) in &scored_roots {
