@@ -1,0 +1,8 @@
+{
+  "arm": "clear",
+  "model_sha256": "046a06b8e1cd1fe13b0b8ef38d5bf099d07635df30e41f59f67517cb85a82f7e",
+  "develop_deltas": {
+    "clear": -0.16666666666666669,
+    "retain": 0.375
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "baseline_revision": "96bce2c0e890b276a0c96c1545c20b1c11c57b04",
+  "baseline_sha256": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
+  "fit": {
+    "strengths": {
+      "clear": 0.08,
+      "retain": -0.08
+    }
+  },
+  "phases": {
+    "develop": {
+      "starts": {
+        "fresh9": 10241846301,
+        "cap9": 10251841021
+      },
+      "n": 12,
+      "profile": "screen",
+      "cpu": 15,
+      "wall": 60
+    },
+    "heldout": {
+      "starts": {
+        "fresh9": 10261846301,
+        "cap9": 10271841021
+      },
+      "n": 32,
+      "profile": "screen",
+      "cpu": 15,
+      "wall": 60
+    },
+    "confirm_h10": {
+      "starts": {
+        "fresh9": 10281846301,
+        "cap9": 10291841021
+      },
+      "n": 4,
+      "profile": "shared",
+      "cpu": 120,
+      "wall": 280
+    },
+    "transfer": {
+      "seeds": {
+        "100": [
+          10322191829,
+          10323456893
+        ]
+      },
+      "profile": "formal",
+      "cpu": 850,
+      "wall": 1400
+    }
+  },
+  "order_seed": 428151,
+  "selection": "Minimum mean penalized whole-game score on 12+12 development sources. Tie toward retain. Evaluate exactly one direction on 32+32 held out.",
+  "transfer_gate": "Held-out H8 must improve both task means by at least 0.125 locks, improve the pooled mean by at least 0.25 with a paired 95 percent interval upper endpoint below zero, have no completion loss, and no more than 10 percent extra CPU per lock. If H10 direction on new sources is favorable pooled with neither stratum worse and no completion loss, run the specified low-n full official 100L paired transfer with exactly the same weights and the original full-race scope."
+}
