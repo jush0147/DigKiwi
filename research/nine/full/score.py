@@ -68,7 +68,12 @@ def inspect(events,arm):
 
 
 def main():
-    assert len(list((folder/"raw").glob("*.gz")))==n*len(arms)
+    indices = list(range(n))
+    if "--actions-only" in sys.argv:
+        assert panel=="hunt16"
+        indices.remove(14)  # interrupted runner, kept separate from local timing
+    else:
+        assert len(list((folder/"raw").glob("*.gz")))==n*len(arms)
     seeds = {key(i) for i in range(n)}
     assert len(seeds)==n and seeds.isdisjoint(map(str,range(430001,430017))) and "219020" not in seeds
     for p in [*folder.parent.rglob("*.gz"),*(root/"zero_local/raw").glob("*.gz")]:
@@ -86,7 +91,7 @@ def main():
     transitions = Counter()
     phases = defaultdict(Counter)
     visible,stages = defaultdict(Counter),defaultdict(Counter)
-    for i in range(n):
+    for i in indices:
         streams,holes = [],[]
         for arm in arms:
             with gzip.open(folder/"raw"/f"{i:02}-{arm}.gz") as f:
@@ -127,7 +132,7 @@ def main():
     for name,label,data in [("visible","g",visible),("stages","stage",stages)]:
         save(folder,name+".csv",[dict(arm=a,**{label:k},**v) for (a,k),v in sorted(data.items())])
     table = {a:[r for r in games if r["arm"]==a] for a in arms}
-    report = {}
+    report = {"included_indices":indices} if "--actions-only" in sys.argv else {}
     for a,rows in table.items():
         pcs = sorted(r["pieces"] for r in rows if r["status"]=="finish")
         avg = lambda col:mean(r[col] for r in rows)
@@ -140,7 +145,7 @@ def main():
             games_per_cpu_hour=3600/avg("cpu_s"),nodes=avg("nodes"),skims=avg("skims"),
             final_cells=avg("final_cells"),mean_cells=avg("cap")/avg("locks"),
             checkpoints={k:mean(p["locks"] for p in progress if p["arm"]==a and p["cleared"]==k)
-                         for k in (9,25,50,75,91,100) if len(pcs)==n})
+                         for k in (9,25,50,75,91,100) if len(pcs)==len(indices)})
     if panel in ("width","sample64"):
         challenger = arms[-1]
         pairs = ((challenger,"R"),(challenger,"A"),("R","A"))
