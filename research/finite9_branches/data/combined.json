@@ -1,0 +1,393 @@
+{
+  "base": {
+    "n": 64,
+    "avg": 15.609375,
+    "median": 15.0,
+    "distribution": {
+      "16": 11,
+      "17": 9,
+      "14": 8,
+      "15": 14,
+      "20": 2,
+      "12": 4,
+      "19": 4,
+      "13": 7,
+      "18": 4,
+      "21": 1
+    },
+    "finish": {
+      "finished": 64
+    },
+    "left": {
+      "12": 4,
+      "13": 11,
+      "14": 19
+    },
+    "cpu": 169.18,
+    "cpu_per_game": 2.6434375,
+    "ms_per_lock": 169.34934934934935,
+    "nodes": 27806780,
+    "mlp": 27765254,
+    "max_rss_kib": 7536,
+    "worlds": {
+      "4": 235,
+      "0": 764
+    },
+    "phase_cpu_s": {
+      "prepare": 0.01512105,
+      "endgame_known": 0.0,
+      "endgame_sampled": 0.0,
+      "main_beam": 55.102210401,
+      "root_pimc": 110.242899855,
+      "output": 0.087772844
+    },
+    "entry": {
+      "fresh9": 14.9375,
+      "cap9": 16.28125
+    },
+    "promoted": 0,
+    "active": 0
+  },
+  "combined": {
+    "n": 64,
+    "avg": 15.546875,
+    "median": 15.0,
+    "distribution": {
+      "16": 10,
+      "17": 9,
+      "12": 5,
+      "15": 14,
+      "20": 2,
+      "19": 3,
+      "13": 6,
+      "18": 5,
+      "14": 9,
+      "21": 1
+    },
+    "finish": {
+      "finished": 64
+    },
+    "left": {
+      "12": 5,
+      "13": 11,
+      "14": 20
+    },
+    "cpu": 178.42,
+    "cpu_per_game": 2.7878125,
+    "ms_per_lock": 179.31658291457288,
+    "nodes": 32938913,
+    "mlp": 32894515,
+    "max_rss_kib": 7560,
+    "worlds": {
+      "4": 239,
+      "0": 756
+    },
+    "phase_cpu_s": {
+      "prepare": 0.013476138,
+      "endgame_known": 0.0,
+      "endgame_sampled": 0.0,
+      "main_beam": 55.293335909,
+      "root_pimc": 119.430176943,
+      "output": 0.091463473
+    },
+    "entry": {
+      "fresh9": 14.875,
+      "cap9": 16.21875
+    },
+    "promoted": 34718,
+    "active": 239
+  },
+  "combined_vs_base": {
+    "deltas": [
+      0,
+      0,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean": -0.0625,
+    "ci": [
+      -0.171875,
+      0.03125
+    ],
+    "paired": {
+      "mean": -0.0625,
+      "median": 0.0,
+      "interval_95": [
+        -0.171875,
+        0.03125
+      ],
+      "win_tie_loss": [
+        4,
+        58,
+        2
+      ],
+      "sign_p_two_sided": 0.6875
+    },
+    "cpu_ratio": 1.0546163849154746,
+    "different": 9,
+    "first": 2,
+    "events": [
+      {
+        "seed": 12759164002,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -2,
+        "skims": 0,
+        "residue": -8,
+        "immediate_dug": -1,
+        "task": "cap9",
+        "held": null,
+        "base_hold": false,
+        "alt_hold": true,
+        "base_dug": 1,
+        "alt_dug": 0
+      },
+      {
+        "seed": 12759164005,
+        "lock": 9,
+        "visible": 5,
+        "kind": "goal",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": 1,
+        "task": "cap9",
+        "held": "L",
+        "base_hold": false,
+        "alt_hold": true,
+        "base_dug": 0,
+        "alt_dug": 1
+      },
+      {
+        "seed": 12759164007,
+        "lock": 4,
+        "visible": 8,
+        "kind": "finite_skip",
+        "meet": 6,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": -1,
+        "task": "cap9",
+        "held": "I",
+        "base_hold": false,
+        "alt_hold": false,
+        "base_dug": 1,
+        "alt_dug": 0
+      },
+      {
+        "seed": 12721587008,
+        "lock": 2,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": 0,
+        "task": "fresh9",
+        "held": null,
+        "base_hold": false,
+        "alt_hold": true,
+        "base_dug": 0,
+        "alt_dug": 0
+      },
+      {
+        "seed": 12721587014,
+        "lock": 2,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -2,
+        "skims": 0,
+        "residue": -8,
+        "immediate_dug": 0,
+        "task": "fresh9",
+        "held": null,
+        "base_hold": false,
+        "alt_hold": true,
+        "base_dug": 0,
+        "alt_dug": 0
+      },
+      {
+        "seed": 12721587016,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 0,
+        "task": "fresh9",
+        "held": null,
+        "base_hold": true,
+        "alt_hold": true,
+        "base_dug": 0,
+        "alt_dug": 0
+      },
+      {
+        "seed": 12721587019,
+        "lock": 3,
+        "visible": 7,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": 1,
+        "skims": 1,
+        "residue": -6,
+        "immediate_dug": -1,
+        "task": "fresh9",
+        "held": "I",
+        "base_hold": false,
+        "alt_hold": true,
+        "base_dug": 1,
+        "alt_dug": 0
+      },
+      {
+        "seed": 12759164019,
+        "lock": 2,
+        "visible": 8,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": 1,
+        "skims": 1,
+        "residue": -6,
+        "immediate_dug": -1,
+        "task": "cap9",
+        "held": "T",
+        "base_hold": true,
+        "alt_hold": false,
+        "base_dug": 1,
+        "alt_dug": 0
+      },
+      {
+        "seed": 12721587024,
+        "lock": 2,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 0,
+        "task": "fresh9",
+        "held": null,
+        "base_hold": true,
+        "alt_hold": true,
+        "base_dug": 0,
+        "alt_dug": 0
+      }
+    ],
+    "breakdown": {
+      "goal": {
+        "n": 1,
+        "delta": -1,
+        "wins": 1,
+        "losses": 0
+      },
+      "finite_skip": {
+        "n": 3,
+        "delta": 2,
+        "wins": 0,
+        "losses": 2
+      },
+      "open": {
+        "n": 5,
+        "delta": -5,
+        "wins": 3,
+        "losses": 0
+      }
+    },
+    "cap9": {
+      "mean": -0.0625,
+      "median": 0.0,
+      "interval_95": [
+        -0.21875,
+        0.0625
+      ],
+      "win_tie_loss": [
+        2,
+        29,
+        1
+      ],
+      "sign_p_two_sided": 1.0
+    },
+    "fresh9": {
+      "mean": -0.0625,
+      "median": 0.0,
+      "interval_95": [
+        -0.21875,
+        0.0625
+      ],
+      "win_tie_loss": [
+        2,
+        29,
+        1
+      ],
+      "sign_p_two_sided": 1.0
+    }
+  }
+}

@@ -1,0 +1,655 @@
+{
+  "known80": {
+    "breakdown": {
+      "goal": {
+        "n": 2,
+        "delta": -1,
+        "wins": 1,
+        "losses": 0
+      },
+      "finite_skip": {
+        "n": 4,
+        "delta": -3,
+        "wins": 3,
+        "losses": 1
+      },
+      "open": {
+        "n": 5,
+        "delta": -7,
+        "wins": 5,
+        "losses": 0
+      }
+    },
+    "events": [
+      {
+        "seed": 12134856004,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -2,
+        "skims": 0,
+        "residue": -8,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12105217005,
+        "lock": 4,
+        "visible": 7,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": 1,
+        "skims": 0,
+        "residue": 4,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12134856004,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12134856007,
+        "lock": 8,
+        "visible": 5,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": -2,
+        "skims": 0,
+        "residue": -8,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12234761006,
+        "lock": 2,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": -2,
+        "skims": 0,
+        "residue": -8,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12234761009,
+        "lock": 12,
+        "visible": 4,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12234761011,
+        "lock": 6,
+        "visible": 7,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12203148015,
+        "lock": 10,
+        "visible": 4,
+        "kind": "goal",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12203148016,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": 0,
+        "residue": -4,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12234761017,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12203148019,
+        "lock": 15,
+        "visible": 5,
+        "kind": "goal",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": -1
+      }
+    ]
+  },
+  "base": {
+    "breakdown": {
+      "goal": {
+        "n": 0,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "finite_skip": {
+        "n": 2,
+        "delta": -3,
+        "wins": 2,
+        "losses": 0
+      },
+      "open": {
+        "n": 42,
+        "delta": 17,
+        "wins": 17,
+        "losses": 19
+      }
+    },
+    "events": [
+      {
+        "seed": 12105217001,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": 0,
+        "residue": -4,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12105217002,
+        "lock": 3,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": -1
+      },
+      {
+        "seed": 12134856002,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": 0,
+        "residue": -4,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12105217003,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 1,
+        "skims": 0,
+        "residue": 4,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12105217004,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12134856004,
+        "lock": 3,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": 2,
+        "skims": 1,
+        "residue": -2,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12105217005,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 2,
+        "skims": 1,
+        "residue": -2,
+        "immediate_dug": -1
+      },
+      {
+        "seed": 12105217007,
+        "lock": 2,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": 4,
+        "skims": 0,
+        "residue": 16,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12105217008,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -2,
+        "skims": -1,
+        "residue": 2,
+        "immediate_dug": -1
+      },
+      {
+        "seed": 12134856008,
+        "lock": 2,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 2,
+        "skims": 1,
+        "residue": -2,
+        "immediate_dug": -1
+      },
+      {
+        "seed": 12105217001,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -2,
+        "skims": -1,
+        "residue": 2,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12134856002,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12105217003,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12105217004,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -2,
+        "skims": -1,
+        "residue": 2,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12134856004,
+        "lock": 3,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": 4,
+        "skims": 2,
+        "residue": -4,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12105217005,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": -1
+      },
+      {
+        "seed": 12134856005,
+        "lock": 2,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 3,
+        "skims": 2,
+        "residue": -8,
+        "immediate_dug": -1
+      },
+      {
+        "seed": 12105217007,
+        "lock": 2,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": 1,
+        "skims": 1,
+        "residue": -6,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12134856007,
+        "lock": 8,
+        "visible": 5,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": -2,
+        "skims": 0,
+        "residue": -8,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12105217008,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 2,
+        "skims": 1,
+        "residue": -2,
+        "immediate_dug": -1
+      },
+      {
+        "seed": 12134856008,
+        "lock": 2,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 2,
+        "skims": 1,
+        "residue": -2,
+        "immediate_dug": -1
+      },
+      {
+        "seed": 12203148001,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12203148002,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -4,
+        "skims": -1,
+        "residue": -6,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12234761002,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 1,
+        "skims": 1,
+        "residue": -6,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12203148004,
+        "lock": 5,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": 0,
+        "skims": 1,
+        "residue": -10,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12203148005,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 4,
+        "skims": 2,
+        "residue": -4,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12234761005,
+        "lock": 2,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12203148006,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -3,
+        "skims": -1,
+        "residue": -2,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12234761006,
+        "lock": 2,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": -2,
+        "skims": -1,
+        "residue": 2,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12203148007,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 2,
+        "skims": 0,
+        "residue": 8,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12234761008,
+        "lock": 3,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": -1
+      },
+      {
+        "seed": 12203148009,
+        "lock": 2,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": 0,
+        "residue": -4,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12234761009,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 3,
+        "skims": 1,
+        "residue": 2,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12234761011,
+        "lock": 6,
+        "visible": 7,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12203148013,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12203148014,
+        "lock": 3,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": 1,
+        "skims": 0,
+        "residue": 4,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12234761014,
+        "lock": 2,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": 3,
+        "skims": 1,
+        "residue": 2,
+        "immediate_dug": -1
+      },
+      {
+        "seed": 12203148015,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -2,
+        "skims": -1,
+        "residue": 2,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12234761015,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 3,
+        "skims": 2,
+        "residue": -8,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12203148016,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": 0,
+        "residue": -4,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12234761017,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 0,
+        "skims": -1,
+        "residue": 10,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12203148018,
+        "lock": 2,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": 1,
+        "skims": 1,
+        "residue": -6,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12203148019,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": 5,
+        "skims": 3,
+        "residue": -10,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12203148020,
+        "lock": 2,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": -3,
+        "skims": -1,
+        "residue": -2,
+        "immediate_dug": 0
+      }
+    ]
+  }
+}

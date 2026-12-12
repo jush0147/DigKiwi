@@ -1,0 +1,207 @@
+{
+  "cpu": 110.88,
+  "width": {
+    "events": [
+      {
+        "seed": 12134856004,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -2,
+        "skims": 0,
+        "residue": -8,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12105217005,
+        "lock": 4,
+        "visible": 7,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": 1,
+        "skims": 0,
+        "residue": 4,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12134856004,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12134856007,
+        "lock": 8,
+        "visible": 5,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": -2,
+        "skims": 0,
+        "residue": -8,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12234761006,
+        "lock": 2,
+        "visible": 8,
+        "kind": "open",
+        "meet": null,
+        "delta": -2,
+        "skims": 0,
+        "residue": -8,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12203148007,
+        "lock": 9,
+        "visible": 5,
+        "kind": "goal",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": -1
+      },
+      {
+        "seed": 12234761009,
+        "lock": 12,
+        "visible": 4,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12234761011,
+        "lock": 6,
+        "visible": 7,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12203148015,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": 6,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": -1
+      },
+      {
+        "seed": 12203148016,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": 0,
+        "residue": -4,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12234761017,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12203148019,
+        "lock": 15,
+        "visible": 5,
+        "kind": "goal",
+        "meet": null,
+        "delta": -1,
+        "skims": -1,
+        "residue": 6,
+        "immediate_dug": -1
+      }
+    ],
+    "delta": -11,
+    "breakdown": {
+      "goal": {
+        "n": 2,
+        "delta": -1,
+        "wins": 1,
+        "losses": 0
+      },
+      "finite_skip": {
+        "n": 4,
+        "delta": -3,
+        "wins": 3,
+        "losses": 1
+      },
+      "open": {
+        "n": 6,
+        "delta": -7,
+        "wins": 5,
+        "losses": 0
+      }
+    }
+  },
+  "strata": {
+    "events": [
+      {
+        "seed": 12203148007,
+        "lock": 9,
+        "visible": 5,
+        "kind": "goal",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12203148015,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": 6,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 1
+      }
+    ],
+    "delta": 0,
+    "breakdown": {
+      "goal": {
+        "n": 1,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "finite_skip": {
+        "n": 0,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "open": {
+        "n": 1,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0
+      }
+    }
+  }
+}

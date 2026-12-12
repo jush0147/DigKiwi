@@ -1,0 +1,211 @@
+{
+  "base": {
+    "n": 40,
+    "avg": 14.875,
+    "median": 15.0,
+    "distribution": {
+      "15": 8,
+      "16": 7,
+      "10": 1,
+      "17": 1,
+      "12": 5,
+      "14": 9,
+      "19": 1,
+      "11": 1,
+      "18": 3,
+      "13": 2,
+      "20": 2
+    },
+    "finish": {
+      "finished": 40
+    },
+    "left": {
+      "12": 7,
+      "13": 9,
+      "14": 18
+    },
+    "cpu": 97.1,
+    "cpu_per_game": 2.4274999999999998,
+    "ms_per_lock": 163.19327731092437,
+    "nodes": 16372221,
+    "mlp": 16347008,
+    "max_rss_kib": 7380,
+    "worlds": {
+      "4": 145,
+      "0": 450
+    },
+    "phase_cpu_s": {
+      "prepare": 0.00677742,
+      "endgame_known": 0.0,
+      "endgame_sampled": 0.0,
+      "main_beam": 31.296683173,
+      "root_pimc": 63.581516052,
+      "output": 0.051684061
+    },
+    "entry": {
+      "fresh9": 14.05,
+      "cap9": 15.7
+    },
+    "promoted": 0,
+    "active": 0
+  },
+  "world_reserve": {
+    "n": 40,
+    "avg": 14.825,
+    "median": 15.0,
+    "distribution": {
+      "15": 8,
+      "16": 7,
+      "10": 1,
+      "17": 2,
+      "12": 5,
+      "14": 9,
+      "11": 1,
+      "18": 3,
+      "13": 2,
+      "20": 2
+    },
+    "finish": {
+      "finished": 40
+    },
+    "left": {
+      "12": 7,
+      "13": 9,
+      "14": 18
+    },
+    "cpu": 102.22,
+    "cpu_per_game": 2.5555,
+    "ms_per_lock": 172.37774030354132,
+    "nodes": 18906192,
+    "mlp": 18881270,
+    "max_rss_kib": 7372,
+    "worlds": {
+      "4": 142,
+      "0": 451
+    },
+    "phase_cpu_s": {
+      "prepare": 0.00689073,
+      "endgame_known": 0.0,
+      "endgame_sampled": 0.0,
+      "main_beam": 31.995323695,
+      "root_pimc": 67.965188678,
+      "output": 0.047894841
+    },
+    "entry": {
+      "fresh9": 14.05,
+      "cap9": 15.6
+    },
+    "promoted": 20352,
+    "active": 142
+  },
+  "world_reserve_vs_base": {
+    "deltas": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean": -0.05,
+    "ci": [
+      -0.15,
+      0
+    ],
+    "paired": {
+      "mean": -0.05,
+      "median": 0.0,
+      "interval_95": [
+        -0.15,
+        0
+      ],
+      "win_tie_loss": [
+        1,
+        39,
+        0
+      ],
+      "sign_p_two_sided": 1.0
+    },
+    "cpu_ratio": 1.0527291452111225,
+    "different": 2,
+    "first": 1,
+    "events": [
+      {
+        "seed": 12649153206,
+        "lock": 1,
+        "visible": 9,
+        "kind": "open",
+        "meet": null,
+        "delta": -2,
+        "skims": -1,
+        "residue": 2,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12649153213,
+        "lock": 3,
+        "visible": 8,
+        "kind": "open",
+        "meet": 5,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 0
+      }
+    ],
+    "breakdown": {
+      "goal": {
+        "n": 0,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "finite_skip": {
+        "n": 0,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "open": {
+        "n": 2,
+        "delta": -2,
+        "wins": 1,
+        "losses": 0
+      }
+    }
+  }
+}

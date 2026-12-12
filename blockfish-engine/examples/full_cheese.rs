@@ -457,22 +457,11 @@ fn play_deal<'a>(
     roll_in_model: Arc<SpatialValueModel>,
     model: Arc<SpatialValueModel>,
     head: Option<(&'a str, &finite9_rank::Head)>,
-    suffix: Option<u64>,
+    suffix: Option<(usize, u64)>,
 ) -> Game<'a> {
     let start = Instant::now();
     let cpu_start = cpu_ticks();
-    let mut source = entry(spec, roll_in_model);
-    if let Some(seed) = suffix {
-        // Only the environment sees this seed. Preserve the live bag cursor
-        // for the ordinary first-turn reveal in the loop below.
-        let mut seen = source.bag.clone();
-        seen.see(&source.st.snapshot().unwrap(), source.draws);
-        let remainder: Vec<char> = (0..7)
-            .filter(|i| seen.mask & (1 << i) != 0)
-            .map(|i| idx_to_color(i).as_char())
-            .collect();
-        source.st.resample_unseen_piece_bag(&remainder, seed);
-    }
+    let source = entry(spec, roll_in_model);
     let Entry {
         mut st,
         shapes,
@@ -483,12 +472,18 @@ fn play_deal<'a>(
     let mut config = search_config(model, spec.profile);
     config.garbage_planning = garbage_planning(spec.scope);
     match spec.variant {
+        "progress" | "reserve" | "combined" => {
+            config.stratify_rem_g = true;
+            config.stratify_reserve = spec.variant != "progress";
+            config.world_reserve = spec.variant == "combined";
+        }
+        "world_reserve" => config.world_reserve = true,
         "known80" => config.root_pimc_worlds = 0,
-        "strata160" => {
+        "plain160" | "strata160" => {
             config.root_pimc_worlds = 0;
             config.beam_width = 160;
             config.max_per_root = 32;
-            config.stratify_rem_g = true;
+            config.stratify_rem_g = spec.variant == "strata160";
         }
         "two" => config.root_pimc_worlds = 2,
         // Frozen once at the nine-line entrance, using the observable stack.
@@ -521,6 +516,26 @@ fn play_deal<'a>(
         }
         let snap = st.snapshot().expect("live game without an active piece");
         bag.see(&snap, draws);
+        let fork = suffix.filter(|(lock, _)| *lock == turns.len() + 1);
+        if matches!(spec.variant, "once_main" | "once_world") {
+            // Isolate the intervention: both continuations use baseline search.
+            let main = fork.is_some() && spec.variant == "once_main";
+            engine.beam_config.stratify_rem_g = main;
+            engine.beam_config.stratify_reserve = main;
+            engine.beam_config.world_reserve = fork.is_some() && spec.variant == "once_world";
+        }
+        if let Some((_, seed)) = fork {
+            // Offline paired diagnostics only. Keep everything already seen,
+            // including all five previews, and only change the hidden bag.
+            let remainder: Vec<char> = (0..7)
+                .filter(|i| bag.mask & (1 << i) != 0)
+                .map(|i| idx_to_color(i).as_char())
+                .collect();
+            st.resample_unseen_piece_bag(&remainder, seed);
+            let after = st.snapshot().unwrap();
+            assert_eq!(after.queue, snap.queue);
+            assert_eq!(after.hold, snap.hold);
+        }
         let rem = (target - dug) as u16;
         let active = rem >= spec.gate;
         engine.beam_config.deep_hole_debt = if active { spec.debt } else { 0 };
@@ -897,15 +912,22 @@ fn main() {
             return;
         }
         Some("--9l-diversity") => {
-            assert_eq!(args.len(), 5);
+            assert!(args.len() == 5 || (args.len() == 6 && args[4] != "actual"));
             assert!(matches!(args[1].as_str(), "fresh9" | "cap9"));
             let mut spec = finite9_rank::spec(&args[1], args[2].parse().unwrap(), "screen");
             spec.variant = &args[3];
             assert!(matches!(
                 spec.variant,
-                "base" | "known80" | "strata160" | "two" | "entrance"
+                "base" | "known80" | "plain160" | "strata160" | "two" | "entrance"
+                    | "progress" | "reserve" | "world_reserve" | "combined"
+                    | "once_main" | "once_world"
             ));
-            let suffix = (args[4] != "actual").then(|| args[4].parse::<u64>().unwrap());
+            let suffix = (args[4] != "actual").then(|| {
+                let lock = args.get(5).map_or(1, |s| s.parse::<usize>().unwrap());
+                assert!((1..=45).contains(&lock));
+                (lock, args[4].parse::<u64>().unwrap())
+            });
+            assert!(suffix.is_some() || !matches!(spec.variant, "once_main" | "once_world"));
             let game = play_deal(spec, model.clone(), model, None, suffix);
             println!("{}", serde_json::to_string(&game).unwrap());
             return;

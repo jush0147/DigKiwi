@@ -1,0 +1,544 @@
+{
+  "base": {
+    "n": 48,
+    "avg": 14.854166666666666,
+    "median": 15.0,
+    "distribution": {
+      "16": 5,
+      "18": 3,
+      "14": 8,
+      "13": 10,
+      "15": 12,
+      "11": 2,
+      "20": 1,
+      "17": 3,
+      "19": 1,
+      "12": 2,
+      "21": 1
+    },
+    "finish": {
+      "finished": 48
+    },
+    "left": {
+      "12": 4,
+      "13": 14,
+      "14": 22
+    },
+    "cpu": 105.76,
+    "cpu_per_game": 2.2033333333333336,
+    "ms_per_lock": 148.33099579242636,
+    "nodes": 19750533,
+    "mlp": 19723190,
+    "max_rss_kib": 7336,
+    "worlds": {
+      "4": 167,
+      "0": 546
+    },
+    "phase_cpu_s": {
+      "prepare": 0.00844943,
+      "endgame_known": 0.0,
+      "endgame_sampled": 0.0,
+      "main_beam": 35.373574288,
+      "root_pimc": 67.894928045,
+      "output": 0.056396319
+    },
+    "entry": {
+      "fresh9": 14.416666666666666,
+      "cap9": 15.291666666666666
+    }
+  },
+  "progress": {
+    "n": 48,
+    "avg": 14.854166666666666,
+    "median": 15.0,
+    "distribution": {
+      "16": 5,
+      "18": 3,
+      "14": 8,
+      "13": 10,
+      "15": 12,
+      "11": 2,
+      "20": 1,
+      "17": 3,
+      "19": 1,
+      "12": 2,
+      "21": 1
+    },
+    "finish": {
+      "finished": 48
+    },
+    "left": {
+      "12": 4,
+      "13": 14,
+      "14": 22
+    },
+    "cpu": 104.92,
+    "cpu_per_game": 2.1858333333333335,
+    "ms_per_lock": 147.15287517531556,
+    "nodes": 19858459,
+    "mlp": 19829670,
+    "max_rss_kib": 7348,
+    "worlds": {
+      "4": 167,
+      "0": 546
+    },
+    "phase_cpu_s": {
+      "prepare": 0.00775971,
+      "endgame_known": 0.0,
+      "endgame_sampled": 0.0,
+      "main_beam": 36.279484896,
+      "root_pimc": 66.227307815,
+      "output": 0.054885641
+    },
+    "entry": {
+      "fresh9": 14.416666666666666,
+      "cap9": 15.291666666666666
+    }
+  },
+  "reserve": {
+    "n": 48,
+    "avg": 14.833333333333334,
+    "median": 15.0,
+    "distribution": {
+      "16": 5,
+      "18": 3,
+      "14": 7,
+      "13": 11,
+      "15": 12,
+      "11": 2,
+      "20": 1,
+      "17": 3,
+      "19": 1,
+      "12": 2,
+      "21": 1
+    },
+    "finish": {
+      "finished": 48
+    },
+    "left": {
+      "12": 4,
+      "13": 15,
+      "14": 22
+    },
+    "cpu": 102.13,
+    "cpu_per_game": 2.127708333333333,
+    "ms_per_lock": 143.44101123595505,
+    "nodes": 19843390,
+    "mlp": 19814528,
+    "max_rss_kib": 7396,
+    "worlds": {
+      "4": 166,
+      "0": 546
+    },
+    "phase_cpu_s": {
+      "prepare": 0.007520406,
+      "endgame_known": 0.0,
+      "endgame_sampled": 0.0,
+      "main_beam": 34.724950809,
+      "root_pimc": 65.138064543,
+      "output": 0.05426623
+    },
+    "entry": {
+      "fresh9": 14.416666666666666,
+      "cap9": 15.25
+    }
+  },
+  "progress_vs_base": {
+    "deltas": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean": 0,
+    "ci": [
+      0,
+      0
+    ],
+    "paired": {
+      "mean": 0,
+      "median": 0.0,
+      "interval_95": [
+        0,
+        0
+      ],
+      "win_tie_loss": [
+        0,
+        48,
+        0
+      ],
+      "sign_p_two_sided": 1.0
+    },
+    "cpu_ratio": 0.9920574886535553,
+    "different": 1,
+    "first": 0,
+    "events": [
+      {
+        "seed": 12551937023,
+        "lock": 17,
+        "visible": 2,
+        "kind": "goal",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 0
+      }
+    ],
+    "breakdown": {
+      "goal": {
+        "n": 1,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "finite_skip": {
+        "n": 0,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "open": {
+        "n": 0,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0
+      }
+    }
+  },
+  "reserve_vs_base": {
+    "deltas": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean": -0.020833333333333332,
+    "ci": [
+      -0.0625,
+      0
+    ],
+    "paired": {
+      "mean": -0.020833333333333332,
+      "median": 0.0,
+      "interval_95": [
+        -0.0625,
+        0
+      ],
+      "win_tie_loss": [
+        1,
+        47,
+        0
+      ],
+      "sign_p_two_sided": 1.0
+    },
+    "cpu_ratio": 0.965677004538578,
+    "different": 4,
+    "first": 0,
+    "events": [
+      {
+        "seed": 12517248008,
+        "lock": 7,
+        "visible": 5,
+        "kind": "goal",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12551937009,
+        "lock": 2,
+        "visible": 8,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": -1,
+        "skims": 0,
+        "residue": -4,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12551937018,
+        "lock": 3,
+        "visible": 7,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12551937021,
+        "lock": 9,
+        "visible": 4,
+        "kind": "goal",
+        "meet": 12,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 1
+      }
+    ],
+    "breakdown": {
+      "goal": {
+        "n": 2,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "finite_skip": {
+        "n": 2,
+        "delta": -1,
+        "wins": 1,
+        "losses": 0
+      },
+      "open": {
+        "n": 0,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0
+      }
+    }
+  },
+  "reserve_vs_progress": {
+    "deltas": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean": -0.020833333333333332,
+    "ci": [
+      -0.0625,
+      0
+    ],
+    "paired": {
+      "mean": -0.020833333333333332,
+      "median": 0.0,
+      "interval_95": [
+        -0.0625,
+        0
+      ],
+      "win_tie_loss": [
+        1,
+        47,
+        0
+      ],
+      "sign_p_two_sided": 1.0
+    },
+    "cpu_ratio": 0.973408311094167,
+    "different": 5,
+    "first": 0,
+    "events": [
+      {
+        "seed": 12517248008,
+        "lock": 7,
+        "visible": 5,
+        "kind": "goal",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12551937009,
+        "lock": 2,
+        "visible": 8,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": -1,
+        "skims": 0,
+        "residue": -4,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12551937018,
+        "lock": 3,
+        "visible": 7,
+        "kind": "finite_skip",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 0
+      },
+      {
+        "seed": 12551937021,
+        "lock": 9,
+        "visible": 4,
+        "kind": "goal",
+        "meet": 12,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 1
+      },
+      {
+        "seed": 12551937023,
+        "lock": 17,
+        "visible": 2,
+        "kind": "goal",
+        "meet": null,
+        "delta": 0,
+        "skims": 0,
+        "residue": 0,
+        "immediate_dug": 0
+      }
+    ],
+    "breakdown": {
+      "goal": {
+        "n": 3,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "finite_skip": {
+        "n": 2,
+        "delta": -1,
+        "wins": 1,
+        "losses": 0
+      },
+      "open": {
+        "n": 0,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0
+      }
+    }
+  }
+}

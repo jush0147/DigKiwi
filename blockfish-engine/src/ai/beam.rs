@@ -212,6 +212,10 @@ pub struct BeamConfig {
     pub pimc_weight_pct: i64,
     pub progressive_mpr: bool,
     pub stratify_rem_g: bool,
+    /// Research-only refinement of the stratified pass by skims and held piece.
+    pub stratify_reserve: bool,
+    /// Apply reserve diversity inside intermediate sampled-world layers.
+    pub world_reserve: bool,
     pub pimc_seed_leaves: usize,
     pub simulate_cheese_spawn: bool,
     pub no_g_credit: i64,
@@ -290,6 +294,8 @@ impl Default for BeamConfig {
             pimc_spawn: false,
             progressive_mpr: false,
             stratify_rem_g: false,
+            stratify_reserve: false,
+            world_reserve: false,
             pimc_seed_leaves: 3,
             simulate_cheese_spawn: false,
             no_g_credit: 0,
@@ -409,6 +415,10 @@ pub struct BeamSearcher {
     last_bag_mask: u8,
     oracle_future_pieces: Option<Vec<u8>>,
     oracle_future_holes: Option<Vec<u16>>,
+}
+
+fn reserve_bucket(dug: u16, skims: u16, held: Option<u8>) -> usize {
+    ((dug.min(15) as usize * 4 + skims.min(3) as usize) * 8) + held.unwrap_or(7) as usize
 }
 
 impl BeamSearcher {
@@ -544,6 +554,8 @@ impl BeamSearcher {
             b.dedicated_endgame = is_endgame_exact;
             b.wide_endgame = is_pure_endgame;
             b.beam_width = eff_beam_width;
+            b.stratify_rem_g = cfg.stratify_rem_g && !is_pure_endgame;
+            b.stratify_reserve = b.stratify_rem_g && cfg.stratify_reserve;
         });
         let eff_max_per_root = if is_endgame_exact {
             cfg.max_per_root.max(80)
@@ -837,15 +849,24 @@ impl BeamSearcher {
             self.root_counts.resize(self.root_places.len(), 0);
 
             if cfg.stratify_rem_g && !is_pure_endgame {
-                let mut g_counts = [0usize; 16];
-                let bucket_cap = (eff_beam_width / 4).max(12);
+                let mut g_counts = [0usize; 16 * 4 * 8];
+                let bucket_cap = if cfg.stratify_reserve {
+                    (eff_beam_width / 16).max(1)
+                } else {
+                    (eff_beam_width / 4).max(12)
+                };
                 let strat_total_cap = (eff_beam_width * 3) / 4;
                 for i in 0..self.children.len() {
                     if self.cur_beam.len() >= strat_total_cap {
                         break;
                     }
                     let ch = self.children[i];
-                    let b_idx = rem_g0.saturating_sub(ch.rem_garbage).min(15) as usize;
+                    let dug = rem_g0.saturating_sub(ch.rem_garbage);
+                    let b_idx = if cfg.stratify_reserve {
+                        reserve_bucket(dug, ch.nds_used, ch.held)
+                    } else {
+                        dug.min(15) as usize
+                    };
                     if g_counts[b_idx] >= bucket_cap
                         || self.root_counts[ch.first_idx as usize] >= step_mpr
                     {
@@ -4416,6 +4437,52 @@ impl BeamSearcher {
         }
     }
 
+    // Keep the best child, then reserve up to 3/4 of the beam for
+    // different clearance/skim/hold combinations within the top 2W.
+    // Both evaluation paths pass a score-sorted, deduplicated list.
+    fn trim_world_reserves(&mut self, width: usize, rem_g0: u16) {
+        if self.pimc_beam.len() <= width {
+            return;
+        }
+        let mut counts = [0usize; 16 * 4 * 8];
+        let mut kept = 0;
+        let mut displaced = 0;
+        let cap = (width / 6).max(1);
+        let bucket = |ch: &BeamNode| {
+            reserve_bucket(rem_g0.saturating_sub(ch.rem_garbage), ch.nds_used, ch.held)
+        };
+        for (i, ch) in self.pimc_beam.iter().enumerate() {
+            let key = bucket(ch);
+            if counts[key] < cap {
+                counts[key] += 1;
+                kept += 1;
+                displaced += usize::from(i >= width);
+                if kept >= 3 * width / 4 {
+                    break;
+                }
+            }
+        }
+        // Replay each bucket's quota in the original order, filling remaining
+        // slots with the best skipped children. Preserve the order of ties.
+        let mut free = width - kept;
+        self.pimc_beam.retain(|ch| {
+            let count = &mut counts[bucket(ch)];
+            if *count > 0 {
+                *count -= 1;
+                true
+            } else if free > 0 {
+                free -= 1;
+                true
+            } else {
+                false
+            }
+        });
+        debug_assert!(displaced <= kept);
+        debug_assert_eq!(self.pimc_beam.len(), width);
+        #[cfg(feature = "research-profile")]
+        super::search_profile::branches(|b| b.world_promotions += displaced);
+    }
+
     fn root_pimc_eval_world(
         &mut self,
         root_board: &FastBoard,
@@ -4585,12 +4652,14 @@ impl BeamSearcher {
             }
             self.pimc_next.clear();
 
+            let diversify = cfg.world_reserve && step < horizon;
+            let pool_width = if diversify { 2 * width } else { width };
             if let Some((sm, r_min_cp)) = exact_bound_sm {
                 let compute_pe = !sm.fast_ready || sm.needs_pe;
                 let keep_w = if step == horizon && !(allow_rollout && cfg.root_pimc_nc_steps > 0) {
                     1
                 } else {
-                    width
+                    pool_width
                 };
                 self.bound_entries.clear();
                 self.bound_act_arena.clear();
@@ -4819,6 +4888,9 @@ impl BeamSearcher {
                         self.pimc_beam.push(ch);
                     }
                 }
+                if diversify {
+                    self.trim_world_reserves(width, rem_g0);
+                }
                 continue;
             }
 
@@ -4925,7 +4997,7 @@ impl BeamSearcher {
             self.pimc_beam.clear();
             self.pimc_seen.clear();
             for i in 0..self.pimc_next.len() {
-                if self.pimc_beam.len() >= width {
+                if self.pimc_beam.len() >= pool_width {
                     break;
                 }
                 let ch = self.pimc_next[i];
@@ -4937,6 +5009,9 @@ impl BeamSearcher {
                 if self.pimc_seen.insert(key) {
                     self.pimc_beam.push(ch);
                 }
+            }
+            if diversify {
+                self.trim_world_reserves(width, rem_g0);
             }
         }
 
@@ -5174,6 +5249,40 @@ mod test {
     use super::*;
     use crate::{shape::srs, StackerExt};
     use block_stacker::{Config as BSConfig, Ruleset, Stacker};
+
+    #[test]
+    fn sampled_reserves_preserve_width_and_order_with_tied_scores() {
+        let mut search = BeamSearcher::new(&srs());
+        for i in 0..8 {
+            search.pimc_beam.push(BeamNode {
+                board: FastBoard::empty(),
+                held: if i < 5 { None } else { Some((i - 5) as u8) },
+                q_cursor: 2,
+                rem_garbage: 8,
+                nds_used: 0,
+                no_g_moves: 0,
+                first_idx: i,
+                score: 1,
+            });
+        }
+        search.trim_world_reserves(4, 9);
+        let ids: Vec<_> = search.pimc_beam.iter().map(|ch| ch.first_idx).collect();
+        assert_eq!(ids, [0, 1, 5, 6]);
+    }
+
+    #[test]
+    fn reserve_buckets_distinguish_hold_and_line_types() {
+        let mut ids = HashSet::new();
+        for dug in 0..16 {
+            for skims in 0..4 {
+                for piece in (0..7).map(Some).chain(std::iter::once(None)) {
+                    let id = reserve_bucket(dug, skims, piece);
+                    assert!(id < 512 && ids.insert(id));
+                }
+            }
+        }
+        assert_eq!(reserve_bucket(100, 12, None), 511);
+    }
 
     #[test]
     fn hold_challenger_reuses_one_slot_and_needs_two_winning_batches() {
