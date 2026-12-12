@@ -804,8 +804,8 @@ fn search_finish(r: &Value, offline: bool) -> Value {
     let (q, last, first, hold) = if offline {
         let q: Vec<_> = r["stream"].as_array().unwrap().iter().map(piece).collect();
         let cap = r["cap"].as_u64().unwrap() as usize;
-        assert!(q.len() >= cap + 2 && r["hold"].is_null());
-        (q, cap, cap, None)
+        assert!(q.len() >= cap + 2);
+        (q, cap, cap, r["hold"].as_str().map(|_| piece(&r["hold"])))
     } else {
         let q: Vec<_> = std::iter::once(&r["cur"])
             .chain(r["q"].as_array().unwrap()).map(piece).collect();
@@ -828,7 +828,44 @@ fn search_finish(r: &Value, offline: bool) -> Value {
         hold,
         plan: vec![],
     };
-    let st = public_stacker(&obs, &q);
+    // This optional pass can only supply a witness. A miss does not prune
+    // anything in the subsequent physical search.
+    if offline && r["try_witness"] == true {
+        use super::{verify_plan, FastPlaceGen};
+        let mut s = Search {
+            gen: FastPlaceGen::new(),
+            shapes: FastShapeTable::jstris_180(),
+            nodes: 0,
+            width: 4096,
+            clearance_probe: true,
+            certify: false,
+            audit_limit: None,
+            retain_setup: true,
+            proof_limit: 0,
+        };
+        if let Some(n) = s.extend(obs.clone(), &q[..last+1], false, b.garbage_rows) {
+            if n.board.garbage_rows == 0 && n.plan.len() <= last {
+                let keys = verify_plan(&obs, &n, &q, false, &[], &s.shapes);
+                if keys.len() == n.plan.len() {
+                    return json!({"tests":[[last,"FOUND",0,0]], "beam_nodes":s.nodes,
+                                  "route":keys,"cpu_us":cpu_us()-started});
+                }
+            }
+        }
+    }
+    let mut st = public_stacker(&obs, &q);
+    let mut depth = 0;
+    let mut last = last;
+    if let Some(path) = r["force_first"].as_str() {
+        use super::{parse, StackerExt};
+        assert!(!offline && hold.is_some());
+        last = r["budget"].as_u64().unwrap() as usize;
+        assert!(last <= 6 && last >= first);
+        st.run(parse(path));
+        st.hard_drop();
+        assert!(!st.is_top_out());
+        depth = 1;
+    }
     let shapes = FastShapeTable::jstris_180();
     let mut logs = vec![];
     let mut route = None;
@@ -848,13 +885,16 @@ fn search_finish(r: &Value, offline: bool) -> Value {
             &mut t,
             &shapes,
             st.clone(),
-            0,
+            depth,
             &mut HashSet::new(),
             &mut motion,
-            offline,
+            hold.is_none(),
         );
         let status = match result {
-            Ok(Some(p)) => {
+            Ok(Some(mut p)) => {
+                if depth == 1 {
+                    p.insert(0, r["force_first"].as_str().unwrap().to_owned());
+                }
                 route = Some(p);
                 "FOUND"
             }
