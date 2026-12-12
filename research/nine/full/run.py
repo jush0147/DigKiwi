@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 panels = {
+    "hunt16": (16, ("A","D"), "horizon-v1"),
     "hunt": (2, ("A","D"), "hunt-v1"),
     "full": (12, ("A","N","D"), "transfer-v1"),
     "refill": (12, ("A","D","F","R"), "refill-v1"),
@@ -47,6 +48,6 @@ if __name__=="__main__":
     assert 0<=index<n
     for path,h in models.items():
         assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==h
-    (folder/"raw").mkdir(exist_ok=True)
+    (folder/"raw").mkdir(parents=True,exist_ok=True)
     with ThreadPoolExecutor(len(arms)) as pool:
         list(pool.map(play,arms))

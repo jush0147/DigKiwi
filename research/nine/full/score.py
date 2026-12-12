@@ -135,7 +135,7 @@ def main():
         for a in ("R",challenger):
             assert all(r["refills_simulated"]>0 and r["pimc"]>0 and r["exact"]==r["terminal_locks"]
                        for r in table[a])
-    elif panel=="hunt":
+    elif panel in ("hunt","hunt16"):
         pairs = (("D","A"),)
         assert all(r["refills_simulated"]==0 and r["exact"]==r["locks"] for r in table["D"])
     elif panel=="refill":
