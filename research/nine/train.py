@@ -99,7 +99,7 @@ def objective(b,p,train=True):
     return dp
 
 
-def fit(data,train,valid,epochs,training_batch=batch):
+def fit(data,train,valid,epochs,training_batch=batch,gradient=objective):
     rng = np.random.default_rng(seed)
     p = rng.normal(0,.025,(2049,16)).astype(np.float32)
     p[-1] = rng.normal(0,.2,16)
@@ -113,7 +113,7 @@ def fit(data,train,valid,epochs,training_batch=batch):
             order = rng.permutation(train)
             for t in range(0,len(order),128):
                 b = training_batch(data,order[t:t+128])
-                dp = objective(b,p)
+                dp = gradient(b,p)
                 k += 1
                 m = .9*m+.1*dp
                 v = .999*v+.001*dp**2

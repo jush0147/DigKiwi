@@ -18,7 +18,7 @@ def turns_for(game):
             for t,s in enumerate(game["steps"])]
 
 
-def verify(game,t,a,base,stream):
+def verify(game,t,a,base,stream,seed=None):
     turns = base.copy()
     s = base[t]
     turns[t] = dict(s,path=a["keys"][0])
@@ -29,7 +29,7 @@ def verify(game,t,a,base,stream):
         mask=sum(1<<pieces.index(p) for p in pieces if p not in tail),
         hold=s["cur"] if a["swap"] else s["hold"], path=a["keys"][1])
     assert (a["swap"],a["rows"])!=(game["steps"][t]["swap"],base[t+1]["rows"])
-    q,steps = train.replay(train.source(game["index"]),turns)
+    q,steps = train.replay(seed if seed is not None else train.source(game["index"]),turns)
     assert q==stream and steps[t+2]["obs"]==game["steps"][t+2]["obs"]
     assert steps[t]["swap"]==a["swap"] and steps[t]["after_rows"]==a["rows"]
     assert [x["keys"] for x in steps[t+2:]]==[x["keys"] for x in game["steps"][t+2:]]

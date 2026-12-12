@@ -1,0 +1,198 @@
+[
+  {
+    "i": 0,
+    "turn": 2,
+    "delta": 2,
+    "equal_before": null,
+    "toward_original": null,
+    "toward_set": null
+  },
+  {
+    "i": 1,
+    "turn": 2,
+    "delta": 1,
+    "equal_before": null,
+    "toward_original": {
+      "seed": "16062460820833854540",
+      "prefix": [
+        "[Hold, Right, CW, Rot180, CCW, Right]",
+        "[Hold]"
+      ],
+      "suffix": [
+        "[Hold, Left, Left, Left]",
+        "[Hold, CW, CW, CW, Left, Left, Rot180, CW]",
+        "[CW, CW, Right, CW, Right, Right, Rot180, Right]",
+        "[Hold, Right, Right]",
+        "[Hold, CW, CW, Left, CW, Left, Left, Left]",
+        "[Right, Right, SD, Right, Right, CCW, SD, CW, Rot180]",
+        "[CW]",
+        "[Hold, Right, Right, SD, CCW, Right, Rot180]",
+        "[Right, Right, Right]",
+        "[Hold, Left, SD, Left, CW]",
+        "[Hold, CW, CW, Left, CW, Left, Left]",
+        "[SD, CW]"
+      ],
+      "shorter": 14
+    },
+    "toward_set": null
+  },
+  {
+    "i": 3,
+    "turn": 1,
+    "delta": 2,
+    "equal_before": null,
+    "toward_original": null,
+    "toward_set": null
+  },
+  {
+    "i": 4,
+    "turn": 3,
+    "delta": -3,
+    "equal_before": null,
+    "toward_original": {
+      "seed": "11142674685972415637",
+      "prefix": [
+        "[Hold, Right, CW, CW, CW, Right, Rot180, Right, Right]",
+        "[Hold, Right, Right, Right]",
+        "[Hold, CW, CW, Right, CCW, Right, Right]"
+      ],
+      "suffix": [
+        "[Hold, Right, Right, Right, Right]",
+        "[Hold, CW]",
+        "[Left, Left]",
+        "[Hold, CW, CW, Left, CW, Left, Left, CCW, CCW, Left]",
+        "[CW, CW, Right, CW, Rot180]",
+        "[Right]",
+        "[CW, CW, Left, CCW, Left, CW]",
+        "[SD, Rot180, CW, Left, Left, Left, Left]",
+        "[CW, CW, Left, Left, Left, CW, Rot180]",
+        "[Right, Right, Right, Right]",
+        "[Hold, CW, CW, CW]",
+        "[Hold, SD, CW, Right]",
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, SD, Right, SD, CW]",
+        "[CW, CW, Left, CW, Rot180, Left, Rot180]",
+        "[Hold, CW]"
+      ],
+      "shorter": 20
+    },
+    "toward_set": null
+  },
+  {
+    "i": 9,
+    "turn": 6,
+    "delta": 2,
+    "equal_before": null,
+    "toward_original": null,
+    "toward_set": null
+  },
+  {
+    "i": 14,
+    "turn": 6,
+    "delta": 3,
+    "equal_before": null,
+    "toward_original": null,
+    "toward_set": null
+  },
+  {
+    "i": 15,
+    "turn": 1,
+    "delta": 1,
+    "equal_before": null,
+    "toward_original": null,
+    "toward_set": null
+  },
+  {
+    "i": 19,
+    "turn": 1,
+    "delta": 2,
+    "equal_before": null,
+    "toward_original": null,
+    "toward_set": null
+  },
+  {
+    "i": 24,
+    "turn": 5,
+    "delta": 0,
+    "equal_before": 7,
+    "toward_original": {
+      "seed": "12495141037248747804",
+      "prefix": [
+        "[Right, Right, CW]",
+        "[CW, CW, Left, CW, Rot180, Left, Left, CW, CW, SD, Left]",
+        "[Hold, Right, Right, Right, Right]",
+        "[CW]",
+        "[Left, Left]"
+      ],
+      "suffix": [
+        "[Hold, Right, Right, Right, Right, CCW, Right]",
+        "[CW, CW, Right, CW, Right, Rot180]",
+        "[CW]",
+        "[Hold, CW, CW, Left, Left, CW]",
+        "[CW, CW, Left]",
+        "[Left, Left, Left]",
+        "[Left]",
+        "[Hold, Right, CW, Rot180, CCW, Right, Right]",
+        "[Right, CW]",
+        "[Hold, Right, CW, Rot180, Right, Right, Rot180]"
+      ],
+      "shorter": 15
+    },
+    "toward_set": {
+      "seed": "12495141037248747804",
+      "prefix": [
+        "[Right, Right, CW]",
+        "[CW, CW, Left, CW, Rot180, Left, Left, CW, CW, SD, Left]",
+        "[Hold, Right, Right, Right, Right]",
+        "[CW]",
+        "[Hold, Right, SD, Right, Right, CCW, Right]"
+      ],
+      "suffix": [
+        "[Hold, Left, Left]",
+        "[CW, CW, Right, CW, Right, Rot180]",
+        "[CW]",
+        "[Hold, CW, CW, Left, Left, CW]",
+        "[CW, CW, Left]",
+        "[Left, Left, Left]",
+        "[Left]",
+        "[Hold, Right, CW, Rot180, CCW, Right, Right]",
+        "[Right, CW]",
+        "[Hold, Right, CW, Rot180, Right, Right, Rot180]"
+      ],
+      "shorter": 15
+    }
+  },
+  {
+    "i": 25,
+    "turn": 2,
+    "delta": -3,
+    "equal_before": null,
+    "toward_original": null,
+    "toward_set": null
+  },
+  {
+    "i": 27,
+    "turn": 3,
+    "delta": -1,
+    "equal_before": null,
+    "toward_original": null,
+    "toward_set": null
+  },
+  {
+    "i": 28,
+    "turn": 14,
+    "delta": 0,
+    "equal_before": null,
+    "toward_original": null,
+    "toward_set": null
+  },
+  {
+    "i": 29,
+    "turn": 1,
+    "delta": 0,
+    "equal_before": null,
+    "toward_original": null,
+    "toward_set": null
+  }
+]
