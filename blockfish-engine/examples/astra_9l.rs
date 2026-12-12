@@ -367,6 +367,10 @@ fn main() {
     }
     #[cfg(feature = "zero-profile")]
     let direct = scratch && !conditional && env::var_os("NINE_DIRECT_TOP3").is_some();
+    #[cfg(feature = "zero-profile")]
+    let once = env::var_os("NINE_DIRECT_ONCE").is_some();
+    #[cfg(feature = "zero-profile")]
+    let mut changed = false;
     let mut ai = FastAI::new(cfg);
     let mut tracker = BagTracker::new();
     let mut cleared = 0;
@@ -432,7 +436,7 @@ fn main() {
             };
             #[cfg(feature = "zero-profile")]
             {
-                ai.beam_config.nine_direct_top3 = direct && turn < 4;
+                ai.beam_config.nine_direct_top3 = direct && turn < 4 && !(once && changed);
             }
             let mv = match ai.search_with_ctx(&snap, ctx) {
                 Some(m) => m,
@@ -441,6 +445,14 @@ fn main() {
                     break;
                 }
             };
+            #[cfg(feature = "zero-profile")]
+            if ai.used_direct_override() {
+                assert!(ai.beam_config.nine_direct_top3);
+                changed = true;
+                if env::var_os("NINE_LOG_TURNS").is_some() {
+                    eprintln!("NINE_DIRECT_TURN {}", turn + 1);
+                }
+            }
             let mut path = mv.inputs;
             assert_eq!(path.pop(), Some(Input::HD));
             let mut work = mv.nodes_evaluated;

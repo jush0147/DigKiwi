@@ -151,6 +151,11 @@ impl FastAI {
         self.searcher.set_oracle_overrides(pieces, holes);
     }
 
+    #[cfg(feature = "zero-profile")]
+    pub fn used_direct_override(&self) -> bool {
+        self.searcher.direct_override
+    }
+
     pub fn last_top_candidates(&self) -> &[(char, i16, i16, u8, bool, i64)] {
         self.searcher.last_top_candidates()
     }

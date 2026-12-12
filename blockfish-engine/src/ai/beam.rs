@@ -324,6 +324,8 @@ struct BoundChild {
 }
 
 pub struct BeamSearcher {
+    #[cfg(feature = "zero-profile")]
+    pub(super) direct_override: bool,
     fst: FastShapeTable,
     pgen: FastPlaceGen,
     ffind: FinesseFinder,
@@ -390,6 +392,8 @@ impl BeamSearcher {
             bound_dense_arena: Vec::with_capacity(2048),
             bound_top_keys: HashMap::with_capacity_and_hasher(256, FxBuildHasher::default()),
             bound_cutoff_scratch: Vec::with_capacity(256),
+            #[cfg(feature = "zero-profile")]
+            direct_override: false,
             last_top: Vec::with_capacity(16),
             last_top_leaves: Vec::with_capacity(16),
             last_q: [0u8; 16],
@@ -457,6 +461,10 @@ impl BeamSearcher {
         ctx: GameContext,
         cfg: &BeamConfig,
     ) -> Option<BeamResult> {
+        #[cfg(feature = "zero-profile")]
+        {
+            self.direct_override = false;
+        }
         let garbage_rows = ctx
             .garbage_rows
             .unwrap_or_else(|| FastBoard::infer_garbage_rows(&snapshot.matrix));
@@ -3140,6 +3148,7 @@ impl BeamSearcher {
                 if scores.iter().enumerate().all(|(i, &v)| i == id || v > scores[id]) {
                     let fp = self.root_places[id];
                     if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                        self.direct_override = true;
                         eprintln!("NINE_DIRECT {} {} {} {}", j + 1, id,
                                   scores[id], scores[scored_roots[0].0 as usize]);
                         return Some(BeamResult {

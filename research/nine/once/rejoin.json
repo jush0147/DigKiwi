@@ -1,0 +1,218 @@
+[
+  {
+    "i": 0,
+    "comparison": "once",
+    "turn": 4,
+    "delta": -2,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 1,
+    "comparison": "once",
+    "turn": 1,
+    "delta": 0,
+    "first_equal_after": 4,
+    "identical_suffix_after": 4
+  },
+  {
+    "i": 1,
+    "comparison": "repeat",
+    "turn": 2,
+    "delta": 1,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 2,
+    "comparison": "once",
+    "turn": 4,
+    "delta": 0,
+    "first_equal_after": 5,
+    "identical_suffix_after": 5
+  },
+  {
+    "i": 3,
+    "comparison": "once",
+    "turn": 3,
+    "delta": 0,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 4,
+    "comparison": "once",
+    "turn": 1,
+    "delta": 0,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 4,
+    "comparison": "repeat",
+    "turn": 2,
+    "delta": 0,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 5,
+    "comparison": "once",
+    "turn": 4,
+    "delta": 2,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 10,
+    "comparison": "once",
+    "turn": 2,
+    "delta": -1,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 10,
+    "comparison": "repeat",
+    "turn": 4,
+    "delta": 1,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 11,
+    "comparison": "once",
+    "turn": 1,
+    "delta": 0,
+    "first_equal_after": 3,
+    "identical_suffix_after": 3
+  },
+  {
+    "i": 12,
+    "comparison": "once",
+    "turn": 3,
+    "delta": 0,
+    "first_equal_after": 7,
+    "identical_suffix_after": 7
+  },
+  {
+    "i": 12,
+    "comparison": "repeat",
+    "turn": 4,
+    "delta": 1,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 13,
+    "comparison": "once",
+    "turn": 1,
+    "delta": 0,
+    "first_equal_after": 4,
+    "identical_suffix_after": 4
+  },
+  {
+    "i": 13,
+    "comparison": "repeat",
+    "turn": 3,
+    "delta": 1,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 14,
+    "comparison": "once",
+    "turn": 1,
+    "delta": 1,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 14,
+    "comparison": "repeat",
+    "turn": 2,
+    "delta": -1,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 15,
+    "comparison": "once",
+    "turn": 1,
+    "delta": 0,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 17,
+    "comparison": "once",
+    "turn": 1,
+    "delta": 0,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 17,
+    "comparison": "repeat",
+    "turn": 2,
+    "delta": 3,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 18,
+    "comparison": "once",
+    "turn": 1,
+    "delta": 0,
+    "first_equal_after": 8,
+    "identical_suffix_after": 8
+  },
+  {
+    "i": 18,
+    "comparison": "repeat",
+    "turn": 2,
+    "delta": -1,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 19,
+    "comparison": "once",
+    "turn": 1,
+    "delta": 3,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 19,
+    "comparison": "repeat",
+    "turn": 3,
+    "delta": 0,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 20,
+    "comparison": "once",
+    "turn": 1,
+    "delta": 1,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 20,
+    "comparison": "repeat",
+    "turn": 2,
+    "delta": -2,
+    "first_equal_after": null,
+    "identical_suffix_after": null
+  },
+  {
+    "i": 22,
+    "comparison": "once",
+    "turn": 4,
+    "delta": 0,
+    "first_equal_after": 5,
+    "identical_suffix_after": 5
+  }
+]
