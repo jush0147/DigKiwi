@@ -9,9 +9,9 @@ DATA=HERE/"data"
 VALID=[(t,s+i) for i in range(20) for t,s in (("fresh9",13117318001),("cap9",13163822001))]
 assert not set(s for _,s in VALID)&set(s for _,s in CASES)
 
-def run(tag,jobs,out):
+def run(tag,jobs,out,*,data_dir=DATA):
     assert checksum(ex.ROOT/"models/spatial_bc4.txt")==ex.PLAN["bc4_sha256"]
-    file=DATA/(tag+".jsonl.gz")
+    file=data_dir/(tag+".jsonl.gz")
     if out!="audit":
         folder=Path(out)/tag
         folder.mkdir(exist_ok=True,parents=True)

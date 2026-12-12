@@ -1,0 +1,2264 @@
+{
+  "base": {
+    "n": 64,
+    "avg": 15.515625,
+    "hist": {
+      "14": 13,
+      "15": 12,
+      "13": 7,
+      "19": 5,
+      "17": 8,
+      "16": 9,
+      "12": 4,
+      "20": 1,
+      "18": 3,
+      "21": 1,
+      "22": 1
+    },
+    "finish": {
+      "finished": 64
+    },
+    "left": {
+      "12": 4,
+      "13": 11,
+      "14": 24
+    },
+    "cpu": 142.41,
+    "peak_kib": 7628,
+    "nodes": 27807991,
+    "locks": 993,
+    "cpu_per_game": 2.22515625,
+    "ms_per_lock": 143.41389728096678
+  },
+  "always": {
+    "n": 64,
+    "avg": 15.515625,
+    "hist": {
+      "14": 14,
+      "15": 13,
+      "13": 7,
+      "19": 6,
+      "16": 7,
+      "17": 6,
+      "12": 4,
+      "20": 1,
+      "18": 4,
+      "21": 1,
+      "22": 1
+    },
+    "finish": {
+      "finished": 64
+    },
+    "left": {
+      "12": 4,
+      "13": 11,
+      "14": 25
+    },
+    "cpu": 206.94,
+    "peak_kib": 10748,
+    "nodes": 49147111,
+    "locks": 993,
+    "cpu_per_game": 3.2334375,
+    "ms_per_lock": 208.3987915407855,
+    "accepted": 19,
+    "paired": {
+      "mean": 0,
+      "ci": [
+        -0.234375,
+        0.21875
+      ],
+      "hist": {
+        "0": 50,
+        "2": 4,
+        "-5": 1,
+        "-1": 7,
+        "1": 1,
+        "3": 1
+      },
+      "by_task": {
+        "fresh9": {
+          "mean": 0.0625,
+          "hist": {
+            "0": 26,
+            "2": 2,
+            "-1": 3,
+            "1": 1
+          }
+        },
+        "cap9": {
+          "mean": -0.0625,
+          "hist": {
+            "0": 24,
+            "-5": 1,
+            "2": 2,
+            "-1": 4,
+            "3": 1
+          }
+        }
+      },
+      "wins": 8,
+      "ties": 50,
+      "losses": 6,
+      "saved": 12,
+      "lost": 12
+    }
+  },
+  "advance": false,
+  "small": {
+    "n": 64,
+    "avg": 15.5625,
+    "hist": {
+      "14": 13,
+      "15": 12,
+      "13": 7,
+      "19": 6,
+      "17": 8,
+      "16": 8,
+      "12": 4,
+      "20": 1,
+      "18": 3,
+      "21": 1,
+      "22": 1
+    },
+    "finish": {
+      "finished": 64
+    },
+    "left": {
+      "12": 4,
+      "13": 11,
+      "14": 24
+    },
+    "accepted": 6,
+    "paired": {
+      "mean": 0.046875,
+      "ci": [
+        -0.03125,
+        0.15625
+      ],
+      "hist": {
+        "0": 61,
+        "1": 1,
+        "-1": 1,
+        "3": 1
+      },
+      "by_task": {
+        "fresh9": {
+          "mean": 0.03125,
+          "hist": {
+            "0": 31,
+            "1": 1
+          }
+        },
+        "cap9": {
+          "mean": 0.0625,
+          "hist": {
+            "0": 30,
+            "-1": 1,
+            "3": 1
+          }
+        }
+      },
+      "wins": 1,
+      "ties": 61,
+      "losses": 2,
+      "saved": 1,
+      "lost": 4
+    },
+    "vs_always": {
+      "mean": 0.046875,
+      "ci": [
+        -0.140625,
+        0.265625
+      ],
+      "hist": {
+        "0": 53,
+        "-2": 4,
+        "5": 1,
+        "1": 6
+      },
+      "by_task": {
+        "fresh9": {
+          "mean": -0.03125,
+          "hist": {
+            "0": 27,
+            "-2": 2,
+            "1": 3
+          }
+        },
+        "cap9": {
+          "mean": 0.125,
+          "hist": {
+            "0": 26,
+            "5": 1,
+            "-2": 2,
+            "1": 3
+          }
+        }
+      },
+      "wins": 4,
+      "ties": 53,
+      "losses": 7,
+      "saved": 8,
+      "lost": 11
+    }
+  },
+  "expanded": {
+    "n": 64,
+    "avg": 15.421875,
+    "hist": {
+      "14": 14,
+      "15": 12,
+      "13": 7,
+      "19": 4,
+      "16": 11,
+      "17": 5,
+      "12": 4,
+      "20": 1,
+      "18": 4,
+      "21": 1,
+      "22": 1
+    },
+    "finish": {
+      "finished": 64
+    },
+    "left": {
+      "12": 4,
+      "13": 11,
+      "14": 25
+    },
+    "accepted": 10,
+    "paired": {
+      "mean": -0.09375,
+      "ci": [
+        -0.296875,
+        0.0625
+      ],
+      "hist": {
+        "0": 56,
+        "2": 2,
+        "-5": 1,
+        "-1": 5
+      },
+      "by_task": {
+        "fresh9": {
+          "mean": 0.09375,
+          "hist": {
+            "0": 29,
+            "2": 2,
+            "-1": 1
+          }
+        },
+        "cap9": {
+          "mean": -0.28125,
+          "hist": {
+            "0": 27,
+            "-5": 1,
+            "-1": 4
+          }
+        }
+      },
+      "wins": 6,
+      "ties": 56,
+      "losses": 2,
+      "saved": 10,
+      "lost": 4
+    },
+    "vs_always": {
+      "mean": -0.09375,
+      "ci": [
+        -0.234375,
+        0.03125
+      ],
+      "hist": {
+        "0": 58,
+        "-2": 2,
+        "1": 2,
+        "-1": 1,
+        "-3": 1
+      },
+      "by_task": {
+        "fresh9": {
+          "mean": 0.03125,
+          "hist": {
+            "0": 29,
+            "1": 2,
+            "-1": 1
+          }
+        },
+        "cap9": {
+          "mean": -0.21875,
+          "hist": {
+            "0": 29,
+            "-2": 2,
+            "-3": 1
+          }
+        }
+      },
+      "wins": 4,
+      "ties": 58,
+      "losses": 2,
+      "saved": 8,
+      "lost": 2
+    }
+  },
+  "diagnostics": {
+    "events": [
+      {
+        "seed": 13214927003,
+        "task": "fresh9",
+        "lock": 2,
+        "visible": 9,
+        "diff": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          5.0,
+          1.0,
+          -1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          2
+        ],
+        "small": 0.3532796839124135,
+        "expanded": -0.056620045663127026,
+        "used_hold": false,
+        "piece": "L",
+        "dug": [
+          0,
+          0
+        ],
+        "skim_delta": 2,
+        "exit_delta": -12,
+        "distinct_streams": 3,
+        "repeats": [
+          5,
+          5,
+          7
+        ]
+      },
+      {
+        "seed": 13267354004,
+        "task": "cap9",
+        "lock": 1,
+        "visible": 9,
+        "diff": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.0,
+          0.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          -5
+        ],
+        "small": 0.009173267720315327,
+        "expanded": -0.17404236598074668,
+        "used_hold": false,
+        "piece": "S",
+        "dug": [
+          0,
+          0
+        ],
+        "skim_delta": -2,
+        "exit_delta": 0,
+        "distinct_streams": 3,
+        "repeats": [
+          0,
+          -1,
+          1
+        ]
+      },
+      {
+        "seed": 13214927005,
+        "task": "fresh9",
+        "lock": 1,
+        "visible": 9,
+        "diff": [
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          5.0,
+          2.0,
+          2.0,
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          0
+        ],
+        "small": -0.9570460071284268,
+        "expanded": 0.7235432392174281,
+        "used_hold": false,
+        "piece": "L",
+        "dug": [
+          1,
+          0
+        ],
+        "skim_delta": 0,
+        "exit_delta": 0,
+        "distinct_streams": 3,
+        "repeats": [
+          1,
+          -4,
+          2
+        ]
+      },
+      {
+        "seed": 13267354006,
+        "task": "cap9",
+        "lock": 5,
+        "visible": 8,
+        "diff": [
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          11.0,
+          2.0,
+          15.0,
+          0.0,
+          0.0,
+          -1.0,
+          -1.0,
+          0.0,
+          -1.0,
+          0.0,
+          -1.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          -1.0,
+          6.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          0
+        ],
+        "small": -0.5373390416911699,
+        "expanded": 0.25494130927841147,
+        "used_hold": false,
+        "piece": "I",
+        "dug": [
+          1,
+          0
+        ],
+        "skim_delta": 0,
+        "exit_delta": 0,
+        "distinct_streams": 3,
+        "repeats": [
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "seed": 13267354007,
+        "task": "cap9",
+        "lock": 3,
+        "visible": 8,
+        "diff": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -2.0,
+          0.0,
+          -4.0,
+          -1.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          2
+        ],
+        "small": 0.15483912526002194,
+        "expanded": 0.07938390268404748,
+        "used_hold": false,
+        "piece": "Z",
+        "dug": [
+          0,
+          0
+        ],
+        "skim_delta": 1,
+        "exit_delta": -2,
+        "distinct_streams": 3,
+        "repeats": [
+          3,
+          -2,
+          0
+        ]
+      },
+      {
+        "seed": 13267354009,
+        "task": "cap9",
+        "lock": 4,
+        "visible": 8,
+        "diff": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -2.0,
+          0.0,
+          -1.0,
+          -2.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          -2.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          2
+        ],
+        "small": 0.6967949099015643,
+        "expanded": 0.22204574577372105,
+        "used_hold": false,
+        "piece": "L",
+        "dug": [
+          0,
+          0
+        ],
+        "skim_delta": 0,
+        "exit_delta": 8,
+        "distinct_streams": 3,
+        "repeats": [
+          4,
+          2,
+          0
+        ]
+      },
+      {
+        "seed": 13214927011,
+        "task": "fresh9",
+        "lock": 4,
+        "visible": 8,
+        "diff": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          -5.0,
+          0.0,
+          -2.0,
+          -1.0,
+          -1.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          1.0,
+          -2.0,
+          -1.0,
+          -1.0,
+          0.0,
+          0.0,
+          -5.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          -3.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          -1
+        ],
+        "small": 1.4547302328671103,
+        "expanded": 0.6309166070846068,
+        "used_hold": false,
+        "piece": "Z",
+        "dug": [
+          0,
+          1
+        ],
+        "skim_delta": 0,
+        "exit_delta": -4,
+        "distinct_streams": 3,
+        "repeats": [
+          0,
+          -2,
+          -1
+        ]
+      },
+      {
+        "seed": 13214927015,
+        "task": "fresh9",
+        "lock": 1,
+        "visible": 9,
+        "diff": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -2.0,
+          -1.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          -2.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          1
+        ],
+        "small": -0.08560346769039315,
+        "expanded": 0.11173970567990528,
+        "used_hold": true,
+        "piece": "J",
+        "dug": [
+          0,
+          0
+        ],
+        "skim_delta": 1,
+        "exit_delta": -6,
+        "distinct_streams": 3,
+        "repeats": [
+          3,
+          1,
+          1
+        ]
+      },
+      {
+        "seed": 13267354018,
+        "task": "cap9",
+        "lock": 9,
+        "visible": 6,
+        "diff": [
+          0.0,
+          1.0,
+          2.0,
+          0.0,
+          -21.0,
+          -21.0,
+          -5.0,
+          -18.0,
+          -2.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -2.0,
+          -3.0,
+          -2.0,
+          -2.0,
+          -10.0,
+          0.0,
+          0.0,
+          -2.0,
+          4.0,
+          -2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          -1
+        ],
+        "small": 11.353855674955028,
+        "expanded": -0.9227105617288022,
+        "used_hold": false,
+        "piece": "L",
+        "dug": [
+          0,
+          1
+        ],
+        "skim_delta": -1,
+        "exit_delta": 6
+      },
+      {
+        "seed": 13214927019,
+        "task": "fresh9",
+        "lock": 3,
+        "visible": 8,
+        "diff": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.0,
+          2.0,
+          10.0,
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          0
+        ],
+        "small": -0.00845098078800944,
+        "expanded": 0.1480949406643795,
+        "used_hold": true,
+        "piece": "T",
+        "dug": [
+          0,
+          0
+        ],
+        "skim_delta": 0,
+        "exit_delta": 0
+      },
+      {
+        "seed": 13267354019,
+        "task": "cap9",
+        "lock": 3,
+        "visible": 8,
+        "diff": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -8.0,
+          -2.0,
+          -15.0,
+          -2.0,
+          -2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -2.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          -1
+        ],
+        "small": 0.0728289917360446,
+        "expanded": -0.15599468807305097,
+        "used_hold": false,
+        "piece": "O",
+        "dug": [
+          0,
+          0
+        ],
+        "skim_delta": 0,
+        "exit_delta": -4
+      },
+      {
+        "seed": 13214927020,
+        "task": "fresh9",
+        "lock": 1,
+        "visible": 9,
+        "diff": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          -1
+        ],
+        "small": 0.5401286132678195,
+        "expanded": 0.02238626423748344,
+        "used_hold": false,
+        "piece": "O",
+        "dug": [
+          0,
+          0
+        ],
+        "skim_delta": 0,
+        "exit_delta": -4
+      },
+      {
+        "seed": 13214927022,
+        "task": "fresh9",
+        "lock": 1,
+        "visible": 9,
+        "diff": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          2
+        ],
+        "small": 0.011276801648757068,
+        "expanded": -0.1702637908993786,
+        "used_hold": true,
+        "piece": "L",
+        "dug": [
+          0,
+          0
+        ],
+        "skim_delta": 0,
+        "exit_delta": 8
+      },
+      {
+        "seed": 13267354023,
+        "task": "cap9",
+        "lock": 1,
+        "visible": 9,
+        "diff": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          10.0,
+          25.0,
+          2.0,
+          25.0,
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          3.0,
+          -2.0,
+          1.0,
+          5.0,
+          0.0,
+          -1.0,
+          1.0,
+          3.0,
+          -1.0,
+          0.0,
+          -1.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          -1
+        ],
+        "small": -5.187068177614647,
+        "expanded": -0.35988752863098816,
+        "used_hold": true,
+        "piece": "J",
+        "dug": [
+          0,
+          0
+        ],
+        "skim_delta": 0,
+        "exit_delta": -4
+      },
+      {
+        "seed": 13267354025,
+        "task": "cap9",
+        "lock": 4,
+        "visible": 9,
+        "diff": [
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          -11.0,
+          -19.0,
+          -3.0,
+          -14.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          -1.0,
+          -7.0,
+          0.0,
+          -1.0,
+          -4.0,
+          0.0,
+          0.0,
+          -1.0,
+          -6.0,
+          -2.0,
+          0.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          0
+        ],
+        "small": 5.561420776651177,
+        "expanded": -0.29871751756973036,
+        "used_hold": true,
+        "piece": "Z",
+        "dug": [
+          0,
+          1
+        ],
+        "skim_delta": 0,
+        "exit_delta": 0
+      },
+      {
+        "seed": 13214927027,
+        "task": "fresh9",
+        "lock": 1,
+        "visible": 9,
+        "diff": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          -7.0,
+          0.0,
+          0.0,
+          -2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -2.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          0
+        ],
+        "small": 0.7197214948431147,
+        "expanded": -0.5207311823633629,
+        "used_hold": false,
+        "piece": "L",
+        "dug": [
+          0,
+          1
+        ],
+        "skim_delta": -1,
+        "exit_delta": 10
+      },
+      {
+        "seed": 13214927028,
+        "task": "fresh9",
+        "lock": 1,
+        "visible": 9,
+        "diff": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          -1
+        ],
+        "small": 0.0028337725538533374,
+        "expanded": -0.013708713002066037,
+        "used_hold": true,
+        "piece": "T",
+        "dug": [
+          0,
+          0
+        ],
+        "skim_delta": 0,
+        "exit_delta": -4
+      },
+      {
+        "seed": 13267354028,
+        "task": "cap9",
+        "lock": 2,
+        "visible": 8,
+        "diff": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -8.0,
+          -2.0,
+          -15.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          -2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          3
+        ],
+        "small": -0.20659366035019683,
+        "expanded": 0.02769094964718814,
+        "used_hold": false,
+        "piece": "T",
+        "dug": [
+          0,
+          0
+        ],
+        "skim_delta": 1,
+        "exit_delta": 2
+      },
+      {
+        "seed": 13267354029,
+        "task": "cap9",
+        "lock": 3,
+        "visible": 8,
+        "diff": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          -10.0,
+          -10.0,
+          -3.0,
+          -5.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          -2.0,
+          1.0,
+          -1.0,
+          -3.0,
+          0.0,
+          0.0,
+          -1.0,
+          -3.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "columns": [
+          "alternative_rank",
+          "dug_here",
+          "normal_lines_here",
+          "used_hold",
+          "stack_cells",
+          "upper_cells",
+          "cap_height",
+          "over_two_squared",
+          "covered_stack_holes",
+          "above_stack_holes",
+          "h1_blocks",
+          "h1_height",
+          "h1_narrow",
+          "h2_blocks",
+          "h2_extra_empty",
+          "h3_blocks",
+          "h4_blocks",
+          "height_bump",
+          "i_dependency",
+          "o_spots",
+          "clearable_skims",
+          "h1_clean_fits",
+          "distinct_deep_holes_below_cap",
+          "next_piece_is_o",
+          "next_dig_max",
+          "next_hold_dig_max",
+          "next_dig_ways",
+          "next_hold_dig_ways"
+        ],
+        "delta": [
+          -1
+        ],
+        "small": 4.8879831703771925,
+        "expanded": -0.20677035768112426,
+        "used_hold": false,
+        "piece": "Z",
+        "dug": [
+          0,
+          0
+        ],
+        "skim_delta": -1,
+        "exit_delta": 6
+      }
+    ],
+    "repeat_by_gate": {
+      "always": {
+        "effects": [
+          5.666666666666667,
+          0,
+          -0.3333333333333333,
+          1.3333333333333333,
+          0.3333333333333333,
+          2,
+          -1,
+          1.6666666666666667
+        ],
+        "avg": 1.2083333333333335
+      },
+      "small": {
+        "effects": [
+          0,
+          0,
+          -0.3333333333333333,
+          1.3333333333333333,
+          0,
+          0,
+          0,
+          1.6666666666666667
+        ],
+        "avg": 0.3333333333333333
+      },
+      "expanded": {
+        "effects": [
+          5.666666666666667,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "avg": 0.7083333333333334
+      }
+    },
+    "eligible_by_task": {
+      "fresh9": 9,
+      "cap9": 10
+    },
+    "changed_by_visible": {
+      "9": 10,
+      "8": 8,
+      "6": 1
+    },
+    "initial": [
+      2,
+      -5,
+      0,
+      0,
+      2,
+      2,
+      -1,
+      1
+    ],
+    "repeated": [
+      5.666666666666667,
+      0,
+      -0.3333333333333333,
+      1.3333333333333333,
+      0.3333333333333333,
+      2,
+      -1,
+      1.6666666666666667
+    ]
+  },
+  "both_validation_batches": {
+    "base": {
+      "n": 104,
+      "avg": 15.673076923076923,
+      "hist": {
+        "16": 13,
+        "14": 21,
+        "12": 7,
+        "15": 21,
+        "18": 5,
+        "20": 4,
+        "21": 3,
+        "22": 2,
+        "17": 13,
+        "13": 9,
+        "19": 6
+      },
+      "finish": {
+        "finished": 104
+      },
+      "left": {
+        "12": 7,
+        "13": 16,
+        "14": 37
+      },
+      "cpu": 245.26,
+      "peak_kib": 7628,
+      "nodes": 45370726,
+      "locks": 1630,
+      "cpu_per_game": 2.358269230769231,
+      "ms_per_lock": 150.46625766871165
+    },
+    "always": {
+      "n": 104,
+      "avg": 15.548076923076923,
+      "hist": {
+        "15": 23,
+        "14": 24,
+        "12": 6,
+        "18": 7,
+        "16": 10,
+        "20": 3,
+        "17": 10,
+        "13": 10,
+        "19": 7,
+        "21": 3,
+        "22": 1
+      },
+      "finish": {
+        "finished": 104
+      },
+      "left": {
+        "12": 6,
+        "13": 16,
+        "14": 40
+      },
+      "cpu": 356.03,
+      "peak_kib": 10748,
+      "nodes": 79278654,
+      "locks": 1617,
+      "cpu_per_game": 3.4233653846153844,
+      "ms_per_lock": 220.17934446505876,
+      "accepted": 33,
+      "paired": {
+        "mean": -0.125,
+        "ci": [
+          -0.3269230769230769,
+          0.06730769230769232
+        ],
+        "hist": {
+          "-1": 9,
+          "0": 79,
+          "-4": 1,
+          "-3": 1,
+          "2": 5,
+          "-2": 4,
+          "1": 3,
+          "-5": 1,
+          "3": 1
+        },
+        "by_task": {
+          "fresh9": {
+            "mean": -0.09615384615384616,
+            "hist": {
+              "-1": 5,
+              "0": 39,
+              "-4": 1,
+              "2": 3,
+              "1": 2,
+              "-2": 2
+            }
+          },
+          "cap9": {
+            "mean": -0.15384615384615385,
+            "hist": {
+              "0": 40,
+              "-3": 1,
+              "-2": 2,
+              "1": 1,
+              "-5": 1,
+              "2": 2,
+              "-1": 4,
+              "3": 1
+            }
+          }
+        },
+        "wins": 16,
+        "ties": 79,
+        "losses": 9,
+        "saved": 29,
+        "lost": 16
+      }
+    },
+    "small": {
+      "n": 104,
+      "avg": 15.653846153846153,
+      "hist": {
+        "15": 22,
+        "14": 22,
+        "12": 6,
+        "18": 5,
+        "16": 11,
+        "20": 2,
+        "21": 4,
+        "22": 2,
+        "17": 13,
+        "13": 10,
+        "19": 7
+      },
+      "finish": {
+        "finished": 104
+      },
+      "left": {
+        "12": 6,
+        "13": 16,
+        "14": 38
+      },
+      "accepted": 15,
+      "paired": {
+        "mean": -0.019230769230769232,
+        "ci": [
+          -0.14423076923076922,
+          0.10576923076923075
+        ],
+        "hist": {
+          "-1": 2,
+          "0": 94,
+          "-4": 1,
+          "2": 1,
+          "1": 3,
+          "-2": 2,
+          "3": 1
+        },
+        "by_task": {
+          "fresh9": {
+            "mean": -0.057692307692307696,
+            "hist": {
+              "-1": 1,
+              "0": 46,
+              "-4": 1,
+              "2": 1,
+              "1": 2,
+              "-2": 1
+            }
+          },
+          "cap9": {
+            "mean": 0.019230769230769232,
+            "hist": {
+              "0": 48,
+              "-2": 1,
+              "1": 1,
+              "-1": 1,
+              "3": 1
+            }
+          }
+        },
+        "wins": 5,
+        "ties": 94,
+        "losses": 5,
+        "saved": 10,
+        "lost": 8
+      },
+      "vs_always": {
+        "mean": 0.10576923076923077,
+        "ci": [
+          -0.03846153846153846,
+          0.2692307692307692
+        ],
+        "hist": {
+          "0": 89,
+          "3": 1,
+          "2": 2,
+          "1": 7,
+          "-2": 4,
+          "5": 1
+        },
+        "by_task": {
+          "fresh9": {
+            "mean": 0.038461538461538464,
+            "hist": {
+              "0": 45,
+              "1": 4,
+              "2": 1,
+              "-2": 2
+            }
+          },
+          "cap9": {
+            "mean": 0.17307692307692307,
+            "hist": {
+              "0": 44,
+              "3": 1,
+              "2": 1,
+              "5": 1,
+              "-2": 2,
+              "1": 3
+            }
+          }
+        },
+        "wins": 4,
+        "ties": 89,
+        "losses": 11,
+        "saved": 8,
+        "lost": 19
+      }
+    },
+    "expanded": {
+      "n": 104,
+      "avg": 15.528846153846153,
+      "hist": {
+        "16": 16,
+        "14": 23,
+        "12": 7,
+        "15": 20,
+        "18": 7,
+        "20": 3,
+        "17": 10,
+        "13": 9,
+        "19": 5,
+        "21": 3,
+        "22": 1
+      },
+      "finish": {
+        "finished": 104
+      },
+      "left": {
+        "12": 7,
+        "13": 16,
+        "14": 39
+      },
+      "accepted": 16,
+      "paired": {
+        "mean": -0.14423076923076922,
+        "ci": [
+          -0.3173076923076923,
+          -0.009615384615384609
+        ],
+        "hist": {
+          "0": 91,
+          "-4": 1,
+          "-3": 1,
+          "-2": 1,
+          "-1": 6,
+          "1": 1,
+          "2": 2,
+          "-5": 1
+        },
+        "by_task": {
+          "fresh9": {
+            "mean": -0.038461538461538464,
+            "hist": {
+              "0": 47,
+              "-4": 1,
+              "-1": 2,
+              "2": 2
+            }
+          },
+          "cap9": {
+            "mean": -0.25,
+            "hist": {
+              "0": 44,
+              "-3": 1,
+              "-2": 1,
+              "1": 1,
+              "-5": 1,
+              "-1": 4
+            }
+          }
+        },
+        "wins": 10,
+        "ties": 91,
+        "losses": 3,
+        "saved": 20,
+        "lost": 5
+      },
+      "vs_always": {
+        "mean": -0.019230769230769232,
+        "ci": [
+          -0.14423076923076922,
+          0.09615384615384616
+        ],
+        "hist": {
+          "1": 3,
+          "0": 92,
+          "-2": 3,
+          "-1": 2,
+          "2": 3,
+          "-3": 1
+        },
+        "by_task": {
+          "fresh9": {
+            "mean": 0.057692307692307696,
+            "hist": {
+              "1": 3,
+              "0": 44,
+              "-2": 1,
+              "-1": 2,
+              "2": 2
+            }
+          },
+          "cap9": {
+            "mean": -0.09615384615384616,
+            "hist": {
+              "0": 48,
+              "2": 1,
+              "-2": 2,
+              "-3": 1
+            }
+          }
+        },
+        "wins": 6,
+        "ties": 92,
+        "losses": 6,
+        "saved": 11,
+        "lost": 9
+      }
+    }
+  }
+}
