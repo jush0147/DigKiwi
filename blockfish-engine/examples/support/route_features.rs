@@ -23,8 +23,9 @@ fn board(rows: &Value, garbage: &Value) -> FastBoard {
 }
 
 pub(super) fn export(records: Vec<Value>) {
+    let joins = std::env::args().nth(1).as_deref() == Some("--nine-joins");
     let scratch = std::env::args().nth(1).as_deref()==Some("--nine-features");
-    let spatial = (!scratch).then(|| SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap());
+    let spatial = (!scratch && !joins).then(|| SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap());
     let check: Option<blockfish::ai::nine::Nine> = if scratch {
         std::env::args().nth(2).map(|p| serde_json::from_slice(&std::fs::read(p).unwrap()).unwrap())
     } else { None };
@@ -41,6 +42,16 @@ pub(super) fn export(records: Vec<Value>) {
         let mut seen = HashSet::new();
         let mut candidates = Vec::new();
         let mut chosen = None;
+        let mut alternatives = Vec::new();
+        let entry = Node { board: root, pos: 0, hold: held, plan: Vec::new() };
+        let goal = step.get("goal").map(|v| {
+            for state in [obs, v] {
+                assert!(state["deadline"].as_array().unwrap().iter().all(|c| c == " "));
+            }
+            let pos = v["draws"].as_u64().unwrap() - obs["draws"].as_u64().unwrap();
+            assert!((2..=3).contains(&pos));
+            (board(&v["rows"], &v["g"]), pos as usize, v["hold"].as_str().map(|_| piece(&v["hold"])))
+        });
         for (p, swap, cursor, hold) in sources(0, held, &q, false) {
             // Match the first expansion of BeamSearcher::solve_endgame_ds.
             let hand = hold.or_else(|| q.get(cursor).copied());
@@ -58,6 +69,43 @@ pub(super) fn export(records: Vec<Value>) {
                 if child == target && step["swap"] == swap {
                     chosen = Some(candidates.len());
                 }
+                if joins {
+                    let id = candidates.len();
+                    candidates.push(Value::Null);
+                    if Some(id) == chosen {
+                        continue;
+                    }
+                    // Only source and board information available at the entry is
+                    // used for both locks. Compare the resulting source cursor too.
+                    let (end, pos, final_hold) = goal.unwrap();
+                    let mut first = fp;
+                    first.did_hold = swap;
+                    'second: for (kind, exchange, next, held2) in sources(cursor, hold, &q, false) {
+                        if next != pos || held2 != final_hold {
+                            continue;
+                        }
+                        let mut moves2 = Vec::new();
+                        generator.generate_for_state(&shapes, &child, Some(kind), None, &mut moves2);
+                        for mut second in moves2 {
+                            let mut b = child;
+                            let o = &shapes.shapes[kind as usize].orients[second.tf.2 as usize];
+                            b.place_and_sift(o, second.norm_i, second.norm_j);
+                            if b != end {
+                                continue;
+                            }
+                            second.did_hold = exchange;
+                            let n = Node { board: b, pos, hold: held2, plan: vec![first,second] };
+                            let keys = verify_plan(&entry, &n, &q, false, &[], &shapes);
+                            if keys.len() == 2 {
+                                let rows: Vec<_> = (0..20).map(|y| child.row(y) & 1023).collect();
+                                alternatives.push(json!({"id":id,"keys":keys,"rows":rows,
+                                                         "g":child.garbage_rows,"swap":swap}));
+                                break 'second;
+                            }
+                        }
+                    }
+                    continue;
+                }
                 if scratch {
                     let mut ids = Vec::new();
                     blockfish::ai::nine::encode(&child,hand,avail,|id| ids.push(id));
@@ -74,6 +122,10 @@ pub(super) fn export(records: Vec<Value>) {
             }
         }
         assert!(chosen.is_some(), "demonstrated lock missing from feature set");
-        println!("{}", json!([chosen,candidates]));
+        if joins {
+            println!("{}", json!([chosen, candidates.len(), alternatives]));
+        } else {
+            println!("{}", json!([chosen,candidates]));
+        }
     }
 }

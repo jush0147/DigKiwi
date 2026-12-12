@@ -508,7 +508,7 @@ fn main() {
         train_pair::audit_streams(records);
         return;
     }
-    if matches!(std::env::args().nth(1).as_deref(), Some("--route-features" | "--nine-features")) {
+    if matches!(std::env::args().nth(1).as_deref(), Some("--route-features" | "--nine-features" | "--nine-joins")) {
         route_features::export(records);
         return;
     }

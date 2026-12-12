@@ -1,0 +1,506 @@
+[
+  {
+    "i": 0,
+    "seed": "14742185987584389525",
+    "first_change": null,
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 8.849530999999999,
+      "nodes": 15978431
+    },
+    "joined": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 5.798451000000001,
+      "nodes": 15785264
+    }
+  },
+  {
+    "i": 1,
+    "seed": "14929068204882142829",
+    "first_change": null,
+    "joined": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 7.973236,
+      "nodes": 17669732
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 8.590294,
+      "nodes": 18022326
+    }
+  },
+  {
+    "i": 2,
+    "seed": "1994202101623184525",
+    "first_change": null,
+    "original": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "cpu_s": 9.535292,
+      "nodes": 17177545
+    },
+    "joined": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "cpu_s": 10.144772999999999,
+      "nodes": 17077241
+    }
+  },
+  {
+    "i": 3,
+    "seed": "18342138496492285269",
+    "first_change": 1,
+    "joined": {
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17,
+      "cpu_s": 9.202903,
+      "nodes": 19616677
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 12.086678999999998,
+      "nodes": 20949559
+    }
+  },
+  {
+    "i": 4,
+    "seed": "5407421303831570441",
+    "first_change": 1,
+    "original": {
+      "cleared": 9,
+      "pieces": 20,
+      "status": "finish",
+      "score": 20,
+      "cpu_s": 12.338079,
+      "nodes": 26474938
+    },
+    "joined": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "cpu_s": 8.319681000000003,
+      "nodes": 17510041
+    }
+  },
+  {
+    "i": 5,
+    "seed": "4558941677741905778",
+    "first_change": 3,
+    "joined": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 7.876687,
+      "nodes": 14130285
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 8.143609999999995,
+      "nodes": 14986356
+    }
+  },
+  {
+    "i": 6,
+    "seed": "15644699312472715159",
+    "first_change": 3,
+    "original": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "cpu_s": 5.589514999999998,
+      "nodes": 14743890
+    },
+    "joined": {
+      "cleared": 9,
+      "pieces": 20,
+      "status": "finish",
+      "score": 20,
+      "cpu_s": 9.892361,
+      "nodes": 27550180
+    }
+  },
+  {
+    "i": 7,
+    "seed": "2433409840363325367",
+    "first_change": null,
+    "joined": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "cpu_s": 11.862293,
+      "nodes": 22566181
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "cpu_s": 9.683230000000002,
+      "nodes": 22257825
+    }
+  },
+  {
+    "i": 8,
+    "seed": "6485655480731026259",
+    "first_change": 1,
+    "original": {
+      "cleared": 9,
+      "pieces": 12,
+      "status": "finish",
+      "score": 12,
+      "cpu_s": 4.733871,
+      "nodes": 8788894
+    },
+    "joined": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 8.223278000000004,
+      "nodes": 15322524
+    }
+  },
+  {
+    "i": 9,
+    "seed": "16695068773818273212",
+    "first_change": null,
+    "joined": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 5.670448000000002,
+      "nodes": 14509348
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 5.221054999999999,
+      "nodes": 14841450
+    }
+  },
+  {
+    "i": 10,
+    "seed": "5232322924292590912",
+    "first_change": null,
+    "original": {
+      "cleared": 9,
+      "pieces": 12,
+      "status": "finish",
+      "score": 12,
+      "cpu_s": 7.366127,
+      "nodes": 15135553
+    },
+    "joined": {
+      "cleared": 9,
+      "pieces": 12,
+      "status": "finish",
+      "score": 12,
+      "cpu_s": 7.112081999999995,
+      "nodes": 15058560
+    }
+  },
+  {
+    "i": 11,
+    "seed": "4284077559156662793",
+    "first_change": null,
+    "joined": {
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17,
+      "cpu_s": 8.969016,
+      "nodes": 19983129
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17,
+      "cpu_s": 10.110303000000004,
+      "nodes": 20192021
+    }
+  },
+  {
+    "i": 12,
+    "seed": "15579070241428201154",
+    "first_change": null,
+    "original": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 6.895069000000001,
+      "nodes": 13008729
+    },
+    "joined": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 5.345397000000002,
+      "nodes": 12791602
+    }
+  },
+  {
+    "i": 13,
+    "seed": "8288943092651001918",
+    "first_change": 4,
+    "joined": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "cpu_s": 6.194095999999997,
+      "nodes": 14174287
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 18,
+      "status": "finish",
+      "score": 18,
+      "cpu_s": 10.916047000000002,
+      "nodes": 19653664
+    }
+  },
+  {
+    "i": 14,
+    "seed": "4049337470283868143",
+    "first_change": 6,
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 6.668517999999996,
+      "nodes": 19546362
+    },
+    "joined": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 8.632853000000004,
+      "nodes": 18078492
+    }
+  },
+  {
+    "i": 15,
+    "seed": "4875914195864732885",
+    "first_change": 3,
+    "joined": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 11.435064000000006,
+      "nodes": 21287352
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 11.641449999999997,
+      "nodes": 21459323
+    }
+  },
+  {
+    "i": 16,
+    "seed": "17484405709950590961",
+    "first_change": null,
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 7.738553999999992,
+      "nodes": 17431489
+    },
+    "joined": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 7.08506800000001,
+      "nodes": 17356400
+    }
+  },
+  {
+    "i": 17,
+    "seed": "13248281107693331620",
+    "first_change": 6,
+    "joined": {
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17,
+      "cpu_s": 9.760622000000005,
+      "nodes": 17803078
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17,
+      "cpu_s": 5.899675999999995,
+      "nodes": 16984293
+    }
+  },
+  {
+    "i": 18,
+    "seed": "8363959576164178373",
+    "first_change": 1,
+    "original": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 7.558473999999991,
+      "nodes": 14856451
+    },
+    "joined": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 6.074783999999987,
+      "nodes": 14809804
+    }
+  },
+  {
+    "i": 19,
+    "seed": "17119608822143206259",
+    "first_change": 4,
+    "joined": {
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17,
+      "cpu_s": 10.186309999999992,
+      "nodes": 18431234
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 18,
+      "status": "finish",
+      "score": 18,
+      "cpu_s": 9.594647999999992,
+      "nodes": 18663344
+    }
+  },
+  {
+    "i": 20,
+    "seed": "8911534857552457",
+    "first_change": null,
+    "original": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 4.7424180000000105,
+      "nodes": 13675030
+    },
+    "joined": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 4.573859000000005,
+      "nodes": 13344167
+    }
+  },
+  {
+    "i": 21,
+    "seed": "15769320647182147722",
+    "first_change": null,
+    "joined": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 7.032279000000012,
+      "nodes": 20607028
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 9.515068999999999,
+      "nodes": 20824339
+    }
+  },
+  {
+    "i": 22,
+    "seed": "14850462206897142028",
+    "first_change": null,
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 9.160333,
+      "nodes": 16828271
+    },
+    "joined": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 6.4120669999999915,
+      "nodes": 16623632
+    }
+  },
+  {
+    "i": 23,
+    "seed": "16173958350150707339",
+    "first_change": null,
+    "joined": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 3.7109730000000063,
+      "nodes": 10819869
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 4.503397999999993,
+      "nodes": 11093821
+    }
+  }
+]

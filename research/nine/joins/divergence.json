@@ -1,0 +1,156 @@
+[
+  {
+    "i": 3,
+    "turn": 1,
+    "delta": 2,
+    "same_before_turn": null,
+    "to_original": {
+      "count": 0,
+      "other_matches": false
+    },
+    "to_joined": {
+      "count": 0,
+      "other_matches": false
+    }
+  },
+  {
+    "i": 4,
+    "turn": 1,
+    "delta": -4,
+    "same_before_turn": null,
+    "to_original": {
+      "count": 0,
+      "other_matches": false
+    },
+    "to_joined": {
+      "count": 0,
+      "other_matches": false
+    }
+  },
+  {
+    "i": 5,
+    "turn": 3,
+    "delta": 0,
+    "same_before_turn": 6,
+    "to_original": {
+      "count": 0,
+      "other_matches": false
+    },
+    "to_joined": {
+      "count": 0,
+      "other_matches": false
+    }
+  },
+  {
+    "i": 6,
+    "turn": 3,
+    "delta": 4,
+    "same_before_turn": null,
+    "to_original": {
+      "count": 0,
+      "other_matches": false
+    },
+    "to_joined": {
+      "count": 0,
+      "other_matches": false
+    }
+  },
+  {
+    "i": 8,
+    "turn": 1,
+    "delta": 1,
+    "same_before_turn": null,
+    "to_original": {
+      "count": 0,
+      "other_matches": false
+    },
+    "to_joined": {
+      "count": 0,
+      "other_matches": false
+    }
+  },
+  {
+    "i": 13,
+    "turn": 4,
+    "delta": -2,
+    "same_before_turn": null,
+    "to_original": {
+      "count": 1,
+      "other_matches": false
+    },
+    "to_joined": {
+      "count": 0,
+      "other_matches": false
+    }
+  },
+  {
+    "i": 14,
+    "turn": 6,
+    "delta": -1,
+    "same_before_turn": null,
+    "to_original": {
+      "count": 1,
+      "other_matches": true
+    },
+    "to_joined": {
+      "count": 0,
+      "other_matches": false
+    }
+  },
+  {
+    "i": 15,
+    "turn": 3,
+    "delta": 0,
+    "same_before_turn": 5,
+    "to_original": {
+      "count": 1,
+      "other_matches": true
+    },
+    "to_joined": {
+      "count": 1,
+      "other_matches": true
+    }
+  },
+  {
+    "i": 17,
+    "turn": 6,
+    "delta": 0,
+    "same_before_turn": 10,
+    "to_original": {
+      "count": 0,
+      "other_matches": false
+    },
+    "to_joined": {
+      "count": 0,
+      "other_matches": false
+    }
+  },
+  {
+    "i": 18,
+    "turn": 1,
+    "delta": 0,
+    "same_before_turn": 4,
+    "to_original": {
+      "count": 0,
+      "other_matches": false
+    },
+    "to_joined": {
+      "count": 0,
+      "other_matches": false
+    }
+  },
+  {
+    "i": 19,
+    "turn": 4,
+    "delta": -1,
+    "same_before_turn": null,
+    "to_original": {
+      "count": 1,
+      "other_matches": false
+    },
+    "to_joined": {
+      "count": 0,
+      "other_matches": false
+    }
+  }
+]
