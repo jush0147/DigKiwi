@@ -125,4 +125,4 @@ def export(count):
     print({k:sum(r[k] for r in table) for k in ("base","best","attempts","cpu_s")})
 
 if __name__=="__main__":
-    export(int(sys.argv[2]) if len(sys.argv)>2 else 320)
+    export(int(sys.argv[2]) if len(sys.argv)>2 else 800)

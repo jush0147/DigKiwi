@@ -17,6 +17,8 @@ use std::{
 mod challenger;
 #[path = "support/formal.rs"]
 mod formal;
+#[path = "support/route_features.rs"]
+mod route_features;
 #[path = "support/train_pair.rs"]
 mod train_pair;
 #[path = "support/route.rs"]
@@ -504,6 +506,10 @@ fn main() {
         .collect();
     if std::env::args().nth(1).as_deref() == Some("--audit-streams") {
         train_pair::audit_streams(records);
+        return;
+    }
+    if std::env::args().nth(1).as_deref() == Some("--route-features") {
+        route_features::export(records);
         return;
     }
     if std::env::args().nth(1).as_deref() == Some("--train-pairs") {

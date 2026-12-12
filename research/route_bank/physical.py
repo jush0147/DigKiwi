@@ -1,6 +1,7 @@
 """Optional offline certificate refinement. No offline paths enter the training file."""
 import gzip
 import json
+import sys
 from concurrent.futures import ThreadPoolExecutor
 
 from export import history
@@ -25,6 +26,11 @@ def refine(path):
 
 
 if __name__ == "__main__":
+    target = out/"offline.json"
+    results = json.loads(target.read_text()) if target.exists() and "--resume" in sys.argv else []
+    seen = {row["index"] for row in results}
+    pending = [p for p in sorted((out/"raw").glob("*.gz")) if int(p.stem) not in seen]
     with ThreadPoolExecutor(4) as pool:
-        results = [r for r in pool.map(refine, sorted((out/"raw").glob("*.gz"))) if r]
+        results.extend(r for r in pool.map(refine, pending) if r)
+    results.sort(key=lambda row:row["index"])
     (out/"offline.json").write_text(json.dumps(results, indent=2)+"\n")
