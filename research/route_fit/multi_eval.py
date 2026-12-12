@@ -46,7 +46,7 @@ def read(i,arm,test,key=key,folder=folder,weights=weights):
             file = out/"recall"/f"{i:04}.gz"
         raw = gzip.decompress(file.read_bytes())
         meta,*turns,end = map(json.loads,raw.splitlines())
-        assert meta["args"][:5]==[k,"9","0","formal","base" if arm=="base" else "trained"]
+        assert meta["args"][:5]==[k,"9","0","formal",arm if arm in ("base","nine") else "trained"]
         if arm!="base":
             assert meta["sha256"]==hashlib.sha256(weights[arm].read_bytes()).hexdigest()
         assert end["pieces"]==len(turns)

@@ -111,3 +111,48 @@ impl Nine {
         (100. * self.predict(b, hand, avail)).round() as i64
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn full_stack_and_deep_hole() {
+        let mut b = FastBoard::empty();
+        b.garbage_rows = 9;
+        b.rows = 11;
+        for i in 0..9 {
+            b.data[i] = !(1 << (9 * (i % 2)));
+        }
+        b.data[10] |= 1;
+        b.data[9] |= 2;
+        let ids = |b: &FastBoard| {
+            let mut ids = vec![];
+            encode(b, None, 127, |id| ids.push(id));
+            assert!(ids.iter().all(|&id| id < SIZE));
+            ids
+        };
+        let orig = ids(&b);
+        assert!(orig.contains(&141));
+        assert!(orig.contains(&340));
+        b.data[0] = !(1 << 8);
+        assert!(ids(&b).contains(&348));
+        assert_ne!(orig, ids(&b));
+    }
+
+    #[test]
+    fn hand_cost_and_finish() {
+        let mut b = FastBoard::empty();
+        let mut net = Nine {
+            embeddings: vec![[0.; 16]; SIZE],
+            head: [0.; 16],
+        };
+        assert_eq!(net.evaluate(&b, 0, None, 0), -10_000_000);
+        b.garbage_rows = 1;
+        b.rows = 1;
+        b.data[0] = !1;
+        net.embeddings[10][1] = 1.;
+        net.head[1] = 3.;
+        assert_eq!(net.evaluate(&b, 1, None, 0), 100);
+        assert_eq!(net.evaluate(&b, 1, Some(0), 0), 250);
+    }
+}
