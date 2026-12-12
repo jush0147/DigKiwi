@@ -726,6 +726,7 @@ pub(super) fn collect(args: &[String], model: Arc<SpatialValueModel>) {
     assert!(matches!(task.as_str(), "fresh9" | "cap9"));
     let worlds = args[3].parse::<usize>().unwrap();
     let max_worlds = match mode {
+        "merge-first" => 8,
         "confirm-hold" | "repeat-top" => 8,
         "diverse" => 6,
         _ => 4,
