@@ -482,6 +482,7 @@ struct ExactSearchCtx<'a> {
     q: &'a [u8],
     t_cpu_start: u64,
     aborted: bool,
+    restart_layer: bool,
     ceiling_touched: bool,
     nodes_expanded: usize,
     tt_hits: usize,
@@ -501,7 +502,7 @@ fn exact_dfs(
     z_rem: u8,
     path: &mut Vec<(FastBoard, GeomMove)>,
 ) -> bool {
-    if ctx.aborted {
+    if ctx.aborted || ctx.restart_layer {
         return false;
     }
     if (ctx.nodes_expanded & 1023) == 0 {
@@ -524,6 +525,9 @@ fn exact_dfs(
                     piece: gm.piece,
                     cell_key: gm.cell_key,
                 });
+                // Unwind entire layer immediately & restart with fresh TT so an invalid ancestor
+                // prefix can NEVER pollute failed_max_z for other valid prefixes!
+                ctx.restart_layer = true;
                 return false;
             }
             // 2. Also reconstruct SD-only Official Jstris 180° inputs for independent Stacker replay
@@ -623,12 +627,12 @@ fn exact_dfs(
             return true;
         }
         path.pop();
-        if ctx.aborted {
+        if ctx.aborted || ctx.restart_layer {
             return false;
         }
     }
 
-    if !ctx.aborted && !ctx.ceiling_touched && ctx.banned_edges.len() == banned_before {
+    if !ctx.aborted && !ctx.restart_layer && !ctx.ceiling_touched && ctx.banned_edges.len() == banned_before {
         let entry = ctx.failed_max_z.entry(key).or_insert(0);
         if z_rem >= *entry {
             *entry = z_rem;
@@ -711,7 +715,7 @@ fn build_formal_cfg(sm: Arc<SpatialValueModel>) -> BeamConfig {
     cfg
 }
 
-/// Independently replay a sequence of `Vec<Input>` on `Stacker` and verify `ds_tot == target_g && !top_out`.
+/// Independently replay a sequence of `Vec<Input>` on `Stacker` and verify `ds_tot >= target_g && !st.is_top_out()`.
 fn verify_inputs_on_stacker(st0: &Stacker, target_g: usize, steps: &[Vec<Input>]) -> bool {
     let mut st = st0.clone();
     let mut ds_tot = 0usize;
@@ -725,6 +729,9 @@ fn verify_inputs_on_stacker(st0: &Stacker, target_g: usize, steps: &[Vec<Input>]
         }
         st.run(m);
         let (_, ds) = st.hard_drop();
+        if st.is_top_out() {
+            return false;
+        }
         ds_tot += ds;
         if ds_tot >= target_g {
             return true;
@@ -733,11 +740,11 @@ fn verify_inputs_on_stacker(st0: &Stacker, target_g: usize, steps: &[Vec<Input>]
             return false;
         }
     }
-    ds_tot >= target_g
+    !st.is_top_out() && ds_tot >= target_g
 }
 
 /// Run BC-4 (`L0_Formal`) inside `b <= k_window`, measuring exact BC-4 CPU time and
-/// performing independent `Stacker` physics replay when `inst.stacker_opt` is present.
+/// performing independent `Stacker` physics replay with live `BagTracker` updates.
 fn eval_bc4_end_to_end(
     fst: &FastShapeTable,
     ai: &mut FastAI,
@@ -751,6 +758,16 @@ fn eval_bc4_end_to_end(
     let mut st_opt = inst.replay_prefix.as_ref().map(|(sd, pref)| rebuild_stacker_from_prefix(*sd, pref));
     let mut st_ds_tot = 0usize;
     let mut st_ok = u8::from(st_opt.is_none()); // 1 if N/A, verified on Stacker if Some
+    let mut live_bm = inst.bag_mask;
+    let mut live_tracker = BagTracker::new();
+    if st_opt.is_some() {
+        // Initialize BagTracker state cleanly by observing initial snapshot
+        if let Some(ref st) = st_opt {
+            if let Some(s0) = st.snapshot() {
+                let _ = live_tracker.observe(s0.hold, &s0.queue);
+            }
+        }
+    }
 
     for step in 0..inst.k_window {
         let q_slice = &inst.q[qc..inst.q.len().min(qc + 6)];
@@ -762,10 +779,28 @@ fn eval_bc4_end_to_end(
         } else {
             fast_board_to_snapshot(&b, hold, q_slice)
         };
+        let step_bm = if st_opt.is_some() {
+            if step == 0 { inst.bag_mask } else { live_tracker.observe(snap.hold, &snap.queue) }
+        } else {
+            // Update 7-bag mask cleanly as new preview pieces are revealed
+            if step > 0 {
+                let rev_idx = qc + 5;
+                if rev_idx < inst.q.len() {
+                    let bit = 1u8 << inst.q[rev_idx];
+                    if (live_bm & bit) != 0 {
+                        live_bm &= !bit;
+                        if live_bm == 0 { live_bm = 0x7F; }
+                    } else {
+                        live_bm = 0x7F & !bit;
+                    }
+                }
+            }
+            live_bm
+        };
         let ctx = GameContext {
             garbage_rows: Some(b.garbage_rows as u16),
             remaining_garbage: Some(rem_g),
-            next_bag_mask: Some(inst.bag_mask),
+            next_bag_mask: Some(step_bm),
         };
         let res = match ai.search_with_ctx(&snap, ctx) {
             Some(r) => r,
@@ -779,6 +814,9 @@ fn eval_bc4_end_to_end(
             assert_eq!(mv.pop(), Some(Input::HD));
             st.run(mv);
             let (_, s_ds) = st.hard_drop();
+            if st.is_top_out() {
+                return (99, 0, thread_cpu_us().saturating_sub(t0));
+            }
             st_ds_tot += s_ds;
         }
         rem_g = rem_g.saturating_sub(ds as u16);
@@ -794,8 +832,8 @@ fn eval_bc4_end_to_end(
             qc += 1;
         }
         if rem_g == 0 {
-            if st_opt.is_some() {
-                st_ok = u8::from(st_ds_tot >= inst.g as usize);
+            if let Some(ref st) = st_opt {
+                st_ok = u8::from(!st.is_top_out() && st_ds_tot >= inst.g as usize);
             }
             return ((step + 1) as u8, st_ok, thread_cpu_us().saturating_sub(t0));
         }
@@ -1050,14 +1088,16 @@ fn solve_instance_standalone(
     let mut any_ceiling = false;
 
     if status != "PROVED_UNSAT_WINDOW" {
+        let mut shared_banned: HashSet<BannedEdge> = HashSet::new();
         for b in (lb_cert as usize)..=inst.k_window {
             let z_budget = (b - (inst.g as usize)) as u8;
             let mut ctx = ExactSearchCtx {
                 fst,
                 pt,
-                q: &inst.q,
+                q: &inst.q[..inst.q.len().min(inst.k_window + 1)],
                 t_cpu_start: t_ex0,
                 aborted: false,
+                restart_layer: false,
                 ceiling_touched: false,
                 nodes_expanded: 0,
                 tt_hits: 0,
@@ -1065,17 +1105,27 @@ fn solve_instance_standalone(
                 geom_unreach_hits: 0,
                 sd_only_mismatch: 0,
                 failed_max_z: HashMap::new(),
-                banned_edges: HashSet::new(),
+                banned_edges: shared_banned.clone(),
                 witness_inputs: Vec::new(),
             };
             let mut path = Vec::with_capacity(b);
-            let found = exact_dfs(&mut ctx, &inst.board, inst.hold, 0, z_budget, &mut path);
+            let mut found;
+            loop {
+                ctx.restart_layer = false;
+                ctx.failed_max_z.clear();
+                path.clear();
+                found = exact_dfs(&mut ctx, &inst.board, inst.hold, 0, z_budget, &mut path);
+                if ctx.failed_max_z.len() > max_tt {
+                    max_tt = ctx.failed_max_z.len();
+                }
+                if !ctx.restart_layer || ctx.aborted || found {
+                    break;
+                }
+            }
+            shared_banned = ctx.banned_edges;
             tot_nodes += ctx.nodes_expanded;
             tot_tt += ctx.tt_hits;
             tot_unreach += ctx.geom_unreach_hits;
-            if ctx.failed_max_z.len() > max_tt {
-                max_tt = ctx.failed_max_z.len();
-            }
             if ctx.ceiling_touched {
                 any_ceiling = true;
             }
