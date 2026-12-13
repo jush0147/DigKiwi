@@ -218,6 +218,9 @@ pub struct BeamConfig {
     pub world_reserve: bool,
     #[cfg(feature = "research-profile")]
     pub access_reserve: bool,
+    /// Offline factorial intervention, independent of the simulator's RNG.
+    #[cfg(feature = "research-profile")]
+    pub search_seed_override: Option<u64>,
     /// Offline paired experiment, restrict the root only. None keeps both actions.
     #[cfg(feature = "research-profile")]
     pub root_hold_filter: Option<bool>,
@@ -303,6 +306,8 @@ impl Default for BeamConfig {
             world_reserve: false,
             #[cfg(feature = "research-profile")]
             access_reserve: false,
+            #[cfg(feature = "research-profile")]
+            search_seed_override: None,
             #[cfg(feature = "research-profile")]
             root_hold_filter: None,
             pimc_seed_leaves: 3,
@@ -636,6 +641,12 @@ impl BeamSearcher {
             ^ ((bag_mask as u64) << 16);
         for r in 0..(root_board.rows as usize) {
             crn_seed = crn_seed.rotate_left(7) ^ (root_board.data[r] as u64);
+        }
+
+        #[cfg(feature = "research-profile")]
+        {
+            crn_seed = cfg.search_seed_override.unwrap_or(crn_seed);
+            super::search_profile::roots(|trace| trace.search_seed = crn_seed);
         }
 
         if is_endgame_exact {
@@ -1547,6 +1558,10 @@ impl BeamSearcher {
                         }
                     }
                     world_end_bags[w] = bag;
+                    #[cfg(feature = "research-profile")]
+                    super::search_profile::roots(|trace| {
+                        trace.world_queues.push(world_qs[w][..need_q_len].to_vec());
+                    });
 
                     if !plan.forecast_refill {
                         continue;

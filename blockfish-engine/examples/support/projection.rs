@@ -120,6 +120,97 @@ fn policy(model: Arc<SpatialValueModel>, name: &str) -> FastAI {
     FastAI::new(cfg)
 }
 
+// Only the simulated search board is replaced. All locks and observations in
+// act_with, including empty Hold reveals, stay on the unmodified simulator.
+fn late_view(snap: &Snapshot, rem: usize) -> Snapshot {
+    assert!((5..=9).contains(&rem));
+    let cut = rem - 4;
+    let mut matrix = blockfish::BasicMatrix::with_cols(10);
+    for r in cut as u16..snap.matrix.rows() {
+        for c in 0..10 {
+            if snap.matrix.get((r, c)) {
+                matrix.set((r, c));
+            }
+        }
+    }
+    let mut last = (0..10).find(|&c| !matrix.get((cut as u16, c))).unwrap();
+    let mut rng = (rem as u64 * 10 + last as u64) ^ 0x911a_2065_d49f_eb31;
+    for r in (0..cut as u16).rev() {
+        loop {
+            rng ^= rng << 13;
+            rng ^= rng >> 7;
+            rng ^= rng << 17;
+            let c = (1 + (rng % 18) as u16) / 2;
+            if c != last {
+                last = c;
+                break;
+            }
+        }
+        for c in 0..10 {
+            if c != last {
+                matrix.set((r, c));
+            }
+        }
+    }
+    Snapshot {
+        matrix,
+        hold: snap.hold,
+        queue: snap.queue.clone(),
+    }
+}
+
+fn delayed(
+    st: &mut Stacker,
+    bag: &mut SeenBag,
+    ai: &mut FastAI,
+    shapes: &FastShapeTable,
+    rem: usize,
+    hide: bool,
+) -> Turn {
+    let snap = st.snapshot().unwrap();
+    let view = late_view(&snap, rem);
+    let board = FastBoard::from_basic_matrix(&view.matrix, rem as u16);
+    // Match the ordinary hash of the synthetic board. Check against the
+    // engine's own implementation on every delayed-disclosure search.
+    // The main beam consumes the guaranteed last bag piece before hashing.
+    assert!(ai.beam_config.bag_det_extend);
+    let mask = if bag.mask.count_ones() == 1 {
+        0x7f
+    } else {
+        bag.mask
+    };
+    let mut seed = 0x9E3779B97F4A7C15u64
+        ^ (rem as u64).wrapping_mul(0xBF58476D1CE4E5B9)
+        ^ ((mask as u64) << 16);
+    for &row in &board.data[..board.rows as usize] {
+        seed = seed.rotate_left(7) ^ row as u64;
+    }
+    let t = act_with(
+        st,
+        snap,
+        bag,
+        ai,
+        shapes,
+        rem as u16,
+        false,
+        |ai, real, ctx| {
+            assert!(ai.beam_config.search_seed_override.is_none());
+            if !hide {
+                ai.beam_config.search_seed_override = Some(seed);
+            }
+            let (result, trace) = search_profile::trace_roots(|| {
+                ai.search_with_ctx(if hide { &view } else { real }, ctx)
+            });
+            ai.beam_config.search_seed_override = None;
+            assert_eq!(trace.search_seed, seed);
+            (result, None)
+        },
+    )
+    .expect("no legal move");
+    bag.see(&st.snapshot().unwrap(), 1);
+    t
+}
+
 fn advance(
     st: &mut Stacker,
     bag: &mut SeenBag,
@@ -203,7 +294,17 @@ fn paired(req: Value, mut live: Stacker, model: Arc<SpatialValueModel>) {
             );
             continue;
         }
-        let t = if req["trace_scores"] == true {
+        let t = if rem > 4 && req["late_view"].is_boolean() {
+            assert_eq!(req["arm"], "screen");
+            delayed(
+                &mut shadow,
+                &mut bag,
+                &mut ai,
+                &shapes,
+                rem,
+                req["late_view"].as_bool().unwrap(),
+            )
+        } else if req["trace_scores"] == true {
             let (turn, trace) = search_profile::trace_roots(|| {
                 advance(&mut shadow, &mut bag, &mut ai, &shapes, rem)
             });
@@ -304,4 +405,45 @@ fn gate(st: &Stacker, bag: &SeenBag, ai: &mut FastAI) {
         "{}",
         json!({"generated":tr.generated.len(),"rows":rows,"winner":id(&winner.best_place),"keys":keys(winner.inputs)})
     );
+}
+
+#[test]
+fn late_view_preserves_cap_queue_and_four_holes_only() {
+    for rem in 5..=9u16 {
+        let make = |shift: u16| {
+            let mut matrix = blockfish::BasicMatrix::with_cols(10);
+            for r in 0..rem {
+                let hole = if r < rem - 4 { (r + shift) % 10 } else { r };
+                for c in 0..10 {
+                    if c != hole {
+                        matrix.set((r, c));
+                    }
+                }
+            }
+            matrix.set((rem, 7));
+            Snapshot {
+                matrix,
+                hold: Some(idx_to_color(4)),
+                queue: (0..6).map(idx_to_color).collect(),
+            }
+        };
+        let original = make(0);
+        let a = late_view(&original, rem as usize);
+        let b = late_view(&make(3), rem as usize);
+        assert!(a.matrix == b.matrix);
+        assert_eq!(a.hold, original.hold);
+        assert_eq!(a.queue, original.queue);
+        for r in rem - 4..=rem {
+            for c in 0..10 {
+                assert_eq!(a.matrix.get((r, c)), original.matrix.get((r, c)));
+            }
+        }
+        let mut last = None;
+        for r in 0..rem {
+            let empty: Vec<_> = (0..10).filter(|&c| !a.matrix.get((r, c))).collect();
+            assert_eq!(empty.len(), 1);
+            assert_ne!(last, Some(empty[0]));
+            last = Some(empty[0]);
+        }
+    }
 }

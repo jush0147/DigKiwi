@@ -97,6 +97,8 @@ thread_local! {
 
 #[derive(Default)]
 pub struct RootTrace {
+    pub search_seed: u64,
+    pub world_queues: Vec<Vec<u8>>,
     pub generated: Vec<FastPlace>,
     pub main_beam: Vec<FastPlace>,
     pub main_scores: Vec<i64>,

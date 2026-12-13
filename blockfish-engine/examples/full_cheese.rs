@@ -740,6 +740,8 @@ struct Probe {
     remaining: u16,
     #[serde(default)]
     hold_committed: bool,
+    #[serde(default)]
+    search_seed: Option<u64>,
 }
 
 #[cfg(feature = "research-profile")]
@@ -790,16 +792,16 @@ fn probe(args: &[String], model: Arc<SpatialValueModel>) {
     assert_eq!(
         args.len(),
         3,
-        "full_cheese --probe <A|B|C|worlds9|imitate9> <observations.json>"
+        "full_cheese --probe <A|B|C|worlds9|imitate9|audit9> <observations.json>"
     );
     let scope = &args[1];
     let probes: Vec<Probe> = serde_json::from_slice(&fs::read(&args[2]).unwrap()).unwrap();
-    let worlds = matches!(scope.as_str(), "worlds9" | "imitate9");
+    let worlds = matches!(scope.as_str(), "worlds9" | "imitate9" | "audit9");
     let mut config = search_config(model, if worlds { "screen" } else { "formal" });
     if !worlds {
         config.garbage_planning = garbage_planning(Some(scope));
     }
-    let mut engine = FastAI::new(config);
+    let mut engine = FastAI::new(config.clone());
     let shapes = FastShapeTable::jstris_180();
 
     for Probe {
@@ -807,6 +809,7 @@ fn probe(args: &[String], model: Arc<SpatialValueModel>) {
         before: obs,
         remaining,
         hold_committed,
+        search_seed,
     } in probes
     {
         assert_eq!(obs.current_and_next_five.len(), 6);
@@ -831,7 +834,36 @@ fn probe(args: &[String], model: Arc<SpatialValueModel>) {
         };
         if worlds {
             assert!(!hold_committed && obs.garbage == remaining as usize);
-            if scope == "imitate9" {
+            if scope == "audit9" {
+                use blockfish::ai::fast::FastPlace;
+                assert_eq!(remaining, 9);
+                config.search_seed_override = search_seed;
+                let mut audit = FastAI::new(config.clone());
+                let (result, trace) =
+                    search_profile::trace_roots(|| audit.search_with_ctx(&snapshot, ctx));
+                let result = result.expect("audit requires a legal move");
+                let key = |p: &FastPlace| (p.did_hold, p.color_idx, p.tf.0, p.tf.1, p.tf.2 as u8);
+                let main: Vec<_> = trace
+                    .main_beam
+                    .iter()
+                    .map(key)
+                    .zip(trace.main_scores)
+                    .collect();
+                let scores: Vec<_> = trace
+                    .world_scores
+                    .iter()
+                    .map(|(p, pre, costs)| (key(p), pre, costs))
+                    .collect();
+                println!(
+                    "{}",
+                    serde_json::json!({
+                        "id": id, "seed": trace.search_seed, "queues": trace.world_queues,
+                        "main": main, "scores": scores, "action": placement(&result, &shapes),
+                        "inputs": result.inputs.iter().map(|i| format!("{:?}", i)).collect::<Vec<_>>(),
+                        "nodes": result.nodes_evaluated,
+                    })
+                );
+            } else if scope == "imitate9" {
                 finite9_rank::imitate(&snapshot, remaining, &shapes, &id);
             } else {
                 finite9_rank::probe_worlds(&mut engine, &snapshot, ctx, &shapes, &id);

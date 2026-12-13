@@ -1,0 +1,5 @@
+1 {'natural': 19, 'hole_a': 20, 'hole_b': 19, 'seed_A': 3, 'seed_B': 7, 'queues': 24, 'main': 24, 'scores': 24, 'root_set': 24, 'costs': 24, 'relative': 24, 'seed_only': 0, 'hole_only': 13}
+3 {'natural': 12, 'hole_a': 9, 'hole_b': 12, 'seed_A': 0, 'seed_B': 3, 'queues': 24, 'main': 24, 'scores': 24, 'root_set': 22, 'costs': 24, 'relative': 24, 'seed_only': 0, 'hole_only': 9}
+5 {'natural': 8, 'hole_a': 7, 'hole_b': 10, 'seed_A': 4, 'seed_B': 7, 'queues': 24, 'main': 24, 'scores': 24, 'root_set': 21, 'costs': 24, 'relative': 24, 'seed_only': 0, 'hole_only': 2}
+7 {'natural': 2, 'hole_a': 1, 'hole_b': 2, 'seed_A': 2, 'seed_B': 1, 'queues': 24, 'main': 22, 'scores': 24, 'root_set': 8, 'costs': 24, 'relative': 24, 'seed_only': 1, 'hole_only': 1}
+9 {'natural': 2, 'hole_a': 0, 'hole_b': 1, 'seed_A': 1, 'seed_B': 2, 'queues': 24, 'main': 4, 'scores': 20, 'root_set': 0, 'costs': 20, 'relative': 19, 'seed_only': 1, 'hole_only': 0}
