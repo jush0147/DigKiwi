@@ -23,6 +23,7 @@ def inspect(events,arm):
     steps = []
     cleared = 0
     prior = None
+    pending = []
     for t,out in zip(turns,replay,strict=True):
         g = t["g"]
         assert 1<=g<=9 and t["path"]==t["proposal"]
@@ -49,24 +50,48 @@ def inspect(events,arm):
             assert t["terminal"]==(t["remaining"]==g)
             # Reuse finite C's branch checks on the planner's local task.
             checked = dict(t,g=local,remaining=local,terminal=True)
-        stats = Counter(single_count(checked,{"A":"A","R":"R","R6":"R","U":"R","P":"R","G":"R","W":"R","S":"R","F":"B"}.get(arm,"C")))
+        if panel=="span":
+            assert ("route" in t)==(arm in ("C2","C3") and not t["terminal"])
+            route=t.get("route")
+            follow=False
+            if route:
+                assert route["span"]==int(arm[1])
+                assert route["prior"]==(pending.pop(0) if pending else None)
+                follow=route["used"]
+                if follow:
+                    assert route["prior"] and not route["votes"] and route["chosen"] is None
+                    assert not t["nodes"] and [s[0] for s in t["profile"]["stages"]]==["setup","follow"]
+                    assert t["profile"]["skip"] is None
+                else:
+                    assert t["nodes"] and route["chosen"]
+                    pending=[]
+                    votes=route["votes"]
+                    assert len(votes)<=16 and len(set(w for w,a,b in votes))==len(votes)
+                    if len(votes)==16:
+                        assert [w for w,a,b in votes]==list(range(16))
+                        for k in range(1,route["span"]):
+                            if len({v[k] for v in votes})!=1: break
+                            pending.append(votes[0][k])
+                assert pending==route["pending"]
+            assert follow==any(s[0]=="follow" for s in t["profile"]["stages"])
+        stats = Counter(single_count(checked,{"A":"A","R":"R","R6":"R","U":"R","P":"R","G":"R","C2":"R","C3":"R","W":"R","S":"R","F":"B"}.get(arm,"C")))
         if arm!="A":
             assert stats["mlp"]==stats["linear"]==0
         del stats["mlp"],stats["linear"]
         stats.update(digs=digs,refill=out["refill"],cap=out["cap"],
                      skims=out["lines"]-digs,blank=int(not out["lines"]),
                      refill_turn=int(out["refill"]>0),terminal_locks=int(t["terminal"]))
-        if panel in ("six","handover","staged","guard"):
+        if panel in ("six","handover","staged","guard","span"):
             assert t["world_count"]==16 and t["world_width"]==36 and "cut" not in t
-            enabled = arm in ("R6","U","P","G") and not t["terminal"]
+            enabled = arm in ("R6","U","P","G","C2","C3") and not t["terminal"]
             assert t.get("target",0)==6*enabled
             calls,hits,locks=t["profile"]["six"]
             assert calls>=hits>=0 and locks>=6*hits
             assert (calls>0)==(enabled and bool(stats["pimc"]))
             stats.update(six_calls=calls,six_hits=hits,six_locks=locks)
-        if panel in ("staged","guard"):
+        if panel in ("staged","guard","span"):
             pilot=t["profile"].get("pilot")
-            if arm in ("P","G") and calls>32:
+            if arm in ("P","G","C2","C3") and calls>32:
                 before,after=pilot
                 assert 2<=after<=before and before>2 and calls==before*4+after*12
             else:
@@ -80,6 +105,10 @@ def inspect(events,arm):
                 stats.update(rescues=int(bool(rescue)))
             stats.update(candidates=before,completed=after,saved_calls=12*(before-after),
                          screened=int(pilot is not None),reduced=int(before>after))
+        if panel=="span":
+            stats.update(follow=int(follow),attempt=int(bool(route and route["prior"])),
+                         commitments=int(bool(route and not follow and pending)),
+                         triples=int(bool(route and not follow and len(pending)==2)))
         if panel=="handover":
             assert ("contest" in t)==(arm=="U" and not t["terminal"])
             if "contest" in t:
@@ -146,7 +175,7 @@ def main():
         for arm in arms:
             with gzip.open(folder/"raw"/f"{i:02}-{arm}.gz") as f:
                 events = list(map(json.loads,f))
-            assert events[0]["args"]==[key(i),"100","0","zero","R6" if arm in ("U","P","G") else arm]
+            assert events[0]["args"]==[key(i),"100","0","zero","R6" if arm in ("U","P","G","C2","C3") else arm]
             stream,garbage,total,steps = inspect(events,arm)
             streams.append(stream)
             holes.append(garbage)
@@ -202,6 +231,11 @@ def main():
         for a in ("R",challenger):
             assert all(r["refills_simulated"]>0 and r["pimc"]>0 and r["exact"]==r["terminal_locks"]
                        for r in table[a])
+    elif panel=="span":
+        pairs=(("C2","P"),("C3","P"),("C3","C2"),("C2","R"),("C3","R"),("P","R"))
+        assert all(r["refills_simulated"]>0 and r["pimc"]>0 and r["exact"]==r["terminal_locks"]
+                   for r in games)
+        assert all(r["follow"]>0 for r in games if r["arm"] in ("C2","C3"))
     elif panel in ("six","handover","staged","guard"):
         pairs = (("R6","R"),)
         if panel!="six":

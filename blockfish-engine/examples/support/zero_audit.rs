@@ -66,6 +66,7 @@ pub fn run() {
             }
         }
     }
+    let shapes = blockfish::ai::fast::FastShapeTable::jstris_180();
     let mut bag = 127u8;
     let mut reveal = 6;
     let mut draws = 0;
@@ -95,6 +96,31 @@ pub fn run() {
         let start = st.clone();
         let p = t["path"].as_str().unwrap();
         reveal = 1 + usize::from(st.held().is_none() && p.starts_with("[Hold"));
+        if let Some(route) = t.get("route") {
+            // Check the actual four occupied cells, independently of the planner's move generator.
+            let key = if route["used"] == true { &route["prior"] } else { &route["chosen"] };
+            let id = key.as_u64().unwrap() as usize - 1;
+            let piece = id / 2880;
+            assert_eq!((id / 1440) % 2 == 1, p.starts_with("[Hold"));
+            let mut replay = start.clone();
+            replay.run(path(p));
+            let (color, y, x, rot) = replay.current_piece_ghost().unwrap();
+            assert_eq!("IOTSZJL".find(color), Some(piece));
+            let mut cells: Vec<_> = replay.ruleset().coords(color, rot)
+                .map(|(dy,dx)| (y + dy as i16, x + dx as i16)).collect();
+            let o = shapes.shapes[piece].orients.iter()
+                .find(|o| o.local_mat_idx as usize == (id / 360) % 4).unwrap();
+            let mut expected = Vec::new();
+            for dy in 0..o.mat_rows as usize {
+                for dx in 0..o.mat_cols as usize {
+                    if o.row_masks[dy] & (1 << dx) != 0 {
+                        expected.push((((id / 10) % 36 + dy) as i16, (id % 10 + dx) as i16));
+                    }
+                }
+            }
+            cells.sort_unstable();
+            assert_eq!(cells, expected, "route mismatch at lock {}", turn + 1);
+        }
         let actual = apply(&mut st, p);
         cleared += actual["dig"].as_u64().unwrap() as usize;
         let mut summary = json!({"turn":turn,"dig":actual["dig"],"refill":actual["refill"],
@@ -169,6 +195,11 @@ pub fn run() {
     match end["status"].as_str().unwrap() {
         "finish" => assert!(cleared == 100 && !st.is_top_out()),
         "topout" => assert!(st.is_top_out()),
+        "over161" => {
+            assert!(cleared < 100 && !st.is_top_out());
+            assert_eq!(run.len() - 2 + (100 - cleared), 162);
+            assert_eq!(run[run.len()-2]["remaining"], 100 - cleared);
+        }
         "cap" => assert_eq!(end["pieces"], 260),
         "no_move" => assert!(cleared < 100),
         s => panic!("unknown status {}", s),

@@ -36,7 +36,10 @@ def single_count(t, arm):
     assert p["exact"] == p["wide"] == (arm == "C" or t["terminal"])
     stages = [s[0] for s in p["stages"]]
     assert ("ds_known" in stages) == p["exact"]
-    assert not (arm in ("B","R") and not t["terminal"] and p["skip"] is not False)
+    if "follow" in stages:
+        assert continuing and t["route"]["used"] and not t["nodes"] and p["skip"] is None
+    else:
+        assert not (arm in ("B","R") and not t["terminal"] and p["skip"] is not False)
     if continuing:
         assert not p["goal"] and all(s[3][3]==0 for s in p["stages"])
     assert sum(s[2] for s in p["stages"]) == t["nodes"]

@@ -83,6 +83,8 @@ fn main() {
         assert!(!reference.is_empty());
     }
     let start = prof::cpu_us();
+    let hunt = args.iter().any(|v| v == "hunt161");
+    assert!(!hunt || !probe);
     let clock = args.iter().any(|v| v == "lock-clock");
     let mut cfg = BeamConfig::default();
     formal::configure(&mut cfg);
@@ -388,7 +390,9 @@ fn main() {
         prev = snap.queue;
         reveal = 1 + usize::from(snap.hold.is_none() && inputs.first() == Some(&Input::Hold));
         st.run(inputs);
-        cleared += st.hard_drop().1;
+        let digs = st.hard_drop().1;
+        assert!(digs <= 1);
+        cleared += digs;
         pieces += 1;
         if st.is_top_out() {
             status = "topout";
@@ -396,6 +400,12 @@ fn main() {
         }
         if cleared == 100 {
             status = "finish";
+            break;
+        }
+        // Distinct consecutive holes allow at most one dig per connected piece.
+        // Even perfect digging cannot finish within 161 once this bound fails.
+        if hunt && pieces + (100 - cleared) > 161 {
+            status = "over161";
             break;
         }
     }
