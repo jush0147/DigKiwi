@@ -203,7 +203,7 @@ fn paired(req: Value, mut live: Stacker, model: Arc<SpatialValueModel>) {
     let exit = observe(&live, &live.snapshot().unwrap(), &bag);
     let mut continuation = vec![];
     let mut dug = 0;
-    while dug < 10 {
+    while dug < 10 && req["finite_only"] != true {
         assert!(continuation.len() < 50);
         let rem = 100 - live.garbage_spawned() + live.garbage_rows();
         let t = advance(&mut live, &mut bag, &mut common, &shapes, rem);

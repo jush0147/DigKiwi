@@ -1,0 +1,17 @@
+{
+  "each_draw_min": 15.25,
+  "fixed_min": 15.433333333333334,
+  "per_entry_min": 15.379166666666668,
+  "identical_scores": 2,
+  "both_win": 8,
+  "total_pairs": 240,
+  "wins_ties_losses": [
+    28,
+    156,
+    56
+  ],
+  "train_noise4": 0.3120659722222222,
+  "train_noise16": 0.07801649305555555,
+  "unstable": 9,
+  "training_disagreement_probability": 0.1977106227106227
+}
