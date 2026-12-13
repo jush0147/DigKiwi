@@ -151,6 +151,14 @@ impl FastAI {
         self.searcher.last_top_candidates()
     }
 
+    pub fn set_extra_math_roots(&mut self, roots: Vec<(u8, bool, u64)>) {
+        self.searcher.set_extra_math_roots(roots);
+    }
+
+    pub fn last_math_injected_stats(&self) -> (usize, bool) {
+        self.searcher.last_math_injected_stats()
+    }
+
     pub fn last_top_leaf_info(&self) -> &[(u16, u16, i64, u8, u8)] {
         self.searcher.last_top_leaf_info()
     }

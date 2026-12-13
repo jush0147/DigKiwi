@@ -338,6 +338,9 @@ pub struct BeamSearcher {
     last_branch: &'static str,
     last_s1_nodes: usize,
     last_pimc_nodes: usize,
+    extra_math_roots: Vec<(u8, bool, u64)>,
+    last_math_injected_count: usize,
+    last_math_injected_won: bool,
 }
 
 impl BeamSearcher {
@@ -375,6 +378,9 @@ impl BeamSearcher {
             last_branch: "none",
             last_s1_nodes: 0,
             last_pimc_nodes: 0,
+            extra_math_roots: Vec::new(),
+            last_math_injected_count: 0,
+            last_math_injected_won: false,
         }
     }
 
@@ -387,6 +393,17 @@ impl BeamSearcher {
     ) {
         self.oracle_future_pieces = pieces;
         self.oracle_future_holes = holes;
+    }
+
+    /// Opt-in Phase 12B hook: inject `(piece_idx, did_hold, geom_cell_key)` root candidates
+    /// discovered by an external mathematical local expert directly into `root_pimc`'s `active_roots`.
+    /// Consumed and cleared on the next `search()` call.
+    pub fn set_extra_math_roots(&mut self, roots: Vec<(u8, bool, u64)>) {
+        self.extra_math_roots = roots;
+    }
+
+    pub fn last_math_injected_stats(&self) -> (usize, bool) {
+        (self.last_math_injected_count, self.last_math_injected_won)
     }
 
     pub fn last_top_candidates(&self) -> &[(char, i16, i16, u8, bool, i64)] {
@@ -1278,6 +1295,61 @@ impl BeamSearcher {
                 }
             }
 
+            self.last_math_injected_count = 0;
+            self.last_math_injected_won = false;
+            let mut injected_root_idxs: Vec<u16> = Vec::new();
+            if !self.extra_math_roots.is_empty() {
+                let extra_roots = std::mem::take(&mut self.extra_math_roots);
+                for (p_u8, dh, ck) in extra_roots {
+                    let mut matched_ridx: Option<u16> = None;
+                    for (ri, fp) in self.root_places.iter().enumerate() {
+                        if fp.color_idx == p_u8 && fp.did_hold == dh {
+                            let o = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
+                            let mut cells: [u16; 4] = [0; 4];
+                            let mut cidx = 0usize;
+                            for rr in 0..(o.mat_rows as usize) {
+                                let m = o.row_masks[rr];
+                                for cc in 0..4usize {
+                                    if (m & (1u16 << cc)) != 0 && cidx < 4 {
+                                        cells[cidx] = ((fp.norm_i as u16) + (rr as u16)) * 10
+                                            + ((fp.norm_j as u16) + (cc as u16));
+                                        cidx += 1;
+                                    }
+                                }
+                            }
+                            cells.sort_unstable();
+                            let fp_ck = (cells[0] as u64)
+                                | ((cells[1] as u64) << 16)
+                                | ((cells[2] as u64) << 32)
+                                | ((cells[3] as u64) << 48);
+                            if fp_ck == ck {
+                                matched_ridx = Some(ri as u16);
+                                break;
+                            }
+                        }
+                    }
+                    if let Some(ridx) = matched_ridx {
+                        let already_active = active_roots
+                            .iter()
+                            .any(|&(ci, _)| candidates[ci].0 == ridx);
+                        if !already_active {
+                            let ci = if let Some(pos) =
+                                candidates.iter().position(|&(idx, _)| idx == ridx)
+                            {
+                                pos
+                            } else {
+                                let pos = candidates.len();
+                                candidates.push((ridx, best_s1));
+                                pos
+                            };
+                            active_roots.push((ci, best_s1));
+                            injected_root_idxs.push(ridx);
+                        }
+                    }
+                }
+                self.last_math_injected_count = injected_root_idxs.len();
+            }
+
             if active_roots.len() > 1 {
                 let w_cnt = if self.oracle_future_pieces.is_some()
                     && self.oracle_future_holes.is_some()
@@ -2067,9 +2139,13 @@ impl BeamSearcher {
                 candidates.clear();
                 candidates.extend_from_slice(&reranked_list);
                 candidates.extend_from_slice(&rest_list);
+                if !injected_root_idxs.is_empty() && !candidates.is_empty() {
+                    self.last_math_injected_won = injected_root_idxs.contains(&candidates[0].0);
+                }
             }
             self.last_pimc_nodes = nodes_evaluated.saturating_sub(self.last_s1_nodes);
         }
+        self.extra_math_roots.clear();
 
         self.last_top.clear();
         self.last_top_leaves.clear();
