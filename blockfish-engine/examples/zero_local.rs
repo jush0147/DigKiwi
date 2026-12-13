@@ -150,6 +150,11 @@ fn main() {
         let terminal = g == remaining;
         // Public switch only: once no unseen rows remain, F, R and W use Nine Deep.
         let continuing = matches!(arm.as_str(), "R" | "R6" | "W" | "S") && !terminal;
+        #[cfg(feature = "numeric-probe")]
+        if args.iter().any(|v| v == "staged") {
+            assert!(arm == "R6" && !contest && ai.beam_config.ds_skip_discarded);
+            ai.beam_config.staged = continuing;
+        }
         if arm == "R6" {
             ai.beam_config.root_pimc_ds_target = if continuing { 6 } else { 0 };
             assert_eq!(ai.beam_config.root_pimc_prescreen_worlds, 0);

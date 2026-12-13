@@ -37,6 +37,8 @@ pub(crate) fn increment(index: usize, n: u64) {
 pub struct Trace {
     // Candidate/world calls, calls reaching six digs, total locks in best exits.
     six: [usize; 3],
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pilot: Option<[usize; 2]>,
     exact: bool,
     wide: bool,
     depth: usize,
@@ -49,6 +51,11 @@ pub struct Trace {
     started: u64,
     #[serde(skip)]
     previous: usize,
+}
+
+#[cfg(feature = "numeric-probe")]
+pub(crate) fn pilot(before: usize, after: usize) {
+    TRACE.with(|t| t.borrow_mut().pilot = Some([before, after]));
 }
 
 pub(crate) fn six_call() {

@@ -212,6 +212,8 @@ pub struct BeamConfig {
     pub reuse: u8,
     #[cfg(feature = "numeric-probe")]
     pub prior: Option<u32>,
+    #[cfg(feature = "numeric-probe")]
+    pub staged: bool,
     pub root_pimc_nc_steps: usize,
     pub nds_pen: i64,
     pub stage1_weights: Option<EvalWeights>,
@@ -288,6 +290,8 @@ impl Default for BeamConfig {
             reuse: 0,
             #[cfg(feature = "numeric-probe")]
             prior: None,
+            #[cfg(feature = "numeric-probe")]
+            staged: false,
             root_pimc_nc_steps: 0,
             nds_pen: 0,
             stage1_weights: None,
@@ -1620,16 +1624,13 @@ impl BeamSearcher {
                     }
                 }
 
-                let eval_k = fine_roots.len();
-                let mut pimc_scores = vec![0i64; eval_k];
                 let width_fine = cfg.root_pimc_width.max(4);
                 let cvar_pct = cfg.root_pimc_cvar_pct.clamp(-100, 100);
-                for (ai, &(ci, _)) in fine_roots.iter().enumerate() {
+                let mut evaluate = |ci: usize, start: usize, scores: &mut [i64]| {
                     let root_idx = candidates[ci].0;
                     let fp = self.root_places[root_idx as usize];
-                    let mut sum_w: i64 = 0;
-                    let mut w_scores = [0i64; WORLD_CAP];
-                    for w in 0..w_cnt {
+                    for (offset, slot) in scores.iter_mut().enumerate() {
+                        let w = start + offset;
                         let w_seed = world_keys[w];
                         #[cfg(feature = "numeric-probe")]
                         if cfg.root_pimc_ds_target == 6 {
@@ -1655,9 +1656,54 @@ impl BeamSearcher {
                             cfg,
                         );
                         nodes_evaluated += evals;
-                        sum_w += w_sc;
-                        w_scores[w] = w_sc;
+                        *slot = w_sc;
                     }
+                };
+                // Keep the original world order and reuse all four pilot scores.
+                #[cfg(feature = "numeric-probe")]
+                let staged = cfg.staged && fine_roots.len() > 2;
+                #[cfg(not(feature = "numeric-probe"))]
+                let staged = false;
+                let mut pilots = Vec::new();
+                if staged {
+                    assert_eq!((w_cnt, cvar_pct, cfg.root_pimc_ds_target), (16, 25, 6));
+                    let mut ranks = Vec::new();
+                    for &(ci, _) in &fine_roots {
+                        let mut first = [0i64; 4];
+                        evaluate(ci, 0, &mut first);
+                        let mean = first.iter().sum::<i64>() / 4;
+                        ranks.push((3 * mean + first.iter().max().unwrap()) / 4);
+                        pilots.push(first);
+                    }
+                    let mut sorted = ranks.clone();
+                    sorted.sort_unstable();
+                    let cutoff = (sorted[0] + 100).max(sorted[1]);
+                    let mut kept = Vec::new();
+                    for (i, root) in fine_roots.drain(..).enumerate() {
+                        if ranks[i] <= cutoff {
+                            kept.push(root);
+                            pilots[kept.len()-1] = pilots[i];
+                        } else {
+                            #[cfg(feature = "numeric-probe")]
+                            super::numeric_probe::log_scores(candidates[root.0].0, &pilots[i]);
+                        }
+                    }
+                    #[cfg(feature = "numeric-probe")]
+                    super::zero_profile::pilot(ranks.len(), kept.len());
+                    fine_roots = kept;
+                }
+                let eval_k = fine_roots.len();
+                let mut pimc_scores = vec![0i64; eval_k];
+                for (ai, &(ci, _)) in fine_roots.iter().enumerate() {
+                    #[cfg(feature = "numeric-probe")]
+                    let root_idx = candidates[ci].0;
+                    let mut w_scores = [0i64; WORLD_CAP];
+                    let start = if staged {
+                        w_scores[..4].copy_from_slice(&pilots[ai]);
+                        4
+                    } else { 0 };
+                    evaluate(ci, start, &mut w_scores[start..w_cnt]);
+                    let sum_w = w_scores[..w_cnt].iter().sum::<i64>();
                     let mean_sc = sum_w / (w_cnt as i64);
                     #[cfg(feature = "numeric-probe")]
                     super::numeric_probe::log_scores(root_idx, &w_scores[..w_cnt]);
