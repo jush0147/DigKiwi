@@ -1,11 +1,15 @@
 {
-  "job_id": "phase12c-full-path-competition-64s",
-  "example": "wp_phase12c_full_path_competition",
+  "job_id": "phase12d-math3l-mpc-openloop-100l-16g",
+  "example": "wp_phase12d_math3l_100l",
   "features": "block-stacker",
   "shards": [
-    { "shard": "s0", "args": "0 4 4" },
-    { "shard": "s1", "args": "4 4 4" },
-    { "shard": "s2", "args": "8 4 4" },
-    { "shard": "s3", "args": "12 4 4" }
+    { "shard": "s0", "args": "0 2 2" },
+    { "shard": "s1", "args": "2 2 2" },
+    { "shard": "s2", "args": "4 2 2" },
+    { "shard": "s3", "args": "6 2 2" },
+    { "shard": "s4", "args": "8 2 2" },
+    { "shard": "s5", "args": "10 2 2" },
+    { "shard": "s6", "args": "12 2 2" },
+    { "shard": "s7", "args": "14 2 2" }
   ]
 }
