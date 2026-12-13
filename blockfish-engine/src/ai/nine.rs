@@ -161,9 +161,14 @@ impl Nine {
         hand: Option<u8>,
         avail: u8,
     ) -> i64 {
+        let score = self.evaluate(b, b.garbage_rows.into(), hand, avail);
+        Self::reserve_cost(b,reserve_plus_visible,score)
+    }
+
+    #[inline]
+    pub(super) fn reserve_cost(b: &FastBoard, reserve_plus_visible: u16, score: i64) -> i64 {
         let g = u16::from(b.garbage_rows);
         assert!((1..=9).contains(&g) && (g..=SUPPLY).contains(&reserve_plus_visible));
-        let score = self.evaluate(b, g, hand, avail);
         if score >= 5_000_000 {
             score
         } else {

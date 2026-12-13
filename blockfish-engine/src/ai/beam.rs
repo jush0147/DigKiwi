@@ -208,6 +208,8 @@ pub struct BeamConfig {
     pub ds_skip_discarded: bool,
     #[cfg(feature = "numeric-probe")]
     pub ds_extra_setup: bool,
+    #[cfg(feature = "numeric-probe")]
+    pub reuse: u8,
     pub root_pimc_nc_steps: usize,
     pub nds_pen: i64,
     pub stage1_weights: Option<EvalWeights>,
@@ -280,6 +282,8 @@ impl Default for BeamConfig {
             ds_skip_discarded: false,
             #[cfg(feature = "numeric-probe")]
             ds_extra_setup: false,
+            #[cfg(feature = "numeric-probe")]
+            reuse: 0,
             root_pimc_nc_steps: 0,
             nds_pen: 0,
             stage1_weights: None,
@@ -295,6 +299,8 @@ impl Default for BeamConfig {
 
 #[derive(Clone, Copy)]
 struct BeamNode {
+    #[cfg(feature = "numeric-probe")]
+    second: u32,
     board: FastBoard,
     held: Option<u8>,
     q_cursor: u8,
@@ -342,6 +348,8 @@ pub struct BeamSearcher {
     children: Vec<BeamNode>,
     root_places: Vec<FastPlace>,
     unique_root_idxs: Vec<(u16, i64)>,
+    #[cfg(feature = "numeric-probe")]
+    memo: super::numeric_probe::Memo,
     tmp_places: Vec<FastPlace>,
     roll_places: Vec<FastPlace>,
     seen: HashSet<DedupKey, FxBuildHasher>,
@@ -386,6 +394,8 @@ impl BeamSearcher {
             children: Vec::with_capacity(16384),
             root_places: Vec::with_capacity(64),
             unique_root_idxs: Vec::with_capacity(64),
+            #[cfg(feature = "numeric-probe")]
+            memo: Default::default(),
             tmp_places: Vec::with_capacity(64),
             roll_places: Vec::with_capacity(64),
             seen: HashSet::with_capacity_and_hasher(16384, FxBuildHasher::default()),
@@ -551,6 +561,16 @@ impl BeamSearcher {
             return None;
         }
 
+        #[cfg(feature = "numeric-probe")]
+        if cfg.reuse>0 {
+            super::numeric_probe::roots(&self.fst,&self.root_places);
+            if cfg.reuse>=4 {
+                self.memo.rotate(cfg.reuse==4);
+            } else if cfg.reuse>=2 {
+                assert!(cfg.simulate_cheese_spawn && cfg.suppress_finite_shortcuts);
+                self.memo.begin(cfg.nine.as_ref().unwrap(),cfg.reuse==3);
+            }
+        }
         let world_key = rem_g0;
         #[cfg(feature = "zero-profile")]
         let world_key = if cfg.nine.is_some() && cfg.suppress_finite_shortcuts {
@@ -660,6 +680,8 @@ impl BeamSearcher {
             if self.seen.insert(key) {
                 self.unique_root_idxs.push((idx as u16, sc));
                 self.cur_beam.push(BeamNode {
+                    #[cfg(feature = "numeric-probe")]
+                    second: 0,
                     board: b,
                     held,
                     q_cursor: q_cursor as u8,
@@ -761,6 +783,8 @@ impl BeamSearcher {
                     nodes_evaluated += 1;
 
                     self.children.push(BeamNode {
+                        #[cfg(feature = "numeric-probe")]
+                        second: 0,
                         board: b,
                         held,
                         q_cursor: next_qc as u8,
@@ -1159,6 +1183,8 @@ impl BeamSearcher {
                     let root_idx = candidates[ci].0;
                     let target_seeds = cfg.pimc_seed_leaves.clamp(1, 12);
                     let mut seeds = [BeamNode {
+                        #[cfg(feature = "numeric-probe")]
+                        second: 0,
                         board: root_board,
                         held: None,
                         q_cursor: 0,
@@ -2165,6 +2191,8 @@ impl BeamSearcher {
             if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
                 #[cfg(feature = "numeric-probe")]
                 super::numeric_probe::chosen(root_idx);
+                #[cfg(feature = "numeric-probe")]
+                if cfg.reuse>=2 { super::numeric_probe::memo_stats(self.memo.counts); }
                 return Some(BeamResult {
                     best_place: fp,
                     inputs,
@@ -2462,6 +2490,8 @@ impl BeamSearcher {
         let ds0_u = (ds0 as usize).min(target_ds);
         let mut buckets: [Vec<BeamNode>; 10] = Default::default();
         buckets[ds0_u].push(BeamNode {
+            #[cfg(feature = "numeric-probe")]
+            second: 0,
             board: b0,
             held: held0,
             q_cursor: qc0 as u8,
@@ -2610,6 +2640,8 @@ impl BeamSearcher {
                         evals += 1;
 
                         let out_node = BeamNode {
+                            #[cfg(feature = "numeric-probe")]
+                            second: 0,
                             board: b2,
                             held: new_held,
                             q_cursor: next_qc as u8,
@@ -2746,6 +2778,8 @@ impl BeamSearcher {
             }
             let ds_u = (ds as usize).min(target_ds);
             buckets[ds_u].push(BeamNode {
+                #[cfg(feature = "numeric-probe")]
+                second: 0,
                 board: b,
                 held,
                 q_cursor: qc as u8,
@@ -2920,6 +2954,8 @@ impl BeamSearcher {
                             }
 
                             let out_node = BeamNode {
+                                #[cfg(feature = "numeric-probe")]
+                                second: 0,
                                 board: b,
                                 held,
                                 q_cursor: next_qc as u8,
@@ -3263,6 +3299,8 @@ impl BeamSearcher {
 
             self.pimc_beam.clear();
             self.pimc_beam.push(BeamNode {
+                #[cfg(feature = "numeric-probe")]
+                second: 0,
                 board,
                 held: Some(init_hand),
                 q_cursor: 0,
@@ -3317,6 +3355,8 @@ impl BeamSearcher {
                             + (nds_new as i64) * cfg.nds_pen;
                         evals += 1;
                         self.pimc_next.push(BeamNode {
+                            #[cfg(feature = "numeric-probe")]
+                            second: 0,
                             board: b2,
                             held: Some(new_hand),
                             q_cursor: 0,
@@ -3788,6 +3828,8 @@ impl BeamSearcher {
                         - ng_bonus;
                     evals += 1;
                     self.pimc_next.push(BeamNode {
+                        #[cfg(feature = "numeric-probe")]
+                        second: 0,
                         board: b2,
                         held: new_held,
                         q_cursor: node.q_cursor,
@@ -3953,6 +3995,8 @@ impl BeamSearcher {
         let ds0_u = (ds0 as usize).min(target_ds);
         let mut buckets: Vec<Vec<BeamNode>> = vec![Vec::new(); target_ds + 1];
         buckets[ds0_u].push(BeamNode {
+            #[cfg(feature = "numeric-probe")]
+            second: 0,
             board: b0,
             held: held0,
             q_cursor: qc0 as u8,
@@ -4148,13 +4192,29 @@ impl BeamSearcher {
 
                         let in_hand2 = Self::hand_piece(new_held, next_qc, world_q);
                         let avail2 = Self::avail_mask_from_q(new_held, next_qc, world_q, end_bag);
+                        #[cfg(feature = "numeric-probe")]
+                        if cfg.reuse>=4 && np<=4 {
+                            self.memo.observe(b2,in_hand2,avail2);
+                        }
+                        #[cfg(feature = "numeric-probe")]
+                        let value = if matches!(cfg.reuse,2|3) && np<=4 {
+                            self.memo.score(b2,rem2,in_hand2,avail2)
+                        } else {
+                            Self::eval_state(&b2, rem2, in_hand2, avail2, cfg)
+                        };
+                        #[cfg(not(feature = "numeric-probe"))]
+                        let value = Self::eval_state(&b2, rem2, in_hand2, avail2, cfg);
                         let sc = (np as i64) * 100
                             + (nds_new as i64) * cfg.nds_pen
-                            + Self::eval_state(&b2, rem2, in_hand2, avail2, cfg)
+                            + value
                             - ng_bonus;
                         evals += 1;
 
                         let out_node = BeamNode {
+                            #[cfg(feature = "numeric-probe")]
+                            second: if cfg.reuse>0 && np==2 {
+                                super::numeric_probe::action(&self.fst,fp)
+                            } else { node.second },
                             board: b2,
                             held: new_held,
                             q_cursor: next_qc as u8,
@@ -4211,6 +4271,8 @@ impl BeamSearcher {
                 let best = &buckets[target_ds][0];
                 assert_eq!(rem_g0 - best.rem_garbage, 6);
                 super::zero_profile::six_exit(best.first_idx as usize);
+                #[cfg(feature = "numeric-probe")]
+                if cfg.reuse>0 { super::numeric_probe::continuation(best.second); }
             }
             if allow_rollout && cfg.rollout_top_k > 0 {
                 let check_k = buckets[target_ds].len().min(2);
@@ -4483,6 +4545,8 @@ impl BeamSearcher {
 
         self.pimc_beam.clear();
         self.pimc_beam.push(BeamNode {
+            #[cfg(feature = "numeric-probe")]
+            second: 0,
             board: b0,
             held: held0,
             q_cursor: qc0 as u8,
@@ -4608,6 +4672,8 @@ impl BeamSearcher {
                         let max_h = *col_h.iter().max().unwrap() as i64;
                         let center_max_h = col_h[3..=6].iter().copied().max().unwrap() as i64;
                         let child_node = BeamNode {
+                            #[cfg(feature = "numeric-probe")]
+                            second: 0,
                             board: b2,
                             held: new_held,
                             q_cursor: next_qc as u8,
@@ -4837,6 +4903,8 @@ impl BeamSearcher {
                     evals += 1;
 
                     self.pimc_next.push(BeamNode {
+                        #[cfg(feature = "numeric-probe")]
+                        second: 0,
                         board: b2,
                         held: new_held,
                         q_cursor: next_qc as u8,

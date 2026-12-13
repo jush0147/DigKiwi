@@ -53,6 +53,12 @@ fn main() {
     let batch = args.iter().find_map(|s| s.strip_prefix("batch=").map(|v| v.parse::<u64>().unwrap()));
     #[cfg(feature = "numeric-probe")]
     if batch.is_some() { assert!(probe && matches!(arm.as_str(), "R" | "R6" | "S") && numeric.is_none()); }
+    #[cfg(feature = "numeric-probe")]
+    let reuse = args.iter().find_map(|s| s.strip_prefix("reuse=").map(|v| v.parse::<u8>().unwrap()));
+    #[cfg(feature = "numeric-probe")]
+    if let Some(m) = reuse {
+        assert!(arm=="R6" && batch==Some(0) && matches!(m,1|2|3|5));
+    }
     let reactive = args.iter().skip(2).any(|s| s == "react");
     let mut reference = Vec::new();
     if probe {
@@ -195,6 +201,12 @@ fn main() {
         let sampled = if numeric.is_some() { [24, 60, 96].contains(&turn) } else { sampled };
         #[cfg(feature = "numeric-probe")]
         let sampled = if batch.is_some() { turn < 144 && turn % 12 == 0 } else { sampled };
+        #[cfg(feature = "numeric-probe")]
+        let sampled = if let Some(mode) = reuse {
+            // Six blocks of three consecutive decisions. Reset between blocks.
+            ai.beam_config.reuse = if matches!(mode,3|5) && turn%24==0 { mode-1 } else { mode };
+            turn<144 && turn%24<3
+        } else { sampled };
         let mut inputs = Vec::new();
         if sampled {
             let ctx = GameContext {

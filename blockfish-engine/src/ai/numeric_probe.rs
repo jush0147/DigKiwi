@@ -132,3 +132,110 @@ pub(crate) fn fallback(partial: [Option<i64>; 6]) {
         });
     }
 }
+
+// Research only. Store exact model outputs, never a subtree score or an action.
+use super::fast::{FastBoard, FastPlace, FastShapeTable};
+use super::nine::Nine;
+use std::sync::Arc;
+
+#[derive(Clone)]
+struct Entry {
+    key: (FastBoard, Option<u8>, u8),
+    score: i64,
+    epoch: usize,
+}
+
+type KeySet = std::collections::HashSet<(FastBoard, Option<u8>, u8), std::hash::BuildHasherDefault<super::beam::FxHasher>>;
+
+#[derive(Default)]
+pub(super) struct Memo {
+    model: Option<Arc<Nine>>,
+    slots: Vec<Option<Entry>>,
+    epoch: usize,
+    pub counts: [usize; 3],
+    current: KeySet,
+    previous: KeySet,
+}
+
+impl Memo {
+    pub fn begin(&mut self, net: &Arc<Nine>, carry: bool) {
+        if self.slots.is_empty() {
+            self.slots.resize(16384, None);
+        }
+        if !carry || !self.model.as_ref().map_or(false, |m| Arc::ptr_eq(m,net)) {
+            self.slots.fill(None);
+            self.model = Some(net.clone());
+        }
+        self.epoch += 1;
+        self.counts = [0; 3];
+    }
+
+    pub fn rotate(&mut self, reset: bool) {
+        std::mem::swap(&mut self.previous, &mut self.current);
+        self.current.clear();
+        if reset { self.previous.clear(); }
+        self.counts = [0; 3];
+    }
+
+    pub fn observe(&mut self, b: FastBoard, hand: Option<u8>, avail: u8) {
+        self.counts[0] += 1;
+        let key = (b,hand,avail);
+        if self.current.insert(key) {
+            self.counts[1] += 1;
+            self.counts[2] += usize::from(self.previous.contains(&key));
+        }
+    }
+
+    #[inline]
+    pub fn score(&mut self, board: FastBoard, rem: u16, hand: Option<u8>, avail: u8) -> i64 {
+        let key = (board, hand, avail);
+        let mut h = super::beam::FxHasher::default();
+        key.hash(&mut h);
+        let index = (h.finish() >> 50) as usize;
+        self.counts[0] += 1;
+        let slot = &mut self.slots[index];
+        if let Some(e) = slot {
+            if e.key == key {
+                self.counts[if e.epoch == self.epoch { 1 } else { 2 }] += 1;
+                e.epoch = self.epoch;
+                return Nine::reserve_cost(&board,rem,e.score);
+            }
+        }
+        let score = self.model.as_ref().unwrap().evaluate(&board,board.garbage_rows.into(),hand,avail);
+        *slot = Some(Entry { key, score, epoch:self.epoch });
+        Nine::reserve_cost(&board,rem,score)
+    }
+}
+
+// Unique within the same piece set / next observation. Use normalized shape
+// identity so equivalent rotations refer to the same occupied cells.
+pub(super) fn action(fst: &FastShapeTable, fp: FastPlace) -> u32 {
+    let mat = fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize].local_mat_idx;
+    assert!(fp.norm_i>=0 && fp.norm_i<36 && fp.norm_j>=0 && fp.norm_j<10 && mat<4);
+    ((((fp.color_idx as u32 * 2 + fp.did_hold as u32)*4 + mat as u32)*36
+        + fp.norm_i as u32)*10 + fp.norm_j as u32)+1
+}
+
+pub(super) fn roots(fst: &FastShapeTable, places: &[FastPlace]) {
+    if BATCH.with(Cell::get).is_some() {
+        RECORD.with(|v| v.borrow_mut()["roots"] =
+            json!(places.iter().map(|&p| action(fst,p)).collect::<Vec<_>>()));
+    }
+}
+
+pub(super) fn continuation(second: u32) {
+    if BATCH.with(Cell::get).is_some() {
+        let (root,world) = POSITION.with(Cell::get);
+        RECORD.with(|r| {
+            let mut v = r.borrow_mut();
+            if v["next"].is_null() {
+                v["next"] = json!([]);
+            }
+            v["next"].as_array_mut().unwrap().push(json!([root,world,second]));
+        });
+    }
+}
+
+pub(super) fn memo_stats(counts: [usize;3]) {
+    RECORD.with(|r| r.borrow_mut()["cache"] = json!(counts));
+}
