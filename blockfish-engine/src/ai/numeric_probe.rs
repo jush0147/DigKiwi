@@ -290,3 +290,17 @@ mod reuse_tests {
         assert_eq!(m.score(b, SUPPLY - 1, None, 1), 5_000_000);
     }
 }
+
+#[cfg(feature = "route-probe")]
+pub(super) fn prefix(path: [u16; 5], locks: u16) {
+    if BATCH.with(Cell::get).is_some() {
+        let (root, world) = POSITION.with(Cell::get);
+        RECORD.with(|r| {
+            let mut v = r.borrow_mut();
+            if v["prefix"].is_null() {
+                v["prefix"] = json!([]);
+            }
+            v["prefix"].as_array_mut().unwrap().push(json!([root, world, path, locks]));
+        });
+    }
+}

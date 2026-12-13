@@ -313,6 +313,9 @@ impl Default for BeamConfig {
 struct BeamNode {
     #[cfg(feature = "numeric-probe")]
     second: u32,
+    // Offline only. Normalized placements at locks 2 through 6.
+    #[cfg(feature = "route-probe")]
+    prefix: [u16; 5],
     board: FastBoard,
     held: Option<u8>,
     q_cursor: u8,
@@ -694,6 +697,8 @@ impl BeamSearcher {
                 self.cur_beam.push(BeamNode {
                     #[cfg(feature = "numeric-probe")]
                     second: 0,
+                    #[cfg(feature = "route-probe")]
+                    prefix: [0; 5],
                     board: b,
                     held,
                     q_cursor: q_cursor as u8,
@@ -797,6 +802,8 @@ impl BeamSearcher {
                     self.children.push(BeamNode {
                         #[cfg(feature = "numeric-probe")]
                         second: 0,
+                        #[cfg(feature = "route-probe")]
+                        prefix: [0; 5],
                         board: b,
                         held,
                         q_cursor: next_qc as u8,
@@ -1197,6 +1204,8 @@ impl BeamSearcher {
                     let mut seeds = [BeamNode {
                         #[cfg(feature = "numeric-probe")]
                         second: 0,
+                        #[cfg(feature = "route-probe")]
+                        prefix: [0; 5],
                         board: root_board,
                         held: None,
                         q_cursor: 0,
@@ -2571,6 +2580,8 @@ impl BeamSearcher {
         buckets[ds0_u].push(BeamNode {
             #[cfg(feature = "numeric-probe")]
             second: 0,
+            #[cfg(feature = "route-probe")]
+            prefix: [0; 5],
             board: b0,
             held: held0,
             q_cursor: qc0 as u8,
@@ -2721,6 +2732,8 @@ impl BeamSearcher {
                         let out_node = BeamNode {
                             #[cfg(feature = "numeric-probe")]
                             second: 0,
+                            #[cfg(feature = "route-probe")]
+                            prefix: [0; 5],
                             board: b2,
                             held: new_held,
                             q_cursor: next_qc as u8,
@@ -2859,6 +2872,8 @@ impl BeamSearcher {
             buckets[ds_u].push(BeamNode {
                 #[cfg(feature = "numeric-probe")]
                 second: 0,
+                #[cfg(feature = "route-probe")]
+                prefix: [0; 5],
                 board: b,
                 held,
                 q_cursor: qc as u8,
@@ -3035,6 +3050,8 @@ impl BeamSearcher {
                             let out_node = BeamNode {
                                 #[cfg(feature = "numeric-probe")]
                                 second: 0,
+                                #[cfg(feature = "route-probe")]
+                                prefix: [0; 5],
                                 board: b,
                                 held,
                                 q_cursor: next_qc as u8,
@@ -3380,6 +3397,8 @@ impl BeamSearcher {
             self.pimc_beam.push(BeamNode {
                 #[cfg(feature = "numeric-probe")]
                 second: 0,
+                #[cfg(feature = "route-probe")]
+                prefix: [0; 5],
                 board,
                 held: Some(init_hand),
                 q_cursor: 0,
@@ -3436,6 +3455,8 @@ impl BeamSearcher {
                         self.pimc_next.push(BeamNode {
                             #[cfg(feature = "numeric-probe")]
                             second: 0,
+                            #[cfg(feature = "route-probe")]
+                            prefix: [0; 5],
                             board: b2,
                             held: Some(new_hand),
                             q_cursor: 0,
@@ -3909,6 +3930,8 @@ impl BeamSearcher {
                     self.pimc_next.push(BeamNode {
                         #[cfg(feature = "numeric-probe")]
                         second: 0,
+                        #[cfg(feature = "route-probe")]
+                        prefix: [0; 5],
                         board: b2,
                         held: new_held,
                         q_cursor: node.q_cursor,
@@ -4076,6 +4099,8 @@ impl BeamSearcher {
         buckets[ds0_u].push(BeamNode {
             #[cfg(feature = "numeric-probe")]
             second: 0,
+            #[cfg(feature = "route-probe")]
+            prefix: [0; 5],
             board: b0,
             held: held0,
             q_cursor: qc0 as u8,
@@ -4294,6 +4319,16 @@ impl BeamSearcher {
                             second: if cfg.reuse>0 && np==2 {
                                 super::numeric_probe::action(&self.fst,fp)
                             } else { node.second },
+                            #[cfg(feature = "route-probe")]
+                            prefix: {
+                                use std::convert::TryFrom;
+                                let mut path = node.prefix;
+                                if cfg.reuse > 0 && (2..=6).contains(&np) {
+                                    let key = super::numeric_probe::action(&self.fst, fp);
+                                    path[np as usize - 2] = u16::try_from(key).unwrap();
+                                }
+                                path
+                            },
                             board: b2,
                             held: new_held,
                             q_cursor: next_qc as u8,
@@ -4352,6 +4387,10 @@ impl BeamSearcher {
                 super::zero_profile::six_exit(best.first_idx as usize);
                 #[cfg(feature = "numeric-probe")]
                 if cfg.reuse>0 { super::numeric_probe::continuation(best.second); }
+                #[cfg(feature = "route-probe")]
+                if cfg.reuse > 0 {
+                    super::numeric_probe::prefix(best.prefix, best.first_idx);
+                }
             }
             if allow_rollout && cfg.rollout_top_k > 0 {
                 let check_k = buckets[target_ds].len().min(2);
@@ -4626,6 +4665,8 @@ impl BeamSearcher {
         self.pimc_beam.push(BeamNode {
             #[cfg(feature = "numeric-probe")]
             second: 0,
+            #[cfg(feature = "route-probe")]
+            prefix: [0; 5],
             board: b0,
             held: held0,
             q_cursor: qc0 as u8,
@@ -4753,6 +4794,8 @@ impl BeamSearcher {
                         let child_node = BeamNode {
                             #[cfg(feature = "numeric-probe")]
                             second: 0,
+                            #[cfg(feature = "route-probe")]
+                            prefix: [0; 5],
                             board: b2,
                             held: new_held,
                             q_cursor: next_qc as u8,
@@ -4984,6 +5027,8 @@ impl BeamSearcher {
                     self.pimc_next.push(BeamNode {
                         #[cfg(feature = "numeric-probe")]
                         second: 0,
+                        #[cfg(feature = "route-probe")]
+                        prefix: [0; 5],
                         board: b2,
                         held: new_held,
                         q_cursor: next_qc as u8,

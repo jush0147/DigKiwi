@@ -49,29 +49,35 @@ def inspect(events,arm):
             assert t["terminal"]==(t["remaining"]==g)
             # Reuse finite C's branch checks on the planner's local task.
             checked = dict(t,g=local,remaining=local,terminal=True)
-        stats = Counter(single_count(checked,{"A":"A","R":"R","R6":"R","U":"R","P":"R","W":"R","S":"R","F":"B"}.get(arm,"C")))
+        stats = Counter(single_count(checked,{"A":"A","R":"R","R6":"R","U":"R","P":"R","G":"R","W":"R","S":"R","F":"B"}.get(arm,"C")))
         if arm!="A":
             assert stats["mlp"]==stats["linear"]==0
         del stats["mlp"],stats["linear"]
         stats.update(digs=digs,refill=out["refill"],cap=out["cap"],
                      skims=out["lines"]-digs,blank=int(not out["lines"]),
                      refill_turn=int(out["refill"]>0),terminal_locks=int(t["terminal"]))
-        if panel in ("six","handover","staged"):
+        if panel in ("six","handover","staged","guard"):
             assert t["world_count"]==16 and t["world_width"]==36 and "cut" not in t
-            enabled = arm in ("R6","U","P") and not t["terminal"]
+            enabled = arm in ("R6","U","P","G") and not t["terminal"]
             assert t.get("target",0)==6*enabled
             calls,hits,locks=t["profile"]["six"]
             assert calls>=hits>=0 and locks>=6*hits
             assert (calls>0)==(enabled and bool(stats["pimc"]))
             stats.update(six_calls=calls,six_hits=hits,six_locks=locks)
-        if panel=="staged":
+        if panel in ("staged","guard"):
             pilot=t["profile"].get("pilot")
-            if arm=="P" and calls>32:
+            if arm in ("P","G") and calls>32:
                 before,after=pilot
                 assert 2<=after<=before and before>2 and calls==before*4+after*12
             else:
                 assert pilot is None and calls%16==0
                 before=after=calls//16
+            if panel=="guard":
+                rescue=t["profile"].get("rescue")
+                assert (rescue is not None)==(arm=="G" and pilot is not None)
+                if rescue:
+                    assert after>=3
+                stats.update(rescues=int(bool(rescue)))
             stats.update(candidates=before,completed=after,saved_calls=12*(before-after),
                          screened=int(pilot is not None),reduced=int(before>after))
         if panel=="handover":
@@ -140,7 +146,7 @@ def main():
         for arm in arms:
             with gzip.open(folder/"raw"/f"{i:02}-{arm}.gz") as f:
                 events = list(map(json.loads,f))
-            assert events[0]["args"]==[key(i),"100","0","zero","R6" if arm in ("U","P") else arm]
+            assert events[0]["args"]==[key(i),"100","0","zero","R6" if arm in ("U","P","G") else arm]
             stream,garbage,total,steps = inspect(events,arm)
             streams.append(stream)
             holes.append(garbage)
@@ -196,11 +202,13 @@ def main():
         for a in ("R",challenger):
             assert all(r["refills_simulated"]>0 and r["pimc"]>0 and r["exact"]==r["terminal_locks"]
                        for r in table[a])
-    elif panel in ("six","handover","staged"):
+    elif panel in ("six","handover","staged","guard"):
         pairs = (("R6","R"),)
         if panel!="six":
             extra = "U" if panel=="handover" else "P"
             pairs = ((extra,"R6"),(extra,"R")) + pairs
+        if panel=="guard":
+            pairs = (("G","R6"),("G","P"),("G","R")) + pairs
         assert all(r["refills_simulated"]>0 and r["pimc"]>0 and r["exact"]==r["terminal_locks"]
                    for r in games)
         assert all(r["six_hits"]>0 for r in table["R6"])
