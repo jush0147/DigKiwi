@@ -216,6 +216,8 @@ pub struct BeamConfig {
     pub stratify_reserve: bool,
     /// Apply reserve diversity inside intermediate sampled-world layers.
     pub world_reserve: bool,
+    #[cfg(feature = "research-profile")]
+    pub access_reserve: bool,
     /// Offline paired experiment, restrict the root only. None keeps both actions.
     #[cfg(feature = "research-profile")]
     pub root_hold_filter: Option<bool>,
@@ -299,6 +301,8 @@ impl Default for BeamConfig {
             stratify_rem_g: false,
             stratify_reserve: false,
             world_reserve: false,
+            #[cfg(feature = "research-profile")]
+            access_reserve: false,
             #[cfg(feature = "research-profile")]
             root_hold_filter: None,
             pimc_seed_leaves: 3,
@@ -4492,6 +4496,62 @@ impl BeamSearcher {
         super::search_profile::branches(|b| b.world_promotions += displaced);
     }
 
+    // Only the grouping pass looks at two holes. The task and evaluation
+    // still include the entire board. Distinct occupancy need not imply reachability.
+    #[cfg(feature = "research-profile")]
+    fn trim_access(&mut self, width: usize) {
+        if self.pimc_beam.len() <= width {
+            return;
+        }
+        let mut keys = Vec::with_capacity(width);
+        let mut selected = vec![false; self.pimc_beam.len()];
+        for (i, node) in self.pimc_beam.iter().enumerate() {
+            let b = &node.board;
+            let g = b.garbage_rows as usize;
+            let mut cells = 0u32;
+            for k in 0..g.min(2) {
+                let hole = (!b.row(g - 1 - k) & 1023).trailing_zeros();
+                if hole < 10 {
+                    for y in 0..2 {
+                        let mask = ((b.row(g + y) as u32) << 1) | 1;
+                        cells = (cells << 3) | ((mask >> hole) & 7);
+                    }
+                }
+            }
+            let key = (node.rem_garbage, node.held, cells);
+            if !keys.contains(&key) {
+                keys.push(key);
+                selected[i] = true;
+                if keys.len() >= (3 * width / 4).max(1) {
+                    break;
+                }
+            }
+        }
+        let promoted = selected[width..].iter().filter(|&&v| v).count();
+        super::search_profile::branches(|b| b.world_promotions += promoted);
+        let mut free = width - keys.len();
+        let mut flags = selected.into_iter();
+        self.pimc_beam.retain(|_| {
+            if flags.next().unwrap() {
+                true
+            } else if free > 0 {
+                free -= 1;
+                true
+            } else {
+                false
+            }
+        });
+        debug_assert_eq!(self.pimc_beam.len(), width);
+    }
+
+    fn trim_sampled(&mut self, width: usize, rem_g0: u16, _cfg: &BeamConfig) {
+        #[cfg(feature = "research-profile")]
+        if _cfg.access_reserve {
+            return self.trim_access(width);
+        }
+        self.trim_world_reserves(width, rem_g0);
+    }
+
     fn root_pimc_eval_world(
         &mut self,
         root_board: &FastBoard,
@@ -4898,7 +4958,7 @@ impl BeamSearcher {
                     }
                 }
                 if diversify {
-                    self.trim_world_reserves(width, rem_g0);
+                    self.trim_sampled(width, rem_g0, cfg);
                 }
                 continue;
             }
@@ -5020,7 +5080,7 @@ impl BeamSearcher {
                 }
             }
             if diversify {
-                self.trim_world_reserves(width, rem_g0);
+                self.trim_sampled(width, rem_g0, cfg);
             }
         }
 
@@ -5258,6 +5318,34 @@ mod test {
     use super::*;
     use crate::{shape::srs, StackerExt};
     use block_stacker::{Config as BSConfig, Ruleset, Stacker};
+
+    #[cfg(feature = "research-profile")]
+    #[test]
+    fn access_reserve_sees_second_hole_and_hold() {
+        let mut search = BeamSearcher::new(&srs());
+        for i in 0..8 {
+            let mut board = FastBoard::empty();
+            board.rows = 3;
+            board.garbage_rows = 2;
+            board.data[0] = u16::MAX ^ 1;
+            board.data[1] = u16::MAX ^ (1 << 9);
+            // Differences far from both holes do not consume a quota.
+            board.data[2] = 0xfc00 | if i == 5 { 1 } else { 1 << (2 + i % 5) };
+            search.pimc_beam.push(BeamNode {
+                board,
+                held: if i == 6 { Some(1) } else { None },
+                q_cursor: 2,
+                rem_garbage: 2,
+                nds_used: 0,
+                no_g_moves: 0,
+                first_idx: i,
+                score: 1,
+            });
+        }
+        search.trim_access(4);
+        let ids: Vec<_> = search.pimc_beam.iter().map(|ch| ch.first_idx).collect();
+        assert_eq!(ids, [0, 1, 5, 6]);
+    }
 
     #[test]
     fn sampled_reserves_preserve_width_and_order_with_tied_scores() {

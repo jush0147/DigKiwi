@@ -1,0 +1,29 @@
+[
+  {
+    "seed": 14017001002,
+    "world": 0,
+    "first": 3,
+    "rem": 9,
+    "base": [
+      "CW",
+      "CW",
+      "Right",
+      "CCW",
+      "HD"
+    ],
+    "alt": [
+      "Hold",
+      "CW",
+      "CW",
+      "Right",
+      "CCW",
+      "Rot180",
+      "Right",
+      "HD"
+    ],
+    "promotions": 305,
+    "rejoin": 11,
+    "exit_equal": true,
+    "delta": 0
+  }
+]

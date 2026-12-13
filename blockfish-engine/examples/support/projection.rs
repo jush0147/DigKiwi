@@ -107,7 +107,10 @@ pub(super) fn run(model: Arc<SpatialValueModel>) {
 
 fn policy(model: Arc<SpatialValueModel>, name: &str) -> FastAI {
     let mut cfg = search_config(model, "screen");
-    if name != "screen" {
+    if name == "access" {
+        cfg.world_reserve = true;
+        cfg.access_reserve = true;
+    } else if name != "screen" {
         cfg.root_pimc_worlds = 0;
     }
     if name == "plain160" {
@@ -178,11 +181,23 @@ fn paired(req: Value, mut live: Stacker, model: Arc<SpatialValueModel>) {
     shadow.stop_garbage_refill();
     let mut ai = policy(model.clone(), req["arm"].as_str().unwrap());
     let mut finite = vec![];
+    let mut traces = vec![];
     let mut added = vec![];
     while shadow.garbage_rows() > 0 {
         assert!(finite.len() < 45);
         let rem = shadow.garbage_rows();
-        let t = advance(&mut shadow, &mut bag, &mut ai, &shapes, rem);
+        let t = if req["trace_scores"] == true {
+            let (turn, trace) = search_profile::trace_roots(|| {
+                advance(&mut shadow, &mut bag, &mut ai, &shapes, rem)
+            });
+            let scores: Vec<_> = trace.world_scores.into_iter().map(|(fp, pre, scores)| {
+                (fp.color_idx, fp.did_hold, fp.tf, fp.norm_i, fp.norm_j, pre, scores)
+            }).collect();
+            traces.push((turn.inputs.clone(), scores));
+            turn
+        } else {
+            advance(&mut shadow, &mut bag, &mut ai, &shapes, rem)
+        };
         let prev = live.garbage_spawned();
         assert_eq!(
             lock(&mut live, json!(t.inputs).as_array().unwrap(), None),
@@ -201,6 +216,10 @@ fn paired(req: Value, mut live: Stacker, model: Arc<SpatialValueModel>) {
         finite.push(t);
     }
     let exit = observe(&live, &live.snapshot().unwrap(), &bag);
+    if req["trace_scores"] == true {
+        println!("{}", serde_json::to_string(&traces).unwrap());
+        return;
+    }
     let mut continuation = vec![];
     let mut dug = 0;
     while dug < 10 && req["finite_only"] != true {
