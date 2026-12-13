@@ -943,11 +943,20 @@ fn finite_value_game(args: &[String], baseline: Arc<SpatialValueModel>) {
     );
 }
 
+#[cfg(feature = "research-profile")]
+#[path = "support/projection.rs"]
+mod projection;
+
 fn main() {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").expect("load BC-4");
     model.prepare_fast();
     let model = Arc::new(model);
+    #[cfg(feature = "research-profile")]
+    if args.first().map(String::as_str) == Some("--projection") {
+        projection::run(model);
+        return;
+    }
     #[cfg(feature = "research-profile")]
     if args.first().map(String::as_str) == Some("--9l-teacher") {
         finite9_teacher::collect(&args, model);
