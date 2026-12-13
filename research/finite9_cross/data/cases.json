@@ -1,0 +1,209 @@
+[
+  {
+    "i": 16,
+    "observation": {
+      "bag_mask": 98,
+      "board_bottom_up": [
+        "GG.GGGGGGG",
+        ".GGGGGGGGG",
+        "GGGGGGGG.G",
+        "GGGG.GGGGG",
+        "GG.GGGGGGG",
+        "SS.LLLZZTT",
+        "S......ZT."
+      ],
+      "current_and_next_five": "JITSZI",
+      "deadline": "          ",
+      "garbage": 5,
+      "hold": "O",
+      "revealed": 11,
+      "spawned": 9
+    },
+    "S": {
+      "cells": [
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "piece": "O",
+      "use_hold": true
+    },
+    "C": {
+      "cells": [
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "piece": "O",
+      "use_hold": true
+    },
+    "preferred": "C"
+  },
+  {
+    "i": 18,
+    "observation": {
+      "bag_mask": 120,
+      "board_bottom_up": [
+        "GGGG.GGGGG",
+        "GG.GGGGGGG",
+        "G.GGGGGGGG",
+        "GG.GGGGGGG",
+        "GGGGGG.GGG",
+        "GG.GGGGGGG",
+        "GGGG.GGGGG",
+        "GGGGG.GGGG",
+        "G.GGGGGGGG",
+        "...ZZ.OOII",
+        "......OOIL",
+        "......OOIL",
+        "......OOLL"
+      ],
+      "current_and_next_five": "TSJIOT",
+      "deadline": "          ",
+      "garbage": 9,
+      "hold": "Z",
+      "revealed": 94,
+      "spawned": 49
+    },
+    "S": {
+      "cells": [
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          0
+        ]
+      ],
+      "piece": "T",
+      "use_hold": false
+    },
+    "C": {
+      "cells": [
+        [
+          9,
+          2
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          11,
+          2
+        ]
+      ],
+      "piece": "T",
+      "use_hold": false
+    },
+    "preferred": "S"
+  },
+  {
+    "i": 23,
+    "observation": {
+      "bag_mask": 59,
+      "board_bottom_up": [
+        "GGG.GGGGGG",
+        "GG.GGGGGGG",
+        "GGGGG.GGGG",
+        "GG.GGGGGGG",
+        "GGG.GGGGGG",
+        ".GGGGGGGGG",
+        "GGGGGGGG.G",
+        "OOLJZZSS.L",
+        "......SS..",
+        "......S..."
+      ],
+      "current_and_next_five": "OJTILT",
+      "deadline": "          ",
+      "garbage": 7,
+      "hold": "Z",
+      "revealed": 128,
+      "spawned": 69
+    },
+    "S": {
+      "cells": [
+        [
+          10,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          7
+        ]
+      ],
+      "piece": "O",
+      "use_hold": false
+    },
+    "C": {
+      "cells": [
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ]
+      ],
+      "piece": "O",
+      "use_hold": false
+    },
+    "preferred": "C"
+  }
+]

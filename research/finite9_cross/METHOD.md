@@ -29,15 +29,19 @@ cd research/finite9_cross
 python3 test_cross.py
 python3 analyze.py | diff -u data/results.json -
 python3 stability.py | diff -u data/stability.json -
+python3 held.py | diff -u data/held.json -
 python3 verify.py
 ```
 
-全量重跑請另用乾淨副本，避免覆寫資料或混入舊批次。先清空副本的 data 資料夾內容，再執行以下指令。CPU 門檻受主機影響，批數和時間可能不同。verify.py 依本批前兩題的實際分歧情況重播。
+全量重跑請另用乾淨副本，避免覆寫資料或混入舊批次。先清空副本的 data 資料夾內容，再執行以下指令。CPU 門檻受主機影響，批數和時間可能不同。追加驗證需要主批至少完成 24 題。verify.py 依本批前兩題的實際分歧情況重播。
 
 ```sh
 set -eo pipefail
 python3 trial.py | tee data/cpu.txt
 python3 analyze.py >data/results.json
 python3 stability.py >data/stability.json
+python3 held.py run | tee data/held_cpu.txt
+python3 held.py >data/held.json
+python3 cases.py
 python3 verify.py | tee data/replay.txt
 ```

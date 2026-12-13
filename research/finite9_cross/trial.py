@@ -21,8 +21,8 @@ def request(i, roll):
                 cross_worlds=[14627001001+4*i+j for j in range(4)])
 
 
-def call(req):
-    limit = 100 if 'roll' in req else 45
+def call(req, limit=None):
+    limit = limit or (100 if "roll" in req else 45)
     return json.loads(subprocess.check_output([
         'prlimit', f'--cpu={limit}:{limit}', '--', ROOT/'target/release/examples/full_cheese',
         '--projection'], input=json.dumps(req), text=True, cwd=ROOT, timeout=350))
@@ -42,9 +42,11 @@ def check_obs(v, pieces, holes):
     assert all(holes[j]!=holes[j-1] for j in holes if j-1 in holes)
 
 
-def validate(row):
+def validate(row, offset=0):
     i,g = row['i'],row['game']
-    assert row['request']==request(i,row['roll'])
+    expected=request(i,row["roll"])
+    expected["cross_worlds"]=[v+offset for v in expected["cross_worlds"]]
+    assert row["request"]==expected
     assert g['entry']['garbage']==9 and g['entry']['spawned']-9>=source(i)['stage']
     logs, prefix = g['decisions'], g['prefix']
     k=len(prefix)
