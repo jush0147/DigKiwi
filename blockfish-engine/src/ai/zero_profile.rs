@@ -39,6 +39,8 @@ pub struct Trace {
     six: [usize; 3],
     #[serde(skip_serializing_if = "Option::is_none")]
     pilot: Option<[usize; 2]>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    rescue: Option<bool>,
     exact: bool,
     wide: bool,
     depth: usize,
@@ -51,6 +53,11 @@ pub struct Trace {
     started: u64,
     #[serde(skip)]
     previous: usize,
+}
+
+#[cfg(feature = "numeric-probe")]
+pub(crate) fn rescue(value: bool) {
+    TRACE.with(|t| t.borrow_mut().rescue = Some(value));
 }
 
 #[cfg(feature = "numeric-probe")]

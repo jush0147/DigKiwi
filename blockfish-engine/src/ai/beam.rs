@@ -214,6 +214,8 @@ pub struct BeamConfig {
     pub prior: Option<u32>,
     #[cfg(feature = "numeric-probe")]
     pub staged: bool,
+    #[cfg(feature = "numeric-probe")]
+    pub protect_first: bool,
     pub root_pimc_nc_steps: usize,
     pub nds_pen: i64,
     pub stage1_weights: Option<EvalWeights>,
@@ -292,6 +294,8 @@ impl Default for BeamConfig {
             prior: None,
             #[cfg(feature = "numeric-probe")]
             staged: false,
+            #[cfg(feature = "numeric-probe")]
+            protect_first: false,
             root_pimc_nc_steps: 0,
             nds_pen: 0,
             stage1_weights: None,
@@ -1678,9 +1682,17 @@ impl BeamSearcher {
                     let mut sorted = ranks.clone();
                     sorted.sort_unstable();
                     let cutoff = (sorted[0] + 100).max(sorted[1]);
+                    #[cfg(feature = "numeric-probe")]
+                    let rescue = cfg.protect_first && ranks[0] > cutoff;
+                    #[cfg(not(feature = "numeric-probe"))]
+                    let rescue = false;
+                    #[cfg(feature = "numeric-probe")]
+                    if cfg.protect_first {
+                        super::zero_profile::rescue(rescue);
+                    }
                     let mut kept = Vec::new();
                     for (i, root) in fine_roots.drain(..).enumerate() {
-                        if ranks[i] <= cutoff {
+                        if ranks[i] <= cutoff || (i == 0 && rescue) {
                             kept.push(root);
                             pilots[kept.len()-1] = pilots[i];
                         } else {

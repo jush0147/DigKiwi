@@ -154,6 +154,7 @@ fn main() {
         if args.iter().any(|v| v == "staged") {
             assert!(arm == "R6" && !contest && ai.beam_config.ds_skip_discarded);
             ai.beam_config.staged = continuing;
+            ai.beam_config.protect_first = continuing && args.iter().any(|v| v == "protect-first");
         }
         if arm == "R6" {
             ai.beam_config.root_pimc_ds_target = if continuing { 6 } else { 0 };
