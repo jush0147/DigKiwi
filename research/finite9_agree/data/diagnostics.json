@@ -1,0 +1,3483 @@
+{
+  "dev": {
+    "agreement": {
+      "n": 19,
+      "switches": 10,
+      "screen_deltas": [
+        -0.75,
+        -0.75,
+        -1.75,
+        0.5,
+        -2.25,
+        -1,
+        -1,
+        -1.75,
+        -0.75,
+        -1
+      ],
+      "cover_deltas": [
+        -2,
+        -0.5,
+        -1.75,
+        0.25,
+        -0.25,
+        -1,
+        -1.25,
+        -1.25,
+        -0.75,
+        -1.5
+      ],
+      "screen_effect": -0.5526315789473685,
+      "cover_effect": -0.5263157894736842
+    },
+    "excluded": {
+      "n": 17,
+      "switches": 3,
+      "screen_deltas": [
+        0.75,
+        0.75,
+        -1.25
+      ],
+      "cover_deltas": [
+        -0.25,
+        0,
+        0
+      ],
+      "screen_effect": 0.014705882352941176,
+      "cover_effect": -0.014705882352941176
+    },
+    "all_split": {
+      "n": 36,
+      "switches": 13,
+      "screen_deltas": [
+        0.75,
+        -0.75,
+        -0.75,
+        -1.75,
+        0.5,
+        -2.25,
+        -1,
+        0.75,
+        -1,
+        -1.75,
+        -0.75,
+        -1,
+        -1.25
+      ],
+      "cover_deltas": [
+        -0.25,
+        -2,
+        -0.5,
+        -1.75,
+        0.25,
+        -0.25,
+        -1,
+        0,
+        -1.25,
+        -1.25,
+        -0.75,
+        -1.5,
+        0
+      ],
+      "screen_effect": -0.2847222222222222,
+      "cover_effect": -0.2847222222222222
+    },
+    "raw_mean_correct": 14,
+    "raw_mean_ties": 1,
+    "only_C_correct": 13
+  },
+  "held": {
+    "once": {
+      "steps": 30,
+      "picked": 6,
+      "replaced_by_rem": {
+        "9": 3,
+        "7": 2,
+        "8": 1
+      },
+      "same_piece": 1,
+      "known_S_only_changed": 0,
+      "raw_disagrees": 9,
+      "swapped_delta": [
+        2,
+        1,
+        2,
+        -2,
+        1,
+        -2
+      ],
+      "multi": [],
+      "feature_abs_mean": [
+        0.1549577084997177,
+        0.027121134665672873,
+        0.030038435139610915,
+        0.22803259901739883,
+        0.04301565195508701,
+        0.2242852118536403
+      ],
+      "per_source": [
+        {
+          "i": 0,
+          "stage": 0,
+          "steps": [
+            {
+              "lock": 2,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.6905211214558875,
+              "raw_delta": 0.75,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.004270867555394916,
+                0.4398196088780412,
+                -0.008892574988688439,
+                0.2638649551219297
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 1,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 6,
+              "rem": 7,
+              "pick": false,
+              "prediction": 0.056282158474940835,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.13282089299975805,
+                -0.06258723384386049,
+                -0.013951500680956725,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 2,
+          "stage": 40,
+          "steps": [
+            {
+              "lock": 2,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.74545598765544,
+              "raw_delta": 1.125,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.0028472450369299443,
+                0.28528839494791863,
+                0.06721740506155673,
+                0.3957974326828946
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 3,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 8,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.6175024722206862,
+              "raw_delta": -0.25,
+              "contribution": [
+                -0.2656417859995161,
+                0.06258723384386049,
+                0.03929198150963323,
+                0.7251080038259599,
+                0.14411202408139204,
+                -0.08795498504064324
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 4,
+          "stage": 0,
+          "steps": [
+            {
+              "lock": 8,
+              "rem": 4,
+              "pick": false,
+              "prediction": -0.029233330624106366,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.13282089299975805,
+                0.06258723384386049,
+                0.0410003285317912,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 5,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 2,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.678037014274899,
+              "raw_delta": 1.75,
+              "contribution": [
+                0.3984626789992741,
+                -0.06258723384386049,
+                -0.03729890998378227,
+                -0.1901922632986124,
+                -0.0460321528826225,
+                0.6156848952845027
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 6,
+          "stage": 40,
+          "steps": [],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 7,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": true,
+              "prediction": -0.12203507713188172,
+              "raw_delta": 0.125,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.0,
+                -0.17830524684244914,
+                0.012292677190245783,
+                0.04397749252032162
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 2,
+          "change": {
+            "locks": 2,
+            "skims": 0,
+            "cells": 8,
+            "to4": 0,
+            "from4": 2
+          }
+        },
+        {
+          "i": 8,
+          "stage": 0,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.18865620537643688,
+              "raw_delta": 0.5,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.0008541735110789832,
+                0.0,
+                0.013600408806229376,
+                0.17590997008128648
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 9,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": true,
+              "prediction": -0.5735127925112579,
+              "raw_delta": -0.25,
+              "contribution": [
+                0.3984626789992741,
+                -0.0,
+                -0.036444736472703285,
+                -0.7845430861067763,
+                -0.06303266389040922,
+                -0.08795498504064324
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 1,
+          "change": {
+            "locks": 1,
+            "skims": 1,
+            "cells": -6,
+            "to4": 0,
+            "from4": 1
+          }
+        },
+        {
+          "i": 10,
+          "stage": 40,
+          "steps": [
+            {
+              "lock": 12,
+              "rem": 4,
+              "pick": false,
+              "prediction": -0.018507092740044636,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.018507092740044636,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 11,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 3,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.26544021920566163,
+              "raw_delta": 0.75,
+              "contribution": [
+                -0.13282089299975805,
+                -0.0,
+                0.018507092740044636,
+                0.0950961316493062,
+                0.020792932694139142,
+                0.2638649551219297
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 12,
+          "stage": 0,
+          "steps": [
+            {
+              "lock": 2,
+              "rem": 9,
+              "pick": true,
+              "prediction": -0.30869285488912934,
+              "raw_delta": -0.375,
+              "contribution": [
+                0.3984626789992741,
+                -0.06258723384386049,
+                -0.06064631928660781,
+                -0.3744410183691432,
+                -0.07754848482782711,
+                -0.13193247756096485
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 2,
+          "change": {
+            "locks": 2,
+            "skims": 2,
+            "cells": -12,
+            "to4": 3,
+            "from4": -1
+          }
+        },
+        {
+          "i": 13,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 8,
+              "rem": 5,
+              "pick": false,
+              "prediction": 0.29231259609038546,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.3984626789992741,
+                -0.06258723384386049,
+                -0.04356284906502814,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 14,
+          "stage": 40,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.17347773548346496,
+              "raw_delta": 0.25,
+              "contribution": [
+                0.2656417859995161,
+                -0.06258723384386049,
+                -0.029326623880378426,
+                -0.05943508228081638,
+                -0.028770095551639063,
+                0.08795498504064324
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 15,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 4,
+              "rem": 7,
+              "pick": true,
+              "prediction": -0.9942109703622715,
+              "raw_delta": -2.0,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.04840316562780905,
+                -0.19613577152669406,
+                -0.0460321528826225,
+                -0.7036398803251459
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": -2,
+          "change": {
+            "locks": -2,
+            "skims": -2,
+            "cells": 12,
+            "to4": 0,
+            "from4": -2
+          }
+        },
+        {
+          "i": 16,
+          "stage": 0,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.11615653576108459,
+              "raw_delta": -1.25,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.03388221593946634,
+                0.46359364179036777,
+                0.05845560323446664,
+                -0.4397749252032162
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 17,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.08406277225342404,
+              "raw_delta": -0.5,
+              "contribution": [
+                0.2656417859995161,
+                -0.06258723384386049,
+                -0.006263939081245877,
+                0.041604557596571466,
+                0.021577571663729297,
+                -0.17590997008128648
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 18,
+          "stage": 40,
+          "steps": [
+            {
+              "lock": 3,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.03571948035543982,
+              "raw_delta": -0.125,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.019645990754816614,
+                0.0,
+                -0.03347792936918,
+                -0.04397749252032162
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 19,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 2,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.11792093359162137,
+              "raw_delta": -1.125,
+              "contribution": [
+                -0.2656417859995161,
+                0.06258723384386049,
+                0.03530583845793131,
+                0.5170852158431025,
+                0.16438186412913774,
+                -0.3957974326828946
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 20,
+          "stage": 0,
+          "steps": [],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 21,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.12846370607664975,
+              "raw_delta": 0.25,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.013666776177263732,
+                -0.07132209873697966,
+                -0.007323297049508125,
+                0.08795498504064324
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 22,
+          "stage": 40,
+          "steps": [
+            {
+              "lock": 3,
+              "rem": 7,
+              "pick": true,
+              "prediction": -0.43080018132114795,
+              "raw_delta": -3.375,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.1261329551359965,
+                0.6537859050889802,
+                0.09611827377479415,
+                -1.1873922980486837
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 1,
+          "change": {
+            "locks": 1,
+            "skims": 0,
+            "cells": 4,
+            "to4": -1,
+            "from4": 2
+          }
+        },
+        {
+          "i": 23,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 2,
+              "rem": 8,
+              "pick": true,
+              "prediction": -0.5036843406394577,
+              "raw_delta": -0.875,
+              "contribution": [
+                -0.13282089299975805,
+                0.06258723384386049,
+                0.00968063312556181,
+                -0.11292665633355112,
+                -0.022362210633319456,
+                -0.3078424476422513
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": -2,
+          "change": {
+            "locks": -2,
+            "skims": 0,
+            "cells": -8,
+            "to4": 0,
+            "from4": -2
+          }
+        },
+        {
+          "i": 24,
+          "stage": 0,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.13201228381990213,
+              "raw_delta": -0.625,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.009111184118175821,
+                0.3209494443164084,
+                0.021839117986926018,
+                -0.2198874626016081
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 25,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 3,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.035134771423203176,
+              "raw_delta": -0.625,
+              "contribution": [
+                0.3984626789992741,
+                -0.06258723384386049,
+                -0.056660176234905886,
+                0.0,
+                -0.024193034895696488,
+                -0.2198874626016081
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 26,
+          "stage": 40,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.0689733730006111,
+              "raw_delta": 0.625,
+              "contribution": [
+                -0.2656417859995161,
+                0.06258723384386049,
+                0.011958429155105765,
+                -0.08915262342122457,
+                0.12933465682077744,
+                0.2198874626016081
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 27,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 3,
+              "rem": 7,
+              "pick": false,
+              "prediction": -0.018138349616715815,
+              "raw_delta": -0.125,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.0916812901891442,
+                0.0,
+                -0.015300459907008047,
+                -0.04397749252032162
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 28,
+          "stage": 0,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": -0.03966113050355438,
+              "raw_delta": 0.375,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.012812602666184749,
+                -0.1604747221582042,
+                -0.023931488572499767,
+                0.13193247756096485
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 29,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 9,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.056282158474940835,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.13282089299975805,
+                -0.06258723384386049,
+                -0.013951500680956725,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 30,
+          "stage": 40,
+          "steps": [
+            {
+              "lock": 2,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.8246346680340683,
+              "raw_delta": 0.375,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.05352820669428295,
+                0.5646332816677556,
+                0.07454070211106485,
+                0.13193247756096485
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 31,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.7293974827675105,
+              "raw_delta": 0.75,
+              "contribution": [
+                -0.13282089299975805,
+                -0.0,
+                0.011958429155105765,
+                0.5170852158431025,
+                0.06930977564713048,
+                0.2638649551219297
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        }
+      ]
+    },
+    "repeat": {
+      "steps": 104,
+      "picked": 33,
+      "replaced_by_rem": {
+        "7": 9,
+        "3": 5,
+        "9": 4,
+        "2": 1,
+        "4": 4,
+        "8": 3,
+        "6": 2,
+        "5": 5
+      },
+      "same_piece": 13,
+      "known_S_only_changed": 0,
+      "raw_disagrees": 35,
+      "swapped_delta": [
+        -2,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        -2,
+        -2,
+        -1,
+        0,
+        -2,
+        2,
+        0,
+        -2,
+        0
+      ],
+      "multi": [
+        7,
+        11,
+        12,
+        16,
+        22,
+        24,
+        26,
+        28,
+        31
+      ],
+      "feature_abs_mean": [
+        0.1660261162496976,
+        0.027682814969399817,
+        0.03249144624835055,
+        0.1921924824138322,
+        0.037987088575831135,
+        0.18690434321136687
+      ],
+      "per_source": [
+        {
+          "i": 0,
+          "stage": 0,
+          "steps": [
+            {
+              "lock": 2,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.6905211214558875,
+              "raw_delta": 0.75,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.004270867555394916,
+                0.4398196088780412,
+                -0.008892574988688439,
+                0.2638649551219297
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 6,
+              "rem": 7,
+              "pick": true,
+              "prediction": -0.39687067960624406,
+              "raw_delta": -0.25,
+              "contribution": [
+                -0.13282089299975805,
+                -0.0,
+                0.01423622518464972,
+                -0.12481367278971439,
+                -0.06551735396077805,
+                -0.08795498504064324
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": -2,
+          "change": {
+            "locks": -2,
+            "skims": 0,
+            "cells": -8,
+            "to4": -3,
+            "from4": 1
+          }
+        },
+        {
+          "i": 1,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 6,
+              "rem": 7,
+              "pick": false,
+              "prediction": 0.056282158474940835,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.13282089299975805,
+                -0.06258723384386049,
+                -0.013951500680956725,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 9,
+              "rem": 5,
+              "pick": false,
+              "prediction": -0.008541735110789832,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.008541735110789832,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": true,
+              "known_C": true
+            },
+            {
+              "lock": 11,
+              "rem": 3,
+              "pick": false,
+              "prediction": 0.048025147867843995,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.13282089299975805,
+                -0.06258723384386049,
+                -0.022208511288053564,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 2,
+          "stage": 40,
+          "steps": [
+            {
+              "lock": 2,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.74545598765544,
+              "raw_delta": 1.125,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.0028472450369299443,
+                0.28528839494791863,
+                0.06721740506155673,
+                0.3957974326828946
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 5,
+              "rem": 7,
+              "pick": false,
+              "prediction": 1.024599430433513,
+              "raw_delta": 1.375,
+              "contribution": [
+                0.13282089299975805,
+                -0.06258723384386049,
+                -0.006548663584938871,
+                0.4338761006499596,
+                0.043285916489056955,
+                0.48375241772353783
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 3,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 8,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.6175024722206862,
+              "raw_delta": -0.25,
+              "contribution": [
+                -0.2656417859995161,
+                0.06258723384386049,
+                0.03929198150963323,
+                0.7251080038259599,
+                0.14411202408139204,
+                -0.08795498504064324
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 10,
+              "rem": 4,
+              "pick": false,
+              "prediction": 0.3828361360165492,
+              "raw_delta": 0.375,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.04897261463519504,
+                0.279344886719837,
+                0.020531386370942425,
+                0.13193247756096485
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 14,
+              "rem": 3,
+              "pick": false,
+              "prediction": 0.03692089222381722,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.13282089299975805,
+                -0.06258723384386049,
+                -0.033312766932080344,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 4,
+          "stage": 0,
+          "steps": [
+            {
+              "lock": 8,
+              "rem": 4,
+              "pick": false,
+              "prediction": -0.029233330624106366,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.13282089299975805,
+                0.06258723384386049,
+                0.0410003285317912,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": true,
+              "known_C": true
+            },
+            {
+              "lock": 9,
+              "rem": 3,
+              "pick": true,
+              "prediction": -0.1251333314000472,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.13282089299975805,
+                -0.0,
+                0.007687561599710849,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": true,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 5,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 2,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.678037014274899,
+              "raw_delta": 1.75,
+              "contribution": [
+                0.3984626789992741,
+                -0.06258723384386049,
+                -0.03729890998378227,
+                -0.1901922632986124,
+                -0.0460321528826225,
+                0.6156848952845027
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 5,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.24758521168549125,
+              "raw_delta": -0.25,
+              "contribution": [
+                0.5312835719990322,
+                -0.06258723384386049,
+                -0.08228538156727538,
+                0.0,
+                -0.0508707598617618,
+                -0.08795498504064324
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 9,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.2379438925541564,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.3984626789992741,
+                -0.06258723384386049,
+                -0.05922269676814284,
+                0.0,
+                -0.038708855833114376,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 6,
+          "stage": 40,
+          "steps": [],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 7,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": true,
+              "prediction": -0.12203507713188172,
+              "raw_delta": 0.125,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.0,
+                -0.17830524684244914,
+                0.012292677190245783,
+                0.04397749252032162
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 3,
+              "rem": 9,
+              "pick": false,
+              "prediction": -0.015375123199421699,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.015375123199421699,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 9,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.13193247756096485,
+              "raw_delta": 0.375,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.13193247756096485
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 14,
+              "rem": 3,
+              "pick": true,
+              "prediction": -0.12342498437788924,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.13282089299975805,
+                -0.0,
+                0.009395908621868815,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": true,
+              "known_S": true,
+              "known_C": true
+            },
+            {
+              "lock": 16,
+              "rem": 2,
+              "pick": true,
+              "prediction": -0.5803954609130499,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.6641044649987903,
+                -0.0,
+                0.08370900408574036,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": true,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": 2,
+          "change": {
+            "locks": 2,
+            "skims": 0,
+            "cells": 8,
+            "to4": 0,
+            "from4": 2
+          }
+        },
+        {
+          "i": 8,
+          "stage": 0,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.18865620537643688,
+              "raw_delta": 0.5,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.0008541735110789832,
+                0.0,
+                0.013600408806229376,
+                0.17590997008128648
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 2,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.37864701339234774,
+              "raw_delta": 0.875,
+              "contribution": [
+                0.13282089299975805,
+                -0.06258723384386049,
+                -0.017083470221579664,
+                0.0,
+                0.017654376815778517,
+                0.3078424476422513
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 7,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.11740906057071562,
+              "raw_delta": 0.375,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.06064631928660781,
+                0.03566104936848983,
+                0.010461852927868751,
+                0.13193247756096485
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 11,
+              "rem": 4,
+              "pick": true,
+              "prediction": -0.12171663735573127,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.13282089299975805,
+                -0.0,
+                0.011104255644026782,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": true,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 9,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": true,
+              "prediction": -0.5735127925112579,
+              "raw_delta": -0.25,
+              "contribution": [
+                0.3984626789992741,
+                -0.0,
+                -0.036444736472703285,
+                -0.7845430861067763,
+                -0.06303266389040922,
+                -0.08795498504064324
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 9,
+              "rem": 5,
+              "pick": false,
+              "prediction": 0.6019758915223627,
+              "raw_delta": -0.25,
+              "contribution": [
+                0.13282089299975805,
+                -0.06258723384386049,
+                -0.02904189937668543,
+                0.6062378392643271,
+                0.0425012775194668,
+                -0.08795498504064324
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 1,
+          "change": {
+            "locks": 1,
+            "skims": 1,
+            "cells": -6,
+            "to4": 0,
+            "from4": 1
+          }
+        },
+        {
+          "i": 10,
+          "stage": 40,
+          "steps": [
+            {
+              "lock": 12,
+              "rem": 4,
+              "pick": false,
+              "prediction": -0.018507092740044636,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.018507092740044636,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 11,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 3,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.26544021920566163,
+              "raw_delta": 0.75,
+              "contribution": [
+                -0.13282089299975805,
+                -0.0,
+                0.018507092740044636,
+                0.0950961316493062,
+                0.020792932694139142,
+                0.2638649551219297
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 4,
+              "rem": 9,
+              "pick": false,
+              "prediction": 1.8239283977130625,
+              "raw_delta": 2.875,
+              "contribution": [
+                0.13282089299975805,
+                -0.06258723384386049,
+                -0.09566743324084612,
+                0.7429385285102047,
+                0.09494131532040892,
+                1.0114823279673972
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 6,
+              "rem": 8,
+              "pick": true,
+              "prediction": -0.4022811942039141,
+              "raw_delta": 0.75,
+              "contribution": [
+                -0.2656417859995161,
+                0.06258723384386049,
+                0.033312766932080344,
+                -0.475480658246531,
+                -0.020923705855737502,
+                0.2638649551219297
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 7,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.41176659780995106,
+              "raw_delta": -0.25,
+              "contribution": [
+                0.5312835719990322,
+                -0.06258723384386049,
+                -0.06320883981984476,
+                0.0475480658246531,
+                0.0466860186906143,
+                -0.08795498504064324
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 8,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.6819256177218241,
+              "raw_delta": 1.125,
+              "contribution": [
+                -0.13282089299975805,
+                0.06258723384386049,
+                0.02904189937668543,
+                0.2377403291232655,
+                0.08957961569487617,
+                0.3957974326828946
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 9,
+              "rem": 7,
+              "pick": true,
+              "prediction": -0.6329323223531979,
+              "raw_delta": -1.75,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.02391685831021153,
+                0.0,
+                0.006669431241516329,
+                -0.6156848952845027
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 10,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.5347661113343987,
+              "raw_delta": -0.25,
+              "contribution": [
+                -0.2656417859995161,
+                0.06258723384386049,
+                0.08342427958204736,
+                0.6835034462293884,
+                0.058847922719261724,
+                -0.08795498504064324
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 11,
+              "rem": 5,
+              "pick": false,
+              "prediction": 0.21039634794554135,
+              "raw_delta": -1.0,
+              "contribution": [
+                0.13282089299975805,
+                -0.06258723384386049,
+                -0.03359749143577334,
+                0.46359364179036777,
+                0.061986478597622345,
+                -0.35181994016257295
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 12,
+              "rem": 5,
+              "pick": false,
+              "prediction": 0.16192557341478975,
+              "raw_delta": 0.5,
+              "contribution": [
+                -0.2656417859995161,
+                0.06258723384386049,
+                0.04555592059087911,
+                0.12481367278971439,
+                0.018700562108565393,
+                0.17590997008128648
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 13,
+              "rem": 4,
+              "pick": false,
+              "prediction": -0.06257157098894411,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.3984626789992741,
+                0.06258723384386049,
+                -0.0031319695406229384,
+                0.24962734557942878,
+                0.026808498127663675,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 14,
+              "rem": 3,
+              "pick": true,
+              "prediction": -0.5282182714766843,
+              "raw_delta": -0.75,
+              "contribution": [
+                0.2656417859995161,
+                -0.0,
+                -0.004270867555394916,
+                -0.45170662533420447,
+                -0.07401760946467141,
+                -0.2638649551219297
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 15,
+              "rem": 3,
+              "pick": true,
+              "prediction": -0.1876794289562339,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.2656417859995161,
+                0.06258723384386049,
+                0.015375123199421699,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": true,
+              "known_S": true,
+              "known_C": true
+            },
+            {
+              "lock": 18,
+              "rem": 2,
+              "pick": false,
+              "prediction": -0.0039861430517019215,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.0039861430517019215,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": -2,
+            "from4": 2
+          }
+        },
+        {
+          "i": 12,
+          "stage": 0,
+          "steps": [
+            {
+              "lock": 2,
+              "rem": 9,
+              "pick": true,
+              "prediction": -0.30869285488912934,
+              "raw_delta": -0.375,
+              "contribution": [
+                0.3984626789992741,
+                -0.06258723384386049,
+                -0.06064631928660781,
+                -0.3744410183691432,
+                -0.07754848482782711,
+                -0.13193247756096485
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 5,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.32125504236317565,
+              "raw_delta": -0.75,
+              "contribution": [
+                -0.6641044649987903,
+                0.06258723384386049,
+                0.12869547566923348,
+                0.8855827259841641,
+                0.17235902698663766,
+                -0.2638649551219297
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 6,
+              "rem": 7,
+              "pick": true,
+              "prediction": -1.163064783286261,
+              "raw_delta": -1.375,
+              "contribution": [
+                0.13282089299975805,
+                -0.06258723384386049,
+                -0.007402837096017855,
+                -0.6359553804047352,
+                -0.10618780721786782,
+                -0.48375241772353783
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 13,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 8,
+              "rem": 5,
+              "pick": false,
+              "prediction": 0.29231259609038546,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.3984626789992741,
+                -0.06258723384386049,
+                -0.04356284906502814,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 12,
+              "rem": 3,
+              "pick": true,
+              "prediction": -0.3020865224722194,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.2656417859995161,
+                -0.0,
+                -0.036444736472703285,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": true,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 14,
+          "stage": 40,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.17347773548346496,
+              "raw_delta": 0.25,
+              "contribution": [
+                0.2656417859995161,
+                -0.06258723384386049,
+                -0.029326623880378426,
+                -0.05943508228081638,
+                -0.028770095551639063,
+                0.08795498504064324
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 11,
+              "rem": 3,
+              "pick": false,
+              "prediction": 0.20789486871843652,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.2656417859995161,
+                -0.06258723384386049,
+                0.004840316562780905,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 15,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 4,
+              "rem": 7,
+              "pick": true,
+              "prediction": -0.9942109703622715,
+              "raw_delta": -2.0,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.04840316562780905,
+                -0.19613577152669406,
+                -0.0460321528826225,
+                -0.7036398803251459
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": -2,
+          "change": {
+            "locks": -2,
+            "skims": -2,
+            "cells": 12,
+            "to4": 0,
+            "from4": -2
+          }
+        },
+        {
+          "i": 16,
+          "stage": 0,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.11615653576108459,
+              "raw_delta": -1.25,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.03388221593946634,
+                0.46359364179036777,
+                0.05845560323446664,
+                -0.4397749252032162
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 3,
+              "rem": 8,
+              "pick": true,
+              "prediction": -0.2129698262861825,
+              "raw_delta": -0.625,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.0,
+                0.011887016456163276,
+                -0.004969380140737657,
+                -0.2198874626016081
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 5,
+              "rem": 6,
+              "pick": true,
+              "prediction": -0.8190337752330092,
+              "raw_delta": -1.125,
+              "contribution": [
+                0.2656417859995161,
+                -0.06258723384386049,
+                -0.022777960295439555,
+                -0.5289722322992658,
+                -0.07454070211106485,
+                -0.3957974326828946
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 6,
+              "rem": 5,
+              "pick": true,
+              "prediction": -0.2554501746608392,
+              "raw_delta": -0.375,
+              "contribution": [
+                -0.13282089299975805,
+                -0.0,
+                0.008257010607096838,
+                0.0,
+                0.001046185292786875,
+                -0.13193247756096485
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 7,
+              "rem": 5,
+              "pick": false,
+              "prediction": 0.20388783876781275,
+              "raw_delta": 0.25,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.008257010607096838,
+                0.0,
+                -0.00863102866549172,
+                0.08795498504064324
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 10,
+              "rem": 5,
+              "pick": true,
+              "prediction": -0.14734184268810077,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.13282089299975805,
+                -0.0,
+                -0.014520949688342714,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": true,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": -2,
+          "change": {
+            "locks": -2,
+            "skims": 0,
+            "cells": -8,
+            "to4": 0,
+            "from4": -2
+          }
+        },
+        {
+          "i": 17,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.08406277225342404,
+              "raw_delta": -0.5,
+              "contribution": [
+                0.2656417859995161,
+                -0.06258723384386049,
+                -0.006263939081245877,
+                0.041604557596571466,
+                0.021577571663729297,
+                -0.17590997008128648
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 18,
+          "stage": 40,
+          "steps": [
+            {
+              "lock": 3,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.03571948035543982,
+              "raw_delta": -0.125,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.019645990754816614,
+                0.0,
+                -0.03347792936918,
+                -0.04397749252032162
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 4,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.08881198306197291,
+              "raw_delta": -0.75,
+              "contribution": [
+                0.3984626789992741,
+                -0.0,
+                -0.021069613273281586,
+                0.0,
+                -0.024716127542089922,
+                -0.2638649551219297
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 5,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.25862247286963336,
+              "raw_delta": 0.375,
+              "contribution": [
+                0.13282089299975805,
+                -0.06258723384386049,
+                -0.00711811259232486,
+                0.041604557596571466,
+                0.021969891148524375,
+                0.13193247756096485
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 19,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 2,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.11792093359162137,
+              "raw_delta": -1.125,
+              "contribution": [
+                -0.2656417859995161,
+                0.06258723384386049,
+                0.03530583845793131,
+                0.5170852158431025,
+                0.16438186412913774,
+                -0.3957974326828946
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 3,
+              "rem": 7,
+              "pick": false,
+              "prediction": 0.5618511972788112,
+              "raw_delta": -1.75,
+              "contribution": [
+                -0.13282089299975805,
+                0.06258723384386049,
+                -0.007687561599710849,
+                1.0757749892827764,
+                0.17968232403614579,
+                -0.6156848952845027
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 4,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.038278058195963305,
+              "raw_delta": -2.0,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.01480567419203571,
+                0.5705767898958373,
+                0.15653547443323618,
+                -0.7036398803251459
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 5,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.3852670279671011,
+              "raw_delta": 0.625,
+              "contribution": [
+                -0.2656417859995161,
+                0.06258723384386049,
+                0.025055756324983507,
+                0.2615143620355921,
+                0.08186399916057298,
+                0.2198874626016081
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 20,
+          "stage": 0,
+          "steps": [],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 21,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.12846370607664975,
+              "raw_delta": 0.25,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.013666776177263732,
+                -0.07132209873697966,
+                -0.007323297049508125,
+                0.08795498504064324
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 2,
+              "rem": 9,
+              "pick": true,
+              "prediction": -0.17110154551276632,
+              "raw_delta": 0.5,
+              "contribution": [
+                0.5312835719990322,
+                -0.0,
+                -0.12157736307690861,
+                -0.6418988886328169,
+                -0.11481883588335955,
+                0.17590997008128648
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 6,
+              "rem": 8,
+              "pick": false,
+              "prediction": -0.02904189937668543,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.02904189937668543,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 10,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.03680842048861905,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.13282089299975805,
+                -0.06258723384386049,
+                -0.025055756324983507,
+                0.0,
+                -0.008369482342295,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": -1,
+          "change": {
+            "locks": -1,
+            "skims": 0,
+            "cells": -4,
+            "to4": 0,
+            "from4": -1
+          }
+        },
+        {
+          "i": 22,
+          "stage": 40,
+          "steps": [
+            {
+              "lock": 3,
+              "rem": 7,
+              "pick": true,
+              "prediction": -0.43080018132114795,
+              "raw_delta": -3.375,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.1261329551359965,
+                0.6537859050889802,
+                0.09611827377479415,
+                -1.1873922980486837
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 4,
+              "rem": 7,
+              "pick": true,
+              "prediction": -0.2535963836862813,
+              "raw_delta": -1.375,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.02704882785083447,
+                0.041604557596571466,
+                0.08277941129176149,
+                -0.48375241772353783
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 10,
+              "rem": 5,
+              "pick": false,
+              "prediction": 0.1642880820655599,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.3984626789992741,
+                -0.06258723384386049,
+                -0.12385515910645258,
+                0.0,
+                -0.047732203983401174,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 11,
+              "rem": 5,
+              "pick": false,
+              "prediction": 0.19935313360764667,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.2656417859995161,
+                -0.06258723384386049,
+                -0.0037014185480089275,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 23,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 2,
+              "rem": 8,
+              "pick": true,
+              "prediction": -0.5036843406394577,
+              "raw_delta": -0.875,
+              "contribution": [
+                -0.13282089299975805,
+                0.06258723384386049,
+                0.00968063312556181,
+                -0.11292665633355112,
+                -0.022362210633319456,
+                -0.3078424476422513
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 3,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.1897018557231726,
+              "raw_delta": 0.25,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.0,
+                0.05349157405273474,
+                0.048255296629794615,
+                0.08795498504064324
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 11,
+              "rem": 4,
+              "pick": false,
+              "prediction": 0.08527190088302798,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.04754899211673007,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": -2,
+          "change": {
+            "locks": -2,
+            "skims": 0,
+            "cells": -8,
+            "to4": 0,
+            "from4": -2
+          }
+        },
+        {
+          "i": 24,
+          "stage": 0,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.13201228381990213,
+              "raw_delta": -0.625,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.009111184118175821,
+                0.3209494443164084,
+                0.021839117986926018,
+                -0.2198874626016081
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 2,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.1126151891710379,
+              "raw_delta": 0.625,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.010534806636640793,
+                -0.08915262342122457,
+                -0.007584843372704844,
+                0.2198874626016081
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 4,
+              "rem": 7,
+              "pick": true,
+              "prediction": -0.2546927009574564,
+              "raw_delta": -0.75,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.0019930715258509608,
+                0.011887016456163276,
+                -0.0047078338175409375,
+                -0.2638649551219297
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 7,
+              "rem": 7,
+              "pick": false,
+              "prediction": 0.126422974476757,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.0,
+                0.08915262342122457,
+                0.037270351055532426,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 9,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.010495766318124738,
+              "raw_delta": -0.375,
+              "contribution": [
+                0.2656417859995161,
+                -0.06258723384386049,
+                -0.04754899211673007,
+                0.0,
+                -0.013077316159835938,
+                -0.13193247756096485
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 13,
+              "rem": 4,
+              "pick": true,
+              "prediction": -0.13039983481862255,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.3984626789992741,
+                -0.06258723384386049,
+                -0.06520191134569572,
+                -0.3566104936848983,
+                -0.04446287494344219,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 14,
+              "rem": 3,
+              "pick": false,
+              "prediction": 0.11915411682249431,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.013666776177263732,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": true,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": 2,
+          "change": {
+            "locks": 2,
+            "skims": 1,
+            "cells": -2,
+            "to4": 0,
+            "from4": 2
+          }
+        },
+        {
+          "i": 25,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 3,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.035134771423203176,
+              "raw_delta": -0.625,
+              "contribution": [
+                0.3984626789992741,
+                -0.06258723384386049,
+                -0.056660176234905886,
+                0.0,
+                -0.024193034895696488,
+                -0.2198874626016081
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 26,
+          "stage": 40,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.0689733730006111,
+              "raw_delta": 0.625,
+              "contribution": [
+                -0.2656417859995161,
+                0.06258723384386049,
+                0.011958429155105765,
+                -0.08915262342122457,
+                0.12933465682077744,
+                0.2198874626016081
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 4,
+              "rem": 7,
+              "pick": true,
+              "prediction": -0.23478591982248628,
+              "raw_delta": -1.125,
+              "contribution": [
+                0.2656417859995161,
+                -0.06258723384386049,
+                -0.07829923851557347,
+                0.02971754114040819,
+                0.006538658079917969,
+                -0.3957974326828946
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 5,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.17031930560490507,
+              "raw_delta": 0.625,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.014520949688342714,
+                0.0,
+                -0.03504720730836031,
+                0.2198874626016081
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 6,
+              "rem": 6,
+              "pick": true,
+              "prediction": -0.4390402255207527,
+              "raw_delta": -0.75,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.03502111395423831,
+                -0.08915262342122457,
+                -0.05100153302336016,
+                -0.2638649551219297
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 7,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.033633439896985966,
+              "raw_delta": 0.25,
+              "contribution": [
+                -0.13282089299975805,
+                -0.0,
+                0.0358752874653173,
+                0.06537859050889802,
+                -0.022754530118114534,
+                0.08795498504064324
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 1,
+            "cells": -10,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 27,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 3,
+              "rem": 7,
+              "pick": false,
+              "prediction": -0.018138349616715815,
+              "raw_delta": -0.125,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.0916812901891442,
+                0.0,
+                -0.015300459907008047,
+                -0.04397749252032162
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 28,
+          "stage": 0,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": -0.03966113050355438,
+              "raw_delta": 0.375,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.012812602666184749,
+                -0.1604747221582042,
+                -0.023931488572499767,
+                0.13193247756096485
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 2,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.01790345848935651,
+              "raw_delta": -0.25,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.0002847245036929944,
+                0.0,
+                -0.026677724966065314,
+                -0.08795498504064324
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 9,
+              "rem": 5,
+              "pick": true,
+              "prediction": -0.13991572751329975,
+              "raw_delta": -0.125,
+              "contribution": [
+                0.2656417859995161,
+                -0.06258723384386049,
+                -0.041569777539177184,
+                -0.17830524684244914,
+                -0.07911776276700742,
+                -0.04397749252032162
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 10,
+              "rem": 4,
+              "pick": true,
+              "prediction": -0.19752890159740796,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.0,
+                -0.17830524684244914,
+                -0.01922365475495883,
+                0.0
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 13,
+              "rem": 3,
+              "pick": false,
+              "prediction": 0.0,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": -2,
+          "change": {
+            "locks": -2,
+            "skims": -1,
+            "cells": 2,
+            "to4": -2,
+            "from4": 0
+          }
+        },
+        {
+          "i": 29,
+          "stage": 10,
+          "steps": [
+            {
+              "lock": 9,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.056282158474940835,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.13282089299975805,
+                -0.06258723384386049,
+                -0.013951500680956725,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 30,
+          "stage": 40,
+          "steps": [
+            {
+              "lock": 2,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.8246346680340683,
+              "raw_delta": 0.375,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.05352820669428295,
+                0.5646332816677556,
+                0.07454070211106485,
+                0.13193247756096485
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 9,
+              "rem": 4,
+              "pick": false,
+              "prediction": 0.0,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": true,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": 0,
+            "from4": 0
+          }
+        },
+        {
+          "i": 31,
+          "stage": 60,
+          "steps": [
+            {
+              "lock": 1,
+              "rem": 9,
+              "pick": false,
+              "prediction": 0.7293974827675105,
+              "raw_delta": 0.75,
+              "contribution": [
+                -0.13282089299975805,
+                -0.0,
+                0.011958429155105765,
+                0.5170852158431025,
+                0.06930977564713048,
+                0.2638649551219297
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 3,
+              "rem": 8,
+              "pick": false,
+              "prediction": 0.45137472767368486,
+              "raw_delta": -1.0,
+              "contribution": [
+                -0.2656417859995161,
+                0.06258723384386049,
+                0.04868789013150204,
+                0.8380346601595109,
+                0.11952666970090048,
+                -0.35181994016257295
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 4,
+              "rem": 7,
+              "pick": false,
+              "prediction": 0.42977768989525866,
+              "raw_delta": -0.25,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.04726426761303707,
+                0.4338761006499596,
+                -0.001700051100778672,
+                -0.08795498504064324
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 6,
+              "rem": 7,
+              "pick": true,
+              "prediction": -0.7635385238243898,
+              "raw_delta": -0.75,
+              "contribution": [
+                0.2656417859995161,
+                -0.06258723384386049,
+                -0.2795994626265205,
+                -0.3387799690006534,
+                -0.0843486892309418,
+                -0.2638649551219297
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 7,
+              "rem": 6,
+              "pick": false,
+              "prediction": 0.13500068869218543,
+              "raw_delta": -0.5,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.02847245036929944,
+                0.2674578702636737,
+                0.07192523887909766,
+                -0.17590997008128648
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 8,
+              "rem": 5,
+              "pick": true,
+              "prediction": -0.3472593382998294,
+              "raw_delta": -1.875,
+              "contribution": [
+                -0.13282089299975805,
+                0.06258723384386049,
+                -0.033312766932080344,
+                0.3268929525444901,
+                0.08905652304848274,
+                -0.6596623878048243
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 9,
+              "rem": 5,
+              "pick": true,
+              "prediction": -0.3852252989152516,
+              "raw_delta": -1.375,
+              "contribution": [
+                -0.0,
+                -0.0,
+                -0.033028042428387354,
+                0.11887016456163275,
+                0.01268499667504086,
+                -0.48375241772353783
+              ],
+              "same_piece": false,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 10,
+              "rem": 5,
+              "pick": false,
+              "prediction": 0.14793648681850094,
+              "raw_delta": 0.0,
+              "contribution": [
+                0.13282089299975805,
+                -0.0,
+                -0.004270867555394916,
+                0.02971754114040819,
+                -0.01033107976627039,
+                0.0
+              ],
+              "same_piece": true,
+              "known_S": false,
+              "known_C": false
+            },
+            {
+              "lock": 12,
+              "rem": 4,
+              "pick": true,
+              "prediction": -0.10264009560830065,
+              "raw_delta": 0.0,
+              "contribution": [
+                -0.13282089299975805,
+                -0.0,
+                0.030180797391457407,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "same_piece": false,
+              "known_S": true,
+              "known_C": true
+            }
+          ],
+          "delta": 0,
+          "change": {
+            "locks": 0,
+            "skims": 0,
+            "cells": 0,
+            "to4": -1,
+            "from4": 1
+          }
+        }
+      ]
+    }
+  }
+}

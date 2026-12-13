@@ -1,0 +1,5 @@
+matched public-only feature export 2
+cache disabled replay S ok
+cache disabled replay C ok
+cache disabled replay once ok
+cache disabled replay repeat ok
