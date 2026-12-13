@@ -48,13 +48,21 @@ def inspect(events,arm):
             assert t["terminal"]==(t["remaining"]==g)
             # Reuse finite C's branch checks on the planner's local task.
             checked = dict(t,g=local,remaining=local,terminal=True)
-        stats = Counter(single_count(checked,{"A":"A","R":"R","W":"R","S":"R","F":"B"}.get(arm,"C")))
+        stats = Counter(single_count(checked,{"A":"A","R":"R","R6":"R","W":"R","S":"R","F":"B"}.get(arm,"C")))
         if arm!="A":
             assert stats["mlp"]==stats["linear"]==0
         del stats["mlp"],stats["linear"]
         stats.update(digs=digs,refill=out["refill"],cap=out["cap"],
                      skims=out["lines"]-digs,blank=int(not out["lines"]),
                      refill_turn=int(out["refill"]>0),terminal_locks=int(t["terminal"]))
+        if panel=="six":
+            assert t["world_count"]==16 and t["world_width"]==36 and "cut" not in t
+            enabled = arm=="R6" and not t["terminal"]
+            assert t.get("target",0)==6*enabled
+            calls,hits,locks=t["profile"]["six"]
+            assert calls>=hits>=0 and locks>=6*hits
+            assert (calls>0)==(enabled and bool(stats["pimc"]))
+            stats.update(six_calls=calls,six_hits=hits,six_locks=locks)
         if panel=="rolling":
             stats.update(cropped=int(t.get("cut",0)>0),landing_mismatch=int(not t.get("landing_ok",True)))
         total.update(stats)
@@ -77,9 +85,14 @@ def main():
     seeds = {key(i) for i in range(n)}
     assert len(seeds)==n and seeds.isdisjoint(map(str,range(430001,430017))) and "219020" not in seeds
     for p in [*folder.parent.rglob("*.gz"),*(root/"zero_local/raw").glob("*.gz")]:
-        # These two panels intentionally share indices 0..7.
-        if panel in ("rolling","hunt16") and p.parent.parent.name in ("rolling","hunt16"):
-            continue
+        # All three horizon panels intentionally share indices 0..7.
+        other = p.parent.parent.name
+        if panel!=other and {panel,other} <= {"rolling","hunt16","six"}:
+            index = int(p.name.split("-")[0])
+            if index<8:
+                with gzip.open(p) as f:
+                    assert json.loads(next(f))["args"][0]==key(index)
+                continue
         if folder in p.parents or folder.parent/"draws" in p.parents or p.parent.name=="probes" or p.name.endswith((".json.gz",".jsonl.gz")):
             continue
         with gzip.open(p) as f:
@@ -152,6 +165,11 @@ def main():
         for a in ("R",challenger):
             assert all(r["refills_simulated"]>0 and r["pimc"]>0 and r["exact"]==r["terminal_locks"]
                        for r in table[a])
+    elif panel=="six":
+        pairs = (("R6","R"),)
+        assert all(r["refills_simulated"]>0 and r["pimc"]>0 and r["exact"]==r["terminal_locks"]
+                   for r in games)
+        assert all(r["six_hits"]>0 for r in table["R6"])
     elif panel=="rolling":
         pairs = (("L4","R"),("L6","R"),("L4","L6"))
         assert all(r["refills_simulated"]>0 and r["exact"]==r["terminal_locks"] for r in table["R"])

@@ -99,6 +99,28 @@ pub fn run() {
         cleared += actual["dig"].as_u64().unwrap() as usize;
         let mut summary = json!({"turn":turn,"dig":actual["dig"],"refill":actual["refill"],
             "lines":actual["lines"],"cap":actual["cap"]});
+        if let Some(cut) = t["cut"].as_u64() {
+            let cut = cut as u16;
+            let cells: Vec<_> = start.matrix()
+                .filter(|&((r, _), _)| r >= cut)
+                .map(|((r, c), v)| ((r - cut, c), v)).collect();
+            let mut small = Stacker::from_jstris_state(Ruleset::jstris_180().into(),
+                &cells, &[], start.current_piece_type().unwrap(), start.held(), start.next());
+            let mut real = start.clone();
+            let mut trace = vec![json!(["spawn", small.current_piece(), real.current_piece()])];
+            for key in path(p) {
+                let name = format!("{:?}", key);
+                small.input(key.clone());
+                real.input(key);
+                trace.push(json!([name, small.current_piece(), real.current_piece()]));
+            }
+            let expected = small.current_piece_ghost().map(|(p,y,x,r)| (p,y+cut as i16,x,r));
+            let matched = expected.is_some() && real.current_piece_ghost() == expected;
+            assert_eq!(t["landing_ok"], matched);
+            if !matched {
+                summary["motion"] = json!(trace);
+            }
+        }
         if let Some(pair) = probes.remove(&(turn as u64)) {
             assert_eq!(pair.len(), 2);
             let mut outcomes = vec![actual.clone()];
