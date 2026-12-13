@@ -3,6 +3,8 @@
 use super::*;
 #[path = "finite9_cover.rs"]
 mod cover;
+#[path = "finite9_cross.rs"]
+mod cross;
 use serde_json::{json, Value};
 
 fn lock(st: &mut Stacker, keys: &[Value], mut bag: Option<&mut SeenBag>) -> (usize, usize) {
@@ -264,6 +266,10 @@ fn paired(req: Value, mut live: Stacker, model: Arc<SpatialValueModel>) {
     }
     assert_eq!(live.garbage_rows(), 9);
     assert!(live.garbage_spawned() - 9 >= stage);
+    if req["cross_worlds"].is_array() {
+        cross::run(&req, live, bag, model);
+        return;
+    }
     let entry = observe(&live, &live.snapshot().unwrap(), &bag);
     let remainder: Vec<char> = (0..7)
         .filter(|i| bag.mask & (1 << i) != 0)

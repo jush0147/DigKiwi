@@ -1,0 +1,2646 @@
+{
+  "sources": 24,
+  "no_split": 0,
+  "split_at": {
+    "9": 12,
+    "7": 6,
+    "5": 3,
+    "6": 2,
+    "1": 1
+  },
+  "split_locks": {
+    "2": 2,
+    "1": 10,
+    "5": 4,
+    "3": 2,
+    "4": 2,
+    "6": 1,
+    "10": 1,
+    "7": 1,
+    "12": 1
+  },
+  "peak_kib": 18596,
+  "evaluated": 4365,
+  "SS": {
+    "completed": 96,
+    "low": 11,
+    "distribution": {
+      "12": 3,
+      "14": 22,
+      "17": 10,
+      "15": 16,
+      "18": 8,
+      "19": 4,
+      "23": 3,
+      "20": 4,
+      "13": 8,
+      "16": 16,
+      "26": 1,
+      "21": 1
+    },
+    "mean": {
+      "locks": 15.9375,
+      "low": 0.11458333333333333,
+      "skims": 5.541666666666667,
+      "cells": 10.375,
+      "decision_cpu": 5.828808510416667,
+      "placements": 915313.1354166666,
+      "mlp": 409842.2604166667
+    }
+  },
+  "SC": {
+    "completed": 96,
+    "low": 13,
+    "distribution": {
+      "12": 3,
+      "16": 21,
+      "15": 15,
+      "14": 19,
+      "18": 9,
+      "22": 2,
+      "21": 1,
+      "13": 10,
+      "17": 8,
+      "25": 1,
+      "29": 1,
+      "23": 1,
+      "20": 4,
+      "19": 1
+    },
+    "mean": {
+      "locks": 15.958333333333334,
+      "low": 0.13541666666666666,
+      "skims": 5.458333333333333,
+      "cells": 11.291666666666666,
+      "decision_cpu": 3.6117771351979164,
+      "placements": 1916453.53125,
+      "mlp": 141558.41666666666
+    }
+  },
+  "CS": {
+    "completed": 96,
+    "low": 16,
+    "distribution": {
+      "15": 21,
+      "17": 15,
+      "16": 11,
+      "14": 14,
+      "18": 5,
+      "19": 7,
+      "21": 1,
+      "13": 13,
+      "22": 4,
+      "23": 1,
+      "20": 1,
+      "12": 3
+    },
+    "mean": {
+      "locks": 15.854166666666666,
+      "low": 0.16666666666666666,
+      "skims": 5.479166666666667,
+      "cells": 10.666666666666666,
+      "decision_cpu": 3.81567477596875,
+      "placements": 1424726.7916666667,
+      "mlp": 274369.09375
+    }
+  },
+  "CC": {
+    "completed": 96,
+    "low": 16,
+    "distribution": {
+      "13": 13,
+      "18": 11,
+      "16": 13,
+      "15": 20,
+      "14": 13,
+      "17": 13,
+      "19": 5,
+      "22": 2,
+      "25": 1,
+      "23": 1,
+      "20": 1,
+      "12": 3
+    },
+    "mean": {
+      "locks": 15.84375,
+      "low": 0.16666666666666666,
+      "skims": 5.395833333333333,
+      "cells": 11.458333333333334,
+      "decision_cpu": 1.5307342681770832,
+      "placements": 2326210.7604166665,
+      "mlp": 0
+    }
+  },
+  "mean": {
+    "I": {
+      "n": 24,
+      "mean": -0.03125,
+      "ci": [
+        -0.3333333333333333,
+        0.3125
+      ],
+      "signs": [
+        11,
+        7,
+        6
+      ]
+    },
+    "native": {
+      "n": 24,
+      "mean": -0.09375,
+      "ci": [
+        -0.40625,
+        0.20833333333333334
+      ],
+      "signs": [
+        11,
+        7,
+        6
+      ]
+    },
+    "under_S": {
+      "n": 24,
+      "mean": -0.08333333333333333,
+      "ci": [
+        -0.4895833333333333,
+        0.3125
+      ],
+      "signs": [
+        9,
+        6,
+        9
+      ]
+    },
+    "under_C": {
+      "n": 24,
+      "mean": -0.11458333333333333,
+      "ci": [
+        -0.4583333333333333,
+        0.22916666666666666
+      ],
+      "signs": [
+        11,
+        7,
+        6
+      ]
+    },
+    "after_S": {
+      "n": 24,
+      "mean": 0.020833333333333332,
+      "ci": [
+        -0.15625,
+        0.21875
+      ],
+      "signs": [
+        9,
+        9,
+        6
+      ]
+    },
+    "after_C": {
+      "n": 24,
+      "mean": -0.010416666666666666,
+      "ci": [
+        -0.3020833333333333,
+        0.3020833333333333
+      ],
+      "signs": [
+        11,
+        7,
+        6
+      ]
+    }
+  },
+  "first": {
+    "I": {
+      "n": 24,
+      "mean": -0.125,
+      "ci": [
+        -0.5416666666666666,
+        0.3125
+      ],
+      "signs": [
+        10,
+        8,
+        6
+      ]
+    },
+    "native": {
+      "n": 24,
+      "mean": -0.041666666666666664,
+      "ci": [
+        -0.4791666666666667,
+        0.3958333333333333
+      ],
+      "signs": [
+        10,
+        6,
+        8
+      ]
+    },
+    "under_S": {
+      "n": 24,
+      "mean": -0.08333333333333333,
+      "ci": [
+        -0.625,
+        0.4375
+      ],
+      "signs": [
+        8,
+        10,
+        6
+      ]
+    },
+    "under_C": {
+      "n": 24,
+      "mean": -0.20833333333333334,
+      "ci": [
+        -0.8125,
+        0.2916666666666667
+      ],
+      "signs": [
+        7,
+        11,
+        6
+      ]
+    },
+    "after_S": {
+      "n": 24,
+      "mean": 0.16666666666666666,
+      "ci": [
+        -0.10416666666666667,
+        0.4791666666666667
+      ],
+      "signs": [
+        6,
+        12,
+        6
+      ]
+    },
+    "after_C": {
+      "n": 24,
+      "mean": 0.041666666666666664,
+      "ci": [
+        -0.2916666666666667,
+        0.4166666666666667
+      ],
+      "signs": [
+        9,
+        9,
+        6
+      ]
+    }
+  },
+  "second": {
+    "I": {
+      "n": 24,
+      "mean": 0.0625,
+      "ci": [
+        -0.3333333333333333,
+        0.4791666666666667
+      ],
+      "signs": [
+        9,
+        9,
+        6
+      ]
+    },
+    "native": {
+      "n": 24,
+      "mean": -0.14583333333333334,
+      "ci": [
+        -0.6875,
+        0.3333333333333333
+      ],
+      "signs": [
+        8,
+        8,
+        8
+      ]
+    },
+    "under_S": {
+      "n": 24,
+      "mean": -0.08333333333333333,
+      "ci": [
+        -0.5625,
+        0.3958333333333333
+      ],
+      "signs": [
+        9,
+        8,
+        7
+      ]
+    },
+    "under_C": {
+      "n": 24,
+      "mean": -0.020833333333333332,
+      "ci": [
+        -0.4375,
+        0.4166666666666667
+      ],
+      "signs": [
+        10,
+        6,
+        8
+      ]
+    },
+    "after_S": {
+      "n": 24,
+      "mean": -0.125,
+      "ci": [
+        -0.375,
+        0.10416666666666667
+      ],
+      "signs": [
+        7,
+        13,
+        4
+      ]
+    },
+    "after_C": {
+      "n": 24,
+      "mean": -0.0625,
+      "ci": [
+        -0.4791666666666667,
+        0.3541666666666667
+      ],
+      "signs": [
+        7,
+        11,
+        6
+      ]
+    }
+  },
+  "matched_first": [],
+  "matched_second": [
+    19
+  ],
+  "matched_mean": [
+    1,
+    19
+  ],
+  "matched_repeated": [],
+  "reverse_first": [
+    9
+  ],
+  "reverse_second": [
+    3,
+    4
+  ],
+  "reverse_mean": [
+    3
+  ],
+  "reverse_repeated": [],
+  "negative": {
+    "ids": [
+      0,
+      1,
+      2,
+      4,
+      6,
+      7,
+      8,
+      13,
+      18,
+      20
+    ],
+    "first": {
+      "n": 10,
+      "mean": -1.05,
+      "ci": [
+        -1.4,
+        -0.75
+      ],
+      "signs": [
+        10,
+        0,
+        0
+      ]
+    },
+    "second": {
+      "n": 10,
+      "mean": 0.05,
+      "ci": [
+        -0.4,
+        0.6
+      ],
+      "signs": [
+        5,
+        2,
+        3
+      ]
+    }
+  },
+  "positive": {
+    "ids": [
+      3,
+      9,
+      12,
+      14,
+      19,
+      23
+    ],
+    "first": {
+      "n": 6,
+      "mean": 1.25,
+      "ci": [
+        0.6666666666666666,
+        2.0
+      ],
+      "signs": [
+        0,
+        0,
+        6
+      ]
+    },
+    "second": {
+      "n": 6,
+      "mean": 0.5,
+      "ci": [
+        -0.75,
+        1.6666666666666667
+      ],
+      "signs": [
+        2,
+        1,
+        3
+      ]
+    }
+  },
+  "zero": {
+    "ids": [
+      5,
+      10,
+      11,
+      15,
+      16,
+      17,
+      21,
+      22
+    ],
+    "first": {
+      "n": 8,
+      "mean": 0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "signs": [
+        0,
+        8,
+        0
+      ]
+    },
+    "second": {
+      "n": 8,
+      "mean": -0.25,
+      "ci": [
+        -0.625,
+        0.0
+      ],
+      "signs": [
+        2,
+        6,
+        0
+      ]
+    }
+  },
+  "per_source": [
+    {
+      "i": 0,
+      "prefix": 1,
+      "remaining": 9,
+      "costs": [
+        {
+          "SS": 12,
+          "SC": 12,
+          "CS": 15,
+          "CC": 13
+        },
+        {
+          "SS": 14,
+          "SC": 16,
+          "CS": 17,
+          "CC": 18
+        },
+        {
+          "SS": 17,
+          "SC": 16,
+          "CS": 16,
+          "CC": 16
+        },
+        {
+          "SS": 15,
+          "SC": 15,
+          "CS": 16,
+          "CC": 16
+        }
+      ],
+      "effects": [
+        {
+          "I": -2,
+          "native": 1,
+          "under_S": 3,
+          "under_C": 1,
+          "after_S": 0,
+          "after_C": -2
+        },
+        {
+          "I": -1,
+          "native": 4,
+          "under_S": 3,
+          "under_C": 2,
+          "after_S": 2,
+          "after_C": 1
+        },
+        {
+          "I": 1,
+          "native": -1,
+          "under_S": -1,
+          "under_C": 0,
+          "after_S": -1,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 1,
+          "under_S": 1,
+          "under_C": 1,
+          "after_S": 0,
+          "after_C": 0
+        }
+      ],
+      "mean": {
+        "I": -0.5,
+        "native": 1.25,
+        "under_S": 1.5,
+        "under_C": 1,
+        "after_S": 0.25,
+        "after_C": -0.25
+      },
+      "first": {
+        "I": -1.5,
+        "native": 2.5,
+        "under_S": 3,
+        "under_C": 1.5,
+        "after_S": 1,
+        "after_C": -0.5
+      },
+      "second": {
+        "I": 0.5,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0.5,
+        "after_S": -0.5,
+        "after_C": 0
+      }
+    },
+    {
+      "i": 1,
+      "prefix": 0,
+      "remaining": 9,
+      "costs": [
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 14,
+          "CC": 15
+        },
+        {
+          "SS": 14,
+          "SC": 15,
+          "CS": 17,
+          "CC": 14
+        },
+        {
+          "SS": 17,
+          "SC": 16,
+          "CS": 17,
+          "CC": 17
+        },
+        {
+          "SS": 15,
+          "SC": 18,
+          "CS": 15,
+          "CC": 16
+        }
+      ],
+      "effects": [
+        {
+          "I": 1,
+          "native": 1,
+          "under_S": 0,
+          "under_C": 1,
+          "after_S": 0,
+          "after_C": 1
+        },
+        {
+          "I": -4,
+          "native": 0,
+          "under_S": 3,
+          "under_C": -1,
+          "after_S": 1,
+          "after_C": -3
+        },
+        {
+          "I": 1,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 1,
+          "after_S": -1,
+          "after_C": 0
+        },
+        {
+          "I": -2,
+          "native": 1,
+          "under_S": 0,
+          "under_C": -2,
+          "after_S": 3,
+          "after_C": 1
+        }
+      ],
+      "mean": {
+        "I": -1,
+        "native": 0.5,
+        "under_S": 0.75,
+        "under_C": -0.25,
+        "after_S": 0.75,
+        "after_C": -0.25
+      },
+      "first": {
+        "I": -1.5,
+        "native": 0.5,
+        "under_S": 1.5,
+        "under_C": 0,
+        "after_S": 0.5,
+        "after_C": -1
+      },
+      "second": {
+        "I": -0.5,
+        "native": 0.5,
+        "under_S": 0,
+        "under_C": -0.5,
+        "after_S": 1,
+        "after_C": 0.5
+      }
+    },
+    {
+      "i": 2,
+      "prefix": 4,
+      "remaining": 7,
+      "costs": [
+        {
+          "SS": 18,
+          "SC": 22,
+          "CS": 18,
+          "CC": 18
+        },
+        {
+          "SS": 19,
+          "SC": 18,
+          "CS": 19,
+          "CC": 18
+        },
+        {
+          "SS": 23,
+          "SC": 21,
+          "CS": 21,
+          "CC": 16
+        },
+        {
+          "SS": 20,
+          "SC": 18,
+          "CS": 19,
+          "CC": 19
+        }
+      ],
+      "effects": [
+        {
+          "I": -4,
+          "native": 0,
+          "under_S": 0,
+          "under_C": -4,
+          "after_S": 4,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": -1,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": -1,
+          "after_C": -1
+        },
+        {
+          "I": -3,
+          "native": -7,
+          "under_S": -2,
+          "under_C": -5,
+          "after_S": -2,
+          "after_C": -5
+        },
+        {
+          "I": 2,
+          "native": -1,
+          "under_S": -1,
+          "under_C": 1,
+          "after_S": -2,
+          "after_C": 0
+        }
+      ],
+      "mean": {
+        "I": -1.25,
+        "native": -2.25,
+        "under_S": -0.75,
+        "under_C": -2,
+        "after_S": -0.25,
+        "after_C": -1.5
+      },
+      "first": {
+        "I": -2,
+        "native": -0.5,
+        "under_S": 0,
+        "under_C": -2,
+        "after_S": 1.5,
+        "after_C": -0.5
+      },
+      "second": {
+        "I": -0.5,
+        "native": -4,
+        "under_S": -1.5,
+        "under_C": -2,
+        "after_S": -2,
+        "after_C": -2.5
+      }
+    },
+    {
+      "i": 3,
+      "prefix": 2,
+      "remaining": 7,
+      "costs": [
+        {
+          "SS": 13,
+          "SC": 13,
+          "CS": 13,
+          "CC": 13
+        },
+        {
+          "SS": 13,
+          "SC": 13,
+          "CS": 13,
+          "CC": 16
+        },
+        {
+          "SS": 15,
+          "SC": 13,
+          "CS": 13,
+          "CC": 13
+        },
+        {
+          "SS": 13,
+          "SC": 13,
+          "CS": 13,
+          "CC": 16
+        }
+      ],
+      "effects": [
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 3,
+          "native": 3,
+          "under_S": 0,
+          "under_C": 3,
+          "after_S": 0,
+          "after_C": 3
+        },
+        {
+          "I": 2,
+          "native": -2,
+          "under_S": -2,
+          "under_C": 0,
+          "after_S": -2,
+          "after_C": 0
+        },
+        {
+          "I": 3,
+          "native": 3,
+          "under_S": 0,
+          "under_C": 3,
+          "after_S": 0,
+          "after_C": 3
+        }
+      ],
+      "mean": {
+        "I": 2,
+        "native": 1,
+        "under_S": -0.5,
+        "under_C": 1.5,
+        "after_S": -0.5,
+        "after_C": 1.5
+      },
+      "first": {
+        "I": 1.5,
+        "native": 1.5,
+        "under_S": 0,
+        "under_C": 1.5,
+        "after_S": 0,
+        "after_C": 1.5
+      },
+      "second": {
+        "I": 2.5,
+        "native": 0.5,
+        "under_S": -1,
+        "under_C": 1.5,
+        "after_S": -1,
+        "after_C": 1.5
+      }
+    },
+    {
+      "i": 4,
+      "prefix": 0,
+      "remaining": 9,
+      "costs": [
+        {
+          "SS": 15,
+          "SC": 16,
+          "CS": 14,
+          "CC": 14
+        },
+        {
+          "SS": 16,
+          "SC": 16,
+          "CS": 15,
+          "CC": 13
+        },
+        {
+          "SS": 15,
+          "SC": 15,
+          "CS": 15,
+          "CC": 15
+        },
+        {
+          "SS": 16,
+          "SC": 16,
+          "CS": 15,
+          "CC": 19
+        }
+      ],
+      "effects": [
+        {
+          "I": -1,
+          "native": -1,
+          "under_S": -1,
+          "under_C": -2,
+          "after_S": 1,
+          "after_C": 0
+        },
+        {
+          "I": -2,
+          "native": -3,
+          "under_S": -1,
+          "under_C": -3,
+          "after_S": 0,
+          "after_C": -2
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 4,
+          "native": 3,
+          "under_S": -1,
+          "under_C": 3,
+          "after_S": 0,
+          "after_C": 4
+        }
+      ],
+      "mean": {
+        "I": 0.25,
+        "native": -0.25,
+        "under_S": -0.75,
+        "under_C": -0.5,
+        "after_S": 0.25,
+        "after_C": 0.5
+      },
+      "first": {
+        "I": -1.5,
+        "native": -2,
+        "under_S": -1,
+        "under_C": -2.5,
+        "after_S": 0.5,
+        "after_C": -1
+      },
+      "second": {
+        "I": 2,
+        "native": 1.5,
+        "under_S": -0.5,
+        "under_C": 1.5,
+        "after_S": 0,
+        "after_C": 2
+      }
+    },
+    {
+      "i": 5,
+      "prefix": 3,
+      "remaining": 7,
+      "costs": [
+        {
+          "SS": 16,
+          "SC": 16,
+          "CS": 16,
+          "CC": 17
+        },
+        {
+          "SS": 17,
+          "SC": 17,
+          "CS": 16,
+          "CC": 15
+        },
+        {
+          "SS": 15,
+          "SC": 15,
+          "CS": 17,
+          "CC": 16
+        },
+        {
+          "SS": 17,
+          "SC": 16,
+          "CS": 17,
+          "CC": 16
+        }
+      ],
+      "effects": [
+        {
+          "I": 1,
+          "native": 1,
+          "under_S": 0,
+          "under_C": 1,
+          "after_S": 0,
+          "after_C": 1
+        },
+        {
+          "I": -1,
+          "native": -2,
+          "under_S": -1,
+          "under_C": -2,
+          "after_S": 0,
+          "after_C": -1
+        },
+        {
+          "I": -1,
+          "native": 1,
+          "under_S": 2,
+          "under_C": 1,
+          "after_S": 0,
+          "after_C": -1
+        },
+        {
+          "I": 0,
+          "native": -1,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": -1,
+          "after_C": -1
+        }
+      ],
+      "mean": {
+        "I": -0.25,
+        "native": -0.25,
+        "under_S": 0.25,
+        "under_C": 0,
+        "after_S": -0.25,
+        "after_C": -0.5
+      },
+      "first": {
+        "I": 0,
+        "native": -0.5,
+        "under_S": -0.5,
+        "under_C": -0.5,
+        "after_S": 0,
+        "after_C": 0
+      },
+      "second": {
+        "I": -0.5,
+        "native": 0,
+        "under_S": 1,
+        "under_C": 0.5,
+        "after_S": -0.5,
+        "after_C": -1
+      }
+    },
+    {
+      "i": 6,
+      "prefix": 1,
+      "remaining": 9,
+      "costs": [
+        {
+          "SS": 23,
+          "SC": 25,
+          "CS": 19,
+          "CC": 22
+        },
+        {
+          "SS": 26,
+          "SC": 29,
+          "CS": 22,
+          "CC": 22
+        },
+        {
+          "SS": 21,
+          "SC": 22,
+          "CS": 22,
+          "CC": 25
+        },
+        {
+          "SS": 23,
+          "SC": 23,
+          "CS": 23,
+          "CC": 23
+        }
+      ],
+      "effects": [
+        {
+          "I": 1,
+          "native": -1,
+          "under_S": -4,
+          "under_C": -3,
+          "after_S": 2,
+          "after_C": 3
+        },
+        {
+          "I": -3,
+          "native": -4,
+          "under_S": -4,
+          "under_C": -7,
+          "after_S": 3,
+          "after_C": 0
+        },
+        {
+          "I": 2,
+          "native": 4,
+          "under_S": 1,
+          "under_C": 3,
+          "after_S": 1,
+          "after_C": 3
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        }
+      ],
+      "mean": {
+        "I": 0,
+        "native": -0.25,
+        "under_S": -1.75,
+        "under_C": -1.75,
+        "after_S": 1.5,
+        "after_C": 1.5
+      },
+      "first": {
+        "I": -1,
+        "native": -2.5,
+        "under_S": -4,
+        "under_C": -5,
+        "after_S": 2.5,
+        "after_C": 1.5
+      },
+      "second": {
+        "I": 1,
+        "native": 2,
+        "under_S": 0.5,
+        "under_C": 1.5,
+        "after_S": 0.5,
+        "after_C": 1.5
+      }
+    },
+    {
+      "i": 7,
+      "prefix": 4,
+      "remaining": 5,
+      "costs": [
+        {
+          "SS": 16,
+          "SC": 16,
+          "CS": 18,
+          "CC": 17
+        },
+        {
+          "SS": 15,
+          "SC": 15,
+          "CS": 17,
+          "CC": 17
+        },
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 15,
+          "CC": 15
+        },
+        {
+          "SS": 17,
+          "SC": 17,
+          "CS": 15,
+          "CC": 15
+        }
+      ],
+      "effects": [
+        {
+          "I": -1,
+          "native": 1,
+          "under_S": 2,
+          "under_C": 1,
+          "after_S": 0,
+          "after_C": -1
+        },
+        {
+          "I": 0,
+          "native": 2,
+          "under_S": 2,
+          "under_C": 2,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 1,
+          "under_S": 1,
+          "under_C": 1,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": -2,
+          "under_S": -2,
+          "under_C": -2,
+          "after_S": 0,
+          "after_C": 0
+        }
+      ],
+      "mean": {
+        "I": -0.25,
+        "native": 0.5,
+        "under_S": 0.75,
+        "under_C": 0.5,
+        "after_S": 0,
+        "after_C": -0.25
+      },
+      "first": {
+        "I": -0.5,
+        "native": 1.5,
+        "under_S": 2,
+        "under_C": 1.5,
+        "after_S": 0,
+        "after_C": -0.5
+      },
+      "second": {
+        "I": 0,
+        "native": -0.5,
+        "under_S": -0.5,
+        "under_C": -0.5,
+        "after_S": 0,
+        "after_C": 0
+      }
+    },
+    {
+      "i": 8,
+      "prefix": 0,
+      "remaining": 9,
+      "costs": [
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 17,
+          "CC": 15
+        },
+        {
+          "SS": 17,
+          "SC": 16,
+          "CS": 15,
+          "CC": 15
+        },
+        {
+          "SS": 15,
+          "SC": 16,
+          "CS": 15,
+          "CC": 15
+        },
+        {
+          "SS": 16,
+          "SC": 15,
+          "CS": 17,
+          "CC": 17
+        }
+      ],
+      "effects": [
+        {
+          "I": -2,
+          "native": 1,
+          "under_S": 3,
+          "under_C": 1,
+          "after_S": 0,
+          "after_C": -2
+        },
+        {
+          "I": 1,
+          "native": -2,
+          "under_S": -2,
+          "under_C": -1,
+          "after_S": -1,
+          "after_C": 0
+        },
+        {
+          "I": -1,
+          "native": 0,
+          "under_S": 0,
+          "under_C": -1,
+          "after_S": 1,
+          "after_C": 0
+        },
+        {
+          "I": 1,
+          "native": 1,
+          "under_S": 1,
+          "under_C": 2,
+          "after_S": -1,
+          "after_C": 0
+        }
+      ],
+      "mean": {
+        "I": -0.25,
+        "native": 0,
+        "under_S": 0.5,
+        "under_C": 0.25,
+        "after_S": -0.25,
+        "after_C": -0.5
+      },
+      "first": {
+        "I": -0.5,
+        "native": -0.5,
+        "under_S": 0.5,
+        "under_C": 0,
+        "after_S": -0.5,
+        "after_C": -1
+      },
+      "second": {
+        "I": 0,
+        "native": 0.5,
+        "under_S": 0.5,
+        "under_C": 0.5,
+        "after_S": 0,
+        "after_C": 0
+      }
+    },
+    {
+      "i": 9,
+      "prefix": 3,
+      "remaining": 7,
+      "costs": [
+        {
+          "SS": 16,
+          "SC": 16,
+          "CS": 15,
+          "CC": 17
+        },
+        {
+          "SS": 17,
+          "SC": 16,
+          "CS": 14,
+          "CC": 17
+        },
+        {
+          "SS": 16,
+          "SC": 15,
+          "CS": 14,
+          "CC": 14
+        },
+        {
+          "SS": 18,
+          "SC": 17,
+          "CS": 15,
+          "CC": 15
+        }
+      ],
+      "effects": [
+        {
+          "I": 2,
+          "native": 1,
+          "under_S": -1,
+          "under_C": 1,
+          "after_S": 0,
+          "after_C": 2
+        },
+        {
+          "I": 4,
+          "native": 0,
+          "under_S": -3,
+          "under_C": 1,
+          "after_S": -1,
+          "after_C": 3
+        },
+        {
+          "I": 1,
+          "native": -2,
+          "under_S": -2,
+          "under_C": -1,
+          "after_S": -1,
+          "after_C": 0
+        },
+        {
+          "I": 1,
+          "native": -3,
+          "under_S": -3,
+          "under_C": -2,
+          "after_S": -1,
+          "after_C": 0
+        }
+      ],
+      "mean": {
+        "I": 2,
+        "native": -1,
+        "under_S": -2.25,
+        "under_C": -0.25,
+        "after_S": -0.75,
+        "after_C": 1.25
+      },
+      "first": {
+        "I": 3,
+        "native": 0.5,
+        "under_S": -2,
+        "under_C": 1,
+        "after_S": -0.5,
+        "after_C": 2.5
+      },
+      "second": {
+        "I": 1,
+        "native": -2.5,
+        "under_S": -2.5,
+        "under_C": -1.5,
+        "after_S": -1,
+        "after_C": 0
+      }
+    },
+    {
+      "i": 10,
+      "prefix": 5,
+      "remaining": 6,
+      "costs": [
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 14,
+          "CC": 14
+        },
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 14,
+          "CC": 14
+        },
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 14,
+          "CC": 14
+        },
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 14,
+          "CC": 14
+        }
+      ],
+      "effects": [
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        }
+      ],
+      "mean": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      },
+      "first": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      },
+      "second": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      }
+    },
+    {
+      "i": 11,
+      "prefix": 9,
+      "remaining": 5,
+      "costs": [
+        {
+          "SS": 15,
+          "SC": 15,
+          "CS": 15,
+          "CC": 15
+        },
+        {
+          "SS": 15,
+          "SC": 15,
+          "CS": 15,
+          "CC": 15
+        },
+        {
+          "SS": 15,
+          "SC": 15,
+          "CS": 15,
+          "CC": 15
+        },
+        {
+          "SS": 15,
+          "SC": 15,
+          "CS": 15,
+          "CC": 15
+        }
+      ],
+      "effects": [
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        }
+      ],
+      "mean": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      },
+      "first": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      },
+      "second": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      }
+    },
+    {
+      "i": 12,
+      "prefix": 0,
+      "remaining": 9,
+      "costs": [
+        {
+          "SS": 17,
+          "SC": 17,
+          "CS": 17,
+          "CC": 18
+        },
+        {
+          "SS": 17,
+          "SC": 16,
+          "CS": 17,
+          "CC": 17
+        },
+        {
+          "SS": 14,
+          "SC": 17,
+          "CS": 18,
+          "CC": 18
+        },
+        {
+          "SS": 18,
+          "SC": 14,
+          "CS": 19,
+          "CC": 17
+        }
+      ],
+      "effects": [
+        {
+          "I": 1,
+          "native": 1,
+          "under_S": 0,
+          "under_C": 1,
+          "after_S": 0,
+          "after_C": 1
+        },
+        {
+          "I": 1,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 1,
+          "after_S": -1,
+          "after_C": 0
+        },
+        {
+          "I": -3,
+          "native": 4,
+          "under_S": 4,
+          "under_C": 1,
+          "after_S": 3,
+          "after_C": 0
+        },
+        {
+          "I": 2,
+          "native": -1,
+          "under_S": 1,
+          "under_C": 3,
+          "after_S": -4,
+          "after_C": -2
+        }
+      ],
+      "mean": {
+        "I": 0.25,
+        "native": 1,
+        "under_S": 1.25,
+        "under_C": 1.5,
+        "after_S": -0.5,
+        "after_C": -0.25
+      },
+      "first": {
+        "I": 1,
+        "native": 0.5,
+        "under_S": 0,
+        "under_C": 1,
+        "after_S": -0.5,
+        "after_C": 0.5
+      },
+      "second": {
+        "I": -0.5,
+        "native": 1.5,
+        "under_S": 2.5,
+        "under_C": 2,
+        "after_S": -0.5,
+        "after_C": -1
+      }
+    },
+    {
+      "i": 13,
+      "prefix": 0,
+      "remaining": 9,
+      "costs": [
+        {
+          "SS": 16,
+          "SC": 18,
+          "CS": 17,
+          "CC": 17
+        },
+        {
+          "SS": 16,
+          "SC": 17,
+          "CS": 16,
+          "CC": 18
+        },
+        {
+          "SS": 19,
+          "SC": 20,
+          "CS": 17,
+          "CC": 17
+        },
+        {
+          "SS": 17,
+          "SC": 16,
+          "CS": 17,
+          "CC": 16
+        }
+      ],
+      "effects": [
+        {
+          "I": -2,
+          "native": 1,
+          "under_S": 1,
+          "under_C": -1,
+          "after_S": 2,
+          "after_C": 0
+        },
+        {
+          "I": 1,
+          "native": 2,
+          "under_S": 0,
+          "under_C": 1,
+          "after_S": 1,
+          "after_C": 2
+        },
+        {
+          "I": -1,
+          "native": -2,
+          "under_S": -2,
+          "under_C": -3,
+          "after_S": 1,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": -1,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": -1,
+          "after_C": -1
+        }
+      ],
+      "mean": {
+        "I": -0.5,
+        "native": 0,
+        "under_S": -0.25,
+        "under_C": -0.75,
+        "after_S": 0.75,
+        "after_C": 0.25
+      },
+      "first": {
+        "I": -0.5,
+        "native": 1.5,
+        "under_S": 0.5,
+        "under_C": 0,
+        "after_S": 1.5,
+        "after_C": 1
+      },
+      "second": {
+        "I": -0.5,
+        "native": -1.5,
+        "under_S": -1,
+        "under_C": -1.5,
+        "after_S": 0,
+        "after_C": -0.5
+      }
+    },
+    {
+      "i": 14,
+      "prefix": 0,
+      "remaining": 9,
+      "costs": [
+        {
+          "SS": 16,
+          "SC": 16,
+          "CS": 16,
+          "CC": 16
+        },
+        {
+          "SS": 16,
+          "SC": 16,
+          "CS": 14,
+          "CC": 16
+        },
+        {
+          "SS": 18,
+          "SC": 17,
+          "CS": 15,
+          "CC": 14
+        },
+        {
+          "SS": 16,
+          "SC": 16,
+          "CS": 14,
+          "CC": 18
+        }
+      ],
+      "effects": [
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 2,
+          "native": 0,
+          "under_S": -2,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 2
+        },
+        {
+          "I": 0,
+          "native": -4,
+          "under_S": -3,
+          "under_C": -3,
+          "after_S": -1,
+          "after_C": -1
+        },
+        {
+          "I": 4,
+          "native": 2,
+          "under_S": -2,
+          "under_C": 2,
+          "after_S": 0,
+          "after_C": 4
+        }
+      ],
+      "mean": {
+        "I": 1.5,
+        "native": -0.5,
+        "under_S": -1.75,
+        "under_C": -0.25,
+        "after_S": -0.25,
+        "after_C": 1.25
+      },
+      "first": {
+        "I": 1,
+        "native": 0,
+        "under_S": -1,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 1
+      },
+      "second": {
+        "I": 2,
+        "native": -1,
+        "under_S": -2.5,
+        "under_C": -0.5,
+        "after_S": -0.5,
+        "after_C": 1.5
+      }
+    },
+    {
+      "i": 15,
+      "prefix": 6,
+      "remaining": 6,
+      "costs": [
+        {
+          "SS": 18,
+          "SC": 18,
+          "CS": 18,
+          "CC": 18
+        },
+        {
+          "SS": 15,
+          "SC": 15,
+          "CS": 15,
+          "CC": 15
+        },
+        {
+          "SS": 16,
+          "SC": 16,
+          "CS": 16,
+          "CC": 16
+        },
+        {
+          "SS": 15,
+          "SC": 15,
+          "CS": 15,
+          "CC": 15
+        }
+      ],
+      "effects": [
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        }
+      ],
+      "mean": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      },
+      "first": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      },
+      "second": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      }
+    },
+    {
+      "i": 16,
+      "prefix": 4,
+      "remaining": 5,
+      "costs": [
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 13,
+          "CC": 13
+        },
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 13,
+          "CC": 13
+        },
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 13,
+          "CC": 13
+        },
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 13,
+          "CC": 13
+        }
+      ],
+      "effects": [
+        {
+          "I": 0,
+          "native": -1,
+          "under_S": -1,
+          "under_C": -1,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": -1,
+          "under_S": -1,
+          "under_C": -1,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": -1,
+          "under_S": -1,
+          "under_C": -1,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": -1,
+          "under_S": -1,
+          "under_C": -1,
+          "after_S": 0,
+          "after_C": 0
+        }
+      ],
+      "mean": {
+        "I": 0,
+        "native": -1,
+        "under_S": -1,
+        "under_C": -1,
+        "after_S": 0,
+        "after_C": 0
+      },
+      "first": {
+        "I": 0,
+        "native": -1,
+        "under_S": -1,
+        "under_C": -1,
+        "after_S": 0,
+        "after_C": 0
+      },
+      "second": {
+        "I": 0,
+        "native": -1,
+        "under_S": -1,
+        "under_C": -1,
+        "after_S": 0,
+        "after_C": 0
+      }
+    },
+    {
+      "i": 17,
+      "prefix": 11,
+      "remaining": 1,
+      "costs": [
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 14,
+          "CC": 14
+        },
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 14,
+          "CC": 14
+        },
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 14,
+          "CC": 14
+        },
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 14,
+          "CC": 14
+        }
+      ],
+      "effects": [
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        }
+      ],
+      "mean": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      },
+      "first": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      },
+      "second": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      }
+    },
+    {
+      "i": 18,
+      "prefix": 0,
+      "remaining": 9,
+      "costs": [
+        {
+          "SS": 16,
+          "SC": 16,
+          "CS": 16,
+          "CC": 15
+        },
+        {
+          "SS": 13,
+          "SC": 13,
+          "CS": 16,
+          "CC": 16
+        },
+        {
+          "SS": 13,
+          "SC": 13,
+          "CS": 15,
+          "CC": 15
+        },
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 17,
+          "CC": 15
+        }
+      ],
+      "effects": [
+        {
+          "I": -1,
+          "native": -1,
+          "under_S": 0,
+          "under_C": -1,
+          "after_S": 0,
+          "after_C": -1
+        },
+        {
+          "I": 0,
+          "native": 3,
+          "under_S": 3,
+          "under_C": 3,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 2,
+          "under_S": 2,
+          "under_C": 2,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": -2,
+          "native": 1,
+          "under_S": 3,
+          "under_C": 1,
+          "after_S": 0,
+          "after_C": -2
+        }
+      ],
+      "mean": {
+        "I": -0.75,
+        "native": 1.25,
+        "under_S": 2,
+        "under_C": 1.25,
+        "after_S": 0,
+        "after_C": -0.75
+      },
+      "first": {
+        "I": -0.5,
+        "native": 1,
+        "under_S": 1.5,
+        "under_C": 1,
+        "after_S": 0,
+        "after_C": -0.5
+      },
+      "second": {
+        "I": -1,
+        "native": 1.5,
+        "under_S": 2.5,
+        "under_C": 1.5,
+        "after_S": 0,
+        "after_C": -1
+      }
+    },
+    {
+      "i": 19,
+      "prefix": 4,
+      "remaining": 7,
+      "costs": [
+        {
+          "SS": 18,
+          "SC": 18,
+          "CS": 17,
+          "CC": 17
+        },
+        {
+          "SS": 18,
+          "SC": 17,
+          "CS": 18,
+          "CC": 18
+        },
+        {
+          "SS": 20,
+          "SC": 20,
+          "CS": 22,
+          "CC": 19
+        },
+        {
+          "SS": 19,
+          "SC": 20,
+          "CS": 19,
+          "CC": 19
+        }
+      ],
+      "effects": [
+        {
+          "I": 0,
+          "native": -1,
+          "under_S": -1,
+          "under_C": -1,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 1,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 1,
+          "after_S": -1,
+          "after_C": 0
+        },
+        {
+          "I": -3,
+          "native": -1,
+          "under_S": 2,
+          "under_C": -1,
+          "after_S": 0,
+          "after_C": -3
+        },
+        {
+          "I": -1,
+          "native": 0,
+          "under_S": 0,
+          "under_C": -1,
+          "after_S": 1,
+          "after_C": 0
+        }
+      ],
+      "mean": {
+        "I": -0.75,
+        "native": -0.5,
+        "under_S": 0.25,
+        "under_C": -0.5,
+        "after_S": 0,
+        "after_C": -0.75
+      },
+      "first": {
+        "I": 0.5,
+        "native": -0.5,
+        "under_S": -0.5,
+        "under_C": 0,
+        "after_S": -0.5,
+        "after_C": 0
+      },
+      "second": {
+        "I": -2,
+        "native": -0.5,
+        "under_S": 1,
+        "under_C": -1,
+        "after_S": 0.5,
+        "after_C": -1.5
+      }
+    },
+    {
+      "i": 20,
+      "prefix": 0,
+      "remaining": 9,
+      "costs": [
+        {
+          "SS": 15,
+          "SC": 15,
+          "CS": 15,
+          "CC": 15
+        },
+        {
+          "SS": 16,
+          "SC": 16,
+          "CS": 16,
+          "CC": 14
+        },
+        {
+          "SS": 15,
+          "SC": 15,
+          "CS": 15,
+          "CC": 15
+        },
+        {
+          "SS": 16,
+          "SC": 18,
+          "CS": 16,
+          "CC": 17
+        }
+      ],
+      "effects": [
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": -2,
+          "native": -2,
+          "under_S": 0,
+          "under_C": -2,
+          "after_S": 0,
+          "after_C": -2
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": -1,
+          "native": 1,
+          "under_S": 0,
+          "under_C": -1,
+          "after_S": 2,
+          "after_C": 1
+        }
+      ],
+      "mean": {
+        "I": -0.75,
+        "native": -0.25,
+        "under_S": 0,
+        "under_C": -0.75,
+        "after_S": 0.5,
+        "after_C": -0.25
+      },
+      "first": {
+        "I": -1,
+        "native": -1,
+        "under_S": 0,
+        "under_C": -1,
+        "after_S": 0,
+        "after_C": -1
+      },
+      "second": {
+        "I": -0.5,
+        "native": 0.5,
+        "under_S": 0,
+        "under_C": -0.5,
+        "after_S": 1,
+        "after_C": 0.5
+      }
+    },
+    {
+      "i": 21,
+      "prefix": 0,
+      "remaining": 9,
+      "costs": [
+        {
+          "SS": 20,
+          "SC": 18,
+          "CS": 20,
+          "CC": 18
+        },
+        {
+          "SS": 19,
+          "SC": 19,
+          "CS": 19,
+          "CC": 19
+        },
+        {
+          "SS": 20,
+          "SC": 20,
+          "CS": 19,
+          "CC": 20
+        },
+        {
+          "SS": 18,
+          "SC": 18,
+          "CS": 22,
+          "CC": 18
+        }
+      ],
+      "effects": [
+        {
+          "I": 0,
+          "native": -2,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": -2,
+          "after_C": -2
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 1,
+          "native": 0,
+          "under_S": -1,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 1
+        },
+        {
+          "I": -4,
+          "native": 0,
+          "under_S": 4,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": -4
+        }
+      ],
+      "mean": {
+        "I": -0.75,
+        "native": -0.5,
+        "under_S": 0.75,
+        "under_C": 0,
+        "after_S": -0.5,
+        "after_C": -1.25
+      },
+      "first": {
+        "I": 0,
+        "native": -1,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": -1,
+        "after_C": -1
+      },
+      "second": {
+        "I": -1.5,
+        "native": 0,
+        "under_S": 1.5,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": -1.5
+      }
+    },
+    {
+      "i": 22,
+      "prefix": 0,
+      "remaining": 9,
+      "costs": [
+        {
+          "SS": 12,
+          "SC": 12,
+          "CS": 12,
+          "CC": 12
+        },
+        {
+          "SS": 13,
+          "SC": 13,
+          "CS": 13,
+          "CC": 13
+        },
+        {
+          "SS": 13,
+          "SC": 13,
+          "CS": 13,
+          "CC": 13
+        },
+        {
+          "SS": 12,
+          "SC": 12,
+          "CS": 12,
+          "CC": 12
+        }
+      ],
+      "effects": [
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        }
+      ],
+      "mean": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      },
+      "first": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      },
+      "second": {
+        "I": 0,
+        "native": 0,
+        "under_S": 0,
+        "under_C": 0,
+        "after_S": 0,
+        "after_C": 0
+      }
+    },
+    {
+      "i": 23,
+      "prefix": 2,
+      "remaining": 7,
+      "costs": [
+        {
+          "SS": 14,
+          "SC": 13,
+          "CS": 12,
+          "CC": 12
+        },
+        {
+          "SS": 13,
+          "SC": 13,
+          "CS": 13,
+          "CC": 13
+        },
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 13,
+          "CC": 13
+        },
+        {
+          "SS": 14,
+          "SC": 14,
+          "CS": 13,
+          "CC": 13
+        }
+      ],
+      "effects": [
+        {
+          "I": 1,
+          "native": -2,
+          "under_S": -2,
+          "under_C": -1,
+          "after_S": -1,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": 0,
+          "under_S": 0,
+          "under_C": 0,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": -1,
+          "under_S": -1,
+          "under_C": -1,
+          "after_S": 0,
+          "after_C": 0
+        },
+        {
+          "I": 0,
+          "native": -1,
+          "under_S": -1,
+          "under_C": -1,
+          "after_S": 0,
+          "after_C": 0
+        }
+      ],
+      "mean": {
+        "I": 0.25,
+        "native": -1,
+        "under_S": -1,
+        "under_C": -0.75,
+        "after_S": -0.25,
+        "after_C": 0
+      },
+      "first": {
+        "I": 0.5,
+        "native": -1,
+        "under_S": -1,
+        "under_C": -0.5,
+        "after_S": -0.5,
+        "after_C": 0
+      },
+      "second": {
+        "I": 0,
+        "native": -1,
+        "under_S": -1,
+        "under_C": -1,
+        "after_S": 0,
+        "after_C": 0
+      }
+    }
+  ]
+}
