@@ -245,3 +245,48 @@ pub(super) fn before_count(n: usize) {
         RECORD.with(|r| r.borrow_mut()["before"] = json!(n));
     }
 }
+
+#[cfg(test)]
+mod reuse_tests {
+    use super::*;
+    use crate::ai::nine::{Preview, SIZE, SUPPLY};
+
+    fn model(bias: f32) -> Arc<Nine> {
+        let mut net = Nine {
+            embeddings: vec![[0.; 16]; SIZE],
+            head: [0.; 16],
+            preview: Preview::Legacy,
+            salt: 0,
+            extra_worlds: 0,
+        };
+        net.embeddings[0][0] = bias;
+        Arc::new(net)
+    }
+
+    #[test]
+    fn cached_score_reprices_reserve_and_invalidates_model() {
+        let mut b = FastBoard::empty();
+        b.garbage_rows = 1;
+        b.rows = 1;
+        b.data[0] = !1;
+        let a = model(1.);
+        let mut m = Memo::default();
+        m.begin(&a, false);
+        assert_eq!(m.score(b, SUPPLY, None, 1), 200 + 31 * 185);
+        assert_eq!(m.score(b, SUPPLY - 1, None, 1), 200 + 30 * 185);
+        assert_eq!(m.counts, [2, 1, 0]);
+        m.begin(&a, true);
+        assert_eq!(m.score(b, SUPPLY, None, 1), 200 + 31 * 185);
+        m.score(b, SUPPLY, Some(0), 1);
+        m.score(b, SUPPLY, None, 2);
+        b.data[0] = !2;
+        m.score(b, SUPPLY, None, 1);
+        assert_eq!(m.counts, [4, 0, 1]);
+        m.begin(&model(2.), true);
+        assert_eq!(m.score(b, SUPPLY, None, 1), 300 + 31 * 185);
+        assert_eq!(m.counts, [1, 0, 0]);
+        b.rows = 20;
+        assert_eq!(m.score(b, SUPPLY, None, 1), 5_000_000);
+        assert_eq!(m.score(b, SUPPLY - 1, None, 1), 5_000_000);
+    }
+}

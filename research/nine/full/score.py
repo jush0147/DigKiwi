@@ -22,6 +22,7 @@ def inspect(events,arm):
     total = Counter()
     steps = []
     cleared = 0
+    prior = None
     for t,out in zip(turns,replay,strict=True):
         g = t["g"]
         assert 1<=g<=9 and t["path"]==t["proposal"]
@@ -48,21 +49,41 @@ def inspect(events,arm):
             assert t["terminal"]==(t["remaining"]==g)
             # Reuse finite C's branch checks on the planner's local task.
             checked = dict(t,g=local,remaining=local,terminal=True)
-        stats = Counter(single_count(checked,{"A":"A","R":"R","R6":"R","W":"R","S":"R","F":"B"}.get(arm,"C")))
+        stats = Counter(single_count(checked,{"A":"A","R":"R","R6":"R","U":"R","W":"R","S":"R","F":"B"}.get(arm,"C")))
         if arm!="A":
             assert stats["mlp"]==stats["linear"]==0
         del stats["mlp"],stats["linear"]
         stats.update(digs=digs,refill=out["refill"],cap=out["cap"],
                      skims=out["lines"]-digs,blank=int(not out["lines"]),
                      refill_turn=int(out["refill"]>0),terminal_locks=int(t["terminal"]))
-        if panel=="six":
+        if panel in ("six","handover"):
             assert t["world_count"]==16 and t["world_width"]==36 and "cut" not in t
-            enabled = arm=="R6" and not t["terminal"]
+            enabled = arm in ("R6","U") and not t["terminal"]
             assert t.get("target",0)==6*enabled
             calls,hits,locks=t["profile"]["six"]
             assert calls>=hits>=0 and locks>=6*hits
             assert (calls>0)==(enabled and bool(stats["pimc"]))
             stats.update(six_calls=calls,six_hits=hits,six_locks=locks)
+        if panel=="handover":
+            assert ("contest" in t)==(arm=="U" and not t["terminal"])
+            if "contest" in t:
+                c=t["contest"]
+                assert c["prior"]==prior and len(c["votes"])<=16
+                after=len(c["scored"])
+                assert after*16==calls
+                before=c["before"] if c["before"] is not None else after
+                if prior in c["scored"]:
+                    assert after==min(before,3)
+                else:
+                    assert after==before
+                stats.update(suggested=int(prior is not None),retained=int(prior in c["scored"]),
+                             reduced=int(before>after),saved_roots=before-after,
+                             accepted=int(prior is not None and prior==c["chosen"]),
+                             challenged=int(prior in c["scored"] and prior!=c["chosen"]))
+                votes=c["votes"]
+                prior=votes[0] if len(votes)==16 and len(set(votes))==1 else None
+            else:
+                stats.update(suggested=0,retained=0,reduced=0,saved_roots=0,accepted=0,challenged=0)
         if panel=="rolling":
             stats.update(cropped=int(t.get("cut",0)>0),landing_mismatch=int(not t.get("landing_ok",True)))
         total.update(stats)
@@ -109,7 +130,7 @@ def main():
         for arm in arms:
             with gzip.open(folder/"raw"/f"{i:02}-{arm}.gz") as f:
                 events = list(map(json.loads,f))
-            assert events[0]["args"]==[key(i),"100","0","zero",arm]
+            assert events[0]["args"]==[key(i),"100","0","zero","R6" if arm=="U" else arm]
             stream,garbage,total,steps = inspect(events,arm)
             streams.append(stream)
             holes.append(garbage)
@@ -165,8 +186,8 @@ def main():
         for a in ("R",challenger):
             assert all(r["refills_simulated"]>0 and r["pimc"]>0 and r["exact"]==r["terminal_locks"]
                        for r in table[a])
-    elif panel=="six":
-        pairs = (("R6","R"),)
+    elif panel in ("six","handover"):
+        pairs = (("U","R6"),("U","R"),("R6","R")) if panel=="handover" else (("R6","R"),)
         assert all(r["refills_simulated"]>0 and r["pimc"]>0 and r["exact"]==r["terminal_locks"]
                    for r in games)
         assert all(r["six_hits"]>0 for r in table["R6"])

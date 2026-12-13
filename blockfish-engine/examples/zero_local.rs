@@ -56,6 +56,12 @@ fn main() {
     #[cfg(feature = "numeric-probe")]
     let reuse = args.iter().find_map(|s| s.strip_prefix("reuse=").map(|v| v.parse::<u8>().unwrap()));
     #[cfg(feature = "numeric-probe")]
+    let focus = args.iter().find_map(|s| s.strip_prefix("focus=").map(|v| v.parse::<usize>().unwrap()));
+    #[cfg(feature = "numeric-probe")]
+    if focus.is_some() {
+        assert!(probe && reuse == Some(1) && batch == Some(0));
+    }
+    #[cfg(feature = "numeric-probe")]
     if let Some(m) = reuse {
         assert!(arm=="R6" && batch==Some(0) && matches!(m,1|2|3|5));
     }
@@ -211,7 +217,7 @@ fn main() {
         let sampled = if let Some(mode) = reuse {
             // Six blocks of three consecutive decisions. Reset between blocks.
             ai.beam_config.reuse = if matches!(mode,3|5) && turn%24==0 { mode-1 } else { mode };
-            turn<144 && turn%24<3
+            focus.map_or(turn<144 && turn%24<3, |n| turn as usize == n)
         } else { sampled };
         #[cfg(feature = "numeric-probe")]
         if contest {
