@@ -35,6 +35,8 @@ pub(crate) fn increment(index: usize, n: u64) {
 
 #[derive(Default, Serialize)]
 pub struct Trace {
+    // Candidate/world calls, calls reaching six digs, total locks in best exits.
+    six: [usize; 3],
     exact: bool,
     wide: bool,
     depth: usize,
@@ -47,6 +49,18 @@ pub struct Trace {
     started: u64,
     #[serde(skip)]
     previous: usize,
+}
+
+pub(crate) fn six_call() {
+    TRACE.with(|t| t.borrow_mut().six[0] += 1);
+}
+
+pub(crate) fn six_exit(locks: usize) {
+    TRACE.with(|t| {
+        let mut trace = t.borrow_mut();
+        trace.six[1] += 1;
+        trace.six[2] += locks;
+    });
 }
 
 pub fn begin() {

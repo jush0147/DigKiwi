@@ -1,0 +1,65 @@
+name: Nine continuing six dig exits
+on:
+  push:
+    branches: [research/astra-codex-local-experts]
+    paths: [.github/workflows/nine-six.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.75.0
+      - run: RUSTFLAGS='-C target-cpu=x86-64-v3' cargo build --locked --release -p blockfish --features block-stacker,zero-profile --example zero_local
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engines
+          path: |
+            target/release/examples/zero_local
+  evaluate:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      max-parallel: 12
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: engines
+          path: bin
+      - run: |
+          chmod +x bin/zero_local
+          python3 research/nine/full/run.py bin ${{ matrix.shard }} six
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          if-no-files-found: error
+          name: six-${{ matrix.shard }}
+          path: research/nine/six/raw/*.gz
+  archive:
+    needs: evaluate
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: six-*
+          path: research/nine/six/raw
+          merge-multiple: true
+      - run: |
+          gzip -t research/nine/six/raw/*.gz
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/nine/six/raw/*.gz
+          git commit -m 'Archive continuing six-dig and baseline replays'
+          git push origin HEAD:refs/heads/research/astra-codex-local-experts

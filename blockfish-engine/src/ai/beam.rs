@@ -4176,6 +4176,12 @@ impl BeamSearcher {
 
         if !buckets[target_ds].is_empty() {
             buckets[target_ds].sort_unstable_by_key(|n| (n.score, n.first_idx));
+            #[cfg(feature = "zero-profile")]
+            if target_ds == 6 && allow_rollout {
+                let best = &buckets[target_ds][0];
+                assert_eq!(rem_g0 - best.rem_garbage, 6);
+                super::zero_profile::six_exit(best.first_idx as usize);
+            }
             if allow_rollout && cfg.rollout_top_k > 0 {
                 let check_k = buckets[target_ds].len().min(2);
                 let mut best_roll = i64::MAX;
@@ -4324,6 +4330,10 @@ impl BeamSearcher {
         cfg: &BeamConfig,
     ) -> (i64, usize) {
         if cfg.root_pimc_ds_target > 0 && second_fp.is_none() {
+            #[cfg(feature = "zero-profile")]
+            if cfg.root_pimc_ds_target == 6 && allow_rollout {
+                super::zero_profile::six_call();
+            }
             return self.root_pimc_eval_world_ds(
                 root_board,
                 hold0,

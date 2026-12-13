@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 panels = {
+    "six": (12, ("R","R6"), "six-fresh-v1"),
     "rolling": (8, ("L4","L6","R"), "horizon-v1"),
     "hunt16": (16, ("A","D"), "horizon-v1"),
     "hunt": (2, ("A","D"), "hunt-v1"),
@@ -25,7 +26,8 @@ models = {"models/spatial_bc4.txt":"d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5
 
 
 def key(i):
-    return str(int.from_bytes(hashlib.sha256(f"DigKiwi/nine-full/{domain}/{i}".encode()).digest()[:8],"big"))
+    source = "horizon-v1" if panel=="six" and i<8 else domain
+    return str(int.from_bytes(hashlib.sha256(f"DigKiwi/nine-full/{source}/{i}".encode()).digest()[:8],"big"))
 
 
 def audit(events):
