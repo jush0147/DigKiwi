@@ -230,7 +230,13 @@ fn opening_locks() {
         "{}",
         json!(locks
             .into_iter()
-            .map(|((swap, cells), path)| json!({"hold":swap,"cells":cells,"path":path}))
+            .map(|((swap, cells), path)| {
+                let mut entry = json!({"hold":swap,"cells":cells,"path":path});
+                if r["ids"] == true {
+                    entry["id"] = json!(landing_id(&st, &path));
+                }
+                entry
+            })
             .collect::<Vec<_>>())
     );
 }
