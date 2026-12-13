@@ -1,0 +1,8 @@
+rows opening, columns continuation ('screen', 'all')
+screen screen [19, 16, 15, 15] 16.25
+screen all [19, 16, 17, 15] 16.75
+all screen [17, 17, 15, 17] 16.5
+all all [15, 16, 15, 15] 15.25
+wall minus middle under screen, all 0.25 -1.5
+continuation all minus screen under middle, wall 0.5 -1.25
+interaction -1.75

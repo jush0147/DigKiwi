@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import gzip
 import json
+import sys
 
 from trial import HERE, cpu, call, request, source
 
@@ -19,8 +20,8 @@ def req(r, j, a):
     return q
 
 
-def validate(r, pairs):
-    assert r['source'] == source(r['i']) and len(pairs)==4
+def validate(r, pairs, finite_only=False):
+    assert r['source'] == source(r['i']) and len(pairs) in ((1,2,4) if finite_only else (4,))
     observations = {}
     for pair in pairs:
         pieces, holes = {}, {}
@@ -31,9 +32,10 @@ def validate(r, pairs):
             assert g['finite'][0]['inputs'] == ref['finite'][0]['inputs']
             if a=='all':
                 assert g['cover'][0]==ref['cover'][0] and len(g['cover'])==len(g['finite'])
-            assert g['exit']==g['continuation'][0]['before']
+            if not finite_only:
+                assert g["exit"]==g["continuation"][0]["before"]
             assert len(g['added'])==len(g['finite']) and sum(g['added'])==g['exit']['garbage']
-            for segment in ('finite','continuation'):
+            for segment in (("finite",) if finite_only else ("finite","continuation")):
                 dug = 0
                 for t in g[segment]:
                     before=t['before']
@@ -76,11 +78,11 @@ def batch(lo, pool):
 if __name__=='__main__':
     start=cpu()
     with ThreadPoolExecutor(4) as pool:
-        for lo in range(0,32,4):
+        for lo in range(0,4 if sys.argv[1:]==['pilot'] else 32,4):
             if cpu()-start>=1050:
                 raise SystemExit('CPU stop')
             batch(lo,pool)
             elapsed=cpu()-start
             print(lo,'cumulative CPU',elapsed,flush=True)
-            if lo==0 and elapsed>=150:
+            if lo==0 and elapsed>=150 and sys.argv[1:]!=['pilot']:
                 raise SystemExit('pilot stop')
