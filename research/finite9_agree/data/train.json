@@ -1,0 +1,5017 @@
+[
+  {
+    "seed": 14617001001,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 127,
+        "board_bottom_up": [
+          ".GGGGGGGGG",
+          "GGGGGGGGG.",
+          "GGGGG.GGGG",
+          "G.GGGGGGGG",
+          "GGGGGG.GGG",
+          "GGGGGGG.GG",
+          "GGGGGGGG.G",
+          "GGGGGGGGG.",
+          "GGG.GGGGGG",
+          "OO........",
+          "OO........"
+        ],
+        "current_and_next_five": "JISTLZ",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": null,
+        "revealed": 7,
+        "spawned": 9
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              7
+            ]
+          ],
+          "piece": "I",
+          "use_hold": true
+        },
+        {
+          "cells": [
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              10,
+              4
+            ]
+          ],
+          "piece": "J",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      3,
+      1.5
+    ],
+    "second": [
+      0,
+      0.5
+    ],
+    "full": [
+      1.5,
+      1
+    ],
+    "y": 1,
+    "features": [
+      {
+        "costs": [
+          12,
+          15,
+          18,
+          12,
+          17,
+          13,
+          13,
+          13
+        ],
+        "expanded": 111215,
+        "x": [
+          0.0,
+          0.0,
+          928.0,
+          605.0,
+          646.875,
+          14.125
+        ]
+      },
+      {
+        "costs": [
+          16,
+          16,
+          16,
+          11,
+          16,
+          12,
+          14,
+          15
+        ],
+        "expanded": 114353,
+        "x": [
+          0.0,
+          0.0,
+          928.0,
+          634.0,
+          686.25,
+          14.5
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      0.0,
+      29.0,
+      39.375,
+      0.375
+    ]
+  },
+  {
+    "seed": 14617001002,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 51,
+        "board_bottom_up": [
+          "GGGGGG.GGG",
+          "GG.GGGGGGG",
+          "GGGGGGGG.G",
+          "GGGGGGGGG.",
+          ".GGGGGGGGG",
+          "GGGGG.GGGG",
+          "GGGGGGGGG.",
+          "GGGGG.GGGG",
+          "GGGGGGGG.G",
+          "ZZOOJJJ...",
+          "ZZOOS.....",
+          ".Z.SS.....",
+          "...S......"
+        ],
+        "current_and_next_five": "OLSSLT",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": "T",
+        "revealed": 31,
+        "spawned": 19
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              12,
+              4
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              5
+            ]
+          ],
+          "piece": "O",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "piece": "T",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      1.5,
+      0
+    ],
+    "second": [
+      0,
+      -0.5
+    ],
+    "full": [
+      0.75,
+      -0.25
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          19,
+          17,
+          16,
+          19,
+          15,
+          14,
+          14,
+          16
+        ],
+        "expanded": 119803,
+        "x": [
+          3.0,
+          0.0,
+          1714.0,
+          727.0,
+          965.75,
+          16.25
+        ]
+      },
+      {
+        "costs": [
+          16,
+          17,
+          16,
+          20,
+          15,
+          14,
+          15,
+          15
+        ],
+        "expanded": 109421,
+        "x": [
+          -1.0,
+          1.0,
+          859.0,
+          559.0,
+          572.125,
+          16.0
+        ]
+      }
+    ],
+    "diff": [
+      -4.0,
+      1.0,
+      -855.0,
+      -168.0,
+      -393.625,
+      -0.25
+    ]
+  },
+  {
+    "seed": 14617001003,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 127,
+        "board_bottom_up": [
+          "GGGGGGG.GG",
+          "GGG.GGGGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGGG.GGGG",
+          "GGGGGGGG.G",
+          "G.GGGGGGGG",
+          "I.SSZZLL..",
+          "I..ZZ....."
+        ],
+        "current_and_next_five": "LIJTZO",
+        "deadline": "          ",
+        "garbage": 7,
+        "hold": "S",
+        "revealed": 98,
+        "spawned": 51
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              8,
+              5
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              9,
+              7
+            ]
+          ],
+          "piece": "L",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              8,
+              2
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "piece": "L",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      0,
+      -2
+    ],
+    "second": [
+      -1.5,
+      -2
+    ],
+    "full": [
+      -0.75,
+      -2
+    ],
+    "y": -0.75,
+    "features": [
+      {
+        "costs": [
+          15,
+          16,
+          15,
+          18,
+          17,
+          16,
+          20,
+          15
+        ],
+        "expanded": 115539,
+        "x": [
+          1.0,
+          0.0,
+          774.0,
+          484.0,
+          547.625,
+          16.5
+        ]
+      },
+      {
+        "costs": [
+          15,
+          13,
+          12,
+          15,
+          15,
+          16,
+          14,
+          16
+        ],
+        "expanded": 97645,
+        "x": [
+          1.0,
+          0.0,
+          874.0,
+          496.0,
+          509.125,
+          14.5
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      100.0,
+      12.0,
+      -38.5,
+      -2.0
+    ]
+  },
+  {
+    "seed": 14617001004,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 127,
+        "board_bottom_up": [
+          "G.GGGGGGGG",
+          "GGGG.GGGGG",
+          ".GGGGGGGGG",
+          "GGGGGGGGG.",
+          "GGGGGGG.GG",
+          "G.GGGGGGGG",
+          "GGGGGGGG.G",
+          "S.I..L...J"
+        ],
+        "current_and_next_five": "JLZIOS",
+        "deadline": "          ",
+        "garbage": 7,
+        "hold": "Z",
+        "revealed": 126,
+        "spawned": 69
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              6,
+              8
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "piece": "J",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              6,
+              8
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "piece": "J",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      0,
+      1.5
+    ],
+    "second": [
+      -1,
+      1.5
+    ],
+    "full": [
+      -0.5,
+      1.5
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          11,
+          11,
+          11,
+          11,
+          11,
+          12,
+          11,
+          11
+        ],
+        "expanded": 58980,
+        "x": [
+          -1.0,
+          1.0,
+          617.0,
+          379.0,
+          410.5,
+          11.125
+        ]
+      },
+      {
+        "costs": [
+          11,
+          11,
+          11,
+          12,
+          11,
+          12,
+          12,
+          11
+        ],
+        "expanded": 64606,
+        "x": [
+          -1.0,
+          1.0,
+          759.0,
+          407.0,
+          449.5,
+          11.375
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      142.0,
+      28.0,
+      39.0,
+      0.25
+    ]
+  },
+  {
+    "seed": 14617001005,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 4,
+        "board_bottom_up": [
+          "GG.GGGGGGG",
+          "GGGGGGG.GG",
+          "GGGGG.GGGG",
+          "G.GGGGGGGG",
+          "GG.GGGGGGG",
+          "GGGGGGGG.G",
+          "GGG.GGGGGG",
+          "GG.GGGGGGG",
+          "GGGGGGG.GG"
+        ],
+        "current_and_next_five": "ZOJILS",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": null,
+        "revealed": 6,
+        "spawned": 9
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              9,
+              0
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              1
+            ]
+          ],
+          "piece": "O",
+          "use_hold": true
+        },
+        {
+          "cells": [
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              10,
+              6
+            ]
+          ],
+          "piece": "O",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      -1,
+      -2.5
+    ],
+    "second": [
+      -0.5,
+      1.5
+    ],
+    "full": [
+      -0.75,
+      -0.5
+    ],
+    "y": -0.5,
+    "features": [
+      {
+        "costs": [
+          15,
+          16,
+          17,
+          17,
+          15,
+          17,
+          16,
+          17
+        ],
+        "expanded": 116730,
+        "x": [
+          0.0,
+          0.0,
+          937.0,
+          634.0,
+          673.0,
+          16.25
+        ]
+      },
+      {
+        "costs": [
+          17,
+          15,
+          17,
+          16,
+          16,
+          14,
+          15,
+          15
+        ],
+        "expanded": 113431,
+        "x": [
+          0.0,
+          0.0,
+          920.0,
+          634.0,
+          694.5,
+          15.625
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      -17.0,
+      0.0,
+      21.5,
+      -0.625
+    ]
+  },
+  {
+    "seed": 14617001006,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 65,
+        "board_bottom_up": [
+          "GGGGGGG.GG",
+          "GGGGGGGG.G",
+          "GGGG.GGGGG",
+          "G.GGGGGGGG",
+          "GGGGGGGG.G",
+          "GGGGG.GGGG",
+          "GGGGGG.GGG",
+          "JJTTJS.LLL",
+          "OOTSJJ....",
+          "OOSS......",
+          "..S......."
+        ],
+        "current_and_next_five": "ZOSZJT",
+        "deadline": "          ",
+        "garbage": 7,
+        "hold": "I",
+        "revealed": 33,
+        "spawned": 21
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              7,
+              6
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              9,
+              7
+            ]
+          ],
+          "piece": "Z",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              7
+            ]
+          ],
+          "piece": "I",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      -0.5,
+      -0.5
+    ],
+    "second": [
+      1,
+      0.5
+    ],
+    "full": [
+      0.25,
+      0
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          12,
+          12,
+          14,
+          14,
+          13,
+          13,
+          11,
+          11
+        ],
+        "expanded": 86838,
+        "x": [
+          0.0,
+          0.0,
+          788.0,
+          404.0,
+          479.875,
+          12.5
+        ]
+      },
+      {
+        "costs": [
+          13,
+          12,
+          14,
+          13,
+          14,
+          13,
+          12,
+          12
+        ],
+        "expanded": 88530,
+        "x": [
+          2.0,
+          0.0,
+          1108.0,
+          551.0,
+          642.625,
+          12.875
+        ]
+      }
+    ],
+    "diff": [
+      2.0,
+      0.0,
+      320.0,
+      147.0,
+      162.75,
+      0.375
+    ]
+  },
+  {
+    "seed": 14617001007,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 123,
+        "board_bottom_up": [
+          "GGGGG.GGGG",
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          ".GGGGGGGGG",
+          "GGG.GGGGGG",
+          "GGGG.GGGGG",
+          "GGGGGG.GGG",
+          "GGGG.GGGGG",
+          "GGGGGG.GGG",
+          "SLISJZZT.J",
+          "LLILJJZ..J",
+          "..ZLLL....",
+          "..ZZ......",
+          "...Z......"
+        ],
+        "current_and_next_five": "JTOSIT",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": "O",
+        "revealed": 92,
+        "spawned": 55
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              9,
+              8
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              11,
+              8
+            ],
+            [
+              11,
+              9
+            ]
+          ],
+          "piece": "J",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              11,
+              0
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              12,
+              1
+            ]
+          ],
+          "piece": "O",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      -4,
+      -5
+    ],
+    "second": [
+      0.5,
+      1.5
+    ],
+    "full": [
+      -1.75,
+      -1.75
+    ],
+    "y": -1.75,
+    "features": [
+      {
+        "costs": [
+          21,
+          27,
+          26,
+          23,
+          22,
+          24,
+          24,
+          22
+        ],
+        "expanded": 191617,
+        "x": [
+          0.0,
+          0.0,
+          1183.0,
+          846.0,
+          870.25,
+          23.625
+        ]
+      },
+      {
+        "costs": [
+          20,
+          27,
+          21,
+          23,
+          20,
+          24,
+          24,
+          21
+        ],
+        "expanded": 184874,
+        "x": [
+          2.0,
+          0.0,
+          1240.0,
+          826.0,
+          857.375,
+          22.5
+        ]
+      }
+    ],
+    "diff": [
+      2.0,
+      0.0,
+      57.0,
+      -20.0,
+      -12.875,
+      -1.125
+    ]
+  },
+  {
+    "seed": 14617001008,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 2,
+        "board_bottom_up": [
+          "GGGGGGGGG.",
+          "GGGGGGG.GG",
+          "GGGGGGGGG.",
+          "G.GGGGGGGG",
+          ".GGGGGGGGG",
+          "STTZSLLIT.",
+          "..TJJ..I..",
+          "....J.....",
+          "....J....."
+        ],
+        "current_and_next_five": "LTIJSZ",
+        "deadline": "          ",
+        "garbage": 5,
+        "hold": "O",
+        "revealed": 125,
+        "spawned": 72
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              8,
+              3
+            ]
+          ],
+          "piece": "O",
+          "use_hold": true
+        },
+        {
+          "cells": [
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              6
+            ]
+          ],
+          "piece": "O",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      2,
+      1.5
+    ],
+    "second": [
+      -0.5,
+      -0.5
+    ],
+    "full": [
+      0.75,
+      0.5
+    ],
+    "y": 0.5,
+    "features": [
+      {
+        "costs": [
+          12,
+          13,
+          14,
+          13,
+          11,
+          13,
+          12,
+          10
+        ],
+        "expanded": 66757,
+        "x": [
+          2.0,
+          0.0,
+          610.0,
+          349.0,
+          366.5,
+          12.25
+        ]
+      },
+      {
+        "costs": [
+          12,
+          12,
+          12,
+          12,
+          13,
+          13,
+          12,
+          12
+        ],
+        "expanded": 66991,
+        "x": [
+          1.0,
+          0.0,
+          610.0,
+          334.0,
+          345.75,
+          12.25
+        ]
+      }
+    ],
+    "diff": [
+      -1.0,
+      0.0,
+      0.0,
+      -15.0,
+      -20.75,
+      0.0
+    ]
+  },
+  {
+    "seed": 14617001009,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 16,
+        "board_bottom_up": [
+          "GGGGG.GGGG",
+          "GGGGGGGG.G",
+          "GGGG.GGGGG",
+          "GGGGGGGG.G",
+          "GGGG.GGGGG",
+          "G.GGGGGGGG",
+          "GGG.GGGGGG",
+          "GGGGGG.GGG",
+          "G.GGGGGGGG"
+        ],
+        "current_and_next_five": "LOJTSI",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": null,
+        "revealed": 6,
+        "spawned": 9
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              9,
+              2
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ],
+          "piece": "L",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              10,
+              5
+            ]
+          ],
+          "piece": "O",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      0.5,
+      0
+    ],
+    "second": [
+      0.5,
+      0.5
+    ],
+    "full": [
+      0.5,
+      0.25
+    ],
+    "y": 0.25,
+    "features": [
+      {
+        "costs": [
+          13,
+          15,
+          15,
+          14,
+          16,
+          14,
+          16,
+          17
+        ],
+        "expanded": 106910,
+        "x": [
+          0.0,
+          0.0,
+          990.0,
+          649.0,
+          701.125,
+          15.0
+        ]
+      },
+      {
+        "costs": [
+          15,
+          19,
+          15,
+          15,
+          17,
+          16,
+          15,
+          16
+        ],
+        "expanded": 117539,
+        "x": [
+          0.0,
+          0.0,
+          988.0,
+          580.0,
+          614.5,
+          16.0
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      -2.0,
+      -69.0,
+      -86.625,
+      1.0
+    ]
+  },
+  {
+    "seed": 14617001010,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 1,
+        "board_bottom_up": [
+          "G.GGGGGGGG",
+          "GGGGGGGGG.",
+          "GG.GGGGGGG",
+          "GGG.GGGGGG",
+          "GGGGG.GGGG",
+          "G.GGGGGGGG",
+          "GGGGGGGGG.",
+          "ILLLLOOZT.",
+          ".....OOTT.",
+          "........T."
+        ],
+        "current_and_next_five": "JOTSZL",
+        "deadline": "          ",
+        "garbage": 7,
+        "hold": "I",
+        "revealed": 34,
+        "spawned": 21
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              8,
+              0
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              1
+            ]
+          ],
+          "piece": "J",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              6,
+              9
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "piece": "I",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      -2,
+      1
+    ],
+    "second": [
+      -2.5,
+      -1.5
+    ],
+    "full": [
+      -2.25,
+      -0.25
+    ],
+    "y": -0.25,
+    "features": [
+      {
+        "costs": [
+          12,
+          15,
+          11,
+          12,
+          14,
+          14,
+          13,
+          11
+        ],
+        "expanded": 74117,
+        "x": [
+          1.0,
+          0.0,
+          1284.0,
+          343.0,
+          425.375,
+          12.75
+        ]
+      },
+      {
+        "costs": [
+          11,
+          11,
+          11,
+          12,
+          16,
+          13,
+          11,
+          11
+        ],
+        "expanded": 67506,
+        "x": [
+          -1.0,
+          1.0,
+          668.0,
+          343.0,
+          349.125,
+          12.0
+        ]
+      }
+    ],
+    "diff": [
+      -2.0,
+      1.0,
+      -616.0,
+      0.0,
+      -76.25,
+      -0.75
+    ]
+  },
+  {
+    "seed": 14617001011,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 68,
+        "board_bottom_up": [
+          "GGGGGG.GGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGGG.G",
+          "GGGG.GGGGG",
+          ".GGGGGGGGG",
+          ".OO..LSSZZ",
+          ".OO.LLS..Z"
+        ],
+        "current_and_next_five": "JOSZJI",
+        "deadline": "          ",
+        "garbage": 6,
+        "hold": "I",
+        "revealed": 96,
+        "spawned": 49
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              8,
+              7
+            ]
+          ],
+          "piece": "J",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          "piece": "I",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      0,
+      0
+    ],
+    "second": [
+      0,
+      0
+    ],
+    "full": [
+      0,
+      0
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "expanded": 45277,
+        "x": [
+          1.0,
+          0.0,
+          751.0,
+          253.0,
+          308.0,
+          9.0
+        ]
+      },
+      {
+        "costs": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "expanded": 46026,
+        "x": [
+          -1.0,
+          1.0,
+          729.0,
+          253.0,
+          308.0,
+          9.0
+        ]
+      }
+    ],
+    "diff": [
+      -2.0,
+      1.0,
+      -22.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "seed": 14617001012,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 8,
+        "board_bottom_up": [
+          "GGGGGGG.GG",
+          "GGGGGGGGG.",
+          "GGGGGGG.GG",
+          ".GGGGGGGGG",
+          "G.GGGGGGGG",
+          "...SSTSSZI",
+          "...STTT..I"
+        ],
+        "current_and_next_five": "OTZILJ",
+        "deadline": "          ",
+        "garbage": 5,
+        "hold": "L",
+        "revealed": 132,
+        "spawned": 73
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              8,
+              5
+            ]
+          ],
+          "piece": "O",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              8,
+              6
+            ]
+          ],
+          "piece": "O",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      0,
+      0
+    ],
+    "second": [
+      0,
+      0
+    ],
+    "full": [
+      0,
+      0
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "expanded": 9849,
+        "x": [
+          2.0,
+          0.0,
+          580.0,
+          -200.0,
+          -200.0,
+          6.0
+        ]
+      },
+      {
+        "costs": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "expanded": 9886,
+        "x": [
+          2.0,
+          0.0,
+          580.0,
+          -200.0,
+          -200.0,
+          6.0
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "seed": 14617001013,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 1,
+        "board_bottom_up": [
+          "GGGGGGG.GG",
+          "GGGG.GGGGG",
+          "G.GGGGGGGG",
+          "GGG.GGGGGG",
+          "GG.GGGGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGGG.G",
+          "GGGGG.GGGG",
+          "GGGGGGGG.G"
+        ],
+        "current_and_next_five": "OTJLSZ",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": null,
+        "revealed": 6,
+        "spawned": 9
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "piece": "T",
+          "use_hold": true
+        },
+        {
+          "cells": [
+            [
+              9,
+              3
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              3
+            ],
+            [
+              10,
+              4
+            ]
+          ],
+          "piece": "O",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      0,
+      1
+    ],
+    "second": [
+      2.5,
+      2
+    ],
+    "full": [
+      1.25,
+      1.5
+    ],
+    "y": 1.25,
+    "features": [
+      {
+        "costs": [
+          14,
+          15,
+          14,
+          18,
+          16,
+          16,
+          16,
+          16
+        ],
+        "expanded": 111689,
+        "x": [
+          -1.0,
+          1.0,
+          909.0,
+          619.0,
+          640.75,
+          15.625
+        ]
+      },
+      {
+        "costs": [
+          17,
+          15,
+          21,
+          18,
+          16,
+          18,
+          19,
+          16
+        ],
+        "expanded": 139774,
+        "x": [
+          0.0,
+          0.0,
+          1039.0,
+          667.0,
+          710.875,
+          17.5
+        ]
+      }
+    ],
+    "diff": [
+      1.0,
+      -1.0,
+      130.0,
+      48.0,
+      70.125,
+      1.875
+    ]
+  },
+  {
+    "seed": 14617001014,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 121,
+        "board_bottom_up": [
+          "G.GGGGGGGG",
+          "GGGGGGGG.G",
+          "GG.GGGGGGG",
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GG.GGGGGGG",
+          "GGGGGGGGG.",
+          "GGGGGGGG.G",
+          "GGGGGG.GGG",
+          "JJ..I..I..",
+          "LL..I..I..",
+          "L.........",
+          "L........."
+        ],
+        "current_and_next_five": "OSJTOT",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": "Z",
+        "revealed": 30,
+        "spawned": 21
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              11,
+              4
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              13,
+              5
+            ]
+          ],
+          "piece": "Z",
+          "use_hold": true
+        },
+        {
+          "cells": [
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              10,
+              9
+            ]
+          ],
+          "piece": "O",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      0.5,
+      0
+    ],
+    "second": [
+      -1,
+      -1.5
+    ],
+    "full": [
+      -0.25,
+      -0.75
+    ],
+    "y": -0.25,
+    "features": [
+      {
+        "costs": [
+          15,
+          15,
+          16,
+          15,
+          15,
+          18,
+          15,
+          18
+        ],
+        "expanded": 120512,
+        "x": [
+          2.0,
+          0.0,
+          1398.0,
+          808.0,
+          840.5,
+          15.875
+        ]
+      },
+      {
+        "costs": [
+          19,
+          16,
+          16,
+          15,
+          15,
+          18,
+          18,
+          16
+        ],
+        "expanded": 126990,
+        "x": [
+          0.0,
+          0.0,
+          1187.0,
+          750.0,
+          775.75,
+          16.625
+        ]
+      }
+    ],
+    "diff": [
+      -2.0,
+      0.0,
+      -211.0,
+      -58.0,
+      -64.75,
+      0.75
+    ]
+  },
+  {
+    "seed": 14617001015,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 119,
+        "board_bottom_up": [
+          "GGGGGGGG.G",
+          "GGGGG.GGGG",
+          "GGGGGGGG.G",
+          "G.GGGGGGGG",
+          "GGGGGG.GGG",
+          "GG.GGGGGGG",
+          "G.GGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "ZZ.OOOOITT",
+          "......OOT.",
+          "......OO.."
+        ],
+        "current_and_next_five": "SJIZLS",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": "T",
+        "revealed": 78,
+        "spawned": 49
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              10,
+              9
+            ],
+            [
+              11,
+              8
+            ],
+            [
+              11,
+              9
+            ],
+            [
+              12,
+              8
+            ]
+          ],
+          "piece": "S",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              10,
+              9
+            ],
+            [
+              11,
+              8
+            ],
+            [
+              11,
+              9
+            ],
+            [
+              12,
+              9
+            ]
+          ],
+          "piece": "T",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      -1,
+      0
+    ],
+    "second": [
+      -2.5,
+      -0.5
+    ],
+    "full": [
+      -1.75,
+      -0.25
+    ],
+    "y": -0.25,
+    "features": [
+      {
+        "costs": [
+          16,
+          17,
+          17,
+          15,
+          19,
+          18,
+          17,
+          16
+        ],
+        "expanded": 130641,
+        "x": [
+          1.0,
+          0.0,
+          1059.0,
+          613.0,
+          672.125,
+          16.875
+        ]
+      },
+      {
+        "costs": [
+          17,
+          16,
+          17,
+          14,
+          18,
+          16,
+          17,
+          18
+        ],
+        "expanded": 123297,
+        "x": [
+          1.0,
+          0.0,
+          1008.0,
+          613.0,
+          702.375,
+          16.625
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      -51.0,
+      0.0,
+      30.25,
+      -0.25
+    ]
+  },
+  {
+    "seed": 14617001016,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 125,
+        "board_bottom_up": [
+          "GGGGGGGG.G",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GG.GGGGGGG",
+          "GGG.GGGGGG",
+          "GGGGG.GGGG",
+          "LLS.I...T.",
+          "....I....."
+        ],
+        "current_and_next_five": "IOZJLO",
+        "deadline": "          ",
+        "garbage": 6,
+        "hold": "S",
+        "revealed": 127,
+        "spawned": 70
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              6,
+              9
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "piece": "I",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "piece": "S",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      0,
+      0
+    ],
+    "second": [
+      0,
+      0
+    ],
+    "full": [
+      0,
+      0
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          11,
+          11,
+          12,
+          11,
+          11,
+          10,
+          10,
+          11
+        ],
+        "expanded": 59818,
+        "x": [
+          0.0,
+          0.0,
+          719.0,
+          340.0,
+          462.625,
+          10.875
+        ]
+      },
+      {
+        "costs": [
+          11,
+          11,
+          12,
+          11,
+          11,
+          10,
+          10,
+          11
+        ],
+        "expanded": 60385,
+        "x": [
+          0.0,
+          0.0,
+          634.0,
+          340.0,
+          466.875,
+          10.875
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      -85.0,
+      0.0,
+      4.25,
+      0.0
+    ]
+  },
+  {
+    "seed": 14617001017,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 98,
+        "board_bottom_up": [
+          "GG.GGGGGGG",
+          ".GGGGGGGGG",
+          "GGGGGGGG.G",
+          "GGGG.GGGGG",
+          "GG.GGGGGGG",
+          "SS.LLLZZTT",
+          "S......ZT."
+        ],
+        "current_and_next_five": "JITSZI",
+        "deadline": "          ",
+        "garbage": 5,
+        "hold": "O",
+        "revealed": 11,
+        "spawned": 9
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              8,
+              7
+            ]
+          ],
+          "piece": "O",
+          "use_hold": true
+        },
+        {
+          "cells": [
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              6
+            ]
+          ],
+          "piece": "O",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      -1,
+      -1
+    ],
+    "second": [
+      -1,
+      -1
+    ],
+    "full": [
+      -1,
+      -1
+    ],
+    "y": -1,
+    "features": [
+      {
+        "costs": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "expanded": 53996,
+        "x": [
+          2.0,
+          0.0,
+          660.0,
+          359.0,
+          414.5,
+          10.0
+        ]
+      },
+      {
+        "costs": [
+          10,
+          9,
+          10,
+          9,
+          9,
+          10,
+          9,
+          10
+        ],
+        "expanded": 48060,
+        "x": [
+          1.0,
+          0.0,
+          559.0,
+          305.0,
+          346.25,
+          9.5
+        ]
+      }
+    ],
+    "diff": [
+      -1.0,
+      0.0,
+      -101.0,
+      -54.0,
+      -68.25,
+      -0.5
+    ]
+  },
+  {
+    "seed": 14617001018,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 111,
+        "board_bottom_up": [
+          "GGGGGGGG.G",
+          "LS...SS..I",
+          ".....S...I",
+          ".........I"
+        ],
+        "current_and_next_five": "ZJTOIZ",
+        "deadline": "          ",
+        "garbage": 1,
+        "hold": "O",
+        "revealed": 36,
+        "spawned": 19
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "piece": "O",
+          "use_hold": true
+        },
+        {
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "piece": "Z",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      0,
+      0
+    ],
+    "second": [
+      0,
+      0
+    ],
+    "full": [
+      0,
+      0
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "expanded": 2850,
+        "x": [
+          0.0,
+          0.0,
+          151.0,
+          -400.0,
+          -400.0,
+          3.0
+        ]
+      },
+      {
+        "costs": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "expanded": 2241,
+        "x": [
+          0.0,
+          0.0,
+          207.0,
+          -400.0,
+          -400.0,
+          3.0
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      56.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "seed": 14617001019,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 120,
+        "board_bottom_up": [
+          "GGGG.GGGGG",
+          "GG.GGGGGGG",
+          "G.GGGGGGGG",
+          "GG.GGGGGGG",
+          "GGGGGG.GGG",
+          "GG.GGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "G.GGGGGGGG",
+          "...ZZ.OOII",
+          "......OOIL",
+          "......OOIL",
+          "......OOLL"
+        ],
+        "current_and_next_five": "TSJIOT",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": "Z",
+        "revealed": 94,
+        "spawned": 49
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              9,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              11,
+              0
+            ]
+          ],
+          "piece": "T",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              9,
+              2
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              11,
+              2
+            ]
+          ],
+          "piece": "T",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      1.5,
+      1
+    ],
+    "second": [
+      2.5,
+      1.5
+    ],
+    "full": [
+      2,
+      1.25
+    ],
+    "y": 1.25,
+    "features": [
+      {
+        "costs": [
+          18,
+          16,
+          15,
+          16,
+          14,
+          18,
+          15,
+          16
+        ],
+        "expanded": 118731,
+        "x": [
+          0.0,
+          0.0,
+          1220.0,
+          614.0,
+          661.0,
+          16.0
+        ]
+      },
+      {
+        "costs": [
+          15,
+          16,
+          16,
+          17,
+          15,
+          15,
+          15,
+          16
+        ],
+        "expanded": 113603,
+        "x": [
+          0.0,
+          0.0,
+          1220.0,
+          630.0,
+          674.375,
+          15.625
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      0.0,
+      16.0,
+      13.375,
+      -0.375
+    ]
+  },
+  {
+    "seed": 14617001020,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 127,
+        "board_bottom_up": [
+          "GGGGGGGG.G",
+          "GGGG.GGGGG",
+          ".GGGGGGGGG",
+          "GGGGGGGG.G",
+          "GGGGG.GGGG",
+          "G.GGGGGGGG",
+          "GGGG.GGGGG",
+          "SLLS.IJJOO",
+          "..TTTIZZOO",
+          "...T.ZZ..."
+        ],
+        "current_and_next_five": "OIJLTZ",
+        "deadline": "          ",
+        "garbage": 7,
+        "hold": "S",
+        "revealed": 133,
+        "spawned": 71
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              8,
+              0
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              9,
+              1
+            ]
+          ],
+          "piece": "O",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              8,
+              0
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              2
+            ]
+          ],
+          "piece": "S",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      -0.5,
+      0
+    ],
+    "second": [
+      1,
+      -1
+    ],
+    "full": [
+      0.25,
+      -0.5
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          14,
+          13,
+          14,
+          14,
+          19,
+          13,
+          15,
+          18
+        ],
+        "expanded": 107696,
+        "x": [
+          1.0,
+          0.0,
+          803.0,
+          476.0,
+          590.25,
+          15.0
+        ]
+      },
+      {
+        "costs": [
+          17,
+          13,
+          12,
+          12,
+          12,
+          12,
+          17,
+          14
+        ],
+        "expanded": 89968,
+        "x": [
+          1.0,
+          0.0,
+          817.0,
+          609.0,
+          647.25,
+          13.625
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      14.0,
+      133.0,
+      57.0,
+      -1.375
+    ]
+  },
+  {
+    "seed": 14617001021,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 64,
+        "board_bottom_up": [
+          "GGGGGG.GGG",
+          "GG.GGGGGGG",
+          "GGG.GGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "G.GGGGGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGG.GG",
+          "GGGG.GGGGG"
+        ],
+        "current_and_next_five": "JIZTSO",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": null,
+        "revealed": 6,
+        "spawned": 9
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              9,
+              9
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              11,
+              9
+            ],
+            [
+              12,
+              9
+            ]
+          ],
+          "piece": "I",
+          "use_hold": true
+        },
+        {
+          "cells": [
+            [
+              8,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              10,
+              5
+            ]
+          ],
+          "piece": "J",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      0,
+      -1
+    ],
+    "second": [
+      0,
+      -0.5
+    ],
+    "full": [
+      0,
+      -0.75
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          16,
+          16,
+          15,
+          15,
+          16,
+          14,
+          15,
+          16
+        ],
+        "expanded": 110155,
+        "x": [
+          0.0,
+          0.0,
+          956.0,
+          649.0,
+          654.25,
+          15.375
+        ]
+      },
+      {
+        "costs": [
+          16,
+          17,
+          14,
+          15,
+          15,
+          14,
+          15,
+          16
+        ],
+        "expanded": 105588,
+        "x": [
+          -1.0,
+          1.0,
+          996.0,
+          643.0,
+          657.0,
+          15.25
+        ]
+      }
+    ],
+    "diff": [
+      -1.0,
+      1.0,
+      40.0,
+      -6.0,
+      2.75,
+      -0.125
+    ]
+  },
+  {
+    "seed": 14617001022,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 48,
+        "board_bottom_up": [
+          "GG.GGGGGGG",
+          "GGGGG.GGGG",
+          "GGG.GGGGGG",
+          "GG.GGGGGGG",
+          "GGGGGGGGG.",
+          "GGGGGG.GGG",
+          "GGG.GGGGGG",
+          "GGGGGGGGG.",
+          "GGG.GGGGGG",
+          "S.OO.OOZZZ",
+          ".....OOIZ.",
+          ".......I..",
+          ".......I..",
+          ".......I.."
+        ],
+        "current_and_next_five": "TOISLT",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": "J",
+        "revealed": 26,
+        "spawned": 20
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              10,
+              3
+            ],
+            [
+              10,
+              4
+            ]
+          ],
+          "piece": "J",
+          "use_hold": true
+        },
+        {
+          "cells": [
+            [
+              9,
+              1
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              11,
+              1
+            ]
+          ],
+          "piece": "T",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      0,
+      0
+    ],
+    "second": [
+      1.5,
+      0
+    ],
+    "full": [
+      0.75,
+      0
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          19,
+          18,
+          19,
+          21,
+          18,
+          19,
+          17,
+          20
+        ],
+        "expanded": 149827,
+        "x": [
+          0.0,
+          0.0,
+          1113.0,
+          813.0,
+          870.375,
+          18.875
+        ]
+      },
+      {
+        "costs": [
+          18,
+          18,
+          19,
+          21,
+          18,
+          19,
+          20,
+          20
+        ],
+        "expanded": 156163,
+        "x": [
+          0.0,
+          0.0,
+          1037.0,
+          744.0,
+          766.375,
+          19.125
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      -76.0,
+      -69.0,
+      -104.0,
+      0.25
+    ]
+  },
+  {
+    "seed": 14617001023,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 5,
+        "board_bottom_up": [
+          "GGGGGGG.GG",
+          "GGGG.GGGGG",
+          "GGGGGG.GGG",
+          "G.GGGGGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGG.GG",
+          "GGGGG.GGGG",
+          "GGGGGGG.GG",
+          "GGGG.GGGGG",
+          "ITTL.ZZS..",
+          "OOTL..Z...",
+          "OOLL......"
+        ],
+        "current_and_next_five": "IOLSZJ",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": "J",
+        "revealed": 96,
+        "spawned": 49
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              12,
+              0
+            ],
+            [
+              13,
+              0
+            ],
+            [
+              14,
+              0
+            ],
+            [
+              15,
+              0
+            ]
+          ],
+          "piece": "I",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              8,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              10,
+              5
+            ]
+          ],
+          "piece": "J",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      0,
+      0
+    ],
+    "second": [
+      0,
+      0
+    ],
+    "full": [
+      0,
+      0
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          12,
+          13,
+          13,
+          13,
+          12,
+          12,
+          13,
+          12
+        ],
+        "expanded": 81575,
+        "x": [
+          3.0,
+          0.0,
+          1121.0,
+          662.0,
+          768.875,
+          12.5
+        ]
+      },
+      {
+        "costs": [
+          12,
+          13,
+          13,
+          12,
+          12,
+          12,
+          13,
+          12
+        ],
+        "expanded": 78142,
+        "x": [
+          -1.0,
+          1.0,
+          906.0,
+          628.0,
+          668.75,
+          12.375
+        ]
+      }
+    ],
+    "diff": [
+      -4.0,
+      1.0,
+      -215.0,
+      -34.0,
+      -100.125,
+      -0.125
+    ]
+  },
+  {
+    "seed": 14617001024,
+    "old": true,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 59,
+        "board_bottom_up": [
+          "GGG.GGGGGG",
+          "GG.GGGGGGG",
+          "GGGGG.GGGG",
+          "GG.GGGGGGG",
+          "GGG.GGGGGG",
+          ".GGGGGGGGG",
+          "GGGGGGGG.G",
+          "OOLJZZSS.L",
+          "......SS..",
+          "......S..."
+        ],
+        "current_and_next_five": "OJTILT",
+        "deadline": "          ",
+        "garbage": 7,
+        "hold": "Z",
+        "revealed": 128,
+        "spawned": 69
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              10,
+              6
+            ],
+            [
+              10,
+              7
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              11,
+              7
+            ]
+          ],
+          "piece": "O",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              8,
+              4
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              5
+            ]
+          ],
+          "piece": "O",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      -1,
+      -0.5
+    ],
+    "second": [
+      -1,
+      -1
+    ],
+    "full": [
+      -1,
+      -0.75
+    ],
+    "y": -0.75,
+    "features": [
+      {
+        "costs": [
+          10,
+          12,
+          12,
+          11,
+          10,
+          10,
+          12,
+          13
+        ],
+        "expanded": 62266,
+        "x": [
+          3.0,
+          0.0,
+          849.0,
+          372.0,
+          418.75,
+          11.25
+        ]
+      },
+      {
+        "costs": [
+          12,
+          13,
+          12,
+          12,
+          10,
+          11,
+          11,
+          11
+        ],
+        "expanded": 62617,
+        "x": [
+          1.0,
+          0.0,
+          793.0,
+          345.0,
+          407.0,
+          11.5
+        ]
+      }
+    ],
+    "diff": [
+      -2.0,
+      0.0,
+      -56.0,
+      -27.0,
+      -11.75,
+      0.25
+    ]
+  },
+  {
+    "seed": 14817001001,
+    "old": false,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 8,
+        "board_bottom_up": [
+          "G.GGGGGGGG",
+          "GGGGGGGG.G",
+          "GGGGG.GGGG",
+          "GGGGGGGGG.",
+          "G.GGGGGGGG",
+          "GGGGGG.GGG",
+          "GG.GGGGGGG",
+          ".GGGGGGGGG",
+          "GGGGGGG.GG"
+        ],
+        "current_and_next_five": "JOIZLT",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": null,
+        "revealed": 6,
+        "spawned": 9
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              8,
+              7
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              7
+            ]
+          ],
+          "piece": "J",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              9,
+              3
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              3
+            ],
+            [
+              10,
+              4
+            ]
+          ],
+          "piece": "O",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      0,
+      0.5
+    ],
+    "second": [
+      0,
+      -1.5
+    ],
+    "full": [
+      0,
+      -0.5
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          14,
+          14,
+          14,
+          13,
+          16,
+          14,
+          13,
+          16
+        ],
+        "expanded": 95057,
+        "x": [
+          -1.0,
+          1.0,
+          828.0,
+          532.0,
+          564.875,
+          14.25
+        ]
+      },
+      {
+        "costs": [
+          14,
+          14,
+          14,
+          13,
+          16,
+          14,
+          13,
+          16
+        ],
+        "expanded": 98829,
+        "x": [
+          0.0,
+          0.0,
+          920.0,
+          547.0,
+          588.375,
+          14.25
+        ]
+      }
+    ],
+    "diff": [
+      1.0,
+      -1.0,
+      92.0,
+      15.0,
+      23.5,
+      0.0
+    ]
+  },
+  {
+    "seed": 14817001002,
+    "old": false,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 68,
+        "board_bottom_up": [
+          "GGGGGGG.GG",
+          "GGG.GGGGGG",
+          "GGGGGG.GGG",
+          "GGGGGGGGG.",
+          "GGGGGGGG.G",
+          "GGGGG.GGGG",
+          "GGGGGGG.GG",
+          "GGG.GGGGGG",
+          "SZZ.JJJTTT",
+          "ZZ..IIII.."
+        ],
+        "current_and_next_five": "OOZSJI",
+        "deadline": "          ",
+        "garbage": 8,
+        "hold": "S",
+        "revealed": 26,
+        "spawned": 19
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              10,
+              9
+            ]
+          ],
+          "piece": "O",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              8,
+              3
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              10,
+              2
+            ]
+          ],
+          "piece": "S",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      -0.5,
+      0
+    ],
+    "second": [
+      -2.5,
+      0
+    ],
+    "full": [
+      -1.5,
+      0
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          13,
+          13,
+          13,
+          14,
+          13,
+          13,
+          13,
+          13
+        ],
+        "expanded": 94439,
+        "x": [
+          1.0,
+          0.0,
+          899.0,
+          524.0,
+          581.375,
+          13.125
+        ]
+      },
+      {
+        "costs": [
+          13,
+          13,
+          13,
+          14,
+          13,
+          13,
+          13,
+          13
+        ],
+        "expanded": 93920,
+        "x": [
+          0.0,
+          0.0,
+          892.0,
+          524.0,
+          581.375,
+          13.125
+        ]
+      }
+    ],
+    "diff": [
+      -1.0,
+      0.0,
+      -7.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "seed": 14817001003,
+    "old": false,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 39,
+        "board_bottom_up": [
+          "GG.GGGGGGG",
+          ".GGGGGGGGG",
+          "GGGGGGGG.G",
+          "GGGGG.GGGG",
+          "GGGGGGG.GG",
+          "GG.GGGGGGG",
+          "G.GGGGGGGG",
+          "GGGGGGG.GG",
+          "GGGG.GGGGG",
+          "LLLT.IJJZI",
+          "..L.....ZI",
+          "........ZZ",
+          ".........Z"
+        ],
+        "current_and_next_five": "IJOLSZ",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": "S",
+        "revealed": 94,
+        "spawned": 52
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              10,
+              3
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              13,
+              3
+            ]
+          ],
+          "piece": "I",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              13,
+              9
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              15,
+              9
+            ],
+            [
+              16,
+              9
+            ]
+          ],
+          "piece": "I",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      0.5,
+      -0.5
+    ],
+    "second": [
+      -1.5,
+      -0.5
+    ],
+    "full": [
+      -0.5,
+      -0.5
+    ],
+    "y": -0.5,
+    "features": [
+      {
+        "costs": [
+          16,
+          16,
+          16,
+          17,
+          16,
+          16,
+          16,
+          16
+        ],
+        "expanded": 118686,
+        "x": [
+          1.0,
+          0.0,
+          1013.0,
+          662.0,
+          698.375,
+          16.125
+        ]
+      },
+      {
+        "costs": [
+          15,
+          17,
+          17,
+          15,
+          18,
+          16,
+          17,
+          16
+        ],
+        "expanded": 116269,
+        "x": [
+          4.0,
+          0.0,
+          1130.0,
+          740.0,
+          830.5,
+          16.375
+        ]
+      }
+    ],
+    "diff": [
+      3.0,
+      0.0,
+      117.0,
+      78.0,
+      132.125,
+      0.25
+    ]
+  },
+  {
+    "seed": 14817001004,
+    "old": false,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 126,
+        "board_bottom_up": [
+          "G.GGGGGGGG",
+          ".GGGGGGGGG",
+          "GG.GGGGGGG",
+          "GGGGG.GGGG",
+          "GGGGGGG.GG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGG.GGGGGG",
+          "GGGG.GGGGG",
+          "IJ.S.JJTTT",
+          "IJJ...OOOO",
+          "I.....OOOO"
+        ],
+        "current_and_next_five": "STILZI",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": "L",
+        "revealed": 127,
+        "spawned": 69
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              8,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              3
+            ],
+            [
+              10,
+              4
+            ]
+          ],
+          "piece": "L",
+          "use_hold": true
+        },
+        {
+          "cells": [
+            [
+              10,
+              3
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              11,
+              5
+            ]
+          ],
+          "piece": "L",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      0.5,
+      -2
+    ],
+    "second": [
+      -2.5,
+      -0.5
+    ],
+    "full": [
+      -1,
+      -1.25
+    ],
+    "y": -1,
+    "features": [
+      {
+        "costs": [
+          15,
+          17,
+          18,
+          17,
+          17,
+          17,
+          22,
+          22
+        ],
+        "expanded": 143289,
+        "x": [
+          -1.0,
+          1.0,
+          963.0,
+          667.0,
+          715.375,
+          18.125
+        ]
+      },
+      {
+        "costs": [
+          16,
+          18,
+          15,
+          18,
+          20,
+          16,
+          20,
+          17
+        ],
+        "expanded": 136239,
+        "x": [
+          1.0,
+          0.0,
+          940.0,
+          634.0,
+          670.625,
+          17.5
+        ]
+      }
+    ],
+    "diff": [
+      2.0,
+      -1.0,
+      -23.0,
+      -33.0,
+      -44.75,
+      -0.625
+    ]
+  },
+  {
+    "seed": 14817001005,
+    "old": false,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 16,
+        "board_bottom_up": [
+          "GGGGG.GGGG",
+          "GGGGGGGG.G",
+          ".GGGGGGGGG",
+          "GGGGG.GGGG",
+          "GGGGGGGGG.",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GG.GGGGGGG",
+          "GGGGGG.GGG"
+        ],
+        "current_and_next_five": "ILJSTO",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": null,
+        "revealed": 6,
+        "spawned": 9
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              11,
+              6
+            ]
+          ],
+          "piece": "I",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              8
+            ]
+          ],
+          "piece": "L",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      -0.5,
+      -1
+    ],
+    "second": [
+      -3.5,
+      2
+    ],
+    "full": [
+      -2,
+      0.5
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          16,
+          13,
+          13,
+          15,
+          17,
+          21,
+          16,
+          18
+        ],
+        "expanded": 113444,
+        "x": [
+          -1.0,
+          1.0,
+          833.0,
+          532.0,
+          576.5,
+          16.125
+        ]
+      },
+      {
+        "costs": [
+          14,
+          15,
+          13,
+          13,
+          15,
+          17,
+          16,
+          19
+        ],
+        "expanded": 104589,
+        "x": [
+          -1.0,
+          1.0,
+          794.0,
+          567.0,
+          612.875,
+          15.25
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      -39.0,
+      35.0,
+      36.375,
+      -0.875
+    ]
+  },
+  {
+    "seed": 14817001006,
+    "old": false,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 99,
+        "board_bottom_up": [
+          "GGGGGGGGG.",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GG.GGGGGGG",
+          "GGGGGG.GGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGGGG.GGG",
+          "LS..ZI.JJT",
+          "OO...I..TT",
+          "OO.......T"
+        ],
+        "current_and_next_five": "SJLSTZ",
+        "deadline": "          ",
+        "garbage": 8,
+        "hold": "Z",
+        "revealed": 31,
+        "spawned": 19
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              10,
+              8
+            ],
+            [
+              11,
+              8
+            ],
+            [
+              11,
+              9
+            ],
+            [
+              12,
+              9
+            ]
+          ],
+          "piece": "Z",
+          "use_hold": true
+        },
+        {
+          "cells": [
+            [
+              11,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "piece": "Z",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      -2,
+      -1.5
+    ],
+    "second": [
+      -1.5,
+      -1
+    ],
+    "full": [
+      -1.75,
+      -1.25
+    ],
+    "y": -1.25,
+    "features": [
+      {
+        "costs": [
+          13,
+          13,
+          12,
+          16,
+          12,
+          13,
+          13,
+          13
+        ],
+        "expanded": 87507,
+        "x": [
+          2.0,
+          0.0,
+          1083.0,
+          545.0,
+          556.25,
+          13.125
+        ]
+      },
+      {
+        "costs": [
+          13,
+          10,
+          12,
+          10,
+          13,
+          10,
+          10,
+          14
+        ],
+        "expanded": 74056,
+        "x": [
+          3.0,
+          0.0,
+          988.0,
+          520.0,
+          520.0,
+          11.5
+        ]
+      }
+    ],
+    "diff": [
+      1.0,
+      0.0,
+      -95.0,
+      -25.0,
+      -36.25,
+      -1.625
+    ]
+  },
+  {
+    "seed": 14817001007,
+    "old": false,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 122,
+        "board_bottom_up": [
+          "GGG.GGGGGG",
+          "GGGGGG.GGG",
+          "GGG.GGGGGG",
+          "GGGGGGG.GG",
+          "GGGGGGGGG.",
+          "GG.GGGGGGG",
+          "GGGGGGG.GG",
+          "SSJJJI...T",
+          "S.........",
+          "I.........",
+          "I.........",
+          "I.........",
+          "I........."
+        ],
+        "current_and_next_five": "TZJSIT",
+        "deadline": "          ",
+        "garbage": 7,
+        "hold": "L",
+        "revealed": 93,
+        "spawned": 49
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              8,
+              3
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "piece": "T",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "piece": "T",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      -1.5,
+      -1.5
+    ],
+    "second": [
+      0,
+      0
+    ],
+    "full": [
+      -0.75,
+      -0.75
+    ],
+    "y": -0.75,
+    "features": [
+      {
+        "costs": [
+          9,
+          10,
+          10,
+          10,
+          10,
+          11,
+          11,
+          11
+        ],
+        "expanded": 58991,
+        "x": [
+          1.0,
+          0.0,
+          840.0,
+          372.0,
+          481.625,
+          10.25
+        ]
+      },
+      {
+        "costs": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "expanded": 44131,
+        "x": [
+          -1.0,
+          1.0,
+          685.0,
+          357.0,
+          361.0,
+          9.0
+        ]
+      }
+    ],
+    "diff": [
+      -2.0,
+      1.0,
+      -155.0,
+      -15.0,
+      -120.625,
+      -1.25
+    ]
+  },
+  {
+    "seed": 14817001008,
+    "old": false,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 6,
+        "board_bottom_up": [
+          "GG.GGGGGGG",
+          "G.GGGGGGGG",
+          "GGGGGGGG.G",
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "G.GGGGGGGG",
+          ".GGGGGGGGG",
+          "GGGGGG.GGG",
+          "GGGGGGG.GG",
+          "LTZZ.I....",
+          "LLL..I....",
+          ".....I...."
+        ],
+        "current_and_next_five": "SZLSJI",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": "O",
+        "revealed": 117,
+        "spawned": 69
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              8,
+              7
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              10,
+              6
+            ]
+          ],
+          "piece": "S",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              10,
+              9
+            ]
+          ],
+          "piece": "O",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      0,
+      -0.5
+    ],
+    "second": [
+      0,
+      0
+    ],
+    "full": [
+      0,
+      -0.25
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          18,
+          19,
+          19,
+          18,
+          17,
+          18,
+          18,
+          18
+        ],
+        "expanded": 137032,
+        "x": [
+          -1.0,
+          1.0,
+          1083.0,
+          667.0,
+          734.875,
+          18.125
+        ]
+      },
+      {
+        "costs": [
+          18,
+          19,
+          20,
+          18,
+          17,
+          18,
+          18,
+          18
+        ],
+        "expanded": 138896,
+        "x": [
+          0.0,
+          0.0,
+          974.0,
+          667.0,
+          727.375,
+          18.25
+        ]
+      }
+    ],
+    "diff": [
+      1.0,
+      -1.0,
+      -109.0,
+      0.0,
+      -7.5,
+      0.125
+    ]
+  },
+  {
+    "seed": 14817001009,
+    "old": false,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 125,
+        "board_bottom_up": [
+          "GGGG.GGGGG",
+          "GGGGGGG.GG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "S.T..JJZOO"
+        ],
+        "current_and_next_five": "ZLJTOO",
+        "deadline": "          ",
+        "garbage": 4,
+        "hold": "I",
+        "revealed": 15,
+        "spawned": 9
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              2
+            ]
+          ],
+          "piece": "Z",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "piece": "I",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      -1,
+      -2
+    ],
+    "second": [
+      -1,
+      -1
+    ],
+    "full": [
+      -1,
+      -1.5
+    ],
+    "y": -1,
+    "features": [
+      {
+        "costs": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "expanded": 30298,
+        "x": [
+          0.0,
+          0.0,
+          434.0,
+          187.0,
+          199.25,
+          8.0
+        ]
+      },
+      {
+        "costs": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "expanded": 17982,
+        "x": [
+          1.0,
+          0.0,
+          491.0,
+          142.0,
+          195.125,
+          7.0
+        ]
+      }
+    ],
+    "diff": [
+      1.0,
+      0.0,
+      57.0,
+      -45.0,
+      -4.125,
+      -1.0
+    ]
+  },
+  {
+    "seed": 14817001010,
+    "old": false,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 117,
+        "board_bottom_up": [
+          "GGG.GGGGGG",
+          "G.GGGGGGGG",
+          "GGGGGGG.GG",
+          "GG.GGGGGGG",
+          "G.GGGGGGGG",
+          ".GGGGGGGGG",
+          "GGGGGGGG.G",
+          "G.GGGGGGGG",
+          ".GGGGGGGGG",
+          ".ZZLSSZZOO",
+          "..ZLOO.ZS.",
+          "..LLOO.SS.",
+          ".......S.."
+        ],
+        "current_and_next_five": "LJISSO",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": "T",
+        "revealed": 30,
+        "spawned": 19
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              10,
+              6
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              12,
+              6
+            ]
+          ],
+          "piece": "L",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              10,
+              9
+            ],
+            [
+              11,
+              9
+            ],
+            [
+              12,
+              8
+            ],
+            [
+              12,
+              9
+            ]
+          ],
+          "piece": "L",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      -1,
+      -1
+    ],
+    "second": [
+      -1.5,
+      1
+    ],
+    "full": [
+      -1.25,
+      0
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          21,
+          20,
+          17,
+          19,
+          19,
+          18,
+          20,
+          17
+        ],
+        "expanded": 155210,
+        "x": [
+          1.0,
+          0.0,
+          1019.0,
+          740.0,
+          754.875,
+          18.875
+        ]
+      },
+      {
+        "costs": [
+          17,
+          19,
+          17,
+          18,
+          17,
+          18,
+          17,
+          17
+        ],
+        "expanded": 140941,
+        "x": [
+          1.0,
+          0.0,
+          1152.0,
+          711.0,
+          770.875,
+          17.5
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      133.0,
+      -29.0,
+      16.0,
+      -1.375
+    ]
+  },
+  {
+    "seed": 14817001011,
+    "old": false,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 127,
+        "board_bottom_up": [
+          "GGGGG.GGGG",
+          ".GGGGGGGGG",
+          "GGGGGGG.GG",
+          "GGGG.GGGGG",
+          ".GGGGGGGGG",
+          "GGGGGGG.GG",
+          "GGG.GGGGGG",
+          "GGGGGG.GGG",
+          "IJOOSS..TT",
+          ".JJ.S...TT",
+          ".........T"
+        ],
+        "current_and_next_five": "SLTOJI",
+        "deadline": "          ",
+        "garbage": 8,
+        "hold": "Z",
+        "revealed": 91,
+        "spawned": 50
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              10,
+              7
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              11,
+              8
+            ],
+            [
+              11,
+              9
+            ]
+          ],
+          "piece": "S",
+          "use_hold": false
+        },
+        {
+          "cells": [
+            [
+              7,
+              6
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              9,
+              7
+            ]
+          ],
+          "piece": "Z",
+          "use_hold": true
+        }
+      ]
+    },
+    "first": [
+      0,
+      0
+    ],
+    "second": [
+      -0.5,
+      0.5
+    ],
+    "full": [
+      -0.25,
+      0.25
+    ],
+    "y": null,
+    "features": [
+      {
+        "costs": [
+          15,
+          15,
+          12,
+          14,
+          12,
+          15,
+          15,
+          14
+        ],
+        "expanded": 95510,
+        "x": [
+          2.0,
+          0.0,
+          1120.0,
+          609.0,
+          614.25,
+          14.0
+        ]
+      },
+      {
+        "costs": [
+          15,
+          15,
+          12,
+          14,
+          12,
+          15,
+          15,
+          14
+        ],
+        "expanded": 94827,
+        "x": [
+          -1.0,
+          1.0,
+          747.0,
+          609.0,
+          616.5,
+          14.0
+        ]
+      }
+    ],
+    "diff": [
+      -3.0,
+      1.0,
+      -373.0,
+      0.0,
+      2.25,
+      0.0
+    ]
+  },
+  {
+    "seed": 14817001012,
+    "old": false,
+    "split": true,
+    "pair": {
+      "obs": {
+        "bag_mask": 1,
+        "board_bottom_up": [
+          "GG.GGGGGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGGGG.GGG",
+          "GG.GGGGGGG",
+          "G.GGGGGGGG",
+          "GGGGGGG.GG",
+          "ZTSLJ.OOJZ",
+          "IZ........",
+          "I.........",
+          "I.........",
+          "I........."
+        ],
+        "current_and_next_five": "TLOJSZ",
+        "deadline": "          ",
+        "garbage": 9,
+        "hold": "S",
+        "revealed": 111,
+        "spawned": 71
+      },
+      "moves": [
+        {
+          "cells": [
+            [
+              9,
+              5
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              11,
+              4
+            ]
+          ],
+          "piece": "S",
+          "use_hold": true
+        },
+        {
+          "cells": [
+            [
+              9,
+              5
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              10,
+              6
+            ]
+          ],
+          "piece": "T",
+          "use_hold": false
+        }
+      ]
+    },
+    "first": [
+      1.5,
+      1
+    ],
+    "second": [
+      -0.5,
+      -0.5
+    ],
+    "full": [
+      0.5,
+      0.25
+    ],
+    "y": 0.25,
+    "features": [
+      {
+        "costs": [
+          19,
+          20,
+          21,
+          21,
+          17,
+          19,
+          17,
+          19
+        ],
+        "expanded": 143917,
+        "x": [
+          0.0,
+          0.0,
+          1027.0,
+          732.0,
+          732.0,
+          19.125
+        ]
+      },
+      {
+        "costs": [
+          19,
+          19,
+          21,
+          21,
+          17,
+          17,
+          20,
+          20
+        ],
+        "expanded": 139153,
+        "x": [
+          0.0,
+          0.0,
+          1006.0,
+          732.0,
+          743.5,
+          19.25
+        ]
+      }
+    ],
+    "diff": [
+      0.0,
+      0.0,
+      -21.0,
+      0.0,
+      11.5,
+      0.125
+    ]
+  }
+]

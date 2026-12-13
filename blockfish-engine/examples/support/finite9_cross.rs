@@ -128,6 +128,10 @@ pub(super) fn run(req: &Value, live: Stacker, bag: SeenBag, model: Arc<SpatialVa
         cache: HashMap::new(),
         reuse: req["no_cache"] != true,
     };
+    if let Some(fit) = req.get("agreement") {
+        deploy(race, choices, fit);
+        return;
+    }
     let entry = race.obs();
     let mut prefix = vec![];
     let mut proposals = vec![];
@@ -172,5 +176,92 @@ pub(super) fn run(req: &Value, live: Stacker, bag: SeenBag, model: Arc<SpatialVa
         "{}",
         json!({"entry":entry,"prefix":prefix,"proposals":proposals,"worlds":worlds,
         "decisions":choices.logs,"rss":peak_rss_kib()})
+    );
+}
+
+// Run the frozen selector on the original full finite deal. The selector
+// itself receives only a snapshot, public mask and two proposed placements.
+#[derive(serde::Deserialize)]
+struct Fit {
+    weights: [f64; cover::agree::DIM],
+    threshold: f64,
+}
+
+fn compare(
+    choices: &Choices,
+    ids: [usize; 2],
+    snap: &Snapshot,
+    obs: &Observation,
+    fit: &Fit,
+) -> Value {
+    let start = search_profile::cpu_ns();
+    let [s, c] = ids.map(|id| {
+        cover::agree::read(
+            snap,
+            obs.garbage,
+            obs.bag_mask,
+            &choices.shapes,
+            choices.actions[id].best_place,
+        )
+    });
+    let mut delta = 0.;
+    for j in 0..cover::agree::DIM {
+        delta += fit.weights[j] * (c.x[j] - s.x[j]);
+    }
+    let cpu = search_profile::cpu_ns() - start;
+    json!({"s":s,"c":c,"ids":ids,"delta":delta,"choose_c":delta <= -fit.threshold,"cpu_ns":cpu})
+}
+
+fn deploy(race: Race, mut choices: Choices, fit: &Value) {
+    let fit: Fit = serde_json::from_value(fit.clone()).unwrap();
+    let mut arms = serde_json::Map::new();
+    let mut comparisons = HashMap::new();
+    let mut logs = vec![];
+    for arm in ["S", "C", "once", "repeat"] {
+        let mut branch = race.clone();
+        let mut switched = false;
+        let mut turns = vec![];
+        while branch.finite.garbage_rows() > 0 {
+            assert!(turns.len() < 45);
+            let snap = branch.finite.snapshot().unwrap();
+            let mut pair = None;
+            let mut test = None;
+            let id = if arm == "S" || arm == "C" || (arm == "once" && switched) {
+                choices.propose(arm == "C", branch.obs(), &snap)
+            } else {
+                let s = choices.propose(false, branch.obs(), &snap);
+                let c = choices.propose(true, branch.obs(), &snap);
+                pair = Some([s, c]);
+                if choices.logs[s]["placement"] == choices.logs[c]["placement"] {
+                    s
+                } else {
+                    switched = true;
+                    let j = *comparisons.entry((s, c)).or_insert_with(|| {
+                        logs.push(compare(&choices, [s, c], &snap, &branch.obs(), &fit));
+                        logs.len() - 1
+                    });
+                    test = Some(j);
+                    if logs[j]["choose_c"] == true {
+                        c
+                    } else {
+                        s
+                    }
+                }
+            };
+            let mut t = choices.play(&mut branch, id);
+            t["proposals"] = json!(pair);
+            t["comparison"] = json!(test);
+            turns.push(t);
+        }
+        arms.insert(
+            arm.to_string(),
+            json!({"turns":turns,"exit":branch.obs(),
+            "live_exit":observe(&branch.live,&branch.live.snapshot().unwrap(),&branch.bag)}),
+        );
+    }
+    println!(
+        "{}",
+        json!({"entry":race.obs(),"arms":arms,"decisions":choices.logs,
+        "comparisons":logs,"rss":peak_rss_kib()})
     );
 }

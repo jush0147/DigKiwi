@@ -42,6 +42,10 @@ fn lock(st: &mut Stacker, keys: &[Value], mut bag: Option<&mut SeenBag>) -> (usi
 
 pub(super) fn run(model: Arc<SpatialValueModel>) {
     let req: Value = serde_json::from_reader(std::io::stdin()).unwrap();
+    if let Some(pairs) = req.get("feature_pairs") {
+        cover::agree::export(pairs);
+        return;
+    }
     let start = cpu_ticks();
     let cfg = Config::jstris_100l(Some(req["seed"].as_u64().unwrap()));
     let mut live = Stacker::new(Ruleset::jstris_180().into(), cfg);
@@ -266,7 +270,7 @@ fn paired(req: Value, mut live: Stacker, model: Arc<SpatialValueModel>) {
     }
     assert_eq!(live.garbage_rows(), 9);
     assert!(live.garbage_spawned() - 9 >= stage);
-    if req["cross_worlds"].is_array() {
+    if req["cross_worlds"].is_array() || req.get("agreement").is_some() {
         cross::run(&req, live, bag, model);
         return;
     }

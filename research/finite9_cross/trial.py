@@ -42,9 +42,10 @@ def check_obs(v, pieces, holes):
     assert all(holes[j]!=holes[j-1] for j in holes if j-1 in holes)
 
 
-def validate(row, offset=0):
+def validate(row, offset=0, *, source_offset=0):
     i,g = row['i'],row['game']
     expected=request(i,row["roll"])
+    expected["seed"]+=source_offset
     expected["cross_worlds"]=[v+offset for v in expected["cross_worlds"]]
     assert row["request"]==expected
     assert g['entry']['garbage']==9 and g['entry']['spawned']-9>=source(i)['stage']

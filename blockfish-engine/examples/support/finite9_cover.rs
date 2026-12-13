@@ -5,6 +5,9 @@ use blockfish::ai::fast::{FastPlace, FastPlaceGen};
 use serde::Serialize;
 use std::collections::HashSet;
 
+#[path = "finite9_agree.rs"]
+pub(super) mod agree;
+
 const LIMIT: usize = 26;
 const WIDTH: usize = 256;
 const PER_ROOT: usize = 48;
@@ -80,7 +83,15 @@ fn rank(board: &FastBoard, hold: Option<u8>) -> i32 {
 
 // Search randomness depends only on the public bag and preview. All roots
 // use the same four continuations. Consume the forced seventh piece once.
-fn queues(snap: &Snapshot, mut mask: u8) -> (usize, [Vec<u8>; WORLDS]) {
+fn queues(snap: &Snapshot, mask: u8) -> (usize, [Vec<u8>; WORLDS]) {
+    sampled(snap, mask, 0)
+}
+
+fn sampled<const N: usize>(
+    snap: &Snapshot,
+    mut mask: u8,
+    salt_extra: u64,
+) -> (usize, [Vec<u8>; N]) {
     assert!(mask > 0 && mask <= 0x7f);
     assert_eq!(snap.queue.len(), 6);
     let mut prefix: Vec<_> = snap
@@ -98,7 +109,7 @@ fn queues(snap: &Snapshot, mut mask: u8) -> (usize, [Vec<u8>; WORLDS]) {
         .iter()
         .fold(0x519bd311c48a79e3u64, |v, &p| v.rotate_left(5) ^ p as u64);
     let worlds = std::array::from_fn(|i| {
-        let mut rng = salt ^ (i as u64 + 1).wrapping_mul(0x9e3779b97f4a7c15);
+        let mut rng = salt ^ salt_extra ^ (i as u64 + 1).wrapping_mul(0x9e3779b97f4a7c15);
         let mut q = prefix.clone();
         let mut bag = mask;
         while q.len() < LIMIT + 2 {
