@@ -137,7 +137,7 @@ fn run_segment(
     let t0 = thread_cpu_us();
     let mut ds_tot = ds_start;
     let mut pcs = 0usize;
-    while ds_tot < target_ds && !st.is_top_out() && st.current_piece_type().is_some() && pcs < 160 {
+    while ds_tot < target_ds && !st.is_top_out() && st.current_piece_type().is_some() && pcs < 320 {
         let rem_g = 100usize.saturating_sub(ds_tot);
         let g_vis = st.garbage_rows();
         let snap = st.snapshot().unwrap();
@@ -178,12 +178,26 @@ fn eval_seed(
     seed: u64,
     ai_cont: &mut FastAI,
     ai_fin: &mut FastAI,
+    m0_only: bool,
 ) -> (String, Vec<String>) {
     let t_wall = Instant::now();
 
+    // Run M0_ContLocal_NoR from piece 0 to 100L independently
+    let mut st_m0 = Stacker::new(Ruleset::jstris_180().into(), BSConfig::jstris_100l(Some(seed)));
+    let mut tr_m0 = BagTracker::new();
+    let (m0_pcs, _ds0_end, ok_m0, cpu_m0_ms) = run_segment(&mut st_m0, &mut tr_m0, ai_cont, 0, 100, 0);
+    let m0_ok = u8::from(ok_m0);
+    let m0_cpu_s = cpu_m0_ms / 1000.0;
+
+    if m0_only {
+        let full_row = format!(
+            "FULL100,{},0,0,{},{},0,0.0,{:.1},{:.1}",
+            seed, m0_ok, m0_pcs, m0_cpu_s, t_wall.elapsed().as_secs_f64()
+        );
+        return (full_row, Vec::new());
+    }
+
     // === PART 1: Full 100L Paired Comparison (M1_TrueR_Formal vs M0_ContLocal_NoR) ===
-    // Run M1_TrueR_Formal up to ds_tot >= 30 (harvesting the exact midgame entry for Part 2!),
-    // then finish M1 to 100L.
     let mut st_m1 = Stacker::new(Ruleset::jstris_180().into(), BSConfig::jstris_100l(Some(seed)));
     let mut tr_m1 = BagTracker::new();
     let (p1_pre, ds_mid, ok_pre, cpu_m1_pre) = run_segment(&mut st_m1, &mut tr_m1, ai_cont, 0, 30, 1);
@@ -198,13 +212,6 @@ fn eval_seed(
     let m1_ok = u8::from(ok_pre && ok_m1_rest);
     let m1_pcs = p1_pre + p1_rest;
     let m1_cpu_s = (cpu_m1_pre + cpu_m1_rest) / 1000.0;
-
-    // Run M0_ContLocal_NoR from piece 0 to 100L independently
-    let mut st_m0 = Stacker::new(Ruleset::jstris_180().into(), BSConfig::jstris_100l(Some(seed)));
-    let mut tr_m0 = BagTracker::new();
-    let (m0_pcs, _ds0_end, ok_m0, cpu_m0_ms) = run_segment(&mut st_m0, &mut tr_m0, ai_cont, 0, 100, 0);
-    let m0_ok = u8::from(ok_m0);
-    let m0_cpu_s = cpu_m0_ms / 1000.0;
 
     let full_row = format!(
         "FULL100,{},{},{},{},{},{},{:.1},{:.1},{:.1}",
@@ -235,7 +242,6 @@ fn eval_seed(
             };
 
             let (pcs2, _ds2, ok2, cpu2_ms) = if ok1 {
-                // Common frozen evaluator M1_TrueR_Formal for Segment 2 (exit debt!)
                 run_segment(&mut st_s, &mut tr_s, ai_cont, ds1, seg2_target, 1)
             } else {
                 (0, ds1, false, 0.0)
@@ -259,6 +265,7 @@ fn main() {
     let start_idx: usize = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(0);
     let count: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(NUM_SEEDS);
     let threads: usize = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(4);
+    let m0_only: bool = args.get(4).map(|s| s == "m0_only").unwrap_or(false);
 
     let mut sm = SpatialValueModel::load_from_file(BC4_PATH).expect("load BC-4");
     sm.prepare_fast();
@@ -287,7 +294,7 @@ fn main() {
                     if idx >= seeds_ref.len() {
                         break;
                     }
-                    let (f_row, e_rows) = eval_seed(seeds_ref[idx], &mut ai_cont, &mut ai_fin);
+                    let (f_row, e_rows) = eval_seed(seeds_ref[idx], &mut ai_cont, &mut ai_fin, m0_only);
                     of.lock().unwrap().push(f_row);
                     oe.lock().unwrap().extend(e_rows);
                 }
