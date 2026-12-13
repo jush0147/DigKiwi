@@ -21,6 +21,7 @@ jobs:
     outputs:
       job_id: ${{ steps.parse.outputs.job_id }}
       example: ${{ steps.parse.outputs.example }}
+      features: ${{ steps.parse.outputs.features }}
       matrix: ${{ steps.parse.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
@@ -32,10 +33,12 @@ jobs:
               cfg = json.load(f)
           job_id = cfg["job_id"]
           example = cfg["example"]
+          features = cfg.get("features", "")
           shards = cfg["shards"]
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"job_id={job_id}\n")
               out.write(f"example={example}\n")
+              out.write(f"features={features}\n")
               out.write(f"matrix={json.dumps({'include': shards})}\n")
 
   run:
@@ -60,7 +63,13 @@ jobs:
       - name: Build example
         env:
           RUSTFLAGS: "-C target-cpu=x86-64-v3"
-        run: cargo build --release --example "${{ needs.plan.outputs.example }}"
+          CARGO_FEATURES: ${{ needs.plan.outputs.features }}
+        run: |
+          if [ -n "$CARGO_FEATURES" ]; then
+            cargo build --release -p blockfish --features "$CARGO_FEATURES" --example "${{ needs.plan.outputs.example }}"
+          else
+            cargo build --release --example "${{ needs.plan.outputs.example }}"
+          fi
       - name: Run shard
         run: |
           set -euo pipefail
