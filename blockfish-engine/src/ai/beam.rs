@@ -197,6 +197,7 @@ pub struct BeamConfig {
     pub local_seg_goal_ds: Option<u16>,
     pub local_seg_exit_eval: bool,
     pub force_root_pimc: bool,
+    pub decouple_crn_seed_from_r: bool,
 }
 
 impl Default for BeamConfig {
@@ -260,6 +261,7 @@ impl Default for BeamConfig {
             local_seg_goal_ds: None,
             local_seg_exit_eval: false,
             force_root_pimc: false,
+            decouple_crn_seed_from_r: false,
         }
     }
 }
@@ -512,8 +514,13 @@ impl BeamSearcher {
             return None;
         }
 
+        let seed_r = if cfg.decouple_crn_seed_from_r {
+            garbage_rows
+        } else {
+            rem_g0
+        };
         let mut crn_seed: u64 = 0x9E3779B97F4A7C15u64
-            ^ (rem_g0 as u64).wrapping_mul(0xBF58476D1CE4E5B9)
+            ^ (seed_r as u64).wrapping_mul(0xBF58476D1CE4E5B9)
             ^ ((bag_mask as u64) << 16);
         for r in 0..(root_board.rows as usize) {
             crn_seed = crn_seed.rotate_left(7) ^ (root_board.data[r] as u64);
