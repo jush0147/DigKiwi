@@ -1,6 +1,8 @@
 //! Offline diagnostic only. Neither the archived keys nor the suffix length
 //! are provided to the continuing BC-4 engine.
 use super::*;
+#[path = "finite9_cover.rs"]
+mod cover;
 use serde_json::{json, Value};
 
 fn lock(st: &mut Stacker, keys: &[Value], mut bag: Option<&mut SeenBag>) -> (usize, usize) {
@@ -226,6 +228,8 @@ fn advance(
 
 #[derive(Serialize)]
 struct Paired {
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    cover: Vec<cover::Trace>,
     entry: Observation,
     finite: Vec<Turn>,
     added: Vec<usize>,
@@ -277,6 +281,7 @@ fn paired(req: Value, mut live: Stacker, model: Arc<SpatialValueModel>) {
     }
     let mut finite = vec![];
     let mut traces = vec![];
+    let mut decisions = vec![];
     let mut added = vec![];
     while shadow.garbage_rows() > 0 {
         assert!(finite.len() < 45);
@@ -294,7 +299,28 @@ fn paired(req: Value, mut live: Stacker, model: Arc<SpatialValueModel>) {
             );
             continue;
         }
-        let t = if rem > 4 && req["late_view"].is_boolean() {
+        let t = if req["cover"] == "all" || (req["cover"] == "first" && finite.is_empty()) {
+            assert_eq!(req["arm"], "screen");
+            let snap = shadow.snapshot().unwrap();
+            let t = act_with(
+                &mut shadow,
+                snap,
+                &mut bag,
+                &mut ai,
+                &shapes,
+                rem as u16,
+                false,
+                |ai, snap, ctx| {
+                    let (action, trace) =
+                        cover::choose(ai, snap, rem, ctx.next_bag_mask.unwrap(), &shapes);
+                    decisions.push(trace);
+                    (Some(action), None)
+                },
+            )
+            .unwrap();
+            bag.see(&shadow.snapshot().unwrap(), 1);
+            t
+        } else if rem > 4 && req["late_view"].is_boolean() {
             assert_eq!(req["arm"], "screen");
             delayed(
                 &mut shadow,
@@ -362,6 +388,7 @@ fn paired(req: Value, mut live: Stacker, model: Arc<SpatialValueModel>) {
     println!(
         "{}",
         serde_json::to_string(&Paired {
+            cover: decisions,
             entry,
             finite,
             added,
