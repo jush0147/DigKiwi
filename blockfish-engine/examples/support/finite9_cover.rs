@@ -223,6 +223,7 @@ pub(super) fn choose(
     rem: usize,
     mask: u8,
     shapes: &FastShapeTable,
+    direct: bool,
 ) -> (BeamResult, Trace) {
     let (depth, q) = queues(snap, mask);
     let mut trace = Trace {
@@ -262,7 +263,9 @@ pub(super) fn choose(
         }
         assert!(!beam.is_empty(), "visible beam exhausted");
     }
-    if trace.known_finish.is_none() {
+    if trace.known_finish.is_none() && direct {
+        trace.chosen = beam[0].root;
+    } else if trace.known_finish.is_none() {
         for item in &beam {
             if trace.candidates.iter().any(|r| r.0 == item.root) {
                 continue;

@@ -1,0 +1,5 @@
+old CPU 4.827196
+16 cumulative CPU 48.177416
+20 cumulative CPU 87.486688
+24 cumulative CPU 119.506792
+28 cumulative CPU 153.38536100000002

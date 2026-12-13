@@ -299,7 +299,10 @@ fn paired(req: Value, mut live: Stacker, model: Arc<SpatialValueModel>) {
             );
             continue;
         }
-        let t = if req["cover"] == "all" || (req["cover"] == "first" && finite.is_empty()) {
+        let t = if req["cover"] == "direct"
+            || req["cover"] == "all"
+            || (req["cover"] == "first" && finite.is_empty())
+        {
             assert_eq!(req["arm"], "screen");
             let snap = shadow.snapshot().unwrap();
             let t = act_with(
@@ -311,8 +314,14 @@ fn paired(req: Value, mut live: Stacker, model: Arc<SpatialValueModel>) {
                 rem as u16,
                 false,
                 |ai, snap, ctx| {
-                    let (action, trace) =
-                        cover::choose(ai, snap, rem, ctx.next_bag_mask.unwrap(), &shapes);
+                    let (action, trace) = cover::choose(
+                        ai,
+                        snap,
+                        rem,
+                        ctx.next_bag_mask.unwrap(),
+                        &shapes,
+                        req["cover"] == "direct",
+                    );
                     decisions.push(trace);
                     (Some(action), None)
                 },

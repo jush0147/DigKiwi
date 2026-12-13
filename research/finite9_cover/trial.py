@@ -34,19 +34,30 @@ def cpu():
     return r.ru_utime+r.ru_stime
 
 
-def validate(r):
+def validate(r, arms=ARMS):
     i = r['i']
     assert r['source'] == source(i)
     assert len(r['pairs']) == 2
     ref = r['pairs'][0]['screen']['entry']
     for pair in r['pairs']:
-        assert pair['first']['cover'][0] == pair['all']['cover'][0]
-        assert pair['first']['finite'][0]['inputs'] == pair['all']['finite'][0]['inputs']
-        for arm in ARMS:
+        if 'first' in arms:
+            assert pair['first']['cover'][0] == pair['all']['cover'][0]
+            assert pair['first']['finite'][0]['inputs'] == pair['all']['finite'][0]['inputs']
+        if 'direct' in arms:
+            for t, u, v, w in zip(pair['all']['finite'], pair['direct']['finite'],
+                                  pair['all']['cover'], pair['direct']['cover']):
+                assert t['before'] == u['before']
+                assert v['known_finish'] == w['known_finish'] and not w['candidates']
+                if v['candidates']:
+                    assert v['candidates'][0][0] == w['chosen']
+                if t['inputs'] != u['inputs']:
+                    assert v['chosen'] != w['chosen']
+                    break
+        for arm in arms:
             game = pair[arm]
             assert game['entry'] == ref == game['finite'][0]['before']
             ts = game['finite']
-            assert len(game.get('cover', [])) == dict(screen=0, first=1, all=len(ts))[arm]
+            assert len(game.get('cover', [])) == dict(screen=0, first=1, all=len(ts), direct=len(ts))[arm]
             rem = 9
             for t in ts:
                 b = t['before']
@@ -63,7 +74,7 @@ def validate(r):
             # Each garbage row needs one cell. No garbage is added in finite play.
             initial = sum(c != '.' for row in ref['board_bottom_up'][9:] for c in row)
             assert initial+4*len(ts) == 9+10*sum(t['lines']-t['dug'] for t in ts)+ts[-1]['ordinary_cells_after']
-    for arm in ARMS:
+    for arm in arms:
         assert r['pairs'][0][arm]['finite'][0]['inputs'] == r['pairs'][1][arm]['finite'][0]['inputs']
     assert r['pairs'][0]['all']['cover'][0] == r['pairs'][1]['all']['cover'][0]
 
