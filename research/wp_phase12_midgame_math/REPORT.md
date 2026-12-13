@@ -14,7 +14,8 @@
 - **方法設計：**
   - 保留官方 Jstris §2.1 持續補行（`lines == 0` 推入 `9 - G` 底層未知列、`g < 3` 推入 `1` 列；追蹤 `u_spawned` 而不改變上方已知 `d` 洞幾何，並實施 `norm_i + mat_rows + u_spawned > 20` 頂界保護）。
   - 於合法已知片種窗口（`b ≤ K = 6/7`、`60 ms` 硬限額）內枚舉 `(d ∈ {1,2,3}, z ∈ {0,1,2})` 之物理認證多出口盤面，以共同持續補行出口估值（`b×100 + 4-CRN SpatialValueModel(exit, r_eff=53-d)`）挑出最佳根動作 `m_math`。
-  - 凡 `m_math ≠ m_bc4`，於 **8 個嚴格合法 CRN 持續補行世界**（與真實種子後續）以同一續政策量測 9L 後續成本（`delta_crn_9l = crn_math_9l - crn_bc4_9l`）。
+  - 凡 `m_math ≠ m_bc4`，於 **8 個合法持續補行後續世界**（與真實種子後續）以同一續政策量測 9L 後續成本（`delta_crn_9l = crn_math_9l - crn_bc4_9l`）。
+  - **方法學備註（審查記錄）：** Phase 12A 的 `eval_crn_9l_world` 在第一手後先以單一 `rng` 進行補行抽樣，再以同一 `rng` 生成後續片種，故當兩個根動作之第一手補行數不同時，其未來片種序列可能非嚴格共同隨機數；後續 CRN 診斷均須預先獨立生成片種與垃圾洞序列，並單獨記錄失敗 rollout。Phase 12A 之主觀察（98.4% 覆蓋、69.8× 速度、6/15 不在 `BC-4` top-10、以及短視野 `d=1,b=1` 偏差）不受此影響，且真實種子後續趨勢一致。
 
 ### 1.1 總覽結果（`N = 64` 持續補行中盤盤面）
 
@@ -39,3 +40,29 @@
 `MathMidgameExpert` v1 的 4 筆大幅敗北（`+6.50, +3.75, +2.25, +2.12` 顆）全數發生在短視野出口（`d=1, b=1` 兩筆、`d=1, b=2` 一筆、`d=2, b=3` 一筆）：
 - **成因：** `v1` 直接比較不同步數 `b ∈ {1..5}` 的 `b×100 + V_BC4(exit)`；`b=1` 僅看 1 步後的單盤面估值，忽略了後續 5 顆已知片種 `q[1..6]` 的配合災難，反觀 `BC-4` 看滿了整個已知窗口 `q[0..6]`。
 - **Phase 12B 直接解方：** 消除不等視野偏差，將 `MathMidgameExpert` 聚焦於深層低準備手多行下挖（`d ∈ {2, 3}`），並**直接以共同合法 `root_pimc` 評估器將 `MathMidgameExpert` 提出之頂級候選根動作與 `BC-4` 候選合併競爭（Competitive Candidate Injection）**，徹底杜絕短視失誤並驗證是否能穩定回收 `BC-4` 遺漏的多行下挖解。
+
+---
+
+## 2. Phase 12B：完整 100L 競爭式單步根動作注入（`M0_Base` vs `M0_Plus_MathInject`）
+
+- **程式碼：** [`blockfish-engine/examples/wp_phase12b_competitive_injection_100l.rs`](../../blockfish-engine/examples/wp_phase12b_competitive_injection_100l.rs)、[`blockfish-engine/src/ai/beam.rs`](../../blockfish-engine/src/ai/beam.rs)（opt-in `set_extra_math_roots`）（commit `6dc9384`）
+- **GitHub Actions Run：** `49125738045`（6 shards 平行，`15m15s` 全數成功）
+- **鎖定未見種子：** `680001..=680012`（12 局全新鎖定未見種子）
+- **原始數據：** [`phase12b_competitive_injection_100l.csv`](phase12b_competitive_injection_100l.csv)
+
+### 2.1 完整 100L 配對結果（`N = 12`，`decouple_crn_seed_from_r = true`）
+
+| 策略組 | 完賽率 | **100L 顆數均值** | 最佳 / 最差 | 單局總 CPU（數學額外 CPU） | 勝／負／平 (`Inject` vs `Base`) |
+|---|---:|---:|---:|---:|---:|
+| **`M0_ContLocal_Base`** | 12 / 12 | **184.667** | `177 / 195` | 382.6s | — |
+| **`M0_Plus_MathInject`**（注入 top-4 深層 `d∈{2,3}` 根動作至共同 `root_pimc`） | 12 / 12 | **185.000**（`+0.333`） | `179 / 195` | 407.3s（`+5.3s` 數學） | **0W / 1L / 11T** |
+
+### 2.2 中盤注入觸發與勝出統計（共 2,008 次中盤呼叫）
+- **平均每局中盤呼叫次數：** `167.3` 次（總計 `2,008` 次，數學額外 CPU 僅 `5.3s/局` ≈ `1.3%`）。
+- **遭 `BC-4` Stage-1 Beam 漏掉而實際注入 `root_pimc` 的根動作總數：** `849` 個（平均 `0.42` 個／步）。
+- **注入根動作於 16-world CRN `root_pimc` 中勝出的次數：** 僅 **`1 / 2,008` 次（`0.05%`）**（發生於 `seed 680001`，該局完賽 `181` vs `177`，`+4` 顆；其餘 11 局 `100%` 逐手完全相同）。
+
+### 2.3 Phase 12B 判定與停止規則
+1. **【實證】停止「單步根動作注入（1-ply root injection）」路線：** 在凍結 `BC-4` 自身 `root_pimc` 評估器下，`BC-4` Stage-1 Beam（`beam_width=80`）在 **`99.95%`（`2,007 / 2,008`）** 的中盤步數已將 `root_pimc` 勝出根動作納入 `active_roots`；僅注入 1-ply 根動作幾乎無法改變決策，且增加 `+24.7s/局`（`+6.5%`）CPU 開銷。
+2. **【關鍵下一步：Phase 12C 完整多步數學局部路徑＋精確出口競爭】：** 單步根動作注入失敗的兩大結構原因在於：(a) 注入後仍交由 `root_pimc` 窄寬度（`width=36`）重搜，可能剪掉數學專家已認證的多步 `d=2..3, b=3..5` 精確路徑；(b) 即使根動作已在 `active_roots` 中，`BC-4` 亦未必走到數學專家找到的精確多步出口盤面。下一步（Phase 12C）改以**預先獨立生成片種與垃圾洞序列之嚴格共同 CRN 世界**，直接測試「執行完整 `b`-步精確數學路徑抵達精確出口盤面 `E_math`」與「`BC-4` 連續執行 `b` 步」之間的實質差距與算力節省潛力。
+
