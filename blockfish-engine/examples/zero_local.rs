@@ -52,7 +52,7 @@ fn main() {
     #[cfg(feature = "numeric-probe")]
     let batch = args.iter().find_map(|s| s.strip_prefix("batch=").map(|v| v.parse::<u64>().unwrap()));
     #[cfg(feature = "numeric-probe")]
-    if batch.is_some() { assert!(probe && matches!(arm.as_str(), "R" | "S") && numeric.is_none()); }
+    if batch.is_some() { assert!(probe && matches!(arm.as_str(), "R" | "R6" | "S") && numeric.is_none()); }
     let reactive = args.iter().skip(2).any(|s| s == "react");
     let mut reference = Vec::new();
     if probe {
@@ -67,6 +67,15 @@ fn main() {
     let start = prof::cpu_us();
     let mut cfg = BeamConfig::default();
     formal::configure(&mut cfg);
+    if args.iter().any(|s| s == "skip-discarded") {
+        assert_eq!(arm,"R6");
+        cfg.ds_skip_discarded = true;
+    }
+    #[cfg(feature = "numeric-probe")]
+    if args.iter().any(|s| s == "extra-setup") {
+        assert!(arm=="R6" && batch.is_some());
+        cfg.ds_extra_setup = true;
+    }
     if matches!(arm.as_str(), "N" | "D" | "L4" | "L6" | "F" | "R" | "R6" | "W" | "S") {
         use blockfish::ai::nine::{Nine, SIZE};
         let mut net: Nine = serde_json::from_slice(

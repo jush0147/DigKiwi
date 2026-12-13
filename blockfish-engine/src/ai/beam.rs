@@ -203,6 +203,11 @@ pub struct BeamConfig {
     pub spatial_fast_ew_internal: bool,
     pub spatial_no_pe_internal: bool,
     pub root_pimc_ds_target: usize,
+    /// Omit successors that cannot enter any bucket under the existing setup cap.
+    #[cfg(feature = "zero-profile")]
+    pub ds_skip_discarded: bool,
+    #[cfg(feature = "numeric-probe")]
+    pub ds_extra_setup: bool,
     pub root_pimc_nc_steps: usize,
     pub nds_pen: i64,
     pub stage1_weights: Option<EvalWeights>,
@@ -271,6 +276,10 @@ impl Default for BeamConfig {
             spatial_fast_ew_internal: false,
             spatial_no_pe_internal: false,
             root_pimc_ds_target: 0,
+            #[cfg(feature = "zero-profile")]
+            ds_skip_discarded: false,
+            #[cfg(feature = "numeric-probe")]
+            ds_extra_setup: false,
             root_pimc_nc_steps: 0,
             nds_pen: 0,
             stage1_weights: None,
@@ -1575,6 +1584,10 @@ impl BeamSearcher {
                     let mut w_scores = [0i64; WORLD_CAP];
                     for w in 0..w_cnt {
                         let w_seed = world_keys[w];
+                        #[cfg(feature = "numeric-probe")]
+                        if cfg.root_pimc_ds_target == 6 {
+                            super::numeric_probe::mark_world(root_idx, w);
+                        }
                         let (w_sc, evals) = self.root_pimc_eval_world(
                             &root_board,
                             hold0,
@@ -3962,6 +3975,10 @@ impl BeamSearcher {
         } else {
             2
         };
+        #[cfg(feature = "numeric-probe")]
+        let z_limit = if cfg.ds_extra_setup { 5 } else { z_limit };
+        #[cfg(feature = "numeric-probe")]
+        let mut partial = [None; 6];
         let max_pieces = wq_len.saturating_sub(1).min(target_ds * 2 + 10).max(3);
 
         for ds_cur in ds0_u..target_ds {
@@ -3970,6 +3987,10 @@ impl BeamSearcher {
                 continue;
             }
             bucket.sort_unstable_by_key(|n| (n.score, n.first_idx));
+            #[cfg(feature = "numeric-probe")]
+            if target_ds == 6 {
+                partial[ds_cur] = Some(bucket[0].score);
+            }
             let fb = bucket[0].score + ((target_ds - ds_cur) as i64) * 350;
             if fb < best_fallback {
                 best_fallback = fb;
@@ -4075,6 +4096,15 @@ impl BeamSearcher {
                     let np = node.first_idx + 1;
 
                     for &fp in &self.tmp_places {
+                        // A landing entirely above the garbage cannot dig. Even if it
+                        // skims ordinary lines, its successor is discarded at this cap.
+                        #[cfg(feature = "zero-profile")]
+                        if cfg.ds_skip_discarded
+                            && (z_sub == eff_z_limit || np as usize >= max_pieces)
+                            && fp.norm_i >= i16::from(node.board.garbage_rows)
+                        {
+                            continue;
+                        }
                         let mut b2 = node.board;
                         let orient = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
                         let (lines, ds, _) = b2.place_and_sift(orient, fp.norm_i, fp.norm_j);
@@ -4302,6 +4332,10 @@ impl BeamSearcher {
                     - cfg.no_g_credit * (fb_node.no_g_moves as i64)
                     + ((target_ds - fb_ds) as i64) * 450;
                 return (sc, evals);
+            }
+            #[cfg(feature = "numeric-probe")]
+            if target_ds == 6 {
+                super::numeric_probe::fallback(partial);
             }
             (best_fallback, evals)
         } else {

@@ -111,3 +111,24 @@ pub fn end_batch() -> Value {
     BATCH.with(|b| b.set(None));
     RECORD.with(|v| v.take())
 }
+
+thread_local! {
+    static POSITION: Cell<(u16,usize)> = const { Cell::new((0,0)) };
+}
+
+pub(crate) fn mark_world(root: u16, world: usize) {
+    POSITION.with(|p| p.set((root,world)));
+}
+
+pub(crate) fn fallback(partial: [Option<i64>; 6]) {
+    if BATCH.with(Cell::get).is_some() {
+        let (root,world) = POSITION.with(Cell::get);
+        RECORD.with(|r| {
+            let mut v = r.borrow_mut();
+            if v["fallback"].is_null() {
+                v["fallback"] = json!([]);
+            }
+            v["fallback"].as_array_mut().unwrap().push(json!([root,world,partial]));
+        });
+    }
+}
