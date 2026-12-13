@@ -1,6 +1,6 @@
 {
-  "job_id": "phase11a-e7-100l-challenger-16g",
-  "example": "wp_phase11a_e7_100l_challenger",
+  "job_id": "phase11b-e2-e3-cont-local-12g",
+  "example": "wp_phase11b_e2_e3_exit_debt",
   "features": "block-stacker",
   "shards": [
     { "shard": "s0", "args": "0 2 2" },
@@ -8,8 +8,6 @@
     { "shard": "s2", "args": "4 2 2" },
     { "shard": "s3", "args": "6 2 2" },
     { "shard": "s4", "args": "8 2 2" },
-    { "shard": "s5", "args": "10 2 2" },
-    { "shard": "s6", "args": "12 2 2" },
-    { "shard": "s7", "args": "14 2 2" }
+    { "shard": "s5", "args": "10 2 2" }
   ]
 }
