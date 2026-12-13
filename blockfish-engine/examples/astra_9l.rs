@@ -305,10 +305,11 @@ fn main() {
     let continuation = args.get(5).map(String::as_str) == Some("continuation");
     let fork = args.get(5).map(String::as_str) == Some("fork9");
     let scripted = natural || continuation || fork;
+    let observed = scratch && args.get(6).map(String::as_str) == Some("observed");
     let conditional = scratch && args.get(6).map(String::as_str) == Some("conditional");
     assert_eq!(
         args.len(),
-        5 + usize::from(scripted || trained) + usize::from(conditional),
+        5 + usize::from(scripted || trained) + usize::from(conditional || observed),
         "seed supply prefix_length search arm [natural|continuation]"
     );
     let seed: u64 = args[0].parse().unwrap();
@@ -323,6 +324,13 @@ fn main() {
     } else {
         assert!(matches!(goal, 4..=9 | 100) && prefix <= 3);
         assert!(goal == 9 || prefix == 0);
+        Vec::new()
+    };
+    // Diagnostic replay of a public prefix. Keep the original physical generators.
+    let observed_paths: Vec<String> = if observed {
+        assert!(goal == 9 && prefix == 0);
+        serde_json::from_reader(io::stdin()).unwrap()
+    } else {
         Vec::new()
     };
     let trial = if conditional {
@@ -462,7 +470,9 @@ fn main() {
         }
         let mut after_hold = None;
         let forced = trial.as_ref().and_then(|r| r["prefix"].get(turn));
-        let (mut inputs, nodes) = if let Some(keys) = forced {
+        let (mut inputs, nodes) = if let Some(keys) = observed_paths.get(turn) {
+            (parse_path(keys), 0)
+        } else if let Some(keys) = forced {
             (parse_path(keys.as_str().unwrap()), 0)
         } else if scripted && turn < prefix {
             (parse_path(&warmup[turn]), 0)

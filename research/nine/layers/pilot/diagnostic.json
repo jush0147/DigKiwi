@@ -1,0 +1,156 @@
+{
+  "index": 0,
+  "pair": "KM",
+  "short": "M",
+  "long": "K",
+  "target": 15,
+  "actual": 16,
+  "first": 3,
+  "first_status": "FOUND",
+  "earliest": 8,
+  "latest": 8,
+  "at_loss": "inside",
+  "rank": 2,
+  "alternative": 5,
+  "cpu_us": 7515085,
+  "tests": [
+    {
+      "prefix": 3,
+      "status": "FOUND",
+      "beam_nodes": 1694056,
+      "cpu_us": 2939974,
+      "route": [
+        "[Hold, CW, CW, Left, CW]",
+        "[Hold, Right, Right, Right]",
+        "[CW, CW, Left, Left, CW, Left, Rot180, Left, Rot180]",
+        "[CW, CW, Right, Right, Right, CW, Rot180, Right]",
+        "[CW, CW, CW]",
+        "[Right]",
+        "[Hold, CW, CW, Left, Left, CW, Left, Rot180]",
+        "[Hold, CW]",
+        "[Hold, CW, CW, CW, Left, Left]",
+        "[SD, CCW]",
+        "[Left, SD, CCW, Right, Right, Right, SD, CCW]",
+        "[CW, CW, Right, CW, Right, Right]"
+      ],
+      "tests": [
+        [
+          12,
+          "FOUND",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "prefix": 9,
+      "status": "PROVED-UNSAT",
+      "cpu_us": 1159782,
+      "route": null,
+      "tests": [
+        [
+          6,
+          "PROVED-UNSAT",
+          9395,
+          160269
+        ]
+      ]
+    },
+    {
+      "prefix": 6,
+      "status": "FOUND",
+      "beam_nodes": 1261761,
+      "cpu_us": 1895751,
+      "route": [
+        "[CW, CW, Right, Right, Right, CW, Rot180, Right]",
+        "[CW, CW, CW]",
+        "[Right]",
+        "[Hold, CW, CW, Left, Left, CW, Left, Rot180]",
+        "[Hold, CW]",
+        "[Hold, CW, CW, CW, Left, Left]",
+        "[SD, CCW]",
+        "[Left, SD, CCW, Right, Right, Right, SD, CCW]",
+        "[CW, CW, Right, CW, Right, Right]"
+      ],
+      "tests": [
+        [
+          9,
+          "FOUND",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "prefix": 7,
+      "status": "FOUND",
+      "cpu_us": 50297,
+      "route": [
+        "[CCW]",
+        "[Right]",
+        "[Hold, Right, Right]",
+        "[Left, Left, Left, CW]",
+        "[Hold, Left, Rot180]",
+        "[Hold, CCW]",
+        "[Hold, CW]",
+        "[Hold, Right, Right, Right, CCW]"
+      ],
+      "tests": [
+        [
+          8,
+          "FOUND",
+          40285,
+          785
+        ]
+      ]
+    },
+    {
+      "prefix": 8,
+      "status": "PROVED-UNSAT",
+      "cpu_us": 1469281,
+      "route": null,
+      "tests": [
+        [
+          7,
+          "PROVED-UNSAT",
+          16757,
+          199307
+        ]
+      ]
+    }
+  ],
+  "witness": [
+    "[Right, CW, Rot180, CCW, Right]",
+    "[Hold, CW, CW, Left, Left, CW]",
+    "[Hold, CW, CW, Right, Right, Right, CW, Rot180, Right]",
+    "[Hold, CW, CW, Left, CW]",
+    "[Hold, Right, Right, Right]",
+    "[CW, CW, Left, Left, CW, Left, Rot180, Left, Rot180]",
+    "[CW, CW, Right, Right, Right, CW, Rot180, Right]",
+    "[CCW]",
+    "[Right]",
+    "[Hold, Right, Right]",
+    "[Left, Left, Left, CW]",
+    "[Hold, Left, Rot180]",
+    "[Hold, CCW]",
+    "[Hold, CW]",
+    "[Hold, Right, Right, Right, CCW]"
+  ],
+  "ids": [
+    11,
+    24,
+    34,
+    15,
+    35,
+    9,
+    0,
+    5,
+    3,
+    62,
+    24,
+    31,
+    22,
+    38,
+    36
+  ]
+}
