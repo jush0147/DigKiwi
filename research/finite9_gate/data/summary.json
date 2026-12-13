@@ -1,0 +1,521 @@
+{
+  "history": {
+    "points": 119,
+    "changed_vector": 67,
+    "changed_aggregate": 65,
+    "tied": 8,
+    "largest_shift_below_gap": 93,
+    "changed_but_below_gap": 42,
+    "move_changed": 1,
+    "gap_median": 75.0
+  },
+  "generated": 756,
+  "survived": 137,
+  "reordered": 9,
+  "median_gap": 49.0,
+  "cpu": 486.26,
+  "peak": 7736,
+  "arms": {
+    "base": {
+      "mean": 16.484375,
+      "left": 4,
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "wins_ties_losses": [
+        0,
+        64,
+        0
+      ],
+      "dist": {
+        "16": 11,
+        "17": 11,
+        "18": 12,
+        "20": 2,
+        "21": 1,
+        "19": 7,
+        "15": 9,
+        "14": 7,
+        "13": 1,
+        "12": 3
+      },
+      "repeat": []
+    },
+    "second": {
+      "mean": 17.078125,
+      "left": 3,
+      "delta": 0.59375,
+      "ci": [
+        0.140625,
+        1.09375
+      ],
+      "wins_ties_losses": [
+        13,
+        22,
+        29
+      ],
+      "dist": {
+        "15": 8,
+        "17": 16,
+        "18": 11,
+        "21": 1,
+        "20": 5,
+        "16": 7,
+        "19": 10,
+        "14": 3,
+        "13": 2,
+        "12": 1
+      },
+      "repeat": []
+    },
+    "wide": {
+      "mean": 19.28125,
+      "left": 0,
+      "delta": 2.796875,
+      "ci": [
+        2.046875,
+        3.5
+      ],
+      "wins_ties_losses": [
+        4,
+        7,
+        53
+      ],
+      "dist": {
+        "18": 12,
+        "17": 8,
+        "16": 6,
+        "24": 2,
+        "23": 4,
+        "21": 10,
+        "20": 7,
+        "19": 5,
+        "22": 6,
+        "15": 2,
+        "14": 1,
+        "25": 1
+      },
+      "repeat": []
+    }
+  },
+  "rows": [
+    {
+      "seed": 14017001001,
+      "generated": 51,
+      "survived": 9,
+      "main_winner_rank": 2,
+      "gap": 26,
+      "wide_rank": 4,
+      "base": [
+        16,
+        16,
+        16,
+        17
+      ],
+      "second": [
+        15,
+        17,
+        18,
+        17
+      ],
+      "wide": [
+        18,
+        17,
+        17,
+        16
+      ]
+    },
+    {
+      "seed": 14017001002,
+      "generated": 55,
+      "survived": 10,
+      "main_winner_rank": 1,
+      "gap": 52,
+      "wide_rank": 9,
+      "base": [
+        18,
+        20,
+        21,
+        19
+      ],
+      "second": [
+        21,
+        17,
+        17,
+        20
+      ],
+      "wide": [
+        24,
+        23,
+        21,
+        20
+      ]
+    },
+    {
+      "seed": 14017001003,
+      "generated": 51,
+      "survived": 8,
+      "main_winner_rank": 1,
+      "gap": 37,
+      "wide_rank": 9,
+      "base": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "second": [
+        17,
+        16,
+        18,
+        18
+      ],
+      "wide": [
+        18,
+        19,
+        18,
+        18
+      ]
+    },
+    {
+      "seed": 14017001004,
+      "generated": 51,
+      "survived": 12,
+      "main_winner_rank": 10,
+      "gap": 121,
+      "wide_rank": 4,
+      "base": [
+        16,
+        18,
+        19,
+        19
+      ],
+      "second": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "wide": [
+        21,
+        21,
+        22,
+        20
+      ]
+    },
+    {
+      "seed": 14017001005,
+      "generated": 43,
+      "survived": 11,
+      "main_winner_rank": 3,
+      "gap": 48,
+      "wide_rank": 8,
+      "base": [
+        17,
+        17,
+        17,
+        16
+      ],
+      "second": [
+        17,
+        17,
+        17,
+        17
+      ],
+      "wide": [
+        16,
+        15,
+        17,
+        17
+      ]
+    },
+    {
+      "seed": 14017001006,
+      "generated": 34,
+      "survived": 5,
+      "main_winner_rank": 1,
+      "gap": 75,
+      "wide_rank": 6,
+      "base": [
+        15,
+        17,
+        19,
+        15
+      ],
+      "second": [
+        17,
+        20,
+        17,
+        17
+      ],
+      "wide": [
+        20,
+        21,
+        18,
+        21
+      ]
+    },
+    {
+      "seed": 14017001007,
+      "generated": 53,
+      "survived": 8,
+      "main_winner_rank": 1,
+      "gap": 62,
+      "wide_rank": 7,
+      "base": [
+        17,
+        15,
+        19,
+        16
+      ],
+      "second": [
+        19,
+        18,
+        19,
+        20
+      ],
+      "wide": [
+        17,
+        22,
+        21,
+        19
+      ]
+    },
+    {
+      "seed": 14017001008,
+      "generated": 68,
+      "survived": 11,
+      "main_winner_rank": 1,
+      "gap": 129,
+      "wide_rank": 11,
+      "base": [
+        14,
+        13,
+        12,
+        12
+      ],
+      "second": [
+        16,
+        16,
+        15,
+        14
+      ],
+      "wide": [
+        15,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "seed": 14017001009,
+      "generated": 51,
+      "survived": 10,
+      "main_winner_rank": 5,
+      "gap": 15,
+      "wide_rank": 8,
+      "base": [
+        14,
+        16,
+        16,
+        16
+      ],
+      "second": [
+        15,
+        14,
+        14,
+        18
+      ],
+      "wide": [
+        22,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "seed": 14017001010,
+      "generated": 26,
+      "survived": 9,
+      "main_winner_rank": 1,
+      "gap": 0,
+      "wide_rank": 6,
+      "base": [
+        17,
+        19,
+        18,
+        18
+      ],
+      "second": [
+        17,
+        19,
+        18,
+        18
+      ],
+      "wide": [
+        23,
+        20,
+        21,
+        21
+      ]
+    },
+    {
+      "seed": 14017001011,
+      "generated": 51,
+      "survived": 8,
+      "main_winner_rank": 3,
+      "gap": 14,
+      "wide_rank": 7,
+      "base": [
+        14,
+        14,
+        14,
+        15
+      ],
+      "second": [
+        13,
+        17,
+        13,
+        16
+      ],
+      "wide": [
+        16,
+        19,
+        18,
+        17
+      ]
+    },
+    {
+      "seed": 14017001012,
+      "generated": 51,
+      "survived": 6,
+      "main_winner_rank": 1,
+      "gap": 261,
+      "wide_rank": 4,
+      "base": [
+        17,
+        15,
+        17,
+        17
+      ],
+      "second": [
+        20,
+        19,
+        17,
+        19
+      ],
+      "wide": [
+        20,
+        23,
+        20,
+        22
+      ]
+    },
+    {
+      "seed": 14017001013,
+      "generated": 51,
+      "survived": 8,
+      "main_winner_rank": 2,
+      "gap": 62,
+      "wide_rank": 8,
+      "base": [
+        14,
+        16,
+        15,
+        12
+      ],
+      "second": [
+        15,
+        15,
+        15,
+        12
+      ],
+      "wide": [
+        19,
+        18,
+        18,
+        18
+      ]
+    },
+    {
+      "seed": 14017001014,
+      "generated": 43,
+      "survived": 7,
+      "main_winner_rank": 2,
+      "gap": 22,
+      "wide_rank": 7,
+      "base": [
+        15,
+        18,
+        15,
+        17
+      ],
+      "second": [
+        18,
+        15,
+        16,
+        18
+      ],
+      "wide": [
+        17,
+        21,
+        18,
+        18
+      ]
+    },
+    {
+      "seed": 14017001015,
+      "generated": 26,
+      "survived": 8,
+      "main_winner_rank": 2,
+      "gap": 25,
+      "wide_rank": 4,
+      "base": [
+        18,
+        15,
+        14,
+        16
+      ],
+      "second": [
+        17,
+        15,
+        16,
+        16
+      ],
+      "wide": [
+        19,
+        22,
+        20,
+        22
+      ]
+    },
+    {
+      "seed": 14017001016,
+      "generated": 51,
+      "survived": 7,
+      "main_winner_rank": 3,
+      "gap": 50,
+      "wide_rank": 7,
+      "base": [
+        19,
+        18,
+        20,
+        18
+      ],
+      "second": [
+        19,
+        18,
+        20,
+        18
+      ],
+      "wide": [
+        23,
+        21,
+        25,
+        24
+      ]
+    }
+  ]
+}

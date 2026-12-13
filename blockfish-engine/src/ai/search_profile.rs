@@ -99,6 +99,7 @@ thread_local! {
 pub struct RootTrace {
     pub generated: Vec<FastPlace>,
     pub main_beam: Vec<FastPlace>,
+    pub main_scores: Vec<i64>,
     pub sampled: Vec<FastPlace>,
     /// Root, pre-PIMC score, and unsorted costs in common world order.
     pub world_scores: Vec<(FastPlace, i64, Vec<i64>)>,

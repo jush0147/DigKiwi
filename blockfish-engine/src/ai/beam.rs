@@ -1124,6 +1124,7 @@ impl BeamSearcher {
         #[cfg(feature = "research-profile")]
         super::search_profile::roots(|trace| {
             trace.main_beam.extend(candidates.iter().map(|&(ri, _)| self.root_places[ri as usize]));
+            trace.main_scores.extend(candidates.iter().map(|&(_, score)| score));
         });
 
         // Stage 2: Deep CRN multi-ply rollout reranking on close top roots

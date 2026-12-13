@@ -180,19 +180,48 @@ fn paired(req: Value, mut live: Stacker, model: Arc<SpatialValueModel>) {
     let mut shadow = live.clone();
     shadow.stop_garbage_refill();
     let mut ai = policy(model.clone(), req["arm"].as_str().unwrap());
+    if req["gate"] == true {
+        gate(&shadow, &bag, &mut ai);
+        return;
+    }
     let mut finite = vec![];
     let mut traces = vec![];
     let mut added = vec![];
     while shadow.garbage_rows() > 0 {
         assert!(finite.len() < 45);
         let rem = shadow.garbage_rows();
+        if finite.is_empty() && req["forced"].is_array() && added.is_empty() {
+            let keys = req["forced"].as_array().unwrap();
+            let prev = live.garbage_spawned();
+            let result = lock(&mut live, keys, None);
+            assert_eq!(result, lock(&mut shadow, keys, Some(&mut bag)));
+            added.push(live.garbage_spawned() - prev);
+            assert_eq!(live.garbage_rows(), shadow.garbage_rows());
+            assert!(
+                observe(&live, &live.snapshot().unwrap(), &bag)
+                    == observe(&shadow, &shadow.snapshot().unwrap(), &bag)
+            );
+            continue;
+        }
         let t = if req["trace_scores"] == true {
             let (turn, trace) = search_profile::trace_roots(|| {
                 advance(&mut shadow, &mut bag, &mut ai, &shapes, rem)
             });
-            let scores: Vec<_> = trace.world_scores.into_iter().map(|(fp, pre, scores)| {
-                (fp.color_idx, fp.did_hold, fp.tf, fp.norm_i, fp.norm_j, pre, scores)
-            }).collect();
+            let scores: Vec<_> = trace
+                .world_scores
+                .into_iter()
+                .map(|(fp, pre, scores)| {
+                    (
+                        fp.color_idx,
+                        fp.did_hold,
+                        fp.tf,
+                        fp.norm_i,
+                        fp.norm_j,
+                        pre,
+                        scores,
+                    )
+                })
+                .collect();
             traces.push((turn.inputs.clone(), scores));
             turn
         } else {
@@ -241,5 +270,38 @@ fn paired(req: Value, mut live: Stacker, model: Arc<SpatialValueModel>) {
             rss: peak_rss_kib()
         })
         .unwrap()
+    );
+}
+
+fn gate(st: &Stacker, bag: &SeenBag, ai: &mut FastAI) {
+    let snap = st.snapshot().unwrap();
+    let ctx = GameContext {
+        garbage_rows: Some(9),
+        remaining_garbage: Some(9),
+        next_bag_mask: Some(bag.mask),
+    };
+    let (result, tr) = search_profile::trace_roots(|| ai.search_with_ctx(&snap, ctx));
+    let id =
+        |p: &blockfish::ai::fast::FastPlace| (p.color_idx, p.did_hold, p.tf, p.norm_i, p.norm_j);
+    let keys = |v: Vec<Input>| v.iter().map(|k| format!("{:?}", k)).collect::<Vec<_>>();
+    let rows: Vec<_> = tr
+        .main_beam
+        .iter()
+        .zip(&tr.main_scores)
+        .map(|(p, sc)| {
+            let world = tr
+                .world_scores
+                .iter()
+                .find(|(q, _, _)| id(q) == id(p))
+                .map(|(_, _, v)| v);
+            let rank = tr.final_order.iter().position(|q| id(q) == id(p));
+            json!({"id":id(p),"main":sc,"scores":world,"rank":rank,
+               "inputs":ai.inputs_for_place(&snap.matrix,*p).map(keys)})
+        })
+        .collect();
+    let winner = result.unwrap();
+    println!(
+        "{}",
+        json!({"generated":tr.generated.len(),"rows":rows,"winner":id(&winner.best_place),"keys":keys(winner.inputs)})
     );
 }

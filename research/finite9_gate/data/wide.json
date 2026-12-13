@@ -1,0 +1,5197 @@
+[
+  {
+    "i": 0,
+    "wide": {
+      "generated": 51,
+      "keys": [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Left",
+        "Left",
+        "Rot180",
+        "Left",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            2,
+            false,
+            [
+              9,
+              -1,
+              "R1"
+            ],
+            9,
+            0
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "CW",
+            "Left",
+            "Left",
+            "Rot180",
+            "Left",
+            "HD"
+          ],
+          "main": 782,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            true,
+            [
+              8,
+              3,
+              "R3"
+            ],
+            8,
+            3
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 790,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              8,
+              7,
+              "R0"
+            ],
+            9,
+            7
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 836,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              9,
+              6,
+              "R3"
+            ],
+            9,
+            6
+          ],
+          "inputs": [
+            "Right",
+            "SD",
+            "Right",
+            "CCW",
+            "HD"
+          ],
+          "main": 851,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              8,
+              3,
+              "R3"
+            ],
+            8,
+            3
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 868,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              8,
+              0,
+              "R0"
+            ],
+            9,
+            0
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 868,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              8,
+              3,
+              "R2"
+            ],
+            8,
+            3
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 884,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              8,
+              1,
+              "R0"
+            ],
+            9,
+            1
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 915,
+          "rank": 7,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              9,
+              0,
+              "R1"
+            ],
+            9,
+            1
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "CW",
+            "Left",
+            "Left",
+            "Rot180",
+            "HD"
+          ],
+          "main": 926,
+          "rank": 8,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              9,
+              8,
+              "R3"
+            ],
+            9,
+            8
+          ],
+          "inputs": [
+            "Right",
+            "SD",
+            "Right",
+            "CCW",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 958,
+          "rank": 9,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              8,
+              6,
+              "R0"
+            ],
+            9,
+            6
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 1055,
+          "rank": 10,
+          "scores": null
+        }
+      ],
+      "winner": [
+        2,
+        false,
+        [
+          9,
+          -1,
+          "R1"
+        ],
+        9,
+        0
+      ]
+    },
+    "choice": {
+      "id": [
+        2,
+        false,
+        [
+          9,
+          6,
+          "R3"
+        ],
+        9,
+        6
+      ],
+      "inputs": [
+        "Right",
+        "SD",
+        "Right",
+        "CCW",
+        "HD"
+      ],
+      "main": 851,
+      "rank": 3,
+      "scores": null
+    }
+  },
+  {
+    "i": 1,
+    "wide": {
+      "generated": 55,
+      "keys": [
+        "CW",
+        "CW",
+        "CW",
+        "SD",
+        "Left",
+        "CCW",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            4,
+            false,
+            [
+              9,
+              1,
+              "R2"
+            ],
+            9,
+            1
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "CW",
+            "SD",
+            "Left",
+            "CCW",
+            "HD"
+          ],
+          "main": 1064,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              9,
+              1,
+              "R3"
+            ],
+            9,
+            1
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "SD",
+            "CCW",
+            "CCW",
+            "Left",
+            "CW",
+            "HD"
+          ],
+          "main": 1168,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              12,
+              1,
+              "R3"
+            ],
+            12,
+            1
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Left",
+            "Left",
+            "CW",
+            "HD"
+          ],
+          "main": 1251,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              12,
+              1,
+              "R2"
+            ],
+            12,
+            1
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 1255,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              11,
+              6,
+              "R3"
+            ],
+            11,
+            6
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Right",
+            "Rot180",
+            "Right",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1256,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            4,
+            false,
+            [
+              11,
+              6,
+              "R2"
+            ],
+            11,
+            6
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 1262,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              11,
+              6,
+              "R2"
+            ],
+            11,
+            6
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Right",
+            "Rot180",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "main": 1262,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              10,
+              7,
+              "R3"
+            ],
+            10,
+            7
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Right",
+            "Rot180",
+            "Right",
+            "Right",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1268,
+          "rank": 7,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              9,
+              1,
+              "R0"
+            ],
+            10,
+            1
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "SD",
+            "Left",
+            "HD"
+          ],
+          "main": 1283,
+          "rank": 8,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              9,
+              2,
+              "R1"
+            ],
+            9,
+            3
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          "main": 1293,
+          "rank": 9,
+          "scores": null
+        },
+        {
+          "id": [
+            4,
+            false,
+            [
+              9,
+              3,
+              "R3"
+            ],
+            9,
+            3
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 1385,
+          "rank": 10,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              9,
+              1,
+              "R2"
+            ],
+            9,
+            1
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "SD",
+            "CCW",
+            "CCW",
+            "Left",
+            "HD"
+          ],
+          "main": 1400,
+          "rank": 11,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              11,
+              6,
+              "R1"
+            ],
+            11,
+            7
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Right",
+            "Rot180",
+            "Right",
+            "HD"
+          ],
+          "main": 1405,
+          "rank": 12,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              10,
+              6,
+              "R0"
+            ],
+            11,
+            6
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 1412,
+          "rank": 13,
+          "scores": null
+        },
+        {
+          "id": [
+            4,
+            false,
+            [
+              12,
+              1,
+              "R2"
+            ],
+            12,
+            1
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 1420,
+          "rank": 14,
+          "scores": null
+        }
+      ],
+      "winner": [
+        4,
+        false,
+        [
+          9,
+          1,
+          "R2"
+        ],
+        9,
+        1
+      ]
+    },
+    "choice": {
+      "id": [
+        2,
+        true,
+        [
+          9,
+          1,
+          "R0"
+        ],
+        10,
+        1
+      ],
+      "inputs": [
+        "Hold",
+        "Left",
+        "SD",
+        "Left",
+        "HD"
+      ],
+      "main": 1283,
+      "rank": 8,
+      "scores": null
+    }
+  },
+  {
+    "i": 2,
+    "wide": {
+      "generated": 51,
+      "keys": [
+        "Hold",
+        "CW",
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            2,
+            true,
+            [
+              8,
+              0,
+              "R3"
+            ],
+            8,
+            0
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "CW",
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 715,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              9,
+              4,
+              "R1"
+            ],
+            9,
+            5
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "main": 769,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              11,
+              3,
+              "R3"
+            ],
+            11,
+            3
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 857,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              11,
+              6,
+              "R3"
+            ],
+            11,
+            6
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "CW",
+            "Rot180",
+            "Right",
+            "CCW",
+            "Right",
+            "CCW",
+            "Rot180",
+            "HD"
+          ],
+          "main": 953,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            0,
+            false,
+            [
+              9,
+              4,
+              "R3"
+            ],
+            9,
+            5
+          ],
+          "inputs": [
+            "CW",
+            "HD"
+          ],
+          "main": 1018,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              8,
+              0,
+              "R2"
+            ],
+            8,
+            0
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "CW",
+            "Left",
+            "Left",
+            "Left",
+            "CCW",
+            "HD"
+          ],
+          "main": 1033,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            0,
+            false,
+            [
+              10,
+              8,
+              "R3"
+            ],
+            10,
+            9
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "Right",
+            "CW",
+            "Rot180",
+            "Right",
+            "Rot180",
+            "Right",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1150,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              9,
+              7,
+              "R1"
+            ],
+            9,
+            8
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "CW",
+            "Rot180",
+            "Right",
+            "CCW",
+            "Right",
+            "Right",
+            "CCW",
+            "HD"
+          ],
+          "main": 1175,
+          "rank": 7,
+          "scores": null
+        },
+        {
+          "id": [
+            0,
+            false,
+            [
+              10,
+              5,
+              "R3"
+            ],
+            10,
+            6
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "CCW",
+            "HD"
+          ],
+          "main": 1179,
+          "rank": 8,
+          "scores": null
+        },
+        {
+          "id": [
+            0,
+            false,
+            [
+              9,
+              -1,
+              "R3"
+            ],
+            9,
+            0
+          ],
+          "inputs": [
+            "SD",
+            "CW",
+            "CW",
+            "Left",
+            "Left",
+            "CW",
+            "Rot180",
+            "Left",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1214,
+          "rank": 9,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              10,
+              5,
+              "R3"
+            ],
+            10,
+            5
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "CW",
+            "Rot180",
+            "Right",
+            "HD"
+          ],
+          "main": 1222,
+          "rank": 10,
+          "scores": null
+        }
+      ],
+      "winner": [
+        2,
+        true,
+        [
+          8,
+          0,
+          "R3"
+        ],
+        8,
+        0
+      ]
+    },
+    "choice": {
+      "id": [
+        0,
+        false,
+        [
+          10,
+          5,
+          "R3"
+        ],
+        10,
+        6
+      ],
+      "inputs": [
+        "CW",
+        "CW",
+        "Right",
+        "CCW",
+        "HD"
+      ],
+      "main": 1179,
+      "rank": 8,
+      "scores": null
+    }
+  },
+  {
+    "i": 3,
+    "wide": {
+      "generated": 51,
+      "keys": [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "CW",
+        "Rot180",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            3,
+            true,
+            [
+              10,
+              5,
+              "R3"
+            ],
+            10,
+            5
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Rot180",
+            "HD"
+          ],
+          "main": 896,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              8,
+              6,
+              "R3"
+            ],
+            8,
+            6
+          ],
+          "inputs": [
+            "Right",
+            "SD",
+            "Right",
+            "CCW",
+            "HD"
+          ],
+          "main": 916,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            true,
+            [
+              10,
+              5,
+              "R2"
+            ],
+            10,
+            5
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 928,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            true,
+            [
+              10,
+              4,
+              "R2"
+            ],
+            10,
+            4
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "HD"
+          ],
+          "main": 940,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              9,
+              4,
+              "R0"
+            ],
+            10,
+            4
+          ],
+          "inputs": [
+            "Right",
+            "HD"
+          ],
+          "main": 953,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              9,
+              1,
+              "R0"
+            ],
+            10,
+            1
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 973,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            true,
+            [
+              10,
+              2,
+              "R2"
+            ],
+            10,
+            2
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "HD"
+          ],
+          "main": 1013,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            true,
+            [
+              10,
+              3,
+              "R3"
+            ],
+            10,
+            3
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 1035,
+          "rank": 7,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              10,
+              4,
+              "R3"
+            ],
+            10,
+            4
+          ],
+          "inputs": [
+            "SD",
+            "CCW",
+            "HD"
+          ],
+          "main": 1081,
+          "rank": 8,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              10,
+              4,
+              "R1"
+            ],
+            10,
+            5
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1095,
+          "rank": 9,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            true,
+            [
+              9,
+              6,
+              "R3"
+            ],
+            9,
+            6
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Right",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1108,
+          "rank": 10,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            true,
+            [
+              10,
+              3,
+              "R2"
+            ],
+            10,
+            3
+          ],
+          "inputs": [
+            "Hold",
+            "HD"
+          ],
+          "main": 1128,
+          "rank": 11,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              10,
+              5,
+              "R1"
+            ],
+            10,
+            6
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Right",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1164,
+          "rank": 12,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              10,
+              3,
+              "R1"
+            ],
+            10,
+            4
+          ],
+          "inputs": [
+            "CW",
+            "HD"
+          ],
+          "main": 1183,
+          "rank": 13,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              10,
+              5,
+              "R3"
+            ],
+            10,
+            5
+          ],
+          "inputs": [
+            "Right",
+            "SD",
+            "CCW",
+            "HD"
+          ],
+          "main": 1198,
+          "rank": 14,
+          "scores": null
+        }
+      ],
+      "winner": [
+        3,
+        true,
+        [
+          10,
+          5,
+          "R3"
+        ],
+        10,
+        5
+      ]
+    },
+    "choice": {
+      "id": [
+        3,
+        true,
+        [
+          10,
+          4,
+          "R2"
+        ],
+        10,
+        4
+      ],
+      "inputs": [
+        "Hold",
+        "Right",
+        "HD"
+      ],
+      "main": 940,
+      "rank": 3,
+      "scores": null
+    }
+  },
+  {
+    "i": 4,
+    "wide": {
+      "generated": 43,
+      "keys": [
+        "CW",
+        "CW",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            6,
+            false,
+            [
+              9,
+              3,
+              "R2"
+            ],
+            9,
+            3
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 684,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              8,
+              1,
+              "R0"
+            ],
+            9,
+            1
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 744,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            true,
+            [
+              8,
+              0,
+              "R3"
+            ],
+            9,
+            1
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 746,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              8,
+              0,
+              "R0"
+            ],
+            9,
+            0
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 807,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              9,
+              0,
+              "R1"
+            ],
+            9,
+            1
+          ],
+          "inputs": [
+            "Left",
+            "SD",
+            "Rot180",
+            "CCW",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 814,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            true,
+            [
+              8,
+              1,
+              "R3"
+            ],
+            9,
+            2
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 820,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              9,
+              1,
+              "R1"
+            ],
+            9,
+            2
+          ],
+          "inputs": [
+            "Left",
+            "SD",
+            "Rot180",
+            "CCW",
+            "Left",
+            "HD"
+          ],
+          "main": 831,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            true,
+            [
+              8,
+              2,
+              "R3"
+            ],
+            9,
+            3
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "HD"
+          ],
+          "main": 864,
+          "rank": 7,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              9,
+              2,
+              "R3"
+            ],
+            9,
+            2
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "CW",
+            "Left",
+            "HD"
+          ],
+          "main": 871,
+          "rank": 8,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            true,
+            [
+              8,
+              3,
+              "R3"
+            ],
+            9,
+            4
+          ],
+          "inputs": [
+            "Hold",
+            "HD"
+          ],
+          "main": 882,
+          "rank": 9,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              8,
+              3,
+              "R0"
+            ],
+            9,
+            3
+          ],
+          "inputs": [
+            "HD"
+          ],
+          "main": 903,
+          "rank": 10,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              8,
+              5,
+              "R3"
+            ],
+            8,
+            5
+          ],
+          "inputs": [
+            "Right",
+            "CW",
+            "Rot180",
+            "CCW",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "main": 975,
+          "rank": 11,
+          "scores": null
+        }
+      ],
+      "winner": [
+        6,
+        false,
+        [
+          9,
+          3,
+          "R2"
+        ],
+        9,
+        3
+      ]
+    },
+    "choice": {
+      "id": [
+        1,
+        true,
+        [
+          8,
+          2,
+          "R3"
+        ],
+        9,
+        3
+      ],
+      "inputs": [
+        "Hold",
+        "Left",
+        "HD"
+      ],
+      "main": 864,
+      "rank": 7,
+      "scores": null
+    }
+  },
+  {
+    "i": 5,
+    "wide": {
+      "generated": 34,
+      "keys": [
+        "CW",
+        "CW",
+        "Right",
+        "CCW",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            2,
+            false,
+            [
+              8,
+              6,
+              "R1"
+            ],
+            8,
+            7
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "CCW",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 738,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              9,
+              0,
+              "R0"
+            ],
+            10,
+            0
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 766,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              10,
+              -1,
+              "R1"
+            ],
+            10,
+            0
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "CW",
+            "Rot180",
+            "Left",
+            "SD",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 775,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              8,
+              7,
+              "R0"
+            ],
+            9,
+            7
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 861,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              11,
+              4,
+              "R1"
+            ],
+            11,
+            5
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "CCW",
+            "HD"
+          ],
+          "main": 934,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              10,
+              3,
+              "R2"
+            ],
+            10,
+            3
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 1024,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              10,
+              0,
+              "R3"
+            ],
+            10,
+            0
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "CW",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 1073,
+          "rank": 6,
+          "scores": null
+        }
+      ],
+      "winner": [
+        2,
+        false,
+        [
+          8,
+          6,
+          "R1"
+        ],
+        8,
+        7
+      ]
+    },
+    "choice": {
+      "id": [
+        2,
+        false,
+        [
+          10,
+          3,
+          "R2"
+        ],
+        10,
+        3
+      ],
+      "inputs": [
+        "CW",
+        "CW",
+        "HD"
+      ],
+      "main": 1024,
+      "rank": 5,
+      "scores": null
+    }
+  },
+  {
+    "i": 6,
+    "wide": {
+      "generated": 53,
+      "keys": [
+        "CW",
+        "CW",
+        "Right",
+        "CW",
+        "Right",
+        "Right",
+        "CCW",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            6,
+            false,
+            [
+              8,
+              7,
+              "R3"
+            ],
+            8,
+            7
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "main": 784,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            0,
+            true,
+            [
+              8,
+              7,
+              "R3"
+            ],
+            8,
+            8
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "SD",
+            "Right",
+            "CCW",
+            "HD"
+          ],
+          "main": 948,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              10,
+              6,
+              "R1"
+            ],
+            10,
+            7
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Right",
+            "Right",
+            "CCW",
+            "CCW",
+            "HD"
+          ],
+          "main": 1040,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              11,
+              4,
+              "R1"
+            ],
+            11,
+            5
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1062,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              10,
+              5,
+              "R1"
+            ],
+            10,
+            6
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Rot180",
+            "Right",
+            "HD"
+          ],
+          "main": 1087,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              11,
+              8,
+              "R3"
+            ],
+            11,
+            8
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "CW",
+            "Right",
+            "HD"
+          ],
+          "main": 1090,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              12,
+              0,
+              "R0"
+            ],
+            13,
+            0
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 1150,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            0,
+            true,
+            [
+              11,
+              8,
+              "R3"
+            ],
+            11,
+            9
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "Right",
+            "Right",
+            "CW",
+            "Right",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1192,
+          "rank": 7,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              10,
+              4,
+              "R0"
+            ],
+            11,
+            4
+          ],
+          "inputs": [
+            "Right",
+            "HD"
+          ],
+          "main": 1221,
+          "rank": 8,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              9,
+              2,
+              "R1"
+            ],
+            9,
+            3
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "CW",
+            "SD",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1237,
+          "rank": 9,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              10,
+              3,
+              "R2"
+            ],
+            10,
+            3
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 1241,
+          "rank": 10,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              13,
+              -1,
+              "R1"
+            ],
+            13,
+            0
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "Left",
+            "Left",
+            "CCW",
+            "Left",
+            "HD"
+          ],
+          "main": 1246,
+          "rank": 11,
+          "scores": null
+        }
+      ],
+      "winner": [
+        6,
+        false,
+        [
+          8,
+          7,
+          "R3"
+        ],
+        8,
+        7
+      ]
+    },
+    "choice": {
+      "id": [
+        6,
+        false,
+        [
+          12,
+          0,
+          "R0"
+        ],
+        13,
+        0
+      ],
+      "inputs": [
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      "main": 1150,
+      "rank": 6,
+      "scores": null
+    }
+  },
+  {
+    "i": 7,
+    "wide": {
+      "generated": 68,
+      "keys": [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            2,
+            true,
+            [
+              8,
+              4,
+              "R2"
+            ],
+            8,
+            4
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "HD"
+          ],
+          "main": 430,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              8,
+              4,
+              "R0"
+            ],
+            9,
+            4
+          ],
+          "inputs": [
+            "Right",
+            "HD"
+          ],
+          "main": 655,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              9,
+              3,
+              "R3"
+            ],
+            9,
+            3
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 676,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              12,
+              7,
+              "R0"
+            ],
+            13,
+            7
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 686,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              11,
+              3,
+              "R2"
+            ],
+            11,
+            3
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 688,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              13,
+              8,
+              "R3"
+            ],
+            13,
+            8
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "Rot180",
+            "Right",
+            "HD"
+          ],
+          "main": 712,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              12,
+              7,
+              "R2"
+            ],
+            12,
+            7
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "main": 718,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              13,
+              7,
+              "R1"
+            ],
+            13,
+            8
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          "main": 753,
+          "rank": 7,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              11,
+              2,
+              "R1"
+            ],
+            11,
+            3
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "CCW",
+            "HD"
+          ],
+          "main": 764,
+          "rank": 8,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              10,
+              0,
+              "R1"
+            ],
+            10,
+            1
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "Left",
+            "CW",
+            "Rot180",
+            "Left",
+            "HD"
+          ],
+          "main": 784,
+          "rank": 9,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            true,
+            [
+              10,
+              3,
+              "R3"
+            ],
+            10,
+            3
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 865,
+          "rank": 10,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              11,
+              6,
+              "R3"
+            ],
+            11,
+            6
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "Right",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "main": 876,
+          "rank": 11,
+          "scores": null
+        }
+      ],
+      "winner": [
+        2,
+        true,
+        [
+          8,
+          4,
+          "R2"
+        ],
+        8,
+        4
+      ]
+    },
+    "choice": {
+      "id": [
+        2,
+        true,
+        [
+          10,
+          3,
+          "R3"
+        ],
+        10,
+        3
+      ],
+      "inputs": [
+        "Hold",
+        "CW",
+        "CW",
+        "CW",
+        "HD"
+      ],
+      "main": 865,
+      "rank": 10,
+      "scores": null
+    }
+  },
+  {
+    "i": 8,
+    "wide": {
+      "generated": 51,
+      "keys": [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            6,
+            true,
+            [
+              8,
+              0,
+              "R0"
+            ],
+            9,
+            0
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 762,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            true,
+            [
+              9,
+              -1,
+              "R1"
+            ],
+            9,
+            0
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "SD",
+            "Rot180",
+            "CCW",
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 766,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            true,
+            [
+              8,
+              5,
+              "R0"
+            ],
+            9,
+            5
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 778,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            false,
+            [
+              8,
+              7,
+              "R3"
+            ],
+            8,
+            7
+          ],
+          "inputs": [
+            "Right",
+            "CW",
+            "Rot180",
+            "CCW",
+            "Right",
+            "CW",
+            "Right",
+            "Rot180",
+            "HD"
+          ],
+          "main": 806,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            true,
+            [
+              8,
+              7,
+              "R3"
+            ],
+            8,
+            7
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "CW",
+            "Rot180",
+            "CCW",
+            "Right",
+            "CW",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 831,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            true,
+            [
+              9,
+              2,
+              "R3"
+            ],
+            9,
+            2
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "CW",
+            "Left",
+            "HD"
+          ],
+          "main": 857,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            true,
+            [
+              9,
+              1,
+              "R1"
+            ],
+            9,
+            2
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "SD",
+            "Rot180",
+            "CCW",
+            "Left",
+            "HD"
+          ],
+          "main": 902,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            true,
+            [
+              9,
+              2,
+              "R2"
+            ],
+            9,
+            2
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "SD",
+            "Rot180",
+            "HD"
+          ],
+          "main": 906,
+          "rank": 7,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            false,
+            [
+              9,
+              2,
+              "R2"
+            ],
+            9,
+            2
+          ],
+          "inputs": [
+            "Left",
+            "HD"
+          ],
+          "main": 908,
+          "rank": 8,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            false,
+            [
+              9,
+              6,
+              "R3"
+            ],
+            9,
+            6
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "main": 920,
+          "rank": 9,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            true,
+            [
+              9,
+              0,
+              "R2"
+            ],
+            9,
+            0
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "SD",
+            "Rot180",
+            "CCW",
+            "Left",
+            "Left",
+            "CW",
+            "HD"
+          ],
+          "main": 921,
+          "rank": 10,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            true,
+            [
+              9,
+              5,
+              "R1"
+            ],
+            9,
+            6
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "main": 932,
+          "rank": 11,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            false,
+            [
+              9,
+              0,
+              "R2"
+            ],
+            9,
+            0
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 946,
+          "rank": 12,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            true,
+            [
+              8,
+              1,
+              "R0"
+            ],
+            9,
+            1
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 960,
+          "rank": 13,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            true,
+            [
+              9,
+              1,
+              "R3"
+            ],
+            9,
+            1
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "SD",
+            "Rot180",
+            "CCW",
+            "Left",
+            "Rot180",
+            "HD"
+          ],
+          "main": 973,
+          "rank": 14,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            true,
+            [
+              9,
+              1,
+              "R2"
+            ],
+            9,
+            1
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "Left",
+            "SD",
+            "Rot180",
+            "HD"
+          ],
+          "main": 987,
+          "rank": 15,
+          "scores": null
+        }
+      ],
+      "winner": [
+        6,
+        true,
+        [
+          8,
+          0,
+          "R0"
+        ],
+        9,
+        0
+      ]
+    },
+    "choice": {
+      "id": [
+        6,
+        true,
+        [
+          9,
+          2,
+          "R2"
+        ],
+        9,
+        2
+      ],
+      "inputs": [
+        "Hold",
+        "Left",
+        "SD",
+        "Rot180",
+        "HD"
+      ],
+      "main": 906,
+      "rank": 7,
+      "scores": null
+    }
+  },
+  {
+    "i": 9,
+    "wide": {
+      "generated": 26,
+      "keys": [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            1,
+            false,
+            [
+              11,
+              7,
+              "R3"
+            ],
+            12,
+            8
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 1012,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              12,
+              5,
+              "R3"
+            ],
+            13,
+            6
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 1097,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              10,
+              3,
+              "R3"
+            ],
+            11,
+            4
+          ],
+          "inputs": [
+            "HD"
+          ],
+          "main": 1120,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            0,
+            true,
+            [
+              10,
+              -1,
+              "R3"
+            ],
+            10,
+            0
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "SD",
+            "CW",
+            "CW",
+            "Left",
+            "CW",
+            "SD",
+            "Rot180",
+            "Left",
+            "HD"
+          ],
+          "main": 1367,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              12,
+              1,
+              "R3"
+            ],
+            13,
+            2
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 1454,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            0,
+            true,
+            [
+              12,
+              8,
+              "R3"
+            ],
+            12,
+            9
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "SD",
+            "Right",
+            "CCW",
+            "CCW",
+            "Right",
+            "CW",
+            "Right",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1456,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              10,
+              -1,
+              "R3"
+            ],
+            11,
+            0
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 1462,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              12,
+              6,
+              "R3"
+            ],
+            13,
+            7
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 1463,
+          "rank": 7,
+          "scores": null
+        },
+        {
+          "id": [
+            0,
+            true,
+            [
+              13,
+              5,
+              "R3"
+            ],
+            13,
+            6
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1521,
+          "rank": 8,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              12,
+              4,
+              "R3"
+            ],
+            13,
+            5
+          ],
+          "inputs": [
+            "Right",
+            "HD"
+          ],
+          "main": 1523,
+          "rank": 9,
+          "scores": null
+        },
+        {
+          "id": [
+            0,
+            true,
+            [
+              11,
+              3,
+              "R3"
+            ],
+            11,
+            4
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 1524,
+          "rank": 10,
+          "scores": null
+        }
+      ],
+      "winner": [
+        1,
+        false,
+        [
+          11,
+          7,
+          "R3"
+        ],
+        12,
+        8
+      ]
+    },
+    "choice": {
+      "id": [
+        0,
+        true,
+        [
+          12,
+          8,
+          "R3"
+        ],
+        12,
+        9
+      ],
+      "inputs": [
+        "Hold",
+        "Right",
+        "SD",
+        "Right",
+        "CCW",
+        "CCW",
+        "Right",
+        "CW",
+        "Right",
+        "Rot180",
+        "HD"
+      ],
+      "main": 1456,
+      "rank": 5,
+      "scores": null
+    }
+  },
+  {
+    "i": 10,
+    "wide": {
+      "generated": 51,
+      "keys": [
+        "Hold",
+        "Left",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            4,
+            true,
+            [
+              10,
+              2,
+              "R2"
+            ],
+            10,
+            2
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "HD"
+          ],
+          "main": 883,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              10,
+              1,
+              "R2"
+            ],
+            10,
+            1
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 886,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              9,
+              3,
+              "R0"
+            ],
+            10,
+            3
+          ],
+          "inputs": [
+            "HD"
+          ],
+          "main": 888,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              9,
+              7,
+              "R2"
+            ],
+            9,
+            7
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "CCW",
+            "HD"
+          ],
+          "main": 901,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              10,
+              3,
+              "R3"
+            ],
+            10,
+            3
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 918,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              10,
+              2,
+              "R1"
+            ],
+            10,
+            3
+          ],
+          "inputs": [
+            "Left",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          "main": 944,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              11,
+              1,
+              "R3"
+            ],
+            11,
+            1
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "Left",
+            "CW",
+            "HD"
+          ],
+          "main": 978,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              10,
+              4,
+              "R3"
+            ],
+            10,
+            4
+          ],
+          "inputs": [
+            "SD",
+            "CCW",
+            "HD"
+          ],
+          "main": 1016,
+          "rank": 7,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              10,
+              6,
+              "R3"
+            ],
+            10,
+            6
+          ],
+          "inputs": [
+            "Right",
+            "SD",
+            "Right",
+            "CCW",
+            "HD"
+          ],
+          "main": 1048,
+          "rank": 8,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              9,
+              5,
+              "R0"
+            ],
+            10,
+            5
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 1053,
+          "rank": 9,
+          "scores": null
+        },
+        {
+          "id": [
+            4,
+            true,
+            [
+              10,
+              3,
+              "R3"
+            ],
+            10,
+            3
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 1083,
+          "rank": 10,
+          "scores": null
+        }
+      ],
+      "winner": [
+        4,
+        true,
+        [
+          10,
+          2,
+          "R2"
+        ],
+        10,
+        2
+      ]
+    },
+    "choice": {
+      "id": [
+        5,
+        false,
+        [
+          11,
+          1,
+          "R3"
+        ],
+        11,
+        1
+      ],
+      "inputs": [
+        "CW",
+        "CW",
+        "Left",
+        "Left",
+        "CW",
+        "HD"
+      ],
+      "main": 978,
+      "rank": 6,
+      "scores": null
+    }
+  },
+  {
+    "i": 11,
+    "wide": {
+      "generated": 51,
+      "keys": [
+        "CW",
+        "CW",
+        "Right",
+        "Right",
+        "Right",
+        "CW",
+        "Rot180",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            5,
+            false,
+            [
+              9,
+              7,
+              "R2"
+            ],
+            9,
+            7
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "Right",
+            "Right",
+            "CW",
+            "Rot180",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "main": 921,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            4,
+            true,
+            [
+              11,
+              1,
+              "R2"
+            ],
+            11,
+            1
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 1240,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              10,
+              5,
+              "R2"
+            ],
+            10,
+            5
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 1278,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              12,
+              0,
+              "R0"
+            ],
+            13,
+            0
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 1281,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              9,
+              7,
+              "R0"
+            ],
+            10,
+            7
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 1289,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              11,
+              2,
+              "R3"
+            ],
+            11,
+            2
+          ],
+          "inputs": [
+            "CW",
+            "CW",
+            "Left",
+            "CW",
+            "HD"
+          ],
+          "main": 1404,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            4,
+            true,
+            [
+              12,
+              0,
+              "R2"
+            ],
+            12,
+            0
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 1426,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            4,
+            true,
+            [
+              11,
+              2,
+              "R3"
+            ],
+            11,
+            2
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Left",
+            "CW",
+            "HD"
+          ],
+          "main": 1452,
+          "rank": 7,
+          "scores": null
+        },
+        {
+          "id": [
+            4,
+            true,
+            [
+              11,
+              6,
+              "R3"
+            ],
+            11,
+            6
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Right",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1455,
+          "rank": 8,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              10,
+              3,
+              "R0"
+            ],
+            11,
+            3
+          ],
+          "inputs": [
+            "HD"
+          ],
+          "main": 1506,
+          "rank": 9,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            false,
+            [
+              11,
+              6,
+              "R3"
+            ],
+            11,
+            6
+          ],
+          "inputs": [
+            "Right",
+            "SD",
+            "CCW",
+            "CCW",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          "main": 1537,
+          "rank": 10,
+          "scores": null
+        }
+      ],
+      "winner": [
+        5,
+        false,
+        [
+          9,
+          7,
+          "R2"
+        ],
+        9,
+        7
+      ]
+    },
+    "choice": {
+      "id": [
+        5,
+        false,
+        [
+          12,
+          0,
+          "R0"
+        ],
+        13,
+        0
+      ],
+      "inputs": [
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      "main": 1281,
+      "rank": 3,
+      "scores": null
+    }
+  },
+  {
+    "i": 12,
+    "wide": {
+      "generated": 51,
+      "keys": [
+        "Left",
+        "SD",
+        "Rot180",
+        "CCW",
+        "Left",
+        "Left",
+        "CW",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            2,
+            false,
+            [
+              8,
+              0,
+              "R2"
+            ],
+            8,
+            0
+          ],
+          "inputs": [
+            "Left",
+            "SD",
+            "Rot180",
+            "CCW",
+            "Left",
+            "Left",
+            "CW",
+            "HD"
+          ],
+          "main": 609,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              8,
+              0,
+              "R3"
+            ],
+            8,
+            0
+          ],
+          "inputs": [
+            "Left",
+            "SD",
+            "Rot180",
+            "CCW",
+            "Left",
+            "Left",
+            "Rot180",
+            "HD"
+          ],
+          "main": 612,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            4,
+            true,
+            [
+              9,
+              2,
+              "R3"
+            ],
+            9,
+            2
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "CW",
+            "Left",
+            "HD"
+          ],
+          "main": 785,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              9,
+              -1,
+              "R1"
+            ],
+            9,
+            0
+          ],
+          "inputs": [
+            "Left",
+            "SD",
+            "Rot180",
+            "CCW",
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 841,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            4,
+            true,
+            [
+              9,
+              2,
+              "R2"
+            ],
+            9,
+            2
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "HD"
+          ],
+          "main": 843,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              8,
+              2,
+              "R0"
+            ],
+            9,
+            2
+          ],
+          "inputs": [
+            "Left",
+            "HD"
+          ],
+          "main": 870,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              8,
+              0,
+              "R1"
+            ],
+            8,
+            1
+          ],
+          "inputs": [
+            "Left",
+            "SD",
+            "Rot180",
+            "CCW",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 872,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              9,
+              1,
+              "R1"
+            ],
+            9,
+            2
+          ],
+          "inputs": [
+            "Left",
+            "SD",
+            "Rot180",
+            "CCW",
+            "Left",
+            "HD"
+          ],
+          "main": 883,
+          "rank": 7,
+          "scores": null
+        },
+        {
+          "id": [
+            4,
+            true,
+            [
+              8,
+              1,
+              "R3"
+            ],
+            8,
+            1
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "SD",
+            "Rot180",
+            "CCW",
+            "Left",
+            "Rot180",
+            "HD"
+          ],
+          "main": 900,
+          "rank": 8,
+          "scores": null
+        },
+        {
+          "id": [
+            2,
+            false,
+            [
+              9,
+              3,
+              "R1"
+            ],
+            9,
+            4
+          ],
+          "inputs": [
+            "CW",
+            "HD"
+          ],
+          "main": 904,
+          "rank": 9,
+          "scores": null
+        },
+        {
+          "id": [
+            4,
+            true,
+            [
+              9,
+              6,
+              "R3"
+            ],
+            9,
+            6
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "main": 919,
+          "rank": 10,
+          "scores": null
+        },
+        {
+          "id": [
+            4,
+            true,
+            [
+              9,
+              5,
+              "R2"
+            ],
+            9,
+            5
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 1013,
+          "rank": 11,
+          "scores": null
+        }
+      ],
+      "winner": [
+        2,
+        false,
+        [
+          8,
+          0,
+          "R2"
+        ],
+        8,
+        0
+      ]
+    },
+    "choice": {
+      "id": [
+        2,
+        false,
+        [
+          9,
+          1,
+          "R1"
+        ],
+        9,
+        2
+      ],
+      "inputs": [
+        "Left",
+        "SD",
+        "Rot180",
+        "CCW",
+        "Left",
+        "HD"
+      ],
+      "main": 883,
+      "rank": 7,
+      "scores": null
+    }
+  },
+  {
+    "i": 13,
+    "wide": {
+      "generated": 43,
+      "keys": [
+        "Left",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            1,
+            false,
+            [
+              10,
+              2,
+              "R3"
+            ],
+            11,
+            3
+          ],
+          "inputs": [
+            "Left",
+            "HD"
+          ],
+          "main": 744,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              9,
+              5,
+              "R3"
+            ],
+            10,
+            6
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 749,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            true,
+            [
+              10,
+              3,
+              "R2"
+            ],
+            10,
+            3
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "HD"
+          ],
+          "main": 757,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            true,
+            [
+              10,
+              6,
+              "R3"
+            ],
+            10,
+            6
+          ],
+          "inputs": [
+            "Hold",
+            "SD",
+            "Rot180",
+            "CW",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 768,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            5,
+            true,
+            [
+              9,
+              5,
+              "R0"
+            ],
+            10,
+            5
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 787,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              9,
+              4,
+              "R3"
+            ],
+            10,
+            5
+          ],
+          "inputs": [
+            "Right",
+            "HD"
+          ],
+          "main": 801,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              10,
+              7,
+              "R3"
+            ],
+            11,
+            8
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 928,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              10,
+              3,
+              "R3"
+            ],
+            11,
+            4
+          ],
+          "inputs": [
+            "HD"
+          ],
+          "main": 977,
+          "rank": 7,
+          "scores": null
+        }
+      ],
+      "winner": [
+        1,
+        false,
+        [
+          10,
+          2,
+          "R3"
+        ],
+        11,
+        3
+      ]
+    },
+    "choice": {
+      "id": [
+        1,
+        false,
+        [
+          10,
+          7,
+          "R3"
+        ],
+        11,
+        8
+      ],
+      "inputs": [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      "main": 928,
+      "rank": 6,
+      "scores": null
+    }
+  },
+  {
+    "i": 14,
+    "wide": {
+      "generated": 26,
+      "keys": [
+        "Hold",
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            3,
+            true,
+            [
+              9,
+              2,
+              "R3"
+            ],
+            9,
+            2
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Left",
+            "CW",
+            "HD"
+          ],
+          "main": 797,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              8,
+              -1,
+              "R3"
+            ],
+            9,
+            0
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 802,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            true,
+            [
+              9,
+              4,
+              "R3"
+            ],
+            9,
+            4
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "HD"
+          ],
+          "main": 949,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            true,
+            [
+              11,
+              5,
+              "R3"
+            ],
+            11,
+            5
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CW",
+            "Rot180",
+            "HD"
+          ],
+          "main": 958,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              9,
+              3,
+              "R3"
+            ],
+            10,
+            4
+          ],
+          "inputs": [
+            "HD"
+          ],
+          "main": 1132,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              11,
+              7,
+              "R3"
+            ],
+            12,
+            8
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 1134,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            true,
+            [
+              9,
+              0,
+              "R3"
+            ],
+            9,
+            0
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Left",
+            "CCW",
+            "Left",
+            "CW",
+            "Left",
+            "CW",
+            "HD"
+          ],
+          "main": 1140,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            true,
+            [
+              10,
+              4,
+              "R2"
+            ],
+            10,
+            4
+          ],
+          "inputs": [
+            "Hold",
+            "Right",
+            "HD"
+          ],
+          "main": 1141,
+          "rank": 7,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              9,
+              2,
+              "R3"
+            ],
+            10,
+            3
+          ],
+          "inputs": [
+            "Left",
+            "HD"
+          ],
+          "main": 1158,
+          "rank": 8,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            true,
+            [
+              9,
+              2,
+              "R2"
+            ],
+            9,
+            2
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "HD"
+          ],
+          "main": 1207,
+          "rank": 9,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              10,
+              4,
+              "R3"
+            ],
+            11,
+            5
+          ],
+          "inputs": [
+            "Right",
+            "HD"
+          ],
+          "main": 1263,
+          "rank": 10,
+          "scores": null
+        },
+        {
+          "id": [
+            1,
+            false,
+            [
+              8,
+              0,
+              "R3"
+            ],
+            9,
+            1
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 1274,
+          "rank": 11,
+          "scores": null
+        },
+        {
+          "id": [
+            3,
+            true,
+            [
+              9,
+              0,
+              "R2"
+            ],
+            9,
+            0
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 1284,
+          "rank": 12,
+          "scores": null
+        }
+      ],
+      "winner": [
+        3,
+        true,
+        [
+          9,
+          2,
+          "R3"
+        ],
+        9,
+        2
+      ]
+    },
+    "choice": {
+      "id": [
+        3,
+        true,
+        [
+          11,
+          5,
+          "R3"
+        ],
+        11,
+        5
+      ],
+      "inputs": [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "CW",
+        "Rot180",
+        "HD"
+      ],
+      "main": 958,
+      "rank": 3,
+      "scores": null
+    }
+  },
+  {
+    "i": 15,
+    "wide": {
+      "generated": 51,
+      "keys": [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "CCW",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      "rows": [
+        {
+          "id": [
+            0,
+            true,
+            [
+              10,
+              8,
+              "R3"
+            ],
+            10,
+            9
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CCW",
+            "Right",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "main": 957,
+          "rank": 0,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              10,
+              8,
+              "R3"
+            ],
+            10,
+            8
+          ],
+          "inputs": [
+            "Right",
+            "SD",
+            "Right",
+            "Right",
+            "Rot180",
+            "CW",
+            "Right",
+            "HD"
+          ],
+          "main": 1004,
+          "rank": 1,
+          "scores": null
+        },
+        {
+          "id": [
+            0,
+            true,
+            [
+              8,
+              -1,
+              "R3"
+            ],
+            8,
+            0
+          ],
+          "inputs": [
+            "Hold",
+            "Left",
+            "SD",
+            "Left",
+            "CCW",
+            "Rot180",
+            "CW",
+            "CCW",
+            "CCW",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          "main": 1038,
+          "rank": 2,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              10,
+              5,
+              "R3"
+            ],
+            10,
+            5
+          ],
+          "inputs": [
+            "Right",
+            "CW",
+            "Right",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1179,
+          "rank": 3,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              11,
+              4,
+              "R1"
+            ],
+            11,
+            5
+          ],
+          "inputs": [
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "main": 1222,
+          "rank": 4,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              10,
+              1,
+              "R0"
+            ],
+            11,
+            1
+          ],
+          "inputs": [
+            "Left",
+            "Left",
+            "HD"
+          ],
+          "main": 1235,
+          "rank": 5,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              13,
+              6,
+              "R1"
+            ],
+            13,
+            7
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "main": 1283,
+          "rank": 6,
+          "scores": null
+        },
+        {
+          "id": [
+            0,
+            true,
+            [
+              10,
+              5,
+              "R3"
+            ],
+            10,
+            6
+          ],
+          "inputs": [
+            "Hold",
+            "CW",
+            "CW",
+            "Right",
+            "CCW",
+            "HD"
+          ],
+          "main": 1336,
+          "rank": 7,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              13,
+              6,
+              "R3"
+            ],
+            13,
+            6
+          ],
+          "inputs": [
+            "Right",
+            "Right",
+            "Right",
+            "CW",
+            "Rot180",
+            "HD"
+          ],
+          "main": 1383,
+          "rank": 8,
+          "scores": null
+        },
+        {
+          "id": [
+            6,
+            false,
+            [
+              11,
+              4,
+              "R3"
+            ],
+            11,
+            4
+          ],
+          "inputs": [
+            "SD",
+            "Rot180",
+            "CW",
+            "HD"
+          ],
+          "main": 1383,
+          "rank": 9,
+          "scores": null
+        }
+      ],
+      "winner": [
+        0,
+        true,
+        [
+          10,
+          8,
+          "R3"
+        ],
+        10,
+        9
+      ]
+    },
+    "choice": {
+      "id": [
+        6,
+        false,
+        [
+          13,
+          6,
+          "R1"
+        ],
+        13,
+        7
+      ],
+      "inputs": [
+        "Right",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      "main": 1283,
+      "rank": 6,
+      "scores": null
+    }
+  }
+]
