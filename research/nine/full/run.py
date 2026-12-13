@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 panels = {
+    "handover": (8, ("R","R6","U"), "handover-v1"),
     "six": (12, ("R","R6"), "six-fresh-v1"),
     "rolling": (8, ("L4","L6","R"), "horizon-v1"),
     "hunt16": (16, ("A","D"), "horizon-v1"),
@@ -39,7 +40,13 @@ def play(arm):
     path = folder/"raw"/f"{index:02}-{arm}.gz"
     if path.exists():
         raise FileExistsError(path)
-    raw = subprocess.check_output(["prlimit","--cpu=2100:2100","--",binary,key(index),arm])
+    opts = []
+    if panel=="handover" and arm in ("R6","U"):
+        opts.append("skip-discarded")
+        if arm=="U":
+            opts.append("contest")
+    raw = subprocess.check_output(["prlimit","--cpu=2100:2100","--",binary,key(index),
+                                   "R6" if arm=="U" else arm,*opts])
     events = list(map(json.loads,raw.splitlines()))
     audit(events)
     path.write_bytes(gzip.compress(raw,mtime=0))

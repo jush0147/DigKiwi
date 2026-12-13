@@ -239,3 +239,9 @@ pub(super) fn continuation(second: u32) {
 pub(super) fn memo_stats(counts: [usize;3]) {
     RECORD.with(|r| r.borrow_mut()["cache"] = json!(counts));
 }
+
+pub(super) fn before_count(n: usize) {
+    if BATCH.with(Cell::get).is_some() {
+        RECORD.with(|r| r.borrow_mut()["before"] = json!(n));
+    }
+}

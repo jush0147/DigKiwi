@@ -210,6 +210,8 @@ pub struct BeamConfig {
     pub ds_extra_setup: bool,
     #[cfg(feature = "numeric-probe")]
     pub reuse: u8,
+    #[cfg(feature = "numeric-probe")]
+    pub prior: Option<u32>,
     pub root_pimc_nc_steps: usize,
     pub nds_pen: i64,
     pub stage1_weights: Option<EvalWeights>,
@@ -284,6 +286,8 @@ impl Default for BeamConfig {
             ds_extra_setup: false,
             #[cfg(feature = "numeric-probe")]
             reuse: 0,
+            #[cfg(feature = "numeric-probe")]
+            prior: None,
             root_pimc_nc_steps: 0,
             nds_pen: 0,
             stage1_weights: None,
@@ -1597,6 +1601,23 @@ impl BeamSearcher {
                         }
                     }
                     fine_roots = next_fine;
+                }
+
+                // The old suggestion must survive fresh root filtering.
+                // Compare it to two new alternatives under the same 16 worlds.
+                #[cfg(feature = "numeric-probe")]
+                if let Some(prior) = cfg.prior {
+                    super::numeric_probe::before_count(fine_roots.len());
+                    let key = |ci: usize| super::numeric_probe::action(
+                        &self.fst, self.root_places[candidates[ci].0 as usize]);
+                    if fine_roots.len()>3 && fine_roots.iter().any(|&(ci,_)| key(ci)==prior) {
+                        let mut others = 0;
+                        fine_roots.retain(|&(ci,_)| {
+                            if key(ci)==prior { return true; }
+                            others += 1;
+                            others<=2
+                        });
+                    }
                 }
 
                 let eval_k = fine_roots.len();

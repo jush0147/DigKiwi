@@ -59,6 +59,12 @@ fn main() {
     if let Some(m) = reuse {
         assert!(arm=="R6" && batch==Some(0) && matches!(m,1|2|3|5));
     }
+    #[cfg(feature = "numeric-probe")]
+    let contest = args.iter().any(|s| s=="contest");
+    #[cfg(feature = "numeric-probe")]
+    let mut hint = None;
+    #[cfg(not(feature = "numeric-probe"))]
+    assert!(!args.iter().any(|s| s=="contest"));
     let reactive = args.iter().skip(2).any(|s| s == "react");
     let mut reference = Vec::new();
     if probe {
@@ -207,6 +213,13 @@ fn main() {
             ai.beam_config.reuse = if matches!(mode,3|5) && turn%24==0 { mode-1 } else { mode };
             turn<144 && turn%24<3
         } else { sampled };
+        #[cfg(feature = "numeric-probe")]
+        if contest {
+            assert!(arm=="R6" && !probe && !reactive && ai.beam_config.ds_skip_discarded);
+            ai.beam_config.reuse = if continuing { 1 } else { 0 };
+            ai.beam_config.prior = if continuing { hint.take() } else { None };
+            if continuing { blockfish::ai::numeric_probe::start_batch(0); }
+        }
         let mut inputs = Vec::new();
         if sampled {
             let ctx = GameContext {
@@ -241,6 +254,22 @@ fn main() {
             #[cfg(feature = "numeric-probe")]
             if batch.is_some() {
                 record["draw"] = blockfish::ai::numeric_probe::end_batch();
+            }
+            #[cfg(feature = "numeric-probe")]
+            if contest && continuing {
+                let d = blockfish::ai::numeric_probe::end_batch();
+                let roots = d["roots"].as_array().unwrap();
+                let chosen = d["chosen"].as_u64();
+                let votes: Vec<_> = d["next"].as_array().into_iter().flatten()
+                    .filter(|x| x[0].as_u64()==chosen)
+                    .map(|x| x[2].as_u64().unwrap() as u32).collect();
+                let scored: Vec<_> = d["scores"].as_array().unwrap().iter()
+                    .map(|v| &roots[v[0].as_u64().unwrap() as usize]).collect();
+                hint = if votes.len()==16 && votes.iter().all(|&a| a==votes[0]) {
+                    Some(votes[0])
+                } else { None };
+                record["contest"] = json!({"prior":ai.beam_config.prior,"before":d["before"],"scored":scored,
+                    "chosen":chosen.map(|k| &roots[k as usize]),"votes":votes});
             }
             inputs = mv.inputs;
             assert_eq!(inputs.pop(), Some(Input::HD));
