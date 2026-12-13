@@ -83,6 +83,7 @@ fn main() {
         assert!(!reference.is_empty());
     }
     let start = prof::cpu_us();
+    let clock = args.iter().any(|v| v == "lock-clock");
     let mut cfg = BeamConfig::default();
     formal::configure(&mut cfg);
     if args.iter().any(|s| s == "skip-discarded") {
@@ -122,6 +123,13 @@ fn main() {
     let mut pieces = 0usize;
     let mut draws = 0;
     let mut reveal = 6;
+    let span = args.iter().find_map(|s| s.strip_prefix("span=").map(|v| v.parse::<usize>().unwrap()));
+    if let Some(n) = span {
+        assert!(cfg!(feature="route-probe") && matches!(n,2|3) && !probe && !reactive);
+        assert!(arm=="R6" && args.iter().any(|s| s=="staged"));
+    }
+    #[cfg(feature = "route-probe")]
+    let mut pending = std::collections::VecDeque::<u32>::new();
     let mut seen = HashSet::new();
     let mut prev = Vec::new();
     let mut status = "cap";
@@ -130,6 +138,7 @@ fn main() {
         json!({"args":[seed.to_string(),"100","0","zero",arm.clone()],"probe":probe,"reactive":reactive})
     );
     for turn in 0..260 {
+        let elapsed = if clock { prof::cpu_us() - start } else { 0 };
         let mut snap = match st.snapshot() {
             Some(s) => s,
             None => {
@@ -249,6 +258,13 @@ fn main() {
                 assert!(!terminal);
                 blockfish::ai::numeric_probe::start_batch(i);
             }
+            #[cfg(feature = "route-probe")]
+            if span.is_some() {
+                if !continuing { pending.clear(); }
+                ai.beam_config.follow = pending.pop_front();
+                ai.beam_config.reuse = u8::from(continuing);
+                if continuing { blockfish::ai::numeric_probe::start_batch(0); }
+            }
             prof::begin();
             let mv = match ai.search_with_ctx(&snap, ctx) {
                 Some(m) => m,
@@ -258,6 +274,29 @@ fn main() {
                 }
             };
             let profile = prof::finish(mv.nodes_evaluated);
+            #[cfg(feature = "route-probe")]
+            if let Some(n) = span.filter(|_| continuing) {
+                let d = blockfish::ai::numeric_probe::end_batch();
+                let prior = ai.beam_config.follow;
+                let used = prior.is_some() && mv.nodes_evaluated == 0;
+                let chosen = d["chosen"].as_u64();
+                let votes: Vec<_> = d["prefix"].as_array().into_iter().flatten()
+                    .filter(|v| chosen.is_some() && v[0].as_u64()==chosen)
+                    .map(|v| (v[1].as_u64().unwrap(),v[2][0].as_u64().unwrap() as u32,
+                              v[2][1].as_u64().unwrap() as u32)).collect();
+                if !used {
+                    pending.clear();
+                    if votes.len()==16 && votes.iter().enumerate().all(|(i,v)| v.0==i as u64)
+                        && votes.iter().all(|v| v.1==votes[0].1) {
+                        pending.push_back(votes[0].1);
+                        if n==3 && votes.iter().all(|v| v.2==votes[0].2) {
+                            pending.push_back(votes[0].2);
+                        }
+                    }
+                }
+                record["route"] = json!({"span":n,"prior":prior,"used":used,"votes":votes,
+                    "pending":pending,"chosen":chosen.map(|k| &d["roots"][k as usize])});
+            }
             #[cfg(feature = "numeric-probe")]
             if numeric.is_some() {
                 record["numeric"] = blockfish::ai::numeric_probe::finish();
@@ -341,6 +380,7 @@ fn main() {
         if probe {
             inputs = path(reference[turn]["path"].as_str().unwrap());
         }
+        if clock { record["start_us"] = json!(elapsed); }
         record["path"] = json!(format!("{:?}", inputs));
         if sampled {
             println!("{}", record);

@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 panels = {
+    "span": (8, ("R","P","C2","C3"), "span-v1"),
     "guard": (8, ("R","R6","P","G"), "guard-v1"),
     "staged": (8, ("R","R6","P"), "pilot4-v1"),
     "handover": (8, ("R","R6","U"), "handover-v1"),
@@ -43,6 +44,12 @@ def play(arm):
     if path.exists():
         raise FileExistsError(path)
     opts = []
+    if panel=="span":
+        opts.append("lock-clock")
+        if arm!="R":
+            opts.extend(["skip-discarded","staged"])
+        if arm in ("C2","C3"):
+            opts.append("span="+arm[1])
     if panel in ("staged","guard") and arm in ("R6","P","G"):
         opts.append("skip-discarded")
         if arm in ("P","G"):
@@ -54,7 +61,7 @@ def play(arm):
         if arm=="U":
             opts.append("contest")
     raw = subprocess.check_output(["prlimit","--cpu=2100:2100","--",binary,key(index),
-                                   "R6" if arm in ("U","P","G") else arm,*opts])
+                                   "R6" if arm in ("U","P","G","C2","C3") else arm,*opts])
     events = list(map(json.loads,raw.splitlines()))
     audit(events)
     path.write_bytes(gzip.compress(raw,mtime=0))

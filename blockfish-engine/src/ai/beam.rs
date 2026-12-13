@@ -216,6 +216,8 @@ pub struct BeamConfig {
     pub staged: bool,
     #[cfg(feature = "numeric-probe")]
     pub protect_first: bool,
+    #[cfg(feature = "route-probe")]
+    pub follow: Option<u32>,
     pub root_pimc_nc_steps: usize,
     pub nds_pen: i64,
     pub stage1_weights: Option<EvalWeights>,
@@ -296,6 +298,8 @@ impl Default for BeamConfig {
             staged: false,
             #[cfg(feature = "numeric-probe")]
             protect_first: false,
+            #[cfg(feature = "route-probe")]
+            follow: None,
             root_pimc_nc_steps: 0,
             nds_pen: 0,
             stage1_weights: None,
@@ -584,6 +588,22 @@ impl BeamSearcher {
             } else if cfg.reuse>=2 {
                 assert!(cfg.simulate_cheese_spawn && cfg.suppress_finite_shortcuts);
                 self.memo.begin(cfg.nine.as_ref().unwrap(),cfg.reuse==3);
+            }
+        }
+        // A committed landing must still be generated and have a physical
+        // input path on the new board. Otherwise resume normal search here.
+        #[cfg(feature = "route-probe")]
+        if let Some(key) = cfg.follow {
+            assert!(cfg.reuse == 1 && cfg.staged && !is_pure_endgame);
+            if let Some(fp) = self.root_places.iter().copied()
+                .find(|&fp| super::numeric_probe::action(&self.fst, fp) == key)
+            {
+                if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                    super::zero_profile::stage("follow", 0);
+                    return Some(BeamResult {
+                        best_place: fp, inputs, rating: 0, nodes_evaluated: 0,
+                    });
+                }
             }
         }
         let world_key = rem_g0;
