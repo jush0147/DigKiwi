@@ -42,6 +42,10 @@ pub(super) fn run(model: Arc<SpatialValueModel>) {
     let cfg = Config::jstris_100l(Some(req["seed"].as_u64().unwrap()));
     let mut live = Stacker::new(Ruleset::jstris_180().into(), cfg);
     let mut bag = SeenBag::default();
+    if req.get("stage").is_some() {
+        paired(req, live, model);
+        return;
+    }
     bag.see(&live.snapshot().unwrap(), 6);
     for keys in req["roll"].as_array().unwrap() {
         lock(&mut live, keys.as_array().unwrap(), Some(&mut bag));
@@ -98,5 +102,125 @@ pub(super) fn run(model: Arc<SpatialValueModel>) {
         "{}",
         json!({"additions":additions,"exit":exit,"turns":turns,
         "ticks":cpu_ticks()-start,"rss":peak_rss_kib()})
+    );
+}
+
+fn policy(model: Arc<SpatialValueModel>, name: &str) -> FastAI {
+    let mut cfg = search_config(model, "screen");
+    if name != "screen" {
+        cfg.root_pimc_worlds = 0;
+    }
+    if name == "plain160" {
+        cfg.beam_width = 160;
+        cfg.max_per_root = 32;
+    }
+    FastAI::new(cfg)
+}
+
+fn advance(
+    st: &mut Stacker,
+    bag: &mut SeenBag,
+    ai: &mut FastAI,
+    shapes: &FastShapeTable,
+    rem: usize,
+) -> Turn {
+    let s = st.snapshot().unwrap();
+    let t = act(st, s, bag, ai, shapes, rem as u16, false).expect("no legal move");
+    bag.see(&st.snapshot().unwrap(), 1);
+    t
+}
+
+#[derive(Serialize)]
+struct Paired {
+    entry: Observation,
+    finite: Vec<Turn>,
+    added: Vec<usize>,
+    exit: Observation,
+    continuation: Vec<Turn>,
+    ticks: u64,
+    rss: u64,
+}
+
+fn paired(req: Value, mut live: Stacker, model: Arc<SpatialValueModel>) {
+    let start = cpu_ticks();
+    let mut bag = SeenBag::default();
+    bag.see(&live.snapshot().unwrap(), 6);
+    let shapes = FastShapeTable::jstris_180();
+    let mut common = policy(model.clone(), "known80");
+    let stage = req["stage"].as_u64().unwrap() as usize;
+    if req.get("roll").is_none() {
+        let mut turns = vec![];
+        while live.garbage_spawned() - live.garbage_rows() < stage || live.garbage_rows() != 9 {
+            assert!(turns.len() < 165);
+            let rem = 100 - live.garbage_spawned() + live.garbage_rows();
+            turns.push(advance(&mut live, &mut bag, &mut common, &shapes, rem));
+        }
+        println!(
+            "{}",
+            serde_json::to_string(&(turns, cpu_ticks() - start)).unwrap()
+        );
+        return;
+    }
+    for keys in req["roll"].as_array().unwrap() {
+        lock(&mut live, keys.as_array().unwrap(), Some(&mut bag));
+    }
+    assert_eq!(live.garbage_rows(), 9);
+    assert!(live.garbage_spawned() - 9 >= stage);
+    let entry = observe(&live, &live.snapshot().unwrap(), &bag);
+    let remainder: Vec<char> = (0..7)
+        .filter(|i| bag.mask & (1 << i) != 0)
+        .map(|i| idx_to_color(i).as_char())
+        .collect();
+    let seed = req["world"].as_u64().unwrap();
+    live.resample_unseen_piece_bag(&remainder, seed);
+    live.resample_unseen_holes(seed + 1_000_000);
+    let mut shadow = live.clone();
+    shadow.stop_garbage_refill();
+    let mut ai = policy(model.clone(), req["arm"].as_str().unwrap());
+    let mut finite = vec![];
+    let mut added = vec![];
+    while shadow.garbage_rows() > 0 {
+        assert!(finite.len() < 45);
+        let rem = shadow.garbage_rows();
+        let t = advance(&mut shadow, &mut bag, &mut ai, &shapes, rem);
+        let prev = live.garbage_spawned();
+        assert_eq!(
+            lock(&mut live, json!(t.inputs).as_array().unwrap(), None),
+            (t.lines, t.dug)
+        );
+        added.push(live.garbage_spawned() - prev);
+        let a = observe(&live, &live.snapshot().unwrap(), &bag);
+        let b = observe(&shadow, &shadow.snapshot().unwrap(), &bag);
+        assert_eq!(
+            a.board_bottom_up[a.garbage - b.garbage..],
+            b.board_bottom_up
+        );
+        assert_eq!(a.current_and_next_five, b.current_and_next_five);
+        assert_eq!(a.hold, b.hold);
+        assert!(a.deadline.trim().is_empty() && b.deadline.trim().is_empty());
+        finite.push(t);
+    }
+    let exit = observe(&live, &live.snapshot().unwrap(), &bag);
+    let mut continuation = vec![];
+    let mut dug = 0;
+    while dug < 10 {
+        assert!(continuation.len() < 50);
+        let rem = 100 - live.garbage_spawned() + live.garbage_rows();
+        let t = advance(&mut live, &mut bag, &mut common, &shapes, rem);
+        dug += t.dug;
+        continuation.push(t);
+    }
+    println!(
+        "{}",
+        serde_json::to_string(&Paired {
+            entry,
+            finite,
+            added,
+            exit,
+            continuation,
+            ticks: cpu_ticks() - start,
+            rss: peak_rss_kib()
+        })
+        .unwrap()
     );
 }

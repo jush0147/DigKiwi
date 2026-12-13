@@ -239,6 +239,11 @@ impl Stacker {
         );
     }
 
+    /// Offline simulation fork. Keep the hole kernel and previous column.
+    pub fn resample_unseen_holes(&mut self, seed: u64) {
+        self.cheese.source.reseed(seed);
+    }
+
     /// Returns `true` if the matrix is colorless.
     pub fn is_matrix_colorless(&self) -> bool {
         self.matrix.garbage_rows() == self.matrix.rows()
@@ -909,6 +914,29 @@ impl Cheese {
 #[cfg(test)]
 mod test {
     use super::*;
+
+    #[test]
+    fn resampling_holes_keeps_last_column_and_piece_stream() {
+        let original = Stacker::new(Ruleset::jstris_180().into(), Config::jstris_100l(Some(42)));
+        let prev = (0..10).find(|&col| {
+            !original.matrix().any(|((r, c), _)| r == 0 && c == col)
+        }).unwrap();
+        let mut seen = std::collections::HashSet::new();
+        for seed in 1..=100 {
+            let mut fork = original.clone();
+            fork.resample_unseen_holes(seed);
+            assert_eq!(fork.peek_future_pieces(40), original.peek_future_pieces(40));
+            assert_eq!(fork.garbage_spawned(), original.garbage_spawned());
+            assert_eq!(fork.matrix().collect::<Vec<_>>(), original.matrix().collect::<Vec<_>>());
+            let holes = fork.peek_future_holes(40);
+            assert_ne!(holes[0], prev);
+            assert!(holes.windows(2).all(|w| w[0] != w[1]));
+            seen.insert(holes[0]);
+            fork.resample_unseen_holes(seed);
+            assert_eq!(fork.peek_future_holes(40), holes);
+        }
+        assert_eq!(seen.len(), 9);
+    }
 
     #[test]
     fn test_resampled_fork_keeps_visible_state_and_bag_phase() {

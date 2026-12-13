@@ -143,6 +143,10 @@ impl CheeseCols {
         }
     }
 
+    pub(crate) fn reseed(&mut self, seed: u64) {
+        self.prng = prng_from_seed(seed);
+    }
+
     pub fn cols(&self) -> u16 {
         self.cols
     }
