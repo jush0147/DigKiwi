@@ -2563,7 +2563,7 @@ impl BeamSearcher {
         end_bag: u8,
         end_w: &EvalWeights,
         cfg: &BeamConfig,
-    ) -> (i64, usize) {
+    ) -> (i64, usize, bool) {
         let target_ds = (rem_g0 as usize).min(9);
         let mut b0 = *root_board;
         let orient0 = &self.fst.shapes[root_fp.color_idx as usize].orients[root_fp.tf.2 as usize];
@@ -2573,10 +2573,10 @@ impl BeamSearcher {
             let res_cells: i64 = (0..b0.rows as usize)
                 .map(|r| (b0.data[r] & 0x3FF).count_ones() as i64)
                 .sum();
-            return (1000 + res_cells * 2, 1);
+            return (1000 + res_cells * 2, 1, true);
         }
         if b0.rows >= 20 {
-            return (1_000_000, 1);
+            return (1_000_000, 1, false);
         }
 
         let (held0, qc0) = if hold0.is_some() {
@@ -2801,13 +2801,13 @@ impl BeamSearcher {
         }
 
         if let Some((wp, res_cells)) = best_win {
-            ((wp as i64) * 1000 + res_cells * 2, evals)
+            ((wp as i64) * 1000 + res_cells * 2, evals, true)
         } else {
             (
                 (wq_len as i64 + 2) * 1000
                     + (best_rem_g as i64) * 250
                     + best_fb_score.clamp(-5000, 100_000),
-                evals,
+                evals, false,
             )
         }
     }
@@ -2837,7 +2837,9 @@ impl BeamSearcher {
         let mut buckets: [Vec<BeamNode>; 10] = Default::default();
         let mut root_best_prog = vec![i64::MAX; n_roots];
         #[cfg(feature = "zero-profile")]
-        let mut direct = (cfg.nine_direct_top3 && cfg.nine.is_some())
+        let layer = std::env::var("NINE_LAYER").ok().filter(|_| cfg.nine.is_some());
+        #[cfg(feature = "zero-profile")]
+        let mut direct = ((cfg.nine_direct_top3 || layer.is_some()) && cfg.nine.is_some())
             .then(|| vec![i64::MAX; n_roots]);
         let mut root_ds0 = vec![0u8; n_roots];
         let mut best_win: Option<(u16, i64, u16, u16)> = None; // (pieces_used, res_cells, nds, root_idx)
@@ -3122,6 +3124,10 @@ impl BeamSearcher {
         if let Some((wp, res_cells, _, win_ri)) = best_win {
             let fp = self.root_places[win_ri as usize];
             if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                #[cfg(feature = "zero-profile")]
+                if layer.is_some() {
+                    eprintln!("LAYER {}", serde_json::json!({"known":wp,"pick":win_ri}));
+                }
                 let rating = -30_000_000 + (wp as i64) * 200 + res_cells;
                 self.last_top.clear();
                 self.last_top_leaves.clear();
@@ -3176,6 +3182,32 @@ impl BeamSearcher {
             }
         }
 
+        // Freeze the identical shortlist before changing how a move is selected.
+        #[cfg(feature = "zero-profile")]
+        let mut log = Vec::new();
+        #[cfg(feature = "zero-profile")]
+        if let Some(mode) = &layer {
+            assert!(matches!(mode.as_str(),"D"|"K"|"M"|"E") && !cfg.nine_direct_top3);
+            let raw = direct.as_ref().unwrap();
+            for &ri in &cand_roots {
+                log.push(serde_json::json!({"id":ri,"direct":raw[ri as usize],
+                    "progress":root_best_prog[ri as usize]}));
+            }
+            if mode == "D" || mode == "K" {
+                let mut order = cand_roots.clone();
+                let scores = if mode=="D" {raw} else {&root_best_prog};
+                order.sort_unstable_by_key(|&ri| (scores[ri as usize],ri));
+                for ri in order {
+                    let fp = self.root_places[ri as usize];
+                    if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                        eprintln!("LAYER {}", serde_json::json!({"roots":log,"pick":ri}));
+                        return Some(BeamResult {best_place:fp,inputs,
+                            rating:scores[ri as usize],nodes_evaluated});
+                    }
+                }
+                panic!("no reachable shortlisted move");
+            }
+        }
         let eff_mask = if bag_mask == 0 { 0x7F } else { bag_mask };
         let mut bag_bits = [0u8; 7];
         let mut bag_n = 0usize;
@@ -3201,7 +3233,9 @@ impl BeamSearcher {
         let w_cnt = w_cnt * (1 + cfg.nine.as_ref().map_or(0, |n| n.extra_worlds));
         assert!(w_cnt <= 30);
         let need_q_len = (rem_g0 as usize + 8).clamp(total_known + 3, 15).min(16);
-        let mut world_qs = [[0u8; 16]; 30];
+        #[cfg(feature = "zero-profile")]
+        let need_q_len = need_q_len + if layer.as_deref()==Some("E") {5} else {0};
+        let mut world_qs = [[0u8; 20]; 30];
         let mut world_end_bags = [0x7Fu8; 30];
         for w in 0..w_cnt {
             for i in 0..q_len {
@@ -3247,8 +3281,9 @@ impl BeamSearcher {
         for &ri in &cand_roots {
             let fp = self.root_places[ri as usize];
             let mut sum_w: i64 = 0;
+            let mut finished = 0u32;
             for w in 0..w_cnt {
-                let (w_sc, evals) = self.endgame_world_ds(
+                let (w_sc, evals, found) = self.endgame_world_ds(
                     root_board,
                     hold0,
                     cur0,
@@ -3261,12 +3296,19 @@ impl BeamSearcher {
                     cfg,
                 );
                 nodes_evaluated += evals;
+                if found { finished |= 1 << w; }
                 w_scores[w] = w_sc;
                 sum_w += w_sc;
             }
             #[cfg(feature = "zero-profile")]
             if let Some(scores) = &mut trace_scores {
                 scores[ri as usize].extend_from_slice(&w_scores[..w_cnt]);
+            }
+            #[cfg(feature = "zero-profile")]
+            if layer.is_some() {
+                let row = &mut log[scored_roots.len()];
+                row["scores"] = serde_json::json!(&w_scores[..w_cnt]);
+                row["finished"] = serde_json::json!(finished);
             }
             let mean_sc = sum_w / (w_cnt as i64);
             let slice = &mut w_scores[..w_cnt];
@@ -3309,7 +3351,7 @@ impl BeamSearcher {
         // Preserve the original ranking for diagnostics. Only override a strict
         // direct winner already ranked second or third by the full search.
         #[cfg(feature = "zero-profile")]
-        if let Some(scores) = direct {
+        if let Some(scores) = direct.filter(|_| cfg.nine_direct_top3) {
             for j in 1..scored_roots.len().min(3) {
                 let id = scored_roots[j].0 as usize;
                 if scores.iter().enumerate().all(|(i, &v)| i == id || v > scores[id]) {
@@ -3332,6 +3374,12 @@ impl BeamSearcher {
         for &(ri, sc) in &scored_roots {
             let fp = self.root_places[ri as usize];
             if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                #[cfg(feature = "zero-profile")]
+                if layer.is_some() {
+                    let queues: Vec<_> = world_qs[..w_cnt].iter().map(|q| &q[..need_q_len]).collect();
+                    eprintln!("LAYER {}", serde_json::json!({"roots":log,"pick":ri,
+                        "visible":q_len,"queues":queues,"rank":scored_roots}));
+                }
                 return Some(BeamResult {
                     best_place: fp,
                     inputs,
