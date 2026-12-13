@@ -61,7 +61,7 @@ fn parse_path(path: &str) -> Vec<Input> {
 }
 
 // Independent execution of the recorded inputs, with no policy or search.
-fn verify_replay(expect_cap: bool, export: bool) {
+fn verify_replay(expect_cap: bool, export: bool, failed: bool) {
     let stdin = io::stdin();
     let mut lines = stdin
         .lock()
@@ -85,6 +85,15 @@ fn verify_replay(expect_cap: bool, export: bool) {
     for t in lines {
         assert!(!ended);
         if t.get("status").is_some() {
+            if failed {
+                assert!(t["status"]=="topout" || t["status"]=="no_move");
+                assert_eq!(t["status"]=="topout", st.is_top_out());
+                assert_eq!(t["pieces"], locks-prefix);
+                assert_eq!(t["cleared"], cleared);
+                assert!(cleared < goal);
+                ended = true;
+                continue;
+            }
             assert_eq!(t["status"], if expect_cap { "cap" } else { "finish" });
             assert_eq!(t["pieces"], json!(locks - prefix));
             assert_eq!(t["cleared"], json!(cleared));
@@ -97,6 +106,11 @@ fn verify_replay(expect_cap: bool, export: bool) {
             assert!(!st.is_top_out());
             ended = true;
             continue;
+        }
+        if let Some(layer) = t.get("layer") {
+            if layer["pick"].is_number() {
+                println!("{}", json!({"lock":locks+1,"actual":landing_id(&st, t["path"].as_str().unwrap())}));
+            }
         }
         assert_eq!(t["rows"], json!(board_rows(&st)));
         assert_eq!(t["deadline"], json!(st.deadline()));
@@ -221,14 +235,45 @@ fn opening_locks() {
     );
 }
 
+// Map a physically replayed landing back to the original search's candidate index.
+fn landing_id(st: &Stacker, path: &str) -> Option<usize> {
+    use blockfish::ai::fast::{color_to_idx, FastBoard, FastPlaceGen, FastShapeTable};
+    let snap = st.snapshot().unwrap();
+    let board = FastBoard::from_basic_matrix(&snap.matrix, st.garbage_rows() as u16);
+    let fst = FastShapeTable::jstris_180();
+    let mut places = Vec::new();
+    FastPlaceGen::new().generate_for_state(
+        &fst, &board, Some(color_to_idx(snap.queue[0]) as u8),
+        Some(color_to_idx(snap.hold.unwrap_or(snap.queue[1])) as u8), &mut places,
+    );
+    let mut replay = st.clone();
+    let inputs = parse_path(path);
+    let swap = inputs.first() == Some(&Input::Hold);
+    replay.run(inputs);
+    let (color, y, x, rot) = replay.current_piece_ghost().unwrap();
+    let mut cells: Vec<_> = replay.ruleset().coords(color, rot)
+        .map(|(dy,dx)| (y + dy as i16, x + dx as i16)).collect();
+    cells.sort_unstable();
+    places.iter().position(|fp| {
+        let shape = &fst.shapes[fp.color_idx as usize];
+        if fp.did_hold != swap || shape.color.as_char() != color { return false; }
+        let o = &shape.orients[fp.tf.2 as usize];
+        cells.iter().all(|&(i,j)| {
+            let dy = (i-fp.norm_i) as usize;
+            let dx = (j-fp.norm_j) as usize;
+            dy < o.mat_rows as usize && dx < o.mat_cols as usize && o.row_masks[dy] & (1<<dx) != 0
+        })
+    })
+}
+
 fn main() {
     let args: Vec<_> = env::args().skip(1).collect();
     if args == ["--opening-locks"] {
         opening_locks();
         return;
     }
-    if args == ["--replay"] || args == ["--replay-cap"] || args == ["--training-replay"] {
-        verify_replay(args == ["--replay-cap"], args == ["--training-replay"]);
+    if args == ["--replay-failed"] || args == ["--replay"] || args == ["--replay-cap"] || args == ["--training-replay"] {
+        verify_replay(args == ["--replay-cap"], args == ["--training-replay"], args == ["--replay-failed"]);
         return;
     }
     if args == ["--replay-finite-route"] {
@@ -238,6 +283,9 @@ fn main() {
         for name in ["prefix", "suffix"].iter() {
             for keys in route[*name].as_array().unwrap() {
                 assert!(st.garbage_rows() > 0);
+                if route["ids"] == true {
+                    println!("{}", json!(landing_id(&st, keys.as_str().unwrap())));
+                }
                 st.run(parse_path(keys.as_str().unwrap()));
                 st.hard_drop();
                 assert!(!st.is_top_out());

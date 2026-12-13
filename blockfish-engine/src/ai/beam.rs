@@ -637,6 +637,10 @@ impl BeamSearcher {
             ) {
                 return Some(res);
             }
+            #[cfg(feature = "zero-profile")]
+            if cfg.nine.is_some() && std::env::var_os("NINE_LAYER").is_some() {
+                eprintln!("LAYER {{\"fallback\":true}}");
+            }
         }
 
         #[cfg(feature = "zero-profile")]

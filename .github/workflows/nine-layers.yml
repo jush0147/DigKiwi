@@ -1,4 +1,4 @@
-name: Nine finite ranking layers
+name: Nine finite ranking layers with ceiling fix
 on:
   push:
     branches: [research/astra-codex-local-experts]
@@ -62,4 +62,5 @@ jobs:
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add research/nine/layers/raw/*.gz
           git commit -m 'Archive 32 finite ranking quartets'
+          git pull --rebase origin research/astra-codex-local-experts
           git push origin HEAD:refs/heads/research/astra-codex-local-experts

@@ -22,17 +22,17 @@ def play(i):
     for a in order:
         args=[seed(i),"9","0","formal","deep",str(model)]
         start=cpu()
-        r=subprocess.run(["prlimit","--cpu=240:240","--",binary,*args],capture_output=True,
+        r=subprocess.run(["prlimit","--cpu=240:240","--as=536870912:536870912","--",binary,*args],capture_output=True,
                          env=dict(os.environ,NINE_LAYER=a))
         if r.returncode: raise RuntimeError(r.stderr[-500:])
         elapsed=cpu()-start
         meta,*ts,end=map(json.loads,r.stdout.splitlines())
-        assert meta["args"]==args and end["status"] in ("finish","cap")
+        assert meta["args"]==args and end["status"] in ("finish","cap","topout","no_move")
         logs=r.stderr.splitlines()
         for t,line in zip(ts,logs,strict=True):
             assert line.startswith(b"LAYER ")
             t["layer"]=json.loads(line[6:])
-        subprocess.run([binary,"--replay" if end["status"]=="finish" else "--replay-cap"],
+        subprocess.run([binary,{"finish":"--replay","cap":"--replay-cap"}.get(end["status"],"--replay-failed")],
                        input=r.stdout,check=True)
         data=[dict(meta,arm=a,sha256=digest,cpu_s=elapsed),*ts,end]
         with (folder/"raw"/f"{i:02}-{a}.gz").open("xb") as f:

@@ -580,7 +580,7 @@ impl FastShape {
 
 pub struct FastPlaceGen {
     queue: Vec<(i16, i16, u8)>,
-    places_seen: [[u16; 36]; 4],
+    places_seen: [[u16; MAX_ROWS + 5]; 4],
     normals_seen: [u64; 36],
 }
 
@@ -588,7 +588,7 @@ impl FastPlaceGen {
     pub fn new() -> Self {
         Self {
             queue: Vec::with_capacity(128),
-            places_seen: [[0; 36]; 4],
+            places_seen: [[0; MAX_ROWS + 5]; 4],
             normals_seen: [0; 36],
         }
     }
@@ -603,7 +603,7 @@ impl FastPlaceGen {
     ) {
         out.clear();
         let col_heights = board.col_heights();
-        let clear_rows = (board.rows as usize + 6).min(36);
+        let clear_rows = (board.rows as usize + 6).min(MAX_ROWS + 5);
         if let Some(c) = color_nh {
             self.push_shape(fst, board, &col_heights, c, false, clear_rows, out);
         }
@@ -618,12 +618,12 @@ impl FastPlaceGen {
     fn try_push(&mut self, i0: i16, j0: i16, r: usize) {
         let row_key = (i0 + 4) as usize;
         let col_bit = 1u16 << ((j0 + 4) as u32);
-        if row_key < 36 {
-            if (self.places_seen[r][row_key] & col_bit) != 0 {
-                return;
-            }
-            self.places_seen[r][row_key] |= col_bit;
+        // A piece can rest directly atop row 31. Its origin at 32 maps
+        // to slot 36 and must be deduplicated like every other landing.
+        if (self.places_seen[r][row_key] & col_bit) != 0 {
+            return;
         }
+        self.places_seen[r][row_key] |= col_bit;
         self.queue.push((i0, j0, r as u8));
     }
 
@@ -642,7 +642,7 @@ impl FastPlaceGen {
         for r in 0..4 {
             self.places_seen[r][..clear_rows].fill(0);
         }
-        self.normals_seen[..clear_rows].fill(0);
+        self.normals_seen[..clear_rows.min(36)].fill(0);
 
         for r in 0..4usize {
             let o = &shape.orients[r];
@@ -728,6 +728,26 @@ mod test {
     use super::*;
     use crate::shape::{jstris_180, srs};
     use std::collections::HashSet;
+
+    #[test]
+    fn landing_at_storage_ceiling_is_deduplicated() {
+        let mut gen = FastPlaceGen::new();
+        gen.try_push(MAX_ROWS as i16, 0, 0);
+        gen.try_push(MAX_ROWS as i16, 0, 0);
+        assert_eq!(gen.queue.len(), 1);
+        let mut board = FastBoard::empty();
+        board.rows = MAX_ROWS as u8;
+        board.data[MAX_ROWS - 1] |= 0x155;
+        let fst = FastShapeTable::jstris_180();
+        let mut places = Vec::new();
+        for color in 0..7 {
+            gen.generate_for_state(&fst, &board, Some(color), None, &mut places);
+            let first: Vec<_> = places.iter().map(|fp| fp.tf).collect();
+            assert!(places.iter().any(|fp| fp.norm_i == MAX_ROWS as i16));
+            gen.generate_for_state(&fst, &board, Some(color), None, &mut places);
+            assert!(first.iter().copied().eq(places.iter().map(|fp| fp.tf)));
+        }
+    }
 
     fn assert_fast_places_match(shtb: &ShapeTable) {
         let fst = FastShapeTable::from_shape_table(shtb);
