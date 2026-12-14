@@ -1,0 +1,218 @@
+{
+  "history_checks": [
+    {
+      "n": 127,
+      "r": 30,
+      "slack": 0,
+      "states": 57
+    },
+    {
+      "n": 116,
+      "r": 39,
+      "slack": 0,
+      "states": 427
+    },
+    {
+      "n": 122,
+      "r": 35,
+      "slack": 0,
+      "states": 1
+    },
+    {
+      "n": 117,
+      "r": 37,
+      "slack": 2,
+      "states": 11503
+    },
+    {
+      "n": 115,
+      "r": 41,
+      "slack": 0,
+      "states": 475
+    },
+    {
+      "n": 116,
+      "r": 39,
+      "slack": 1,
+      "states": 154
+    },
+    {
+      "n": 112,
+      "r": 44,
+      "slack": 0,
+      "states": 9
+    },
+    {
+      "n": 115,
+      "r": 40,
+      "slack": 0,
+      "states": 455
+    }
+  ],
+  "pairs": [
+    {
+      "seed": 13922001001,
+      "source": 105,
+      "one": 105,
+      "cut": 101,
+      "certificate": {
+        "n": 101,
+        "r": 52,
+        "slack": 1,
+        "states": 1861
+      },
+      "saved": 4,
+      "unknown": 0,
+      "source_cpu": 3.716965,
+      "cut_cpu": 3.440517,
+      "check_ns": 745278,
+      "source_wall": 3.729660390999925,
+      "cut_wall": 3.4446524160011904
+    },
+    {
+      "seed": 13922001002,
+      "source": 125,
+      "one": 124,
+      "cut": 119,
+      "certificate": {
+        "n": 119,
+        "r": 37,
+        "slack": 0,
+        "states": 34
+      },
+      "saved": 6,
+      "unknown": 1,
+      "source_cpu": 4.058235,
+      "cut_cpu": 4.0057540000000005,
+      "check_ns": 6347362,
+      "source_wall": 4.0612263699986215,
+      "cut_wall": 4.007868156000768
+    },
+    {
+      "seed": 13922001003,
+      "source": 119,
+      "one": 119,
+      "cut": 116,
+      "certificate": {
+        "n": 116,
+        "r": 39,
+        "slack": 1,
+        "states": 14228
+      },
+      "saved": 3,
+      "unknown": 0,
+      "source_cpu": 3.226323,
+      "cut_cpu": 3.624969,
+      "check_ns": 1892590,
+      "source_wall": 3.2306442210028763,
+      "cut_wall": 3.6435312169996905
+    },
+    {
+      "seed": 13922001004,
+      "source": 113,
+      "one": 113,
+      "cut": 111,
+      "certificate": {
+        "n": 111,
+        "r": 43,
+        "slack": 1,
+        "states": 157
+      },
+      "saved": 2,
+      "unknown": 0,
+      "source_cpu": 3.846037,
+      "cut_cpu": 4.073150999999999,
+      "check_ns": 7523185,
+      "source_wall": 3.8521427829982713,
+      "cut_wall": 4.074462148000748
+    },
+    {
+      "seed": 13922001005,
+      "source": 109,
+      "one": 109,
+      "cut": 105,
+      "certificate": {
+        "n": 105,
+        "r": 48,
+        "slack": 1,
+        "states": 2111
+      },
+      "saved": 4,
+      "unknown": 1,
+      "source_cpu": 2.9598040000000014,
+      "cut_cpu": 3.4848460000000006,
+      "check_ns": 5189220,
+      "source_wall": 2.9612232389990822,
+      "cut_wall": 3.4858918279969657
+    },
+    {
+      "seed": 13922001006,
+      "source": 104,
+      "one": 104,
+      "cut": 101,
+      "certificate": {
+        "n": 101,
+        "r": 51,
+        "slack": 2,
+        "states": 8154
+      },
+      "saved": 3,
+      "unknown": 0,
+      "source_cpu": 3.142068999999997,
+      "cut_cpu": 3.8244280000000037,
+      "check_ns": 783339,
+      "source_wall": 3.1445622610008286,
+      "cut_wall": 3.829067740996834
+    },
+    {
+      "seed": 13922001007,
+      "source": 97,
+      "one": 97,
+      "cut": 93,
+      "certificate": {
+        "n": 93,
+        "r": 58,
+        "slack": 1,
+        "states": 1579
+      },
+      "saved": 4,
+      "unknown": 0,
+      "source_cpu": 3.341831999999998,
+      "cut_cpu": 2.9286760000000003,
+      "check_ns": 343211,
+      "source_wall": 3.3438899309985572,
+      "cut_wall": 2.929495083000802
+    },
+    {
+      "seed": 13922001008,
+      "source": 101,
+      "one": 101,
+      "cut": 98,
+      "certificate": {
+        "n": 98,
+        "r": 54,
+        "slack": 1,
+        "states": 121
+      },
+      "saved": 3,
+      "unknown": 0,
+      "source_cpu": 2.894418000000003,
+      "cut_cpu": 3.4224719999999977,
+      "check_ns": 266428,
+      "source_wall": 2.9011799530017015,
+      "cut_wall": 3.431902625001385
+    }
+  ],
+  "total": {
+    "source": 873,
+    "one": 872,
+    "cut": 844,
+    "saved": 29,
+    "unknown": 2,
+    "source_cpu": 27.185682999999997,
+    "cut_cpu": 28.804813000000003,
+    "check_ns": 23090613,
+    "source_wall": 27.224529148999864,
+    "cut_wall": 28.846871213998384
+  }
+}
