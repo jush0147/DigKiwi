@@ -117,6 +117,12 @@
         "status": "excluded",
         "remaining": 35,
         "non_o_upper": 34
+      },
+      "full": {
+        "cleared": 100,
+        "cpu_us": 245489961,
+        "pieces": 180,
+        "status": "finish"
       }
     },
     "fit": {
@@ -139,6 +145,12 @@
         "status": "excluded",
         "remaining": 36,
         "non_o_upper": 35
+      },
+      "full": {
+        "cleared": 100,
+        "cpu_us": 215727478,
+        "pieces": 179,
+        "status": "finish"
       }
     },
     "flat": {
@@ -340,6 +352,12 @@
         "status": "excluded",
         "remaining": 21,
         "non_o_upper": 20
+      },
+      "full": {
+        "cleared": 100,
+        "cpu_us": 194879467,
+        "pieces": 173,
+        "status": "finish"
       }
     },
     "open": {
@@ -526,6 +544,12 @@
         "status": "excluded",
         "remaining": 21,
         "non_o_upper": 20
+      },
+      "full": {
+        "cleared": 100,
+        "cpu_us": 202969576,
+        "pieces": 173,
+        "status": "finish"
       }
     },
     "widefit": {

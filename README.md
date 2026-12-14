@@ -20,6 +20,8 @@ The candidate (`widefit`) adjusts six linear weights and multiplies the final ML
 | M5005 | excluded | 124 | 67 | 33 | 32 | 181 |
 | widefit | excluded | 138 | 79 | 21 | 20 | 173 |
 
+Three output multipliers (1.14, 1.28 and 1.42) tied at 173 pieces. This branch keeps the middle value. On the independent full run, it had dug 94 rows after 161 locks. The selected weights have SHA-256 `ef417ca6fbf97816e62168ad5f9b7c9e9bdc8089a8148ddbb8d7a0baf6d265c3`.
+
 [Results and exact edits](benchmarks/bc4_next5/results.json) list zero-based indices and replacement values relative to M5005. [Compressed logs](benchmarks/bc4_next5/) contain the output of both commands for the original and selected models. The 161 check stops if even the maximum possible number of non-O pieces is insufficient. A separate local tool replayed prefixes to screen candidates for full runs. Only the unmodified runner's independent runs from the opening are reported here. Each full run reproduced the capped run through its stop and passed the runner's audit.
 
 To reproduce from the branch root, use a fresh worktree. The runner embeds the model, so copy the weights before compiling.
