@@ -14,3 +14,4 @@ done
 python3 "$results/meter.py" build-audit bash "$a/probe.sh" "$bins" audit
 python3 "$results/games.py" "$bins"
 python3 "$results/analyze.py" run "$bins"
+python3 -B "$results/paired.py" "$bins"
