@@ -1,0 +1,19 @@
+=== 1. SAME-VM ABBA 2x2 TIMING (Zero Cross-Runner Heterogeneity, mode=attempt161, v3.3 uniform) ===
+Seed       | A0_R0(s) A1_R0(s) A1/R0   | A0_R1(s) A1_R1(s) A1/R1   | R1_spd  A1+R1   NaiveProd | HashMatch   
+-------------------------------------------------------------------------------------------------------------------
+2026160001 |   285.39   269.44  1.059x |   109.70   107.27  1.023x |  2.602x  2.660x    2.756x | A1=OK R1=EQ
+2026160002 |   317.04   302.13  1.049x |   137.22   133.97  1.024x |  2.310x  2.367x    2.425x | A1=OK R1=EQ
+2026160003 |   382.39   357.96  1.068x |   151.55   146.43  1.035x |  2.523x  2.611x    2.695x | A1=OK R1=diff
+2026160004 |   273.55   258.42  1.059x |   109.33   106.78  1.024x |  2.502x  2.562x    2.649x | A1=OK R1=EQ
+-------------------------------------------------------------------------------------------------------------------
+AGGREGATE  |  1258.38  1187.95  1.059x |   507.80   494.45  1.027x |  2.478x  2.545x    2.625x | A1_on_R0=+5.60% A1_on_R1=+2.63%
+
+=== 2. 128 FRESH UNSEEN v3.3 LEGAL <=161 ATTEMPTS (A1_R1 + Sound Non-O Early Stop) ===
+Total attempts: 128 (seeds 2026170001..=2026170128)
+Status counts:  {'EXCLUDED_161': 128}
+<= 161 hits:    0/128 (95% one-sided upper bound on p_161: 2.31% if 0 hits; point estimate UNKNOWN)
+Total Thread CPU: 18561.4s (5.16 CPU-h) | Mean CPU/attempt: 145.01s (med=147.31s, min=102.83s, max=199.28s)
+Throughput:     24.83 attempts / CPU-hour (vs ~9.75 attempts/CPU-h for A0_R0+nonO)
+Stop turn dist: mean=123.2 med=123.0 min=105 max=145 | ds_cleared mean=65.5 max=84
+Top-5 deepest surviving attempts (stop_turn, ds_cleared, seed, status): [(145, 84, 2026170094, 'EXCLUDED_161'), (143, 82, 2026170041, 'EXCLUDED_161'), (139, 79, 2026170128, 'EXCLUDED_161'), (138, 78, 2026170105, 'EXCLUDED_161'), (138, 78, 2026170051, 'EXCLUDED_161')]
+Peak RSS max:   50.16 MiB
