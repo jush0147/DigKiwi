@@ -339,6 +339,10 @@ fn main() {
         sol_root::follow();
         return;
     }
+    if args.len() == 2 && args[1] == "veto-pairs" {
+        sol_root::veto::pairs(&p);
+        return;
+    }
     if args.len() == 2 && args[1] == "veto-check" {
         sol_root::veto::check(&p);
         return;

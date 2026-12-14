@@ -93,3 +93,107 @@ pub(crate) fn check(p: &Patterns) {
         );
     }
 }
+
+#[derive(Deserialize)]
+struct Pair {
+    seed: u64,
+    prefix: Vec<Vec<Input>>,
+    o: Obs,
+    inc: Vec<Input>,
+    alt: Vec<Input>,
+}
+
+// Only the evaluator sees the cloned environment. Before every search construct
+// a fresh public snapshot. Both arms start with nonempty Hold.
+fn continue_game(
+    mut st: Stacker,
+    p: &Patterns,
+    o: &Obs,
+    first: &[Input],
+    model: Arc<SpatialValueModel>,
+) -> Value {
+    let t = cpu_ns();
+    let mut ai = policy(model);
+    let (mut n, mut r, mut mask) = (o.n, o.r, o.mask);
+    let mut log = vec![];
+    let reason = loop {
+        if st.is_top_out() {
+            break "top";
+        }
+        if r == 0 {
+            break "win";
+        }
+        if n >= 161 {
+            break "limit";
+        }
+        let snap = st.snapshot().unwrap();
+        let x = observe(&st, &snap, n, r, mask);
+        let (status, nodes) = p.test(&x, 6, MAX);
+        if status == Verdict::Excluded {
+            log.push(json!([x, status, nodes, null]));
+            break if x.slack() < 0 { "source" } else { "geometry" };
+        }
+        let cmd = if n == o.n {
+            first.to_vec()
+        } else {
+            ai.search_with_ctx(&snap, context(&x)).unwrap().inputs
+        };
+        let (_, d, _) = play(&mut st, &cmd, &mut mask);
+        log.push(json!([x, status, nodes, cmd]));
+        r -= d;
+        n += 1;
+    };
+    json!({"log":log,"why":reason,"n":n,"r":r,"cpu_ns":cpu_ns()-t})
+}
+
+pub(crate) fn pairs(p: &Patterns) {
+    let mut m = SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap();
+    m.prepare_fast();
+    let model = Arc::new(m);
+    for line in std::io::stdin().lock().lines() {
+        let c: Pair = serde_json::from_str(&line.unwrap()).unwrap();
+        let mut cfg = Config::jstris_100l(Some(c.seed));
+        cfg.jstris_first_bag = false;
+        let mut st = Stacker::new(Ruleset::jstris_180().into(), cfg);
+        let mut mask = 127;
+        for &v in &st.snapshot().unwrap().queue {
+            see(&mut mask, color_to_idx(v) as u8);
+        }
+        let mut r = 100;
+        for cmd in &c.prefix {
+            let empty = cmd.first() == Some(&Input::Hold) && st.snapshot().unwrap().hold.is_none();
+            if empty {
+                assert!(st.hold());
+                see(
+                    &mut mask,
+                    color_to_idx(st.snapshot().unwrap().queue[5]) as u8,
+                );
+            }
+            r -= play(&mut st, &cmd[usize::from(empty)..], &mut mask).1;
+        }
+        let x = observe(&st, &st.snapshot().unwrap(), c.prefix.len(), r, mask);
+        assert_eq!(json!(x), json!(c.o));
+        assert!(x.h.is_some() && p.test(&x, 6, MAX).0 == Verdict::Open);
+        let bag: Vec<_> = (0..7)
+            .filter(|i| mask & (1 << i) != 0)
+            .map(|i| idx_to_color(i).as_char())
+            .collect();
+        let mut results = vec![];
+        for j in 0..4 {
+            let w = 13973000000 + 100 * (c.seed % 1000) + j;
+            let mut env = st.clone();
+            env.resample_unseen_piece_bag(&bag, w);
+            env.resample_unseen_holes(w + 1_000_000);
+            let mut arms = vec![];
+            for i in [j % 2, 1 - j % 2] {
+                let cmd = if i == 0 { &c.inc } else { &c.alt };
+                arms.push(continue_game(env.clone(), p, &x, cmd, model.clone()));
+            }
+            if j % 2 == 1 {
+                arms.reverse();
+            }
+            results.push(json!({"world":w,"arms":arms}));
+        }
+        println!("{}", json!({"seed":c.seed,"results":results}));
+    }
+}
