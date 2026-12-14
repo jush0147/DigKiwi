@@ -7,22 +7,21 @@
 
 ---
 
-## BC-4 weight experiment
+## BC-4 hidden-layer experiment
 
-This branch keeps the published M5005 weights in `models/spatial_bc4_m5005.txt`. The fixed-version `digkiwi` CLI, replay regression and batch workflow still use that checksum. The candidate in `models/spatial_bc4.txt` targets the CPU-only Jstris simulator in the separate research runner.
+[Experiment report and reproduction](research/hidden/README.md) · [All capped trials](research/hidden/results.csv) · [Previous 173-piece baseline](benchmarks/bc4_next5/results.json)
 
-The candidate (`widefit`) adjusts six linear weights and multiplies the final MLP weights and bias by 1.28 before the existing saturation function. The linear features score blocks above the first two garbage holes, clean fits for the top hole, and the risk of covering the next hole. The architecture, feature normalization and hidden layers are unchanged. All edits were manual.
+This branch uses `models/spatial_bc4.txt` for the hidden-layer candidate and preserves the M5005 model as `models/spatial_bc4_m5005.txt` for the historical CLI and batch workflow. Starting from the 173-piece model, we changed only hidden-layer weights and biases by hand. The linear evaluator, normalization, output layer and network dimensions stayed fixed.
 
-**Seed 1234567, uniform, cache on, margin panel.** None of the 16 candidates met the 161-piece target. The full runs below used the same seed as the weight selection. They do not measure performance on unseen games.
+**Seed 1234567, uniform, cache on, margin panel.** The 161-piece check excluded all 151 variants. The full command disabled the early stop and ran from the opening. All comparisons used the same development seed and do not estimate performance on other seeds.
 
 | BC-4 weights | 161 check | Locks at stop | Rows dug | Rows left | Non-O upper bound | Full finish |
 |---|---|---:|---:|---:|---:|---:|
 | M5005 | excluded | 124 | 67 | 33 | 32 | 181 |
 | widefit | excluded | 138 | 79 | 21 | 20 | 173 |
+| contours-0.80 | excluded | 138 | 79 | 21 | 20 | 172 |
 
-Three output multipliers (1.14, 1.28 and 1.42) tied at 173 pieces. This branch keeps the middle value. On the independent full run, it had dug 94 rows after 161 locks. The selected weights have SHA-256 `ef417ca6fbf97816e62168ad5f9b7c9e9bdc8089a8148ddbb8d7a0baf6d265c3`.
-
-[Results and exact edits](benchmarks/bc4_next5/results.json) list zero-based indices and replacement values relative to M5005. [Compressed logs](benchmarks/bc4_next5/) contain the output of both commands for the original and selected models. The 161 check stops if even the maximum possible number of non-O pieces is insufficient. A separate local tool replayed prefixes to screen candidates for full runs. Only the unmodified runner's independent runs from the opening are reported here. Each full run reproduced the capped run through its stop and passed the runner's audit.
+The selected model first changed the move at lock 146, after the 161-piece attempt had stopped. Its improvement was in the finish. See the [capped](research/hidden/result.jsonl.gz), [full](research/hidden/full.jsonl.gz) and [audit](research/hidden/audit.jsonl.gz) logs.
 
 To reproduce from the branch root, use a fresh worktree. The runner embeds the model, so copy the weights before compiling.
 
