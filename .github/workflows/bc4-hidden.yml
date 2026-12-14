@@ -1,0 +1,35 @@
+name: BC4 hidden layer trials
+on:
+  push:
+    branches: [research/bc4-hidden-next5]
+    paths: [.github/workflows/bc4-hidden.yml]
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        family: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 7945702d43f4b29890558455e2d4617ab03c709b
+          path: runner
+          persist-credentials: false
+      - run: |
+          rustc -V
+          nproc
+          python3 -B research/hidden/panel.py ${{ matrix.family }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hidden-${{ matrix.family }}
+          path: out/
+          if-no-files-found: error
