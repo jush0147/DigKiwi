@@ -1,0 +1,323 @@
+{
+  "public_entry": [
+    "GGGGGG.GGG",
+    "GGGGGGGGG.",
+    "GGGG.GGGGG",
+    "GGGGGGG.GG",
+    "GGGGGGGG.G",
+    "GG.GGGGGGG",
+    "IS..T...OO",
+    "I.........",
+    "I........."
+  ],
+  "events": {
+    "A-28-SII": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        ".....SI..I",
+        "......I..I",
+        "......I..I"
+      ],
+      "hold": "T"
+    },
+    "A-28-SIO": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        ".....STT.I",
+        "......T..I",
+        ".........I"
+      ],
+      "hold": "O"
+    },
+    "A-28-SIT": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        ".....STT.I",
+        "......T..I",
+        ".........I"
+      ],
+      "hold": "T"
+    },
+    "A-28-SIS": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        ".....STT.I",
+        "......T..I",
+        ".........I"
+      ],
+      "hold": "S"
+    },
+    "A-28-SIZ": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        ".....SZZ.I",
+        ".......Z.I",
+        ".........I"
+      ],
+      "hold": "T"
+    },
+    "A-28-SIJ": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        ".....SJ..I",
+        "......JJ.I",
+        ".........I"
+      ],
+      "hold": "T"
+    },
+    "A-28-SIL": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        ".....SL..I",
+        ".....LL..I",
+        ".........I"
+      ],
+      "hold": "T"
+    },
+    "A-28-ISI": {
+      "status": "UNSAT",
+      "residual": "fallback",
+      "board": [
+        "GGGGGG.GGG",
+        "GGGGGGGGG.",
+        "GGGG.GGGGG",
+        "GGGGGGG.GG",
+        "I..Z.J..ZZ",
+        "I........Z"
+      ],
+      "hold": "T"
+    },
+    "A-28-ISO": {
+      "status": "UNSAT",
+      "residual": "fallback",
+      "board": [
+        "GGGGGG.GGG",
+        "GGGGGGGGG.",
+        "GGGG.GGGGG",
+        "GGGGGGG.GG",
+        "I..Z.J..ZZ",
+        "I........Z"
+      ],
+      "hold": "T"
+    },
+    "A-28-IST": {
+      "status": "UNSAT",
+      "residual": "fallback",
+      "board": [
+        "GGGGGG.GGG",
+        "GGGGGGGGG.",
+        "GGGG.GGGGG",
+        "GGGGGGG.GG",
+        "I..Z.J..ZZ",
+        "I........Z"
+      ],
+      "hold": "T"
+    },
+    "A-28-ISS": {
+      "status": "UNSAT",
+      "residual": "fallback",
+      "board": [
+        "GGGGGG.GGG",
+        "GGGGGGGGG.",
+        "GGGG.GGGGG",
+        "GGGGGGG.GG",
+        "I..Z.J..ZZ",
+        "I........Z"
+      ],
+      "hold": "T"
+    },
+    "A-28-ISZ": {
+      "status": "UNSAT",
+      "residual": "fallback",
+      "board": [
+        "GGGGGG.GGG",
+        "GGGGGGGGG.",
+        "GGGG.GGGGG",
+        "GGGGGGG.GG",
+        "I..Z.J..ZZ",
+        "I........Z"
+      ],
+      "hold": "T"
+    },
+    "A-28-ISJ": {
+      "status": "UNSAT",
+      "residual": "fallback",
+      "board": [
+        "GGGGGG.GGG",
+        "GGGGGGGGG.",
+        "GGGG.GGGGG",
+        "GGGGGGG.GG",
+        "I..Z.J..ZZ",
+        "I........Z"
+      ],
+      "hold": "T"
+    },
+    "A-28-ISL": {
+      "status": "UNSAT",
+      "residual": "fallback",
+      "board": [
+        "GGGGGG.GGG",
+        "GGGGGGGGG.",
+        "GGGG.GGGGG",
+        "GGGGGGG.GG",
+        "I..Z.J..ZZ",
+        "I........Z"
+      ],
+      "hold": "T"
+    },
+    "A-40-SII": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        ".....SI..I",
+        "......I..I",
+        "......I..I"
+      ],
+      "hold": "T"
+    },
+    "A-40-SIO": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        ".....STT.I",
+        "......T..I",
+        ".........I"
+      ],
+      "hold": "O"
+    },
+    "A-40-SIT": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        ".....STT.I",
+        "......T..I",
+        ".........I"
+      ],
+      "hold": "T"
+    },
+    "A-40-SIS": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        ".....STT.I",
+        "......T..I",
+        ".........I"
+      ],
+      "hold": "S"
+    },
+    "A-40-SIZ": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        ".....SZZ.I",
+        ".......Z.I",
+        ".........I"
+      ],
+      "hold": "T"
+    },
+    "A-40-SIJ": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        ".....SJ..I",
+        "......JJ.I",
+        ".........I"
+      ],
+      "hold": "T"
+    },
+    "A-40-SIL": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        ".....SL..I",
+        ".....LL..I",
+        ".........I"
+      ],
+      "hold": "T"
+    },
+    "A-40-ISI": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        "...J.ZI..I",
+        "......I..I",
+        "......I..."
+      ],
+      "hold": "S"
+    },
+    "A-40-ISO": {
+      "status": "UNSAT",
+      "residual": "fallback",
+      "board": [
+        "GGGGGG.GGG",
+        "GGGGGGGGG.",
+        "GGGG.GGGGG",
+        "GGGGGGG.GG",
+        "GGGGGGGG.G",
+        "I..Z..T...",
+        "I..JJJ....",
+        "...J......"
+      ],
+      "hold": "Z"
+    },
+    "A-40-IST": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        "...J.ZTT.I",
+        "......T..I"
+      ],
+      "hold": "S"
+    },
+    "A-40-ISS": {
+      "status": "UNSAT",
+      "residual": "fallback",
+      "board": [
+        "GGGGGG.GGG",
+        "GGGGGGGGG.",
+        "GGGG.GGGGG",
+        "GGGGGGG.GG",
+        "GGGGGGGG.G",
+        "I..Z..T...",
+        "I..JJJ....",
+        "...J......"
+      ],
+      "hold": "Z"
+    },
+    "A-40-ISZ": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        "...J.ZZZ.I",
+        ".......Z.I"
+      ],
+      "hold": "S"
+    },
+    "A-40-ISJ": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        "...J.ZJ..I",
+        "......JJ.I"
+      ],
+      "hold": "S"
+    },
+    "A-40-ISL": {
+      "status": "FOUND",
+      "residual": "finish",
+      "board": [
+        "...J.ZL..I",
+        ".....LL..I"
+      ],
+      "hold": "S"
+    }
+  },
+  "fallback": "Nine Deep M from current observation, each lock, zero credited mass on unproven branches"
+}

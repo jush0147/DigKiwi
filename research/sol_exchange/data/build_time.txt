@@ -1,0 +1,5 @@
+    Finished `release` profile [optimized] target(s) in 46.13s
+
+real	0m46.273s
+user	1m15.221s
+sys	0m10.286s

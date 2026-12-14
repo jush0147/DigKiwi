@@ -1,0 +1,14 @@
+Evaluated 2 JSONL cases -> data/pilot_out.jsonl (total thread CPU: 124.18 ms, peak RSS: 5516 KiB)
+Evaluated 82 JSONL cases -> data/neon.jsonl (total thread CPU: 3889.16 ms, peak RSS: 20612 KiB)
+{'A-28': {'n': 14, 'policy_L': 7, 'U': 7, 'neon_witness_subset': 7, 'kept': ['SII', 'SIO', 'SIT', 'SIS', 'SIZ', 'SIJ', 'SIL'], 'omitted': []}, 'A-40': {'n': 14, 'policy_L': 12, 'U': 12, 'neon_witness_subset': 12, 'kept': ['SII', 'SIO', 'SIT', 'SIS', 'SIZ', 'SIJ', 'SIL', 'ISI', 'IST', 'ISZ', 'ISJ', 'ISL'], 'omitted': []}, '13718432007-fixed': {'n': 7, 'policy_L': 2, 'U': 2, 'neon_witness_subset': 2, 'kept': ['OI', 'OJ'], 'omitted': []}, '13718432007-challenge': {'n': 7, 'policy_L': 4, 'U': 4, 'neon_witness_subset': 4, 'kept': ['OI', 'OT', 'OZ', 'OJ'], 'omitted': []}, '13762741001-fixed': {'n': 20, 'policy_L': 8, 'U': 8, 'neon_witness_subset': 8, 'kept': ['IT', 'IZ', 'IL', 'TI', 'TL', 'SI', 'SL', 'LI'], 'omitted': []}, '13762741001-challenge': {'n': 20, 'policy_L': 13, 'U': 13, 'neon_witness_subset': 13, 'kept': ['IT', 'IZ', 'IL', 'TI', 'TZ', 'TL', 'SI', 'ZI', 'ZT', 'ZL', 'LI', 'LT', 'LZ'], 'omitted': []}}
+Evaluated 42 JSONL cases -> /workspace/DigKiwi/research/sol_exchange/data/control_out.jsonl (total thread CPU: 35.72 ms, peak RSS: 11776 KiB)
+{'offline': 42, 'neon_found': 42, 'neon_compatible': 40, 'policy_L': 40, 'U': 40}
+....
+----------------------------------------------------------------------
+Ran 4 tests in 9.943s
+
+OK
+
+real	0m19.682s
+user	0m18.952s
+sys	0m0.700s

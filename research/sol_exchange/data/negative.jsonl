@@ -1,0 +1,36 @@
+{"case_id": "A-28-ISI", "status": "UNSAT", "states": 22569, "bfs": 3, "blocked": 1, "cpu": 0.20570012099999999}
+{"case_id": "A-28-ISO", "status": "UNSAT", "states": 22568, "cpu": 0.187812211}
+{"case_id": "A-28-IST", "status": "UNSAT", "states": 22569, "bfs": 3, "blocked": 1, "cpu": 0.199634307}
+{"case_id": "A-28-ISS", "status": "UNSAT", "states": 22568, "cpu": 0.19680159200000003}
+{"case_id": "A-28-ISZ", "status": "UNSAT", "states": 22569, "bfs": 3, "blocked": 1, "cpu": 0.16780608800000008}
+{"case_id": "A-28-ISJ", "status": "UNSAT", "states": 22569, "bfs": 3, "blocked": 1, "cpu": 0.16798637299999997}
+{"case_id": "A-28-ISL", "status": "UNSAT", "states": 22569, "bfs": 3, "blocked": 1, "cpu": 0.18776059099999998}
+{"case_id": "A-40-ISO", "status": "UNSAT", "states": 96188, "bfs": 3, "blocked": 1, "cpu": 1.050379662}
+{"case_id": "A-40-ISS", "status": "UNSAT", "states": 96188, "bfs": 3, "blocked": 1, "cpu": 0.985244287}
+{"case_id": "13718432007-fixed-OO", "status": "UNSAT", "states": 638, "cpu": 0.0034700450000002547}
+{"case_id": "13718432007-fixed-OT", "status": "UNSAT", "states": 638, "cpu": 0.003999633999999919}
+{"case_id": "13718432007-fixed-OS", "status": "UNSAT", "states": 638, "cpu": 0.007993025999999848}
+{"case_id": "13718432007-fixed-OZ", "status": "UNSAT", "states": 638, "cpu": 0.003997650000000075}
+{"case_id": "13718432007-fixed-OL", "status": "UNSAT", "states": 638, "cpu": 0.0040003550000000665}
+{"case_id": "13718432007-challenge-OO", "status": "UNSAT", "states": 32038, "cpu": 0.2558124369999999}
+{"case_id": "13718432007-challenge-OS", "status": "UNSAT", "states": 32038, "cpu": 0.2557957970000002}
+{"case_id": "13718432007-challenge-OL", "status": "UNSAT", "states": 32038, "cpu": 0.29149564199999967}
+{"case_id": "13762741001-fixed-IS", "status": "UNSAT", "states": 142, "cpu": 0.0}
+{"case_id": "13762741001-fixed-TS", "status": "UNSAT", "states": 142, "cpu": 0.003999965000000216}
+{"case_id": "13762741001-fixed-TZ", "status": "UNSAT", "states": 142, "cpu": 0.0}
+{"case_id": "13762741001-fixed-ST", "status": "UNSAT", "states": 142, "cpu": 0.0}
+{"case_id": "13762741001-fixed-SZ", "status": "UNSAT", "states": 142, "cpu": 0.004036723000000464}
+{"case_id": "13762741001-fixed-ZI", "status": "UNSAT", "states": 141, "cpu": 0.0}
+{"case_id": "13762741001-fixed-ZT", "status": "UNSAT", "states": 141, "cpu": 0.0}
+{"case_id": "13762741001-fixed-ZS", "status": "UNSAT", "states": 141, "cpu": 0.003957604999999198}
+{"case_id": "13762741001-fixed-ZL", "status": "UNSAT", "states": 141, "cpu": 0.0}
+{"case_id": "13762741001-fixed-LT", "status": "UNSAT", "states": 143, "bfs": 1, "blocked": 1, "cpu": 0.0}
+{"case_id": "13762741001-fixed-LS", "status": "UNSAT", "states": 142, "cpu": 0.004012617999999968}
+{"case_id": "13762741001-fixed-LZ", "status": "UNSAT", "states": 142, "cpu": 0.0}
+{"case_id": "13762741001-challenge-IS", "status": "UNSAT", "states": 454, "cpu": 0.004076537000000435}
+{"case_id": "13762741001-challenge-TS", "status": "UNSAT", "states": 449, "cpu": 0.0039039350000003026}
+{"case_id": "13762741001-challenge-ST", "status": "UNSAT", "states": 447, "cpu": 0.0}
+{"case_id": "13762741001-challenge-SZ", "status": "UNSAT", "states": 447, "cpu": 0.0037344499999996117}
+{"case_id": "13762741001-challenge-SL", "status": "UNSAT", "states": 448, "bfs": 1, "blocked": 1, "cpu": 0.004001837000000563}
+{"case_id": "13762741001-challenge-ZS", "status": "UNSAT", "states": 447, "cpu": 0.0}
+{"case_id": "13762741001-challenge-LS", "status": "UNSAT", "states": 454, "cpu": 1.8239999999281054e-06}
