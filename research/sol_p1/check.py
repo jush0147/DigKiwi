@@ -141,7 +141,7 @@ def masks(p):
 PIECES = {p:masks(p) for p in BAG}
 
 
-def upper(o, first=None, budget=8, compatible=False):
+def upper(o, first=None, budget=8, compatible=False, reachable=None):
     """Clairvoyant relaxation. Union worlds only for an upper bound."""
     domain(o)
     assert 1 <= budget <= 8
@@ -173,6 +173,7 @@ def upper(o, first=None, budget=8, compatible=False):
         best = defaultdict(int)
         for cur,group in by_depth[i].items():
             for p,reserve in dict.fromkeys(((cur,h),(h,cur))):
+                active = None
                 for mask in PIECES[p]:
                     # Every hole below the top garbage row is isolated.
                     top = g if budget-i==g else (b.bit_length()+9)//10+1
@@ -187,6 +188,11 @@ def upper(o, first=None, budget=8, compatible=False):
                             if (new>>shift)&FULL == FULL:
                                 new = (new&((1<<shift)-1)) | ((new>>(shift+10))<<shift)
                         hit = group & visit(new,g-int(y<g),reserve,i+1)
+                        if hit and reachable is not None:
+                            if active is None:
+                                active = reachable(b,p)
+                            if a not in active:
+                                continue
                         if compatible and i==1:
                             # At the second lock only the first reveal is visible.
                             for a,subset in histories.items():

@@ -1,0 +1,542 @@
+{
+  "compat": {
+    "U": 4,
+    "n": 7290,
+    "roots": [
+      {
+        "piece": "L",
+        "placed": "4730436933401893142528",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "8265294266526485970944",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "9460873866803786285056",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "16143152864309542912",
+        "successes": 3
+      },
+      {
+        "piece": "L",
+        "placed": "19375869679214154311794688",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "33061177066105943883776",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "38751739358428308623589376",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "66122354132211887767552",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "77503478716856617247178752",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "135418581262769946147946496",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "155006957433713234494357504",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "270837162525539892295892992",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "310013914867426468988715008",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "541674325051079784591785984",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "620027829734852937977430016",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "1083348650102159569183571968",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "1210109869999860406550528",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "2420219739999720813101056",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "3544082956961261289472",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "4840439479999441626202112",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "7258281895856663120838656",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "9913220055038856450461925376",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "14516563791713326241677312",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "19826440110077712900923850752",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "29729922645428892142955134976",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "39652880220155425801847701504",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "59459845290857784285910269952",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "79305760440310851603695403008",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "118919690581715568571820539904",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "158611520880621703207390806016",
+        "successes": 4
+      },
+      {
+        "piece": "L",
+        "placed": "237839381163431137143641079808",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "317223041761243406414781612032",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "475678762326862274287282159616",
+        "successes": 0
+      },
+      {
+        "piece": "L",
+        "placed": "951357524653724548574564319232",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "7087008488818288361472",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "14174016977636576722944",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "28348033955273153445888",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "58056773540399418257178624",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "116113547080798836514357248",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "232227094161597673028714496",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "464454188323195346057428992",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "928908376646390692114857984",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "1184052637031045529600",
+        "successes": 4
+      },
+      {
+        "piece": "S",
+        "placed": "2424939800639581244620800",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "4849879601279162489241600",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "9932553423419724777966796800",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "19865106846839449555933593600",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "39730213693678899111867187200",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "79460427387357798223734374400",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "158920854774715596447468748800",
+        "successes": 0
+      },
+      {
+        "piece": "S",
+        "placed": "317841709549431192894937497600",
+        "successes": 0
+      }
+    ],
+    "cpu": 0.217257808
+  },
+  "free_tableIO": {
+    "case_id": "IO",
+    "status": "UNSAT",
+    "states": 7195,
+    "cpu": 0.06799060099999998
+  },
+  "free_tableIZ": {
+    "case_id": "IZ",
+    "status": "UNSAT",
+    "states": 7195,
+    "cpu": 0.063981497
+  },
+  "free_tableIJ": {
+    "case_id": "IJ",
+    "status": "UNSAT",
+    "states": 7196,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.059590452000000016
+  },
+  "free_tableOI": {
+    "case_id": "OI",
+    "status": "UNSAT",
+    "states": 7123,
+    "cpu": 0.10800210499999996
+  },
+  "free_tableOT": {
+    "case_id": "OT",
+    "status": "UNSAT",
+    "states": 7123,
+    "cpu": 0.052001021000000036
+  },
+  "free_tableOS": {
+    "case_id": "OS",
+    "status": "UNSAT",
+    "states": 7123,
+    "cpu": 0.060000587999999966
+  },
+  "free_tableOZ": {
+    "case_id": "OZ",
+    "status": "UNSAT",
+    "states": 7123,
+    "cpu": 0.04767938599999999
+  },
+  "free_tableOJ": {
+    "case_id": "OJ",
+    "status": "UNSAT",
+    "states": 7123,
+    "cpu": 0.05600933000000008
+  },
+  "free_tableOL": {
+    "case_id": "OL",
+    "status": "UNSAT",
+    "states": 7123,
+    "cpu": 0.06023490599999992
+  },
+  "free_tableTO": {
+    "case_id": "TO",
+    "status": "UNSAT",
+    "states": 7126,
+    "cpu": 0.09171524200000003
+  },
+  "free_tableTS": {
+    "case_id": "TS",
+    "status": "UNSAT",
+    "states": 7127,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.05574789299999994
+  },
+  "free_tableTZ": {
+    "case_id": "TZ",
+    "status": "UNSAT",
+    "states": 7126,
+    "cpu": 0.06798505900000018
+  },
+  "free_tableTJ": {
+    "case_id": "TJ",
+    "status": "UNSAT",
+    "states": 7127,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.05599251899999991
+  },
+  "free_tableTL": {
+    "case_id": "TL",
+    "status": "UNSAT",
+    "states": 7127,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.0599971720000001
+  },
+  "free_tableSO": {
+    "case_id": "SO",
+    "status": "UNSAT",
+    "states": 7125,
+    "cpu": 0.05980872799999992
+  },
+  "free_tableST": {
+    "case_id": "ST",
+    "status": "UNSAT",
+    "states": 7126,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.07195875399999996
+  },
+  "free_tableSZ": {
+    "case_id": "SZ",
+    "status": "UNSAT",
+    "states": 7125,
+    "cpu": 0.07199986999999997
+  },
+  "free_tableSJ": {
+    "case_id": "SJ",
+    "status": "UNSAT",
+    "states": 7126,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.0717575290000001
+  },
+  "free_tableSL": {
+    "case_id": "SL",
+    "status": "UNSAT",
+    "states": 7126,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.0759022439999999
+  },
+  "free_tableZI": {
+    "case_id": "ZI",
+    "status": "UNSAT",
+    "states": 7124,
+    "cpu": 0.068003131
+  },
+  "free_tableZO": {
+    "case_id": "ZO",
+    "status": "UNSAT",
+    "states": 7124,
+    "cpu": 0.13273466500000008
+  },
+  "free_tableZT": {
+    "case_id": "ZT",
+    "status": "UNSAT",
+    "states": 7124,
+    "cpu": 0.07219981399999997
+  },
+  "free_tableZS": {
+    "case_id": "ZS",
+    "status": "UNSAT",
+    "states": 7124,
+    "cpu": 0.07941580900000011
+  },
+  "free_tableZJ": {
+    "case_id": "ZJ",
+    "status": "UNSAT",
+    "states": 7124,
+    "cpu": 0.06404355199999978
+  },
+  "free_tableZL": {
+    "case_id": "ZL",
+    "status": "UNSAT",
+    "states": 7124,
+    "cpu": 0.047982771999999896
+  },
+  "free_tableJO": {
+    "case_id": "JO",
+    "status": "UNSAT",
+    "states": 7128,
+    "cpu": 0.07599627300000034
+  },
+  "free_tableJT": {
+    "case_id": "JT",
+    "status": "UNSAT",
+    "states": 7128,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.06399641499999964
+  },
+  "free_tableJS": {
+    "case_id": "JS",
+    "status": "UNSAT",
+    "states": 7128,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.07998027900000038
+  },
+  "free_tableJZ": {
+    "case_id": "JZ",
+    "status": "UNSAT",
+    "states": 7128,
+    "cpu": 0.08402182999999974
+  },
+  "free_tableJL": {
+    "case_id": "JL",
+    "status": "UNSAT",
+    "states": 7128,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.07196316299999994
+  },
+  "free_tableLO": {
+    "case_id": "LO",
+    "status": "UNSAT",
+    "states": 7127,
+    "cpu": 0.0593613369999999
+  },
+  "free_tableLT": {
+    "case_id": "LT",
+    "status": "UNSAT",
+    "states": 7128,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.055885860000000065
+  },
+  "free_tableLS": {
+    "case_id": "LS",
+    "status": "UNSAT",
+    "states": 7128,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.05599859000000018
+  },
+  "free_tableLZ": {
+    "case_id": "LZ",
+    "status": "UNSAT",
+    "states": 7127,
+    "cpu": 0.06400421499999975
+  },
+  "free_tableLJ": {
+    "case_id": "LJ",
+    "status": "UNSAT",
+    "states": 7128,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.060528413000000114
+  },
+  "one_tableIT": {
+    "case_id": "IT",
+    "status": "UNSAT",
+    "states": 2693,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.027473840000000305
+  },
+  "one_tableIS": {
+    "case_id": "IS",
+    "status": "UNSAT",
+    "states": 2693,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.027997155999999634
+  },
+  "one_tableIL": {
+    "case_id": "IL",
+    "status": "UNSAT",
+    "states": 2693,
+    "bfs": 3,
+    "blocked": 1,
+    "cpu": 0.028003769000000123
+  },
+  "two_tableTI": {
+    "case_id": "TI",
+    "status": "UNSAT",
+    "states": 58,
+    "cpu": 0.004001316000000088
+  },
+  "two_tableSI": {
+    "case_id": "SI",
+    "status": "UNSAT",
+    "states": 58,
+    "cpu": 0.0
+  },
+  "two_tableLI": {
+    "case_id": "LI",
+    "status": "UNSAT",
+    "states": 58,
+    "cpu": 0.0
+  }
+}

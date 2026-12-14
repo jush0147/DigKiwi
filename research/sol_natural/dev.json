@@ -1,0 +1,150 @@
+{
+  "dev01": [],
+  "dev02": [],
+  "dev03": [],
+  "dev04": [
+    {
+      "event": "TI",
+      "alternative": [
+        "Left",
+        "Left",
+        "HD"
+      ],
+      "chosen": [
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      "matched": [
+        15
+      ],
+      "alt": {
+        "mean": 8621,
+        "tail": 9118,
+        "weighted": 8770,
+        "hits": [
+          0,
+          6,
+          12,
+          18,
+          24
+        ]
+      },
+      "pick": {
+        "mean": 8280,
+        "tail": 8818,
+        "weighted": 8441,
+        "hits": []
+      },
+      "samples": 5,
+      "hits": [
+        5,
+        0
+      ],
+      "stage": "score"
+    },
+    {
+      "event": "SI",
+      "alternative": [
+        "Left",
+        "Left",
+        "HD"
+      ],
+      "chosen": [
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      "matched": [
+        15
+      ],
+      "alt": {
+        "mean": 8588,
+        "tail": 9415,
+        "weighted": 8836,
+        "hits": [
+          3,
+          9,
+          15,
+          21,
+          27
+        ]
+      },
+      "pick": {
+        "mean": 8615,
+        "tail": 9318,
+        "weighted": 8825,
+        "hits": []
+      },
+      "samples": 5,
+      "hits": [
+        5,
+        0
+      ],
+      "stage": "score"
+    },
+    {
+      "event": "LI",
+      "alternative": [
+        "Left",
+        "Left",
+        "HD"
+      ],
+      "chosen": [
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      "matched": [
+        15
+      ],
+      "alt": {
+        "mean": 8555,
+        "tail": 9217,
+        "weighted": 8753,
+        "hits": [
+          4,
+          10,
+          16,
+          22,
+          28
+        ]
+      },
+      "pick": {
+        "mean": 8112,
+        "tail": 8314,
+        "weighted": 8172,
+        "hits": []
+      },
+      "samples": 5,
+      "hits": [
+        5,
+        0
+      ],
+      "stage": "score"
+    }
+  ],
+  "dev05": [],
+  "dev06": [],
+  "dev07": [],
+  "dev08": [],
+  "dev09": [],
+  "dev10": [],
+  "dev11": [],
+  "dev12": [],
+  "dev13": [],
+  "dev14": [],
+  "dev15": [],
+  "dev16": [],
+  "dev17": [],
+  "dev18": [],
+  "dev19": [],
+  "dev20": [],
+  "dev21": [],
+  "dev22": [],
+  "dev23": [],
+  "dev24": []
+}
