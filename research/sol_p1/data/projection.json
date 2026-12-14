@@ -1,0 +1,831 @@
+{
+  "scope": "one realized live 9/3 projection with screen continuation",
+  "entry": {
+    "board_bottom_up": [
+      "GG.GGGGGGG",
+      "GGG.GGGGGG",
+      "GGGGGGGG.G",
+      "GGGG.GGGGG",
+      "GGGGGGGG.G",
+      "GGG.GGGGGG",
+      "GGGGGGGG.G",
+      "GGG.GGGGGG",
+      "GGGGG.GGGG",
+      "OOSS..IJJJ",
+      "OOS...I...",
+      "......I..."
+    ],
+    "deadline": "          ",
+    "current_and_next_five": "TZTLOZ",
+    "hold": "L",
+    "revealed": 11,
+    "bag_mask": 41,
+    "garbage": 9,
+    "spawned": 12
+  },
+  "source": 13462831001,
+  "observed_stream": {
+    "5": "T",
+    "6": "Z",
+    "7": "T",
+    "8": "L",
+    "9": "O",
+    "10": "Z",
+    "11": "J",
+    "12": "S",
+    "13": "I",
+    "14": "S",
+    "15": "Z",
+    "16": "T",
+    "17": "L",
+    "18": "O",
+    "19": "J",
+    "20": "I",
+    "21": "O",
+    "22": "S",
+    "23": "Z",
+    "24": "I",
+    "25": "T",
+    "26": "L",
+    "27": "J",
+    "28": "J",
+    "29": "Z",
+    "30": "T",
+    "31": "S",
+    "32": "L",
+    "33": "I",
+    "34": "O",
+    "35": "I",
+    "36": "T",
+    "37": "S",
+    "38": "O",
+    "39": "L",
+    "40": "Z",
+    "41": "J",
+    "42": "Z",
+    "43": "O",
+    "44": "L",
+    "45": "I",
+    "46": "T",
+    "47": "S",
+    "48": "J",
+    "49": "O"
+  },
+  "observed_holes": {
+    "12": "GG.GGGGGGG",
+    "11": "GGG.GGGGGG",
+    "10": "GGGGGGGG.G",
+    "9": "GGGG.GGGGG",
+    "8": "GGGGGGGG.G",
+    "7": "GGG.GGGGGG",
+    "6": "GGGGGGGG.G",
+    "5": "GGG.GGGGGG",
+    "4": "GGGGG.GGGG",
+    "19": "G.GGGGGGGG",
+    "18": "GGGGGGG.GG",
+    "17": ".GGGGGGGGG",
+    "16": "GGG.GGGGGG",
+    "15": "GGGGGGGG.G",
+    "14": "G.GGGGGGGG",
+    "13": "GGGGGGG.GG",
+    "21": "GGGGGGG.GG",
+    "20": "GGGGG.GGGG",
+    "23": "GGGG.GGGGG",
+    "22": "GGGGGGGG.G",
+    "27": "GGGG.GGGGG",
+    "26": "GGGGG.GGGG",
+    "25": "GGGGGGG.GG",
+    "24": "GG.GGGGGGG",
+    "30": "GG.GGGGGGG",
+    "29": "GGGGGG.GGG",
+    "28": "GG.GGGGGGG"
+  },
+  "paths": [
+    {
+      "arm": "control",
+      "checkpoints": [
+        16,
+        20,
+        24,
+        36
+      ],
+      "exit": {
+        "bag_mask": 32,
+        "board_bottom_up": [
+          "G.GGGGGGGG",
+          "GGGGGGG.GG",
+          ".GGGGGGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGGG.G",
+          "G.GGGGGGGG",
+          "GGGGGGG.GG",
+          "..I....TOO",
+          "..I.....OO",
+          "..I......."
+        ],
+        "current_and_next_five": "OSZITL",
+        "deadline": "          ",
+        "garbage": 7,
+        "hold": "L",
+        "revealed": 27,
+        "spawned": 19
+      },
+      "keys": [
+        [
+          "Hold",
+          "Right",
+          "Right",
+          "SD",
+          "Right",
+          "Rot180",
+          "Right",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Left",
+          "CW",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "Right",
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Left",
+          "CCW",
+          "SD",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Right",
+          "CW",
+          "Right",
+          "CW",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "CW",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Right",
+          "Right",
+          "Right",
+          "SD",
+          "Right",
+          "SD",
+          "CW",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Left",
+          "CW",
+          "Left",
+          "HD"
+        ]
+      ],
+      "additions": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        0
+      ],
+      "continuation": [
+        [
+          "Left",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "SD",
+          "Left",
+          "HD"
+        ],
+        [
+          "Right",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "Right",
+          "HD"
+        ],
+        [
+          "Left",
+          "SD",
+          "Left",
+          "Rot180",
+          "CCW",
+          "Left",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        [
+          "Right",
+          "SD",
+          "CCW",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "Right",
+          "Rot180",
+          "Right",
+          "Rot180",
+          "CW",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "CCW",
+          "Left",
+          "CW",
+          "Rot180",
+          "Left",
+          "Left",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Rot180",
+          "Right",
+          "HD"
+        ],
+        [
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Left",
+          "CW",
+          "Left",
+          "CCW",
+          "Left",
+          "CW",
+          "HD"
+        ],
+        [
+          "SD",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "SD",
+          "Rot180",
+          "CW",
+          "Rot180",
+          "Left",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "Rot180",
+          "CW",
+          "Right",
+          "Rot180",
+          "HD"
+        ]
+      ]
+    },
+    {
+      "arm": "witness",
+      "checkpoints": [
+        14,
+        22,
+        26,
+        40
+      ],
+      "exit": {
+        "bag_mask": 100,
+        "board_bottom_up": [
+          "G.GGGGGGGG",
+          "GGGGGGG.GG",
+          ".GGGGGGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGGG.G",
+          "G.GGGGGGGG",
+          "GGGGGGG.GG",
+          ".SSLJ.ISZZ",
+          ".SLLJJI..Z",
+          "...TTTI...",
+          "....T....."
+        ],
+        "current_and_next_five": "JIOSZI",
+        "deadline": "          ",
+        "garbage": 7,
+        "hold": "O",
+        "revealed": 25,
+        "spawned": 19
+      },
+      "keys": [
+        [
+          "Hold",
+          "Right",
+          "Right",
+          "SD",
+          "Right",
+          "Rot180",
+          "Right",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Left",
+          "CW",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "Right",
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Left",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "SD",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Left",
+          "Left",
+          "SD",
+          "CCW",
+          "HD"
+        ]
+      ],
+      "additions": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      "continuation": [
+        [
+          "Hold",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "CW",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        [
+          "Hold",
+          "SD",
+          "Rot180",
+          "CW",
+          "Right",
+          "Rot180",
+          "Right",
+          "CW",
+          "Right",
+          "HD"
+        ],
+        [
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "SD",
+          "CCW",
+          "Rot180",
+          "CW",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "Right",
+          "Right",
+          "CW",
+          "Rot180",
+          "Right",
+          "Rot180",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "SD",
+          "Rot180",
+          "CW",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "CW",
+          "SD",
+          "Rot180",
+          "CW",
+          "CW",
+          "Left",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "Rot180",
+          "Right",
+          "Right",
+          "Right",
+          "SD",
+          "Right",
+          "Rot180",
+          "SD",
+          "CW",
+          "HD"
+        ],
+        [
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Left",
+          "SD",
+          "CCW",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "SD",
+          "Rot180",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Right",
+          "CW",
+          "Rot180",
+          "CCW",
+          "Right",
+          "CW",
+          "SD",
+          "Right",
+          "Right",
+          "SD",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "HD"
+        ],
+        [
+          "Left",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "Left",
+          "CCW",
+          "Left",
+          "CW",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "CW",
+          "Left",
+          "HD"
+        ],
+        [
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Right",
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CW",
+          "CW",
+          "Right",
+          "CW",
+          "Rot180",
+          "Right",
+          "CW",
+          "CW",
+          "Right",
+          "CCW",
+          "CCW",
+          "Right",
+          "HD"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "contract": "sol-p1-v1",
+  "reference": "79151d2955d6cb86149d1c9d0117061f21dc77c7",
+  "rules": "Jstris 180 simulation, empty deadline, nonempty Hold; no refill for finite queries",
+  "chance": "uniform remainder after ordered Next-5, then uniform new 7-bag; full two draws",
+  "entries": [
+    {
+      "source": 13462831001,
+      "group": "development",
+      "original_task": "cap9",
+      "history": "research/finite9_stack_test/data/stack.jsonl.gz",
+      "arm": "base",
+      "roll_in": 4,
+      "live_before_freeze": {
+        "n": 4,
+        "r": 97,
+        "w": 60
+      },
+      "finite_prefix": 6,
+      "live_at_query": null,
+      "task": "finite6",
+      "z": 2,
+      "deadline_locks": 8,
+      "case": "13462831001.json",
+      "policy": "13462831001.json",
+      "conditional": "conditional_13462831001.json",
+      "worlds": 12,
+      "forced_bounds": [
+        6,
+        6
+      ],
+      "free_bounds": [
+        12,
+        12
+      ],
+      "strict_gap_numerator": 6,
+      "old_gate": true
+    },
+    {
+      "source": 13462831112,
+      "group": "development",
+      "original_task": "cap9",
+      "history": "research/finite9_stack_test/data/stack.jsonl.gz",
+      "arm": "base",
+      "roll_in": 8,
+      "live_before_freeze": {
+        "n": 8,
+        "r": 96,
+        "w": 57
+      },
+      "finite_prefix": 7,
+      "live_at_query": null,
+      "task": "finite6",
+      "z": 2,
+      "deadline_locks": 8,
+      "case": "13462831112.json",
+      "policy": "13462831112.json",
+      "conditional": "conditional_13462831112.json",
+      "worlds": 30,
+      "forced_bounds": [
+        9,
+        9
+      ],
+      "free_bounds": [
+        23,
+        23
+      ],
+      "strict_gap_numerator": 14,
+      "old_gate": false
+    },
+    {
+      "source": 13762741001,
+      "group": "validation",
+      "original_task": "cap9",
+      "history": "research/finite9_two/data/base.jsonl.gz",
+      "arm": "base",
+      "roll_in": 4,
+      "live_before_freeze": {
+        "n": 4,
+        "r": 98,
+        "w": 59
+      },
+      "finite_prefix": 5,
+      "live_at_query": null,
+      "task": "finite6",
+      "z": 2,
+      "deadline_locks": 8,
+      "case": "13762741001.json",
+      "policy": "recovered.json",
+      "conditional": "conditional_13762741001.json",
+      "worlds": 20,
+      "forced_bounds": [
+        8,
+        9
+      ],
+      "free_bounds": [
+        13,
+        14
+      ],
+      "strict_gap_numerator": 4,
+      "old_gate": false
+    },
+    {
+      "source": 13718432007,
+      "group": "validation",
+      "original_task": "fresh9",
+      "history": "research/finite9_two/data/base.jsonl.gz",
+      "arm": "base",
+      "roll_in": 0,
+      "live_before_freeze": null,
+      "finite_prefix": 6,
+      "live_at_query": null,
+      "task": "finite6",
+      "z": 2,
+      "deadline_locks": 8,
+      "case": "13718432007.json",
+      "policy": "13718432007.json",
+      "conditional": "conditional_13718432007.json",
+      "worlds": 7,
+      "forced_bounds": [
+        2,
+        2
+      ],
+      "free_bounds": [
+        4,
+        4
+      ],
+      "strict_gap_numerator": 2,
+      "old_gate": false
+    },
+    {
+      "source": 13718432008,
+      "group": "validation",
+      "original_task": "fresh9",
+      "history": "research/finite9_two/data/base.jsonl.gz",
+      "arm": "base",
+      "roll_in": 0,
+      "live_before_freeze": null,
+      "finite_prefix": 7,
+      "live_at_query": null,
+      "task": "finite6",
+      "z": 2,
+      "deadline_locks": 8,
+      "case": "13718432008.json",
+      "policy": "13718432008.json",
+      "conditional": "conditional_13718432008.json",
+      "worlds": 42,
+      "forced_bounds": [
+        40,
+        40
+      ],
+      "free_bounds": [
+        40,
+        40
+      ],
+      "strict_gap_numerator": 0,
+      "old_gate": false
+    }
+  ],
+  "live_trace": "projection.json",
+  "costs": "usage.jsonl",
+  "sha256": {
+    "support/guideline.json": "b196f65f0a1a748f2194c9b36a7006259a1cb0fa6ee5321f1fb9ef6197115c5e",
+    "block-stacker/src/ruleset.rs": "da9436610ad608696368dfa36cccac5fbb1524efe9f788f815579ed683881637",
+    "block-stacker/src/stacker.rs": "a4073b0297b1f08a3b2c35902b054e4f140102d7b381d084aea2728c43189ca1",
+    "models/spatial_bc4.txt": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
+    "research/finite9_agree/data/fit.json": "9cb280af0da1964bb92d4cb983019b4afbbcb4f911a1607cb4ecd4b8af2793c3",
+    "blockfish-engine/examples/cert_replay.rs": "ec58f16536fbf5ecbedb985a2cc3b43ca0a658b1199682e5b34e414a4782444a",
+    "research/finite9_cert/geometry.py": "c0f964050bf606f87aa7252d9d0548103eb232e21bd4d4b34a04e843751d3b52",
+    "research/finite9_two/two.py": "ac70314fad2e3880febba4aafc8301cfb82a3c3aca617e2d05d61bd4fa6edacf",
+    "research/finite9_two/repair.py": "01eabf84f9456cedac03b1edebe3d394902adc90c73c763a216774fb9e297f3c",
+    "research/route_review/data/projection.jsonl.gz": "d817aaee7515dee72db3681344d285434e2ef862761b06f12560583c8e0bcd22",
+    "research/finite9_stack_test/data/stack.jsonl.gz": "968bd9a1a7c10a13cbb6566eb1aae2e4ee444486169718c09186d60e241e5644",
+    "research/finite9_two/data/base.jsonl.gz": "8e1ffb26a85ad7ac0ff1343c326c7d6c5350e92aa6f8156ea6415261abdd95b6",
+    "research/finite9_two/data/development.jsonl.gz": "c2d25cc0a572fc8d9560b985b91d3141c912bfdfbb9514f38d03379fd849d29a",
+    "research/finite9_two/data/retry_development.jsonl.gz": "38fc4b1f1d8b603d3ad1b640b2dcae1aaeefbf4f53cddc31b230259cc769e016",
+    "research/finite9_two/data/retry_validation.jsonl.gz": "3305092692335fa51abd1288c287361a009a03656a0c9a0584b89700440b3b44",
+    "research/finite9_two/data/validation.jsonl.gz": "87d5de2fe640961e86b6048bad85184bea2c6096c154871b022a335fab6fa315",
+    "research/sol_p1/archive.py": "ad7067b4b567bf4db2a266efd5e0693bc84a41ece87691a2109eb0e238f949b4",
+    "research/sol_p1/certificates.py": "74f2f8f7fdfc6ef67661a4760e00e78a17fce7237a6359d7bd28110f74cb95f7",
+    "research/sol_p1/check.py": "1ce7593c23be0a63fc63fd07d2af0a2e2a0481b1d96be02dc44766d029e60e94",
+    "research/sol_p1/conflict.py": "3dd889f6869bc0c2a3ecdb79286ec51e39ccb7b72d8488d9761715463bcbb66b",
+    "research/sol_p1/index.py": "ba0c8585abecbaf0ca15de54eaf95b5b5d16a2ee68328f23977c72cc18ab2ef6",
+    "research/sol_p1/meter.py": "a6b29fde38b4560d224d0998fdd817ab0b36e159f2fb37fcc6f5ffeddace2e1c",
+    "research/sol_p1/recover.py": "af52e04b00e6c46d5b9b4f1a134ee418e87b9f6fa9f576bf5ff0a4310b1b997b",
+    "research/sol_p1/verify.py": "532d016e683c1ca8326941f2825897ca753a8e30ea4e076fe897364efb6adef3",
+    "research/sol_p1/data/13462831001.json": "6875c45c06a6be060e91bb4b5bdcf8c6e8153a2605cd8ae451da2c98d50d76c6",
+    "research/sol_p1/data/13462831112.json": "6e4d5e5679a8c393b66fcceb8cf44f8126ffe2646445c20c7e302cc4488ebd84",
+    "research/sol_p1/data/13718432007.json": "5fd67ebacc60d07c569dd1b1a259235ffddcaba4053c21fe20ca6a0fe71b629b",
+    "research/sol_p1/data/13718432008.json": "784121d41a11726bd99dd3dc7b2d3513c7800a55a53368df89272abba8170d5b",
+    "research/sol_p1/data/13762741001.json": "d49e4f316043a076203689b5aee5f695c4d5b4903712fdc0d64f55e038735b77",
+    "research/sol_p1/data/conditional_13462831001.json": "bf204049fb3358b008923fc28736c5cef4522091dab02ef595de067eee9cea92",
+    "research/sol_p1/data/conditional_13462831112.json": "847307fe0d50e28b5f916a10a314a6a005338a3c46d4d3b12fb3a08588461642",
+    "research/sol_p1/data/conditional_13718432007.json": "902196ceec130641d78b5c99239051482aef2e667d7ed35b28be30626856eb0f",
+    "research/sol_p1/data/conditional_13718432008.json": "7853bde45ab25051875147c3872c79959441b41635e85ff9dd4973e87151d5dd",
+    "research/sol_p1/data/conditional_13762741001.json": "d3f4e7621f5636dfcfc9fbcb9503ca64b591ecd2c1717654f714bc9469e10c80",
+    "research/sol_p1/data/panel.json": "3b2739eff36d18fc3d9dbb0cbded9de01d96ac1ca819ef35847b564e3d864939",
+    "research/sol_p1/data/projection.json": "a403bbd10826bcf2be66855c5d0d6bd397cd21e6fd50b8eee024d01ecee2a574",
+    "research/sol_p1/data/recovered.json": "739675fad0b8779d55cf48468eec04766cecdaf2142ea34c4e0a56fd1ed796b6"
+  }
+}

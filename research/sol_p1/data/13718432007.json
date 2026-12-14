@@ -1,0 +1,1449 @@
+{
+  "source": 13718432007,
+  "group": "validation",
+  "entry": {
+    "board_bottom_up": [
+      ".GGGGGGGGG",
+      "GGGG.GGGGG",
+      "GGGGG.GGGG",
+      "GGGG.GGGGG",
+      "GGG.GGGGGG",
+      "GGGGGGGGG.",
+      "I...OOSZZ.",
+      "I.....JJ..",
+      ".......J..",
+      ".......J.."
+    ],
+    "deadline": "          ",
+    "current_and_next_five": "JLSITZ",
+    "hold": "L",
+    "revealed": 13,
+    "bag_mask": 2,
+    "garbage": 6,
+    "spawned": 9
+  },
+  "prior": [
+    {
+      "before": {
+        "board_bottom_up": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGGGG.",
+          ".GGGGGGGGG",
+          "GG.GGGGGGG",
+          "GGGGGGG.GG"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "TSOZLJ",
+        "hold": null,
+        "revealed": 6,
+        "bag_mask": 1,
+        "garbage": 9,
+        "spawned": 9
+      },
+      "after_empty_hold": {
+        "board_bottom_up": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGGGG.",
+          ".GGGGGGGGG",
+          "GG.GGGGGGG",
+          "GGGGGGG.GG"
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "SOZLJI",
+        "hold": "T",
+        "revealed": 7,
+        "bag_mask": 127,
+        "garbage": 9,
+        "spawned": 9
+      },
+      "inputs": [
+        "Hold",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      "dug": 1,
+      "added": 0
+    },
+    {
+      "before": {
+        "board_bottom_up": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGGGG.",
+          ".GGGGGGGGG",
+          "GG.GGGGGGG",
+          "......SS..",
+          "......S..."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "OZLJIJ",
+        "hold": "T",
+        "revealed": 8,
+        "bag_mask": 95,
+        "garbage": 8,
+        "spawned": 9
+      },
+      "after_empty_hold": null,
+      "inputs": [
+        "Hold",
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Left",
+        "CCW",
+        "HD"
+      ],
+      "dug": 1,
+      "added": 0
+    },
+    {
+      "before": {
+        "board_bottom_up": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGGGG.",
+          ".GGGGGGGGG",
+          ".TTT..SS..",
+          "......S..."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "ZLJIJL",
+        "hold": "O",
+        "revealed": 9,
+        "bag_mask": 31,
+        "garbage": 7,
+        "spawned": 9
+      },
+      "after_empty_hold": null,
+      "inputs": [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      "dug": 0,
+      "added": 0
+    },
+    {
+      "before": {
+        "board_bottom_up": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGGGG.",
+          ".GGGGGGGGG",
+          ".TTT..SSZZ",
+          "......SZZ."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "LJIJLS",
+        "hold": "O",
+        "revealed": 10,
+        "bag_mask": 23,
+        "garbage": 7,
+        "spawned": 9
+      },
+      "after_empty_hold": null,
+      "inputs": [
+        "Hold",
+        "HD"
+      ],
+      "dug": 0,
+      "added": 0
+    },
+    {
+      "before": {
+        "board_bottom_up": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGGGG.",
+          ".GGGGGGGGG",
+          ".TTTOOSSZZ",
+          "....OOSZZ."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "JIJLSI",
+        "hold": "L",
+        "revealed": 11,
+        "bag_mask": 22,
+        "garbage": 7,
+        "spawned": 9
+      },
+      "after_empty_hold": null,
+      "inputs": [
+        "Right",
+        "CW",
+        "Rot180",
+        "CCW",
+        "Right",
+        "CW",
+        "Right",
+        "HD"
+      ],
+      "dug": 0,
+      "added": 0
+    },
+    {
+      "before": {
+        "board_bottom_up": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "GGGGGGGGG.",
+          ".GGGGGGGGG",
+          ".TTTOOSSZZ",
+          "....OOSZZ.",
+          "......JJ..",
+          ".......J..",
+          ".......J.."
+        ],
+        "deadline": "          ",
+        "current_and_next_five": "IJLSIT",
+        "hold": "L",
+        "revealed": 12,
+        "bag_mask": 18,
+        "garbage": 7,
+        "spawned": 9
+      },
+      "after_empty_hold": null,
+      "inputs": [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Left",
+        "SD",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      "dug": 1,
+      "added": 0
+    }
+  ],
+  "support": [
+    "OI",
+    "OO",
+    "OT",
+    "OS",
+    "OZ",
+    "OJ",
+    "OL"
+  ],
+  "weight": [
+    1,
+    7
+  ],
+  "original": [
+    "Left",
+    "SD",
+    "CW",
+    "Left",
+    "CCW",
+    "SD",
+    "CW",
+    "HD"
+  ],
+  "task": "finite6",
+  "budget": 8,
+  "free": {
+    "nodes": {
+      "": [
+        "Hold",
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "CCW",
+        "Right",
+        "HD"
+      ],
+      "O": [
+        "Hold",
+        "Left",
+        "Left",
+        "Rot180",
+        "HD"
+      ],
+      "OI": [
+        [
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ],
+        [
+          "CW",
+          "SD",
+          "CW",
+          "HD"
+        ],
+        [
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "CCW",
+          "Left",
+          "HD"
+        ]
+      ],
+      "OT": [
+        [
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ],
+        [
+          "CW",
+          "SD",
+          "CW",
+          "HD"
+        ],
+        [
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "CW",
+          "Left",
+          "HD"
+        ]
+      ],
+      "OZ": [
+        [
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ],
+        [
+          "CW",
+          "SD",
+          "CW",
+          "HD"
+        ],
+        [
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ]
+      ],
+      "OJ": [
+        [
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ],
+        [
+          "CW",
+          "SD",
+          "CW",
+          "HD"
+        ],
+        [
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "CW",
+          "Left",
+          "HD"
+        ]
+      ]
+    },
+    "fallback": "HD each remaining lock until clear or deadline",
+    "replay": {
+      "OI": {
+        "success": true,
+        "commands": [
+          [
+            "Hold",
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          [
+            "Hold",
+            "Left",
+            "Left",
+            "Rot180",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "Left",
+            "CCW",
+            "HD"
+          ],
+          [
+            "CW",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          [
+            "Right",
+            "CW",
+            "HD"
+          ],
+          [
+            "Hold",
+            "CCW",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "Left",
+            "CCW",
+            "Left",
+            "HD"
+          ]
+        ],
+        "cells": [
+          "IISSLZZJ..",
+          "II.LL.ZJ..",
+          "II........",
+          ".I........"
+        ],
+        "hold": "O"
+      },
+      "OO": {
+        "success": false,
+        "commands": [
+          [
+            "Hold",
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          [
+            "Hold",
+            "Left",
+            "Left",
+            "Rot180",
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ]
+        ],
+        "cells": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "I..SS.JJLL",
+          "....SS.J..",
+          "...IIIIJ..",
+          "...TTT....",
+          "....T.....",
+          "....ZZ....",
+          "...ZZ.....",
+          "....OO....",
+          "....OO....",
+          "....OO....",
+          "....OO...."
+        ],
+        "hold": "L"
+      },
+      "OT": {
+        "success": true,
+        "commands": [
+          [
+            "Hold",
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          [
+            "Hold",
+            "Left",
+            "Left",
+            "Rot180",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "CCW",
+            "HD"
+          ],
+          [
+            "CW",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          [
+            "Right",
+            "CW",
+            "HD"
+          ],
+          [
+            "Hold",
+            "CCW",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "Left",
+            "CW",
+            "Left",
+            "HD"
+          ]
+        ],
+        "cells": [
+          "TTSSLZZJ..",
+          "T.ILL.ZJ..",
+          "..I.......",
+          "..I.......",
+          "..I......."
+        ],
+        "hold": "O"
+      },
+      "OS": {
+        "success": false,
+        "commands": [
+          [
+            "Hold",
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          [
+            "Hold",
+            "Left",
+            "Left",
+            "Rot180",
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ]
+        ],
+        "cells": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "I..SS.JJLL",
+          "....SS.J..",
+          "...IIIIJ..",
+          "...TTT....",
+          "....T.....",
+          "....ZZ....",
+          "...ZZ.....",
+          "....OO....",
+          "....OO....",
+          "...SS.....",
+          "....SS...."
+        ],
+        "hold": "L"
+      },
+      "OZ": {
+        "success": true,
+        "commands": [
+          [
+            "Hold",
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          [
+            "Hold",
+            "Left",
+            "Left",
+            "Rot180",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "CCW",
+            "HD"
+          ],
+          [
+            "CW",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          [
+            "Right",
+            "CW",
+            "HD"
+          ],
+          [
+            "Hold",
+            "CCW",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "Left",
+            "CCW",
+            "HD"
+          ]
+        ],
+        "cells": [
+          "ZZSSLZZJ..",
+          ".ZILL.ZJ..",
+          "..I.......",
+          "..I.......",
+          "..I......."
+        ],
+        "hold": "O"
+      },
+      "OJ": {
+        "success": true,
+        "commands": [
+          [
+            "Hold",
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          [
+            "Hold",
+            "Left",
+            "Left",
+            "Rot180",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "CCW",
+            "HD"
+          ],
+          [
+            "CW",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          [
+            "Right",
+            "CW",
+            "HD"
+          ],
+          [
+            "Hold",
+            "CCW",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "Left",
+            "CW",
+            "Left",
+            "HD"
+          ]
+        ],
+        "cells": [
+          "J.SSLZZJ..",
+          "JJILL.ZJ..",
+          "..I.......",
+          "..I.......",
+          "..I......."
+        ],
+        "hold": "O"
+      },
+      "OL": {
+        "success": false,
+        "commands": [
+          [
+            "Hold",
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          [
+            "Hold",
+            "Left",
+            "Left",
+            "Rot180",
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ]
+        ],
+        "cells": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "I..SS.JJLL",
+          "....SS.J..",
+          "...IIIIJ..",
+          "...TTT....",
+          "....T.....",
+          "....ZZ....",
+          "...ZZ.....",
+          "....OO....",
+          "....OO....",
+          "...LLL....",
+          ".....L...."
+        ],
+        "hold": "L"
+      }
+    },
+    "states": 32222,
+    "L": 4,
+    "U": 4,
+    "status": {
+      "OI": "FOUND",
+      "OO": "UNSAT",
+      "OT": "FOUND",
+      "OS": "UNSAT",
+      "OZ": "FOUND",
+      "OJ": "FOUND",
+      "OL": "UNSAT"
+    }
+  },
+  "forced": {
+    "nodes": {
+      "": [
+        "Left",
+        "SD",
+        "CW",
+        "Left",
+        "CCW",
+        "SD",
+        "CW",
+        "HD"
+      ],
+      "O": [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "CCW",
+        "Right",
+        "HD"
+      ],
+      "OI": [
+        [
+          "SD",
+          "Left",
+          "SD",
+          "CW",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "CCW",
+          "Left",
+          "HD"
+        ]
+      ],
+      "OJ": [
+        [
+          "SD",
+          "Left",
+          "SD",
+          "CW",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Rot180",
+          "HD"
+        ],
+        [
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Hold",
+          "CCW",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "CW",
+          "Left",
+          "HD"
+        ]
+      ]
+    },
+    "fallback": "HD each remaining lock until clear or deadline",
+    "replay": {
+      "OI": {
+        "success": true,
+        "commands": [
+          [
+            "Left",
+            "SD",
+            "CW",
+            "Left",
+            "CCW",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          [
+            "SD",
+            "Left",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "Left",
+            "CCW",
+            "HD"
+          ],
+          [
+            "Rot180",
+            "HD"
+          ],
+          [
+            "Right",
+            "CW",
+            "HD"
+          ],
+          [
+            "Hold",
+            "CCW",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "Left",
+            "CCW",
+            "Left",
+            "HD"
+          ]
+        ],
+        "cells": [
+          "IJJ.LZZJ..",
+          "II.LL.ZJ..",
+          "II........",
+          ".I........",
+          ".I........"
+        ],
+        "hold": "O"
+      },
+      "OO": {
+        "success": false,
+        "commands": [
+          [
+            "Left",
+            "SD",
+            "CW",
+            "Left",
+            "CCW",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ]
+        ],
+        "cells": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "IJ..OOSZZL",
+          "IJ.SS.JJLL",
+          ".JJ.SS.J..",
+          "...IIIIJ..",
+          "...TTT....",
+          "....T.....",
+          "....ZZ....",
+          "...ZZ.....",
+          "....OO....",
+          "....OO....",
+          "....OO....",
+          "....OO...."
+        ],
+        "hold": "L"
+      },
+      "OT": {
+        "success": false,
+        "commands": [
+          [
+            "Left",
+            "SD",
+            "CW",
+            "Left",
+            "CCW",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ]
+        ],
+        "cells": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "IJ..OOSZZL",
+          "IJ.SS.JJLL",
+          ".JJ.SS.J..",
+          "...IIIIJ..",
+          "...TTT....",
+          "....T.....",
+          "....ZZ....",
+          "...ZZ.....",
+          "....OO....",
+          "....OO....",
+          "...TTT....",
+          "....T....."
+        ],
+        "hold": "L"
+      },
+      "OS": {
+        "success": false,
+        "commands": [
+          [
+            "Left",
+            "SD",
+            "CW",
+            "Left",
+            "CCW",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ]
+        ],
+        "cells": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "IJ..OOSZZL",
+          "IJ.SS.JJLL",
+          ".JJ.SS.J..",
+          "...IIIIJ..",
+          "...TTT....",
+          "....T.....",
+          "....ZZ....",
+          "...ZZ.....",
+          "....OO....",
+          "....OO....",
+          "...SS.....",
+          "....SS...."
+        ],
+        "hold": "L"
+      },
+      "OZ": {
+        "success": false,
+        "commands": [
+          [
+            "Left",
+            "SD",
+            "CW",
+            "Left",
+            "CCW",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ]
+        ],
+        "cells": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "IJ..OOSZZL",
+          "IJ.SS.JJLL",
+          ".JJ.SS.J..",
+          "...IIIIJ..",
+          "...TTT....",
+          "....T.....",
+          "....ZZ....",
+          "...ZZ.....",
+          "....OO....",
+          "....OO....",
+          "....ZZ....",
+          "...ZZ....."
+        ],
+        "hold": "L"
+      },
+      "OJ": {
+        "success": true,
+        "commands": [
+          [
+            "Left",
+            "SD",
+            "CW",
+            "Left",
+            "CCW",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          [
+            "SD",
+            "Left",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "CCW",
+            "HD"
+          ],
+          [
+            "Rot180",
+            "HD"
+          ],
+          [
+            "Right",
+            "CW",
+            "HD"
+          ],
+          [
+            "Hold",
+            "CCW",
+            "HD"
+          ],
+          [
+            "Left",
+            "Left",
+            "Left",
+            "CW",
+            "Left",
+            "HD"
+          ]
+        ],
+        "cells": [
+          "JJJ.LZZJ..",
+          "JJILL.ZJ..",
+          "..I.......",
+          "..I.......",
+          "..I......."
+        ],
+        "hold": "O"
+      },
+      "OL": {
+        "success": false,
+        "commands": [
+          [
+            "Left",
+            "SD",
+            "CW",
+            "Left",
+            "CCW",
+            "SD",
+            "CW",
+            "HD"
+          ],
+          [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "Right",
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ],
+          [
+            "HD"
+          ]
+        ],
+        "cells": [
+          ".GGGGGGGGG",
+          "GGGG.GGGGG",
+          "GGGGG.GGGG",
+          "GGGG.GGGGG",
+          "GGG.GGGGGG",
+          "IJ..OOSZZL",
+          "IJ.SS.JJLL",
+          ".JJ.SS.J..",
+          "...IIIIJ..",
+          "...TTT....",
+          "....T.....",
+          "....ZZ....",
+          "...ZZ.....",
+          "....OO....",
+          "....OO....",
+          "...LLL....",
+          ".....L...."
+        ],
+        "hold": "L"
+      }
+    },
+    "states": 683,
+    "L": 2,
+    "U": 2,
+    "status": {
+      "OI": "FOUND",
+      "OO": "UNSAT",
+      "OT": "UNSAT",
+      "OS": "UNSAT",
+      "OZ": "UNSAT",
+      "OJ": "FOUND",
+      "OL": "UNSAT"
+    }
+  }
+}
