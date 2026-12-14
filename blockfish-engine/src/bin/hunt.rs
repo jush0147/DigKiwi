@@ -1,5 +1,5 @@
 //! Frozen BC-4, one CPU-only independent attempt per process.
-//! Usage: digkiwi-hunt SEED uniform|reject 161|full|audit [off|on|verify]
+//! Usage: digkiwi-hunt SEED uniform|reject 161|full|audit [off|on|verify] [root|world|margin]
 #[path = "../../examples/support/formal.rs"]
 mod formal;
 use block_stacker::{Config, Ruleset, Stacker};
@@ -59,8 +59,8 @@ fn main() {
     let start = prof::cpu_us();
     let args: Vec<_> = env::args().skip(1).collect();
     assert!(
-        matches!(args.len(), 3 | 4),
-        "SEED uniform|reject 161|full|audit [off|on|verify]"
+        matches!(args.len(), 3..=5),
+        "SEED uniform|reject 161|full|audit [off|on|verify] [root|world|margin]"
     );
     let seed = args[0].parse().unwrap();
     let reject = match args[1].as_str() {
@@ -105,15 +105,30 @@ fn main() {
     cfg.spatial_model = Some(Arc::new(model));
     let mut ai = FastAI::new(cfg);
     ai.set_landing_cache(cache);
+    use blockfish::ai::panel::Panel;
+    let panel = args.get(4).map(|name| match name.as_str() {
+        "root" => Panel::Root,
+        "world" => Panel::World,
+        "margin" => Panel::Margin,
+        _ => panic!("panel"),
+    });
+    ai.set_panel(panel);
     let mut st = game(seed, reject);
     let mut tracker = BagTracker::new();
     let (mut cleared, mut pieces, mut draws, mut reveal) = (0usize, 0usize, 0usize, 6usize);
     let mut prev = Vec::new();
     let mut first_tail = true;
-    println!(
-        "{}",
-        json!({"seed":args[0],"source":args[1],"cache":mode,"limit":limit,"audit":audit,"policy":"bc4-h10-b36-v1"})
-    );
+    let mut header = json!({"seed":args[0],"source":args[1],"cache":mode,"limit":limit,"audit":audit,"policy":"bc4-h10-b36-v1"});
+    if let Some(name) = args.get(4) {
+        header["panel"] = json!(name);
+        if name == "margin" {
+            header["policy"] = json!("bc4-h10-b36-m-v1");
+        }
+    }
+    println!("{}", header);
+    if let Some(m) = panel {
+        eprintln!("BC-4 panel {:?}", m);
+    }
     let status = loop {
         if st.is_top_out() {
             break "topout";
@@ -176,6 +191,18 @@ fn main() {
             rec["profile"] = json!(prof::finish(mv.nodes_evaluated));
             rec["nodes"] = json!(mv.nodes_evaluated);
             rec["top"] = json!(ai.last_top_candidates());
+            if panel.is_some() {
+                let fp = mv.best_place;
+                rec["panel"] = json!(ai.last_panel());
+                rec["selected"] = json!([
+                    blockfish::ai::fast::idx_to_color(fp.color_idx as usize).as_char(),
+                    fp.norm_i,
+                    fp.norm_j,
+                    fp.tf.2 as u8,
+                    fp.did_hold,
+                    mv.rating
+                ]);
+            }
             let mut keys = mv.inputs;
             assert_eq!(keys.pop(), Some(Input::HD));
             rec["path"] = json!(format!("{:?}", keys));

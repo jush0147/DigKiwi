@@ -7,6 +7,7 @@ use crate::{
 mod analysis;
 mod b_star;
 pub mod beam;
+pub mod panel;
 pub mod cheese_val;
 mod eval;
 pub mod fast;
@@ -147,6 +148,15 @@ impl FastAI {
     /// Opt in to single-decision geometry reuse. The default is off.
     pub fn set_landing_cache(&mut self, mode: LandingCache) {
         self.searcher.landing_cache = mode;
+    }
+
+    /// Select the optional formal 16-world panel and retain its scored rows.
+    pub fn set_panel(&mut self, mode: Option<panel::Panel>) {
+        self.searcher.panel = mode;
+    }
+
+    pub fn last_panel(&self) -> (&[panel::Row], Option<u16>) {
+        (&self.searcher.rows, self.searcher.selected)
     }
 
     pub fn reset_bag(&mut self) {

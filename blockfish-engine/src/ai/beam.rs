@@ -358,6 +358,9 @@ struct BoundChild {
 }
 
 pub struct BeamSearcher {
+    pub(super) panel: Option<super::panel::Panel>,
+    pub(super) rows: Vec<super::panel::Row>,
+    pub(super) selected: Option<u16>,
     #[cfg(feature = "zero-profile")]
     pub(super) direct_override: bool,
     fst: FastShapeTable,
@@ -407,6 +410,9 @@ pub(crate) fn panel_seed(base: u64, i: u64) -> u64 {
 impl BeamSearcher {
     pub fn new(shtb: &ShapeTable) -> Self {
         Self {
+            panel: None,
+            rows: Vec::new(),
+            selected: None,
             fst: FastShapeTable::from_shape_table(shtb),
             pgen: super::fast::landing::Generator::new(),
             landing_cache: super::LandingCache::Off,
@@ -501,6 +507,9 @@ impl BeamSearcher {
         ctx: GameContext,
         cfg: &BeamConfig,
     ) -> Option<BeamResult> {
+        self.rows.clear();
+        self.selected = None;
+        self.last_top.clear();
         self.pgen.begin(self.landing_cache);
         let result = self.search_inner(shtb, snapshot, ctx, cfg);
         self.pgen.finish();
@@ -1678,6 +1687,9 @@ impl BeamSearcher {
 
                 let width_fine = cfg.root_pimc_width.max(4);
                 let cvar_pct = cfg.root_pimc_cvar_pct.clamp(-100, 100);
+                let panel = self.panel;
+                let panel_places = panel.map(|_| self.root_places.clone()).unwrap_or_default();
+                let mut trace = Vec::new();
                 let mut evaluate = |ci: usize, start: usize, scores: &mut [i64]| {
                     let root_idx = candidates[ci].0;
                     let fp = self.root_places[root_idx as usize];
@@ -1754,36 +1766,67 @@ impl BeamSearcher {
                 }
                 let eval_k = fine_roots.len();
                 let mut pimc_scores = vec![0i64; eval_k];
-                for (ai, &(ci, _)) in fine_roots.iter().enumerate() {
-                    #[cfg(feature = "numeric-probe")]
-                    let root_idx = candidates[ci].0;
-                    let mut w_scores = [0i64; WORLD_CAP];
-                    let start = if staged {
-                        w_scores[..4].copy_from_slice(&pilots[ai]);
-                        4
-                    } else { 0 };
-                    evaluate(ci, start, &mut w_scores[start..w_cnt]);
-                    let sum_w = w_scores[..w_cnt].iter().sum::<i64>();
-                    let mean_sc = sum_w / (w_cnt as i64);
-                    #[cfg(feature = "numeric-probe")]
-                    super::numeric_probe::log_scores(root_idx, &w_scores[..w_cnt]);
-                    pimc_scores[ai] = if cvar_pct > 0 && w_cnt >= 4 {
-                        let tail_k = (w_cnt + 3) / 4;
-                        w_scores[..w_cnt].sort_unstable_by(|a, b| b.cmp(a));
-                        let tail_sum: i64 = w_scores[..tail_k].iter().sum();
-                        let tail_sc = tail_sum / (tail_k as i64);
-                        ((100 - cvar_pct) * mean_sc + cvar_pct * tail_sc) / 100
-                    } else if cvar_pct < 0 && w_cnt >= 4 {
-                        let p = -cvar_pct;
-                        let tail_k = (w_cnt + 3) / 4;
-                        w_scores[..w_cnt].sort_unstable_by(|a, b| a.cmp(b));
-                        let tail_sum: i64 = w_scores[..tail_k].iter().sum();
-                        let tail_sc = tail_sum / (tail_k as i64);
-                        ((100 - p) * mean_sc + p * tail_sc) / 100
-                    } else {
-                        mean_sc
-                    };
+                if let Some(mode) = panel {
+                    assert!(!staged && w_cnt == 16 && cvar_pct == 25 && cfg.root_pimc_weight_pct == 100);
+                    for &(ci, stage1) in &fine_roots {
+                        let root = candidates[ci].0;
+                        let fp = panel_places[root as usize];
+                        trace.push(super::panel::Row {
+                            root, stage1, action: (idx_to_color(fp.color_idx as usize).as_char(),
+                                fp.norm_i, fp.norm_j, fp.tf.2 as u8, fp.did_hold),
+                            scores: Vec::with_capacity(16), dropped: false, ranking: 0,
+                        });
+                    }
+                    if mode != super::panel::Panel::Root {
+                        super::panel::run(mode, &mut trace, |i, w| {
+                            let mut one = [0];
+                            evaluate(fine_roots[i].0, w, &mut one);
+                            one[0]
+                        });
+                        for (i, row) in trace.iter().enumerate() {
+                            pimc_scores[i] = row.ranking;
+                        }
+                    }
                 }
+                if matches!(panel, None | Some(super::panel::Panel::Root)) {
+                    for (ai, &(ci, _)) in fine_roots.iter().enumerate() {
+                        #[cfg(feature = "numeric-probe")]
+                        let root_idx = candidates[ci].0;
+                        let mut w_scores = [0i64; WORLD_CAP];
+                        let start = if staged {
+                            w_scores[..4].copy_from_slice(&pilots[ai]);
+                            4
+                        } else { 0 };
+                        evaluate(ci, start, &mut w_scores[start..w_cnt]);
+                        if panel.is_some() {
+                            trace[ai].scores.extend_from_slice(&w_scores[..w_cnt]);
+                        }
+                        let sum_w = w_scores[..w_cnt].iter().sum::<i64>();
+                        let mean_sc = sum_w / (w_cnt as i64);
+                        #[cfg(feature = "numeric-probe")]
+                        super::numeric_probe::log_scores(root_idx, &w_scores[..w_cnt]);
+                        pimc_scores[ai] = if cvar_pct > 0 && w_cnt >= 4 {
+                            let tail_k = (w_cnt + 3) / 4;
+                            w_scores[..w_cnt].sort_unstable_by(|a, b| b.cmp(a));
+                            let tail_sum: i64 = w_scores[..tail_k].iter().sum();
+                            let tail_sc = tail_sum / (tail_k as i64);
+                            ((100 - cvar_pct) * mean_sc + cvar_pct * tail_sc) / 100
+                        } else if cvar_pct < 0 && w_cnt >= 4 {
+                            let p = -cvar_pct;
+                            let tail_k = (w_cnt + 3) / 4;
+                            w_scores[..w_cnt].sort_unstable_by(|a, b| a.cmp(b));
+                            let tail_sum: i64 = w_scores[..tail_k].iter().sum();
+                            let tail_sc = tail_sum / (tail_k as i64);
+                            ((100 - p) * mean_sc + p * tail_sc) / 100
+                        } else {
+                            mean_sc
+                        };
+                    }
+                    for (i, row) in trace.iter_mut().enumerate() {
+                        row.ranking = pimc_scores[i];
+                    }
+                }
+                self.rows = trace;
 
                 // Phase 4B: Top-K 2-Ply Non-Clairvoyant Expectimax Rerank
                 // Eliminates step-2 Strategy Fusion by enforcing a shared a_2 across all W worlds:
@@ -2318,6 +2361,7 @@ impl BeamSearcher {
             if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
                 #[cfg(feature = "numeric-probe")]
                 super::numeric_probe::chosen(root_idx);
+                self.selected = Some(root_idx);
                 #[cfg(feature = "numeric-probe")]
                 if cfg.reuse>=2 { super::numeric_probe::memo_stats(self.memo.counts); }
                 return Some(BeamResult {
