@@ -1,0 +1,6 @@
+REGIME R1_d2_z1      : feas= 7/12 flips= 3/7 nodes=599 exits=287 max_kib=12.7 | M=1(B/M2=1.04x) M=2(B/M2=1.25x) M=4(M1=55.0ms M2=24.6ms B=15.7ms [build=14.4+eval4=1.3] | B vs M1=3.51x, B vs M2=1.57x)
+REGIME R2_d3_z1      : feas= 3/12 flips= 2/3 nodes=56 exits=18 max_kib=1.9 | M=1(B/M2=1.00x) M=2(B/M2=1.18x) M=4(M1=72.0ms M2=29.6ms B=19.4ms [build=19.2+eval4=0.1] | B vs M1=3.72x, B vs M2=1.53x)
+REGIME R3_d2_z2      : feas=10/12 flips= 5/10 nodes=18286 exits=10195 max_kib=508.4 | M=1(B/M2=0.99x) M=2(B/M2=1.18x) M=4(M1=2015.2ms M2=924.1ms B=599.7ms [build=556.6+eval4=43.1] | B vs M1=3.36x, B vs M2=1.54x)
+REGIME R4_d3_z2      : feas= 6/12 flips= 2/6 nodes=7481 exits=2594 max_kib=334.0 | M=1(B/M2=0.92x) M=2(B/M2=1.11x) M=4(M1=3159.3ms M2=1411.5ms B=948.4ms [build=937.0+eval4=11.4] | B vs M1=3.33x, B vs M2=1.49x)
+REGIME R5_d3_z1_1rev : feas= 3/12 flips= 2/3 nodes=265 exits=74 max_kib=8.0 | M=1(B/M2=1.03x) M=2(B/M2=1.27x) M=4(M1=103.7ms M2=36.7ms B=21.3ms [build=21.0+eval4=0.4] | B vs M1=4.86x, B vs M2=1.72x)
+DONE Direction B Minimal Experiment: mismatches=0 | Total Thread CPU=9.44s (0.0026 CPU-h) | Wall=9.56s | Peak RSS=19204 KiB
