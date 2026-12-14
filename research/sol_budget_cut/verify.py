@@ -22,8 +22,8 @@ def resource_margin(v):
     return min(rem,non_o-(n-locked_o))-v['r']
 
 
-def possible(v,depth):
-    slack=resource_margin(v)
+def possible(v,depth,allowance=None):
+    slack=resource_margin(v) if allowance is None else allowance
     if slack<0:
         return False,0
     g=v['g']

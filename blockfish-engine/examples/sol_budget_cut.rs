@@ -331,10 +331,16 @@ fn live(p: &Patterns, seed: u64, cut: bool, shadow: bool) -> Value {
     json!({"seed":seed,"cut":cut,"why":reason,"locks":locks,"r":r,"cpu_ns":cpu_ns()-cpu,
  "tail_ns":tail,"check_ns":check_cpu,"wall":start.elapsed().as_secs_f64(),"checks":checks,"log":log})
 }
+#[path = "support/sol_root.rs"]
+mod sol_root;
 fn main() {
     let p = Patterns::new(&FastShapeTable::jstris_180());
     let args: Vec<_> = std::env::args().collect();
     if args.len() == 3 {
+        if args[1] == "roots" {
+            println!("{}", sol_root::run(&p, args[2].parse().unwrap()));
+            return;
+        }
         assert!(matches!(args[2].as_str(), "cut" | "source" | "shadow"));
         println!(
             "{}",
