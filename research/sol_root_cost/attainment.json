@@ -1,0 +1,478 @@
+{
+  "13932002001": {
+    "lb": 1,
+    "inc_lb": 2,
+    "stats": {
+      "geometry": 25,
+      "keys": 11
+    },
+    "status": "FOUND",
+    "path": [
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "Right",
+        "CCW",
+        "Rot180",
+        "Right",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "SD",
+        "Right",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "SD",
+        "CW",
+        "HD"
+      ],
+      [
+        "Left",
+        "CCW",
+        "HD"
+      ]
+    ],
+    "cpu": 0.019780043999999997
+  },
+  "13932002002": {
+    "lb": 2,
+    "inc_lb": 3,
+    "stats": {
+      "geometry": 28,
+      "keys": 6
+    },
+    "status": "FOUND",
+    "path": [
+      [
+        "Right",
+        "HD"
+      ],
+      [
+        "SD",
+        "CW",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "SD",
+        "Right",
+        "Right",
+        "CCW",
+        "HD"
+      ],
+      [
+        "SD",
+        "CW",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ]
+    ],
+    "cpu": 0.010410387000000021
+  },
+  "13932002005": {
+    "lb": 1,
+    "inc_lb": 2,
+    "stats": {
+      "geometry": 6,
+      "keys": 6
+    },
+    "status": "FOUND",
+    "path": [
+      [
+        "Hold",
+        "CW",
+        "CW",
+        "CW",
+        "Left",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Right",
+        "SD",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "SD",
+        "Left",
+        "CW",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Left",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "HD"
+      ]
+    ],
+    "cpu": 0.015963109000000003
+  },
+  "13932002006": {
+    "lb": 1,
+    "inc_lb": 2,
+    "stats": {
+      "geometry": 17,
+      "keys": 6
+    },
+    "status": "FOUND",
+    "path": [
+      [
+        "CW",
+        "CW",
+        "Right",
+        "CW",
+        "Right",
+        "Right",
+        "CCW",
+        "HD"
+      ],
+      [
+        "SD",
+        "Left",
+        "Left",
+        "CW",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "SD",
+        "Right",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Left",
+        "SD",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "SD",
+        "Left",
+        "CW",
+        "HD"
+      ]
+    ],
+    "cpu": 0.010434872999999983
+  },
+  "13932002008": {
+    "lb": 0,
+    "inc_lb": 1,
+    "stats": {
+      "geometry": 10,
+      "keys": 6
+    },
+    "status": "FOUND",
+    "path": [
+      [
+        "CW",
+        "CW",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "Left",
+        "Left",
+        "Left",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "Left",
+        "HD"
+      ]
+    ],
+    "cpu": 0.010603678000000005
+  },
+  "13932002011": {
+    "lb": 2,
+    "inc_lb": 3,
+    "stats": {
+      "geometry": 41,
+      "keys": 6
+    },
+    "status": "FOUND",
+    "path": [
+      [
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "CCW",
+        "HD"
+      ],
+      [
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "Left",
+        "CW",
+        "HD"
+      ],
+      [
+        "SD",
+        "Left",
+        "Left",
+        "CW",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "HD"
+      ]
+    ],
+    "cpu": 0.010859545999999998
+  },
+  "13932002012": {
+    "lb": 1,
+    "inc_lb": 2,
+    "stats": {
+      "geometry": 26,
+      "keys": 7
+    },
+    "status": "FOUND",
+    "path": [
+      [
+        "CW",
+        "CW",
+        "Left",
+        "HD"
+      ],
+      [
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "Left",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "SD",
+        "Left",
+        "CW",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ]
+    ],
+    "cpu": 0.011989984000000009
+  },
+  "13932002014": {
+    "lb": 1,
+    "inc_lb": 2,
+    "stats": {
+      "geometry": 52,
+      "keys": 6
+    },
+    "status": "FOUND",
+    "path": [
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "Rot180",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "CW",
+        "SD",
+        "Right",
+        "HD"
+      ],
+      [
+        "Left",
+        "Left",
+        "CCW",
+        "SD",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "CCW",
+        "SD",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ]
+    ],
+    "cpu": 0.007857643000000025
+  },
+  "13932002015": {
+    "lb": 1,
+    "inc_lb": 2,
+    "stats": {
+      "geometry": 12,
+      "keys": 6
+    },
+    "status": "FOUND",
+    "path": [
+      [
+        "CW",
+        "CW",
+        "CW",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "SD",
+        "Left",
+        "CW",
+        "HD"
+      ],
+      [
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "SD",
+        "Left",
+        "Left",
+        "Left",
+        "CW",
+        "HD"
+      ],
+      [
+        "SD",
+        "CCW",
+        "Right",
+        "Right",
+        "HD"
+      ]
+    ],
+    "cpu": 0.014059356000000023
+  }
+}
