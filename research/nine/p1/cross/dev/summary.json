@@ -1,0 +1,3966 @@
+[
+ {
+  "id": 1,
+  "g": 5,
+  "n": 194,
+  "r": 5,
+  "w": -38,
+  "status": {
+   "TZ": "FOUND",
+   "ZT": "FOUND"
+  },
+  "denom": 2,
+  "finite_U": 2,
+  "first": {
+   "nodes": {
+    "": [
+     "Hold",
+     "Right",
+     "Right",
+     "CW",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    "T": [
+     "Hold",
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    "TZ": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "Z": [
+     "Hold",
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    "ZT": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ]
+   },
+   "events": [
+    "TZ",
+    "ZT"
+   ],
+   "L": 2,
+   "fallback": "HD each turn from missing observation until finish or lock 8, zero credit"
+  },
+  "two": {
+   "nodes": {
+    "": [
+     "Hold",
+     "Right",
+     "Right",
+     "CW",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    "T": [
+     "Hold",
+     "CW",
+     "CW",
+     "Left",
+     "Left",
+     "CW",
+     "HD"
+    ],
+    "TZ": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "Z": [
+     "Hold",
+     "CW",
+     "CW",
+     "Left",
+     "Left",
+     "CW",
+     "HD"
+    ],
+    "ZT": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ]
+   },
+   "events": [
+    "TZ",
+    "ZT"
+   ],
+   "L": 2,
+   "fallback": "HD each turn from missing observation until finish or lock 8, zero credit"
+  },
+  "search": {
+   "name": "dev-1",
+   "pick": 26,
+   "roots": [
+    26
+   ],
+   "absent": [],
+   "shortlist": [],
+   "samples": 0,
+   "matched": 0,
+   "miss": 0,
+   "cuts": 0
+  }
+ },
+ {
+  "id": 2,
+  "g": 6,
+  "n": 16,
+  "r": 92,
+  "w": 53,
+  "status": {
+   "IO": "UNSAT",
+   "IT": "FOUND",
+   "IZ": "FOUND",
+   "IJ": "FOUND",
+   "OI": "UNSAT",
+   "OT": "UNSAT",
+   "OZ": "UNSAT",
+   "OJ": "UNSAT",
+   "TI": "UNSAT",
+   "TO": "UNSAT",
+   "TZ": "UNSAT",
+   "TJ": "UNSAT",
+   "ZI": "UNSAT",
+   "ZO": "UNSAT",
+   "ZT": "UNSAT",
+   "ZJ": "UNSAT",
+   "JI": "UNSAT",
+   "JO": "UNSAT",
+   "JT": "UNSAT",
+   "JZ": "UNSAT"
+  },
+  "denom": 20,
+  "finite_U": 3,
+  "first": {
+   "nodes": {
+    "": [
+     "CW",
+     "CW",
+     "CW",
+     "HD"
+    ],
+    "I": [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    "IT": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "SD",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ]
+    ],
+    "IZ": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "SD",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "IJ": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "SD",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ]
+    ]
+   },
+   "events": [
+    "IT",
+    "IZ",
+    "IJ"
+   ],
+   "L": 3,
+   "fallback": "HD each turn from missing observation until finish or lock 8, zero credit"
+  },
+  "two": {
+   "nodes": {
+    "": [
+     "CW",
+     "CW",
+     "CW",
+     "HD"
+    ],
+    "I": [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    "IT": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "SD",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ]
+    ],
+    "IZ": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "SD",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "IJ": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "SD",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ]
+    ]
+   },
+   "events": [
+    "IT",
+    "IZ",
+    "IJ"
+   ],
+   "L": 3,
+   "fallback": "HD each turn from missing observation until finish or lock 8, zero credit"
+  },
+  "search": {
+   "name": "dev-2",
+   "pick": 5,
+   "roots": [
+    5
+   ],
+   "absent": [],
+   "shortlist": [
+    5
+   ],
+   "samples": 30,
+   "matched": 4,
+   "miss": 0,
+   "cuts": 0
+  }
+ },
+ {
+  "id": 3,
+  "g": 6,
+  "n": 193,
+  "r": 6,
+  "w": -38,
+  "status": {
+   "OT": "UNSAT",
+   "OL": "UNSAT",
+   "TO": "UNSAT",
+   "TL": "UNSAT",
+   "LO": "UNSAT",
+   "LT": "UNSAT"
+  },
+  "denom": 6,
+  "finite_U": 0
+ },
+ {
+  "id": 4,
+  "g": 6,
+  "n": 28,
+  "r": 84,
+  "w": 49,
+  "status": {
+   "IO": "UNSAT",
+   "IT": "FOUND",
+   "IS": "FOUND",
+   "IZ": "UNSAT",
+   "IJ": "UNSAT",
+   "IL": "FOUND",
+   "OI": "UNSAT",
+   "OT": "UNSAT",
+   "OS": "UNSAT",
+   "OZ": "UNSAT",
+   "OJ": "UNSAT",
+   "OL": "UNSAT",
+   "TI": "FOUND",
+   "TO": "UNSAT",
+   "TS": "UNSAT",
+   "TZ": "UNSAT",
+   "TJ": "UNSAT",
+   "TL": "UNSAT",
+   "SI": "FOUND",
+   "SO": "UNSAT",
+   "ST": "UNSAT",
+   "SZ": "UNSAT",
+   "SJ": "UNSAT",
+   "SL": "UNSAT",
+   "ZI": "UNSAT",
+   "ZO": "UNSAT",
+   "ZT": "UNSAT",
+   "ZS": "UNSAT",
+   "ZJ": "UNSAT",
+   "ZL": "UNSAT",
+   "JI": "FOUND",
+   "JO": "UNSAT",
+   "JT": "UNSAT",
+   "JS": "UNSAT",
+   "JZ": "UNSAT",
+   "JL": "UNSAT",
+   "LI": "FOUND",
+   "LO": "UNSAT",
+   "LT": "UNSAT",
+   "LS": "UNSAT",
+   "LZ": "UNSAT",
+   "LJ": "UNSAT"
+  },
+  "denom": 42,
+  "finite_U": 7,
+  "first": {
+   "nodes": {
+    "": [
+     "Hold",
+     "CW",
+     "CW",
+     "Left",
+     "Left",
+     "CCW",
+     "Left",
+     "Rot180",
+     "HD"
+    ],
+    "T": [
+     "Left",
+     "Left",
+     "HD"
+    ],
+    "TI": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "S": [
+     "Left",
+     "Left",
+     "HD"
+    ],
+    "SI": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "J": [
+     "Left",
+     "Left",
+     "HD"
+    ],
+    "JI": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "L": [
+     "Left",
+     "Left",
+     "HD"
+    ],
+    "LI": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ]
+   },
+   "events": [
+    "TI",
+    "SI",
+    "JI",
+    "LI"
+   ],
+   "L": 4,
+   "fallback": "HD each turn from missing observation until finish or lock 8, zero credit"
+  },
+  "two": {
+   "nodes": {
+    "": [
+     "Hold",
+     "CW",
+     "CW",
+     "Left",
+     "Left",
+     "CCW",
+     "Left",
+     "Rot180",
+     "HD"
+    ],
+    "J": [
+     "Left",
+     "Left",
+     "HD"
+    ],
+    "JI": [
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "L": [
+     "Left",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    "S": [
+     "Left",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    "T": [
+     "Left",
+     "Left",
+     "Left",
+     "HD"
+    ]
+   },
+   "events": [
+    "JI"
+   ],
+   "L": 1,
+   "fallback": "HD each turn from missing observation until finish or lock 8, zero credit"
+  },
+  "search": {
+   "name": "dev-4",
+   "pick": 42,
+   "roots": [
+    15,
+    42
+   ],
+   "absent": [],
+   "shortlist": [
+    15,
+    42
+   ],
+   "samples": 30,
+   "matched": 4,
+   "miss": 0,
+   "cuts": 0
+  },
+  "alternative": {
+   "nodes": {
+    "": [
+     "Left",
+     "Left",
+     "Rot180",
+     "HD"
+    ],
+    "I": [
+     "Left",
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    "IT": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "SD",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "SD",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "IS": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "SD",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "SD",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "IL": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "SD",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "SD",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ]
+    ]
+   },
+   "events": [
+    "IT",
+    "IS",
+    "IL"
+   ],
+   "L": 3,
+   "fallback": "HD each turn from missing observation until finish or lock 8, zero credit"
+  },
+  "first_U": 4,
+  "two_U": 1
+ },
+ {
+  "id": 5,
+  "g": 6,
+  "n": 197,
+  "r": 6,
+  "w": -42,
+  "status": {
+   "OT": "UNSAT",
+   "OS": "UNSAT",
+   "OZ": "UNSAT",
+   "OJ": "UNSAT",
+   "OL": "UNSAT",
+   "TO": "UNSAT",
+   "TS": "UNSAT",
+   "TZ": "UNSAT",
+   "TJ": "UNSAT",
+   "TL": "UNSAT",
+   "SO": "UNSAT",
+   "ST": "UNSAT",
+   "SZ": "UNSAT",
+   "SJ": "UNSAT",
+   "SL": "UNSAT",
+   "ZO": "UNSAT",
+   "ZT": "UNSAT",
+   "ZS": "UNSAT",
+   "ZJ": "UNSAT",
+   "ZL": "UNSAT",
+   "JO": "UNSAT",
+   "JT": "UNSAT",
+   "JS": "UNSAT",
+   "JZ": "UNSAT",
+   "JL": "UNSAT",
+   "LO": "UNSAT",
+   "LT": "UNSAT",
+   "LS": "UNSAT",
+   "LZ": "UNSAT",
+   "LJ": "UNSAT"
+  },
+  "denom": 30,
+  "finite_U": 0
+ },
+ {
+  "id": 6,
+  "g": 6,
+  "n": 13,
+  "r": 93,
+  "w": 55,
+  "status": {
+   "JI": "UNSAT",
+   "JO": "UNSAT",
+   "JT": "UNSAT",
+   "JS": "UNSAT",
+   "JZ": "UNSAT",
+   "JJ": "UNSAT",
+   "JL": "UNSAT"
+  },
+  "denom": 7,
+  "finite_U": 0
+ },
+ {
+  "id": 7,
+  "g": 6,
+  "n": 194,
+  "r": 6,
+  "w": -39,
+  "status": {
+   "OJ": "UNSAT",
+   "JO": "UNSAT"
+  },
+  "denom": 2,
+  "finite_U": 0
+ },
+ {
+  "id": 8,
+  "g": 6,
+  "n": 5,
+  "r": 97,
+  "w": 59,
+  "status": {
+   "TS": "UNSAT",
+   "ST": "UNSAT"
+  },
+  "denom": 2,
+  "finite_U": 0
+ },
+ {
+  "id": 9,
+  "g": 6,
+  "n": 192,
+  "r": 6,
+  "w": -37,
+  "status": {
+   "IO": "UNSAT",
+   "IT": "UNSAT",
+   "IS": "UNSAT",
+   "OI": "UNSAT",
+   "OT": "UNSAT",
+   "OS": "UNSAT",
+   "TI": "UNSAT",
+   "TO": "UNSAT",
+   "TS": "UNSAT",
+   "SI": "UNSAT",
+   "SO": "UNSAT",
+   "ST": "UNSAT"
+  },
+  "denom": 12,
+  "finite_U": 0
+ },
+ {
+  "id": 10,
+  "g": 6,
+  "n": 15,
+  "r": 92,
+  "w": 54,
+  "status": {
+   "IO": "UNSAT",
+   "IT": "UNSAT",
+   "IZ": "UNSAT",
+   "IJ": "UNSAT",
+   "IL": "UNSAT",
+   "OI": "UNSAT",
+   "OT": "UNSAT",
+   "OZ": "UNSAT",
+   "OJ": "UNSAT",
+   "OL": "UNSAT",
+   "TI": "UNSAT",
+   "TO": "UNSAT",
+   "TZ": "UNSAT",
+   "TJ": "UNSAT",
+   "TL": "UNSAT",
+   "ZI": "UNSAT",
+   "ZO": "UNSAT",
+   "ZT": "UNSAT",
+   "ZJ": "UNSAT",
+   "ZL": "UNSAT",
+   "JI": "UNSAT",
+   "JO": "UNSAT",
+   "JT": "UNSAT",
+   "JZ": "UNSAT",
+   "JL": "UNSAT",
+   "LI": "UNSAT",
+   "LO": "UNSAT",
+   "LT": "UNSAT",
+   "LZ": "UNSAT",
+   "LJ": "UNSAT"
+  },
+  "denom": 30,
+  "finite_U": 0
+ },
+ {
+  "id": 11,
+  "g": 6,
+  "n": 194,
+  "r": 6,
+  "w": -39,
+  "status": {
+   "IT": "UNSAT",
+   "TI": "UNSAT"
+  },
+  "denom": 2,
+  "finite_U": 0
+ },
+ {
+  "id": 12,
+  "g": 6,
+  "n": 24,
+  "r": 87,
+  "w": 50,
+  "status": {
+   "IT": "UNSAT",
+   "IS": "UNSAT",
+   "IZ": "UNSAT",
+   "TI": "UNSAT",
+   "TS": "UNSAT",
+   "TZ": "UNSAT",
+   "SI": "UNSAT",
+   "ST": "UNSAT",
+   "SZ": "UNSAT",
+   "ZI": "UNSAT",
+   "ZT": "UNSAT",
+   "ZS": "UNSAT"
+  },
+  "denom": 12,
+  "finite_U": 0
+ },
+ {
+  "id": 13,
+  "g": 6,
+  "n": 196,
+  "r": 6,
+  "w": -41,
+  "status": {
+   "IO": "UNSAT",
+   "IT": "UNSAT",
+   "IS": "UNSAT",
+   "IZ": "UNSAT",
+   "IJ": "UNSAT",
+   "IL": "UNSAT",
+   "OI": "UNSAT",
+   "OT": "UNSAT",
+   "OS": "UNSAT",
+   "OZ": "UNSAT",
+   "OJ": "UNSAT",
+   "OL": "UNSAT",
+   "TI": "UNSAT",
+   "TO": "UNSAT",
+   "TS": "UNSAT",
+   "TZ": "UNSAT",
+   "TJ": "UNSAT",
+   "TL": "UNSAT",
+   "SI": "UNSAT",
+   "SO": "UNSAT",
+   "ST": "UNSAT",
+   "SZ": "UNSAT",
+   "SJ": "UNSAT",
+   "SL": "UNSAT",
+   "ZI": "UNSAT",
+   "ZO": "UNSAT",
+   "ZT": "UNSAT",
+   "ZS": "UNSAT",
+   "ZJ": "UNSAT",
+   "ZL": "UNSAT",
+   "JI": "UNSAT",
+   "JO": "UNSAT",
+   "JT": "UNSAT",
+   "JS": "UNSAT",
+   "JZ": "UNSAT",
+   "JL": "UNSAT",
+   "LI": "UNSAT",
+   "LO": "UNSAT",
+   "LT": "UNSAT",
+   "LS": "UNSAT",
+   "LZ": "UNSAT",
+   "LJ": "UNSAT"
+  },
+  "denom": 42,
+  "finite_U": 0
+ },
+ {
+  "id": 14,
+  "g": 6,
+  "n": 37,
+  "r": 81,
+  "w": 43,
+  "status": {
+   "IO": "UNSAT",
+   "IS": "UNSAT",
+   "IZ": "UNSAT",
+   "IJ": "UNSAT",
+   "OI": "UNSAT",
+   "OS": "UNSAT",
+   "OZ": "UNSAT",
+   "OJ": "UNSAT",
+   "SI": "UNSAT",
+   "SO": "UNSAT",
+   "SZ": "UNSAT",
+   "SJ": "UNSAT",
+   "ZI": "UNSAT",
+   "ZO": "UNSAT",
+   "ZS": "UNSAT",
+   "ZJ": "UNSAT",
+   "JI": "UNSAT",
+   "JO": "UNSAT",
+   "JS": "UNSAT",
+   "JZ": "UNSAT"
+  },
+  "denom": 20,
+  "finite_U": 0
+ },
+ {
+  "id": 15,
+  "g": 6,
+  "n": 197,
+  "r": 6,
+  "w": -42,
+  "status": {
+   "IT": "UNSAT",
+   "IS": "UNSAT",
+   "IZ": "UNSAT",
+   "IJ": "FOUND",
+   "IL": "UNSAT",
+   "TI": "FOUND",
+   "TS": "UNSAT",
+   "TZ": "UNSAT",
+   "TJ": "FOUND",
+   "TL": "UNSAT",
+   "SI": "FOUND",
+   "ST": "UNSAT",
+   "SZ": "UNSAT",
+   "SJ": "FOUND",
+   "SL": "UNSAT",
+   "ZI": "FOUND",
+   "ZT": "UNSAT",
+   "ZS": "UNSAT",
+   "ZJ": "FOUND",
+   "ZL": "UNSAT",
+   "JI": "FOUND",
+   "JT": "UNSAT",
+   "JS": "UNSAT",
+   "JZ": "UNSAT",
+   "JL": "UNSAT",
+   "LI": "FOUND",
+   "LT": "UNSAT",
+   "LS": "UNSAT",
+   "LZ": "UNSAT",
+   "LJ": "FOUND"
+  },
+  "denom": 30,
+  "finite_U": 10,
+  "first": {
+   "nodes": {
+    "": [
+     "Hold",
+     "CW",
+     "CW",
+     "HD"
+    ],
+    "I": [
+     "Left",
+     "Left",
+     "Left",
+     "Rot180",
+     "HD"
+    ],
+    "IJ": [
+     [
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "Left",
+      "HD"
+     ]
+    ],
+    "T": [
+     "Left",
+     "Left",
+     "Left",
+     "Rot180",
+     "HD"
+    ],
+    "TI": [
+     [
+      "CCW",
+      "HD"
+     ],
+     [
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "SD",
+      "CCW",
+      "SD",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "SD",
+      "CW",
+      "HD"
+     ]
+    ],
+    "TJ": [
+     [
+      "CCW",
+      "HD"
+     ],
+     [
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "SD",
+      "CCW",
+      "SD",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "Left",
+      "HD"
+     ]
+    ],
+    "S": [
+     "Left",
+     "Left",
+     "Left",
+     "Rot180",
+     "HD"
+    ],
+    "SI": [
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "SD",
+      "CW",
+      "HD"
+     ]
+    ],
+    "SJ": [
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "Left",
+      "HD"
+     ]
+    ],
+    "Z": [
+     "Left",
+     "Left",
+     "Left",
+     "Rot180",
+     "HD"
+    ],
+    "ZI": [
+     [
+      "CCW",
+      "HD"
+     ],
+     [
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "SD",
+      "Left",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "SD",
+      "CW",
+      "HD"
+     ]
+    ],
+    "ZJ": [
+     [
+      "CCW",
+      "HD"
+     ],
+     [
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "SD",
+      "Left",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "Left",
+      "HD"
+     ]
+    ],
+    "J": [
+     "Left",
+     "Left",
+     "Left",
+     "Rot180",
+     "HD"
+    ],
+    "JI": [
+     [
+      "CCW",
+      "HD"
+     ],
+     [
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "CW",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "SD",
+      "CW",
+      "HD"
+     ]
+    ],
+    "L": [
+     "Left",
+     "Left",
+     "Left",
+     "Rot180",
+     "HD"
+    ],
+    "LI": [
+     [
+      "HD"
+     ],
+     [
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "Left",
+      "HD"
+     ]
+    ],
+    "LJ": [
+     [
+      "HD"
+     ],
+     [
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "Left",
+      "HD"
+     ]
+    ]
+   },
+   "events": [
+    "IJ",
+    "TI",
+    "TJ",
+    "SI",
+    "SJ",
+    "ZI",
+    "ZJ",
+    "JI",
+    "LI",
+    "LJ"
+   ],
+   "L": 10,
+   "fallback": "HD each turn from missing observation until finish or lock 8, zero credit"
+  },
+  "two": {
+   "nodes": {
+    "": [
+     "Hold",
+     "CW",
+     "CW",
+     "HD"
+    ],
+    "I": [
+     "CW",
+     "CW",
+     "Left",
+     "Left",
+     "CW",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    "IJ": [
+     [
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "Left",
+      "HD"
+     ]
+    ],
+    "T": [
+     "CW",
+     "CW",
+     "Left",
+     "Left",
+     "CW",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    "TI": [
+     [
+      "CCW",
+      "HD"
+     ],
+     [
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "SD",
+      "CCW",
+      "SD",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "SD",
+      "CW",
+      "HD"
+     ]
+    ],
+    "TJ": [
+     [
+      "CCW",
+      "HD"
+     ],
+     [
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "SD",
+      "CCW",
+      "SD",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "Left",
+      "HD"
+     ]
+    ],
+    "S": [
+     "CW",
+     "CW",
+     "Left",
+     "Left",
+     "CW",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    "SI": [
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "SD",
+      "CW",
+      "HD"
+     ]
+    ],
+    "SJ": [
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Right",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "Left",
+      "HD"
+     ]
+    ],
+    "Z": [
+     "CW",
+     "CW",
+     "Left",
+     "Left",
+     "CW",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    "ZI": [
+     [
+      "CCW",
+      "HD"
+     ],
+     [
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "SD",
+      "Left",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "SD",
+      "CW",
+      "HD"
+     ]
+    ],
+    "ZJ": [
+     [
+      "CCW",
+      "HD"
+     ],
+     [
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "SD",
+      "Left",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "Left",
+      "HD"
+     ]
+    ],
+    "J": [
+     "CW",
+     "CW",
+     "Left",
+     "Left",
+     "CW",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    "JI": [
+     [
+      "CCW",
+      "HD"
+     ],
+     [
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "CW",
+      "CW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "SD",
+      "CW",
+      "HD"
+     ]
+    ],
+    "L": [
+     "CW",
+     "CW",
+     "Left",
+     "Left",
+     "CW",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    "LI": [
+     [
+      "HD"
+     ],
+     [
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "Left",
+      "HD"
+     ]
+    ],
+    "LJ": [
+     [
+      "HD"
+     ],
+     [
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "Left",
+      "HD"
+     ]
+    ]
+   },
+   "events": [
+    "IJ",
+    "TI",
+    "TJ",
+    "SI",
+    "SJ",
+    "ZI",
+    "ZJ",
+    "JI",
+    "LI",
+    "LJ"
+   ],
+   "L": 10,
+   "fallback": "HD each turn from missing observation until finish or lock 8, zero credit"
+  },
+  "search": {
+   "name": "dev-15",
+   "pick": 30,
+   "roots": [
+    30
+   ],
+   "absent": [],
+   "shortlist": [
+    30
+   ],
+   "samples": 30,
+   "matched": 4,
+   "miss": 0,
+   "cuts": 0
+  }
+ },
+ {
+  "id": 16,
+  "g": 6,
+  "n": 4,
+  "r": 97,
+  "w": 60,
+  "status": {
+   "IZ": "UNSAT",
+   "IL": "UNSAT",
+   "ZI": "UNSAT",
+   "ZL": "UNSAT",
+   "LI": "UNSAT",
+   "LZ": "UNSAT"
+  },
+  "denom": 6,
+  "finite_U": 0
+ },
+ {
+  "id": 17,
+  "g": 4,
+  "n": 197,
+  "r": 4,
+  "w": -40,
+  "status": {
+   "IO": "FOUND",
+   "IT": "FOUND",
+   "IZ": "FOUND",
+   "IJ": "FOUND",
+   "IL": "FOUND",
+   "OI": "UNKNOWN",
+   "OT": "UNKNOWN",
+   "OZ": "UNKNOWN",
+   "OJ": "UNKNOWN",
+   "OL": "UNKNOWN",
+   "TI": "UNKNOWN",
+   "TO": "UNKNOWN",
+   "TZ": "UNKNOWN",
+   "TJ": "UNKNOWN",
+   "TL": "UNKNOWN",
+   "ZI": "UNKNOWN",
+   "ZO": "UNKNOWN",
+   "ZT": "UNKNOWN",
+   "ZJ": "UNKNOWN",
+   "ZL": "UNKNOWN",
+   "JI": "FOUND",
+   "JO": "FOUND",
+   "JT": "FOUND",
+   "JZ": "FOUND",
+   "JL": "FOUND",
+   "LI": "UNKNOWN",
+   "LO": "UNKNOWN",
+   "LT": "UNKNOWN",
+   "LZ": "UNKNOWN",
+   "LJ": "UNKNOWN"
+  },
+  "denom": 30,
+  "finite_U": 30,
+  "first": {
+   "nodes": {
+    "": [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "HD"
+    ],
+    "I": [
+     "CW",
+     "HD"
+    ],
+    "IO": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "IT": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "IZ": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "IJ": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "IL": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "J": [
+     "CW",
+     "HD"
+    ],
+    "JI": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ]
+    ],
+    "JO": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ]
+    ],
+    "JT": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ]
+    ],
+    "JZ": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ]
+    ],
+    "JL": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ]
+    ]
+   },
+   "events": [
+    "IO",
+    "IT",
+    "IZ",
+    "IJ",
+    "IL",
+    "JI",
+    "JO",
+    "JT",
+    "JZ",
+    "JL"
+   ],
+   "L": 10,
+   "fallback": "HD each turn from missing observation until finish or lock 8, zero credit"
+  },
+  "two": {
+   "nodes": {
+    "": [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "HD"
+    ],
+    "I": [
+     "CW",
+     "CW",
+     "Right",
+     "CW",
+     "Right",
+     "Rot180",
+     "Right",
+     "Right",
+     "HD"
+    ],
+    "IO": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "IT": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "IZ": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "IJ": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "IL": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ]
+    ],
+    "J": [
+     "CW",
+     "CW",
+     "Right",
+     "CW",
+     "Right",
+     "Rot180",
+     "Right",
+     "Right",
+     "HD"
+    ],
+    "JI": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ]
+    ],
+    "JO": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ]
+    ],
+    "JT": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ]
+    ],
+    "JZ": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ]
+    ],
+    "JL": [
+     [
+      "Left",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "HD"
+     ],
+     [
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+     ]
+    ]
+   },
+   "events": [
+    "IO",
+    "IT",
+    "IZ",
+    "IJ",
+    "IL",
+    "JI",
+    "JO",
+    "JT",
+    "JZ",
+    "JL"
+   ],
+   "L": 10,
+   "fallback": "HD each turn from missing observation until finish or lock 8, zero credit"
+  },
+  "search": {
+   "name": "dev-17",
+   "pick": 0,
+   "roots": [
+    0
+   ],
+   "absent": [],
+   "shortlist": [
+    0
+   ],
+   "samples": 30,
+   "matched": 10,
+   "miss": 0,
+   "cuts": 0
+  }
+ },
+ {
+  "id": 18,
+  "g": 6,
+  "n": 11,
+  "r": 93,
+  "w": 57,
+  "status": {
+   "OZ": "FOUND",
+   "OL": "FOUND",
+   "ZO": "FOUND",
+   "ZL": "FOUND",
+   "LO": "FOUND",
+   "LZ": "FOUND"
+  },
+  "denom": 6,
+  "finite_U": 6,
+  "first": {
+   "nodes": {
+    "": [
+     "Hold",
+     "CW",
+     "CW",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "CCW",
+     "HD"
+    ],
+    "O": [
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    "OZ": [
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "OL": [
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "Z": [
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    "ZO": [
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "ZL": [
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "L": [
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    "LO": [
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "LZ": [
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ]
+   },
+   "events": [
+    "OZ",
+    "OL",
+    "ZO",
+    "ZL",
+    "LO",
+    "LZ"
+   ],
+   "L": 6,
+   "fallback": "HD each turn from missing observation until finish or lock 8, zero credit"
+  },
+  "two": {
+   "nodes": {
+    "": [
+     "Hold",
+     "CW",
+     "CW",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "CCW",
+     "HD"
+    ],
+    "O": [
+     "CW",
+     "CW",
+     "Right",
+     "CW",
+     "Rot180",
+     "Right",
+     "HD"
+    ],
+    "OZ": [
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "OL": [
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "Z": [
+     "CW",
+     "CW",
+     "Right",
+     "CW",
+     "Rot180",
+     "Right",
+     "HD"
+    ],
+    "ZO": [
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "ZL": [
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "L": [
+     "CW",
+     "CW",
+     "Right",
+     "CW",
+     "Rot180",
+     "Right",
+     "HD"
+    ],
+    "LO": [
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ],
+    "LZ": [
+     [
+      "Right",
+      "Right",
+      "Right",
+      "CCW",
+      "SD",
+      "Right",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Left",
+      "CW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Left",
+      "Left",
+      "CCW",
+      "HD"
+     ],
+     [
+      "Hold",
+      "Right",
+      "Right",
+      "CW",
+      "HD"
+     ]
+    ]
+   },
+   "events": [
+    "OZ",
+    "OL",
+    "ZO",
+    "ZL",
+    "LO",
+    "LZ"
+   ],
+   "L": 6,
+   "fallback": "HD each turn from missing observation until finish or lock 8, zero credit"
+  },
+  "search": {
+   "name": "dev-18",
+   "pick": 34,
+   "roots": [
+    34
+   ],
+   "absent": [],
+   "shortlist": [],
+   "samples": 0,
+   "matched": 0,
+   "miss": 0,
+   "cuts": 0
+  }
+ },
+ {
+  "id": 19,
+  "g": 6,
+  "n": 177,
+  "r": 6,
+  "w": -22,
+  "status": {
+   "IO": "UNSAT",
+   "IZ": "UNSAT",
+   "IJ": "UNSAT",
+   "IL": "UNSAT",
+   "OI": "UNSAT",
+   "OZ": "UNSAT",
+   "OJ": "UNSAT",
+   "OL": "UNSAT",
+   "ZI": "UNSAT",
+   "ZO": "UNSAT",
+   "ZJ": "UNSAT",
+   "ZL": "UNSAT",
+   "JI": "UNSAT",
+   "JO": "UNSAT",
+   "JZ": "UNSAT",
+   "JL": "UNSAT",
+   "LI": "UNSAT",
+   "LO": "UNSAT",
+   "LZ": "UNSAT",
+   "LJ": "UNSAT"
+  },
+  "denom": 20,
+  "finite_U": 0
+ },
+ {
+  "id": 20,
+  "g": 6,
+  "n": 17,
+  "r": 90,
+  "w": 54,
+  "status": {
+   "IO": "UNSAT",
+   "IZ": "UNSAT",
+   "IL": "UNSAT",
+   "OI": "UNSAT",
+   "OZ": "UNSAT",
+   "OL": "UNSAT",
+   "ZI": "UNSAT",
+   "ZO": "UNSAT",
+   "ZL": "UNSAT",
+   "LI": "UNSAT",
+   "LO": "UNSAT",
+   "LZ": "UNSAT"
+  },
+  "denom": 12,
+  "finite_U": 0
+ },
+ {
+  "id": 21,
+  "g": 6,
+  "n": 187,
+  "r": 6,
+  "w": -32,
+  "status": {
+   "SL": "UNSAT",
+   "LS": "UNSAT"
+  },
+  "denom": 2,
+  "finite_U": 0
+ },
+ {
+  "id": 22,
+  "g": 6,
+  "n": 7,
+  "r": 96,
+  "w": 58,
+  "status": {
+   "IO": "UNSAT",
+   "IT": "UNSAT",
+   "IS": "UNSAT",
+   "IZ": "UNSAT",
+   "IJ": "UNSAT",
+   "IL": "UNSAT",
+   "OI": "UNSAT",
+   "OT": "UNSAT",
+   "OS": "UNSAT",
+   "OZ": "UNSAT",
+   "OJ": "UNSAT",
+   "OL": "UNSAT",
+   "TI": "UNSAT",
+   "TO": "UNSAT",
+   "TS": "UNSAT",
+   "TZ": "UNSAT",
+   "TJ": "UNSAT",
+   "TL": "UNSAT",
+   "SI": "UNSAT",
+   "SO": "UNSAT",
+   "ST": "UNSAT",
+   "SZ": "UNSAT",
+   "SJ": "UNSAT",
+   "SL": "UNSAT",
+   "ZI": "UNSAT",
+   "ZO": "UNSAT",
+   "ZT": "UNSAT",
+   "ZS": "UNSAT",
+   "ZJ": "UNSAT",
+   "ZL": "UNSAT",
+   "JI": "UNSAT",
+   "JO": "UNSAT",
+   "JT": "UNSAT",
+   "JS": "UNSAT",
+   "JZ": "UNSAT",
+   "JL": "UNSAT",
+   "LI": "UNSAT",
+   "LO": "UNSAT",
+   "LT": "UNSAT",
+   "LS": "UNSAT",
+   "LZ": "UNSAT",
+   "LJ": "UNSAT"
+  },
+  "denom": 42,
+  "finite_U": 0
+ },
+ {
+  "id": 23,
+  "g": 6,
+  "n": 182,
+  "r": 6,
+  "w": -27,
+  "status": {
+   "IO": "UNSAT",
+   "IT": "UNSAT",
+   "IS": "UNSAT",
+   "IZ": "UNSAT",
+   "IJ": "UNSAT",
+   "IL": "UNSAT",
+   "OI": "UNSAT",
+   "OT": "UNSAT",
+   "OS": "UNSAT",
+   "OZ": "UNSAT",
+   "OJ": "UNSAT",
+   "OL": "UNSAT",
+   "TI": "UNSAT",
+   "TO": "UNSAT",
+   "TS": "UNSAT",
+   "TZ": "UNSAT",
+   "TJ": "UNSAT",
+   "TL": "UNSAT",
+   "SI": "UNSAT",
+   "SO": "UNSAT",
+   "ST": "UNSAT",
+   "SZ": "UNSAT",
+   "SJ": "UNSAT",
+   "SL": "UNSAT",
+   "ZI": "UNSAT",
+   "ZO": "UNSAT",
+   "ZT": "UNSAT",
+   "ZS": "UNSAT",
+   "ZJ": "UNSAT",
+   "ZL": "UNSAT",
+   "JI": "UNSAT",
+   "JO": "UNSAT",
+   "JT": "UNSAT",
+   "JS": "UNSAT",
+   "JZ": "UNSAT",
+   "JL": "UNSAT",
+   "LI": "UNSAT",
+   "LO": "UNSAT",
+   "LT": "UNSAT",
+   "LS": "UNSAT",
+   "LZ": "UNSAT",
+   "LJ": "UNSAT"
+  },
+  "denom": 42,
+  "finite_U": 0
+ },
+ {
+  "id": 24,
+  "g": 6,
+  "n": 3,
+  "r": 97,
+  "w": 61,
+  "status": {
+   "IT": "UNSAT",
+   "IS": "UNSAT",
+   "IL": "UNSAT",
+   "TI": "UNSAT",
+   "TS": "UNSAT",
+   "TL": "UNSAT",
+   "SI": "UNSAT",
+   "ST": "UNSAT",
+   "SL": "UNSAT",
+   "LI": "UNSAT",
+   "LT": "UNSAT",
+   "LS": "UNSAT"
+  },
+  "denom": 12,
+  "finite_U": 0
+ }
+]
