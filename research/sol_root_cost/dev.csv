@@ -1,0 +1,3 @@
+seed,trigger,eligible,n,r,slack,rank,L0,L1,control,strict,Z6,D6,Z12,D12,Z18,D18,altD12,altD18,altD6,altZ12,altZ18,altZ6,baseD12,baseD18,baseD6,baseZ12,baseZ18,baseZ6,ctrlD12,ctrlD18,ctrlD6,ctrlZ12,ctrlZ18,ctrlZ6,vs_control_D12,vs_control_D18,vs_control_D6,vs_control_Z12,vs_control_Z18,vs_control_Z6
+13932001001,1,16,28,87,28,2,2,1,True,0,0.75,-0.75,0.5,-0.75,0.25,-0.25,5.25,8.75,1.5,4.75,6.75,3.5,6.0,9.0,2.25,4.25,6.5,2.75,5.25,8.0,1.75,4.75,7.5,3.25,0.0,0.75,-0.25,0.0,-0.75,0.25
+13932001002,0,42,,,,,,,,,0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,
