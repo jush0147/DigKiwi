@@ -1,0 +1,90 @@
+[
+  {
+    "image": "0934f54cbe11f5fdeb89b692a536ea92ef599bf662ed1fa454c0a1c7a9ab0e7d",
+    "source": "uniform",
+    "limit": "161",
+    "cache": "off",
+    "n": 2,
+    "statuses": {
+      "excluded": 2
+    },
+    "finished": {},
+    "cpu_s": 1116.4131889999999,
+    "cpu_per_attempt": 558.2065944999999,
+    "tail_count_bounds": {
+      "161": [
+        0,
+        0
+      ],
+      "165": [
+        0,
+        2
+      ],
+      "170": [
+        0,
+        2
+      ],
+      "175": [
+        0,
+        2
+      ],
+      "180": [
+        0,
+        2
+      ],
+      "185": [
+        0,
+        2
+      ],
+      "190": [
+        0,
+        2
+      ]
+    },
+    "observed_hits_per_cpu_hour": 0.0
+  },
+  {
+    "image": "0934f54cbe11f5fdeb89b692a536ea92ef599bf662ed1fa454c0a1c7a9ab0e7d",
+    "source": "uniform",
+    "limit": "161",
+    "cache": "on",
+    "n": 2,
+    "statuses": {
+      "excluded": 2
+    },
+    "finished": {},
+    "cpu_s": 1065.0981270000002,
+    "cpu_per_attempt": 532.5490635000001,
+    "tail_count_bounds": {
+      "161": [
+        0,
+        0
+      ],
+      "165": [
+        0,
+        2
+      ],
+      "170": [
+        0,
+        2
+      ],
+      "175": [
+        0,
+        2
+      ],
+      "180": [
+        0,
+        2
+      ],
+      "185": [
+        0,
+        2
+      ],
+      "190": [
+        0,
+        2
+      ]
+    },
+    "observed_hits_per_cpu_hour": 0.0
+  }
+]

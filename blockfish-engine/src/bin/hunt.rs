@@ -200,3 +200,58 @@ fn main() {
         json!({"status":status,"pieces":pieces,"cleared":cleared,"cpu_us":prof::cpu_us()-start})
     );
 }
+
+#[cfg(test)]
+mod tests {
+    // Unit tests for the legal-source bound and first-bag switch.
+    use super::*;
+    #[test]
+    fn source_kernel() {
+        let mut bad = [0; 2];
+        for seed in 0..2048 {
+            let mut rows = Vec::new();
+            for (j, reject) in [false, true].iter().enumerate() {
+                let st = game(seed, *reject);
+                let snap = st.snapshot().unwrap();
+                let q: Vec<char> = snap.queue.iter().map(|c| c.as_char()).collect();
+                assert_eq!(q.len(), 6);
+                assert_eq!(q.iter().collect::<std::collections::HashSet<_>>().len(), 6);
+                bad[j] += usize::from(matches!(&q[..2], ['S', 'Z'] | ['Z', 'S']));
+                rows.push(st.matrix().collect::<Vec<_>>());
+            }
+            assert_eq!(rows[0], rows[1]);
+        }
+        println!("initial SZ/ZS across 2048 seeds {:?}", bad);
+        assert!(bad[0] > 0 && bad[1] == 0);
+    }
+    #[test]
+    fn residual_supply() {
+        // Independent enumeration of each possible position for the O in the
+        // residual bag, assuming every later bag places its O last.
+        for mask in 1..128u8 {
+            let count = mask.count_ones() as usize;
+            for held in [None, Some('O'), Some('T')] {
+                for b in 0..=161 {
+                    let visible = ['I', 'O', 'S', 'T', 'Z', 'J'];
+                    let best = (0..count)
+                        .map(|pos| {
+                            let mut seq = visible.to_vec();
+                            for k in 0..count {
+                                seq.push(if mask & 2 != 0 && k == pos { 'O' } else { 'T' });
+                            }
+                            let source = seq.into_iter().chain("IJLSTZO".chars().cycle());
+                            held.into_iter()
+                                .chain(source)
+                                .take(b + 1)
+                                .filter(|&c| c != 'O')
+                                .count()
+                                .min(b)
+                        })
+                        .max()
+                        .unwrap();
+                    assert_eq!(best, supply(b, held, &visible, mask));
+                }
+            }
+        }
+    }
+}

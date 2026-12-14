@@ -18,8 +18,10 @@ def one(task):
     seed=json.loads(raw.splitlines()[0])['args'][0] if audit else str(int.from_bytes(
         hashlib.sha256(f'DigKiwi/A4/uniform/v1/{i}'.encode()).digest()[:8],'big'))
     arm='audit' if audit else '161'
-    stem=dst/f'{arm}-{i}-{mode}'
     kernel='reject' if audit else 'uniform'
+    execute(dst,exe,i,seed,kernel,arm,mode,raw).check_returncode()
+def execute(dst,exe,i,seed,kernel,arm,mode,raw=b''):
+    stem=dst/f'{arm}-{i}-{mode}'
     start=time.monotonic()
     before=resource.getrusage(resource.RUSAGE_CHILDREN)
     p=subprocess.run(['prlimit','--cpu=1500:1500','--as=2147483648:2147483648','--',
@@ -30,8 +32,8 @@ def one(task):
         peak_kib=u.ru_maxrss)
     stem.with_suffix('.json').write_text(json.dumps(job)+'\n')
     stem.with_suffix('.gz').write_bytes(gzip.compress(p.stdout,mtime=0))
-    p.check_returncode()
-    print(job,flush=True)
+    print(job,file=sys.stderr,flush=True)
+    return p
 def check(audit):
     for i in range(2):
         for mode in ('off','verify' if audit else 'on'):
