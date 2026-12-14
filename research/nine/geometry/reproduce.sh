@@ -20,3 +20,5 @@ for split in dev test; do
     python3 "$work/run.py" "$bin" "$split" pairs cache
     python3 "$work/compare.py" "$split"
 done
+python3 "$work/entries.py"
+python3 "$work/meter.py" boundaries bash "$d/check.sh" "$bin" >"$work/boundaries.json"
