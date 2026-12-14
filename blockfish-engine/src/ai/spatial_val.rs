@@ -1,3 +1,8 @@
+#[cfg(feature = "ordered-bc4")]
+#[path = "ordered.rs"]
+mod ordered;
+#[cfg(feature = "ordered-bc4")]
+pub use ordered::Ordered;
 use super::{fast::FastBoard, fast_eval::fast_piece_estimate_ex};
 use std::fs::File;
 use std::io::{BufRead, BufReader, BufWriter, Write};
@@ -1182,6 +1187,8 @@ pub fn extract_spatial_features_ex(
 /// Output is predicted expected remaining pieces until finishing all garbage (lower is better).
 #[derive(Clone, Debug)]
 pub struct SpatialValueModel {
+    #[cfg(feature = "ordered-bc4")]
+    pub ordered: Ordered,
     pub dense_mean: [f32; DENSE_DIM],
     pub dense_inv_std: [f32; DENSE_DIM],
     pub lin_bias: f32,
@@ -1216,6 +1223,8 @@ pub struct SpatialValueModel {
 impl Default for SpatialValueModel {
     fn default() -> Self {
         Self {
+            #[cfg(feature = "ordered-bc4")]
+            ordered: Ordered::Off,
             dense_mean: [0.0; DENSE_DIM],
             dense_inv_std: [1.0; DENSE_DIM],
             lin_bias: 0.0,
@@ -1344,6 +1353,21 @@ impl SpatialValueModel {
     ) -> f32 {
         #[cfg(feature = "research-profile")]
         super::search_profile::count_mlp();
+        #[cfg(feature = "ordered-bc4")]
+        if self.ordered.hidden() && self.fast_ready && self.has_mlp
+            && self.active_h1 == 64 && self.active_h2 == 32
+        {
+            let out = self.ordered_hidden(active_bits, dense, lin);
+            if self.ordered.verify() {
+                assert_eq!(out.to_bits(), self.original_hidden(active_bits, dense, lin).to_bits());
+            }
+            return out;
+        }
+        self.original_hidden(active_bits, dense, lin)
+    }
+
+    #[inline]
+    fn original_hidden(&self, active_bits: &[u16], dense: &[f32; DENSE_DIM], lin: f32) -> f32 {
         debug_assert!(self.fast_ready && self.has_mlp);
         let ah1 = self.active_h1;
         let ah2 = self.active_h2;
@@ -1492,6 +1516,19 @@ impl SpatialValueModel {
     ) -> f32 {
         #[cfg(feature = "research-profile")]
         super::search_profile::count_linear();
+        #[cfg(feature = "ordered-bc4")]
+        if self.ordered.linear() && self.fast_ready {
+            let out = self.ordered_linear(active_bits, dense);
+            if self.ordered.verify() {
+                assert_eq!(out.to_bits(), self.original_linear(active_bits, dense).to_bits());
+            }
+            return out;
+        }
+        self.original_linear(active_bits, dense)
+    }
+
+    #[inline]
+    fn original_linear(&self, active_bits: &[u16], dense: &[f32; DENSE_DIM]) -> f32 {
         let mut lin = if self.fast_ready { self.fast_lin_bias } else { self.lin_bias };
         for &bit in active_bits {
             lin += self.lin_sparse[bit as usize];

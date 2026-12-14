@@ -37,6 +37,7 @@ race = ["block-stacker", "argh", "signal-hook"]
 service = ["protos", "pretty_env_logger"]
 slow-tests = []
 research-profile = ["libc"]
+ordered-bc4 = []
 
 [dependencies]
 thiserror = "1.0"
@@ -56,3 +57,7 @@ optional = true
 
 [build-dependencies]
 protoc-rust = { version = "2.20", optional = true }
+
+[[example]]
+name = "sol_ordered"
+required-features = ["block-stacker", "research-profile"]
