@@ -1,0 +1,128 @@
+[
+ {
+  "name": "13462831001",
+  "N": 12,
+  "chosen_U": 11,
+  "witness_U": 12,
+  "witness_L": 12,
+  "chosen": [
+   "Hold",
+   "CW",
+   "CW",
+   "Left",
+   "CW",
+   "HD"
+  ],
+  "witness": [
+   "Hold",
+   "Left",
+   "Rot180",
+   "HD"
+  ]
+ },
+ {
+  "name": "13462831112",
+  "N": 30,
+  "chosen_U": 23,
+  "witness_U": 23,
+  "witness_L": 23,
+  "chosen": [
+   "Hold",
+   "Right",
+   "CW",
+   "Rot180",
+   "CCW",
+   "Right",
+   "CW",
+   "Rot180",
+   "HD"
+  ],
+  "witness": [
+   "Hold",
+   "Right",
+   "Right",
+   "CW",
+   "HD"
+  ]
+ },
+ {
+  "name": "13718432007",
+  "N": 7,
+  "chosen_U": 4,
+  "witness_U": 4,
+  "witness_L": 4,
+  "chosen": [
+   "Hold",
+   "CW",
+   "CW",
+   "Right",
+   "CCW",
+   "Rot180",
+   "Right",
+   "CCW",
+   "Right",
+   "CW",
+   "HD"
+  ],
+  "witness": [
+   "Hold",
+   "Right",
+   "Right",
+   "Right",
+   "Right",
+   "CCW",
+   "Right",
+   "HD"
+  ]
+ },
+ {
+  "name": "13718432008",
+  "N": 42,
+  "chosen_U": 40,
+  "witness_U": 40,
+  "witness_L": 40,
+  "chosen": [
+   "CW",
+   "CW",
+   "Left",
+   "CCW",
+   "SD",
+   "CCW",
+   "HD"
+  ],
+  "witness": [
+   "Hold",
+   "CCW",
+   "HD"
+  ]
+ },
+ {
+  "name": "13762741001",
+  "N": 20,
+  "chosen_U": 10,
+  "witness_U": 14,
+  "witness_L": 13,
+  "chosen": [
+   "Hold",
+   "CW",
+   "CW",
+   "Left",
+   "Left",
+   "CW",
+   "Rot180",
+   "Left",
+   "CW",
+   "CW",
+   "HD"
+  ],
+  "witness": [
+   "Hold",
+   "Left",
+   "Left",
+   "Left",
+   "CW",
+   "Left",
+   "HD"
+  ]
+ }
+]

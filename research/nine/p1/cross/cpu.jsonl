@@ -1,0 +1,15 @@
+{"job": "neon-build", "status": 0, "cpu_s": 63.440746, "wall_s": 34.21497547499985, "max_child_kib": 241520}
+{"job": "sol-verify", "status": 0, "cpu_s": 3.3377929999999996, "wall_s": 3.352314754999952, "max_child_kib": 23032}
+{"job": "audit", "status": 0, "cpu_s": 3.434089, "wall_s": 3.4390215749999697, "max_child_kib": 20500}
+{"job": "probe-build", "status": 0, "cpu_s": 44.230587, "wall_s": 44.163744766000036, "max_child_kib": 240000}
+{"job": "partial", "status": 0, "cpu_s": 1.324933, "wall_s": 1.313474849999693, "max_child_kib": 15052}
+{"job": "old-entries", "status": 0, "cpu_s": 51.531929999999996, "wall_s": 51.60896138899989, "max_child_kib": 13420}
+{"job": "bounds", "status": 0, "cpu_s": 4.169437, "wall_s": 4.1733812659999785, "max_child_kib": 19316}
+{"job": "rank", "status": 1, "cpu_s": 5.9669039999999995, "wall_s": 5.970220289000281, "max_child_kib": 10496}
+{"job": "rank-build", "status": 0, "cpu_s": 35.197708999999996, "wall_s": 35.24335366300011, "max_child_kib": 241908}
+{"job": "support", "status": 0, "cpu_s": 0.4946, "wall_s": 0.4848425549998865, "max_child_kib": 12160}
+{"job": "rank-final", "status": 0, "cpu_s": 4.9863729999999995, "wall_s": 4.979159978000098, "max_child_kib": 10368}
+{"job": "controls", "status": 0, "cpu_s": 11.250143, "wall_s": 11.250661601000047, "max_child_kib": 10240}
+{"job": "checks", "status": 1, "cpu_s": 0.04238, "wall_s": 0.04263095300029818, "max_child_kib": 11116}
+{"job": "checks-id", "status": 0, "cpu_s": 0.106487, "wall_s": 0.10698454500015941, "max_child_kib": 12276}
+{"job": "reproduce", "status": 0, "cpu_s": 2.963092, "wall_s": 2.9430974350002543, "max_child_kib": 22964}
