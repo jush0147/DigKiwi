@@ -1,5 +1,7 @@
 # Nine 在兩個落點間猶豫時，換一手能省幾顆？
 
+> [P1 證書範圍更新](../p1/README.md)　舊 SD 負證未涵蓋逐格下降。第 19 題的 5/14 差距請以新覆核的規則與條件政策為準。
+
 [設定](PLAN.md) · [上輪 32 個完整 9L 開局](../layers/README.md) · [同分對局](observed.csv) · [重抽後續](future.csv) · [接近但不同分](near.csv) · [統計](summary.json)
 
 ## 完全同分

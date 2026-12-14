@@ -1,5 +1,7 @@
 # DigKiwi 第六次獨立研究｜Nine 的九列能力能遷移到百列嗎？
 
+> [P1 證書範圍更新](nine/p1/README.md)　第 19 題已另補逐格下降負證。route_bank 的 40 筆與 scale 的 28 筆物理最短認證仍限舊動作集合。
+
 **交給 GPT-6 Pro 的證據報告與審查委託** · 2026-12-13 · 繁體中文
 [程式與資料快照](https://github.com/jush0147/DigKiwi/tree/feee28c9637e5cc93218b793c549c29e7961ffe7/) `feee28c9637e5cc93218b793c549c29e7961ffe7` · 分支 `research/astra-codex-local-experts` · 獨立起點 `bfc1867`
 
