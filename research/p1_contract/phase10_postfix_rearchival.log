@@ -1,0 +1,3 @@
+Generated 200 instances (+ 4 uncaptured natcap: [(129, "legal_4_6l", 5, 640010), (137, "legal_4_6l", 6, 640018), (139, "legal_4_6l", 6, 640020), (143, "legal_4_6l", 6, 640024)]) in 343.40s thread CPU (174.41s wall)
+DONE Phase 10 Post-Fix Re-Archival: 200 solved + 4 uncaptured natcap = 204 total
+Thread CPU Accounting: gen=343.40s exact=120.65s bc4(offline)=335.88s TOTAL=799.92s (0.2222 CPU-h) | wall=406.61s | peak_rss=239288 KiB

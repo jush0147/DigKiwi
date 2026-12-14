@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "digkiwi.p1.cert.v1",
+  "title": "DigKiwi P1 Shared Certificate & Case Exchange Contract (v1)",
+  "description": "Cross-branch FOUND / UNSAT / UNKNOWN certificate contract shared by Neon (geometry/physics contract), Astra (Nine search-loss audit), and Sol (independent checker & conditional policy). Strictly distinguishes finite-window certificates, continuous-refill segments, and full 100L record success.",
+  "type": "object",
+  "required": [
+    "schema",
+    "case_id",
+    "suite",
+    "category",
+    "ruleset",
+    "bc4_sha256",
+    "g_vis",
+    "cap_h",
+    "has_hold",
+    "k_window",
+    "r_true",
+    "w_true",
+    "status",
+    "substatus",
+    "proof_scope",
+    "lb_src",
+    "lb_cert",
+    "stacker_replay",
+    "ceiling_touched",
+    "bfs_overflow",
+    "nodes_expanded",
+    "tt_hits",
+    "max_tt",
+    "geom_unreach_hits",
+    "dp_us",
+    "exact_cpu_us",
+    "peak_rss_kib"
+  ],
+  "properties": {
+    "schema": { "const": "digkiwi.p1.cert.v1" },
+    "case_id": { "type": "string" },
+    "suite": { "type": "string" },
+    "category": { "type": "string" },
+    "ruleset": {
+      "type": "string",
+      "description": "Official ruleset identifier (jstris_100l_180_official: Jstris SRS + 180° kicks, §2.1 refill, §2.2 rounded hole kernel, §2.3 first-bag SZ/ZS rejection + independent RNGs, §2.4 20x10 visible matrix + 1-row y=20 deadline)."
+    },
+    "bc4_sha256": { "type": "string" },
+    "g_vis": { "type": "integer", "minimum": 0, "maximum": 9 },
+    "cap_h": { "type": "integer", "minimum": 0, "maximum": 20 },
+    "has_hold": { "type": "boolean" },
+    "k_window": { "type": "integer", "minimum": 1 },
+    "r_true": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "w_true": { "type": "integer", "minimum": 0 },
+    "status": {
+      "type": "string",
+      "enum": ["FOUND", "UNSAT", "UNKNOWN"]
+    },
+    "substatus": {
+      "type": "string",
+      "enum": [
+        "CERT_OPTIMAL_FOUND",
+        "FOUND_SUBCEILING",
+        "PROVED_UNSAT_LB_SRC",
+        "PROVED_UNSAT_PHYS_1ROW",
+        "UNKNOWN_CPU_LIMIT",
+        "UNKNOWN_TT_LIMIT",
+        "UNKNOWN_CEILING_BOUNDARY",
+        "UNKNOWN_BFS_BOUNDS_OVERFLOW",
+        "UNKNOWN_SD_ONLY_RECONSTRUCT_GAP",
+        "UNKNOWN_RULE_DOMAIN_OUT_OF_SCOPE",
+        "UNKNOWN_STACKER_REPLAY_MISMATCH"
+      ]
+    },
+    "proof_scope": {
+      "type": "string",
+      "description": "Exact soundness domain proved or checked (e.g. PHYS_ATOMIC_1ROW_SUBCEILING_NO_CEILING_CONTACT_NO_BFS_OVERFLOW, LB_SRC_DISTINCT_ADJ_HOLES_EXACT_FINITE_WINDOW)."
+    },
+    "unknown_reason": {
+      "type": ["string", "null"]
+    },
+    "lb_src": { "type": "integer", "minimum": 0 },
+    "lb_cert": { "type": "integer", "minimum": 0 },
+    "u_exact": { "type": ["integer", "null"], "minimum": 0 },
+    "stacker_replay": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "NA_UNSAT", "NA_UNKNOWN"]
+    },
+    "ceiling_touched": { "type": "boolean" },
+    "bfs_overflow": { "type": "boolean" },
+    "nodes_expanded": { "type": "integer", "minimum": 0 },
+    "tt_hits": { "type": "integer", "minimum": 0 },
+    "max_tt": { "type": "integer", "minimum": 0 },
+    "geom_unreach_hits": { "type": "integer", "minimum": 0 },
+    "dp_us": { "type": "integer", "minimum": 0 },
+    "exact_cpu_us": { "type": "integer", "minimum": 0 },
+    "peak_rss_kib": { "type": "integer", "minimum": 0 },
+    "witness_inputs": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": ["L", "R", "CW", "CCW", "180", "SD", "HD", "HOLD"]
+        }
+      }
+    }
+  }
+}
