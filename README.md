@@ -7,11 +7,35 @@
 
 ---
 
+## BC-4 weight experiment
+
+This branch keeps the published M5005 weights in `models/spatial_bc4_m5005.txt`. The fixed-version `digkiwi` CLI, replay regression and batch workflow still use that checksum. The candidate in `models/spatial_bc4.txt` targets the CPU-only Jstris simulator in the separate research runner.
+
+Six linear weights were adjusted by hand. They score blocks above the first two garbage holes, pieces that can dig without covering the next hole, and the risk of covering a nearby hole. No training or changes to the runner were involved.
+
+On seed `1234567`, the 161-piece check excluded the original weights at 124 locks with 67 digs. It excluded the candidate at 130 locks with 71 digs. That left 29 garbage rows with at most 28 usable non-O pieces. These are early stops. Use `full` in place of `161` to measure the finishing count.
+
+To reproduce from the branch root, use a fresh worktree. The runner embeds the model, so copy the weights before compiling.
+
+```bash
+runner="$(mktemp -d)"
+git fetch origin research/astra-codex-local-experts
+git worktree add --detach "$runner" 7945702d43f4b29890558455e2d4617ab03c709b
+cp models/spatial_bc4.txt "$runner/models/spatial_bc4.txt"
+(
+  cd "$runner" || exit 1
+  export RUSTFLAGS='-C target-cpu=x86-64-v3'
+  cargo build --locked --release -p blockfish --features block-stacker,zero-profile --bin digkiwi-hunt &&
+  ./target/release/digkiwi-hunt 1234567 uniform 161 on margin > attempt.jsonl &&
+  tail -n 2 attempt.jsonl
+)
+```
+
 ## Benchmark Highlights (5,005 Legal Games, Local Simulation)
 
 > **Scope & Transparency**: All results below are from **local legal simulation** using `block-stacker` (`support/guideline.json`, Guideline SRS, `p=5` previews, 100L cheese `min_h=4, max_h=9`, PRNG `rand_pcg::Pcg64Mcg::seed_from_u64(seed)`). They are **not** Jstris official leaderboard runs and do not claim to break the official Jstris world record.
 
-Pinned baseline: **BC-4 (`models/spatial_bc4.txt`)**, originally evaluated at commit `939cb506` across 5 calibration seeds (`101..=105`) and 5,000 official seeds (`100001..=105000`):
+Pinned baseline: **BC-4 (`models/spatial_bc4_m5005.txt`)**, originally evaluated at commit `939cb506` across 5 calibration seeds (`101..=105`) and 5,000 official seeds (`100001..=105000`):
 
 | Metric | Result (`N = 5,005`) |
 |---|---:|
@@ -43,7 +67,7 @@ DigKiwi runs **100% on CPU** with **zero Python, PyTorch, CUDA, or external infe
    - **Stage 1**: Legal root move generation (`FastPlaceGen` + SRS kicks + Hold) and beam pre-screening (`beam_width=80, max_per_root=16`).
    - **Stage 2**: 8-ply, 16-world Perfect-Information Monte Carlo (PIMC) search (`W=16, H=8, B=28, CVaR=+25`) using Common Random Numbers (CRN) across candidate root moves, stratified 7-bag piece completion beyond the legal `p=5` horizon, and simulated cheese garbage spawning (`min_h=4, max_h=9`).
    - **Endgame Solver**: Exact full-visibility endgame search once all remaining garbage rows are visible on the board.
-2. **BC-4 Spatial Value Network (`blockfish-engine/src/ai/spatial_val.rs`, `models/spatial_bc4.txt`)**:
+2. **BC-4 Spatial Value Network (`blockfish-engine/src/ai/spatial_val.rs`, `models/spatial_bc4_m5005.txt`)**:
    - Compact pure-Rust `64×32` Spatial MLP evaluated directly on bitboard features with fast pre-folded weights (`prepare_fast()`).
    - Model integrity is enforced at startup via built-in FIPS 180-4 SHA-256 verification:
      `d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412`.
@@ -141,7 +165,8 @@ DigKiwi/
 ├── block-stacker/             # Deterministic Guideline SRS & 100L Cheese Race simulator
 ├── blockfish-client/          # Original Blockfish native SDL2 GUI client (digkiwi-client)
 ├── models/
-│   └── spatial_bc4.txt        # Pinned BC-4 Spatial MLP weights (SHA-256 verified)
+│   ├── spatial_bc4.txt        # BC-4 candidate for digkiwi-hunt
+│   └── spatial_bc4_m5005.txt  # Pinned BC-4 weights for the original benchmark
 ├── benchmarks/bc4_m5005/      # M5005 summary, provenance/checksums, and 168-piece PB replay
 ├── scripts/mass_legal/        # Batch aggregation, artifact collection, and replay determinism verifier
 ├── support/                   # Guideline ruleset JSON, themes, fonts, and test shape table

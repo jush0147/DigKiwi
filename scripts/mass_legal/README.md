@@ -1,6 +1,6 @@
 # BC-4 Mass Legal 100L Cheese Race Simulation Pipeline
 
-Completely isolated, fixed-version Monte Carlo simulation system for evaluating the verified BC-4 model (`models/spatial_bc4.txt`) with the `beam.rs` REAL FULL-MLP Legal `p=5` searcher across large sets of deterministic random seeds.
+Completely isolated, fixed-version Monte Carlo simulation system for evaluating the verified BC-4 model (`models/spatial_bc4_m5005.txt`) with the `beam.rs` REAL FULL-MLP Legal `p=5` searcher across large sets of deterministic random seeds.
 
 ## 1. Pinned Baseline & Integrity Locks
 
@@ -9,7 +9,7 @@ All runs verify these SHA-256 checksums before executing (and abort on any misma
 | Artifact | Path | Pinned Value |
 |---|---|---|
 | Baseline Git Commit | `rescue/independent-validation-20261116` (read-only) | `939cb506a2e5fb9e86f289b86a51162d05afbf2d` |
-| Model Weights | `models/spatial_bc4.txt` | `d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412` |
+| Model Weights | `models/spatial_bc4_m5005.txt` | `d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412` |
 | Search Engine | `blockfish-engine/src/ai/beam.rs` | `31ae4072dfe51ac9e3cd6aaed13bf329c028553a32af3384c7f6f116e99fb09f` |
 | Spatial Evaluator | `blockfish-engine/src/ai/spatial_val.rs` | `5cc76e71265aba86c065957e6f5226b9b676503e149ee92bf5e010a36e7077c1` |
 | Guideline Ruleset | `support/guideline.json` | `b196f65f0a1a748f2194c9b36a7006259a1cb0fa6ee5321f1fb9ef6197115c5e` |

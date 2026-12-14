@@ -89,7 +89,7 @@ jobs:
             fi
             echo "OK: $file ($actual)"
           }
-          check_sha "models/spatial_bc4.txt" "$PINNED_MODEL_SHA256"
+          check_sha "models/spatial_bc4_m5005.txt" "$PINNED_MODEL_SHA256"
           check_sha "blockfish-engine/src/ai/beam.rs" "$PINNED_BEAM_SHA256"
           check_sha "blockfish-engine/src/ai/spatial_val.rs" "$PINNED_SPATIAL_VAL_SHA256"
           check_sha "support/guideline.json" "$PINNED_GUIDELINE_SHA256"
@@ -171,7 +171,7 @@ jobs:
       - name: Verify pinned core files & model SHA-256
         run: |
           set -euo pipefail
-          echo "$PINNED_MODEL_SHA256  models/spatial_bc4.txt" | sha256sum -c -
+          echo "$PINNED_MODEL_SHA256  models/spatial_bc4_m5005.txt" | sha256sum -c -
           echo "$PINNED_BEAM_SHA256  blockfish-engine/src/ai/beam.rs" | sha256sum -c -
           echo "$PINNED_SPATIAL_VAL_SHA256  blockfish-engine/src/ai/spatial_val.rs" | sha256sum -c -
           echo "$PINNED_GUIDELINE_SHA256  support/guideline.json" | sha256sum -c -
@@ -270,7 +270,7 @@ jobs:
       - name: Verify pinned core files & model SHA-256
         run: |
           set -euo pipefail
-          echo "$PINNED_MODEL_SHA256  models/spatial_bc4.txt" | sha256sum -c -
+          echo "$PINNED_MODEL_SHA256  models/spatial_bc4_m5005.txt" | sha256sum -c -
           echo "$PINNED_BEAM_SHA256  blockfish-engine/src/ai/beam.rs" | sha256sum -c -
           echo "$PINNED_SPATIAL_VAL_SHA256  blockfish-engine/src/ai/spatial_val.rs" | sha256sum -c -
           echo "$PINNED_GUIDELINE_SHA256  support/guideline.json" | sha256sum -c -
@@ -342,7 +342,7 @@ jobs:
             ${PINNED_BASELINE_COMMIT}
 
           Pinned Core File SHA-256 Checksums:
-            ${PINNED_MODEL_SHA256}  models/spatial_bc4.txt
+            ${PINNED_MODEL_SHA256}  models/spatial_bc4_m5005.txt
             ${PINNED_BEAM_SHA256}  blockfish-engine/src/ai/beam.rs
             ${PINNED_SPATIAL_VAL_SHA256}  blockfish-engine/src/ai/spatial_val.rs
             ${PINNED_GUIDELINE_SHA256}  support/guideline.json

@@ -2,7 +2,7 @@
 //!
 //! Pinned configuration (read-only baseline from `rescue/independent-validation-20261116`):
 //! - Baseline commit: 939cb506a2e5fb9e86f289b86a51162d05afbf2d
-//! - Model: models/spatial_bc4.txt
+//! - Model: models/spatial_bc4_m5005.txt
 //! - Model SHA-256: d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412
 //! - Engine: blockfish-engine/src/ai/beam.rs (REAL FULL-MLP, w=16, h=8, b=28, cvar=25)
 //! - Legal rules: block-stacker Guideline SRS, p=5 previews, 100L cheese (min_h=4, max_h=9)
@@ -29,7 +29,7 @@ use std::time::Instant;
 const SCHEMA_VERSION: &str = "bc4_mass_legal_v1";
 const RECORD_TYPE: &str = "local_legal_sim_block_stacker";
 const PINNED_BASELINE_COMMIT: &str = "939cb506a2e5fb9e86f289b86a51162d05afbf2d";
-const PINNED_MODEL_NAME: &str = "models/spatial_bc4.txt";
+const PINNED_MODEL_NAME: &str = "models/spatial_bc4_m5005.txt";
 const PINNED_MODEL_SHA256: &str =
     "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412";
 
@@ -588,7 +588,7 @@ fn print_usage() {
   --manifest <path>         Optional shard manifest JSON path
   --replay-dir <dir>        Directory to save full replays for best games
   --replay-threshold <n>    Save full replay for any completed game <= n pieces (default: 176)
-  --model-path <path>       Path to spatial_bc4.txt (default: models/spatial_bc4.txt; SHA-256 verified)
+  --model-path <path>       Path to spatial_bc4_m5005.txt (default: models/spatial_bc4_m5005.txt; SHA-256 verified)
   --batch-id <str>          Batch identifier (default: local)
   --shard-id <usize>        Shard index (default: 0)
   --runner-job-id <str>     Runner / Job identifier
@@ -826,7 +826,7 @@ fn main() {
     let mut sm_val = SpatialValueModel::load_from_file(
         opts.model_path.to_str().expect("valid utf-8 model path"),
     )
-    .expect("load pinned spatial_bc4.txt");
+    .expect("load pinned spatial_bc4_m5005.txt");
     sm_val.prepare_fast();
     let cfg = build_pinned_beam_config(Arc::new(sm_val));
 
@@ -1020,7 +1020,7 @@ mod tests {
     fn test_digkiwi_bc4_search_parity_seed_102015_prefix() {
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
         let model_path = root.join(PINNED_MODEL_NAME);
-        let model_bytes = fs::read(&model_path).expect("read pinned spatial_bc4.txt");
+        let model_bytes = fs::read(&model_path).expect("read pinned spatial_bc4_m5005.txt");
         assert_eq!(sha256_hex(&model_bytes), PINNED_MODEL_SHA256);
 
         let replay_path = root.join("benchmarks/bc4_m5005/seed_102015_pcs_168.replay.json");

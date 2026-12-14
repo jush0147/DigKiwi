@@ -18,7 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-PINNED_MODEL_NAME = "models/spatial_bc4.txt"
+PINNED_MODEL_NAME = "models/spatial_bc4_m5005.txt"
 PINNED_MODEL_SHA256 = "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412"
 PINNED_BASELINE_COMMIT = "939cb506a2e5fb9e86f289b86a51162d05afbf2d"
 REQUIRED_SEARCH = {
