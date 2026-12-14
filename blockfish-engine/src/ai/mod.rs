@@ -163,6 +163,10 @@ impl FastAI {
         self.searcher.last_top_leaf_info()
     }
 
+    pub fn last_pimc_world_scores(&self) -> &[(i64, [i64; 24], usize)] {
+        self.searcher.last_pimc_world_scores()
+    }
+
     pub fn diverse_beam_leaves(
         &self,
         max_siblings: usize,

@@ -341,6 +341,7 @@ pub struct BeamSearcher {
     extra_math_roots: Vec<(u8, bool, u64)>,
     last_math_injected_count: usize,
     last_math_injected_won: bool,
+    last_pimc_world_scores: Vec<(i64, [i64; 24], usize)>,
 }
 
 impl BeamSearcher {
@@ -381,6 +382,7 @@ impl BeamSearcher {
             extra_math_roots: Vec::new(),
             last_math_injected_count: 0,
             last_math_injected_won: false,
+            last_pimc_world_scores: Vec::with_capacity(32),
         }
     }
 
@@ -416,6 +418,10 @@ impl BeamSearcher {
 
     pub fn last_search_stats(&self) -> (&'static str, usize, usize) {
         (self.last_branch, self.last_s1_nodes, self.last_pimc_nodes)
+    }
+
+    pub fn last_pimc_world_scores(&self) -> &[(i64, [i64; 24], usize)] {
+        &self.last_pimc_world_scores
     }
 
     pub fn diverse_beam_leaves(&self, max_siblings: usize) -> Vec<(FastBoard, Option<u8>, u16, u8)> {
@@ -1583,7 +1589,8 @@ impl BeamSearcher {
                 let mut pimc_scores = vec![0i64; eval_k];
                 let width_fine = cfg.root_pimc_width.max(4);
                 let cvar_pct = cfg.root_pimc_cvar_pct.clamp(-100, 100);
-                for (ai, &(ci, _)) in fine_roots.iter().enumerate() {
+                self.last_pimc_world_scores.clear();
+                for (ai, &(ci, s1_sc)) in fine_roots.iter().enumerate() {
                     let root_idx = candidates[ci].0;
                     let fp = self.root_places[root_idx as usize];
                     let mut sum_w: i64 = 0;
@@ -1613,6 +1620,7 @@ impl BeamSearcher {
                         sum_w += w_sc;
                         w_scores[w] = w_sc;
                     }
+                    self.last_pimc_world_scores.push((s1_sc, w_scores, w_cnt));
                     let mean_sc = sum_w / (w_cnt as i64);
                     pimc_scores[ai] = if cvar_pct > 0 && w_cnt >= 4 {
                         let tail_k = (w_cnt + 3) / 4;

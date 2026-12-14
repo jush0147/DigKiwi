@@ -1,0 +1,2 @@
+b968769be0e29b2676fdc592d7c16096135d7c42e3cc400a66854bd22b0b9b3d  research/dir_crn_bai/DIR_CRN_BAI_DIAG_REPORT.md
+9cd6f15812fae490b38b2c902ac961d2fd1468aa5ba06e29917e44c7c0e3d16b  research/dir_crn_bai/bai_diag_summary.txt

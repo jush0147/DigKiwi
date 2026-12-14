@@ -1,0 +1,14 @@
+=== Paired-CRN Best-Arm Identification (Racing) Diagnostic ===
+Games: 4 fresh Official Jstris 100L (2026140001..=2026140004, safe stop n+r>161)
+Total s1_plus_pimc turns: 150 | mean eval_k=7.65 (max=14) | PIMC node share=96.2% (S1=2605121 PIMC=66218630)
+Tight top-2 margin (<=50 pts after 16w): 69/150 (46.0%)
+  SH_4_8_top8_top4       | saved= 25.9% (1.35x) | agree=100.00% (nz_err=  0/150) | 16w_regret: mean= 0.00 p95=  0 max=   0
+  SH_4_8_top6_top3       | saved= 36.3% (1.57x) | agree=100.00% (nz_err=  0/150) | 16w_regret: mean= 0.00 p95=  0 max=   0
+  SH_4_8_top4_top2       | saved= 48.9% (1.96x) | agree=100.00% (nz_err=  0/150) | 16w_regret: mean= 0.00 p95=  0 max=   0
+  CRN_SE_4_8_t2.0_1.5    | saved= 62.8% (2.69x) | agree=99.33% (nz_err=  1/150) | 16w_regret: mean= 0.01 p95=  0 max=   1
+  CRN_SE_4_8_t1.5_1.2    | saved= 65.8% (2.92x) | agree=99.33% (nz_err=  1/150) | 16w_regret: mean= 0.01 p95=  0 max=   1
+  CRN_SE_4_8_t1.0_1.0    | saved= 68.5% (3.17x) | agree=96.67% (nz_err=  5/150) | 16w_regret: mean= 0.23 p95=  0 max=  16
+  CRN_M_4_8_300_150      | saved= 38.9% (1.64x) | agree=100.00% (nz_err=  0/150) | 16w_regret: mean= 0.00 p95=  0 max=   0
+  CRN_M_4_8_200_100      | saved= 50.8% (2.03x) | agree=100.00% (nz_err=  0/150) | 16w_regret: mean= 0.00 p95=  0 max=   0
+  CRN_M_4_8_120_60       | saved= 59.9% (2.49x) | agree=100.00% (nz_err=  0/150) | 16w_regret: mean= 0.00 p95=  0 max=   0
+Total Thread CPU: 742.05s (0.2061 CPU-h) | Wall: 433.21s | Peak RSS: 12356 KiB
