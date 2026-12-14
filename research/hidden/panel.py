@@ -2,7 +2,7 @@
 import gzip, json, os, shutil, subprocess, sys
 from hashlib import sha256
 from pathlib import Path
-from brain import make, FAMILIES, GAINS
+from brain import make, FAMILIES, GAINS, INPUTS
 from phase import TESTS, CUTS, make as phase_make
 from concurrent.futures import ThreadPoolExecutor
 
@@ -11,8 +11,8 @@ runner=Path('runner').resolve()
 out=Path('out').resolve()
 rel=Path('models/spatial_bc4.txt')
 
-def attempt(d):
-    p=subprocess.run(['./digkiwi-hunt','1234567','uniform','161','on','margin'],
+def attempt(d, mode):
+    p=subprocess.run(['./digkiwi-hunt','1234567','uniform',mode,'on','margin'],
                      cwd=d,check=True,stdout=subprocess.PIPE)
     (out/(d.name+'.jsonl.gz')).write_bytes(gzip.compress(p.stdout,mtime=0))
     result=json.loads(p.stdout.splitlines()[-1])
@@ -22,8 +22,16 @@ def attempt(d):
     (out/(d.name+'.json')).write_text(json.dumps(data)+'\n')
 
 if __name__=='__main__':
-    staged = '--phase' in sys.argv
-    family=(list(TESTS) if staged else FAMILIES)[int(sys.argv[1])]
+    mode = 'full' if '--full' in sys.argv else '161'
+    if '--inputs' in sys.argv:
+        family=list(INPUTS)[int(sys.argv[1])]
+        variants=[f'{family}-{g:.2f}' for g in (.40,.80,1.25,1.80)]
+    elif mode == 'full':
+        variants=sys.argv[1].split(',')
+    else:
+        staged = '--phase' in sys.argv
+        family=(list(TESTS) if staged else FAMILIES)[int(sys.argv[1])]
+        variants=[f'{family}-{g:.2f}' for g in (CUTS if staged else GAINS)]
     assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=runner).decode().strip()==REV
     subprocess.run(['git','diff','--exit-code','HEAD'],cwd=runner,check=True)
     original=(runner/rel).read_bytes()
@@ -31,8 +39,11 @@ if __name__=='__main__':
     work=[]
     try:
         with ThreadPoolExecutor(4) as pool:
-            for gain in (CUTS if staged else GAINS):
-                d=Path('jobs')/f'{family}-{gain:.2f}'
+            for variant in variants:
+                family,param=variant.split('-')
+                gain=float(param)
+                staged=gain in CUTS
+                d=Path('jobs')/variant
                 (d/rel).parent.mkdir(parents=True,exist_ok=True)
                 model=(phase_make if staged else make)(rel.read_bytes(),family,gain)
                 (d/rel).write_bytes(model)
@@ -41,7 +52,7 @@ if __name__=='__main__':
                                 '--features','block-stacker,zero-profile','--bin','digkiwi-hunt'],
                                cwd=runner,check=True,env=dict(os.environ,RUSTFLAGS='-C target-cpu=x86-64-v3'))
                 shutil.copy2(runner/'target/release/digkiwi-hunt',d)
-                work.append(pool.submit(attempt,d))
+                work.append(pool.submit(attempt,d,mode))
             for future in work: future.result()
     finally:
         (runner/rel).write_bytes(original)

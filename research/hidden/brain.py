@@ -46,6 +46,16 @@ FAMILIES = list(GATES) + ['cascade','opportunity','deny','complement',
 SLOTS = (23,48,56,55,8,17,42,13)
 GAINS = (.35,.80,1.45,2.15)
 
+# Perturb the inputs of four influential H1 units separately from
+# strengthening their links into H2. Each group targets different inputs.
+INPUTS = {
+    'refit': [1+j for j in (330,331,332,333,334,335,336,337)],
+    'mass': [1+j for j in (327,328,329,365,366,367,368,369)],
+    'peaks': [375+j for j in (18,20,21,23,25,47,48,63,65,88)],
+    'buried': [375+j for j in (28,36,42,43,44,45,46,72,73)],
+    'neighbor': [1+j for j in range(120,160)],
+    'contours': [1+j for j in range(249,281)],
+}
 def make(parent, family, gain):
     assert sha256(parent).hexdigest() == PARENT
     lines = parent.decode().splitlines()
@@ -79,12 +89,15 @@ def make(parent, family, gain):
             for row in u: row[j]=0.
             u[0][j] = -gain * 2 * (len(inputs)//2)
             for m in inputs: u[1+SLOTS[m]][j]=gain*2
-    elif family == 'contrast':
-        # Strengthen discriminating paths and suppress common-mode activation.
+    elif family == 'contrast' or family in INPUTS:
+        # Compared with contrast-0.80, only incoming H1 weights vary.
+        strength = gain if family == 'contrast' else .80
         for i in (22,36,43,60):
             for j in (4,14,19,22,25,29):
-                u[i+1][j] *= 1+.65*gain
-            w[0][i] -= .09*gain
+                u[i+1][j] *= 1+.65*strength
+            w[0][i] -= .09*strength
+            for pos in INPUTS.get(family, ()):
+                w[pos][i] *= gain
     elif family == 'center':
         # Depend less on absolute cells and more on the windows around holes.
         for k in [*range(80),*range(120,160)]:

@@ -1,4 +1,4 @@
-name: BC4 phase-dependent hidden layers
+name: BC4 hidden layer full runs and input ablations
 on:
   push:
     branches: [research/bc4-hidden-next5]
@@ -11,9 +11,41 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 16
       matrix:
-        family: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        include:
+          - slot: 0
+            args: "bottleneck-0.35,bottleneck-0.80,clutch-0.35,contrast-0.80 --full"
+          - slot: 1
+            args: "cross-0.35,cross-0.80,cross-1.45,fork-0.80 --full"
+          - slot: 2
+            args: "fork-1.45,opportunity-0.35,stair-0.35,stair-0.80 --full"
+          - slot: 3
+            args: "surface-0.35,uncover-0.35,uncover-0.80,well-0.35 --full"
+          - slot: 4
+            args: "triple-25.00,triple-40.00,fork-25.00,fork-40.00 --full"
+          - slot: 5
+            args: "uncover-25.00,uncover-40.00,stair-25.00,stair-40.00 --full"
+          - slot: 6
+            args: "well-25.00,well-40.00,surface-25.00,surface-40.00 --full"
+          - slot: 7
+            args: "race-25.00,race-40.00,clutch-25.00,clutch-40.00 --full"
+          - slot: 8
+            args: "relax-25.00,relax-40.00,recovery-25.00,recovery-40.00 --full"
+          - slot: 9
+            args: "wide-25.00,wide-40.00,lean-25.00,lean-40.00 --full"
+          - slot: 10
+            args: "0 --inputs"
+          - slot: 11
+            args: "1 --inputs"
+          - slot: 12
+            args: "2 --inputs"
+          - slot: 13
+            args: "3 --inputs"
+          - slot: 14
+            args: "4 --inputs"
+          - slot: 15
+            args: "5 --inputs"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,10 +58,10 @@ jobs:
       - run: |
           rustc -V
           nproc
-          python3 -B research/hidden/panel.py ${{ matrix.family }} --phase
+          python3 -B research/hidden/panel.py ${{ matrix.args }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: hidden-${{ matrix.family }}
+          name: hidden-${{ matrix.slot }}
           path: out/
           if-no-files-found: error
