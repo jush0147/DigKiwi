@@ -1,0 +1,4 @@
+REGIME S1_roll_d2_z1 : turns=144 feas=81 (r=0:93 r>0:39) | ALL: M1=  222.4ms M2=  199.9ms B=  234.2ms (B/M1=0.95x B/M2=0.85x) | r=0(B/M2=0.87x) r>0(B/M2=0.81x) | M2_TT_hit=11.7% B_trans_hit=16.5% max_kib=8065
+REGIME S2_roll_d2_z2 : turns=144 feas=119 (r=0:98 r>0:34) | ALL: M1=10106.8ms M2=10105.0ms B=12877.1ms (B/M1=0.78x B/M2=0.78x) | r=0(B/M2=0.80x) r>0(B/M2=0.73x) | M2_TT_hit=18.4% B_trans_hit=13.8% max_kib=310739
+REGIME S3_roll_d3_z1 : turns=144 feas=48 (r=0:98 r>0:34) | ALL: M1=  312.4ms M2=  261.4ms B=  299.6ms (B/M1=1.04x B/M2=0.87x) | r=0(B/M2=0.89x) r>0(B/M2=0.85x) | M2_TT_hit=14.6% B_trans_hit=25.2% max_kib=9920
+DONE Direction B2 Cross-Step Reuse: mismatches=0 | Total Thread CPU=34.62s (0.0096 CPU-h) | Wall=35.90s | Peak RSS=409196 KiB
