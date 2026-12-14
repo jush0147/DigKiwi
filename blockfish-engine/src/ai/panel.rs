@@ -67,3 +67,46 @@ pub(super) fn run(mode: Panel, rows: &mut [Row], mut cell: impl FnMut(usize, usi
             .saturating_add(gaps[i].clamp(0, 99_999));
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn sample(mode: Panel, values: &[[i64; 16]]) -> Vec<Row> {
+        let mut rows: Vec<_> = (0..values.len())
+            .map(|i| Row {
+                root: i as u16,
+                action: ('I', 0, 0, 0, false),
+                stage1: 0,
+                scores: vec![],
+                dropped: false,
+                ranking: 0,
+            })
+            .collect();
+        run(mode, &mut rows, |i, w| values[i][w]);
+        rows
+    }
+
+    #[test]
+    fn strict_cut_and_fallback_order() {
+        let values = [[0; 16], [60; 16], [120; 16], [121; 16]];
+        let rows = sample(Panel::Margin, &values);
+        assert_eq!(
+            rows.iter().map(|x| x.scores.len()).collect::<Vec<_>>(),
+            vec![16, 16, 8, 4]
+        );
+        assert!(rows[3].ranking > rows[2].ranking && rows[2].ranking > rows[1].ranking);
+        assert_eq!(score(&[-3, -3, -3, 0]), -1);
+    }
+
+    #[test]
+    fn real_ranking_can_reverse_after_cut() {
+        let mut values = [[0; 16], [200; 16]];
+        values[0][15] = 10_000;
+        let full = sample(Panel::World, &values);
+        let margin = sample(Panel::Margin, &values);
+        assert_eq!(full[0].ranking, 1093);
+        assert!(full[0].ranking > full[1].ranking);
+        assert!(margin[1].dropped && margin[0].scores.len() == 4);
+    }
+}

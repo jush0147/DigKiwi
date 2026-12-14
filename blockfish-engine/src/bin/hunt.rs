@@ -282,3 +282,69 @@ mod tests {
         }
     }
 }
+
+// Reapply recorded keys without invoking the AI. Uses the same physics engine.
+#[cfg(test)]
+#[test]
+#[ignore = "requires J1_DIR and gzip"]
+fn replay_joint() {
+    let root = std::path::PathBuf::from(env::var_os("J1_DIR").unwrap());
+    for i in 0..2 {
+        for (mode, arm) in [("161", "u"), ("161", "j"), ("full", "j")] {
+            let file = root.join(format!("{mode}-{i}-{arm}.gz"));
+            let output = std::process::Command::new("gzip")
+                .arg("-dc")
+                .arg(&file)
+                .output()
+                .unwrap();
+            assert!(output.status.success());
+            let mut trace: Vec<Value> = output
+                .stdout
+                .lines()
+                .map(|l| serde_json::from_str(&l.unwrap()).unwrap())
+                .collect();
+            let end = trace.pop().unwrap();
+            let mut st = game(trace[0]["seed"].as_str().unwrap().parse().unwrap(), false);
+            let (mut dug, mut locks) = (0, 0);
+            let mut stopped = false;
+            for rec in &trace[1..] {
+                assert!(!stopped && !st.is_top_out() && dug < 100);
+                let t = rec.get("stop").unwrap_or(rec);
+                let mut rows = [0u16; 20];
+                for ((i, j), _) in st.matrix() {
+                    rows[i as usize] |= 1 << j;
+                }
+                assert_eq!(t["turn"], locks);
+                assert_eq!(t["remaining"], 100 - dug);
+                assert_eq!(t["rows"], json!(rows));
+                assert_eq!(t["cur"], json!(st.current_piece_type()));
+                assert_eq!(t["q"], json!(st.next()));
+                assert_eq!(t["hold"], json!(st.held()));
+                assert_eq!(t["deadline"], json!(st.deadline()));
+                assert_eq!(t["spawned"], json!(st.garbage_spawned()));
+                assert_eq!(t["g"], json!(st.garbage_rows()));
+                if let Some(keys) = t["path"].as_str() {
+                    st.run(path(keys));
+                    dug += st.hard_drop().1;
+                    locks += 1;
+                } else {
+                    stopped = true;
+                }
+            }
+            assert_eq!(end["pieces"], locks);
+            assert_eq!(end["cleared"], dug);
+            assert_eq!(
+                end["status"],
+                if stopped {
+                    "excluded"
+                } else if st.is_top_out() {
+                    "topout"
+                } else {
+                    assert_eq!(dug, 100);
+                    "finish"
+                }
+            );
+            println!("{file:?} {locks} locks {dug} dug");
+        }
+    }
+}

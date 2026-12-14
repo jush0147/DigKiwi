@@ -1,0 +1,11 @@
+
+running 1 test
+"/workspace/DigKiwi/research/astra_joint/data/161-0-u.gz" 125 locks 67 dug
+"/workspace/DigKiwi/research/astra_joint/data/161-0-j.gz" 125 locks 67 dug
+"/workspace/DigKiwi/research/astra_joint/data/full-0-j.gz" 191 locks 100 dug
+"/workspace/DigKiwi/research/astra_joint/data/161-1-u.gz" 121 locks 64 dug
+"/workspace/DigKiwi/research/astra_joint/data/161-1-j.gz" 121 locks 64 dug
+"/workspace/DigKiwi/research/astra_joint/data/full-1-j.gz" 190 locks 100 dug
+test replay_joint ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.08s
