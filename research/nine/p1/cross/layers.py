@@ -5,7 +5,7 @@ assert not any(k.startswith(('NINE_','P1_')) for k in os.environ)
 exe=Path(sys.argv[2]).resolve()
 def trial(o,targets):
     public={k:o[k] for k in ['board_bottom_up','hold','current_and_next_five','garbage','bag_mask']}
-    assert not o['deadline'].strip() and 4<=o['garbage']<=6 and len(public['board_bottom_up'])<19
+    assert not o['deadline'].strip() and 3<=o['garbage']<=6 and len(public['board_bottom_up'])<19
     s.support(o)
     env=dict(os.environ,NINE_LAYER='M',P1_TARGETS=json.dumps(targets,separators=(',',':')))
     a=subprocess.run(['prlimit','--cpu=20:20','--as=805306368:805306368','--',exe],
