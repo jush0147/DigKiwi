@@ -1,0 +1,227 @@
+{
+  "val01": [],
+  "val02": [],
+  "val03": [],
+  "val04": [],
+  "val05": [],
+  "val06": [],
+  "val07": [],
+  "val08": [],
+  "val09": [],
+  "val10": [],
+  "val11": [
+    {
+      "event": "OS",
+      "alternative": [
+        "Right",
+        "Right",
+        "HD"
+      ],
+      "chosen": [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Left",
+        "HD"
+      ],
+      "matched": [
+        11
+      ],
+      "alt": {
+        "mean": 8195,
+        "tail": 9723,
+        "weighted": 8653,
+        "hits": [
+          0,
+          2,
+          5,
+          7,
+          10,
+          12,
+          15,
+          17,
+          20,
+          22,
+          25,
+          27
+        ]
+      },
+      "pick": {
+        "mean": 8397,
+        "tail": 9132,
+        "weighted": 8617,
+        "hits": []
+      },
+      "samples": 6,
+      "hits": [
+        6,
+        0
+      ],
+      "stage": "score"
+    },
+    {
+      "event": "OJ",
+      "alternative": [
+        "Right",
+        "Right",
+        "HD"
+      ],
+      "chosen": [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Left",
+        "HD"
+      ],
+      "matched": [
+        11
+      ],
+      "alt": {
+        "mean": 8195,
+        "tail": 9723,
+        "weighted": 8653,
+        "hits": [
+          0,
+          2,
+          5,
+          7,
+          10,
+          12,
+          15,
+          17,
+          20,
+          22,
+          25,
+          27
+        ]
+      },
+      "pick": {
+        "mean": 8397,
+        "tail": 9132,
+        "weighted": 8617,
+        "hits": []
+      },
+      "samples": 6,
+      "hits": [
+        6,
+        0
+      ],
+      "stage": "score"
+    },
+    {
+      "event": "SI",
+      "alternative": [
+        "Right",
+        "Right",
+        "HD"
+      ],
+      "chosen": [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Left",
+        "HD"
+      ],
+      "matched": [
+        11
+      ],
+      "stage": "shortlist"
+    },
+    {
+      "event": "SO",
+      "alternative": [
+        "Right",
+        "Right",
+        "HD"
+      ],
+      "chosen": [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Left",
+        "HD"
+      ],
+      "matched": [
+        11
+      ],
+      "stage": "shortlist"
+    },
+    {
+      "event": "ST",
+      "alternative": [
+        "Right",
+        "Right",
+        "HD"
+      ],
+      "chosen": [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Left",
+        "HD"
+      ],
+      "matched": [
+        11
+      ],
+      "stage": "shortlist"
+    },
+    {
+      "event": "SZ",
+      "alternative": [
+        "Right",
+        "Right",
+        "HD"
+      ],
+      "chosen": [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Left",
+        "HD"
+      ],
+      "matched": [
+        11
+      ],
+      "stage": "shortlist"
+    },
+    {
+      "event": "SJ",
+      "alternative": [
+        "Right",
+        "Right",
+        "HD"
+      ],
+      "chosen": [
+        "CW",
+        "CW",
+        "Left",
+        "CW",
+        "Left",
+        "HD"
+      ],
+      "matched": [
+        11
+      ],
+      "stage": "shortlist"
+    }
+  ],
+  "val12": [],
+  "val13": [],
+  "val14": [],
+  "val15": [],
+  "val16": [],
+  "val17": [],
+  "val18": [],
+  "val19": [],
+  "val20": [],
+  "val21": [],
+  "val22": [],
+  "val23": [],
+  "val24": []
+}

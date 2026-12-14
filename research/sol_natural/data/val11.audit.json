@@ -1,0 +1,118 @@
+{
+  "free_tableOZ": {
+    "case_id": "OZ",
+    "status": "UNSAT",
+    "states": 575721,
+    "cpu": 6.845147106
+  },
+  "one_tableIO": {
+    "case_id": "IO",
+    "status": "UNSAT",
+    "states": 9619,
+    "bfs": 14,
+    "blocked": 5,
+    "cpu": 0.1160115700000004
+  },
+  "one_tableIZ": {
+    "case_id": "IZ",
+    "status": "UNSAT",
+    "states": 9619,
+    "bfs": 14,
+    "blocked": 5,
+    "cpu": 0.10797473600000007
+  },
+  "one_tableOI": {
+    "case_id": "OI",
+    "status": "UNSAT",
+    "states": 9606,
+    "bfs": 8,
+    "blocked": 3,
+    "cpu": 0.09199628100000012
+  },
+  "one_tableOT": {
+    "case_id": "OT",
+    "status": "UNSAT",
+    "states": 9607,
+    "bfs": 14,
+    "blocked": 5,
+    "cpu": 0.08809857199999982
+  },
+  "one_tableTO": {
+    "case_id": "TO",
+    "status": "UNSAT",
+    "states": 9633,
+    "bfs": 18,
+    "blocked": 7,
+    "cpu": 0.10777640500000008
+  },
+  "one_tableTZ": {
+    "case_id": "TZ",
+    "status": "UNSAT",
+    "states": 9633,
+    "bfs": 18,
+    "blocked": 7,
+    "cpu": 0.11599806599999951
+  },
+  "one_tableZO": {
+    "case_id": "ZO",
+    "status": "UNSAT",
+    "states": 9637,
+    "bfs": 12,
+    "blocked": 5,
+    "cpu": 0.09600291300000041
+  },
+  "two_tableOS": {
+    "case_id": "OS",
+    "status": "UNSAT",
+    "states": 4077,
+    "cpu": 0.05198848700000003
+  },
+  "two_tableOJ": {
+    "case_id": "OJ",
+    "status": "UNSAT",
+    "states": 4077,
+    "cpu": 0.048011014000000074
+  },
+  "two_tableSI": {
+    "case_id": "SI",
+    "status": "UNSAT",
+    "states": 4077,
+    "cpu": 0.03199982499999976
+  },
+  "two_tableSO": {
+    "case_id": "SO",
+    "status": "UNSAT",
+    "states": 4077,
+    "cpu": 0.03600109300000032
+  },
+  "two_tableST": {
+    "case_id": "ST",
+    "status": "UNSAT",
+    "states": 4077,
+    "cpu": 0.03607555499999915
+  },
+  "two_tableSZ": {
+    "case_id": "SZ",
+    "status": "UNSAT",
+    "states": 4077,
+    "cpu": 0.035920672000000486
+  },
+  "two_tableSJ": {
+    "case_id": "SJ",
+    "status": "UNSAT",
+    "states": 4077,
+    "cpu": 0.03599913900000029
+  },
+  "two_tableJO": {
+    "case_id": "JO",
+    "status": "UNSAT",
+    "states": 4080,
+    "cpu": 0.05200066999999997
+  },
+  "two_tableJZ": {
+    "case_id": "JZ",
+    "status": "UNSAT",
+    "states": 4080,
+    "cpu": 0.04399953499999931
+  }
+}

@@ -60,7 +60,7 @@ def summary(split):
         detail[name.name]=[compare(r,s) for s in x['events'] if r['two_table'][s]['status']=='UNSAT']
         print(*info.values())
     with open(split+'.csv','w') as f:
-        w=csv.DictWriter(f,fieldnames=records[0])
+        w=csv.DictWriter(f,fieldnames=records[0],lineterminator="\n")
         w.writeheader()
         w.writerows(records)
     Path(split+'.json').write_text(json.dumps(detail,indent=2)+'\n')
