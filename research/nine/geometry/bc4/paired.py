@@ -43,3 +43,9 @@ if __name__=='__main__':
             total[j]+=cpu[-1]
         print('pair',k,cpu,100*(1-cpu[1]/cpu[0]))
     print('pooled',total,100*(1-total[1]/total[0]))
+    for tail in (False,True):
+        x,y=[sum(t['cpu_us'] for k in range(4) for t in load(f'pair-{k}-{a}') if t['terminal']==tail) for a in ('off','cache')]
+        print('audit tail',tail,x,y,100*(1-y/x))
+        for i in (0,1):
+            ref=[t['geo'] for t in load(f'{i}-cache') if t['terminal']==tail]
+            print('whole game',i,'hits',sum(g['hits'] for g in ref),'probes',sum(g['probes'] for g in ref))
