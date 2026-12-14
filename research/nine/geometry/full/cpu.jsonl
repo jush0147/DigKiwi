@@ -1,0 +1,6 @@
+{"job": "build-base", "status": 0, "cpu_s": 48.304385, "wall_s": 25.809786029996758, "max_child_kib": 264384}
+{"job": "build-cache", "status": 0, "cpu_s": 47.522692000000006, "wall_s": 25.08685043100195, "max_child_kib": 269912}
+{"job": "pilot", "status": 1, "cpu_s": 0.186101, "wall_s": 0.22668623500067042, "max_child_kib": 9600}
+{"job": "pilot", "status": 0, "cpu_s": 56.793655, "wall_s": 51.03383129099893, "max_child_kib": 285476}
+{"job": "edge", "status": 0, "cpu_s": 2.047702, "wall_s": 4.078450741999404, "max_child_kib": 72252}
+{"job": "step", "status": 0, "cpu_s": 63.357527, "wall_s": 56.06702703000337, "max_child_kib": 281088}
