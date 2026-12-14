@@ -1,0 +1,625 @@
+{
+  "schema": "astra-p1/1",
+  "case": "layers/rescue/19-M:6",
+  "family": "development-selected",
+  "snapshot": "460739404eadeb969ff60ebcf39203505ff8e255",
+  "goal": "finite",
+  "g": 6,
+  "r": 6,
+  "w": 3,
+  "global_100L": null,
+  "budget": 9,
+  "locks": 5,
+  "history": "ISOTLZJZTOJL",
+  "entry": {
+    "cur": "J",
+    "deadline": [
+      " ",
+      " ",
+      " ",
+      " ",
+      " ",
+      " ",
+      " ",
+      " ",
+      " ",
+      " "
+    ],
+    "draws": 12,
+    "g": 6,
+    "hold": "Z",
+    "mask": 9,
+    "q": [
+      "Z",
+      "T",
+      "O",
+      "J",
+      "L"
+    ],
+    "remaining": 6,
+    "rows": [
+      959,
+      511,
+      1007,
+      895,
+      767,
+      1019,
+      787,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "spawned": 9,
+    "turn": 5
+  },
+  "replay_only": {
+    "seed": "6264858947921195318",
+    "prefix": [
+      "[CW, CW, CW, Left, Left, SD, CCW, CCW, Rot180]",
+      "[CW, CW, Left, Left, CW]",
+      "[Right, Right, Right, Right]",
+      "[Hold, CW, CW, Right, CCW, Rot180, Right, CCW]",
+      "[Hold, CW, CW, CW]"
+    ]
+  },
+  "rules": "Stacker Jstris 180, finite 9; uniform independent remaining bag and next bag",
+  "memory": "committed root, observed bag end at lock 7, new bag head at lock 9; no policy RNG",
+  "fallback": "Nine Deep M from current observation, each lock, zero credited mass on unproven branches",
+  "action": "ordered pre-HD inputs then HD",
+  "policies": [
+    {
+      "pick": 40,
+      "order": "SI",
+      "head": "I",
+      "mass": "1/14",
+      "actions": [
+        "[Hold, Left, CCW]",
+        "[Hold, Right, Right]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 40,
+      "order": "SI",
+      "head": "O",
+      "mass": "1/14",
+      "actions": [
+        "[Hold, Left, CCW]",
+        "[Hold, Right, Right]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Hold, Right, Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 40,
+      "order": "SI",
+      "head": "T",
+      "mass": "1/14",
+      "actions": [
+        "[Hold, Left, CCW]",
+        "[Hold, Right, Right]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 40,
+      "order": "SI",
+      "head": "S",
+      "mass": "1/14",
+      "actions": [
+        "[Hold, Left, CCW]",
+        "[Hold, Right, Right]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Hold, Right, Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 40,
+      "order": "SI",
+      "head": "Z",
+      "mass": "1/14",
+      "actions": [
+        "[Hold, Left, CCW]",
+        "[Hold, Right, Right]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 40,
+      "order": "SI",
+      "head": "J",
+      "mass": "1/14",
+      "actions": [
+        "[Hold, Left, CCW]",
+        "[Hold, Right, Right]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 40,
+      "order": "SI",
+      "head": "L",
+      "mass": "1/14",
+      "actions": [
+        "[Hold, Left, CCW]",
+        "[Hold, Right, Right]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CCW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 40,
+      "order": "IS",
+      "head": "I",
+      "mass": "1/14",
+      "actions": [
+        "[Hold, Left, CCW]",
+        "[Hold]",
+        "[CW, CW, Right, CW, Right, Rot180, SD, Rot180, CW]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, Right, CW]",
+        "[Right, Right, Right, CCW]",
+        "[Hold, CW]",
+        "[Hold, Right, Right, Right, CW, Right]",
+        "[Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 40,
+      "order": "IS",
+      "head": "O",
+      "mass": "1/14",
+      "actions": [
+        "[Hold, Left, CCW]",
+        "[Hold]",
+        "[CW, CW, Right, CW, Right, Rot180, SD, Rot180, CW]"
+      ],
+      "residual": "fallback",
+      "status": "UNSAT",
+      "D": null,
+      "Z": null
+    },
+    {
+      "pick": 40,
+      "order": "IS",
+      "head": "T",
+      "mass": "1/14",
+      "actions": [
+        "[Hold, Left, CCW]",
+        "[Hold]",
+        "[CW, CW, Right, CW, Right, Rot180, SD, Rot180, CW]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, Right, CW]",
+        "[Right, Right, Right, CCW]",
+        "[Hold, CW]",
+        "[Hold, Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 40,
+      "order": "IS",
+      "head": "S",
+      "mass": "1/14",
+      "actions": [
+        "[Hold, Left, CCW]",
+        "[Hold]",
+        "[CW, CW, Right, CW, Right, Rot180, SD, Rot180, CW]"
+      ],
+      "residual": "fallback",
+      "status": "UNSAT",
+      "D": null,
+      "Z": null
+    },
+    {
+      "pick": 40,
+      "order": "IS",
+      "head": "Z",
+      "mass": "1/14",
+      "actions": [
+        "[Hold, Left, CCW]",
+        "[Hold]",
+        "[CW, CW, Right, CW, Right, Rot180, SD, Rot180, CW]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, Right, CW]",
+        "[Right, Right, Right, CCW]",
+        "[Hold, CW]",
+        "[Hold, Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 40,
+      "order": "IS",
+      "head": "J",
+      "mass": "1/14",
+      "actions": [
+        "[Hold, Left, CCW]",
+        "[Hold]",
+        "[CW, CW, Right, CW, Right, Rot180, SD, Rot180, CW]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, Right, CW]",
+        "[Right, Right, Right, CCW]",
+        "[Hold, CW]",
+        "[Hold, Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 40,
+      "order": "IS",
+      "head": "L",
+      "mass": "1/14",
+      "actions": [
+        "[Hold, Left, CCW]",
+        "[Hold]",
+        "[CW, CW, Right, CW, Right, Rot180, SD, Rot180, CW]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, Right, CW]",
+        "[Right, Right, Right, CCW]",
+        "[Hold, CW]",
+        "[Hold, Right, Right, Right, CW, Right]",
+        "[Right, Right, CCW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 28,
+      "order": "SI",
+      "head": "I",
+      "mass": "1/14",
+      "actions": [
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 28,
+      "order": "SI",
+      "head": "O",
+      "mass": "1/14",
+      "actions": [
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Hold, Right, Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 28,
+      "order": "SI",
+      "head": "T",
+      "mass": "1/14",
+      "actions": [
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 28,
+      "order": "SI",
+      "head": "S",
+      "mass": "1/14",
+      "actions": [
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Hold, Right, Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 28,
+      "order": "SI",
+      "head": "Z",
+      "mass": "1/14",
+      "actions": [
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 28,
+      "order": "SI",
+      "head": "J",
+      "mass": "1/14",
+      "actions": [
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 28,
+      "order": "SI",
+      "head": "L",
+      "mass": "1/14",
+      "actions": [
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]",
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CCW]"
+      ],
+      "residual": "finish",
+      "status": "FOUND",
+      "D": 6,
+      "Z": 3
+    },
+    {
+      "pick": 28,
+      "order": "IS",
+      "head": "I",
+      "mass": "1/14",
+      "actions": [
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]"
+      ],
+      "residual": "fallback",
+      "status": "UNSAT",
+      "D": null,
+      "Z": null
+    },
+    {
+      "pick": 28,
+      "order": "IS",
+      "head": "O",
+      "mass": "1/14",
+      "actions": [
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]"
+      ],
+      "residual": "fallback",
+      "status": "UNSAT",
+      "D": null,
+      "Z": null
+    },
+    {
+      "pick": 28,
+      "order": "IS",
+      "head": "T",
+      "mass": "1/14",
+      "actions": [
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]"
+      ],
+      "residual": "fallback",
+      "status": "UNSAT",
+      "D": null,
+      "Z": null
+    },
+    {
+      "pick": 28,
+      "order": "IS",
+      "head": "S",
+      "mass": "1/14",
+      "actions": [
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]"
+      ],
+      "residual": "fallback",
+      "status": "UNSAT",
+      "D": null,
+      "Z": null
+    },
+    {
+      "pick": 28,
+      "order": "IS",
+      "head": "Z",
+      "mass": "1/14",
+      "actions": [
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]"
+      ],
+      "residual": "fallback",
+      "status": "UNSAT",
+      "D": null,
+      "Z": null
+    },
+    {
+      "pick": 28,
+      "order": "IS",
+      "head": "J",
+      "mass": "1/14",
+      "actions": [
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]"
+      ],
+      "residual": "fallback",
+      "status": "UNSAT",
+      "D": null,
+      "Z": null
+    },
+    {
+      "pick": 28,
+      "order": "IS",
+      "head": "L",
+      "mass": "1/14",
+      "actions": [
+        "[Right, Right]",
+        "[CW, CW, Left, CW]",
+        "[Hold, CW, CW, Right, Right, Right, CCW, Right]"
+      ],
+      "residual": "fallback",
+      "status": "UNSAT",
+      "D": null,
+      "Z": null
+    }
+  ],
+  "hashes": {
+    "support/guideline.json": "b196f65f0a1a748f2194c9b36a7006259a1cb0fa6ee5321f1fb9ef6197115c5e",
+    "block-stacker/src/ruleset.rs": "da9436610ad608696368dfa36cccac5fbb1524efe9f788f815579ed683881637",
+    "block-stacker/src/stacker.rs": "e9d355dd2aacfe7d8ac6ff426dc2a554b1a7d70c417202d077b4842adabd89e7",
+    "research/nine/nine.json": "e698810a5b8f988ce70d4ef00378dc7a09d5d16ad6660797c0c89a4d3a8f6025",
+    "blockfish-engine/src/ai/beam.rs": "cbbbb50020aaa052256b5487428c0c1c912c7f53dbd457dddcefa26829b28b94",
+    "research/nine/tiebreak/tree.json": "820dc55a8f0e6aea7c276b75bacb7925979ffa16664a5659821b2d93320f6e20",
+    "research/nine/tiebreak/upper.json": "d56d47fc312bd58fd7f1eba375aa9151e7427fde486a149f67ba893b111340b8",
+    "blockfish-engine/examples/astra_p1.rs": "480686b1b9869e80d9b2c95ad3ed6259e49ca380f41fa71d0a4c40e41bd93943"
+  }
+}

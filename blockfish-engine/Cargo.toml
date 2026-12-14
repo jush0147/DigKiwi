@@ -73,3 +73,7 @@ required-features = ["block-stacker", "zero-profile"]
 [[example]]
 name = "window_count"
 required-features = ["block-stacker"]
+
+[[example]]
+name = "astra_p1"
+required-features = ["block-stacker"]
