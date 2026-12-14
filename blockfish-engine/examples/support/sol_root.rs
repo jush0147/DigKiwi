@@ -185,7 +185,13 @@ fn play(st: &mut Stacker, cmd: &[Input], mask: &mut u8) -> (usize, usize, u8) {
     }
     (l, d, u8::from(c != 'O' && d == 0))
 }
-fn rollout(model: Arc<SpatialValueModel>, mut st: Stacker, o: &Obs, arm: &Candidate) -> Vec<Value> {
+fn rollout(
+    model: Arc<SpatialValueModel>,
+    mut st: Stacker,
+    o: &Obs,
+    fixed: &[Vec<Input>],
+    lb: usize,
+) -> Vec<Value> {
     let mut ai = policy(model);
     let (mut r, mut mask) = (o.r, o.mask);
     let mut trace = vec![];
@@ -193,8 +199,8 @@ fn rollout(model: Arc<SpatialValueModel>, mut st: Stacker, o: &Obs, arm: &Candid
     for j in 0..18 {
         let snap = st.snapshot().unwrap();
         let v = observe(&st, &snap, o.n + j, r, mask);
-        let cmd = if j == 0 {
-            arm.cmd.clone()
+        let cmd = if j < fixed.len() {
+            fixed[j].clone()
         } else {
             ai.search_with_ctx(&snap, context(&v)).unwrap().inputs
         };
@@ -215,7 +221,7 @@ fn rollout(model: Arc<SpatialValueModel>, mut st: Stacker, o: &Obs, arm: &Candid
             break;
         }
         if j == 5 {
-            assert!(z >= arm.lb);
+            assert!(z >= lb);
         }
     }
     trace
@@ -240,7 +246,13 @@ fn evaluate(
         live.resample_unseen_holes(world + 1_000_000);
         let mut arms = vec![];
         for a in [Some(0), Some(choice.0), choice.1].iter().flatten() {
-            arms.push(rollout(model.clone(), live.clone(), o, &v[*a]));
+            arms.push(rollout(
+                model.clone(),
+                live.clone(),
+                o,
+                std::slice::from_ref(&v[*a].cmd),
+                v[*a].lb,
+            ));
         }
         result.push(json!({"world":world,"arms":arms}));
     }
@@ -311,4 +323,55 @@ pub(super) fn run(p: &Patterns, seed: u64) -> Value {
         r -= d;
     }
     json!({"seed":seed,"prefix":log,"results":results,"bound_ns":bound_ns,"policy_ns":policy_ns,"eval_ns":eval_ns,"cpu_ns":cpu_ns()-cpu,"wall":start.elapsed().as_secs_f64()})
+}
+
+// Offline evaluation, with no access to outcomes when constructing fixed paths.
+#[derive(Deserialize)]
+struct Witness {
+    seed: u64,
+    prefix: Vec<Vec<Input>>,
+    o: Obs,
+    path: Vec<Vec<Input>>,
+    lb: usize,
+}
+pub(super) fn follow() {
+    let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap();
+    model.prepare_fast();
+    let model = Arc::new(model);
+    for line in std::io::stdin().lock().lines() {
+        let c: Witness = serde_json::from_str(&line.unwrap()).unwrap();
+        let start = cpu_ns();
+        assert_eq!(c.path.len(), 6);
+        assert_eq!(c.prefix.len(), c.o.n);
+        let mut st = Stacker::new(
+            Ruleset::jstris_180().into(),
+            Config::jstris_100l(Some(c.seed)),
+        );
+        let mut r = 100;
+        for cmd in &c.prefix {
+            assert_eq!(cmd.last(), Some(&Input::HD));
+            st.run(cmd[..cmd.len() - 1].iter().copied());
+            r -= st.hard_drop().1;
+        }
+        let live = observe(&st, &st.snapshot().unwrap(), c.o.n, r, c.o.mask);
+        assert_eq!(json!(live), json!(c.o));
+        let bag: Vec<_> = (0..7)
+            .filter(|i| c.o.mask & (1 << i) != 0)
+            .map(|i| idx_to_color(i).as_char())
+            .collect();
+        let mut traces = vec![];
+        for j in 0..4 {
+            let w = c.seed + 10_000_000 + 10 * (c.seed % 1000) + j;
+            let mut env = st.clone();
+            env.resample_unseen_piece_bag(&bag, w);
+            env.resample_unseen_holes(w + 1_000_000);
+            let trace = rollout(model.clone(), env, &c.o, &c.path, c.lb);
+            assert_eq!(trace.len(), 18);
+            traces.push(json!([w, trace]));
+        }
+        println!(
+            "{}",
+            json!({"seed":c.seed,"traces":traces,"cpu_ns":cpu_ns()-start})
+        );
+    }
 }

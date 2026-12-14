@@ -1,0 +1,303 @@
+{
+  "rows": [
+    {
+      "seed": 13932002001,
+      "base": {
+        "rows": 0.5,
+        "vacant": 0.75,
+        "prep": 0.25,
+        "non_o": 0.25,
+        "blocked": 0.25,
+        "wait_capped": 0.5,
+        "no_dig": 0
+      },
+      "switch": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 0.5,
+        "no_dig": 0
+      },
+      "fixed": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 6.25,
+        "no_dig": 0
+      }
+    },
+    {
+      "seed": 13932002002,
+      "base": {
+        "rows": 0.5,
+        "vacant": 1,
+        "prep": 0.5,
+        "non_o": 0.5,
+        "blocked": 0.5,
+        "wait_capped": 1,
+        "no_dig": 0
+      },
+      "switch": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 0,
+        "no_dig": 0
+      },
+      "fixed": {
+        "rows": 3,
+        "vacant": 9,
+        "prep": 3,
+        "non_o": 2.5,
+        "blocked": 1,
+        "wait_capped": 11,
+        "no_dig": 0.5
+      }
+    },
+    {
+      "seed": 13932002005,
+      "base": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 0.25,
+        "no_dig": 0
+      },
+      "switch": {
+        "rows": 1.5,
+        "vacant": 5,
+        "prep": 1.5,
+        "non_o": 1.25,
+        "blocked": 0.5,
+        "wait_capped": 2.5,
+        "no_dig": 0
+      },
+      "fixed": {
+        "rows": 4,
+        "vacant": 10,
+        "prep": 3,
+        "non_o": 3,
+        "blocked": 1,
+        "wait_capped": 6.75,
+        "no_dig": 0
+      }
+    },
+    {
+      "seed": 13932002006,
+      "base": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 0.75,
+        "no_dig": 0
+      },
+      "switch": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 1.75,
+        "no_dig": 0
+      },
+      "fixed": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 3.25,
+        "no_dig": 0
+      }
+    },
+    {
+      "seed": 13932002008,
+      "base": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 0,
+        "no_dig": 0
+      },
+      "switch": {
+        "rows": 0.25,
+        "vacant": 0.75,
+        "prep": 0.25,
+        "non_o": 0.25,
+        "blocked": 0.25,
+        "wait_capped": 1,
+        "no_dig": 0
+      },
+      "fixed": {
+        "rows": 1,
+        "vacant": 3,
+        "prep": 1,
+        "non_o": 1,
+        "blocked": 1,
+        "wait_capped": 3.75,
+        "no_dig": 0
+      }
+    },
+    {
+      "seed": 13932002011,
+      "base": {
+        "rows": 1,
+        "vacant": 1.75,
+        "prep": 0.5,
+        "non_o": 0.5,
+        "blocked": 0.5,
+        "wait_capped": 1.25,
+        "no_dig": 0
+      },
+      "switch": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 0,
+        "no_dig": 0
+      },
+      "fixed": {
+        "rows": 2,
+        "vacant": 8,
+        "prep": 2,
+        "non_o": 2,
+        "blocked": 1,
+        "wait_capped": 5.75,
+        "no_dig": 0
+      }
+    },
+    {
+      "seed": 13932002012,
+      "base": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 0,
+        "no_dig": 0
+      },
+      "switch": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 0,
+        "no_dig": 0
+      },
+      "fixed": {
+        "rows": 3,
+        "vacant": 10,
+        "prep": 3,
+        "non_o": 3,
+        "blocked": 1,
+        "wait_capped": 6.5,
+        "no_dig": 0
+      }
+    },
+    {
+      "seed": 13932002014,
+      "base": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 0,
+        "no_dig": 0
+      },
+      "switch": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 2,
+        "no_dig": 0
+      },
+      "fixed": {
+        "rows": 2,
+        "vacant": 5,
+        "prep": 2,
+        "non_o": 1.75,
+        "blocked": 1,
+        "wait_capped": 7.75,
+        "no_dig": 0
+      }
+    },
+    {
+      "seed": 13932002015,
+      "base": {
+        "rows": 0.25,
+        "vacant": 1,
+        "prep": 0.25,
+        "non_o": 0.25,
+        "blocked": 0.25,
+        "wait_capped": 0.5,
+        "no_dig": 0
+      },
+      "switch": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 0,
+        "no_dig": 0
+      },
+      "fixed": {
+        "rows": 0,
+        "vacant": 0,
+        "prep": 0,
+        "non_o": 0,
+        "blocked": 0,
+        "wait_capped": 1,
+        "no_dig": 0
+      }
+    }
+  ],
+  "mean": {
+    "base": {
+      "rows": 0.25,
+      "vacant": 0.5,
+      "prep": 0.16666666666666666,
+      "non_o": 0.16666666666666666,
+      "blocked": 0.16666666666666666,
+      "wait_capped": 0.4722222222222222,
+      "no_dig": 0
+    },
+    "switch": {
+      "rows": 0.19444444444444445,
+      "vacant": 0.6388888888888888,
+      "prep": 0.19444444444444445,
+      "non_o": 0.16666666666666666,
+      "blocked": 0.08333333333333333,
+      "wait_capped": 0.8611111111111112,
+      "no_dig": 0
+    },
+    "fixed": {
+      "rows": 1.6666666666666667,
+      "vacant": 5,
+      "prep": 1.5555555555555556,
+      "non_o": 1.4722222222222223,
+      "blocked": 0.6666666666666666,
+      "wait_capped": 5.777777777777778,
+      "no_dig": 0.05555555555555555
+    }
+  }
+}

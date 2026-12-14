@@ -336,6 +336,10 @@ mod sol_root;
 fn main() {
     let p = Patterns::new(&FastShapeTable::jstris_180());
     let args: Vec<_> = std::env::args().collect();
+    if args.len() == 2 && args[1] == "follow" {
+        sol_root::follow();
+        return;
+    }
     if args.len() == 3 {
         if args[1] == "roots" {
             println!("{}", sol_root::run(&p, args[2].parse().unwrap()));
