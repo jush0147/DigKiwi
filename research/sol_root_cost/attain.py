@@ -58,7 +58,11 @@ def refill(post,g,d,l,step=1):
     return tuple(post),g+add
 
 
-def diagnose(row):
+def supported(a,board):
+    return bool(a & FULL or (a>>10)&board)
+
+
+def diagnose(row, *, at_most=False):
     o=row['o']
     c=row['set'][row['choice'][0]]
     goal=c['lb']
@@ -84,7 +88,7 @@ def diagnose(row):
                 cost=int(y>=g and p!=1)
                 for shape in PIECES[BAG[p]]:
                     a=shape<<(10*y)
-                    if a&board or not (a>>10)&board:
+                    if a&board or not supported(a,board):
                         continue
                     new=board|a
                     if new.bit_length()>200:
@@ -126,7 +130,7 @@ def diagnose(row):
             post,h,d,l,cost=apply(dict(o,rows=rows,g=g,h=h,q=o['q'][i:]),cmd)
             rows,g=refill(post,g-d,d,l,step)
             total+=cost
-        assert total==goal and len(path)==6
+        assert (total<=goal if at_most else total==goal) and len(path)==6
     return dict(answer,status='FOUND',path=path)
 
 

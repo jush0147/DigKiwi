@@ -1,0 +1,1474 @@
+{
+  "dev": [
+    {
+      "seed": 13972001002,
+      "n": 103,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 373
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 4466
+      }
+    },
+    {
+      "seed": 13972001002,
+      "n": 104,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 19597
+      },
+      "inc": {
+        "status": "Excluded",
+        "nodes": 3410,
+        "independent_nodes": 3410
+      }
+    },
+    {
+      "seed": 13972001003,
+      "n": 99,
+      "original": "Excluded",
+      "state": {
+        "status": "Excluded",
+        "nodes": 37064,
+        "independent_nodes": 37064
+      }
+    },
+    {
+      "seed": 13972001004,
+      "n": 106,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 1415
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 1414
+      }
+    }
+  ],
+  "val": [
+    {
+      "seed": 13972002001,
+      "n": 99,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 66
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 110
+      }
+    },
+    {
+      "seed": 13972002001,
+      "n": 100,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 879
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 2568
+      }
+    },
+    {
+      "seed": 13972002001,
+      "n": 101,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 2637
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 147
+      }
+    },
+    {
+      "seed": 13972002001,
+      "n": 102,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 150
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 62
+      }
+    },
+    {
+      "seed": 13972002001,
+      "n": 103,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 63
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 13
+      }
+    },
+    {
+      "seed": 13972002001,
+      "n": 104,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 28
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 27
+      }
+    },
+    {
+      "seed": 13972002001,
+      "n": 105,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 28
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 13
+      }
+    },
+    {
+      "seed": 13972002001,
+      "n": 106,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 14
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 9
+      }
+    },
+    {
+      "seed": 13972002001,
+      "n": 107,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 10
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 13972002002,
+      "n": 103,
+      "original": "Open",
+      "state": {
+        "status": "Unknown",
+        "nodes": 50001
+      }
+    },
+    {
+      "seed": 13972002002,
+      "n": 104,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 453
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 951
+      }
+    },
+    {
+      "seed": 13972002002,
+      "n": 105,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 952
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 951
+      }
+    },
+    {
+      "seed": 13972002004,
+      "n": 106,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 2814
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 13972002004,
+      "n": 107,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 7
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 13972002004,
+      "n": 108,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 8
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 7
+      }
+    },
+    {
+      "seed": 13972002004,
+      "n": 109,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 3792
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 3791
+      }
+    },
+    {
+      "seed": 13972002004,
+      "n": 110,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 3793
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 3792
+      }
+    },
+    {
+      "seed": 13972002004,
+      "n": 111,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 3795
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 297
+      }
+    },
+    {
+      "seed": 13972002004,
+      "n": 112,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 298
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 13972002004,
+      "n": 113,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 403
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 581
+      }
+    },
+    {
+      "seed": 13972002004,
+      "n": 114,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 1647
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 27
+      }
+    },
+    {
+      "seed": 13972002004,
+      "n": 115,
+      "original": "Excluded",
+      "state": {
+        "status": "Open",
+        "nodes": 28
+      },
+      "inc": {
+        "status": "Excluded",
+        "nodes": 13,
+        "independent_nodes": 13
+      }
+    },
+    {
+      "seed": 13972002005,
+      "n": 96,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 324
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 980
+      }
+    },
+    {
+      "seed": 13972002005,
+      "n": 97,
+      "original": "Open",
+      "state": {
+        "status": "Unknown",
+        "nodes": 50001
+      }
+    },
+    {
+      "seed": 13972002006,
+      "n": 106,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 5523
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 13
+      }
+    },
+    {
+      "seed": 13972002006,
+      "n": 107,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 28
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 2110
+      }
+    },
+    {
+      "seed": 13972002006,
+      "n": 108,
+      "original": "Open",
+      "state": {
+        "status": "Excluded",
+        "nodes": 6606,
+        "independent_nodes": 6606
+      }
+    },
+    {
+      "seed": 13972002007,
+      "n": 95,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 35
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 154
+      }
+    },
+    {
+      "seed": 13972002007,
+      "n": 96,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 155
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 282
+      }
+    },
+    {
+      "seed": 13972002007,
+      "n": 97,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 801
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 25
+      }
+    },
+    {
+      "seed": 13972002007,
+      "n": 98,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 26
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 106
+      }
+    },
+    {
+      "seed": 13972002007,
+      "n": 99,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 107
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 13972002007,
+      "n": 100,
+      "original": "Open",
+      "state": {
+        "status": "Excluded",
+        "nodes": 192,
+        "independent_nodes": 192
+      }
+    },
+    {
+      "seed": 13972002008,
+      "n": 114,
+      "original": "Open",
+      "state": {
+        "status": "Excluded",
+        "nodes": 14625,
+        "independent_nodes": 14625
+      }
+    },
+    {
+      "seed": 13972002009,
+      "n": 103,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 88
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 87
+      }
+    },
+    {
+      "seed": 13972002009,
+      "n": 104,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 117
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 116
+      }
+    },
+    {
+      "seed": 13972002009,
+      "n": 105,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 145
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 293
+      }
+    },
+    {
+      "seed": 13972002009,
+      "n": 106,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 3622
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 1685
+      }
+    },
+    {
+      "seed": 13972002010,
+      "n": 94,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 7
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 13972002010,
+      "n": 95,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 8
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 7
+      }
+    },
+    {
+      "seed": 13972002010,
+      "n": 96,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 140
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 344
+      }
+    },
+    {
+      "seed": 13972002010,
+      "n": 97,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 345
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 13972002010,
+      "n": 98,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 111
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 110
+      }
+    },
+    {
+      "seed": 13972002010,
+      "n": 99,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 117
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 272
+      }
+    },
+    {
+      "seed": 13972002010,
+      "n": 100,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 290
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 474
+      }
+    },
+    {
+      "seed": 13972002011,
+      "n": 115,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 38
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 183
+      }
+    },
+    {
+      "seed": 13972002011,
+      "n": 116,
+      "original": "Open",
+      "state": {
+        "status": "Unknown",
+        "nodes": 50001
+      }
+    },
+    {
+      "seed": 13972002011,
+      "n": 117,
+      "original": "Open",
+      "state": {
+        "status": "Unknown",
+        "nodes": 50001
+      }
+    },
+    {
+      "seed": 13972002011,
+      "n": 120,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 71
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 70
+      }
+    },
+    {
+      "seed": 13972002012,
+      "n": 105,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 7224
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 449
+      }
+    },
+    {
+      "seed": 13972002012,
+      "n": 106,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 1779
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 1011
+      }
+    },
+    {
+      "seed": 13972002012,
+      "n": 107,
+      "original": "Open",
+      "state": {
+        "status": "Unknown",
+        "nodes": 50001
+      }
+    },
+    {
+      "seed": 13972002012,
+      "n": 110,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 686
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 685
+      }
+    },
+    {
+      "seed": 13972002012,
+      "n": 111,
+      "original": "Open",
+      "state": {
+        "status": "Excluded",
+        "nodes": 2165,
+        "independent_nodes": 2165
+      }
+    },
+    {
+      "seed": 13972002013,
+      "n": 94,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 1560
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 967
+      }
+    },
+    {
+      "seed": 13972002014,
+      "n": 97,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 1489
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 89
+      }
+    },
+    {
+      "seed": 13972002014,
+      "n": 98,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 97
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 17
+      }
+    },
+    {
+      "seed": 13972002014,
+      "n": 99,
+      "original": "Open",
+      "state": {
+        "status": "Excluded",
+        "nodes": 60,
+        "independent_nodes": 60
+      }
+    },
+    {
+      "seed": 13972002015,
+      "n": 107,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 7
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 13972002015,
+      "n": 108,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 8
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 7
+      }
+    },
+    {
+      "seed": 13972002015,
+      "n": 109,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 9
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 8
+      }
+    },
+    {
+      "seed": 13972002015,
+      "n": 110,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 483
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 482
+      }
+    },
+    {
+      "seed": 13972002015,
+      "n": 111,
+      "original": "Open",
+      "state": {
+        "status": "Excluded",
+        "nodes": 17028,
+        "independent_nodes": 17028
+      }
+    },
+    {
+      "seed": 13972002016,
+      "n": 114,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 16722
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 4027
+      }
+    },
+    {
+      "seed": 13972002016,
+      "n": 115,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 4275
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 590
+      }
+    }
+  ],
+  "history": [
+    {
+      "seed": 2428434550,
+      "n": 117,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 7
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 7
+      }
+    },
+    {
+      "seed": 2428434550,
+      "n": 118,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 9033
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 9032
+      }
+    },
+    {
+      "seed": 2428434550,
+      "n": 121,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 94
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 144
+      }
+    },
+    {
+      "seed": 2428434550,
+      "n": 122,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 4747
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 7885
+      }
+    },
+    {
+      "seed": 2428434550,
+      "n": 123,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 17167
+      },
+      "inc": {
+        "status": "Unknown",
+        "nodes": 50001
+      }
+    },
+    {
+      "seed": 2428434550,
+      "n": 125,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 10788
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 14
+      }
+    },
+    {
+      "seed": 2428434550,
+      "n": 126,
+      "original": "Open",
+      "state": {
+        "status": "Excluded",
+        "nodes": 58,
+        "independent_nodes": 58
+      }
+    },
+    {
+      "seed": 2442925211,
+      "n": 112,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 61
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 112
+      }
+    },
+    {
+      "seed": 2442925211,
+      "n": 113,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 113
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 9
+      }
+    },
+    {
+      "seed": 2442925211,
+      "n": 114,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 165
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 9
+      }
+    },
+    {
+      "seed": 2442925211,
+      "n": 115,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 20
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 18
+      }
+    },
+    {
+      "seed": 2512563940,
+      "n": 114,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 634
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 633
+      }
+    },
+    {
+      "seed": 2512563940,
+      "n": 115,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 634
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 783
+      }
+    },
+    {
+      "seed": 2512563940,
+      "n": 116,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 10814
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 33454
+      }
+    },
+    {
+      "seed": 2512563940,
+      "n": 117,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 42225
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 11905
+      }
+    },
+    {
+      "seed": 2512563940,
+      "n": 118,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 11906
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 194
+      }
+    },
+    {
+      "seed": 2512563940,
+      "n": 119,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 195
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 3075
+      }
+    },
+    {
+      "seed": 2512563940,
+      "n": 120,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 8964
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 2512563940,
+      "n": 121,
+      "original": "Excluded",
+      "state": {
+        "status": "Open",
+        "nodes": 7
+      },
+      "inc": {
+        "status": "Excluded",
+        "nodes": 1,
+        "independent_nodes": 1
+      }
+    },
+    {
+      "seed": 2696361667,
+      "n": 114,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 7
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 2696361667,
+      "n": 115,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 5230
+      },
+      "inc": {
+        "status": "Excluded",
+        "nodes": 26578,
+        "independent_nodes": 26578
+      }
+    },
+    {
+      "seed": 3142485212,
+      "n": 107,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 1562
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 184
+      }
+    },
+    {
+      "seed": 3142485212,
+      "n": 108,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 3982
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 3819
+      }
+    },
+    {
+      "seed": 3142485212,
+      "n": 109,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 5380
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 5379
+      }
+    },
+    {
+      "seed": 3142485212,
+      "n": 110,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 5380
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 1585
+      }
+    },
+    {
+      "seed": 3142485212,
+      "n": 111,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 1586
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 8
+      }
+    },
+    {
+      "seed": 3142485212,
+      "n": 112,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 9
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 8
+      }
+    },
+    {
+      "seed": 3142485212,
+      "n": 113,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 10
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 9
+      }
+    },
+    {
+      "seed": 3142485212,
+      "n": 114,
+      "original": "Open",
+      "state": {
+        "status": "Excluded",
+        "nodes": 280,
+        "independent_nodes": 280
+      }
+    },
+    {
+      "seed": 3173576083,
+      "n": 108,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 1993
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 1992
+      }
+    },
+    {
+      "seed": 3173576083,
+      "n": 109,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 2259
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 2041
+      }
+    },
+    {
+      "seed": 3173576083,
+      "n": 110,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 2042
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 3173576083,
+      "n": 111,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 1112
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 3173576083,
+      "n": 112,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 3326
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 3325
+      }
+    },
+    {
+      "seed": 3173576083,
+      "n": 114,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 69
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 68
+      }
+    },
+    {
+      "seed": 3173576083,
+      "n": 115,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 69
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 3385771141,
+      "n": 107,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 4571
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 693
+      }
+    },
+    {
+      "seed": 3385771141,
+      "n": 108,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 698
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 697
+      }
+    },
+    {
+      "seed": 3385771141,
+      "n": 109,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 698
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 513
+      }
+    },
+    {
+      "seed": 3385771141,
+      "n": 110,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 549
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 31
+      }
+    },
+    {
+      "seed": 3385771141,
+      "n": 111,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 74
+      },
+      "inc": {
+        "status": "Excluded",
+        "nodes": 9,
+        "independent_nodes": 9
+      }
+    },
+    {
+      "seed": 3919501073,
+      "n": 108,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 163
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 1166
+      }
+    },
+    {
+      "seed": 3919501073,
+      "n": 109,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 3989
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 3919501073,
+      "n": 111,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 360
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 359
+      }
+    },
+    {
+      "seed": 3919501073,
+      "n": 112,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 360
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 74
+      }
+    },
+    {
+      "seed": 3919501073,
+      "n": 113,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 75
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 6
+      }
+    },
+    {
+      "seed": 3919501073,
+      "n": 114,
+      "original": "Open",
+      "state": {
+        "status": "Open",
+        "nodes": 78
+      },
+      "inc": {
+        "status": "Open",
+        "nodes": 141
+      }
+    }
+  ]
+}

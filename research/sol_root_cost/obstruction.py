@@ -14,6 +14,10 @@ def bound(o):
             break
         need+=10-row.bit_count()
         count+=1
+    # Ignore the entire bound outside the protected rows. Even after refill
+    # to nine, all counted rows must stay strictly below the deadline.
+    if count+9>20:
+        return dict(rows=0,vacant=0,prep=0,non_o=0)
     prep=(need+3)//4
     # Restrict the diagnostic to six guaranteed sources. The hidden next
     # draw cannot be used while Hold is occupied and only six locks occur.

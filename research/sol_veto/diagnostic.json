@@ -1,0 +1,544 @@
+{
+  "history-2512563940-121": {
+    "state": {
+      "plain": {
+        "status": "Open",
+        "nodes": 7
+      },
+      "charged": {
+        "status": "Open",
+        "nodes": 7
+      },
+      "extra1": {
+        "O": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 9
+        },
+        "T": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 9
+        },
+        "S": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 9
+        },
+        "Z": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 9
+        },
+        "J": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 9
+        }
+      },
+      "extra2": {
+        "OT": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 10
+        },
+        "OS": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 10
+        },
+        "OZ": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 10
+        },
+        "OJ": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 10
+        },
+        "TO": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 10
+        },
+        "TS": {
+          "status": "Open",
+          "nodes": 10,
+          "independent_nodes": 11
+        },
+        "TZ": {
+          "status": "Open",
+          "nodes": 10,
+          "independent_nodes": 11
+        },
+        "TJ": {
+          "status": "Open",
+          "nodes": 10,
+          "independent_nodes": 11
+        },
+        "SO": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 10
+        },
+        "ST": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 11
+        },
+        "SZ": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 11
+        },
+        "SJ": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 11
+        },
+        "ZO": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 10
+        },
+        "ZT": {
+          "status": "Open",
+          "nodes": 10,
+          "independent_nodes": 12
+        },
+        "ZS": {
+          "status": "Open",
+          "nodes": 10,
+          "independent_nodes": 12
+        },
+        "ZJ": {
+          "status": "Open",
+          "nodes": 10,
+          "independent_nodes": 12
+        },
+        "JO": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 10
+        },
+        "JT": {
+          "status": "Open",
+          "nodes": 10,
+          "independent_nodes": 12
+        },
+        "JS": {
+          "status": "Open",
+          "nodes": 10,
+          "independent_nodes": 12
+        },
+        "JZ": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 10
+        }
+      }
+    },
+    "chosen": {
+      "plain": {
+        "status": "Open",
+        "nodes": 6
+      },
+      "charged": {
+        "status": "Open",
+        "nodes": 6
+      },
+      "extra1": {
+        "O": {
+          "status": "Open",
+          "nodes": 7,
+          "independent_nodes": 8
+        },
+        "T": {
+          "status": "Open",
+          "nodes": 7,
+          "independent_nodes": 8
+        },
+        "S": {
+          "status": "Open",
+          "nodes": 7,
+          "independent_nodes": 8
+        },
+        "Z": {
+          "status": "Open",
+          "nodes": 7,
+          "independent_nodes": 8
+        },
+        "J": {
+          "status": "Open",
+          "nodes": 7,
+          "independent_nodes": 8
+        }
+      },
+      "extra2": {
+        "OT": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 9
+        },
+        "OS": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 9
+        },
+        "OZ": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 9
+        },
+        "OJ": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 9
+        },
+        "TO": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 9
+        },
+        "TS": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 10
+        },
+        "TZ": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 10
+        },
+        "TJ": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 10
+        },
+        "SO": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 9
+        },
+        "ST": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 10
+        },
+        "SZ": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 10
+        },
+        "SJ": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 10
+        },
+        "ZO": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 9
+        },
+        "ZT": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 11
+        },
+        "ZS": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 11
+        },
+        "ZJ": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 11
+        },
+        "JO": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 9
+        },
+        "JT": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 11
+        },
+        "JS": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 11
+        },
+        "JZ": {
+          "status": "Open",
+          "nodes": 8,
+          "independent_nodes": 9
+        }
+      }
+    },
+    "witness": {
+      "status": "UNKNOWN"
+    }
+  },
+  "dev-13972001003-99": {
+    "state": {
+      "plain": {
+        "status": "Open",
+        "nodes": 514
+      },
+      "charged": {
+        "status": "Excluded",
+        "nodes": 37064
+      }
+    },
+    "chosen": {
+      "plain": {
+        "status": "Open",
+        "nodes": 513
+      },
+      "charged": {
+        "status": "Excluded",
+        "nodes": 16820
+      }
+    },
+    "witness": {
+      "status": "FOUND",
+      "path": [
+        [
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Right",
+          "Right",
+          "HD"
+        ],
+        [
+          "SD",
+          "Left",
+          "CW",
+          "Left",
+          "Left",
+          "HD"
+        ],
+        [
+          "Hold",
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ],
+        [
+          "SD",
+          "Right",
+          "Right",
+          "CW",
+          "HD"
+        ],
+        [
+          "Left",
+          "Left",
+          "Left",
+          "Left",
+          "HD"
+        ]
+      ]
+    }
+  },
+  "val-13972002004-115": {
+    "state": {
+      "plain": {
+        "status": "Open",
+        "nodes": 28
+      },
+      "charged": {
+        "status": "Open",
+        "nodes": 28
+      },
+      "extra1": {
+        "O": {
+          "status": "Open",
+          "nodes": 29,
+          "independent_nodes": 27
+        },
+        "T": {
+          "status": "Excluded",
+          "nodes": 234,
+          "independent_nodes": 234
+        },
+        "S": {
+          "status": "Excluded",
+          "nodes": 234,
+          "independent_nodes": 234
+        },
+        "L": {
+          "status": "Excluded",
+          "nodes": 234,
+          "independent_nodes": 234
+        }
+      },
+      "extra2": {
+        "OT": {
+          "status": "Excluded",
+          "nodes": 254,
+          "independent_nodes": 254
+        },
+        "OS": {
+          "status": "Excluded",
+          "nodes": 254,
+          "independent_nodes": 254
+        },
+        "OL": {
+          "status": "Excluded",
+          "nodes": 254,
+          "independent_nodes": 254
+        },
+        "TO": {
+          "status": "Excluded",
+          "nodes": 234,
+          "independent_nodes": 234
+        },
+        "TS": {
+          "status": "Excluded",
+          "nodes": 234,
+          "independent_nodes": 234
+        },
+        "TL": {
+          "status": "Excluded",
+          "nodes": 234,
+          "independent_nodes": 234
+        },
+        "SO": {
+          "status": "Excluded",
+          "nodes": 234,
+          "independent_nodes": 234
+        },
+        "ST": {
+          "status": "Excluded",
+          "nodes": 234,
+          "independent_nodes": 234
+        },
+        "SL": {
+          "status": "Excluded",
+          "nodes": 234,
+          "independent_nodes": 234
+        },
+        "LO": {
+          "status": "Excluded",
+          "nodes": 234,
+          "independent_nodes": 234
+        },
+        "LT": {
+          "status": "Excluded",
+          "nodes": 234,
+          "independent_nodes": 234
+        },
+        "LS": {
+          "status": "Excluded",
+          "nodes": 234,
+          "independent_nodes": 234
+        }
+      }
+    },
+    "chosen": {
+      "plain": {
+        "status": "Open",
+        "nodes": 8
+      },
+      "charged": {
+        "status": "Open",
+        "nodes": 8
+      },
+      "extra1": {
+        "O": {
+          "status": "Open",
+          "nodes": 9,
+          "independent_nodes": 7
+        },
+        "T": {
+          "status": "Excluded",
+          "nodes": 12,
+          "independent_nodes": 12
+        },
+        "S": {
+          "status": "Excluded",
+          "nodes": 12,
+          "independent_nodes": 12
+        },
+        "L": {
+          "status": "Excluded",
+          "nodes": 12,
+          "independent_nodes": 12
+        }
+      },
+      "extra2": {
+        "OT": {
+          "status": "Excluded",
+          "nodes": 32,
+          "independent_nodes": 32
+        },
+        "OS": {
+          "status": "Excluded",
+          "nodes": 32,
+          "independent_nodes": 32
+        },
+        "OL": {
+          "status": "Excluded",
+          "nodes": 32,
+          "independent_nodes": 32
+        },
+        "TO": {
+          "status": "Excluded",
+          "nodes": 12,
+          "independent_nodes": 12
+        },
+        "TS": {
+          "status": "Excluded",
+          "nodes": 12,
+          "independent_nodes": 12
+        },
+        "TL": {
+          "status": "Excluded",
+          "nodes": 12,
+          "independent_nodes": 12
+        },
+        "SO": {
+          "status": "Excluded",
+          "nodes": 12,
+          "independent_nodes": 12
+        },
+        "ST": {
+          "status": "Excluded",
+          "nodes": 12,
+          "independent_nodes": 12
+        },
+        "SL": {
+          "status": "Excluded",
+          "nodes": 12,
+          "independent_nodes": 12
+        },
+        "LO": {
+          "status": "Excluded",
+          "nodes": 12,
+          "independent_nodes": 12
+        },
+        "LT": {
+          "status": "Excluded",
+          "nodes": 12,
+          "independent_nodes": 12
+        },
+        "LS": {
+          "status": "Excluded",
+          "nodes": 12,
+          "independent_nodes": 12
+        }
+      }
+    },
+    "witness": {
+      "status": "UNKNOWN"
+    }
+  }
+}

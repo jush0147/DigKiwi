@@ -22,7 +22,7 @@ def resource_margin(v):
     return min(rem,non_o-(n-locked_o))-v['r']
 
 
-def possible(v,depth,allowance=None):
+def possible(v,depth,allowance=None,exit_ok=None):
     slack=resource_margin(v) if allowance is None else allowance
     if slack<0:
         return False,0
@@ -35,8 +35,10 @@ def possible(v,depth,allowance=None):
 
     @lru_cache(None)
     def visit(i,h,j,s,k,board):
-        if i==len(q) or j==g or not k:
+        if j==g or not k:
             return True
+        if i==len(q):
+            return exit_ok is None or exit_ok(h,j,s,k,board)
         # Keep top garbage as bottom row; its clear is the dig event.
         initial=holes[j] | (board<<10)
         for p,hold in set(((q[i],h),(h,q[i]))):
