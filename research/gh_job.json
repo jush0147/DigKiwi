@@ -1,15 +1,31 @@
 {
-  "job_id": "phase12d-math3l-mpc-openloop-100l-16g",
-  "example": "wp_phase12d_math3l_100l",
+  "job_id": "dir_b_adaptive_pimc_16g_5arms",
+  "example": "wp_dir_b_adaptive_pimc",
   "features": "block-stacker",
   "shards": [
-    { "shard": "s0", "args": "0 2 2" },
-    { "shard": "s1", "args": "2 2 2" },
-    { "shard": "s2", "args": "4 2 2" },
-    { "shard": "s3", "args": "6 2 2" },
-    { "shard": "s4", "args": "8 2 2" },
-    { "shard": "s5", "args": "10 2 2" },
-    { "shard": "s6", "args": "12 2 2" },
-    { "shard": "s7", "args": "14 2 2" }
+    { "shard": "u16_s01_04", "args": "--closed-loop Uniform_16 2026150001 4 out/u16_s01_04.csv /tmp/ckpt 400" },
+    { "shard": "u16_s05_08", "args": "--closed-loop Uniform_16 2026150005 4 out/u16_s05_08.csv /tmp/ckpt 400" },
+    { "shard": "u16_s09_12", "args": "--closed-loop Uniform_16 2026150009 4 out/u16_s09_12.csv /tmp/ckpt 400" },
+    { "shard": "u16_s13_16", "args": "--closed-loop Uniform_16 2026150013 4 out/u16_s13_16.csv /tmp/ckpt 400" },
+
+    { "shard": "crnm_s01_04", "args": "--closed-loop Racing_CRN_M 2026150001 4 out/crnm_s01_04.csv /tmp/ckpt 400" },
+    { "shard": "crnm_s05_08", "args": "--closed-loop Racing_CRN_M 2026150005 4 out/crnm_s05_08.csv /tmp/ckpt 400" },
+    { "shard": "crnm_s09_12", "args": "--closed-loop Racing_CRN_M 2026150009 4 out/crnm_s09_12.csv /tmp/ckpt 400" },
+    { "shard": "crnm_s13_16", "args": "--closed-loop Racing_CRN_M 2026150013 4 out/crnm_s13_16.csv /tmp/ckpt 400" },
+
+    { "shard": "crnse_s01_04", "args": "--closed-loop Racing_CRN_SE 2026150001 4 out/crnse_s01_04.csv /tmp/ckpt 400" },
+    { "shard": "crnse_s05_08", "args": "--closed-loop Racing_CRN_SE 2026150005 4 out/crnse_s05_08.csv /tmp/ckpt 400" },
+    { "shard": "crnse_s09_12", "args": "--closed-loop Racing_CRN_SE 2026150009 4 out/crnse_s09_12.csv /tmp/ckpt 400" },
+    { "shard": "crnse_s13_16", "args": "--closed-loop Racing_CRN_SE 2026150013 4 out/crnse_s13_16.csv /tmp/ckpt 400" },
+
+    { "shard": "u6_s01_04", "args": "--closed-loop Uniform_6 2026150001 4 out/u6_s01_04.csv /tmp/ckpt 400" },
+    { "shard": "u6_s05_08", "args": "--closed-loop Uniform_6 2026150005 4 out/u6_s05_08.csv /tmp/ckpt 400" },
+    { "shard": "u6_s09_12", "args": "--closed-loop Uniform_6 2026150009 4 out/u6_s09_12.csv /tmp/ckpt 400" },
+    { "shard": "u6_s13_16", "args": "--closed-loop Uniform_6 2026150013 4 out/u6_s13_16.csv /tmp/ckpt 400" },
+
+    { "shard": "u8_s01_04", "args": "--closed-loop Uniform_8 2026150001 4 out/u8_s01_04.csv /tmp/ckpt 400" },
+    { "shard": "u8_s05_08", "args": "--closed-loop Uniform_8 2026150005 4 out/u8_s05_08.csv /tmp/ckpt 400" },
+    { "shard": "u8_s09_12", "args": "--closed-loop Uniform_8 2026150009 4 out/u8_s09_12.csv /tmp/ckpt 400" },
+    { "shard": "u8_s13_16", "args": "--closed-loop Uniform_8 2026150013 4 out/u8_s13_16.csv /tmp/ckpt 400" }
   ]
 }

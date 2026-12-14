@@ -198,6 +198,35 @@ pub struct BeamConfig {
     pub local_seg_exit_eval: bool,
     pub force_root_pimc: bool,
     pub decouple_crn_seed_from_r: bool,
+    /// Opt-in Direction B: evaluate Stage-4 PIMC in world-major order (exact equivalence when racing_mode == 0).
+    pub root_pimc_world_major: bool,
+    /// Opt-in Direction B: adaptive racing elimination mode (0=off, 1=CRN_M margin, 2=CRN_SE paired-SE).
+    pub root_pimc_racing_mode: u8,
+    pub root_pimc_racing_w1: usize,
+    pub root_pimc_racing_w2: usize,
+    /// Threshold at w1: integer score margin for mode 1, or 100*t_thresh for mode 2.
+    pub root_pimc_racing_p1: i64,
+    /// Threshold at w2: integer score margin for mode 1, or 100*t_thresh for mode 2.
+    pub root_pimc_racing_p2: i64,
+    /// Opt-in diagnostic: record per-root, per-world scores, node counts, and wall/cpu micros into `last_pimc_trace`.
+    pub root_pimc_record_trace: bool,
+}
+
+#[derive(Clone, Debug)]
+pub struct PimcRootTrace {
+    pub root_idx: u16,
+    pub piece: char,
+    pub norm_i: i16,
+    pub norm_j: i16,
+    pub orient: u8,
+    pub did_hold: bool,
+    pub s1_sc: i64,
+    pub agg_sc: i64,
+    pub w_eval_cnt: usize,
+    pub eliminated_at_w: usize,
+    pub w_scores: [i64; 24],
+    pub w_nodes: [usize; 24],
+    pub w_cpu_us: [u64; 24],
 }
 
 impl Default for BeamConfig {
@@ -262,6 +291,13 @@ impl Default for BeamConfig {
             local_seg_exit_eval: false,
             force_root_pimc: false,
             decouple_crn_seed_from_r: false,
+            root_pimc_world_major: false,
+            root_pimc_racing_mode: 0,
+            root_pimc_racing_w1: 4,
+            root_pimc_racing_w2: 8,
+            root_pimc_racing_p1: 120,
+            root_pimc_racing_p2: 60,
+            root_pimc_record_trace: false,
         }
     }
 }
@@ -342,6 +378,9 @@ pub struct BeamSearcher {
     last_math_injected_count: usize,
     last_math_injected_won: bool,
     last_pimc_world_scores: Vec<(i64, [i64; 24], usize)>,
+    last_pimc_trace: Vec<PimcRootTrace>,
+    last_pimc_world_evals: usize,
+    last_pimc_max_world_evals: usize,
 }
 
 impl BeamSearcher {
@@ -383,6 +422,9 @@ impl BeamSearcher {
             last_math_injected_count: 0,
             last_math_injected_won: false,
             last_pimc_world_scores: Vec::with_capacity(32),
+            last_pimc_trace: Vec::with_capacity(32),
+            last_pimc_world_evals: 0,
+            last_pimc_max_world_evals: 0,
         }
     }
 
@@ -424,6 +466,44 @@ impl BeamSearcher {
         &self.last_pimc_world_scores
     }
 
+    pub fn last_pimc_trace(&self) -> &[PimcRootTrace] {
+        &self.last_pimc_trace
+    }
+
+    pub fn last_pimc_eval_counts(&self) -> (usize, usize) {
+        (self.last_pimc_world_evals, self.last_pimc_max_world_evals)
+    }
+
+    #[inline]
+    fn agg_pimc_score(scores: &[i64], cvar_pct: i64) -> i64 {
+        let n = scores.len();
+        if n == 0 {
+            return 0;
+        }
+        let sum_w: i64 = scores.iter().sum();
+        let mean_sc = sum_w / (n as i64);
+        if cvar_pct > 0 && n >= 4 {
+            let tail_k = (n + 3) / 4;
+            let mut tmp = [0i64; 24];
+            tmp[..n].copy_from_slice(scores);
+            tmp[..n].sort_unstable_by(|a, b| b.cmp(a));
+            let tail_sum: i64 = tmp[..tail_k].iter().sum();
+            let tail_sc = tail_sum / (tail_k as i64);
+            ((100 - cvar_pct) * mean_sc + cvar_pct * tail_sc) / 100
+        } else if cvar_pct < 0 && n >= 4 {
+            let p = -cvar_pct;
+            let tail_k = (n + 3) / 4;
+            let mut tmp = [0i64; 24];
+            tmp[..n].copy_from_slice(scores);
+            tmp[..n].sort_unstable_by(|a, b| a.cmp(b));
+            let tail_sum: i64 = tmp[..tail_k].iter().sum();
+            let tail_sc = tail_sum / (tail_k as i64);
+            ((100 - p) * mean_sc + p * tail_sc) / 100
+        } else {
+            mean_sc
+        }
+    }
+
     pub fn diverse_beam_leaves(&self, max_siblings: usize) -> Vec<(FastBoard, Option<u8>, u16, u8)> {
         let mut out = Vec::with_capacity(max_siblings);
         let mut used_roots: Vec<u16> = Vec::with_capacity(max_siblings);
@@ -462,6 +542,16 @@ impl BeamSearcher {
         ctx: GameContext,
         cfg: &BeamConfig,
     ) -> Option<BeamResult> {
+        // Unconditionally reset per-turn diagnostic hooks at the start of every search()
+        // so single-root / endgame / early-return turns can never leak stale PIMC matrices.
+        self.last_branch = "none";
+        self.last_s1_nodes = 0;
+        self.last_pimc_nodes = 0;
+        self.last_pimc_world_scores.clear();
+        self.last_pimc_trace.clear();
+        self.last_pimc_world_evals = 0;
+        self.last_pimc_max_world_evals = 0;
+
         let garbage_rows = ctx
             .garbage_rows
             .unwrap_or_else(|| FastBoard::infer_garbage_rows(&snapshot.matrix));
@@ -1243,7 +1333,6 @@ impl BeamSearcher {
             && !skip_root_pimc
             && (candidates.len() > 1 || self.unique_root_idxs.len() > 1)
         {
-            self.last_branch = "s1_plus_pimc";
             if cfg.root_pimc_prescreen_worlds > 0 && self.unique_root_idxs.len() > candidates.len() {
                 let tail_base = candidates.last().map_or(0, |x| x.1) + 500;
                 let min_d1 = self.unique_root_idxs.iter().map(|x| x.1).min().unwrap_or(0);
@@ -1357,6 +1446,7 @@ impl BeamSearcher {
             }
 
             if active_roots.len() > 1 {
+                self.last_branch = "s1_plus_pimc";
                 let w_cnt = if self.oracle_future_pieces.is_some()
                     && self.oracle_future_holes.is_some()
                 {
@@ -1590,54 +1680,238 @@ impl BeamSearcher {
                 let width_fine = cfg.root_pimc_width.max(4);
                 let cvar_pct = cfg.root_pimc_cvar_pct.clamp(-100, 100);
                 self.last_pimc_world_scores.clear();
-                for (ai, &(ci, s1_sc)) in fine_roots.iter().enumerate() {
-                    let root_idx = candidates[ci].0;
-                    let fp = self.root_places[root_idx as usize];
-                    let mut sum_w: i64 = 0;
-                    let mut w_scores = [0i64; 24];
+                self.last_pimc_trace.clear();
+                self.last_pimc_world_evals = 0;
+                self.last_pimc_max_world_evals = eval_k * w_cnt;
+
+                let use_world_major = cfg.root_pimc_world_major || cfg.root_pimc_racing_mode > 0;
+                if !use_world_major {
+                    for (ai, &(ci, s1_sc)) in fine_roots.iter().enumerate() {
+                        let root_idx = candidates[ci].0;
+                        let fp = self.root_places[root_idx as usize];
+                        let mut w_scores = [0i64; 24];
+                        let mut w_nodes = [0usize; 24];
+                        let mut w_cpu_us = [0u64; 24];
+                        for w in 0..w_cnt {
+                            let w_seed = crn_seed ^ ((w as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15);
+                            let t0 = if cfg.root_pimc_record_trace {
+                                Some(std::time::Instant::now())
+                            } else {
+                                None
+                            };
+                            let (w_sc, evals) = self.root_pimc_eval_world(
+                                &root_board,
+                                hold0,
+                                cur0,
+                                q_len,
+                                rem_g0,
+                                unspawned_0,
+                                fp,
+                                None,
+                                &world_qs[w][..need_q_len],
+                                &world_bags[w][..need_q_len],
+                                world_end_bags[w],
+                                &world_holes[w],
+                                h,
+                                width_fine,
+                                true,
+                                w_seed,
+                                cfg,
+                            );
+                            nodes_evaluated += evals;
+                            self.last_pimc_world_evals += 1;
+                            w_scores[w] = w_sc;
+                            if let Some(st) = t0 {
+                                w_nodes[w] = evals;
+                                w_cpu_us[w] = st.elapsed().as_micros() as u64;
+                            }
+                        }
+                        let agg_sc = Self::agg_pimc_score(&w_scores[..w_cnt], cvar_pct);
+                        pimc_scores[ai] = agg_sc;
+                        self.last_pimc_world_scores.push((s1_sc, w_scores, w_cnt));
+                        if cfg.root_pimc_record_trace {
+                            self.last_pimc_trace.push(PimcRootTrace {
+                                root_idx,
+                                piece: idx_to_color(fp.color_idx as usize).as_char(),
+                                norm_i: fp.norm_i,
+                                norm_j: fp.norm_j,
+                                orient: fp.tf.2 as u8,
+                                did_hold: fp.did_hold,
+                                s1_sc,
+                                agg_sc,
+                                w_eval_cnt: w_cnt,
+                                eliminated_at_w: 0,
+                                w_scores,
+                                w_nodes,
+                                w_cpu_us,
+                            });
+                        }
+                    }
+                } else {
+                    let mut w_scores_mat = vec![[0i64; 24]; eval_k];
+                    let mut w_nodes_mat = vec![[0usize; 24]; eval_k];
+                    let mut w_cpu_mat = vec![[0u64; 24]; eval_k];
+                    let mut eval_done = vec![0usize; eval_k];
+                    let mut alive = vec![true; eval_k];
+                    let mut eliminated_at = vec![0usize; eval_k];
+                    let mut elim_gap = vec![0i64; eval_k];
+
                     for w in 0..w_cnt {
                         let w_seed = crn_seed ^ ((w as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15);
-                        let (w_sc, evals) = self.root_pimc_eval_world(
-                            &root_board,
-                            hold0,
-                            cur0,
-                            q_len,
-                            rem_g0,
-                            unspawned_0,
-                            fp,
-                            None,
-                            &world_qs[w][..need_q_len],
-                            &world_bags[w][..need_q_len],
-                            world_end_bags[w],
-                            &world_holes[w],
-                            h,
-                            width_fine,
-                            true,
-                            w_seed,
-                            cfg,
-                        );
-                        nodes_evaluated += evals;
-                        sum_w += w_sc;
-                        w_scores[w] = w_sc;
+                        for (ai, &(ci, _s1_sc)) in fine_roots.iter().enumerate() {
+                            if !alive[ai] {
+                                continue;
+                            }
+                            let root_idx = candidates[ci].0;
+                            let fp = self.root_places[root_idx as usize];
+                            let t0 = if cfg.root_pimc_record_trace {
+                                Some(std::time::Instant::now())
+                            } else {
+                                None
+                            };
+                            let (w_sc, evals) = self.root_pimc_eval_world(
+                                &root_board,
+                                hold0,
+                                cur0,
+                                q_len,
+                                rem_g0,
+                                unspawned_0,
+                                fp,
+                                None,
+                                &world_qs[w][..need_q_len],
+                                &world_bags[w][..need_q_len],
+                                world_end_bags[w],
+                                &world_holes[w],
+                                h,
+                                width_fine,
+                                true,
+                                w_seed,
+                                cfg,
+                            );
+                            nodes_evaluated += evals;
+                            self.last_pimc_world_evals += 1;
+                            w_scores_mat[ai][w] = w_sc;
+                            eval_done[ai] = w + 1;
+                            if let Some(st) = t0 {
+                                w_nodes_mat[ai][w] = evals;
+                                w_cpu_mat[ai][w] = st.elapsed().as_micros() as u64;
+                            }
+                        }
+
+                        let w_done = w + 1;
+                        if cfg.root_pimc_racing_mode > 0
+                            && w_done < w_cnt
+                            && (w_done == cfg.root_pimc_racing_w1 || w_done == cfg.root_pimc_racing_w2)
+                        {
+                            let alive_cnt = alive.iter().filter(|&&x| x).count();
+                            if alive_cnt > 1 {
+                                let mut cur_sc = vec![i64::MAX; eval_k];
+                                let mut leader = usize::MAX;
+                                let mut leader_sc = i64::MAX;
+                                for ai in 0..eval_k {
+                                    if !alive[ai] {
+                                        continue;
+                                    }
+                                    let sc = Self::agg_pimc_score(&w_scores_mat[ai][..w_done], cvar_pct);
+                                    cur_sc[ai] = sc;
+                                    if leader == usize::MAX || sc < leader_sc {
+                                        leader = ai;
+                                        leader_sc = sc;
+                                    }
+                                }
+                                let param = if w_done == cfg.root_pimc_racing_w1 {
+                                    cfg.root_pimc_racing_p1
+                                } else {
+                                    cfg.root_pimc_racing_p2
+                                };
+                                if cfg.root_pimc_racing_mode == 1 {
+                                    for ai in 0..eval_k {
+                                        if !alive[ai] || ai == leader {
+                                            continue;
+                                        }
+                                        let gap = cur_sc[ai] - leader_sc;
+                                        if gap > param {
+                                            alive[ai] = false;
+                                            eliminated_at[ai] = w_done;
+                                            elim_gap[ai] = gap;
+                                        }
+                                    }
+                                } else if cfg.root_pimc_racing_mode == 2 && w_done >= 2 {
+                                    let t_thresh = (param as f64) / 100.0;
+                                    for ai in 0..eval_k {
+                                        if !alive[ai] || ai == leader {
+                                            continue;
+                                        }
+                                        let mut sum_d = 0.0f64;
+                                        for j in 0..w_done {
+                                            sum_d += (w_scores_mat[ai][j] - w_scores_mat[leader][j]) as f64;
+                                        }
+                                        let mean_d = sum_d / (w_done as f64);
+                                        let mut var_d = 0.0f64;
+                                        for j in 0..w_done {
+                                            let d = (w_scores_mat[ai][j] - w_scores_mat[leader][j]) as f64 - mean_d;
+                                            var_d += d * d;
+                                        }
+                                        let se = (var_d / ((w_done * (w_done - 1)) as f64)).sqrt().max(1.0);
+                                        if mean_d > t_thresh * se && cur_sc[ai] > leader_sc {
+                                            alive[ai] = false;
+                                            eliminated_at[ai] = w_done;
+                                            elim_gap[ai] = cur_sc[ai] - leader_sc;
+                                        }
+                                    }
+                                }
+                                let rem_alive = alive.iter().filter(|&&x| x).count();
+                                if rem_alive <= 1 {
+                                    break;
+                                }
+                            }
+                        }
                     }
-                    self.last_pimc_world_scores.push((s1_sc, w_scores, w_cnt));
-                    let mean_sc = sum_w / (w_cnt as i64);
-                    pimc_scores[ai] = if cvar_pct > 0 && w_cnt >= 4 {
-                        let tail_k = (w_cnt + 3) / 4;
-                        w_scores[..w_cnt].sort_unstable_by(|a, b| b.cmp(a));
-                        let tail_sum: i64 = w_scores[..tail_k].iter().sum();
-                        let tail_sc = tail_sum / (tail_k as i64);
-                        ((100 - cvar_pct) * mean_sc + cvar_pct * tail_sc) / 100
-                    } else if cvar_pct < 0 && w_cnt >= 4 {
-                        let p = -cvar_pct;
-                        let tail_k = (w_cnt + 3) / 4;
-                        w_scores[..w_cnt].sort_unstable_by(|a, b| a.cmp(b));
-                        let tail_sum: i64 = w_scores[..tail_k].iter().sum();
-                        let tail_sc = tail_sum / (tail_k as i64);
-                        ((100 - p) * mean_sc + p * tail_sc) / 100
-                    } else {
-                        mean_sc
-                    };
+
+                    let mut max_surv = i64::MIN;
+                    for ai in 0..eval_k {
+                        if alive[ai] {
+                            let agg_sc = Self::agg_pimc_score(&w_scores_mat[ai][..eval_done[ai]], cvar_pct);
+                            pimc_scores[ai] = agg_sc;
+                            if agg_sc > max_surv {
+                                max_surv = agg_sc;
+                            }
+                        }
+                    }
+                    if max_surv == i64::MIN {
+                        max_surv = 0;
+                    }
+                    for ai in 0..eval_k {
+                        if !alive[ai] {
+                            pimc_scores[ai] = max_surv
+                                .saturating_add(1_000_000)
+                                .saturating_add(((w_cnt.saturating_sub(eliminated_at[ai])) as i64) * 100_000)
+                                .saturating_add(elim_gap[ai].clamp(0, 99_999));
+                        }
+                    }
+                    for (ai, &(ci, s1_sc)) in fine_roots.iter().enumerate() {
+                        let root_idx = candidates[ci].0;
+                        let fp = self.root_places[root_idx as usize];
+                        self.last_pimc_world_scores
+                            .push((s1_sc, w_scores_mat[ai], eval_done[ai]));
+                        if cfg.root_pimc_record_trace {
+                            self.last_pimc_trace.push(PimcRootTrace {
+                                root_idx,
+                                piece: idx_to_color(fp.color_idx as usize).as_char(),
+                                norm_i: fp.norm_i,
+                                norm_j: fp.norm_j,
+                                orient: fp.tf.2 as u8,
+                                did_hold: fp.did_hold,
+                                s1_sc,
+                                agg_sc: pimc_scores[ai],
+                                w_eval_cnt: eval_done[ai],
+                                eliminated_at_w: eliminated_at[ai],
+                                w_scores: w_scores_mat[ai],
+                                w_nodes: w_nodes_mat[ai],
+                                w_cpu_us: w_cpu_mat[ai],
+                            });
+                        }
+                    }
                 }
 
                 // Phase 4B: Top-K 2-Ply Non-Clairvoyant Expectimax Rerank

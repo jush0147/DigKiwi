@@ -1,0 +1,10 @@
+Raw JSONL: research/dir_crn_bai/raw_matrix_verify.jsonl
+Total turns: 190 | Branches: {'s1_plus_pimc': 175, 's1_only': 1, 'solve_endgame_ds_crn': 7, 'solve_endgame_ds_win': 7}
+PIMC turns (k>=2, w=16): 175 | Engine build_inputs fallback diffs: 0
+Node share: S1=4865215 (4.76%), PIMC=97276076 (95.24%)
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+CRN_M_4_8_120_60   | cells_sav= 59.2% | nodes_sav= 58.9% | cpu_us_sav= 58.8% | exact=175/175 (100.00%) tie_swap= 0 pos_reg= 0 | reg: mean= 0.00 p95=  0 max=   0 | nodes/cell: kept=3649.6 skip=3610.5 | us/cell: kept=61067.0 skip=60225.1
+CRN_M_4_8_200_100  | cells_sav= 47.8% | nodes_sav= 47.5% | cpu_us_sav= 47.4% | exact=175/175 (100.00%) tie_swap= 0 pos_reg= 0 | reg: mean= 0.00 p95=  0 max=   0 | nodes/cell: kept=3646.5 skip=3604.6 | us/cell: kept=60957.0 skip=60144.8
+CRN_SE_4_8_t1.5_1.2 | cells_sav= 66.4% | nodes_sav= 66.3% | cpu_us_sav= 66.1% | exact=173/175 (98.86%) tie_swap= 0 pos_reg= 2 | reg: mean= 0.05 p95=  0 max=   7 | nodes/cell: kept=3642.6 skip=3618.3 | us/cell: kept=61031.1 skip=60335.0
+Uniform_8          | cells_sav= 50.0% | nodes_sav= 50.0% | cpu_us_sav= 49.7% | exact=164/175 (93.71%) tie_swap= 0 pos_reg=11 | reg: mean= 0.55 p95=  2 max=  35 | nodes/cell: kept=3624.7 skip=3628.2 | us/cell: kept=60917.6 skip=60220.3
+Uniform_6          | cells_sav= 62.5% | nodes_sav= 62.5% | cpu_us_sav= 62.2% | exact=162/175 (92.57%) tie_swap= 1 pos_reg=12 | reg: mean= 0.67 p95=  2 max=  35 | nodes/cell: kept=3624.4 skip=3627.7 | us/cell: kept=61031.5 skip=60291.4

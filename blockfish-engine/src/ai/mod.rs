@@ -14,7 +14,7 @@ pub mod fast_eval;
 pub mod spatial_val;
 mod state;
 
-pub use beam::{BagTracker, BeamConfig, BeamResult, BeamSearcher, GameContext};
+pub use beam::{BagTracker, BeamConfig, BeamResult, BeamSearcher, GameContext, PimcRootTrace};
 pub use cheese_val::LearnedValueModel;
 pub use fast_eval::EvalWeights;
 pub use spatial_val::SpatialValueModel;
@@ -165,6 +165,14 @@ impl FastAI {
 
     pub fn last_pimc_world_scores(&self) -> &[(i64, [i64; 24], usize)] {
         self.searcher.last_pimc_world_scores()
+    }
+
+    pub fn last_pimc_trace(&self) -> &[PimcRootTrace] {
+        self.searcher.last_pimc_trace()
+    }
+
+    pub fn last_pimc_eval_counts(&self) -> (usize, usize) {
+        self.searcher.last_pimc_eval_counts()
     }
 
     pub fn diverse_beam_leaves(
