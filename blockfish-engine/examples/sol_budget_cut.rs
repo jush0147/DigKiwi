@@ -208,7 +208,7 @@ fn see(mask: &mut u8, c: u8) {
     }
 }
 
-fn live(p: &Patterns, seed: u64, cut: bool, shadow: bool) -> Value {
+fn live(p: &Patterns, seed: u64, cut: bool, shadow: bool, unconditional: bool) -> Value {
     let start = Instant::now();
     let cpu = cpu_ns();
     let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap();
@@ -227,10 +227,9 @@ fn live(p: &Patterns, seed: u64, cut: bool, shadow: bool) -> Value {
         endgame_solver: false,
         ..BeamConfig::default()
     });
-    let mut st = Stacker::new(
-        Ruleset::jstris_180().into(),
-        Config::jstris_100l(Some(seed)),
-    );
+    let mut cfg = Config::jstris_100l(Some(seed));
+    cfg.jstris_first_bag = !unconditional;
+    let mut st = Stacker::new(Ruleset::jstris_180().into(), cfg);
     let mut mask = 127u8;
     let mut r = 100usize;
     let mut log = vec![];
@@ -340,7 +339,15 @@ fn main() {
         sol_root::follow();
         return;
     }
+    if args.len() == 2 && args[1] == "veto-check" {
+        sol_root::veto::check(&p);
+        return;
+    }
     if args.len() == 3 {
+        if args[1] == "veto-game" {
+            println!("{}", live(&p, args[2].parse().unwrap(), true, false, true));
+            return;
+        }
         if args[1] == "roots" {
             println!("{}", sol_root::run(&p, args[2].parse().unwrap()));
             return;
@@ -352,7 +359,8 @@ fn main() {
                 &p,
                 args[1].parse().unwrap(),
                 args[2] != "source",
-                args[2] == "shadow"
+                args[2] == "shadow",
+                false
             )
         );
         return;

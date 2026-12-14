@@ -1,0 +1,82 @@
+{
+  "counts": {
+    "sources": 8,
+    "state_Open": 48,
+    "checks_ns": 40164139,
+    "inc_Open": 46,
+    "inc_ns": 10202524,
+    "inc_Unknown": 1,
+    "state_Unknown": 5,
+    "state_Excluded": 8,
+    "hit_sources": 1,
+    "opportunity_sources": 1,
+    "inc_Excluded": 1,
+    "extra_ns": 938541,
+    "bfs_ns": 9633057,
+    "alt_Open": 1,
+    "alt_Excluded": 49,
+    "opportunity": 1
+  },
+  "table": [
+    [
+      2428434550,
+      [],
+      [],
+      127,
+      "Excluded"
+    ],
+    [
+      2442925211,
+      [],
+      [],
+      116,
+      "Excluded"
+    ],
+    [
+      2512563940,
+      [
+        121
+      ],
+      [
+        121
+      ],
+      122,
+      "Excluded"
+    ],
+    [
+      2696361667,
+      [],
+      [],
+      117,
+      "Excluded"
+    ],
+    [
+      3142485212,
+      [],
+      [],
+      115,
+      "Excluded"
+    ],
+    [
+      3173576083,
+      [],
+      [],
+      116,
+      "Excluded"
+    ],
+    [
+      3385771141,
+      [],
+      [],
+      112,
+      "Excluded"
+    ],
+    [
+      3919501073,
+      [],
+      [],
+      115,
+      "Excluded"
+    ]
+  ]
+}

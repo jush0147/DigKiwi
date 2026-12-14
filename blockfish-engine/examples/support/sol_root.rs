@@ -375,3 +375,6 @@ pub(super) fn follow() {
         );
     }
 }
+
+#[path = "sol_veto.rs"]
+pub(crate) mod veto;

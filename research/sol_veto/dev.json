@@ -1,0 +1,53 @@
+{
+  "counts": {
+    "sources": 4,
+    "state_Unknown": 5,
+    "checks_ns": 21722765,
+    "state_Excluded": 4,
+    "hit_sources": 1,
+    "opportunity_sources": 1,
+    "state_Open": 4,
+    "inc_Open": 3,
+    "inc_ns": 557422,
+    "inc_Excluded": 1,
+    "extra_ns": 2200145,
+    "bfs_ns": 12481783,
+    "alt_Open": 2,
+    "alt_Excluded": 48,
+    "opportunity": 1
+  },
+  "table": [
+    [
+      13972001001,
+      [],
+      [],
+      102,
+      "Excluded"
+    ],
+    [
+      13972001002,
+      [],
+      [],
+      105,
+      "Excluded"
+    ],
+    [
+      13972001003,
+      [
+        99
+      ],
+      [
+        99
+      ],
+      100,
+      "Excluded"
+    ],
+    [
+      13972001004,
+      [],
+      [],
+      108,
+      "Excluded"
+    ]
+  ]
+}
