@@ -11,9 +11,16 @@
 
 This branch keeps the published M5005 weights in `models/spatial_bc4_m5005.txt`. The fixed-version `digkiwi` CLI, replay regression and batch workflow still use that checksum. The candidate in `models/spatial_bc4.txt` targets the CPU-only Jstris simulator in the separate research runner.
 
-Six linear weights were adjusted by hand. They score blocks above the first two garbage holes, pieces that can dig without covering the next hole, and the risk of covering a nearby hole. No training or changes to the runner were involved.
+The candidate (`widefit`) adjusts six linear weights and multiplies the final MLP weights and bias by 1.28 before the existing saturation function. The linear features score blocks above the first two garbage holes, clean fits for the top hole, and the risk of covering the next hole. The architecture, feature normalization and hidden layers are unchanged. All edits were manual.
 
-On seed `1234567`, the 161-piece check excluded the original weights at 124 locks with 67 digs. It excluded the candidate at 130 locks with 71 digs. That left 29 garbage rows with at most 28 usable non-O pieces. These are early stops. Use `full` in place of `161` to measure the finishing count.
+**Seed 1234567, uniform, cache on, margin panel.** None of the 16 candidates met the 161-piece target. The full runs below used the same seed as the weight selection. They do not measure performance on unseen games.
+
+| BC-4 weights | 161 check | Locks at stop | Rows dug | Rows left | Non-O upper bound | Full finish |
+|---|---|---:|---:|---:|---:|---:|
+| M5005 | excluded | 124 | 67 | 33 | 32 | 181 |
+| widefit | excluded | 138 | 79 | 21 | 20 | 173 |
+
+[Results and exact edits](benchmarks/bc4_next5/results.json) list zero-based indices and replacement values relative to M5005. [Compressed logs](benchmarks/bc4_next5/) contain the output of both commands for the original and selected models. The 161 check stops if even the maximum possible number of non-O pieces is insufficient. A separate local tool replayed prefixes to screen candidates for full runs. Only the unmodified runner's independent runs from the opening are reported here. Each full run reproduced the capped run through its stop and passed the runner's audit.
 
 To reproduce from the branch root, use a fresh worktree. The runner embeds the model, so copy the weights before compiling.
 
@@ -28,6 +35,9 @@ cp models/spatial_bc4.txt "$runner/models/spatial_bc4.txt"
   cargo build --locked --release -p blockfish --features block-stacker,zero-profile --bin digkiwi-hunt &&
   ./target/release/digkiwi-hunt 1234567 uniform 161 on margin > attempt.jsonl &&
   tail -n 2 attempt.jsonl
+  # To measure the finish and replay it, run the following two commands here.
+  # ./target/release/digkiwi-hunt 1234567 uniform full on margin > full.jsonl
+  # ./target/release/digkiwi-hunt 1234567 uniform audit on margin < full.jsonl
 )
 ```
 
