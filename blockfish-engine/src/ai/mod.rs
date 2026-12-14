@@ -10,6 +10,7 @@ pub mod beam;
 pub mod cheese_val;
 mod eval;
 pub mod fast;
+pub use fast::landing::LandingCache;
 pub mod fast_eval;
 pub mod spatial_val;
 mod state;
@@ -149,6 +150,11 @@ impl FastAI {
 
     pub fn last_top_candidates(&self) -> &[(char, i16, i16, u8, bool, i64)] {
         self.searcher.last_top_candidates()
+    }
+
+    /// Opt-in single-search Astra A1 geometric placement cache (default Off).
+    pub fn set_landing_cache(&mut self, mode: LandingCache) {
+        self.searcher.landing_cache = mode;
     }
 
     pub fn set_extra_math_roots(&mut self, roots: Vec<(u8, bool, u64)>) {

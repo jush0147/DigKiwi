@@ -1,31 +1,29 @@
 {
-  "job_id": "dir_b_adaptive_pimc_16g_5arms",
-  "example": "wp_dir_b_adaptive_pimc",
+  "job_id": "a1_racing_2x2_16g_v33",
+  "example": "wp_integrated_a1_racing",
   "features": "block-stacker",
   "shards": [
-    { "shard": "u16_s01_04", "args": "--closed-loop Uniform_16 2026150001 4 out/u16_s01_04.csv /tmp/ckpt 400" },
-    { "shard": "u16_s05_08", "args": "--closed-loop Uniform_16 2026150005 4 out/u16_s05_08.csv /tmp/ckpt 400" },
-    { "shard": "u16_s09_12", "args": "--closed-loop Uniform_16 2026150009 4 out/u16_s09_12.csv /tmp/ckpt 400" },
-    { "shard": "u16_s13_16", "args": "--closed-loop Uniform_16 2026150013 4 out/u16_s13_16.csv /tmp/ckpt 400" },
+    { "shard": "a0r0_s01_04", "args": "A0_R0 uniform full 2026160001 4 out/a0r0_s01_04.csv" },
+    { "shard": "a0r0_s05_08", "args": "A0_R0 uniform full 2026160005 4 out/a0r0_s05_08.csv" },
+    { "shard": "a0r0_s09_12", "args": "A0_R0 uniform full 2026160009 4 out/a0r0_s09_12.csv" },
+    { "shard": "a0r0_s13_16", "args": "A0_R0 uniform full 2026160013 4 out/a0r0_s13_16.csv" },
 
-    { "shard": "crnm_s01_04", "args": "--closed-loop Racing_CRN_M 2026150001 4 out/crnm_s01_04.csv /tmp/ckpt 400" },
-    { "shard": "crnm_s05_08", "args": "--closed-loop Racing_CRN_M 2026150005 4 out/crnm_s05_08.csv /tmp/ckpt 400" },
-    { "shard": "crnm_s09_12", "args": "--closed-loop Racing_CRN_M 2026150009 4 out/crnm_s09_12.csv /tmp/ckpt 400" },
-    { "shard": "crnm_s13_16", "args": "--closed-loop Racing_CRN_M 2026150013 4 out/crnm_s13_16.csv /tmp/ckpt 400" },
+    { "shard": "a1r0_s01_04", "args": "A1_R0 uniform full 2026160001 4 out/a1r0_s01_04.csv" },
+    { "shard": "a1r0_s05_08", "args": "A1_R0 uniform full 2026160005 4 out/a1r0_s05_08.csv" },
+    { "shard": "a1r0_s09_12", "args": "A1_R0 uniform full 2026160009 4 out/a1r0_s09_12.csv" },
+    { "shard": "a1r0_s13_16", "args": "A1_R0 uniform full 2026160013 4 out/a1r0_s13_16.csv" },
 
-    { "shard": "crnse_s01_04", "args": "--closed-loop Racing_CRN_SE 2026150001 4 out/crnse_s01_04.csv /tmp/ckpt 400" },
-    { "shard": "crnse_s05_08", "args": "--closed-loop Racing_CRN_SE 2026150005 4 out/crnse_s05_08.csv /tmp/ckpt 400" },
-    { "shard": "crnse_s09_12", "args": "--closed-loop Racing_CRN_SE 2026150009 4 out/crnse_s09_12.csv /tmp/ckpt 400" },
-    { "shard": "crnse_s13_16", "args": "--closed-loop Racing_CRN_SE 2026150013 4 out/crnse_s13_16.csv /tmp/ckpt 400" },
+    { "shard": "a0r1_s01_04", "args": "A0_R1 uniform full 2026160001 4 out/a0r1_s01_04.csv" },
+    { "shard": "a0r1_s05_08", "args": "A0_R1 uniform full 2026160005 4 out/a0r1_s05_08.csv" },
+    { "shard": "a0r1_s09_12", "args": "A0_R1 uniform full 2026160009 4 out/a0r1_s09_12.csv" },
+    { "shard": "a0r1_s13_16", "args": "A0_R1 uniform full 2026160013 4 out/a0r1_s13_16.csv" },
 
-    { "shard": "u6_s01_04", "args": "--closed-loop Uniform_6 2026150001 4 out/u6_s01_04.csv /tmp/ckpt 400" },
-    { "shard": "u6_s05_08", "args": "--closed-loop Uniform_6 2026150005 4 out/u6_s05_08.csv /tmp/ckpt 400" },
-    { "shard": "u6_s09_12", "args": "--closed-loop Uniform_6 2026150009 4 out/u6_s09_12.csv /tmp/ckpt 400" },
-    { "shard": "u6_s13_16", "args": "--closed-loop Uniform_6 2026150013 4 out/u6_s13_16.csv /tmp/ckpt 400" },
+    { "shard": "a1r1_s01_04", "args": "A1_R1 uniform full 2026160001 4 out/a1r1_s01_04.csv" },
+    { "shard": "a1r1_s05_08", "args": "A1_R1 uniform full 2026160005 4 out/a1r1_s05_08.csv" },
+    { "shard": "a1r1_s09_12", "args": "A1_R1 uniform full 2026160009 4 out/a1r1_s09_12.csv" },
+    { "shard": "a1r1_s13_16", "args": "A1_R1 uniform full 2026160013 4 out/a1r1_s13_16.csv" },
 
-    { "shard": "u8_s01_04", "args": "--closed-loop Uniform_8 2026150001 4 out/u8_s01_04.csv /tmp/ckpt 400" },
-    { "shard": "u8_s05_08", "args": "--closed-loop Uniform_8 2026150005 4 out/u8_s05_08.csv /tmp/ckpt 400" },
-    { "shard": "u8_s09_12", "args": "--closed-loop Uniform_8 2026150009 4 out/u8_s09_12.csv /tmp/ckpt 400" },
-    { "shard": "u8_s13_16", "args": "--closed-loop Uniform_8 2026150013 4 out/u8_s13_16.csv /tmp/ckpt 400" }
+    { "shard": "verify_a1v_r0", "args": "A1V_R0 uniform full 2026160001 2 out/verify_a1v_r0.csv" },
+    { "shard": "verify_a1v_r1", "args": "A1V_R1 uniform full 2026160001 2 out/verify_a1v_r1.csv" }
   ]
 }
