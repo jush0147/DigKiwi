@@ -208,7 +208,7 @@ fn see(mask: &mut u8, c: u8) {
     }
 }
 
-fn live(p: &Patterns, seed: u64, cut: bool) -> Value {
+fn live(p: &Patterns, seed: u64, cut: bool, shadow: bool) -> Value {
     let start = Instant::now();
     let cpu = cpu_ns();
     let mut model = SpatialValueModel::load_from_file("models/spatial_bc4.txt").unwrap();
@@ -237,6 +237,8 @@ fn live(p: &Patterns, seed: u64, cut: bool) -> Value {
     let mut checks = vec![];
     let mut check_cpu = 0;
     let mut reason = "limit";
+    let mut mark = None;
+    let mut tail = 0;
     for n in 0..=161 {
         if r == 0 {
             reason = "win";
@@ -269,16 +271,24 @@ fn live(p: &Patterns, seed: u64, cut: bool) -> Value {
         };
         let s = o.slack();
         let t = cpu_ns();
-        let (status, nodes) = if cut {
+        let (status, nodes) = if cut && mark.is_none() {
             p.test(&o, 6, MAX)
         } else {
             (Verdict::Skip, 0)
         };
-        check_cpu += cpu_ns() - t;
+        if mark.is_none() {
+            check_cpu += cpu_ns() - t;
+        }
         if s <= 2 {
             checks.push(json!([n, status, nodes]));
         }
-        if s < 0 || status == Verdict::Excluded {
+        if s >= 0 && status == Verdict::Excluded && shadow {
+            mark = Some(cpu_ns());
+        }
+        if s < 0 || (status == Verdict::Excluded && !shadow) {
+            if let Some(begin) = mark {
+                tail = cpu_ns() - begin;
+            }
             reason = if s < 0 { "source" } else { "geometry" };
             log.push(json!([o, s, null]));
             break;
@@ -319,14 +329,22 @@ fn live(p: &Patterns, seed: u64, cut: bool) -> Value {
     }
     let locks = log.iter().filter(|v| !v[2].is_null()).count();
     json!({"seed":seed,"cut":cut,"why":reason,"locks":locks,"r":r,"cpu_ns":cpu_ns()-cpu,
- "check_ns":check_cpu,"wall":start.elapsed().as_secs_f64(),"checks":checks,"log":log})
+ "tail_ns":tail,"check_ns":check_cpu,"wall":start.elapsed().as_secs_f64(),"checks":checks,"log":log})
 }
 fn main() {
     let p = Patterns::new(&FastShapeTable::jstris_180());
     let args: Vec<_> = std::env::args().collect();
     if args.len() == 3 {
-        assert!(matches!(args[2].as_str(), "cut" | "source"));
-        println!("{}", live(&p, args[1].parse().unwrap(), args[2] == "cut"));
+        assert!(matches!(args[2].as_str(), "cut" | "source" | "shadow"));
+        println!(
+            "{}",
+            live(
+                &p,
+                args[1].parse().unwrap(),
+                args[2] != "source",
+                args[2] == "shadow"
+            )
+        );
         return;
     }
     for l in std::io::stdin().lock().lines() {
