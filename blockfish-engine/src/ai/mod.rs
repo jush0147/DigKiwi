@@ -10,6 +10,7 @@ pub mod beam;
 pub mod cheese_val;
 mod eval;
 pub mod fast;
+pub use fast::landing::LandingCache;
 pub mod fast_eval;
 #[cfg(feature = "zero-profile")]
 pub mod nine;
@@ -141,6 +142,11 @@ impl FastAI {
             bag_tracker: BagTracker::new(),
             beam_config,
         }
+    }
+
+    /// Opt in to single-decision geometry reuse. The default is off.
+    pub fn set_landing_cache(&mut self, mode: LandingCache) {
+        self.searcher.landing_cache = mode;
     }
 
     pub fn reset_bag(&mut self) {

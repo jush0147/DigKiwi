@@ -1,0 +1,202 @@
+//! Frozen BC-4, one CPU-only independent attempt per process.
+//! Usage: digkiwi-hunt SEED uniform|reject 161|full|audit [off|on|verify]
+#[path = "../../examples/support/formal.rs"]
+mod formal;
+use block_stacker::{Config, Ruleset, Stacker};
+use blockfish::{
+    ai::{
+        zero_profile as prof, BagTracker, BeamConfig, FastAI, GameContext, LandingCache,
+        SpatialValueModel,
+    },
+    Input, StackerExt,
+};
+use serde_json::{json, Value};
+use std::{
+    env,
+    io::{self, BufRead},
+    sync::Arc,
+};
+
+// With B locks we can use at most B source pieces plus Hold, or B+1
+// sources with empty Hold. Relax geometry and allow the best residual bag.
+fn supply(b: usize, held: Option<char>, visible: &[char], mask: u8) -> usize {
+    let n = b + usize::from(held.is_none());
+    let known = visible.iter().take(n).filter(|&&c| c != 'O').count()
+        + usize::from(matches!(held,Some(c) if c!='O'));
+    let unknown = n.saturating_sub(visible.len());
+    let rem = mask.count_ones() as usize;
+    let later = unknown.saturating_sub(rem);
+    b.min(
+        known
+            + unknown.min(rem - usize::from(mask & 2 != 0))
+            + 6 * (later / 7)
+            + (later % 7).min(6),
+    )
+}
+fn game(seed: u64, reject: bool) -> Stacker {
+    let mut cfg = Config::jstris_100l(Some(seed));
+    cfg.jstris_first_bag = reject;
+    Stacker::new(Ruleset::jstris_180().into(), cfg)
+}
+fn path(s: &str) -> Vec<Input> {
+    s.trim_start_matches('[')
+        .trim_end_matches(']')
+        .split(", ")
+        .filter(|p| !p.is_empty())
+        .map(|p| match p {
+            "Left" => Input::Left,
+            "Right" => Input::Right,
+            "CW" => Input::CW,
+            "CCW" => Input::CCW,
+            "Rot180" => Input::Rot180,
+            "SD" => Input::SD,
+            "Hold" => Input::Hold,
+            _ => panic!("invalid input {}", p),
+        })
+        .collect()
+}
+fn main() {
+    let start = prof::cpu_us();
+    let args: Vec<_> = env::args().skip(1).collect();
+    assert!(
+        matches!(args.len(), 3 | 4),
+        "SEED uniform|reject 161|full|audit [off|on|verify]"
+    );
+    let seed = args[0].parse().unwrap();
+    let reject = match args[1].as_str() {
+        "uniform" => false,
+        "reject" => true,
+        _ => panic!("source"),
+    };
+    let mode = args.get(3).map(String::as_str).unwrap_or("off");
+    let cache = match mode {
+        "off" => LandingCache::Off,
+        "on" => LandingCache::On,
+        "verify" => LandingCache::Verify,
+        _ => panic!("cache"),
+    };
+    let audit = args[2] == "audit";
+    let limit = match args[2].as_str() {
+        "audit" | "full" => None,
+        n => Some(n.parse::<usize>().unwrap()),
+    };
+    if let Some(b) = limit {
+        assert!((100..=260).contains(&b));
+    }
+    let mut reference = Vec::new();
+    if audit {
+        for line in io::stdin().lock().lines() {
+            let v: Value = serde_json::from_str(&line.unwrap()).unwrap();
+            if v.get("turn").is_some() {
+                reference.push(v);
+            }
+        }
+        assert!(!reference.is_empty());
+    }
+    let mut cfg = BeamConfig::default();
+    formal::configure(&mut cfg);
+    let file = "models/spatial_bc4.txt";
+    assert!(
+        std::fs::read(file).unwrap()
+            == include_bytes!("../../../models/spatial_bc4.txt").as_slice()
+    );
+    let mut model = SpatialValueModel::load_from_file(file).unwrap();
+    model.prepare_fast();
+    cfg.spatial_model = Some(Arc::new(model));
+    let mut ai = FastAI::new(cfg);
+    ai.set_landing_cache(cache);
+    let mut st = game(seed, reject);
+    let mut tracker = BagTracker::new();
+    let (mut cleared, mut pieces, mut draws, mut reveal) = (0usize, 0usize, 0usize, 6usize);
+    let mut prev = Vec::new();
+    let mut first_tail = true;
+    println!(
+        "{}",
+        json!({"seed":args[0],"source":args[1],"cache":mode,"limit":limit,"audit":audit,"policy":"bc4-h10-b36-v1"})
+    );
+    let status = loop {
+        if st.is_top_out() {
+            break "topout";
+        }
+        if cleared == 100 {
+            break "finish";
+        }
+        if pieces == 260 {
+            break "censored";
+        }
+        let Some(snap) = st.snapshot() else {
+            break "topout";
+        };
+        assert_eq!(snap.queue.len(), 6);
+        if pieces > 0 {
+            assert_eq!(prev[reveal..], snap.queue[..6 - reveal]);
+        }
+        let mask = tracker.observe(snap.hold, &snap.queue);
+        draws += reveal;
+        assert_eq!(mask.count_ones() as usize, 7 - draws % 7);
+        let g = st.garbage_rows();
+        let r = 100 - cleared;
+        assert!((1..=9).contains(&g) && g <= r);
+        let q: Vec<char> = snap.queue.iter().map(|c| c.as_char()).collect();
+        let mut rows = [0u16; 20];
+        for ((i, j), _) in st.matrix() {
+            rows[i as usize] |= 1 << j;
+        }
+        let mut rec = json!({"turn":pieces,"remaining":r,"g":g,"rows":rows,"deadline":st.deadline(),
+            "spawned":st.garbage_spawned(),"cur":st.current_piece_type(),"hold":st.held(),
+            "q":st.next(),"mask":mask,"draws":draws});
+        if let Some(cap) = limit {
+            let left = cap - pieces;
+            let upper = supply(left, st.held(), &q, mask);
+            rec["non_o_upper"] = json!(upper);
+            if upper < r {
+                println!("{}", json!({"stop":rec}));
+                break "excluded";
+            }
+        }
+        if audit {
+            for (k, v) in rec.as_object().unwrap() {
+                assert_eq!(&reference[pieces][k], v);
+            }
+        }
+        let sample = !audit || matches!(pieces, 0 | 60 | 120) || (first_tail && g == r);
+        first_tail &= g != r;
+        let inputs = if sample {
+            prof::begin();
+            let Some(mv) = ai.search_with_ctx(
+                &snap,
+                GameContext {
+                    garbage_rows: Some(g as u16),
+                    remaining_garbage: Some(r as u16),
+                    next_bag_mask: Some(mask),
+                },
+            ) else {
+                break "unknown";
+            };
+            rec["profile"] = json!(prof::finish(mv.nodes_evaluated));
+            rec["nodes"] = json!(mv.nodes_evaluated);
+            rec["top"] = json!(ai.last_top_candidates());
+            let mut keys = mv.inputs;
+            assert_eq!(keys.pop(), Some(Input::HD));
+            rec["path"] = json!(format!("{:?}", keys));
+            if audit {
+                assert_eq!(reference[pieces]["path"], rec["path"]);
+            }
+            println!("{}", rec);
+            keys
+        } else {
+            path(reference[pieces]["path"].as_str().unwrap())
+        };
+        prev = snap.queue;
+        reveal = 1 + usize::from(snap.hold.is_none() && inputs.first() == Some(&Input::Hold));
+        st.run(inputs);
+        let digs = st.hard_drop().1;
+        assert!(digs <= 1);
+        pieces += 1;
+        cleared += digs;
+    };
+    println!(
+        "{}",
+        json!({"status":status,"pieces":pieces,"cleared":cleared,"cpu_us":prof::cpu_us()-start})
+    );
+}

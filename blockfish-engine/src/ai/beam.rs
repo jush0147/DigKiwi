@@ -1,7 +1,7 @@
 use super::{
     cheese_val::LearnedValueModel,
     fast::{
-        color_to_idx, idx_to_color, FastBoard, FastPlace, FastPlaceGen, FastShapeTable,
+        color_to_idx, idx_to_color, FastBoard, FastPlace, FastShapeTable,
         EMPTY_ROW,
     },
     fast_eval::{eval_fast_with_bag, EvalWeights},
@@ -361,7 +361,8 @@ pub struct BeamSearcher {
     #[cfg(feature = "zero-profile")]
     pub(super) direct_override: bool,
     fst: FastShapeTable,
-    pgen: FastPlaceGen,
+    pgen: super::fast::landing::Generator,
+    pub(super) landing_cache: super::LandingCache,
     ffind: FinesseFinder,
     cur_beam: Vec<BeamNode>,
     children: Vec<BeamNode>,
@@ -407,7 +408,8 @@ impl BeamSearcher {
     pub fn new(shtb: &ShapeTable) -> Self {
         Self {
             fst: FastShapeTable::from_shape_table(shtb),
-            pgen: FastPlaceGen::new(),
+            pgen: super::fast::landing::Generator::new(),
+            landing_cache: super::LandingCache::Off,
             ffind: FinesseFinder::new(),
             cur_beam: Vec::with_capacity(512),
             children: Vec::with_capacity(16384),
@@ -493,6 +495,19 @@ impl BeamSearcher {
     }
 
     pub fn search(
+        &mut self,
+        shtb: &ShapeTable,
+        snapshot: &Snapshot,
+        ctx: GameContext,
+        cfg: &BeamConfig,
+    ) -> Option<BeamResult> {
+        self.pgen.begin(self.landing_cache);
+        let result = self.search_inner(shtb, snapshot, ctx, cfg);
+        self.pgen.finish();
+        result
+    }
+
+    fn search_inner(
         &mut self,
         shtb: &ShapeTable,
         snapshot: &Snapshot,

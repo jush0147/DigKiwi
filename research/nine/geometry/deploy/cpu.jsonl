@@ -1,0 +1,2 @@
+{"job": "tests", "status": 0, "cpu_s": 42.889686, "wall_s": 24.385003288000007, "max_child_kib": 292352}
+{"job": "build", "status": 0, "cpu_s": 35.330663, "wall_s": 20.028935343994817, "max_child_kib": 258868}

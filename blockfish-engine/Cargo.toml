@@ -77,3 +77,8 @@ required-features = ["block-stacker"]
 [[example]]
 name = "astra_p1"
 required-features = ["block-stacker"]
+
+[[bin]]
+name = "digkiwi-hunt"
+path = "src/bin/hunt.rs"
+required-features = ["block-stacker", "zero-profile"]
