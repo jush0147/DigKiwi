@@ -1,29 +1,28 @@
 {
-  "job_id": "a1_racing_2x2_16g_v33",
+  "job_id": "a1_racing_samevm_and_128hunt_v33",
   "example": "wp_integrated_a1_racing",
   "features": "block-stacker",
   "shards": [
-    { "shard": "a0r0_s01_04", "args": "A0_R0 uniform full 2026160001 4 out/a0r0_s01_04.csv" },
-    { "shard": "a0r0_s05_08", "args": "A0_R0 uniform full 2026160005 4 out/a0r0_s05_08.csv" },
-    { "shard": "a0r0_s09_12", "args": "A0_R0 uniform full 2026160009 4 out/a0r0_s09_12.csv" },
-    { "shard": "a0r0_s13_16", "args": "A0_R0 uniform full 2026160013 4 out/a0r0_s13_16.csv" },
+    { "shard": "samevm_s01", "args": "A0_R0,A1_R0,A0_R1,A1_R1 uniform attempt161 2026160001 1 out/samevm_s01.csv" },
+    { "shard": "samevm_s02", "args": "A1_R1,A0_R1,A1_R0,A0_R0 uniform attempt161 2026160002 1 out/samevm_s02.csv" },
+    { "shard": "samevm_s03", "args": "A0_R0,A1_R0,A0_R1,A1_R1 uniform attempt161 2026160003 1 out/samevm_s03.csv" },
+    { "shard": "samevm_s04", "args": "A1_R1,A0_R1,A1_R0,A0_R0 uniform attempt161 2026160004 1 out/samevm_s04.csv" },
 
-    { "shard": "a1r0_s01_04", "args": "A1_R0 uniform full 2026160001 4 out/a1r0_s01_04.csv" },
-    { "shard": "a1r0_s05_08", "args": "A1_R0 uniform full 2026160005 4 out/a1r0_s05_08.csv" },
-    { "shard": "a1r0_s09_12", "args": "A1_R0 uniform full 2026160009 4 out/a1r0_s09_12.csv" },
-    { "shard": "a1r0_s13_16", "args": "A1_R0 uniform full 2026160013 4 out/a1r0_s13_16.csv" },
-
-    { "shard": "a0r1_s01_04", "args": "A0_R1 uniform full 2026160001 4 out/a0r1_s01_04.csv" },
-    { "shard": "a0r1_s05_08", "args": "A0_R1 uniform full 2026160005 4 out/a0r1_s05_08.csv" },
-    { "shard": "a0r1_s09_12", "args": "A0_R1 uniform full 2026160009 4 out/a0r1_s09_12.csv" },
-    { "shard": "a0r1_s13_16", "args": "A0_R1 uniform full 2026160013 4 out/a0r1_s13_16.csv" },
-
-    { "shard": "a1r1_s01_04", "args": "A1_R1 uniform full 2026160001 4 out/a1r1_s01_04.csv" },
-    { "shard": "a1r1_s05_08", "args": "A1_R1 uniform full 2026160005 4 out/a1r1_s05_08.csv" },
-    { "shard": "a1r1_s09_12", "args": "A1_R1 uniform full 2026160009 4 out/a1r1_s09_12.csv" },
-    { "shard": "a1r1_s13_16", "args": "A1_R1 uniform full 2026160013 4 out/a1r1_s13_16.csv" },
-
-    { "shard": "verify_a1v_r0", "args": "A1V_R0 uniform full 2026160001 2 out/verify_a1v_r0.csv" },
-    { "shard": "verify_a1v_r1", "args": "A1V_R1 uniform full 2026160001 2 out/verify_a1v_r1.csv" }
+    { "shard": "hunt_01", "args": "A1_R1 uniform attempt161 2026170001 8 out/hunt_01.csv" },
+    { "shard": "hunt_02", "args": "A1_R1 uniform attempt161 2026170009 8 out/hunt_02.csv" },
+    { "shard": "hunt_03", "args": "A1_R1 uniform attempt161 2026170017 8 out/hunt_03.csv" },
+    { "shard": "hunt_04", "args": "A1_R1 uniform attempt161 2026170025 8 out/hunt_04.csv" },
+    { "shard": "hunt_05", "args": "A1_R1 uniform attempt161 2026170033 8 out/hunt_05.csv" },
+    { "shard": "hunt_06", "args": "A1_R1 uniform attempt161 2026170041 8 out/hunt_06.csv" },
+    { "shard": "hunt_07", "args": "A1_R1 uniform attempt161 2026170049 8 out/hunt_07.csv" },
+    { "shard": "hunt_08", "args": "A1_R1 uniform attempt161 2026170057 8 out/hunt_08.csv" },
+    { "shard": "hunt_09", "args": "A1_R1 uniform attempt161 2026170065 8 out/hunt_09.csv" },
+    { "shard": "hunt_10", "args": "A1_R1 uniform attempt161 2026170073 8 out/hunt_10.csv" },
+    { "shard": "hunt_11", "args": "A1_R1 uniform attempt161 2026170081 8 out/hunt_11.csv" },
+    { "shard": "hunt_12", "args": "A1_R1 uniform attempt161 2026170089 8 out/hunt_12.csv" },
+    { "shard": "hunt_13", "args": "A1_R1 uniform attempt161 2026170097 8 out/hunt_13.csv" },
+    { "shard": "hunt_14", "args": "A1_R1 uniform attempt161 2026170105 8 out/hunt_14.csv" },
+    { "shard": "hunt_15", "args": "A1_R1 uniform attempt161 2026170113 8 out/hunt_15.csv" },
+    { "shard": "hunt_16", "args": "A1_R1 uniform attempt161 2026170121 8 out/hunt_16.csv" }
   ]
 }

@@ -228,7 +228,8 @@ fn main() {
         );
         std::process::exit(1);
     }
-    let arm = args[1].clone();
+    let arms_arg = args[1].clone();
+    let arms_list: Vec<String> = arms_arg.split(',').map(|s| s.trim().to_string()).collect();
     let source = args[2].clone();
     let mode = args[3].clone();
     let seed_start: u64 = args[4].parse().expect("seed_start");
@@ -265,6 +266,7 @@ fn main() {
     let n_threads = avail_cpus.min(seeds.len().max(1));
     let chunk_sz = (seeds.len() + n_threads - 1) / n_threads;
 
+    for arm in arms_list {
     std::thread::scope(|s| {
         for chunk in seeds.chunks(chunk_sz.max(1)) {
             let sm_ref = Arc::clone(&sm_arc);
@@ -411,4 +413,5 @@ fn main() {
             });
         }
     });
+    }
 }

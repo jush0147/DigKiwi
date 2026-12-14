@@ -1,0 +1,43 @@
+CSV: research/integrated_a1_racing/a1_racing_2x2_16g_v33.csv | Total rows: 68 | Seeds: 2026160001..=2026160016 (n=16, v3.3 uniform first-bag)
+==================================================================================================================================================================
+Arm     | Clr   | MeanPcs Med   Min  Max  | <=175 <=170 <=161 | FullCPU  Spd   | NaiveSS  SpdN  | NonOSS   SpdO  | TotNodes   NodeSpd | RSS(MiB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+A0_R0   | 16/16 |  185.19 186.0  178  191 |     0     0     0 |   579.53 1.00x |   417.26 1.00x |   390.08 1.00x | 1546628982   1.00x |   28.09
+A1_R0   | 16/16 |  185.19 186.0  178  191 |     0     0     0 |   583.58 0.99x |   417.04 1.00x |   389.36 1.00x | 1546628982   1.00x |   55.79
+A0_R1   | 16/16 |  185.31 186.0  178  191 |     0     0     0 |   299.24 1.94x |   197.56 2.11x |   185.27 2.11x |  801242181   1.93x |   28.41
+A1_R1   | 16/16 |  185.31 186.0  178  191 |     0     0     0 |   274.21 2.11x |   180.44 2.31x |   168.87 2.31x |  801242181   1.93x |   55.98
+
+=== Strict Turn-by-Turn Trajectory Hash Identity (128-bit FNV-1a over every move, rating, inputs) ===
+A1_R0 == A0_R0 (exact turn-by-turn): 16/16
+A1_R1 == A0_R1 (exact turn-by-turn): 16/16
+A0_R1 == A0_R0 (exact turn-by-turn): 15/16
+A1_R1 == A0_R0 (exact turn-by-turn): 15/16
+Live LandingCache::Verify: A1V_R0 == A0_R0: 2/2 | A1V_R1 == A0_R1: 2/2
+
+=== 2x2 Speedup Composition Check (Actual Combined vs Naive Product) ===
+Full-Game Thread CPU           | A1_only=0.993x | R1_only=1.937x | naive_prod=1.923x | ACTUAL_A1+R1=2.113x | marginal_A1_on_R1=1.091x (+8.37%)
+Safe-Stop Naive (n+r>161) CPU  | A1_only=1.001x | R1_only=2.112x | naive_prod=2.113x | ACTUAL_A1+R1=2.312x | marginal_A1_on_R1=1.095x (+8.67%)
+Safe-Stop Non-O Bound CPU      | A1_only=1.002x | R1_only=2.105x | naive_prod=2.109x | ACTUAL_A1+R1=2.310x | marginal_A1_on_R1=1.097x (+8.85%)
+
+=== Paired Piece Comparison (A1_R1 vs A0_R0) ===
+A1_R1 vs A0_R0: dPcs = +0.12 +/- 0.12 (W/T/L = 0/15/1)
+
+=== Per-Seed Summary ===
+Seed       | A0_R0 A1_R0 A0_R1 A1_R1 | A1==A0(R0) A1==A0(R1) R1==R0 | NonO_Turn(R1)
+----------------------------------------------------------------------------------
+2026160001 |   178   178   178   178 | EXACT      EXACT      EXACT  |   134 (naive 141)
+2026160002 |   187   187   187   187 | EXACT      EXACT      EXACT  |   118 (naive 131)
+2026160003 |   183   183   185   185 | EXACT      EXACT      diff   |   130 (naive 134)
+2026160004 |   183   183   183   183 | EXACT      EXACT      EXACT  |   123 (naive 128)
+2026160005 |   181   181   181   181 | EXACT      EXACT      EXACT  |   121 (naive 135)
+2026160006 |   188   188   188   188 | EXACT      EXACT      EXACT  |   117 (naive 129)
+2026160007 |   188   188   188   188 | EXACT      EXACT      EXACT  |   124 (naive 130)
+2026160008 |   189   189   189   189 | EXACT      EXACT      EXACT  |   125 (naive 130)
+2026160009 |   185   185   185   185 | EXACT      EXACT      EXACT  |   123 (naive 135)
+2026160010 |   191   191   191   191 | EXACT      EXACT      EXACT  |   123 (naive 129)
+2026160011 |   189   189   189   189 | EXACT      EXACT      EXACT  |   118 (naive 129)
+2026160012 |   191   191   191   191 | EXACT      EXACT      EXACT  |   118 (naive 127)
+2026160013 |   179   179   179   179 | EXACT      EXACT      EXACT  |   130 (naive 138)
+2026160014 |   185   185   185   185 | EXACT      EXACT      EXACT  |   122 (naive 136)
+2026160015 |   187   187   187   187 | EXACT      EXACT      EXACT  |   126 (naive 131)
+2026160016 |   179   179   179   179 | EXACT      EXACT      EXACT  |   130 (naive 135)
