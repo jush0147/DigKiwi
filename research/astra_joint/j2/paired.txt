@@ -1,0 +1,12 @@
+probes 0 [0, 30, 60, 90, 120, 150, 173] [29.583495, 29.359779] 0.0075621896601466565
+probes 1 [0, 30, 60, 90, 120, 150, 174] [35.873693, 35.693297] 0.005028643134120658
+total [65.457188, 65.053076] 0.006173684087987352
+identical actions 0 133
+identical actions 1 116
+{'i': 0, 'mode': 'margin', 'locks': 133, 'dug': 74, 'status': 'excluded', 'cpu': 233.613033, 'cells': 6764, 'nodes': 27484626, 'digest': '2dbe4ba1e19c4da44fdcbca937b8dc07'}
+{'i': 0, 'mode': 'pair', 'locks': 133, 'dug': 74, 'status': 'excluded', 'cpu': 210.687217, 'cells': 6168, 'nodes': 25289526, 'digest': '2dbe4ba1e19c4da44fdcbca937b8dc07'}
+{'i': 1, 'mode': 'margin', 'locks': 116, 'dug': 60, 'status': 'excluded', 'cpu': 191.834309, 'cells': 5904, 'nodes': 23555714, 'digest': 'fd3d7b8ff29376535d559c99a558f936'}
+{'i': 1, 'mode': 'pair', 'locks': 116, 'dug': 60, 'status': 'excluded', 'cpu': 174.958281, 'cells': 5350, 'nodes': 21608784, 'digest': 'fd3d7b8ff29376535d559c99a558f936'}
+cells 12668 11518 0.09077991790337858
+nodes 51040340 46898310 0.08115208480194291
+cpu 425.447342 385.645498 0.0935529266980355

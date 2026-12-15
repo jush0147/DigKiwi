@@ -1,2 +1,5 @@
 {"job": "pair-build", "status": 0, "cpu_s": 34.471361, "wall_s": 36.054134619000024, "max_child_kib": 263560}
 {"job": "pair-test", "status": 0, "cpu_s": 47.343002, "wall_s": 47.892310076, "max_child_kib": 288264}
+{"job": "rescore", "status": 0, "cpu_s": 145.09495600000002, "wall_s": 151.03364400699996, "max_child_kib": 244184}
+{"job": "default-test", "status": 0, "cpu_s": 73.354846, "wall_s": 73.60479363600007, "max_child_kib": 265764}
+{"job": "replay", "status": 0, "cpu_s": 0.082243, "wall_s": 0.07885849499984943, "max_child_kib": 9344}

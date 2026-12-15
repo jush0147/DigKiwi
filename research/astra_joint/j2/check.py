@@ -56,6 +56,7 @@ def bound(t):
 
 def stress(root):
     neon={r['arm']:r for r in csv.DictReader((here/'neon.csv').open())}
+    neon161={r['arm']:r for r in csv.DictReader((here/'neon161.csv').open())}
     u,m,b,l=[load(root,k) for k in ('u','m','baseline','linear')]
     for a in [b,l]:
         assert list(map(stable,a[1]))==list(map(stable,m[1]))
@@ -67,6 +68,10 @@ def stress(root):
         digest=trajectory(ts)
         ref=neon['A1_R'+str(min(j,1))]
         print(meta['name'],len(ts),meta['cpu'],'stop',cutoff,'digest',digest,'matches Neon',digest==ref['traj_hash128'])
+        prefix=ts[:cutoff]
+        print('prefix',trajectory(prefix),'matches Neon',trajectory(prefix)==neon161[ref['arm']]['traj_hash128'],
+            'cells',sum(len(r['scores']) for t in prefix for r in t['panel'][0]),
+            'stage us',sum(v[1] for t in prefix for v in t['profile']['stages']))
         assert all(best(rows)['root']==chosen for rows,chosen in [t['panel'] for t in ts] if rows)
     changes=[]
     for x,y in zip(u[1],m[1]):

@@ -1,0 +1,16 @@
+probes 0 [0, 30, 60, 90, 120, 150, 173] [29.583495, 29.359779] 0.0075621896601466565
+probes 1 [0, 30, 60, 90, 120, 150, 174] [35.873693, 35.693297] 0.005028643134120658
+total [65.457188, 65.053076] 0.006173684087987352
+full J1 linear saving 0.04381324099217021
+u 183 767.9419 stop 126 digest d4f5d1ce02972b9b6ffbcf192af46df3 matches Neon False
+prefix de279a5efa64605963965c6849d04b39 matches Neon False cells 15824 stage us 532723368
+m 185 351.954743 stop 130 digest 7d89fa54b64ec5a19c4fb0e60a24935f matches Neon False
+prefix 18402bf4161c4a98da1fa1737818fbef matches Neon True cells 6168 stage us 207893451
+baseline 185 362.29794100000004 stop 130 digest 7d89fa54b64ec5a19c4fb0e60a24935f matches Neon False
+prefix 18402bf4161c4a98da1fa1737818fbef matches Neon True cells 6168 stage us 216625611
+linear 185 346.424494 stop 130 digest 7d89fa54b64ec5a19c4fb0e60a24935f matches Neon False
+prefix 18402bf4161c4a98da1fa1737818fbef matches Neon True cells 6168 stage us 208568802
+first divergence 71 (['I', 6, 9, 3, True], '[Hold, SD, CCW, CCW, CCW]') (['I', 6, 5, 3, True], '[Hold, CW]') remaining 60 upper 78
+changed 71 17 ['I', 6, 9, 3, True] scores [9041, 9070, 9061] evaluated 8
+changed 71 21 ['I', 6, 5, 3, True] scores [8990, 9004, 9066] evaluated 8
+U path M changes [71]

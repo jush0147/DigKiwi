@@ -31,17 +31,39 @@ static Prefix prefixes[65536];
 struct Totals {
     I cells=0,miss2=0,miss4=0,miss8=0,regret=0,paths=0;
     void print() const {
-        assert(paths==5405400);
+        assert(paths>0);
         cout<<' '<<cells<<' '<<miss2<<' '<<miss4<<' '<<miss8<<' '<<regret;
     }
 };
-int main(){
+int main(int argc,char **argv){
+    bool stratified=argc==2 && string(argv[1])=="--stratified";
+    assert(argc==1 || stratified);
     auto fours=subsets(65535,4), eights=subsets(65535,8);
     vector<vector<int>> by_eight;
     for(int e:eights)by_eight.push_back(subsets(e,4));
     int k;
     while(cin>>k){
         assert(k>=2 && k<=14);
+        int stride=1;
+        if(stratified)cin>>stride;
+        assert(1<=stride && stride<=7);
+        // The j-th world takes first unknown piece j mod stride.
+        auto ways=[&](int mask,int next){
+            int choices=1;
+            for(int j=0;j<stride;++j){
+                int used=0,need=0,n=0;
+                for(int l=j;l<16;l+=stride){
+                    used+=(mask>>l)&1;
+                    need+=l<next;
+                    n++;
+                }
+                if(used>need)return 0;
+                int c=1;
+                for(int i=1;i<=need-used;++i)c=c*(n-used-i+1)/i;
+                choices*=c;
+            }
+            return choices;
+        };
         array<Scores,14> v;
         for(int i=0;i<k;++i)for(I& x:v[i]){cin>>x;assert(cin && x>=-1000000000000LL && x<=1000000000000LL);}
         auto score=[&](int mask){
@@ -76,17 +98,22 @@ int main(){
         for(int f:fours){
             auto& pref=prefixes[f];
             auto r=score(f);
+            pref.size=0;
+            if(stride>1 && !ways(f,4))continue;
+            int ne=stride==1?495:ways(f,8);
             pref.size=1;
             int base=cut(all,r,120);
-            pref.g[0]={base,6};
-            t[0].cells+=4*k*6*495;
-            if(!(base&1)) t[0].miss4+=6*495;
+            pref.g[0]={base,0};
             for(int p:subsets(f,2)){
+                if(stride>1 && !ways(p,2))continue;
+                pref.g[0].weight++;
+                t[0].cells+=4*k*ne;
+                if(!(base&1))t[0].miss4+=ne;
                 int m=pairs[p],n=count_bits(m);
-                t[1].cells+=(2*k+(n>1?2*n:0))*495;
+                t[1].cells+=(2*k+(n>1?2*n:0))*ne;
                 int z=cut(m,r,120);
-                if(!(m&1))t[1].miss2+=495;
-                else if(!(z&1))t[1].miss4+=495;
+                if(!(m&1))t[1].miss2+=ne;
+                else if(!(z&1))t[1].miss4+=ne;
                 int j=1;
                 while(j<pref.size && pref.g[j].mask!=z) ++j;
                 if(j==pref.size)pref.g[pref.size++]={z,0};
@@ -94,6 +121,7 @@ int main(){
             }
         }
         for(size_t i=0;i<eights.size();++i){
+            if(stride>1 && !ways(eights[i],8)) continue;
             auto r=score(eights[i]);
             for(int f:by_eight[i]){
                 auto& pref=prefixes[f];
@@ -110,6 +138,9 @@ int main(){
                 }
             }
         }
+        assert(t[0].paths==t[1].paths);
+        if(stratified)cout<<t[0].paths;
+        else assert(t[0].paths==5405400);
         t[0].print(); t[1].print(); cout<<'\n';
     }
 }

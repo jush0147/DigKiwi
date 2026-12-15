@@ -372,3 +372,76 @@ fn replay_joint() {
         }
     }
 }
+
+// Reconstruct one public state from a prefix, then resample PIMC only.
+#[cfg(all(test, feature = "numeric-probe"))]
+#[test]
+#[ignore = "requires J2_PREFIX and J2_OUTPUT"]
+fn rescore_joint() {
+    use blockfish::ai::{numeric_probe, panel::Panel};
+    use std::io::Write;
+    let mut out = std::fs::File::create(env::var_os("J2_OUTPUT").unwrap()).unwrap();
+    let prefix = std::fs::read_to_string(env::var_os("J2_PREFIX").unwrap()).unwrap();
+    let ts: Vec<Value> = prefix
+        .lines()
+        .map(|s| serde_json::from_str(s).unwrap())
+        .collect();
+    assert_eq!(ts.len(), 73);
+    assert_eq!(ts[0]["seed"], "2026160003");
+    let mut st = game(2026160003, false);
+    let mut tracker = BagTracker::new();
+    let mut remaining = 100;
+    for t in &ts[1..72] {
+        let s = st.snapshot().unwrap();
+        tracker.observe(s.hold, &s.queue);
+        st.run(path(t["path"].as_str().unwrap()));
+        remaining -= st.hard_drop().1;
+    }
+    let snap = st.snapshot().unwrap();
+    let mask = tracker.observe(snap.hold, &snap.queue);
+    let t = &ts[72];
+    assert_eq!(t["remaining"], remaining);
+    assert_eq!(t["mask"], mask);
+    assert_eq!(t["g"], st.garbage_rows());
+    assert_eq!(t["cur"], json!(st.current_piece_type()));
+    assert_eq!(t["q"], json!(st.next()));
+    assert_eq!(t["hold"], json!(st.held()));
+    let mut rows = [0u16; 20];
+    for ((i, j), _) in st.matrix() {
+        rows[i as usize] |= 1 << j;
+    }
+    assert_eq!(t["rows"], json!(rows));
+    let mut cfg = BeamConfig::default();
+    formal::configure(&mut cfg);
+    let mut model = SpatialValueModel::load_from_file(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../models/spatial_bc4.txt"
+    ))
+    .unwrap();
+    model.prepare_fast();
+    cfg.spatial_model = Some(Arc::new(model));
+    let mut ai = FastAI::new(cfg);
+    ai.set_landing_cache(LandingCache::On);
+    ai.set_panel(Some(Panel::Root));
+    for i in 0..=32 {
+        numeric_probe::start_batch(i);
+        prof::begin();
+        let mv = ai
+            .search_with_ctx(
+                &snap,
+                GameContext {
+                    garbage_rows: Some(st.garbage_rows() as u16),
+                    remaining_garbage: Some(remaining as u16),
+                    next_bag_mask: Some(mask),
+                },
+            )
+            .unwrap();
+        let trace = prof::finish(mv.nodes_evaluated);
+        let panel = json!(ai.last_panel());
+        if i == 0 {
+            assert_eq!(panel, t["panel"]);
+        }
+        let batch = numeric_probe::end_batch();
+        writeln!(out,"{}",json!({"batch":i,"worlds":batch,"panel":panel,"profile":trace,"keys":format!("{:?}",mv.inputs)})).unwrap();
+    }
+}
