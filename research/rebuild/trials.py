@@ -10,7 +10,14 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 
-from circuit import BASES, CUTS, MENUS, make
+if "--balance" in sys.argv:
+    from balance import BASES, CUTS, MENUS, make
+
+    OFFSET = 7
+else:
+    from circuit import BASES, CUTS, MENUS, make
+
+    OFFSET = 4
 
 REV = "7945702d43f4b29890558455e2d4617ab03c709b"
 RUNNER = Path("runner").resolve()
@@ -152,7 +159,7 @@ def compare(slot):
             prefix = (
                 [t for t in moves if t["remaining"] > CUTS[i - 1] + 11] if i else []
             )
-            stop = cut + 4 if cut else 0
+            stop = cut + OFFSET if cut else 0
             menu = MENUS[(slot + i) % 4]
             tests = [
                 pool.submit(play, base, plan + [name], prefix, stop) for name in menu
