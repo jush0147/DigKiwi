@@ -1,0 +1,1 @@
+{"family": "DigKiwi/record-hunting/7945702/colab-uniform-margin-v1", "base": "7945702d43f4b29890558455e2d4617ab03c709b", "weights": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412", "args": ["uniform", "161", "on", "margin"], "vm": 2, "start": 10000, "end_exclusive": 20000}
