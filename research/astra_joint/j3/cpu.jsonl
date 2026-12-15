@@ -1,1 +1,2 @@
 {"job": "j3build", "status": 0, "cpu_s": 30.235387, "wall_s": 16.073263998000016, "max_child_kib": 270348}
+{"job": "tests", "status": 0, "cpu_s": 6.338919, "wall_s": 8.139903797000017, "max_child_kib": 121368}
