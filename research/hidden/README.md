@@ -50,7 +50,7 @@ python3 -B research/hidden/verify.py
 git fetch origin research/astra-codex-local-experts
 runner="$(mktemp -d)"
 git worktree add --detach "$runner" 7945702d43f4b29890558455e2d4617ab03c709b
-cp models/spatial_bc4.txt "$runner/models/spatial_bc4.txt"
+PYTHONPATH=research/hidden python3 -B -c 'import brain, sys; sys.stdout.buffer.write(brain.make(brain.parent_weights(), "contours", 0.8))' > "$runner/models/spatial_bc4.txt"
 export RUSTFLAGS='-C target-cpu=x86-64-v3'
 (
   cd "$runner"

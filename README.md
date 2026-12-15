@@ -7,21 +7,20 @@
 
 ---
 
-## BC-4 hidden-layer experiment
+## BC-4 circuit reconstruction
 
-[Experiment report and reproduction](research/hidden/README.md) · [All capped trials](research/hidden/results.csv) · [Previous 173-piece baseline](benchmarks/bc4_next5/results.json)
+[Research report and reproduction](research/rebuild/README.md) · [Candidate results](research/rebuild/results.csv) · [Prior hidden-layer study](research/hidden/README.md)
 
-This branch uses `models/spatial_bc4.txt` for the hidden-layer candidate and preserves the M5005 model as `models/spatial_bc4_m5005.txt` for the historical CLI and batch workflow. Starting from the 173-piece model, we changed only hidden-layer weights and biases by hand. The linear evaluator, normalization, output layer and network dimensions stayed fixed.
+This branch puts `merge` (53 × 23) in `models/spatial_bc4.txt`. The historical CLI and batch workflow retain `models/spatial_bc4_m5005.txt`. The research runner embeds the selected model at compile time. The design experiments include hand-built networks starting from zero, two-hole assignment tests, and smaller networks. No model was retrained.
 
-**Seed 1234567, uniform, cache on, margin panel.** The 161-piece check excluded all 151 variants. The full command disabled the early stop and ran from the opening. All comparisons used the same development seed and do not estimate performance on other seeds.
+All 57 new models were excluded by the 161-piece check. Independent full runs used the same development seed 1234567 with uniform bags, cache on and the margin panel. Results only apply to this simulator case.
 
-| BC-4 weights | 161 check | Locks at stop | Rows dug | Rows left | Non-O upper bound | Full finish |
+| Model | 161 check | Locks at stop | Rows dug | Rows left | Non-O upper bound | Full finish |
 |---|---|---:|---:|---:|---:|---:|
 | M5005 | excluded | 124 | 67 | 33 | 32 | 181 |
 | widefit | excluded | 138 | 79 | 21 | 20 | 173 |
 | contours-0.80 | excluded | 138 | 79 | 21 | 20 | 172 |
-
-The selected model first changed the move at lock 146, after the 161-piece attempt had stopped. Its improvement was in the finish. See the [capped](research/hidden/result.jsonl.gz), [full](research/hidden/full.jsonl.gz) and [audit](research/hidden/audit.jsonl.gz) logs.
+| merge | excluded | 138 | 79 | 21 | 20 | 172 |
 
 To reproduce from the branch root, use a fresh worktree. The runner embeds the model, so copy the weights before compiling.
 

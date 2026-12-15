@@ -18,7 +18,10 @@ root = Path(__file__).resolve().parent
 def main():
     source = parent_weights()
     parent = source.splitlines()
-    selected = (root.parent.parent / "models/spatial_bc4.txt").read_bytes()
+    selected = make(source, "contours", 0.8)
+    assert sha256(selected).hexdigest() == (
+        "3a133360dd797d03ce0cf948201fa06d3121ce20777276864aae842395976807"
+    )
     found = []
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([sys.executable, str(root / "local_edits.py"), tmp], check=True)
