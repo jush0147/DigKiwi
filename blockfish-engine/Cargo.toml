@@ -83,3 +83,7 @@ required-features = ["block-stacker"]
 name = "digkiwi-hunt"
 path = "src/bin/hunt.rs"
 required-features = ["block-stacker", "zero-profile"]
+
+[[example]]
+name = "j3"
+required-features = ["block-stacker", "zero-profile"]

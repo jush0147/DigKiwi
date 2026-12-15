@@ -167,3 +167,25 @@ impl CheeseCols {
         col
     }
 }
+
+// Rebuild a residual bag solely from the publicly known remaining set.
+impl Pieces {
+    pub(crate) fn conditional(seed: u64, mask: u8) -> Self {
+        assert!((1..128).contains(&mask));
+        let mut bag: Vec<_> = "IOTSZJL".chars().enumerate().collect();
+        bag.sort_by_key(|&(i, _)| mask & (1 << i) != 0);
+        Self {
+            prng: prng_from_seed(seed),
+            bag: bag.into_iter().map(|(_, c)| c).collect(),
+            pos: 7 - mask.count_ones() as usize,
+            first_bag: None,
+            first_pos: 0,
+        }
+    }
+}
+
+impl CheeseCols {
+    pub(crate) fn reset_stream(&mut self, seed: u64) {
+        self.prng = prng_from_seed(seed);
+    }
+}

@@ -910,3 +910,16 @@ mod test {
         );
     }
 }
+
+impl Stacker {
+    /// Research fork at a lock boundary. Caller supplies the IOTSZJL mask after
+    /// Current + Next-5. Preserve the public last hole and actual supply count.
+    pub fn conditional_cheese(&self, seed: u64, mask: u8) -> Self {
+        assert_eq!(self.next.previews.len(), 5);
+        let mut fork = self.clone();
+        fork.rng_seed = seed;
+        fork.next.source = random::Pieces::conditional(seed, mask);
+        fork.cheese.source.reset_stream(seed ^ 0x9E3779B97F4A7C15);
+        fork
+    }
+}
