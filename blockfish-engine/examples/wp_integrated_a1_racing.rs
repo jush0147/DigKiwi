@@ -132,13 +132,44 @@ fn build_arm(arm: &str, sm: Arc<SpatialValueModel>) -> (BeamConfig, LandingCache
             cfg.root_pimc_racing_p2 = 60;
             (cfg, LandingCache::Off)
         }
-        "A1_R1" => {
+        "A1_R1" | "A1_R1_C25" => {
             cfg.root_pimc_world_major = true;
             cfg.root_pimc_racing_mode = 1;
             cfg.root_pimc_racing_w1 = 4;
             cfg.root_pimc_racing_w2 = 8;
             cfg.root_pimc_racing_p1 = 120;
             cfg.root_pimc_racing_p2 = 60;
+            cfg.root_pimc_cvar_pct = 25;
+            (cfg, LandingCache::On)
+        }
+        "A1_R1_C0" => {
+            cfg.root_pimc_world_major = true;
+            cfg.root_pimc_racing_mode = 1;
+            cfg.root_pimc_racing_w1 = 4;
+            cfg.root_pimc_racing_w2 = 8;
+            cfg.root_pimc_racing_p1 = 120;
+            cfg.root_pimc_racing_p2 = 60;
+            cfg.root_pimc_cvar_pct = 0;
+            (cfg, LandingCache::On)
+        }
+        "A1_R1_CM25" => {
+            cfg.root_pimc_world_major = true;
+            cfg.root_pimc_racing_mode = 1;
+            cfg.root_pimc_racing_w1 = 4;
+            cfg.root_pimc_racing_w2 = 8;
+            cfg.root_pimc_racing_p1 = 120;
+            cfg.root_pimc_racing_p2 = 60;
+            cfg.root_pimc_cvar_pct = -25;
+            (cfg, LandingCache::On)
+        }
+        "A1_R1_CM50" => {
+            cfg.root_pimc_world_major = true;
+            cfg.root_pimc_racing_mode = 1;
+            cfg.root_pimc_racing_w1 = 4;
+            cfg.root_pimc_racing_w2 = 8;
+            cfg.root_pimc_racing_p1 = 120;
+            cfg.root_pimc_racing_p2 = 60;
+            cfg.root_pimc_cvar_pct = -50;
             (cfg, LandingCache::On)
         }
         "A1V_R1" => {
