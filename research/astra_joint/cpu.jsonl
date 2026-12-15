@@ -2,3 +2,4 @@
 {"job": "tests", "status": 0, "cpu_s": 118.41204499999999, "wall_s": 149.41207058799773, "max_child_kib": 273268}
 {"job": "replay-build", "status": 0, "cpu_s": 61.097201999999996, "wall_s": 78.13457010999991, "max_child_kib": 239784}
 {"job": "replay", "status": 0, "cpu_s": 0.08510899999999999, "wall_s": 0.08483577700098976, "max_child_kib": 9344}
+{"job": "j2-build", "status": 0, "cpu_s": 32.382946, "wall_s": 18.896068862000007, "max_child_kib": 271988}

@@ -1184,6 +1184,8 @@ pub fn extract_spatial_features_ex(
 /// Output is predicted expected remaining pieces until finishing all garbage (lower is better).
 #[derive(Clone, Debug)]
 pub struct SpatialValueModel {
+    #[cfg(feature = "ordered-bc4")]
+    pub linear_mode: LinearMode,
     pub dense_mean: [f32; DENSE_DIM],
     pub dense_inv_std: [f32; DENSE_DIM],
     pub lin_bias: f32,
@@ -1215,9 +1217,20 @@ pub struct SpatialValueModel {
     pub fast_r_min_cp: i64,
 }
 
+/// Opt-in Sol L (6cea740). Only changes the separate prepared linear path.
+#[cfg(feature = "ordered-bc4")]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LinearMode {
+    Off,
+    Ordered,
+    Verify,
+}
+
 impl Default for SpatialValueModel {
     fn default() -> Self {
         Self {
+            #[cfg(feature = "ordered-bc4")]
+            linear_mode: LinearMode::Off,
             dense_mean: [0.0; DENSE_DIM],
             dense_inv_std: [1.0; DENSE_DIM],
             lin_bias: 0.0,
@@ -1486,6 +1499,30 @@ impl SpatialValueModel {
         lin + mlp_sat
     }
 
+    // Sol 6cea740, ordered.rs. Finite f32, nearest-even, no reassociation.
+    #[cfg(feature = "ordered-bc4")]
+    #[inline]
+    pub(super) fn ordered_linear(&self, bits: &[u16], dense: &[f32; DENSE_DIM]) -> f32 {
+        let mut lin = self.fast_lin_bias;
+        for &bit in bits {
+            lin += self.lin_sparse[bit as usize];
+        }
+        // Compute independent products together. Adding -0.0 also preserves a
+        // negative-zero accumulator in round-to-nearest, ties-to-even.
+        let mut terms = [0.0; DENSE_DIM];
+        for j in 0..DENSE_DIM {
+            terms[j] = if dense[j] == 0.0 {
+                -0.0
+            } else {
+                dense[j] * self.fast_lin_dense[j]
+            };
+        }
+        for &x in &terms {
+            lin += x;
+        }
+        lin
+    }
+
     #[inline]
     pub fn predict_linear_extracted(
         &self,
@@ -1494,6 +1531,19 @@ impl SpatialValueModel {
     ) -> f32 {
         #[cfg(feature = "zero-profile")]
         super::zero_profile::prediction(0);
+        #[cfg(feature = "ordered-bc4")]
+        if self.fast_ready && self.linear_mode != LinearMode::Off {
+            let y = self.ordered_linear(active_bits, dense);
+            if self.linear_mode == LinearMode::Verify {
+                assert_eq!(y.to_bits(), self.baseline_linear(active_bits, dense).to_bits());
+            }
+            return y;
+        }
+        self.baseline_linear(active_bits, dense)
+    }
+
+    #[inline]
+    fn baseline_linear(&self, active_bits: &[u16], dense: &[f32; DENSE_DIM]) -> f32 {
         let mut lin = if self.fast_ready { self.fast_lin_bias } else { self.lin_bias };
         for &bit in active_bits {
             lin += self.lin_sparse[bit as usize];

@@ -1,5 +1,5 @@
 //! Frozen BC-4, one CPU-only independent attempt per process.
-//! Usage: digkiwi-hunt SEED uniform|reject 161|full|audit [off|on|verify] [root|world|margin]
+//! Usage: digkiwi-hunt SEED uniform|reject 161|full|audit|probe [off|on|verify] [root|world|margin] [baseline|linear|check]
 #[path = "../../examples/support/formal.rs"]
 mod formal;
 use block_stacker::{Config, Ruleset, Stacker};
@@ -59,8 +59,8 @@ fn main() {
     let start = prof::cpu_us();
     let args: Vec<_> = env::args().skip(1).collect();
     assert!(
-        matches!(args.len(), 3..=5),
-        "SEED uniform|reject 161|full|audit [off|on|verify] [root|world|margin]"
+        matches!(args.len(), 3..=6),
+        "SEED uniform|reject 161|full|audit|probe [off|on|verify] [root|world|margin] [baseline|linear|check]"
     );
     let seed = args[0].parse().unwrap();
     let reject = match args[1].as_str() {
@@ -75,9 +75,10 @@ fn main() {
         "verify" => LandingCache::Verify,
         _ => panic!("cache"),
     };
-    let audit = args[2] == "audit";
+    let probe = args[2] == "probe";
+    let audit = args[2] == "audit" || probe;
     let limit = match args[2].as_str() {
-        "audit" | "full" => None,
+        "audit" | "full" | "probe" => None,
         n => Some(n.parse::<usize>().unwrap()),
     };
     if let Some(b) = limit {
@@ -102,6 +103,20 @@ fn main() {
     );
     let mut model = SpatialValueModel::load_from_file(file).unwrap();
     model.prepare_fast();
+    if let Some(mode) = args.get(5) {
+        #[cfg(not(feature = "ordered-bc4"))]
+        panic!("{} needs ordered-bc4", mode);
+        #[cfg(feature = "ordered-bc4")]
+        {
+            use blockfish::ai::spatial_val::LinearMode;
+            model.linear_mode = match mode.as_str() {
+                "baseline" => LinearMode::Off,
+                "linear" => LinearMode::Ordered,
+                "check" => LinearMode::Verify,
+                _ => panic!("linear mode"),
+            };
+        }
+    }
     cfg.spatial_model = Some(Arc::new(model));
     let mut ai = FastAI::new(cfg);
     ai.set_landing_cache(cache);
@@ -124,6 +139,9 @@ fn main() {
         if name == "margin" {
             header["policy"] = json!("bc4-h10-b36-m-v1");
         }
+    }
+    if let Some(mode) = args.get(5) {
+        header["linear"] = json!(mode);
     }
     println!("{}", header);
     if let Some(m) = panel {
@@ -174,7 +192,10 @@ fn main() {
                 assert_eq!(&reference[pieces][k], v);
             }
         }
-        let sample = !audit || matches!(pieces, 0 | 60 | 120) || (first_tail && g == r);
+        let sample = !audit
+            || (probe && matches!(pieces, 30 | 90 | 150))
+            || matches!(pieces, 0 | 60 | 120)
+            || (first_tail && g == r);
         first_tail &= g != r;
         let inputs = if sample {
             prof::begin();
