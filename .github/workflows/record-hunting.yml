@@ -1,8 +1,9 @@
-name: Frozen BC-4 record hunt (10000 attempts)
+name: Frozen BC-4 record hunt (256 attempts)
 on:
   push:
     branches: [record-hunting]
-    paths: [.github/workflows/record-hunting.yml]
+    paths:
+      - '.github/workflows/record-hunting.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,15 +13,15 @@ concurrency:
 jobs:
   hunt:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 4
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     env:
       RUSTFLAGS: "-C target-cpu=x86-64-v3"
-      CARGO_TARGET_DIR: ${{ runner.temp }}/digkiwi-hunt
+      CARGO_TARGET_DIR: /tmp/digkiwi-hunt
       SHARD: ${{ matrix.shard }}
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +33,7 @@ jobs:
           echo 'd99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412  models/spatial_bc4.txt' | sha256sum -c -
           rustup toolchain install 1.75.0 --profile minimal
           cargo +1.75.0 build --release --locked -p blockfish --features block-stacker,zero-profile --bin digkiwi-hunt
-      - name: Hunt 100 independent fresh sources
+      - name: Hunt 16 independent fresh sources
         run: |
           mkdir -p results
           python3 -u - <<'PY'
@@ -42,9 +43,9 @@ jobs:
           exe = pathlib.Path(os.environ["CARGO_TARGET_DIR"]) / "release/digkiwi-hunt"
           shard = int(os.environ["SHARD"])
           family = "DigKiwi/record-hunting/7945702/uniform-margin-v1"
-          indices = range(shard * 100, (shard + 1) * 100)
+          indices = range(shard * 16, (shard + 1) * 16)
           seeds = [(i, str(int.from_bytes(hashlib.sha256(f"{family}/{i}".encode()).digest()[:8], "big"))) for i in indices]
-          assert len({s for _, s in seeds}) == 100
+          assert len({s for _, s in seeds}) == 16
           (out/"manifest.json").write_text(json.dumps({"family":family,"base":"7945702d43f4b29890558455e2d4617ab03c709b","binary_sha256":hashlib.sha256(exe.read_bytes()).hexdigest(),"args":["uniform","161","on","margin"],"seeds":seeds},indent=2))
           def one(pair):
               i, seed = pair
