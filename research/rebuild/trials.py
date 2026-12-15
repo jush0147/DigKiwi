@@ -10,7 +10,13 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 
-if "--balance" in sys.argv:
+if "--pressure" in sys.argv:
+    import pressure
+    from pressure import BASES, MENUS, make
+
+    CUTS = pressure.CUTS[1:]
+    OFFSET = 7
+elif "--balance" in sys.argv:
     from balance import BASES, CUTS, MENUS, make
 
     OFFSET = 7
