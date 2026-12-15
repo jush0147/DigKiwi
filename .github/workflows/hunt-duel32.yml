@@ -1,0 +1,64 @@
+name: Frozen hunt weights versus BC-4
+on:
+  push:
+    branches: [research/hunt-margin-calibration]
+    paths: [.github/workflows/hunt-duel32.yml]
+permissions:
+  contents: read
+env:
+  D: research/hunt_margin/duel32
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1.75.0
+      - run: |
+          export RUSTFLAGS='-C target-cpu=x86-64-v3'
+          base=7945702d43f4b29890558455e2d4617ab03c709b
+          git diff --exit-code "$base" -- Cargo.* blockfish-engine block-stacker support
+          for arm in fit bc4; do
+            if [ "$arm" = bc4 ]; then
+              git show "$base:models/spatial_bc4.txt" > models/spatial_bc4.txt
+            fi
+            cargo build --release --locked -p blockfish --features block-stacker,zero-profile --bin digkiwi-hunt
+            mkdir -p builds/$arm/models
+            cp target/release/digkiwi-hunt builds/$arm/
+            cp models/spatial_bc4.txt builds/$arm/models/
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: builds
+          path: builds
+          retention-days: 2
+  play:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [4,6,8,10,12,14,16,18,20,22,24,26,28,30]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: builds
+          path: builds
+      - run: |
+          chmod +x builds/*/digkiwi-hunt
+          i=${{ matrix.first }}
+          python3 "$D/run.py" builds "$i" "$((i+1))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: duel-${{ matrix.first }}
+          path: research/hunt_margin/duel32/raw/*.jsonl.gz
+          if-no-files-found: error
+          retention-days: 7
