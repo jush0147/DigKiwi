@@ -1,4 +1,4 @@
-name: Frozen BC-4 record hunt (256 attempts)
+name: Frozen BC-4 held-out validation (64 additional attempts)
 on:
   push:
     branches: [record-hunting]
@@ -13,12 +13,12 @@ concurrency:
 jobs:
   hunt:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        shard: [16, 17, 18, 19]
     env:
       RUSTFLAGS: "-C target-cpu=x86-64-v3"
       CARGO_TARGET_DIR: /tmp/digkiwi-hunt
@@ -33,7 +33,7 @@ jobs:
           echo 'd99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412  models/spatial_bc4.txt' | sha256sum -c -
           rustup toolchain install 1.75.0 --profile minimal
           cargo +1.75.0 build --release --locked -p blockfish --features block-stacker,zero-profile --bin digkiwi-hunt
-      - name: Hunt 16 independent fresh sources
+      - name: Evaluate 16 independent held-out sources
         run: |
           mkdir -p results
           python3 -u - <<'PY'
