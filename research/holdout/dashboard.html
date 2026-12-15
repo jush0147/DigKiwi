@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DigKiwi ｜ BC4 低顆數實測</title>
+<style>
+*{box-sizing:border-box} body{background:#f3f5f3;color:#152e35;font:15px/1.6 system-ui,sans-serif;margin:0}
+main{margin:auto;max-width:1110px;padding:32px 22px}header, nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{align-items:end;margin-bottom:20px}h1{margin:.1em 0 0;font-size:clamp(24px,4vw,38px);letter-spacing:-.04em} h2{font-size:19px;margin:0}
+small,p,footer{color:#48636b}p,footer{font-size:14px;margin:6px 0}small{font-weight:650;letter-spacing:.09em}
+button{font:inherit;border:1px solid #bbc9c9;border-radius:6px;background:white;color:inherit;cursor:pointer;padding:6px 12px}
+button:hover{background:#e0eeea}button[aria-pressed=true]{background:#153f45;color:#fff;border-color:#153f45}
+section{padding:22px 24px;margin:16px 0;border-radius:12px;background:white;border:1px solid #dbe4e1}
+nav{gap:6px}input{accent-color:#075f5b;width:clamp(120px,20vw,250px);vertical-align:middle}
+output{font-size:22px;font-weight:bold;color:#075f5b;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap;margin-top:12px}
+td,th{text-align:right;padding:9px 10px;border-top:1px solid #e3ebe9}th{color:#435e64;font-weight:550;font-size:13px;background:#f4f8f6}
+td:first-child,th:first-child{text-align:left;font-weight:600;position:sticky;left:0;background:white}
+i{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:2px}
+svg{width:100%;height:auto;display:block;min-width:540px;cursor:crosshair}
+#context{font-size:15px}#tags{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 0 6px;font-weight:600;font-size:14px}
+footer a{color:#075f5b} @media(max-width:650px){main{padding:18px 10px} section{padding:14px 10px}button{font-size:13px;padding:6px 8px}nav{gap:4px}td,th{padding:8px}}
+</style>
+<main>
+<header><div><small>DIGKIWI　/　100L CHEESE RACE</small><h1>BC4 低顆數實測</h1></div>
+<nav id="cohorts"><button data-k="screen">初選 256</button><button data-k="confirm">獨立驗證 768</button><button data-k="pooled">合計 1,024</button></nav></header>
+<p id="context"></p>
+<section>
+<div class="row"><h2>累計達成率</h2><div class="row"><label for="limit">完賽門檻</label><input type="range" id="limit" min="161" max="190" value="175"><output id="now"></output></div></div>
+<div class="row"><div id="tags"></div><nav id="shortcuts"></nav></div>
+<div class="scroll"><svg id="chart" role="img" aria-label="完賽顆數門檻與達成率" viewBox="0 0 960 250"></svg></div>
+<div id="hits"></div><p id="capnote"></p>
+</section>
+<section><h2>低顆數分布與 CPU 成本</h2><div id="tail"></div>
+<p>分位數為最近秩。尾端積分按每局跨過的 161 至 180 整數門檻數加總，再除以 full CPU 小時。積分只用來比較低尾厚度與成本，無法換算成破紀錄機率。</p></section>
+<section><h2>挑戰者與原版的配對差異</h2><div id="diff"></div>
+<p>獨有命中採上方選定的門檻。積分差為挑戰者減原版，區間按同機整批配對重抽 20,000 次。加嚴區間按同批挑戰者數進行 Bonferroni 校正。零事件時，重抽樣無法估計尚未觀測到的改善。</p></section>
+<section><h2>161 模式的早停與吞吐量</h2><div id="early"></div>
+<p>早停分位數只計確定無法達標的局。第 161 顆的挖行數由 full 另行測得。越晚停止可能花更多 CPU 時間，不能當成命中。</p></section>
+<footer>純 CPU　·　嚴格 Next-5　·　7945702　·　uniform / on / margin　·　<a href="https://github.com/jush0147/DigKiwi/actions/runs/49466686272">GitHub Actions</a></footer>
+</main>
+<script>
+const data=/*TABLES*/null;
+const $=id=>document.getElementById(id);
+const colors={BC4:'#202e3d',widefit:'#007e76',merge:'#245ccd',contours:'#ad4c16',rebuild1:'#873bb1'};
+const fmt=(v,n=2)=>Number(v).toFixed(n), pct=(v,n=2)=>fmt(v*100,n)+'%';
+const badge=m=>'<i style="background:'+colors[m]+'"></i>'+m;
+const range=(a,b)=>fmt(a)+' ～ '+fmt(b);
+function table(id,keys,rows){
+ const line=(a,t)=>'<tr>'+a.map(v=>'<'+t+'>'+v+'</'+t+'>').join('')+'</tr>';
+ $(id).innerHTML='<div class="scroll"><table><thead>'+line(keys,'th')+'</thead><tbody>'+rows.map(r=>line(r,'td')).join('')+'</tbody></table></div>';
+}
+let panel='confirm';
+function draw(){
+ const k=+$('limit').value;
+ const sub=name=>data[name].filter(r=>r.panel===panel);
+ const groups=sub('metrics'),all=sub('thresholds'),t=all.filter(r=>+r.le===k),matched=sub('paired');
+ $('context').textContent={screen:'五份凍結權重使用相同的 256 個 seed。這批決定擴測名單。',confirm:'新增 768 個 seed 沒有參與初選。判斷是否追加研究時以這批為準。',pooled:'初選與驗證合計 1,024 個 seed，僅列晉級模型和原版。解讀時須考慮初選偏差。'}[panel];
+ $('now').textContent='≤ '+k;
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===panel||+b.dataset.k===k));
+ $('tags').innerHTML=groups.map(r=>'<span>'+badge(r.model)+'</span>').join('');
+ const x=v=>53+(v-161)*30.4, max=Math.max(.05,Math.ceil(Math.max(...all.map(r=>+r.rate))*20)/20), y=v=>214-193*v/max;
+ let g='';
+ for(let i=0;i<=4;i++){
+  let p=max*i/4;
+  g+='<path d="M53 '+y(p)+'H935" stroke="#dce6e4"/><text x="45" y="'+(y(p)+5)+'" text-anchor="end">'+pct(p,1)+'</text>';
+ }
+ for(const j of [161,165,167,170,172,175,178,180,185,190])g+='<text text-anchor="middle" x="'+x(j)+'" y="238">'+j+'</text>';
+ g+='<path d="M'+x(k)+' 10V214" stroke="#0b6c64" stroke-dasharray="4 3"/>';
+ for(const r of groups){
+  const a=all.filter(v=>v.model===r.model);
+  g+='<path fill="none" stroke="'+colors[r.model]+'" stroke-width="2.6" d="M53 '+y(a[0].rate)+a.slice(1).map(v=>'H'+x(v.le)+'V'+y(v.rate)).join('')+'"/>';
+  g+='<circle fill="'+colors[r.model]+'" cx="'+x(k)+'" cy="'+y(a[k-161].rate)+'" r="4"/>';
+ }
+ $('chart').innerHTML='<g fill="#4a6669" font-size="13">'+g+'</g>';
+ table('hits',['模型','命中 / 局數','達成率','95% 雙側區間','95% 單側上限','命中 / CPU 時','CPU 時 / 命中'],t.map(r=>[badge(r.model),r.hits+' / '+r.n,pct(r.rate),pct(r.lo95)+' ～ '+pct(r.hi95),pct(r.upper95),fmt(r.hits_h,3),+r.hits?fmt(r.cpu_h_per_hit):'—']));
+ $('capnote').textContent=(k===161?'以實跑 161 早停模式計時。':'以實跑 full 完整局計時。')+'區間採單一門檻的精確二項法。≤167 代表超越專案既有 168 顆，≤161 為最終目標。';
+ table('tail',['模型','最佳','P1','P5','P10','≤167','≤175','≤180','full CPU 時','積分 / CPU 時'],groups.map(r=>[badge(r.model),r.best,r.p01,r.p05,r.p10,r.le167,r.le175,r.le180,fmt(r.full_cpu_h),fmt(r.tail_points_h)]));
+ table('diff',['挑戰者','雙方 ≤'+k,'僅挑戰者','僅原版','差距 (百分點)','積分差 / 時','95% 區間','加嚴區間'],sub('bootstrap').filter(r=>r.metric==='tail_points_h').map(r=>{
+  const m=matched.find(t=>t.model===r.model&&+t.le===k);
+  return [badge(r.model),m.both,m.challenger_only,m.BC4_only,fmt(m.diff_pp),fmt(r.delta),range(r.lo95,r.hi95),range(r.bonf_lo,r.bonf_hi)];
+ }));
+ table('early',['模型','早停局數','停止 P5 / P50 / P95','停時挖行 P50','鎖滿 140 顆','161 挖行 P50 / 最多','CPU 時','省時比例','局 / CPU 時'],groups.map(r=>[badge(r.model),r.excluded,[r.locks_p5,r.locks_p50,r.locks_p95].join(' / '),r.dug_p50,r.reached_140,r.at161_p50+' / '+r.at161_p100,fmt(r.early_cpu_h),pct(r.cpu_saved,1),fmt(r.cap_runs_h)]));
+}
+$('shortcuts').innerHTML=[161,167,170,175,180,185].map(k=>'<button data-k="'+k+'">'+k+'</button>').join('');
+$('limit').oninput=draw;
+$('chart').onclick=e=>{$('limit').value=Math.round(((e.clientX-$('chart').getBoundingClientRect().left)*960/$('chart').getBoundingClientRect().width-53)/30.4)+161;draw()};
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.k)$('limit').value=b.dataset.k;else panel=b.dataset.k;draw()});
+draw();
+</script></html>

@@ -1,0 +1,30 @@
+{
+  "runner": "7945702d43f4b29890558455e2d4617ab03c709b",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "flags": "-C target-cpu=x86-64-v3",
+  "options": [
+    "--release",
+    "--locked",
+    "-p",
+    "blockfish",
+    "--features",
+    "block-stacker,zero-profile",
+    "--bin",
+    "digkiwi-hunt"
+  ],
+  "models": {
+    "BC4": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
+    "widefit": "ef417ca6fbf97816e62168ad5f9b7c9e9bdc8089a8148ddbb8d7a0baf6d265c3",
+    "contours": "3a133360dd797d03ce0cf948201fa06d3121ce20777276864aae842395976807",
+    "merge": "1f38cd7038c172f4b462edc8f3f5a7999bf114d528a9ab2af279b82b27c672ae",
+    "rebuild1": "3ef5c30823bdaee388f05479bd30f761e92e02584041fa773a211d226e9302a6"
+  },
+  "executables": {
+    "BC4": "52c749f0cd34abf6422aa2be9954fd41974e36018d8a963308f8a0426700e2b2",
+    "widefit": "bfd9ab44498a470911f839e7f7be6257ad97aa95a23673b208ebec0a2e4954a6",
+    "contours": "a66dfb57b1f29d6858aea3a90d76e6edd4b1d4eb73f63bb9ee6508ae0845bad0",
+    "merge": "980f51d924db70559481f1700a580052adad19aa53f4e0134396295d0a57b7c7",
+    "rebuild1": "f7825c2bede0759b244075a0facf7224a374e15d533e8b600b95f05236cbbc1f"
+  }
+}

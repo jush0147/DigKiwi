@@ -1,0 +1,17 @@
+panel,first,second,n,same_path,same_result,same_stop,both161,first_only161,second_only161,both167,first_only167,second_only167,both170,first_only170,second_only170,both175,first_only175,second_only175,both180,first_only180,second_only180
+screen,BC4,widefit,256,0,19,11,0,0,0,0,0,0,0,0,0,1,4,3,8,37,25
+screen,BC4,contours,256,0,15,16,0,0,0,0,0,0,0,0,1,0,5,6,6,39,21
+screen,BC4,merge,256,0,16,16,0,0,0,0,0,0,0,0,0,0,5,5,7,38,21
+screen,BC4,rebuild1,256,0,10,9,0,0,0,0,0,0,0,0,0,0,5,0,1,44,1
+screen,widefit,contours,256,0,35,41,0,0,0,0,0,0,0,0,1,1,3,5,13,20,14
+screen,widefit,merge,256,0,37,38,0,0,0,0,0,0,0,0,0,1,3,4,13,20,15
+screen,widefit,rebuild1,256,0,12,11,0,0,0,0,0,0,0,0,0,0,4,0,0,33,2
+screen,contours,merge,256,104,178,241,0,0,0,0,0,0,0,1,0,5,1,0,25,2,3
+screen,contours,rebuild1,256,0,11,11,0,0,0,0,0,0,0,1,0,0,6,0,0,27,2
+screen,merge,rebuild1,256,0,13,12,0,0,0,0,0,0,0,0,0,0,5,0,0,28,2
+confirm,BC4,contours,768,0,53,44,0,0,0,0,0,0,0,0,0,1,13,8,21,111,61
+confirm,BC4,widefit,768,0,72,46,0,0,0,0,0,0,0,0,0,1,13,6,22,110,63
+confirm,contours,widefit,768,0,84,108,0,0,0,0,0,0,0,0,0,3,6,4,23,59,62
+pooled,BC4,contours,1024,0,68,60,0,0,0,0,0,0,0,0,1,1,18,14,27,150,82
+pooled,BC4,widefit,1024,0,91,57,0,0,0,0,0,0,0,0,0,2,17,9,30,147,88
+pooled,contours,widefit,1024,0,119,149,0,0,0,0,0,0,0,1,0,4,11,7,36,73,82

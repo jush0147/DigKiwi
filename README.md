@@ -7,6 +7,12 @@
 
 ---
 
+## Frozen BC4 paired evaluation
+
+[Holdout results](research/holdout/README.md) · [Thresholds 161–190](research/holdout/results/thresholds.csv) · [Reproduction](research/holdout/REPRODUCE.md)
+
+Five frozen models shared 256 seeds. Original BC4, contours and widefit each ran on another 768 paired seeds with runner `7945702`. None broke 168. Original BC4 retained the strongest 161–180 tail score per CPU hour on the independent panel. All weight files remain unchanged from the reconstruction branch.
+
 ## BC-4 circuit reconstruction
 
 [Research report and reproduction](research/rebuild/README.md) · [Candidate results](research/rebuild/results.csv) · [Prior hidden-layer study](research/hidden/README.md)
