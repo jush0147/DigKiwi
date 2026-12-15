@@ -1,4 +1,4 @@
-name: BC4 gated obstruction costs
+name: BC4 shared roof circuits
 on:
   push:
     branches: [research/bc4-rebuilt-next5]
@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 16
       matrix:
-        slot: [0, 1, 2, 3, 4, 5, 6, 7]
+        slot: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,10 +26,10 @@ jobs:
       - run: |
           rustc -V
           nproc
-          python3 -B research/rebuild/trials.py ${{ matrix.slot }} --pressure
+          python3 -B research/rebuild/trials.py ${{ matrix.slot }} --packing
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pressure-${{ matrix.slot }}
+          name: packing-${{ matrix.slot }}
           path: out/
           if-no-files-found: error

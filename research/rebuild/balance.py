@@ -7,6 +7,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "hidden"))
 import brain
 
+sys.path.pop(0)
+
 BASES = ("compact", "project", "clearance")
 CUTS = tuple(range(87, 6, -5))
 # Each comparator has a neutral response of 3. Its cost ranges from -3/4 to

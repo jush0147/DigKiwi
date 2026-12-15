@@ -10,7 +10,13 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 
-if "--pressure" in sys.argv:
+if "--packing" in sys.argv:
+    import packing
+    from packing import BASES, MENUS, make
+
+    CUTS = packing.CUTS[1:]
+    OFFSET = 6
+elif "--pressure" in sys.argv:
     import pressure
     from pressure import BASES, MENUS, make
 

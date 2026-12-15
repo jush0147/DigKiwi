@@ -1,4 +1,4 @@
-"""Conditional nonnegative penalties. Keep every negative output weight fixed."""
+"""Conditional nonnegative penalties. Keep the sum of negative output weights fixed."""
 
 from balance import brain
 
