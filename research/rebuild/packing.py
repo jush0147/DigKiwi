@@ -53,6 +53,8 @@ def make(base, plan):
 
     def wire(i, bias, bits=None, dense=None):
         idx = INPUTS[i]
+        for row in a[5:470]:
+            row[idx] = 0
         a[5][idx] = bias
         for k, w in (bits or {}).items():
             a[6 + k][idx] = w
@@ -77,7 +79,7 @@ def make(base, plan):
         # Gaps in the first roof coupled to overhangs in the second.
         wire(8, 0, dense={28: 1, 72: -1, 36: 1, 73: -1})
         wire(10, 0, dense={64: 1, 66: 1})
-        wire(11, 0, dense={58: 1, 71: 1, 86: 1})
+        wire(11, 0, dense={58: 1, 60: 1, 86: 1})
         wire(13, 0, dense={43: 0.25, 44: 1})
     if base == "repay":
         # Reserve one piece to repair a roof. Value retaining different
