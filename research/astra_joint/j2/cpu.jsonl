@@ -1,0 +1,2 @@
+{"job": "pair-build", "status": 0, "cpu_s": 34.471361, "wall_s": 36.054134619000024, "max_child_kib": 263560}
+{"job": "pair-test", "status": 0, "cpu_s": 47.343002, "wall_s": 47.892310076, "max_child_kib": 288264}

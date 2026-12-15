@@ -1,5 +1,5 @@
 //! Frozen BC-4, one CPU-only independent attempt per process.
-//! Usage: digkiwi-hunt SEED uniform|reject 161|full|audit|probe [off|on|verify] [root|world|margin] [baseline|linear|check]
+//! Usage: digkiwi-hunt SEED uniform|reject 161|full|audit|probe [off|on|verify] [root|world|margin|pair] [baseline|linear|check]
 #[path = "../../examples/support/formal.rs"]
 mod formal;
 use block_stacker::{Config, Ruleset, Stacker};
@@ -60,7 +60,7 @@ fn main() {
     let args: Vec<_> = env::args().skip(1).collect();
     assert!(
         matches!(args.len(), 3..=6),
-        "SEED uniform|reject 161|full|audit|probe [off|on|verify] [root|world|margin] [baseline|linear|check]"
+        "SEED uniform|reject 161|full|audit|probe [off|on|verify] [root|world|margin|pair] [baseline|linear|check]"
     );
     let seed = args[0].parse().unwrap();
     let reject = match args[1].as_str() {
@@ -125,6 +125,7 @@ fn main() {
         "root" => Panel::Root,
         "world" => Panel::World,
         "margin" => Panel::Margin,
+        "pair" => Panel::Pair,
         _ => panic!("panel"),
     });
     ai.set_panel(panel);
@@ -136,7 +137,9 @@ fn main() {
     let mut header = json!({"seed":args[0],"source":args[1],"cache":mode,"limit":limit,"audit":audit,"policy":"bc4-h10-b36-v1"});
     if let Some(name) = args.get(4) {
         header["panel"] = json!(name);
-        if name == "margin" {
+        if name == "pair" {
+            header["policy"] = json!("bc4-h10-b36-pair-v1");
+        } else if name == "margin" {
             header["policy"] = json!("bc4-h10-b36-m-v1");
         }
     }

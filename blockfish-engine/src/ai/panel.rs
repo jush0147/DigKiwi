@@ -5,6 +5,8 @@ pub enum Panel {
     Root,
     World,
     Margin,
+    /// J2: reject only with a single paired witness in both first worlds.
+    Pair,
 }
 
 #[derive(serde::Serialize)]
@@ -35,7 +37,22 @@ pub(super) fn run(mode: Panel, rows: &mut [Row], mut cell: impl FnMut(usize, usi
         for (i, row) in rows.iter_mut().enumerate().filter(|(_, r)| !r.dropped) {
             row.scores.push(cell(i, w));
         }
-        if mode == Panel::Margin
+        if mode == Panel::Pair && w == 1 && rows.len() > 1 {
+            // Simultaneous test. Never compare to a synthetic per-world minimum.
+            for (i, r) in rows.iter().enumerate() {
+                for other in rows.iter() {
+                    let d = (r.scores[0] - other.scores[0]).min(r.scores[1] - other.scores[1]);
+                    gaps[i] = gaps[i].max(d);
+                }
+            }
+            for (r, &gap) in rows.iter_mut().zip(&gaps) {
+                r.dropped = gap > 240;
+            }
+            if rows.iter().filter(|r| !r.dropped).count() == 1 {
+                break;
+            }
+        }
+        if matches!(mode, Panel::Margin | Panel::Pair)
             && matches!(w, 3 | 7)
             && rows.iter().filter(|r| !r.dropped).count() > 1
         {
@@ -108,5 +125,22 @@ mod tests {
         assert_eq!(full[0].ranking, 1093);
         assert!(full[0].ranking > full[1].ranking);
         assert!(margin[1].dropped && margin[0].scores.len() == 4);
+    }
+
+    #[test]
+    fn pair_requires_same_witness_and_strict_margin() {
+        let mut v = [[0; 16], [0; 16], [241; 16], [482; 16]];
+        v[0][1] = 500;
+        v[1][0] = 500;
+        let rows = sample(Panel::Pair, &v);
+        assert!(rows[2].scores.len() >= 4);
+        assert_eq!(rows[3].scores.len(), 2);
+        let rows = sample(Panel::Pair, &[[0; 16], [240; 16], [241; 16]]);
+        assert_eq!(rows[0].scores.len(), 4);
+        assert_eq!(rows[1].scores.len(), 4);
+        assert_eq!(rows[2].scores.len(), 2);
+        let rows = sample(Panel::Pair, &[[0; 16], [241; 16]]);
+        assert_eq!(rows[0].scores.len(), 2);
+        assert!(!rows[0].dropped && rows[1].dropped);
     }
 }
