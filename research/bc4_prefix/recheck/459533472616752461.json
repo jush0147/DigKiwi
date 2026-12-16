@@ -1,0 +1,14 @@
+{
+  "seed": "459533472616752461",
+  "binary": "f1c15ef89080af3853b0a03e9fb7fec0e5d0312a95319221992980a0e7bcd219",
+  "sha256": "192ed2314e837730d47a6d5382f28f4c4e54850fdfbd23e962a2bade7259e5fe",
+  "canonical": "87cf1ab59370b759c4805f142e8fa679875205f55720d0d19283b8868dcad975",
+  "cpu_s": 281.966204,
+  "audit_cpu_s": 14.120995999999991,
+  "holds": 71,
+  "first_exclusion": [
+    146,
+    85
+  ],
+  "verified": 170
+}
