@@ -385,6 +385,8 @@ pub struct BeamSearcher {
     pimc_beam: Vec<BeamNode>,
     pimc_next: Vec<BeamNode>,
     pimc_seen: HashSet<DedupKey, FxBuildHasher>,
+    #[cfg(feature = "bc4-prefix")]
+    bound_order: Vec<(i64, u32)>,
     bound_entries: Vec<BoundChild>,
     bound_act_arena: Vec<u16>,
     bound_dense_arena: Vec<[f32; DENSE_DIM]>,
@@ -437,6 +439,8 @@ impl BeamSearcher {
             pimc_beam: Vec::with_capacity(64),
             pimc_next: Vec::with_capacity(512),
             pimc_seen: HashSet::with_capacity_and_hasher(512, FxBuildHasher::default()),
+            #[cfg(feature = "bc4-prefix")]
+            bound_order: Vec::with_capacity(2048),
             bound_entries: Vec::with_capacity(2048),
             bound_act_arena: Vec::with_capacity(2048 * 64),
             bound_dense_arena: Vec::with_capacity(2048),
@@ -4884,6 +4888,9 @@ impl BeamSearcher {
 
             if let Some((sm, r_min_cp)) = exact_bound_sm {
                 let compute_pe = !sm.fast_ready || sm.needs_pe;
+                #[cfg(feature = "bc4-prefix")]
+                let skip_v6 = sm.fast_ready && !sm.fast_sparse_active[374..].iter().any(|&v| v)
+                    && sm.lin_sparse[374..].iter().all(|&w| w == 0.0);
                 let keep_w = if step == horizon && !(allow_rollout && cfg.root_pimc_nc_steps > 0) {
                     1
                 } else {
@@ -5014,7 +5021,15 @@ impl BeamSearcher {
                                 orig_idx,
                             });
                         } else {
-                            let n_act = extract_spatial_features_ex(
+                            #[cfg(feature = "bc4-prefix")]
+                            let extract = if skip_v6 {
+                                super::spatial_val::extract_version::<false>
+                            } else {
+                                extract_spatial_features_ex
+                            };
+                            #[cfg(not(feature = "bc4-prefix"))]
+                            let extract = extract_spatial_features_ex;
+                            let n_act = extract(
                                 &b2,
                                 rem2,
                                 in_hand2,
@@ -5055,11 +5070,23 @@ impl BeamSearcher {
                     break;
                 }
 
+                // Unique secondary index fixes the order. Avoid moving entire
+                // boards in the lower-bound sort. Keep the final score sort
+                // unchanged: equal scores there affect the chosen move.
+                #[cfg(feature = "bc4-prefix")]
+                {
+                    self.bound_order.clear();
+                    self.bound_order.extend(self.bound_entries.iter().map(|e| (e.lin_lb, e.orig_idx)));
+                    self.bound_order.sort_unstable();
+                }
+                #[cfg(not(feature = "bc4-prefix"))]
                 self.bound_entries.sort_unstable_by_key(|e| (e.lin_lb, e.orig_idx));
                 self.bound_top_keys.clear();
                 let mut cutoff = i64::MAX;
 
                 for ei in 0..self.bound_entries.len() {
+                    #[cfg(feature = "bc4-prefix")]
+                    let ei = self.bound_order[ei].1 as usize;
                     let e = self.bound_entries[ei];
                     if self.bound_top_keys.len() >= keep_w && e.lin_lb > cutoff {
                         // Mathematically guaranteed: all remaining entries have true_score > cutoff,

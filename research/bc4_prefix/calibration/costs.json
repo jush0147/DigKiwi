@@ -1,0 +1,10 @@
+{
+  "opening_count": 1048576,
+  "opening_candidates": 15683,
+  "opening_exits": 26369,
+  "opening_sha256": "828114a99d8f3cbfb26a8eca04ba9d96cb45d175011bc285ee1413bbfaec05f7",
+  "opening_cpu_s": 2.716,
+  "discarded_cache_seed": "1234567",
+  "discarded_cache_cpu_us": 367953301,
+  "flux_archive_verification_cpu_s": 10.440
+}

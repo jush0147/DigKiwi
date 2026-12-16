@@ -40,6 +40,19 @@ pub fn extract_spatial_features_ex(
     active_bits: &mut [u16; SPARSE_DIM],
     dense: &mut [f32; DENSE_DIM],
 ) -> usize {
+    extract_version::<true>(board, rem_garbage, in_hand, avail_mask, compute_pe, active_bits, dense)
+}
+
+#[inline]
+pub(super) fn extract_version<const V6: bool>(
+    board: &FastBoard,
+    rem_garbage: u16,
+    in_hand: Option<u8>,
+    avail_mask: u8,
+    compute_pe: bool,
+    active_bits: &mut [u16; SPARSE_DIM],
+    dense: &mut [f32; DENSE_DIM],
+) -> usize {
     #[cfg(feature = "zero-profile")]
     if rem_garbage != u16::from(board.garbage_rows) { super::zero_profile::increment(3, 1); }
     dense.fill(0.0);
@@ -1095,6 +1108,9 @@ pub fn extract_spatial_features_ex(
     dense[88] = (max_stack_h - min_stack_h).max(0) as f32;
     dense[89] = top_empty_cols as f32;
 
+    if !V6 {
+        return n_act;
+    }
     // --- SPATIAL_VAL_V6 Exact 2D Pattern Features (Sparse 374..1591) ---
     // 16. Exact 3x3 2D bitmask around h1 (`374..886`, 512 patterns, walls=1)
     if let Some(c1) = h1_col {
@@ -1347,6 +1363,10 @@ impl SpatialValueModel {
         #[cfg(feature = "zero-profile")]
         super::zero_profile::prediction(1);
         debug_assert!(self.fast_ready && self.has_mlp);
+        #[cfg(feature = "bc4-prefix")]
+        if (self.active_h1, self.active_h2) == (64, 32) {
+            return self.residual_64_32(active_bits, dense, lin);
+        }
         let ah1 = self.active_h1;
         let ah2 = self.active_h2;
         let mut h1 = self.fast_b1;
@@ -1393,6 +1413,38 @@ impl SpatialValueModel {
         }
         let mlp_sat = mlp / (1.0 + mlp.abs() / 5.0);
         lin + mlp_sat
+    }
+
+    #[inline]
+    #[cfg(feature = "bc4-prefix")]
+    fn residual_64_32(&self, bits: &[u16], dense: &[f32; DENSE_DIM], lin: f32) -> f32 {
+        // Constant inner dimensions enable vectorization across neurons.
+        // Keep each neuron's addition order and separate multiply/add.
+        let mut h1 = self.fast_b1;
+        for &b in bits {
+            let row = &self.w_sparse[b as usize];
+            for h in 0..64 {
+                h1[h] += row[h];
+            }
+        }
+        for j in 0..DENSE_DIM {
+            let x = dense[j].clamp(self.fast_min_d[j], self.fast_max_d[j]);
+            for h in 0..64 {
+                h1[h] += x * self.fast_w_dense[j][h];
+            }
+        }
+        let mut h2 = self.b2;
+        for i in 0..64 {
+            let x = h1[i].clamp(0.0, 6.0);
+            for k in 0..32 {
+                h2[k] += x * self.w2[i][k];
+            }
+        }
+        let mut v = self.b3;
+        for k in 0..32 {
+            v += h2[k].clamp(0.0, 6.0) * self.w3[k];
+        }
+        lin + v / (1.0 + v.abs() / 5.0)
     }
 
     #[inline]
@@ -1501,7 +1553,7 @@ impl SpatialValueModel {
         if self.fast_ready {
             for j in 0..DENSE_DIM {
                 let x = dense[j];
-                if x != 0.0 {
+                if cfg!(feature = "bc4-prefix") || x != 0.0 {
                     lin += self.fast_lin_dense[j] * x;
                 }
             }

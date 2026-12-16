@@ -1,0 +1,4 @@
+f1c15ef89080af3853b0a03e9fb7fec0e5d0312a95319221992980a0e7bcd219  ../scratch/original
+8dd274c69d99315d69ec08deb80cfd5e1d02d76c493b2122cedb349ec2fe411e  target/release/digkiwi-hunt
+7972e1bc9e8f1ff9d9aa2969f441ebfe255314c46f306d50e5862a4fc0a6c24c  target/release/examples/bc4_open
+67ea9526e58c2ac4f7800b1e4c2e4157282a1e2feab61b530bd55d2d54308fef  target/release/examples/bc4_gates

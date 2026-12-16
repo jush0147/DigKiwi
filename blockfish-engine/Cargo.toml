@@ -30,6 +30,7 @@ path = "src/bin/service.rs"
 required-features = ["service"]
 
 [features]
+bc4-prefix = ["block-stacker", "zero-profile"]
 flux = ["block-stacker", "zero-profile"]
 numeric-probe = ["zero-profile"]
 route-probe = ["numeric-probe"]
@@ -87,3 +88,11 @@ required-features = ["block-stacker", "zero-profile"]
 [[example]]
 name = "flux_screen"
 required-features = ["flux"]
+
+[[example]]
+name = "bc4_open"
+required-features = ["bc4-prefix"]
+
+[[example]]
+name = "bc4_gates"
+required-features = ["bc4-prefix"]

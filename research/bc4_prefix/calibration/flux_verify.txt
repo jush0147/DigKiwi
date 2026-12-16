@@ -1,0 +1,6 @@
+winning draw (zero-based) 906 3 3119 15818451016100473251
+batches 1024 screened 33554432 counts [30705583, 1588651, 686052, 276919, 142348, 99019, 35530, 10766, 5364, 2406, 944, 409, 196, 245]
+unfiltered Counter({'excluded': 64})
+survivors Counter({'excluded': 244, 'finish': 1})
+verified locks 43504 runner calls 309 child CPU seconds 24279.2
+best results [{'seed': '15818451016100473251', 'sha256': 'c2f9d5f7d9edf5198b445c2fab49717bb865b7ff26ec278d0468a0b8408377e7', 'cleared': 100, 'cpu_us': 1047549, 'pieces': 159, 'status': 'finish'}, {'seed': '6056237681064520746', 'sha256': '5d5c828db00110aa5b5bc0f7e265199b9b10e7a80987b0c65fd34cfe23b3b6b4', 'cleared': 95, 'cpu_us': 1162495, 'pieces': 157, 'status': 'excluded'}, {'seed': '7931018300050202212', 'sha256': '260defee476b530c61ab40c637b482f546b47bce35613e2ea9c9c7a251946927', 'cleared': 95, 'cpu_us': 1307819, 'pieces': 157, 'status': 'excluded'}]
