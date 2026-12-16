@@ -1,0 +1,97 @@
+{
+  "standalone_copies_match_zip": {
+    "draw.json": true,
+    "0906.json": true,
+    "15818451016100473251.jsonl.gz": true
+  },
+  "batch_stats": {
+    "total_batches": 1024,
+    "total_cpu_s": 24237.36,
+    "total_wall_s": 7788.64,
+    "gate0_mean_per_batch": 29985.92,
+    "gate0_std_per_batch": 51.39,
+    "gate0_expected_binomial_std": 50.46,
+    "batch_906_gate0": 29980,
+    "batch_906_zscore_gate0": -0.115
+  },
+  "top_10_survivors": [
+    {
+      "seed": "15818451016100473251",
+      "status": "finish",
+      "cleared": 100,
+      "pieces": 159
+    },
+    {
+      "seed": "6056237681064520746",
+      "status": "excluded",
+      "cleared": 95,
+      "pieces": 157
+    },
+    {
+      "seed": "7931018300050202212",
+      "status": "excluded",
+      "cleared": 95,
+      "pieces": 157
+    },
+    {
+      "seed": "10787319678520406167",
+      "status": "excluded",
+      "cleared": 95,
+      "pieces": 157
+    },
+    {
+      "seed": "12863284669572158751",
+      "status": "excluded",
+      "cleared": 94,
+      "pieces": 156
+    },
+    {
+      "seed": "17134889105968274414",
+      "status": "excluded",
+      "cleared": 94,
+      "pieces": 156
+    },
+    {
+      "seed": "13253285661233566070",
+      "status": "excluded",
+      "cleared": 94,
+      "pieces": 156
+    },
+    {
+      "seed": "6483638207914110369",
+      "status": "excluded",
+      "cleared": 94,
+      "pieces": 156
+    },
+    {
+      "seed": "2779904996014314650",
+      "status": "excluded",
+      "cleared": 93,
+      "pieces": 154
+    },
+    {
+      "seed": "4315363764884980809",
+      "status": "excluded",
+      "cleared": 93,
+      "pieces": 155
+    }
+  ],
+  "typical_64_blind": {
+    "count": 64,
+    "all_finish_100": true,
+    "min_pieces": 177,
+    "median_pieces": 190.5,
+    "mean_pieces": 191.4688,
+    "stdev_pieces": 6.866,
+    "max_pieces": 211,
+    "zscore_of_159_vs_typical": -4.729
+  },
+  "tsv_159_matches_trace": true,
+  "winning_trace_internals": {
+    "total_turns": 159,
+    "flux_stage_turns": 159,
+    "total_nodes": 28448548,
+    "first_goal_turn": 153,
+    "nonzero_selected_rank_turns": []
+  }
+}

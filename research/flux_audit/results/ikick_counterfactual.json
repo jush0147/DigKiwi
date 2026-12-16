@@ -1,0 +1,12 @@
+{
+  "fixed_end": {
+    "cleared": 100,
+    "cpu_us": 1626642,
+    "pieces": 159,
+    "status": "finish"
+  },
+  "same_length": true,
+  "first_action_diff": null,
+  "node_diff_turns_count": 0,
+  "first_5_node_diffs": []
+}

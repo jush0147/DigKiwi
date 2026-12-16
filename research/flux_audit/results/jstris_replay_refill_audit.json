@@ -1,0 +1,20 @@
+{
+  "sample_100l_cheese_replay.txt": {
+    "seed": "zglrnd",
+    "pmode": 3,
+    "total_placements": 162,
+    "initial_garbage": 9,
+    "total_spawned": 100,
+    "refill_mismatches_count": 0,
+    "refill_mismatches": []
+  },
+  "sample_100l_cheese_replay_2.txt": {
+    "seed": "cktcp",
+    "pmode": 3,
+    "total_placements": 167,
+    "initial_garbage": 9,
+    "total_spawned": 100,
+    "refill_mismatches_count": 0,
+    "refill_mismatches": []
+  }
+}

@@ -1,0 +1,29 @@
+Frozen commit: cc6652dbc51ea374374bb30bbc9d1627b48ea4e4
+Toolchain: rustc 1.100.0 (0ef1bc386 2026-11-09), x86_64 Intel Xeon 2.30 GHz (4 vCPU), no target-cpu=native
+
+1. Frozen digkiwi-hunt 15818451016100473251 uniform 161 on margin:
+   End: {"cleared":100,"cpu_us":1649045,"pieces":159,"status":"finish"}
+   Comparison vs research/flux/evidence/15818451016100473251.jsonl.gz:
+   Total lines: 161, Non-timing diffs: 0
+
+2. Frozen digkiwi-hunt audit mode on archived 15818451016100473251.jsonl.gz:
+   End: {"cleared":100,"cpu_us":97601,"pieces":159,"status":"finish"}
+
+3. Frozen flux_screen shard reproduction (4 shards = 32,768 seeds):
+   batch=0906 part=3: match=True counts=[7481, 403, 172, 68, 33, 22, 7, 0, 1, 4, 0, 0, 0, 1] late=[[15818451016100473251, 13, 70]]
+   batch=0000 part=0: match=True counts=[7523, 342, 185, 79, 37, 17, 7, 1, 0, 1, 0, 0, 0, 0] late=[]
+   batch=0500 part=2: match=True counts=[7517, 384, 172, 52, 34, 22, 11, 0, 0, 0, 0, 0, 0, 0] late=[]
+   batch=1023 part=3: match=True counts=[7466, 405, 169, 78, 34, 23, 12, 1, 3, 1, 0, 0, 0, 0] late=[]
+
+4. Blind typical.csv sample reproduction (6 seeds: first 4 + min 177 + max 211):
+   seed=11282260872568079810 pieces=202 hash_match=True
+   seed=1132416074172392233 pieces=194 hash_match=True
+   seed=15302063061363083658 pieces=188 hash_match=True
+   seed=13398053610340000828 pieces=194 hash_match=True
+   seed=14512549287363760191 pieces=177 hash_match=True
+   seed=6103381500313060558 pieces=211 hash_match=True
+
+5. Independent retraining via research/flux/retrain.py (synthetic caps only, zero placeholder weights):
+   Stage 1 records: 1,198,480; Stage 2 records: 1,193,200; Runtime: 285.41s
+   Output SHA-256: df0ebc5053ce65c6a0d216d006d0b716f8a058d69087ec3cb98ecba3ebdd7776
+   Exact byte-for-byte match with frozen models/flux.txt: True
