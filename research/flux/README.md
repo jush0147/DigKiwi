@@ -1,5 +1,7 @@
 # Flux 在未見過的隨機 seed 用 159 顆挖完 100 行
 
+[English](../../README.md) · 繁體中文
+
 在新分支 `research/kiwi-next5-flux` 上，固定同一套純 CPU、Current + Hold + Next-5 策略。指定 Runner 對 **`15818451016100473251`** 回報了以下終點。
 
 ```json
