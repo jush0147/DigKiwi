@@ -358,6 +358,8 @@ struct BoundChild {
 }
 
 pub struct BeamSearcher {
+    #[cfg(feature = "flux")]
+    flux: Option<Box<super::flux::Search>>,
     pub(super) panel: Option<super::panel::Panel>,
     pub(super) rows: Vec<super::panel::Row>,
     pub(super) selected: Option<u16>,
@@ -410,6 +412,8 @@ pub(crate) fn panel_seed(base: u64, i: u64) -> u64 {
 impl BeamSearcher {
     pub fn new(shtb: &ShapeTable) -> Self {
         Self {
+            #[cfg(feature = "flux")]
+            flux: None,
             panel: None,
             rows: Vec::new(),
             selected: None,
@@ -510,10 +514,57 @@ impl BeamSearcher {
         self.rows.clear();
         self.selected = None;
         self.last_top.clear();
+        #[cfg(feature = "flux")]
+        if self.panel == Some(super::panel::Panel::Margin)
+            && self.landing_cache == super::LandingCache::On
+            && cfg.jstris_official_rules
+            && snapshot.queue.len() == 6
+            && matches!(ctx.garbage_rows, Some(1..=9))
+            && matches!(ctx.remaining_garbage, Some(1..=100))
+            && matches!(ctx.next_bag_mask, Some(1..=127))
+        {
+            if let Some(result) = self.search_flux(shtb, snapshot, ctx) {
+                return Some(result);
+            }
+        }
         self.pgen.begin(self.landing_cache);
         let result = self.search_inner(shtb, snapshot, ctx, cfg);
         self.pgen.finish();
         result
+    }
+
+    #[cfg(feature = "flux")]
+    fn search_flux(
+        &mut self,
+        shtb: &ShapeTable,
+        snapshot: &Snapshot,
+        ctx: GameContext,
+    ) -> Option<BeamResult> {
+        let fst = &self.fst;
+        let search = self.flux.get_or_insert_with(|| Box::new(super::flux::Search::new(fst)));
+        super::zero_profile::stage("flux", 0);
+        let choices = search.plan(fst, snapshot, ctx, &mut self.rows);
+        let nodes_evaluated = search.nodes;
+        for &(fp, cost) in choices.iter().take(10) {
+            let color = idx_to_color(fp.color_idx as usize).as_char();
+            self.last_top.push((
+                color, fp.norm_i, fp.norm_j, fp.tf.2 as u8, fp.did_hold, i64::from(cost),
+            ));
+        }
+        for (rank, (fp, cost)) in choices.into_iter().enumerate() {
+            if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                self.selected = Some(rank as u16);
+                return Some(BeamResult {
+                    best_place: fp,
+                    inputs,
+                    rating: i64::from(cost),
+                    nodes_evaluated,
+                });
+            }
+        }
+        self.last_top.clear();
+        self.rows.clear();
+        None
     }
 
     fn search_inner(

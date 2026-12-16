@@ -11,6 +11,8 @@ pub mod panel;
 pub mod cheese_val;
 mod eval;
 pub mod fast;
+#[cfg(feature = "flux")]
+mod flux;
 pub use fast::landing::LandingCache;
 pub mod fast_eval;
 #[cfg(feature = "zero-profile")]

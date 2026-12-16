@@ -30,6 +30,7 @@ path = "src/bin/service.rs"
 required-features = ["service"]
 
 [features]
+flux = ["block-stacker", "zero-profile"]
 numeric-probe = ["zero-profile"]
 route-probe = ["numeric-probe"]
 zero-profile = ["libc"]
@@ -82,3 +83,7 @@ required-features = ["block-stacker"]
 name = "digkiwi-hunt"
 path = "src/bin/hunt.rs"
 required-features = ["block-stacker", "zero-profile"]
+
+[[example]]
+name = "flux_screen"
+required-features = ["flux"]
