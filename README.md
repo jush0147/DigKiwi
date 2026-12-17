@@ -1,4 +1,5 @@
-> **[4 PPS study · 有限時間、有限開局](research/bounded/README.md)** — This branch evaluates 100L in at most 161 pieces. None of the three policies finished within the target in 60 three-minute sessions each. The original [159-piece release](https://github.com/jush0147/DigKiwi/tree/research/kiwi-next5-flux) remains available.
+> **[Audited research baseline · 修正版共同環境](research/neon_baseline/README.md)**
+> This branch includes [Neon’s fixes](research/bounded_audit/REPORT.md). Flux still clears 100 lines in 159 pieces on its original seed, with the same boards and 729 inputs. The [original Flux release](https://github.com/jush0147/DigKiwi/tree/research/kiwi-next5-flux) and [original 4 PPS study](research/bounded/README.md) use earlier builds. The new 900-game comparison reuses the published seeds.
 
 # DigKiwi Flux • 100L Cheese Race in 159 pieces
 

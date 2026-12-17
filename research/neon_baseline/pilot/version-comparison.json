@@ -1,0 +1,75 @@
+{
+  "engine": "1462a11b915f158e1dcd6ebe337dd9105810854e",
+  "source": "uniform",
+  "previous": "13032b3bca7cb21aea124cf44dc84d999ab0d776",
+  "prior_sha256": "bacae592e1062860485fd9404706e57fb4c80d22bffcaa9e60667487c32cdf3e",
+  "binary_sha256": {
+    "paired_panel": "318dc6109e09ffe55ce4c97cfc715a5f200aae50cc5f40cc0b573de77cd0fb43",
+    "same_seed": "76c7e68ca86cb931dd21d1652c0eebdc2e897e6d8f86efca479e1aa687ec244c"
+  },
+  "panel": {
+    "n": 8192,
+    "old_union": 13,
+    "new_union": 13,
+    "matched": 13,
+    "arms": {
+      "flux": {
+        "old_pass": 2,
+        "new_pass": 2,
+        "changed_gate": 2,
+        "changed_digs_among_matched": 3,
+        "new_best": 92
+      },
+      "kite": {
+        "old_pass": 8,
+        "new_pass": 8,
+        "changed_gate": 3,
+        "changed_digs_among_matched": 0,
+        "new_best": 91
+      },
+      "tilt": {
+        "old_pass": 10,
+        "new_pass": 10,
+        "changed_gate": 3,
+        "changed_digs_among_matched": 0,
+        "new_best": 92
+      }
+    },
+    "kite_tilt_both": 6,
+    "kt_without_flux": 11,
+    "new_hits": 0
+  },
+  "finalists": {
+    "n": 245,
+    "old_union": 21,
+    "new_union": 21,
+    "matched": 21,
+    "arms": {
+      "flux": {
+        "old_pass": 245,
+        "new_pass": 237,
+        "changed_gate": 8,
+        "changed_digs_among_matched": 1,
+        "new_best": 97
+      },
+      "kite": {
+        "old_pass": 14,
+        "new_pass": 14,
+        "changed_gate": 0,
+        "changed_digs_among_matched": 0,
+        "new_best": 96
+      },
+      "tilt": {
+        "old_pass": 14,
+        "new_pass": 14,
+        "changed_gate": 0,
+        "changed_digs_among_matched": 1,
+        "new_best": 97
+      }
+    },
+    "kite_tilt_both": 7,
+    "kt_without_flux": 1,
+    "new_hits": 0
+  },
+  "new_sha256": "8ace3137165b42eec4090cca628530d352db8a9aa3e2c356516a0f5858074a53"
+}

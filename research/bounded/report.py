@@ -13,7 +13,7 @@ from statistics import mean, median, stdev
 import sys
 import zipfile
 
-from run import ARMS, SESSIONS, STARTS, GROUPS, PARTICLES, TILT, jobs, name
+from run import ARMS, SESSIONS, STARTS, GROUPS, PARTICLES, TILT, check_draw, jobs, name
 from session import BUDGETS, RULES, LIMIT, TARGET, SETUP, SLOT, replay, duration, guard
 
 
@@ -105,7 +105,7 @@ def extra_opportunity(group):
 
 def load(directory):
     draw = json.loads((directory/"draw.json").read_bytes())
-    assert draw["commit"] == "22954253ea46c8ee4dbcd9284e5d004de96af1d1"
+    check_draw(draw)
     assert len(bytes.fromhex(draw["key"])) == 32
     assert draw["sessions"] == SESSIONS and draw["starts"] == STARTS
     assert draw["groups"] == GROUPS and draw["particles"] == PARTICLES and draw["tilt"] == TILT
@@ -154,6 +154,9 @@ def game_info(game, position):
 def summarize(directory, out):
     draw, blind, systems = load(directory)
     out.mkdir(exist_ok=True, parents=True)
+    saved = out/"summary.json"
+    if saved.exists() and json.loads(saved.read_bytes()).get("draw") != draw:
+        raise ValueError("Output directory already belongs to a different study")
     games = []
     summary = dict(draw=draw, blind={}, paired={}, model={}, timed=[])
     counts = {}

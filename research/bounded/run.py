@@ -17,10 +17,33 @@ STARTS = 5
 GROUPS = 16
 PARTICLES = 56
 TILT = 1.65
+ORIGINAL = "22954253ea46c8ee4dbcd9284e5d004de96af1d1"
+ROOT = Path(__file__).resolve().parents[2]
+ENVIRONMENT_FILES = (
+    "block-stacker/src/stacker.rs", "block-stacker/src/ruleset.rs", "block-stacker/src/random.rs",
+    "blockfish-engine/src/shape.rs", "blockfish-engine/src/finesse.rs",
+    "support/guideline.json", "support/test/srs-shape-table.json",
+    "research/bounded/session.py",
+)
 
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def environment():
+    """Version the physical rules and clock separately from search changes."""
+    return {path: sha(ROOT / path) for path in ENVIRONMENT_FILES}
+
+
+def check_draw(draw):
+    # Only the historical protocol predates the environment record.
+    if draw["commit"] == ORIGINAL:
+        if "environment" in draw:
+            raise ValueError("Inconsistent legacy study version")
+    elif (draw.get("environment") != environment() or draw.get("source") != "reject"
+          or draw.get("kind") != "bounded-random-v2"):
+        raise ValueError("Different simulator or study type. Use the matching checkout.")
 
 
 def stream(key, domain, count):
@@ -52,16 +75,20 @@ def main(root, release):
                     "block-stacker", "support", "models", "research/bounded"], check=True)
     binaries = {"blind": release/"bounded", "split": release/"split_study"}
     identity = dict(commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                    kind="bounded-random-v2", environment=environment(), source="reject",
                     binaries={k: sha(p) for k, p in binaries.items()}, sessions=SESSIONS,
                     starts=STARTS, groups=GROUPS, particles=PARTICLES, tilt=TILT)
     manifest = root / "draw.json"
     if not manifest.exists():
+        if any(root.iterdir()):
+            raise ValueError("A fresh draw needs a clean directory without cached games")
         with manifest.open("x") as f:
             key = secrets.token_hex(32)
             json.dump(dict(**identity, key=key, utc=datetime.now(timezone.utc).isoformat()), f, indent=2)
             f.write("\n")
     saved = json.loads(manifest.read_text())
-    assert all(saved[k] == v for k, v in identity.items())
+    if any(saved.get(k) != v for k, v in identity.items()):
+        raise ValueError("Cannot resume with a different commit, environment or binary")
     print(saved, flush=True)
 
     def execute(job):

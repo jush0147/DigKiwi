@@ -8,12 +8,14 @@ from __future__ import annotations
 import csv
 import gzip
 import json
+import os
 import subprocess
 from pathlib import Path
 
-REPO = Path("/home/antigravity/jush0147/DigKiwi")
-HUNT = REPO / "target/release/digkiwi-hunt"
-BOUNDED = REPO / "target/release/examples/bounded"
+REPO = Path(__file__).resolve().parents[2]
+RELEASE = Path(os.environ.get("CARGO_TARGET_DIR", REPO / "target")).resolve() / "release"
+HUNT = RELEASE / "digkiwi-hunt"
+BOUNDED = RELEASE / "examples/bounded"
 
 
 def reverify_flux_159() -> dict:

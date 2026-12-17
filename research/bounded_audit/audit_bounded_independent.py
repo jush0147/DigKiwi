@@ -16,15 +16,14 @@ import gzip
 import hashlib
 import json
 import struct
-import sys
 import zipfile
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, "/home/antigravity/jush0147/jstris-replay-reconstructor")
-from jstris_replay.simulator import PIECE_DEFS  # noqa: E402
+# Set PYTHONPATH to the checkout of jstris-replay-reconstructor.
+from jstris_replay.simulator import PIECE_DEFS
 
-REPO = Path("/home/antigravity/jush0147/DigKiwi")
+REPO = Path(__file__).resolve().parents[2]
 GUIDELINE = json.loads((REPO / "support/guideline.json").read_text())
 SRS_TABLE = json.loads((REPO / "support/test/srs-shape-table.json").read_text())
 NAME_TO_ID = {d["name"]: pid for pid, d in PIECE_DEFS.items()}

@@ -1,0 +1,26 @@
+{
+  "simulator_sha256": "ed6a70f4c1f866ab51dc95b6eb3d3979a8d88050cf61b14a955b23d7acb82f74",
+  "tables": {
+    "guideline_vs_jstris_diffs": [],
+    "srs_shape_table_vs_jstris_diffs": []
+  },
+  "bound": {
+    "exhaustive_cases_checked": 28575,
+    "mismatches": 0
+  },
+  "flux_159": {
+    "arm": "flux",
+    "seed": "15818451016100473251",
+    "pieces": 159,
+    "cleared": 100,
+    "status": "finish",
+    "mismatches": [],
+    "ignored_inputs": 0,
+    "used_i_1_2_kick4": false
+  },
+  "games": 900,
+  "locks": 144900,
+  "ignored_inputs": 0,
+  "landing_mismatches": 0,
+  "archive_sha256": "64a03dae548be76ab97afb2980bf85839dea788df413f1b98a93210c7c0218c4"
+}

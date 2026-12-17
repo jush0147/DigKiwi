@@ -3,6 +3,7 @@ import math
 import unittest
 
 from report import model_session, upper95
+from run import ORIGINAL, check_draw, environment
 from session import LIMIT, SETUP, SLOT, duration, replay, stop
 
 
@@ -14,6 +15,19 @@ def path(at):
 
 
 class BudgetTests(unittest.TestCase):
+    def test_distinguish_legacy_and_corrected_studies(self):
+        check_draw(dict(commit=ORIGINAL))
+        current = dict(commit="1"*40, kind="bounded-random-v2",
+                       source="reject", environment=environment())
+        check_draw(current)
+        for bad in (dict(current, commit=ORIGINAL), dict(current, source="uniform"),
+                    dict(current, kind="neon-regression-v1"), dict(current, environment={})):
+            with self.assertRaises(ValueError):
+                check_draw(bad)
+        current["environment"]["support/test/srs-shape-table.json"] = "old"
+        with self.assertRaises(ValueError):
+            check_draw(current)
+
     def test_equality_is_not_a_failure(self):
         self.assertIsNone(stop("bound", 140, 80, 20, SLOT, True))
         self.assertEqual(stop("bound", 140, 80, 19, SLOT, True), "bound")
