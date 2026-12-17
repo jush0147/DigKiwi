@@ -1,8 +1,9 @@
 [package]
 name = "blockfish"
-version = "0.1.0"
+version = "0.2.0"
 authors = ["iitalics <iitalics@gmail.com>", "mystery <mystery#3553>"]
 edition = "2018"
+autoexamples = false
 
 [[bin]]
 name = "digkiwi"
@@ -29,8 +30,21 @@ name = "blockfish"
 path = "src/bin/service.rs"
 required-features = ["service"]
 
+[[bin]]
+name = "digkiwi-decide"
+path = "src/bin/decide.rs"
+required-features = ["decision"]
+
+[[bin]]
+name = "digkiwi-play"
+path = "src/bin/play.rs"
+required-features = ["decision", "block-stacker"]
+
 [features]
-flux = ["block-stacker", "zero-profile"]
+# Portable policy API. Historical profiling and research runners are opt-in.
+decision = []
+research-tools = ["block-stacker"]
+flux = ["decision", "block-stacker", "zero-profile"]
 bounded = ["flux"]
 split-study = ["bounded", "block-stacker/conditional-evaluation"]
 numeric-probe = ["zero-profile"]
@@ -97,3 +111,157 @@ required-features = ["bounded"]
 [[example]]
 name = "split_study"
 required-features = ["split-study"]
+
+# Archived tools are available by name, outside the production build/test graph.
+
+[[example]]
+name = "astra_9l"
+required-features = ["research-tools"]
+
+[[example]]
+name = "bc5_ab"
+required-features = ["research-tools"]
+
+[[example]]
+name = "bc5_collect"
+required-features = ["research-tools"]
+
+[[example]]
+name = "bc5_train"
+required-features = ["research-tools"]
+
+[[example]]
+name = "jstris_transfer_bench"
+required-features = ["research-tools"]
+
+[[example]]
+name = "verify_13a_engine"
+required-features = ["research-tools"]
+
+[[example]]
+name = "verify_jstris_rules"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp13a_exact_bound"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp1_budget"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp2_endgame"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp3_cand_loss"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp4b_hole_audit"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_h10_ab"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_phase5a_witness_cert"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_phase5b_path_compat"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_phase5c_online_budget"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_phase5d_fair_head2head"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_phase6a_legal_scale"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_phase6b_formal_scale"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_phase7b_action_certs"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_scaling_ab"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_stage1_reachability"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_stage2_infocut"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_stage2_obs_d2_ab"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_stage3a_real_budget_audit"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_stage3b_ab_diag"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_stage3c_info_decomp"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_stage4_oracle_collect"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_stage4b_eval_ab"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_step2_lowcap"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_step2_verify"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_step3_budget_dp"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_step3_diagnose_6"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_step3_hidden_hole"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_step3_nohg_ab"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_top3_deep"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_top3_natural_cv"
+required-features = ["research-tools"]
+
+[[example]]
+name = "wp_top3_rootcause"
+required-features = ["research-tools"]

@@ -721,7 +721,7 @@ fn sample(
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, feature = "block-stacker"))]
 mod tests {
     use super::super::{
         fast::FastPlaceGen, panel::Panel, BagTracker, BeamConfig, FastAI, LandingCache,
@@ -815,6 +815,7 @@ mod tests {
                 jstris_official_rules: true,
                 ..Default::default()
             });
+            ai.enable_flux(true);
             ai.set_landing_cache(LandingCache::On);
             ai.set_panel(Some(Panel::Margin));
             ai
@@ -855,5 +856,5 @@ mod tests {
     }
 }
 
-#[cfg(feature = "bounded")]
+#[cfg(feature = "decision")]
 pub mod kite;

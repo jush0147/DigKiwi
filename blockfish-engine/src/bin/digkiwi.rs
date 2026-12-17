@@ -387,7 +387,7 @@ fn play_legal_seed_with_trace(
     meta: &RunMeta,
 ) -> (GameRecord, Vec<MoveStep>) {
     let t0 = Instant::now();
-    let rules = Ruleset::guideline();
+    let rules = Ruleset::legacy_bc4();
     assert_eq!(rules.previews, 5, "legal preview count must be 5");
     assert_eq!(rules.cols, 10, "matrix cols must be 10");
 
@@ -399,7 +399,7 @@ fn play_legal_seed_with_trace(
 
     let mut stacker = Stacker::new(rules.into(), game_cfg);
     assert_eq!(stacker.prng_seed(), seed);
-    let mut ai = FastAI::new(cfg.clone());
+    let mut ai = FastAI::legacy_bc4(cfg.clone());
 
     let mut pieces = 0usize;
     let mut lines_total = 0usize;
@@ -1034,12 +1034,12 @@ mod tests {
         sm_val.prepare_fast();
         let cfg = build_pinned_beam_config(Arc::new(sm_val));
 
-        let rules = Ruleset::guideline();
+        let rules = Ruleset::legacy_bc4();
         let mut game_cfg = BSConfig::default();
         game_cfg.garbage.total_lines = Some(100);
         game_cfg.prng_seed = Some(102015);
         let mut stacker = Stacker::new(rules.into(), game_cfg);
-        let mut ai = FastAI::new(cfg);
+        let mut ai = FastAI::legacy_bc4(cfg);
 
         let mut ds_total = 0usize;
         for step_idx in 0..15 {

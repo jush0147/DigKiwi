@@ -11,9 +11,9 @@ pub mod panel;
 pub mod cheese_val;
 mod eval;
 pub mod fast;
-#[cfg(feature = "flux")]
+#[cfg(feature = "decision")]
 mod flux;
-#[cfg(feature = "bounded")]
+#[cfg(feature = "decision")]
 pub use flux::kite;
 pub use fast::landing::LandingCache;
 pub mod fast_eval;
@@ -140,6 +140,19 @@ impl FastAI {
         } else {
             srs()
         };
+        Self::with_shapes(beam_config, shape_table)
+    }
+
+    /// Isolated v0.1 replay dialect, never selected by the decision API.
+    #[cfg(feature = "block-stacker")]
+    pub fn legacy_bc4(beam_config: BeamConfig) -> Self {
+        let table = ShapeTable::from_ruleset(&block_stacker::Ruleset::legacy_bc4());
+        let mut ai = Self::with_shapes(beam_config, table);
+        ai.searcher.ffind.legacy_bc4 = true;
+        ai
+    }
+
+    fn with_shapes(beam_config: BeamConfig, shape_table: ShapeTable) -> Self {
         let searcher = BeamSearcher::new(&shape_table);
         Self {
             shape_table,
@@ -147,6 +160,11 @@ impl FastAI {
             bag_tracker: BagTracker::new(),
             beam_config,
         }
+    }
+
+    #[cfg(feature = "decision")]
+    pub(crate) fn enable_flux(&mut self, enabled: bool) {
+        self.searcher.use_flux = enabled;
     }
 
     /// Opt in to single-decision geometry reuse. The default is off.

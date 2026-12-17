@@ -72,6 +72,14 @@ impl Ruleset {
         serde_json::from_slice(GUIDELINE_BYTES).expect("BUG: guideline data is malformed!")
     }
 
+    /// Only for reading and reproducing DigKiwi v0.1 BC-4 archives.
+    /// The fifth I kick in that release used the opposite horizontal offset.
+    pub fn legacy_bc4() -> Self {
+        let mut rules = Self::guideline();
+        rules.minos.get_mut(&'I').unwrap().kicks.get_mut(&Kick::CW(2)).unwrap()[4] = (-1, -2);
+        rules
+    }
+
     /// Returns a copy of Jstris SRS + official Jstris 180-spin kick rules.
     pub fn jstris_180() -> Ruleset {
         let mut r = Self::guideline();

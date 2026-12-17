@@ -1,0 +1,65 @@
+//! Shared CLI options for v0.2 only.
+use blockfish::decision::{Bound, Strategy};
+
+#[derive(Default)]
+pub struct Options {
+    pub strategy: Strategy,
+    pub bound: Option<Bound>,
+    pub seed: Option<u64>,
+    pub uniform: bool,
+    pub trace: bool,
+    pub limit: Option<u16>,
+}
+
+impl Options {
+    pub fn parse(simulate: bool) -> Result<Self, &'static str> {
+        let mut opt = Self::default();
+        let mut args = std::env::args().skip(1);
+        while let Some(arg) = args.next() {
+            match arg.as_str() {
+                "--strategy" => opt.strategy = args.next().ok_or("missing strategy")?.parse()?,
+                "--bound" => {
+                    let target = args
+                        .next()
+                        .ok_or("missing target")?
+                        .parse()
+                        .map_err(|_| "invalid target")?;
+                    opt.bound = Some(Bound { target });
+                }
+                "--seed" if simulate => {
+                    opt.seed = Some(
+                        args.next()
+                            .ok_or("missing seed")?
+                            .parse()
+                            .map_err(|_| "invalid seed")?,
+                    )
+                }
+                "--limit" if simulate => {
+                    opt.limit = Some(
+                        args.next()
+                            .ok_or("missing limit")?
+                            .parse()
+                            .map_err(|_| "invalid limit")?,
+                    )
+                }
+                "--uniform" if simulate => opt.uniform = true,
+                "--trace" if simulate => opt.trace = true,
+                "--version" => {
+                    println!("DigKiwi {}", blockfish::version());
+                    std::process::exit(0);
+                }
+                "--help" | "-h" => {
+                    let usage = if simulate {
+                        "digkiwi-play --seed N [--uniform] [--limit LOCKS] [--trace]"
+                    } else {
+                        "digkiwi-decide"
+                    };
+                    println!("{} [--strategy bc4|flux|kite|tilt] [--bound TARGET]", usage);
+                    std::process::exit(0);
+                }
+                _ => return Err("unknown option, see --help"),
+            }
+        }
+        Ok(opt)
+    }
+}

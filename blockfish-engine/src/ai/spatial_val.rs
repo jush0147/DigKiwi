@@ -1760,8 +1760,11 @@ impl SpatialValueModel {
     }
 
     pub fn load_from_file(path: &str) -> std::io::Result<Self> {
-        let f = File::open(path)?;
-        let mut lines = BufReader::new(f).lines();
+        Self::read(BufReader::new(File::open(path)?))
+    }
+
+    pub(crate) fn read(reader: impl BufRead) -> std::io::Result<Self> {
+        let mut lines = reader.lines();
         let header = lines.next().ok_or_else(|| {
             std::io::Error::new(std::io::ErrorKind::UnexpectedEof, "missing header")
         })??;

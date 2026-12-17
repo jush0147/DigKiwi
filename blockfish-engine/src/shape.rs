@@ -13,7 +13,7 @@ pub struct ShapeTable {
 
 impl ShapeTable {
     /// Finds the shape for color `color`, if it exists in the table.
-    pub fn shape(&self, color: Color) -> Option<ShapeRef> {
+    pub fn shape(&self, color: Color) -> Option<ShapeRef<'_>> {
         let data = self.shapes.get(&color)?;
         Some(ShapeRef(&self, data, color))
     }
@@ -238,7 +238,7 @@ impl<'de> Deserialize<'de> for Kick {
 /// Returns `(origin_row, origin_col, mat)` where `mat` is a normalized (no empty rows or
 /// columns on the far sides) view of the coords, with `(origin_row, origin_col)` as the
 /// origin.
-#[cfg(any(test, feature = "gen-shtb"))]
+#[cfg(any(test, feature = "block-stacker"))]
 fn normalize_coords(coords: &[(u16, u16)]) -> (u16, u16, BasicMatrix) {
     assert!(!coords.is_empty());
     let min_row = coords.iter().map(|&(i, _)| i).min().unwrap();
@@ -251,7 +251,7 @@ fn normalize_coords(coords: &[(u16, u16)]) -> (u16, u16, BasicMatrix) {
     (min_row, min_col, mat)
 }
 
-#[cfg(feature = "gen-shtb")]
+#[cfg(feature = "block-stacker")]
 impl KickTable {
     /// Generate a kick table for a particular shape given a ruleset.
     fn from_ruleset(rules: &block_stacker::Ruleset, typ: block_stacker::PieceType) -> Self {
@@ -273,7 +273,7 @@ impl KickTable {
     }
 }
 
-#[cfg(feature = "gen-shtb")]
+#[cfg(feature = "block-stacker")]
 impl ShapeTable {
     /// Generate a shape table from the given game ruleset.
     pub fn from_ruleset(rules: &block_stacker::Ruleset) -> Self {

@@ -18,6 +18,8 @@ pub struct FinesseNotFoundError;
 /// Current implementation uses Djikstra's algorithm to ensure a shortest path is found.
 /// It's perhaps not as efficient as A* but it does the job simply.
 pub struct FinesseFinder {
+    // Used only by the pinned v0.1 CLI for byte-compatible replay paths.
+    pub(crate) legacy_bc4: bool,
     frontier: BinaryHeap<FinesseNode>,
     explored: HashSet<Transform>,
     back_links: HashMap<Transform, (Transform, Input)>,
@@ -27,6 +29,7 @@ impl FinesseFinder {
     /// Constructs a new `FinesseFinder`.
     pub fn new() -> Self {
         Self {
+            legacy_bc4: false,
             frontier: BinaryHeap::new(),
             explored: HashSet::new(),
             back_links: HashMap::new(),
@@ -47,7 +50,7 @@ impl FinesseFinder {
         // Match Jstris/Guideline spawn row (17 for I, 18 for J/L/S/T/Z/O, shifted up by 1
         // if row 19 overlaps) on standard 20-row boards; fall back to matrix.rows() on tall boards.
         let spawn_col = shape.spawn_col();
-        let spawn_row = if matrix.rows() <= 20 {
+        let spawn_row = if !self.legacy_bc4 && matrix.rows() <= 20 {
             let (off_i, _, _, _) = shape.raw_orient(Orientation::R0);
             let mut r = 19 - off_i;
             if shape.intersects(matrix, (r, spawn_col, Orientation::R0)) {
@@ -111,7 +114,7 @@ impl FinesseFinder {
 
         for (tf, input) in neighbors {
             // push if placement is newly discovered; never overwrite an earlier shortest back-link
-            if self.explored.contains(&tf) || self.back_links.contains_key(&tf) {
+            if self.explored.contains(&tf) || (!self.legacy_bc4 && self.back_links.contains_key(&tf)) {
                 continue;
             }
             self.frontier.push(node.succ(tf, input));

@@ -6,6 +6,8 @@ mod place;
 pub mod shape;
 
 pub mod ai;
+#[cfg(feature = "decision")]
+pub mod decision;
 
 pub use common::{Color, Input, Orientation};
 pub use config::{Config, Parameters};

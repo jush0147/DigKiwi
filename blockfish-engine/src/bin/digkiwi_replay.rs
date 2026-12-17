@@ -222,7 +222,7 @@ fn main() {
     let replay: GameReplay = serde_json::from_reader(BufReader::new(f))
         .unwrap_or_else(|e| panic!("parse {}: {}", path.display(), e));
 
-    let rules = Ruleset::guideline();
+    let rules = Ruleset::legacy_bc4();
     assert_eq!(rules.previews, 5, "legal preview count must be 5");
     assert_eq!(rules.cols, 10, "matrix cols must be 10");
 

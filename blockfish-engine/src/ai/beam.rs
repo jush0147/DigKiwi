@@ -358,8 +358,10 @@ struct BoundChild {
 }
 
 pub struct BeamSearcher {
-    #[cfg(feature = "flux")]
+    #[cfg(feature = "decision")]
     flux: Option<Box<super::flux::Search>>,
+    #[cfg(feature = "decision")]
+    pub(crate) use_flux: bool,
     pub(super) panel: Option<super::panel::Panel>,
     pub(super) rows: Vec<super::panel::Row>,
     pub(super) selected: Option<u16>,
@@ -368,7 +370,7 @@ pub struct BeamSearcher {
     fst: FastShapeTable,
     pgen: super::fast::landing::Generator,
     pub(super) landing_cache: super::LandingCache,
-    ffind: FinesseFinder,
+    pub(super) ffind: FinesseFinder,
     cur_beam: Vec<BeamNode>,
     children: Vec<BeamNode>,
     root_places: Vec<FastPlace>,
@@ -412,8 +414,10 @@ pub(crate) fn panel_seed(base: u64, i: u64) -> u64 {
 impl BeamSearcher {
     pub fn new(shtb: &ShapeTable) -> Self {
         Self {
-            #[cfg(feature = "flux")]
+            #[cfg(feature = "decision")]
             flux: None,
+            #[cfg(feature = "decision")]
+            use_flux: cfg!(feature = "flux"),
             panel: None,
             rows: Vec::new(),
             selected: None,
@@ -514,8 +518,8 @@ impl BeamSearcher {
         self.rows.clear();
         self.selected = None;
         self.last_top.clear();
-        #[cfg(feature = "flux")]
-        if self.panel == Some(super::panel::Panel::Margin)
+        #[cfg(feature = "decision")]
+        if self.use_flux && self.panel == Some(super::panel::Panel::Margin)
             && self.landing_cache == super::LandingCache::On
             && cfg.jstris_official_rules
             && snapshot.queue.len() == 6
@@ -533,7 +537,7 @@ impl BeamSearcher {
         result
     }
 
-    #[cfg(feature = "flux")]
+    #[cfg(feature = "decision")]
     fn search_flux(
         &mut self,
         shtb: &ShapeTable,
@@ -542,6 +546,7 @@ impl BeamSearcher {
     ) -> Option<BeamResult> {
         let fst = &self.fst;
         let search = self.flux.get_or_insert_with(|| Box::new(super::flux::Search::new(fst)));
+        #[cfg(feature = "zero-profile")]
         super::zero_profile::stage("flux", 0);
         let choices = search.plan(fst, snapshot, ctx, &mut self.rows);
         let nodes_evaluated = search.nodes;
