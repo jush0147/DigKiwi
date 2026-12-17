@@ -1,0 +1,59 @@
+{
+  "flux_159_reverify": {
+    "end": {
+      "cleared": 100,
+      "cpu_us": 1577318,
+      "pieces": 159,
+      "status": "finish"
+    },
+    "same_turns": true,
+    "selected_diffs": 1,
+    "board_diffs": 0,
+    "path_diffs_due_to_finesse_fix": 119,
+    "orig_total_keystrokes": 1011,
+    "fixed_total_keystrokes": 729
+  },
+  "tilt_7458803121814958063_reverify": {
+    "end": {
+      "arm": "tilt",
+      "cleared": 38,
+      "pieces": 161,
+      "seed": "7458803121814958063",
+      "status": "limit"
+    },
+    "turn_103_selected": [
+      "I",
+      16,
+      0,
+      3,
+      true,
+      6000
+    ],
+    "turn_103_path": "[Hold, CCW, Left, Left, Left]",
+    "turn_104_deadline": "          ",
+    "turn_104_cleared": 38
+  },
+  "paired_blind_20_seeds_60_games": {
+    "seeds_checked": 20,
+    "games_checked": 60,
+    "exact_outcome_matches": 59,
+    "diffs": [
+      {
+        "seed": "15807600740754672825",
+        "arm": "tilt",
+        "ref": {
+          "status": "limit",
+          "pieces": 161,
+          "cleared": 89
+        },
+        "fixed": {
+          "arm": "tilt",
+          "cleared": 90,
+          "pieces": 161,
+          "seed": "15807600740754672825",
+          "status": "limit"
+        }
+      }
+    ]
+  }
+}

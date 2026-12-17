@@ -11,7 +11,10 @@ pub struct Stacker {
     matrix: Matrix,
     deadline: Line,
     jstris_ceiling: bool,
+    jstris_first_bag: bool,
+    independent_rngs: bool,
     top_out: bool,
+    hold_used: bool,
     cheese: Cheese,
     current: Option<Piece>,
     next: Next,
@@ -112,7 +115,10 @@ impl Stacker {
             matrix: Matrix::new(cols),
             deadline: Line::new(cols),
             jstris_ceiling: cfg.jstris_ceiling,
+            jstris_first_bag: cfg.jstris_first_bag,
+            independent_rngs: cfg.independent_rngs,
             top_out: false,
+            hold_used: false,
             cheese: Cheese::new(&rules, cfg.garbage, cheese_prng),
             current: None,
             next,
@@ -164,7 +170,10 @@ impl Stacker {
             matrix,
             deadline,
             jstris_ceiling: true,
+            jstris_first_bag: false,
+            independent_rngs: false,
             top_out: false,
+            hold_used: false,
             cheese: Cheese::new(&rules, gcfg, cheese_prng),
             current: None,
             next,
@@ -191,8 +200,8 @@ impl Stacker {
         Config {
             prng_seed: Some(self.rng_seed),
             garbage: self.cheese.cfg.clone(),
-            jstris_first_bag: false,
-            independent_rngs: false,
+            jstris_first_bag: self.jstris_first_bag,
+            independent_rngs: self.independent_rngs,
             jstris_ceiling: self.jstris_ceiling,
         }
     }
@@ -374,6 +383,7 @@ impl Stacker {
                 None => (0, 0),
             };
             self.cheese(n, ds);
+            self.hold_used = false;
             self.spawn_from_queue();
             return (n, ds);
         }
@@ -419,6 +429,7 @@ impl Stacker {
             None => (0, 0),
         };
         self.cheese(n, ds);
+        self.hold_used = false;
         if self.top_out {
             self.current = None;
         } else {
@@ -430,9 +441,12 @@ impl Stacker {
     /// Hold the current piece. Returns `true` if the piece was held, or `false` if the
     /// hold queue was just used and cannot be swapped again.
     pub fn hold(&mut self) -> bool {
+        if self.top_out || self.hold_used || self.current.is_none() {
+            return false;
+        }
+        self.hold_used = true;
         let prev = self.current_piece_type();
         if let Some(held) = std::mem::replace(&mut self.held, prev) {
-            // TODO: prevent repeat holds
             self.spawn(held);
         } else {
             // no hold piece, so grab one from the queue
@@ -908,6 +922,36 @@ mod test {
             st1.matrix().collect::<Vec<_>>(),
             st2.matrix().collect::<Vec<_>>()
         );
+    }
+
+    #[test]
+    fn test_hold_once_per_lock_and_config_fidelity() {
+        let rules = Rc::new(Ruleset::jstris_180());
+        let cfg = Config::jstris_100l(Some(42));
+        let mut st = Stacker::new(rules.clone(), cfg);
+        let got_cfg = st.config();
+        assert!(got_cfg.jstris_first_bag);
+        assert!(got_cfg.independent_rngs);
+        assert!(got_cfg.jstris_ceiling);
+
+        let cur0 = st.current_piece_type().unwrap();
+        let next0 = st.next()[0];
+        assert!(st.hold());
+        assert_eq!(st.held(), Some(cur0));
+        assert_eq!(st.current_piece_type(), Some(next0));
+        // Second hold before hard drop must be rejected without mutating state.
+        assert!(!st.hold());
+        assert_eq!(st.held(), Some(cur0));
+        assert_eq!(st.current_piece_type(), Some(next0));
+
+        // After hard drop, hold is available again.
+        st.hard_drop();
+        assert!(st.hold());
+        assert_eq!(st.current_piece_type(), Some(cur0));
+
+        // Verify I-piece CW 1->2 kick #5 matches official SRS / Jstris (-1, 2).
+        let i_kicks: Vec<_> = rules.kicks('I', 1, 2).collect();
+        assert_eq!(i_kicks, vec![(0, 0), (0, -1), (0, 2), (2, -1), (-1, 2)]);
     }
 }
 

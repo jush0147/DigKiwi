@@ -44,9 +44,22 @@ impl FinesseFinder {
         self.explored.clear();
         self.back_links.clear();
         self.frontier.clear();
+        // Match Jstris/Guideline spawn row (17 for I, 18 for J/L/S/T/Z/O, shifted up by 1
+        // if row 19 overlaps) on standard 20-row boards; fall back to matrix.rows() on tall boards.
+        let spawn_col = shape.spawn_col();
+        let spawn_row = if matrix.rows() <= 20 {
+            let (off_i, _, _, _) = shape.raw_orient(Orientation::R0);
+            let mut r = 19 - off_i;
+            if shape.intersects(matrix, (r, spawn_col, Orientation::R0)) {
+                r += 1;
+            }
+            r
+        } else {
+            matrix.rows() as i16
+        };
         self.frontier.push(FinesseNode::new((
-            matrix.rows() as i16,
-            shape.spawn_col(),
+            spawn_row,
+            spawn_col,
             Orientation::R0,
         )));
         loop {
@@ -97,8 +110,8 @@ impl FinesseFinder {
             });
 
         for (tf, input) in neighbors {
-            // push if placement is newly discovered
-            if self.explored.contains(&tf) {
+            // push if placement is newly discovered; never overwrite an earlier shortest back-link
+            if self.explored.contains(&tf) || self.back_links.contains_key(&tf) {
                 continue;
             }
             self.frontier.push(node.succ(tf, input));
@@ -228,10 +241,6 @@ mod test {
 
     #[test]
     fn test_s_finesse() {
-        // CW happens in the middle for unknown reason. however, biasing rotations first
-        // without fucking over the algorithm is going to be difficult. so this test is
-        // going to stay for the time being, since it does put the piece in the right
-        // location anyways.
         assert_eq!(
             all_finesse('S', 0, R1),
             vec![
@@ -239,9 +248,9 @@ mod test {
                 // s . . . . . . . . .
                 // s s . . . . . . . .
                 // . s . . . . . . . .
-                vec![CCW, Left, Left, Left],
-                vec![CCW, Left, Left],
-                vec![CCW, Left],
+                vec![Left, Left, Left, CCW],
+                vec![Left, Left, CCW],
+                vec![Left, CCW],
                 // . . . s . . . . . .
                 // . . . s s . . . . .
                 // . . . . s . . . . .
@@ -250,10 +259,10 @@ mod test {
                 // . . . . s s . . . .
                 // . . . . . s . . . .
                 vec![CW],
-                vec![Right, CW],
-                vec![Right, Right, CW],
-                vec![Right, Right, CW, Right],
-                vec![Right, Right, CW, Right, Right],
+                vec![CW, Right],
+                vec![CW, Right, Right],
+                vec![CW, Right, Right, Right],
+                vec![CW, Right, Right, Right, Right],
                 // . . . . . . . . s .
                 // . . . . . . . . s s
                 // . . . . . . . . . s
@@ -261,5 +270,95 @@ mod test {
         );
         assert_eq!(all_finesse('S', -1, R0), all_finesse('S', 0, R2));
         assert_eq!(all_finesse('S', 0, R1), all_finesse('S', 0, R3));
+    }
+
+    #[cfg(feature = "block-stacker")]
+    #[test]
+    fn test_tilt_turn_103_high_board_i_matches_stacker() {
+        use crate::{shape::jstris_180, StackerExt};
+        use block_stacker::{Ruleset, Stacker};
+
+        // Exact rows 10..19 from Tilt seed 7458803121814958063, turn 103.
+        let high_rows: &[(u16, &str)] = &[
+            (10, "#######.##"),
+            (11, "#######..#"),
+            (12, ".#########"),
+            (13, "######.###"),
+            (14, ".#########"),
+            (15, "#######.##"),
+            (16, ".#####.###"),
+            (17, ".#########"),
+            (18, ".##.#####."),
+        ];
+        let mut occupied = Vec::new();
+        let mut bm = BasicMatrix::with_cols(10);
+        for &(r, pat) in high_rows {
+            for (c, ch) in pat.chars().enumerate() {
+                if ch == '#' {
+                    occupied.push(((r, c as u16), 'G'));
+                    bm.set((r, c as u16));
+                }
+            }
+        }
+        let shtb = jstris_180();
+        let shape = shtb.shape(Color::n('I')).unwrap();
+        // Target: vertical I in column 0, rows 16..19 (norm_i=16, norm_j=0, R3 -> tf=(16, -1, R3)).
+        let target = shape.normalize((16, -1, R3));
+        let mut ffind = FinesseFinder::new();
+        let path = ffind.find(&bm, shape, target).expect("path must exist");
+        assert!(
+            path.len() <= 5,
+            "expected shortest path (<=5 inputs), got {:?}",
+            path
+        );
+
+        // Execute the exact returned path on Stacker (Jstris 180) and verify landing matches!
+        // Placing I at (16..=19, 0) fills and clears row 17, leaving (16,0), (17,0), (18,0).
+        let mut st = Stacker::from_jstris_state(
+            Ruleset::jstris_180().into(),
+            &occupied,
+            &[],
+            'I',
+            None,
+            &['O', 'I', 'S', 'J', 'Z'],
+        );
+        st.run(path.iter().copied());
+        let (lines_cleared, _) = st.hard_drop();
+        assert_eq!(lines_cleared, 1);
+        let placed_i: Vec<_> = st
+            .matrix()
+            .filter(|&(_, cc)| cc == 'I')
+            .map(|(coord, _)| coord)
+            .collect();
+        assert_eq!(placed_i, vec![(16, 0), (17, 0), (18, 0)]);
+        assert!(st.deadline().iter().all(|&c| c == ' '));
+    }
+
+    #[cfg(feature = "block-stacker")]
+    #[test]
+    fn test_shape_table_kicks_match_block_stacker_jstris_180() {
+        use crate::shape::jstris_180;
+        use block_stacker::Ruleset;
+
+        let rules = Ruleset::jstris_180();
+        let shtb = jstris_180();
+        let orients = [R0, R1, R2, R3];
+        for piece in ['I', 'O', 'T', 'S', 'Z', 'J', 'L'] {
+            let sr = shtb.shape(Color::n(piece)).unwrap();
+            for (r0_idx, &r0) in orients.iter().enumerate() {
+                for (dr, r1) in [(1i32, r0.cw()), (-1i32, r0.ccw()), (2i32, r0.rot180())] {
+                    let expected: Vec<_> = rules.kicks(piece, r0_idx as i32, r0_idx as i32 + dr).collect();
+                    let actual = sr.kicks(r0, r1);
+                    assert_eq!(
+                        actual,
+                        expected.as_slice(),
+                        "kick mismatch for piece={} {:?}->{:?}",
+                        piece,
+                        r0,
+                        r1
+                    );
+                }
+            }
+        }
     }
 }
