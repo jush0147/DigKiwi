@@ -1,5 +1,7 @@
 # Neon 獨立審查材料
 
+> 本文為送審時的部署與實測紀錄。Neon 的 [獨立報告](AUDIT_REPORT.md) 和 [v0.3.0 修正與複驗](VERIFICATION.md) 另列。以下的版本、檔案範圍及啟動限制均指送審版本。
+
 基準版本是 `840ae2dde21363cc6f8b27b1a434ef9723385c58`。所有新增檔案都位於 deploy。Windows 原生工具鏈為 x86_64-pc-windows-gnu，Rust 1.100.1，Node 24.15.0，處理器 i5-1135G7。未啟用 GPU 決策。Chromium 可能使用硬體進行一般頁面顯示。
 
 ## 實機驗收結果

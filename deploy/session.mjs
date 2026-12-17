@@ -131,8 +131,13 @@ export class Session {
         return
       }
       case 'finish': {
-        exact(m, ['type', 'turn', 'remaining', 'board'])
-        const { rows, garbage_rows } = publicBoard(m.board)
+        // A grey result screen exposes occupancy, not individual piece colours.
+        // Keep this variant private to the Canvas host and the finish phase.
+        const grey = this.#rules.account === 'verified-hidden-profile' && Object.hasOwn(m, 'greyRows')
+        exact(m, ['type', 'turn', 'remaining', grey ? 'greyRows' : 'board'])
+        const { rows, garbage_rows } = grey
+          ? { rows: m.greyRows, garbage_rows: this.#previous.garbage_rows }
+          : publicBoard(m.board)
         assert(
           m.turn === this.#previous.locked &&
             m.remaining === 0 &&

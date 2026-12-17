@@ -7,7 +7,7 @@ export const profile = 'digkiwi-100l-v1'
 export const info = {
   type: 'info',
   name: 'DigKiwi',
-  version: '0.2.0',
+  version: '0.3.0',
   author: 'DigKiwi',
   features: [profile],
 }

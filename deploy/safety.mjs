@@ -44,16 +44,12 @@ export function reserve(dir, now = Date.now(), options = {}) {
       Number.isSafeInteger(state.end) && state.end >= 0 && state.end <= now,
       'clock or ledger error',
     )
-    const recent = state.starts.filter((t) => now - t < 86400000)
     if (options.engineering === true) {
       assert(!state.engineeringComplete, 'engineering acceptance already completed')
       assert(
         options.strategy === 'flux' && options.pps === 2 && options.bound === null,
         'wrong engineering configuration',
       )
-    } else {
-      assert(!state.end || now - state.end >= 600000, 'cooldown after stop')
-      assert(recent.length === 0, 'one start per rolling 24 hours')
     }
     function save() {
       writeFileSync(file + '.new', JSON.stringify(state), { flag: 'wx', flush: true })
@@ -63,12 +59,17 @@ export function reserve(dir, now = Date.now(), options = {}) {
     save() // debit before dispatch, including failed starts
     let done = false
     return (end = Date.now(), finished = false) => {
-      assert(!done && end >= now)
+      assert(!done, 'session already released')
       done = true
-      state.end = end
-      if (options.engineering && finished) state.engineeringComplete = true
-      save()
-      release()
+      try {
+        const valid = Number.isSafeInteger(end) && end >= now
+        state.end = valid ? end : now
+        if (options.engineering && finished) state.engineeringComplete = true
+        save()
+        assert(valid, 'clock rollback at session end')
+      } finally {
+        release()
+      }
     }
   } catch (e) {
     release()

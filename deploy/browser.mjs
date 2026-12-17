@@ -2,11 +2,12 @@ import { chromium } from 'playwright-core'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { origin, validAccount } from './runtime.mjs'
+export { origin }
 export const account = readFileSync(new URL('./local/account.txt', import.meta.url), 'utf8').trim()
-assert(/^[a-zA-Z0-9_-]{1,32}$/.test(account), 'invalid local account')
-export const origin = 'https://jstris.jezevec10.com'
+assert(validAccount(account), 'invalid local account')
 export const url = origin + '/?play=3&mode=3'
-export async function dedicated() {
+export async function dedicated(signal) {
   assert(process.platform === 'win32' && process.env.LOCALAPPDATA)
   const context = await chromium.launchPersistentContext(
     join(process.env.LOCALAPPDATA, 'DigKiwi', 'Chrome'),
@@ -15,11 +16,19 @@ export async function dedicated() {
       headless: false,
       chromiumSandbox: true,
       viewport: null,
-      args: ['--start-maximized'],
+      args: ['--start-maximized', '--mute-audio'],
       timeout: 20000,
     },
   )
   try {
+    signal?.throwIfAborted()
+    signal?.addEventListener(
+      'abort',
+      () => {
+        void context.close().catch(() => {})
+      },
+      { once: true },
+    )
     const page = context.pages()[0] ?? (await context.newPage())
     assert(context.pages().length === 1, 'Close additional tabs in the dedicated profile')
     page.setDefaultTimeout(10000)

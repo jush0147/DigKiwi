@@ -12,8 +12,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Rust tests failed' }
     npm --prefix deploy ci --ignore-scripts --no-audit --no-fund
     if ($LASTEXITCODE -ne 0) { throw 'npm ci failed' }
-    node --test deploy/adapter.test.mjs deploy/canvas.test.mjs deploy/browser.test.mjs
+    node --test 'deploy/*.test.mjs'
     if ($LASTEXITCODE -ne 0) { throw 'Adapter tests failed' }
+    node deploy/audit.mjs
+    if ($LASTEXITCODE -ne 0) { throw 'Evidence checks failed' }
 } finally {
     Pop-Location
 }

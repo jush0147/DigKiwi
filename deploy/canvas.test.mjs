@@ -173,6 +173,22 @@ test('195 real observations reproduce in Flux. Confirm terminal mask without fab
     decide: async (o) => log.filter((e) => e.event === 'decision')[o.locked].decision,
     stop() {},
   }
+  const zero = fixture({ ending: { remaining: 0, greyRows: rows } }, trace)
+  const completed = await race(zero, replay, draw(trace[0].observation), { pps: 2 })
+  assert.equal(completed.status, 'finish')
+  assert.equal(completed.locked, 195)
+  const final = zero.events.find((e) => e.status === 'finish')
+  assert.deepEqual(final.rows, rows)
+  assert.equal(zero.events.at(-1).reason, 'finish')
+  await assert.rejects(
+    race(
+      fixture({ ending: { remaining: 0, greyRows: wrong } }, trace),
+      replay,
+      draw(trace[0].observation),
+      { pps: 2 },
+    ),
+    /grey terminal board mismatch/,
+  )
   await assert.rejects(
     race(
       fixture({ ending: { remaining: null, greyRows: wrong } }, trace),

@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { openSync, writeSync, closeSync, readFileSync } from 'node:fs'
+import { writeSync, readFileSync } from 'node:fs'
 import { createHash, randomUUID } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { controller } from './keyboard.mjs'
 import { race } from './controller.mjs'
-import { binary, engine, strategies } from './engine.mjs'
-import { Pace, reserve } from './safety.mjs'
+import { binary, engine } from './engine.mjs'
+import { reserve } from './safety.mjs'
+import { openLog, closeLog, configuration, logDir, replayUrl } from './runtime.mjs'
 
 const { values: v } = parseArgs({
   options: {
@@ -24,16 +25,15 @@ if (!v['one-confirmed-game'] && !engineering) {
   console.log('Disarmed. Read deploy/README.md before authorizing one game.')
   process.exit(0)
 }
-const { dedicated, standby, url, origin, account } = await import('./browser.mjs')
+let account, url
 const strategy = v.strategy,
   pps = Number(v.pps),
   bound = v.bound === undefined ? null : Number(v.bound)
-assert(strategies.includes(strategy))
+configuration({ strategy, pps, bound })
 if (engineering)
   assert(strategy === 'flux' && pps === 2 && bound === null, 'wrong engineering configuration')
-new Pace(pps, 0)
 const id = randomUUID()
-const fd = openSync(join(import.meta.dirname, 'local', id + '.jsonl'), 'wx')
+const fd = openLog(logDir, id)
 const abort = new AbortController()
 const started = performance.now()
 let possibleFinish = false
@@ -41,6 +41,29 @@ function log(event, data) {
   if (event === 'terminal_attempt') possibleFinish = true
   const ms = Number((performance.now() - started).toFixed(3))
   writeSync(fd, JSON.stringify({ event, ms, ...data }) + '\n')
+  if (
+    process.connected &&
+    [
+      'session',
+      'start',
+      'opening',
+      'decision',
+      'lock',
+      'terminal_attempt',
+      'game',
+      'replay',
+      'stop',
+    ].includes(event)
+  ) {
+    // Only progress and results go to the launcher. No page handles, samples or decision inputs.
+    const { locked, remaining, keys, pps, status, reason, decision_ms, replay } = data
+    process.send(
+      { event, id, ms, locked, remaining, keys, pps, status, reason, decision_ms, replay },
+      (error) => {
+        if (error) emergency()
+      },
+    )
+  }
   if (event === 'lock')
     console.log(
       strategy,
@@ -71,9 +94,7 @@ async function collectResult(page) {
         .map((a) => a.href),
       stage: document.getElementById('stage')?.innerText.slice(0, 400) ?? '',
     }))
-    const replay = links.find(
-      (h) => h.startsWith(origin + '/replay/') && /^\d+\/?$/.test(h.slice(origin.length + 8)),
-    )
+    const replay = links.find(replayUrl)
     if (i === 0 || replay || i === 34)
       log('result_view', { stage: stage.replaceAll(account, '[profile]') })
     if (replay) {
@@ -89,6 +110,12 @@ function emergency() {
 }
 process.on('SIGINT', emergency)
 process.on('SIGTERM', emergency)
+if (process.send) {
+  process.on('disconnect', emergency)
+  process.on('message', (message) => {
+    if (message === 'stop') emergency()
+  })
+}
 console.log(
   'One private Cheese 100L |',
   strategy,
@@ -114,7 +141,11 @@ try {
     bound,
     decide_sha256: sha256,
   })
-  const opened = await dedicated()
+  const browser = await import('./browser.mjs')
+  account = browser.account
+  url = browser.url
+  abort.signal.throwIfAborted()
+  const opened = await browser.dedicated(abort.signal)
   context = opened.context
   const page = opened.page
   abort.signal.throwIfAborted()
@@ -126,7 +157,8 @@ try {
     bound,
   })
   log('start', { mode: 'private-cheese-100', method: 'single navigation' })
-  await standby(page)
+  abort.signal.throwIfAborted()
+  await browser.standby(page)
   io = await controller(page, { url, account, log, signal: abort.signal, das: 133 })
   const first = await io.start()
   log('opening', { remaining: first.remaining, garbage_rows: first.garbage_rows })
@@ -139,7 +171,11 @@ try {
   }
 } catch (e) {
   if (io) log('last_visible_centres', { sample: io.diagnostic() })
-  const reason = String(e.message).split('\n')[0].replaceAll(account, '[profile]').slice(0, 180)
+  const reason = abort.signal.aborted
+    ? 'emergency stop'
+    : !account
+      ? 'Dedicated account missing or invalid'
+      : String(e.message).split('\n')[0].replaceAll(account, '[profile]').slice(0, 180)
   log('stop', { reason })
   if (possibleFinish && !finished && !abort.signal.aborted && context?.pages().length === 1)
     await collectResult(context.pages()[0]).catch(() => {})
@@ -151,7 +187,10 @@ try {
   } finally {
     // No further engineering starts after a possible completion until the
     // official playback has been independently checked.
-    release?.(Date.now(), finished || possibleFinish)
-    closeSync(fd)
+    try {
+      closeLog(fd, release, Date.now(), finished || possibleFinish)
+    } finally {
+      if (process.connected) process.disconnect()
+    }
   }
 }

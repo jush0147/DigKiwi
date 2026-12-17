@@ -27,7 +27,7 @@ test('engineering has no fixed cooldown or count, continues the ledger and close
   assert.deepEqual(ledger.starts, [t, t + 20, t + 40, t + 60, t + 80])
   assert.equal(ledger.engineeringComplete, true)
   assert.throws(() => reserve(dir, t + 100, dev), /already completed/)
-  assert.throws(() => reserve(dir, t + 100), /cooldown/)
+  reserve(dir, t + 100)(t + 110)
 })
 test('engineering rejects any other cap, strategy or Bound, even without history', () => {
   const dir = mkdtempSync(join(tmpdir(), 'digkiwi-'))
@@ -270,14 +270,14 @@ test('stop during in-flight search discards even a later valid reply', async () 
   await assert.rejects(search)
   assert(!h.events.some((e) => e.event === 'suggestion'))
 })
-test('pacing stalls cannot be banked, limits persist and concurrent launches fail', () => {
+test('pacing stalls cannot be banked, ledger persists and concurrent launches fail', () => {
   const dir = mkdtempSync(join(tmpdir(), 'digkiwi-')),
     t = 200000000
   const finish = reserve(dir, t)
   assert.throws(() => reserve(dir, t + 1))
   finish(t + 500)
-  assert.throws(() => reserve(dir, t + 1000), /cooldown/)
-  assert.throws(() => reserve(dir, t + 600501), /one start/)
+  reserve(dir, t + 1000)(t + 1100)
+  assert.equal(JSON.parse(readFileSync(join(dir, 'starts.json'))).starts.length, 2)
   reserve(dir, t + 86400000)(t + 86400001)
   for (const n of [0, NaN, Infinity, 4.001, -1]) assert.throws(() => new Pace(n, 0))
   const pace = new Pace(2, 0)

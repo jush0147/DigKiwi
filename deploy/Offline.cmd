@@ -1,6 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
+if exist "runtime\node.exe" set "PATH=%~dp0runtime;%PATH%"
 echo DigKiwi - OFFLINE simulator only
 echo [1] Flux   [2] Kite   [3] Tilt   [4] BC-4 (slow)
 choice /c 1234 /n /m "Strategy [1-4]? "

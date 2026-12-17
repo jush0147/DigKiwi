@@ -15,6 +15,22 @@ const keys = {
   SD: 'ArrowDown',
   HD: 'Space',
 }
+export function victory(caption) {
+  return (
+    typeof caption === 'string' &&
+    /^(?:finish(?:ed)?|complete(?:d)?|success|congratulations)[!.]*$/i.test(caption.trim())
+  )
+}
+export function validTransition(before, after, last) {
+  if (last && [1, 0, null].includes(before.remaining) && [null, 0].includes(after.remaining))
+    return after.caption === '' || victory(after.caption)
+  return (
+    !after.caption &&
+    Number.isInteger(before.remaining) &&
+    before.remaining > 0 &&
+    after.remaining === before.remaining - 1
+  )
+}
 export async function controller(page, { url, account, log, signal, das }) {
   const now = () => performance.now()
   const watcher = await page.evaluateHandle(guard, account)
@@ -38,12 +54,7 @@ export async function controller(page, { url, account, log, signal, das }) {
         }
         // Only an already dispatched HD may change the counter. Discard a torn
         // frame and re-read once with no further key. Never retry the input.
-        const hiddenAtEnd =
-          last && [1, 0].includes(raw.remaining) && after.remaining === null && !after.caption
-        assert(
-          transition && !attempt && (after.remaining === raw.remaining - 1 || hiddenAtEnd),
-          'changed while sampling',
-        )
+        assert(transition && !attempt && validTransition(raw, after, last), 'changed while sampling')
         raw = after
         if (raw.caption) break
       }
@@ -104,7 +115,10 @@ export async function controller(page, { url, account, log, signal, das }) {
     await check(code)
     const t = now()
     assert(t < deadline, 'lock delay budget exhausted before dispatch')
-    if (last) log('terminal_attempt', { remaining: before.remaining })
+    if (last) {
+      assert(key === 'HD' && before.remaining === 1, 'invalid terminal attempt')
+      log('terminal_attempt', { remaining: before.remaining })
+    }
     if (key === 'SD') {
       // Only Instant soft drop. Release even on focus loss or bad frame.
       try {
@@ -134,16 +148,14 @@ export async function controller(page, { url, account, log, signal, das }) {
       if (last) {
         const greyRows = terminalRows(raw)
         if (greyRows) return { remaining: raw.remaining, greyRows }
-        const won = /^(?:finish(?:ed)?|complete(?:d)?|success|congratulations)(?:[!. ]|$)/i.test(
-          raw.caption,
-        )
+        const won = victory(raw.caption)
         assert(!raw.caption || won, 'unexpected terminal overlay')
         if (raw.remaining === 0) {
           if (raw.caption) return { remaining: 0, caption: raw.caption.slice(0, 80) }
           return decode(raw, 0)
         }
         if (won && raw.remaining === null) {
-          return { remaining: 0, caption: raw.caption.slice(0, 80) }
+          return { remaining: 0, counterVisible: false, caption: raw.caption.slice(0, 80) }
         }
         continue
       }

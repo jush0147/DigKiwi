@@ -108,7 +108,14 @@ export async function race(io, bot, first, { pps, bound = null }) {
           })
           if (!pred.remaining) {
             // Some result screens cover or clear the final board. Do not invent it.
-            if (nextFrame.grid) {
+            if (nextFrame.greyRows) {
+              await session.receive({
+                type: 'finish',
+                turn: pred.locked,
+                remaining: 0,
+                greyRows: nextFrame.greyRows,
+              })
+            } else if (nextFrame.grid) {
               assert(
                 nextFrame.rows.every((m, i) => m === pred.expected[i]),
                 'terminal board mismatch',
