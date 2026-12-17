@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DigKiwi • 100L Cheese Race</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --lime: #c0ef74;
+        --paper: #f1f4ee;
+        --soft: #a3aca7;
+        --edge: #333c3b;
+        --base: #141918;
+        --ink: #0e1211;
+        --warn: #ffb89e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--base);
+        color: var(--paper);
+        font:
+          14px/1.5 'Segoe UI',
+          'Microsoft JhengHei',
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        font-weight: 600;
+        color: inherit;
+        accent-color: var(--lime);
+      }
+      button,
+      select,
+      input[type='number'],
+      input[type='text'] {
+        background: #222927;
+        border: 1px solid #3b4642;
+        border-radius: 7px;
+        padding: 9px 13px;
+      }
+      input[type='number'] {
+        width: 86px;
+        text-align: right;
+        padding: 7px 6px;
+      }
+      button {
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          transform 0.15s;
+      }
+      button:hover:enabled {
+        background: #364139;
+        border-color: #819180;
+      }
+      button:active:enabled {
+        transform: translateY(1px);
+      }
+      button:disabled {
+        opacity: 0.47;
+        cursor: default;
+      }
+      input:disabled {
+        opacity: 0.5;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 3px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--edge);
+      }
+      main {
+        width: min(1150px, 93vw);
+        margin: auto;
+        padding-bottom: 22px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          700 25px/1 'Segoe UI',
+          sans-serif;
+        letter-spacing: -1px;
+      }
+      h2 {
+        font-size: 17px;
+        font-weight: 650;
+      }
+      small,
+      .hint {
+        font-size: 12px;
+        color: var(--soft);
+      }
+      .grow {
+        flex: 1;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .right {
+        margin-left: auto;
+      }
+      .mark {
+        width: 33px;
+        height: 33px;
+      }
+      .version {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.4px;
+        color: var(--soft);
+      }
+      #profile {
+        font-weight: 600;
+      }
+      .plain {
+        background: none;
+        border-color: transparent;
+        color: var(--lime);
+        padding: 5px 7px;
+        font-size: 13px;
+      }
+      .columns {
+        display: grid;
+        grid-template-columns: minmax(300px, 37%) 1fr;
+        gap: 4%;
+        padding: 23px 0;
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      fieldset {
+        border: 0;
+        min-inline-size: 0;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+      label {
+        cursor: pointer;
+      }
+      legend {
+        padding: 0;
+        margin-bottom: 7px;
+      }
+      .choices {
+        display: flex;
+        gap: 5px;
+      }
+      .choices button {
+        flex: 1;
+        padding: 9px 3px;
+      }
+      .choices [aria-pressed='true'] {
+        border-color: var(--lime);
+        background: #303f25;
+        color: var(--lime);
+      }
+      #note {
+        min-height: 19px;
+        margin-top: 6px;
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 13px;
+        margin: 1px 0;
+        cursor: pointer;
+      }
+      input[type='checkbox'] {
+        width: 17px;
+        height: 17px;
+        margin: 0;
+        flex-shrink: 0;
+      }
+      #start {
+        background: var(--lime);
+        color: #19230d;
+        font-size: 16px;
+        padding: 12px;
+        border: 0;
+      }
+      #start:hover:enabled {
+        background: #d6ff93;
+      }
+      #start:disabled {
+        background: #343e36;
+        color: #a2ac9f;
+        opacity: 1;
+      }
+      #stop {
+        background: #f57667;
+        color: #1a0e0c;
+        font-size: 16px;
+        padding: 12px;
+        border: none;
+      }
+      #stop:hover:enabled {
+        background: #ff9184;
+      }
+      .monitor {
+        border-radius: 12px;
+        background: var(--ink);
+        padding: 22px 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+        border: 1px solid #28312f;
+        position: relative;
+        overflow: hidden;
+      }
+      .mono,
+      .nums strong,
+      #cleared,
+      #clock {
+        font-family: Consolas, 'Courier New', monospace;
+        font-weight: 500;
+      }
+      #clock {
+        font-size: 20px;
+        letter-spacing: 1px;
+      }
+      .status {
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--soft);
+      }
+      .status:before {
+        content: '';
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .live .status {
+        color: var(--lime);
+      }
+      .live .status:before {
+        animation: blink 1.6s ease-out infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0.45;
+        }
+      }
+      #cleared {
+        color: var(--lime);
+        font-size: clamp(56px, 7vw, 86px);
+        line-height: 1;
+        font-weight: bold;
+        letter-spacing: -5px;
+      }
+      .goal {
+        font-size: 20px;
+        color: var(--soft);
+        padding-left: 7px;
+      }
+      .meter {
+        height: 12px;
+        background: #283028;
+        border-radius: 3px;
+        overflow: hidden;
+        margin-top: 12px;
+        position: relative;
+      }
+      .meter:after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          90deg,
+          transparent 0 calc(5% - 2px),
+          var(--ink) calc(5% - 2px) 5%
+        );
+      }
+      #bar {
+        height: 100%;
+        background: var(--lime);
+        width: 0;
+        transition: width 0.26s ease-out;
+      }
+      .nums {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 9px;
+        padding: 17px 0 4px;
+        border-top: 1px solid #28312f;
+      }
+      .nums strong {
+        display: block;
+        font-size: clamp(20px, 2.45vw, 32px);
+        letter-spacing: -0.8px;
+        margin-top: 3px;
+      }
+      #message {
+        min-height: 20px;
+        font-size: 13px;
+        color: var(--soft);
+        overflow-wrap: anywhere;
+      }
+      #message.error,
+      #note.warning,
+      .warn {
+        color: var(--warn);
+      }
+      kbd {
+        border: 1px solid #47534e;
+        border-bottom-width: 2px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: #ddd;
+      }
+      .history {
+        border-top: 1px solid var(--edge);
+        padding-top: 15px;
+      }
+      .history h2 {
+        font-size: 16px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 13px;
+      }
+      td,
+      th {
+        padding: 9px 6px;
+        border-bottom: 1px solid #29312e;
+        white-space: nowrap;
+      }
+      th {
+        color: var(--soft);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      td:last-child,
+      th:last-child {
+        text-align: right;
+      }
+      td:first-child,
+      th:first-child {
+        padding-left: 0;
+      }
+      td button {
+        font-size: 12px;
+        margin-left: 6px;
+        padding: 4px 10px;
+      }
+      td button.play {
+        color: var(--lime);
+      }
+      .empty {
+        padding: 16px 0;
+        color: var(--soft);
+        font-size: 13px;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 310px;
+      }
+      dialog {
+        border: 1px solid #455048;
+        border-radius: 13px;
+        background: var(--base);
+        color: var(--paper);
+        width: 390px;
+        padding: 24px;
+      }
+      dialog::backdrop {
+        background: #080d0ac4;
+      }
+      dialog p {
+        margin: 12px 0;
+        color: var(--soft);
+      }
+      dialog input {
+        width: 100%;
+        margin-bottom: 12px;
+      }
+      #detail {
+        width: min(760px, 96vw);
+        max-height: 90vh;
+      }
+      #detail pre {
+        background: var(--ink);
+        padding: 14px;
+        border-radius: 6px;
+        max-height: 42vh;
+        overflow: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font:
+          13px/1.5 Consolas,
+          monospace;
+      }
+      #detail input {
+        margin: 0;
+      }
+      #detail #link {
+        margin-top: 10px;
+        font-weight: 400;
+        font-size: 13px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .track {
+        color: #bbc4bf;
+        letter-spacing: 0.5px;
+        font-size: 13px;
+      }
+      .choices button[aria-pressed='true']:disabled {
+        opacity: 1;
+      }
+      @media (max-width: 760px) {
+        .columns {
+          grid-template-columns: 1fr;
+          gap: 21px;
+        }
+        .track,
+        .version {
+          display: none;
+        }
+        main {
+          width: 92vw;
+        }
+        .monitor {
+          padding: 18px;
+        }
+        .nums {
+          gap: 5px;
+        }
+        .nums small {
+          font-size: 11px;
+        }
+      }
+      @media (max-height: 660px) and (min-width: 761px) {
+        header {
+          padding: 9px 0;
+        }
+        .columns {
+          padding: 13px 0;
+        }
+        fieldset,
+        form {
+          gap: 9px;
+        }
+        .monitor {
+          padding: 16px 23px;
+        }
+        .nums {
+          padding-top: 10px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg viewBox="0 0 36 36" class="mark" aria-hidden="true">
+          <path fill="#c0ef74" d="M3 19C3 5 21 1 31 5C35 16 29 33 16 33C8 33 3 27 3 19Z" />
+          <ellipse transform="rotate(37 17 19)" cx="17" cy="19" rx="4.8" ry="7" fill="#f1f8ce" />
+          <path
+            stroke="#27341d"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            d="M10 11l1 1M17 8v1M24 8l-1 2M27 15l-1 1M26 22l-2-1M20 27l-1-1M12 28v-1M7 22l1-1M7 16l2 1"
+          />
+        </svg>
+        <h1>DigKiwi</h1>
+        <span class="version">v0.3.0</span><span class="grow"></span><span class="track">私人單人房</span
+        ><span id="profile"></span><button class="plain" id="login">設定帳號</button>
+      </header>
+      <div class="columns">
+        <form id="settings">
+          <fieldset id="controls">
+            <div>
+              <legend>策略</legend>
+              <div class="choices" role="group" aria-label="策略">
+                <button type="button" data-s="bc4" aria-pressed="false">BC-4</button
+                ><button type="button" data-s="flux" aria-pressed="true">Flux</button
+                ><button type="button" data-s="kite" aria-pressed="false">Kite</button
+                ><button type="button" data-s="tilt" aria-pressed="false">Tilt</button>
+              </div>
+              <p class="hint" id="note">已有 2 PPS 上限的完賽紀錄。</p>
+            </div>
+            <div>
+              <div class="row">
+                <label for="pps">速度上限 <small> PPS</small></label
+                ><span class="grow"></span
+                ><input type="number" id="pps" min="0.25" max="4" step="0.01" value="2" required />
+              </div>
+              <input
+                type="range"
+                min="0.25"
+                max="4"
+                step="0.01"
+                aria-label="調整速度上限"
+                value="2"
+                id="slider"
+              />
+            </div>
+            <div>
+              <div class="row">
+                <label class="row"><input type="checkbox" id="bound" />Bound 停損</label
+                ><span class="grow"></span><label for="limit" class="hint">顆數目標</label
+                ><input id="limit" type="number" value="161" min="1" max="65535" required disabled />
+              </div>
+              <small>確定無法在目標顆數內完成時才停止。</small>
+            </div>
+            <label class="row"><input type="checkbox" id="consent" />已確認專用隱藏帳號與本局授權</label>
+          </fieldset>
+          <button id="start" type="submit" disabled>啟動一局</button
+          ><button type="button" id="stop" hidden>■　緊急停止</button>
+        </form>
+        <section class="monitor" aria-label="本局進度">
+          <div class="row">
+            <h2>100L Cheese Race</h2>
+            <span class="grow"></span>
+            <div class="status" id="state" role="status">待命</div>
+          </div>
+          <div>
+            <div class="row" style="align-items: baseline">
+              <div><span id="cleared">0</span><span class="goal">/ 100 行</span></div>
+              <span class="grow"></span><span id="clock">00:00.0</span>
+            </div>
+            <div
+              class="meter"
+              role="progressbar"
+              aria-label="清除行數"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div id="bar"></div>
+            </div>
+          </div>
+          <div class="nums">
+            <div><small>已鎖定</small><strong id="locked">0</strong></div>
+            <div><small>平均 PPS</small><strong id="rate">—</strong></div>
+            <div><small>操作次數</small><strong id="keys">0</strong></div>
+            <div><small>決策 ms</small><strong id="latency">—</strong></div>
+          </div>
+          <p id="message" role="alert">啟動後請保持遊戲視窗在前景。</p>
+          <div class="row hint"><kbd>Esc</kbd> 急停　·　失焦即停　·　不自動重開</div>
+        </section>
+      </div>
+      <section class="history">
+        <div class="row">
+          <h2>實戰紀錄</h2>
+          <span id="count" class="hint"></span><span class="grow"></span>
+          <select aria-label="篩選紀錄" id="filter">
+            <option value="all">全部紀錄</option>
+            <option value="replay">有 Replay</option>
+            <option value="stop">已中止</option>
+          </select>
+          <button class="plain" id="folder">開啟資料夾 ↗</button>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>本機時間</th>
+                <th>策略</th>
+                <th>狀態</th>
+                <th>確認行數</th>
+                <th>顆數</th>
+                <th>平均 PPS</th>
+                <th>檔案與回放</th>
+              </tr>
+            </thead>
+            <tbody id="list"></tbody>
+          </table>
+          <div id="empty" class="empty">尚無實戰紀錄。每局的逐手日誌會自動儲存在本機。</div>
+        </div>
+      </section>
+      <dialog id="setup">
+        <h2>設定專用隱藏帳號</h2>
+        <p>僅限站方核准的測試帳號。名稱儲存在本機。登入請在專用 Chrome 視窗完成，請勿輸入密碼。</p>
+        <input
+          id="name"
+          type="text"
+          maxlength="32"
+          placeholder="Jstris 帳號名稱"
+          autocomplete="off"
+          aria-label="Jstris 帳號名稱"
+        />
+        <div class="row">
+          <button id="cancel">取消</button><button id="save" class="right">儲存名稱</button>
+        </div>
+      </dialog>
+      <dialog id="detail">
+        <div class="row">
+          <h2>逐手紀錄</h2>
+          <button class="plain right" id="dismiss">關閉 ×</button>
+        </div>
+        <p id="detailMeta"></p>
+        <div class="row" id="pager">
+          <button id="prev">‹</button><label for="turn">第</label
+          ><input type="number" min="1" id="turn" /><span id="total"></span><button id="next">›</button>
+        </div>
+        <pre id="turnText"></pre>
+        <button id="raw">開啟原始 JSONL</button>
+        <input id="link" aria-label="官方 Replay 連結，點選後可複製" readonly hidden />
+      </dialog>
+    </main>
+    <script>
+      'use strict'
+      const $ = (id) => document.getElementById(id),
+        call = (action, data) => window.desktop('__BRIDGE_KEY__', action, data)
+      let strategy = 'flux',
+        account = '',
+        available = false,
+        historyList = [],
+        busy = false,
+        started = 0,
+        ended = false,
+        claimed = false
+      const statusText = {
+        finish: '已完賽',
+        awaiting_replay: '待核對回放',
+        bound: 'Bound 停損',
+        stop: '已中止',
+        interrupted: '紀錄未結束',
+        partial: '紀錄不完整',
+      }
+      const names = { bc4: 'BC-4', flux: 'Flux', kite: 'Kite', tilt: 'Tilt' }
+      function message(text, error = false) {
+        $('message').textContent = text
+        $('message').className = error ? 'error' : ''
+      }
+      function error(e) {
+        message(
+          String(e.message || e)
+            .split('\n')[0]
+            .replace(/^.*?Error: /, ''),
+          true,
+        )
+      }
+      function renderMode() {
+        const warn = strategy !== 'flux' || $('bound').checked || +$('pps').value !== 2
+        $('note').textContent =
+          strategy === 'bc4'
+            ? '決策較慢，實機未驗證，可能超時停機。'
+            : warn
+              ? '這組設定尚未實機驗證。'
+              : '已有 2 PPS 上限的完賽紀錄。'
+        $('note').classList.toggle('warning', warn)
+        $('limit').disabled = !$('bound').checked
+        $('start').disabled =
+          busy || !account || !available || !$('consent').checked || !$('settings').checkValidity()
+      }
+      function setBusy(v) {
+        busy = v
+        $('controls').disabled = v
+        $('start').hidden = v
+        $('stop').hidden = !v
+        $('stop').disabled = false
+        $('login').disabled = v
+        $('folder').disabled = v
+        document.body.classList.toggle('live', v)
+        for (const b of $('list').querySelectorAll('button')) b.disabled = v
+        renderMode()
+      }
+      function draw() {
+        $('list').replaceChildren()
+        const mode = $('filter').value
+        const rows = historyList.filter(
+          (s) =>
+            mode === 'all' ||
+            (mode === 'replay' ? s.replay : ['stop', 'interrupted', 'partial'].includes(s.status)),
+        )
+        $('count').textContent = rows.length + ' 局'
+        $('empty').hidden = !!rows.length
+        $('empty').textContent =
+          mode === 'all' ? '尚無實戰紀錄。每局的逐手日誌會自動儲存在本機。' : '沒有符合的紀錄。'
+        for (const s of rows) {
+          const tr = document.createElement('tr')
+          const time = new Date(s.at)
+          const label = isNaN(time) ? '—' : time.toLocaleString('sv-SE', { hour12: false }).slice(0, 16)
+          for (const t of [
+            label,
+            names[s.strategy] || '—',
+            s.review ? '回放已核對' : statusText[s.status] || '未知',
+            (s.review ? 100 : s.cleared) + ' / 100',
+            s.review?.locked ?? s.locked,
+            (s.review?.pps ?? s.pps)?.toFixed?.(2) || '—',
+          ]) {
+            const td = document.createElement('td')
+            td.textContent = t
+            tr.append(td)
+          }
+          tr.title = [
+            s.reason,
+            '上限 ' + s.cap + ' PPS',
+            'Bound ' + (s.bound ?? '關閉'),
+            s.keys + ' 次輸入',
+          ]
+            .filter(Boolean)
+            .join(' · ')
+          const files = document.createElement('td')
+          for (const action of s.replay ? ['details', 'replay'] : ['details']) {
+            const b = document.createElement('button')
+            b.textContent = action === 'details' ? '逐手日誌' : 'Replay ↗'
+            if (action === 'replay') b.className = 'play'
+            b.disabled = busy
+            b.onclick = () =>
+              call(action, s.id)
+                .then((result) => {
+                  if (action === 'replay') message('請先關閉回放視窗再啟動遊戲。')
+                  else details(result)
+                })
+                .catch(error)
+            files.append(b)
+          }
+          tr.append(files)
+          $('list').append(tr)
+        }
+      }
+      function details({ entry: s, turns }) {
+        $('detailMeta').textContent = [
+          names[s.strategy],
+          s.cap + ' PPS',
+          'Bound ' + (s.bound ?? '關閉'),
+          s.keys + ' 次輸入意圖',
+          s.review ? '已核對回放 ' + s.review.time : '',
+          s.reason,
+        ]
+          .filter(Boolean)
+          .join(' · ')
+        $('pager').hidden = !turns.length
+        $('turn').max = turns.length
+        $('total').textContent = '/ ' + turns.length + ' 手'
+        const show = (n) => {
+          const i = Math.min(turns.length, Math.max(1, Math.trunc(n) || 1))
+          $('turn').value = i
+          $('prev').disabled = i <= 1
+          $('next').disabled = i >= turns.length
+          const t = turns[i - 1]
+          $('turnText').textContent = t
+            ? [
+                t.outcome + '   ' + (t.ms?.toFixed(2) ?? '—') + ' ms',
+                '目前 ' +
+                  t.observation.current +
+                  '   Hold ' +
+                  (t.observation.hold ?? '—') +
+                  '   Next ' +
+                  t.observation.next.join(' '),
+                '落點 ' + JSON.stringify(t.move ?? null),
+                '操作 ' + t.inputs.join(' → '),
+                '',
+                JSON.stringify(t, null, 2),
+              ].join('\n')
+            : '這局在第一次決策前停止。'
+          $('turnText').scrollTop = 0
+        }
+        $('prev').onclick = () => show(+$('turn').value - 1)
+        $('next').onclick = () => show(+$('turn').value + 1)
+        $('turn').onchange = () => show(+$('turn').value)
+        $('raw').onclick = () => call('log', s.id).catch(error)
+        $('link').hidden = !s.replay
+        $('link').value = s.replay || ''
+        $('link').onclick = () => $('link').select()
+        $('dismiss').onclick = () => $('detail').close()
+        show(1)
+        $('detail').showModal()
+      }
+      function displayAccount() {
+        $('profile').textContent = account || '尚未設定'
+        $('login').textContent = account ? '專用登入 ↗' : '設定帳號'
+        if (!account) message('請先在右上角設定已獲授權的專用帳號。')
+        if (!available) message('缺少原生決策程式。請執行 build.ps1 或解壓完整 Windows 版。', true)
+        renderMode()
+      }
+      async function refresh() {
+        const data = await call('init')
+        account = data.account
+        available = data.ready
+        historyList = data.history
+        displayAccount()
+        draw()
+      }
+      function clock(ms) {
+        const sec = Math.floor(ms / 1000)
+        $('clock').textContent =
+          String(Math.floor(sec / 60)).padStart(2, '0') +
+          ':' +
+          String(sec % 60).padStart(2, '0') +
+          '.' +
+          Math.floor((ms % 1000) / 100)
+      }
+      function progress(n) {
+        $('bar').style.width = n + '%'
+        $('bar').parentElement.setAttribute('aria-valuenow', n)
+        $('cleared').textContent = n
+      }
+      setInterval(() => {
+        if (started) clock(performance.now() - started)
+      }, 100)
+      window.receive = (e) => {
+        switch (e.event) {
+          case 'start':
+            $('state').textContent = '等待開場'
+            break
+          case 'opening':
+            $('state').textContent = '進行中'
+            started = performance.now()
+            message('保持遊戲視窗在前景。按 Esc 可立即停止。')
+            break
+          case 'decision':
+            $('latency').textContent = e.decision_ms.toFixed(1)
+            break
+          case 'lock':
+            progress(100 - e.remaining)
+            $('locked').textContent = e.locked
+            $('keys').textContent = e.keys
+            $('rate').textContent = e.pps.toFixed(2)
+            break
+          case 'terminal_attempt':
+            $('state').textContent = '核對終局'
+            break
+          case 'stopping':
+            $('state').textContent = '停止中'
+            $('stop').disabled = true
+            break
+          case 'game':
+            ended = true
+            started = 0
+            $('state').textContent = statusText[e.status]
+            if (e.keys != null) $('keys').textContent = e.keys
+            message(
+              e.status === 'bound'
+                ? '已無法達成顆數目標，未重開。'
+                : '已停止送鍵，正在查找官方 Replay。',
+            )
+            break
+          case 'replay':
+            claimed = true
+            message('已保存官方 Replay 連結。請在實戰紀錄中核對播放。')
+            break
+          case 'stop':
+            ended = true
+            started = 0
+            $('state').textContent = '已中止'
+            message(e.reason === 'emergency stop' ? '已緊急停止。' : e.reason, true)
+            break
+          case 'ended':
+            started = 0
+            $('consent').checked = false
+            setBusy(false)
+            if (!ended) {
+              $('state').textContent = '已中止'
+              message('程序已結束，請查看本機日誌。', true)
+            } else if (!claimed && ['已完賽', '待核對回放'].includes($('state').textContent))
+              message('未找到官方連結，請在站方紀錄核對。', true)
+            refresh().catch(error)
+            break
+        }
+      }
+      for (const b of document.querySelectorAll('[data-s]'))
+        b.onclick = () => {
+          strategy = b.dataset.s
+          for (const other of document.querySelectorAll('[data-s]'))
+            other.setAttribute('aria-pressed', other === b)
+          renderMode()
+        }
+      $('slider').oninput = () => {
+        $('pps').value = $('slider').value
+        renderMode()
+      }
+      $('pps').oninput = () => {
+        $('slider').value = $('pps').value
+        renderMode()
+      }
+      for (const id of ['bound', 'limit', 'consent']) $(id).oninput = renderMode
+      $('filter').onchange = draw
+      $('folder').onclick = () => call('folder').catch(error)
+      $('login').onclick = () => {
+        if (!account) return $('setup').showModal()
+        call('login')
+          .then(() => message('完成登入後請關閉專用 Chrome，再開始單局。'))
+          .catch(error)
+      }
+      $('cancel').onclick = () => $('setup').close()
+      $('save').onclick = async () => {
+        try {
+          account = await call('profile', $('name').value.trim())
+          displayAccount()
+          message('已儲存。請按右上角「專用登入」，完成後關閉登入視窗。')
+        } catch (e) {
+          error(e)
+        } finally {
+          $('setup').close()
+        }
+      }
+      $('settings').onsubmit = async (e) => {
+        e.preventDefault()
+        if (busy || $('start').disabled) return
+        const data = {
+          strategy,
+          pps: +$('pps').value,
+          bound: $('bound').checked ? +$('limit').value : null,
+          confirmed: $('consent').checked,
+        }
+        setBusy(true)
+        ended = false
+        claimed = false
+        started = 0
+        clock(0)
+        progress(0)
+        $('locked').textContent = $('keys').textContent = '0'
+        $('rate').textContent = $('latency').textContent = '—'
+        $('state').textContent = '核對帳號'
+        message('正在確認 Hidden account 與私人房，請保持遊戲視窗在前景。')
+        try {
+          await call('start', data)
+        } catch (e) {
+          $('consent').checked = false
+          setBusy(false)
+          $('state').textContent = '已中止'
+          error(e)
+        }
+      }
+      $('stop').onclick = () => call('stop').catch(error)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && busy) $('stop').click()
+      })
+      refresh()
+        .catch(error)
+        .finally(() => {
+          window.ready = true
+        })
+    </script>
+  </body>
+</html>

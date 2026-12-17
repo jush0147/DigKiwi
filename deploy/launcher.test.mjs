@@ -1,0 +1,225 @@
+// The launcher is offline. Both browser opening and the live process are replaced
+// with recording fakes. This suite never uses a dedicated account or starts a game.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { EventEmitter } from 'node:events'
+import { mkdtempSync, writeFileSync, readFileSync, appendFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { randomUUID, createHash } from 'node:crypto'
+import { Desk, launchArgs } from './desk.mjs'
+import { launcher } from './launcher.mjs'
+import { replayUrl } from './runtime.mjs'
+const options = { confirmed: true, strategy: 'flux', pps: 2, bound: null }
+function setup() {
+  const dir = mkdtempSync(join(tmpdir(), 'DigKiwi UI ')),
+    opened = [],
+    launched = [],
+    commands = []
+  const id = randomUUID()
+  const put = (id, replay, offline = false) =>
+    writeFileSync(
+      join(dir, id + '.jsonl'),
+      [
+        {
+          event: 'session',
+          id,
+          at: '2026-01-02T01:02:03Z',
+          offline,
+          strategy: 'flux',
+          pps: 2,
+          bound: null,
+        },
+        { event: 'opening', ms: 100 },
+        { event: 'request', observation: { current: 'S', hold: null, next: ['J', 'O', 'Z', 'I', 'T'] } },
+        { event: 'decision', decision_ms: 0.3, decision: { inputs: ['HD'] } },
+        { event: 'input', key: 'HD', ms: 610 },
+        { event: 'lock', locked: 20, remaining: 90, pps: 1.25, ms: 16100 },
+        { event: 'terminal_attempt' },
+        { event: 'stop', reason: 'test stop' },
+        { event: 'replay', replay },
+      ]
+        .map((x) => JSON.stringify(x))
+        .join('\n') + '\n',
+    )
+  put(id, 'https://jstris.jezevec10.com/replay/123')
+  put(randomUUID(), 'https://example.org/replay/123')
+  put(randomUUID(), null, true)
+  const services = {
+    dir,
+    open: (...args) => {
+      opened.push(args)
+      return true
+    },
+    launch: (args) => {
+      const child = Object.assign(new EventEmitter(), {
+        connected: true,
+        send: (msg) => commands.push(msg),
+      })
+      launched.push({ args, child })
+      return child
+    },
+  }
+  return { services, commands, launched, opened, id }
+}
+test('explicitly armed single-game arguments, four strategies, PPS and Bound validation', () => {
+  for (const strategy of ['bc4', 'flux', 'kite', 'tilt'])
+    for (const pps of [0.25, 2, 4]) {
+      assert.deepEqual(launchArgs({ ...options, strategy, pps }), [
+        '--one-confirmed-game',
+        '--strategy',
+        strategy,
+        '--pps',
+        String(pps),
+      ])
+    }
+  assert.deepEqual(launchArgs({ ...options, bound: 161 }).slice(-2), ['--bound', '161'])
+  for (const invalid of [
+    { confirmed: false },
+    { strategy: 'other' },
+    { pps: 0.2 },
+    { pps: 4.01 },
+    { pps: NaN },
+    { bound: 0 },
+    { bound: 1.2 },
+    { bound: 65536 },
+  ])
+    assert.throws(() => launchArgs({ ...options, ...invalid }))
+})
+test('new installation, profile pinning, concurrency, close and stop send no second launch', async () => {
+  const { services, commands, launched } = setup(),
+    desk = new Desk(services)
+  await assert.rejects(desk.dispatch('start', options))
+  await assert.rejects(desk.dispatch('profile', '../name'))
+  await desk.dispatch('profile', 'offline')
+  await assert.rejects(desk.dispatch('profile', 'different'))
+  await desk.dispatch('start', options)
+  await assert.rejects(desk.dispatch('start', options))
+  await assert.rejects(desk.dispatch('login'))
+  desk.close()
+  desk.close()
+  assert.deepEqual(commands, ['stop'])
+  launched[0].child.emit('exit', 0)
+  await assert.rejects(desk.dispatch('start', options))
+  assert.equal(launched.length, 1)
+})
+test('history ignores simulations and untrusted replay links and never launches an arbitrary path', async () => {
+  const { services, opened, id } = setup(),
+    desk = new Desk(services)
+  for (const url of [
+    'https://jstris.jezevec10.com/replay/1?redirect=x',
+    'https://jstris.jezevec10.com.evil/replay/2',
+    'file:///a',
+    'javascript:alert(1)',
+    'https://jstris.jezevec10.com/?play=3&mode=3',
+  ])
+    assert.equal(replayUrl(url), null)
+  const history = desk.records()
+  assert.equal(history.length, 2)
+  const item = history.find((e) => e.id === id)
+  assert.equal(item.status, 'awaiting_replay')
+  assert.equal(item.cleared, 10)
+  await assert.rejects(desk.dispatch('log', '../account.txt'))
+  await assert.rejects(desk.dispatch('replay', history.find((e) => !e.replay).id))
+  await desk.dispatch('replay', id)
+  await desk.dispatch('log', id)
+  assert.deepEqual(opened, [
+    ['replay', item.replay],
+    ['log', join(services.dir, id + '.jsonl')],
+  ])
+})
+test('a review is displayed only for the exact unchanged log and replay', () => {
+  const { services, id } = setup(),
+    desk = new Desk(services)
+  const file = join(services.dir, id + '.jsonl')
+  const entry = () => desk.records().find((e) => e.id === id)
+  const record = {
+    logSha256: createHash('sha256').update(readFileSync(file)).digest('hex'),
+    replay: entry().replay,
+    remaining: 0,
+    locked: 21,
+    pps: 1.19,
+    time: '0:18.000',
+  }
+  const receipt = (r) => writeFileSync(file + '.review.json', JSON.stringify(r))
+  receipt({ ...record, replay: 'https://jstris.jezevec10.com/replay/456' })
+  assert(!entry().review)
+  receipt(record)
+  assert.equal(entry().review.locked, 21)
+  assert.equal(entry().locked, 20)
+  appendFileSync(file, '\n')
+  assert(!entry().review)
+})
+test('offline Chrome launcher: configure, filter, open, live stats, emergency and disarm', async () => {
+  const { services, opened, commands, launched } = setup()
+  const { ctx, page, desk } = await launcher({ headless: !process.env.DIGKIWI_WINDOW_TEST, services })
+  try {
+    page.setDefaultTimeout(5000)
+    assert.equal(await page.evaluate(() => navigator.onLine), false)
+    assert(await page.isDisabled('#start'))
+    assert.equal(await page.locator('#list tr').count(), 2)
+    await page.click('#login')
+    await page.fill('#name', 'offline')
+    await page.click('#save')
+    await page.waitForFunction(() => document.getElementById('profile').textContent === 'offline')
+    await page.selectOption('#filter', 'replay')
+    assert.equal(await page.locator('#list tr').count(), 1)
+    await page.getByText('逐手日誌', { exact: true }).click()
+    await page.waitForSelector('#detail[open]')
+    assert.match(await page.innerText('#turnText'), /J O Z I T/)
+    assert.equal(await page.inputValue('#link'), 'https://jstris.jezevec10.com/replay/123')
+    await page.click('#dismiss')
+    await page.click('.play')
+    await page.waitForFunction(() => document.getElementById('message').textContent.includes('回放視窗'))
+    assert.equal(opened.length, 1)
+    await page.click('[data-s=kite]')
+    await page.fill('#pps', '1.75')
+    await page.check('#bound')
+    await page.fill('#limit', '165')
+    await page.check('#consent')
+    assert(await page.isEnabled('#start'))
+    await page.click('#start')
+    await page.waitForSelector('#stop')
+    assert.deepEqual(launched[0].args, [
+      '--one-confirmed-game',
+      '--strategy',
+      'kite',
+      '--pps',
+      '1.75',
+      '--bound',
+      '165',
+    ])
+    const child = launched[0].child
+    child.emit('message', { event: 'opening' })
+    child.emit('message', { event: 'decision', decision_ms: 12.345 })
+    child.emit('message', { event: 'lock', remaining: 37, locked: 124, keys: 576, pps: 1.214 })
+    await page.waitForFunction(() => document.querySelector('#cleared').textContent === '63')
+    assert.equal(await page.innerText('#latency'), '12.3')
+    assert.equal(await page.innerText('#rate'), '1.21')
+    assert.equal(await page.innerText('#keys'), '576')
+    assert(await page.isDisabled('#folder'))
+    if (process.env.DIGKIWI_PREVIEW) {
+      await page.waitForFunction(
+        () =>
+          document.querySelector('#bar').offsetWidth >
+          0.61 * document.querySelector('.meter').offsetWidth,
+      )
+      await page.screenshot({ path: process.env.DIGKIWI_PREVIEW })
+    }
+    await page.keyboard.press('Escape')
+    await page.waitForFunction(() => document.querySelector('#stop').disabled)
+    assert.deepEqual(commands, ['stop'])
+    child.emit('message', { event: 'stop', reason: 'emergency stop' })
+    child.emit('exit', 1)
+    await page.waitForSelector('#start')
+    assert(await page.isDisabled('#start'))
+    assert(!desk.active)
+    assert.equal(launched.length, 1)
+    for (const width of [920, 720, 390]) {
+      await page.setViewportSize({ width, height: 610 })
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    }
+  } finally {
+    await ctx.close()
+  }
+})

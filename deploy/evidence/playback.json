@@ -1,0 +1,115 @@
+{
+  "source": "official playback UI",
+  "player_matches_dedicated_account": true,
+  "playback_speed": 10,
+  "frames": [
+    {
+      "remaining": 100,
+      "control": "Pause",
+      "stats": {
+        "Time": "0.756",
+        "Attack": "0",
+        "Finesse": "0",
+        "PPS": "0",
+        "KPP": "0",
+        "#": "0"
+      }
+    },
+    {
+      "remaining": 87,
+      "control": "Pause",
+      "stats": {
+        "Time": "21.785",
+        "Attack": "12",
+        "Finesse": "30",
+        "PPS": "1.15",
+        "KPP": "4.38",
+        "#": "26"
+      }
+    },
+    {
+      "remaining": 77,
+      "control": "Pause",
+      "stats": {
+        "Time": "42.625",
+        "Attack": "22",
+        "Finesse": "65",
+        "PPS": "1.17",
+        "KPP": "4.48",
+        "#": "50"
+      }
+    },
+    {
+      "remaining": 64,
+      "control": "Pause",
+      "stats": {
+        "Time": "1:03.455",
+        "Attack": "31",
+        "Finesse": "94",
+        "PPS": "1.17",
+        "KPP": "4.47",
+        "#": "75"
+      }
+    },
+    {
+      "remaining": 52,
+      "control": "Pause",
+      "stats": {
+        "Time": "1:25.285",
+        "Attack": "40",
+        "Finesse": "127",
+        "PPS": "1.17",
+        "KPP": "4.49",
+        "#": "100"
+      }
+    },
+    {
+      "remaining": 38,
+      "control": "Pause",
+      "stats": {
+        "Time": "1:46.125",
+        "Attack": "54",
+        "Finesse": "150",
+        "PPS": "1.18",
+        "KPP": "4.45",
+        "#": "126"
+      }
+    },
+    {
+      "remaining": 24,
+      "control": "Pause",
+      "stats": {
+        "Time": "2:06.965",
+        "Attack": "68",
+        "Finesse": "175",
+        "PPS": "1.19",
+        "KPP": "4.43",
+        "#": "152"
+      }
+    },
+    {
+      "remaining": 9,
+      "control": "Pause",
+      "stats": {
+        "Time": "2:28.615",
+        "Attack": "91",
+        "Finesse": "209",
+        "PPS": "1.19",
+        "KPP": "4.47",
+        "#": "177"
+      }
+    },
+    {
+      "remaining": 0,
+      "control": "Play",
+      "stats": {
+        "Time": "2:43.872",
+        "Attack": "97",
+        "Finesse": "223",
+        "PPS": "1.19",
+        "KPP": "4.48",
+        "#": "195"
+      }
+    }
+  ]
+}

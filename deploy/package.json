@@ -1,0 +1,19 @@
+{
+  "name": "digkiwi-structured-adapter",
+  "version": "0.3.0",
+  "private": true,
+  "dependencies": {
+    "playwright-core": "1.56.1",
+    "pngjs": "7.0.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "start": "node demo.mjs",
+    "test": "node --test *.test.mjs",
+    "live-ui": "node launcher.mjs",
+    "verify": "node verify.mjs"
+  }
+}

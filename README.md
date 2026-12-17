@@ -1,5 +1,11 @@
 # DigKiwi
 
+**v0.3.0 for Windows x64** · [Download the launcher](https://github.com/jush0147/DigKiwi/releases/tag/v0.3.0) · [繁體中文使用指南](deploy/README.md) · [Independent review](deploy/AUDIT_REPORT.md) · [Release verification](deploy/VERIFICATION.md)
+
+Extract the Windows archive and double-click **DigKiwi.cmd**. The local dashboard lets you configure one private run, stop it, inspect per-turn logs and open official Replay links. It requires installed Google Chrome and explicit site permission for the dedicated hidden account. Opening the launcher never starts a game.
+
+The earlier Windows deployment finished one authorized 100L game with Flux, Bound off and a 2 PPS cap. Official playback showed **195 pieces in 2:43.872 at 1.19 PPS**. The v0.3.0 UI and fixes were tested offline. Live runs with other strategies, caps or Bound remain unverified.
+
 [繁體中文研究報告](research/neon_baseline/README.md) · [Flux 159 中文報告](research/flux/README.md) · [Watch the replay](https://youtu.be/d-f8ahGFKUU) · [Decision API](docs/decision.md) · [Verification](docs/testing.md)
 
 DigKiwi plays **100-line Cheese Race** on CPU in Rust. Each decision uses only the board, public counters, current piece, Hold and five previews (Next-5). The seed, hidden queue and future holes stay private.
@@ -45,7 +51,7 @@ On [300 earlier seeds](research/neon_baseline/results/summary.json), Kite averag
 
 ## Integration and compatibility
 
-* **One decision per spawn** — Use the [Rust API or JSON Lines executable](docs/decision.md) on Linux or Windows. Try `target/release/digkiwi-decide --strategy flux < docs/opening.jsonl`. No Jstris adapter is included.
+* **One decision per spawn** — Use the [Rust API or JSON Lines executable](docs/decision.md) on Linux or Windows. Try `target/release/digkiwi-decide --strategy flux < docs/opening.jsonl`. The [Windows Canvas adapter](deploy/INTEGRATION.md) is separate from the search process.
 * **Original BC-4 workflow** — `digkiwi --seed 102015` and `digkiwi-replay` retain the [v0.1 CLI and replay format](README-BC4.md), including legacy 4/9 refill, 90° rotations and historical input paths. Use `digkiwi-play` for comparisons under the corrected rules.
 
 ## Verify the 159-piece game
