@@ -910,3 +910,16 @@ mod test {
         );
     }
 }
+
+// Only linked into the offline estimator. All input about the past is
+// public: the residual bag after the preview and the bottom hole.
+#[cfg(feature = "conditional-evaluation")]
+impl Stacker {
+    pub fn resample_unseen(&mut self, pieces: u64, holes: u64, residual: Vec<PieceType>) {
+        let x = (0..10)
+            .find(|&x| self.matrix.get((0, x)).is_none())
+            .unwrap();
+        self.next.source = random::Pieces::residual(pieces, residual);
+        self.cheese.source = random::CheeseCols::after(holes, x as u16);
+    }
+}

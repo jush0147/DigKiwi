@@ -167,3 +167,38 @@ impl CheeseCols {
         col
     }
 }
+
+// Offline particle experiment only. Discard both old generators entirely.
+// A suffix of a partially drawn uniform bag is a uniform permutation of
+// the remaining kinds. The order in which the prefix arrived is irrelevant.
+#[cfg(feature = "conditional-evaluation")]
+impl Pieces {
+    pub(crate) fn residual(seed: u64, mut remaining: Vec<PieceType>) -> Self {
+        remaining.sort_unstable();
+        remaining.dedup();
+        let mut bag: Vec<_> = "IJLOSTZ"
+            .chars()
+            .filter(|p| !remaining.contains(p))
+            .collect();
+        let pos = bag.len();
+        bag.extend(remaining);
+        assert!(pos < 7 && bag.len() == 7);
+        Self {
+            prng: prng_from_seed(seed),
+            bag,
+            pos,
+            first_bag: None,
+            first_pos: 0,
+        }
+    }
+}
+
+#[cfg(feature = "conditional-evaluation")]
+impl CheeseCols {
+    pub(crate) fn after(seed: u64, last: u16) -> Self {
+        assert!(last < 10);
+        let mut source = Self::with_kernel(prng_from_seed(seed), 10, HoleKernel::JstrisRounded);
+        source.prev = Some(last);
+        source
+    }
+}

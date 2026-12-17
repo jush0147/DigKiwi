@@ -13,6 +13,8 @@ mod eval;
 pub mod fast;
 #[cfg(feature = "flux")]
 mod flux;
+#[cfg(feature = "bounded")]
+pub use flux::kite;
 pub use fast::landing::LandingCache;
 pub mod fast_eval;
 #[cfg(feature = "zero-profile")]

@@ -854,3 +854,6 @@ mod tests {
         }
     }
 }
+
+#[cfg(feature = "bounded")]
+pub mod kite;

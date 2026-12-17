@@ -31,6 +31,8 @@ required-features = ["service"]
 
 [features]
 flux = ["block-stacker", "zero-profile"]
+bounded = ["flux"]
+split-study = ["bounded", "block-stacker/conditional-evaluation"]
 numeric-probe = ["zero-profile"]
 route-probe = ["numeric-probe"]
 zero-profile = ["libc"]
@@ -87,3 +89,11 @@ required-features = ["block-stacker", "zero-profile"]
 [[example]]
 name = "flux_screen"
 required-features = ["flux"]
+
+[[example]]
+name = "bounded"
+required-features = ["bounded"]
+
+[[example]]
+name = "split_study"
+required-features = ["split-study"]
