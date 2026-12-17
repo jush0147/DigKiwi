@@ -1,0 +1,265 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { binary, engine, observation } from './engine.mjs'
+import { cells, move, plan, spawn, drop, predict, afterHold } from './physics.mjs'
+import { decode, palette, readSpawn, track } from './vision.mjs'
+import { race } from './controller.mjs'
+
+const turns = execFileSync(
+  binary('play'),
+  ['--strategy', 'flux', '--uniform', '--seed', '15818451016100473251', '--trace'],
+  { encoding: 'utf8', windowsHide: true },
+)
+  .trim()
+  .split('\n')
+  .map((x) => JSON.parse(x))
+assert.equal(turns.pop().pieces, 159)
+const { observation: opening, decision: first } = turns[0]
+const clear = '0,0,0,0'
+test('actual directly sampled S opening, opaque shadow, no tolerance for a shifted or false projection', async () => {
+  const log = readFileSync(new URL('./evidence/opaque-stop.jsonl', import.meta.url), 'utf8')
+    .trim()
+    .split('\n')
+    .map(JSON.parse)
+  const { sample } = log.at(-2)
+  const { o } = readSpawn(decode(sample, sample.remaining))
+  assert.equal(o.current, 'S')
+  assert.equal(o.hold, null)
+  assert.equal(o.garbage_rows, 9)
+  assert.deepEqual(o.next, ['I', 'J', 'Z', 'T', 'O'])
+  assert.deepEqual(o.rows.slice(0, 9), [1015, 767, 1022, 1019, 991, 895, 1007, 1021, 1019])
+  const bot = engine('flux')
+  try {
+    const d = await bot.decide(o)
+    assert.equal(d.action, 'play')
+    plan(o, d)
+  } finally {
+    bot.stop()
+  }
+  for (const v of ['44,80,0,255', '44,88,0,128', '76,76,76,255', '107,7,27,255', clear]) {
+    const bad = structuredClone(sample)
+    bad.board[94] = v
+    assert.throws(() => readSpawn(decode(bad, 100)))
+  }
+  const shifted = structuredClone(sample)
+  shifted.board[94] = clear
+  shifted.board[93] = '44,88,0,255'
+  assert.throws(() => readSpawn(decode(shifted, 100)))
+  const bad = structuredClone(sample)
+  bad.next[4] = '44,88,0,255'
+  assert.throws(() => decode(bad, 100))
+})
+test('all seven opaque shadow palettes agree with translucent ghosts and are excluded from settled rows', () => {
+  for (const k of 'IJLOSTZ') {
+    const o = { ...opening, current: k }
+    const pose = spawn(o.rows, k)
+    const frame = draw(o, pose)
+    const board = frame.grid
+      .toReversed()
+      .join('')
+      .split('')
+      .map((c) =>
+        c === '.'
+          ? clear
+          : c === k.toLowerCase()
+            ? [...palette[k].map((v) => Math.floor(v / 2)), 255].join(',')
+            : rgb(c),
+      )
+    const actual = decode(
+      { board, hold: preview(null, 4), next: o.next.flatMap((p) => preview(p, 3)) },
+      100,
+    )
+    assert.deepEqual(actual, frame)
+    assert.deepEqual(readSpawn(actual).o, o)
+  }
+})
+const rgb = (p, a = 255) => [...palette[p], a].join(',')
+function preview(piece, height) {
+  const pixels = Array(height * 4).fill(clear)
+  if (piece) {
+    const points = cells(spawn([], piece))
+    const top = Math.max(...points.map(([i]) => i))
+    for (const [y, x] of points) pixels[4 * (1 + top - y) + x - 3] = rgb(piece)
+  }
+  return pixels
+}
+function draw(o, p = spawn(o.rows, o.current), hold = o.hold, next = o.next) {
+  const board = Array.from({ length: 200 }, (_, i) => {
+    const y = 19 - Math.floor(i / 10)
+    return o.rows[y] & (1 << i % 10) ? rgb(y < o.garbage_rows ? 'G' : 'T') : clear
+  })
+  for (const [y, x] of cells(drop(o.rows, p))) board[(19 - y) * 10 + x] = rgb(p.piece, 128)
+  for (const [y, x] of cells(p)) if (y < 20) board[(19 - y) * 10 + x] = rgb(p.piece)
+  return decode({ board, hold: preview(hold, 4), next: next.flatMap((v) => preview(v, 3)) }, o.remaining)
+}
+function fixture(fault = '', trace = turns) {
+  let time = 0,
+    i = 0,
+    q = trace[0].observation.next,
+    held = false
+  const log = []
+  return {
+    now: () => time,
+    sleep: async (ms) => {
+      time += ms
+    },
+    guard: async () => {
+      if (fault === 'blur') throw Error('blur')
+    },
+    read: async () => draw(trace[i].observation),
+    send: async (key, before, pose, target, rows, last) => {
+      const o = trace[i].observation
+      time += fault === 'ground' && i === 18 ? 138 : 17
+      if (fault === 'miss') return before
+      if (key === 'HD') {
+        i++
+        if (last) return { remaining: 0 }
+        const next = trace[i].observation
+        q = next.next
+        held = false
+        const f = draw(next)
+        if (fault === 'garbage') f.rows[4] ^= 8
+        if (fault === 'counter') f.remaining++
+        if (fault === 'queue') f.next[0] = 'I'
+        if (fault === 'hold') f.hold = null
+        return f
+      }
+      if (key === 'Hold') {
+        held = true
+        if (!o.hold) q = [...q.slice(1), trace[i + 1].observation.next[3]]
+      }
+      return draw(o, target, held ? o.current : o.hold, q)
+    },
+    log: (type, event) => log.push({ type, ...event }),
+    events: log,
+  }
+}
+test('replay the stopped live prefix offline, including the final confirmed CCW and the deadline', async () => {
+  const log = readFileSync(new URL('./evidence/ground-stop.jsonl', import.meta.url), 'utf8')
+    .trim()
+    .split('\n')
+    .map(JSON.parse)
+  const trace = log.filter((e) => e.event === 'request')
+  const decisions = log.filter((e) => e.event === 'decision').map((e) => e.decision)
+  const actualKeys = log.filter((e) => e.event === 'input')
+  assert.equal(trace.length, 19)
+  assert.equal(actualKeys.length, 85)
+  const io = fixture('ground', trace),
+    bot = engine('flux')
+  try {
+    await assert.rejects(race(io, bot, draw(trace[0].observation), { pps: 2 }), /ground contact timeout/)
+    assert.deepEqual(
+      io.events.filter((e) => e.type === 'decision').map((e) => e.decision),
+      decisions,
+    )
+    assert.deepEqual(
+      io.events.filter((e) => e.type === 'input').map((e) => e.key),
+      actualKeys.map((e) => e.key),
+    )
+    assert.equal(io.events.filter((e) => e.type === 'lock').length, 18)
+    const { sample } = log.at(-2),
+      last = actualKeys.at(-1),
+      o = trace.at(-1).observation
+    const target = move(o, last.pose, last.key)
+    assert.deepEqual(track(decode(sample, sample.remaining), o.rows, target), target)
+  } finally {
+    bot.stop()
+  }
+})
+test('complete rendered 159-piece trace via real JSON Lines process, all 729 inputs and pacing', async () => {
+  const io = fixture(),
+    bot = engine('flux')
+  try {
+    const result = await race(io, bot, draw(opening), { pps: 4 })
+    assert.equal(result.status, 'finish')
+    assert.equal(result.locked, 159)
+    assert.equal(result.keys, 729)
+    assert.deepEqual(
+      io.events.filter((e) => e.type === 'request').map((e) => e.observation),
+      turns.map((t) => t.observation),
+    )
+    const hd = io.events.filter((e) => e.key === 'HD')
+    assert.equal(hd.length, 159)
+    hd.forEach((e, i) => assert(e.at - (hd[i - 1]?.at ?? 0) >= 250))
+  } finally {
+    bot.stop()
+  }
+})
+test('allow-list rejects other fields, malformed masks, bag symbols and extra previews', () => {
+  for (const other of [
+    { seed: '123' },
+    { rng: {} },
+    { deadline: [] },
+    { futureHoles: [] },
+    { secret: false },
+    { next: [...opening.next, 'O'] },
+    { rows: opening.rows.concat(0) },
+    { current: 'XX' },
+    { rows: Array(20).fill(1023) },
+  ])
+    assert.throws(() => observation({ ...opening, ...other }))
+  const next = opening.next.slice()
+  next.toJSON = () => ['I', 'S', 'L', 'O', 'Z', 'T']
+  assert.deepEqual(JSON.parse(JSON.stringify(observation({ ...opening, next }))), opening)
+})
+test('invalid actions and uncertified stops never send a key', async () => {
+  for (const d of [
+    { action: 'no_move' },
+    { action: 'error' },
+    { action: 'stop', upper: 0 },
+    { ...first, inputs: ['HD', 'HD'] },
+    { ...first, inputs: ['Hold', 'Hold', 'HD'] },
+    { ...first, inputs: ['F4', 'HD'] },
+    { ...first, row: 11 },
+  ]) {
+    const io = fixture()
+    await assert.rejects(race(io, { decide: async () => d, stop() {} }, draw(opening), { pps: 2 }))
+    assert(!io.events.some((e) => e.type === 'input'))
+  }
+})
+test('Bound via native process, no restart', async () => {
+  const bot = engine('flux', 1),
+    io = fixture()
+  try {
+    const result = await race(io, bot, draw(opening), { pps: 2, bound: 1 })
+    assert.equal(result.status, 'bound')
+    assert(!io.events.some((e) => e.type === 'input'))
+  } finally {
+    bot.stop()
+  }
+})
+for (const fault of ['blur', 'miss', 'counter', 'garbage', 'queue', 'hold']) {
+  test('stop immediately on ' + fault, async () => {
+    const io = fixture(fault)
+    await assert.rejects(race(io, { decide: async () => first, stop() {} }, draw(opening), { pps: 2 }))
+    assert.equal(io.events.filter((e) => e.type === 'request').length, 1)
+    assert.equal(
+      io.events.filter((e) => e.type === 'input').length,
+      fault === 'blur' ? 0 : fault === 'miss' ? 1 : first.inputs.length,
+    )
+  })
+}
+test('gravity may move down, never sideways. Recheck landing, include sonic drop', () => {
+  const p = spawn(opening.rows, 'T')
+  const lower = { ...p, y: p.y - 3 }
+  assert.deepEqual(track(draw(opening, lower), opening.rows, p), lower)
+  assert.throws(() => track(draw(opening, { ...p, x: p.x + 1 }), opening.rows, p))
+  assert.throws(() => track(draw(opening, p), opening.rows, lower))
+  assert.deepEqual(move(opening, p, 'SD'), drop(opening.rows, p))
+  assert.deepEqual(plan(opening, first, lower), plan(opening, first))
+})
+test('unknown colours, bad geometry and tampered garbage fail closed', () => {
+  const empty = {
+    board: Array(200).fill(clear),
+    next: opening.next.flatMap((p) => preview(p, 3)),
+    hold: preview(null, 4),
+  }
+  assert.throws(() => decode({ ...empty, next: [...empty.next, clear] }, 100))
+  empty.board[0] = '110,33,22,255'
+  assert.throws(() => decode(empty, 100))
+  const f = draw(opening)
+  f.grid[0] = 'GGGGGGGGGG'
+  assert.throws(() => readSpawn(f))
+})

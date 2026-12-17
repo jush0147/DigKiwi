@@ -1,0 +1,82 @@
+import { spawn } from 'node:child_process'
+import { createInterface } from 'node:readline'
+import { resolve } from 'node:path'
+import assert from 'node:assert/strict'
+
+export const root = resolve(import.meta.dirname, '..')
+export const binary = (name) =>
+  resolve(root, 'target/release/digkiwi-' + name + (process.platform === 'win32' ? '.exe' : ''))
+export const strategies = ['flux', 'kite', 'tilt', 'bc4']
+const piece = (v) => typeof v === 'string' && /^[IJLOSTZ]$/.test(v)
+const int = (v, max, min = 0) => Number.isInteger(v) && v >= min && v <= max
+export function observation(o) {
+  assert.deepEqual(Object.keys(o).sort(), [
+    'current',
+    'garbage_rows',
+    'hold',
+    'locked',
+    'next',
+    'remaining',
+    'rows',
+  ])
+  const { current, hold, next, locked, remaining, garbage_rows: g, rows } = o
+  assert(piece(current) && (hold === null || piece(hold)))
+  assert(Array.isArray(next) && next.length === 5 && [...next].every(piece), 'Next-5 only')
+  assert(int(locked, 65535) && int(remaining, 100, 1) && int(g, Math.min(remaining, 9), 1))
+  assert(Array.isArray(rows) && rows.length === 20 && [...rows].every((v) => int(v, 1022)))
+  for (let i = 0; i < g; i++) {
+    const gap = 1023 ^ rows[i]
+    assert((gap & (gap - 1)) === 0 && rows[i] !== rows[i - 1], 'invalid garbage')
+  }
+  // Rebuild everything, including arrays. No host metadata, custom properties or toJSON.
+  return { current, hold, next: [...next], locked, remaining, garbage_rows: g, rows: [...rows] }
+}
+export function engine(strategy, bound = null) {
+  assert(strategies.includes(strategy) && (bound === null || int(bound, 65535, 1)))
+  const args = ['--strategy', strategy]
+  if (bound !== null) args.push('--bound', String(bound))
+  // No host environment, browser, simulator path or credentials in the child configuration.
+  const env = process.platform === 'win32' ? { SystemRoot: process.env.SystemRoot } : {}
+  const child = spawn(binary('decide'), args, {
+    cwd: resolve(root, 'target/release'),
+    env,
+    windowsHide: true,
+    stdio: ['pipe', 'pipe', 'inherit'],
+  })
+  let pending, fault
+  function stop(e = new Error('engine stopped')) {
+    fault ??= e
+    if (pending) {
+      clearTimeout(pending.timer)
+      pending.reject(fault)
+      pending = null
+    }
+    child.kill()
+  }
+  child.on('error', stop)
+  child.stdin.on('error', stop)
+  child.on('exit', (code) => stop(new Error('decide exit ' + code)))
+  createInterface({ input: child.stdout }).on('line', (line) => {
+    try {
+      assert(pending, 'unexpected decision')
+      const reply = JSON.parse(line)
+      clearTimeout(pending.timer)
+      pending.resolve(reply)
+      pending = null
+    } catch (e) {
+      stop(e)
+    }
+  })
+  return {
+    stop,
+    decide(o, ms = 30000) {
+      if (fault) throw fault
+      assert(!pending, 'concurrent decision')
+      const line = JSON.stringify(observation(o)) + '\n'
+      return new Promise((resolve, reject) => {
+        pending = { resolve, reject, timer: setTimeout(() => stop(new Error('decision timeout')), ms) }
+        child.stdin.write(line)
+      })
+    },
+  }
+}

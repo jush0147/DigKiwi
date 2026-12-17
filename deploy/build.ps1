@@ -1,0 +1,19 @@
+$ErrorActionPreference = 'Stop'
+Push-Location (Split-Path -Parent $PSScriptRoot)
+try {
+    if (Test-Path -LiteralPath 'target/tools/cargo/bin/cargo.exe') {
+        $env:CARGO_HOME = "$PWD\target\tools\cargo"
+        $env:RUSTUP_HOME = "$PWD\target\tools\rustup"
+        $env:Path = "$env:CARGO_HOME\bin;$env:Path"
+    }
+    cargo build --locked --release -p blockfish --features decision,block-stacker --bins
+    if ($LASTEXITCODE -ne 0) { throw 'Native release build failed' }
+    cargo test --locked --release -p blockfish --features decision --lib
+    if ($LASTEXITCODE -ne 0) { throw 'Rust tests failed' }
+    npm --prefix deploy ci --ignore-scripts --no-audit --no-fund
+    if ($LASTEXITCODE -ne 0) { throw 'npm ci failed' }
+    node --test deploy/adapter.test.mjs deploy/canvas.test.mjs deploy/browser.test.mjs
+    if ($LASTEXITCODE -ne 0) { throw 'Adapter tests failed' }
+} finally {
+    Pop-Location
+}
