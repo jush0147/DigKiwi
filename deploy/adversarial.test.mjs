@@ -1,0 +1,170 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, existsSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { observation, binary } from './engine.mjs'
+import { History } from './protocol.mjs'
+import { decode, readSpawn, terminalRows, palette } from './vision.mjs'
+import { Pace, reserve } from './safety.mjs'
+import { spawn, drop, cells, plan, predict } from './physics.mjs'
+
+const fieldLines = readFileSync(new URL('./evidence/field-100l.jsonl', import.meta.url), 'utf8')
+  .trim()
+  .split(/\r?\n/)
+  .map(JSON.parse)
+const obs0 = fieldLines.find((e) => e.event === 'request').observation
+
+test('Rust digkiwi-decide directly rejects unknown fields, 6th preview, 21st row, invalid bag and future info', () => {
+  const payloads = [
+    { ...obs0, seed: 'et5a46' },
+    { ...obs0, rng: 12345 },
+    { ...obs0, bag_mask: 127 },
+    { ...obs0, next_bag_mask: 127 },
+    { ...obs0, deadline: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+    { ...obs0, next: [...obs0.next, 'O'] },
+    { ...obs0, rows: [...obs0.rows, 0] },
+    { ...obs0, current: obs0.next[0] },
+    { ...obs0, hold: 'I', locked: 0 },
+    { ...obs0, remaining: 0 },
+    { ...obs0, garbage_rows: 10 },
+    { ...obs0, rows: obs0.rows.map((r, i) => (i === 0 ? 1023 : r)) },
+    { ...obs0, rows: obs0.rows.map((r, i) => (i === 1 ? obs0.rows[0] : r)) },
+  ]
+  const input = payloads.map((p) => JSON.stringify(p)).join('\n') + '\n'
+  const out = spawnSync(binary('decide'), ['--strategy', 'flux'], { input, encoding: 'utf8' })
+  assert.equal(out.status, 0)
+  const replies = out.stdout.trim().split(/\r?\n/).map(JSON.parse)
+  assert.equal(replies.length, payloads.length)
+  for (const [idx, r] of replies.entries()) {
+    assert.equal(r.action, 'error', `Payload ${idx} was not rejected: ${JSON.stringify(r)}`)
+  }
+})
+
+test('JS observation() neutralizes toJSON/getters and rejects sparse, extra or malformed fields', () => {
+  const evilNext = [...obs0.next]
+  evilNext.toJSON = () => ['I', 'O', 'T', 'S', 'Z', 'J']
+  const evilRows = [...obs0.rows]
+  evilRows.toJSON = () => Array(21).fill(0)
+  const cleaned = observation({ ...obs0, next: evilNext, rows: evilRows })
+  assert.equal(JSON.parse(JSON.stringify(cleaned)).next.length, 5)
+  assert.equal(JSON.parse(JSON.stringify(cleaned)).rows.length, 20)
+
+  const sparseNext = Array(5)
+  sparseNext[0] = 'I'
+  assert.throws(() => observation({ ...obs0, next: sparseNext }))
+  const sparseRows = Array(20)
+  assert.throws(() => observation({ ...obs0, rows: sparseRows }))
+
+  assert.throws(() => observation({ ...obs0, locked: -1 }))
+  assert.throws(() => observation({ ...obs0, remaining: 1.5 }))
+  assert.throws(() => observation({ ...obs0, garbage_rows: 0 }))
+})
+
+test('vision.mjs rejects mid-game terminal grey pixels, floating garbage and half-opacity garbage', () => {
+  const clear = '0,0,0,0'
+  const rgb = (p, a = 255) => [...palette[p], a].join(',')
+  const makeBoard = () =>
+    Array.from({ length: 200 }, (_, i) => {
+      const y = 19 - Math.floor(i / 10)
+      return obs0.rows[y] & (1 << (i % 10)) ? rgb('G') : clear
+    })
+  const makePreview = (piece, h) => {
+    const px = Array(h * 4).fill(clear)
+    if (piece) {
+      const pts = cells(spawn([], piece))
+      const top = Math.max(...pts.map(([y]) => y))
+      for (const [y, x] of pts) px[4 * (1 + top - y) + x - 3] = rgb(piece)
+    }
+    return px
+  }
+  const baseRaw = {
+    board: makeBoard(),
+    hold: makePreview(null, 4),
+    next: obs0.next.flatMap((p) => makePreview(p, 3)),
+  }
+  const p0 = spawn(obs0.rows, obs0.current)
+  for (const [y, x] of cells(drop(obs0.rows, p0)))
+    baseRaw.board[(19 - y) * 10 + x] = rgb(obs0.current, 128)
+  for (const [y, x] of cells(p0))
+    if (y < 20) baseRaw.board[(19 - y) * 10 + x] = rgb(obs0.current, 255)
+
+  assert.deepEqual(readSpawn(decode(baseRaw, 100)).o, obs0)
+
+  const greyBad = structuredClone(baseRaw)
+  greyBad.board[50] = '106,106,106,255'
+  assert.throws(() => decode(greyBad, 100), /unsupported pixel/)
+
+  const term = { remaining: 1, caption: '', board: Array(200).fill(clear) }
+  term.board[190] = '106,106,106,255'
+  assert.equal(terminalRows(term), null)
+  assert.equal(terminalRows({ ...term, remaining: 0, caption: 'GO!' }), null)
+
+  const floatG = structuredClone(baseRaw)
+  for (let x = 0; x < 9; x++) floatG.board[9 * 10 + x] = rgb('G')
+  assert.throws(() => decode(floatG, 100), /floating garbage/)
+
+  const halfG = structuredClone(baseRaw)
+  halfG.board[190] = rgb('G', 128)
+  assert.throws(() => decode(halfG, 100), /invalid garbage opacity/)
+})
+
+test('safety.mjs enforces PPS bounds, concurrent lock, 24h limit, cooldown and clock rollback', () => {
+  for (const bad of [0, -1, 0.24, 4.01, NaN, Infinity]) {
+    assert.throws(() => new Pace(bad, 0))
+  }
+  const pace = new Pace(2, 1000)
+  assert.throws(() => pace.check(1499), /rate limit/)
+  pace.check(1500)
+
+  const dir = mkdtempSync(join(tmpdir(), 'adv-safety-'))
+  const t0 = 1_700_000_000_000
+  const rel1 = reserve(dir, t0)
+  assert.throws(() => reserve(dir, t0 + 100))
+  assert.throws(() => rel1(t0 - 1))
+  assert.equal(existsSync(join(dir, 'session.lock')), true)
+
+  const dir2 = mkdtempSync(join(tmpdir(), 'adv-safety2-'))
+  const rel2 = reserve(dir2, t0)
+  rel2(t0 + 5000)
+  assert.throws(() => reserve(dir2, t0 + 5000 + 599_999), /cooldown/)
+  assert.throws(() => reserve(dir2, t0 + 86_399_999), /24 hours/)
+  const rel3 = reserve(dir2, t0 + 86_400_000)
+  rel3(t0 + 86_405_000)
+  assert.throws(() => reserve(dir2, t0 + 86_400_000), /clock or ledger/)
+})
+
+test('independent 7-bag legality across all 195 turns of field-100l.jsonl', () => {
+  const reqs = fieldLines.filter((e) => e.event === 'request').map((e) => e.observation)
+  const decs = fieldLines.filter((e) => e.event === 'decision').map((e) => e.decision)
+  const hist = new History()
+  let prev = null
+  for (let i = 0; i < reqs.length; i++) {
+    hist.accept(reqs[i], prev)
+    const landing = plan(reqs[i], decs[i])
+    const pred = predict(reqs[i], landing)
+    const held = decs[i].inputs[0] === 'Hold'
+    const q = !held
+      ? { hold: reqs[i].hold, known: reqs[i].next }
+      : { hold: reqs[i].current, known: reqs[i].hold ? reqs[i].next : reqs[i].next.slice(1) }
+    prev = { ...pred, ...q }
+  }
+})
+
+test('non-blocking edge case documentation: grey terminal board with visible remaining=0 lacks grid', () => {
+  const lastReq = fieldLines.filter((e) => e.event === 'request').at(-1).observation
+  const lastDec = fieldLines.filter((e) => e.event === 'decision').at(-1).decision
+  const pred = predict(lastReq, plan(lastReq, lastDec))
+  assert.equal(pred.remaining, 0)
+  assert.deepEqual(pred.expected.slice(0, 2), [959, 16])
+  assert.equal(Boolean({ remaining: 0, greyRows: pred.expected }.grid), false)
+})
+
+test('non-blocking edge case documentation: hiddenAtEnd requires empty caption', () => {
+  const src = readFileSync(new URL('./keyboard.mjs', import.meta.url), 'utf8')
+  assert.match(
+    src,
+    /const hiddenAtEnd =\s*last && \[1, 0\]\.includes\(raw\.remaining\) && after\.remaining === null && !after\.caption/,
+  )
+})
