@@ -1,63 +1,57 @@
-> **[Audited research baseline · 修正版共同環境](research/neon_baseline/README.md)**
-> This branch includes [Neon’s fixes](research/bounded_audit/REPORT.md). Flux still clears 100 lines in 159 pieces on its original seed, with the same boards and 729 inputs. The [original Flux release](https://github.com/jush0147/DigKiwi/tree/research/kiwi-next5-flux) and [original 4 PPS study](research/bounded/README.md) use earlier builds. The new 900-game comparison reuses the published seeds.
+# DigKiwi
 
-# DigKiwi Flux • 100L Cheese Race in 159 pieces
+[繁體中文研究報告](research/neon_baseline/README.md) · [Flux 159 中文報告](research/flux/README.md) · [Watch the replay](https://youtu.be/d-f8ahGFKUU) · [Decision API](docs/decision.md) · [Verification](docs/testing.md)
 
-English · [繁體中文](research/flux/README.md) · [Watch the full replay](https://youtu.be/d-f8ahGFKUU) · [All 159 moves](research/flux/evidence/159.tsv)
+DigKiwi plays **100-line Cheese Race** on CPU in Rust. Each decision uses only the board, public counters, current piece, Hold and five previews (Next-5). The seed, hidden queue and future holes stay private.
 
-Flux, a CPU-only Tetris bot written in Rust, cleared **100 garbage lines in 159 pieces** with Hold and five previews. It dug the last eight lines in eight consecutive placements.
+**Flux finished in 159 pieces offline.** This is not an official Jstris record. Of [33,554,432 screened starts](research/flux/evidence/study.zip), 245 reached the final evaluation and one finished within 161 pieces. Screening can miss winners. The selected games cannot establish a success rate. A [separate unfiltered sample](research/flux/evidence/typical.csv) scored 0/64.
 
-**DigKiwi simulated this game offline. It does not count as an official Jstris record.**
+## Run a game
 
-## How Flux plays with Next-5
+From the repository root with stable Rust, reproduce the 159-piece run.
 
-[Flux](blockfish-engine/src/ai/flux.rs) sees the board, lines remaining, current piece, Hold and five previews. It can deduce the last piece of a 7-bag from earlier reveals. It has no access to the seed, hidden pieces or future garbage holes.
+```sh
+cargo build --locked --release -p blockfish --features decision,block-stacker --bins
+target/release/digkiwi-play --seed 15818451016100473251 --uniform --strategy flux
+```
 
-Flux packs six rows above the garbage into 64 bits. Its beam search scores placements with a 4,096-entry table [trained on synthetic boards](research/flux/train.rs). As the finish approaches, Flux widens the search and compares moves across the same hypothetical piece and hole sequences. It plays one move, then replans.
+Expect `"status":"finish"`, `"cleared":100` and `"pieces":159`. The published game needs `--uniform`. Normal games reject SZ/ZS openings. Add `--trace` for JSON Lines or `--limit 161` for a fixed horizon.
 
-## How rare was it?
+## Choose a player
 
-We [froze the policy, weights and screening rules](https://github.com/jush0147/DigKiwi/commit/cc6652dbc51ea374374bb30bbc9d1627b48ea4e4) before drawing the test seeds.
-
-| Sample | Result |
+| `--strategy` | How it plays |
 | --- | --- |
-| [64 unfiltered seeds](research/flux/evidence/typical.csv) | 0 finishes within 161 pieces. Full games averaged 191.47 pieces (177–211). |
-| [33,554,432 screened seeds](research/flux/evidence/study.zip) | 245 passed the screen. The runner played each from scratch. Only the 159-piece run met the 161-piece target. |
+| **`bc4` (default)** | Evaluates full-height boards with a [spatial network](models/spatial_bc4.txt) across 16 sampled futures at depth 8, width 28. |
+| `flux` | Packs six rows above the garbage into 64 bits, scores them with a [4,096-entry table](models/flux.txt) and widens the search near the finish. |
+| `kite` | Shares continuations between first moves that reach equivalent positions. Compares sampled outcomes against a 161-piece goal. |
+| `tilt` | Uses Kite’s search and gives favorable sampled futures more weight when no finish is found. |
 
-[Screening](blockfish-engine/examples/flux_screen.rs) used progress and search scores to stop games early without changing moves. It may have missed other successes. **The 245 selected games cannot establish a success rate for random seeds.**
+Kite and Tilt reuse the Flux weights. All four use [Neon’s corrected simulator and movement rules](research/bounded_audit/REPORT.md). Enable **`--bound 161`** to stop when even an optimistic supply of non-O pieces cannot cover the remaining garbage. Bound defaults to off.
 
-## Reproduce the run
+## Paired evaluation
 
-The [published result](https://github.com/jush0147/DigKiwi/commit/3b9fbb1251c4a3a8cfcf54ed2cd2c7c3447bd2bb) was reproduced on Linux x86-64 with Rust 1.100.0 and 1.100.1.
+We [froze the players](https://github.com/jush0147/DigKiwi/commit/12642c4a4323fd32dacda5e6d91dda66721c98c5) before drawing ten new seeds. Every player finished all ten games with Bound off. **Each scored 0/10 within 161 pieces.**
 
-```sh
-git clone --single-branch --branch research/kiwi-next5-flux https://github.com/jush0147/DigKiwi.git
-cd DigKiwi
-git switch --detach 3b9fbb1
-cargo build --release --locked -p blockfish --features flux --bin digkiwi-hunt
-target/release/digkiwi-hunt 15818451016100473251 uniform 161 on margin | tail -n 1
-```
+| Player | Mean pieces | Best | Mean digs at 161 | Median decision time through 161 |
+| --- | ---: | ---: | ---: | ---: |
+| BC-4 | 184.1 | 178 | 86.2 | 3,633 ms |
+| Flux | 192.0 | 182 | 82.5 | 1.5 ms |
+| Kite | 187.0 | 180 | 86.5 | 10.4 ms |
+| Tilt | 187.2 | 180 | 85.2 | 6.4 ms |
 
-The final line should match this result except for CPU time.
+**BC-4 used the fewest pieces on average but could not sustain 4 PPS.** It exceeded 250 ms on 1,604/1,610 decisions. Concurrent CPU load varied. This [small paired test](research/release_02/README.md) cannot rank rare-event probabilities.
 
-```json
-{"cleared":100,"cpu_us":1047549,"pieces":159,"status":"finish"}
-```
+On [300 earlier seeds](research/neon_baseline/results/summary.json), Kite averaged 85.79 digs at 161 pieces, Tilt 85.31 and Flux 83.23. None reached 100. The [5,005-game BC-4 benchmark](benchmarks/bc4_m5005/) used different rules.
 
-The runner still prints a BC-4 header. Look for `flux` in each turn’s `profile.stages`. With Python 3.10+, compare every decision against the [saved trace](research/flux/evidence/15818451016100473251.jsonl.gz) and run the built-in audit.
+## Integration and compatibility
 
-```sh
-python3 -B research/flux/recheck.py research/flux/evidence target/release/digkiwi-hunt 15818451016100473251
-```
+* **One decision per spawn** — Use the [Rust API or JSON Lines executable](docs/decision.md) on Linux or Windows. Try `target/release/digkiwi-decide --strategy flux < docs/opening.jsonl`. No Jstris adapter is included.
+* **Original BC-4 workflow** — `digkiwi --seed 102015` and `digkiwi-replay` retain the [v0.1 CLI and replay format](README-BC4.md), including legacy 4/9 refill, 90° rotations and historical input paths. Use `digkiwi-play` for comparisons under the corrected rules.
 
-## Independent verification and Jstris compatibility
+## Verify the 159-piece game
 
-In an [independent audit](https://github.com/jush0147/DigKiwi/blob/66f7ff3944a6fa6c4c4cdf67aeb7ff347b11a52a/research/flux_audit/REPORT.md), Neon rebuilt the frozen code and reproduced the weights byte for byte from synthetic data. A separate implementation of Jstris physics [verified all 159 placements](https://github.com/jush0147/DigKiwi/blob/66f7ff3944a6fa6c4c4cdf67aeb7ff347b11a52a/research/flux_audit/results/independent_verify.json), including the 180° kicks. [Every decision matched](https://github.com/jush0147/DigKiwi/blob/66f7ff3944a6fa6c4c4cdf67aeb7ff347b11a52a/research/flux_audit/results/stateless_audit.txt) with a fresh bot per turn and again with positions supplied in reverse order.
+[Neon’s independent audit](https://github.com/jush0147/DigKiwi/blob/66f7ff3944a6fa6c4c4cdf67aeb7ff347b11a52a/research/flux_audit/REPORT.md) reproduced the weights and checked all 159 placements. The [corrected trace](research/neon_baseline/results/15818451016100473251.jsonl.gz) preserves every board and landing in the [original](research/flux/evidence/159.tsv). The revised finesse solver reduced the input count from 1,011 to 729. [Reproduce both versions](docs/testing.md#verify-the-two-flux-transcripts).
 
-- Neon found an incorrect I-piece kick in DigKiwi’s SRS table. This run never used it. [Correcting the table](https://github.com/jush0147/DigKiwi/blob/66f7ff3944a6fa6c4c4cdf67aeb7ff347b11a52a/research/flux_audit/results/ikick_counterfactual.json) left all 159 moves unchanged.
-- DigKiwi omits gravity and lock delay. Its `uniform` mode allows SZ and ZS starts, which Jstris rejects. This game opened with `TSLJIZO`. The seed is specific to DigKiwi’s PCG generator. Jstris uses Alea.
-- Neon reconstructed the [seed stream](research/flux/evidence/draw.json) and repeated the screening for 32,768 seeds, including this one. No external timestamp establishes when the local draw occurred.
+DigKiwi’s PCG seeds do not transfer to Jstris, which uses Alea. The simulator omits gravity, lock delay and real input timing. No real-time guarantee is implied.
 
----
-
-[Original DigKiwi guide and BC-4 benchmarks](README-BC4.md) · Built on [Blockfish](https://github.com/iitalics/blockfish) by iitalics and mystery · [LGPL-2.1](LICENSE.txt)
+Built on [Blockfish](https://github.com/iitalics/blockfish) by iitalics and mystery. [LGPL-2.1](LICENSE.txt)

@@ -1,0 +1,280 @@
+{
+  "bc4": {
+    "outcomes": {
+      "finish": 10
+    },
+    "hits": 0,
+    "mean_locks": 184.1,
+    "median_locks": 184.0,
+    "min_locks": 178,
+    "max_locks": 191,
+    "mean_cleared_161": 86.2,
+    "mean_row_delta_vs_bc4": 0,
+    "mean_lock_delta_vs_bc4": 0,
+    "fewer_equal_more_locks_vs_bc4": [
+      0,
+      10,
+      0
+    ],
+    "time_through_161": {
+      "median_us": 3633489.0,
+      "p95_us": 8649892,
+      "p99_us": 11182535,
+      "over_250ms": 1604,
+      "decisions": 1610
+    },
+    "sessions": {
+      "bound": [
+        {
+          "starts": 1,
+          "ends": [
+            "time"
+          ],
+          "left_us": 0
+        },
+        {
+          "starts": 1,
+          "ends": [
+            "time"
+          ],
+          "left_us": 0
+        }
+      ],
+      "play": [
+        {
+          "starts": 1,
+          "ends": [
+            "time"
+          ],
+          "left_us": 0
+        },
+        {
+          "starts": 1,
+          "ends": [
+            "time"
+          ],
+          "left_us": 0
+        }
+      ]
+    }
+  },
+  "flux": {
+    "outcomes": {
+      "finish": 10
+    },
+    "hits": 0,
+    "mean_locks": 192,
+    "median_locks": 193.5,
+    "min_locks": 182,
+    "max_locks": 202,
+    "mean_cleared_161": 82.5,
+    "mean_row_delta_vs_bc4": -3.7,
+    "mean_lock_delta_vs_bc4": 7.9,
+    "fewer_equal_more_locks_vs_bc4": [
+      1,
+      0,
+      9
+    ],
+    "time_through_161": {
+      "median_us": 1529.5,
+      "p95_us": 22404,
+      "p99_us": 34162,
+      "over_250ms": 0,
+      "decisions": 1610
+    },
+    "sessions": {
+      "bound": [
+        {
+          "starts": 5,
+          "ends": [
+            "bound",
+            "bound",
+            "bound",
+            "bound",
+            "bound"
+          ],
+          "left_us": 21750000
+        },
+        {
+          "starts": 5,
+          "ends": [
+            "bound",
+            "bound",
+            "bound",
+            "bound",
+            "bound"
+          ],
+          "left_us": 26000000
+        }
+      ],
+      "play": [
+        {
+          "starts": 4,
+          "ends": [
+            "limit",
+            "limit",
+            "limit",
+            "limit"
+          ],
+          "left_us": 7000000
+        },
+        {
+          "starts": 4,
+          "ends": [
+            "limit",
+            "limit",
+            "limit",
+            "limit"
+          ],
+          "left_us": 7000000
+        }
+      ]
+    }
+  },
+  "kite": {
+    "outcomes": {
+      "finish": 10
+    },
+    "hits": 0,
+    "mean_locks": 187,
+    "median_locks": 185.5,
+    "min_locks": 180,
+    "max_locks": 203,
+    "mean_cleared_161": 86.5,
+    "mean_row_delta_vs_bc4": 0.3,
+    "mean_lock_delta_vs_bc4": 2.9,
+    "fewer_equal_more_locks_vs_bc4": [
+      4,
+      0,
+      6
+    ],
+    "time_through_161": {
+      "median_us": 10378.0,
+      "p95_us": 19713,
+      "p99_us": 29260,
+      "over_250ms": 0,
+      "decisions": 1610
+    },
+    "sessions": {
+      "bound": [
+        {
+          "starts": 5,
+          "ends": [
+            "bound",
+            "bound",
+            "bound",
+            "bound",
+            "bound"
+          ],
+          "left_us": 10750000
+        },
+        {
+          "starts": 5,
+          "ends": [
+            "bound",
+            "bound",
+            "bound",
+            "bound",
+            "bound"
+          ],
+          "left_us": 10000000
+        }
+      ],
+      "play": [
+        {
+          "starts": 4,
+          "ends": [
+            "limit",
+            "limit",
+            "limit",
+            "limit"
+          ],
+          "left_us": 7000000
+        },
+        {
+          "starts": 4,
+          "ends": [
+            "limit",
+            "limit",
+            "limit",
+            "limit"
+          ],
+          "left_us": 7000000
+        }
+      ]
+    }
+  },
+  "tilt": {
+    "outcomes": {
+      "finish": 10
+    },
+    "hits": 0,
+    "mean_locks": 187.2,
+    "median_locks": 187.0,
+    "min_locks": 180,
+    "max_locks": 196,
+    "mean_cleared_161": 85.2,
+    "mean_row_delta_vs_bc4": -1,
+    "mean_lock_delta_vs_bc4": 3.1,
+    "fewer_equal_more_locks_vs_bc4": [
+      4,
+      0,
+      6
+    ],
+    "time_through_161": {
+      "median_us": 6399.5,
+      "p95_us": 16074,
+      "p99_us": 47398,
+      "over_250ms": 0,
+      "decisions": 1610
+    },
+    "sessions": {
+      "bound": [
+        {
+          "starts": 5,
+          "ends": [
+            "bound",
+            "bound",
+            "bound",
+            "bound",
+            "bound"
+          ],
+          "left_us": 10000000
+        },
+        {
+          "starts": 5,
+          "ends": [
+            "bound",
+            "bound",
+            "bound",
+            "bound",
+            "bound"
+          ],
+          "left_us": 15500000
+        }
+      ],
+      "play": [
+        {
+          "starts": 4,
+          "ends": [
+            "limit",
+            "limit",
+            "limit",
+            "limit"
+          ],
+          "left_us": 7000000
+        },
+        {
+          "starts": 4,
+          "ends": [
+            "limit",
+            "limit",
+            "limit",
+            "limit"
+          ],
+          "left_us": 7000000
+        }
+      ]
+    }
+  }
+}
