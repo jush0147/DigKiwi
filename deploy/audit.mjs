@@ -162,6 +162,151 @@ assert.deepEqual(result.rows, terminal)
 assert(result.locked === 159 && result.status === 'finish' && result.remaining === 0)
 assert.equal(take('closed').reason, 'finish')
 assert(index === log.length && keys === 729 && minimum >= 500)
+// Audit the live run independently. Use the observed changes in garbage
+// height to identify new rows. Never generate any holes or unseen draws.
+const field = lines(read('field-100l.jsonl'))
+const entries = (k) => field.filter((e) => e.event === k)
+const frames = entries('request'),
+  moves = entries('suggestion'),
+  pressed = entries('input')
+const acks = entries('ack'),
+  locks = entries('lock'),
+  answers = entries('decision'),
+  starts = entries('spawn')
+const meta = field[0]
+assert(
+  meta.engineering && !meta.offline && meta.pps === 2 && meta.bound === null && meta.strategy === 'flux',
+)
+assert.equal(meta.decide_sha256, report.sha256.decide)
+assert.equal(entries('start').length, 1)
+assert.equal(entries('terminal_attempt').length, 1)
+assert.equal(field.at(-1).reason, 'changed while sampling')
+assert(field.every((e, i) => e.ms >= (field[i - 1]?.ms ?? 0) && !('id' in e) && !('at' in e)))
+assert([frames, moves, answers, starts].every((arr) => arr.length === 195))
+assert(acks.length === 194 && locks.length === 194 && entries('key_ack').length === 722)
+assert.equal(pressed.length, 917)
+const sample = entries('last_visible_centres')[0].sample
+assert(sample.remaining === null && sample.board.length === 200)
+const endMasks = Array(20).fill(0)
+sample.board.forEach((c, i) => {
+  assert(['0,0,0,0', '106,106,106,255'].includes(c))
+  if (c === '106,106,106,255') endMasks[19 - Math.floor(i / 10)] |= 1 << i % 10
+})
+let lastDrop,
+  minDropGap = Infinity,
+  seenKeys = 0,
+  drawCount = 0,
+  bag = new Set(),
+  revealed = []
+for (const [i, { observation: o }] of frames.entries()) {
+  assert.deepEqual(Object.keys(o).sort(), [
+    'current',
+    'garbage_rows',
+    'hold',
+    'locked',
+    'next',
+    'remaining',
+    'rows',
+  ])
+  assert.equal(o.locked, i)
+  assert(o.rows.length === 20 && o.next.length === 5 && o.remaining > 0)
+  assert.deepEqual(o, starts[i].actual)
+  if (i === 0) assert(o.remaining === 100 && o.garbage_rows === 9 && o.hold === null)
+  else assert.deepEqual(locks[i - 1].actual, o)
+  const queue = [o.current, ...o.next]
+  assert.deepEqual(queue.slice(0, revealed.length), revealed)
+  for (const piece of queue.slice(revealed.length)) {
+    if (drawCount % 7 === 0) bag.clear()
+    assert(/^[IJLOSTZ]$/.test(piece) && !bag.has(piece))
+    bag.add(piece)
+    drawCount++
+  }
+  assert.equal(drawCount, i + 6 + Number(o.hold !== null))
+  for (let y = 0; y < o.garbage_rows; y++) {
+    const gap = 1023 ^ o.rows[y]
+    assert(gap > 0 && !(gap & (gap - 1)) && o.rows[y] !== o.rows[y - 1])
+  }
+  const d = answers[i].decision,
+    off = moves[i],
+    inputs = pressed.filter((e) => e.turn === i)
+  assert(answers[i].turn === i && off.turn === i && off.moves.length === 1)
+  assert.deepEqual(
+    inputs.map((e) => e.key),
+    d.inputs,
+  )
+  assert.deepEqual(off.inputs, d.inputs)
+  assert(inputs[0].ms - starts[i].ms >= 500 && inputs.at(-1).key === 'HD')
+  assert(
+    d.inputs
+      .slice(0, -1)
+      .every((k) => ['Left', 'Right', 'Hold', 'SD', 'CW', 'CCW', 'Rot180'].includes(k)),
+  )
+  const hd = inputs.at(-1).ms
+  if (i) minDropGap = Math.min(minDropGap, hd - lastDrop)
+  lastDrop = hd
+  seenKeys += inputs.length
+  const swap = d.inputs[0] === 'Hold'
+  assert(!d.inputs.slice(1).includes('Hold'))
+  revealed = queue.slice(swap && !o.hold ? 2 : 1)
+  assert.equal(d.piece, swap ? (o.hold ?? o.next[0]) : o.current)
+  const { type, x, y, orientation } = off.moves[0].location
+  assert.equal(type, d.piece)
+  const r = ['north', 'east', 'south', 'west'].indexOf(orientation)
+  assert(r >= 0)
+  const rows = o.rows.slice(),
+    coordinates = []
+  for (let [dx, dy] of north[type]) {
+    for (let j = 0; j < r; j++) [dx, dy] = [dy, -dx]
+    const col = x + dx,
+      row = y + dy
+    assert(col >= 0 && col < 10 && row >= 0 && row < 20 && !(rows[row] & (1 << col)))
+    rows[row] |= 1 << col
+    coordinates.push([row, col])
+  }
+  assert.equal(Math.min(...coordinates.map((c) => c[0])), d.row)
+  assert.equal(Math.min(...coordinates.map((c) => c[1])), d.column)
+  const dug = rows.slice(0, o.garbage_rows).filter((m) => m === 1023).length
+  const kept = rows.filter((m) => m !== 1023).concat(Array(20).fill(0))
+  const next = frames[i + 1]?.observation
+  if (next) {
+    assert.deepEqual(acks[i].actual_move, off.moves[0])
+    assert.deepEqual(acks[i].actual_inputs, d.inputs)
+    assert(locks[i].keys === seenKeys && locks[i].locked === i + 1 && locks[i].ms > hd)
+    assert.equal(next.hold, swap ? o.current : o.hold)
+    assert.equal(next.remaining, o.remaining - dug)
+    const added = next.garbage_rows - o.garbage_rows + dug
+    assert(added >= 0 && added <= 9)
+    assert.deepEqual(next.rows.slice(added), kept.slice(0, 20 - added))
+  } else {
+    assert.equal(o.remaining - dug, 0)
+    assert.deepEqual(kept.slice(0, 20), endMasks)
+  }
+}
+assert(seenKeys === 917 && minDropGap >= 500)
+const playback = JSON.parse(read('playback.json'))
+assert(playback.player_matches_dedicated_account && playback.frames.length >= 3)
+assert.equal(playback.frames[0].remaining, 100)
+for (const [i, f] of playback.frames.entries()) {
+  if (i) {
+    const prior = playback.frames[i - 1]
+    assert(f.remaining < prior.remaining && +f.stats['#'] > +prior.stats['#'])
+  }
+}
+const viewed = playback.frames.at(-1)
+assert(viewed.control === 'Play' && viewed.remaining === 0 && +viewed.stats['#'] === frames.length)
+assert.equal(viewed.stats.Time, '2:43.872')
+assert.equal(viewed.stats.PPS, '1.19')
+console.log(
+  JSON.stringify({
+    observedTurns: frames.length,
+    liveLockEvents: locks.length,
+    finalMaskMatched: true,
+    playback: viewed.stats,
+    inputs: seenKeys,
+    softDrops: pressed.filter((e) => e.key === 'SD').length,
+    minimumHdGapMs: +minDropGap.toFixed(3),
+  }),
+)
 // Check the field reports separately. A partial turn never counts as a lock.
 const opaque = lines(read('opaque-stop.jsonl'))
 assert.equal(opaque.at(-1).reason, 'unsupported pixel 44,88,0,255')

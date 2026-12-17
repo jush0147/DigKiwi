@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { binary, engine, observation } from './engine.mjs'
 import { cells, move, plan, spawn, drop, predict, afterHold } from './physics.mjs'
-import { decode, palette, readSpawn, track } from './vision.mjs'
+import { decode, palette, readSpawn, track, terminalRows } from './vision.mjs'
 import { race } from './controller.mjs'
 
 const turns = execFileSync(
@@ -115,7 +115,7 @@ function fixture(fault = '', trace = turns) {
       if (fault === 'miss') return before
       if (key === 'HD') {
         i++
-        if (last) return { remaining: 0 }
+        if (last) return fault?.ending ?? { remaining: 0 }
         const next = trace[i].observation
         q = next.next
         held = false
@@ -136,6 +136,53 @@ function fixture(fault = '', trace = turns) {
     events: log,
   }
 }
+test('195 real observations reproduce in Flux. Confirm terminal mask without fabricating a visible counter', async () => {
+  const log = readFileSync(new URL('./evidence/field-100l.jsonl', import.meta.url), 'utf8')
+    .trim()
+    .split('\n')
+    .map(JSON.parse)
+  const trace = log.filter((e) => e.event === 'request')
+  assert.equal(trace.length, 195)
+  const { sample } = log.find((e) => e.event === 'last_visible_centres')
+  assert.equal(sample.remaining, null)
+  const rows = terminalRows(sample)
+  assert.deepEqual(rows, [959, 16, ...Array(18).fill(0)])
+  assert.throws(() => decode(sample, 1), /unsupported pixel/)
+  assert.equal(terminalRows({ ...sample, remaining: 1 }), null)
+  const bad = structuredClone(sample)
+  bad.board[0] = '99,99,99,255'
+  assert.throws(() => terminalRows(bad), /mixed/)
+  const io = fixture({ ending: { remaining: null, greyRows: rows } }, trace),
+    bot = engine('flux')
+  try {
+    const result = await race(io, bot, draw(trace[0].observation), { pps: 2 })
+    assert.equal(result.status, 'awaiting_replay')
+    assert.equal(result.keys, 917)
+    assert.deepEqual(
+      io.events.filter((e) => e.type === 'decision').map((e) => e.decision),
+      log.filter((e) => e.event === 'decision').map((e) => e.decision),
+    )
+    assert.equal(io.events.filter((e) => e.type === 'lock').length, 194)
+    assert.equal(io.events.filter((e) => e.type === 'terminal_board').length, 1)
+  } finally {
+    bot.stop()
+  }
+  const wrong = rows.slice()
+  wrong[1] ^= 1
+  const replay = {
+    decide: async (o) => log.filter((e) => e.event === 'decision')[o.locked].decision,
+    stop() {},
+  }
+  await assert.rejects(
+    race(
+      fixture({ ending: { remaining: null, greyRows: wrong } }, trace),
+      replay,
+      draw(trace[0].observation),
+      { pps: 2 },
+    ),
+    /grey terminal board mismatch/,
+  )
+})
 test('replay the stopped live prefix offline, including the final confirmed CCW and the deadline', async () => {
   const log = readFileSync(new URL('./evidence/ground-stop.jsonl', import.meta.url), 'utf8')
     .trim()

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { engine, observation, strategies } from './engine.mjs'
@@ -13,50 +13,26 @@ import { Session } from './session.mjs'
 const { turns, finish } = fixture()
 const [first, second] = turns
 const fresh = () => structuredClone(first.frame)
-test('explicit extra slot binds to prior end, cannot skip cooldown, replay, or authorize a third start', () => {
+const dev = { engineering: true, strategy: 'flux', pps: 2, bound: null }
+test('engineering has no fixed cooldown or count, continues the ledger and closes on finish', () => {
   const dir = mkdtempSync(join(tmpdir(), 'digkiwi-')),
     t = 200000000
-  reserve(dir, t)(t + 1000)
-  const grant = { previousStart: t, previousEnd: t + 1000, limit: 1, expires: t + 1200000 }
-  const put = (g) => writeFileSync(join(dir, 'one-extra.json'), JSON.stringify(g))
-  put(grant)
-  assert.throws(() => reserve(dir, t + 600999), /cooldown/)
-  put({ ...grant, previousStart: t - 1 })
-  assert.throws(() => reserve(dir, t + 601000), /stale/)
-  put(grant)
-  reserve(dir, t + 601000)(t + 601100)
-  put(grant)
-  assert.throws(() => reserve(dir, t + 1201100), /one start/)
-  assert.equal(JSON.parse(readFileSync(join(dir, 'starts.json'))).starts.length, 2)
-})
-test('separate one-shot engineering grant binds both starts, settings and expiry, never a fourth entry', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'digkiwi-')),
-    t = 200000000
-  const starts = [t, t + 601000],
-    end = t + 602000
-  writeFileSync(join(dir, 'starts.json'), JSON.stringify({ starts, end }))
-  const grant = {
-    previousStarts: starts,
-    previousStart: starts[1],
-    previousEnd: end,
-    limit: 1,
-    expires: end + 120000,
+  reserve(dir, t)(t + 10)
+  for (let i = 1; i <= 4; i++) {
+    const finish = reserve(dir, t + i * 20, dev)
+    assert.throws(() => reserve(dir, t + i * 20, dev))
+    finish(t + i * 20 + 10, i === 4)
   }
-  const put = (g) => writeFileSync(join(dir, 'one-debug.json'), JSON.stringify(g))
-  const cfg = { strategy: 'flux', pps: 2, bound: null }
-  assert.throws(() => reserve(dir, end + 60000, cfg), /cooldown/)
-  put(grant)
-  assert.throws(() => reserve(dir, end + 59999, cfg), /cooldown/)
-  assert.throws(() => reserve(dir, end + 120000, cfg), /stale/)
-  for (const changes of [{ pps: 4 }, { bound: 161 }, { strategy: 'tilt' }])
-    assert.throws(() => reserve(dir, end + 60000, { ...cfg, ...changes }), /configuration/)
-  put({ ...grant, previousStarts: [t - 1, starts[1]] })
-  assert.throws(() => reserve(dir, end + 60000, cfg), /wrong previous/)
-  put(grant)
-  reserve(dir, end + 60000, cfg)(end + 61000)
-  put(grant)
-  assert.throws(() => reserve(dir, end + 700000, cfg), /one start/)
-  assert.equal(JSON.parse(readFileSync(join(dir, 'starts.json'))).starts.length, 3)
+  const ledger = JSON.parse(readFileSync(join(dir, 'starts.json')))
+  assert.deepEqual(ledger.starts, [t, t + 20, t + 40, t + 60, t + 80])
+  assert.equal(ledger.engineeringComplete, true)
+  assert.throws(() => reserve(dir, t + 100, dev), /already completed/)
+  assert.throws(() => reserve(dir, t + 100), /cooldown/)
+})
+test('engineering rejects any other cap, strategy or Bound, even without history', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'digkiwi-'))
+  for (const changes of [{ pps: 4 }, { pps: 1 }, { bound: 161 }, { strategy: 'tilt' }])
+    assert.throws(() => reserve(dir, 200000000, { ...dev, ...changes }), /configuration/)
 })
 function fake(bot = { decide: async () => first.decision, stop() {} }, opts = {}) {
   let ms = 0

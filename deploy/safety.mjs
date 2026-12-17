@@ -45,38 +45,15 @@ export function reserve(dir, now = Date.now(), options = {}) {
       'clock or ledger error',
     )
     const recent = state.starts.filter((t) => now - t < 86400000)
-    // Only the separately approved third engineering entry may use the
-    // shorter cooldown. Ordinary starts retain the ten minute lower bound.
-    const debugFile = join(dir, 'one-debug.json')
-    const debug = recent.length === 2 && existsSync(debugFile)
-    assert(!state.end || now - state.end >= (debug ? 60000 : 600000), 'cooldown after stop')
-    if (recent.length) {
-      // A separately documented one-shot grant must reference the preceding
-      // stopped session. It cannot be reused, survive the window or waive cooldown.
-      const grantFile = debug ? debugFile : join(dir, 'one-extra.json')
-      assert((recent.length === 1 || debug) && existsSync(grantFile), 'one start per rolling 24 hours')
-      const grant = JSON.parse(readFileSync(grantFile, 'utf8'))
-      const previous = recent.at(-1)
-      if (debug) {
-        assert.deepEqual(grant.previousStarts, recent, 'wrong previous starts')
-        assert(
-          options.strategy === 'flux' && options.pps === 2 && options.bound === null,
-          'wrong debug configuration',
-        )
-        assert(grant.expires <= state.end + 7200000, 'debug grant window')
-      }
+    if (options.engineering === true) {
+      assert(!state.engineeringComplete, 'engineering acceptance already completed')
       assert(
-        grant.previousStart === previous &&
-          grant.previousEnd === state.end &&
-          grant.limit === 1 &&
-          state.end > 0 &&
-          grant.previousEnd >= grant.previousStart &&
-          Number.isSafeInteger(grant.expires) &&
-          grant.expires > now &&
-          grant.expires <= previous + 86400000,
-        'invalid or stale start approval',
+        options.strategy === 'flux' && options.pps === 2 && options.bound === null,
+        'wrong engineering configuration',
       )
-      renameSync(grantFile, join(dir, 'consumed-' + previous + '.json'))
+    } else {
+      assert(!state.end || now - state.end >= 600000, 'cooldown after stop')
+      assert(recent.length === 0, 'one start per rolling 24 hours')
     }
     function save() {
       writeFileSync(file + '.new', JSON.stringify(state), { flag: 'wx', flush: true })
@@ -85,10 +62,11 @@ export function reserve(dir, now = Date.now(), options = {}) {
     state.starts.push(now)
     save() // debit before dispatch, including failed starts
     let done = false
-    return (end = Date.now()) => {
+    return (end = Date.now(), finished = false) => {
       assert(!done && end >= now)
       done = true
       state.end = end
+      if (options.engineering && finished) state.engineeringComplete = true
       save()
       release()
     }

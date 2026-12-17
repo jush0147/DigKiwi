@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { pixels } from './pixels.mjs'
-import { decode, track, readSpawn } from './vision.mjs'
+import { decode, track, readSpawn, terminalRows } from './vision.mjs'
 import { guard } from './guard.mjs'
 import { compositor } from './composite.mjs'
 
@@ -25,7 +25,7 @@ export async function controller(page, { url, account, log, signal, das }) {
     signal.throwIfAborted()
   }
   let lastSample, presented
-  const capture = async (transition = false) => {
+  const capture = async (transition = false, last = false) => {
     await check()
     let raw = await page.evaluate(pixels, Boolean(presented))
     if (presented && !raw.caption) {
@@ -38,7 +38,12 @@ export async function controller(page, { url, account, log, signal, das }) {
         }
         // Only an already dispatched HD may change the counter. Discard a torn
         // frame and re-read once with no further key. Never retry the input.
-        assert(transition && !attempt && after.remaining === raw.remaining - 1, 'changed while sampling')
+        const hiddenAtEnd =
+          last && [1, 0].includes(raw.remaining) && after.remaining === null && !after.caption
+        assert(
+          transition && !attempt && (after.remaining === raw.remaining - 1 || hiddenAtEnd),
+          'changed while sampling',
+        )
         raw = after
         if (raw.caption) break
       }
@@ -99,6 +104,7 @@ export async function controller(page, { url, account, log, signal, das }) {
     await check(code)
     const t = now()
     assert(t < deadline, 'lock delay budget exhausted before dispatch')
+    if (last) log('terminal_attempt', { remaining: before.remaining })
     if (key === 'SD') {
       // Only Instant soft drop. Release even on focus loss or bad frame.
       try {
@@ -124,8 +130,10 @@ export async function controller(page, { url, account, log, signal, das }) {
     if (key === 'Left' || key === 'Right') assert(now() - t < das - 10, 'tap too close to DAS')
     do {
       if (!presented) await sleep(12)
-      const raw = await capture(key === 'HD')
+      const raw = await capture(key === 'HD', last)
       if (last) {
+        const greyRows = terminalRows(raw)
+        if (greyRows) return { remaining: raw.remaining, greyRows }
         const won = /^(?:finish(?:ed)?|complete(?:d)?|success|congratulations)(?:[!. ]|$)/i.test(
           raw.caption,
         )

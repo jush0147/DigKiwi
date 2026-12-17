@@ -140,3 +140,17 @@ export function readSpawn(f, pred = null, queue = null) {
   const pose = track(f, rows, spawn(rows, current), { exact: true })
   return { o, pose }
 }
+
+// After the last drop the site can hide the counter and paint the entire
+// settled field grey. Never accept these colours in a playable observation.
+export function terminalRows(raw) {
+  if (raw.caption || ![null, 0].includes(raw.remaining) || !raw.board?.includes('106,106,106,255'))
+    return null
+  assert(raw.board.length === 200, 'terminal dimensions')
+  const rows = Array(20).fill(0)
+  for (const [i, v] of raw.board.entries()) {
+    assert(v === '106,106,106,255' || v === '0,0,0,0', 'mixed terminal pixels')
+    if (v === '106,106,106,255') rows[19 - Math.floor(i / 10)] |= 1 << i % 10
+  }
+  return rows
+}

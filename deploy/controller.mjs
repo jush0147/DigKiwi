@@ -84,6 +84,18 @@ export async function race(io, bot, first, { pps, bound = null }) {
             assert.equal(seen.o.remaining, pred.remaining, 'line counter')
             assert.equal(seen.o.garbage_rows, pred.garbage_rows, 'garbage count')
           } else {
+            if (nextFrame.greyRows) {
+              assert.deepEqual(nextFrame.greyRows, pred.expected, 'grey terminal board mismatch')
+              io.log('terminal_board', {
+                turn: o.locked,
+                counter: nextFrame.remaining,
+                rows: nextFrame.greyRows,
+              })
+              if (nextFrame.remaining === null) {
+                session.close('final cells matched, counter hidden')
+                return { status: 'awaiting_replay', keys: count, elapsed_ms: io.now() - start }
+              }
+            }
             assert.equal(nextFrame.remaining, 0, 'finish not confirmed')
           }
           await session.receive({ type: 'play', turn: o.locked, move: tbpMove(landing), inputs: sent })
