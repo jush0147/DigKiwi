@@ -135,9 +135,12 @@ fn test_official_replays_e2e() {
     let mut j180_reachable = 0usize;
     let mut j180_finesse_ok = 0usize;
 
+    let fixtures = std::env::var_os("JSTRIS_FIXTURES")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| "/tmp".into());
     for (label, path) in [
-        ("out_1 (162 pcs)", "/tmp/out_1/placements.json"),
-        ("out_2 (167 pcs)", "/tmp/out_2/placements.json"),
+        ("out_1 (162 pcs)", fixtures.join("out_1/placements.json")),
+        ("out_2 (167 pcs)", fixtures.join("out_2/placements.json")),
     ] {
         let f = File::open(path).expect("open reconstructed official Jstris replay");
         let ps: Vec<ExpertPlacement> = serde_json::from_reader(BufReader::new(f)).expect("parse json");

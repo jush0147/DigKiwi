@@ -28,6 +28,3 @@ features = ["block-stacker"]
 
 [dependencies.block-stacker]
 path = "../block-stacker"
-
-[build-dependencies]
-fontconfig = "0.2"

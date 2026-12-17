@@ -214,7 +214,8 @@ def render_markdown(summary: Dict[str, Any]) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Aggregate BC-4 Mass Legal simulation JSONL outputs")
     parser.add_argument("--input-dir", action="append", default=[], help="Directory to recursively scan for *.jsonl and *manifest*.json")
-    parser.add_argument("--input-glob", action="append", default=[], help="Glob pattern for JSONL files")
+    parser.add_argument("--input-glob", "--inputs", action="append", default=[],
+                        help="JSONL path or glob pattern (repeat for multiple inputs)")
     parser.add_argument("--out-json", required=True, help="Output summary JSON path")
     parser.add_argument("--out-md", required=True, help="Output summary Markdown path")
     parser.add_argument("--out-merged-jsonl", help="Optional deduplicated merged JSONL output path")
