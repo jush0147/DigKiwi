@@ -1,0 +1,5 @@
+case,source,turn,g,baseline,challenger,status,cpu_s,baseline_cpu_s,nodes
+fresh-0,research/known_window/baseline/0.jsonl.gz,0,9,15,17,finish,0.207993,55.505121,365275
+fresh-1,research/known_window/baseline/1.jsonl.gz,1,9,18,16,finish,0.191499,88.24789700000001,317515
+fresh-2,research/known_window/baseline/2.jsonl.gz,2,9,19,48,cap,0.606437,79.94894,1074883
+fresh-3,research/known_window/baseline/3.jsonl.gz,3,9,16,15,finish,0.166847,50.30685799999999,278624

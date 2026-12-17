@@ -1,0 +1,99 @@
+{
+ "13462831001": {
+  "sampled": {
+   "LO": 3,
+   "OI": 7,
+   "IJ": 4,
+   "JI": 3,
+   "IO": 3,
+   "JO": 1,
+   "LI": 3,
+   "JL": 3,
+   "LJ": 2,
+   "OL": 1
+  },
+  "geometry_allowed": [
+   "IO",
+   "IJ",
+   "IL",
+   "OI",
+   "OL",
+   "JI",
+   "JO",
+   "JL",
+   "LI",
+   "LO",
+   "LJ"
+  ],
+  "compatible_U": 11,
+  "physical": {
+   "IO": "FOUND",
+   "IJ": "FOUND",
+   "IL": "FOUND",
+   "OI": "FOUND",
+   "OJ": "UNSAT",
+   "OL": "FOUND",
+   "JI": "FOUND",
+   "JO": "FOUND",
+   "JL": "FOUND",
+   "LI": "FOUND",
+   "LO": "FOUND",
+   "LJ": "FOUND"
+  }
+ },
+ "13762741001": {
+  "sampled": {
+   "SL": 3,
+   "ZI": 1,
+   "IZ": 3,
+   "LZ": 3,
+   "TL": 2,
+   "SI": 2,
+   "ZL": 1,
+   "TI": 2,
+   "ST": 1,
+   "ZS": 1,
+   "IL": 2,
+   "LT": 2,
+   "ZT": 3,
+   "IT": 1,
+   "TZ": 2,
+   "LI": 1
+  },
+  "geometry_allowed": [
+   "IT",
+   "IZ",
+   "TI",
+   "TZ",
+   "SI",
+   "ZI",
+   "ZT",
+   "LI",
+   "LT",
+   "LZ"
+  ],
+  "compatible_U": 10,
+  "physical": {
+   "IT": "FOUND",
+   "IS": "UNSAT",
+   "IZ": "FOUND",
+   "IL": "UNSAT",
+   "TI": "FOUND",
+   "TS": "UNSAT",
+   "TZ": "FOUND",
+   "TL": "UNSAT",
+   "SI": "FOUND",
+   "ST": "UNSAT",
+   "SZ": "UNSAT",
+   "SL": "UNSAT",
+   "ZI": "FOUND",
+   "ZT": "FOUND",
+   "ZS": "UNSAT",
+   "ZL": "UNSAT",
+   "LI": "FOUND",
+   "LT": "FOUND",
+   "LS": "UNSAT",
+   "LZ": "FOUND"
+  }
+ }
+}

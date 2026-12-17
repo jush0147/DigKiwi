@@ -1,0 +1,15 @@
+{
+  "reversed": 595,
+  "held": 782,
+  "different_digs": 513,
+  "changed_hold_decision": 741,
+  "early": 175,
+  "same_digs": 270,
+  "same_order": 188,
+  "same_after_board": 133,
+  "identical_first_state": 132,
+  "empty_hold": 1,
+  "nontrivial_steps": 638,
+  "nontrivial_problems": 384,
+  "novel_nontrivial": 635
+}

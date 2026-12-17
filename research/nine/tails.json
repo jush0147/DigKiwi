@@ -1,0 +1,24 @@
+{
+  "base": {
+    "n": 120,
+    "undetermined": 0,
+    "savings": {
+      "0": 120
+    },
+    "total_saved": 0,
+    "unknown": 0,
+    "queries": 506,
+    "cpu_s": 2.230777
+  },
+  "nine": {
+    "n": 120,
+    "undetermined": 0,
+    "savings": {
+      "0": 120
+    },
+    "total_saved": 0,
+    "unknown": 0,
+    "queries": 538,
+    "cpu_s": 1.733116
+  }
+}

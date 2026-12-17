@@ -1,0 +1,8 @@
+# The legacy CLI verifies the model bytes at startup, including on Windows.
+models/*.txt text eol=lf
+support/guideline.json text eol=lf
+support/test/srs-shape-table.json text eol=lf
+scripts/*.sh text eol=lf
+# Preserve original line endings and checksums in published data.
+benchmarks/** -text
+research/** -text

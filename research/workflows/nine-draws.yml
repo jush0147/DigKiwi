@@ -1,0 +1,63 @@
+name: Nine conditional sampling audit
+on:
+  push:
+    branches: [research/astra-codex-local-experts]
+    paths: [.github/workflows/nine-draws.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.75.0
+      - run: RUSTFLAGS='-C target-cpu=x86-64-v3' cargo build --locked --release -p blockfish --features block-stacker,numeric-probe --example zero_local
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engines
+          path: |
+            target/release/examples/zero_local
+  evaluate:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: engines
+          path: bin
+      - run: |
+          chmod +x bin/zero_local
+          python3 research/nine/draws/probe.py bin ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: routes-${{ matrix.shard }}
+          path: research/nine/draws/raw/*.gz
+  archive:
+    needs: evaluate
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: routes-*
+          merge-multiple: true
+          path: research/nine/draws/raw
+      - run: |
+          gzip -t research/nine/draws/raw/*.gz
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/nine/draws/raw
+          git commit -m 'Archive conditional scoring batches on 240 observations'
+          git push origin HEAD:refs/heads/research/astra-codex-local-experts

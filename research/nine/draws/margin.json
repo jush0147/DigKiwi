@@ -1,0 +1,20 @@
+{
+  "cut": 18.75,
+  "close": {
+    "n": 112,
+    "changed": 33,
+    "better": 23,
+    "worse": 4,
+    "sum_delta": -468,
+    "mean_delta": -4.178571428571429
+  },
+  "other": {
+    "n": 364,
+    "changed": 5,
+    "better": 4,
+    "worse": 1,
+    "sum_delta": -113,
+    "mean_delta": -0.31043956043956045
+  },
+  "relative_worlds": 1.7058823529411764
+}

@@ -1,0 +1,6 @@
+index,lock,target,K,pickK,witness,pickM,pieces,hit
+15,5,13,18,14,39,39,13,True
+18,4,14,16,33,39,39,14,True
+19,6,14,15,28,40,28,15,False
+25,1,11,20,0,23,23,11,True
+30,6,14,17,6,31,31,14,True

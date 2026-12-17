@@ -1,0 +1,94 @@
+{
+  "index": 6,
+  "query": {
+    "rows": [
+      959,
+      991,
+      767,
+      1007,
+      1019,
+      511,
+      895,
+      1007,
+      1021,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "stream": [
+      "Z",
+      "I",
+      "S",
+      "J",
+      "L",
+      "O",
+      "T",
+      "Z",
+      "S",
+      "T",
+      "O",
+      "L",
+      "J",
+      "I",
+      "I",
+      "O",
+      "L",
+      "Z",
+      "J",
+      "T"
+    ],
+    "hold": null,
+    "witness": 14,
+    "limit": 8000000,
+    "g": 9,
+    "cap": 12
+  },
+  "result": {
+    "cpu_us": 70172,
+    "lower": 12,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        20
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1403
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        60343
+      ],
+      [
+        12,
+        "RELAXED-POSSIBLE",
+        26169
+      ]
+    ],
+    "witness": 14,
+    "offline_physical": {
+      "cpu_us": 1825881,
+      "route": null,
+      "tests": [
+        [
+          12,
+          "UNKNOWN",
+          2000001,
+          448
+        ]
+      ]
+    }
+  },
+  "lower": 12
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "budget": 7,
+    "arm": "BC4",
+    "lower": "0",
+    "upper": "0"
+  },
+  {
+    "budget": 7,
+    "arm": "search",
+    "lower": "0",
+    "upper": "0"
+  },
+  {
+    "budget": 8,
+    "arm": "BC4",
+    "lower": "9/10",
+    "upper": "1"
+  },
+  {
+    "budget": 8,
+    "arm": "search",
+    "lower": "1/5",
+    "upper": "1"
+  }
+]

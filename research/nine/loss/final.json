@@ -1,0 +1,1956 @@
+[
+  {
+    "index": 25,
+    "seed": "2520783972622193500",
+    "arm": "resample",
+    "original": 18,
+    "target": 13,
+    "divergence": 1,
+    "first_loss": [
+      1,
+      1
+    ],
+    "checks": [
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            1021,
+            767,
+            959,
+            1007,
+            895,
+            767,
+            1022,
+            991,
+            384,
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": null,
+          "stream": [
+            "T",
+            "L",
+            "O",
+            "I",
+            "J",
+            "Z",
+            "O",
+            "Z",
+            "T",
+            "S",
+            "J",
+            "I",
+            "L",
+            "L",
+            "O",
+            "T",
+            "Z",
+            "I",
+            "J",
+            "S",
+            "Z",
+            "S",
+            "L"
+          ],
+          "g": 8,
+          "cap": 12,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 19081952,
+        "route": null,
+        "tests": [
+          [
+            12,
+            "UNKNOWN",
+            12000001,
+            0
+          ]
+        ]
+      },
+      {
+        "prefix": 2,
+        "query": {
+          "rows": [
+            1021,
+            767,
+            959,
+            1007,
+            895,
+            767,
+            1022,
+            991,
+            391,
+            132,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "T",
+          "stream": [
+            "O",
+            "I",
+            "J",
+            "Z",
+            "O",
+            "Z",
+            "T",
+            "S",
+            "J",
+            "I",
+            "L",
+            "L",
+            "O",
+            "T",
+            "Z",
+            "I",
+            "J",
+            "S",
+            "Z",
+            "S",
+            "L"
+          ],
+          "g": 8,
+          "cap": 11,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 206796,
+        "route": null,
+        "tests": [
+          [
+            11,
+            "PROVED-UNSAT",
+            260294,
+            0
+          ]
+        ]
+      }
+    ],
+    "retry": [
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            1021,
+            767,
+            959,
+            1007,
+            895,
+            767,
+            1022,
+            991,
+            384,
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": null,
+          "stream": [
+            "T",
+            "L",
+            "O",
+            "I",
+            "J",
+            "Z",
+            "O",
+            "Z",
+            "T",
+            "S",
+            "J",
+            "I",
+            "L",
+            "L",
+            "O",
+            "T",
+            "Z",
+            "I",
+            "J",
+            "S",
+            "Z",
+            "S",
+            "L"
+          ],
+          "g": 8,
+          "cap": 12,
+          "disable_roof": false,
+          "limit": 12000000,
+          "try_witness": true
+        },
+        "cpu_us": 18125505,
+        "route": null,
+        "tests": [
+          [
+            12,
+            "UNKNOWN",
+            12000001,
+            0
+          ]
+        ]
+      },
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            1021,
+            767,
+            959,
+            1007,
+            895,
+            767,
+            1022,
+            991,
+            384,
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": null,
+          "stream": [
+            "T",
+            "L",
+            "O",
+            "I",
+            "J",
+            "Z",
+            "O",
+            "Z",
+            "T",
+            "S",
+            "J",
+            "I",
+            "L",
+            "L",
+            "O",
+            "T",
+            "Z",
+            "I",
+            "J",
+            "S",
+            "Z",
+            "S",
+            "L"
+          ],
+          "g": 8,
+          "cap": 12,
+          "disable_roof": false,
+          "limit": 28500000,
+          "try_witness": false
+        },
+        "cpu_us": 25814716,
+        "route": null,
+        "tests": [
+          [
+            12,
+            "PROVED-UNSAT",
+            12078019,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 58,
+    "seed": "64661049488082771",
+    "arm": "resample",
+    "original": 14,
+    "target": 13,
+    "divergence": 2,
+    "first_loss": [
+      2,
+      2
+    ],
+    "checks": [
+      {
+        "prefix": 2,
+        "query": {
+          "rows": [
+            1007,
+            1022,
+            1007,
+            1015,
+            1022,
+            1021,
+            1015,
+            511,
+            416,
+            432,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "I",
+          "stream": [
+            "J",
+            "T",
+            "S",
+            "Z",
+            "J",
+            "I",
+            "S",
+            "L",
+            "O",
+            "Z",
+            "T",
+            "I",
+            "S",
+            "O",
+            "L",
+            "Z",
+            "T"
+          ],
+          "g": 8,
+          "cap": 11,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 2747191,
+        "route": null,
+        "tests": [
+          [
+            11,
+            "PROVED-UNSAT",
+            1423697,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 87,
+    "seed": "2473341362317922246",
+    "arm": "resample",
+    "original": 13,
+    "target": 12,
+    "divergence": 2,
+    "first_loss": [
+      3,
+      3
+    ],
+    "checks": [
+      {
+        "prefix": 2,
+        "query": {
+          "rows": [
+            895,
+            511,
+            895,
+            1015,
+            767,
+            1019,
+            767,
+            1022,
+            120,
+            112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "I",
+          "stream": [
+            "L",
+            "S",
+            "T",
+            "J",
+            "I",
+            "T",
+            "L",
+            "O",
+            "S",
+            "Z",
+            "J",
+            "O",
+            "I",
+            "S",
+            "L",
+            "T"
+          ],
+          "g": 8,
+          "cap": 10,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 22325,
+        "route": [
+          "[CW]",
+          "[Hold, Left, Left, Left, CCW, Left]",
+          "[Right, Right, Right, Right, Rot180]",
+          "[Hold, Left, Left, CCW]",
+          "[Hold, Right, Right, Right, Right, CW]",
+          "[Left, CCW]",
+          "[Right, Right, Right, CCW]",
+          "[Left, Left, Left]",
+          "[Hold, Right, Right, Right, CW, Right]",
+          "[Right, Right, Right, CW]"
+        ],
+        "tests": [
+          [
+            10,
+            "FOUND",
+            13315,
+            1294
+          ]
+        ]
+      },
+      {
+        "prefix": 3,
+        "query": {
+          "rows": [
+            895,
+            511,
+            895,
+            1015,
+            767,
+            1019,
+            767,
+            127,
+            112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "I",
+          "stream": [
+            "S",
+            "T",
+            "J",
+            "I",
+            "T",
+            "L",
+            "O",
+            "S",
+            "Z",
+            "J",
+            "O",
+            "I",
+            "S",
+            "L",
+            "T"
+          ],
+          "g": 7,
+          "cap": 9,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 35737,
+        "route": null,
+        "tests": [
+          [
+            9,
+            "PROVED-UNSAT",
+            31027,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 111,
+    "seed": "17508055463426062808",
+    "arm": "resample",
+    "original": 15,
+    "target": 13,
+    "divergence": 1,
+    "first_loss": [
+      2,
+      2
+    ],
+    "checks": [
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            1019,
+            767,
+            991,
+            1007,
+            959,
+            511,
+            1022,
+            1015,
+            48,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": null,
+          "stream": [
+            "J",
+            "L",
+            "T",
+            "I",
+            "O",
+            "Z",
+            "O",
+            "I",
+            "T",
+            "Z",
+            "L",
+            "J",
+            "S",
+            "J",
+            "L",
+            "O",
+            "T",
+            "I",
+            "Z",
+            "S"
+          ],
+          "g": 8,
+          "cap": 12,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 18289397,
+        "route": null,
+        "tests": [
+          [
+            12,
+            "UNKNOWN",
+            12000001,
+            15
+          ]
+        ]
+      },
+      {
+        "prefix": 2,
+        "query": {
+          "rows": [
+            1019,
+            767,
+            991,
+            1007,
+            959,
+            511,
+            1022,
+            56,
+            28,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "J",
+          "stream": [
+            "T",
+            "I",
+            "O",
+            "Z",
+            "O",
+            "I",
+            "T",
+            "Z",
+            "L",
+            "J",
+            "S",
+            "J",
+            "L",
+            "O",
+            "T",
+            "I",
+            "Z",
+            "S"
+          ],
+          "g": 7,
+          "cap": 11,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 19707788,
+        "route": null,
+        "tests": [
+          [
+            11,
+            "UNKNOWN",
+            12000001,
+            2724
+          ]
+        ]
+      },
+      {
+        "prefix": 3,
+        "query": {
+          "rows": [
+            1019,
+            767,
+            991,
+            1007,
+            959,
+            511,
+            57,
+            31,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "T",
+          "stream": [
+            "I",
+            "O",
+            "Z",
+            "O",
+            "I",
+            "T",
+            "Z",
+            "L",
+            "J",
+            "S",
+            "J",
+            "L",
+            "O",
+            "T",
+            "I",
+            "Z",
+            "S"
+          ],
+          "g": 6,
+          "cap": 10,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 3616185,
+        "route": null,
+        "tests": [
+          [
+            10,
+            "PROVED-UNSAT",
+            3048861,
+            2298
+          ]
+        ]
+      }
+    ],
+    "retry": [
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            1019,
+            767,
+            991,
+            1007,
+            959,
+            511,
+            1022,
+            1015,
+            48,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": null,
+          "stream": [
+            "J",
+            "L",
+            "T",
+            "I",
+            "O",
+            "Z",
+            "O",
+            "I",
+            "T",
+            "Z",
+            "L",
+            "J",
+            "S",
+            "J",
+            "L",
+            "O",
+            "T",
+            "I",
+            "Z",
+            "S"
+          ],
+          "g": 8,
+          "cap": 12,
+          "disable_roof": false,
+          "limit": 12000000,
+          "try_witness": true
+        },
+        "beam_nodes": 1631412,
+        "cpu_us": 1487588,
+        "route": [
+          "[CW, CW, Left, CCW, Left, Rot180, CCW]",
+          "[Hold, Left, SD, CW]",
+          "[CW, CW, Left, CW, Left, Left, Left]",
+          "[Hold, Right, Right, Right, Right, SD, CCW]",
+          "[CW, CW, Right, CW, Right, Rot180]",
+          "[Left, Left, Left]",
+          "[Hold, Right]",
+          "[CW, CW, Right, CW, Right, CCW, Right, Right]",
+          "[Hold, CW, CW, CW]",
+          "[Right, CW, Right, Rot180, CCW]",
+          "[Hold, Right, CW, Rot180, Right, Right, Right, Rot180]",
+          "[Hold, CW, CW, Left, CCW, Left, Rot180, CCW, Left]"
+        ],
+        "tests": [
+          [
+            12,
+            "FOUND",
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "prefix": 2,
+        "query": {
+          "rows": [
+            1019,
+            767,
+            991,
+            1007,
+            959,
+            511,
+            1022,
+            56,
+            28,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "J",
+          "stream": [
+            "T",
+            "I",
+            "O",
+            "Z",
+            "O",
+            "I",
+            "T",
+            "Z",
+            "L",
+            "J",
+            "S",
+            "J",
+            "L",
+            "O",
+            "T",
+            "I",
+            "Z",
+            "S"
+          ],
+          "g": 7,
+          "cap": 11,
+          "disable_roof": false,
+          "limit": 12000000,
+          "try_witness": true
+        },
+        "cpu_us": 9930904,
+        "route": null,
+        "tests": [
+          [
+            11,
+            "PROVED-UNSAT",
+            5829407,
+            2808
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 157,
+    "seed": "8751483991614061662",
+    "arm": "resample",
+    "original": 13,
+    "target": 12,
+    "divergence": 1,
+    "first_loss": [
+      1,
+      1
+    ],
+    "checks": [
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            511,
+            1022,
+            1007,
+            959,
+            1021,
+            895,
+            1021,
+            767,
+            511,
+            24,
+            24,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "I",
+          "stream": [
+            "T",
+            "Z",
+            "L",
+            "S",
+            "J",
+            "L",
+            "S",
+            "T",
+            "J",
+            "Z",
+            "O",
+            "I",
+            "L",
+            "Z",
+            "O",
+            "T",
+            "I"
+          ],
+          "g": 9,
+          "cap": 11,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 26182,
+        "route": null,
+        "tests": [
+          [
+            11,
+            "PROVED-UNSAT",
+            39908,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 160,
+    "seed": "7480206789379197355",
+    "arm": "double",
+    "original": 15,
+    "target": 13,
+    "divergence": 1,
+    "first_loss": [
+      1,
+      1
+    ],
+    "checks": [
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            895,
+            1022,
+            895,
+            991,
+            1015,
+            1022,
+            991,
+            1021,
+            511,
+            192,
+            192,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "Z",
+          "stream": [
+            "L",
+            "S",
+            "T",
+            "I",
+            "J",
+            "O",
+            "L",
+            "Z",
+            "T",
+            "S",
+            "I",
+            "J",
+            "L",
+            "S",
+            "J",
+            "O",
+            "T",
+            "Z",
+            "I"
+          ],
+          "g": 9,
+          "cap": 12,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 3210331,
+        "route": null,
+        "tests": [
+          [
+            12,
+            "PROVED-UNSAT",
+            3075082,
+            2602
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 161,
+    "seed": "18390727302395511641",
+    "arm": "resample",
+    "original": 18,
+    "target": 13,
+    "divergence": 1,
+    "first_loss": [
+      2,
+      2
+    ],
+    "checks": [
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            1019,
+            959,
+            1021,
+            767,
+            1022,
+            959,
+            1022,
+            1019,
+            224,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": null,
+          "stream": [
+            "T",
+            "I",
+            "S",
+            "Z",
+            "J",
+            "O",
+            "T",
+            "J",
+            "I",
+            "O",
+            "S",
+            "L",
+            "Z",
+            "L",
+            "O",
+            "Z",
+            "J",
+            "S",
+            "T",
+            "I",
+            "Z",
+            "J",
+            "S"
+          ],
+          "g": 8,
+          "cap": 12,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 17828745,
+        "route": null,
+        "tests": [
+          [
+            12,
+            "UNKNOWN",
+            12000001,
+            0
+          ]
+        ]
+      },
+      {
+        "prefix": 2,
+        "query": {
+          "rows": [
+            1019,
+            959,
+            1021,
+            767,
+            1022,
+            959,
+            1022,
+            230,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": null,
+          "stream": [
+            "I",
+            "S",
+            "Z",
+            "J",
+            "O",
+            "T",
+            "J",
+            "I",
+            "O",
+            "S",
+            "L",
+            "Z",
+            "L",
+            "O",
+            "Z",
+            "J",
+            "S",
+            "T",
+            "I",
+            "Z",
+            "J",
+            "S"
+          ],
+          "g": 7,
+          "cap": 11,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 5836598,
+        "route": null,
+        "tests": [
+          [
+            11,
+            "PROVED-UNSAT",
+            4111608,
+            0
+          ]
+        ]
+      }
+    ],
+    "retry": [
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            1019,
+            959,
+            1021,
+            767,
+            1022,
+            959,
+            1022,
+            1019,
+            224,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": null,
+          "stream": [
+            "T",
+            "I",
+            "S",
+            "Z",
+            "J",
+            "O",
+            "T",
+            "J",
+            "I",
+            "O",
+            "S",
+            "L",
+            "Z",
+            "L",
+            "O",
+            "Z",
+            "J",
+            "S",
+            "T",
+            "I",
+            "Z",
+            "J",
+            "S"
+          ],
+          "g": 8,
+          "cap": 12,
+          "disable_roof": false,
+          "limit": 12000000,
+          "try_witness": true
+        },
+        "cpu_us": 13589914,
+        "route": [
+          "[Right, Right, Right, CCW]",
+          "[Left, Left, CCW]",
+          "[Hold, Left, Left, Left, CCW]",
+          "[Right, Right, Right, Right, CCW, Right]",
+          "[Left]",
+          "[Hold, Right, Right, SD, CCW]",
+          "[Left, Left, Left, CW, Left]",
+          "[Right, Right, Right, CW]",
+          "[Left]",
+          "[Left, Left, Left, CCW]",
+          "[Hold, Right, Right, CCW]",
+          "[Hold, Left, Left, CCW]"
+        ],
+        "tests": [
+          [
+            12,
+            "FOUND",
+            7684995,
+            1103
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 165,
+    "seed": "9854576927545271301",
+    "arm": "resample",
+    "original": 14,
+    "target": 13,
+    "divergence": 2,
+    "first_loss": [
+      2,
+      2
+    ],
+    "checks": [
+      {
+        "prefix": 2,
+        "query": {
+          "rows": [
+            991,
+            767,
+            1015,
+            511,
+            1015,
+            1021,
+            1019,
+            1015,
+            967,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "J",
+          "stream": [
+            "O",
+            "L",
+            "Z",
+            "S",
+            "T",
+            "O",
+            "J",
+            "Z",
+            "L",
+            "S",
+            "I",
+            "T",
+            "I",
+            "Z",
+            "S",
+            "O",
+            "J"
+          ],
+          "g": 8,
+          "cap": 11,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 269954,
+        "route": null,
+        "tests": [
+          [
+            11,
+            "PROVED-UNSAT",
+            330849,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 188,
+    "seed": "14907267089702392341",
+    "arm": "double",
+    "original": 15,
+    "target": 13,
+    "divergence": 4,
+    "first_loss": [
+      4,
+      4
+    ],
+    "checks": [
+      {
+        "prefix": 4,
+        "query": {
+          "rows": [
+            1022,
+            767,
+            1015,
+            895,
+            1007,
+            895,
+            511,
+            509,
+            57,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "S",
+          "stream": [
+            "L",
+            "T",
+            "I",
+            "O",
+            "L",
+            "T",
+            "J",
+            "S",
+            "Z",
+            "J",
+            "T",
+            "I",
+            "L",
+            "O",
+            "S",
+            "Z"
+          ],
+          "g": 7,
+          "cap": 9,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 3672,
+        "route": null,
+        "tests": [
+          [
+            9,
+            "PROVED-UNSAT",
+            6942,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 205,
+    "seed": "2592454512313908985",
+    "arm": "resample",
+    "original": 13,
+    "target": 12,
+    "divergence": 1,
+    "first_loss": [
+      1,
+      1
+    ],
+    "checks": [
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            1007,
+            991,
+            767,
+            1015,
+            1022,
+            991,
+            1015,
+            895,
+            512,
+            512,
+            512,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": null,
+          "stream": [
+            "S",
+            "Z",
+            "J",
+            "L",
+            "T",
+            "O",
+            "S",
+            "T",
+            "L",
+            "J",
+            "Z",
+            "I",
+            "O",
+            "S",
+            "O",
+            "J",
+            "I",
+            "Z"
+          ],
+          "g": 8,
+          "cap": 11,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 5654406,
+        "route": null,
+        "tests": [
+          [
+            11,
+            "PROVED-UNSAT",
+            4170031,
+            22430
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 228,
+    "seed": "287307323756389769",
+    "arm": "resample",
+    "original": 16,
+    "target": 13,
+    "divergence": 1,
+    "first_loss": [
+      1,
+      1
+    ],
+    "checks": [
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            511,
+            1007,
+            991,
+            959,
+            1007,
+            1019,
+            959,
+            1007,
+            511,
+            7,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": null,
+          "stream": [
+            "L",
+            "O",
+            "S",
+            "I",
+            "T",
+            "Z",
+            "J",
+            "T",
+            "S",
+            "O",
+            "I",
+            "L",
+            "Z",
+            "S",
+            "O",
+            "T",
+            "I",
+            "J",
+            "L",
+            "Z",
+            "Z"
+          ],
+          "g": 9,
+          "cap": 12,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 1156964,
+        "route": null,
+        "tests": [
+          [
+            12,
+            "PROVED-UNSAT",
+            1281477,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 254,
+    "seed": "7093507289901345813",
+    "arm": "resample",
+    "original": 12,
+    "target": 11,
+    "divergence": 2,
+    "first_loss": [
+      2,
+      2
+    ],
+    "checks": [
+      {
+        "prefix": 2,
+        "query": {
+          "rows": [
+            959,
+            1019,
+            959,
+            1021,
+            991,
+            511,
+            767,
+            959,
+            1015,
+            7,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "S",
+          "stream": [
+            "L",
+            "J",
+            "T",
+            "I",
+            "S",
+            "L",
+            "T",
+            "J",
+            "I",
+            "Z",
+            "O",
+            "S",
+            "Z",
+            "I",
+            "L"
+          ],
+          "g": 9,
+          "cap": 9,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 0,
+        "route": null,
+        "tests": [
+          [
+            9,
+            "PROVED-UNSAT",
+            57,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 304,
+    "seed": "5214834227744180450",
+    "arm": "double",
+    "original": 16,
+    "target": 13,
+    "divergence": 1,
+    "first_loss": [
+      1,
+      1
+    ],
+    "checks": [
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            1021,
+            767,
+            895,
+            991,
+            1007,
+            1021,
+            959,
+            895,
+            1007,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "Z",
+          "stream": [
+            "T",
+            "O",
+            "J",
+            "L",
+            "S",
+            "I",
+            "S",
+            "J",
+            "T",
+            "L",
+            "Z",
+            "O",
+            "J",
+            "O",
+            "T",
+            "I",
+            "Z",
+            "S",
+            "L",
+            "L"
+          ],
+          "g": 9,
+          "cap": 12,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 1970466,
+        "route": null,
+        "tests": [
+          [
+            12,
+            "PROVED-UNSAT",
+            1144275,
+            21715
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 313,
+    "seed": "15471677849370853832",
+    "arm": "resample",
+    "original": 15,
+    "target": 13,
+    "divergence": 1,
+    "first_loss": [
+      1,
+      1
+    ],
+    "checks": [
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            1007,
+            1015,
+            991,
+            1007,
+            895,
+            991,
+            767,
+            1021,
+            64,
+            96,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "S",
+          "stream": [
+            "I",
+            "T",
+            "O",
+            "Z",
+            "J",
+            "O",
+            "T",
+            "I",
+            "L",
+            "S",
+            "J",
+            "Z",
+            "T",
+            "J",
+            "Z",
+            "I",
+            "S",
+            "L",
+            "O"
+          ],
+          "g": 8,
+          "cap": 12,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 19566935,
+        "route": null,
+        "tests": [
+          [
+            12,
+            "UNKNOWN",
+            12000001,
+            0
+          ]
+        ]
+      },
+      {
+        "prefix": 2,
+        "query": {
+          "rows": [
+            1007,
+            1015,
+            991,
+            1007,
+            895,
+            991,
+            767,
+            67,
+            97,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "I",
+          "stream": [
+            "T",
+            "O",
+            "Z",
+            "J",
+            "O",
+            "T",
+            "I",
+            "L",
+            "S",
+            "J",
+            "Z",
+            "T",
+            "J",
+            "Z",
+            "I",
+            "S",
+            "L",
+            "O"
+          ],
+          "g": 7,
+          "cap": 11,
+          "disable_roof": true,
+          "limit": 12000000
+        },
+        "cpu_us": 11993247,
+        "route": null,
+        "tests": [
+          [
+            11,
+            "PROVED-UNSAT",
+            8091145,
+            0
+          ]
+        ]
+      }
+    ],
+    "retry": [
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            1007,
+            1015,
+            991,
+            1007,
+            895,
+            991,
+            767,
+            1021,
+            64,
+            96,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "S",
+          "stream": [
+            "I",
+            "T",
+            "O",
+            "Z",
+            "J",
+            "O",
+            "T",
+            "I",
+            "L",
+            "S",
+            "J",
+            "Z",
+            "T",
+            "J",
+            "Z",
+            "I",
+            "S",
+            "L",
+            "O"
+          ],
+          "g": 8,
+          "cap": 12,
+          "disable_roof": false,
+          "limit": 12000000,
+          "try_witness": true
+        },
+        "cpu_us": 19014438,
+        "route": null,
+        "tests": [
+          [
+            12,
+            "UNKNOWN",
+            12000001,
+            0
+          ]
+        ]
+      },
+      {
+        "prefix": 1,
+        "query": {
+          "rows": [
+            1007,
+            1015,
+            991,
+            1007,
+            895,
+            991,
+            767,
+            1021,
+            64,
+            96,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hold": "S",
+          "stream": [
+            "I",
+            "T",
+            "O",
+            "Z",
+            "J",
+            "O",
+            "T",
+            "I",
+            "L",
+            "S",
+            "J",
+            "Z",
+            "T",
+            "J",
+            "Z",
+            "I",
+            "S",
+            "L",
+            "O"
+          ],
+          "g": 8,
+          "cap": 12,
+          "disable_roof": false,
+          "limit": 28500000,
+          "try_witness": false
+        },
+        "cpu_us": 48430865,
+        "route": null,
+        "tests": [
+          [
+            12,
+            "PROVED-UNSAT",
+            18219815,
+            0
+          ]
+        ]
+      }
+    ]
+  }
+]

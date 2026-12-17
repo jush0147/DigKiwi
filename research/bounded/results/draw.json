@@ -1,0 +1,14 @@
+{
+  "commit": "22954253ea46c8ee4dbcd9284e5d004de96af1d1",
+  "binaries": {
+    "blind": "eb3d341c30f11bdc190410f00706e8c09bfb50b8cfbda240512443392cd1decc",
+    "split": "9ce28a539d328123ee9b8ecd0ebe26de0eb51d40dc2f7a8439534d6274635b4c"
+  },
+  "sessions": 60,
+  "starts": 5,
+  "groups": 16,
+  "particles": 56,
+  "tilt": 1.65,
+  "key": "a693fc8967d31ce8262af10078f752f288831d2862017d4e720f231b4b39f272",
+  "utc": "2026-12-17T00:28:25.517625+00:00"
+}

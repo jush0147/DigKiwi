@@ -1,0 +1,46 @@
+name: Astra real preview 9L comparison
+on:
+  push:
+    branches: [research/astra-codex-local-experts]
+    paths: [.github/workflows/astra-real-preview.yml]
+permissions:
+  contents: read
+jobs:
+  race:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.75.0
+      - run: RUSTFLAGS='-C target-cpu=x86-64-v3' cargo build --locked --release -p blockfish --features block-stacker,zero-profile --example astra_9l
+      - run: python3 research/real_preview/fresh.py target/release/examples ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview-${{ matrix.shard }}
+          path: research/real_preview/fresh/*.gz
+  archive:
+    needs: race
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: preview-*
+          merge-multiple: true
+          path: research/real_preview/fresh
+      - run: |
+          gzip -t research/real_preview/fresh/*.gz
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/real_preview/fresh
+          git commit -m 'Archive real preview 9L paired races'
+          git push origin HEAD:refs/heads/research/astra-codex-local-experts

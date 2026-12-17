@@ -1,0 +1,349 @@
+index,turn,remaining,certified,target,status,recheck,label,witnesses,best_fixed,v1,v2
+1,1,9,False,15,UNKNOWN,,match,visible v2,15,base,base
+4,3,8,False,15,UNKNOWN,,unknown,,,base,base
+5,1,9,False,15,FOUND,,match,offline visible,15,base,base
+10,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+14,1,9,True,13,UNKNOWN,,unknown,,,base,base
+17,1,9,False,15,UNKNOWN,,unknown,,,base,other
+19,1,9,False,16,FOUND,,match,offline v2,16,base,base
+20,1,9,False,16,UNKNOWN,,unknown,,,base,base
+22,2,9,True,11,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+23,1,9,False,14,UNKNOWN,,unknown,,,base,base
+26,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+29,1,9,False,15,UNKNOWN,,unknown,,,other,other
+31,2,8,True,12,FOUND,,match,offline,12,base,base
+34,1,9,False,15,UNKNOWN,,unknown,,,base,base
+36,1,9,False,14,UNKNOWN,,unknown,,,base,base
+37,1,9,False,15,UNKNOWN,,unknown,,,base,base
+39,1,9,False,15,FOUND,,match,offline visible,14,base,base
+42,6,7,False,15,PROVED-UNSAT,PROVED-UNSAT,excluded,,,earlier,earlier
+48,1,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+51,5,6,False,14,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,demo
+53,2,9,False,14,PROVED-UNSAT,UNKNOWN,excluded,,,base,earlier
+55,1,9,True,13,UNKNOWN,,unknown,,,base,base
+57,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+59,1,9,False,14,UNKNOWN,,match,visible,14,base,base
+61,2,9,False,14,FOUND,,match,offline,14,base,base
+63,2,8,False,14,PROVED-UNSAT,UNKNOWN,excluded,,,demo,demo
+67,2,8,False,14,UNKNOWN,,unknown,,,base,earlier
+70,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,other,base
+71,1,9,True,13,FOUND,,match,offline visible v2,13,base,base
+72,1,9,False,15,UNKNOWN,,unknown,,,base,base
+74,1,9,True,13,FOUND,,match,offline,13,base,base
+80,1,9,False,15,FOUND,,match,offline,15,other,base
+81,1,9,False,14,UNKNOWN,,unknown,,,base,base
+82,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+84,1,9,False,15,FOUND,,match,offline visible,15,base,base
+86,1,9,True,13,UNKNOWN,,unknown,,,base,base
+90,1,9,False,17,FOUND,,match,offline visible v1,17,base,demo
+92,1,9,True,13,UNKNOWN,,unknown,,,base,base
+93,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+96,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+98,1,9,False,14,UNKNOWN,,match,visible,14,base,base
+99,2,8,False,14,UNKNOWN,,unknown,,,demo,earlier
+100,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+101,3,8,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+104,1,9,True,13,UNKNOWN,,unknown,,,demo,demo
+105,1,9,False,14,UNKNOWN,,unknown,,,base,base
+106,1,9,True,13,UNKNOWN,,unknown,,,base,base
+107,2,8,False,17,UNKNOWN,,unknown,,,base,base
+108,1,9,False,16,FOUND,,match,offline visible,16,base,base
+109,1,9,True,13,PROVED-UNSAT,UNKNOWN,excluded,,,base,base
+112,1,9,True,13,UNKNOWN,,unknown,,,base,base
+113,1,9,False,14,FOUND,,match,offline visible,14,base,base
+114,1,9,True,13,UNKNOWN,,unknown,,,base,base
+116,1,9,True,13,UNKNOWN,,unknown,,,base,base
+129,1,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+131,1,9,False,14,FOUND,,match,offline,14,base,base
+132,1,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+134,2,8,False,14,FOUND,,match,offline,13,other,other
+135,2,8,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,other
+136,1,9,True,13,UNKNOWN,,unknown,,,base,base
+137,1,9,False,15,FOUND,,match,offline visible,15,base,base
+141,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,other
+143,1,9,False,15,UNKNOWN,,unknown,,,base,base
+144,1,9,False,15,UNKNOWN,,unknown,,,base,other
+146,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+149,1,9,False,15,UNKNOWN,,match,visible,15,other,base
+150,1,9,True,13,FOUND,,match,offline visible,13,other,other
+153,1,9,False,15,UNKNOWN,,unknown,,,base,base
+157,2,8,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+159,2,8,True,12,FOUND,,match,offline,12,base,base
+160,2,9,False,15,UNKNOWN,,unknown,,,earlier,earlier
+163,1,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+164,1,9,False,14,UNKNOWN,,match,visible,14,base,base
+167,1,9,False,14,UNKNOWN,,unknown,,,base,base
+168,2,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+170,2,9,False,14,FOUND,,match,offline,14,other,base
+171,1,9,False,15,FOUND,,match,offline,14,base,base
+172,3,8,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+175,1,9,False,15,UNKNOWN,,unknown,,,base,base
+176,2,8,True,13,PROVED-UNSAT,UNKNOWN,excluded,,,base,base
+179,1,9,False,14,UNKNOWN,,unknown,,,base,base
+181,1,9,False,15,FOUND,,match,offline visible,15,base,base
+185,2,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+192,1,9,False,14,FOUND,,match,offline visible,14,base,base
+199,5,7,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+201,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+209,1,9,False,16,UNKNOWN,,unknown,,,other,other
+211,1,9,False,15,UNKNOWN,,unknown,,,other,base
+212,1,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+213,1,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,other,base
+215,1,9,False,15,UNKNOWN,,unknown,,,base,base
+217,1,9,False,14,UNKNOWN,,unknown,,,base,base
+218,1,9,True,11,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,demo
+219,1,9,True,13,UNKNOWN,,match,visible,13,base,base
+224,1,9,False,15,FOUND,,match,offline visible,15,base,base
+225,1,9,False,15,FOUND,,match,offline,15,base,other
+228,1,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+232,1,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+235,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+236,1,9,True,13,UNKNOWN,,unknown,,,base,base
+237,1,9,False,15,UNKNOWN,,match,visible v1,15,base,base
+239,2,8,False,14,UNKNOWN,,unknown,,,base,base
+240,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+243,4,8,False,16,UNKNOWN,,unknown,,,base,base
+248,1,9,False,15,UNKNOWN,,unknown,,,base,other
+249,2,9,False,15,UNKNOWN,,unknown,,,base,base
+250,1,9,False,16,UNKNOWN,,unknown,,,base,base
+252,8,5,True,14,PROVED-UNSAT,PROVED-UNSAT,excluded,,,demo,demo
+256,1,9,False,15,FOUND,,match,offline,15,demo,demo
+257,1,9,False,18,UNKNOWN,,match,visible,18,base,base
+260,1,9,False,15,FOUND,,match,offline visible v2,15,base,base
+261,1,9,True,13,FOUND,,match,offline,13,base,base
+262,1,9,False,14,UNKNOWN,,unknown,,,base,base
+264,1,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+265,1,9,False,14,UNKNOWN,,match,visible,14,base,base
+267,1,9,False,14,UNKNOWN,,unknown,,,base,base
+270,1,9,False,14,UNKNOWN,,unknown,,,base,base
+271,2,8,False,14,UNKNOWN,,unknown,,,base,earlier
+272,2,8,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+273,3,8,True,13,FOUND,,match,offline,13,base,base
+278,1,9,False,14,UNKNOWN,,unknown,,,base,base
+281,2,8,False,15,UNKNOWN,,unknown,,,base,base
+282,2,8,False,14,FOUND,,match,offline,13,base,base
+283,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+289,1,9,False,14,UNKNOWN,,unknown,,,base,base
+290,1,9,False,14,FOUND,,match,offline visible,14,base,base
+292,2,9,False,15,FOUND,,match,offline v2,15,base,base
+295,1,9,False,14,FOUND,,match,offline visible,13,base,base
+296,1,9,False,15,UNKNOWN,,unknown,,,other,base
+297,2,8,False,14,UNKNOWN,,unknown,,,base,base
+299,1,9,False,13,UNKNOWN,,unknown,,,base,base
+301,1,9,True,13,PROVED-UNSAT,UNKNOWN,excluded,,,other,other
+302,2,8,False,15,FOUND,,match,offline,15,base,base
+305,1,9,False,15,UNKNOWN,,unknown,,,base,base
+307,1,9,False,14,UNKNOWN,,unknown,,,base,base
+310,1,9,False,16,FOUND,,match,offline,16,base,base
+316,1,9,False,15,UNKNOWN,,unknown,,,base,other
+319,1,9,False,15,UNKNOWN,,unknown,,,base,base
+320,1,9,True,13,FOUND,,match,offline visible,13,base,base
+321,1,9,False,14,UNKNOWN,,match,visible v1 v2,14,base,base
+323,1,9,False,16,UNKNOWN,,unknown,,,base,other
+325,1,9,False,14,FOUND,,match,offline visible v2,14,base,base
+326,1,9,False,14,FOUND,,match,offline visible,14,base,base
+327,1,9,False,16,UNKNOWN,,unknown,,,base,base
+328,4,8,False,15,PROVED-UNSAT,PROVED-UNSAT,excluded,,,earlier,demo
+333,1,9,False,15,UNKNOWN,,unknown,,,base,demo
+340,1,9,False,13,UNKNOWN,,unknown,,,base,demo
+341,1,9,False,14,UNKNOWN,,unknown,,,demo,demo
+344,1,9,False,15,FOUND,,match,offline visible,15,base,base
+345,2,9,True,14,FOUND,,match,offline,14,base,base
+348,1,9,False,15,FOUND,,match,offline,15,base,base
+351,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+352,9,3,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,earlier,base
+353,2,9,False,14,UNKNOWN,,unknown,,,base,base
+354,1,9,False,14,FOUND,,match,offline visible,14,base,base
+355,1,9,False,14,FOUND,,match,offline,14,base,base
+358,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,other,base
+359,1,9,False,14,FOUND,,match,offline visible,14,base,base
+361,2,8,False,15,UNKNOWN,,unknown,,,base,demo
+365,1,9,True,13,UNKNOWN,,unknown,,,base,base
+366,1,9,False,16,UNKNOWN,,unknown,,,base,base
+368,1,9,False,14,FOUND,,match,offline,14,base,base
+370,3,8,True,13,PROVED-UNSAT,UNKNOWN,excluded,,,base,base
+371,1,9,False,15,FOUND,,match,offline visible,15,base,demo
+374,1,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+376,2,9,False,14,UNKNOWN,,unknown,,,other,base
+377,1,9,False,15,FOUND,,match,offline visible,15,base,base
+379,1,9,False,14,UNKNOWN,,match,visible,14,base,base
+384,1,9,False,14,UNKNOWN,,unknown,,,base,base
+386,1,9,False,16,UNKNOWN,,match,visible,16,base,other
+389,2,8,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+390,1,9,False,14,UNKNOWN,,unknown,,,base,base
+391,1,9,False,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+393,2,8,False,14,UNKNOWN,,unknown,,,base,base
+394,1,9,False,14,FOUND,,match,offline,13,base,base
+396,1,9,False,14,UNKNOWN,,unknown,,,base,demo
+399,3,8,False,14,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,demo
+402,3,8,False,14,PROVED-UNSAT,PROVED-UNSAT,excluded,,,other,earlier
+403,1,9,False,15,FOUND,,match,offline,14,base,base
+407,1,9,False,15,UNKNOWN,,match,visible v2,15,base,base
+411,2,8,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,demo
+415,1,9,False,14,UNKNOWN,,unknown,,,base,base
+418,2,8,False,14,UNKNOWN,,unknown,,,base,base
+419,2,8,False,14,PROVED-UNSAT,UNKNOWN,excluded,,,base,base
+427,7,6,False,15,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+431,1,9,False,14,UNKNOWN,,unknown,,,base,base
+437,2,9,False,14,PROVED-UNSAT,PROVED-UNSAT,excluded,,,demo,demo
+440,1,9,False,14,UNKNOWN,,unknown,,,base,base
+442,1,9,True,13,PROVED-UNSAT,UNKNOWN,excluded,,,base,base
+445,1,9,False,15,UNKNOWN,,unknown,,,base,base
+447,1,9,True,13,UNKNOWN,,match,visible,13,base,base
+452,2,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,other,base
+453,1,9,True,13,FOUND,,match,offline visible,13,base,base
+454,1,9,True,13,UNKNOWN,,match,visible v1 v2,13,base,base
+456,1,9,False,15,FOUND,,match,offline visible,15,base,base
+459,1,9,False,15,UNKNOWN,,match,visible,15,other,other
+462,1,9,True,11,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+469,1,9,False,15,UNKNOWN,,unknown,,,base,base
+470,1,9,False,15,UNKNOWN,,unknown,,,base,other
+471,6,6,False,14,PROVED-UNSAT,PROVED-UNSAT,excluded,,,earlier,earlier
+472,1,9,False,15,FOUND,,match,offline visible,15,base,base
+473,1,9,True,11,FOUND,,match,offline visible,11,base,base
+476,2,9,False,15,UNKNOWN,,unknown,,,base,demo
+478,1,9,False,14,UNKNOWN,,unknown,,,demo,demo
+480,7,6,False,15,PROVED-UNSAT,PROVED-UNSAT,excluded,,,earlier,earlier
+482,1,9,True,13,UNKNOWN,,unknown,,,base,base
+484,1,9,False,15,FOUND,,match,offline visible,15,base,base
+486,1,9,True,13,UNKNOWN,,unknown,,,base,base
+489,1,9,False,15,UNKNOWN,,unknown,,,base,base
+490,1,9,False,15,FOUND,,match,offline,15,base,base
+491,1,9,False,15,UNKNOWN,,unknown,,,base,base
+492,1,9,False,14,FOUND,,match,offline,14,base,base
+496,1,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+499,1,9,False,13,FOUND,,match,offline visible,12,base,base
+501,1,9,True,13,UNKNOWN,,unknown,,,base,base
+503,1,9,False,15,UNKNOWN,,unknown,,,base,base
+505,1,9,False,14,UNKNOWN,,unknown,,,base,base
+507,2,8,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+509,1,9,False,15,FOUND,,match,offline,15,base,base
+515,1,9,False,14,UNKNOWN,,unknown,,,base,demo
+519,1,9,False,14,FOUND,,match,offline,14,base,base
+520,1,9,False,14,UNKNOWN,,unknown,,,base,base
+521,1,9,False,14,UNKNOWN,,match,visible,14,base,base
+522,2,8,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+523,2,9,False,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+524,1,9,False,17,FOUND,,match,offline visible,17,other,other
+526,1,9,True,13,FOUND,,match,offline visible,13,base,base
+528,1,9,False,15,UNKNOWN,,unknown,,,base,base
+530,1,9,False,16,UNKNOWN,,unknown,,,base,base
+533,2,8,True,13,PROVED-UNSAT,UNKNOWN,excluded,,,demo,demo
+537,2,8,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,other
+538,1,9,False,16,UNKNOWN,,unknown,,,base,other
+540,2,9,False,15,UNKNOWN,,unknown,,,earlier,earlier
+541,1,9,False,17,UNKNOWN,,unknown,,,base,base
+543,1,9,False,14,UNKNOWN,,unknown,,,base,base
+544,1,9,False,14,FOUND,,match,offline visible,14,base,base
+546,1,9,False,15,FOUND,,match,offline,15,other,other
+547,1,9,False,14,FOUND,,match,offline,13,base,base
+548,1,9,True,13,UNKNOWN,,unknown,,,base,base
+549,1,9,True,13,FOUND,,match,offline,13,other,base
+551,1,9,False,14,UNKNOWN,,unknown,,,base,base
+552,1,9,False,15,UNKNOWN,,unknown,,,base,base
+558,1,9,True,13,FOUND,,match,offline visible,13,base,base
+559,1,9,False,14,FOUND,,match,offline visible,14,base,base
+560,1,9,False,14,UNKNOWN,,unknown,,,base,base
+562,1,9,True,13,PROVED-UNSAT,UNKNOWN,excluded,,,other,other
+565,1,9,False,14,UNKNOWN,,unknown,,,base,base
+567,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,other
+570,1,9,False,15,UNKNOWN,,unknown,,,base,base
+572,1,9,False,14,UNKNOWN,,unknown,,,base,base
+573,1,9,False,15,FOUND,,match,offline,15,base,base
+574,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+575,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+579,1,9,False,15,FOUND,,match,offline,15,base,base
+582,2,8,False,14,FOUND,,match,offline v2,14,base,base
+584,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+585,1,9,False,14,UNKNOWN,,match,visible,14,base,base
+586,1,9,False,15,FOUND,,match,offline,13,base,base
+594,1,9,True,13,PROVED-UNSAT,UNKNOWN,excluded,,,base,demo
+595,2,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,other,base
+596,1,9,False,14,UNKNOWN,,unknown,,,base,base
+600,1,9,False,16,UNKNOWN,,unknown,,,base,base
+604,2,8,False,14,FOUND,,match,offline,14,demo,demo
+612,1,9,False,14,UNKNOWN,,unknown,,,other,other
+615,1,9,True,13,FOUND,,match,offline visible,13,base,base
+617,1,9,False,14,UNKNOWN,,unknown,,,base,base
+620,1,9,True,13,FOUND,,match,offline visible,13,other,other
+621,1,9,False,14,UNKNOWN,,unknown,,,base,other
+624,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,demo,demo
+628,2,8,False,14,UNKNOWN,,unknown,,,base,base
+629,3,9,True,13,FOUND,,match,offline,13,base,earlier
+630,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+632,1,9,True,13,FOUND,,match,offline,13,base,base
+633,1,9,False,15,UNKNOWN,,unknown,,,other,other
+637,1,9,True,13,UNKNOWN,,unknown,,,other,base
+640,1,9,False,14,UNKNOWN,,unknown,,,base,base
+641,1,9,False,14,UNKNOWN,,unknown,,,base,other
+644,1,9,True,13,PROVED-UNSAT,UNKNOWN,excluded,,,base,base
+648,1,9,False,15,UNKNOWN,,unknown,,,base,base
+651,6,7,False,15,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+652,1,9,False,14,UNKNOWN,,unknown,,,base,other
+657,2,8,False,14,UNKNOWN,,unknown,,,base,other
+658,1,9,False,14,UNKNOWN,,unknown,,,base,demo
+661,1,9,True,13,PROVED-UNSAT,UNKNOWN,excluded,,,base,base
+662,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+663,2,9,False,15,FOUND,,match,offline,15,base,base
+664,1,9,False,13,FOUND,,match,offline visible,13,base,base
+671,2,9,False,15,UNKNOWN,,unknown,,,base,base
+674,1,9,False,16,UNKNOWN,,unknown,,,base,other
+675,1,9,False,15,FOUND,,match,offline visible v2,15,base,base
+676,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+677,1,9,False,14,UNKNOWN,,unknown,,,base,base
+680,2,8,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+681,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+683,1,9,False,16,UNKNOWN,,unknown,,,base,base
+684,5,8,False,14,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+688,1,9,False,14,UNKNOWN,,unknown,,,base,base
+690,1,9,False,15,UNKNOWN,,unknown,,,base,base
+692,1,9,False,15,FOUND,,match,offline visible,15,base,base
+694,2,9,True,14,UNKNOWN,,unknown,,,base,base
+695,1,9,False,14,FOUND,,match,offline visible v1 v2,14,base,base
+698,1,9,False,15,FOUND,,match,offline visible,15,base,base
+700,2,8,True,11,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+701,1,9,False,15,UNKNOWN,,unknown,,,base,base
+702,1,9,False,15,FOUND,,match,offline,15,base,base
+704,6,7,False,15,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+711,1,9,False,15,FOUND,,match,offline,15,base,base
+717,1,9,False,14,FOUND,,match,offline visible,14,base,base
+720,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+722,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+724,6,7,False,15,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+725,2,8,False,15,UNKNOWN,,unknown,,,base,base
+727,1,9,False,14,UNKNOWN,,unknown,,,other,other
+730,1,9,False,17,UNKNOWN,,unknown,,,other,other
+732,1,9,False,14,UNKNOWN,,unknown,,,base,base
+733,2,8,True,11,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+734,1,9,False,15,UNKNOWN,,unknown,,,other,other
+736,1,9,False,14,UNKNOWN,,match,visible,14,base,base
+738,1,9,False,13,FOUND,,match,offline,13,base,base
+739,1,9,False,13,FOUND,,match,offline visible,13,base,base
+740,1,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+741,2,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+742,1,9,True,14,UNKNOWN,,unknown,,,base,base
+744,1,9,False,16,UNKNOWN,,unknown,,,other,base
+745,1,9,False,16,UNKNOWN,,unknown,,,base,base
+747,2,8,False,15,UNKNOWN,,unknown,,,base,base
+749,1,9,False,15,FOUND,,match,offline visible,15,demo,base
+751,1,9,False,14,UNKNOWN,,unknown,,,other,other
+753,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+754,2,8,False,14,UNKNOWN,,unknown,,,base,base
+757,2,8,True,13,UNKNOWN,,unknown,,,base,base
+759,1,9,False,15,FOUND,,match,offline,15,base,other
+760,5,7,False,14,PROVED-UNSAT,PROVED-UNSAT,excluded,,,earlier,earlier
+761,2,8,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+762,3,8,False,15,UNKNOWN,,unknown,,,base,base
+771,1,9,False,15,UNKNOWN,,match,visible,15,base,base
+775,1,9,False,16,FOUND,,match,offline visible,15,base,base
+776,1,9,False,15,UNKNOWN,,unknown,,,base,base
+779,1,9,True,13,UNKNOWN,,unknown,,,base,base
+781,1,9,True,12,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+783,1,9,True,13,UNKNOWN,,unknown,,,base,base
+785,4,7,False,15,UNKNOWN,,unknown,,,base,base
+787,2,8,False,14,UNKNOWN,,unknown,,,base,base
+788,1,9,False,15,FOUND,,match,offline,15,base,other
+791,1,9,True,13,PROVED-UNSAT,PROVED-UNSAT,excluded,,,base,base
+796,2,9,False,15,UNKNOWN,,unknown,,,earlier,base
+797,1,9,False,14,UNKNOWN,,unknown,,,base,base
+799,1,9,False,14,FOUND,,match,offline visible,14,base,base

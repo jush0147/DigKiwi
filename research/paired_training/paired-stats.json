@@ -1,0 +1,38 @@
+{
+  "delta_mean": 0.035,
+  "paired_bootstrap_95": [
+    -0.055,
+    0.125
+  ],
+  "delta_distribution": {
+    "-3": 1,
+    "-2": 5,
+    "-1": 7,
+    "0": 167,
+    "1": 14,
+    "2": 5,
+    "3": 1
+  },
+  "first_changed_lock_by_garbage_before_lock": {
+    "9": 33,
+    "same observed path": 126,
+    "2": 1,
+    "7": 10,
+    "8": 19,
+    "5": 2,
+    "6": 7,
+    "3": 2
+  },
+  "base": {
+    "cpu_per_game": 49.238467225,
+    "cpu_per_lock": 3.418151143700104,
+    "median_peak_kib": 18658.0,
+    "max_peak_kib": 19140
+  },
+  "1000": {
+    "cpu_per_game": 48.494565585000004,
+    "cpu_per_lock": 3.358349417243767,
+    "median_peak_kib": 18424.0,
+    "max_peak_kib": 18932
+  }
+}

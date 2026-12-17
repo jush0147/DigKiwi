@@ -40,6 +40,8 @@ pub fn extract_spatial_features_ex(
     active_bits: &mut [u16; SPARSE_DIM],
     dense: &mut [f32; DENSE_DIM],
 ) -> usize {
+    #[cfg(feature = "zero-profile")]
+    if rem_garbage != u16::from(board.garbage_rows) { super::zero_profile::increment(3, 1); }
     dense.fill(0.0);
     let mut n_act = 0usize;
 
@@ -626,6 +628,8 @@ pub fn extract_spatial_features_ex(
 
     let ex13 = (max_h - 13).max(0);
     dense[0] = rem_garbage as f32;
+    #[cfg(feature = "numeric-probe")]
+    { dense[0] += super::numeric_probe::offset(); }
     dense[1] = g as f32;
     dense[2] = pe_net as f32;
     dense[3] = stack_cells as f32;
@@ -1206,6 +1210,9 @@ pub struct SpatialValueModel {
     pub fast_ready: bool,
     pub active_h1: usize,
     pub active_h2: usize,
+    /// Conservative exact lower bound (in centipieces) of `round((lin + r)*100) - floor(lin*100)`,
+    /// derived dynamically from `b3`, `w3`, and `ReLU6 [0, 6]` in `prepare_fast()`.
+    pub fast_r_min_cp: i64,
 }
 
 impl Default for SpatialValueModel {
@@ -1236,6 +1243,7 @@ impl Default for SpatialValueModel {
             fast_ready: false,
             active_h1: SPATIAL_H1,
             active_h2: SPATIAL_H2,
+            fast_r_min_cp: -502,
         }
     }
 }
@@ -1299,7 +1307,92 @@ impl SpatialValueModel {
         }
         self.active_h1 = ah1;
         self.active_h2 = ah2;
+
+        // Exact mathematical lower bound of r = mlp / (1 + |mlp|/5) given ReLU6 a2 in [0, 6]:
+        // mlp_min = b3 + sum_{w3[k] < 0} 6.0 * w3[k].
+        let mut mlp_min = self.b3;
+        for k in 0..ah2 {
+            let w = self.w3[k];
+            if w < 0.0 {
+                mlp_min += 6.0 * w;
+            }
+        }
+        let r_min = mlp_min / (1.0 + mlp_min.abs() / 5.0);
+        self.fast_r_min_cp = if r_min.is_finite() {
+            // -2 cp safety margin for f32 rounding between floor(lin*100) and round((lin+r)*100)
+            (r_min * 100.0).floor() as i64 - 2
+        } else {
+            i64::MIN / 4
+        };
         self.fast_ready = true;
+    }
+
+    #[inline]
+    pub fn mlp_residual_exact_bound_cp(&self) -> Option<i64> {
+        if self.fast_ready && self.has_mlp && self.fast_r_min_cp > -100_000 {
+            Some(self.fast_r_min_cp)
+        } else {
+            None
+        }
+    }
+
+    /// Evaluates ONLY the MLP residual and adds it to a precomputed `lin`, avoiding duplicate linear pass.
+    #[inline]
+    pub fn predict_mlp_with_lin_extracted(
+        &self,
+        active_bits: &[u16],
+        dense: &[f32; DENSE_DIM],
+        lin: f32,
+    ) -> f32 {
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::prediction(1);
+        debug_assert!(self.fast_ready && self.has_mlp);
+        let ah1 = self.active_h1;
+        let ah2 = self.active_h2;
+        let mut h1 = self.fast_b1;
+
+        for &bit in active_bits {
+            let idx = bit as usize;
+            if self.fast_sparse_active[idx] {
+                let row = &self.w_sparse[idx][..ah1];
+                for h in 0..ah1 {
+                    h1[h] += row[h];
+                }
+            }
+        }
+        for j in 0..DENSE_DIM {
+            if self.fast_dense_active[j] {
+                let xm = dense[j].clamp(self.fast_min_d[j], self.fast_max_d[j]);
+                if xm != 0.0 {
+                    let row = &self.fast_w_dense[j][..ah1];
+                    for h in 0..ah1 {
+                        h1[h] += xm * row[h];
+                    }
+                }
+            }
+        }
+
+        let mut h2 = self.b2;
+        for i in 0..ah1 {
+            let a1 = h1[i];
+            if a1 > 0.0 {
+                let c1 = a1.min(6.0);
+                let row = &self.w2[i][..ah2];
+                for k in 0..ah2 {
+                    h2[k] += c1 * row[k];
+                }
+            }
+        }
+
+        let mut mlp = self.b3;
+        for k in 0..ah2 {
+            let a2 = h2[k];
+            if a2 > 0.0 {
+                mlp += a2.min(6.0) * self.w3[k];
+            }
+        }
+        let mlp_sat = mlp / (1.0 + mlp.abs() / 5.0);
+        lin + mlp_sat
     }
 
     #[inline]
@@ -1308,6 +1401,8 @@ impl SpatialValueModel {
         active_bits: &[u16],
         dense: &[f32; DENSE_DIM],
     ) -> f32 {
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::prediction(2);
         if self.fast_ready && !self.has_mlp {
             return self.predict_linear_extracted(active_bits, dense);
         }
@@ -1397,6 +1492,8 @@ impl SpatialValueModel {
         active_bits: &[u16],
         dense: &[f32; DENSE_DIM],
     ) -> f32 {
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::prediction(0);
         let mut lin = if self.fast_ready { self.fast_lin_bias } else { self.lin_bias };
         for &bit in active_bits {
             lin += self.lin_sparse[bit as usize];
@@ -1663,8 +1760,11 @@ impl SpatialValueModel {
     }
 
     pub fn load_from_file(path: &str) -> std::io::Result<Self> {
-        let f = File::open(path)?;
-        let mut lines = BufReader::new(f).lines();
+        Self::read(BufReader::new(File::open(path)?))
+    }
+
+    pub(crate) fn read(reader: impl BufRead) -> std::io::Result<Self> {
+        let mut lines = reader.lines();
         let header = lines.next().ok_or_else(|| {
             std::io::Error::new(std::io::ErrorKind::UnexpectedEof, "missing header")
         })??;

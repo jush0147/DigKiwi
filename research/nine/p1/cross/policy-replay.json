@@ -1,0 +1,365 @@
+[
+ {
+  "id": "A-40-SII",
+  "locks": 9,
+  "hold": "T",
+  "rows": [
+   ".....SI..I",
+   "......I..I",
+   "......I..I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-40-SIO",
+  "locks": 9,
+  "hold": "O",
+  "rows": [
+   ".....STT.I",
+   "......T..I",
+   ".........I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-40-SIT",
+  "locks": 9,
+  "hold": "T",
+  "rows": [
+   ".....STT.I",
+   "......T..I",
+   ".........I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-40-SIS",
+  "locks": 9,
+  "hold": "S",
+  "rows": [
+   ".....STT.I",
+   "......T..I",
+   ".........I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-40-SIZ",
+  "locks": 9,
+  "hold": "T",
+  "rows": [
+   ".....SZZ.I",
+   ".......Z.I",
+   ".........I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-40-SIJ",
+  "locks": 9,
+  "hold": "T",
+  "rows": [
+   ".....SJ..I",
+   "......JJ.I",
+   ".........I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-40-SIL",
+  "locks": 9,
+  "hold": "T",
+  "rows": [
+   ".....SL..I",
+   ".....LL..I",
+   ".........I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-40-ISI",
+  "locks": 9,
+  "hold": "S",
+  "rows": [
+   "...J.ZI..I",
+   "......I..I",
+   "......I..."
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-40-ISO",
+  "locks": 3,
+  "hold": "Z",
+  "rows": [
+   "GGGGGG.GGG",
+   "GGGGGGGGG.",
+   "GGGG.GGGGG",
+   "GGGGGGG.GG",
+   "GGGGGGGG.G",
+   "T..Z..T...",
+   "T..JJJ....",
+   "...J......"
+  ],
+  "status": "UNSAT",
+  "residual": "fallback"
+ },
+ {
+  "id": "A-40-IST",
+  "locks": 9,
+  "hold": "S",
+  "rows": [
+   "...J.ZTT.I",
+   "......T..I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-40-ISS",
+  "locks": 3,
+  "hold": "Z",
+  "rows": [
+   "GGGGGG.GGG",
+   "GGGGGGGGG.",
+   "GGGG.GGGGG",
+   "GGGGGGG.GG",
+   "GGGGGGGG.G",
+   "T..Z..T...",
+   "T..JJJ....",
+   "...J......"
+  ],
+  "status": "UNSAT",
+  "residual": "fallback"
+ },
+ {
+  "id": "A-40-ISZ",
+  "locks": 9,
+  "hold": "S",
+  "rows": [
+   "...J.ZZZ.I",
+   ".......Z.I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-40-ISJ",
+  "locks": 9,
+  "hold": "S",
+  "rows": [
+   "...J.ZJ..I",
+   "......JJ.I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-40-ISL",
+  "locks": 9,
+  "hold": "S",
+  "rows": [
+   "...J.ZL..I",
+   ".....LL..I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-28-SII",
+  "locks": 9,
+  "hold": "T",
+  "rows": [
+   ".....SI..I",
+   "......I..I",
+   "......I..I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-28-SIO",
+  "locks": 9,
+  "hold": "O",
+  "rows": [
+   ".....STT.I",
+   "......T..I",
+   ".........I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-28-SIT",
+  "locks": 9,
+  "hold": "T",
+  "rows": [
+   ".....STT.I",
+   "......T..I",
+   ".........I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-28-SIS",
+  "locks": 9,
+  "hold": "S",
+  "rows": [
+   ".....STT.I",
+   "......T..I",
+   ".........I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-28-SIZ",
+  "locks": 9,
+  "hold": "T",
+  "rows": [
+   ".....SZZ.I",
+   ".......Z.I",
+   ".........I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-28-SIJ",
+  "locks": 9,
+  "hold": "T",
+  "rows": [
+   ".....SJ..I",
+   "......JJ.I",
+   ".........I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-28-SIL",
+  "locks": 9,
+  "hold": "T",
+  "rows": [
+   ".....SL..I",
+   ".....LL..I",
+   ".........I"
+  ],
+  "status": "FOUND",
+  "residual": "finish"
+ },
+ {
+  "id": "A-28-ISI",
+  "locks": 3,
+  "hold": "T",
+  "rows": [
+   "GGGGGG.GGG",
+   "GGGGGGGGG.",
+   "GGGG.GGGGG",
+   "GGGGGGG.GG",
+   "T..Z.J..ZZ",
+   "T........Z"
+  ],
+  "status": "UNSAT",
+  "residual": "fallback"
+ },
+ {
+  "id": "A-28-ISO",
+  "locks": 3,
+  "hold": "T",
+  "rows": [
+   "GGGGGG.GGG",
+   "GGGGGGGGG.",
+   "GGGG.GGGGG",
+   "GGGGGGG.GG",
+   "T..Z.J..ZZ",
+   "T........Z"
+  ],
+  "status": "UNSAT",
+  "residual": "fallback"
+ },
+ {
+  "id": "A-28-IST",
+  "locks": 3,
+  "hold": "T",
+  "rows": [
+   "GGGGGG.GGG",
+   "GGGGGGGGG.",
+   "GGGG.GGGGG",
+   "GGGGGGG.GG",
+   "T..Z.J..ZZ",
+   "T........Z"
+  ],
+  "status": "UNSAT",
+  "residual": "fallback"
+ },
+ {
+  "id": "A-28-ISS",
+  "locks": 3,
+  "hold": "T",
+  "rows": [
+   "GGGGGG.GGG",
+   "GGGGGGGGG.",
+   "GGGG.GGGGG",
+   "GGGGGGG.GG",
+   "T..Z.J..ZZ",
+   "T........Z"
+  ],
+  "status": "UNSAT",
+  "residual": "fallback"
+ },
+ {
+  "id": "A-28-ISZ",
+  "locks": 3,
+  "hold": "T",
+  "rows": [
+   "GGGGGG.GGG",
+   "GGGGGGGGG.",
+   "GGGG.GGGGG",
+   "GGGGGGG.GG",
+   "T..Z.J..ZZ",
+   "T........Z"
+  ],
+  "status": "UNSAT",
+  "residual": "fallback"
+ },
+ {
+  "id": "A-28-ISJ",
+  "locks": 3,
+  "hold": "T",
+  "rows": [
+   "GGGGGG.GGG",
+   "GGGGGGGGG.",
+   "GGGG.GGGGG",
+   "GGGGGGG.GG",
+   "T..Z.J..ZZ",
+   "T........Z"
+  ],
+  "status": "UNSAT",
+  "residual": "fallback"
+ },
+ {
+  "id": "A-28-ISL",
+  "locks": 3,
+  "hold": "T",
+  "rows": [
+   "GGGGGG.GGG",
+   "GGGGGGGGG.",
+   "GGGG.GGGGG",
+   "GGGGGGG.GG",
+   "T..Z.J..ZZ",
+   "T........Z"
+  ],
+  "status": "UNSAT",
+  "residual": "fallback"
+ }
+]

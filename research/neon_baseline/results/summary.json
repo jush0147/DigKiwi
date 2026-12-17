@@ -1,0 +1,91 @@
+{
+  "kind": "neon-regression-v1",
+  "engine": "1462a11b915f158e1dcd6ebe337dd9105810854e",
+  "original": "22954253ea46c8ee4dbcd9284e5d004de96af1d1",
+  "archive_sha256": "64a03dae548be76ab97afb2980bf85839dea788df413f1b98a93210c7c0218c4",
+  "flux_159": {
+    "seed": "15818451016100473251",
+    "pieces": 159,
+    "cleared": 100,
+    "old_inputs": 1011,
+    "new_inputs": 729,
+    "board_diffs": 0,
+    "placement_diffs": 0,
+    "paths_changed": 119,
+    "rating_changes": [
+      [
+        16,
+        -447,
+        -522
+      ]
+    ]
+  },
+  "corrected": {
+    "flux": {
+      "games": 300,
+      "status": {
+        "limit": 300
+      },
+      "changed_outcomes": 15,
+      "changed_digs": 15,
+      "changed_bound": 13,
+      "changed_choices": 41,
+      "old_inputs": 300986,
+      "new_inputs": 220677,
+      "locks": 48300,
+      "mean": 83.22666666666667,
+      "ge90": 7,
+      "best": 92,
+      "wins": 0,
+      "slow_locks": 32,
+      "sessions": 60,
+      "session_wins": 0,
+      "starts": 300,
+      "full_slots": 299
+    },
+    "kite": {
+      "games": 300,
+      "status": {
+        "limit": 300
+      },
+      "changed_outcomes": 13,
+      "changed_digs": 13,
+      "changed_bound": 11,
+      "changed_choices": 17,
+      "old_inputs": 302775,
+      "new_inputs": 222593,
+      "locks": 48300,
+      "mean": 85.79333333333334,
+      "ge90": 24,
+      "best": 92,
+      "wins": 0,
+      "slow_locks": 9,
+      "sessions": 60,
+      "session_wins": 0,
+      "starts": 300,
+      "full_slots": 284
+    },
+    "tilt": {
+      "games": 300,
+      "status": {
+        "limit": 300
+      },
+      "changed_outcomes": 9,
+      "changed_digs": 8,
+      "changed_bound": 5,
+      "changed_choices": 11,
+      "old_inputs": 302697,
+      "new_inputs": 222633,
+      "locks": 48300,
+      "mean": 85.31,
+      "ge90": 24,
+      "best": 95,
+      "wins": 0,
+      "slow_locks": 8,
+      "sessions": 60,
+      "session_wins": 0,
+      "starts": 300,
+      "full_slots": 283
+    }
+  }
+}

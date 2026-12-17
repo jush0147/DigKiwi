@@ -1,0 +1,131 @@
+{
+  "index": 15,
+  "winner": "cost",
+  "spread": 10,
+  "arms": {
+    "base": {
+      "pieces": 20,
+      "garbage_before": [
+        9,
+        9,
+        9,
+        8,
+        8,
+        7,
+        7,
+        6,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "first_change_vs_base": null
+    },
+    "joint": {
+      "pieces": 23,
+      "garbage_before": [
+        9,
+        9,
+        9,
+        8,
+        8,
+        8,
+        8,
+        7,
+        6,
+        6,
+        6,
+        6,
+        5,
+        5,
+        4,
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1
+      ],
+      "first_change_vs_base": 5
+    },
+    "imitate": {
+      "pieces": 17,
+      "garbage_before": [
+        9,
+        9,
+        9,
+        8,
+        7,
+        7,
+        7,
+        6,
+        5,
+        5,
+        4,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1
+      ],
+      "first_change_vs_base": 4
+    },
+    "cost": {
+      "pieces": 13,
+      "garbage_before": [
+        9,
+        9,
+        9,
+        8,
+        8,
+        7,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "first_change_vs_base": 2
+    }
+  },
+  "fixed_stream_only": {
+    "cpu_us": 10557497,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        68
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        5162
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        213576
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        6634570
+      ]
+    ],
+    "witness": 13
+  }
+}

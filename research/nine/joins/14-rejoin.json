@@ -1,0 +1,23 @@
+{
+  "seed": "4049337470283868143",
+  "prefix": [
+    "[Left, Left, Left, Left]",
+    "[Hold, CW, CW, Left]",
+    "[Hold, CW, CW, Right, CW, Rot180]",
+    "[Left]",
+    "[Hold, Right, CW, Rot180, CCW, Right, CW, Right, Rot180]",
+    "[Right, CW, Rot180, CCW, Right, CW, Right, Right, Right]"
+  ],
+  "suffix": [
+    "[Hold, CW, CW, CW]",
+    "[Right, Right, Right, Right]",
+    "[CW, CW, Left, Left, Left, CW, Rot180, Left, Rot180]",
+    "[Hold, Right, CW, SD, CCW, Rot180]",
+    "[SD, Rot180, CCW, CW, CW, Left, Left, Rot180, SD, CW]",
+    "[Right, Right, Right, Right, SD, CCW]",
+    "[Left, Left, Left]",
+    "[Hold, CW, CW, Right, CW, Rot180]",
+    "[CW, SD, Right, Right]"
+  ],
+  "shorter": 15
+}

@@ -1,0 +1,26 @@
+{
+  "steps": 7636,
+  "eligible": 7033,
+  "rows": 757,
+  "witnesses": 783,
+  "problems": 415,
+  "unique_obs": 740,
+  "novel_obs_actions": 764,
+  "seed": 913007,
+  "epochs": 8,
+  "original": {
+    "sha256": "e698810a5b8f988ce70d4ef00378dc7a09d5d16ad6660797c0c89a4d3a8f6025",
+    "mean_abs_gap": 1.1246566772460938,
+    "mean_gap": 0.06397566199302673,
+    "over_one": 346,
+    "prefer_demo": 336
+  },
+  "joined": {
+    "sha256": "a0749acfb85393f496dbbb57097b6687def4b1a329a01e9ba850bcc2a02ac14b",
+    "mean_abs_gap": 1.0816253423690796,
+    "mean_gap": -0.17992472648620605,
+    "over_one": 339,
+    "prefer_demo": 306
+  },
+  "python_cpu_s": 10.571957830999999
+}

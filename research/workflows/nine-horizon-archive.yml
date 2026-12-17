@@ -1,0 +1,59 @@
+name: Archive paired Nine horizon runs
+on:
+  push:
+    branches: [research/astra-codex-local-experts]
+    paths: [.github/workflows/nine-horizon-archive.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49013101013
+          pattern: routes-*
+          merge-multiple: true
+          path: research/nine/hunt16/raw
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49013238345
+          pattern: rolling-*
+          merge-multiple: true
+          path: research/nine/rolling/raw
+      - run: |
+          gzip -t research/nine/{hunt16,rolling}/raw/*.gz
+          test "$(ls research/nine/hunt16/raw/*.gz | wc -l)" -eq 30
+          test "$(ls research/nine/rolling/raw/*.gz | wc -l)" -eq 24
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/nine/{hunt16,rolling}/raw/*.gz
+          git commit -m 'Archive 54 paired horizon and record pilot replays'
+          git push origin HEAD:refs/heads/research/astra-codex-local-experts
+  recover:
+    needs: archive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/astra-codex-local-experts
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49013101013
+          name: engines
+          path: bin
+      - run: |
+          chmod +x bin/zero_local
+          python3 research/nine/full/run.py bin 14 hunt16
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/nine/hunt16/raw/14-*.gz
+          git commit -m 'Recover interrupted source 14 from original binary'
+          git push origin HEAD:refs/heads/research/astra-codex-local-experts

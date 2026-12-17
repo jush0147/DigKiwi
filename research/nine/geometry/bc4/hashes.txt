@@ -1,0 +1,4 @@
+75790f506dbc09e9cc9d3eb54594431e92006ca963059b1f25f4e5fe2b1c5a01  /tmp/gA/full-base
+6dba1aceff37044f9743df5fb5dc63af0398296d8f2c22677c3d11bfac62a909  /tmp/gA/full-cache
+d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412  models/spatial_bc4.txt
+74cf0d7a425f3ca4aef4a457ae4b9e4a818160e5fe0776b225c04a5ee667d07d  /tmp/gA/full-audit

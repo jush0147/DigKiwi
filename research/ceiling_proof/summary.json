@@ -1,0 +1,136 @@
+{
+  "certify": {
+    "pairs": [
+      {
+        "index": 0,
+        "bc4": 13,
+        "pieces": 28,
+        "status": "finish"
+      },
+      {
+        "index": 1,
+        "bc4": 15,
+        "pieces": 16,
+        "status": "finish"
+      },
+      {
+        "index": 2,
+        "bc4": 22,
+        "pieces": 48,
+        "status": "cap"
+      },
+      {
+        "index": 3,
+        "bc4": 27,
+        "pieces": 25,
+        "status": "finish"
+      },
+      {
+        "index": 4,
+        "bc4": 15,
+        "pieces": 26,
+        "status": "finish"
+      },
+      {
+        "index": 5,
+        "bc4": 18,
+        "pieces": 48,
+        "status": "cap"
+      },
+      {
+        "index": 6,
+        "bc4": 14,
+        "pieces": 14,
+        "status": "finish"
+      },
+      {
+        "index": 7,
+        "bc4": 22,
+        "pieces": 48,
+        "status": "cap"
+      }
+    ],
+    "completed": 5,
+    "pieces_completed": 109,
+    "wins": 1,
+    "ties": 1,
+    "losses": 6,
+    "certified": 57,
+    "decisions": 255,
+    "cpu_s": 34.640908999999965,
+    "bc4_total": 146,
+    "bc4_cpu_s": 528.867564,
+    "unknown_queries": {
+      "geometry_limit": 1323,
+      "witness_missing": 7,
+      "witness_limit": 2
+    }
+  },
+  "certify-high": {
+    "pairs": [
+      {
+        "index": 0,
+        "bc4": 13,
+        "pieces": 28,
+        "status": "finish"
+      },
+      {
+        "index": 1,
+        "bc4": 15,
+        "pieces": 16,
+        "status": "finish"
+      },
+      {
+        "index": 2,
+        "bc4": 22,
+        "pieces": 48,
+        "status": "cap"
+      },
+      {
+        "index": 3,
+        "bc4": 27,
+        "pieces": 25,
+        "status": "finish"
+      },
+      {
+        "index": 4,
+        "bc4": 15,
+        "pieces": 15,
+        "status": "finish"
+      },
+      {
+        "index": 5,
+        "bc4": 18,
+        "pieces": 48,
+        "status": "cap"
+      },
+      {
+        "index": 6,
+        "bc4": 14,
+        "pieces": 14,
+        "status": "finish"
+      },
+      {
+        "index": 7,
+        "bc4": 22,
+        "pieces": 48,
+        "status": "cap"
+      }
+    ],
+    "completed": 5,
+    "pieces_completed": 98,
+    "wins": 1,
+    "ties": 2,
+    "losses": 5,
+    "certified": 71,
+    "decisions": 244,
+    "cpu_s": 263.42800500000004,
+    "bc4_total": 146,
+    "bc4_cpu_s": 528.867564,
+    "unknown_queries": {
+      "geometry_limit": 782,
+      "witness_limit": 1,
+      "witness_missing": 7
+    }
+  }
+}

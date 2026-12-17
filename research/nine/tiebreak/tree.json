@@ -1,0 +1,2221 @@
+[
+  {
+    "pick": 40,
+    "order": "SI",
+    "head": "I",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "S",
+        "I",
+        "I"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 7996,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, CW]"
+      ],
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          1346,
+          202
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 40,
+    "order": "SI",
+    "head": "O",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "S",
+        "I",
+        "O"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 3942,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Hold, Right, Right, CW]"
+      ],
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          1346,
+          348
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 40,
+    "order": "SI",
+    "head": "T",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "S",
+        "I",
+        "T"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 2278,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          1346,
+          220
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 40,
+    "order": "SI",
+    "head": "S",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "S",
+        "I",
+        "S"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 6106,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Hold, Right, Right, CW]"
+      ],
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          1346,
+          382
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 40,
+    "order": "SI",
+    "head": "Z",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "S",
+        "I",
+        "Z"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 3805,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          1346,
+          220
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 40,
+    "order": "SI",
+    "head": "J",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "S",
+        "I",
+        "J"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 4129,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          1346,
+          220
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 40,
+    "order": "SI",
+    "head": "L",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "S",
+        "I",
+        "L"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 4293,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CCW]"
+      ],
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          1346,
+          221
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 40,
+    "order": "IS",
+    "head": "I",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        767,
+        73,
+        57,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 5,
+      "hold": "Z",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "I",
+        "S",
+        "I"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 3654,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, Right, CW]",
+        "[Right, Right, Right, CCW]",
+        "[Hold, CW]",
+        "[Hold, Right, Right, Right, CW, Right]",
+        "[Right, CW]"
+      ],
+      "tests": [
+        [
+          5,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          34,
+          522
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 40,
+    "order": "IS",
+    "head": "O",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        767,
+        73,
+        57,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 5,
+      "hold": "Z",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "I",
+        "S",
+        "O"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 0,
+      "route": null,
+      "tests": [
+        [
+          5,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          6,
+          "PROVED-UNSAT",
+          53,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 40,
+    "order": "IS",
+    "head": "T",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        767,
+        73,
+        57,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 5,
+      "hold": "Z",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "I",
+        "S",
+        "T"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 6476,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, Right, CW]",
+        "[Right, Right, Right, CCW]",
+        "[Hold, CW]",
+        "[Hold, Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "tests": [
+        [
+          5,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          34,
+          539
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 40,
+    "order": "IS",
+    "head": "S",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        767,
+        73,
+        57,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 5,
+      "hold": "Z",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "I",
+        "S",
+        "S"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 0,
+      "route": null,
+      "tests": [
+        [
+          5,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          6,
+          "PROVED-UNSAT",
+          188,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 40,
+    "order": "IS",
+    "head": "Z",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        767,
+        73,
+        57,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 5,
+      "hold": "Z",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "I",
+        "S",
+        "Z"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 4033,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, Right, CW]",
+        "[Right, Right, Right, CCW]",
+        "[Hold, CW]",
+        "[Hold, Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "tests": [
+        [
+          5,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          34,
+          540
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 40,
+    "order": "IS",
+    "head": "J",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        767,
+        73,
+        57,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 5,
+      "hold": "Z",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "I",
+        "S",
+        "J"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 6549,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, Right, CW]",
+        "[Right, Right, Right, CCW]",
+        "[Hold, CW]",
+        "[Hold, Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "tests": [
+        [
+          5,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          34,
+          540
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 40,
+    "order": "IS",
+    "head": "L",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        767,
+        73,
+        57,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 5,
+      "hold": "Z",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "I",
+        "S",
+        "L"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 3996,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, Right, CW]",
+        "[Right, Right, Right, CCW]",
+        "[Hold, CW]",
+        "[Hold, Right, Right, Right, CW, Right]",
+        "[Right, Right, CCW]"
+      ],
+      "tests": [
+        [
+          5,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          34,
+          540
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 28,
+    "order": "SI",
+    "head": "I",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "S",
+        "I",
+        "I"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 3902,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, CW]"
+      ],
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          1346,
+          202
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 28,
+    "order": "SI",
+    "head": "O",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "S",
+        "I",
+        "O"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 4000,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Hold, Right, Right, CW]"
+      ],
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          1346,
+          348
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 28,
+    "order": "SI",
+    "head": "T",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "S",
+        "I",
+        "T"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 3134,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          1346,
+          220
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 28,
+    "order": "SI",
+    "head": "S",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "S",
+        "I",
+        "S"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 2972,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Hold, Right, Right, CW]"
+      ],
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          1346,
+          382
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 28,
+    "order": "SI",
+    "head": "Z",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "S",
+        "I",
+        "Z"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 3824,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          1346,
+          220
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 28,
+    "order": "SI",
+    "head": "J",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "S",
+        "I",
+        "J"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 4041,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CW]"
+      ],
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          1346,
+          220
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 28,
+    "order": "SI",
+    "head": "L",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "S",
+        "I",
+        "L"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 3336,
+      "route": [
+        "[Left, Left, Left]",
+        "[Right, Right, Right, CW]",
+        "[CCW]",
+        "[Right, CW]",
+        "[Right, Right, Right, CW, Right]",
+        "[Right, Right, CCW]"
+      ],
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "FOUND",
+          1346,
+          221
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 28,
+    "order": "IS",
+    "head": "I",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "I",
+        "S",
+        "I"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 17665,
+      "route": null,
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "PROVED-UNSAT",
+          11305,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 28,
+    "order": "IS",
+    "head": "O",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "I",
+        "S",
+        "O"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 3986,
+      "route": null,
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "PROVED-UNSAT",
+          4974,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 28,
+    "order": "IS",
+    "head": "T",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "I",
+        "S",
+        "T"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 12193,
+      "route": null,
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "PROVED-UNSAT",
+          11305,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 28,
+    "order": "IS",
+    "head": "S",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "I",
+        "S",
+        "S"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 10489,
+      "route": null,
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "PROVED-UNSAT",
+          11305,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 28,
+    "order": "IS",
+    "head": "Z",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "I",
+        "S",
+        "Z"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 14367,
+      "route": null,
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "PROVED-UNSAT",
+          11305,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 28,
+    "order": "IS",
+    "head": "J",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "I",
+        "S",
+        "J"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 12144,
+      "route": null,
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "PROVED-UNSAT",
+          11305,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "pick": 28,
+    "order": "IS",
+    "head": "L",
+    "req": {
+      "rows": [
+        959,
+        511,
+        1007,
+        895,
+        809,
+        513,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": 4,
+      "hold": "T",
+      "deadline": [
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " ",
+        " "
+      ],
+      "cur": "O",
+      "q": [
+        "J",
+        "L",
+        "I",
+        "S",
+        "L"
+      ],
+      "disable_roof": true
+    },
+    "result": {
+      "cpu_us": 19267,
+      "route": null,
+      "tests": [
+        [
+          4,
+          "PROVED-UNSAT",
+          3,
+          0
+        ],
+        [
+          5,
+          "PROVED-UNSAT",
+          205,
+          0
+        ],
+        [
+          6,
+          "PROVED-UNSAT",
+          11305,
+          0
+        ]
+      ]
+    }
+  }
+]

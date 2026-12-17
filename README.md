@@ -1,159 +1,57 @@
 # DigKiwi
 
-**DigKiwi** is a standalone, **pure-CPU Rust** Tetris engine dedicated to minimizing piece count in **100-Line Cheese Race** under strict legal Guideline SRS rules (`p=5` next previews, Hold, 10×20 visible board, `min_height=4`, `max_height=9`).
+[繁體中文研究報告](research/neon_baseline/README.md) · [Flux 159 中文報告](research/flux/README.md) · [Watch the replay](https://youtu.be/d-f8ahGFKUU) · [Decision API](docs/decision.md) · [Verification](docs/testing.md)
 
-> **A Big Shout-Out to [Blockfish](https://github.com/iitalics/blockfish)!**
-> DigKiwi is proudly built on top of the original **Blockfish** engine, SRS movement/finesse solver, `block-stacker` simulator, and native SDL2 client created by **iitalics** and **mystery**. Without Blockfish's rock-solid bitboard foundations and open-source LGPL-2.1 codebase, DigKiwi would not exist. All original copyright notices, author attributions, and the **LGPL-2.1** license (`LICENSE.txt`) are preserved intact.
+DigKiwi plays **100-line Cheese Race** on CPU in Rust. Each decision uses only the board, public counters, current piece, Hold and five previews (Next-5). The seed, hidden queue and future holes stay private.
 
----
+**Flux finished in 159 pieces offline.** This is not an official Jstris record. Of [33,554,432 screened starts](research/flux/evidence/study.zip), 245 reached the final evaluation and one finished within 161 pieces. Screening can miss winners. The selected games cannot establish a success rate. A [separate unfiltered sample](research/flux/evidence/typical.csv) scored 0/64.
 
-## Benchmark Highlights (5,005 Legal Games, Local Simulation)
+## Run a game
 
-> **Scope & Transparency**: All results below are from **local legal simulation** using `block-stacker` (`support/guideline.json`, Guideline SRS, `p=5` previews, 100L cheese `min_h=4, max_h=9`, PRNG `rand_pcg::Pcg64Mcg::seed_from_u64(seed)`). They are **not** Jstris official leaderboard runs and do not claim to break the official Jstris world record.
+From the repository root with stable Rust, reproduce the 159-piece run.
 
-Pinned baseline: **BC-4 (`models/spatial_bc4.txt`)**, originally evaluated at commit `939cb506` across 5 calibration seeds (`101..=105`) and 5,000 official seeds (`100001..=105000`):
-
-| Metric | Result (`N = 5,005`) |
-|---|---:|
-| Completed 100L / Top-outs | **5,005 / 0 (100.0% completion)** |
-| **Mean Pieces** | **187.10** |
-| **Median (P50)** | **187.0** |
-| **Best Game (PB)** | **168 pieces** (`seed 102015`, 156 lines, 100 downstack) |
-| Worst Game (Max) | 208 pieces |
-| P1 / P5 | 175.0 / 178.0 |
-| P95 / P99 | 196.0 / 200.0 |
-| `<= 180` pieces | **556** (11.11%) |
-| `<= 175` pieces | **65** (1.30%) |
-| `<= 170` pieces | **3** (`102015: 168`, `101833: 169`, `104985: 170`) |
-
-Full benchmark summaries, SHA-256 provenance checksums, and the 168-piece PB replay are included in [`benchmarks/bc4_m5005/`](benchmarks/bc4_m5005/). The complete benchmark artifacts are attached to **GitHub Release [`v0.1.0`](https://github.com/jush0147/DigKiwi/releases/tag/v0.1.0)**:
-
-- `bc4_mass_legal_m5005_merged.jsonl` — All **5,005 per-seed game records** (5 calibration seeds `101..=105` + 5,000 official seeds `100001..=105000`).
-- `bc4_mass_legal_m5005_replays.tar.gz` — **233 saved full move-by-move replays** (all games meeting the `<= 176` piece threshold plus each shard's best game; any other seed among the 5,005 can be deterministically reproduced via `digkiwi --seed <SEED>`).
-- `bc4_mass_legal_m5005_manifests.tar.gz` — All 225 per-shard manifests.
-- `bc4_mass_legal_m5005_summary.json`, `bc4_mass_legal_m5005_summary.md`, `PROVENANCE_AND_CHECKSUMS.txt`, and standalone `seed_102015_pcs_168.replay.json`.
-
----
-
-## Architecture
-
-DigKiwi runs **100% on CPU** with **zero Python, PyTorch, CUDA, or external inference server dependencies**:
-
-1. **Bitboard Beam & Legal PIMC Searcher (`blockfish-engine/src/ai/beam.rs`)**:
-   - **Stage 1**: Legal root move generation (`FastPlaceGen` + SRS kicks + Hold) and beam pre-screening (`beam_width=80, max_per_root=16`).
-   - **Stage 2**: 8-ply, 16-world Perfect-Information Monte Carlo (PIMC) search (`W=16, H=8, B=28, CVaR=+25`) using Common Random Numbers (CRN) across candidate root moves, stratified 7-bag piece completion beyond the legal `p=5` horizon, and simulated cheese garbage spawning (`min_h=4, max_h=9`).
-   - **Endgame Solver**: Exact full-visibility endgame search once all remaining garbage rows are visible on the board.
-2. **BC-4 Spatial Value Network (`blockfish-engine/src/ai/spatial_val.rs`, `models/spatial_bc4.txt`)**:
-   - Compact pure-Rust `64×32` Spatial MLP evaluated directly on bitboard features with fast pre-folded weights (`prepare_fast()`).
-   - Model integrity is enforced at startup via built-in FIPS 180-4 SHA-256 verification:
-     `d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412`.
-3. **Legal Simulator (`block-stacker/`)**:
-   - Deterministic Guideline SRS (`support/guideline.json`), strict `p=5` preview visibility (`queue.len() <= 6` asserted on every move), Hold, and 100L Cheese Race garbage spawning.
-
----
-
-## Quick Start
-
-### Prerequisites
-- Rust toolchain (`cargo`, `rustc` — tested with Rust 1.75+)
-- Optional (only for the native GUI client `digkiwi-client`): `libsdl2-dev`, `libsdl2-ttf-dev`, `libfontconfig1-dev`
-
-### 1. Build the Engine & Replay Tools (Pure CPU)
-
-```bash
-cargo build --release -p blockfish --features block-stacker --bin digkiwi --bin digkiwi-replay
+```sh
+cargo build --locked --release -p blockfish --features decision,block-stacker --bins
+target/release/digkiwi-play --seed 15818451016100473251 --uniform --strategy flux
 ```
 
-### 2. Play a Single 100L Cheese Race Game
+Expect `"status":"finish"`, `"cleared":100` and `"pieces":159`. The published game needs `--uniform`. Normal games reject SZ/ZS openings. Add `--trace` for JSON Lines or `--limit 161` for a fixed horizon.
 
-```bash
-# Reproduce the 168-piece PB seed (102015) and save its replay
-./target/release/digkiwi \
-  --seed 102015 \
-  --replay-dir ./replays \
-  --replay-threshold 200 \
-  --threads 1
-```
+## Choose a player
 
-### 3. Run a Batch Evaluation (with Crash-Safe Resume)
+| `--strategy` | How it plays |
+| --- | --- |
+| **`bc4` (default)** | Evaluates full-height boards with a [spatial network](models/spatial_bc4.txt) across 16 sampled futures at depth 8, width 28. |
+| `flux` | Packs six rows above the garbage into 64 bits, scores them with a [4,096-entry table](models/flux.txt) and widens the search near the finish. |
+| `kite` | Shares continuations between first moves that reach equivalent positions. Compares sampled outcomes against a 161-piece goal. |
+| `tilt` | Uses Kite’s search and gives favorable sampled futures more weight when no finish is found. |
 
-```bash
-./target/release/digkiwi \
-  --seed-start 100001 \
-  --seed-end 100010 \
-  --output ./out/games.jsonl \
-  --manifest ./out/manifest.json \
-  --replay-dir ./out/replays \
-  --replay-threshold 176 \
-  --resume
-```
+Kite and Tilt reuse the Flux weights. All four use [Neon’s corrected simulator and movement rules](research/bounded_audit/REPORT.md). Enable **`--bound 161`** to stop when even an optimistic supply of non-O pieces cannot cover the remaining garbage. Bound defaults to off.
 
-Aggregate batch results into JSON + Markdown reports:
+## Paired evaluation
 
-```bash
-python3 scripts/mass_legal/aggregate.py \
-  --inputs ./out/games.jsonl \
-  --out-json ./out/summary.json \
-  --out-md ./out/summary.md
-```
+We [froze the players](https://github.com/jush0147/DigKiwi/commit/12642c4a4323fd32dacda5e6d91dda66721c98c5) before drawing ten new seeds. Every player finished all ten games with Bound off. **Each scored 0/10 within 161 pieces.**
 
-### 4. Verify & Watch Replays (`digkiwi-replay`)
+| Player | Mean pieces | Best | Mean digs at 161 | Median decision time through 161 |
+| --- | ---: | ---: | ---: | ---: |
+| BC-4 | 184.1 | 178 | 86.2 | 3,633 ms |
+| Flux | 192.0 | 182 | 82.5 | 1.5 ms |
+| Kite | 187.0 | 180 | 86.5 | 10.4 ms |
+| Tilt | 187.2 | 180 | 85.2 | 6.4 ms |
 
-Verify move-by-move legal rules, queue parity, garbage holes, and line clears on the bundled 168-piece PB replay:
+**BC-4 used the fewest pieces on average but could not sustain 4 PPS.** It exceeded 250 ms on 1,604/1,610 decisions. Concurrent CPU load varied. This [small paired test](research/release_02/README.md) cannot rank rare-event probabilities.
 
-```bash
-./target/release/digkiwi-replay benchmarks/bc4_m5005/seed_102015_pcs_168.replay.json --verify
-```
+On [300 earlier seeds](research/neon_baseline/results/summary.json), Kite averaged 85.79 digs at 161 pieces, Tilt 85.31 and Flux 83.23. None reached 100. The [5,005-game BC-4 benchmark](benchmarks/bc4_m5005/) used different rules.
 
-Watch the 168-piece game in your terminal:
+## Integration and compatibility
 
-```bash
-# Animated playback (120ms per move)
-./target/release/digkiwi-replay benchmarks/bc4_m5005/seed_102015_pcs_168.replay.json --animate --delay-ms 120
+* **One decision per spawn** — Use the [Rust API or JSON Lines executable](docs/decision.md) on Linux or Windows. Try `target/release/digkiwi-decide --strategy flux < docs/opening.jsonl`. No Jstris adapter is included.
+* **Original BC-4 workflow** — `digkiwi --seed 102015` and `digkiwi-replay` retain the [v0.1 CLI and replay format](README-BC4.md), including legacy 4/9 refill, 90° rotations and historical input paths. Use `digkiwi-play` for comparisons under the corrected rules.
 
-# Inspect a single step (e.g., final piece #168)
-./target/release/digkiwi-replay benchmarks/bc4_m5005/seed_102015_pcs_168.replay.json --step 168
-```
+## Verify the 159-piece game
 
-Verify full deterministic search reproduction of any replay:
+[Neon’s independent audit](https://github.com/jush0147/DigKiwi/blob/66f7ff3944a6fa6c4c4cdf67aeb7ff347b11a52a/research/flux_audit/REPORT.md) reproduced the weights and checked all 159 placements. The [corrected trace](research/neon_baseline/results/15818451016100473251.jsonl.gz) preserves every board and landing in the [original](research/flux/evidence/159.tsv). The revised finesse solver reduced the input count from 1,011 to 729. [Reproduce both versions](docs/testing.md#verify-the-two-flux-transcripts).
 
-```bash
-python3 scripts/mass_legal/verify_replay.py benchmarks/bc4_m5005/seed_102015_pcs_168.replay.json
-```
+DigKiwi’s PCG seeds do not transfer to Jstris, which uses Alea. The simulator omits gravity, lock delay and real input timing. No real-time guarantee is implied.
 
-### 5. Native GUI Client (Optional)
-
-```bash
-cargo run --release -p blockfish-client --bin digkiwi-client -- 100
-```
-
-### 6. Large-Scale GitHub Actions Evaluation (Manual Dispatch)
-
-[`.github/workflows/mass-legal-sim.yml`](.github/workflows/mass-legal-sim.yml) supports sharded parallel CPU evaluation on GitHub Actions via `workflow_dispatch` only (never triggered automatically on push). See [`scripts/mass_legal/README.md`](scripts/mass_legal/README.md) for usage.
-
----
-
-## Repository Structure
-
-```text
-DigKiwi/
-├── blockfish-engine/          # Pure-Rust CPU engine, BC-4 Spatial MLP, digkiwi & digkiwi-replay CLIs
-├── block-stacker/             # Deterministic Guideline SRS & 100L Cheese Race simulator
-├── blockfish-client/          # Original Blockfish native SDL2 GUI client (digkiwi-client)
-├── models/
-│   └── spatial_bc4.txt        # Pinned BC-4 Spatial MLP weights (SHA-256 verified)
-├── benchmarks/bc4_m5005/      # M5005 summary, provenance/checksums, and 168-piece PB replay
-├── scripts/mass_legal/        # Batch aggregation, artifact collection, and replay determinism verifier
-├── support/                   # Guideline ruleset JSON, themes, fonts, and test shape table
-├── .github/workflows/         # Manual workflow_dispatch mass legal evaluation workflow
-└── LICENSE.txt                # GNU Lesser General Public License v2.1 (LGPL-2.1)
-```
-
----
-
-## License & Attribution
-
-DigKiwi is licensed under the **GNU Lesser General Public License v2.1 (LGPL-2.1)** — see [`LICENSE.txt`](LICENSE.txt).
-
-- Original **Blockfish** engine, `block-stacker`, and client: **iitalics** & **mystery** ([iitalics/blockfish](https://github.com/iitalics/blockfish)).
-- **DigKiwi** BC-4 Spatial MLP, 8-ply Legal PIMC search configuration, mass legal evaluation pipeline, and replay tools: **jush0147**.
+Built on [Blockfish](https://github.com/iitalics/blockfish) by iitalics and mystery. [LGPL-2.1](LICENSE.txt)

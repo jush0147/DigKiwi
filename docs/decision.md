@@ -1,0 +1,82 @@
+# Decision interface
+
+[Release overview](../README.md) · [Rust source](../blockfish-engine/src/decision.rs) · [Testing](testing.md)
+
+Use one request per **new spawn**, before movement or Hold. A request describes a nonterminal 100L Cheese Race with an empty deadline at spawn or a legally spawned piece. The simulator and the decision engine are separate. The host owns its clock, board capture and inputs. There is no client automation in this release.
+
+## Build and run
+
+From the repository root with a stable Rust toolchain, run this command on Linux or Windows.
+
+```sh
+cargo build --release --locked -p blockfish --features decision --bin digkiwi-decide
+```
+
+The executable embeds both models. It reads UTF-8 JSON Lines on stdin and flushes one JSON response per line on stdout. Start a long-lived process with `--strategy bc4|flux|kite|tilt` and optionally `--bound 161`. Omit both flags for BC-4 without early stopping. Use `--version` to identify the executable. On Windows, for example, run this from PowerShell.
+
+```powershell
+Get-Content docs/opening.jsonl | .\target\release\digkiwi-decide.exe --strategy flux --bound 161
+```
+
+On Linux the equivalent command is
+
+```sh
+target/release/digkiwi-decide --strategy flux --bound 161 < docs/opening.jsonl
+```
+
+The [sample request](opening.jsonl) is the opening of the 159-piece replay.
+
+```json
+{"current":"T","hold":null,"next":["S","L","J","I","Z"],"locked":0,"remaining":100,"garbage_rows":9,"rows":[991,959,767,959,1007,767,1015,959,1019,0,0,0,0,0,0,0,0,0,0,0]}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `current`, `hold`, `next` | Uppercase I, O, T, S, Z, J or L. Hold must be explicit, with JSON `null` when empty. Exactly five previews in draw order. |
+| `locked` | Number of pieces already locked since the start of this game. |
+| `remaining` | Total garbage left to clear, including visible rows. Use 1–100. |
+| `garbage_rows` | Number of contiguous garbage rows at the bottom, 1–9 and at most `remaining`. Each has a single hole. Consecutive holes differ. |
+| `rows` | Exactly 20 occupancy masks, bottom to top, bit 0 at the left edge. Remove the active piece and ghost. Include settled cells and visible garbage after line clears and refill. |
+
+The current piece and five previews are the last six consecutive draws at spawn. The draw count is `locked + 6 + (hold != null)`. Its remainder modulo seven identifies the visible suffix of the last bag, which suffices to recover the residual set. A bag with one unseen piece has a deterministic last piece. No history, external bag mask or seed is accepted. The host must supply a consistent live observation. Individual field checks cannot prove that an entire game history was legal.
+
+## Responses
+
+For the example above, Flux returns this action. Object key order is immaterial.
+
+```json
+{"action":"play","piece":"S","row":8,"column":1,"rotation":1,"inputs":["Hold","Left","Left","CCW","HD"]}
+```
+
+* **play** — Apply `inputs` in order. `Hold` appears at most once, first. `Left` and `Right` move one cell. `CW`, `CCW` and `Rot180` rotate. `SD` is a sonic drop without locking. The final `HD` hard drops and locks exactly once. Coordinates are zero-based, at the lower-left corner of the occupied bounding box before clears. Rotation 0–3 identifies the search placement. Symmetric orientations can occupy the same cells. Follow the inputs even if their final orientation index differs.
+* **stop** — The optional Bound certificate gives `upper`, an optimistic maximum for additional digs. Stop only when this is strictly less than `remaining`. The host decides what to do next. Enabling Bound never changes a move that is played.
+* **no_move** — Search failed to produce a reachable move. Treat this as a failed decision. It proves nothing about feasibility.
+* **error** — Invalid JSON, unknown fields, invalid state or an invalid generated path. The response includes a `message`. Discard it and reacquire the observation. Bad CLI flags instead terminate the process.
+
+The engine never advances a hidden game state. You can retry a request or switch engines at a spawn. Serialize access to an instance and discard stale responses if the board has advanced. There is no cancellation or 250 ms guarantee. Actual key timing, gravity, lock delay, network latency and rule compliance remain deployment concerns.
+
+## Rust integration
+
+Depend on package `blockfish` at `blockfish-engine` with feature `decision`. Reuse an engine across spawns. Each instance owns its search buffers.
+
+```rust
+use blockfish::decision::{Bound, Decision, Engine, Observation, Strategy};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let obs: Observation = serde_json::from_str(include_str!("opening.jsonl"))?;
+    let mut engine = Engine::new(Strategy::default())?;
+    let bound = Bound { target: 161 };
+    println!("upper = {}", bound.upper(&obs)?);
+    let action: Decision = engine.decide(&obs, Some(bound))?;
+    println!("{:?}", action);
+    Ok(())
+}
+```
+
+Pass `None` for no stop rule. Call `Bound::should_stop` without constructing a player if you only need the certificate. For B remaining locks, at most B+1 source pieces are accessible with Hold. The bound places non-O pieces first in every unseen bag. A non-O can dig at most one row and O cannot fill a single hole. This argument depends on the cheese geometry above and a seven-bag. Changing the target changes only the certificate. Kite and Tilt retain their original 161-lock planning objective.
+
+## Offline driver
+
+Build with `--features decision,block-stacker --bin digkiwi-play`. Pass `--seed N` to the simulator, `--strategy NAME` to select a player, and `--trace` to log public observations, actions, solver wall time in microseconds and diagnostic simulator state. Only the nested `observation` is a decision request. The trace includes the Bound upper limit for 161 as a diagnostic even when stopping is disabled. The final line is the game summary. Seed values are decimal strings to avoid precision loss in JavaScript.
+
+`--limit N` caps play at N locks. `--bound N` permits a certified early stop for a target of N locks. By default, play continues to finish, top-out or failure. `--uniform` disables first-bag SZ/ZS rejection for the historical Flux run. It does not change the hole distribution. The legacy `digkiwi` batch format and `digkiwi-replay` viewer are separate from these JSON Lines.

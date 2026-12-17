@@ -1,3 +1,4 @@
+pub(crate) mod landing;
 use crate::{
     place::PlaceFinder,
     shape::{ShapeRef, ShapeTable},
@@ -234,6 +235,76 @@ impl FastBoard {
         true
     }
 
+    /// Official Jstris §2.2 hole sampling (`q_0=q_9=1/18`, `q_1..8=1/9`, rejecting `prev_hole`).
+    #[inline(always)]
+    pub fn sample_jstris_hole(prev_hole: Option<u16>, rng: &mut u64) -> u16 {
+        loop {
+            *rng = rng.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            let u = ((*rng >> 32) as u16) % 18;
+            let c = if u == 0 {
+                0
+            } else if u == 17 {
+                9
+            } else {
+                (u + 1) / 2
+            };
+            if Some(c) != prev_hole {
+                return c;
+            }
+        }
+    }
+
+    /// Official Jstris 100L Cheese §2.1 refill + §2.2 rounded hole kernel:
+    /// - `lines_cleared == 0`: refill `min(9 - G, unspawned)`
+    /// - `lines_cleared > 0 && ds_cleared == 0`: refill `0`
+    /// - `ds_cleared > 0`: refill `1` iff `G < 3 && unspawned > 0`
+    #[inline]
+    pub fn spawn_cheese_rows_jstris(
+        &mut self,
+        rem_garbage: u16,
+        lines_cleared: u8,
+        ds_cleared: u8,
+        rng: &mut u64,
+    ) -> bool {
+        let g = self.garbage_rows as usize;
+        let unspawned = (rem_garbage as usize).saturating_sub(g);
+        let num = if lines_cleared == 0 {
+            9usize.saturating_sub(g).min(unspawned)
+        } else if ds_cleared == 0 {
+            0
+        } else if g < 3 && unspawned > 0 {
+            1
+        } else {
+            0
+        };
+        if num == 0 {
+            return true;
+        }
+        let old_rows = self.rows as usize;
+        if old_rows + num >= MAX_ROWS {
+            return false;
+        }
+        let mut prev_hole = if g > 0 {
+            let h = (!self.data[0] & 0x3FF).trailing_zeros() as u16;
+            if h < 10 { Some(h) } else { None }
+        } else {
+            None
+        };
+        for r in (0..old_rows).rev() {
+            self.data[r + num] = self.data[r];
+        }
+        for r in (0..num).rev() {
+            let hole = Self::sample_jstris_hole(prev_hole, rng);
+            prev_hole = Some(hole);
+            self.data[r] = EMPTY_ROW | (0x3FF & !(1u16 << hole));
+        }
+        self.rows = (old_rows + num) as u8;
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::increment(4, num as u64);
+        self.garbage_rows = (g + num) as u8;
+        true
+    }
+
     /// Returns `true` if the topmost garbage row (`h1`) is an opaque unspawned row.
     #[inline(always)]
     pub fn has_opaque_top_garbage(&self) -> bool {
@@ -321,6 +392,8 @@ pub struct FastOrient {
     pub n_kicks_cw: u8,
     pub kicks_ccw: [(i16, i16); 5],
     pub n_kicks_ccw: u8,
+    pub kicks_180: [(i16, i16); 2],
+    pub n_kicks_180: u8,
 }
 
 pub struct FastShape {
@@ -335,36 +408,15 @@ pub struct FastShapeTable {
 
 impl FastShapeTable {
     pub fn from_shape_table(shtb: &ShapeTable) -> Self {
-        let mut shapes_opt: [Option<FastShape>; 7] = [None, None, None, None, None, None, None];
-        for idx in 0..7 {
-            let color = idx_to_color(idx);
-            let sr: ShapeRef = shtb.shape(color).expect("missing shape");
-            let mut local_mats: Vec<usize> = Vec::with_capacity(4);
-            let mut orients_opt: [Option<FastOrient>; 4] = [None, None, None, None];
-
-            for (ri, r) in Orientation::iter_all().enumerate() {
-                let norm0 = sr.normalize((0, 0, r));
-                // Extract mat_idx & offset by inspecting normalized transform
-                // Use public ShapeRef methods:
-                let vc = sr.valid_cols(r, BOARD_COLS);
-                // valid_cols is -(j_off)..=((10 - mat_cols) - j_off)
-                // We also can discover mat_rows, row_masks, offset via intersects on an empty/1-cell matrix!
-                let mut probe = BasicMatrix::with_cols(BOARD_COLS);
-                // Find j_off and mat_cols from valid_cols and intersects:
-                // Actually let's probe the 4x4 bounding box by placing a 1-cell block!
-                // At tf = (10, 10, r)? Wait: let's place a block at (5, j) for j=0..10 and check intersects((5, j0, r))?
-                // Even simpler: let's add a tiny getter in shape.rs OR compute from ShapeRef!
-                // Actually, let's check: we are inside the `blockfish` crate (`crate::shape`), so we can check if `shape.rs` fields or helper can be `pub(crate)`.
-                let _ = (norm0, vc, &mut probe, &mut local_mats, &mut orients_opt, ri);
-            }
-            let _ = shapes_opt[idx];
-        }
-        // Let's use `pub(crate)` helper on ShapeRef in shape.rs so there is zero guesswork!
         Self::build_direct(shtb)
     }
 
     pub fn srs() -> Self {
         Self::build_direct(&crate::shape::srs())
+    }
+
+    pub fn jstris_180() -> Self {
+        Self::build_direct(&crate::shape::jstris_180())
     }
 
     fn build_direct(shtb: &ShapeTable) -> Self {
@@ -416,6 +468,11 @@ impl FastShapeTable {
                 for (k, &off) in kccw.iter().take(5).enumerate() {
                     kicks_ccw[k] = off;
                 }
+                let mut kicks_180 = [(0i16, 0i16); 2];
+                let k180 = sr.kicks(r, r.rot180());
+                for (k, &off) in k180.iter().take(2).enumerate() {
+                    kicks_180[k] = off;
+                }
 
                 orients[ri] = Some(FastOrient {
                     offset: (i_off, j_off),
@@ -431,6 +488,8 @@ impl FastShapeTable {
                     n_kicks_cw: kcw.len().min(5) as u8,
                     kicks_ccw,
                     n_kicks_ccw: kccw.len().min(5) as u8,
+                    kicks_180,
+                    n_kicks_180: k180.len().min(2) as u8,
                 });
             }
 
@@ -522,7 +581,7 @@ impl FastShape {
 
 pub struct FastPlaceGen {
     queue: Vec<(i16, i16, u8)>,
-    places_seen: [[u16; 36]; 4],
+    places_seen: [[u16; MAX_ROWS + 5]; 4],
     normals_seen: [u64; 36],
 }
 
@@ -530,7 +589,7 @@ impl FastPlaceGen {
     pub fn new() -> Self {
         Self {
             queue: Vec::with_capacity(128),
-            places_seen: [[0; 36]; 4],
+            places_seen: [[0; MAX_ROWS + 5]; 4],
             normals_seen: [0; 36],
         }
     }
@@ -545,7 +604,7 @@ impl FastPlaceGen {
     ) {
         out.clear();
         let col_heights = board.col_heights();
-        let clear_rows = (board.rows as usize + 6).min(36);
+        let clear_rows = (board.rows as usize + 6).min(MAX_ROWS + 5);
         if let Some(c) = color_nh {
             self.push_shape(fst, board, &col_heights, c, false, clear_rows, out);
         }
@@ -560,12 +619,12 @@ impl FastPlaceGen {
     fn try_push(&mut self, i0: i16, j0: i16, r: usize) {
         let row_key = (i0 + 4) as usize;
         let col_bit = 1u16 << ((j0 + 4) as u32);
-        if row_key < 36 {
-            if (self.places_seen[r][row_key] & col_bit) != 0 {
-                return;
-            }
-            self.places_seen[r][row_key] |= col_bit;
+        // A piece can rest directly atop row 31. Its origin at 32 maps
+        // to slot 36 and must be deduplicated like every other landing.
+        if (self.places_seen[r][row_key] & col_bit) != 0 {
+            return;
         }
+        self.places_seen[r][row_key] |= col_bit;
         self.queue.push((i0, j0, r as u8));
     }
 
@@ -584,7 +643,7 @@ impl FastPlaceGen {
         for r in 0..4 {
             self.places_seen[r][..clear_rows].fill(0);
         }
-        self.normals_seen[..clear_rows].fill(0);
+        self.normals_seen[..clear_rows.min(36)].fill(0);
 
         for r in 0..4usize {
             let o = &shape.orients[r];
@@ -629,6 +688,18 @@ impl FastPlaceGen {
                     break;
                 }
             }
+            // 180° (no-op on Legacy SRS where n_kicks_180 == 0; active on Jstris 180)
+            if o.n_kicks_180 > 0 {
+                let r_180 = (r + 2) & 3;
+                for k in 0..(o.n_kicks_180 as usize) {
+                    let (ioff, joff) = o.kicks_180[k];
+                    if !shape.intersects(board, i0 + ioff, j0 + joff, r_180) {
+                        let ni = shape.sonic_drop(board, i0 + ioff, j0 + joff, r_180);
+                        self.try_push(ni, j0 + joff, r_180);
+                        break;
+                    }
+                }
+            }
 
             // Check normal deduplication
             let norm_i = i0 + o.offset.0;
@@ -656,14 +727,32 @@ impl FastPlaceGen {
 #[cfg(test)]
 mod test {
     use super::*;
-    use crate::shape::srs;
+    use crate::shape::{jstris_180, srs};
     use std::collections::HashSet;
 
     #[test]
-    fn test_fast_places_match_place_finder() {
-        let shtb = srs();
-        let fst = FastShapeTable::from_shape_table(&shtb);
-        let mut pfind = PlaceFinder::new(&shtb);
+    fn landing_at_storage_ceiling_is_deduplicated() {
+        let mut gen = FastPlaceGen::new();
+        gen.try_push(MAX_ROWS as i16, 0, 0);
+        gen.try_push(MAX_ROWS as i16, 0, 0);
+        assert_eq!(gen.queue.len(), 1);
+        let mut board = FastBoard::empty();
+        board.rows = MAX_ROWS as u8;
+        board.data[MAX_ROWS - 1] |= 0x155;
+        let fst = FastShapeTable::jstris_180();
+        let mut places = Vec::new();
+        for color in 0..7 {
+            gen.generate_for_state(&fst, &board, Some(color), None, &mut places);
+            let first: Vec<_> = places.iter().map(|fp| fp.tf).collect();
+            assert!(places.iter().any(|fp| fp.norm_i == MAX_ROWS as i16));
+            gen.generate_for_state(&fst, &board, Some(color), None, &mut places);
+            assert!(first.iter().copied().eq(places.iter().map(|fp| fp.tf)));
+        }
+    }
+
+    fn assert_fast_places_match(shtb: &ShapeTable) {
+        let fst = FastShapeTable::from_shape_table(shtb);
+        let mut pfind = PlaceFinder::new(shtb);
         let mut fgen = FastPlaceGen::new();
         let mut fplaces = Vec::new();
 
@@ -724,5 +813,15 @@ mod test {
             assert_eq!(actual, expected, "mismatch on trial {}", trial);
             assert_eq!(fplaces.len(), actual.len(), "duplicate normals on trial {}", trial);
         }
+    }
+
+    #[test]
+    fn test_fast_places_match_place_finder() {
+        assert_fast_places_match(&srs());
+    }
+
+    #[test]
+    fn test_fast_places_match_place_finder_jstris_180() {
+        assert_fast_places_match(&jstris_180());
     }
 }

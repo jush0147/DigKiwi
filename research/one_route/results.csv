@@ -1,0 +1,6 @@
+case,baseline,one_route,status,old,bc4,search,policy_cpu_s
+a,15,16,finish,11,3,3,88.43087
+b,15,15,finish,12,4,0,87.203112
+c,13,14,finish,12,3,0,42.344742
+d,16,17,finish,13,5,0,75.727514
+new1,13,13,finish,11,3,0,40.960699

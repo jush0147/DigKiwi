@@ -1,0 +1,23 @@
+{
+  "original": {
+    "sha256": "e698810a5b8f988ce70d4ef00378dc7a09d5d16ad6660797c0c89a4d3a8f6025",
+    "checked": 12425,
+    "python_cpu_s": 6.76745477,
+    "demo_mae": 0.8566692203923381,
+    "first": 5377
+  },
+  "sorted": {
+    "sha256": "11f1a04a1659ccb9276975f74af08e568150e0b2f7deaafecfa2dbce95236d4a",
+    "checked": 12425,
+    "python_cpu_s": 6.485353945000001,
+    "demo_mae": 0.8383647501312543,
+    "first": 5401
+  },
+  "ordered": {
+    "sha256": "4332fa7f83ed1f76ee5fc903e771683f17e5acba03813ad712711f243e10ae92",
+    "checked": 12425,
+    "python_cpu_s": 6.479608237999999,
+    "demo_mae": 0.8368043855511749,
+    "first": 5379
+  }
+}

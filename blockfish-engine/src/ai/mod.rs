@@ -7,14 +7,24 @@ use crate::{
 mod analysis;
 mod b_star;
 pub mod beam;
+pub mod panel;
 pub mod cheese_val;
 mod eval;
 pub mod fast;
+#[cfg(feature = "decision")]
+mod flux;
+#[cfg(feature = "decision")]
+pub use flux::kite;
+pub use fast::landing::LandingCache;
 pub mod fast_eval;
+#[cfg(feature = "zero-profile")]
+pub mod nine;
 pub mod spatial_val;
+#[cfg(feature = "zero-profile")]
+pub mod zero_profile;
 mod state;
 
-pub use beam::{BagTracker, BeamConfig, BeamResult, BeamSearcher, GameContext};
+pub use beam::{BagTracker, BeamConfig, CapGeometry, BeamResult, BeamSearcher, GameContext};
 pub use cheese_val::LearnedValueModel;
 pub use fast_eval::EvalWeights;
 pub use spatial_val::SpatialValueModel;
@@ -125,7 +135,24 @@ pub struct FastAI {
 
 impl FastAI {
     pub fn new(beam_config: BeamConfig) -> Self {
-        let shape_table = srs();
+        let shape_table = if beam_config.jstris_official_rules {
+            crate::shape::jstris_180()
+        } else {
+            srs()
+        };
+        Self::with_shapes(beam_config, shape_table)
+    }
+
+    /// Isolated v0.1 replay dialect, never selected by the decision API.
+    #[cfg(feature = "block-stacker")]
+    pub fn legacy_bc4(beam_config: BeamConfig) -> Self {
+        let table = ShapeTable::from_ruleset(&block_stacker::Ruleset::legacy_bc4());
+        let mut ai = Self::with_shapes(beam_config, table);
+        ai.searcher.ffind.legacy_bc4 = true;
+        ai
+    }
+
+    fn with_shapes(beam_config: BeamConfig, shape_table: ShapeTable) -> Self {
         let searcher = BeamSearcher::new(&shape_table);
         Self {
             shape_table,
@@ -135,8 +162,36 @@ impl FastAI {
         }
     }
 
+    #[cfg(feature = "decision")]
+    pub(crate) fn enable_flux(&mut self, enabled: bool) {
+        self.searcher.use_flux = enabled;
+    }
+
+    /// Opt in to single-decision geometry reuse. The default is off.
+    pub fn set_landing_cache(&mut self, mode: LandingCache) {
+        self.searcher.landing_cache = mode;
+    }
+
+    /// Select the optional formal 16-world panel and retain its scored rows.
+    pub fn set_panel(&mut self, mode: Option<panel::Panel>) {
+        self.searcher.panel = mode;
+    }
+
+    pub fn last_panel(&self) -> (&[panel::Row], Option<u16>) {
+        (&self.searcher.rows, self.searcher.selected)
+    }
+
     pub fn reset_bag(&mut self) {
         self.bag_tracker = BagTracker::new();
+    }
+
+    pub fn set_oracle_overrides(&mut self, pieces: Option<Vec<u8>>, holes: Option<Vec<u16>>) {
+        self.searcher.set_oracle_overrides(pieces, holes);
+    }
+
+    #[cfg(feature = "zero-profile")]
+    pub fn used_direct_override(&self) -> bool {
+        self.searcher.direct_override
     }
 
     pub fn last_top_candidates(&self) -> &[(char, i16, i16, u8, bool, i64)] {
@@ -187,3 +242,6 @@ impl FastAI {
             .search(&self.shape_table, snapshot, ctx, &self.beam_config)
     }
 }
+
+#[cfg(feature = "numeric-probe")]
+pub mod numeric_probe;

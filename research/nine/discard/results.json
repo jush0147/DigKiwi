@@ -1,0 +1,104 @@
+{
+  "first8": {
+    "positions": 96,
+    "reranked": 96,
+    "calls": 10624,
+    "miss": 1102,
+    "extended_miss": 443,
+    "chosen_miss": 4,
+    "recovered": 660,
+    "base_s": 70.335171,
+    "base_nodes": 264759131,
+    "skip_s": 61.520736,
+    "skip_nodes": 201408002,
+    "wide_s": 100.20711,
+    "wide_nodes": 344338749,
+    "faster": 8,
+    "mean_saving": 0.12474786860431661,
+    "ci": [
+      0.1166124808686484,
+      0.13190689374222841
+    ],
+    "original": {
+      "mean_bias": 1129.137878787879,
+      "median_bias": 1041.5,
+      "mae": 1134.8590909090908
+    },
+    "no_fee": {
+      "mean_bias": -232.82575757575756,
+      "median_bias": -266.5,
+      "mae": 330.6530303030303
+    },
+    "no_fee_changes": 2,
+    "repaired_changes": 0,
+    "extended_changes": 4
+  },
+  "last4": {
+    "positions": 48,
+    "reranked": 47,
+    "calls": 5088,
+    "miss": 482,
+    "extended_miss": 149,
+    "chosen_miss": 5,
+    "recovered": 334,
+    "base_s": 37.922777,
+    "base_nodes": 128509043,
+    "skip_s": 32.734456,
+    "skip_nodes": 97937671,
+    "wide_s": 53.104968,
+    "wide_nodes": 165578846,
+    "faster": 4,
+    "mean_saving": 0.13687287116537247,
+    "ci": [
+      0.13345883903028388,
+      0.13946540443808794
+    ],
+    "original": {
+      "mean_bias": 841.9461077844311,
+      "median_bias": 859.5,
+      "mae": 851.6766467065868
+    },
+    "no_fee": {
+      "mean_bias": -323.9011976047904,
+      "median_bias": -302.0,
+      "mae": 335.4520958083832
+    },
+    "no_fee_changes": 3,
+    "repaired_changes": 0,
+    "extended_changes": 2
+  },
+  "all": {
+    "positions": 144,
+    "reranked": 143,
+    "calls": 15712,
+    "miss": 1584,
+    "extended_miss": 592,
+    "chosen_miss": 9,
+    "recovered": 994,
+    "base_s": 108.257948,
+    "base_nodes": 393268174,
+    "skip_s": 94.25519200000001,
+    "skip_nodes": 299345673,
+    "wide_s": 153.31207799999999,
+    "wide_nodes": 509917595,
+    "faster": 12,
+    "mean_saving": 0.12878953612466856,
+    "ci": [
+      0.12213363863986458,
+      0.1343657266668563
+    ],
+    "original": {
+      "mean_bias": 1032.6368209255534,
+      "median_bias": 964.5,
+      "mae": 1039.70523138833
+    },
+    "no_fee": {
+      "mean_bias": -263.42857142857144,
+      "median_bias": -278.0,
+      "mae": 332.26559356136823
+    },
+    "no_fee_changes": 5,
+    "repaired_changes": 0,
+    "extended_changes": 6
+  }
+}

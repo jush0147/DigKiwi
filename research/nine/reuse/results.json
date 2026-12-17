@@ -1,0 +1,91 @@
+{
+  "all": {
+    "n": 144,
+    "proposals": 2295,
+    "worlds": 688,
+    "any_world": 122,
+    "available": 144,
+    "shortlist": 142,
+    "any_agree": 137,
+    "agree": 114,
+    "unanimous": 60,
+    "unanimous_agree": 57,
+    "distinct": 27910290,
+    "overlap": 549639,
+    "prior_hits": 9029,
+    "requests": 49526002
+  },
+  "refill": {
+    "n": 29,
+    "proposals": 460,
+    "worlds": 9,
+    "any_world": 7,
+    "available": 29,
+    "shortlist": 27,
+    "any_agree": 27,
+    "agree": 22,
+    "unanimous": 14,
+    "unanimous_agree": 13,
+    "distinct": 2411544,
+    "overlap": 15171,
+    "prior_hits": 52,
+    "requests": 7920305
+  },
+  "no_refill": {
+    "n": 115,
+    "proposals": 1835,
+    "worlds": 679,
+    "any_world": 115,
+    "available": 115,
+    "shortlist": 115,
+    "any_agree": 110,
+    "agree": 92,
+    "unanimous": 46,
+    "unanimous_agree": 44,
+    "distinct": 25498746,
+    "overlap": 534468,
+    "prior_hits": 8977,
+    "requests": 41605697
+  },
+  "time": {
+    "base": 137.326565,
+    "clear": 139.078115,
+    "carry": 138.762165,
+    "sets": 146.83807
+  },
+  "clear-base": {
+    "faster": 3,
+    "mean": 0.014017855606938976,
+    "ci": [
+      0.004244821411792619,
+      0.026044944654103046
+    ]
+  },
+  "carry-base": {
+    "faster": 4,
+    "mean": 0.010725906578427138,
+    "ci": [
+      0.002024905683873812,
+      0.022340817443935984
+    ]
+  },
+  "carry-clear": {
+    "faster": 7,
+    "mean": -0.0031812091885539593,
+    "ci": [
+      -0.008273034446872107,
+      0.001670162381415069
+    ]
+  },
+  "hits": {
+    "same_hits": 13849717,
+    "prior_hits": 9029,
+    "clear_hits": 13849717
+  },
+  "peak_mib": {
+    "base": 8.3125,
+    "clear": 9.671875,
+    "carry": 9.65234375,
+    "sets": 203.73046875
+  }
+}

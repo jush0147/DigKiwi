@@ -1,0 +1,794 @@
+[
+  {
+    "i": 0,
+    "seed": "14812702716065432338",
+    "first_change": {
+      "ordered-sorted": 1,
+      "ordered-original": 1,
+      "sorted-original": null
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 8.430089,
+      "nodes": 17238686
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 10.127695999999997,
+      "nodes": 17082664
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 6.190931000000002,
+      "nodes": 11118211
+    }
+  },
+  {
+    "i": 1,
+    "seed": "17343597537661152465",
+    "first_change": {
+      "ordered-sorted": null,
+      "ordered-original": 3,
+      "sorted-original": 3
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 5.912668999999999,
+      "nodes": 17454514
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 9.011159000000001,
+      "nodes": 16699683
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 8.938059,
+      "nodes": 16106146
+    }
+  },
+  {
+    "i": 2,
+    "seed": "10061908530873924995",
+    "first_change": {
+      "ordered-sorted": 3,
+      "ordered-original": 3,
+      "sorted-original": null
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 5.997358,
+      "nodes": 17552600
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 9.070758999999999,
+      "nodes": 17072864
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "cpu_s": 11.340886,
+      "nodes": 20496829
+    }
+  },
+  {
+    "i": 3,
+    "seed": "5429895054671700339",
+    "first_change": {
+      "ordered-sorted": 11,
+      "ordered-original": 11,
+      "sorted-original": null
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17,
+      "cpu_s": 10.053551,
+      "nodes": 19821439
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17,
+      "cpu_s": 8.365869,
+      "nodes": 19681999
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17,
+      "cpu_s": 6.837640000000002,
+      "nodes": 19788406
+    }
+  },
+  {
+    "i": 4,
+    "seed": "6011204102271477084",
+    "first_change": {
+      "ordered-sorted": 1,
+      "ordered-original": null,
+      "sorted-original": 1
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 7.532315999999999,
+      "nodes": 13740563
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 7.446700999999997,
+      "nodes": 14031404
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 7.328385999999993,
+      "nodes": 13612086
+    }
+  },
+  {
+    "i": 5,
+    "seed": "1683842809170923415",
+    "first_change": {
+      "ordered-sorted": null,
+      "ordered-original": null,
+      "sorted-original": null
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 10.229302999999998,
+      "nodes": 17917152
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 10.358996000000007,
+      "nodes": 17957729
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 8.848406999999998,
+      "nodes": 17768272
+    }
+  },
+  {
+    "i": 6,
+    "seed": "7105861394272349308",
+    "first_change": {
+      "ordered-sorted": null,
+      "ordered-original": null,
+      "sorted-original": null
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 6.473481999999999,
+      "nodes": 18524499
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 6.768584000000003,
+      "nodes": 18853047
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 8.966769000000001,
+      "nodes": 18689833
+    }
+  },
+  {
+    "i": 7,
+    "seed": "2654254587201259714",
+    "first_change": {
+      "ordered-sorted": 2,
+      "ordered-original": 2,
+      "sorted-original": null
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 6.819878,
+      "nodes": 12491032
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 5.175943999999993,
+      "nodes": 11895924
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 7.217895000000002,
+      "nodes": 12462661
+    }
+  },
+  {
+    "i": 8,
+    "seed": "7582237558318898349",
+    "first_change": {
+      "ordered-sorted": null,
+      "ordered-original": null,
+      "sorted-original": null
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 6.228587999999993,
+      "nodes": 15702039
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 8.580557,
+      "nodes": 15616610
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 8.894856999999996,
+      "nodes": 15726512
+    }
+  },
+  {
+    "i": 9,
+    "seed": "2201927564171201423",
+    "first_change": {
+      "ordered-sorted": null,
+      "ordered-original": null,
+      "sorted-original": null
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 10.875033,
+      "nodes": 21060266
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 8.819129999999992,
+      "nodes": 20931606
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 7.160549999999996,
+      "nodes": 21066191
+    }
+  },
+  {
+    "i": 10,
+    "seed": "12931911617374602400",
+    "first_change": {
+      "ordered-sorted": null,
+      "ordered-original": 6,
+      "sorted-original": 6
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 5.734115999999996,
+      "nodes": 16518346
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 17,
+      "status": "finish",
+      "score": 17,
+      "cpu_s": 7.82352,
+      "nodes": 19252008
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 7.856028999999996,
+      "nodes": 16319083
+    }
+  },
+  {
+    "i": 11,
+    "seed": "5478826361284481922",
+    "first_change": {
+      "ordered-sorted": null,
+      "ordered-original": null,
+      "sorted-original": null
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 11.191682000000005,
+      "nodes": 19222404
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 8.802073000000009,
+      "nodes": 19381970
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 9.056000000000003,
+      "nodes": 19355349
+    }
+  },
+  {
+    "i": 12,
+    "seed": "3492795168741256560",
+    "first_change": {
+      "ordered-sorted": 2,
+      "ordered-original": 2,
+      "sorted-original": 3
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 18,
+      "status": "finish",
+      "score": 18,
+      "cpu_s": 12.436450999999987,
+      "nodes": 23246092
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 18,
+      "status": "finish",
+      "score": 18,
+      "cpu_s": 13.15693499999999,
+      "nodes": 23595662
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 18,
+      "status": "finish",
+      "score": 18,
+      "cpu_s": 10.301943000000009,
+      "nodes": 23015115
+    }
+  },
+  {
+    "i": 13,
+    "seed": "2133492252332334378",
+    "first_change": {
+      "ordered-sorted": 1,
+      "ordered-original": 1,
+      "sorted-original": 5
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "cpu_s": 7.853795999999997,
+      "nodes": 17769988
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 6.8981739999999965,
+      "nodes": 17975323
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "cpu_s": 10.428986999999992,
+      "nodes": 20075819
+    }
+  },
+  {
+    "i": 14,
+    "seed": "416314993098623850",
+    "first_change": {
+      "ordered-sorted": 1,
+      "ordered-original": 1,
+      "sorted-original": 3
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 5.884936000000005,
+      "nodes": 16347902
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 5.521053000000006,
+      "nodes": 16486207
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 8.72016599999999,
+      "nodes": 16419828
+    }
+  },
+  {
+    "i": 15,
+    "seed": "10481557337642578431",
+    "first_change": {
+      "ordered-sorted": null,
+      "ordered-original": null,
+      "sorted-original": null
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 5.417154999999995,
+      "nodes": 15809699
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 6.628815999999997,
+      "nodes": 15781008
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 8.506475000000004,
+      "nodes": 15865278
+    }
+  },
+  {
+    "i": 16,
+    "seed": "3047933354753448953",
+    "first_change": {
+      "ordered-sorted": 13,
+      "ordered-original": 11,
+      "sorted-original": 11
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 7.908556999999999,
+      "nodes": 15769371
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 8.732907999999993,
+      "nodes": 15829477
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 7.17167800000001,
+      "nodes": 15935857
+    }
+  },
+  {
+    "i": 17,
+    "seed": "16055254894922316398",
+    "first_change": {
+      "ordered-sorted": null,
+      "ordered-original": 1,
+      "sorted-original": 1
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 7.174688999999995,
+      "nodes": 13965378
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 4.865271000000006,
+      "nodes": 14217580
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 7.749599000000002,
+      "nodes": 17529474
+    }
+  },
+  {
+    "i": 18,
+    "seed": "10568667095524823343",
+    "first_change": {
+      "ordered-sorted": null,
+      "ordered-original": null,
+      "sorted-original": null
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 7.289941000000002,
+      "nodes": 12904095
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 6.673188999999994,
+      "nodes": 13198157
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 7.154261999999989,
+      "nodes": 13284815
+    }
+  },
+  {
+    "i": 19,
+    "seed": "7386125762759085588",
+    "first_change": {
+      "ordered-sorted": null,
+      "ordered-original": null,
+      "sorted-original": null
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 4.604450999999997,
+      "nodes": 13944321
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 5.652172999999996,
+      "nodes": 13898090
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 7.717547000000006,
+      "nodes": 13849514
+    }
+  },
+  {
+    "i": 20,
+    "seed": "7744133842515086403",
+    "first_change": {
+      "ordered-sorted": null,
+      "ordered-original": null,
+      "sorted-original": null
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "cpu_s": 11.551079999999999,
+      "nodes": 22507971
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "cpu_s": 10.114269000000013,
+      "nodes": 22485942
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 16,
+      "status": "finish",
+      "score": 16,
+      "cpu_s": 8.138241000000018,
+      "nodes": 22652060
+    }
+  },
+  {
+    "i": 21,
+    "seed": "1877292429038359315",
+    "first_change": {
+      "ordered-sorted": null,
+      "ordered-original": null,
+      "sorted-original": null
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 7.828596999999999,
+      "nodes": 14986901
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 6.776203000000017,
+      "nodes": 14933747
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 13,
+      "status": "finish",
+      "score": 13,
+      "cpu_s": 8.015539999999996,
+      "nodes": 15074141
+    }
+  },
+  {
+    "i": 22,
+    "seed": "12774042590450518613",
+    "first_change": {
+      "ordered-sorted": 2,
+      "ordered-original": null,
+      "sorted-original": 2
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 5.099819000000006,
+      "nodes": 14012175
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 7.628161000000001,
+      "nodes": 14009970
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 15,
+      "status": "finish",
+      "score": 15,
+      "cpu_s": 6.175323999999998,
+      "nodes": 17085664
+    }
+  },
+  {
+    "i": 23,
+    "seed": "6098405595392611288",
+    "first_change": {
+      "ordered-sorted": null,
+      "ordered-original": 10,
+      "sorted-original": 10
+    },
+    "ordered": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 5.950905999999985,
+      "nodes": 15356894
+    },
+    "sorted": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 7.914458000000012,
+      "nodes": 15658255
+    },
+    "original": {
+      "cleared": 9,
+      "pieces": 14,
+      "status": "finish",
+      "score": 14,
+      "cpu_s": 5.3780079999999995,
+      "nodes": 15556281
+    }
+  }
+]

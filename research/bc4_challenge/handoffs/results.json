@@ -1,0 +1,32 @@
+[
+  {
+    "prefix": 3,
+    "takeovers": 0,
+    "total": 13
+  },
+  {
+    "prefix": 4,
+    "takeovers": 1,
+    "total": 14
+  },
+  {
+    "prefix": 5,
+    "takeovers": 2,
+    "total": 16
+  },
+  {
+    "prefix": 7,
+    "takeovers": 3,
+    "total": 20
+  },
+  {
+    "prefix": 8,
+    "takeovers": 4,
+    "total": 17
+  },
+  {
+    "prefix": 10,
+    "takeovers": 5,
+    "total": 22
+  }
+]

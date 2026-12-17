@@ -1,0 +1,9 @@
+index,status,pieces,cleared,zero_dig,cpu_us
+0,finish,30,9,10,2456117
+1,finish,16,9,0,484533
+2,cap,48,2,45,7128644
+3,finish,25,9,6,3058086
+4,finish,26,9,5,1936430
+5,cap,48,8,17,8760762
+6,finish,14,9,0,333244
+7,cap,48,4,43,9930143

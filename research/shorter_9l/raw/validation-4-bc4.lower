@@ -1,0 +1,1 @@
+{"cpu_us": 2311057, "lower": 13, "tests": [[9, "PROVED-UNSAT", 3], [10, "PROVED-UNSAT", 107], [11, "PROVED-UNSAT", 4212], [12, "PROVED-UNSAT", 216087], [13, "UNKNOWN", 2000001]], "witness": 15}

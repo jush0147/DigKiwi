@@ -1,0 +1,10 @@
+{
+  "job_id": "phase7b-r16-slots0to7-4s",
+  "example": "wp_phase7b_action_certs",
+  "shards": [
+    { "shard": "s0", "args": "2 32 32 4 0 2" },
+    { "shard": "s1", "args": "2 32 32 4 2 2" },
+    { "shard": "s2", "args": "2 32 32 4 4 2" },
+    { "shard": "s3", "args": "2 32 32 4 6 2" }
+  ]
+}

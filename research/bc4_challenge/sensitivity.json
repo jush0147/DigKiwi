@@ -1,0 +1,70 @@
+[
+  {
+    "case": "reg2",
+    "cap": 7,
+    "digs": 3,
+    "runs": [
+      {
+        "cpu_us": 3408998,
+        "limit": 2000000,
+        "result": "UNKNOWN",
+        "work": 2000001
+      },
+      {
+        "cpu_us": 3527672,
+        "limit": 8000000,
+        "result": "EXCLUDED",
+        "work": 2722617
+      }
+    ],
+    "turn": 3
+  },
+  {
+    "case": "a",
+    "sample": null
+  },
+  {
+    "case": "b",
+    "cap": 7,
+    "digs": 3,
+    "runs": [
+      {
+        "cpu_us": 3026354,
+        "limit": 2000000,
+        "result": "UNKNOWN",
+        "work": 2000001
+      },
+      {
+        "cpu_us": 3663760,
+        "limit": 8000000,
+        "result": "EXCLUDED",
+        "work": 3577464
+      }
+    ],
+    "turn": 6
+  },
+  {
+    "case": "c",
+    "cap": 7,
+    "digs": 2,
+    "runs": [
+      {
+        "cpu_us": 2626991,
+        "limit": 2000000,
+        "result": "UNKNOWN",
+        "work": 2000001
+      },
+      {
+        "cpu_us": 11779814,
+        "limit": 8000000,
+        "result": "UNKNOWN",
+        "work": 8000001
+      }
+    ],
+    "turn": 9
+  },
+  {
+    "case": "d",
+    "sample": null
+  }
+]

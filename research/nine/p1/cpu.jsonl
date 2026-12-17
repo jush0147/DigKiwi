@@ -1,0 +1,11 @@
+{"job": "checker-build", "status": 0, "cpu_s": 27.808134, "wall_s": 28.050257018999986, "max_child_kib": 240124}
+{"job": "old-audit", "status": 0, "cpu_s": 2.534602, "wall_s": 2.495568109000004, "max_child_kib": 16896}
+{"job": "history", "status": 0, "cpu_s": 0.038637, "wall_s": 0.0393689330000484, "max_child_kib": 10112}
+{"job": "trace-build", "status": 0, "cpu_s": 60.082888999999994, "wall_s": 60.426159936000005, "max_child_kib": 242304}
+{"job": "baseline", "status": 0, "cpu_s": 5.827331999999999, "wall_s": 5.83329266100003, "max_child_kib": 16256}
+{"job": "rescue5", "status": 0, "cpu_s": 2.6508389999999995, "wall_s": 2.652987479999979, "max_child_kib": 16256}
+{"job": "trace-controls-build", "status": 0, "cpu_s": 36.006768, "wall_s": 36.06307897399995, "max_child_kib": 243484}
+{"job": "rank-controls", "status": 0, "cpu_s": 15.277435, "wall_s": 15.279334754000047, "max_child_kib": 16384}
+{"job": "final-build", "status": 0, "cpu_s": 27.74054, "wall_s": 27.853748077999967, "max_child_kib": 239808}
+{"job": "positive-controls", "status": 0, "cpu_s": 4.11619, "wall_s": 4.093292845000008, "max_child_kib": 17024}
+{"job": "verify", "status": 0, "cpu_s": 0.268461, "wall_s": 0.2638625609999963, "max_child_kib": 16768}

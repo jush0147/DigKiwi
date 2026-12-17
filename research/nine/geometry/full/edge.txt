@@ -1,0 +1,2 @@
+touch_verify bottom=272 four=180 {"bypass":0,"calls":5040,"checked":5040,"hits":2520,"large":0,"probes":5040,"replaced":466,"steps":[116640,8388,2448,1512,272]}
+template_verify bottom=272 four=180 {"bypass":0,"calls":5040,"checked":5040,"hits":2520,"large":0,"probes":5040,"replaced":466,"steps":[116640,8388,2448,1512,272]}

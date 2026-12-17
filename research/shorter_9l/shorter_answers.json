@@ -1,0 +1,2341 @@
+[
+  {
+    "case": "fresh-04",
+    "seed": "10858560504925934229",
+    "baseline": 15,
+    "best": 13,
+    "min_proved": true,
+    "setup": [],
+    "locks": [
+      {
+        "piece": "L",
+        "hold": null,
+        "next5": [
+          "I",
+          "O",
+          "S",
+          "J",
+          "Z"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Hold, Right]"
+      },
+      {
+        "piece": "O",
+        "hold": "L",
+        "next5": [
+          "S",
+          "J",
+          "Z",
+          "T",
+          "T"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Left, Left, Left, Left]"
+      },
+      {
+        "piece": "S",
+        "hold": "L",
+        "next5": [
+          "J",
+          "Z",
+          "T",
+          "T",
+          "Z"
+        ],
+        "garbage_before": 9,
+        "inputs": "[CW, CW, Left, CW]"
+      },
+      {
+        "piece": "J",
+        "hold": "L",
+        "next5": [
+          "Z",
+          "T",
+          "T",
+          "Z",
+          "O"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Hold]"
+      },
+      {
+        "piece": "Z",
+        "hold": "J",
+        "next5": [
+          "T",
+          "T",
+          "Z",
+          "O",
+          "I"
+        ],
+        "garbage_before": 8,
+        "inputs": "[CW, CW, Right, CCW, Right, CW, Right, CW, Right, CCW, CCW]"
+      },
+      {
+        "piece": "T",
+        "hold": "J",
+        "next5": [
+          "T",
+          "Z",
+          "O",
+          "I",
+          "S"
+        ],
+        "garbage_before": 7,
+        "inputs": "[CW, CW, Right, Right, CW, Right, Rot180, CW]"
+      },
+      {
+        "piece": "T",
+        "hold": "J",
+        "next5": [
+          "Z",
+          "O",
+          "I",
+          "S",
+          "J"
+        ],
+        "garbage_before": 6,
+        "inputs": "[Hold, CW, CW, CW, Left, Rot180, SD, Left, Left, Left]"
+      },
+      {
+        "piece": "Z",
+        "hold": "T",
+        "next5": [
+          "O",
+          "I",
+          "S",
+          "J",
+          "L"
+        ],
+        "garbage_before": 5,
+        "inputs": "[Hold, CW, CW, Left, CCW, Left, SD, Rot180]"
+      },
+      {
+        "piece": "O",
+        "hold": "Z",
+        "next5": [
+          "I",
+          "S",
+          "J",
+          "L",
+          "T"
+        ],
+        "garbage_before": 4,
+        "inputs": "[Left, Left, Left, Left]"
+      },
+      {
+        "piece": "I",
+        "hold": "Z",
+        "next5": [
+          "S",
+          "J",
+          "L",
+          "T",
+          "I"
+        ],
+        "garbage_before": 4,
+        "inputs": "[CW, SD, Right, Right]"
+      },
+      {
+        "piece": "S",
+        "hold": "Z",
+        "next5": [
+          "J",
+          "L",
+          "T",
+          "I",
+          "O"
+        ],
+        "garbage_before": 3,
+        "inputs": "[Hold, CW, CW, CW]"
+      },
+      {
+        "piece": "J",
+        "hold": "S",
+        "next5": [
+          "L",
+          "T",
+          "I",
+          "O",
+          "L"
+        ],
+        "garbage_before": 2,
+        "inputs": "[CW, CW, Right, Right, Right, CCW, Right]"
+      },
+      {
+        "piece": "L",
+        "hold": "S",
+        "next5": [
+          "T",
+          "I",
+          "O",
+          "L",
+          "J"
+        ],
+        "garbage_before": 1,
+        "inputs": "[CW, CW, Right, Right, CW]"
+      }
+    ]
+  },
+  {
+    "case": "fresh-05",
+    "seed": "7903713741078050858",
+    "baseline": 19,
+    "best": 15,
+    "min_proved": false,
+    "setup": [],
+    "locks": [
+      {
+        "piece": "L",
+        "hold": null,
+        "next5": [
+          "T",
+          "Z",
+          "S",
+          "J",
+          "O"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Right, Right]"
+      },
+      {
+        "piece": "T",
+        "hold": null,
+        "next5": [
+          "Z",
+          "S",
+          "J",
+          "O",
+          "I"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Right]"
+      },
+      {
+        "piece": "Z",
+        "hold": null,
+        "next5": [
+          "S",
+          "J",
+          "O",
+          "I",
+          "Z"
+        ],
+        "garbage_before": 9,
+        "inputs": "[SD, CW, Rot180, SD, CCW]"
+      },
+      {
+        "piece": "S",
+        "hold": null,
+        "next5": [
+          "J",
+          "O",
+          "I",
+          "Z",
+          "O"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Hold, CW, CW, CW, Left, Left, CCW, Left, CW, Rot180, Left]"
+      },
+      {
+        "piece": "O",
+        "hold": "S",
+        "next5": [
+          "I",
+          "Z",
+          "O",
+          "S",
+          "L"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Right, Right, Right, Right]"
+      },
+      {
+        "piece": "I",
+        "hold": "S",
+        "next5": [
+          "Z",
+          "O",
+          "S",
+          "L",
+          "J"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Right, SD, Right, Right, CW]"
+      },
+      {
+        "piece": "Z",
+        "hold": "S",
+        "next5": [
+          "O",
+          "S",
+          "L",
+          "J",
+          "I"
+        ],
+        "garbage_before": 8,
+        "inputs": "[CW, CW, Left, CW, Left]"
+      },
+      {
+        "piece": "O",
+        "hold": "S",
+        "next5": [
+          "S",
+          "L",
+          "J",
+          "I",
+          "T"
+        ],
+        "garbage_before": 7,
+        "inputs": "[Hold, CW, CW, CW]"
+      },
+      {
+        "piece": "S",
+        "hold": "O",
+        "next5": [
+          "L",
+          "J",
+          "I",
+          "T",
+          "J"
+        ],
+        "garbage_before": 6,
+        "inputs": "[CW, CW, Left, Left, CW, Left]"
+      },
+      {
+        "piece": "L",
+        "hold": "O",
+        "next5": [
+          "J",
+          "I",
+          "T",
+          "J",
+          "S"
+        ],
+        "garbage_before": 5,
+        "inputs": "[Hold, Left, Left]"
+      },
+      {
+        "piece": "J",
+        "hold": "L",
+        "next5": [
+          "I",
+          "T",
+          "J",
+          "S",
+          "Z"
+        ],
+        "garbage_before": 5,
+        "inputs": "[CW, CW, Right, Right, CW, Rot180, Right, Rot180, CCW]"
+      },
+      {
+        "piece": "I",
+        "hold": "L",
+        "next5": [
+          "T",
+          "J",
+          "S",
+          "Z",
+          "O"
+        ],
+        "garbage_before": 4,
+        "inputs": "[Hold, CW, CW, CW, Left, Left, Left]"
+      },
+      {
+        "piece": "T",
+        "hold": "I",
+        "next5": [
+          "J",
+          "S",
+          "Z",
+          "O",
+          "I"
+        ],
+        "garbage_before": 3,
+        "inputs": "[CW, CW, Right, CW, SD, Right, Right, Right]"
+      },
+      {
+        "piece": "J",
+        "hold": "I",
+        "next5": [
+          "S",
+          "Z",
+          "O",
+          "I",
+          "T"
+        ],
+        "garbage_before": 2,
+        "inputs": "[CW, CW, Right, CCW]"
+      },
+      {
+        "piece": "S",
+        "hold": "I",
+        "next5": [
+          "Z",
+          "O",
+          "I",
+          "T",
+          "L"
+        ],
+        "garbage_before": 1,
+        "inputs": "[Hold, CW, CW, CW]"
+      }
+    ]
+  },
+  {
+    "case": "fresh-11",
+    "seed": "2119125576608003345",
+    "baseline": 18,
+    "best": 17,
+    "min_proved": false,
+    "setup": [],
+    "locks": [
+      {
+        "piece": "T",
+        "hold": null,
+        "next5": [
+          "L",
+          "Z",
+          "J",
+          "I",
+          "O"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Hold, Right, Right, Right, Right, CCW, Right]"
+      },
+      {
+        "piece": "Z",
+        "hold": "T",
+        "next5": [
+          "J",
+          "I",
+          "O",
+          "S",
+          "O"
+        ],
+        "garbage_before": 8,
+        "inputs": "[CW, CW, Left, Left, CW, Left]"
+      },
+      {
+        "piece": "J",
+        "hold": "T",
+        "next5": [
+          "I",
+          "O",
+          "S",
+          "O",
+          "S"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Right, SD, Right, Right, Rot180]"
+      },
+      {
+        "piece": "I",
+        "hold": "T",
+        "next5": [
+          "O",
+          "S",
+          "O",
+          "S",
+          "L"
+        ],
+        "garbage_before": 7,
+        "inputs": "[Left, SD, Left]"
+      },
+      {
+        "piece": "O",
+        "hold": "T",
+        "next5": [
+          "S",
+          "O",
+          "S",
+          "L",
+          "T"
+        ],
+        "garbage_before": 7,
+        "inputs": "[Right, Right, Right, Right]"
+      },
+      {
+        "piece": "S",
+        "hold": "T",
+        "next5": [
+          "O",
+          "S",
+          "L",
+          "T",
+          "Z"
+        ],
+        "garbage_before": 7,
+        "inputs": "[CW]"
+      },
+      {
+        "piece": "O",
+        "hold": "T",
+        "next5": [
+          "S",
+          "L",
+          "T",
+          "Z",
+          "J"
+        ],
+        "garbage_before": 7,
+        "inputs": "[Left, Left]"
+      },
+      {
+        "piece": "S",
+        "hold": "T",
+        "next5": [
+          "L",
+          "T",
+          "Z",
+          "J",
+          "I"
+        ],
+        "garbage_before": 7,
+        "inputs": "[Hold, Right, SD, Right, CCW, Right]"
+      },
+      {
+        "piece": "L",
+        "hold": "S",
+        "next5": [
+          "T",
+          "Z",
+          "J",
+          "I",
+          "I"
+        ],
+        "garbage_before": 6,
+        "inputs": "[Right, SD, CCW]"
+      },
+      {
+        "piece": "T",
+        "hold": "S",
+        "next5": [
+          "Z",
+          "J",
+          "I",
+          "I",
+          "J"
+        ],
+        "garbage_before": 5,
+        "inputs": "[CW, CW, CW, Left, Left, Left, Rot180, Left]"
+      },
+      {
+        "piece": "Z",
+        "hold": "S",
+        "next5": [
+          "J",
+          "I",
+          "I",
+          "J",
+          "T"
+        ],
+        "garbage_before": 5,
+        "inputs": "[Hold, CW, CW, Left, Left, CW]"
+      },
+      {
+        "piece": "J",
+        "hold": "Z",
+        "next5": [
+          "I",
+          "I",
+          "J",
+          "T",
+          "O"
+        ],
+        "garbage_before": 5,
+        "inputs": "[CW, CW, Right, CCW, Right]"
+      },
+      {
+        "piece": "I",
+        "hold": "Z",
+        "next5": [
+          "I",
+          "J",
+          "T",
+          "O",
+          "Z"
+        ],
+        "garbage_before": 4,
+        "inputs": "[CW, CW, CW]"
+      },
+      {
+        "piece": "I",
+        "hold": "Z",
+        "next5": [
+          "J",
+          "T",
+          "O",
+          "Z",
+          "S"
+        ],
+        "garbage_before": 4,
+        "inputs": "[Left, SD, CCW]"
+      },
+      {
+        "piece": "J",
+        "hold": "Z",
+        "next5": [
+          "T",
+          "O",
+          "Z",
+          "S",
+          "L"
+        ],
+        "garbage_before": 3,
+        "inputs": "[Hold, CW, CW, Right, Right, Right, CCW, Right]"
+      },
+      {
+        "piece": "T",
+        "hold": "J",
+        "next5": [
+          "O",
+          "Z",
+          "S",
+          "L",
+          "T"
+        ],
+        "garbage_before": 2,
+        "inputs": "[Hold, SD, Rot180, CW, Right, Rot180, CW]"
+      },
+      {
+        "piece": "O",
+        "hold": "T",
+        "next5": [
+          "Z",
+          "S",
+          "L",
+          "T",
+          "L"
+        ],
+        "garbage_before": 1,
+        "inputs": "[Hold, Right, SD, Right, CCW, SD, Right, Right]"
+      }
+    ]
+  },
+  {
+    "case": "fresh-13",
+    "seed": "3327500643086394584",
+    "baseline": 14,
+    "best": 13,
+    "min_proved": false,
+    "setup": [],
+    "locks": [
+      {
+        "piece": "L",
+        "hold": null,
+        "next5": [
+          "O",
+          "J",
+          "I",
+          "S",
+          "T"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Hold, Left, Left, Left]"
+      },
+      {
+        "piece": "J",
+        "hold": "L",
+        "next5": [
+          "I",
+          "S",
+          "T",
+          "Z",
+          "T"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Right, Right, Right, SD, Right, CCW]"
+      },
+      {
+        "piece": "I",
+        "hold": "L",
+        "next5": [
+          "S",
+          "T",
+          "Z",
+          "T",
+          "I"
+        ],
+        "garbage_before": 9,
+        "inputs": "[CW, CW, Left, Left, CW, Left, Rot180, Left, Rot180]"
+      },
+      {
+        "piece": "S",
+        "hold": "L",
+        "next5": [
+          "T",
+          "Z",
+          "T",
+          "I",
+          "O"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Hold, CW, CW]"
+      },
+      {
+        "piece": "T",
+        "hold": "S",
+        "next5": [
+          "Z",
+          "T",
+          "I",
+          "O",
+          "L"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Hold, CW, CW, Right, CCW, Right]"
+      },
+      {
+        "piece": "Z",
+        "hold": "T",
+        "next5": [
+          "T",
+          "I",
+          "O",
+          "L",
+          "S"
+        ],
+        "garbage_before": 7,
+        "inputs": "[Hold, CW, CW]"
+      },
+      {
+        "piece": "T",
+        "hold": "Z",
+        "next5": [
+          "I",
+          "O",
+          "L",
+          "S",
+          "Z"
+        ],
+        "garbage_before": 6,
+        "inputs": "[Hold, CW, CW, Right, CW, Right, Rot180, Right]"
+      },
+      {
+        "piece": "I",
+        "hold": "T",
+        "next5": [
+          "O",
+          "L",
+          "S",
+          "Z",
+          "J"
+        ],
+        "garbage_before": 5,
+        "inputs": "[CW, CW, CW]"
+      },
+      {
+        "piece": "O",
+        "hold": "T",
+        "next5": [
+          "L",
+          "S",
+          "Z",
+          "J",
+          "I"
+        ],
+        "garbage_before": 4,
+        "inputs": "[Hold, Right, CW, Rot180, Right, CCW]"
+      },
+      {
+        "piece": "L",
+        "hold": "O",
+        "next5": [
+          "S",
+          "Z",
+          "J",
+          "I",
+          "Z"
+        ],
+        "garbage_before": 3,
+        "inputs": "[SD, Rot180, CCW, CW, CW, Left, CCW, CCW, Left, Rot180]"
+      },
+      {
+        "piece": "S",
+        "hold": "O",
+        "next5": [
+          "Z",
+          "J",
+          "I",
+          "Z",
+          "L"
+        ],
+        "garbage_before": 3,
+        "inputs": "[CW, CW, CW, Left]"
+      },
+      {
+        "piece": "Z",
+        "hold": "O",
+        "next5": [
+          "J",
+          "I",
+          "Z",
+          "L",
+          "S"
+        ],
+        "garbage_before": 2,
+        "inputs": "[Right, CW]"
+      },
+      {
+        "piece": "J",
+        "hold": "O",
+        "next5": [
+          "I",
+          "Z",
+          "L",
+          "S",
+          "O"
+        ],
+        "garbage_before": 1,
+        "inputs": "[Right, Right, Right, CW]"
+      }
+    ]
+  },
+  {
+    "case": "formal-debt-01-base",
+    "seed": "10881243971493705725",
+    "baseline": 20,
+    "best": 14,
+    "min_proved": false,
+    "setup": [
+      "[Hold, Right, Right, Right, Right, Right, Right, Right, Right, Right]"
+    ],
+    "locks": [
+      {
+        "piece": "S",
+        "hold": "J",
+        "next5": [
+          "I",
+          "T",
+          "L",
+          "O",
+          "T"
+        ],
+        "garbage_before": 9,
+        "inputs": "[CW, CW, Right, Right, Right, CCW, Right]"
+      },
+      {
+        "piece": "I",
+        "hold": "J",
+        "next5": [
+          "T",
+          "L",
+          "O",
+          "T",
+          "Z"
+        ],
+        "garbage_before": 9,
+        "inputs": "[CW, CW, Right, Right, Right, CW, Rot180, Right]"
+      },
+      {
+        "piece": "T",
+        "hold": "J",
+        "next5": [
+          "L",
+          "O",
+          "T",
+          "Z",
+          "L"
+        ],
+        "garbage_before": 9,
+        "inputs": "[CW]"
+      },
+      {
+        "piece": "L",
+        "hold": "J",
+        "next5": [
+          "O",
+          "T",
+          "Z",
+          "L",
+          "S"
+        ],
+        "garbage_before": 8,
+        "inputs": "[CW, CW, Left, CW]"
+      },
+      {
+        "piece": "O",
+        "hold": "J",
+        "next5": [
+          "T",
+          "Z",
+          "L",
+          "S",
+          "I"
+        ],
+        "garbage_before": 7,
+        "inputs": "[Hold, Left, SD, CW, Left, Left, SD, CCW, Rot180]"
+      },
+      {
+        "piece": "T",
+        "hold": "O",
+        "next5": [
+          "Z",
+          "L",
+          "S",
+          "I",
+          "J"
+        ],
+        "garbage_before": 6,
+        "inputs": "[Hold, Left, Left, Left, Left]"
+      },
+      {
+        "piece": "Z",
+        "hold": "T",
+        "next5": [
+          "L",
+          "S",
+          "I",
+          "J",
+          "O"
+        ],
+        "garbage_before": 6,
+        "inputs": "[CW, SD, CW, Right, SD, CW, Right, CCW]"
+      },
+      {
+        "piece": "L",
+        "hold": "T",
+        "next5": [
+          "S",
+          "I",
+          "J",
+          "O",
+          "S"
+        ],
+        "garbage_before": 6,
+        "inputs": "[CW, CW, Right, CW, Rot180, Right, CW]"
+      },
+      {
+        "piece": "S",
+        "hold": "T",
+        "next5": [
+          "I",
+          "J",
+          "O",
+          "S",
+          "J"
+        ],
+        "garbage_before": 5,
+        "inputs": "[CW, CW, Right, Right, Right, CW, Rot180]"
+      },
+      {
+        "piece": "I",
+        "hold": "T",
+        "next5": [
+          "J",
+          "O",
+          "S",
+          "J",
+          "O"
+        ],
+        "garbage_before": 5,
+        "inputs": "[Hold, CW, CW, Left]"
+      },
+      {
+        "piece": "J",
+        "hold": "I",
+        "next5": [
+          "O",
+          "S",
+          "J",
+          "O",
+          "L"
+        ],
+        "garbage_before": 4,
+        "inputs": "[Right, SD, Right, CW]"
+      },
+      {
+        "piece": "O",
+        "hold": "I",
+        "next5": [
+          "S",
+          "J",
+          "O",
+          "L",
+          "Z"
+        ],
+        "garbage_before": 3,
+        "inputs": "[Hold, CW]"
+      },
+      {
+        "piece": "S",
+        "hold": "O",
+        "next5": [
+          "J",
+          "O",
+          "L",
+          "Z",
+          "T"
+        ],
+        "garbage_before": 2,
+        "inputs": "[CW, CW, CW]"
+      },
+      {
+        "piece": "J",
+        "hold": "O",
+        "next5": [
+          "O",
+          "L",
+          "Z",
+          "T",
+          "I"
+        ],
+        "garbage_before": 1,
+        "inputs": "[CW, CW, Left, CCW, Left, Left]"
+      }
+    ]
+  },
+  {
+    "case": "formal-debt-03-base",
+    "seed": "9757566784469518785",
+    "baseline": 31,
+    "best": 28,
+    "min_proved": false,
+    "setup": [
+      "[Hold, Left, Left, Left, Left, Left, Left, Left, Left, Left]",
+      "[Left, Left, Left, Left, Left, Left, Left, Left, Left]",
+      "[Left, Left, Left, Left, Left, Left, Left, Left, Left]"
+    ],
+    "locks": [
+      {
+        "piece": "O",
+        "hold": "I",
+        "next5": [
+          "Z",
+          "T",
+          "Z",
+          "J",
+          "L"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Left]"
+      },
+      {
+        "piece": "Z",
+        "hold": "I",
+        "next5": [
+          "T",
+          "Z",
+          "J",
+          "L",
+          "I"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Right, Right, Right, Right]"
+      },
+      {
+        "piece": "T",
+        "hold": "I",
+        "next5": [
+          "Z",
+          "J",
+          "L",
+          "I",
+          "O"
+        ],
+        "garbage_before": 9,
+        "inputs": "[CW, CW, Right, CCW, Rot180, Right, SD, CW, Rot180]"
+      },
+      {
+        "piece": "Z",
+        "hold": "I",
+        "next5": [
+          "J",
+          "L",
+          "I",
+          "O",
+          "S"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Right, Right, Right]"
+      },
+      {
+        "piece": "J",
+        "hold": "I",
+        "next5": [
+          "L",
+          "I",
+          "O",
+          "S",
+          "T"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Hold, CW, CW, Right, CW, Right, Rot180, Right, Rot180, Right, Rot180]"
+      },
+      {
+        "piece": "L",
+        "hold": "J",
+        "next5": [
+          "I",
+          "O",
+          "S",
+          "T",
+          "L"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Hold, CW, CW, Right, Right, Right, Right, CCW]"
+      },
+      {
+        "piece": "I",
+        "hold": "L",
+        "next5": [
+          "O",
+          "S",
+          "T",
+          "L",
+          "O"
+        ],
+        "garbage_before": 8,
+        "inputs": "[CW, SD, CW]"
+      },
+      {
+        "piece": "O",
+        "hold": "L",
+        "next5": [
+          "S",
+          "T",
+          "L",
+          "O",
+          "J"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Hold, SD, Left, Left, Rot180]"
+      },
+      {
+        "piece": "S",
+        "hold": "O",
+        "next5": [
+          "T",
+          "L",
+          "O",
+          "J",
+          "Z"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Hold, Right, Right, Right, Right]"
+      },
+      {
+        "piece": "T",
+        "hold": "S",
+        "next5": [
+          "L",
+          "O",
+          "J",
+          "Z",
+          "T"
+        ],
+        "garbage_before": 8,
+        "inputs": "[SD, Left]"
+      },
+      {
+        "piece": "L",
+        "hold": "S",
+        "next5": [
+          "O",
+          "J",
+          "Z",
+          "T",
+          "S"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Right, Right]"
+      },
+      {
+        "piece": "O",
+        "hold": "S",
+        "next5": [
+          "J",
+          "Z",
+          "T",
+          "S",
+          "I"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Hold, Right]"
+      },
+      {
+        "piece": "J",
+        "hold": "O",
+        "next5": [
+          "Z",
+          "T",
+          "S",
+          "I",
+          "Z"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Hold, Right, Right, Right, Right]"
+      },
+      {
+        "piece": "Z",
+        "hold": "J",
+        "next5": [
+          "T",
+          "S",
+          "I",
+          "Z",
+          "T"
+        ],
+        "garbage_before": 8,
+        "inputs": "[CW]"
+      },
+      {
+        "piece": "T",
+        "hold": "J",
+        "next5": [
+          "S",
+          "I",
+          "Z",
+          "T",
+          "O"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Hold, Left, SD, Left, SD, CW, CCW, SD, CW]"
+      },
+      {
+        "piece": "S",
+        "hold": "T",
+        "next5": [
+          "I",
+          "Z",
+          "T",
+          "O",
+          "S"
+        ],
+        "garbage_before": 8,
+        "inputs": "[CW, CW, Right, CW, SD, Right, Right, SD, CCW]"
+      },
+      {
+        "piece": "I",
+        "hold": "T",
+        "next5": [
+          "Z",
+          "T",
+          "O",
+          "S",
+          "L"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Hold, CW, CW, Left, CCW, Left]"
+      },
+      {
+        "piece": "Z",
+        "hold": "I",
+        "next5": [
+          "T",
+          "O",
+          "S",
+          "L",
+          "I"
+        ],
+        "garbage_before": 7,
+        "inputs": "[CW, CW, Left, CCW, Left, CW, Left, CCW, Rot180]"
+      },
+      {
+        "piece": "T",
+        "hold": "I",
+        "next5": [
+          "O",
+          "S",
+          "L",
+          "I",
+          "J"
+        ],
+        "garbage_before": 6,
+        "inputs": "[CW]"
+      },
+      {
+        "piece": "O",
+        "hold": "I",
+        "next5": [
+          "S",
+          "L",
+          "I",
+          "J",
+          "I"
+        ],
+        "garbage_before": 6,
+        "inputs": "[Right, Right]"
+      },
+      {
+        "piece": "S",
+        "hold": "I",
+        "next5": [
+          "L",
+          "I",
+          "J",
+          "I",
+          "O"
+        ],
+        "garbage_before": 6,
+        "inputs": "[CW, CW, CW, Left, Left]"
+      },
+      {
+        "piece": "L",
+        "hold": "I",
+        "next5": [
+          "I",
+          "J",
+          "I",
+          "O",
+          "Z"
+        ],
+        "garbage_before": 6,
+        "inputs": "[Hold, Left, SD, CCW]"
+      },
+      {
+        "piece": "I",
+        "hold": "L",
+        "next5": [
+          "J",
+          "I",
+          "O",
+          "Z",
+          "S"
+        ],
+        "garbage_before": 5,
+        "inputs": "[CW, CW, Left, CW, Left, Rot180, Left, Left, Rot180]"
+      },
+      {
+        "piece": "J",
+        "hold": "L",
+        "next5": [
+          "I",
+          "O",
+          "Z",
+          "S",
+          "L"
+        ],
+        "garbage_before": 4,
+        "inputs": "[Hold, CW, CW, Right, Right]"
+      },
+      {
+        "piece": "I",
+        "hold": "J",
+        "next5": [
+          "O",
+          "Z",
+          "S",
+          "L",
+          "T"
+        ],
+        "garbage_before": 3,
+        "inputs": "[CW, SD, Right, Right]"
+      },
+      {
+        "piece": "O",
+        "hold": "J",
+        "next5": [
+          "Z",
+          "S",
+          "L",
+          "T",
+          "J"
+        ],
+        "garbage_before": 2,
+        "inputs": "[Right, Right, Right, Right]"
+      },
+      {
+        "piece": "Z",
+        "hold": "J",
+        "next5": [
+          "S",
+          "L",
+          "T",
+          "J",
+          "S"
+        ],
+        "garbage_before": 2,
+        "inputs": "[CW, CW, Left, CW]"
+      },
+      {
+        "piece": "S",
+        "hold": "J",
+        "next5": [
+          "L",
+          "T",
+          "J",
+          "S",
+          "T"
+        ],
+        "garbage_before": 1,
+        "inputs": "[Hold, CW, CW, Right]"
+      }
+    ]
+  },
+  {
+    "case": "validation-2-bc4",
+    "seed": "15204451851202006575",
+    "baseline": 22,
+    "best": 20,
+    "min_proved": false,
+    "setup": [
+      "[Hold, Right, Right, Right, Right, Right, Right, Right, Right, Right]",
+      "[Right, Right, Right, Right, Right, Right, Right, Right, Right]"
+    ],
+    "locks": [
+      {
+        "piece": "I",
+        "hold": "J",
+        "next5": [
+          "S",
+          "O",
+          "T",
+          "T",
+          "L"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Hold, Left, Left, Left]"
+      },
+      {
+        "piece": "S",
+        "hold": "I",
+        "next5": [
+          "O",
+          "T",
+          "T",
+          "L",
+          "J"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Hold]"
+      },
+      {
+        "piece": "O",
+        "hold": "S",
+        "next5": [
+          "T",
+          "T",
+          "L",
+          "J",
+          "S"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Left, Left, Left, Left]"
+      },
+      {
+        "piece": "T",
+        "hold": "S",
+        "next5": [
+          "T",
+          "L",
+          "J",
+          "S",
+          "O"
+        ],
+        "garbage_before": 9,
+        "inputs": "[CW, CW, Left, Left, CW, Rot180, SD, CW]"
+      },
+      {
+        "piece": "T",
+        "hold": "S",
+        "next5": [
+          "L",
+          "J",
+          "S",
+          "O",
+          "I"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Right, SD, Right, Right, CCW, CCW, CCW]"
+      },
+      {
+        "piece": "L",
+        "hold": "S",
+        "next5": [
+          "J",
+          "S",
+          "O",
+          "I",
+          "Z"
+        ],
+        "garbage_before": 7,
+        "inputs": "[CW, CW, Right]"
+      },
+      {
+        "piece": "J",
+        "hold": "S",
+        "next5": [
+          "S",
+          "O",
+          "I",
+          "Z",
+          "I"
+        ],
+        "garbage_before": 7,
+        "inputs": "[Hold, Left]"
+      },
+      {
+        "piece": "S",
+        "hold": "J",
+        "next5": [
+          "O",
+          "I",
+          "Z",
+          "I",
+          "T"
+        ],
+        "garbage_before": 7,
+        "inputs": "[CW, CW, CW, Left, Left]"
+      },
+      {
+        "piece": "O",
+        "hold": "J",
+        "next5": [
+          "I",
+          "Z",
+          "I",
+          "T",
+          "J"
+        ],
+        "garbage_before": 7,
+        "inputs": "[Right]"
+      },
+      {
+        "piece": "I",
+        "hold": "J",
+        "next5": [
+          "Z",
+          "I",
+          "T",
+          "J",
+          "L"
+        ],
+        "garbage_before": 7,
+        "inputs": "[CW, CW, Right, CCW, Rot180, Right, Right, Rot180, Right]"
+      },
+      {
+        "piece": "Z",
+        "hold": "J",
+        "next5": [
+          "I",
+          "T",
+          "J",
+          "L",
+          "S"
+        ],
+        "garbage_before": 7,
+        "inputs": "[Hold, CW, CW, Right, CCW, Rot180, Right, Right, Rot180, CW]"
+      },
+      {
+        "piece": "I",
+        "hold": "Z",
+        "next5": [
+          "T",
+          "J",
+          "L",
+          "S",
+          "Z"
+        ],
+        "garbage_before": 6,
+        "inputs": "[CW, CW, Left, Left, CW, Left, Left]"
+      },
+      {
+        "piece": "T",
+        "hold": "Z",
+        "next5": [
+          "J",
+          "L",
+          "S",
+          "Z",
+          "O"
+        ],
+        "garbage_before": 6,
+        "inputs": "[CW, CW]"
+      },
+      {
+        "piece": "J",
+        "hold": "Z",
+        "next5": [
+          "L",
+          "S",
+          "Z",
+          "O",
+          "O"
+        ],
+        "garbage_before": 5,
+        "inputs": "[Hold, CW, CW, Right, CW, Rot180]"
+      },
+      {
+        "piece": "L",
+        "hold": "J",
+        "next5": [
+          "S",
+          "Z",
+          "O",
+          "O",
+          "J"
+        ],
+        "garbage_before": 4,
+        "inputs": "[Hold, CW, CW, Left]"
+      },
+      {
+        "piece": "S",
+        "hold": "L",
+        "next5": [
+          "Z",
+          "O",
+          "O",
+          "J",
+          "T"
+        ],
+        "garbage_before": 3,
+        "inputs": "[CW, CW, Right, CW, Right, Rot180, CW, Right, CW, Rot180]"
+      },
+      {
+        "piece": "Z",
+        "hold": "L",
+        "next5": [
+          "O",
+          "O",
+          "J",
+          "T",
+          "Z"
+        ],
+        "garbage_before": 2,
+        "inputs": "[Right, Right, Right, Right, CCW, Rot180]"
+      },
+      {
+        "piece": "O",
+        "hold": "L",
+        "next5": [
+          "O",
+          "J",
+          "T",
+          "Z",
+          "S"
+        ],
+        "garbage_before": 2,
+        "inputs": "[]"
+      },
+      {
+        "piece": "O",
+        "hold": "L",
+        "next5": [
+          "J",
+          "T",
+          "Z",
+          "S",
+          "L"
+        ],
+        "garbage_before": 2,
+        "inputs": "[Hold, CW, CW, Left, Left]"
+      },
+      {
+        "piece": "J",
+        "hold": "O",
+        "next5": [
+          "T",
+          "Z",
+          "S",
+          "L",
+          "I"
+        ],
+        "garbage_before": 1,
+        "inputs": "[Left, SD, Left, CW]"
+      }
+    ]
+  },
+  {
+    "case": "validation-3-bc4",
+    "seed": "18362507446568207981",
+    "baseline": 27,
+    "best": 23,
+    "min_proved": false,
+    "setup": [
+      "[Hold, Right, Right, Right, Right, Right, Right, Right, Right, Right]",
+      "[Right, Right, Right, Right, Right, Right, Right, Right, Right]",
+      "[Right, Right, Right, Right, Right, Right, Right, Right, Right]"
+    ],
+    "locks": [
+      {
+        "piece": "Z",
+        "hold": "J",
+        "next5": [
+          "I",
+          "S",
+          "T",
+          "J",
+          "I"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Right, SD, Rot180, Rot180, Right]"
+      },
+      {
+        "piece": "I",
+        "hold": "J",
+        "next5": [
+          "S",
+          "T",
+          "J",
+          "I",
+          "Z"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Left, SD, Left, SD, Right, Right]"
+      },
+      {
+        "piece": "S",
+        "hold": "J",
+        "next5": [
+          "T",
+          "J",
+          "I",
+          "Z",
+          "L"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Hold, Left, Left, Left]"
+      },
+      {
+        "piece": "T",
+        "hold": "S",
+        "next5": [
+          "J",
+          "I",
+          "Z",
+          "L",
+          "S"
+        ],
+        "garbage_before": 9,
+        "inputs": "[CW, CW, Left, CCW, Left, CW, CW, Left, Rot180, Left]"
+      },
+      {
+        "piece": "J",
+        "hold": "S",
+        "next5": [
+          "I",
+          "Z",
+          "L",
+          "S",
+          "O"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Left, SD, Left, CW]"
+      },
+      {
+        "piece": "I",
+        "hold": "S",
+        "next5": [
+          "Z",
+          "L",
+          "S",
+          "O",
+          "I"
+        ],
+        "garbage_before": 8,
+        "inputs": "[CW, CW, CW]"
+      },
+      {
+        "piece": "Z",
+        "hold": "S",
+        "next5": [
+          "L",
+          "S",
+          "O",
+          "I",
+          "T"
+        ],
+        "garbage_before": 7,
+        "inputs": "[Hold, CW, CW, Left, CW]"
+      },
+      {
+        "piece": "L",
+        "hold": "Z",
+        "next5": [
+          "S",
+          "O",
+          "I",
+          "T",
+          "Z"
+        ],
+        "garbage_before": 7,
+        "inputs": "[CW, CW, Right, Right, SD, CW, Rot180]"
+      },
+      {
+        "piece": "S",
+        "hold": "Z",
+        "next5": [
+          "O",
+          "I",
+          "T",
+          "Z",
+          "J"
+        ],
+        "garbage_before": 7,
+        "inputs": "[CW, CW, Left, CW, Left, Rot180, Left, Rot180]"
+      },
+      {
+        "piece": "O",
+        "hold": "Z",
+        "next5": [
+          "I",
+          "T",
+          "Z",
+          "J",
+          "O"
+        ],
+        "garbage_before": 7,
+        "inputs": "[Right]"
+      },
+      {
+        "piece": "I",
+        "hold": "Z",
+        "next5": [
+          "T",
+          "Z",
+          "J",
+          "O",
+          "S"
+        ],
+        "garbage_before": 7,
+        "inputs": "[Hold, Left]"
+      },
+      {
+        "piece": "T",
+        "hold": "I",
+        "next5": [
+          "Z",
+          "J",
+          "O",
+          "S",
+          "L"
+        ],
+        "garbage_before": 7,
+        "inputs": "[CW, CW, Right]"
+      },
+      {
+        "piece": "Z",
+        "hold": "I",
+        "next5": [
+          "J",
+          "O",
+          "S",
+          "L",
+          "J"
+        ],
+        "garbage_before": 7,
+        "inputs": "[CW, CW, CW, SD, Rot180, CW, CW]"
+      },
+      {
+        "piece": "J",
+        "hold": "I",
+        "next5": [
+          "O",
+          "S",
+          "L",
+          "J",
+          "S"
+        ],
+        "garbage_before": 6,
+        "inputs": "[Hold, CW, SD, CW, Right, SD, Right, CW, Rot180]"
+      },
+      {
+        "piece": "O",
+        "hold": "J",
+        "next5": [
+          "S",
+          "L",
+          "J",
+          "S",
+          "Z"
+        ],
+        "garbage_before": 6,
+        "inputs": "[Left, Left, Left]"
+      },
+      {
+        "piece": "S",
+        "hold": "J",
+        "next5": [
+          "L",
+          "J",
+          "S",
+          "Z",
+          "I"
+        ],
+        "garbage_before": 6,
+        "inputs": "[CW]"
+      },
+      {
+        "piece": "L",
+        "hold": "J",
+        "next5": [
+          "J",
+          "S",
+          "Z",
+          "I",
+          "O"
+        ],
+        "garbage_before": 5,
+        "inputs": "[Hold, Right, Right, Right, Rot180]"
+      },
+      {
+        "piece": "J",
+        "hold": "L",
+        "next5": [
+          "S",
+          "Z",
+          "I",
+          "O",
+          "L"
+        ],
+        "garbage_before": 4,
+        "inputs": "[CW, CW, Right, CW, Right, Right, CCW, Right, CW]"
+      },
+      {
+        "piece": "S",
+        "hold": "L",
+        "next5": [
+          "Z",
+          "I",
+          "O",
+          "L",
+          "T"
+        ],
+        "garbage_before": 4,
+        "inputs": "[Hold, CW, CW, Left, CW]"
+      },
+      {
+        "piece": "Z",
+        "hold": "S",
+        "next5": [
+          "I",
+          "O",
+          "L",
+          "T",
+          "L"
+        ],
+        "garbage_before": 3,
+        "inputs": "[CW, CW, CW, Left, Rot180, Left, Left, Rot180]"
+      },
+      {
+        "piece": "I",
+        "hold": "S",
+        "next5": [
+          "O",
+          "L",
+          "T",
+          "L",
+          "O"
+        ],
+        "garbage_before": 3,
+        "inputs": "[Hold, CW, CW, Right, CW, Rot180]"
+      },
+      {
+        "piece": "O",
+        "hold": "I",
+        "next5": [
+          "L",
+          "T",
+          "L",
+          "O",
+          "S"
+        ],
+        "garbage_before": 2,
+        "inputs": "[Hold, CW, CW, CW]"
+      },
+      {
+        "piece": "L",
+        "hold": "O",
+        "next5": [
+          "T",
+          "L",
+          "O",
+          "S",
+          "T"
+        ],
+        "garbage_before": 1,
+        "inputs": "[Right, CW, Right, Rot180, CCW, Right, CW]"
+      }
+    ]
+  },
+  {
+    "case": "validation-6-bc4",
+    "seed": "8411359521705597474",
+    "baseline": 14,
+    "best": 13,
+    "min_proved": true,
+    "setup": [
+      "[Hold, Right, Right, Right, Right, Right, Right, Right, Right, Right]",
+      "[Right, Right, Right, Right, Right, Right, Right, Right, Right]"
+    ],
+    "locks": [
+      {
+        "piece": "J",
+        "hold": "L",
+        "next5": [
+          "T",
+          "S",
+          "Z",
+          "I",
+          "S"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Left, Rot180]"
+      },
+      {
+        "piece": "T",
+        "hold": "L",
+        "next5": [
+          "S",
+          "Z",
+          "I",
+          "S",
+          "T"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Hold, CW, CW, Right, Right]"
+      },
+      {
+        "piece": "S",
+        "hold": "T",
+        "next5": [
+          "Z",
+          "I",
+          "S",
+          "T",
+          "Z"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Left, Left, Left]"
+      },
+      {
+        "piece": "Z",
+        "hold": "T",
+        "next5": [
+          "I",
+          "S",
+          "T",
+          "Z",
+          "O"
+        ],
+        "garbage_before": 8,
+        "inputs": "[CW, CW, CW]"
+      },
+      {
+        "piece": "I",
+        "hold": "T",
+        "next5": [
+          "S",
+          "T",
+          "Z",
+          "O",
+          "J"
+        ],
+        "garbage_before": 7,
+        "inputs": "[CW, CW, Left, Left, CW, Left, Left]"
+      },
+      {
+        "piece": "S",
+        "hold": "T",
+        "next5": [
+          "T",
+          "Z",
+          "O",
+          "J",
+          "L"
+        ],
+        "garbage_before": 6,
+        "inputs": "[CW]"
+      },
+      {
+        "piece": "T",
+        "hold": "T",
+        "next5": [
+          "Z",
+          "O",
+          "J",
+          "L",
+          "I"
+        ],
+        "garbage_before": 6,
+        "inputs": "[CW, CW, CW, Left]"
+      },
+      {
+        "piece": "Z",
+        "hold": "T",
+        "next5": [
+          "O",
+          "J",
+          "L",
+          "I",
+          "J"
+        ],
+        "garbage_before": 5,
+        "inputs": "[CW, CW, CW, Left, Left]"
+      },
+      {
+        "piece": "O",
+        "hold": "T",
+        "next5": [
+          "J",
+          "L",
+          "I",
+          "J",
+          "L"
+        ],
+        "garbage_before": 5,
+        "inputs": "[Hold, Right, CW, Rot180, CCW, Right, CW, Rot180]"
+      },
+      {
+        "piece": "J",
+        "hold": "O",
+        "next5": [
+          "L",
+          "I",
+          "J",
+          "L",
+          "S"
+        ],
+        "garbage_before": 4,
+        "inputs": "[SD, Rot180, CW, Right, Rot180, Right, Right, Rot180, CCW]"
+      },
+      {
+        "piece": "L",
+        "hold": "O",
+        "next5": [
+          "I",
+          "J",
+          "L",
+          "S",
+          "O"
+        ],
+        "garbage_before": 3,
+        "inputs": "[SD, Rot180, CW]"
+      },
+      {
+        "piece": "I",
+        "hold": "O",
+        "next5": [
+          "J",
+          "L",
+          "S",
+          "O",
+          "T"
+        ],
+        "garbage_before": 2,
+        "inputs": "[Left, SD, CCW, CCW, Rot180, CCW]"
+      },
+      {
+        "piece": "J",
+        "hold": "O",
+        "next5": [
+          "L",
+          "S",
+          "O",
+          "T",
+          "Z"
+        ],
+        "garbage_before": 1,
+        "inputs": "[CW, CW, Right, CW, Right, Rot180]"
+      }
+    ]
+  },
+  {
+    "case": "d-base",
+    "seed": "10029414077897910782",
+    "baseline": 16,
+    "best": 15,
+    "min_proved": false,
+    "setup": [],
+    "locks": [
+      {
+        "piece": "O",
+        "hold": null,
+        "next5": [
+          "J",
+          "T",
+          "Z",
+          "I",
+          "S"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Right]"
+      },
+      {
+        "piece": "J",
+        "hold": null,
+        "next5": [
+          "T",
+          "Z",
+          "I",
+          "S",
+          "L"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Right, Right, Right, Right]"
+      },
+      {
+        "piece": "T",
+        "hold": null,
+        "next5": [
+          "Z",
+          "I",
+          "S",
+          "L",
+          "T"
+        ],
+        "garbage_before": 9,
+        "inputs": "[Hold, CW, CW, CW]"
+      },
+      {
+        "piece": "I",
+        "hold": "T",
+        "next5": [
+          "S",
+          "L",
+          "T",
+          "S",
+          "O"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Right, CW, Right, Right, Right]"
+      },
+      {
+        "piece": "S",
+        "hold": "T",
+        "next5": [
+          "L",
+          "T",
+          "S",
+          "O",
+          "L"
+        ],
+        "garbage_before": 8,
+        "inputs": "[Hold, CW, CW, Left, Left, Left]"
+      },
+      {
+        "piece": "L",
+        "hold": "S",
+        "next5": [
+          "T",
+          "S",
+          "O",
+          "L",
+          "Z"
+        ],
+        "garbage_before": 7,
+        "inputs": "[Hold, CW, CW, Left, CW]"
+      },
+      {
+        "piece": "T",
+        "hold": "L",
+        "next5": [
+          "S",
+          "O",
+          "L",
+          "Z",
+          "J"
+        ],
+        "garbage_before": 6,
+        "inputs": "[Hold, Right, Right, Right, CW, Rot180, Right]"
+      },
+      {
+        "piece": "S",
+        "hold": "T",
+        "next5": [
+          "O",
+          "L",
+          "Z",
+          "J",
+          "I"
+        ],
+        "garbage_before": 5,
+        "inputs": "[Hold, CW, CW, Left, Left, CW, Rot180, Left, Left]"
+      },
+      {
+        "piece": "O",
+        "hold": "S",
+        "next5": [
+          "L",
+          "Z",
+          "J",
+          "I",
+          "J"
+        ],
+        "garbage_before": 4,
+        "inputs": "[Left]"
+      },
+      {
+        "piece": "L",
+        "hold": "S",
+        "next5": [
+          "Z",
+          "J",
+          "I",
+          "J",
+          "L"
+        ],
+        "garbage_before": 4,
+        "inputs": "[Hold, CW, CW, Right, CW, Rot180]"
+      },
+      {
+        "piece": "Z",
+        "hold": "L",
+        "next5": [
+          "J",
+          "I",
+          "J",
+          "L",
+          "I"
+        ],
+        "garbage_before": 3,
+        "inputs": "[CW, CW, Left, Left, CW]"
+      },
+      {
+        "piece": "J",
+        "hold": "L",
+        "next5": [
+          "I",
+          "J",
+          "L",
+          "I",
+          "O"
+        ],
+        "garbage_before": 3,
+        "inputs": "[CW, CW, Right, CCW, Rot180, Right, Right, Rot180, CW]"
+      },
+      {
+        "piece": "I",
+        "hold": "L",
+        "next5": [
+          "J",
+          "L",
+          "I",
+          "O",
+          "S"
+        ],
+        "garbage_before": 2,
+        "inputs": "[CW, CW, Left, CW, Left, Left, Left]"
+      },
+      {
+        "piece": "J",
+        "hold": "L",
+        "next5": [
+          "L",
+          "I",
+          "O",
+          "S",
+          "Z"
+        ],
+        "garbage_before": 2,
+        "inputs": "[CW, CW, Right, CCW]"
+      },
+      {
+        "piece": "L",
+        "hold": "L",
+        "next5": [
+          "I",
+          "O",
+          "S",
+          "Z",
+          "T"
+        ],
+        "garbage_before": 1,
+        "inputs": "[CW, CW, CW]"
+      }
+    ]
+  }
+]

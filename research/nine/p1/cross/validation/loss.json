@@ -1,0 +1,234 @@
+[
+ {
+  "id": 11,
+  "event": "OS",
+  "sampled": [
+   2,
+   7,
+   12,
+   17,
+   22,
+   27
+  ],
+  "A": {
+   "id": 11,
+   "rank": 2,
+   "stats": {
+    "mean": 8195,
+    "tail": 9723,
+    "score": 8653,
+    "successes": [
+     0,
+     2,
+     5,
+     7,
+     10,
+     12,
+     15,
+     17,
+     20,
+     22,
+     25,
+     27
+    ]
+   }
+  },
+  "B": {
+   "id": 7,
+   "rank": 1,
+   "stats": {
+    "mean": 8397,
+    "tail": 9132,
+    "score": 8617,
+    "successes": []
+   }
+  },
+  "reason": "scoring"
+ },
+ {
+  "id": 11,
+  "event": "OJ",
+  "sampled": [
+   0,
+   5,
+   10,
+   15,
+   20,
+   25
+  ],
+  "A": {
+   "id": 11,
+   "rank": 2,
+   "stats": {
+    "mean": 8195,
+    "tail": 9723,
+    "score": 8653,
+    "successes": [
+     0,
+     2,
+     5,
+     7,
+     10,
+     12,
+     15,
+     17,
+     20,
+     22,
+     25,
+     27
+    ]
+   }
+  },
+  "B": {
+   "id": 7,
+   "rank": 1,
+   "stats": {
+    "mean": 8397,
+    "tail": 9132,
+    "score": 8617,
+    "successes": []
+   }
+  },
+  "reason": "scoring"
+ },
+ {
+  "id": 11,
+  "event": "SI",
+  "sampled": [
+   1,
+   6,
+   11,
+   16,
+   21,
+   26
+  ],
+  "A": {
+   "id": 11,
+   "rank": 27,
+   "stats": null
+  },
+  "B": {
+   "id": 7,
+   "rank": 1,
+   "stats": {
+    "mean": 8056,
+    "tail": 8136,
+    "score": 8080,
+    "successes": []
+   }
+  },
+  "reason": "shortlist"
+ },
+ {
+  "id": 11,
+  "event": "SO",
+  "sampled": [
+   4,
+   9,
+   14,
+   19,
+   24,
+   29
+  ],
+  "A": {
+   "id": 11,
+   "rank": 27,
+   "stats": null
+  },
+  "B": {
+   "id": 7,
+   "rank": 1,
+   "stats": {
+    "mean": 8056,
+    "tail": 8136,
+    "score": 8080,
+    "successes": []
+   }
+  },
+  "reason": "shortlist"
+ },
+ {
+  "id": 11,
+  "event": "ST",
+  "sampled": [
+   2,
+   7,
+   12,
+   17,
+   22,
+   27
+  ],
+  "A": {
+   "id": 11,
+   "rank": 27,
+   "stats": null
+  },
+  "B": {
+   "id": 7,
+   "rank": 1,
+   "stats": {
+    "mean": 8056,
+    "tail": 8136,
+    "score": 8080,
+    "successes": []
+   }
+  },
+  "reason": "shortlist"
+ },
+ {
+  "id": 11,
+  "event": "SZ",
+  "sampled": [
+   3,
+   8,
+   13,
+   18,
+   23,
+   28
+  ],
+  "A": {
+   "id": 11,
+   "rank": 27,
+   "stats": null
+  },
+  "B": {
+   "id": 7,
+   "rank": 1,
+   "stats": {
+    "mean": 8056,
+    "tail": 8136,
+    "score": 8080,
+    "successes": []
+   }
+  },
+  "reason": "shortlist"
+ },
+ {
+  "id": 11,
+  "event": "SJ",
+  "sampled": [
+   0,
+   5,
+   10,
+   15,
+   20,
+   25
+  ],
+  "A": {
+   "id": 11,
+   "rank": 27,
+   "stats": null
+  },
+  "B": {
+   "id": 7,
+   "rank": 1,
+   "stats": {
+    "mean": 8056,
+    "tail": 8136,
+    "score": 8080,
+    "successes": []
+   }
+  },
+  "reason": "shortlist"
+ }
+]

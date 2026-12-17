@@ -1,0 +1,20 @@
+{
+  "games": 96,
+  "decisions": 1325,
+  "candidates": 62776,
+  "selected_vs_small": {
+    "disjoint_top": 79,
+    "median_span": 1.9279164868563452,
+    "p95_span": 3.302736996417307
+  },
+  "selected_vs_base": {
+    "disjoint_top": 105,
+    "median_span": 2.249412250806361,
+    "p95_span": 3.6968041957271094
+  },
+  "small_vs_base": {
+    "disjoint_top": 40,
+    "median_span": 0.6252430806272518,
+    "p95_span": 0.918630234535912
+  }
+}

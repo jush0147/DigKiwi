@@ -1,0 +1,2362 @@
+[
+  {
+    "index": 15,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 16155105,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        6
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        302
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        12288
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        440020
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 22,
+    "arm": "resample",
+    "pieces": 16,
+    "cpu_us": 14804306,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        13
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        830
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        43525
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        2336280
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 16
+  },
+  {
+    "index": 25,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 5570114,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        23
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1505
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        66512
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        2847257
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 26,
+    "arm": "resample",
+    "pieces": 17,
+    "cpu_us": 19006394,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        14
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1134
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        76114
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        3409322
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 17
+  },
+  {
+    "index": 31,
+    "arm": "double",
+    "pieces": 15,
+    "cpu_us": 13980358,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        3
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        345
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        17399
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        958417
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 41,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 12844844,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        8
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        720
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        41391
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1782944
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 42,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 116536,
+    "lower": 12,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        4
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        303
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        17913
+      ],
+      [
+        12,
+        "RELAXED-POSSIBLE",
+        139293
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 43,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 15162973,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        10
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        932
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        54843
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        2087683
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 47,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 4049124,
+    "lower": 12,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        12
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        751
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        47339
+      ],
+      [
+        12,
+        "RELAXED-POSSIBLE",
+        2079205
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 49,
+    "arm": "resample",
+    "pieces": 12,
+    "cpu_us": 26101,
+    "lower": 11,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        12
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        940
+      ],
+      [
+        11,
+        "RELAXED-POSSIBLE",
+        36801
+      ]
+    ],
+    "witness": 12
+  },
+  {
+    "index": 53,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 6686,
+    "lower": 11,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        4
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        381
+      ],
+      [
+        11,
+        "RELAXED-POSSIBLE",
+        10451
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 58,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 6334089,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        18
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1653
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        77052
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        4274338
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 59,
+    "arm": "double",
+    "pieces": 15,
+    "cpu_us": 16512483,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        8
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        688
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        47014
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1981688
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 60,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 15266150,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        15
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1257
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        54505
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        2330383
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 61,
+    "arm": "resample",
+    "pieces": 14,
+    "cpu_us": 11725956,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        9
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        466
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        21616
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1168976
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 14
+  },
+  {
+    "index": 71,
+    "arm": "resample",
+    "pieces": 16,
+    "cpu_us": 15828179,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        15
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1168
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        40735
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1170436
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 16
+  },
+  {
+    "index": 81,
+    "arm": "double",
+    "pieces": 15,
+    "cpu_us": 5164739,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        33
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        2325
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        95360
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        3491489
+      ],
+      [
+        13,
+        "RELAXED-POSSIBLE",
+        18528
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 87,
+    "arm": "resample",
+    "pieces": 12,
+    "cpu_us": 22468,
+    "lower": 12,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        8
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        486
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        29300
+      ]
+    ],
+    "witness": 12
+  },
+  {
+    "index": 88,
+    "arm": "resample",
+    "pieces": 14,
+    "cpu_us": 4035650,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        6
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        498
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        20284
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        939978
+      ],
+      [
+        13,
+        "RELAXED-POSSIBLE",
+        2164160
+      ]
+    ],
+    "witness": 14
+  },
+  {
+    "index": 90,
+    "arm": "double",
+    "pieces": 14,
+    "cpu_us": 22715586,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        37
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        2876
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        151310
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        5366825
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 14
+  },
+  {
+    "index": 95,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 14041621,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        5
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        404
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        19688
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        745300
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 96,
+    "arm": "resample",
+    "pieces": 14,
+    "cpu_us": 14624775,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        22
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        2331
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        98525
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        3459024
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 14
+  },
+  {
+    "index": 98,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 16405505,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        22
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1525
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        69096
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        2353844
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 99,
+    "arm": "resample",
+    "pieces": 14,
+    "cpu_us": 13407868,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        3
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        197
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        11105
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        398477
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 14
+  },
+  {
+    "index": 106,
+    "arm": "resample",
+    "pieces": 17,
+    "cpu_us": 14158748,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        14
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        830
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        41885
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1891514
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 17
+  },
+  {
+    "index": 107,
+    "arm": "resample",
+    "pieces": 17,
+    "cpu_us": 14966451,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        3
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        213
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        13078
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        804044
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 17
+  },
+  {
+    "index": 111,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 6888781,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        25
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        2945
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        112501
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        3690024
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 112,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 13110406,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        5
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        265
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        10550
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        548693
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 113,
+    "arm": "resample",
+    "pieces": 17,
+    "cpu_us": 14044755,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        11
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        749
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        39267
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1260358
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 17
+  },
+  {
+    "index": 116,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 13003344,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        3
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        200
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        9672
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        526342
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 117,
+    "arm": "double",
+    "pieces": 15,
+    "cpu_us": 7604003,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        16
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1047
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        36041
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1287860
+      ],
+      [
+        13,
+        "RELAXED-POSSIBLE",
+        4512015
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 119,
+    "arm": "resample",
+    "pieces": 14,
+    "cpu_us": 13403202,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        8
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        454
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        19284
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1176535
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 14
+  },
+  {
+    "index": 136,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 2499512,
+    "lower": 12,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        17
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1240
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        50284
+      ],
+      [
+        12,
+        "RELAXED-POSSIBLE",
+        1849531
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 147,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 12036353,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        2
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        127
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        6377
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        295239
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 149,
+    "arm": "resample",
+    "pieces": 14,
+    "cpu_us": 11458177,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        2
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        135
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        8338
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        371631
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 14
+  },
+  {
+    "index": 150,
+    "arm": "resample",
+    "pieces": 14,
+    "cpu_us": 876009,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        11
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        491
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        20948
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        772286
+      ],
+      [
+        13,
+        "RELAXED-POSSIBLE",
+        250151
+      ]
+    ],
+    "witness": 14
+  },
+  {
+    "index": 157,
+    "arm": "resample",
+    "pieces": 12,
+    "cpu_us": 10251,
+    "lower": 12,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        4
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        214
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        9894
+      ]
+    ],
+    "witness": 12
+  },
+  {
+    "index": 160,
+    "arm": "double",
+    "pieces": 13,
+    "cpu_us": 465594,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        1
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        96
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        8512
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        463527
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 161,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 9516070,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        38
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        3103
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        150747
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        6157399
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 162,
+    "arm": "resample",
+    "pieces": 16,
+    "cpu_us": 16348347,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        6
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        526
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        24869
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1226410
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 16
+  },
+  {
+    "index": 165,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 2269246,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        16
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1001
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        40562
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1484997
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 169,
+    "arm": "resample",
+    "pieces": 16,
+    "cpu_us": 15033563,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        8
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        804
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        50765
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        2283486
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 16
+  },
+  {
+    "index": 174,
+    "arm": "double",
+    "pieces": 14,
+    "cpu_us": 13718377,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        3
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        199
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        11795
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        591769
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 14
+  },
+  {
+    "index": 181,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 13380667,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        16
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1321
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        54389
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1756275
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 183,
+    "arm": "double",
+    "pieces": 15,
+    "cpu_us": 12917137,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        19
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1016
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        43504
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1666504
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 188,
+    "arm": "double",
+    "pieces": 13,
+    "cpu_us": 539028,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        8
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        380
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        13649
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        598767
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 196,
+    "arm": "resample",
+    "pieces": 14,
+    "cpu_us": 13367467,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        4
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        275
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        12910
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        619083
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 14
+  },
+  {
+    "index": 202,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 14499263,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        6
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        394
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        20085
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        865390
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 205,
+    "arm": "resample",
+    "pieces": 12,
+    "cpu_us": 200685,
+    "lower": 12,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        31
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        3637
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        165793
+      ]
+    ],
+    "witness": 12
+  },
+  {
+    "index": 210,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 12928333,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        4
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        254
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        14370
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        699584
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 215,
+    "arm": "double",
+    "pieces": 16,
+    "cpu_us": 16254651,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        2
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        119
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        8560
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        453617
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 16
+  },
+  {
+    "index": 219,
+    "arm": "resample",
+    "pieces": 14,
+    "cpu_us": 16303922,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        8
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        597
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        20536
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        825472
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 14
+  },
+  {
+    "index": 220,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 1516692,
+    "lower": 12,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        37
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1887
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        68853
+      ],
+      [
+        12,
+        "RELAXED-POSSIBLE",
+        600736
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 228,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 4279531,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        10
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        787
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        42911
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        2315796
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 230,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 391888,
+    "lower": 12,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        8
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        699
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        32828
+      ],
+      [
+        12,
+        "RELAXED-POSSIBLE",
+        273674
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 232,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 1314686,
+    "lower": 12,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        28
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1890
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        71539
+      ],
+      [
+        12,
+        "RELAXED-POSSIBLE",
+        604854
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 234,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 7499905,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        36
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        3056
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        138652
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        4723479
+      ],
+      [
+        13,
+        "RELAXED-POSSIBLE",
+        334529
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 252,
+    "arm": "resample",
+    "pieces": 17,
+    "cpu_us": 13583540,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        15
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        987
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        30780
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1088264
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 17
+  },
+  {
+    "index": 253,
+    "arm": "resample",
+    "pieces": 14,
+    "cpu_us": 9646111,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        4
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        380
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        15161
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        685266
+      ],
+      [
+        13,
+        "RELAXED-POSSIBLE",
+        5723256
+      ]
+    ],
+    "witness": 14
+  },
+  {
+    "index": 254,
+    "arm": "resample",
+    "pieces": 11,
+    "cpu_us": 193,
+    "lower": 11,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        3
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        243
+      ]
+    ],
+    "witness": 11
+  },
+  {
+    "index": 257,
+    "arm": "double",
+    "pieces": 15,
+    "cpu_us": 18055920,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        26
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1529
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        78953
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        3561364
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 258,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 153376,
+    "lower": 12,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        4
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        461
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        30666
+      ],
+      [
+        12,
+        "RELAXED-POSSIBLE",
+        189098
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 265,
+    "arm": "resample",
+    "pieces": 16,
+    "cpu_us": 15851952,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        35
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        2049
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        77714
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        3052520
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 16
+  },
+  {
+    "index": 270,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 15858837,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        16
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1296
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        72751
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        2435079
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 274,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 1992878,
+    "lower": 12,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        49
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        3065
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        109848
+      ],
+      [
+        12,
+        "RELAXED-POSSIBLE",
+        1361355
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 283,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 18843289,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        19
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        1244
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        58756
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        2540934
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 286,
+    "arm": "resample",
+    "pieces": 14,
+    "cpu_us": 17183824,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        12
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        968
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        44900
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1724861
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 14
+  },
+  {
+    "index": 293,
+    "arm": "resample",
+    "pieces": 15,
+    "cpu_us": 14312061,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        12
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        969
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        36581
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        1167565
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 15
+  },
+  {
+    "index": 294,
+    "arm": "double",
+    "pieces": 16,
+    "cpu_us": 12950154,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        7
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        342
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        14779
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        588724
+      ],
+      [
+        13,
+        "UNKNOWN",
+        8000001
+      ]
+    ],
+    "witness": 16
+  },
+  {
+    "index": 301,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 6349052,
+    "lower": 12,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        35
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        2117
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        91698
+      ],
+      [
+        12,
+        "RELAXED-POSSIBLE",
+        3871243
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 304,
+    "arm": "double",
+    "pieces": 13,
+    "cpu_us": 4405760,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        15
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        996
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        49291
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        2538476
+      ]
+    ],
+    "witness": 13
+  },
+  {
+    "index": 313,
+    "arm": "resample",
+    "pieces": 13,
+    "cpu_us": 3502298,
+    "lower": 13,
+    "tests": [
+      [
+        9,
+        "PROVED-UNSAT",
+        34
+      ],
+      [
+        10,
+        "PROVED-UNSAT",
+        2228
+      ],
+      [
+        11,
+        "PROVED-UNSAT",
+        90058
+      ],
+      [
+        12,
+        "PROVED-UNSAT",
+        3378941
+      ]
+    ],
+    "witness": 13
+  }
+]

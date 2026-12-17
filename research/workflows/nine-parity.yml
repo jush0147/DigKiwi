@@ -1,0 +1,65 @@
+name: Nine R6 full CPU parity
+on:
+  push:
+    branches: [research/astra-codex-local-experts]
+    paths: [.github/workflows/nine-parity.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.75.0
+      - run: RUSTFLAGS='-C target-cpu=x86-64-v3' cargo build --locked --release -p blockfish --features block-stacker,zero-profile --example zero_local
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engines
+          path: |
+            target/release/examples/zero_local
+  evaluate:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        shard: [0,3,6,9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: engines
+          path: bin
+      - run: |
+          chmod +x bin/zero_local
+          python3 research/nine/discard/full.py bin ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          if-no-files-found: error
+          name: parity-${{ matrix.shard }}
+          path: research/nine/discard/full/*.gz
+  archive:
+    needs: evaluate
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parity-*
+          path: research/nine/discard/full
+          merge-multiple: true
+      - run: |
+          gzip -t research/nine/discard/full/*.gz
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/nine/discard/full/*.gz
+          git commit -m 'Archive four full-game R6 parity pairs'
+          git push origin HEAD:refs/heads/research/astra-codex-local-experts

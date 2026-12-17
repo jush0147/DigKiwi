@@ -9,16 +9,70 @@ pub struct Stacker {
     rules: Rc<Ruleset>,
     rng_seed: u64,
     matrix: Matrix,
+    deadline: Line,
+    jstris_ceiling: bool,
+    jstris_first_bag: bool,
+    independent_rngs: bool,
+    top_out: bool,
+    hold_used: bool,
     cheese: Cheese,
     current: Option<Piece>,
     next: Next,
     held: Option<PieceType>,
 }
 
+#[derive(Copy, Clone, Debug, Eq, PartialEq)]
+pub enum CheeseRefillMode {
+    /// Legacy DigKiwi: any line clear refills up to `min_height` (4); no line clear refills up to `max_height` (9).
+    Legacy,
+    /// Official Jstris 100L Cheese (§2.1):
+    /// - `lines == 0`: refill `min(max_height - G, unspawned)` (up to 9)
+    /// - `lines > 0 && ds == 0`: refill `0` (normal line clear does NOT spawn garbage)
+    /// - `ds > 0`: if `G < min_height` (3) and `unspawned > 0`, refill `1` row
+    /// - `unspawned == 0`: refill `0`
+    JstrisOfficial,
+}
+
+impl Default for CheeseRefillMode {
+    fn default() -> Self {
+        CheeseRefillMode::Legacy
+    }
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct Config {
     pub garbage: GarbageConfig,
     pub prng_seed: Option<u64>,
+    /// Official Jstris §2.3 first-bag rule: reject (S, Z) or (Z, S) as first two pieces.
+    pub jstris_first_bag: bool,
+    /// Decouple garbage PRNG stream from piece PRNG stream (avoids legacy #8 RNG clone).
+    pub independent_rngs: bool,
+    /// Official Jstris §2.4 ceiling / deadline (row 20), spawn shift, lock-out & block-out semantics.
+    pub jstris_ceiling: bool,
+}
+
+impl Config {
+    /// Official Jstris 100L Cheese Race configuration (§2.1–§2.4):
+    /// - Initial 9 garbage rows, continuous dig down to 3 (`min_height=3, max_height=9, total=100`)
+    /// - Official §2.1 refill semantics (`CheeseRefillMode::JstrisOfficial`)
+    /// - Official §2.2 rounded hole transition kernel (`HoleKernel::JstrisRounded`)
+    /// - Official §2.3 first-bag (S,Z)/(Z,S) rejection + independent piece/garbage RNG streams
+    /// - Official §2.4 20-row visible matrix + 1-row `deadline` (y=20) lock-out / block-out semantics
+    pub fn jstris_100l(seed: Option<u64>) -> Self {
+        Self {
+            garbage: GarbageConfig {
+                min_height: 3,
+                max_height: 9,
+                total_lines: Some(100),
+                refill_mode: CheeseRefillMode::JstrisOfficial,
+                hole_kernel: random::HoleKernel::JstrisRounded,
+            },
+            prng_seed: seed,
+            jstris_first_bag: true,
+            independent_rngs: true,
+            jstris_ceiling: true,
+        }
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -26,6 +80,8 @@ pub struct GarbageConfig {
     pub min_height: usize,
     pub max_height: usize,
     pub total_lines: Option<usize>,
+    pub refill_mode: CheeseRefillMode,
+    pub hole_kernel: random::HoleKernel,
 }
 
 impl Default for GarbageConfig {
@@ -34,6 +90,8 @@ impl Default for GarbageConfig {
             min_height: 4,
             max_height: 9,
             total_lines: None,
+            refill_mode: CheeseRefillMode::Legacy,
+            hole_kernel: random::HoleKernel::Uniform,
         }
     }
 }
@@ -42,17 +100,88 @@ impl Stacker {
     /// Constructs a new stacker game state with ruleset `rules`.
     pub fn new(rules: Rc<Ruleset>, cfg: Config) -> Self {
         let (rng_seed, prng) = random::prng(cfg.prng_seed);
+        let cheese_prng = if cfg.independent_rngs {
+            random::prng_from_seed(rng_seed ^ 0x9E3779B97F4A7C15)
+        } else {
+            prng.clone()
+        };
+        let next = if cfg.jstris_first_bag {
+            Next::new_jstris(&rules, prng)
+        } else {
+            Next::new(&rules, prng)
+        };
+        let cols = rules.cols as u16;
         let mut stacker = Stacker {
-            matrix: Matrix::new(rules.cols as u16),
-            cheese: Cheese::new(&rules, cfg.garbage, prng.clone()),
+            matrix: Matrix::new(cols),
+            deadline: Line::new(cols),
+            jstris_ceiling: cfg.jstris_ceiling,
+            jstris_first_bag: cfg.jstris_first_bag,
+            independent_rngs: cfg.independent_rngs,
+            top_out: false,
+            hold_used: false,
+            cheese: Cheese::new(&rules, cfg.garbage, cheese_prng),
             current: None,
-            next: Next::new(&rules, prng),
+            next,
             held: None,
             rules,
             rng_seed,
         };
-        stacker.cheese(false);
+        stacker.cheese(0, 0);
         stacker.spawn_from_queue();
+        stacker
+    }
+
+    /// Constructs a Jstris-ceiling `Stacker` initialized from an explicit board, deadline,
+    /// active piece, hold piece, and next preview slice (for deterministic replay verification).
+    pub fn from_jstris_state(
+        rules: Rc<Ruleset>,
+        occupied: &[((u16, u16), CellColor)],
+        deadline_cells: &[(u16, CellColor)],
+        cur: PieceType,
+        held: Option<PieceType>,
+        previews: &[PieceType],
+    ) -> Self {
+        let cols = rules.cols as u16;
+        let mut matrix = Matrix::new(cols);
+        for &((r, c), cc) in occupied {
+            if r < 20 {
+                matrix.set((r as i16, c as i16), cc);
+            }
+        }
+        let mut deadline = Line::new(cols);
+        for &(c, cc) in deadline_cells {
+            if c < cols && cc != ' ' {
+                deadline.set(c, cc);
+            }
+        }
+        let (_, prng) = random::prng(Some(0));
+        let cheese_prng = prng.clone();
+        let mut next = Next::new(&rules, prng);
+        next.previews.clear();
+        next.previews.extend_from_slice(previews);
+        if next.previews.is_empty() {
+            next.refill(rules.previews);
+        }
+        let mut gcfg = GarbageConfig::default();
+        gcfg.total_lines = Some(0);
+        gcfg.refill_mode = CheeseRefillMode::JstrisOfficial;
+        gcfg.hole_kernel = random::HoleKernel::JstrisRounded;
+        let mut stacker = Stacker {
+            matrix,
+            deadline,
+            jstris_ceiling: true,
+            jstris_first_bag: false,
+            independent_rngs: false,
+            top_out: false,
+            hold_used: false,
+            cheese: Cheese::new(&rules, gcfg, cheese_prng),
+            current: None,
+            next,
+            held,
+            rules,
+            rng_seed: 0,
+        };
+        stacker.spawn(cur);
         stacker
     }
 
@@ -71,6 +200,9 @@ impl Stacker {
         Config {
             prng_seed: Some(self.rng_seed),
             garbage: self.cheese.cfg.clone(),
+            jstris_first_bag: self.jstris_first_bag,
+            independent_rngs: self.independent_rngs,
+            jstris_ceiling: self.jstris_ceiling,
         }
     }
 
@@ -79,14 +211,64 @@ impl Stacker {
         self.matrix.iter()
     }
 
+    /// Returns the 1-row Jstris `deadline` (y=20) cells (`' '` for empty).
+    pub fn deadline(&self) -> &[CellColor] {
+        &self.deadline.cells
+    }
+
+    /// Returns `true` if the game ended by Jstris lock-out or deadline block-out.
+    pub fn is_top_out(&self) -> bool {
+        self.top_out
+    }
+
+    /// Returns the current number of visible garbage rows at the bottom of the matrix.
+    pub fn garbage_rows(&self) -> usize {
+        self.matrix.garbage_rows()
+    }
+
+    /// Returns total garbage lines spawned so far.
+    pub fn garbage_spawned(&self) -> usize {
+        self.cheese.count
+    }
+
     /// Returns `true` if the matrix is colorless.
     pub fn is_matrix_colorless(&self) -> bool {
         self.matrix.garbage_rows() == self.matrix.rows()
     }
 
+    /// Inserts a concrete garbage line with hole at `hole_col` (respecting Jstris §2.4 deadline push).
+    pub fn push_garbage_line(&mut self, hole_col: u16) {
+        let cols = self.rules.cols as u16;
+        if self.jstris_ceiling {
+            if self.matrix.lines.len() < 20 {
+                self.matrix.lines.resize_with(20, || Line::new(cols));
+            }
+            self.matrix.insert_below(Line::garbage(cols, hole_col));
+            self.deadline = self.matrix.lines[20].clone();
+            self.matrix.lines.truncate(20);
+            self.matrix.trim_empty_top();
+        } else {
+            self.matrix.insert_below(Line::garbage(cols, hole_col));
+        }
+    }
+
     /// Inserts the appropriate number of cheese rows to the bottom of the matrix.
-    fn cheese(&mut self, combo: bool) {
-        self.cheese.generate(&mut self.matrix, combo)
+    fn cheese(&mut self, lines_cleared: usize, ds_cleared: usize) {
+        if self.jstris_ceiling {
+            let cols = self.rules.cols as u16;
+            let prev_count = self.cheese.count;
+            if self.matrix.lines.len() < 20 {
+                self.matrix.lines.resize_with(20, || Line::new(cols));
+            }
+            self.cheese.generate(&mut self.matrix, lines_cleared, ds_cleared);
+            if self.cheese.count > prev_count && self.matrix.lines.len() > 20 {
+                self.deadline = self.matrix.lines[20].clone();
+            }
+            self.matrix.lines.truncate(20);
+            self.matrix.trim_empty_top();
+        } else {
+            self.cheese.generate(&mut self.matrix, lines_cleared, ds_cleared);
+        }
     }
 
     /// Returns the current piece's typ, if any.
@@ -119,6 +301,41 @@ impl Stacker {
     /// Returns the list of next previews.
     pub fn next(&self) -> &[PieceType] {
         &self.next
+    }
+
+    /// Read-only oracle helper: returns `[current, next_0, next_1, ...]` up to `count` pieces
+    /// by cloning the piece generator without mutating game state.
+    pub fn peek_future_pieces(&self, count: usize) -> Vec<PieceType> {
+        let mut out = Vec::with_capacity(count);
+        if let Some(ref cur) = self.current {
+            if out.len() < count {
+                out.push(cur.typ);
+            }
+        }
+        for &p in &self.next.previews {
+            if out.len() >= count {
+                break;
+            }
+            out.push(p);
+        }
+        if out.len() < count {
+            let mut src = self.next.source.clone();
+            while out.len() < count {
+                out.push(src.next());
+            }
+        }
+        out
+    }
+
+    /// Read-only oracle helper: returns the next `count` unspawned garbage hole columns
+    /// by cloning the cheese hole generator without mutating game state.
+    pub fn peek_future_holes(&self, count: usize) -> Vec<u16> {
+        let mut out = Vec::with_capacity(count);
+        let mut src = self.cheese.source.clone();
+        for _ in 0..count {
+            out.push(src.next_col());
+        }
+        out
     }
 
     /// Move the current piece horizontally by `dx` squares. Returns `true` if the piece
@@ -154,27 +371,82 @@ impl Stacker {
 
     /// Hard drop the current piece. Returns `(lines_cleared, garbage_cleared)`.
     pub fn hard_drop(&mut self) -> (usize, usize) {
+        if !self.jstris_ceiling {
+            let (n, ds) = match self.current.take() {
+                Some(mut pc) => {
+                    pc.sonic_drop(&self.matrix, &self.rules);
+                    for coord in pc.coords(&self.rules) {
+                        self.matrix.set(coord, pc.typ);
+                    }
+                    self.matrix.sift()
+                }
+                None => (0, 0),
+            };
+            self.cheese(n, ds);
+            self.hold_used = false;
+            self.spawn_from_queue();
+            return (n, ds);
+        }
+
+        // Official Jstris §2.4 hard-drop lock-out + 20-row visible matrix + 1-row deadline (y=20)
+        let cols = self.rules.cols as u16;
         let (n, ds) = match self.current.take() {
             Some(mut pc) => {
                 pc.sonic_drop(&self.matrix, &self.rules);
-                for coord in pc.coords(&self.rules) {
-                    self.matrix.set(coord, pc.typ);
+                let mut above_top = 0usize;
+                let mut total = 0usize;
+                for (i, j) in pc.coords(&self.rules) {
+                    total += 1;
+                    if i >= 0 && i < 20 {
+                        self.matrix.set((i, j), pc.typ);
+                    } else {
+                        above_top += 1;
+                        if i == 20 && j >= 0 && (j as u16) < cols {
+                            if self.deadline.get(j as u16).is_none() {
+                                self.deadline.set(j as u16, pc.typ);
+                            }
+                        }
+                    }
                 }
-                self.matrix.sift()
+                if total > 0 && above_top == total {
+                    self.top_out = true;
+                }
+                // Sift rows 0..20 together with deadline at row 20 (exact match to Jstris GameCore)
+                if self.matrix.lines.len() < 20 {
+                    self.matrix.lines.resize_with(20, || Line::new(cols));
+                }
+                self.matrix.lines.truncate(20);
+                self.matrix
+                    .lines
+                    .push(std::mem::replace(&mut self.deadline, Line::new(cols)));
+                let cleared = self.matrix.sift();
+                if self.matrix.lines.len() > 20 {
+                    self.deadline = self.matrix.lines.remove(20);
+                }
+                self.matrix.trim_empty_top();
+                cleared
             }
             None => (0, 0),
         };
-        self.cheese(n > 0);
-        self.spawn_from_queue();
+        self.cheese(n, ds);
+        self.hold_used = false;
+        if self.top_out {
+            self.current = None;
+        } else {
+            self.spawn_from_queue();
+        }
         (n, ds)
     }
 
     /// Hold the current piece. Returns `true` if the piece was held, or `false` if the
     /// hold queue was just used and cannot be swapped again.
     pub fn hold(&mut self) -> bool {
+        if self.top_out || self.hold_used || self.current.is_none() {
+            return false;
+        }
+        self.hold_used = true;
         let prev = self.current_piece_type();
         if let Some(held) = std::mem::replace(&mut self.held, prev) {
-            // TODO: prevent repeat holds
             self.spawn(held);
         } else {
             // no hold piece, so grab one from the queue
@@ -201,8 +473,29 @@ impl Stacker {
 
     /// Sets the current piece to a new piece of type `typ`. Checks for top out conditions.
     fn spawn(&mut self, typ: PieceType) {
-        let pc = Piece::new(&self.rules, typ);
-        if !pc.coords(&self.rules).any(|c| self.matrix.get(c).is_some()) {
+        if !self.jstris_ceiling {
+            let pc = Piece::new(&self.rules, typ);
+            if !pc.coords(&self.rules).any(|c| self.matrix.get(c).is_some()) {
+                self.current = Some(pc);
+            }
+            return;
+        }
+        // Official Jstris §2.4 spawn: shift up by 1 if row 19 (matrix[0]) overlaps;
+        // top-out if any spawned cell overlaps `deadline` (row 20).
+        let mut pc = Piece::new(&self.rules, typ);
+        if pc
+            .coords(&self.rules)
+            .any(|(i, j)| i == 19 && self.matrix.get((19, j)).is_some())
+        {
+            pc.origin.0 += 1;
+        }
+        let cols = self.rules.cols as u16;
+        if pc.coords(&self.rules).any(|(i, j)| {
+            i == 20 && j >= 0 && (j as u16) < cols && self.deadline.get(j as u16).is_some()
+        }) {
+            self.top_out = true;
+            self.current = None;
+        } else {
             self.current = Some(pc);
         }
     }
@@ -297,6 +590,17 @@ impl Matrix {
     /// Inserts a line, `line` onto the bottom of the matrix.
     fn insert_below(&mut self, line: Line) {
         self.lines.insert(0, line);
+    }
+
+    /// Removes trailing empty lines from the top of the matrix.
+    fn trim_empty_top(&mut self) {
+        while let Some(last) = self.lines.last() {
+            if last.cells.iter().all(|&c| c == ' ') {
+                self.lines.pop();
+            } else {
+                break;
+            }
+        }
     }
 
     fn rows(&self) -> usize {
@@ -506,6 +810,15 @@ impl Next {
         next
     }
 
+    fn new_jstris(rules: &Ruleset, prng: random::PRNG) -> Self {
+        let mut next = Self {
+            previews: Vec::with_capacity(rules.previews),
+            source: random::Pieces::with_jstris_first_bag(prng, rules.types()),
+        };
+        next.refill(rules.previews);
+        next
+    }
+
     fn refill(&mut self, n: usize) {
         while self.previews.len() < n {
             self.previews.push(self.source.next());
@@ -540,10 +853,11 @@ struct Cheese {
 
 impl Cheese {
     fn new(rules: &Ruleset, cfg: GarbageConfig, prng: random::PRNG) -> Self {
+        let kernel = cfg.hole_kernel;
         Self {
             cfg,
             count: 0,
-            source: random::CheeseCols::new(prng, rules.cols as _),
+            source: random::CheeseCols::with_kernel(prng, rules.cols as _, kernel),
         }
     }
 
@@ -551,19 +865,31 @@ impl Cheese {
         self.cfg.total_lines = Some(n);
     }
 
-    /// Generate cheese lines, adding them to the bottom of matrix `tgt`. Different number
-    /// of lines are added depending on if the last line clear was part of a combo,
-    /// indicated by `comboing`.
-    fn generate(&mut self, tgt: &mut Matrix, comboing: bool) {
-        // target garbage height depending on if last piece was a combo
-        let height = if comboing {
-            std::cmp::min(self.cfg.min_height, self.cfg.max_height)
-        } else {
-            self.cfg.max_height
+    /// Generate cheese lines, adding them to the bottom of matrix `tgt`.
+    fn generate(&mut self, tgt: &mut Matrix, lines_cleared: usize, ds_cleared: usize) {
+        let g = tgt.garbage_rows();
+        let mut num = match self.cfg.refill_mode {
+            CheeseRefillMode::Legacy => {
+                let height = if lines_cleared > 0 {
+                    std::cmp::min(self.cfg.min_height, self.cfg.max_height)
+                } else {
+                    self.cfg.max_height
+                };
+                height.saturating_sub(g)
+            }
+            CheeseRefillMode::JstrisOfficial => {
+                if lines_cleared == 0 {
+                    self.cfg.max_height.saturating_sub(g)
+                } else if ds_cleared == 0 {
+                    0
+                } else if g < self.cfg.min_height {
+                    1
+                } else {
+                    0
+                }
+            }
         };
 
-        // compute number of lines to add, from garbage rows present & total lines
-        let mut num = height.saturating_sub(tgt.garbage_rows());
         if let Some(total) = self.cfg.total_lines {
             num = std::cmp::min(num, total.saturating_sub(self.count));
         }
@@ -586,6 +912,7 @@ mod test {
         let cfg = Config {
             prng_seed: Some(17549539402897300681),
             garbage: GarbageConfig::default(),
+            ..Default::default()
         };
         let st1 = Stacker::new(Ruleset::guideline().into(), cfg.clone());
         assert_eq!(st1.next(), &['S', 'I', 'O', 'L', 'T']);
@@ -595,5 +922,48 @@ mod test {
             st1.matrix().collect::<Vec<_>>(),
             st2.matrix().collect::<Vec<_>>()
         );
+    }
+
+    #[test]
+    fn test_hold_once_per_lock_and_config_fidelity() {
+        let rules = Rc::new(Ruleset::jstris_180());
+        let cfg = Config::jstris_100l(Some(42));
+        let mut st = Stacker::new(rules.clone(), cfg);
+        let got_cfg = st.config();
+        assert!(got_cfg.jstris_first_bag);
+        assert!(got_cfg.independent_rngs);
+        assert!(got_cfg.jstris_ceiling);
+
+        let cur0 = st.current_piece_type().unwrap();
+        let next0 = st.next()[0];
+        assert!(st.hold());
+        assert_eq!(st.held(), Some(cur0));
+        assert_eq!(st.current_piece_type(), Some(next0));
+        // Second hold before hard drop must be rejected without mutating state.
+        assert!(!st.hold());
+        assert_eq!(st.held(), Some(cur0));
+        assert_eq!(st.current_piece_type(), Some(next0));
+
+        // After hard drop, hold is available again.
+        st.hard_drop();
+        assert!(st.hold());
+        assert_eq!(st.current_piece_type(), Some(cur0));
+
+        // Verify I-piece CW 1->2 kick #5 matches official SRS / Jstris (-1, 2).
+        let i_kicks: Vec<_> = rules.kicks('I', 1, 2).collect();
+        assert_eq!(i_kicks, vec![(0, 0), (0, -1), (0, 2), (2, -1), (-1, 2)]);
+    }
+}
+
+// Only linked into the offline estimator. All input about the past is
+// public: the residual bag after the preview and the bottom hole.
+#[cfg(feature = "conditional-evaluation")]
+impl Stacker {
+    pub fn resample_unseen(&mut self, pieces: u64, holes: u64, residual: Vec<PieceType>) {
+        let x = (0..10)
+            .find(|&x| self.matrix.get((0, x)).is_none())
+            .unwrap();
+        self.next.source = random::Pieces::residual(pieces, residual);
+        self.cheese.source = random::CheeseCols::after(holes, x as u16);
     }
 }

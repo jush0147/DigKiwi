@@ -1,0 +1,46 @@
+{
+  "base": {
+    "n": 120,
+    "undetermined": 0,
+    "savings": {
+      "0": 120
+    },
+    "total_saved": 0,
+    "unknown": 0,
+    "queries": 500,
+    "cpu_s": 1.629502
+  },
+  "joint": {
+    "n": 120,
+    "undetermined": 0,
+    "savings": {
+      "0": 120
+    },
+    "total_saved": 0,
+    "unknown": 0,
+    "queries": 499,
+    "cpu_s": 2.882115
+  },
+  "imitate": {
+    "n": 120,
+    "undetermined": 0,
+    "savings": {
+      "0": 120
+    },
+    "total_saved": 0,
+    "unknown": 0,
+    "queries": 523,
+    "cpu_s": 2.473659
+  },
+  "cost": {
+    "n": 120,
+    "undetermined": 0,
+    "savings": {
+      "0": 120
+    },
+    "total_saved": 0,
+    "unknown": 0,
+    "queries": 486,
+    "cpu_s": 1.579107
+  }
+}

@@ -1,0 +1,1295 @@
+[
+  {
+    "index": 0,
+    "seed": "10571882846616262710",
+    "turn": 190,
+    "g": 1,
+    "cap_height": 3,
+    "lower": 1,
+    "upper": 1,
+    "certified": true,
+    "witness": [
+      "[CW, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 1,
+        "geometry": true,
+        "states": 2,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 0,
+    "seed": "10571882846616262710",
+    "turn": 189,
+    "g": 2,
+    "cap_height": 3,
+    "lower": 2,
+    "upper": 2,
+    "certified": true,
+    "witness": [
+      "[Hold, Right, Right, Right, Right, SD, CW]",
+      "[CW, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 2,
+        "geometry": true,
+        "states": 3,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 0,
+    "seed": "10571882846616262710",
+    "turn": 188,
+    "g": 3,
+    "cap_height": 4,
+    "lower": 3,
+    "upper": 3,
+    "certified": true,
+    "witness": [
+      "[Hold, CW, CW, Left, CW, Left, CCW, Left, CW]",
+      "[Hold, Right, Right, Right, Right, SD, CW]",
+      "[CW, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 3,
+        "geometry": true,
+        "states": 4,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 0,
+    "seed": "10571882846616262710",
+    "turn": 187,
+    "g": 4,
+    "cap_height": 4,
+    "lower": 4,
+    "upper": 4,
+    "certified": true,
+    "witness": [
+      "[Hold, Left, SD, Right, CCW]",
+      "[Hold, CW, CW, Left, CW, Left, CCW, Left, CW]",
+      "[Hold, Right, Right, Right, Right, SD, CW]",
+      "[CW, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 4,
+        "geometry": true,
+        "states": 5,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 0,
+    "seed": "10571882846616262710",
+    "turn": 184,
+    "g": 5,
+    "cap_height": 3,
+    "lower": 7,
+    "upper": null,
+    "certified": false,
+    "witness": null,
+    "probes": [
+      {
+        "cap": 5,
+        "geometry": false,
+        "states": 1,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 6,
+        "geometry": false,
+        "states": 37,
+        "hits": 0,
+        "cpu_us": 3994,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 0,
+    "seed": "10571882846616262710",
+    "turn": 183,
+    "g": 6,
+    "cap_height": 3,
+    "lower": 7,
+    "upper": null,
+    "certified": false,
+    "witness": null,
+    "probes": [
+      {
+        "cap": 6,
+        "geometry": false,
+        "states": 3,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "seed": "13786123528598136171",
+    "turn": 186,
+    "g": 1,
+    "cap_height": 1,
+    "lower": 1,
+    "upper": 1,
+    "certified": true,
+    "witness": [
+      "[Right, CW, Rot180, CCW, Right, CW, Right, Right]"
+    ],
+    "probes": [
+      {
+        "cap": 1,
+        "geometry": true,
+        "states": 2,
+        "hits": 0,
+        "cpu_us": 4006,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "seed": "13786123528598136171",
+    "turn": 185,
+    "g": 2,
+    "cap_height": 1,
+    "lower": 2,
+    "upper": 2,
+    "certified": true,
+    "witness": [
+      "[Hold, CW, CW, Right]",
+      "[Right, CW, Rot180, CCW, Right, CW, Right, Right]"
+    ],
+    "probes": [
+      {
+        "cap": 2,
+        "geometry": true,
+        "states": 3,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "seed": "13786123528598136171",
+    "turn": 183,
+    "g": 3,
+    "cap_height": 2,
+    "lower": 4,
+    "upper": 4,
+    "certified": true,
+    "witness": [
+      "[Right, CW, Rot180, CCW, Right, Right, CW, Right, Rot180]",
+      "[Hold, CW, CW, Left, Left, CW]",
+      "[Hold, CW, CW, Right]",
+      "[Right, CW, Rot180, CCW, Right, CW, Right, Right]"
+    ],
+    "probes": [
+      {
+        "cap": 3,
+        "geometry": false,
+        "states": 1,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 4,
+        "geometry": true,
+        "states": 14,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "seed": "13786123528598136171",
+    "turn": 182,
+    "g": 4,
+    "cap_height": 2,
+    "lower": 5,
+    "upper": 5,
+    "certified": true,
+    "witness": [
+      "[CW, CW, Right, CW]",
+      "[Right, CW, Rot180, CCW, Right, Right, CW, Right, Rot180]",
+      "[Hold, CW, CW, Left, Left, CW]",
+      "[Hold, CW, CW, Right]",
+      "[Right, CW, Rot180, CCW, Right, CW, Right, Right]"
+    ],
+    "probes": [
+      {
+        "cap": 4,
+        "geometry": false,
+        "states": 2,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 5,
+        "geometry": true,
+        "states": 44,
+        "hits": 0,
+        "cpu_us": 3987,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "seed": "13786123528598136171",
+    "turn": 181,
+    "g": 5,
+    "cap_height": 2,
+    "lower": 6,
+    "upper": 6,
+    "certified": true,
+    "witness": [
+      "[CW, CW, CW]",
+      "[CW, CW, Right, CW]",
+      "[Right, CW, Rot180, CCW, Right, Right, CW, Right, Rot180]",
+      "[Hold, CW, CW, Left, Left, CW]",
+      "[Hold, CW, CW, Right]",
+      "[Right, CW, Rot180, CCW, Right, CW, Right, Right]"
+    ],
+    "probes": [
+      {
+        "cap": 5,
+        "geometry": false,
+        "states": 6,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 6,
+        "geometry": true,
+        "states": 89,
+        "hits": 0,
+        "cpu_us": 3999,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "seed": "13786123528598136171",
+    "turn": 180,
+    "g": 6,
+    "cap_height": 3,
+    "lower": 7,
+    "upper": null,
+    "certified": false,
+    "witness": null,
+    "probes": [
+      {
+        "cap": 6,
+        "geometry": false,
+        "states": 8,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "seed": "11553938066064224422",
+    "turn": 178,
+    "g": 1,
+    "cap_height": 2,
+    "lower": 1,
+    "upper": 1,
+    "certified": true,
+    "witness": [
+      "[CW, CW, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 1,
+        "geometry": true,
+        "states": 2,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "seed": "11553938066064224422",
+    "turn": 177,
+    "g": 2,
+    "cap_height": 3,
+    "lower": 2,
+    "upper": 2,
+    "certified": true,
+    "witness": [
+      "[CW, CW, Right]",
+      "[CW, CW, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 2,
+        "geometry": true,
+        "states": 3,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "seed": "11553938066064224422",
+    "turn": 176,
+    "g": 3,
+    "cap_height": 2,
+    "lower": 3,
+    "upper": 3,
+    "certified": true,
+    "witness": [
+      "[SD, CW, Right]",
+      "[CW, CW, Right]",
+      "[CW, CW, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 3,
+        "geometry": true,
+        "states": 4,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "seed": "11553938066064224422",
+    "turn": 175,
+    "g": 4,
+    "cap_height": 1,
+    "lower": 4,
+    "upper": 4,
+    "certified": true,
+    "witness": [
+      "[Hold, CW, CW, Right, CW, Right, Right, Rot180, CW, Right, CW, Rot180]",
+      "[SD, CW, Right]",
+      "[CW, CW, Right]",
+      "[CW, CW, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 4,
+        "geometry": true,
+        "states": 5,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "seed": "11553938066064224422",
+    "turn": 174,
+    "g": 5,
+    "cap_height": 2,
+    "lower": 5,
+    "upper": 5,
+    "certified": true,
+    "witness": [
+      "[CW, CW, CW]",
+      "[Hold, CW, CW, Right, CW, Right, Right, Rot180, CW, Right, CW, Rot180]",
+      "[SD, CW, Right]",
+      "[CW, CW, Right]",
+      "[CW, CW, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 5,
+        "geometry": true,
+        "states": 6,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "seed": "11553938066064224422",
+    "turn": 172,
+    "g": 6,
+    "cap_height": 4,
+    "lower": 7,
+    "upper": null,
+    "certified": false,
+    "witness": null,
+    "probes": [
+      {
+        "cap": 6,
+        "geometry": false,
+        "states": 3,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "seed": "15037047273420203219",
+    "turn": 188,
+    "g": 1,
+    "cap_height": 3,
+    "lower": 1,
+    "upper": 1,
+    "certified": true,
+    "witness": [
+      "[CW, CW, Right, CW, Rot180, Right, Rot180, CCW, Right, CW, SD, Right]"
+    ],
+    "probes": [
+      {
+        "cap": 1,
+        "geometry": true,
+        "states": 2,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "seed": "15037047273420203219",
+    "turn": 187,
+    "g": 2,
+    "cap_height": 3,
+    "lower": 2,
+    "upper": 2,
+    "certified": true,
+    "witness": [
+      "[Hold, CW, CW, Left, CW, Left, Left]",
+      "[CW, CW, Right, CW, Rot180, Right, Rot180, CCW, Right, CW, SD, Right]"
+    ],
+    "probes": [
+      {
+        "cap": 2,
+        "geometry": true,
+        "states": 3,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "seed": "15037047273420203219",
+    "turn": 184,
+    "g": 3,
+    "cap_height": 2,
+    "lower": 5,
+    "upper": 5,
+    "certified": true,
+    "witness": [
+      "[CW, CW, CW, Left]",
+      "[Right, Right]",
+      "[Hold, CW, SD, CW, Right, CCW, Right, Right, Right]",
+      "[Hold, CW, CW, Left, CW, Left, Left]",
+      "[CW, CW, Right, CW, Rot180, Right, Rot180, CCW, Right, CW, SD, Right]"
+    ],
+    "probes": [
+      {
+        "cap": 3,
+        "geometry": false,
+        "states": 1,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 4,
+        "geometry": false,
+        "states": 52,
+        "hits": 0,
+        "cpu_us": 3994,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "seed": "15037047273420203219",
+    "turn": 183,
+    "g": 4,
+    "cap_height": 2,
+    "lower": 6,
+    "upper": 6,
+    "certified": true,
+    "witness": [
+      "[Hold, CW, CW, CW, Left, Left, Rot180, Left, Rot180]",
+      "[CW, CW, CW, Left]",
+      "[Right, Right]",
+      "[Hold, CW, SD, CW, Right, CCW, Right, Right, Right]",
+      "[Hold, CW, CW, Left, CW, Left, Left]",
+      "[CW, CW, Right, CW, Rot180, Right, Rot180, CCW, Right, CW, SD, Right]"
+    ],
+    "probes": [
+      {
+        "cap": 4,
+        "geometry": false,
+        "states": 3,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 5,
+        "geometry": false,
+        "states": 165,
+        "hits": 27,
+        "cpu_us": 8000,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "seed": "15037047273420203219",
+    "turn": 180,
+    "g": 5,
+    "cap_height": 3,
+    "lower": 7,
+    "upper": null,
+    "certified": false,
+    "witness": null,
+    "probes": [
+      {
+        "cap": 5,
+        "geometry": false,
+        "states": 1,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 6,
+        "geometry": false,
+        "states": 57,
+        "hits": 0,
+        "cpu_us": 3999,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "seed": "15037047273420203219",
+    "turn": 179,
+    "g": 6,
+    "cap_height": 3,
+    "lower": 7,
+    "upper": null,
+    "certified": false,
+    "witness": null,
+    "probes": [
+      {
+        "cap": 6,
+        "geometry": false,
+        "states": 3,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "seed": "6963472796710822089",
+    "turn": 185,
+    "g": 1,
+    "cap_height": 3,
+    "lower": 1,
+    "upper": 1,
+    "certified": true,
+    "witness": [
+      "[CW, CW, CW, Left, Rot180, Left, Rot180, Left]"
+    ],
+    "probes": [
+      {
+        "cap": 1,
+        "geometry": true,
+        "states": 2,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "seed": "6963472796710822089",
+    "turn": 183,
+    "g": 2,
+    "cap_height": 2,
+    "lower": 3,
+    "upper": 3,
+    "certified": true,
+    "witness": [
+      "[Right, SD, CW]",
+      "[Hold, CW, CW, Left, CW]",
+      "[CW, CW, CW, Left, Rot180, Left, Rot180, Left]"
+    ],
+    "probes": [
+      {
+        "cap": 2,
+        "geometry": false,
+        "states": 1,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 3,
+        "geometry": true,
+        "states": 18,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "seed": "6963472796710822089",
+    "turn": 182,
+    "g": 3,
+    "cap_height": 2,
+    "lower": 4,
+    "upper": 4,
+    "certified": true,
+    "witness": [
+      "[CW, CW, CW, Left, Left]",
+      "[Right, SD, CW]",
+      "[Hold, CW, CW, Left, CW]",
+      "[CW, CW, CW, Left, Rot180, Left, Rot180, Left]"
+    ],
+    "probes": [
+      {
+        "cap": 3,
+        "geometry": false,
+        "states": 3,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 4,
+        "geometry": true,
+        "states": 82,
+        "hits": 0,
+        "cpu_us": 3981,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "seed": "6963472796710822089",
+    "turn": 181,
+    "g": 4,
+    "cap_height": 2,
+    "lower": 5,
+    "upper": 5,
+    "certified": true,
+    "witness": [
+      "[Hold, CW]",
+      "[CW, CW, CW, Left, Left]",
+      "[Right, SD, CW]",
+      "[Hold, CW, CW, Left, CW]",
+      "[CW, CW, CW, Left, Rot180, Left, Rot180, Left]"
+    ],
+    "probes": [
+      {
+        "cap": 4,
+        "geometry": false,
+        "states": 6,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 5,
+        "geometry": true,
+        "states": 249,
+        "hits": 30,
+        "cpu_us": 12000,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "seed": "6963472796710822089",
+    "turn": 179,
+    "g": 5,
+    "cap_height": 2,
+    "lower": 7,
+    "upper": null,
+    "certified": false,
+    "witness": null,
+    "probes": [
+      {
+        "cap": 5,
+        "geometry": false,
+        "states": 2,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 6,
+        "geometry": false,
+        "states": 167,
+        "hits": 6,
+        "cpu_us": 7997,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "seed": "6963472796710822089",
+    "turn": 176,
+    "g": 6,
+    "cap_height": 3,
+    "lower": 7,
+    "upper": null,
+    "certified": false,
+    "witness": null,
+    "probes": [
+      {
+        "cap": 6,
+        "geometry": false,
+        "states": 2,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "seed": "12713092800619735888",
+    "turn": 184,
+    "g": 1,
+    "cap_height": 3,
+    "lower": 1,
+    "upper": 1,
+    "certified": true,
+    "witness": [
+      "[Hold, Left, SD, CW, Left]"
+    ],
+    "probes": [
+      {
+        "cap": 1,
+        "geometry": true,
+        "states": 2,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "seed": "12713092800619735888",
+    "turn": 183,
+    "g": 2,
+    "cap_height": 3,
+    "lower": 2,
+    "upper": 2,
+    "certified": true,
+    "witness": [
+      "[Hold, CW, CW, Left, Left, Left, CW]",
+      "[Hold, Left, SD, CW, Left]"
+    ],
+    "probes": [
+      {
+        "cap": 2,
+        "geometry": true,
+        "states": 5,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "seed": "12713092800619735888",
+    "turn": 182,
+    "g": 3,
+    "cap_height": 4,
+    "lower": 3,
+    "upper": 3,
+    "certified": true,
+    "witness": [
+      "[Hold, CW, CW, CW]",
+      "[Hold, CW, CW, Left, Left, Left, CW]",
+      "[Hold, Left, SD, CW, Left]"
+    ],
+    "probes": [
+      {
+        "cap": 3,
+        "geometry": true,
+        "states": 7,
+        "hits": 0,
+        "cpu_us": 3907,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "seed": "12713092800619735888",
+    "turn": 181,
+    "g": 4,
+    "cap_height": 5,
+    "lower": 4,
+    "upper": 4,
+    "certified": true,
+    "witness": [
+      "[CW, CW, Right, CW]",
+      "[Hold, CW, CW, CW]",
+      "[Hold, CW, CW, Left, Left, Left, CW]",
+      "[Hold, Left, SD, CW, Left]"
+    ],
+    "probes": [
+      {
+        "cap": 4,
+        "geometry": true,
+        "states": 8,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "seed": "12713092800619735888",
+    "turn": 179,
+    "g": 5,
+    "cap_height": 6,
+    "lower": 6,
+    "upper": 6,
+    "certified": true,
+    "witness": [
+      "[SD, Rot180, CW, Right]",
+      "[Hold, CW, CW, Left, CW]",
+      "[CW, CW, Right, CW]",
+      "[Hold, CW, CW, CW]",
+      "[Hold, CW, CW, Left, Left, Left, CW]",
+      "[Hold, Left, SD, CW, Left]"
+    ],
+    "probes": [
+      {
+        "cap": 5,
+        "geometry": false,
+        "states": 1,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 6,
+        "geometry": true,
+        "states": 24,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "seed": "12713092800619735888",
+    "turn": 177,
+    "g": 6,
+    "cap_height": 4,
+    "lower": 7,
+    "upper": null,
+    "certified": false,
+    "witness": null,
+    "probes": [
+      {
+        "cap": 6,
+        "geometry": false,
+        "states": 2,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "seed": "18059210759853586966",
+    "turn": 184,
+    "g": 1,
+    "cap_height": 1,
+    "lower": 2,
+    "upper": 2,
+    "certified": true,
+    "witness": [
+      "[Right, Right]",
+      "[CW, CW, Left, CW, Left, Rot180, CW, Left, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 1,
+        "geometry": false,
+        "states": 1,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 2,
+        "geometry": true,
+        "states": 8,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "seed": "18059210759853586966",
+    "turn": 182,
+    "g": 2,
+    "cap_height": 2,
+    "lower": 4,
+    "upper": 4,
+    "certified": true,
+    "witness": [
+      "[Right, Right, Right, Right]",
+      "[Hold, CW, CW, CW, Left, Left, CCW, Left]",
+      "[Right, Right]",
+      "[CW, CW, Left, CW, Left, Rot180, CW, Left, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 2,
+        "geometry": false,
+        "states": 1,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 3,
+        "geometry": false,
+        "states": 55,
+        "hits": 0,
+        "cpu_us": 3988,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "seed": "18059210759853586966",
+    "turn": 181,
+    "g": 3,
+    "cap_height": 1,
+    "lower": 5,
+    "upper": 5,
+    "certified": true,
+    "witness": [
+      "[Hold, Left, SD, CW]",
+      "[Right, Right, Right, Right]",
+      "[Hold, CW, CW, CW, Left, Left, CCW, Left]",
+      "[Right, Right]",
+      "[CW, CW, Left, CW, Left, Rot180, CW, Left, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 3,
+        "geometry": false,
+        "states": 3,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 4,
+        "geometry": false,
+        "states": 176,
+        "hits": 47,
+        "cpu_us": 7997,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "seed": "18059210759853586966",
+    "turn": 179,
+    "g": 4,
+    "cap_height": 2,
+    "lower": 6,
+    "upper": null,
+    "certified": false,
+    "witness": null,
+    "probes": [
+      {
+        "cap": 4,
+        "geometry": false,
+        "states": 2,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 5,
+        "geometry": false,
+        "states": 123,
+        "hits": 6,
+        "cpu_us": 3999,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "seed": "18059210759853586966",
+    "turn": 178,
+    "g": 5,
+    "cap_height": 2,
+    "lower": 7,
+    "upper": null,
+    "certified": false,
+    "witness": null,
+    "probes": [
+      {
+        "cap": 5,
+        "geometry": false,
+        "states": 4,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 6,
+        "geometry": false,
+        "states": 221,
+        "hits": 49,
+        "cpu_us": 12000,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "seed": "18059210759853586966",
+    "turn": 174,
+    "g": 6,
+    "cap_height": 2,
+    "lower": 7,
+    "upper": null,
+    "certified": false,
+    "witness": null,
+    "probes": [
+      {
+        "cap": 6,
+        "geometry": false,
+        "states": 1,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "seed": "4501682875863362060",
+    "turn": 188,
+    "g": 1,
+    "cap_height": 2,
+    "lower": 1,
+    "upper": 1,
+    "certified": true,
+    "witness": [
+      "[CW, CW, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 1,
+        "geometry": true,
+        "states": 2,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "seed": "4501682875863362060",
+    "turn": 187,
+    "g": 2,
+    "cap_height": 0,
+    "lower": 2,
+    "upper": 2,
+    "certified": true,
+    "witness": [
+      "[Hold, Right, CW, Rot180, CCW, Right, CW, Right, Right, Rot180]",
+      "[CW, CW, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 2,
+        "geometry": true,
+        "states": 3,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "seed": "4501682875863362060",
+    "turn": 186,
+    "g": 3,
+    "cap_height": 1,
+    "lower": 3,
+    "upper": 3,
+    "certified": true,
+    "witness": [
+      "[Hold, SD, Rot180, CCW, CW, CW, Left, CCW]",
+      "[Hold, Right, CW, Rot180, CCW, Right, CW, Right, Right, Rot180]",
+      "[CW, CW, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 3,
+        "geometry": true,
+        "states": 5,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "seed": "4501682875863362060",
+    "turn": 185,
+    "g": 4,
+    "cap_height": 1,
+    "lower": 4,
+    "upper": 4,
+    "certified": true,
+    "witness": [
+      "[CW, CW, Right]",
+      "[Hold, SD, Rot180, CCW, CW, CW, Left, CCW]",
+      "[Hold, Right, CW, Rot180, CCW, Right, CW, Right, Right, Rot180]",
+      "[CW, CW, CW]"
+    ],
+    "probes": [
+      {
+        "cap": 4,
+        "geometry": true,
+        "states": 10,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "FOUND"
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "seed": "4501682875863362060",
+    "turn": 181,
+    "g": 5,
+    "cap_height": 4,
+    "lower": 7,
+    "upper": null,
+    "certified": false,
+    "witness": null,
+    "probes": [
+      {
+        "cap": 5,
+        "geometry": false,
+        "states": 2,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      },
+      {
+        "cap": 6,
+        "geometry": false,
+        "states": 38,
+        "hits": 7,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "seed": "4501682875863362060",
+    "turn": 176,
+    "g": 6,
+    "cap_height": 3,
+    "lower": 7,
+    "upper": null,
+    "certified": false,
+    "witness": null,
+    "probes": [
+      {
+        "cap": 6,
+        "geometry": false,
+        "states": 1,
+        "hits": 0,
+        "cpu_us": 0,
+        "status": "PROVED-UNSAT"
+      }
+    ]
+  }
+]

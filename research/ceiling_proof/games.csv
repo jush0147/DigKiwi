@@ -1,0 +1,6 @@
+case,baseline,pieces,status,decisions,certified,retained,improved,cpu_s
+tail,8,8,finish,8,8,7,1,0.08540799999999998
+fresh-0,13,13,finish,14,12,13,0,0.149024
+fresh-1,17,18,finish,18,10,12,1,0.7019739999999999
+fresh-2,19,20,finish,20,12,16,1,0.5695829999999998
+fresh-3,37,32,finish,32,6,21,0,2.747748

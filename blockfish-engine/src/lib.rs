@@ -1,11 +1,13 @@
 mod common;
 mod config;
-mod finesse;
+pub mod finesse;
 mod matrix;
 mod place;
-mod shape;
+pub mod shape;
 
 pub mod ai;
+#[cfg(feature = "decision")]
+pub mod decision;
 
 pub use common::{Color, Input, Orientation};
 pub use config::{Config, Parameters};

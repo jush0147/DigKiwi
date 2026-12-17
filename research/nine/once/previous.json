@@ -1,0 +1,50 @@
+[
+  {
+    "i": 4,
+    "original": 15,
+    "once": 15,
+    "repeat": 15,
+    "first": 1,
+    "second": 2
+  },
+  {
+    "i": 9,
+    "original": 17,
+    "once": 16,
+    "repeat": 17,
+    "first": 1,
+    "second": 2
+  },
+  {
+    "i": 10,
+    "original": 14,
+    "once": 14,
+    "repeat": 13,
+    "first": 1,
+    "second": 2
+  },
+  {
+    "i": 11,
+    "original": 18,
+    "once": 16,
+    "repeat": 23,
+    "first": 2,
+    "second": 3
+  },
+  {
+    "i": 14,
+    "original": 15,
+    "once": 16,
+    "repeat": 16,
+    "first": 2,
+    "second": 4
+  },
+  {
+    "i": 15,
+    "original": 14,
+    "once": 14,
+    "repeat": 14,
+    "first": 2,
+    "second": 3
+  }
+]

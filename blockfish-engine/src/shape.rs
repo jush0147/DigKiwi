@@ -13,7 +13,7 @@ pub struct ShapeTable {
 
 impl ShapeTable {
     /// Finds the shape for color `color`, if it exists in the table.
-    pub fn shape(&self, color: Color) -> Option<ShapeRef> {
+    pub fn shape(&self, color: Color) -> Option<ShapeRef<'_>> {
         let data = self.shapes.get(&color)?;
         Some(ShapeRef(&self, data, color))
     }
@@ -143,6 +143,7 @@ impl<'a> ShapeRef<'a> {
             Input::Right => (r0, &[(0, 1)]),
             Input::CCW => (r0.ccw(), self.kicks(r0, r0.ccw())),
             Input::CW => (r0.cw(), self.kicks(r0, r0.cw())),
+            Input::Rot180 => (r0.rot180(), self.kicks(r0, r0.rot180())),
             _ => {
                 log::error!("invalid input passed to `try_input`");
                 return None;
@@ -237,7 +238,7 @@ impl<'de> Deserialize<'de> for Kick {
 /// Returns `(origin_row, origin_col, mat)` where `mat` is a normalized (no empty rows or
 /// columns on the far sides) view of the coords, with `(origin_row, origin_col)` as the
 /// origin.
-#[cfg(any(test, feature = "gen-shtb"))]
+#[cfg(any(test, feature = "block-stacker"))]
 fn normalize_coords(coords: &[(u16, u16)]) -> (u16, u16, BasicMatrix) {
     assert!(!coords.is_empty());
     let min_row = coords.iter().map(|&(i, _)| i).min().unwrap();
@@ -250,7 +251,7 @@ fn normalize_coords(coords: &[(u16, u16)]) -> (u16, u16, BasicMatrix) {
     (min_row, min_col, mat)
 }
 
-#[cfg(feature = "gen-shtb")]
+#[cfg(feature = "block-stacker")]
 impl KickTable {
     /// Generate a kick table for a particular shape given a ruleset.
     fn from_ruleset(rules: &block_stacker::Ruleset, typ: block_stacker::PieceType) -> Self {
@@ -272,7 +273,7 @@ impl KickTable {
     }
 }
 
-#[cfg(feature = "gen-shtb")]
+#[cfg(feature = "block-stacker")]
 impl ShapeTable {
     /// Generate a shape table from the given game ruleset.
     pub fn from_ruleset(rules: &block_stacker::Ruleset) -> Self {
@@ -339,6 +340,35 @@ static SRS_BYTES: &[u8] = include_bytes!("../../support/test/srs-shape-table.jso
 /// Returns a new copy of the SRS shape table.
 pub fn srs() -> ShapeTable {
     serde_json::from_slice(SRS_BYTES).expect("BUG: SRS data is malformed!")
+}
+
+/// Returns a new copy of the SRS shape table augmented with Official Jstris 180-spin kicks
+/// (I/J/L/S/T/Z: 0->2 [(0,0),(1,0)], 1->3 [(0,0),(0,1)], 2->0 [(0,0),(-1,0)], 3->1 [(0,0),(0,-1)];
+/// O: [(0,0)]).
+pub fn jstris_180() -> ShapeTable {
+    use std::convert::TryInto;
+    let mut shtb = srs();
+    let o_color: Color = 'O'.try_into().unwrap();
+    let t_color: Color = 'T'.try_into().unwrap();
+    let i_color: Color = 'I'.try_into().unwrap();
+    let o_kt_idx = shtb.shapes.get(&o_color).map(|s| s.kick_table_index);
+    let t_kt_idx = shtb.shapes.get(&t_color).map(|s| s.kick_table_index);
+    let i_kt_idx = shtb.shapes.get(&i_color).map(|s| s.kick_table_index);
+    debug_assert!(o_kt_idx != t_kt_idx && o_kt_idx != i_kt_idx);
+    for (idx, kt) in shtb.kick_tables.iter_mut().enumerate() {
+        if Some(idx) == o_kt_idx {
+            kt.kicks.insert(Kick(Orientation::R0, Orientation::R2), vec![(0, 0)]);
+            kt.kicks.insert(Kick(Orientation::R1, Orientation::R3), vec![(0, 0)]);
+            kt.kicks.insert(Kick(Orientation::R2, Orientation::R0), vec![(0, 0)]);
+            kt.kicks.insert(Kick(Orientation::R3, Orientation::R1), vec![(0, 0)]);
+        } else {
+            kt.kicks.insert(Kick(Orientation::R0, Orientation::R2), vec![(0, 0), (1, 0)]);
+            kt.kicks.insert(Kick(Orientation::R1, Orientation::R3), vec![(0, 0), (0, 1)]);
+            kt.kicks.insert(Kick(Orientation::R2, Orientation::R0), vec![(0, 0), (-1, 0)]);
+            kt.kicks.insert(Kick(Orientation::R3, Orientation::R1), vec![(0, 0), (0, -1)]);
+        }
+    }
+    shtb
 }
 
 #[cfg(test)]

@@ -1,0 +1,14 @@
+verified 0 4
+verified 1 4
+stop 0 125 33 32
+stop 0 125 33 32
+0 matrix-only M cells 6032 U16 winner dropped 0 U6 prefix cells 5940 U6 changes [(12, 26), (13, 2), (14, 2), (15, 53), (17, 3), (36, 26), (64, 1), (66, 20), (71, 20), (100, 4), (123, 18)]
+0 shared actions 125 matrix-only changes on baseline [] speedup 2.581561872903723
+stop 1 121 36 35
+stop 1 121 36 35
+1 matrix-only M cells 6028 U16 winner dropped 0 U6 prefix cells 5850 U6 changes [(11, 2), (22, 18), (57, 12), (64, 12), (67, 3), (71, 17), (72, 23), (74, 80), (80, 26), (82, 1), (116, 16)]
+1 shared actions 121 matrix-only changes on baseline [] speedup 2.5100651719585874
+actual changes []
+cpu 1290.228601 506.769115 0.39277467156380297 2.545989017108906
+nodes 119295694 48758125 0.4087165543460437 2.4466833784112905
+cells 31440 12060 0.383587786259542 2.6069651741293534

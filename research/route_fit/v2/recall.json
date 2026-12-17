@@ -1,0 +1,137 @@
+{
+  "all": {
+    "n": 523,
+    "wins": 63,
+    "ties": 419,
+    "losses": 41,
+    "savings": 29,
+    "gain": 106,
+    "cost": 77,
+    "hit": 203,
+    "better": 3,
+    "changes": {
+      "-6": 1,
+      "-5": 1,
+      "-4": 2,
+      "-3": 4,
+      "-2": 13,
+      "-1": 20,
+      "0": 419,
+      "1": 33,
+      "2": 21,
+      "3": 5,
+      "4": 4
+    },
+    "forks": {
+      "control": 175,
+      "base": 275,
+      "other": 36,
+      "earlier": 12,
+      "demo": 25
+    },
+    "base": 7675,
+    "trained": 7646,
+    "demo": 7083,
+    "same_base": 300,
+    "same_demo": 145,
+    "cpu_s": 25577.278529,
+    "nodes": 9432413915
+  },
+  "improved": {
+    "n": 348,
+    "wins": 63,
+    "ties": 258,
+    "losses": 27,
+    "savings": 68,
+    "gain": 106,
+    "cost": 38,
+    "hit": 42,
+    "better": 3,
+    "changes": {
+      "-3": 2,
+      "-2": 7,
+      "-1": 18,
+      "0": 258,
+      "1": 33,
+      "2": 21,
+      "3": 5,
+      "4": 4
+    },
+    "forks": {
+      "base": 275,
+      "other": 36,
+      "earlier": 12,
+      "demo": 25
+    },
+    "base": 5482,
+    "trained": 5414,
+    "demo": 4890,
+    "same_base": 164,
+    "same_demo": 9,
+    "cpu_s": 18617.646365,
+    "nodes": 6840150143
+  },
+  "control": {
+    "n": 175,
+    "wins": 0,
+    "ties": 161,
+    "losses": 14,
+    "savings": -39,
+    "gain": 0,
+    "cost": 39,
+    "hit": 161,
+    "better": 0,
+    "changes": {
+      "-6": 1,
+      "-5": 1,
+      "-4": 2,
+      "-3": 2,
+      "-2": 6,
+      "-1": 2,
+      "0": 161
+    },
+    "forks": {
+      "control": 175
+    },
+    "base": 2193,
+    "trained": 2232,
+    "demo": 2193,
+    "same_base": 136,
+    "same_demo": 136,
+    "cpu_s": 6959.632164000001,
+    "nodes": 2592263772
+  },
+  "shortest": {
+    "n": 106,
+    "wins": 14,
+    "ties": 84,
+    "losses": 8,
+    "savings": 16,
+    "gain": 27,
+    "cost": 11,
+    "hit": 10,
+    "better": 0,
+    "changes": {
+      "-2": 3,
+      "-1": 5,
+      "0": 84,
+      "1": 5,
+      "2": 6,
+      "3": 2,
+      "4": 1
+    },
+    "forks": {
+      "base": 90,
+      "demo": 7,
+      "other": 8,
+      "earlier": 1
+    },
+    "base": 1565,
+    "trained": 1549,
+    "demo": 1345,
+    "same_base": 57,
+    "same_demo": 3,
+    "cpu_s": 5022.938726,
+    "nodes": 1872685112
+  }
+}

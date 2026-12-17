@@ -1,0 +1,380 @@
+[
+  {
+    "index": 25,
+    "first_loss": [
+      1,
+      1
+    ],
+    "audited_turn": 1,
+    "original": {
+      "mean_rank": 1,
+      "id": 1,
+      "model": 12.277862548828125,
+      "direct_rank": 2,
+      "final_rank": 1,
+      "final": 18038
+    },
+    "witness": {
+      "mean_rank": 3,
+      "id": 26,
+      "model": 11.002169609069824,
+      "direct_rank": 1,
+      "final_rank": 3,
+      "final": 18326
+    },
+    "action": "[Hold, Right, CW, Rot180, CCW, Right, CW, Right, Right, CCW]",
+    "candidates": 51,
+    "shortlisted": 10
+  },
+  {
+    "index": 58,
+    "first_loss": [
+      2,
+      2
+    ],
+    "audited_turn": 2,
+    "original": {
+      "mean_rank": 1,
+      "id": 19,
+      "model": 12.213900566101074,
+      "direct_rank": 4,
+      "final_rank": 1,
+      "final": 14080
+    },
+    "witness": {
+      "mean_rank": 2,
+      "id": 0,
+      "model": 11.010339736938477,
+      "direct_rank": 1,
+      "final_rank": 2,
+      "final": 14814
+    },
+    "action": "[Right, SD, CCW, Right, Right]",
+    "candidates": 27,
+    "shortlisted": 10
+  },
+  {
+    "index": 87,
+    "first_loss": [
+      3,
+      3
+    ],
+    "audited_turn": 3,
+    "original": {
+      "mean_rank": 1,
+      "id": 16,
+      "model": 8.321647644042969,
+      "direct_rank": 2,
+      "final_rank": 1,
+      "final": 11247
+    },
+    "witness": {
+      "mean_rank": 3,
+      "id": 21,
+      "model": 11.09691333770752,
+      "direct_rank": 16,
+      "final_rank": 3,
+      "final": 11828
+    },
+    "action": "[CW]",
+    "candidates": 51,
+    "shortlisted": 10
+  },
+  {
+    "index": 111,
+    "first_loss": [
+      2,
+      2
+    ],
+    "audited_turn": 2,
+    "original": {
+      "mean_rank": 1,
+      "id": 40,
+      "model": 9.53957462310791,
+      "direct_rank": 1,
+      "final_rank": 1,
+      "final": 12608
+    },
+    "witness": {
+      "mean_rank": 2,
+      "id": 15,
+      "model": 9.630313873291016,
+      "direct_rank": 2,
+      "final_rank": 2,
+      "final": 13390
+    },
+    "action": "[CW, CW, Left, CCW, Left, Rot180, CCW]",
+    "candidates": 68,
+    "shortlisted": 10
+  },
+  {
+    "index": 157,
+    "first_loss": [
+      1,
+      1
+    ],
+    "audited_turn": 1,
+    "original": {
+      "mean_rank": 1,
+      "id": 22,
+      "model": 13.47409725189209,
+      "direct_rank": 4,
+      "final_rank": 1,
+      "final": 13813
+    },
+    "witness": {
+      "mean_rank": 2,
+      "id": 0,
+      "model": 9.994091033935547,
+      "direct_rank": 1,
+      "final_rank": 2,
+      "final": 14417
+    },
+    "action": "[Right, SD, Right, Right, CW]",
+    "candidates": 26,
+    "shortlisted": 10
+  },
+  {
+    "index": 160,
+    "first_loss": [
+      1,
+      1
+    ],
+    "audited_turn": 1,
+    "original": {
+      "mean_rank": 1,
+      "id": 19,
+      "model": 12.876286506652832,
+      "direct_rank": 1,
+      "final_rank": 1,
+      "final": 14169
+    },
+    "witness": {
+      "mean_rank": 3,
+      "id": 22,
+      "model": 13.273592948913574,
+      "direct_rank": 3,
+      "final_rank": 3,
+      "final": 14996
+    },
+    "action": "[Hold, Left]",
+    "candidates": 26,
+    "shortlisted": 10
+  },
+  {
+    "index": 161,
+    "first_loss": [
+      2,
+      2
+    ],
+    "audited_turn": 2,
+    "original": {
+      "mean_rank": 1,
+      "id": 7,
+      "model": 9.488940238952637,
+      "direct_rank": 2,
+      "final_rank": 1,
+      "final": 12893
+    },
+    "witness": {
+      "mean_rank": null,
+      "id": 2,
+      "model": 14.282885551452637,
+      "direct_rank": 40,
+      "final_rank": null,
+      "final": null
+    },
+    "action": "[Right, Right, Right, CCW]",
+    "candidates": 51,
+    "shortlisted": 10
+  },
+  {
+    "index": 165,
+    "first_loss": [
+      2,
+      2
+    ],
+    "audited_turn": 2,
+    "original": {
+      "mean_rank": 1,
+      "id": 44,
+      "model": 11.387939453125,
+      "direct_rank": 1,
+      "final_rank": 1,
+      "final": 14792
+    },
+    "witness": {
+      "mean_rank": 2,
+      "id": 2,
+      "model": 12.64887523651123,
+      "direct_rank": 12,
+      "final_rank": 2,
+      "final": 15094
+    },
+    "action": "[Right, SD, Right, CCW]",
+    "candidates": 51,
+    "shortlisted": 10
+  },
+  {
+    "index": 188,
+    "first_loss": [
+      4,
+      4
+    ],
+    "audited_turn": 4,
+    "original": {
+      "mean_rank": 3,
+      "id": 26,
+      "model": 9.17916202545166,
+      "direct_rank": 3,
+      "final_rank": 1,
+      "final": 12020
+    },
+    "witness": {
+      "mean_rank": 1,
+      "id": 17,
+      "model": 7.906021595001221,
+      "direct_rank": 1,
+      "final_rank": 2,
+      "final": 12041
+    },
+    "action": "[Hold, Right, CW, Right, CW, Right, CCW, Right]",
+    "candidates": 34,
+    "shortlisted": 10
+  },
+  {
+    "index": 205,
+    "first_loss": [
+      1,
+      1
+    ],
+    "audited_turn": 1,
+    "original": {
+      "mean_rank": 1,
+      "id": 0,
+      "model": 10.382124900817871,
+      "direct_rank": 1,
+      "final_rank": 1,
+      "final": 13386
+    },
+    "witness": {
+      "mean_rank": 2,
+      "id": 17,
+      "model": 10.93159008026123,
+      "direct_rank": 2,
+      "final_rank": 2,
+      "final": 14150
+    },
+    "action": "[Hold, Right, CW, Rot180, CCW, Right, CW, Right, Right, Rot180]",
+    "candidates": 34,
+    "shortlisted": 10
+  },
+  {
+    "index": 228,
+    "first_loss": [
+      1,
+      1
+    ],
+    "audited_turn": 1,
+    "original": {
+      "mean_rank": 1,
+      "id": 33,
+      "model": 12.771491050720215,
+      "direct_rank": 4,
+      "final_rank": 1,
+      "final": 15540
+    },
+    "witness": {
+      "mean_rank": 2,
+      "id": 9,
+      "model": 11.659281730651855,
+      "direct_rank": 1,
+      "final_rank": 2,
+      "final": 15607
+    },
+    "action": "[Right, CW, Rot180, CCW, Right, CW, Right, Right, CCW]",
+    "candidates": 68,
+    "shortlisted": 10
+  },
+  {
+    "index": 254,
+    "first_loss": [
+      2,
+      2
+    ],
+    "audited_turn": 2,
+    "original": {
+      "mean_rank": 2,
+      "id": 23,
+      "model": 12.841876029968262,
+      "direct_rank": 7,
+      "final_rank": 1,
+      "final": 13392
+    },
+    "witness": {
+      "mean_rank": 1,
+      "id": 6,
+      "model": 9.410799026489258,
+      "direct_rank": 1,
+      "final_rank": 2,
+      "final": 13799
+    },
+    "action": "[CW, CW, Left, CW]",
+    "candidates": 34,
+    "shortlisted": 10
+  },
+  {
+    "index": 304,
+    "first_loss": [
+      1,
+      1
+    ],
+    "audited_turn": 1,
+    "original": {
+      "mean_rank": 1,
+      "id": 33,
+      "model": 12.468914031982422,
+      "direct_rank": 2,
+      "final_rank": 1,
+      "final": 14672
+    },
+    "witness": {
+      "mean_rank": 3,
+      "id": 17,
+      "model": 12.877693176269531,
+      "direct_rank": 5,
+      "final_rank": 3,
+      "final": 15309
+    },
+    "action": "[Hold, Right, CW, Right, CW, SD, CW, Rot180]",
+    "candidates": 34,
+    "shortlisted": 10
+  },
+  {
+    "index": 313,
+    "first_loss": [
+      1,
+      1
+    ],
+    "audited_turn": 1,
+    "original": {
+      "mean_rank": 1,
+      "id": 20,
+      "model": 12.447746276855469,
+      "direct_rank": 2,
+      "final_rank": 1,
+      "final": 15071
+    },
+    "witness": {
+      "mean_rank": 2,
+      "id": 6,
+      "model": 15.792739868164062,
+      "direct_rank": 16,
+      "final_rank": 2,
+      "final": 16896
+    },
+    "action": "[CW, CW, CW, Left]",
+    "candidates": 51,
+    "shortlisted": 10
+  }
+]

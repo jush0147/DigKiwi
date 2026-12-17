@@ -1,0 +1,29 @@
+name: Archive locked finite 9L replays
+on:
+  push:
+    branches: [research/astra-codex-local-experts]
+    paths: [.github/workflows/astra-archive-finite.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48890512187
+          pattern: final-*
+          merge-multiple: true
+          path: research/paired_training/final
+      - run: |
+          p=research/paired_training
+          gzip -t "$p"/final/*.gz
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add "$p"/final
+          git commit -m 'Archive completed seed-paired locked finite 9L replays'
+          git push origin HEAD:refs/heads/research/astra-codex-local-experts

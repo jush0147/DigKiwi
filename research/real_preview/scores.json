@@ -1,0 +1,23 @@
+{
+  "formal": {
+    "total": 333,
+    "wins": 0,
+    "ties": 24,
+    "losses": 0,
+    "cpu_s": 727.907358
+  },
+  "preview512": {
+    "total": 341,
+    "wins": 6,
+    "ties": 10,
+    "losses": 8,
+    "cpu_s": 58.14140899999998
+  },
+  "preview2048": {
+    "total": 341,
+    "wins": 6,
+    "ties": 10,
+    "losses": 8,
+    "cpu_s": 219.92280800000003
+  }
+}

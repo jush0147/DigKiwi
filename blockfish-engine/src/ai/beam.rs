@@ -1,11 +1,11 @@
 use super::{
     cheese_val::LearnedValueModel,
     fast::{
-        color_to_idx, idx_to_color, FastBoard, FastPlace, FastPlaceGen, FastShapeTable,
+        color_to_idx, idx_to_color, FastBoard, FastPlace, FastShapeTable,
         EMPTY_ROW,
     },
     fast_eval::{eval_fast_with_bag, EvalWeights},
-    spatial_val::SpatialValueModel,
+    spatial_val::{extract_spatial_features_ex, SpatialValueModel, DENSE_DIM, SPARSE_DIM},
     Snapshot,
 };
 use crate::{finesse::FinesseFinder, shape::ShapeTable, BasicMatrix, Color, Input};
@@ -60,7 +60,7 @@ pub struct GameContext {
     /// Number of bottom rows that are garbage lines (gray 'G' rows).
     /// If `None`, inferred as contiguous bottom rows with 9 cells.
     pub garbage_rows: Option<u16>,
-    /// Remaining garbage lines in the Cheese Race (HUD counter, e.g. `100 - ds`).
+    /// Planning target. Normally the Cheese Race HUD counter; finite surrogate runs pass visible rows.
     /// If `None`, defaults to `garbage_rows`.
     pub remaining_garbage: Option<u16>,
     /// Bitmask (bits 0..7) of pieces still remaining in the current 7-bag after visible queue.
@@ -137,6 +137,12 @@ impl BagTracker {
     }
 }
 
+#[derive(Clone, Copy, Debug)]
+pub enum CapGeometry {
+    Vacancies,
+    SafeColumns,
+}
+
 #[derive(Clone, Debug)]
 pub struct BeamConfig {
     pub beam_width: usize,
@@ -170,9 +176,21 @@ pub struct BeamConfig {
     pub bag_det_extend: bool,
     pub fog_spawn: bool,
     pub endgame_solver: bool,
+    /// The finite task is a surrogate before the physical endgame. Keep regular search gates.
+    pub suppress_finite_shortcuts: bool,
+    /// Hold was already consumed before this root. Later locks may use Hold normally.
+    pub root_hold_used: bool,
+    /// Optional visible-garbage geometry residual, in centipieces.
+    pub cap_geometry: Option<CapGeometry>,
+    /// Expand the last known piece when running the visible-only beam.
+    pub spend_known_hand: bool,
     pub rollout_per_root: usize,
     pub weights: EvalWeights,
     pub value_model: Option<Arc<LearnedValueModel>>,
+    #[cfg(feature = "zero-profile")]
+    pub nine: Option<Arc<super::nine::Nine>>,
+    #[cfg(feature = "zero-profile")]
+    pub nine_direct_top3: bool,
     pub spatial_model: Option<Arc<SpatialValueModel>>,
     pub spatial_model_2: Option<Arc<SpatialValueModel>>,
     pub value_fast_micro: i64,
@@ -185,11 +203,30 @@ pub struct BeamConfig {
     pub spatial_fast_ew_internal: bool,
     pub spatial_no_pe_internal: bool,
     pub root_pimc_ds_target: usize,
+    /// Omit successors that cannot enter any bucket under the existing setup cap.
+    #[cfg(feature = "zero-profile")]
+    pub ds_skip_discarded: bool,
+    #[cfg(feature = "numeric-probe")]
+    pub ds_extra_setup: bool,
+    #[cfg(feature = "numeric-probe")]
+    pub reuse: u8,
+    #[cfg(feature = "numeric-probe")]
+    pub prior: Option<u32>,
+    #[cfg(feature = "numeric-probe")]
+    pub staged: bool,
+    #[cfg(feature = "numeric-probe")]
+    pub protect_first: bool,
+    #[cfg(feature = "route-probe")]
+    pub follow: Option<u32>,
     pub root_pimc_nc_steps: usize,
     pub nds_pen: i64,
     pub stage1_weights: Option<EvalWeights>,
     pub root_pimc_d2_top_k: usize,
     pub root_pimc_opaque_after_d: usize,
+    pub exact_mlp_bound: bool,
+    pub jstris_official_rules: bool,
+    pub no_hallucinated_goal: bool,
+    pub root_pimc_obs_d2_top_k: usize,
 }
 
 impl Default for BeamConfig {
@@ -226,9 +263,17 @@ impl Default for BeamConfig {
             bag_det_extend: false,
             fog_spawn: false,
             endgame_solver: false,
+            suppress_finite_shortcuts: false,
+            root_hold_used: false,
+            cap_geometry: None,
+            spend_known_hand: false,
             rollout_per_root: 1,
             weights: EvalWeights::default(),
             value_model: None,
+            #[cfg(feature = "zero-profile")]
+            nine: None,
+            #[cfg(feature = "zero-profile")]
+            nine_direct_top3: false,
             spatial_model: None,
             spatial_model_2: None,
             value_fast_micro: 0,
@@ -241,17 +286,40 @@ impl Default for BeamConfig {
             spatial_fast_ew_internal: false,
             spatial_no_pe_internal: false,
             root_pimc_ds_target: 0,
+            #[cfg(feature = "zero-profile")]
+            ds_skip_discarded: false,
+            #[cfg(feature = "numeric-probe")]
+            ds_extra_setup: false,
+            #[cfg(feature = "numeric-probe")]
+            reuse: 0,
+            #[cfg(feature = "numeric-probe")]
+            prior: None,
+            #[cfg(feature = "numeric-probe")]
+            staged: false,
+            #[cfg(feature = "numeric-probe")]
+            protect_first: false,
+            #[cfg(feature = "route-probe")]
+            follow: None,
             root_pimc_nc_steps: 0,
             nds_pen: 0,
             stage1_weights: None,
             root_pimc_d2_top_k: 0,
             root_pimc_opaque_after_d: 0,
+            exact_mlp_bound: false,
+            jstris_official_rules: false,
+            no_hallucinated_goal: false,
+            root_pimc_obs_d2_top_k: 0,
         }
     }
 }
 
 #[derive(Clone, Copy)]
 struct BeamNode {
+    #[cfg(feature = "numeric-probe")]
+    second: u32,
+    // Offline only. Normalized placements at locks 2 through 6.
+    #[cfg(feature = "route-probe")]
+    prefix: [u16; 5],
     board: FastBoard,
     held: Option<u8>,
     q_cursor: u8,
@@ -276,14 +344,39 @@ pub struct BeamResult {
     pub nodes_evaluated: usize,
 }
 
+#[derive(Clone, Copy)]
+struct BoundChild {
+    node: BeamNode,
+    lin_f32: f32,
+    lin_lb: i64,
+    special_sc: Option<i64>,
+    score_bias: i64, // (nds_new * nds_pen) - ng_bonus
+    act_off: u32,
+    n_act: u16,
+    dense_idx: u32,
+    orig_idx: u32,
+}
+
 pub struct BeamSearcher {
+    #[cfg(feature = "decision")]
+    flux: Option<Box<super::flux::Search>>,
+    #[cfg(feature = "decision")]
+    pub(crate) use_flux: bool,
+    pub(super) panel: Option<super::panel::Panel>,
+    pub(super) rows: Vec<super::panel::Row>,
+    pub(super) selected: Option<u16>,
+    #[cfg(feature = "zero-profile")]
+    pub(super) direct_override: bool,
     fst: FastShapeTable,
-    pgen: FastPlaceGen,
-    ffind: FinesseFinder,
+    pgen: super::fast::landing::Generator,
+    pub(super) landing_cache: super::LandingCache,
+    pub(super) ffind: FinesseFinder,
     cur_beam: Vec<BeamNode>,
     children: Vec<BeamNode>,
     root_places: Vec<FastPlace>,
     unique_root_idxs: Vec<(u16, i64)>,
+    #[cfg(feature = "numeric-probe")]
+    memo: super::numeric_probe::Memo,
     tmp_places: Vec<FastPlace>,
     roll_places: Vec<FastPlace>,
     seen: HashSet<DedupKey, FxBuildHasher>,
@@ -294,23 +387,50 @@ pub struct BeamSearcher {
     pimc_beam: Vec<BeamNode>,
     pimc_next: Vec<BeamNode>,
     pimc_seen: HashSet<DedupKey, FxBuildHasher>,
+    bound_entries: Vec<BoundChild>,
+    bound_act_arena: Vec<u16>,
+    bound_dense_arena: Vec<[f32; DENSE_DIM]>,
+    bound_top_keys: HashMap<DedupKey, i64, FxBuildHasher>,
+    bound_cutoff_scratch: Vec<i64>,
     last_top: Vec<(char, i16, i16, u8, bool, i64)>,
     last_top_leaves: Vec<(u16, u16, i64, u8, u8)>,
     last_q: [u8; 16],
     last_q_len: usize,
     last_bag_mask: u8,
+    oracle_future_pieces: Option<Vec<u8>>,
+    oracle_future_holes: Option<Vec<u16>>,
+}
+
+const WORLD_CAP: usize = if cfg!(feature = "zero-profile") { 64 } else { 24 };
+
+pub(crate) fn panel_seed(base: u64, i: u64) -> u64 {
+    if i == 0 { return base; }
+    let mut z = base.wrapping_add(i.wrapping_mul(0x9e3779b97f4a7c15));
+    z = (z ^ (z >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94d049bb133111eb);
+    z ^ (z >> 31)
 }
 
 impl BeamSearcher {
     pub fn new(shtb: &ShapeTable) -> Self {
         Self {
+            #[cfg(feature = "decision")]
+            flux: None,
+            #[cfg(feature = "decision")]
+            use_flux: cfg!(feature = "flux"),
+            panel: None,
+            rows: Vec::new(),
+            selected: None,
             fst: FastShapeTable::from_shape_table(shtb),
-            pgen: FastPlaceGen::new(),
+            pgen: super::fast::landing::Generator::new(),
+            landing_cache: super::LandingCache::Off,
             ffind: FinesseFinder::new(),
             cur_beam: Vec::with_capacity(512),
             children: Vec::with_capacity(16384),
             root_places: Vec::with_capacity(64),
             unique_root_idxs: Vec::with_capacity(64),
+            #[cfg(feature = "numeric-probe")]
+            memo: Default::default(),
             tmp_places: Vec::with_capacity(64),
             roll_places: Vec::with_capacity(64),
             seen: HashSet::with_capacity_and_hasher(16384, FxBuildHasher::default()),
@@ -321,12 +441,32 @@ impl BeamSearcher {
             pimc_beam: Vec::with_capacity(64),
             pimc_next: Vec::with_capacity(512),
             pimc_seen: HashSet::with_capacity_and_hasher(512, FxBuildHasher::default()),
+            bound_entries: Vec::with_capacity(2048),
+            bound_act_arena: Vec::with_capacity(2048 * 64),
+            bound_dense_arena: Vec::with_capacity(2048),
+            bound_top_keys: HashMap::with_capacity_and_hasher(256, FxBuildHasher::default()),
+            bound_cutoff_scratch: Vec::with_capacity(256),
+            #[cfg(feature = "zero-profile")]
+            direct_override: false,
             last_top: Vec::with_capacity(16),
             last_top_leaves: Vec::with_capacity(16),
             last_q: [0u8; 16],
             last_q_len: 0,
             last_bag_mask: 0x7F,
+            oracle_future_pieces: None,
+            oracle_future_holes: None,
         }
+    }
+
+    /// Opt-in research diagnostic hook: override Stage-4 PIMC sampled future pieces and/or holes
+    /// while keeping the exact same search architecture (for 2x2 information-value decomposition).
+    pub fn set_oracle_overrides(
+        &mut self,
+        pieces: Option<Vec<u8>>,
+        holes: Option<Vec<u16>>,
+    ) {
+        self.oracle_future_pieces = pieces;
+        self.oracle_future_holes = holes;
     }
 
     pub fn last_top_candidates(&self) -> &[(char, i16, i16, u8, bool, i64)] {
@@ -375,6 +515,74 @@ impl BeamSearcher {
         ctx: GameContext,
         cfg: &BeamConfig,
     ) -> Option<BeamResult> {
+        self.rows.clear();
+        self.selected = None;
+        self.last_top.clear();
+        #[cfg(feature = "decision")]
+        if self.use_flux && self.panel == Some(super::panel::Panel::Margin)
+            && self.landing_cache == super::LandingCache::On
+            && cfg.jstris_official_rules
+            && snapshot.queue.len() == 6
+            && matches!(ctx.garbage_rows, Some(1..=9))
+            && matches!(ctx.remaining_garbage, Some(1..=100))
+            && matches!(ctx.next_bag_mask, Some(1..=127))
+        {
+            if let Some(result) = self.search_flux(shtb, snapshot, ctx) {
+                return Some(result);
+            }
+        }
+        self.pgen.begin(self.landing_cache);
+        let result = self.search_inner(shtb, snapshot, ctx, cfg);
+        self.pgen.finish();
+        result
+    }
+
+    #[cfg(feature = "decision")]
+    fn search_flux(
+        &mut self,
+        shtb: &ShapeTable,
+        snapshot: &Snapshot,
+        ctx: GameContext,
+    ) -> Option<BeamResult> {
+        let fst = &self.fst;
+        let search = self.flux.get_or_insert_with(|| Box::new(super::flux::Search::new(fst)));
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::stage("flux", 0);
+        let choices = search.plan(fst, snapshot, ctx, &mut self.rows);
+        let nodes_evaluated = search.nodes;
+        for &(fp, cost) in choices.iter().take(10) {
+            let color = idx_to_color(fp.color_idx as usize).as_char();
+            self.last_top.push((
+                color, fp.norm_i, fp.norm_j, fp.tf.2 as u8, fp.did_hold, i64::from(cost),
+            ));
+        }
+        for (rank, (fp, cost)) in choices.into_iter().enumerate() {
+            if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                self.selected = Some(rank as u16);
+                return Some(BeamResult {
+                    best_place: fp,
+                    inputs,
+                    rating: i64::from(cost),
+                    nodes_evaluated,
+                });
+            }
+        }
+        self.last_top.clear();
+        self.rows.clear();
+        None
+    }
+
+    fn search_inner(
+        &mut self,
+        shtb: &ShapeTable,
+        snapshot: &Snapshot,
+        ctx: GameContext,
+        cfg: &BeamConfig,
+    ) -> Option<BeamResult> {
+        #[cfg(feature = "zero-profile")]
+        {
+            self.direct_override = false;
+        }
         let garbage_rows = ctx
             .garbage_rows
             .unwrap_or_else(|| FastBoard::infer_garbage_rows(&snapshot.matrix));
@@ -383,9 +591,9 @@ impl BeamSearcher {
             .remaining_garbage
             .unwrap_or(garbage_rows)
             .max(garbage_rows);
-        let is_endgame_exact = cfg.endgame_solver && rem_g0 > 0 && rem_g0 == garbage_rows && rem_g0 <= 9;
+        let is_endgame_exact = !cfg.suppress_finite_shortcuts && cfg.endgame_solver && rem_g0 > 0 && rem_g0 == garbage_rows && rem_g0 <= 9;
         let is_pure_endgame =
-            is_endgame_exact || (cfg.endgame_wide && rem_g0 <= 9 && rem_g0 == garbage_rows);
+            is_endgame_exact || (!cfg.suppress_finite_shortcuts && cfg.endgame_wide && rem_g0 <= 9 && rem_g0 == garbage_rows);
         let eff_beam_width = if is_endgame_exact {
             cfg.beam_width.max(360)
         } else if is_pure_endgame {
@@ -426,8 +634,8 @@ impl BeamSearcher {
             return None;
         }
         // Stop main beam with 1 known piece left in hand so 7-bag rollout can test it with piece #7,
-        // unless there is only 1 piece total or we are in exact endgame solver mode.
-        let target_depth = if is_endgame_exact {
+        // Exact endgame and the visible-only hand experiment consume every known piece.
+        let target_depth = if is_endgame_exact || cfg.spend_known_hand {
             total_known.max(1)
         } else if total_known > 1 {
             total_known - 1
@@ -437,7 +645,9 @@ impl BeamSearcher {
 
         // Generate root moves
         let cur0 = if q_len > 0 { Some(q[0]) } else { None };
-        let alt0 = if hold0.is_some() {
+        let alt0 = if cfg.root_hold_used {
+            None
+        } else if hold0.is_some() {
             hold0
         } else if q_len > 1 {
             Some(q[1])
@@ -450,14 +660,50 @@ impl BeamSearcher {
             return None;
         }
 
+        #[cfg(feature = "numeric-probe")]
+        if cfg.reuse>0 {
+            super::numeric_probe::roots(&self.fst,&self.root_places);
+            if cfg.reuse>=4 {
+                self.memo.rotate(cfg.reuse==4);
+            } else if cfg.reuse>=2 {
+                assert!(cfg.simulate_cheese_spawn && cfg.suppress_finite_shortcuts);
+                self.memo.begin(cfg.nine.as_ref().unwrap(),cfg.reuse==3);
+            }
+        }
+        // A committed landing must still be generated and have a physical
+        // input path on the new board. Otherwise resume normal search here.
+        #[cfg(feature = "route-probe")]
+        if let Some(key) = cfg.follow {
+            assert!(cfg.reuse == 1 && cfg.staged && !is_pure_endgame);
+            if let Some(fp) = self.root_places.iter().copied()
+                .find(|&fp| super::numeric_probe::action(&self.fst, fp) == key)
+            {
+                if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                    super::zero_profile::stage("follow", 0);
+                    return Some(BeamResult {
+                        best_place: fp, inputs, rating: 0, nodes_evaluated: 0,
+                    });
+                }
+            }
+        }
+        let world_key = rem_g0;
+        #[cfg(feature = "zero-profile")]
+        let world_key = if cfg.nine.is_some() && cfg.suppress_finite_shortcuts {
+            // F and R: same public state, same draws, even when F has no reserve.
+            super::nine::SUPPLY
+        } else { world_key };
         let mut crn_seed: u64 = 0x9E3779B97F4A7C15u64
-            ^ (rem_g0 as u64).wrapping_mul(0xBF58476D1CE4E5B9)
+            ^ (world_key as u64).wrapping_mul(0xBF58476D1CE4E5B9)
             ^ ((bag_mask as u64) << 16);
         for r in 0..(root_board.rows as usize) {
             crn_seed = crn_seed.rotate_left(7) ^ (root_board.data[r] as u64);
         }
 
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::flags(is_endgame_exact, is_pure_endgame, target_depth);
         if is_endgame_exact {
+            #[cfg(feature = "zero-profile")]
+            super::zero_profile::stage("ds_known", 0);
             if let Some(res) = self.solve_endgame_ds(
                 shtb,
                 snapshot,
@@ -471,8 +717,14 @@ impl BeamSearcher {
             ) {
                 return Some(res);
             }
+            #[cfg(feature = "zero-profile")]
+            if cfg.nine.is_some() && std::env::var_os("NINE_LAYER").is_some() {
+                eprintln!("LAYER {{\"fallback\":true}}");
+            }
         }
 
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::stage("beam", 0);
         let mut nodes_evaluated = 0usize;
         let mut best_goal: Option<(usize, u16, i64)> = None; // (depth, root_idx, rating)
 
@@ -494,7 +746,12 @@ impl BeamSearcher {
                     }
                 } else if cfg.simulate_cheese_spawn {
                     let mut r_local = beam_spawn_rng;
-                    if !b.spawn_cheese_rows(rem_g, lines, &mut r_local) {
+                    let ok = if cfg.jstris_official_rules {
+                        b.spawn_cheese_rows_jstris(rem_g, lines, ds, &mut r_local)
+                    } else {
+                        b.spawn_cheese_rows(rem_g, lines, &mut r_local)
+                    };
+                    if !ok {
                         continue;
                     }
                 }
@@ -542,6 +799,10 @@ impl BeamSearcher {
             if self.seen.insert(key) {
                 self.unique_root_idxs.push((idx as u16, sc));
                 self.cur_beam.push(BeamNode {
+                    #[cfg(feature = "numeric-probe")]
+                    second: 0,
+                    #[cfg(feature = "route-probe")]
+                    prefix: [0; 5],
                     board: b,
                     held,
                     q_cursor: q_cursor as u8,
@@ -599,7 +860,12 @@ impl BeamSearcher {
                             }
                         } else if cfg.simulate_cheese_spawn {
                             let mut r_local = depth_rng_base;
-                            if !b.spawn_cheese_rows(rem_g, lines, &mut r_local) {
+                            let ok = if cfg.jstris_official_rules {
+                                b.spawn_cheese_rows_jstris(rem_g, lines, ds, &mut r_local)
+                            } else {
+                                b.spawn_cheese_rows(rem_g, lines, &mut r_local)
+                            };
+                            if !ok {
                                 continue;
                             }
                         }
@@ -617,7 +883,7 @@ impl BeamSearcher {
                         (None, qc + 1)
                     };
 
-                    if rem_g == 0 && b.rows < 20 {
+                    if rem_g == 0 && b.rows < 20 && (!cfg.no_hallucinated_goal || rem_g0 <= garbage_rows) {
                         let res_cells: i64 = (0..b.rows as usize)
                             .map(|r| (b.data[r] & 0x3FF).count_ones() as i64)
                             .sum();
@@ -638,6 +904,10 @@ impl BeamSearcher {
                     nodes_evaluated += 1;
 
                     self.children.push(BeamNode {
+                        #[cfg(feature = "numeric-probe")]
+                        second: 0,
+                        #[cfg(feature = "route-probe")]
+                        prefix: [0; 5],
                         board: b,
                         held,
                         q_cursor: next_qc as u8,
@@ -744,7 +1014,11 @@ impl BeamSearcher {
         }
 
         // Also check deterministic final-piece goal if near endgame (e.g. <= 4 garbage lines left)
-        if rem_g0 <= (total_known as u16) + 1 && best_goal.is_none() {
+        if !cfg.suppress_finite_shortcuts
+            && rem_g0 <= (total_known as u16) + 1
+            && best_goal.is_none()
+            && (!cfg.no_hallucinated_goal || rem_g0 <= garbage_rows)
+        {
             for i in 0..self.cur_beam.len() {
                 let node = self.cur_beam[i];
                 if node.rem_garbage == 0 || node.rem_garbage > 1 {
@@ -1032,6 +1306,10 @@ impl BeamSearcher {
                     let root_idx = candidates[ci].0;
                     let target_seeds = cfg.pimc_seed_leaves.clamp(1, 12);
                     let mut seeds = [BeamNode {
+                        #[cfg(feature = "numeric-probe")]
+                        second: 0,
+                        #[cfg(feature = "route-probe")]
+                        prefix: [0; 5],
                         board: root_board,
                         held: None,
                         q_cursor: 0,
@@ -1089,13 +1367,20 @@ impl BeamSearcher {
                         w_scores[w] = w_sc;
                     }
                     let mean_sc = sum_w / (w_lim as i64);
-                    let cvar_pct = cfg.root_pimc_cvar_pct.clamp(0, 100);
+                    let cvar_pct = cfg.root_pimc_cvar_pct.clamp(-100, 100);
                     pimc_scores[ci] = if cvar_pct > 0 && w_lim >= 4 {
                         let tail_k = (w_lim + 3) / 4;
                         w_scores[..w_lim].sort_unstable_by(|a, b| b.cmp(a));
                         let tail_sum: i64 = w_scores[..tail_k].iter().sum();
                         let tail_sc = tail_sum / (tail_k as i64);
                         ((100 - cvar_pct) * mean_sc + cvar_pct * tail_sc) / 100
+                    } else if cvar_pct < 0 && w_lim >= 4 {
+                        let p = -cvar_pct;
+                        let tail_k = (w_lim + 3) / 4;
+                        w_scores[..w_lim].sort_unstable_by(|a, b| a.cmp(b));
+                        let tail_sum: i64 = w_scores[..tail_k].iter().sum();
+                        let tail_sc = tail_sum / (tail_k as i64);
+                        ((100 - p) * mean_sc + p * tail_sc) / 100
                     } else {
                         mean_sc
                     };
@@ -1113,7 +1398,9 @@ impl BeamSearcher {
 
         // Stage 4: Root-Level CRN-PIMC (evaluate top candidate roots directly from depth 1 across
         // W deterministic (hole-stream, bag-tail) worlds with true Cheese spawn at every step).
-        let skip_root_pimc = is_endgame_exact || (rem_g0 <= (total_known as u16) && rem_g0 == garbage_rows);
+        let skip_root_pimc = is_endgame_exact || (!cfg.suppress_finite_shortcuts && rem_g0 <= (total_known as u16) && rem_g0 == garbage_rows);
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::gate(skip_root_pimc, best_goal.is_some());
         if cfg.root_pimc_worlds > 0
             && cfg.root_pimc_horizon > 0
             && total_known > 1
@@ -1137,6 +1424,8 @@ impl BeamSearcher {
             }
 
             let best_s1 = candidates[0].1;
+            let hallucinated_s1_win =
+                cfg.no_hallucinated_goal && rem_g0 > garbage_rows && best_s1 <= -5_000_000;
             let max_k = if cfg.root_pimc_prescreen_worlds > 0 { 48 } else { 14 };
             let k_limit = cfg.root_pimc_roots.clamp(1, max_k).min(candidates.len());
             let mut active_roots: Vec<(usize, i64)> = Vec::with_capacity(k_limit + 2);
@@ -1149,6 +1438,7 @@ impl BeamSearcher {
                 let o_tmp = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
                 let (_, ds_tmp, _) = b_tmp.place_and_sift(o_tmp, fp.norm_i, fp.norm_j);
                 let within_margin = cfg.root_pimc_prescreen_worlds > 0
+                    || hallucinated_s1_win
                     || ci == 0
                     || s1_sc - best_s1 <= cfg.root_pimc_margin;
                 if active_roots.len() < k_limit && within_margin {
@@ -1176,7 +1466,23 @@ impl BeamSearcher {
             }
 
             if active_roots.len() > 1 {
-                let w_cnt = cfg.root_pimc_worlds.clamp(1, 24);
+                #[cfg(feature = "numeric-probe")]
+                let crn_seed = super::numeric_probe::batch_seed(crn_seed);
+                #[cfg(feature = "zero-profile")]
+                super::zero_profile::stage("pimc", nodes_evaluated);
+                let w_cnt = if self.oracle_future_pieces.is_some()
+                    && self.oracle_future_holes.is_some()
+                {
+                    1
+                } else {
+                    cfg.root_pimc_worlds.clamp(1, 24)
+                };
+                #[cfg(feature = "zero-profile")]
+                let w_cnt = if cfg.root_pimc_worlds == 64 && cfg.nine.is_some() {
+                    assert!(cfg.jstris_official_rules && cfg.root_pimc_prescreen_worlds == 0);
+                    assert!(self.oracle_future_pieces.is_none() && self.oracle_future_holes.is_none());
+                    64
+                } else { w_cnt };
                 let h = if cfg.root_pimc_horizon == 99 {
                     target_depth.saturating_sub(1).max(1)
                 } else {
@@ -1188,10 +1494,10 @@ impl BeamSearcher {
                     0
                 };
                 let need_q_len = (q_len + h.max(ds_q_need) + cfg.root_pimc_nc_steps + 3).min(64);
-                let mut world_qs = [[0u8; 64]; 24];
-                let mut world_bags = [[0x7Fu8; 64]; 24];
-                let mut world_holes = [[0u16; 48]; 24];
-                let mut world_end_bags = [0x7Fu8; 24];
+                let mut world_qs = [[0u8; 64]; WORLD_CAP];
+                let mut world_bags = [[0x7Fu8; 64]; WORLD_CAP];
+                let mut world_holes = [[0u16; 48]; WORLD_CAP];
+                let mut world_end_bags = [0x7Fu8; WORLD_CAP];
 
                 // Stratify first unknown piece across active bits of bag_mask
                 let mut bag_bits = [0u8; 7];
@@ -1202,13 +1508,27 @@ impl BeamSearcher {
                     bag_n += 1;
                     bm &= bm - 1;
                 }
-                let mut shuffle_rng = crn_seed ^ 0xA0761D6478BD642F;
-                for i in (1..bag_n).rev() {
-                    shuffle_rng = shuffle_rng
-                        .wrapping_mul(6364136223846793005)
-                        .wrapping_add(1442695040888963407);
-                    let j = ((shuffle_rng >> 32) as usize) % (i + 1);
-                    bag_bits.swap(i, j);
+                let mut world_keys = [0u64; WORLD_CAP];
+                let mut first_piece = [0u8; WORLD_CAP];
+                // Preserve the first batch exactly, including its bag stratification.
+                // Additional batches are independent re-shuffles of the same public bag.
+                let batch_len = if w_cnt == 64 { 16 } else { w_cnt };
+                let available = bag_bits;
+                for start in (0..w_cnt).step_by(batch_len) {
+                    let seed = panel_seed(crn_seed, (start / batch_len) as u64);
+                    bag_bits = available;
+                    let mut shuffle_rng = seed ^ 0xA0761D6478BD642F;
+                    for i in (1..bag_n).rev() {
+                        shuffle_rng = shuffle_rng
+                            .wrapping_mul(6364136223846793005)
+                            .wrapping_add(1442695040888963407);
+                        let j = ((shuffle_rng >> 32) as usize) % (i + 1);
+                        bag_bits.swap(i, j);
+                    }
+                    for k in 0..batch_len {
+                        world_keys[start + k] = seed ^ ((k as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15);
+                        first_piece[start + k] = bag_bits[k % bag_n.max(1)];
+                    }
                 }
 
                 let init_prev_hole = if root_board.garbage_rows > 0 {
@@ -1219,7 +1539,7 @@ impl BeamSearcher {
                 };
 
                 // Stratify 1st-hole offsets without replacement over shuffled 1..=9 blocks
-                let mut first_offs = [1u16; 24];
+                let mut first_offs = [1u16; WORLD_CAP];
                 let mut hole_shuf_rng = crn_seed ^ 0x94D049BB133111EB;
                 for blk in 0..3usize {
                     let mut perm = [1u16, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -1244,12 +1564,25 @@ impl BeamSearcher {
                         world_bags[w][i] = bag_mask;
                     }
                     let mut bag = bag_mask;
-                    let mut w_rng = crn_seed
-                        ^ ((w as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15)
+                    let mut w_rng = world_keys[w]
                         ^ 0xBF58476D1CE4E5B9;
                     if q_len < need_q_len {
-                        if bag_n > 0 {
-                            let p0 = bag_bits[w % bag_n];
+                        if let Some(ref op) = self.oracle_future_pieces {
+                            for step in q_len..need_q_len {
+                                let p = if step < op.len() {
+                                    op[step]
+                                } else {
+                                    Self::draw_from_bag(&mut bag, &mut w_rng)
+                                };
+                                world_qs[w][step] = p;
+                                bag &= !(1u8 << p);
+                                if bag == 0 {
+                                    bag = 0x7F;
+                                }
+                                world_bags[w][step] = bag;
+                            }
+                        } else if bag_n > 0 {
+                            let p0 = first_piece[w];
                             world_qs[w][q_len] = p0;
                             bag &= !(1u8 << p0);
                             if bag == 0 {
@@ -1269,31 +1602,58 @@ impl BeamSearcher {
                     }
                     world_end_bags[w] = bag;
 
+                    if rem_g0 == garbage_rows && !cfg.simulate_cheese_spawn {
+                        continue;
+                    }
                     let mut h_rng = w_rng ^ 0xD6E8FEB86659FD93;
-                    let mut prev_h = match init_prev_hole {
-                        Some(ph) => ph,
-                        None => {
-                            h_rng = h_rng
-                                .wrapping_mul(6364136223846793005)
-                                .wrapping_add(1442695040888963407);
-                            ((h_rng >> 32) as u16) % 10
+                    if let Some(ref oh) = self.oracle_future_holes {
+                        for k in 0..48 {
+                            world_holes[w][k] = if k < oh.len() {
+                                oh[k]
+                            } else {
+                                FastBoard::sample_jstris_hole(
+                                    if k > 0 { Some(world_holes[w][k - 1]) } else { init_prev_hole },
+                                    &mut h_rng,
+                                )
+                            };
                         }
-                    };
-                    for k in 0..48 {
-                        let off = if k == 0 && init_prev_hole.is_some() {
-                            first_offs[w]
-                        } else {
-                            h_rng = h_rng
-                                .wrapping_mul(6364136223846793005)
-                                .wrapping_add(1442695040888963407);
-                            (((h_rng >> 32) as u16) % 9) + 1
+                    } else if cfg.jstris_official_rules {
+                        let mut prev_h = init_prev_hole;
+                        for k in 0..48 {
+                            let h = FastBoard::sample_jstris_hole(prev_h, &mut h_rng);
+                            prev_h = Some(h);
+                            world_holes[w][k] = h;
+                        }
+                    } else {
+                        let mut prev_h = match init_prev_hole {
+                            Some(ph) => ph,
+                            None => {
+                                h_rng = h_rng
+                                    .wrapping_mul(6364136223846793005)
+                                    .wrapping_add(1442695040888963407);
+                                ((h_rng >> 32) as u16) % 10
+                            }
                         };
-                        prev_h = (prev_h + off) % 10;
-                        world_holes[w][k] = prev_h;
+                        for k in 0..48 {
+                            let off = if k == 0 && init_prev_hole.is_some() {
+                                first_offs[w]
+                            } else {
+                                h_rng = h_rng
+                                    .wrapping_mul(6364136223846793005)
+                                    .wrapping_add(1442695040888963407);
+                                (((h_rng >> 32) as u16) % 9) + 1
+                            };
+                            prev_h = (prev_h + off) % 10;
+                            world_holes[w][k] = prev_h;
+                        }
                     }
                 }
 
                 let unspawned_0 = (rem_g0 as usize).saturating_sub(root_board.garbage_rows as usize);
+
+                #[cfg(feature = "numeric-probe")]
+                super::numeric_probe::worlds(crn_seed, &world_qs[..w_cnt], &world_bags[..w_cnt],
+                    &world_end_bags[..w_cnt], &world_holes[..w_cnt]);
 
                 // Phase 4A: Coarse prescreen over all active_roots -> prune to fine_k before deep eval
                 let fine_k = cfg.root_pimc_fine_roots.clamp(2, 16);
@@ -1308,7 +1668,7 @@ impl BeamSearcher {
                         let fp = self.root_places[root_idx as usize];
                         let mut sum_w: i64 = 0;
                         for w in 0..w_pre {
-                            let w_seed = crn_seed ^ ((w as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15);
+                            let w_seed = world_keys[w];
                             let (w_sc, evals) = self.root_pimc_eval_world(
                                 &root_board,
                                 hold0,
@@ -1364,17 +1724,38 @@ impl BeamSearcher {
                     fine_roots = next_fine;
                 }
 
-                let eval_k = fine_roots.len();
-                let mut pimc_scores = vec![0i64; eval_k];
+                // The old suggestion must survive fresh root filtering.
+                // Compare it to two new alternatives under the same 16 worlds.
+                #[cfg(feature = "numeric-probe")]
+                if let Some(prior) = cfg.prior {
+                    super::numeric_probe::before_count(fine_roots.len());
+                    let key = |ci: usize| super::numeric_probe::action(
+                        &self.fst, self.root_places[candidates[ci].0 as usize]);
+                    if fine_roots.len()>3 && fine_roots.iter().any(|&(ci,_)| key(ci)==prior) {
+                        let mut others = 0;
+                        fine_roots.retain(|&(ci,_)| {
+                            if key(ci)==prior { return true; }
+                            others += 1;
+                            others<=2
+                        });
+                    }
+                }
+
                 let width_fine = cfg.root_pimc_width.max(4);
-                let cvar_pct = cfg.root_pimc_cvar_pct.clamp(0, 100);
-                for (ai, &(ci, _)) in fine_roots.iter().enumerate() {
+                let cvar_pct = cfg.root_pimc_cvar_pct.clamp(-100, 100);
+                let panel = self.panel;
+                let panel_places = panel.map(|_| self.root_places.clone()).unwrap_or_default();
+                let mut trace = Vec::new();
+                let mut evaluate = |ci: usize, start: usize, scores: &mut [i64]| {
                     let root_idx = candidates[ci].0;
                     let fp = self.root_places[root_idx as usize];
-                    let mut sum_w: i64 = 0;
-                    let mut w_scores = [0i64; 24];
-                    for w in 0..w_cnt {
-                        let w_seed = crn_seed ^ ((w as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15);
+                    for (offset, slot) in scores.iter_mut().enumerate() {
+                        let w = start + offset;
+                        let w_seed = world_keys[w];
+                        #[cfg(feature = "numeric-probe")]
+                        if cfg.root_pimc_ds_target == 6 {
+                            super::numeric_probe::mark_world(root_idx, w);
+                        }
                         let (w_sc, evals) = self.root_pimc_eval_world(
                             &root_board,
                             hold0,
@@ -1395,20 +1776,113 @@ impl BeamSearcher {
                             cfg,
                         );
                         nodes_evaluated += evals;
-                        sum_w += w_sc;
-                        w_scores[w] = w_sc;
+                        *slot = w_sc;
                     }
-                    let mean_sc = sum_w / (w_cnt as i64);
-                    pimc_scores[ai] = if cvar_pct > 0 && w_cnt >= 4 {
-                        let tail_k = (w_cnt + 3) / 4;
-                        w_scores[..w_cnt].sort_unstable_by(|a, b| b.cmp(a));
-                        let tail_sum: i64 = w_scores[..tail_k].iter().sum();
-                        let tail_sc = tail_sum / (tail_k as i64);
-                        ((100 - cvar_pct) * mean_sc + cvar_pct * tail_sc) / 100
-                    } else {
-                        mean_sc
-                    };
+                };
+                // Keep the original world order and reuse all four pilot scores.
+                #[cfg(feature = "numeric-probe")]
+                let staged = cfg.staged && fine_roots.len() > 2;
+                #[cfg(not(feature = "numeric-probe"))]
+                let staged = false;
+                let mut pilots = Vec::new();
+                if staged {
+                    assert_eq!((w_cnt, cvar_pct, cfg.root_pimc_ds_target), (16, 25, 6));
+                    let mut ranks = Vec::new();
+                    for &(ci, _) in &fine_roots {
+                        let mut first = [0i64; 4];
+                        evaluate(ci, 0, &mut first);
+                        let mean = first.iter().sum::<i64>() / 4;
+                        ranks.push((3 * mean + first.iter().max().unwrap()) / 4);
+                        pilots.push(first);
+                    }
+                    let mut sorted = ranks.clone();
+                    sorted.sort_unstable();
+                    let cutoff = (sorted[0] + 100).max(sorted[1]);
+                    #[cfg(feature = "numeric-probe")]
+                    let rescue = cfg.protect_first && ranks[0] > cutoff;
+                    #[cfg(not(feature = "numeric-probe"))]
+                    let rescue = false;
+                    #[cfg(feature = "numeric-probe")]
+                    if cfg.protect_first {
+                        super::zero_profile::rescue(rescue);
+                    }
+                    let mut kept = Vec::new();
+                    for (i, root) in fine_roots.drain(..).enumerate() {
+                        if ranks[i] <= cutoff || (i == 0 && rescue) {
+                            kept.push(root);
+                            pilots[kept.len()-1] = pilots[i];
+                        } else {
+                            #[cfg(feature = "numeric-probe")]
+                            super::numeric_probe::log_scores(candidates[root.0].0, &pilots[i]);
+                        }
+                    }
+                    #[cfg(feature = "numeric-probe")]
+                    super::zero_profile::pilot(ranks.len(), kept.len());
+                    fine_roots = kept;
                 }
+                let eval_k = fine_roots.len();
+                let mut pimc_scores = vec![0i64; eval_k];
+                if let Some(mode) = panel {
+                    assert!(!staged && w_cnt == 16 && cvar_pct == 25 && cfg.root_pimc_weight_pct == 100);
+                    for &(ci, stage1) in &fine_roots {
+                        let root = candidates[ci].0;
+                        let fp = panel_places[root as usize];
+                        trace.push(super::panel::Row {
+                            root, stage1, action: (idx_to_color(fp.color_idx as usize).as_char(),
+                                fp.norm_i, fp.norm_j, fp.tf.2 as u8, fp.did_hold),
+                            scores: Vec::with_capacity(16), dropped: false, ranking: 0,
+                        });
+                    }
+                    if mode != super::panel::Panel::Root {
+                        super::panel::run(mode, &mut trace, |i, w| {
+                            let mut one = [0];
+                            evaluate(fine_roots[i].0, w, &mut one);
+                            one[0]
+                        });
+                        for (i, row) in trace.iter().enumerate() {
+                            pimc_scores[i] = row.ranking;
+                        }
+                    }
+                }
+                if matches!(panel, None | Some(super::panel::Panel::Root)) {
+                    for (ai, &(ci, _)) in fine_roots.iter().enumerate() {
+                        #[cfg(feature = "numeric-probe")]
+                        let root_idx = candidates[ci].0;
+                        let mut w_scores = [0i64; WORLD_CAP];
+                        let start = if staged {
+                            w_scores[..4].copy_from_slice(&pilots[ai]);
+                            4
+                        } else { 0 };
+                        evaluate(ci, start, &mut w_scores[start..w_cnt]);
+                        if panel.is_some() {
+                            trace[ai].scores.extend_from_slice(&w_scores[..w_cnt]);
+                        }
+                        let sum_w = w_scores[..w_cnt].iter().sum::<i64>();
+                        let mean_sc = sum_w / (w_cnt as i64);
+                        #[cfg(feature = "numeric-probe")]
+                        super::numeric_probe::log_scores(root_idx, &w_scores[..w_cnt]);
+                        pimc_scores[ai] = if cvar_pct > 0 && w_cnt >= 4 {
+                            let tail_k = (w_cnt + 3) / 4;
+                            w_scores[..w_cnt].sort_unstable_by(|a, b| b.cmp(a));
+                            let tail_sum: i64 = w_scores[..tail_k].iter().sum();
+                            let tail_sc = tail_sum / (tail_k as i64);
+                            ((100 - cvar_pct) * mean_sc + cvar_pct * tail_sc) / 100
+                        } else if cvar_pct < 0 && w_cnt >= 4 {
+                            let p = -cvar_pct;
+                            let tail_k = (w_cnt + 3) / 4;
+                            w_scores[..w_cnt].sort_unstable_by(|a, b| a.cmp(b));
+                            let tail_sum: i64 = w_scores[..tail_k].iter().sum();
+                            let tail_sc = tail_sum / (tail_k as i64);
+                            ((100 - p) * mean_sc + p * tail_sc) / 100
+                        } else {
+                            mean_sc
+                        };
+                    }
+                    for (i, row) in trace.iter_mut().enumerate() {
+                        row.ranking = pimc_scores[i];
+                    }
+                }
+                self.rows = trace;
 
                 // Phase 4B: Top-K 2-Ply Non-Clairvoyant Expectimax Rerank
                 // Eliminates step-2 Strategy Fusion by enforcing a shared a_2 across all W worlds:
@@ -1440,11 +1914,13 @@ impl BeamSearcher {
                                     break;
                                 }
                                 let g_before_spawn = b0.garbage_rows as usize;
-                                if !Self::spawn_cheese_from_stream(
+                                if !Self::spawn_cheese_from_stream_ex(
                                     &mut b0,
                                     rem0,
                                     lines0,
+                                    ds0,
                                     cfg.root_pimc_steady_g4,
+                                    cfg.jstris_official_rules,
                                     unspawned_0,
                                     &world_holes[0],
                                 ) {
@@ -1492,11 +1968,13 @@ impl BeamSearcher {
                                         d2_scored.push((fp2, -15_000_000 + 200 + (b2.rows as i64) * 5, ds2));
                                         continue;
                                     }
-                                    if !Self::spawn_cheese_from_stream(
+                                    if !Self::spawn_cheese_from_stream_ex(
                                         &mut b2,
                                         r2,
                                         l2,
+                                        ds2,
                                         cfg.root_pimc_steady_g4,
+                                        cfg.jstris_official_rules,
                                         unspawned_0,
                                         &world_holes[0],
                                     ) {
@@ -1560,9 +2038,9 @@ impl BeamSearcher {
                                 let mut best_a2_sc = i64::MAX;
                                 for fp2 in picked_a2 {
                                     let mut sum_w: i64 = 0;
-                                    let mut w_scores = [0i64; 24];
+                                    let mut w_scores = [0i64; WORLD_CAP];
                                     for w in 0..w_cnt {
-                                        let w_seed = crn_seed ^ ((w as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15);
+                                        let w_seed = world_keys[w];
                                         let (w_sc, evals) = self.root_pimc_eval_world(
                                             &root_board,
                                             hold0,
@@ -1593,6 +2071,13 @@ impl BeamSearcher {
                                         let tail_sum: i64 = w_scores[..tail_k].iter().sum();
                                         let tail_sc = tail_sum / (tail_k as i64);
                                         ((100 - cvar_pct) * mean_sc + cvar_pct * tail_sc) / 100
+                                    } else if cvar_pct < 0 && w_cnt >= 4 {
+                                        let p = -cvar_pct;
+                                        let tail_k = (w_cnt + 3) / 4;
+                                        w_scores[..w_cnt].sort_unstable_by(|a, b| a.cmp(b));
+                                        let tail_sum: i64 = w_scores[..tail_k].iter().sum();
+                                        let tail_sc = tail_sum / (tail_k as i64);
+                                        ((100 - p) * mean_sc + p * tail_sc) / 100
                                     } else {
                                         mean_sc
                                     };
@@ -1608,6 +2093,277 @@ impl BeamSearcher {
                             for ai in 0..eval_k {
                                 if !d2_mask[ai] && pimc_scores[ai] <= d2_max {
                                     pimc_scores[ai] = d2_max + 200;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Phase 4C: 1-Step Observation-Consistent Expectimax Rerank (opt-in `root_pimc_obs_d2_top_k`)
+                // Computes E_O[ min_{a_2 in A_2(O)} E_m[ V(a_1, O, a_2, w_m) ] ], preserving exact
+                // 1-step legal adaptivity to revealed O = (p_new, h_new) while removing ply-2 clairvoyance.
+                if cfg.root_pimc_obs_d2_top_k > 0
+                    && cfg.root_pimc_d2_top_k == 0
+                    && eval_k >= 2
+                    && h >= 2
+                    && root_board.garbage_rows > 0
+                {
+                    let mut order: Vec<usize> = (0..eval_k).collect();
+                    order.sort_unstable_by_key(|&ai| (pimc_scores[ai], ai));
+                    let best_p1 = pimc_scores[order[0]];
+                    if best_p1 > -10_000_000 && pimc_scores[order[1]] - best_p1 <= 120 {
+                        let d2_k = cfg.root_pimc_obs_d2_top_k.min(eval_k);
+                        let mut obs_active: Vec<usize> = Vec::with_capacity(d2_k);
+                        for &ai in order.iter().take(d2_k) {
+                            if ai == order[0] || pimc_scores[ai] - best_p1 <= 120 {
+                                obs_active.push(ai);
+                            }
+                        }
+                        if obs_active.len() >= 2 {
+                            let g_obs = 4usize;
+                            let m_in = 4usize;
+                            let h_d2 = h.min(8);
+                            let width_d2 = 16usize;
+                            let d2_m = 5usize;
+                            let mut obs_mask = vec![false; eval_k];
+                            let mut obs_max = i64::MIN;
+
+                            for &ai in &obs_active {
+                                let fp = self.root_places[candidates[fine_roots[ai].0].0 as usize];
+                                let mut b_base = root_board;
+                                let o0 = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
+                                let (lines0, ds0, _) = b_base.place_and_sift(o0, fp.norm_i, fp.norm_j);
+                                let rem0 = rem_g0.saturating_sub(ds0 as u16);
+                                if rem0 == 0 || b_base.rows >= 20 {
+                                    continue;
+                                }
+                                let (held0, qc0) = if hold0.is_some() {
+                                    if fp.did_hold {
+                                        (cur0, if cur0.is_some() { 1 } else { 0 })
+                                    } else {
+                                        (hold0, 1.min(q_len))
+                                    }
+                                } else if fp.did_hold {
+                                    (cur0, 2.min(q_len))
+                                } else {
+                                    (None, 1.min(q_len))
+                                };
+
+                                let mut sum_g: i64 = 0;
+                                let mut valid_g = 0usize;
+                                let mut obs_rng = crn_seed ^ 0xA24BAED4963EE407;
+
+                                for g in 0..g_obs {
+                                    // 1. Sample revealed piece p_new (stratified across bag_mask)
+                                    let mut bag_o = bag_mask;
+                                    let p_new = if bag_n > 0 {
+                                        let p = bag_bits[g % bag_n];
+                                        bag_o &= !(1u8 << p);
+                                        if bag_o == 0 { bag_o = 0x7F; }
+                                        p
+                                    } else {
+                                        Self::draw_from_bag(&mut bag_o, &mut obs_rng)
+                                    };
+
+                                    // 2. Sample revealed hole(s) for step-1 refill
+                                    let mut obs_holes = [0u16; 48];
+                                    let mut prev_h = if b_base.garbage_rows > 0 {
+                                        let h0 = (!b_base.data[0] & 0x3FF).trailing_zeros() as u16;
+                                        if h0 < 10 { Some(h0) } else { None }
+                                    } else {
+                                        None
+                                    };
+                                    let mut b_o = b_base;
+                                    let g_before = b_o.garbage_rows as usize;
+                                    for k in 0..8 {
+                                        let nh = if cfg.jstris_official_rules {
+                                            FastBoard::sample_jstris_hole(prev_h, &mut obs_rng)
+                                        } else {
+                                            obs_rng = obs_rng.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                                            let off = (((obs_rng >> 32) as u16) % 9) + 1;
+                                            (prev_h.unwrap_or(0) + off) % 10
+                                        };
+                                        prev_h = Some(nh);
+                                        obs_holes[k] = nh;
+                                    }
+                                    if !Self::spawn_cheese_from_stream_ex(
+                                        &mut b_o,
+                                        rem0,
+                                        lines0,
+                                        ds0,
+                                        cfg.root_pimc_steady_g4,
+                                        cfg.jstris_official_rules,
+                                        unspawned_0,
+                                        &obs_holes,
+                                    ) {
+                                        sum_g += 5_000_000;
+                                        valid_g += 1;
+                                        continue;
+                                    }
+                                    let num_new = (b_o.garbage_rows as usize).saturating_sub(g_before);
+
+                                    // 3. Build observed queue with p_new at index q_len
+                                    let mut q_o = [0u8; 64];
+                                    let mut bags_o = [0x7Fu8; 64];
+                                    for i in 0..q_len {
+                                        q_o[i] = q[i];
+                                        bags_o[i] = bag_mask;
+                                    }
+                                    if q_len < need_q_len {
+                                        q_o[q_len] = p_new;
+                                        bags_o[q_len] = bag_o;
+                                    }
+                                    let (c_nh2, c_h2) = if held0.is_some() {
+                                        (if qc0 < need_q_len { Some(q_o[qc0]) } else { None }, held0)
+                                    } else {
+                                        (
+                                            if qc0 < need_q_len { Some(q_o[qc0]) } else { None },
+                                            if qc0 + 1 < need_q_len { Some(q_o[qc0 + 1]) } else { None },
+                                        )
+                                    };
+                                    self.pgen.generate_for_state(&self.fst, &b_o, c_nh2, c_h2, &mut self.tmp_places);
+                                    if self.tmp_places.is_empty() {
+                                        sum_g += 5_000_000;
+                                        valid_g += 1;
+                                        continue;
+                                    }
+
+                                    // 4. Score legal step-2 moves on exact observed b_o (no bottom-row skipping needed!)
+                                    let mut d2_scored: Vec<(FastPlace, i64, u8)> = Vec::with_capacity(self.tmp_places.len());
+                                    for &fp2 in &self.tmp_places {
+                                        let mut b2 = b_o;
+                                        let o2 = &self.fst.shapes[fp2.color_idx as usize].orients[fp2.tf.2 as usize];
+                                        let (_l2, ds2, _) = b2.place_and_sift(o2, fp2.norm_i, fp2.norm_j);
+                                        if b2.rows >= 20 { continue; }
+                                        let r2 = rem0.saturating_sub(ds2 as u16);
+                                        if r2 == 0 {
+                                            d2_scored.push((fp2, -15_000_000 + 200 + (b2.rows as i64) * 5, ds2));
+                                            continue;
+                                        }
+                                        let (nh2, nqc2) = if held0.is_some() {
+                                            if fp2.did_hold { (c_nh2, if c_nh2.is_some() { qc0 + 1 } else { qc0 }) }
+                                            else { (held0, qc0 + 1) }
+                                        } else if fp2.did_hold { (c_nh2, qc0 + 2) } else { (None, qc0 + 1) };
+                                        let nqc2 = nqc2.min(q_len + 1).min(need_q_len);
+                                        let ih2 = Self::hand_piece(nh2, nqc2, &q_o[..need_q_len]);
+                                        let av2 = Self::avail_mask_from_q(nh2, nqc2, &q_o[..need_q_len], bag_o);
+                                        let sc2 = Self::eval_state(&b2, r2, ih2, av2, cfg);
+                                        nodes_evaluated += 1;
+                                        d2_scored.push((fp2, sc2, ds2));
+                                    }
+                                    if d2_scored.is_empty() {
+                                        sum_g += 5_000_000;
+                                        valid_g += 1;
+                                        continue;
+                                    }
+                                    d2_scored.sort_unstable_by_key(|x| x.1);
+                                    let mut picked: Vec<FastPlace> = Vec::with_capacity(d2_m + 1);
+                                    let (mut p0, mut p1) = (false, false);
+                                    for &(fp2, _, ds2) in d2_scored.iter().take(d2_m) {
+                                        if ds2 == 0 { p0 = true; } else { p1 = true; }
+                                        picked.push(fp2);
+                                    }
+                                    if !p0 || !p1 {
+                                        for &(fp2, _, ds2) in d2_scored.iter().skip(d2_m) {
+                                            if !p0 && ds2 == 0 { picked.push(fp2); p0 = true; }
+                                            else if !p1 && ds2 > 0 { picked.push(fp2); p1 = true; }
+                                            if p0 && p1 { break; }
+                                        }
+                                    }
+
+                                    // 5. Generate M conditional futures sharing exact prefix O_g = (p_new, obs_holes[..num_new])
+                                    let mut cond_qs = [[0u8; 64]; 4];
+                                    let mut cond_bags = [[0x7Fu8; 64]; 4];
+                                    let mut cond_end_bags = [0x7Fu8; 4];
+                                    let mut cond_holes = [[0u16; 48]; 4];
+                                    for m in 0..m_in {
+                                        cond_qs[m] = q_o;
+                                        cond_bags[m] = bags_o;
+                                        let mut tb = bag_o;
+                                        let mut m_rng = crn_seed
+                                            ^ (((g * m_in + m) as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15)
+                                            ^ 0xD6E8FEB86659FD93;
+                                        for step in (q_len + 1)..need_q_len {
+                                            cond_qs[m][step] = Self::draw_from_bag(&mut tb, &mut m_rng);
+                                            cond_bags[m][step] = tb;
+                                        }
+                                        cond_end_bags[m] = tb;
+                                        for k in 0..num_new.min(48) {
+                                            cond_holes[m][k] = obs_holes[k];
+                                        }
+                                        let mut th = if num_new > 0 {
+                                            Some(obs_holes[num_new - 1])
+                                        } else if b_base.garbage_rows > 0 {
+                                            let h0 = (!b_base.data[0] & 0x3FF).trailing_zeros() as u16;
+                                            if h0 < 10 { Some(h0) } else { None }
+                                        } else {
+                                            None
+                                        };
+                                        for k in num_new..48 {
+                                            let nh = if cfg.jstris_official_rules {
+                                                FastBoard::sample_jstris_hole(th, &mut m_rng)
+                                            } else {
+                                                m_rng = m_rng.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                                                let off = (((m_rng >> 32) as u16) % 9) + 1;
+                                                (th.unwrap_or(0) + off) % 10
+                                            };
+                                            th = Some(nh);
+                                            cond_holes[m][k] = nh;
+                                        }
+                                    }
+
+                                    // 6. Choose best a_2(O_g) = argmin_{fp2} Mean_m[ V(a_1, O_g, fp2, w_m) ]
+                                    let mut best_a2_sc = i64::MAX;
+                                    for fp2 in picked {
+                                        let mut sum_m: i64 = 0;
+                                        for m in 0..m_in {
+                                            let w_seed = crn_seed ^ (((g * m_in + m) as u64) + 1).wrapping_mul(0x9E3779B97F4A7C15);
+                                            let (w_sc, evals) = self.root_pimc_eval_world(
+                                                &root_board,
+                                                hold0,
+                                                cur0,
+                                                q_len,
+                                                rem_g0,
+                                                unspawned_0,
+                                                fp,
+                                                Some(fp2),
+                                                &cond_qs[m][..need_q_len],
+                                                &cond_bags[m][..need_q_len],
+                                                cond_end_bags[m],
+                                                &cond_holes[m],
+                                                h_d2,
+                                                width_d2,
+                                                true,
+                                                w_seed,
+                                                cfg,
+                                            );
+                                            nodes_evaluated += evals;
+                                            sum_m += w_sc;
+                                        }
+                                        let mean_m = sum_m / (m_in as i64);
+                                        if mean_m < best_a2_sc {
+                                            best_a2_sc = mean_m;
+                                        }
+                                    }
+                                    sum_g += best_a2_sc;
+                                    valid_g += 1;
+                                }
+
+                                if valid_g > 0 {
+                                    let q_obs_sc = sum_g / (valid_g as i64);
+                                    obs_mask[ai] = true;
+                                    pimc_scores[ai] = q_obs_sc;
+                                    if q_obs_sc > obs_max {
+                                        obs_max = q_obs_sc;
+                                    }
+                                }
+                            }
+
+                            if obs_max > i64::MIN {
+                                for ai in 0..eval_k {
+                                    if !obs_mask[ai] && pimc_scores[ai] <= obs_max {
+                                        pimc_scores[ai] = obs_max + 200;
+                                    }
                                 }
                             }
                         }
@@ -1659,6 +2415,11 @@ impl BeamSearcher {
         for (root_idx, rating) in candidates {
             let fp = self.root_places[root_idx as usize];
             if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                #[cfg(feature = "numeric-probe")]
+                super::numeric_probe::chosen(root_idx);
+                self.selected = Some(root_idx);
+                #[cfg(feature = "numeric-probe")]
+                if cfg.reuse>=2 { super::numeric_probe::memo_stats(self.memo.counts); }
                 return Some(BeamResult {
                     best_place: fp,
                     inputs,
@@ -1680,6 +2441,13 @@ impl BeamSearcher {
         cfg: &BeamConfig,
         allow_spatial: bool,
     ) -> i64 {
+        #[cfg(feature = "zero-profile")]
+        if let Some(net) = &cfg.nine {
+            if cfg.simulate_cheese_spawn && cfg.suppress_finite_shortcuts {
+                return net.continuing(board, rem_g, in_hand, avail_mask);
+            }
+            return net.evaluate(board, rem_g, in_hand, avail_mask);
+        }
         if allow_spatial {
             if let Some(ref sm) = cfg.spatial_model {
                 return sm.evaluate_board_with_bag(board, rem_g, in_hand, avail_mask);
@@ -1785,9 +2553,46 @@ impl BeamSearcher {
                 return eval_fast_with_bag(board, rem_g, in_hand, avail_mask, s1w);
             }
         }
-        Self::eval_state(board, rem_g, in_hand, avail_mask, cfg)
+        let score = Self::eval_state(board, rem_g, in_hand, avail_mask, cfg);
+        score + Self::cap_residual(board, cfg.cap_geometry)
     }
 
+    fn cap_residual(board: &FastBoard, geometry: Option<CapGeometry>) -> i64 {
+        match geometry {
+            None => 0,
+            Some(CapGeometry::Vacancies) => Self::cap_vacancies(board),
+            Some(CapGeometry::SafeColumns) => {
+                let g = board.garbage_rows as usize;
+                if g == 0 {
+                    return 0;
+                }
+                // Columns solid in every visible garbage row can accept cap
+                // material without directly covering any currently known hole.
+                let safe = board.data[..g].iter().fold(0x3ff, |mask, row| mask & row);
+                let cap = &board.data[g..board.rows as usize];
+                let safe_cells: u32 = cap.iter().take(4).map(|row| (row & safe).count_ones()).sum();
+                -25 * i64::from(safe_cells)
+            }
+        }
+    }
+
+    /// For each player row, find the nearest garbage hole it obstructs.
+    /// Charge its unfilled cells once, discounted by hole depth. A tuck can
+    /// bypass a blocker, so this is a heuristic, not a feasibility bound.
+    fn cap_vacancies(board: &FastBoard) -> i64 {
+        let g = board.garbage_rows as usize;
+        let mut cost = 0;
+        for &row in &board.data[g..board.rows as usize] {
+            for (depth, &garbage) in board.data[..g].iter().rev().enumerate() {
+                if row & !garbage & 0x3ff != 0 {
+                    let empty = (!row & 0x3ff).count_ones() as i64;
+                    cost += 25 * empty / (1 + depth as i64);
+                    break;
+                }
+            }
+        }
+        cost
+    }
 
     fn endgame_eval_weights() -> EvalWeights {
         let mut w = EvalWeights::default();
@@ -1839,10 +2644,16 @@ impl BeamSearcher {
         rem_g: u16,
         in_hand: Option<u8>,
         avail_mask: u8,
+        _held: bool,
+        _queue: &[u8],
         end_w: &EvalWeights,
         cfg: &BeamConfig,
     ) -> i64 {
-        if let Some(ref sm) = cfg.spatial_model {
+        #[cfg(feature = "zero-profile")]
+        if let Some(net) = &cfg.nine {
+            return net.evaluate_queue(board, rem_g, in_hand, avail_mask, _held, _queue);
+        }
+        let score = if let Some(ref sm) = cfg.spatial_model {
             if let Some(ref sm2) = cfg.spatial_model_2 {
                 let use_mlp = !cfg.spatial_rerank_only && (sm.has_mlp || sm2.has_mlp);
                 sm.evaluate_board_with_bag_ensemble2(sm2, board, rem_g, in_hand, avail_mask, use_mlp)
@@ -1855,7 +2666,8 @@ impl BeamSearcher {
             }
         } else {
             eval_fast_with_bag(board, rem_g, in_hand, avail_mask, end_w)
-        }
+        };
+        score + Self::cap_residual(board, cfg.cap_geometry)
     }
 
     fn endgame_world_ds(
@@ -1870,7 +2682,7 @@ impl BeamSearcher {
         end_bag: u8,
         end_w: &EvalWeights,
         cfg: &BeamConfig,
-    ) -> (i64, usize) {
+    ) -> (i64, usize, bool) {
         let target_ds = (rem_g0 as usize).min(9);
         let mut b0 = *root_board;
         let orient0 = &self.fst.shapes[root_fp.color_idx as usize].orients[root_fp.tf.2 as usize];
@@ -1880,10 +2692,10 @@ impl BeamSearcher {
             let res_cells: i64 = (0..b0.rows as usize)
                 .map(|r| (b0.data[r] & 0x3FF).count_ones() as i64)
                 .sum();
-            return (1000 + res_cells * 2, 1);
+            return (1000 + res_cells * 2, 1, true);
         }
         if b0.rows >= 20 {
-            return (1_000_000, 1);
+            return (1_000_000, 1, false);
         }
 
         let (held0, qc0) = if hold0.is_some() {
@@ -1900,11 +2712,15 @@ impl BeamSearcher {
 
         let in_hand0 = Self::hand_piece(held0, qc0, world_q);
         let avail0 = Self::avail_mask_from_q(held0, qc0, world_q, end_bag);
-        let sc0 = 100 + Self::eval_endgame_state(&b0, rem0, in_hand0, avail0, end_w, cfg);
+        let sc0 = 100 + Self::eval_endgame_state(&b0, rem0, in_hand0, avail0, held0.is_some(), &world_q[qc0..], end_w, cfg);
 
         let ds0_u = (ds0 as usize).min(target_ds);
         let mut buckets: [Vec<BeamNode>; 10] = Default::default();
         buckets[ds0_u].push(BeamNode {
+            #[cfg(feature = "numeric-probe")]
+            second: 0,
+            #[cfg(feature = "route-probe")]
+            prefix: [0; 5],
             board: b0,
             held: held0,
             q_cursor: qc0 as u8,
@@ -1920,8 +2736,11 @@ impl BeamSearcher {
         let mut best_rem_g = rem0;
         let mut best_fb_score = sc0;
         let wq_len = world_q.len();
-        let beam_w = 36usize;
-        let sub_w = 20usize;
+        let scale = 1usize;
+        #[cfg(feature = "zero-profile")]
+        let scale = scale + usize::from(cfg.nine.as_ref().map_or(false, |n| n.extra_worlds == 2));
+        let beam_w = 36usize * scale;
+        let sub_w = 20usize * scale;
         let z_limit = 3usize;
 
         for ds_cur in ds0_u..target_ds {
@@ -2046,10 +2865,14 @@ impl BeamSearcher {
                         let in_hand2 = Self::hand_piece(new_held, next_qc, world_q);
                         let avail2 = Self::avail_mask_from_q(new_held, next_qc, world_q, end_bag);
                         let sc = (np as i64) * 100
-                            + Self::eval_endgame_state(&b2, rem2, in_hand2, avail2, end_w, cfg);
+                            + Self::eval_endgame_state(&b2, rem2, in_hand2, avail2, new_held.is_some(), &world_q[next_qc..], end_w, cfg);
                         evals += 1;
 
                         let out_node = BeamNode {
+                            #[cfg(feature = "numeric-probe")]
+                            second: 0,
+                            #[cfg(feature = "route-probe")]
+                            prefix: [0; 5],
                             board: b2,
                             held: new_held,
                             q_cursor: next_qc as u8,
@@ -2097,13 +2920,13 @@ impl BeamSearcher {
         }
 
         if let Some((wp, res_cells)) = best_win {
-            ((wp as i64) * 1000 + res_cells * 2, evals)
+            ((wp as i64) * 1000 + res_cells * 2, evals, true)
         } else {
             (
                 (wq_len as i64 + 2) * 1000
                     + (best_rem_g as i64) * 250
                     + best_fb_score.clamp(-5000, 100_000),
-                evals,
+                evals, false,
             )
         }
     }
@@ -2132,6 +2955,11 @@ impl BeamSearcher {
 
         let mut buckets: [Vec<BeamNode>; 10] = Default::default();
         let mut root_best_prog = vec![i64::MAX; n_roots];
+        #[cfg(feature = "zero-profile")]
+        let layer = std::env::var("NINE_LAYER").ok().filter(|_| cfg.nine.is_some());
+        #[cfg(feature = "zero-profile")]
+        let mut direct = ((cfg.nine_direct_top3 || layer.is_some()) && cfg.nine.is_some())
+            .then(|| vec![i64::MAX; n_roots]);
         let mut root_ds0 = vec![0u8; n_roots];
         let mut best_win: Option<(u16, i64, u16, u16)> = None; // (pieces_used, res_cells, nds, root_idx)
         let mut nodes_evaluated = 0usize;
@@ -2172,13 +3000,21 @@ impl BeamSearcher {
             };
             let in_hand = Self::hand_piece(held, qc, q);
             let avail = Self::avail_mask_from_q(held, qc, q, bag_mask);
-            let sc = 100 + Self::eval_endgame_state(&b, rem_g, in_hand, avail, &end_w, cfg);
+            let sc = 100 + Self::eval_endgame_state(&b, rem_g, in_hand, avail, held.is_some(), &q[qc..], &end_w, cfg);
             nodes_evaluated += 1;
+            #[cfg(feature = "zero-profile")]
+            if let Some(scores) = &mut direct {
+                scores[idx] = sc;
+            }
             if sc < root_best_prog[idx] {
                 root_best_prog[idx] = sc;
             }
             let ds_u = (ds as usize).min(target_ds);
             buckets[ds_u].push(BeamNode {
+                #[cfg(feature = "numeric-probe")]
+                second: 0,
+                #[cfg(feature = "route-probe")]
+                prefix: [0; 5],
                 board: b,
                 held,
                 q_cursor: qc as u8,
@@ -2344,7 +3180,7 @@ impl BeamSearcher {
                             let in_hand = Self::hand_piece(held, next_qc, q);
                             let avail = Self::avail_mask_from_q(held, next_qc, q, bag_mask);
                             let sc = (np as i64) * 100
-                                + Self::eval_endgame_state(&b, rem_g, in_hand, avail, &end_w, cfg);
+                                + Self::eval_endgame_state(&b, rem_g, in_hand, avail, held.is_some(), &q[next_qc..], &end_w, cfg);
                             nodes_evaluated += 1;
 
                             let ri = node.first_idx as usize;
@@ -2353,6 +3189,10 @@ impl BeamSearcher {
                             }
 
                             let out_node = BeamNode {
+                                #[cfg(feature = "numeric-probe")]
+                                second: 0,
+                                #[cfg(feature = "route-probe")]
+                                prefix: [0; 5],
                                 board: b,
                                 held,
                                 q_cursor: next_qc as u8,
@@ -2403,6 +3243,10 @@ impl BeamSearcher {
         if let Some((wp, res_cells, _, win_ri)) = best_win {
             let fp = self.root_places[win_ri as usize];
             if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                #[cfg(feature = "zero-profile")]
+                if layer.is_some() {
+                    eprintln!("LAYER {}", serde_json::json!({"known":wp,"pick":win_ri}));
+                }
                 let rating = -30_000_000 + (wp as i64) * 200 + res_cells;
                 self.last_top.clear();
                 self.last_top_leaves.clear();
@@ -2418,6 +3262,8 @@ impl BeamSearcher {
             }
         }
 
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::stage("ds_worlds", nodes_evaluated);
         // Step 2: Not finishable within known queue -> CRN bag-stratified DS endgame solver
         let mut root_order: Vec<(u16, i64)> = (0..n_roots)
             .filter(|&ri| root_best_prog[ri] != i64::MAX)
@@ -2455,6 +3301,32 @@ impl BeamSearcher {
             }
         }
 
+        // Freeze the identical shortlist before changing how a move is selected.
+        #[cfg(feature = "zero-profile")]
+        let mut log = Vec::new();
+        #[cfg(feature = "zero-profile")]
+        if let Some(mode) = &layer {
+            assert!(matches!(mode.as_str(),"D"|"K"|"M"|"E") && !cfg.nine_direct_top3);
+            let raw = direct.as_ref().unwrap();
+            for &ri in &cand_roots {
+                log.push(serde_json::json!({"id":ri,"direct":raw[ri as usize],
+                    "progress":root_best_prog[ri as usize]}));
+            }
+            if mode == "D" || mode == "K" {
+                let mut order = cand_roots.clone();
+                let scores = if mode=="D" {raw} else {&root_best_prog};
+                order.sort_unstable_by_key(|&ri| (scores[ri as usize],ri));
+                for ri in order {
+                    let fp = self.root_places[ri as usize];
+                    if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                        eprintln!("LAYER {}", serde_json::json!({"roots":log,"pick":ri}));
+                        return Some(BeamResult {best_place:fp,inputs,
+                            rating:scores[ri as usize],nodes_evaluated});
+                    }
+                }
+                panic!("no reachable shortlisted move");
+            }
+        }
         let eff_mask = if bag_mask == 0 { 0x7F } else { bag_mask };
         let mut bag_bits = [0u8; 7];
         let mut bag_n = 0usize;
@@ -2464,6 +3336,8 @@ impl BeamSearcher {
             bag_n += 1;
             bm &= bm - 1;
         }
+        #[cfg(feature = "zero-profile")]
+        let crn_seed = crn_seed ^ cfg.nine.as_ref().map_or(0, |n| n.salt);
         let mut shuffle_rng = crn_seed ^ 0xA0761D6478BD642F;
         for i in (1..bag_n).rev() {
             shuffle_rng = shuffle_rng
@@ -2474,9 +3348,14 @@ impl BeamSearcher {
         }
 
         let w_cnt = if bag_n <= 2 { 6 } else { 10 };
+        #[cfg(feature = "zero-profile")]
+        let w_cnt = w_cnt * (1 + cfg.nine.as_ref().map_or(0, |n| n.extra_worlds));
+        assert!(w_cnt <= 30);
         let need_q_len = (rem_g0 as usize + 8).clamp(total_known + 3, 15).min(16);
-        let mut world_qs = [[0u8; 16]; 12];
-        let mut world_end_bags = [0x7Fu8; 12];
+        #[cfg(feature = "zero-profile")]
+        let need_q_len = need_q_len + if layer.as_deref()==Some("E") {5} else {0};
+        let mut world_qs = [[0u8; 20]; 30];
+        let mut world_end_bags = [0x7Fu8; 30];
         for w in 0..w_cnt {
             for i in 0..q_len {
                 world_qs[w][i] = q[i];
@@ -2512,12 +3391,18 @@ impl BeamSearcher {
         }
 
         let mut scored_roots: Vec<(u16, i64)> = Vec::with_capacity(cand_roots.len());
-        let mut w_scores = [0i64; 12];
+        #[cfg(feature = "zero-profile")]
+        let mean_only = cfg.nine.is_some() && std::env::var_os("NINE_DS_MEAN_ONLY").is_some();
+        #[cfg(feature = "zero-profile")]
+        let mut trace_scores = (cfg.nine.is_some() && std::env::var_os("NINE_TRACE_ROOTS").is_some())
+            .then(|| vec![Vec::new(); n_roots]);
+        let mut w_scores = [0i64; 30];
         for &ri in &cand_roots {
             let fp = self.root_places[ri as usize];
             let mut sum_w: i64 = 0;
+            let mut finished = 0u32;
             for w in 0..w_cnt {
-                let (w_sc, evals) = self.endgame_world_ds(
+                let (w_sc, evals, found) = self.endgame_world_ds(
                     root_board,
                     hold0,
                     cur0,
@@ -2530,8 +3415,19 @@ impl BeamSearcher {
                     cfg,
                 );
                 nodes_evaluated += evals;
+                if found { finished |= 1 << w; }
                 w_scores[w] = w_sc;
                 sum_w += w_sc;
+            }
+            #[cfg(feature = "zero-profile")]
+            if let Some(scores) = &mut trace_scores {
+                scores[ri as usize].extend_from_slice(&w_scores[..w_cnt]);
+            }
+            #[cfg(feature = "zero-profile")]
+            if layer.is_some() {
+                let row = &mut log[scored_roots.len()];
+                row["scores"] = serde_json::json!(&w_scores[..w_cnt]);
+                row["finished"] = serde_json::json!(finished);
             }
             let mean_sc = sum_w / (w_cnt as i64);
             let slice = &mut w_scores[..w_cnt];
@@ -2540,9 +3436,27 @@ impl BeamSearcher {
             let tail_sum: i64 = slice[(w_cnt - tail_k)..].iter().sum();
             let cvar_sc = tail_sum / (tail_k as i64);
             let comb_sc = (mean_sc * 70 + cvar_sc * 30) / 100;
+            #[cfg(feature = "zero-profile")]
+            let comb_sc = if mean_only { mean_sc } else { comb_sc };
             scored_roots.push((ri, comb_sc));
         }
         scored_roots.sort_unstable_by_key(|&(ri, sc)| (sc, ri));
+        #[cfg(feature = "zero-profile")]
+        if let Some(scores) = trace_scores {
+            let mut trace = Vec::new();
+            for (i, fp) in self.root_places.iter().enumerate() {
+                let mut b = *root_board;
+                let orient = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
+                b.place_and_sift(orient, fp.norm_i, fp.norm_j);
+                let rows: Vec<_> = (0..20).map(|y| b.row(y) & 1023).collect();
+                let score = scored_roots.iter().find(|&&(ri, _)| ri as usize == i);
+                trace.push(serde_json::json!({
+                    "swap": fp.did_hold, "rows": rows, "progress": root_best_prog[i],
+                    "final": score.map(|&(_, sc)| sc), "id": i, "worlds": scores[i]
+                }));
+            }
+            eprintln!("NINE_ROOTS {}", serde_json::json!(trace));
+        }
 
         self.last_top.clear();
         self.last_top_leaves.clear();
@@ -2553,9 +3467,38 @@ impl BeamSearcher {
                 .push((c, fp.norm_i, fp.norm_j, fp.tf.2 as u8, fp.did_hold, -20_000_000 + sc));
         }
 
+        // Preserve the original ranking for diagnostics. Only override a strict
+        // direct winner already ranked second or third by the full search.
+        #[cfg(feature = "zero-profile")]
+        if let Some(scores) = direct.filter(|_| cfg.nine_direct_top3) {
+            for j in 1..scored_roots.len().min(3) {
+                let id = scored_roots[j].0 as usize;
+                if scores.iter().enumerate().all(|(i, &v)| i == id || v > scores[id]) {
+                    let fp = self.root_places[id];
+                    if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                        self.direct_override = true;
+                        eprintln!("NINE_DIRECT {} {} {} {}", j + 1, id,
+                                  scores[id], scores[scored_roots[0].0 as usize]);
+                        return Some(BeamResult {
+                            best_place: fp,
+                            inputs,
+                            rating: -20_000_000 + scored_roots[j].1,
+                            nodes_evaluated,
+                        });
+                    }
+                }
+            }
+        }
+
         for &(ri, sc) in &scored_roots {
             let fp = self.root_places[ri as usize];
             if let Some(inputs) = self.build_inputs(shtb, &snapshot.matrix, fp) {
+                #[cfg(feature = "zero-profile")]
+                if layer.is_some() {
+                    let queues: Vec<_> = world_qs[..w_cnt].iter().map(|q| &q[..need_q_len]).collect();
+                    eprintln!("LAYER {}", serde_json::json!({"roots":log,"pick":ri,
+                        "visible":q_len,"queues":queues,"rank":scored_roots}));
+                }
                 return Some(BeamResult {
                     best_place: fp,
                     inputs,
@@ -2639,6 +3582,10 @@ impl BeamSearcher {
 
             self.pimc_beam.clear();
             self.pimc_beam.push(BeamNode {
+                #[cfg(feature = "numeric-probe")]
+                second: 0,
+                #[cfg(feature = "route-probe")]
+                prefix: [0; 5],
                 board,
                 held: Some(init_hand),
                 q_cursor: 0,
@@ -2693,6 +3640,10 @@ impl BeamSearcher {
                             + (nds_new as i64) * cfg.nds_pen;
                         evals += 1;
                         self.pimc_next.push(BeamNode {
+                            #[cfg(feature = "numeric-probe")]
+                            second: 0,
+                            #[cfg(feature = "route-probe")]
+                            prefix: [0; 5],
                             board: b2,
                             held: Some(new_hand),
                             q_cursor: 0,
@@ -2835,7 +3786,7 @@ impl BeamSearcher {
                 &mut self.roll_places,
             );
             let mut best_sc = i64::MAX;
-            let mut best_state: Option<(FastBoard, u8, u16, u8)> = None;
+            let mut best_state: Option<(FastBoard, u8, u16, u8, u8)> = None;
             for &fp in &self.roll_places {
                 let mut b2 = board;
                 let orient = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
@@ -2846,14 +3797,19 @@ impl BeamSearcher {
                 evals += 1;
                 if sc < best_sc {
                     best_sc = sc;
-                    best_state = Some((b2, new_hand, rem2, lines));
+                    best_state = Some((b2, new_hand, rem2, lines, ds));
                 }
             }
             match best_state {
-                Some((mut b2, nh, r2, lines)) => {
+                Some((mut b2, nh, r2, lines, ds)) => {
                     if r2 > 0 {
                         if cfg.simulate_cheese_spawn || cfg.fog_spawn {
-                            if !b2.spawn_cheese_rows(r2, lines, &mut rng) {
+                            let ok = if cfg.jstris_official_rules {
+                                b2.spawn_cheese_rows_jstris(r2, lines, ds, &mut rng)
+                            } else {
+                                b2.spawn_cheese_rows(r2, lines, &mut rng)
+                            };
+                            if !ok {
                                 return (5_000_000, evals);
                             }
                         }
@@ -2917,8 +3873,8 @@ impl BeamSearcher {
 
             let mut best_for_p = i64::MAX;
             let mut second_for_p = i64::MAX;
-            let mut best1: Option<(FastBoard, u8, u16, u8)> = None;
-            let mut best2: Option<(FastBoard, u8, u16, u8)> = None;
+            let mut best1: Option<(FastBoard, u8, u16, u8, u8)> = None;
+            let mut best2: Option<(FastBoard, u8, u16, u8, u8)> = None;
             for &fp in &self.tmp_places {
                 let mut b2 = board;
                 let orient = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
@@ -2940,7 +3896,11 @@ impl BeamSearcher {
                             if cfg.fog_spawn {
                                 b2.materialize_fog_holes(&mut spawn_rng);
                             }
-                            b2.spawn_cheese_rows(rem2, lines, &mut spawn_rng)
+                            if cfg.jstris_official_rules {
+                                b2.spawn_cheese_rows_jstris(rem2, lines, ds, &mut spawn_rng)
+                            } else {
+                                b2.spawn_cheese_rows(rem2, lines, &mut spawn_rng)
+                            }
                         } else {
                             true
                         };
@@ -2960,11 +3920,11 @@ impl BeamSearcher {
                     best2 = best1;
                     best_for_p = sc;
                     if horizon > 0 {
-                        best1 = Some((b2, new_hand, rem2, lines));
+                        best1 = Some((b2, new_hand, rem2, lines, ds));
                     }
                 } else if horizon > 0 && sc < second_for_p {
                     second_for_p = sc;
-                    best2 = Some((b2, new_hand, rem2, lines));
+                    best2 = Some((b2, new_hand, rem2, lines, ds));
                 }
             }
             if best_for_p == i64::MAX {
@@ -2972,7 +3932,7 @@ impl BeamSearcher {
             } else if horizon > 0 {
                 let rem_mask = bag_mask & !(1u8 << next_p);
                 let mut best_deep = i64::MAX;
-                for (b7, h7, r7, lines7) in best1.into_iter().chain(best2) {
+                for (b7, h7, r7, lines7, ds7) in best1.into_iter().chain(best2) {
                     let deep_val = if r7 == 0 && b7.rows < 20 {
                         -15_000_000 + (b7.rows as i64) * 5
                     } else {
@@ -2988,7 +3948,12 @@ impl BeamSearcher {
                                 b_start.materialize_fog_holes(&mut spawn_rng);
                             }
                             if cfg.simulate_cheese_spawn || cfg.fog_spawn {
-                                if !b_start.spawn_cheese_rows(r7, lines7, &mut spawn_rng) {
+                                let ok = if cfg.jstris_official_rules {
+                                    b_start.spawn_cheese_rows_jstris(r7, lines7, ds7, &mut spawn_rng)
+                                } else {
+                                    b_start.spawn_cheese_rows(r7, lines7, &mut spawn_rng)
+                                };
+                                if !ok {
                                     sum_s += 5_000_000;
                                     valid_s += 1;
                                     continue;
@@ -3130,7 +4095,12 @@ impl BeamSearcher {
                     };
                     if cfg.pimc_spawn && rem2 > 0 {
                         let mut r_post = step_rng_base;
-                        if !b2.spawn_cheese_rows(rem2, lines, &mut r_post) {
+                        let ok = if cfg.jstris_official_rules {
+                            b2.spawn_cheese_rows_jstris(rem2, lines, ds, &mut r_post)
+                        } else {
+                            b2.spawn_cheese_rows(rem2, lines, &mut r_post)
+                        };
+                        if !ok {
                             continue;
                         }
                     }
@@ -3145,6 +4115,10 @@ impl BeamSearcher {
                         - ng_bonus;
                     evals += 1;
                     self.pimc_next.push(BeamNode {
+                        #[cfg(feature = "numeric-probe")]
+                        second: 0,
+                        #[cfg(feature = "route-probe")]
+                        prefix: [0; 5],
                         board: b2,
                         held: new_held,
                         q_cursor: node.q_cursor,
@@ -3185,18 +4159,32 @@ impl BeamSearcher {
     }
 
     #[inline]
-    fn spawn_cheese_from_stream(
+    fn spawn_cheese_from_stream_ex(
         b: &mut FastBoard,
         rem_g: u16,
         lines_cleared: u8,
+        ds_cleared: u8,
         steady_g4: bool,
+        jstris_official: bool,
         unspawned_0: usize,
         holes: &[u16],
     ) -> bool {
-        let target_g: usize = if steady_g4 || lines_cleared > 0 { 4 } else { 9 };
         let g = b.garbage_rows as usize;
         let unspawned = (rem_g as usize).saturating_sub(g);
-        let num = target_g.saturating_sub(g).min(unspawned);
+        let num = if jstris_official {
+            if lines_cleared == 0 {
+                9usize.saturating_sub(g).min(unspawned)
+            } else if ds_cleared == 0 {
+                0
+            } else if g < 3 && unspawned > 0 {
+                1
+            } else {
+                0
+            }
+        } else {
+            let target_g: usize = if steady_g4 || lines_cleared > 0 { 4 } else { 9 };
+            target_g.saturating_sub(g).min(unspawned)
+        };
         if num == 0 {
             return true;
         }
@@ -3217,6 +4205,8 @@ impl BeamSearcher {
             b.data[dst_r] = 0xFC00 | (0x3FF & !(1u16 << hole));
         }
         b.rows = (old_rows + num) as u8;
+        #[cfg(feature = "zero-profile")]
+        super::zero_profile::increment(4, num as u64);
         b.garbage_rows = (g + num) as u8;
         true
     }
@@ -3256,11 +4246,13 @@ impl BeamSearcher {
             return (-15_000_000 + 100 + (b0.rows as i64) * 5, 1);
         }
         if rem0 > 0
-            && !Self::spawn_cheese_from_stream(
+            && !Self::spawn_cheese_from_stream_ex(
                 &mut b0,
                 rem0,
                 lines0,
+                ds0,
                 cfg.root_pimc_steady_g4,
+                cfg.jstris_official_rules,
                 unspawned_0,
                 world_holes,
             )
@@ -3292,6 +4284,10 @@ impl BeamSearcher {
         let ds0_u = (ds0 as usize).min(target_ds);
         let mut buckets: Vec<Vec<BeamNode>> = vec![Vec::new(); target_ds + 1];
         buckets[ds0_u].push(BeamNode {
+            #[cfg(feature = "numeric-probe")]
+            second: 0,
+            #[cfg(feature = "route-probe")]
+            prefix: [0; 5],
             board: b0,
             held: held0,
             q_cursor: qc0 as u8,
@@ -3314,6 +4310,10 @@ impl BeamSearcher {
         } else {
             2
         };
+        #[cfg(feature = "numeric-probe")]
+        let z_limit = if cfg.ds_extra_setup { 5 } else { z_limit };
+        #[cfg(feature = "numeric-probe")]
+        let mut partial = [None; 6];
         let max_pieces = wq_len.saturating_sub(1).min(target_ds * 2 + 10).max(3);
 
         for ds_cur in ds0_u..target_ds {
@@ -3322,6 +4322,10 @@ impl BeamSearcher {
                 continue;
             }
             bucket.sort_unstable_by_key(|n| (n.score, n.first_idx));
+            #[cfg(feature = "numeric-probe")]
+            if target_ds == 6 {
+                partial[ds_cur] = Some(bucket[0].score);
+            }
             let fb = bucket[0].score + ((target_ds - ds_cur) as i64) * 350;
             if fb < best_fallback {
                 best_fallback = fb;
@@ -3427,6 +4431,15 @@ impl BeamSearcher {
                     let np = node.first_idx + 1;
 
                     for &fp in &self.tmp_places {
+                        // A landing entirely above the garbage cannot dig. Even if it
+                        // skims ordinary lines, its successor is discarded at this cap.
+                        #[cfg(feature = "zero-profile")]
+                        if cfg.ds_skip_discarded
+                            && (z_sub == eff_z_limit || np as usize >= max_pieces)
+                            && fp.norm_i >= i16::from(node.board.garbage_rows)
+                        {
+                            continue;
+                        }
                         let mut b2 = node.board;
                         let orient = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
                         let (lines, ds, _) = b2.place_and_sift(orient, fp.norm_i, fp.norm_j);
@@ -3442,11 +4455,13 @@ impl BeamSearcher {
                         }
 
                         if rem2 > 0
-                            && !Self::spawn_cheese_from_stream(
+                            && !Self::spawn_cheese_from_stream_ex(
                                 &mut b2,
                                 rem2,
                                 lines,
+                                ds,
                                 cfg.root_pimc_steady_g4,
+                                cfg.jstris_official_rules,
                                 unspawned_0,
                                 world_holes,
                             )
@@ -3468,13 +4483,39 @@ impl BeamSearcher {
 
                         let in_hand2 = Self::hand_piece(new_held, next_qc, world_q);
                         let avail2 = Self::avail_mask_from_q(new_held, next_qc, world_q, end_bag);
+                        #[cfg(feature = "numeric-probe")]
+                        if cfg.reuse>=4 && np<=4 {
+                            self.memo.observe(b2,in_hand2,avail2);
+                        }
+                        #[cfg(feature = "numeric-probe")]
+                        let value = if matches!(cfg.reuse,2|3) && np<=4 {
+                            self.memo.score(b2,rem2,in_hand2,avail2)
+                        } else {
+                            Self::eval_state(&b2, rem2, in_hand2, avail2, cfg)
+                        };
+                        #[cfg(not(feature = "numeric-probe"))]
+                        let value = Self::eval_state(&b2, rem2, in_hand2, avail2, cfg);
                         let sc = (np as i64) * 100
                             + (nds_new as i64) * cfg.nds_pen
-                            + Self::eval_state(&b2, rem2, in_hand2, avail2, cfg)
+                            + value
                             - ng_bonus;
                         evals += 1;
 
                         let out_node = BeamNode {
+                            #[cfg(feature = "numeric-probe")]
+                            second: if cfg.reuse>0 && np==2 {
+                                super::numeric_probe::action(&self.fst,fp)
+                            } else { node.second },
+                            #[cfg(feature = "route-probe")]
+                            prefix: {
+                                use std::convert::TryFrom;
+                                let mut path = node.prefix;
+                                if cfg.reuse > 0 && (2..=6).contains(&np) {
+                                    let key = super::numeric_probe::action(&self.fst, fp);
+                                    path[np as usize - 2] = u16::try_from(key).unwrap();
+                                }
+                                path
+                            },
                             board: b2,
                             held: new_held,
                             q_cursor: next_qc as u8,
@@ -3526,6 +4567,18 @@ impl BeamSearcher {
 
         if !buckets[target_ds].is_empty() {
             buckets[target_ds].sort_unstable_by_key(|n| (n.score, n.first_idx));
+            #[cfg(feature = "zero-profile")]
+            if target_ds == 6 && allow_rollout {
+                let best = &buckets[target_ds][0];
+                assert_eq!(rem_g0 - best.rem_garbage, 6);
+                super::zero_profile::six_exit(best.first_idx as usize);
+                #[cfg(feature = "numeric-probe")]
+                if cfg.reuse>0 { super::numeric_probe::continuation(best.second); }
+                #[cfg(feature = "route-probe")]
+                if cfg.reuse > 0 {
+                    super::numeric_probe::prefix(best.prefix, best.first_idx);
+                }
+            }
             if allow_rollout && cfg.rollout_top_k > 0 {
                 let check_k = buckets[target_ds].len().min(2);
                 let mut best_roll = i64::MAX;
@@ -3647,6 +4700,10 @@ impl BeamSearcher {
                     + ((target_ds - fb_ds) as i64) * 450;
                 return (sc, evals);
             }
+            #[cfg(feature = "numeric-probe")]
+            if target_ds == 6 {
+                super::numeric_probe::fallback(partial);
+            }
             (best_fallback, evals)
         } else {
             (5_000_000, evals)
@@ -3674,6 +4731,10 @@ impl BeamSearcher {
         cfg: &BeamConfig,
     ) -> (i64, usize) {
         if cfg.root_pimc_ds_target > 0 && second_fp.is_none() {
+            #[cfg(feature = "zero-profile")]
+            if cfg.root_pimc_ds_target == 6 && allow_rollout {
+                super::zero_profile::six_call();
+            }
             return self.root_pimc_eval_world_ds(
                 root_board,
                 hold0,
@@ -3701,11 +4762,13 @@ impl BeamSearcher {
             return (-15_000_000 + 100 + (b0.rows as i64) * 5, 1);
         }
         if rem0 > 0
-            && !Self::spawn_cheese_from_stream(
+            && !Self::spawn_cheese_from_stream_ex(
                 &mut b0,
                 rem0,
                 lines0,
+                ds0,
                 cfg.root_pimc_steady_g4,
+                cfg.jstris_official_rules,
                 unspawned_0,
                 world_holes,
             )
@@ -3748,11 +4811,13 @@ impl BeamSearcher {
                 return (-15_000_000 + 200 + (b0.rows as i64) * 5, 1);
             }
             if rem_cur > 0
-                && !Self::spawn_cheese_from_stream(
+                && !Self::spawn_cheese_from_stream_ex(
                     &mut b0,
                     rem_cur,
                     lines2,
+                    ds2,
                     cfg.root_pimc_steady_g4,
+                    cfg.jstris_official_rules,
                     unspawned_0,
                     world_holes,
                 )
@@ -3785,6 +4850,10 @@ impl BeamSearcher {
 
         self.pimc_beam.clear();
         self.pimc_beam.push(BeamNode {
+            #[cfg(feature = "numeric-probe")]
+            second: 0,
+            #[cfg(feature = "route-probe")]
+            prefix: [0; 5],
             board: b0,
             held: held0,
             q_cursor: qc0 as u8,
@@ -3800,11 +4869,265 @@ impl BeamSearcher {
         let width = width.max(4);
         let wq_len = world_q.len();
 
+        let exact_bound_sm = if cfg.exact_mlp_bound
+            && !cfg.spatial_rerank_only
+            && !cfg.fog_spawn
+            && cfg.root_pimc_opaque_after_d == 0
+        {
+            cfg.spatial_model
+                .as_ref()
+                .and_then(|sm| sm.mlp_residual_exact_bound_cp().map(|r_min_cp| (sm, r_min_cp)))
+        } else {
+            None
+        };
+
         for step in start_step..=horizon {
             if self.pimc_beam.is_empty() {
                 break;
             }
             self.pimc_next.clear();
+
+            if let Some((sm, r_min_cp)) = exact_bound_sm {
+                let compute_pe = !sm.fast_ready || sm.needs_pe;
+                let keep_w = if step == horizon && !(allow_rollout && cfg.root_pimc_nc_steps > 0) {
+                    1
+                } else {
+                    width
+                };
+                self.bound_entries.clear();
+                self.bound_act_arena.clear();
+                self.bound_dense_arena.clear();
+                let mut active_bits = [0u16; SPARSE_DIM];
+                let mut dense = [0.0f32; DENSE_DIM];
+
+                for i in 0..self.pimc_beam.len() {
+                    let node = self.pimc_beam[i];
+                    if node.rem_garbage == 0 {
+                        continue;
+                    }
+                    let qc = node.q_cursor as usize;
+                    let (c_nh, c_h) = if node.held.is_some() {
+                        let c1 = if qc < wq_len { Some(world_q[qc]) } else { None };
+                        (c1, node.held)
+                    } else {
+                        let c1 = if qc < wq_len { Some(world_q[qc]) } else { None };
+                        let c2 = if qc + 1 < wq_len {
+                            Some(world_q[qc + 1])
+                        } else {
+                            None
+                        };
+                        (c1, c2)
+                    };
+
+                    self.pgen
+                        .generate_for_state(&self.fst, &node.board, c_nh, c_h, &mut self.tmp_places);
+
+                    let ng = node
+                        .no_g_moves
+                        .saturating_add(u8::from(node.board.garbage_rows == 0 && node.rem_garbage > 0));
+                    let ng_bonus = cfg.no_g_credit * (ng as i64);
+
+                    for &fp in &self.tmp_places {
+                        let mut b2 = node.board;
+                        let orient = &self.fst.shapes[fp.color_idx as usize].orients[fp.tf.2 as usize];
+                        let (lines, ds, _) = b2.place_and_sift(orient, fp.norm_i, fp.norm_j);
+                        let rem2 = node.rem_garbage.saturating_sub(ds as u16);
+                        let nds_new = node.nds_used.saturating_add(lines.saturating_sub(ds) as u16);
+
+                        if rem2 == 0 && b2.rows < 20 {
+                            let g_sc = -15_000_000 + ((step as i64) + 1) * 100 + (b2.rows as i64) * 5;
+                            if g_sc < best_done {
+                                best_done = g_sc;
+                            }
+                        }
+
+                        if rem2 > 0 {
+                            let spawn_ok = Self::spawn_cheese_from_stream_ex(
+                                &mut b2,
+                                rem2,
+                                lines,
+                                ds,
+                                cfg.root_pimc_steady_g4,
+                                cfg.jstris_official_rules,
+                                unspawned_0,
+                                world_holes,
+                            );
+                            if !spawn_ok {
+                                continue;
+                            }
+                        }
+
+                        let (new_held, next_qc) = if node.held.is_some() {
+                            if fp.did_hold {
+                                (c_nh, if c_nh.is_some() { qc + 1 } else { qc })
+                            } else {
+                                (node.held, qc + 1)
+                            }
+                        } else if fp.did_hold {
+                            (c_nh, qc + 2)
+                        } else {
+                            (None, qc + 1)
+                        };
+
+                        let in_hand2 = Self::hand_piece(new_held, next_qc, world_q);
+                        let avail2 = Self::avail_mask_from_q(new_held, next_qc, world_q, end_bag);
+                        let score_bias = (nds_new as i64) * cfg.nds_pen - ng_bonus;
+                        let orig_idx = self.bound_entries.len() as u32;
+
+                        // Exact special terminal / topout branches matching SpatialValueModel::evaluate_board_with_bag
+                        let col_h = b2.col_heights();
+                        let max_h = *col_h.iter().max().unwrap() as i64;
+                        let center_max_h = col_h[3..=6].iter().copied().max().unwrap() as i64;
+                        let child_node = BeamNode {
+                            #[cfg(feature = "numeric-probe")]
+                            second: 0,
+                            #[cfg(feature = "route-probe")]
+                            prefix: [0; 5],
+                            board: b2,
+                            held: new_held,
+                            q_cursor: next_qc as u8,
+                            rem_garbage: rem2,
+                            nds_used: nds_new,
+                            no_g_moves: ng,
+                            first_idx: 0,
+                            score: 0,
+                        };
+                        if max_h >= 20 || center_max_h >= 19 {
+                            let s = 5_000_000 + max_h * 10_000 + center_max_h * 10_000 + score_bias;
+                            self.bound_entries.push(BoundChild {
+                                node: child_node,
+                                lin_f32: 0.0,
+                                lin_lb: s,
+                                special_sc: Some(s),
+                                score_bias,
+                                act_off: 0,
+                                n_act: 0,
+                                dense_idx: 0,
+                                orig_idx,
+                            });
+                        } else if rem2 == 0 {
+                            let s = -10_000_000 + (b2.rows as i64) * 5 + score_bias;
+                            self.bound_entries.push(BoundChild {
+                                node: child_node,
+                                lin_f32: 0.0,
+                                lin_lb: s,
+                                special_sc: Some(s),
+                                score_bias,
+                                act_off: 0,
+                                n_act: 0,
+                                dense_idx: 0,
+                                orig_idx,
+                            });
+                        } else {
+                            let n_act = extract_spatial_features_ex(
+                                &b2,
+                                rem2,
+                                in_hand2,
+                                avail2,
+                                compute_pe,
+                                &mut active_bits,
+                                &mut dense,
+                            );
+                            #[cfg(feature = "numeric-probe")]
+                            super::numeric_probe::leaf(sm, &active_bits[..n_act], &dense);
+                            let lin = sm.predict_linear_extracted(&active_bits[..n_act], &dense);
+                            let lb = if lin.is_finite() {
+                                (lin * 100.0).floor() as i64 + r_min_cp + score_bias
+                            } else {
+                                i64::MIN
+                            };
+                            let act_off = self.bound_act_arena.len() as u32;
+                            self.bound_act_arena.extend_from_slice(&active_bits[..n_act]);
+                            let dense_idx = self.bound_dense_arena.len() as u32;
+                            self.bound_dense_arena.push(dense);
+                            self.bound_entries.push(BoundChild {
+                                node: child_node,
+                                lin_f32: lin,
+                                lin_lb: lb,
+                                special_sc: None,
+                                score_bias,
+                                act_off,
+                                n_act: n_act as u16,
+                                dense_idx,
+                                orig_idx,
+                            });
+                        }
+                    }
+                }
+
+                if self.bound_entries.is_empty() {
+                    self.pimc_beam.clear();
+                    break;
+                }
+
+                self.bound_entries.sort_unstable_by_key(|e| (e.lin_lb, e.orig_idx));
+                self.bound_top_keys.clear();
+                let mut cutoff = i64::MAX;
+
+                for ei in 0..self.bound_entries.len() {
+                    let e = self.bound_entries[ei];
+                    if self.bound_top_keys.len() >= keep_w && e.lin_lb > cutoff {
+                        // Mathematically guaranteed: all remaining entries have true_score > cutoff,
+                        // and we already have `keep_w` distinct DedupKeys with score <= cutoff.
+                        break;
+                    }
+                    let sc = match e.special_sc {
+                        Some(s) => s,
+                        None => {
+                            let a_off = e.act_off as usize;
+                            let a_slice = &self.bound_act_arena[a_off..(a_off + e.n_act as usize)];
+                            let pred = sm.predict_mlp_with_lin_extracted(
+                                a_slice,
+                                &self.bound_dense_arena[e.dense_idx as usize],
+                                e.lin_f32,
+                            );
+                            (pred * 100.0).round() as i64 + e.score_bias
+                        }
+                    };
+                    evals += 1;
+                    let mut bn = e.node;
+                    bn.score = sc;
+                    self.pimc_next.push(bn);
+
+                    let key = DedupKey {
+                        board: bn.board,
+                        held: bn.held,
+                        rem_garbage: bn.rem_garbage,
+                    };
+                    let prev_len = self.bound_top_keys.len();
+                    let entry = self.bound_top_keys.entry(key).or_insert(i64::MAX);
+                    if sc < *entry {
+                        *entry = sc;
+                        let cur_len = self.bound_top_keys.len();
+                        if cur_len >= keep_w && (prev_len < keep_w || sc < cutoff) {
+                            self.bound_cutoff_scratch.clear();
+                            self.bound_cutoff_scratch
+                                .extend(self.bound_top_keys.values().copied());
+                            self.bound_cutoff_scratch.select_nth_unstable(keep_w - 1);
+                            cutoff = self.bound_cutoff_scratch[keep_w - 1];
+                        }
+                    }
+                }
+
+                self.pimc_next.sort_unstable_by_key(|n| n.score);
+                self.pimc_beam.clear();
+                self.pimc_seen.clear();
+                for i in 0..self.pimc_next.len() {
+                    if self.pimc_beam.len() >= keep_w {
+                        break;
+                    }
+                    let ch = self.pimc_next[i];
+                    let key = DedupKey {
+                        board: ch.board,
+                        held: ch.held,
+                        rem_garbage: ch.rem_garbage,
+                    };
+                    if self.pimc_seen.insert(key) {
+                        self.pimc_beam.push(ch);
+                    }
+                }
+                continue;
+            }
 
             for i in 0..self.pimc_beam.len() {
                 let node = self.pimc_beam[i];
@@ -3853,11 +5176,13 @@ impl BeamSearcher {
                         {
                             b2.spawn_fog_rows(rem2, lines)
                         } else {
-                            Self::spawn_cheese_from_stream(
+                            Self::spawn_cheese_from_stream_ex(
                                 &mut b2,
                                 rem2,
                                 lines,
+                                ds,
                                 cfg.root_pimc_steady_g4,
+                                cfg.jstris_official_rules,
                                 unspawned_0,
                                 world_holes,
                             )
@@ -3887,6 +5212,10 @@ impl BeamSearcher {
                     evals += 1;
 
                     self.pimc_next.push(BeamNode {
+                        #[cfg(feature = "numeric-probe")]
+                        second: 0,
+                        #[cfg(feature = "route-probe")]
+                        prefix: [0; 5],
                         board: b2,
                         held: new_held,
                         q_cursor: next_qc as u8,
@@ -3988,11 +5317,13 @@ impl BeamSearcher {
                             }
                             continue;
                         }
-                        if !Self::spawn_cheese_from_stream(
+                        if !Self::spawn_cheese_from_stream_ex(
                             &mut b2,
                             rem2,
                             lines,
+                            ds,
                             cfg.root_pimc_steady_g4,
+                            cfg.jstris_official_rules,
                             unspawned_0,
                             world_holes,
                         ) {
@@ -4154,6 +5485,76 @@ mod test {
     use super::*;
     use crate::{shape::srs, StackerExt};
     use block_stacker::{Config as BSConfig, Ruleset, Stacker};
+
+    #[test]
+    fn official_refill_preserves_hole_order_and_reserve() {
+        // After one dig, two rows remain. One row is added, then a
+        // non-dig clear adds none, and a blank lock restores nine.
+        let mut b = FastBoard::empty();
+        b.rows = 2;
+        b.garbage_rows = 2;
+        b.data[0] = !(1u16 << 2);
+        b.data[1] = !(1u16 << 7);
+        let holes = [4, 5, 8, 0, 9, 5, 1];
+        for (lines, dig, expected) in [(1, 1, 3), (1, 0, 3), (0, 0, 9)] {
+            assert!(BeamSearcher::spawn_cheese_from_stream_ex(
+                &mut b, 31, lines, dig, false, true, 29, &holes
+            ));
+            assert_eq!(b.garbage_rows, expected);
+        }
+        for (i, &hole) in holes.iter().enumerate() {
+            assert_eq!(b.data[6 - i], !(1u16 << hole));
+        }
+        assert_eq!(b.data[7], !(1u16 << 2));
+        assert_eq!(b.data[8], !(1u16 << 7));
+    }
+
+    #[test]
+    fn official_draw_and_stream_agree() {
+        for g in 2..=9u8 {
+            for seed in 1..=48u64 {
+                let mut b = FastBoard::empty();
+                b.rows = g;
+                b.garbage_rows = g;
+                for i in 0..usize::from(g) {
+                    b.data[i] = !(1u16 << (i % 10));
+                }
+                let mut other = b;
+                let mut rng = seed;
+                let mut prev = 0;
+                let mut holes = Vec::new();
+                for _ in g..9 {
+                    let h = FastBoard::sample_jstris_hole(Some(prev), &mut rng);
+                    assert!(h < 10 && h != prev);
+                    holes.push(h);
+                    prev = h;
+                }
+                let mut direct = seed;
+                assert!(b.spawn_cheese_rows_jstris(32, 0, 0, &mut direct));
+                assert!(BeamSearcher::spawn_cheese_from_stream_ex(
+                    &mut other, 32, 0, 0, false, true, 32 - usize::from(g), &holes
+                ));
+                assert!(b == other);
+                assert_eq!(b.garbage_rows, 9);
+            }
+        }
+    }
+
+    #[test]
+    fn cap_geometry_reads_the_bottom_garbage_hole() {
+        let mut board = FastBoard::empty();
+        board.rows = 10;
+        board.garbage_rows = 9;
+        for r in 0..9 {
+            board.data[r] |= 0x3ff ^ (1 << (r % 2));
+        }
+        board.data[9] |= 4;
+        assert_eq!(BeamSearcher::cap_vacancies(&board), 0);
+        assert_eq!(BeamSearcher::cap_residual(&board, Some(CapGeometry::SafeColumns)), -25);
+        board.data[0] = EMPTY_ROW | (0x3ff ^ 4);
+        assert_eq!(BeamSearcher::cap_vacancies(&board), 25);
+        assert_eq!(BeamSearcher::cap_residual(&board, Some(CapGeometry::SafeColumns)), 0);
+    }
 
     #[test]
     fn test_bag_tracker_matches_7bag_invariants() {

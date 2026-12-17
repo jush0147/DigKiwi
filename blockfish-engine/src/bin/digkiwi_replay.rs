@@ -57,6 +57,7 @@ fn parse_input_name(s: &str) -> Input {
         "Right" => Input::Right,
         "CW" => Input::CW,
         "CCW" => Input::CCW,
+        "Rot180" => Input::Rot180,
         "SD" => Input::SD,
         "HD" => Input::HD,
         "Hold" => Input::Hold,
@@ -221,7 +222,7 @@ fn main() {
     let replay: GameReplay = serde_json::from_reader(BufReader::new(f))
         .unwrap_or_else(|e| panic!("parse {}: {}", path.display(), e));
 
-    let rules = Ruleset::guideline();
+    let rules = Ruleset::legacy_bc4();
     assert_eq!(rules.previews, 5, "legal preview count must be 5");
     assert_eq!(rules.cols, 10, "matrix cols must be 10");
 
@@ -237,13 +238,17 @@ fn main() {
     let mut lines_total = 0usize;
     let mut ds_total = 0usize;
 
-    for mv in &replay.moves {
+    for (index, mv) in replay.moves.iter().enumerate() {
+        assert_eq!(index + 1, mv.step, "nonconsecutive replay steps");
         let snap = stacker.snapshot().expect("snapshot available");
         assert!(snap.queue.len() <= 6, "illegal preview length > 6");
         let queue_p5: String = snap.queue.iter().map(|c| c.as_char()).collect();
         let g_rows = garbage_rows(&stacker);
         let (h1_col, blocks_over, cells_above) = h1_info(&stacker);
 
+        assert_eq!(snap.queue[0].as_char(), mv.cur, "step {}: current mismatch", mv.step);
+        assert_eq!(stacker.held(), mv.hold_before, "step {}: Hold mismatch", mv.step);
+        assert_eq!(100 - ds_total, mv.rem_g_before as usize, "step {}: counter mismatch", mv.step);
         assert_eq!(queue_p5, mv.queue_p5, "step {}: queue_p5 mismatch", mv.step);
         assert_eq!(g_rows, mv.g_rows_before, "step {}: g_rows mismatch", mv.step);
         assert_eq!(h1_col, mv.h1_col_before, "step {}: h1_col mismatch", mv.step);
@@ -252,7 +257,13 @@ fn main() {
 
         let mut inputs: Vec<Input> = mv.inputs.iter().map(|s| parse_input_name(s)).collect();
         assert_eq!(inputs.pop(), Some(Input::HD), "step {}: move must end with HD", mv.step);
+        assert!(!inputs.contains(&Input::HD) && !inputs.contains(&Input::Rot180),
+                "step {}: unexpected drop or 180 in v0.1 replay", mv.step);
+        assert_eq!(inputs.first() == Some(&Input::Hold), mv.did_hold);
+        assert_eq!(inputs.iter().filter(|&&k| k == Input::Hold).count(), mv.did_hold as usize);
         stacker.run(inputs);
+        assert_eq!(stacker.current_piece_type(), Some(mv.placed_piece),
+                   "step {}: placed piece mismatch", mv.step);
         let (lines, ds) = stacker.hard_drop();
         lines_total += lines;
         ds_total += ds;
