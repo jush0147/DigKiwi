@@ -45,6 +45,7 @@ function log(event, data) {
     process.connected &&
     [
       'session',
+      'profile',
       'start',
       'opening',
       'decision',
@@ -145,7 +146,7 @@ try {
   account = browser.account
   url = browser.url
   abort.signal.throwIfAborted()
-  const opened = await browser.dedicated(abort.signal)
+  const opened = await browser.dedicated(abort.signal, (data) => log('profile', data))
   context = opened.context
   const page = opened.page
   abort.signal.throwIfAborted()

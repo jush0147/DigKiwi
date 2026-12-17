@@ -84,6 +84,7 @@
       header {
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
         gap: 13px;
         padding: 15px 0;
         border-bottom: 1px solid var(--edge);
@@ -136,6 +137,18 @@
       }
       #profile {
         font-weight: 600;
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .account-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      #check {
+        padding: 5px 10px;
+        font-size: 13px;
       }
       .plain {
         background: none;
@@ -445,6 +458,10 @@
         opacity: 1;
       }
       @media (max-width: 760px) {
+        .account-actions {
+          width: 100%;
+          justify-content: flex-end;
+        }
         .columns {
           grid-template-columns: 1fr;
           gap: 21px;
@@ -507,7 +524,14 @@
         </svg>
         <h1>DigKiwi</h1>
         <span class="version">v0.3.0</span><span class="grow"></span><span class="track">私人單人房</span
-        ><span id="profile"></span><button class="plain" id="login">設定帳號</button>
+        ><span id="profile"></span>
+        <div class="account-actions">
+          <button class="plain" id="login">設定帳號</button>
+          <button class="plain" id="verify" title="用一般專用 Chrome 開啟帳號頁，不開局" hidden>
+            人工驗證 ↗
+          </button>
+          <button id="check" title="核對專用隱藏帳號，不開局" hidden>只檢查帳號</button>
+        </div>
       </header>
       <div class="columns">
         <form id="settings">
@@ -658,6 +682,7 @@
         finish: '已完賽',
         awaiting_replay: '待核對回放',
         bound: 'Bound 停損',
+        preflight: '未開局',
         stop: '已中止',
         interrupted: '紀錄未結束',
         partial: '紀錄不完整',
@@ -694,7 +719,7 @@
         $('start').hidden = v
         $('stop').hidden = !v
         $('stop').disabled = false
-        $('login').disabled = v
+        for (const id of ['login', 'verify', 'check']) $(id).disabled = v
         $('folder').disabled = v
         document.body.classList.toggle('live', v)
         for (const b of $('list').querySelectorAll('button')) b.disabled = v
@@ -706,9 +731,11 @@
         const rows = historyList.filter(
           (s) =>
             mode === 'all' ||
-            (mode === 'replay' ? s.replay : ['stop', 'interrupted', 'partial'].includes(s.status)),
+            (mode === 'replay'
+              ? s.replay
+              : ['preflight', 'stop', 'interrupted', 'partial'].includes(s.status)),
         )
-        $('count').textContent = rows.length + ' 局'
+        $('count').textContent = rows.length + ' 筆'
         $('empty').hidden = !!rows.length
         $('empty').textContent =
           mode === 'all' ? '尚無實戰紀錄。每局的逐手日誌會自動儲存在本機。' : '沒有符合的紀錄。'
@@ -806,6 +833,7 @@
       function displayAccount() {
         $('profile').textContent = account || '尚未設定'
         $('login').textContent = account ? '專用登入 ↗' : '設定帳號'
+        $('verify').hidden = $('check').hidden = !account
         if (!account) message('請先在右上角設定已獲授權的專用帳號。')
         if (!available) message('缺少原生決策程式。請執行 build.ps1 或解壓完整 Windows 版。', true)
         renderMode()
@@ -837,8 +865,13 @@
       }, 100)
       window.receive = (e) => {
         switch (e.event) {
+          case 'profile':
+            $('state').textContent = '網站驗證'
+            message(e.reason)
+            break
           case 'start':
             $('state').textContent = '等待開場'
+            message('帳號已核對。請保持遊戲視窗在前景。')
             break
           case 'opening':
             $('state').textContent = '進行中'
@@ -913,11 +946,40 @@
       for (const id of ['bound', 'limit', 'consent']) $(id).oninput = renderMode
       $('filter').onchange = draw
       $('folder').onclick = () => call('folder').catch(error)
-      $('login').onclick = () => {
-        if (!account) return $('setup').showModal()
-        call('login')
-          .then(() => message('完成登入後請關閉專用 Chrome，再開始單局。'))
-          .catch(error)
+      for (const id of ['login', 'verify']) {
+        $(id).onclick = () => {
+          if (!account) return $('setup').showModal()
+          $('consent').checked = false
+          renderMode()
+          call(id)
+            .then(() =>
+              message(
+                id === 'login'
+                  ? '親自登入後請關閉專用 Chrome，再按「只檢查帳號」。'
+                  : '請在一般 Chrome 親自完成驗證。看到 Hidden account 後，關閉專用視窗，再按「只檢查帳號」。',
+              ),
+            )
+            .catch(error)
+        }
+      }
+      $('check').onclick = async () => {
+        if (busy || !account) return
+        $('consent').checked = false
+        setBusy(true)
+        $('state').textContent = '核對帳號'
+        $('stop').textContent = '取消檢查'
+        message('只檢查登入與 Hidden account，完成後會關閉專用視窗，不會開局。')
+        try {
+          await call('check')
+          $('state').textContent = '帳號已核對'
+          message('已確認專用隱藏帳號，未開局。啟動一局時會重新核對。')
+        } catch (e) {
+          $('state').textContent = '未開局'
+          error(e)
+        } finally {
+          $('stop').textContent = '■　緊急停止'
+          setBusy(false)
+        }
       }
       $('cancel').onclick = () => $('setup').close()
       $('save').onclick = async () => {

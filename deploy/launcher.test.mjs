@@ -47,6 +47,9 @@ function setup() {
   put(randomUUID(), null, true)
   const services = {
     dir,
+    check: async () => {
+      throw Error('Unexpected profile check')
+    },
     open: (...args) => {
       opened.push(args)
       return true
@@ -128,6 +131,48 @@ test('history ignores simulations and untrusted replay links and never launches 
     ['log', join(services.dir, id + '.jsonl')],
   ])
 })
+test('manual profile is pinned, preflight never plays and cancellation excludes concurrent starts', async () => {
+  const { services, opened, launched } = setup()
+  const desk = new Desk({
+    ...services,
+    check: (name, signal) =>
+      new Promise((resolve) => {
+        assert.equal(name, 'offline')
+        signal.addEventListener('abort', () => resolve(true))
+      }),
+  })
+  await assert.rejects(desk.dispatch('verify'))
+  await assert.rejects(desk.dispatch('check'))
+  await desk.dispatch('profile', 'offline')
+  await desk.dispatch('verify', 'https://untrusted.example/')
+  assert.deepEqual(opened, [['verify', 'offline']])
+  for (const action of ['stop', 'close']) {
+    const pending = desk.dispatch('check')
+    assert(desk.active)
+    for (const other of ['login', 'verify', 'check', 'start'])
+      await assert.rejects(desk.dispatch(other, options))
+    desk[action]()
+    await assert.rejects(pending, /取消檢查/)
+    assert(!desk.active)
+  }
+  assert.equal(launched.length, 0)
+  assert.equal(desk.records().length, 2)
+})
+test('a profile stop before start differs from a zero-key attempt after start', () => {
+  const { services } = setup()
+  const desk = new Desk(services)
+  for (const entered of [false, true]) {
+    const id = randomUUID()
+    const events = [
+      { event: 'session', offline: false, id },
+      { event: 'profile', status: 'challenge' },
+      ...(entered ? [{ event: 'start' }] : []),
+      { event: 'stop', reason: 'test' },
+    ]
+    writeFileSync(join(services.dir, id + '.jsonl'), events.map((e) => JSON.stringify(e)).join('\n'))
+    assert.equal(desk.records().find((e) => e.id === id).status, entered ? 'stop' : 'preflight')
+  }
+})
 test('a review is displayed only for the exact unchanged log and replay', () => {
   const { services, id } = setup(),
     desk = new Desk(services)
@@ -152,6 +197,16 @@ test('a review is displayed only for the exact unchanged log and replay', () => 
 })
 test('offline Chrome launcher: configure, filter, open, live stats, emergency and disarm', async () => {
   const { services, opened, commands, launched } = setup()
+  let checks = 0
+  services.check = async (name, signal, notify) => {
+    assert.equal(name, 'offline')
+    if (++checks === 1) throw Error('Cloudflare 驗證未通過。請按「人工驗證」。')
+    if (checks === 2) {
+      notify({ status: 'challenge', reason: '等待網站驗證' })
+      await new Promise((resolve) => signal.addEventListener('abort', resolve))
+    }
+    return true
+  }
   const { ctx, page, desk } = await launcher({ headless: !process.env.DIGKIWI_WINDOW_TEST, services })
   try {
     page.setDefaultTimeout(5000)
@@ -172,6 +227,27 @@ test('offline Chrome launcher: configure, filter, open, live stats, emergency an
     await page.click('.play')
     await page.waitForFunction(() => document.getElementById('message').textContent.includes('回放視窗'))
     assert.equal(opened.length, 1)
+    await page.check('#consent')
+    await page.click('#verify')
+    await page.waitForFunction(() =>
+      document.querySelector('#message').textContent.includes('Hidden account'),
+    )
+    assert.deepEqual(opened.at(-1), ['verify', 'offline'])
+    assert(await page.isDisabled('#start'))
+    await page.click('#check')
+    await page.waitForFunction(() =>
+      document.querySelector('#message').textContent.includes('Cloudflare'),
+    )
+    await page.click('#check')
+    await page.waitForFunction(() => document.querySelector('#state').textContent === '網站驗證')
+    assert(await page.isDisabled('#verify'))
+    assert.equal(await page.innerText('#stop'), '取消檢查')
+    await page.keyboard.press('Escape')
+    await page.waitForFunction(() => document.querySelector('#message').textContent.includes('取消檢查'))
+    await page.click('#check')
+    await page.waitForFunction(() => document.querySelector('#state').textContent === '帳號已核對')
+    assert(await page.isDisabled('#start'))
+    assert.equal(launched.length, 0)
     await page.click('[data-s=kite]')
     await page.fill('#pps', '1.75')
     await page.check('#bound')

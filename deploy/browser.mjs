@@ -1,5 +1,4 @@
-import { chromium } from 'playwright-core'
-import { join } from 'node:path'
+import { openProfile, visibleStatus } from './profile.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { origin, validAccount } from './runtime.mjs'
@@ -7,49 +6,17 @@ export { origin }
 export const account = readFileSync(new URL('./local/account.txt', import.meta.url), 'utf8').trim()
 assert(validAccount(account), 'invalid local account')
 export const url = origin + '/?play=3&mode=3'
-export async function dedicated(signal) {
-  assert(process.platform === 'win32' && process.env.LOCALAPPDATA)
-  const context = await chromium.launchPersistentContext(
-    join(process.env.LOCALAPPDATA, 'DigKiwi', 'Chrome'),
-    {
-      channel: 'chrome',
-      headless: false,
-      chromiumSandbox: true,
-      viewport: null,
-      args: ['--start-maximized', '--mute-audio'],
-      timeout: 20000,
-    },
-  )
-  try {
-    signal?.throwIfAborted()
-    signal?.addEventListener(
-      'abort',
-      () => {
-        void context.close().catch(() => {})
-      },
-      { once: true },
-    )
-    const page = context.pages()[0] ?? (await context.newPage())
-    assert(context.pages().length === 1, 'Close additional tabs in the dedicated profile')
-    page.setDefaultTimeout(10000)
-    await page.goto(origin + '/u/' + account, { waitUntil: 'domcontentloaded', timeout: 30000 })
-    console.log(
-      'Checking dedicated hidden account:',
-      (await page.title()).replaceAll(account, '[profile]'),
-    )
-    await page.getByText('Hidden account', { exact: true }).waitFor({ timeout: 90000 })
-    assert.equal(page.url(), origin + '/u/' + account)
-    assert.equal((await page.locator('nav .umd-uname').textContent()).trim(), account, 'Wrong sign-in')
-    assert.equal((await page.locator('h1').first().innerText()).trim(), account)
-    return { context, page }
-  } catch (e) {
-    await context.close()
-    throw e
-  }
+export function dedicated(signal, notify) {
+  return openProfile(account, signal, notify)
 }
 
 export async function standby(page) {
-  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 })
+  const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 })
+  if (
+    [403, 429].includes(response?.status()) ||
+    (await page.evaluate(visibleStatus, {})) === 'challenge'
+  )
+    throw Error('進入模式時遭遇網站驗證或存取限制。此局已記帳，未送鍵。請勿重開，請向站方確認。')
   await page
     .locator('#ch1 a[href="/u/' + account + '"]')
     .first()

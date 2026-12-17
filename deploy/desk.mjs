@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { configuration, logDir, replayUrl, sessionName, validAccount, origin } from './runtime.mjs'
 import { binary } from './engine.mjs'
 import { createHash } from 'node:crypto'
+import { checkOnly, profileUrl } from './profile.mjs'
 
 export function launchArgs(input) {
   assert(input?.confirmed === true, '請先確認本次單局授權。')
@@ -41,14 +42,18 @@ function openExternal(kind, value) {
     exe = join(process.env.SystemRoot, 'explorer.exe')
     args = [value]
   } else {
-    assert(kind === 'login' || (kind === 'replay' && replayUrl(value)))
+    assert(
+      kind === 'login' ||
+        (kind === 'verify' && validAccount(value)) ||
+        (kind === 'replay' && replayUrl(value)),
+    )
     exe = join(process.env.ProgramFiles, 'Google', 'Chrome', 'Application', 'chrome.exe')
     args = [
       '--user-data-dir=' + join(process.env.LOCALAPPDATA, 'DigKiwi', 'Chrome'),
       '--no-first-run',
       '--no-default-browser-check',
       '--mute-audio',
-      kind === 'login' ? origin + '/login' : value,
+      kind === 'login' ? origin + '/login' : kind === 'verify' ? profileUrl(value) : value,
     ]
   }
   return new Promise((resolve, reject) => {
@@ -74,6 +79,7 @@ export function summarize(file, id) {
     ms: 0,
   }
   let base,
+    entered = false,
     terminal = false
   for (const [i, line] of lines.entries()) {
     let e
@@ -90,7 +96,11 @@ export function summarize(file, id) {
       Object.assign(s, { at: e.at, strategy: e.strategy, cap: e.pps, bound: e.bound })
     }
     switch (e.event) {
+      case 'start':
+        entered = true
+        break
       case 'opening':
+        entered = true
         base = e.ms
         break
       case 'input':
@@ -107,7 +117,7 @@ export function summarize(file, id) {
         terminal = true
         break
       case 'stop':
-        s.status = terminal ? 'awaiting_replay' : 'stop'
+        s.status = terminal ? 'awaiting_replay' : entered || s.keys || s.locked ? 'stop' : 'preflight'
         s.reason = String(e.reason ?? '').slice(0, 160)
         break
       case 'game':
@@ -196,18 +206,30 @@ export function turnDetails(file) {
 
 export class Desk {
   #child = null
+  #checking = null
   #closed = false
-  constructor({ dir = logDir, launch = run, open = openExternal, onUpdate = () => {} } = {}) {
+  constructor({
+    dir = logDir,
+    launch = run,
+    open = openExternal,
+    check = checkOnly,
+    onUpdate = () => {},
+  } = {}) {
     this.dir = dir
     this.launch = launch
     this.open = open
+    this.check = check
     this.onUpdate = onUpdate
     mkdirSync(dir, { recursive: true })
   }
   get active() {
-    return !!this.#child
+    return !!this.#child || !!this.#checking
   }
   stop() {
+    if (this.#checking) {
+      this.#checking.abort()
+      return
+    }
     const c = this.#child
     if (!c || !c.connected || c.stopping) return
     c.stopping = true
@@ -243,9 +265,25 @@ export class Desk {
       return readAccount(dir)
     }
     if (action === 'folder') return this.open('folder', dir)
-    if (action === 'login') {
-      assert(readAccount(dir), '請先設定專用帳號。')
-      return this.open('login')
+    if (['login', 'verify', 'check'].includes(action)) {
+      const name = readAccount(dir)
+      assert(name, '請先設定專用帳號。')
+      if (action === 'login') return this.open('login')
+      if (action === 'verify') return this.open('verify', name)
+      const controller = (this.#checking = new AbortController())
+      try {
+        const ok = await this.check(name, controller.signal, (data) => {
+          if (!this.#closed && !controller.signal.aborted) this.onUpdate({ event: 'profile', ...data })
+        })
+        controller.signal.throwIfAborted()
+        assert(ok === true, '無法確認專用隱藏帳號。')
+        return true
+      } catch (e) {
+        if (controller.signal.aborted) throw Error('已取消檢查，未開局。')
+        throw e
+      } finally {
+        this.#checking = null
+      }
     }
     if (action === 'log' || action === 'replay' || action === 'details') {
       assert(typeof data === 'string' && sessionName.test(data), '無效的紀錄代號。')
