@@ -1,3 +1,5 @@
+> **[4 PPS study · 有限時間、有限開局](research/bounded/README.md)** — This branch evaluates 100L in at most 161 pieces. None of the three policies finished within the target in 60 three-minute sessions each. The original [159-piece release](https://github.com/jush0147/DigKiwi/tree/research/kiwi-next5-flux) remains available.
+
 # DigKiwi Flux • 100L Cheese Race in 159 pieces
 
 English · [繁體中文](research/flux/README.md) · [Watch the full replay](https://youtu.be/d-f8ahGFKUU) · [All 159 moves](research/flux/evidence/159.tsv)
