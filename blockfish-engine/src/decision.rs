@@ -20,6 +20,38 @@ pub enum Strategy {
     Flux,
     Kite,
     Tilt,
+    #[cfg(feature = "pivotal-study")]
+    Haste,
+    #[cfg(feature = "pivotal-study")]
+    Pivot,
+    #[cfg(feature = "pivotal-study")]
+    Blend,
+    #[cfg(feature = "tail-study")]
+    Surge,
+    #[cfg(feature = "tail-study")]
+    Span,
+    #[cfg(feature = "tail-study")]
+    Crest,
+    #[cfg(feature = "tail-study")]
+    Lift,
+    #[cfg(feature = "tail-study")]
+    Mean,
+    #[cfg(feature = "slack-study")]
+    Shield,
+    #[cfg(feature = "slack-study")]
+    Dart,
+    #[cfg(feature = "slack-study")]
+    Sail,
+    #[cfg(feature = "slack-study")]
+    Swift,
+    #[cfg(feature = "slack-study")]
+    Stride,
+    #[cfg(feature = "slack-study")]
+    Tempo,
+    #[cfg(feature = "slack-study")]
+    Deep,
+    #[cfg(feature = "slack-study")]
+    Wide,
 }
 
 impl FromStr for Strategy {
@@ -30,6 +62,38 @@ impl FromStr for Strategy {
             "flux" => Ok(Self::Flux),
             "kite" => Ok(Self::Kite),
             "tilt" => Ok(Self::Tilt),
+            #[cfg(feature = "pivotal-study")]
+            "haste" => Ok(Self::Haste),
+            #[cfg(feature = "pivotal-study")]
+            "pivot" => Ok(Self::Pivot),
+            #[cfg(feature = "pivotal-study")]
+            "blend" => Ok(Self::Blend),
+            #[cfg(feature = "slack-study")]
+            "wide" => Ok(Self::Wide),
+            #[cfg(feature = "slack-study")]
+            "deep" => Ok(Self::Deep),
+            #[cfg(feature = "slack-study")]
+            "tempo" => Ok(Self::Tempo),
+            #[cfg(feature = "slack-study")]
+            "stride" => Ok(Self::Stride),
+            #[cfg(feature = "slack-study")]
+            "swift" => Ok(Self::Swift),
+            #[cfg(feature = "slack-study")]
+            "sail" => Ok(Self::Sail),
+            #[cfg(feature = "slack-study")]
+            "dart" => Ok(Self::Dart),
+            #[cfg(feature = "slack-study")]
+            "shield" => Ok(Self::Shield),
+            #[cfg(feature = "tail-study")]
+            "mean" => Ok(Self::Mean),
+            #[cfg(feature = "tail-study")]
+            "lift" => Ok(Self::Lift),
+            #[cfg(feature = "tail-study")]
+            "crest" => Ok(Self::Crest),
+            #[cfg(feature = "tail-study")]
+            "span" => Ok(Self::Span),
+            #[cfg(feature = "tail-study")]
+            "surge" => Ok(Self::Surge),
             _ => Err("expected bc4, flux, kite or tilt"),
         }
     }
@@ -145,7 +209,7 @@ impl Bound {
 
 // At most B+1 source pieces can contribute to B locks. Allow non-O pieces
 // first in each unseen bag and at most one garbage clear per non-O lock.
-fn supply(left: usize, source: impl Iterator<Item = char>, mask: u8) -> usize {
+pub(crate) fn supply(left: usize, source: impl Iterator<Item = char>, mask: u8) -> usize {
     let mut unknown = left + 1;
     let mut usable = 0;
     for c in source.take(left + 1) {
@@ -223,12 +287,33 @@ impl Engine {
         }
         let pilot = match strategy {
             Strategy::Kite | Strategy::Tilt => Some(Pilot::new(strategy == Strategy::Tilt)),
-            _ => None,
+            Strategy::Bc4 | Strategy::Flux => None,
+            #[cfg(feature = "slack-study")]
+            _ => Some(Pilot::study(strategy)),
         };
         Ok(Self { ai, pilot })
     }
 
+    /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
+    #[cfg(feature = "pivotal-study")]
+    pub fn allocation(&self) -> [i32; 8] {
+        self.pilot.as_ref().map_or([0; 8], |p| p.allocation)
+    }
+
+    #[cfg(feature = "pivotal-audit")]
+    pub fn alternative(&self) -> Option<&[Input]> {
+        self.pilot.as_ref()?.alternative.as_deref()
+    }
+
     pub fn decide(&mut self, obs: &Observation, bound: Option<Bound>) -> Result<Decision, Invalid> {
+        #[cfg(feature = "pivotal-study")]
+        if let Some(p) = &mut self.pilot {
+            p.allocation = [0; 8];
+            #[cfg(feature = "pivotal-audit")]
+            {
+                p.alternative = None;
+            }
+        }
         if let Some(bound) = bound {
             let upper = bound.upper(obs)?;
             if upper < obs.remaining {

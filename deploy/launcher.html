@@ -185,7 +185,8 @@
         margin-bottom: 7px;
       }
       .choices {
-        display: flex;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
         gap: 5px;
       }
       .choices button {
@@ -507,6 +508,118 @@
           animation: none !important;
         }
       }
+      .summary {
+        border-top: 1px solid var(--edge);
+        padding: 16px 0 22px;
+      }
+      .summary .row,
+      .history > .row,
+      .batchline {
+        flex-wrap: wrap;
+      }
+      #scope,
+      #mode,
+      #filter {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+      #metrics {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 12px;
+        margin: 15px 0;
+      }
+      #metrics b {
+        display: block;
+        font-size: 21px;
+        letter-spacing: -0.4px;
+      }
+      #metrics > div:first-child b,
+      .record {
+        color: var(--lime);
+      }
+      .breakdown {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        border-top: 1px solid #28312f;
+        padding-top: 13px;
+      }
+      #histogram {
+        display: flex;
+        align-items: end;
+        gap: 8px;
+        max-height: 106px;
+        min-height: 68px;
+        overflow: auto;
+        margin-top: 5px;
+      }
+      .bin {
+        display: grid;
+        justify-items: center;
+        min-width: 33px;
+        gap: 2px;
+        font-size: 12px;
+      }
+      .bin i {
+        display: block;
+        background: #91ba61;
+        width: 28px;
+        border-radius: 3px 3px 0 0;
+      }
+      #hits {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 12px;
+        gap: 6px;
+      }
+      #hits b {
+        font-size: 18px;
+        display: block;
+      }
+      #hits > div {
+        padding: 6px 8px;
+        background: #202825;
+        border-radius: 5px;
+      }
+      #frequency summary {
+        font-size: 12px;
+        color: var(--soft);
+        cursor: pointer;
+      }
+      #frequency .row {
+        margin-top: 8px;
+      }
+      .batchline {
+        font-size: 13px;
+        color: var(--soft);
+      }
+      #sessionTime {
+        color: var(--paper);
+        font-variant-numeric: tabular-nums;
+      }
+      .columns > *,
+      .breakdown > * {
+        min-width: 0;
+      }
+      @media (max-width: 900px) {
+        #metrics {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .breakdown {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+      }
+      @media (max-width: 490px) {
+        #metrics {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .summary .row,
+        .history > .row {
+          gap: 6px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -523,8 +636,8 @@
           />
         </svg>
         <h1>DigKiwi</h1>
-        <span class="version">v0.3.0</span><span class="grow"></span><span class="track">私人單人房</span
-        ><span id="profile"></span>
+        <span class="version">挑戰版 · Windows</span><span class="grow"></span
+        ><span class="track">私人單人房</span><span id="profile"></span>
         <div class="account-actions">
           <button class="plain" id="login">設定帳號</button>
           <button class="plain" id="verify" title="用一般專用 Chrome 開啟帳號頁，不開局" hidden>
@@ -543,6 +656,8 @@
                 ><button type="button" data-s="flux" aria-pressed="true">Flux</button
                 ><button type="button" data-s="kite" aria-pressed="false">Kite</button
                 ><button type="button" data-s="tilt" aria-pressed="false">Tilt</button>
+                <button type="button" data-s="wide" aria-pressed="false">Wide</button>
+                <button type="button" data-s="pivot" aria-pressed="false">Pivot</button>
               </div>
               <p class="hint" id="note">已有 2 PPS 上限的完賽紀錄。</p>
             </div>
@@ -576,6 +691,7 @@
                 <select id="mode">
                   <option value="single">單局</option>
                   <option value="batch">指定局數</option>
+                  <option value="time">指定時間</option>
                   <option value="goal">持續挑戰</option>
                 </select>
                 <input
@@ -589,8 +705,38 @@
                   disabled
                   required
                 />
+                <input
+                  id="minutes"
+                  type="number"
+                  min="1"
+                  step="1"
+                  value="30"
+                  aria-label="運行分鐘"
+                  required
+                  hidden
+                  disabled
+                />
+                <small id="unit" hidden>分鐘</small>
               </div>
               <small id="seriesHint"></small>
+            </div>
+            <div id="multi" hidden>
+              <div class="row">
+                <label class="row"><input type="checkbox" id="stopGoal" />達標即停</label
+                ><span class="grow"></span> <label class="hint" for="target">完賽顆數 ≤</label
+                ><input type="number" id="target" min="100" max="65535" value="170" required disabled />
+              </div>
+              <details id="frequency">
+                <summary>重開與完賽頻率</summary>
+                <div class="row">
+                  <label for="restartRate">每分鐘最多開局</label><span class="grow"></span
+                  ><input id="restartRate" type="number" min="1" max="12" value="6" required />
+                </div>
+                <div class="row">
+                  <label for="finishRate">每小時最多完賽</label><span class="grow"></span
+                  ><input id="finishRate" type="number" min="1" max="12" value="6" required />
+                </div>
+              </details>
             </div>
           </fieldset>
           <button id="start" type="button" disabled>啟動一局</button
@@ -626,9 +772,31 @@
             <div><small>決策 ms</small><strong id="latency">—</strong></div>
           </div>
           <p id="message" role="alert">啟動後請保持遊戲視窗在前景。</p>
-          <div class="row hint"><kbd>Esc</kbd> 急停　·　失焦即停　·　完賽即停</div>
+          <div class="row batchline">
+            <kbd>Esc</kbd> 急停　·　失焦即停<span class="grow"></span><span id="sessionTime"></span>
+          </div>
         </section>
       </div>
+      <section class="summary" aria-label="累計挑戰統計">
+        <div class="row">
+          <h2>挑戰統計</h2>
+          <select id="scope" aria-label="統計策略">
+            <option value="all">所有策略</option></select
+          ><span class="grow"></span> <button id="best" class="plain" hidden>最佳 Replay ↗</button
+          ><span class="hint" id="summaryTime"></span>
+        </div>
+        <div id="metrics"></div>
+        <div class="breakdown">
+          <div>
+            <small>完賽顆數分布</small>
+            <div id="histogram"></div>
+          </div>
+          <div>
+            <small>目標命中次數</small>
+            <div id="hits"></div>
+          </div>
+        </div>
+      </section>
       <section class="history">
         <div class="row">
           <h2>實戰紀錄</h2>
@@ -636,6 +804,10 @@
           <select aria-label="篩選紀錄" id="filter">
             <option value="all">全部紀錄</option>
             <option value="replay">有 Replay</option>
+            <option value="finish">已完賽</option>
+            <option value="bound">Bound 淘汰</option>
+            <option value="operation">操作異常</option>
+            <option value="topout">頂出</option>
             <option value="stop">已中止</option>
           </select>
           <button class="plain" id="folder">開啟資料夾 ↗</button>
@@ -696,6 +868,9 @@
         account = '',
         available = false,
         historyList = [],
+        stats = {},
+        batchStart = 0,
+        waitingUntil = 0,
         busy = false,
         started = 0,
         ended = false,
@@ -704,12 +879,77 @@
         finish: '已完賽',
         awaiting_replay: '待核對回放',
         bound: 'Bound 停損',
+        topout: '頂出',
+        operation: '操作異常',
         preflight: '未開局',
         stop: '已中止',
         interrupted: '紀錄未結束',
         partial: '紀錄不完整',
       }
-      const names = { bc4: 'BC-4', flux: 'Flux', kite: 'Kite', tilt: 'Tilt' }
+      const names = {
+        bc4: 'BC-4',
+        flux: 'Flux',
+        kite: 'Kite',
+        tilt: 'Tilt',
+        wide: 'Wide',
+        pivot: 'Pivot',
+      }
+      for (const [id, name] of Object.entries(names)) $('scope').add(new Option(name, id))
+      const duration = (ms) =>
+        [Math.floor(ms / 3600000), Math.floor(ms / 60000) % 60, Math.floor(ms / 1000) % 60]
+          .map((n) => String(n).padStart(2, '0'))
+          .join(':')
+      function statistics() {
+        const s = stats[$('scope').value]
+        if (!s) return
+        $('summaryTime').textContent = '累計 ' + duration(s.runtimeMs)
+        $('best').hidden = !s.best?.replay
+        $('best').disabled = busy
+        $('best').onclick = () => call('replay', s.best.id).catch(error)
+        const metric = (name, value) => {
+          const div = document.createElement('div')
+          const label = document.createElement('small'),
+            num = document.createElement('b')
+          label.textContent = name
+          num.textContent = value
+          div.append(label, num)
+          return div
+        }
+        $('metrics').replaceChildren(
+          ...[
+            ['最佳顆數', s.best?.locked ?? '—'],
+            ['開局', s.starts],
+            ['完賽', s.finishes],
+            ['Bound 淘汰', s.bound],
+            ['頂出', s.topout],
+            ['操作異常局', s.operation],
+            ['平均 PPS', s.pps.toFixed(2)],
+            ['開局 / 小時', s.startsPerHour.toFixed(1)],
+            ['完賽 / 小時', s.finishesPerHour.toFixed(2)],
+            ['重新規劃', s.recovered],
+            ['待核對', s.pending],
+            ['其他中止', s.stopped],
+          ].map((x) => metric(...x)),
+        )
+        $('hits').replaceChildren(...Object.entries(s.hits).map(([n, c]) => metric('≤ ' + n, c)))
+        const hist = $('histogram')
+        hist.replaceChildren()
+        const peak = Math.max(1, ...Object.values(s.histogram))
+        for (const [n, count] of Object.entries(s.histogram)) {
+          const bar = metric(n, count)
+          bar.className = 'bin'
+          const rect = document.createElement('i')
+          rect.style.height = Math.max(3, Math.round((50 * count) / peak)) + 'px'
+          bar.append(bar.lastChild, rect, bar.firstChild)
+          bar.title = n + ' 顆 · ' + count + ' 次'
+          hist.append(bar)
+        }
+        if (!s.finishes) hist.textContent = '尚無已確認完賽。'
+      }
+      $('scope').onchange = () => {
+        statistics()
+        draw()
+      }
       function message(text, error = false) {
         $('message').textContent = text
         $('message').className = error ? 'error' : ''
@@ -723,29 +963,37 @@
         )
       }
       function renderMode() {
-        const warn = strategy !== 'flux' || $('bound').checked || +$('pps').value !== 2
+        const warn = ['wide', 'pivot', 'bc4'].includes(strategy)
         $('note').textContent =
           strategy === 'bc4'
             ? '決策較慢，實機未驗證，可能超時停機。'
             : warn
-              ? '這組設定尚未實機驗證。'
-              : '已有 2 PPS 上限的完賽紀錄。'
+              ? '已通過離線驗證，尚未連線驗收。'
+              : '速度為上限。異常時會先核對可見盤面。'
         $('note').classList.toggle('warning', warn)
         $('limit').disabled = !$('bound').checked
         const mode = $('mode').value
         const many = mode !== 'single'
         $('attempts').hidden = $('attempts').disabled = mode !== 'batch'
         $('limit').min = many ? 100 : 1
+        $('multi').hidden = !many
+        $('minutes').hidden = $('minutes').disabled = $('unit').hidden = mode !== 'time'
+        $('target').disabled = !many || !$('stopGoal').checked
+        $('restartRate').disabled = $('finishRate').disabled = !many
         $('seriesHint').textContent = many
-          ? 'Bound 無望時在原分頁按 F4。完賽、異常或挖不到首批 9 行就停止。'
+          ? mode === 'time'
+            ? '時間到後完成當局，不再開局。'
+            : '沿用分頁按 F4。完賽後仍可繼續。'
           : '自動核對專用帳號，只跑一局。'
-        $('start').textContent = mode === 'batch' ? '開始連跑' : many ? '持續挑戰至完賽' : '啟動一局'
-        $('start').disabled =
-          busy ||
-          !account ||
-          !available ||
-          (many && !$('bound').checked) ||
-          !$('settings').checkValidity()
+        $('start').textContent =
+          mode === 'batch'
+            ? '開始連跑'
+            : mode === 'time'
+              ? '開始計時挑戰'
+              : many
+                ? '開始持續挑戰'
+                : '啟動一局'
+        $('start').disabled = busy || !account || !available || !$('settings').checkValidity()
       }
       function setBusy(v) {
         busy = v
@@ -755,6 +1003,7 @@
         $('stop').disabled = false
         for (const id of ['login', 'verify', 'check']) $(id).disabled = v
         $('folder').disabled = v
+        $('best').disabled = v
         document.body.classList.toggle('live', v)
         for (const b of $('list').querySelectorAll('button')) b.disabled = v
         renderMode()
@@ -764,10 +1013,13 @@
         const mode = $('filter').value
         const rows = historyList.filter(
           (s) =>
-            mode === 'all' ||
-            (mode === 'replay'
-              ? s.replay
-              : ['preflight', 'stop', 'interrupted', 'partial'].includes(s.status)),
+            ($('scope').value === 'all' || $('scope').value === s.strategy) &&
+            (mode === 'all' ||
+              (mode === 'replay'
+                ? s.replay
+                : mode === 'stop'
+                  ? ['preflight', 'stop', 'interrupted', 'partial'].includes(s.status)
+                  : mode === (s.review ? 'finish' : s.status))),
         )
         $('count').textContent = rows.length + ' 筆'
         $('empty').hidden = !!rows.length
@@ -878,6 +1130,8 @@
         account = data.account
         available = data.ready
         historyList = data.history
+        stats = data.stats
+        statistics()
         displayAccount()
         draw()
       }
@@ -897,10 +1151,18 @@
       }
       setInterval(() => {
         if (started) clock(performance.now() - started)
+        if (batchStart) $('sessionTime').textContent = '本批 ' + duration(performance.now() - batchStart)
+        if (waitingUntil)
+          message(
+            '頻率保護中，約 ' +
+              Math.max(0, Math.ceil((waitingUntil - performance.now()) / 1000)) +
+              ' 秒後重開。Esc 可停止。',
+          )
       }, 100)
       window.receive = (e) => {
         switch (e.event) {
           case 'session':
+            waitingUntil = 0
             ended = claimed = false
             started = 0
             clock(0)
@@ -908,11 +1170,31 @@
             $('locked').textContent = $('keys').textContent = '0'
             $('rate').textContent = $('latency').textContent = '—'
             $('attempt').textContent =
-              e.attempts === 'goal' ? '第 ' + e.index + ' 局' : e.index + ' / ' + e.attempts + ' 局'
+              typeof e.attempts === 'string'
+                ? '第 ' + e.index + ' 局'
+                : e.index + ' / ' + e.attempts + ' 局'
             if (e.index > 1) {
               $('state').textContent = '準備重開'
-              message('Bound 已確認。沿用專用視窗，等待新局倒數。')
+              message('沿用專用視窗，等待新局倒數。')
             }
+            break
+          case 'series':
+            if (e.status === 'waiting') {
+              waitingUntil = performance.now() + e.delay
+              $('state').textContent = '等待重開'
+            } else {
+              waitingUntil = 0
+              message(e.reason, true)
+            }
+            break
+          case 'saved':
+            historyList.unshift(e.record)
+            stats = e.stats
+            statistics()
+            draw()
+            break
+          case 'recovery':
+            message('已確認方塊位置，改走能抵達原落點的路徑。')
             break
           case 'profile':
             $('state').textContent = '網站驗證'
@@ -948,12 +1230,18 @@
             started = 0
             $('state').textContent = statusText[e.status]
             if (e.keys != null) $('keys').textContent = e.keys
+            if (e.status === 'finish') {
+              progress(100)
+              $('locked').textContent = e.locked
+              if (Number.isFinite(e.pps)) $('rate').textContent = e.pps.toFixed(2)
+            }
             message(
-              e.status === 'bound'
-                ? e.remaining > 91 && e.attempts !== 1
-                  ? '過早停損，避免密集重開，已停止連跑。'
-                  : '本局無法達成顆數目標。'
-                : '已停止送鍵，正在查找官方 Replay。',
+              e.reason ||
+                (e.status === 'bound'
+                  ? '本局無法達成顆數目標。'
+                  : claimed
+                    ? '已儲存本局官方 Replay。'
+                    : '本局已結束。'),
             )
             break
           case 'replay':
@@ -961,12 +1249,14 @@
             message('已保存官方 Replay 連結。請在實戰紀錄中核對播放。')
             break
           case 'stop':
+            waitingUntil = 0
             ended = true
             started = 0
             $('state').textContent = '已中止'
             message(e.reason === 'emergency stop' ? '已緊急停止。' : e.reason, true)
             break
           case 'ended':
+            batchStart = waitingUntil = 0
             started = 0
             setBusy(false)
             if (!ended) {
@@ -993,12 +1283,18 @@
         $('slider').value = $('pps').value
         renderMode()
       }
-      for (const id of ['bound', 'limit', 'attempts', 'mode'])
-        $(id).oninput = () => {
-          if (id === 'mode' && $('mode').value !== 'single') $('bound').checked = true
-          if (id === 'bound' && !$('bound').checked) $('mode').value = 'single'
-          renderMode()
-        }
+      for (const id of [
+        'bound',
+        'limit',
+        'attempts',
+        'mode',
+        'target',
+        'stopGoal',
+        'minutes',
+        'restartRate',
+        'finishRate',
+      ])
+        $(id).oninput = renderMode
       $('filter').onchange = draw
       $('folder').onclick = () => call('folder').catch(error)
       for (const id of ['login', 'verify']) {
@@ -1056,8 +1352,19 @@
           bound: $('bound').checked ? +$('limit').value : null,
           confirmed: true,
           attempts:
-            $('mode').value === 'goal' ? 'goal' : $('mode').value === 'batch' ? +$('attempts').value : 1,
+            $('mode').value === 'time'
+              ? 'time'
+              : $('mode').value === 'goal'
+                ? 'goal'
+                : $('mode').value === 'batch'
+                  ? +$('attempts').value
+                  : 1,
+          minutes: $('mode').value === 'time' ? +$('minutes').value : null,
+          target: $('target').disabled ? null : +$('target').value,
+          rate: $('restartRate').disabled ? 6 : +$('restartRate').value,
+          finishRate: $('finishRate').disabled ? 6 : +$('finishRate').value,
         }
+        batchStart = performance.now()
         setBusy(true)
         ended = false
         claimed = false
@@ -1071,6 +1378,7 @@
         try {
           await call('start', data)
         } catch (e) {
+          batchStart = 0
           setBusy(false)
           $('state').textContent = '已中止'
           error(e)

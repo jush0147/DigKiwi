@@ -2,11 +2,41 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { runSeries, shouldRestart } from './series.mjs'
 import { launchArgs } from './desk.mjs'
-import { sameFootprintRotation } from './keyboard.mjs'
+import { sameFootprintRotation, canRestart } from './keyboard.mjs'
 import { translated } from './native.mjs'
+import { faultKind } from './recovery.mjs'
 import { move, plan, spawn, cells } from './physics.mjs'
 const settings = { strategy: 'kite', confirmed: true, bound: 175, pps: 4 }
 const loss = { status: 'bound', locked: 150, remaining: 26, upper: 25 }
+test('a changed overlay or unexpected countdown never authorizes F4', () => {
+  for (const s of ['', 'Finish!', 'GAME OVER', 'Top out.']) assert(canRestart(s))
+  for (const s of ['GO!', 'READY', 'Challenge', 'PAUSE', 'GAME OVER\nRetry?', null, undefined])
+    assert(!canRestart(s))
+})
+test('classify explicit topout and operation faults only, identity/guard/timeouts fail closed', () => {
+  assert.equal(faultKind(Error('topout')), 'topout')
+  for (const e of [
+    'blur',
+    'manual key or repeat',
+    'game tab changed',
+    'room or account changed',
+    'missing keydown',
+    'Windows canvas: obscured canvas',
+    'clock rollback',
+    'decision timeout',
+    'unexpected overlay: challenge',
+    'unknown fault',
+  ])
+    assert.equal(faultKind(Error(e)), 'fatal')
+  for (const e of [
+    'late visual acknowledgement',
+    'Hold mismatch',
+    'ground contact timeout',
+    'no safe route',
+    'unsupported pixel 12,124,172,255',
+  ])
+    assert.equal(faultKind(Error(e)), 'operation')
+})
 test('only a rigid translation of all three visible canvases may rebind the grid', () => {
   const a = {
     viewport: [900, 640],
@@ -30,60 +60,85 @@ test('only a rigid translation of all three visible canvases may rebind the grid
   b.parts.board.dx += 1
   assert(!translated(a, b))
 })
-test('single game by default, no series without Bound, no mixed CLI launch modes', () => {
+test('single, counted, timed and continuous modes keep Bound optional', () => {
   assert.equal(launchArgs(settings)[0], '--one-confirmed-game')
-  for (const attempts of [2, 5, 'goal']) {
-    const args = launchArgs({ ...settings, attempts })
+  for (const attempts of [2, 5, 'goal', 'time']) {
+    const args = launchArgs({
+      ...settings,
+      attempts,
+      bound: null,
+      minutes: attempts === 'time' ? 12 : null,
+      rate: 4,
+      target: 170,
+    })
     assert.deepEqual(args.slice(0, 2), ['--attempts', String(attempts)])
     assert(!args.includes('--one-confirmed-game'))
-    assert.throws(() => launchArgs({ ...settings, bound: null, attempts }))
+    assert(!args.includes('--bound'))
+    assert(args.includes('--target'))
   }
-  for (const attempts of [0, -2, 1.5, Infinity, NaN, '1', 'loop', null])
+  for (const attempts of [0, -2, 1.5, Infinity, NaN, '1', 'loop', null, 'time'])
     assert.throws(() => launchArgs({ ...settings, attempts }))
+  for (const opt of [{ minutes: -1 }, { rate: 0 }, { rate: 13 }, { finishRate: 0 }, { target: 99 }])
+    assert.throws(() => launchArgs({ ...settings, ...opt }))
 })
-test('only progressed, certified Bound may restart, never after success or uncertainty', () => {
-  const allowed = (result) => shouldRestart({ attempts: 'goal', bound: 175, index: 1, result })
-  assert(allowed(loss))
-  for (const changes of [
-    { status: 'finish' },
-    { status: 'awaiting_replay' },
-    { status: 'error' },
-    { status: 'stop' },
-    { remaining: 100, locked: 0 },
-    { locked: 4, remaining: 96 },
-    { upper: -1 },
-    { upper: 26 },
-    { remaining: 0 },
-    { locked: 176 },
-    { locked: NaN },
-    { locked: 0 },
-    { upper: undefined },
+const finish = { status: 'finish', remaining: 0, locked: 172 }
+test('early Bound, topout, ordinary finish and recoverable failures continue, target stops', () => {
+  const allowed = (result) =>
+    shouldRestart({ attempts: 'goal', bound: 175, index: 1, result, target: 170 })
+  for (const r of [
+    loss,
+    finish,
+    { status: 'operation' },
+    { status: 'topout' },
+    { ...loss, remaining: 100, locked: 0 },
   ])
-    assert(!allowed({ ...loss, ...changes }))
+    assert(allowed(r))
+  for (const r of [
+    { ...finish, locked: 170 },
+    { status: 'stop' },
+    { status: 'awaiting_replay' },
+    { ...loss, upper: 26 },
+    { status: 'error' },
+  ])
+    assert(!allowed(r))
 })
-test('series stops at selected attempts or first completion, abort and exception never retry', async () => {
-  for (const [attempts, end] of [
-    [1, 1],
-    [3, 3],
-    ['goal', 6],
-    [12, 6],
-  ]) {
-    const seen = []
-    const result = await runSeries({
-      attempts,
-      bound: 175,
-      signal: new AbortController().signal,
-      play: async (i) => {
-        seen.push(i)
-        return i === 6 ? { status: 'finish' } : loss
-      },
-    })
-    assert.equal(result.status, end === 6 ? 'finish' : 'bound')
-    assert.deepEqual(
-      seen,
-      Array.from({ length: end }, (_, i) => i + 1),
-    )
-  }
+test('time limit uses monotonic time, short runs are spaced and overruns do not bank credit', async () => {
+  let t = 0
+  const starts = []
+  const signal = new AbortController().signal
+  await runSeries({
+    attempts: 'time',
+    minutes: 1,
+    bound: 175,
+    signal,
+    now: () => t,
+    wait: async (ms) => {
+      t += ms
+    },
+    play: async (i) => {
+      starts.push(t)
+      t += i === 2 ? 19000 : 500
+      return loss
+    },
+  })
+  assert.deepEqual(starts, [0, 10000, 29000, 39000, 49000, 59000])
+})
+test('ordinary finishes can continue, submission budget and cancellation both stop new entries', async () => {
+  let t = 0,
+    calls = 0
+  await runSeries({
+    attempts: 'time',
+    minutes: 2,
+    finishRate: 2,
+    signal: new AbortController().signal,
+    now: () => t,
+    play: async () => {
+      calls++
+      t += 25000
+      return finish
+    },
+  })
+  assert.equal(calls, 2)
   for (const failure of ['abort', 'throw']) {
     const ac = new AbortController()
     let n = 0
@@ -101,6 +156,36 @@ test('series stops at selected attempts or first completion, abort and exception
       }),
     )
     assert.equal(n, 1)
+  }
+})
+test('stop repeated errors and keep bounded starts and target independent', async () => {
+  for (const [attempts, outcomes] of [
+    [1, [loss]],
+    [3, [loss, finish, loss]],
+    ['goal', [loss, finish, { ...finish, locked: 166 }]],
+    [
+      'goal',
+      [
+        { status: 'operation', reason: 'x' },
+        { status: 'operation', reason: 'x' },
+      ],
+    ],
+    ['goal', ['a', 'b', 'c'].map((reason) => ({ status: 'operation', reason }))],
+  ]) {
+    let t = 0,
+      calls = 0
+    await runSeries({
+      attempts,
+      bound: 175,
+      target: 167,
+      now: () => t,
+      signal: new AbortController().signal,
+      play: async () => {
+        t += 30000
+        return outcomes[calls++]
+      },
+    })
+    assert.equal(calls, outcomes.length)
   }
 })
 test('no generic acknowledgement for a held picture, lateral input or wrong kick', () => {

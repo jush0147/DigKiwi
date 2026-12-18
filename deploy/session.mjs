@@ -40,6 +40,19 @@ export class Session {
   get phase() {
     return this.#phase
   }
+  repair(sent, pose, suffix) {
+    assert(this.canvas && this.#phase === 'play' && this.#pending, 'no pending canvas input')
+    assert(
+      isDeepStrictEqual(sent, this.#pending.inputs.slice(0, sent.length)) && !sent.includes('HD'),
+      'repair prefix',
+    )
+    assert(suffix.length && !suffix.includes('Hold'), 'invalid repair')
+    const inputs = [...sent, ...suffix]
+    const landing = plan(this.#obs, { ...this.#decision, inputs }, pose, sent.length)
+    assert(isDeepStrictEqual(tbpMove(landing), this.#pending.action), 'repair changed landing')
+    this.#pending.inputs = inputs
+    return inputs
+  }
   close(reason = 'stopped') {
     if (this.done) return
     this.#phase = 'closed'

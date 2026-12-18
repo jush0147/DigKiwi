@@ -6,7 +6,7 @@ import { cpus } from 'node:os'
 import assert from 'node:assert/strict'
 import { binary, engine, strategies, root } from './engine.mjs'
 
-const dir = root + '/deploy/local'
+const dir = root + '/deploy/local/six-strategy'
 mkdirSync(dir, { recursive: true })
 const parse = (s) =>
   s
@@ -63,6 +63,7 @@ const report = {
   },
   reproduction: { ...end, keys, matched: turns.length },
   latency_ms: {},
+  commands: {},
 }
 console.log(report)
 const save = () => writeFileSync(dir + '/windows.json', JSON.stringify(report, null, 2) + '\n')
@@ -70,6 +71,7 @@ save()
 for (const strategy of strategies) {
   const bot = engine(strategy)
   const raw = []
+  report.commands[strategy] = []
   try {
     await bot.decide(turns[0].observation)
     for (const { observation: o, decision: d } of turns) {
@@ -77,6 +79,7 @@ for (const strategy of strategies) {
       const result = await bot.decide(o, 120000)
       raw.push(Number((performance.now() - start).toFixed(3)))
       assert.equal(result.action, 'play')
+      report.commands[strategy].push(result.inputs)
       if (strategy === 'flux') assert.deepEqual(result, d)
       if (raw.length % 20 === 0) console.log(strategy, raw.length)
     }

@@ -1,14 +1,16 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { existsSync, writeSync, readFileSync } from 'node:fs'
+import { existsSync, writeSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash, randomUUID } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { controller } from './keyboard.mjs'
 import { race } from './controller.mjs'
 import { binary, engine } from './engine.mjs'
 import { reserve } from './safety.mjs'
-import { runSeries, seriesOptions } from './series.mjs'
+import { runSeries, policy } from './series.mjs'
+import { faultKind } from './recovery.mjs'
+import { ReplayTracker, reconcile } from './result.mjs'
 import { openLog, closeLog, configuration, logDir, replayUrl } from './runtime.mjs'
 
 const { values: v } = parseArgs({
@@ -16,6 +18,10 @@ const { values: v } = parseArgs({
     'one-confirmed-game': { type: 'boolean' },
     engineering: { type: 'boolean' },
     attempts: { type: 'string' },
+    minutes: { type: 'string' },
+    target: { type: 'string' },
+    rate: { type: 'string' },
+    'finish-rate': { type: 'string' },
     strategy: { type: 'string', default: 'flux' },
     pps: { type: 'string', default: '2' },
     bound: { type: 'string' },
@@ -37,7 +43,16 @@ const strategy = v.strategy,
 configuration({ strategy, pps, bound })
 if (engineering)
   assert(strategy === 'flux' && pps === 2 && bound === null, 'wrong engineering configuration')
-const attempts = seriesOptions(v.attempts === 'goal' ? 'goal' : Number(v.attempts ?? 1), bound)
+const opts = policy({
+  attempts: ['goal', 'time'].includes(v.attempts) ? v.attempts : Number(v.attempts ?? 1),
+  bound,
+  minutes: v.minutes === undefined ? null : Number(v.minutes),
+  target: v.target === undefined ? null : Number(v.target),
+  rate: Number(v.rate ?? 6),
+  finishRate: Number(v['finish-rate'] ?? 6),
+})
+const { attempts } = opts
+assert(!v.attempts || attempts !== 1, 'use --one-confirmed-game for single entry')
 assert(existsSync(binary('sample')), '請先執行 deploy/build.ps1 建置 Windows 畫面取樣器。')
 const batch = randomUUID()
 let id, fd, started, index
@@ -60,6 +75,8 @@ function log(event, data) {
       'game',
       'replay',
       'stop',
+      'recovery',
+      'resample',
     ].includes(event)
   ) {
     // Only progress and results go to the launcher. No page handles, samples or decision inputs.
@@ -103,6 +120,23 @@ function log(event, data) {
 }
 let release, context, bot, io
 let finished = false
+const replays = new ReplayTracker()
+let waitStart
+function update(event, data) {
+  if (process.connected)
+    process.send({ event, id, ...data }, (e) => {
+      if (e) emergency()
+    })
+}
+async function visibleLinks(page) {
+  return (
+    await page.evaluate(() =>
+      [...document.querySelectorAll('a[href*="/replay/"]')]
+        .filter((a) => a.checkVisibility())
+        .map((a) => a.href),
+    )
+  ).filter(replayUrl)
+}
 async function collectResult(page) {
   // No game inputs after a potential last drop, even when its overlay was
   // unrecognised. Read only the visible stage and the site's replay links.
@@ -115,12 +149,12 @@ async function collectResult(page) {
         .map((a) => a.href),
       stage: document.getElementById('stage')?.innerText.slice(0, 400) ?? '',
     }))
-    const replay = links.find(replayUrl)
+    const replay = replays.take(links)
     if (i === 0 || replay || i === 34)
       log('result_view', { stage: stage.replaceAll(account, '[profile]') })
     if (replay) {
       log('replay', { replay })
-      return
+      return replay
     }
   }
 }
@@ -148,7 +182,9 @@ console.log(
   batch,
 )
 let page
-async function play(number) {
+async function play(number, entered) {
+  const waitMs = waitStart === undefined ? 0 : Math.max(0, performance.now() - waitStart)
+  waitStart = undefined
   index = number
   id = randomUUID()
   fd = openLog(logDir, id)
@@ -165,6 +201,7 @@ async function play(number) {
       batch,
       index,
       attempts,
+      options: opts,
       at: new Date().toISOString(),
       offline: false,
       engineering,
@@ -194,19 +231,23 @@ async function play(number) {
     })
     log('start', { mode: 'private-cheese-100', method: index === 1 ? 'single navigation' : 'F4' })
     abort.signal.throwIfAborted()
+    entered()
     if (index === 1) {
       await browser.standby(page)
       io = await controller(page, { url, account, log, signal: abort.signal, das: 133, native: true })
     }
     const first = await io.start(index > 1)
+    replays.remember(await visibleLinks(page))
     log('opening', { remaining: first.remaining, garbage_rows: first.garbage_rows })
-    const result = await race(io, bot, first, { pps, bound })
+    let result = await race(io, bot, first, { pps, bound })
     finished = ['finish', 'awaiting_replay'].includes(result.status)
-    log('game', result)
     if (finished) {
-      await collectResult(page)
-      console.log('Confirm playback separately on the official replay page.')
+      const replay = await collectResult(page)
+      result = reconcile(result, replay)
     }
+    if (result.status === 'finish' && result.elapsed_ms > 0)
+      result.pps = (result.locked * 1000) / result.elapsed_ms
+    log('game', result)
     return result
   } catch (e) {
     if (io) log('last_visible_centres', { sample: io.diagnostic() })
@@ -215,6 +256,17 @@ async function play(number) {
       : !account
         ? 'Dedicated account missing or invalid'
         : String(e.message).split('\n')[0].replaceAll(account, '[profile]').slice(0, 180)
+    const kind = faultKind(e)
+    if (!abort.signal.aborted && io && !possibleFinish && !finished && kind !== 'fatal') {
+      try {
+        await io.guard()
+        const result = { status: kind, reason }
+        log('game', result)
+        return result
+      } catch {
+        /* Never restart if we cannot prove the correct tab still owns focus. */
+      }
+    }
     log('stop', { reason })
     if (possibleFinish && !finished && !abort.signal.aborted && context?.pages().length === 1)
       await collectResult(context.pages()[0]).catch(() => {})
@@ -222,13 +274,26 @@ async function play(number) {
     return { status: 'error' }
   } finally {
     bot?.stop()
+    log('settled', { waitMs })
     closeLog(fd, release, Date.now(), finished || possibleFinish)
+    update('saved', {})
   }
 }
 try {
-  await runSeries({ attempts, bound, signal: abort.signal, play })
+  await runSeries({
+    ...opts,
+    signal: abort.signal,
+    play,
+    guard: () => io.guard(),
+    notify: (data) => {
+      if (data.status === 'waiting') waitStart = performance.now()
+      update('series', data)
+    },
+  })
 } catch (e) {
-  if (!abort.signal.aborted) throw e
+  update('stop', {
+    reason: abort.signal.aborted ? 'emergency stop' : '工作階段已停止，請確認焦點、專用視窗和本機紀錄。',
+  })
   process.exitCode = 1
 } finally {
   io?.close()
@@ -236,5 +301,13 @@ try {
     await context?.close()
   } finally {
     if (process.connected) process.disconnect()
+    // An interrupted inter-game wait has no following log to carry its
+    // duration. Keep a separate receipt without altering the saved game.
+    if (waitStart !== undefined && id)
+      writeFileSync(
+        join(logDir, id + '.jsonl.wait.json'),
+        JSON.stringify({ id, batch, waitMs: Math.max(0, performance.now() - waitStart) }) + '\n',
+        { flag: 'wx', flush: true },
+      )
   }
 }

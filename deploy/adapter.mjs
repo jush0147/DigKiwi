@@ -18,7 +18,7 @@ const { values: v } = parseArgs({
 })
 if (v.help || !v.stdio) {
   console.error(
-    'Offline only: node deploy/adapter.mjs --stdio [--strategy flux|kite|tilt|bc4] [--pps 2] [--bound 161]',
+    'Offline only: node deploy/adapter.mjs --stdio [--strategy flux|kite|tilt|wide|pivot|bc4] [--pps 2] [--bound 161]',
   )
   process.exit(0)
 }

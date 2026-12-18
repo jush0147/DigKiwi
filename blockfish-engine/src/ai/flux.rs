@@ -188,6 +188,8 @@ impl Piece {
 
 const GOAL: i32 = -1_000_000;
 pub(super) struct Search {
+    #[cfg(feature = "tail-train")]
+    teacher_depth: usize,
     shapes: [Piece; 7],
     beam: Vec<Node>,
     next: Vec<Node>,
@@ -239,6 +241,8 @@ impl Search {
         assert!(values.next().is_none());
         Self {
             shapes,
+            #[cfg(feature = "tail-train")]
+            teacher_depth: 0,
             weights,
             beam: vec![],
             next: vec![],
@@ -461,6 +465,10 @@ impl Search {
             hand: q[0],
             ..Default::default()
         });
+        #[cfg(feature = "tail-train")]
+        {
+            self.teacher_depth = 0;
+        }
         let mut exit = None;
         let mut best_exit = i32::MAX;
         let mut prev = vec![];
@@ -593,6 +601,10 @@ impl Search {
             }
             if self.beam.is_empty() {
                 break;
+            }
+            #[cfg(feature = "tail-train")]
+            {
+                self.teacher_depth = depth;
             }
             prev.extend_from_slice(&self.beam);
             if solved {

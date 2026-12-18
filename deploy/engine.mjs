@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 export const root = resolve(import.meta.dirname, '..')
 export const binary = (name) =>
   resolve(root, 'target/release/digkiwi-' + name + (process.platform === 'win32' ? '.exe' : ''))
-export const strategies = ['flux', 'kite', 'tilt', 'bc4']
+export const strategies = ['flux', 'kite', 'tilt', 'wide', 'pivot', 'bc4']
 const piece = (v) => typeof v === 'string' && /^[IJLOSTZ]$/.test(v)
 const int = (v, max, min = 0) => Number.isInteger(v) && v >= min && v <= max
 export function observation(o) {

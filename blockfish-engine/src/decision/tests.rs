@@ -155,3 +155,18 @@ fn bound_matches_explicit_best_case_bags() {
     }
     assert_eq!(checked, 28575);
 }
+
+#[cfg(feature = "slack-study")]
+#[test]
+fn study_arms_use_the_pilot_and_respect_bound() {
+    for arm in [
+        "wide", "deep", "tempo", "swift", "stride", "sail", "shield", "dart",
+    ] {
+        let mut engine = Engine::new(arm.parse().unwrap()).unwrap();
+        assert!(engine.pilot.is_some());
+        assert!(matches!(
+            engine.decide(&opening(), Some(Bound { target: 50 })),
+            Ok(Decision::Stop { .. })
+        ));
+    }
+}

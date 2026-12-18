@@ -2,7 +2,7 @@
 
 [Release overview](../README.md) · [Rust source](../blockfish-engine/src/decision.rs) · [Testing](testing.md)
 
-Use one request per **new spawn**, before movement or Hold. A request describes a nonterminal 100L Cheese Race with an empty deadline at spawn or a legally spawned piece. The simulator and the decision engine are separate. The host owns its clock, board capture and inputs. There is no client automation in this release.
+Use one request per **new spawn**, before movement or Hold. A request describes a nonterminal 100L Cheese Race with an empty deadline at spawn or a legally spawned piece. The simulator and the decision engine are separate. The host owns its clock, board capture and inputs. The optional Windows host is documented in the [deployment guide](../deploy/README.md).
 
 ## Build and run
 
@@ -11,6 +11,8 @@ From the repository root with a stable Rust toolchain, run this command on Linux
 ```sh
 cargo build --release --locked -p blockfish --features decision --bin digkiwi-decide
 ```
+
+For the [Windows challenge build](../deploy/CHALLENGE.md), run `deploy/build.ps1` or substitute `--features pivotal-study` in the command above. That build additionally supports `--strategy wide` and `--strategy pivot` with the same seven-field input contract. The simulator needs `--features pivotal-study,block-stacker`. Rebuilding with only `decision` replaces the local executable with the four-strategy build.
 
 The executable embeds both models. It reads UTF-8 JSON Lines on stdin and flushes one JSON response per line on stdout. Start a long-lived process with `--strategy bc4|flux|kite|tilt` and optionally `--bound 161`. Omit both flags for BC-4 without early stopping. Use `--version` to identify the executable. On Windows, for example, run this from PowerShell.
 

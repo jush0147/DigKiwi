@@ -66,7 +66,7 @@ function setup() {
   return { services, commands, launched, opened, id }
 }
 test('explicitly armed single-game arguments, four strategies, PPS and Bound validation', () => {
-  for (const strategy of ['bc4', 'flux', 'kite', 'tilt'])
+  for (const strategy of ['bc4', 'flux', 'kite', 'tilt', 'wide', 'pivot'])
     for (const pps of [0.25, 2, 4]) {
       assert.deepEqual(launchArgs({ ...options, strategy, pps }), [
         '--one-confirmed-game',
@@ -228,7 +228,7 @@ test('offline Chrome launcher: configure, filter, open, live stats, emergency an
     await page.waitForFunction(() => document.getElementById('message').textContent.includes('回放視窗'))
     assert.equal(opened.length, 1)
     await page.selectOption('#mode', 'batch')
-    assert(await page.isChecked('#bound'))
+    assert(!(await page.isChecked('#bound')))
     assert(await page.isVisible('#attempts'))
     await page.focus('#attempts')
     await page.keyboard.press('Enter')
@@ -237,8 +237,15 @@ test('offline Chrome launcher: configure, filter, open, live stats, emergency an
     assert(await page.isDisabled('#start'))
     await page.selectOption('#mode', 'goal')
     assert(await page.isEnabled('#start'))
-    await page.uncheck('#bound')
-    assert.equal(await page.inputValue('#mode'), 'single')
+    await page.selectOption('#mode', 'time')
+    assert(await page.isVisible('#minutes'))
+    await page.check('#stopGoal')
+    await page.fill('#target', '168')
+    await page.click('[data-s=wide]')
+    await page.click('[data-s=pivot]')
+    assert.equal(await page.locator('[data-s]').count(), 6)
+    await page.uncheck('#stopGoal')
+    await page.selectOption('#mode', 'single')
     await page.click('#verify')
     await page.waitForFunction(() =>
       document.querySelector('#message').textContent.includes('Hidden account'),
@@ -308,6 +315,8 @@ test('offline Chrome launcher: configure, filter, open, live stats, emergency an
     assert.deepEqual(launched[1].args.slice(0, 2), ['--attempts', '3'])
     launched[1].child.emit('message', { event: 'session', index: 2, attempts: 3 })
     await page.waitForFunction(() => document.getElementById('attempt').textContent === '2 / 3 局')
+    if (process.env.DIGKIWI_BATCH_PREVIEW)
+      await page.screenshot({ path: process.env.DIGKIWI_BATCH_PREVIEW, fullPage: true })
     assert.equal(await page.innerText('#locked'), '0')
     launched[1].child.emit('message', { event: 'game', status: 'bound', remaining: 12, attempts: 3 })
     launched[1].child.emit('exit', 0)

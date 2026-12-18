@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { chromium } from 'playwright-core'
 import { controller } from './keyboard.mjs'
 import { race } from './controller.mjs'
-import { engine, binary } from './engine.mjs'
+import { engine, binary, strategies } from './engine.mjs'
 import { move, spawn, cells, drop, afterHold } from './physics.mjs'
 import { palette, readSpawn } from './vision.mjs'
 function picture(board, pose = spawn(board.rows, board.current)) {
@@ -25,18 +25,31 @@ function picture(board, pose = spawn(board.rows, board.current)) {
   return { marks, remaining: board.remaining }
 }
 
+const strategy = process.argv[3] ?? 'flux'
+assert(strategies.includes(strategy))
+const prefix = process.argv.includes('--prefix')
+const n = prefix ? 25 : 159
 const turns = execFileSync(
   binary('play'),
-  ['--strategy', 'flux', '--uniform', '--seed', '15818451016100473251', '--trace'],
+  [
+    '--strategy',
+    strategy,
+    '--uniform',
+    '--seed',
+    '15818451016100473251',
+    '--trace',
+    ...(prefix ? ['--limit', String(n + 1)] : []),
+  ],
   { encoding: 'utf8', windowsHide: true },
 )
   .trim()
   .split(/\r?\n/)
   .map(JSON.parse)
-assert.equal(turns.pop().pieces, 159)
+assert.equal(turns.pop().pieces, prefix ? n + 1 : n)
 const frames = [picture(turns[0].observation)],
   commands = []
 for (const [i, { observation: o, decision: d }] of turns.entries()) {
+  if (i === n) break
   let p = spawn(o.rows, o.current),
     hold = o.hold,
     next = o.next
@@ -69,7 +82,7 @@ for (const [i, { observation: o, decision: d }] of turns.entries()) {
     )
   }
 }
-const headless = false
+const headless = prefix
 const b = await chromium.launch({
   channel: 'chrome',
   headless,
@@ -83,7 +96,7 @@ try {
     '<style>body{background:black;color:white;margin:0;height:1600px}#stage{display:flex;gap:12px;margin:110px auto 0;width:392px}canvas{display:block}section{position:relative}section canvas+canvas{position:absolute;top:0;left:0}</style><nav><span class="umd-uname">offline</span></nav><div id="ch1"><a href="/u/offline">offline</a> your private room • OFFLINE DISPLAY TEST • 159 PIECES</div><div id="lrem">100</div><div id="stage"></div>',
   )
   await page.evaluate(
-    ({ frames, palette, commands }) => {
+    ({ frames, palette, commands, prefix }) => {
       const layers = {}
       for (const [key, id, w, h] of [
         ['hold', 'holdCanvas', 4, 4],
@@ -92,12 +105,12 @@ try {
       ]) {
         const group = document.createElement('section')
         document.getElementById('stage').append(group)
-        for (const visible of [true, false]) {
+        for (const visible of prefix ? [true] : [true, false]) {
           const c = document.createElement('canvas')
           c.width = w * 20
           c.height = h * 20
           if (visible) layers[key] = c.getContext('2d')
-          else c.id = id
+          if (!visible || prefix) c.id = id
           group.append(c)
         }
       }
@@ -136,10 +149,10 @@ try {
         if (commands[i] !== e.code) return
         i++
         show()
-        if (i === commands.length) caption.textContent = 'FINISH!'
+        if (!prefix && i === commands.length) caption.textContent = 'FINISH!'
       })
     },
-    { frames, palette, commands },
+    { frames, palette, commands, prefix },
   )
   await page.locator('#myCanvas').evaluate((el) => el.scrollIntoView({ block: 'center' }))
   const log = [],
@@ -151,7 +164,7 @@ try {
     signal,
     log: record,
     das: 133,
-    native: true,
+    native: !prefix,
   })
   try {
     const first = await io.start()
@@ -161,24 +174,47 @@ try {
     assert.equal(await page.evaluate(() => window.restarts), 1)
     assert.deepEqual(readSpawn(second).o, turns[0].observation)
     const pps = Number(process.argv[2] ?? 4)
-    const res = await race(io, engine('flux'), second, { pps })
+    const bot = engine(strategy)
+    const done = Error('end of prefix')
+    const start = performance.now()
+    let res
+    try {
+      res = await race(
+        io,
+        {
+          decide(o, ms) {
+            if (prefix && o.locked === n) throw done
+            return bot.decide(o, ms)
+          },
+          stop: () => bot.stop(),
+        },
+        second,
+        { pps },
+      )
+    } catch (e) {
+      if (e !== done) throw e
+      const lock = log.findLast((e) => e.event === 'lock')
+      assert.equal(lock.locked, n)
+      res = { status: 'prefix', locked: n, keys: lock.keys, elapsed_ms: performance.now() - start }
+    }
     const hd = log.filter((e) => e.event === 'input' && e.key === 'HD')
     const gaps = hd.slice(1).map((e, i) => e.at - hd[i].at)
-    assert.equal(res.keys, 729)
-    assert.equal(res.status, 'finish')
+    assert.equal(res.keys, prefix ? commands.length : 729)
+    assert.equal(res.status, prefix ? 'prefix' : 'finish')
     assert(Math.min(...gaps) >= 1000 / pps)
     console.log(
       JSON.stringify({
         offline: true,
+        strategy,
         synthetic: true,
         restarts: 1,
         ...res,
-        pps: 159000 / res.elapsed_ms,
+        pps: (n * 1000) / res.elapsed_ms,
         minGap: Math.min(...gaps),
         keyP50: log
           .filter((e) => e.event === 'key_ack')
           .map((e) => e.elapsed_ms)
-          .sort((a, b) => a - b)[285],
+          .sort((a, b) => a - b)[Math.floor((res.keys - n) / 2)],
       }),
     )
   } catch (e) {

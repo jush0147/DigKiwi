@@ -6,12 +6,13 @@ import { configuration, logDir, replayUrl, sessionName, validAccount, origin } f
 import { binary } from './engine.mjs'
 import { createHash } from 'node:crypto'
 import { checkOnly, profileUrl } from './profile.mjs'
-import { seriesOptions } from './series.mjs'
+import { policy } from './series.mjs'
+import { archive } from './stats.mjs'
 
 export function launchArgs(input) {
-  assert(input?.confirmed === true, '請先確認本次單局授權。')
+  assert(input?.confirmed === true, '請由控制台啟動挑戰。')
   const { strategy, pps, bound } = configuration(input)
-  const attempts = seriesOptions(input.attempts, bound)
+  const { attempts, minutes, target, rate, finishRate } = policy(input)
   return [
     ...(attempts === 1 ? ['--one-confirmed-game'] : ['--attempts', String(attempts)]),
     '--strategy',
@@ -19,6 +20,10 @@ export function launchArgs(input) {
     '--pps',
     String(pps),
     ...(bound === null ? [] : ['--bound', String(bound)]),
+    ...(minutes === null ? [] : ['--minutes', String(minutes)]),
+    ...(target === null ? [] : ['--target', String(target)]),
+    ...(rate === 6 ? [] : ['--rate', String(rate)]),
+    ...(finishRate === 6 ? [] : ['--finish-rate', String(finishRate)]),
   ]
 }
 function readAccount(dir) {
@@ -79,8 +84,12 @@ export function summarize(file, id) {
     replay: null,
     reason: '',
     ms: 0,
+    entered: false,
+    runMs: 0,
+    recoveries: 0,
   }
   let base,
+    batch,
     entered = false,
     terminal = false
   for (const [i, line] of lines.entries()) {
@@ -95,9 +104,17 @@ export function summarize(file, id) {
     }
     if (!i) {
       if (e.event !== 'session' || e.id !== id || e.offline !== false) return null
+      batch = e.batch
       Object.assign(s, { at: e.at, strategy: e.strategy, cap: e.pps, bound: e.bound })
     }
+    if (Number.isFinite(e.ms)) s.runMs = Math.max(s.runMs, e.ms)
     switch (e.event) {
+      case 'recovery':
+        s.recoveries++
+        break
+      case 'settled':
+        if (Number.isFinite(e.waitMs) && e.waitMs > 0) s.runMs += e.waitMs
+        break
       case 'start':
         entered = true
         break
@@ -123,15 +140,48 @@ export function summarize(file, id) {
         s.reason = String(e.reason ?? '').slice(0, 160)
         break
       case 'game':
-        s.status = ['finish', 'bound', 'awaiting_replay'].includes(e.status) ? e.status : 'interrupted'
+        s.status = ['finish', 'bound', 'awaiting_replay', 'operation', 'topout'].includes(e.status)
+          ? e.status
+          : 'interrupted'
+        if (e.reason) s.reason = String(e.reason).slice(0, 160)
+        if (e.elapsed_ms > 0) s.playMs = e.elapsed_ms
+        if (
+          e.status === 'finish' &&
+          e.remaining === 0 &&
+          Number.isSafeInteger(e.locked) &&
+          e.locked >= 100
+        ) {
+          s.locked = e.locked
+          s.cleared = 100
+          if (e.elapsed_ms > 0) s.pps = (e.locked * 1000) / e.elapsed_ms
+        }
         break
       case 'replay':
         s.replay = replayUrl(e.replay)
         break
     }
-    if (base !== undefined && ['input', 'lock', 'game'].includes(e.event))
+    if (base !== undefined && ['input', 'lock', 'game', 'stop'].includes(e.event))
       s.ms = Math.max(0, e.ms - base)
   }
+  if (s.playMs) s.ms = s.playMs
+  const waiting = file + '.wait.json'
+  if (sessionName.test(batch) && existsSync(waiting) && lstatSync(waiting).isFile()) {
+    try {
+      const r = JSON.parse(readFileSync(waiting, 'utf8'))
+      if (r.id === id && r.batch === batch && Number.isFinite(r.waitMs) && r.waitMs > 0)
+        s.runMs += r.waitMs
+    } catch {
+      // A partial wait receipt cannot invalidate the underlying game.
+    }
+  }
+  s.entered = entered || s.keys > 0 || s.locked > 0
+  if (
+    s.status === 'stop' &&
+    /^(ground contact timeout|late visual acknowledgement|no visual acknowledgement|unsupported pixel|layout changed|changed while sampling|opening timeout)/i.test(
+      s.reason,
+    )
+  )
+    s.status = 'operation'
   // Optional evidence from a separately reviewed playback, never passed to
   // a running session. Only associate it with the exact original log.
   const receipt = file + '.review.json'
@@ -185,6 +235,15 @@ export function turnDetails(file) {
       case 'input':
         t.inputs.push(row.key)
         break
+      case 'recovery':
+      case 'resample':
+        ;(t.checks ??= []).push({
+          event: row.event,
+          reason: row.reason,
+          pose: row.pose,
+          suffix: row.suffix,
+        })
+        break
       case 'key_ack':
         t.confirmed.push(row.pose)
         break
@@ -199,7 +258,9 @@ export function turnDetails(file) {
         t.reason = row.reason
         break
       case 'game':
-        if (row.status !== 'finish') t.outcome = row.status
+        if (row.status === 'finish') t.outcome = '完賽'
+        else t.outcome = row.status
+        if (row.reason) t.reason = row.reason
         break
     }
   }
@@ -222,6 +283,7 @@ export class Desk {
     this.open = open
     this.check = check
     this.onUpdate = onUpdate
+    this.history = new Map()
     mkdirSync(dir, { recursive: true })
   }
   get active() {
@@ -245,11 +307,13 @@ export class Desk {
     this.stop()
   }
   records() {
-    return readdirSync(this.dir, { withFileTypes: true })
+    const rows = readdirSync(this.dir, { withFileTypes: true })
       .filter((f) => f.isFile() && f.name.endsWith('.jsonl') && sessionName.test(f.name.slice(0, -6)))
       .map((f) => summarize(join(this.dir, f.name), f.name.slice(0, -6)))
       .filter(Boolean)
       .sort((a, b) => String(b.at).localeCompare(String(a.at)))
+    this.history = new Map(rows.map((r) => [r.id, r]))
+    return rows
   }
   async dispatch(action, data) {
     assert(!this.#closed, '已關閉')
@@ -259,12 +323,15 @@ export class Desk {
     }
     assert(!this.active, '請先停止目前對局。')
     const dir = this.dir
-    if (action === 'init')
+    if (action === 'init') {
+      const history = this.records()
       return {
         account: readAccount(dir),
         ready: existsSync(binary('decide')) && existsSync(binary('sample')),
-        history: this.records(),
+        history,
+        stats: archive(dir, history),
       }
+    }
     if (action === 'profile') {
       assert(validAccount(data), '請輸入專用帳號名稱。')
       writeFileSync(join(dir, 'account.txt'), data + '\n', { flag: 'wx', flush: true })
@@ -297,7 +364,12 @@ export class Desk {
       assert(lstatSync(file).isFile(), '無效的紀錄。')
       const entry = summarize(file, data)
       assert(entry, '無此實戰紀錄。')
-      if (action === 'details') return { entry, turns: turnDetails(file) }
+      if (action === 'details') {
+        const turns = turnDetails(file)
+        if (entry.review && turns.length === entry.review.locked)
+          turns.at(-1).outcome = '官方回放已核對完賽'
+        return { entry, turns }
+      }
       if (action === 'log') return this.open('log', file)
       assert(entry.replay, '尚未取得官方 Replay。')
       return this.open('replay', entry.replay)
@@ -315,6 +387,22 @@ export class Desk {
       if (!this.#closed) this.onUpdate({ event: 'ended', code })
     }
     child.on('message', (msg) => {
+      if (this.#child === child && !this.#closed && msg.event === 'saved' && sessionName.test(msg.id)) {
+        try {
+          const row = summarize(join(dir, msg.id + '.jsonl'), msg.id)
+          assert(row)
+          this.history.set(row.id, row)
+          this.onUpdate({
+            event: 'saved',
+            record: row,
+            stats: archive(dir, [...this.history.values()].reverse()),
+          })
+        } catch {
+          this.onUpdate({ event: 'stop', reason: '紀錄保存失敗，已停止挑戰。' })
+          this.stop()
+        }
+        return
+      }
       if (this.#child === child && !this.#closed) this.onUpdate(msg)
     })
     child.once('error', (err) => {

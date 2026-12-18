@@ -40,6 +40,44 @@ try {
       for (const name of ['board', 'hold', 'next'])
         assert.deepEqual(s[name], direct[name], name + ' centres')
     }
+    if (process.argv.includes('--monitor')) {
+      // No power, focus or keyboard commands. Compare a changing cell with
+      // the foreground desktop to catch black screens *and* stale frames.
+      const start = performance.now()
+      let checked = 0
+      console.log('30 s offline desktop check. Keep this local window focused.')
+      while (performance.now() - start < 30000) {
+        const t = performance.now()
+        await page.evaluate(
+          (color) => {
+            const c = document.getElementById('myCanvas').getContext('2d')
+            c.fillStyle = 'rgb(' + color.join(',') + ')'
+            c.fillRect(0, 0, 19, 19)
+          },
+          Object.values(palette)[1 + (checked % 2)],
+        )
+        await page.waitForTimeout(300)
+        const expected = await page.evaluate(pixels)
+        const frame = await sample()
+        assert(await page.evaluate(() => document.hasFocus() && !document.hidden), 'lost focus')
+        for (const name of ['board', 'hold', 'next'])
+          assert.deepEqual(
+            frame[name],
+            expected[name],
+            'stale or changed ' + name + ' at sample ' + checked,
+          )
+        assert(performance.now() - t < 1500, 'desktop sampling suspended')
+        checked++
+      }
+      assert(checked >= 20, 'insufficient samples')
+      console.log('Changing frames matched:', checked, 'Display power state was not measured.')
+      // Restore the original colour for the layout checks below.
+      await page.evaluate((color) => {
+        const c = document.getElementById('myCanvas').getContext('2d')
+        c.fillStyle = 'rgb(' + color.join(',') + ')'
+        c.fillRect(0, 0, 19, 19)
+      }, Object.values(palette)[0])
+    }
     await page.locator('#stage').evaluate((el) => {
       el.style.transform = 'translateY(12px)'
     })

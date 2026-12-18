@@ -7,6 +7,7 @@ import { compositor } from './composite.mjs'
 import { windowsSampler } from './native.mjs'
 import { cells, move } from './physics.mjs'
 import { isDeepStrictEqual } from 'node:util'
+import { transient } from './recovery.mjs'
 
 const keys = {
   Left: 'ArrowLeft',
@@ -23,6 +24,10 @@ export function victory(caption) {
     typeof caption === 'string' &&
     /^(?:finish(?:ed)?|complete(?:d)?|success|congratulations)[!.]*$/i.test(caption.trim())
   )
+}
+export const topout = (caption) => /^(game over|top out|topped out)[!.]*$/i.test(caption)
+export function canRestart(caption) {
+  return caption === '' || victory(caption) || topout(caption)
 }
 export function validTransition(before, after, last) {
   if (last && [1, 0, null].includes(before.remaining) && [null, 0].includes(after.remaining))
@@ -92,16 +97,28 @@ export async function controller(page, { url, account, log, signal, das, native 
     return lastSample
   }
   const read = async () => {
-    const raw = await capture()
-    assert(!raw.caption, 'unexpected overlay: ' + raw.caption.slice(0, 50))
-    return decode(raw, raw.remaining)
+    for (let i = 0; ; i++) {
+      try {
+        const raw = await capture()
+        if (topout(raw.caption)) throw Error('topout')
+        assert(!raw.caption, 'unexpected overlay: ' + raw.caption.slice(0, 50))
+        return decode(raw, raw.remaining)
+      } catch (e) {
+        if (i >= 2 || !transient(e)) throw e
+        log('resample', { reason: e.message.split('\n')[0] })
+        await sleep(16)
+      }
+    }
   }
   let started = false
   async function start(restart = false) {
     assert(!started, 'already started')
     started = true
-    // Only the batch driver can request a restart after a certified Bound.
+    // Only the batch driver can authorize one restart after a classified game result.
     if (restart) {
+      await check()
+      const { caption } = await page.evaluate(pixels, true)
+      assert(canRestart(caption), 'unexpected overlay before restart')
       await check('F4')
       await page.keyboard.press('F4')
       await check()
@@ -188,6 +205,7 @@ export async function controller(page, { url, account, log, signal, das, native 
     do {
       if (!presented) await sleep(12)
       const raw = await capture(key === 'HD', last)
+      if (topout(raw.caption)) throw Error('topout')
       if (last) {
         const greyRows = terminalRows(raw)
         if (greyRows) return { remaining: raw.remaining, greyRows }
@@ -224,6 +242,7 @@ export async function controller(page, { url, account, log, signal, das, native 
   }
   return {
     guard: check,
+    recover: true,
     now,
     sleep,
     log,
