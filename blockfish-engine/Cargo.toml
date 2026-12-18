@@ -43,6 +43,7 @@ required-features = ["decision", "block-stacker"]
 [features]
 # Portable policy API. Historical profiling and research runners are opt-in.
 decision = []
+slack-study = ["decision"]
 research-tools = ["block-stacker"]
 flux = ["decision", "block-stacker", "zero-profile"]
 bounded = ["flux"]

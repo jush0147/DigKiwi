@@ -20,6 +20,22 @@ pub enum Strategy {
     Flux,
     Kite,
     Tilt,
+    #[cfg(feature = "slack-study")]
+    Shield,
+    #[cfg(feature = "slack-study")]
+    Dart,
+    #[cfg(feature = "slack-study")]
+    Sail,
+    #[cfg(feature = "slack-study")]
+    Swift,
+    #[cfg(feature = "slack-study")]
+    Stride,
+    #[cfg(feature = "slack-study")]
+    Tempo,
+    #[cfg(feature = "slack-study")]
+    Deep,
+    #[cfg(feature = "slack-study")]
+    Wide,
 }
 
 impl FromStr for Strategy {
@@ -30,6 +46,22 @@ impl FromStr for Strategy {
             "flux" => Ok(Self::Flux),
             "kite" => Ok(Self::Kite),
             "tilt" => Ok(Self::Tilt),
+            #[cfg(feature = "slack-study")]
+            "wide" => Ok(Self::Wide),
+            #[cfg(feature = "slack-study")]
+            "deep" => Ok(Self::Deep),
+            #[cfg(feature = "slack-study")]
+            "tempo" => Ok(Self::Tempo),
+            #[cfg(feature = "slack-study")]
+            "stride" => Ok(Self::Stride),
+            #[cfg(feature = "slack-study")]
+            "swift" => Ok(Self::Swift),
+            #[cfg(feature = "slack-study")]
+            "sail" => Ok(Self::Sail),
+            #[cfg(feature = "slack-study")]
+            "dart" => Ok(Self::Dart),
+            #[cfg(feature = "slack-study")]
+            "shield" => Ok(Self::Shield),
             _ => Err("expected bc4, flux, kite or tilt"),
         }
     }
@@ -145,7 +177,7 @@ impl Bound {
 
 // At most B+1 source pieces can contribute to B locks. Allow non-O pieces
 // first in each unseen bag and at most one garbage clear per non-O lock.
-fn supply(left: usize, source: impl Iterator<Item = char>, mask: u8) -> usize {
+pub(crate) fn supply(left: usize, source: impl Iterator<Item = char>, mask: u8) -> usize {
     let mut unknown = left + 1;
     let mut usable = 0;
     for c in source.take(left + 1) {
@@ -223,7 +255,9 @@ impl Engine {
         }
         let pilot = match strategy {
             Strategy::Kite | Strategy::Tilt => Some(Pilot::new(strategy == Strategy::Tilt)),
-            _ => None,
+            Strategy::Bc4 | Strategy::Flux => None,
+            #[cfg(feature = "slack-study")]
+            _ => Some(Pilot::study(strategy)),
         };
         Ok(Self { ai, pilot })
     }
