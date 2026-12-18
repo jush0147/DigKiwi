@@ -48,6 +48,7 @@ tail-study = ["slack-study"]
 tail-train = ["tail-study"]
 pivotal-study = ["tail-study"]
 pivotal-audit = ["pivotal-study"]
+reach-study = ["pivotal-study"]
 research-tools = ["block-stacker"]
 flux = ["decision", "block-stacker", "zero-profile"]
 bounded = ["flux"]
@@ -290,3 +291,11 @@ required-features = ["pivotal-study", "block-stacker", "zero-profile"]
 [[example]]
 name = "paired_continue"
 required-features = ["pivotal-study", "block-stacker"]
+
+[[example]]
+name = "reach_features"
+required-features = ["reach-study"]
+
+[[example]]
+name = "reach_fork"
+required-features = ["reach-study", "block-stacker"]

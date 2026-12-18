@@ -2,6 +2,8 @@
 //! Stacker, the environment RNG, game IDs or the benchmark's draw stream.
 #[cfg(feature = "pivotal-study")]
 mod pivotal;
+#[cfg(feature = "reach-study")]
+pub mod reach;
 #[cfg(feature = "slack-study")]
 mod shield;
 #[cfg(feature = "tail-study")]
@@ -284,8 +286,16 @@ impl Pilot {
             width = width.max(192);
             horizon = 12;
         }
+        #[cfg(feature = "reach-study")]
+        let plan_kind = if self.study == Some(Strategy::Reach) {
+            Some(Strategy::Pivot)
+        } else {
+            self.study
+        };
+        #[cfg(all(feature = "slack-study", not(feature = "reach-study")))]
+        let plan_kind = self.study;
         #[cfg(feature = "slack-study")]
-        match self.study {
+        match plan_kind {
             #[cfg(feature = "tail-study")]
             Some(Strategy::Span) => {
                 w = w.max(1152);
@@ -368,7 +378,7 @@ impl Pilot {
         if rem > 18
             && !prefix.is_empty()
             && matches!(
-                self.study,
+                plan_kind,
                 Some(Strategy::Pivot | Strategy::Blend | Strategy::Haste)
             )
         {
@@ -385,6 +395,8 @@ impl Pilot {
                 mask,
                 &holes,
                 rng,
+                #[cfg(feature = "reach-study")]
+                locks,
             );
         }
         let mut layer = vec![];

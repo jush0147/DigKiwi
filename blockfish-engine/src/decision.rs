@@ -24,6 +24,8 @@ pub enum Strategy {
     Haste,
     #[cfg(feature = "pivotal-study")]
     Pivot,
+    #[cfg(feature = "reach-study")]
+    Reach,
     #[cfg(feature = "pivotal-study")]
     Blend,
     #[cfg(feature = "tail-study")]
@@ -66,6 +68,8 @@ impl FromStr for Strategy {
             "haste" => Ok(Self::Haste),
             #[cfg(feature = "pivotal-study")]
             "pivot" => Ok(Self::Pivot),
+            #[cfg(feature = "reach-study")]
+            "reach" => Ok(Self::Reach),
             #[cfg(feature = "pivotal-study")]
             "blend" => Ok(Self::Blend),
             #[cfg(feature = "slack-study")]

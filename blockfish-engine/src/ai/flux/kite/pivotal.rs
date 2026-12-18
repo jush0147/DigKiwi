@@ -284,6 +284,7 @@ impl Pilot {
         mask: u8,
         holes: &[u64; 20],
         mut rng: u64,
+        #[cfg(feature = "reach-study")] locks: usize,
     ) -> Option<(FastPlace, Vec<Input>, i32, usize)> {
         let mut seen = 0;
         let mut roots = vec![];
@@ -355,6 +356,24 @@ impl Pilot {
             }
         }
         self.allocation[0] = stage;
+        #[cfg(feature = "reach-study")]
+        if self.study == Some(Strategy::Reach)
+            && s.hold.is_some()
+            && r.order.len() >= 2
+            && self.compare_reach(
+                [first[r.order[0]], first[r.order[1]]],
+                cap,
+                holes,
+                g,
+                known,
+                mask,
+                rem,
+                161usize.saturating_sub(locks),
+                r.gap,
+            )
+        {
+            r.order.swap(0, 1);
+        }
         // Only the offline probe asks for the runner-up. Do not spend
         // extra pathfinding work or retain input sequences in play builds.
         #[cfg(feature = "pivotal-audit")]
