@@ -64,7 +64,10 @@ def run(folder):
         summary["arms"][arm] = result
     # Supplementary cost of reserving a whole second path after a safe stop.
     for arm, games in data.items():
-        if all(g["status"] == "limit" and len(g["moves"]) == 161 for g in games):
+        # A truncated second game with a static error is unavailable in every
+        # scenario. needed() explicitly counts that pair and gives it no credit.
+        if all((g["status"] == "limit" and len(g["moves"]) == 161) or
+               (g["i"] % 2 == 1 and any(m[9] for m in g["moves"])) for g in games):
             summary["arms"][arm]["budget"] = {
                 k: needed(games, rule, Clock(seconds=600, **opts))
                 for k, rule, opts in [
@@ -72,10 +75,16 @@ def run(folder):
                     ("slow_cpu", "gate", dict(speed=5.4)), ("fast_cpu", "gate", dict(speed=1.23)),
                     ("faster_keys", "gate", dict(key=52.41)), ("2pps", "gate", dict(pps=2))
                 ]}
+    # Time accounting only. Interleave two archived policies in draw order,
+    # with no peek at either game to choose the pairing.
+    summary["mixed_cost"] = {}
+    for first, second in [("kite","wide"), ("wide","kite")]:
+        games = [data[first if i%2 == 0 else second][i] for i in range(SIZES["kite"])]
+        summary["mixed_cost"][first+"-"+second] = needed(games, "gate", Clock(seconds=600))
     detailed = []
     for scenario in ("main", "2pps", "five_minutes", "slow_cpu", "fast_cpu", "slow_input",
-                     "30s_setup", "original_paths"):
-        clock = report.CLOCKS[scenario]
+                     "30s_setup", "original_paths", "uncensored_time"):
+        clock = Clock(seconds=600) if scenario == "uncensored_time" else report.CLOCKS[scenario]
         stats = {}
         for arm, games in data.items():
             stats[arm] = {}

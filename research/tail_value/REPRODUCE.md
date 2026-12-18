@@ -12,20 +12,21 @@ W=$(mktemp -d)
 D="$W/data"
 cp -r "$R/results" "$D"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=3 MKL_NUM_THREADS=1
-export MPLCONFIGDIR="$W/mpl"
+export MPLCONFIGDIR="$W/mpl" XDG_CACHE_HOME="$W/cache"
 (cd "$R" && python3 -m unittest)
 (cd research/cpu_slack && python3 -m unittest)
 python3 "$R/analyze.py" "$D"
 python3 "$R/tail_stats.py" "$D"
 python3 "$R/checkpoints.py" "$D"
 python3 "$R/power.py" "$D"
+python3 "$R/exposure.py" "$D"
 python3 "$R/plot.py" "$D"
 diff -r "$R/results" "$D"
 ```
 
 For a quick check, run just `tail_stats.py` on the copy. It needs NumPy and SciPy and reads [paired.csv](results/paired.csv). Use strings or unsigned 64-bit integers for seeds. The primary contrast in [tail.json](results/tail.json) is `paired.wide-kite-480`. In its `delta` object, `p90` means the change in the probability of at least 90 digs, `gap` is the change in upper-decile mean minus central mean, and `beyond_shift` is the difference from a linear interpolation after shifting the reference. Frequencies and changes are fractions. In the older [clock summary](results/summary.json) format, the arm-level `p90` is the 90th percentile in rows. An omitted relative interval means a zero reference count occurred in resampling. The 180 historical games have their own section. Never add them to this draw.
 
-[games.zip](results/games.zip) stores original gzip streams. Each assignment has a JSONL trace through 175 or termination and a separate array of path annotations in the [previous format](../cpu_slack/REPRODUCE.md). The end record carries the host seed. Only the observation goes to the decision interface. The first 161 moves are projected in memory. If play continued, the pre-lock observation at zero-based index 161 supplies the progress, with no contribution from the next move. A time-budget calculation never credits a hit after a stop. The counterfactual second-path budget is computed only for arms where every game reached the 161 limit.
+[games.zip](results/games.zip) stores original gzip streams. Each assignment has a JSONL trace through 175 or termination and a separate array of path annotations in the [previous format](../cpu_slack/REPRODUCE.md). The end record carries the host seed. Only the observation goes to the decision interface. The first 161 moves are projected in memory. If play continued, the pre-lock observation at zero-based index 161 supplies the progress, with no contribution from the next move. A time-budget calculation never credits a hit after a stop. The counterfactual second-path budget counts an unsafe second path as unavailable, including the early topout. The extra 600 s two-start clock removes time censoring but retains controller aborts.
 
 ```sh
 unzip -p "$D/games.zip" 000-wide.jsonl.gz | gzip -dc | tail -1
@@ -69,7 +70,7 @@ python3 "$R/pack.py" "$D" --compare "$W/replay"
 python3 "$R/verify.py" "$D" "$B" --fixtures
 ```
 
-The last command remeasures one outstanding RPC at a time on two fixed public observation streams. It replaces the copy of `fixtures.json`. A Windows cross-check can be run with each installed target using `env -u RUSTFLAGS cargo check --release --locked -p blockfish --features tail-study,block-stacker --target x86_64-pc-windows-msvc --bin digkiwi-play --bin digkiwi-decide` or the GNU equivalent. It checks compilation only.
+The last command remeasures one outstanding RPC at a time on two fixed public observation streams. It replaces the copy of `fixtures.json`. The first run overlapped analysis. We repeated that command in a separate output folder after analysis finished and retained its output as `fixtures_solo.json`. A Windows cross-check can be run with each installed target using `env -u RUSTFLAGS cargo check --release --locked -p blockfish --features tail-study,block-stacker --target x86_64-pc-windows-msvc --bin digkiwi-play --bin digkiwi-decide` or the GNU equivalent. It checks compilation only.
 
 ## Inspect or regenerate the synthetic training set
 

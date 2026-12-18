@@ -1,0 +1,54 @@
+{
+  "simulator_sha256": "ed6a70f4c1f866ab51dc95b6eb3d3979a8d88050cf61b14a955b23d7acb82f74",
+  "counts": {
+    "ignored_inputs": 0,
+    "mismatches": 0,
+    "games": 2040,
+    "static_plan_errors": 11,
+    "locks": 356908,
+    "original161": 328431,
+    "glide161": 328431,
+    "after161": 28477
+  },
+  "hidden_locks": {
+    "279-kite.jsonl.gz": [
+      [
+        161,
+        "unobservable lock"
+      ],
+      [
+        164,
+        "obstructed spawn"
+      ],
+      [
+        165,
+        "obstructed spawn"
+      ],
+      [
+        166,
+        "obstructed spawn"
+      ],
+      [
+        169,
+        "obstructed spawn"
+      ],
+      [
+        170,
+        "obstructed spawn"
+      ],
+      [
+        171,
+        "obstructed spawn"
+      ],
+      [
+        172,
+        "obstructed spawn"
+      ],
+      [
+        173,
+        "unobservable lock"
+      ]
+    ]
+  },
+  "games_sha256": "95576087f0a640c752bf8b4fc5e9834c7bde5c92073933c4e2365e5ecd82a344"
+}

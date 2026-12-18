@@ -59,7 +59,9 @@ def render(folder):
     b.legend(frameon=False, loc="best", fontsize=9)
     fig.text(.023,.021,"Left   •   Number of starts, log scale above one.         Right   •   Difference in percentage points. Intervals are pointwise paired bootstraps.",
              color="#445E76",fontsize=9)
-    fig.savefig(folder / "survival.svg", metadata={"Date": None})
+    output = folder / "survival.svg"
+    fig.savefig(output, metadata={"Date": None})
+    output.write_text("\n".join(line.rstrip() for line in output.read_text().splitlines())+"\n")
 
 
 if __name__ == "__main__":
