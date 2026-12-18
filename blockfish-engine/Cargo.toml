@@ -44,6 +44,8 @@ required-features = ["decision", "block-stacker"]
 # Portable policy API. Historical profiling and research runners are opt-in.
 decision = []
 slack-study = ["decision"]
+tail-study = ["slack-study"]
+tail-train = ["tail-study"]
 research-tools = ["block-stacker"]
 flux = ["decision", "block-stacker", "zero-profile"]
 bounded = ["flux"]
@@ -266,3 +268,7 @@ required-features = ["research-tools"]
 [[example]]
 name = "wp_top3_rootcause"
 required-features = ["research-tools"]
+
+[[example]]
+name = "tail_leaves"
+required-features = ["tail-train"]

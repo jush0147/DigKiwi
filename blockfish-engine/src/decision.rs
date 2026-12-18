@@ -20,6 +20,16 @@ pub enum Strategy {
     Flux,
     Kite,
     Tilt,
+    #[cfg(feature = "tail-study")]
+    Surge,
+    #[cfg(feature = "tail-study")]
+    Span,
+    #[cfg(feature = "tail-study")]
+    Crest,
+    #[cfg(feature = "tail-study")]
+    Lift,
+    #[cfg(feature = "tail-study")]
+    Mean,
     #[cfg(feature = "slack-study")]
     Shield,
     #[cfg(feature = "slack-study")]
@@ -62,6 +72,16 @@ impl FromStr for Strategy {
             "dart" => Ok(Self::Dart),
             #[cfg(feature = "slack-study")]
             "shield" => Ok(Self::Shield),
+            #[cfg(feature = "tail-study")]
+            "mean" => Ok(Self::Mean),
+            #[cfg(feature = "tail-study")]
+            "lift" => Ok(Self::Lift),
+            #[cfg(feature = "tail-study")]
+            "crest" => Ok(Self::Crest),
+            #[cfg(feature = "tail-study")]
+            "span" => Ok(Self::Span),
+            #[cfg(feature = "tail-study")]
+            "surge" => Ok(Self::Surge),
             _ => Err("expected bc4, flux, kite or tilt"),
         }
     }

@@ -2,6 +2,8 @@
 //! Stacker, the environment RNG, game IDs or the benchmark's draw stream.
 #[cfg(feature = "slack-study")]
 mod shield;
+#[cfg(feature = "tail-study")]
+pub mod tail;
 use super::*;
 use crate::ai::fast::FastPlaceGen;
 #[cfg(feature = "slack-study")]
@@ -274,6 +276,16 @@ impl Pilot {
         }
         #[cfg(feature = "slack-study")]
         match self.study {
+            #[cfg(feature = "tail-study")]
+            Some(Strategy::Span) => {
+                w = w.max(1152);
+                width = width.max(384);
+            }
+            #[cfg(feature = "tail-study")]
+            Some(Strategy::Surge) => {
+                w = w.max(768);
+                width = width.max(256);
+            }
             Some(Strategy::Sail) if rem > 12 => {
                 worlds = 36;
             }
@@ -401,6 +413,24 @@ impl Pilot {
                     if layer[0].cost == GOAL {
                         break;
                     }
+                    #[cfg(feature = "tail-study")]
+                    if depth == horizon
+                        && rem > 18
+                        && matches!(
+                            self.study,
+                            Some(
+                                Strategy::Mean | Strategy::Lift | Strategy::Crest | Strategy::Surge
+                            )
+                        )
+                    {
+                        tail::rerank(
+                            &self.flux,
+                            &mut layer,
+                            &holes,
+                            m,
+                            self.study == Some(Strategy::Mean),
+                        );
+                    }
                 }
                 let best = layer[0].cost;
                 outcomes.push((
@@ -433,7 +463,12 @@ impl Pilot {
                 // Approximate the value of an extra dig in a rare favorable
                 // continuation. Center before exponentiating. Never tilt votes
                 // across terminal and nonterminal scores.
-                let weight = if self.tilted && anchor != GOAL {
+                #[cfg(feature = "tail-study")]
+                let tilted = self.tilted
+                    || (rem > 18 && matches!(self.study, Some(Strategy::Crest | Strategy::Surge)));
+                #[cfg(not(feature = "tail-study"))]
+                let tilted = self.tilted;
+                let weight = if tilted && anchor != GOAL {
                     (1000.0 * (-1.1 * (top - anchor) as f64 / 1000.0).exp())
                         .round()
                         .max(1.0) as i64
