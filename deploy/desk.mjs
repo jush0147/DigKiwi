@@ -6,12 +6,14 @@ import { configuration, logDir, replayUrl, sessionName, validAccount, origin } f
 import { binary } from './engine.mjs'
 import { createHash } from 'node:crypto'
 import { checkOnly, profileUrl } from './profile.mjs'
+import { seriesOptions } from './series.mjs'
 
 export function launchArgs(input) {
   assert(input?.confirmed === true, '請先確認本次單局授權。')
   const { strategy, pps, bound } = configuration(input)
+  const attempts = seriesOptions(input.attempts, bound)
   return [
-    '--one-confirmed-game',
+    ...(attempts === 1 ? ['--one-confirmed-game'] : ['--attempts', String(attempts)]),
     '--strategy',
     strategy,
     '--pps',
@@ -258,7 +260,11 @@ export class Desk {
     assert(!this.active, '請先停止目前對局。')
     const dir = this.dir
     if (action === 'init')
-      return { account: readAccount(dir), ready: existsSync(binary('decide')), history: this.records() }
+      return {
+        account: readAccount(dir),
+        ready: existsSync(binary('decide')) && existsSync(binary('sample')),
+        history: this.records(),
+      }
     if (action === 'profile') {
       assert(validAccount(data), '請輸入專用帳號名稱。')
       writeFileSync(join(dir, 'account.txt'), data + '\n', { flag: 'wx', flush: true })
@@ -300,6 +306,7 @@ export class Desk {
     const args = launchArgs(data)
     assert(readAccount(dir), '請先設定專用隱藏帳號。')
     assert(existsSync(binary('decide')), '請先執行 build.ps1 或使用完整 Windows 版。')
+    assert(existsSync(binary('sample')), '缺少 Windows 畫面取樣器。請執行 build.ps1。')
     const child = this.launch(args)
     this.#child = child
     const end = (code) => {

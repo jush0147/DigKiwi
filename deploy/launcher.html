@@ -570,14 +570,36 @@
               </div>
               <small>確定無法在目標顆數內完成時才停止。</small>
             </div>
-            <label class="row"><input type="checkbox" id="consent" />已確認專用隱藏帳號與本局授權</label>
+            <div>
+              <div class="row">
+                <label for="mode">運行方式</label><span class="grow"></span>
+                <select id="mode">
+                  <option value="single">單局</option>
+                  <option value="batch">指定局數</option>
+                  <option value="goal">持續挑戰</option>
+                </select>
+                <input
+                  id="attempts"
+                  aria-label="最多嘗試局數"
+                  type="number"
+                  min="2"
+                  step="1"
+                  value="5"
+                  hidden
+                  disabled
+                  required
+                />
+              </div>
+              <small id="seriesHint"></small>
+            </div>
           </fieldset>
-          <button id="start" type="submit" disabled>啟動一局</button
+          <button id="start" type="button" disabled>啟動一局</button
           ><button type="button" id="stop" hidden>■　緊急停止</button>
         </form>
         <section class="monitor" aria-label="本局進度">
           <div class="row">
             <h2>100L Cheese Race</h2>
+            <span id="attempt" class="hint"></span>
             <span class="grow"></span>
             <div class="status" id="state" role="status">待命</div>
           </div>
@@ -604,7 +626,7 @@
             <div><small>決策 ms</small><strong id="latency">—</strong></div>
           </div>
           <p id="message" role="alert">啟動後請保持遊戲視窗在前景。</p>
-          <div class="row hint"><kbd>Esc</kbd> 急停　·　失焦即停　·　不自動重開</div>
+          <div class="row hint"><kbd>Esc</kbd> 急停　·　失焦即停　·　完賽即停</div>
         </section>
       </div>
       <section class="history">
@@ -710,8 +732,20 @@
               : '已有 2 PPS 上限的完賽紀錄。'
         $('note').classList.toggle('warning', warn)
         $('limit').disabled = !$('bound').checked
+        const mode = $('mode').value
+        const many = mode !== 'single'
+        $('attempts').hidden = $('attempts').disabled = mode !== 'batch'
+        $('limit').min = many ? 100 : 1
+        $('seriesHint').textContent = many
+          ? 'Bound 無望時在原分頁按 F4。完賽、異常或挖不到首批 9 行就停止。'
+          : '自動核對專用帳號，只跑一局。'
+        $('start').textContent = mode === 'batch' ? '開始連跑' : many ? '持續挑戰至完賽' : '啟動一局'
         $('start').disabled =
-          busy || !account || !available || !$('consent').checked || !$('settings').checkValidity()
+          busy ||
+          !account ||
+          !available ||
+          (many && !$('bound').checked) ||
+          !$('settings').checkValidity()
       }
       function setBusy(v) {
         busy = v
@@ -835,7 +869,8 @@
         $('login').textContent = account ? '專用登入 ↗' : '設定帳號'
         $('verify').hidden = $('check').hidden = !account
         if (!account) message('請先在右上角設定已獲授權的專用帳號。')
-        if (!available) message('缺少原生決策程式。請執行 build.ps1 或解壓完整 Windows 版。', true)
+        if (!available)
+          message('缺少決策程式或畫面取樣器。請執行 build.ps1 或解壓對應的完整 Windows 版。', true)
         renderMode()
       }
       async function refresh() {
@@ -865,6 +900,20 @@
       }, 100)
       window.receive = (e) => {
         switch (e.event) {
+          case 'session':
+            ended = claimed = false
+            started = 0
+            clock(0)
+            progress(0)
+            $('locked').textContent = $('keys').textContent = '0'
+            $('rate').textContent = $('latency').textContent = '—'
+            $('attempt').textContent =
+              e.attempts === 'goal' ? '第 ' + e.index + ' 局' : e.index + ' / ' + e.attempts + ' 局'
+            if (e.index > 1) {
+              $('state').textContent = '準備重開'
+              message('Bound 已確認。沿用專用視窗，等待新局倒數。')
+            }
+            break
           case 'profile':
             $('state').textContent = '網站驗證'
             message(e.reason)
@@ -901,7 +950,9 @@
             if (e.keys != null) $('keys').textContent = e.keys
             message(
               e.status === 'bound'
-                ? '已無法達成顆數目標，未重開。'
+                ? e.remaining > 91 && e.attempts !== 1
+                  ? '過早停損，避免密集重開，已停止連跑。'
+                  : '本局無法達成顆數目標。'
                 : '已停止送鍵，正在查找官方 Replay。',
             )
             break
@@ -917,7 +968,6 @@
             break
           case 'ended':
             started = 0
-            $('consent').checked = false
             setBusy(false)
             if (!ended) {
               $('state').textContent = '已中止'
@@ -943,13 +993,17 @@
         $('slider').value = $('pps').value
         renderMode()
       }
-      for (const id of ['bound', 'limit', 'consent']) $(id).oninput = renderMode
+      for (const id of ['bound', 'limit', 'attempts', 'mode'])
+        $(id).oninput = () => {
+          if (id === 'mode' && $('mode').value !== 'single') $('bound').checked = true
+          if (id === 'bound' && !$('bound').checked) $('mode').value = 'single'
+          renderMode()
+        }
       $('filter').onchange = draw
       $('folder').onclick = () => call('folder').catch(error)
       for (const id of ['login', 'verify']) {
         $(id).onclick = () => {
           if (!account) return $('setup').showModal()
-          $('consent').checked = false
           renderMode()
           call(id)
             .then(() =>
@@ -964,7 +1018,6 @@
       }
       $('check').onclick = async () => {
         if (busy || !account) return
-        $('consent').checked = false
         setBusy(true)
         $('state').textContent = '核對帳號'
         $('stop').textContent = '取消檢查'
@@ -993,14 +1046,17 @@
           $('setup').close()
         }
       }
-      $('settings').onsubmit = async (e) => {
+      $('settings').onsubmit = (e) => e.preventDefault()
+      $('start').onclick = async (e) => {
         e.preventDefault()
         if (busy || $('start').disabled) return
         const data = {
           strategy,
           pps: +$('pps').value,
           bound: $('bound').checked ? +$('limit').value : null,
-          confirmed: $('consent').checked,
+          confirmed: true,
+          attempts:
+            $('mode').value === 'goal' ? 'goal' : $('mode').value === 'batch' ? +$('attempts').value : 1,
         }
         setBusy(true)
         ended = false
@@ -1015,7 +1071,6 @@
         try {
           await call('start', data)
         } catch (e) {
-          $('consent').checked = false
           setBusy(false)
           $('state').textContent = '已中止'
           error(e)

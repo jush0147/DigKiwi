@@ -4,7 +4,8 @@ import { PNG } from 'pngjs'
 import assert from 'node:assert/strict'
 import { palette } from './vision.mjs'
 
-function geometry() {
+export function geometry(watcher) {
+  if (watcher) watcher('')
   const parts = {}
   const s = document.getElementById('myCanvas').height / 20
   if (!Number.isInteger(s) || s < 8) throw Error('invalid cell size')
@@ -57,13 +58,32 @@ function geometry() {
     clip.y + clip.height > innerHeight
   )
     throw Error('unexpected viewport')
-  return {
+  const layout = {
     parts,
     clip,
+    viewport: [innerWidth, innerHeight],
     pageX: visualViewport.pageLeft,
     pageY: visualViewport.pageTop,
     dpr: devicePixelRatio,
   }
+  if (!watcher) return layout
+  const counter = document.getElementById('lrem')
+  const text = counter?.checkVisibility() ? counter.innerText.trim() : ''
+  const caption =
+    Array.from(document.querySelectorAll('#stage .gCapt'))
+      .find((el) => el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+      ?.innerText.trim() ?? ''
+  return { layout, remaining: /^\d+$/.test(text) ? Number(text) : null, caption }
+}
+
+export function compositeColor(rgb, board) {
+  if (Math.max(...rgb) <= 8) return '0,0,0,0'
+  if (board) {
+    for (const [k, p] of Object.entries(palette)) {
+      if (k !== 'G' && p.every((v, j) => Math.abs(v * 0.5 - rgb[j]) <= 3)) return [...p, 128].join(',')
+    }
+  }
+  return [...rgb, 255].join(',')
 }
 
 export function sampleImage(image, layout) {
@@ -78,15 +98,7 @@ export function sampleImage(image, layout) {
       const row = Math.floor((y - clip.y + (Math.floor(i / w) + 0.5) * dy) * sy)
       const offset = 4 * (row * image.width + col)
       const rgb = [...image.data.subarray(offset, offset + 3)]
-      if (Math.max(...rgb) <= 8) return '0,0,0,0'
-      // The half-opacity shadow is composited against the default black background.
-      if (name === 'board') {
-        for (const [k, p] of Object.entries(palette)) {
-          if (k !== 'G' && p.every((v, j) => Math.abs(v * 0.5 - rgb[j]) <= 3))
-            return [...p, 128].join(',')
-        }
-      }
-      return [...rgb, 255].join(',')
+      return compositeColor(rgb, name === 'board')
     })
   }
   return out

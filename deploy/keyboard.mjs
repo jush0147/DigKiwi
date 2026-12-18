@@ -4,6 +4,9 @@ import { pixels } from './pixels.mjs'
 import { decode, track, readSpawn, terminalRows } from './vision.mjs'
 import { guard } from './guard.mjs'
 import { compositor } from './composite.mjs'
+import { windowsSampler } from './native.mjs'
+import { cells, move } from './physics.mjs'
+import { isDeepStrictEqual } from 'node:util'
 
 const keys = {
   Left: 'ArrowLeft',
@@ -31,17 +34,42 @@ export function validTransition(before, after, last) {
     after.remaining === before.remaining - 1
   )
 }
-export async function controller(page, { url, account, log, signal, das }) {
+export function sameFootprintRotation(key, pose, target, rows) {
+  if (key !== 'Rot180' || !target || !['I', 'S', 'Z'].includes(pose.piece)) return false
+  const occupied = (p) =>
+    cells(p)
+      .map(([y, x]) => y * 10 + x)
+      .sort((a, b) => a - b)
+  return (
+    isDeepStrictEqual(move({ rows }, pose, key), target) &&
+    isDeepStrictEqual(occupied(pose), occupied(target))
+  )
+}
+export async function controller(page, { url, account, log, signal, das, native = false }) {
   const now = () => performance.now()
   const watcher = await page.evaluateHandle(guard, account)
-  const check = async (code = '') => {
+  const tab = () => {
     signal.throwIfAborted()
     assert(page.url() === url && page.context().pages().length === 1, 'game tab changed')
+  }
+  const check = async (code = '') => {
+    tab()
     await watcher.evaluate((fn, arg) => fn(arg), code)
     signal.throwIfAborted()
   }
-  let lastSample, presented
+  let lastSample, presented, dropTime
   const capture = async (transition = false, last = false) => {
+    if (native && presented) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        tab()
+        const { before, after, centres } = await presented()
+        tab()
+        if (before.remaining === after.remaining && before.caption === after.caption)
+          return (lastSample = { remaining: after.remaining, caption: after.caption, ...centres })
+        assert(transition && !attempt && validTransition(before, after, last), 'changed while sampling')
+      }
+      throw Error('unstable capture')
+    }
     await check()
     let raw = await page.evaluate(pixels, Boolean(presented))
     if (presented && !raw.caption) {
@@ -69,13 +97,21 @@ export async function controller(page, { url, account, log, signal, das }) {
     return decode(raw, raw.remaining)
   }
   let started = false
-  async function start() {
+  async function start(restart = false) {
     assert(!started, 'already started')
     started = true
-    // Entering the private mode already starts READY/GO. Never send a restart.
+    // Only the batch driver can request a restart after a certified Bound.
+    if (restart) {
+      await check('F4')
+      await page.keyboard.press('F4')
+      await check()
+      log('restart', { key: 'F4' })
+    }
     log('await_spawn', {})
     const deadline = now() + 9000
-    let caption, candidate
+    let caption,
+      candidate,
+      countdown = !restart
     while (now() < deadline) {
       await sleep(24)
       const raw = await capture()
@@ -83,14 +119,20 @@ export async function controller(page, { url, account, log, signal, das }) {
         caption = raw.caption
         log('caption', { caption: caption.slice(0, 40) })
       }
+      if (!countdown && /^(READY|GO)!?$/i.test(raw.caption)) countdown = true
+      if (!countdown || (restart && raw.remaining !== 100)) continue
       if (
         !presented &&
         !raw.caption &&
         raw.board.every((v) => v === '0,0,0,0') &&
         raw.next.every((v) => v === '0,0,0,0')
       ) {
-        presented = await compositor(page)
-        log('capture', { source: 'visible canvas centres, composited' })
+        presented = native
+          ? await windowsSampler(page, watcher, () => log('canvas_relocated', {}))
+          : await compositor(page)
+        log('capture', {
+          source: native ? 'visible canvas centres, Windows' : 'visible canvas centres, composited',
+        })
         continue
       }
       if (raw.caption || !raw.board.some((v) => v.endsWith(',255'))) continue
@@ -141,6 +183,7 @@ export async function controller(page, { url, account, log, signal, das }) {
       }
     }
     await page.keyboard.press(code)
+    if (key === 'HD') dropTime = now()
     if (key === 'Left' || key === 'Right') assert(now() - t < das - 10, 'tap too close to DAS')
     do {
       if (!presented) await sleep(12)
@@ -168,8 +211,36 @@ export async function controller(page, { url, account, log, signal, das }) {
         f.hold === before.hold
       // A swap of identical pieces is invisible; its spawn pose is still verified by race().
       if (!identical || (key === 'Hold' && before.hold === pose.piece)) return f
+      // Some S/Z/I kicks change the rotation state but not a single cell.
+      // The trusted keydown and the exact occupied cells are observable, the
+      // internal rotation index is not. Never press it twice to get a change.
+      if (sameFootprintRotation(key, pose, target, rows)) {
+        track(f, rows, target, { exact: true })
+        log('same_footprint', { key, before: pose, predicted: target })
+        return f
+      }
     } while (now() - t < (last ? 3000 : 180))
     throw Error('no visual acknowledgement for ' + key)
   }
-  return { guard: check, now, sleep, log, read, send, start, diagnostic: () => lastSample }
+  return {
+    guard: check,
+    now,
+    sleep,
+    log,
+    read,
+    send,
+    start,
+    diagnostic: () => lastSample,
+    lastDrop: () => dropTime,
+    close: () => presented?.close?.(),
+    next: async (nextLog) => {
+      await check()
+      presented?.close?.()
+      presented = null
+      lastSample = undefined
+      dropTime = undefined
+      started = false
+      log = nextLog
+    },
+  }
 }

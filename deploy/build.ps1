@@ -8,6 +8,8 @@ try {
     }
     cargo build --locked --release -p blockfish --features decision,block-stacker --bins
     if ($LASTEXITCODE -ne 0) { throw 'Native release build failed' }
+    rustc --edition 2021 -O deploy/sampler.rs -o target/release/digkiwi-sample.exe
+    if ($LASTEXITCODE -ne 0) { throw 'Windows canvas sampler build failed' }
     cargo test --locked --release -p blockfish --features decision --lib
     if ($LASTEXITCODE -ne 0) { throw 'Rust tests failed' }
     npm --prefix deploy ci --ignore-scripts --no-audit --no-fund

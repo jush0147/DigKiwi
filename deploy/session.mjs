@@ -31,6 +31,7 @@ export class Session {
     this.log = log
     this.clock = clock
     this.wait = wait
+    this.canvas = canvas
     this.pace = new Pace(pps, clock.now())
   }
   get done() {
@@ -75,7 +76,7 @@ export class Session {
         const o = startObservation(m)
         this.#history.accept(o, this.#previous)
         this.#obs = o
-        this.pace.confirm(this.clock.now())
+        if (!this.canvas) this.pace.confirm(this.clock.now())
         this.log('spawn', { actual: o })
         this.#phase = 'suggest'
         return
@@ -106,10 +107,14 @@ export class Session {
         // At most two new previews are revealed by a lock after an empty Hold.
         this.#pending = { ...prediction, hold: q.hold, known: q.queue, action, inputs: d.inputs }
         const signal = this.#abort.signal
-        while (this.pace.wait(this.clock.now()) > 0)
-          await this.wait(Math.ceil(this.pace.wait(this.clock.now())), undefined, { signal })
+        // The Canvas executor can position while the drop interval elapses.
+        // A structured host owns its inputs, so keep its original suggestion gate.
+        if (!this.canvas) {
+          while (this.pace.wait(this.clock.now()) > 0)
+            await this.wait(Math.ceil(this.pace.wait(this.clock.now())), undefined, { signal })
+          this.pace.check(this.clock.now())
+        }
         signal.throwIfAborted()
-        this.pace.check(this.clock.now())
         this.#phase = 'play'
         const result = { type: 'suggestion', turn: m.turn, moves: [action], inputs: d.inputs }
         this.log('suggestion', { ...result, elapsed_ms: this.clock.now() - t })

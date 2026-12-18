@@ -95,6 +95,7 @@ function draw(o, p = spawn(o.rows, o.current), hold = o.hold, next = o.next) {
   return decode({ board, hold: preview(hold, 4), next: next.flatMap((v) => preview(v, 3)) }, o.remaining)
 }
 function fixture(fault = '', trace = turns) {
+  let current = draw(trace[0].observation)
   let time = 0,
     i = 0,
     q = trace[0].observation.next,
@@ -108,10 +109,10 @@ function fixture(fault = '', trace = turns) {
     guard: async () => {
       if (fault === 'blur') throw Error('blur')
     },
-    read: async () => draw(trace[i].observation),
+    read: async () => current,
     send: async (key, before, pose, target, rows, last) => {
       const o = trace[i].observation
-      time += fault === 'ground' && i === 18 ? 138 : 17
+      time += fault === 'ground' && i === 18 ? (key === 'CCW' ? 300 : 80) : 17
       if (fault === 'miss') return before
       if (key === 'HD') {
         i++
@@ -119,7 +120,7 @@ function fixture(fault = '', trace = turns) {
         const next = trace[i].observation
         q = next.next
         held = false
-        const f = draw(next)
+        const f = (current = draw(next))
         if (fault === 'garbage') f.rows[4] ^= 8
         if (fault === 'counter') f.remaining++
         if (fault === 'queue') f.next[0] = 'I'
@@ -130,7 +131,7 @@ function fixture(fault = '', trace = turns) {
         held = true
         if (!o.hold) q = [...q.slice(1), trace[i + 1].observation.next[3]]
       }
-      return draw(o, target, held ? o.current : o.hold, q)
+      return (current = draw(o, target, held ? o.current : o.hold, q))
     },
     log: (type, event) => log.push({ type, ...event }),
     events: log,
@@ -292,6 +293,15 @@ test('Bound via native process, no restart', async () => {
   } finally {
     bot.stop()
   }
+})
+test('a Bound decision on a changed preview cannot authorize another attempt', async () => {
+  const io = fixture()
+  io.read = async () => ({ ...draw(opening), next: [] })
+  await assert.rejects(
+    race(io, engine('flux', 1), draw(opening), { pps: 4, bound: 1 }),
+    /Bound queue changed/,
+  )
+  assert(!io.events.some((e) => e.type === 'input'))
 })
 for (const fault of ['blur', 'miss', 'counter', 'garbage', 'queue', 'hold']) {
   test('stop immediately on ' + fault, async () => {

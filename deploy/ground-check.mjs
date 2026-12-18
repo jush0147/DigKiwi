@@ -116,6 +116,7 @@ try {
     signal: new AbortController().signal,
     log() {},
     das: 133,
+    native: process.argv.includes('--native'),
   })
   assert.deepEqual(readSpawn(await io.start()).o, requests[0])
   const samples = []
