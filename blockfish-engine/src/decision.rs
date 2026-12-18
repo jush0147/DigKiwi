@@ -20,6 +20,12 @@ pub enum Strategy {
     Flux,
     Kite,
     Tilt,
+    #[cfg(feature = "pivotal-study")]
+    Haste,
+    #[cfg(feature = "pivotal-study")]
+    Pivot,
+    #[cfg(feature = "pivotal-study")]
+    Blend,
     #[cfg(feature = "tail-study")]
     Surge,
     #[cfg(feature = "tail-study")]
@@ -56,6 +62,12 @@ impl FromStr for Strategy {
             "flux" => Ok(Self::Flux),
             "kite" => Ok(Self::Kite),
             "tilt" => Ok(Self::Tilt),
+            #[cfg(feature = "pivotal-study")]
+            "haste" => Ok(Self::Haste),
+            #[cfg(feature = "pivotal-study")]
+            "pivot" => Ok(Self::Pivot),
+            #[cfg(feature = "pivotal-study")]
+            "blend" => Ok(Self::Blend),
             #[cfg(feature = "slack-study")]
             "wide" => Ok(Self::Wide),
             #[cfg(feature = "slack-study")]
@@ -282,7 +294,26 @@ impl Engine {
         Ok(Self { ai, pilot })
     }
 
+    /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
+    #[cfg(feature = "pivotal-study")]
+    pub fn allocation(&self) -> [i32; 8] {
+        self.pilot.as_ref().map_or([0; 8], |p| p.allocation)
+    }
+
+    #[cfg(feature = "pivotal-audit")]
+    pub fn alternative(&self) -> Option<&[Input]> {
+        self.pilot.as_ref()?.alternative.as_deref()
+    }
+
     pub fn decide(&mut self, obs: &Observation, bound: Option<Bound>) -> Result<Decision, Invalid> {
+        #[cfg(feature = "pivotal-study")]
+        if let Some(p) = &mut self.pilot {
+            p.allocation = [0; 8];
+            #[cfg(feature = "pivotal-audit")]
+            {
+                p.alternative = None;
+            }
+        }
         if let Some(bound) = bound {
             let upper = bound.upper(obs)?;
             if upper < obs.remaining {

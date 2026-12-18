@@ -1,5 +1,7 @@
 //! Prefix sharing for a finite lock budget. The planner has no access to
 //! Stacker, the environment RNG, game IDs or the benchmark's draw stream.
+#[cfg(feature = "pivotal-study")]
+mod pivotal;
 #[cfg(feature = "slack-study")]
 mod shield;
 #[cfg(feature = "tail-study")]
@@ -156,6 +158,10 @@ pub struct Pilot {
     tilted: bool,
     #[cfg(feature = "slack-study")]
     study: Option<Strategy>,
+    #[cfg(feature = "pivotal-study")]
+    pub(crate) allocation: [i32; 8],
+    #[cfg(feature = "pivotal-audit")]
+    pub(crate) alternative: Option<Vec<Input>>,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -166,6 +172,10 @@ impl Pilot {
             tilted,
             #[cfg(feature = "slack-study")]
             study: None,
+            #[cfg(feature = "pivotal-study")]
+            allocation: [0; 8],
+            #[cfg(feature = "pivotal-audit")]
+            alternative: None,
             work: Scratch {
                 buf: vec![],
                 table: vec![usize::MAX; 16384],
@@ -286,6 +296,11 @@ impl Pilot {
                 w = w.max(768);
                 width = width.max(256);
             }
+            #[cfg(feature = "pivotal-study")]
+            Some(Strategy::Blend | Strategy::Pivot | Strategy::Haste) => {
+                w = w.max(768);
+                width = width.max(256);
+            }
             Some(Strategy::Sail) if rem > 12 => {
                 worlds = 36;
             }
@@ -349,6 +364,29 @@ impl Pilot {
             available |= x.roots
         }
         let mut rng = 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (rem as u64);
+        #[cfg(feature = "pivotal-study")]
+        if rem > 18
+            && !prefix.is_empty()
+            && matches!(
+                self.study,
+                Some(Strategy::Pivot | Strategy::Blend | Strategy::Haste)
+            )
+        {
+            return self.pivotal(
+                ai,
+                s,
+                cap,
+                g,
+                rem,
+                &prefix,
+                &first,
+                shared,
+                &q[..n],
+                mask,
+                &holes,
+                rng,
+            );
+        }
         let mut layer = vec![];
         let mut samples = 0;
         let mut finishes = [0i64; 128];
