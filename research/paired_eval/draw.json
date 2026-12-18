@@ -1,0 +1,16 @@
+{
+  "protocol": "digkiwi-paired-4p-v1",
+  "freeze_commit": "22d466003999240dddff9d89aeaef5351172d829",
+  "strategies": [
+    "flux",
+    "kite",
+    "wide",
+    "pivot"
+  ],
+  "total_seeds": 5000,
+  "shards": 20,
+  "per_shard": 250,
+  "key": "ff3bd3819c90f5132b70bc18b51d756932c54744ed5cbe32c6624649dcf19aba",
+  "seeds_sha256": "2de5fcac21f41b556fcd9ec14452f4bc9313e3e82950da09f4dc505b7992ff99",
+  "utc": "2026-12-18T07:30:47.504499+00:00"
+}
