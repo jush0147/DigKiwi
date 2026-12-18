@@ -170,7 +170,7 @@ try {
     const first = await io.start()
     assert.deepEqual(readSpawn(first).o, turns[0].observation)
     await io.next(record)
-    const second = await io.start(true)
+    const second = await io.start(true, { status: 'bound' })
     assert.equal(await page.evaluate(() => window.restarts), 1)
     assert.deepEqual(readSpawn(second).o, turns[0].observation)
     const pps = Number(process.argv[2] ?? 4)

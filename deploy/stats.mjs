@@ -69,7 +69,7 @@ function totals(rows) {
           strategy: row.strategy,
           locked: n,
           pps: row.review?.pps ?? row.pps,
-          time: row.review?.time ?? null,
+          time: row.review?.time ?? row.resultTime ?? null,
           at: row.at,
           replay: replayUrl(row.replay),
         }

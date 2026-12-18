@@ -7,6 +7,7 @@ import { locate, reroute, transient } from './recovery.mjs'
 import { afterHold, plan, move, predict } from './physics.mjs'
 import { decode, track } from './vision.mjs'
 import assert from 'node:assert/strict'
+import { RestartTransition, personalBest, resultTime } from './transition.mjs'
 const counts = { missed: 0, latePose: 0, unconfirmedDrop: 0, transientPixels: 0, ground: 0, rotation: 0 }
 const desk = new Desk()
 for (const row of desk.records().filter((r) => r.status === 'operation')) {
@@ -74,4 +75,46 @@ for (const row of desk.history.values()) {
   assert.equal(events.filter((e) => e.event === 'input' && e.key === 'HD').length, result.locked)
   reviewedGreyFinishes++
 }
-console.log({ ...counts, reviewedGreyFinishes })
+let pbRestarts = 0
+for (const row of desk.history.values()) {
+  if (row.reason !== 'unexpected overlay before restart') continue
+  const read = (r) =>
+    readFileSync(join(logDir, r.id + '.jsonl'), 'utf8')
+      .trim()
+      .split(/\r?\n/)
+      .map(JSON.parse)
+  const rejected = read(row)
+  if (rejected.some((e) => ['restart', 'input', 'opening'].includes(e.event))) continue
+  assert(!row.entered)
+  for (const prior of desk.history.values()) {
+    if (prior.status !== 'finish' || !prior.replay) continue
+    const events = read(prior)
+    if (
+      !events[0].batch ||
+      events[0].batch !== rejected[0].batch ||
+      events[0].index + 1 !== rejected[0].index
+    )
+      continue
+    const last = (k) => events.findLast((e) => e.event === k)
+    const stage = last('result_view')?.stage,
+      game = last('game')
+    if (!personalBest(stage)) continue
+    assert(resultTime(stage, game.elapsed_ms))
+    const o = last('request').observation,
+      pred = predict(o, plan(o, last('decision').decision))
+    assert.equal(pred.locked, game.locked)
+    assert.equal(pred.remaining, 0)
+    if (last('terminal_board')) assert.deepEqual(pred.expected, last('terminal_board').rows)
+    // Only the previous stage text was recorded, not the rejected gCapt.
+    // Exercise the worst case of the entire known card occupying the caption.
+    const gate = new RestartTransition(game),
+      view = { captions: [stage], remaining: null }
+    assert.equal(gate.observe(view, 0), 'settling')
+    assert.equal(gate.observe(view, 501), 'ready')
+    gate.dispatched()
+    assert.equal(gate.observe({ remaining: 100, captions: [stage, 'READY'] }, 530), 'countdown')
+    assert.equal(gate.observe({ remaining: 100, captions: [] }, 2300), 'opening')
+    pbRestarts++
+  }
+}
+console.log({ ...counts, reviewedGreyFinishes, pbRestarts })

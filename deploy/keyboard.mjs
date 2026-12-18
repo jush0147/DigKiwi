@@ -8,6 +8,8 @@ import { windowsSampler } from './native.mjs'
 import { cells, move } from './physics.mjs'
 import { isDeepStrictEqual } from 'node:util'
 import { transient } from './recovery.mjs'
+import { victory, topout, countdown, personalBest, RestartTransition } from './transition.mjs'
+export { victory, topout } from './transition.mjs'
 
 const keys = {
   Left: 'ArrowLeft',
@@ -19,19 +21,9 @@ const keys = {
   SD: 'ArrowDown',
   HD: 'Space',
 }
-export function victory(caption) {
-  return (
-    typeof caption === 'string' &&
-    /^(?:finish(?:ed)?|complete(?:d)?|success|congratulations)[!.]*$/i.test(caption.trim())
-  )
-}
-export const topout = (caption) => /^(game over|top out|topped out)[!.]*$/i.test(caption)
-export function canRestart(caption) {
-  return caption === '' || victory(caption) || topout(caption)
-}
 export function validTransition(before, after, last) {
   if (last && [1, 0, null].includes(before.remaining) && [null, 0].includes(after.remaining))
-    return after.caption === '' || victory(after.caption)
+    return after.caption === '' || victory(after.caption) || personalBest(after.caption)
   return (
     !after.caption &&
     Number.isInteger(before.remaining) &&
@@ -57,10 +49,12 @@ export async function controller(page, { url, account, log, signal, das, native 
     signal.throwIfAborted()
     assert(page.url() === url && page.context().pages().length === 1, 'game tab changed')
   }
-  const check = async (code = '') => {
+  const check = async (code = '', ticket) => {
     tab()
-    await watcher.evaluate((fn, arg) => fn(arg), code)
+    const result = await watcher.evaluate((fn, args) => fn(...args), [code, ticket])
+    tab()
     signal.throwIfAborted()
+    return result
   }
   let lastSample, presented, dropTime
   const capture = async (transition = false, last = false) => {
@@ -110,34 +104,106 @@ export async function controller(page, { url, account, log, signal, das, native 
       }
     }
   }
-  let started = false
-  async function start(restart = false) {
+  let started = false,
+    reloadGate
+  async function reloadReady() {
+    assert(reloadGate, 'not eligible for reload')
+    const gate = reloadGate
+    reloadGate = undefined
+    const first = await check(':reload')
+    assert(gate.canReload(first), 'unconfirmed page before reload')
+    await sleep(140)
+    const second = await check(':reload')
+    assert.deepEqual(second, first, 'unstable page before reload')
+    assert(gate.canReload(second), 'unconfirmed page before reload')
+    return second
+  }
+  async function start(restart = false, previous, debit = () => {}) {
     assert(!started, 'already started')
     started = true
-    // Only the batch driver can authorize one restart after a classified game result.
+    let prior, gate, unknownSince
+    const observe = async () => {
+      const view = await check(':observe')
+      const phase = gate.sent ? 'after_f4' : 'before_f4'
+      const token = JSON.stringify([phase, view])
+      if (prior !== token) {
+        prior = token
+        log('transition_view', {
+          phase,
+          remaining: view.remaining,
+          captions: view.captions.slice(0, 8).map((x) => x.slice(0, 400)),
+        })
+      }
+      try {
+        const state = gate.observe(view, now())
+        unknownSince = undefined
+        return { view, state }
+      } catch (e) {
+        // After dispatch, wait without sending anything for a transient
+        // unreadable caption. Persistent or security-related UI is fatal.
+        if (
+          !gate.sent ||
+          e.message !== 'unexpected overlay after restart' ||
+          /captcha|verif|cloudflare|access denied|too many requests|rate limit|pause|sign in|login/i.test(
+            view.captions.join(' '),
+          )
+        )
+          throw e
+        unknownSince ??= now()
+        if (now() - unknownSince >= 1200) throw e
+        return { view, state: 'obscured' }
+      }
+    }
     if (restart) {
-      await check()
-      const { caption } = await page.evaluate(pixels, true)
-      assert(canRestart(caption), 'unexpected overlay before restart')
-      await check('F4')
-      await page.keyboard.press('F4')
-      await check()
-      log('restart', { key: 'F4' })
+      gate = new RestartTransition(previous)
+      const limit = now() + 9000
+      let reserved = false,
+        announced = false
+      while (now() < limit) {
+        const { view, state } = await observe()
+        if (state === 'ready') {
+          if (!reserved) {
+            debit()
+            reserved = true
+          }
+          // The same watcher checks focus, dialogs and the exact caption
+          // snapshot again when arming the trusted F4. No blind retry.
+          if (await check('F4', view)) {
+            gate.dispatched()
+            await page.keyboard.press('F4')
+            await check()
+            log('restart', { key: 'F4' })
+            break
+          }
+        } else if (!announced) {
+          log('settling', { status: 'settling' })
+          announced = true
+        }
+        await sleep(40)
+      }
+      assert(gate.sent, 'result transition timeout; no retry')
     }
     log('await_spawn', {})
     const deadline = now() + 9000
-    let caption,
-      candidate,
-      countdown = !restart
+    let caption, candidate
     while (now() < deadline) {
       await sleep(24)
+      if (gate && (await observe()).state !== 'opening') {
+        candidate = undefined
+        continue
+      }
       const raw = await capture()
       if (raw.caption !== caption) {
         caption = raw.caption
         log('caption', { caption: caption.slice(0, 40) })
       }
-      if (!countdown && /^(READY|GO)!?$/i.test(raw.caption)) countdown = true
-      if (!countdown || (restart && raw.remaining !== 100)) continue
+      if (raw.caption) {
+        if (gate) gate.observe({ captions: [raw.caption], remaining: raw.remaining }, now())
+        else assert(countdown(raw.caption), 'unexpected opening overlay')
+        candidate = undefined
+        continue
+      }
+      if (restart && raw.remaining !== 100) continue
       if (
         !presented &&
         !raw.caption &&
@@ -159,12 +225,16 @@ export async function controller(page, { url, account, log, signal, das, native 
       // A direct buffer can be present for one frame only. Select the
       // source before any decision and require the same visible opening.
       if (candidate) assert.deepEqual(observed, candidate, 'unstable opening')
-      if (!presented && !candidate) {
+      if ((!presented || gate) && !candidate) {
         candidate = observed
         continue
       }
       if (!presented) log('capture', { source: 'visible canvas centres, direct' })
       return first
+    }
+    if (gate?.sent && gate.canReload(await check(':reload'))) {
+      reloadGate = gate
+      throw Error('F4 synchronization timeout')
     }
     throw Error('opening timeout; no retry')
   }
@@ -209,7 +279,14 @@ export async function controller(page, { url, account, log, signal, das, native 
       if (last) {
         const greyRows = terminalRows(raw)
         if (greyRows) return { remaining: raw.remaining, greyRows }
-        const won = victory(raw.caption)
+        // A PB may be drawn before the final counter. Never infer a win
+        // solely from the PB banner when the counter is hidden.
+        const pb = personalBest(raw.caption)
+        if (pb && raw.remaining !== 0) {
+          await sleep(16)
+          continue
+        }
+        const won = victory(raw.caption) || pb
         assert(!raw.caption || won, 'unexpected terminal overlay')
         if (raw.remaining === 0) {
           if (raw.caption) return { remaining: 0, caption: raw.caption.slice(0, 80) }
@@ -249,6 +326,7 @@ export async function controller(page, { url, account, log, signal, das, native 
     read,
     send,
     start,
+    reloadReady,
     diagnostic: () => lastSample,
     lastDrop: () => dropTime,
     close: () => presented?.close?.(),

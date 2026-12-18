@@ -313,6 +313,7 @@ test('offline Chrome launcher: configure, filter, open, live stats, emergency an
     await page.click('#start')
     await page.waitForSelector('#stop')
     assert.deepEqual(launched[1].args.slice(0, 2), ['--attempts', '3'])
+    assert(launched[1].args.includes('--reload-once'))
     launched[1].child.emit('message', { event: 'session', index: 2, attempts: 3 })
     await page.waitForFunction(() => document.getElementById('attempt').textContent === '2 / 3 局')
     if (process.env.DIGKIWI_BATCH_PREVIEW)

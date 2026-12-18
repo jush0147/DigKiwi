@@ -8,11 +8,12 @@ import { createHash } from 'node:crypto'
 import { checkOnly, profileUrl } from './profile.mjs'
 import { policy } from './series.mjs'
 import { archive } from './stats.mjs'
+import { resultTime } from './transition.mjs'
 
 export function launchArgs(input) {
   assert(input?.confirmed === true, '請由控制台啟動挑戰。')
   const { strategy, pps, bound } = configuration(input)
-  const { attempts, minutes, target, rate, finishRate } = policy(input)
+  const { attempts, minutes, target, rate, finishRate, reloadOnce } = policy(input)
   return [
     ...(attempts === 1 ? ['--one-confirmed-game'] : ['--attempts', String(attempts)]),
     '--strategy',
@@ -24,6 +25,7 @@ export function launchArgs(input) {
     ...(target === null ? [] : ['--target', String(target)]),
     ...(rate === 6 ? [] : ['--rate', String(rate)]),
     ...(finishRate === 6 ? [] : ['--finish-rate', String(finishRate)]),
+    ...(reloadOnce ? ['--reload-once'] : []),
   ]
 }
 function readAccount(dir) {
@@ -90,6 +92,9 @@ export function summarize(file, id) {
   }
   let base,
     batch,
+    viaF4 = false,
+    dispatched = false,
+    stage,
     entered = false,
     terminal = false
   for (const [i, line] of lines.entries()) {
@@ -117,6 +122,13 @@ export function summarize(file, id) {
         break
       case 'start':
         entered = true
+        viaF4 = e.method === 'F4'
+        break
+      case 'restart':
+        dispatched = e.key === 'F4'
+        break
+      case 'result_view':
+        stage = e.stage
         break
       case 'opening':
         entered = true
@@ -162,6 +174,27 @@ export function summarize(file, id) {
     }
     if (base !== undefined && ['input', 'lock', 'game', 'stop'].includes(e.event))
       s.ms = Math.max(0, e.ms - base)
+  }
+  // Older versions reserved an entry before checking the result overlay.
+  // This exact stop site precedes key dispatch. Preserve uncertain starts.
+  if (
+    viaF4 &&
+    !dispatched &&
+    base === undefined &&
+    !s.keys &&
+    !s.locked &&
+    s.reason === 'unexpected overlay before restart'
+  ) {
+    entered = false
+    s.status = 'preflight'
+  }
+  if (s.status === 'finish' && s.cleared === 100 && s.replay) {
+    const timing = resultTime(stage, s.playMs)
+    if (timing && (s.locked * 1000) / timing.ms <= s.cap) {
+      s.resultTime = timing.text
+      s.playMs = timing.ms
+      s.pps = (s.locked * 1000) / timing.ms
+    }
   }
   if (s.playMs) s.ms = s.playMs
   const waiting = file + '.wait.json'

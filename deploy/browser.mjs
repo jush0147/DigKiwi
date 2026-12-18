@@ -10,10 +10,14 @@ export function dedicated(signal, notify) {
   return openProfile(account, signal, notify)
 }
 
-export async function standby(page) {
-  const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 })
+export async function standby(page, reload = false) {
+  if (reload) assert.equal(page.url(), url, 'wrong reload target')
+  const opts = { waitUntil: 'domcontentloaded', timeout: 30000 }
+  const response = reload ? await page.reload(opts) : await page.goto(url, opts)
   if (
-    [403, 429].includes(response?.status()) ||
+    !response ||
+    !response.ok() ||
+    page.url() !== url ||
     (await page.evaluate(visibleStatus, {})) === 'challenge'
   )
     throw Error('進入模式時遭遇網站驗證或存取限制。此局已記帳，未送鍵。請勿重開，請向站方確認。')

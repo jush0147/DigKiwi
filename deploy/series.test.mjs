@@ -2,16 +2,17 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { runSeries, shouldRestart } from './series.mjs'
 import { launchArgs } from './desk.mjs'
-import { sameFootprintRotation, canRestart } from './keyboard.mjs'
+import { sameFootprintRotation } from './keyboard.mjs'
+import { RestartTransition } from './transition.mjs'
 import { translated } from './native.mjs'
 import { faultKind } from './recovery.mjs'
 import { move, plan, spawn, cells } from './physics.mjs'
 const settings = { strategy: 'kite', confirmed: true, bound: 175, pps: 4 }
 const loss = { status: 'bound', locked: 150, remaining: 26, upper: 25 }
 test('a changed overlay or unexpected countdown never authorizes F4', () => {
-  for (const s of ['', 'Finish!', 'GAME OVER', 'Top out.']) assert(canRestart(s))
-  for (const s of ['GO!', 'READY', 'Challenge', 'PAUSE', 'GAME OVER\nRetry?', null, undefined])
-    assert(!canRestart(s))
+  const gate = new RestartTransition({ status: 'finish', remaining: 0 })
+  for (const s of ['GO!', 'READY', 'Challenge', 'PAUSE', 'GAME OVER\nRetry?'])
+    assert.throws(() => gate.observe({ captions: [s], remaining: null }, 0), /unexpected overlay/)
 })
 test('classify explicit topout and operation faults only, identity/guard/timeouts fail closed', () => {
   assert.equal(faultKind(Error('topout')), 'topout')

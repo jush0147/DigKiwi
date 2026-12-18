@@ -10,8 +10,16 @@ export function seriesOptions(attempts = 1, bound = null) {
   return attempts
 }
 export function policy(input) {
-  const { bound = null, minutes = null, target = null, rate = 6, finishRate = 6 } = input
+  const {
+    bound = null,
+    minutes = null,
+    target = null,
+    rate = 6,
+    finishRate = 6,
+    reloadOnce = false,
+  } = input
   const attempts = seriesOptions(input.attempts, bound)
+  assert(typeof reloadOnce === 'boolean' && (!reloadOnce || attempts !== 1), '單局不允許重整。')
   assert(
     attempts === 'time'
       ? Number.isFinite(minutes) && minutes > 0 && Number.isSafeInteger(Math.ceil(minutes * 60000))
@@ -27,7 +35,7 @@ export function policy(input) {
     Number.isInteger(finishRate) && finishRate >= 1 && finishRate <= 12,
     '完賽頻率應為每小時 1 至 12 局。',
   )
-  return { attempts, bound, minutes, target, rate, finishRate }
+  return { attempts, bound, minutes, target, rate, finishRate, reloadOnce }
 }
 export function shouldRestart(input) {
   const { attempts, bound, target } = policy(input)
@@ -75,7 +83,9 @@ export async function runSeries(input) {
     previous,
     entered = start
   const completed = [...(input.recentFinishes ?? [])].sort((a, b) => a - b)
-  let last
+  let last,
+    method = 'navigate',
+    usedReload = false
   for (let index = 1; ; index++) {
     signal.throwIfAborted()
     if (index > 1) {
@@ -94,13 +104,26 @@ export async function runSeries(input) {
     }
     signal.throwIfAborted()
     entered = now()
-    const result = await play(index, () => {
-      entered = now()
-    })
+    const result = await play(
+      index,
+      () => {
+        entered = now()
+      },
+      method,
+      () => now() < until,
+    )
     signal.throwIfAborted()
     last = result
     if (result.status === 'finish') completed.push(now())
     if (!shouldRestart({ ...opts, index, result })) return result
+    if (result.recovery === 'reload') {
+      if (result.status !== 'operation' || method !== 'F4' || usedReload || !opts.reloadOnce) {
+        notify({ status: 'faults', reason: 'F4 後未能同步，未啟用重整或本批已用過一次。' })
+        return result
+      }
+      usedReload = true
+      method = 'reload'
+    } else method = 'F4'
     if (result.status === 'operation') {
       faults++
       if (faults >= 3 || previous === result.reason) {

@@ -22,6 +22,7 @@ const { values: v } = parseArgs({
     target: { type: 'string' },
     rate: { type: 'string' },
     'finish-rate': { type: 'string' },
+    'reload-once': { type: 'boolean' },
     strategy: { type: 'string', default: 'flux' },
     pps: { type: 'string', default: '2' },
     bound: { type: 'string' },
@@ -50,6 +51,7 @@ const opts = policy({
   target: v.target === undefined ? null : Number(v.target),
   rate: Number(v.rate ?? 6),
   finishRate: Number(v['finish-rate'] ?? 6),
+  reloadOnce: v['reload-once'] ?? false,
 })
 const { attempts } = opts
 assert(!v.attempts || attempts !== 1, 'use --one-confirmed-game for single entry')
@@ -67,6 +69,8 @@ function log(event, data) {
     [
       'session',
       'profile',
+      'settling',
+      'reload',
       'start',
       'opening',
       'decision',
@@ -181,8 +185,8 @@ console.log(
   '| Esc or Ctrl+C stops |',
   batch,
 )
-let page
-async function play(number, entered) {
+let page, previous
+async function play(number, entered, method, inTime) {
   const waitMs = waitStart === undefined ? 0 : Math.max(0, performance.now() - waitStart)
   waitStart = undefined
   index = number
@@ -202,6 +206,7 @@ async function play(number, entered) {
       index,
       attempts,
       options: opts,
+      method,
       at: new Date().toISOString(),
       offline: false,
       engineering,
@@ -223,20 +228,31 @@ async function play(number, entered) {
     }
     abort.signal.throwIfAborted()
     assert(await page.evaluate(() => document.hasFocus() && !document.hidden), 'profile tab not focused')
-    release = reserve(join(process.env.LOCALAPPDATA, 'DigKiwi', 'safety'), Date.now(), {
-      engineering,
-      strategy,
-      pps,
-      bound,
-    })
-    log('start', { mode: 'private-cheese-100', method: index === 1 ? 'single navigation' : 'F4' })
-    abort.signal.throwIfAborted()
-    entered()
-    if (index === 1) {
-      await browser.standby(page)
+    function debit() {
+      abort.signal.throwIfAborted()
+      assert(inTime(), '挑戰時間已到，未再開局。')
+      assert(!release, 'duplicate game reservation')
+      release = reserve(join(process.env.LOCALAPPDATA, 'DigKiwi', 'safety'), Date.now(), {
+        engineering,
+        strategy,
+        pps,
+        bound,
+      })
+      log('start', { mode: 'private-cheese-100', method: index === 1 ? 'single navigation' : method })
+      entered()
+    }
+    if (index === 1 || method === 'reload') {
+      const ticket = method === 'reload' ? await io.reloadReady() : null
+      debit()
+      if (ticket) {
+        assert.deepEqual(await io.guard(':reload'), ticket, 'changed before reload')
+        abort.signal.throwIfAborted()
+        log('reload', { reason: 'F4 synchronization timeout', method: 'same tab' })
+      }
+      await browser.standby(page, method === 'reload')
       io = await controller(page, { url, account, log, signal: abort.signal, das: 133, native: true })
     }
-    const first = await io.start(index > 1)
+    const first = await io.start(method === 'F4', previous, debit)
     replays.remember(await visibleLinks(page))
     log('opening', { remaining: first.remaining, garbage_rows: first.garbage_rows })
     let result = await race(io, bot, first, { pps, bound })
@@ -248,6 +264,7 @@ async function play(number, entered) {
     if (result.status === 'finish' && result.elapsed_ms > 0)
       result.pps = (result.locked * 1000) / result.elapsed_ms
     log('game', result)
+    previous = result
     return result
   } catch (e) {
     if (io) log('last_visible_centres', { sample: io.diagnostic() })
@@ -256,12 +273,14 @@ async function play(number, entered) {
       : !account
         ? 'Dedicated account missing or invalid'
         : String(e.message).split('\n')[0].replaceAll(account, '[profile]').slice(0, 180)
-    const kind = faultKind(e)
-    if (!abort.signal.aborted && io && !possibleFinish && !finished && kind !== 'fatal') {
+    const missedRestart = method === 'F4' && e.message === 'F4 synchronization timeout'
+    const kind = missedRestart ? 'operation' : faultKind(e)
+    if (release && !abort.signal.aborted && io && !possibleFinish && !finished && kind !== 'fatal') {
       try {
         await io.guard()
-        const result = { status: kind, reason }
+        const result = { status: kind, reason, ...(missedRestart ? { recovery: 'reload' } : {}) }
         log('game', result)
+        previous = result
         return result
       } catch {
         /* Never restart if we cannot prove the correct tab still owns focus. */

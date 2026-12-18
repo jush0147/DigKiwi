@@ -726,6 +726,10 @@
                 ><span class="grow"></span> <label class="hint" for="target">完賽顆數 ≤</label
                 ><input type="number" id="target" min="100" max="65535" value="170" required disabled />
               </div>
+              <label class="row"
+                ><input type="checkbox" id="reloadOnce" checked />F4 未同步時，整批最多重整一次</label
+              >
+              <small>重整會開新局並計次。失焦、未知視窗與網站驗證時停機。</small>
               <details id="frequency">
                 <summary>重開與完賽頻率</summary>
                 <div class="row">
@@ -963,13 +967,15 @@
         )
       }
       function renderMode() {
-        const warn = ['wide', 'pivot', 'bc4'].includes(strategy)
+        const warn = ['pivot', 'bc4'].includes(strategy)
         $('note').textContent =
           strategy === 'bc4'
             ? '決策較慢，實機未驗證，可能超時停機。'
-            : warn
-              ? '已通過離線驗證，尚未連線驗收。'
-              : '速度為上限。異常時會先核對可見盤面。'
+            : strategy === 'wide'
+              ? '已有 167 顆實戰紀錄。新版重開流程已通過離線測試。'
+              : warn
+                ? '已通過離線驗證，尚未連線驗收。'
+                : '速度為上限。異常時會先核對可見盤面。'
         $('note').classList.toggle('warning', warn)
         $('limit').disabled = !$('bound').checked
         const mode = $('mode').value
@@ -979,7 +985,7 @@
         $('multi').hidden = !many
         $('minutes').hidden = $('minutes').disabled = $('unit').hidden = mode !== 'time'
         $('target').disabled = !many || !$('stopGoal').checked
-        $('restartRate').disabled = $('finishRate').disabled = !many
+        $('reloadOnce').disabled = $('restartRate').disabled = $('finishRate').disabled = !many
         $('seriesHint').textContent = many
           ? mode === 'time'
             ? '時間到後完成當局，不再開局。'
@@ -1074,7 +1080,7 @@
           s.cap + ' PPS',
           'Bound ' + (s.bound ?? '關閉'),
           s.keys + ' 次輸入意圖',
-          s.review ? '已核對回放 ' + s.review.time : '',
+          s.review ? '已核對回放 ' + s.review.time : s.resultTime ? '結算時間 ' + s.resultTime : '',
           s.reason,
         ]
           .filter(Boolean)
@@ -1199,6 +1205,14 @@
           case 'profile':
             $('state').textContent = '網站驗證'
             message(e.reason)
+            break
+          case 'reload':
+            $('state').textContent = '重整中'
+            message('F4 後未能同步，沿用專用分頁重整。本批不會再次重整。')
+            break
+          case 'settling':
+            $('state').textContent = '等待結算'
+            message('正在核對上一局的完賽或最佳紀錄提示。')
             break
           case 'start':
             $('state').textContent = '等待開場'
@@ -1363,6 +1377,7 @@
           target: $('target').disabled ? null : +$('target').value,
           rate: $('restartRate').disabled ? 6 : +$('restartRate').value,
           finishRate: $('finishRate').disabled ? 6 : +$('finishRate').value,
+          reloadOnce: !$('reloadOnce').disabled && $('reloadOnce').checked,
         }
         batchStart = performance.now()
         setBusy(true)
