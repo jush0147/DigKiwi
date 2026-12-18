@@ -1,0 +1,620 @@
+{
+  "kite": {
+    "finish161": {
+      "n": 90,
+      "hits": {
+        "candidate": 0,
+        "reference": 0,
+        "only_candidate": 0,
+        "only_reference": 0,
+        "both": 0,
+        "neither": 90,
+        "difference": 0.0,
+        "relative": null,
+        "exact_p": 1.0
+      },
+      "exchanges": 67,
+      "checked": 85,
+      "abandoned_first_hits": 0,
+      "second_hits_after_exchange": 0,
+      "starts": [
+        180,
+        180
+      ],
+      "reasons": [
+        {
+          "gate": 176,
+          "bound": 4
+        },
+        {
+          "gate": 109,
+          "exchange": 67,
+          "bound": 4
+        }
+      ]
+    },
+    "progress90": {
+      "n": 90,
+      "hits": {
+        "candidate": 10,
+        "reference": 5,
+        "only_candidate": 5,
+        "only_reference": 0,
+        "both": 5,
+        "neither": 80,
+        "difference": 0.05555555555555555,
+        "relative": 1.0,
+        "exact_p": 0.0625
+      },
+      "exchanges": 72,
+      "checked": 90,
+      "abandoned_first_hits": 0,
+      "second_hits_after_exchange": 5,
+      "starts": [
+        175,
+        175
+      ],
+      "reasons": [
+        {
+          "limit": 90,
+          "time": 85
+        },
+        {
+          "exchange": 72,
+          "limit": 90,
+          "time": 13
+        }
+      ]
+    },
+    "finish175": {
+      "n": 90,
+      "hits": {
+        "candidate": 3,
+        "reference": 2,
+        "only_candidate": 1,
+        "only_reference": 0,
+        "both": 2,
+        "neither": 87,
+        "difference": 0.01111111111111111,
+        "relative": 0.5,
+        "exact_p": 1.0
+      },
+      "exchanges": 69,
+      "checked": 90,
+      "abandoned_first_hits": 0,
+      "second_hits_after_exchange": 1,
+      "starts": [
+        178,
+        178
+      ],
+      "reasons": [
+        {
+          "limit": 88,
+          "time": 88,
+          "finish": 2
+        },
+        {
+          "exchange": 69,
+          "limit": 86,
+          "time": 19,
+          "finish": 3,
+          "abort": 1
+        }
+      ]
+    }
+  },
+  "wide": {
+    "finish161": {
+      "n": 90,
+      "hits": {
+        "candidate": 0,
+        "reference": 0,
+        "only_candidate": 0,
+        "only_reference": 0,
+        "both": 0,
+        "neither": 90,
+        "difference": 0.0,
+        "relative": null,
+        "exact_p": 1.0
+      },
+      "exchanges": 58,
+      "checked": 85,
+      "abandoned_first_hits": 0,
+      "second_hits_after_exchange": 0,
+      "starts": [
+        180,
+        180
+      ],
+      "reasons": [
+        {
+          "gate": 178,
+          "bound": 1,
+          "time": 1
+        },
+        {
+          "gate": 120,
+          "exchange": 58,
+          "bound": 1,
+          "time": 1
+        }
+      ]
+    },
+    "progress90": {
+      "n": 90,
+      "hits": {
+        "candidate": 17,
+        "reference": 9,
+        "only_candidate": 8,
+        "only_reference": 0,
+        "both": 9,
+        "neither": 73,
+        "difference": 0.08888888888888888,
+        "relative": 0.8888888888888888,
+        "exact_p": 0.0078125
+      },
+      "exchanges": 63,
+      "checked": 90,
+      "abandoned_first_hits": 0,
+      "second_hits_after_exchange": 8,
+      "starts": [
+        171,
+        171
+      ],
+      "reasons": [
+        {
+          "limit": 90,
+          "time": 81
+        },
+        {
+          "limit": 90,
+          "time": 18,
+          "exchange": 63
+        }
+      ]
+    },
+    "finish175": {
+      "n": 90,
+      "hits": {
+        "candidate": 4,
+        "reference": 3,
+        "only_candidate": 2,
+        "only_reference": 1,
+        "both": 2,
+        "neither": 85,
+        "difference": 0.011111111111111113,
+        "relative": 0.33333333333333326,
+        "exact_p": 1.0
+      },
+      "exchanges": 66,
+      "checked": 90,
+      "abandoned_first_hits": 1,
+      "second_hits_after_exchange": 2,
+      "starts": [
+        177,
+        178
+      ],
+      "reasons": [
+        {
+          "limit": 87,
+          "time": 87,
+          "finish": 3
+        },
+        {
+          "limit": 85,
+          "time": 23,
+          "exchange": 66,
+          "finish": 4
+        }
+      ]
+    }
+  },
+  "pivot": {
+    "finish161": {
+      "n": 90,
+      "hits": {
+        "candidate": 0,
+        "reference": 0,
+        "only_candidate": 0,
+        "only_reference": 0,
+        "both": 0,
+        "neither": 90,
+        "difference": 0.0,
+        "relative": null,
+        "exact_p": 1.0
+      },
+      "exchanges": 64,
+      "checked": 83,
+      "abandoned_first_hits": 0,
+      "second_hits_after_exchange": 0,
+      "starts": [
+        180,
+        180
+      ],
+      "reasons": [
+        {
+          "bound": 1,
+          "gate": 179
+        },
+        {
+          "exchange": 64,
+          "gate": 116
+        }
+      ]
+    },
+    "progress90": {
+      "n": 90,
+      "hits": {
+        "candidate": 15,
+        "reference": 10,
+        "only_candidate": 8,
+        "only_reference": 3,
+        "both": 7,
+        "neither": 72,
+        "difference": 0.05555555555555555,
+        "relative": 0.5,
+        "exact_p": 0.2265625
+      },
+      "exchanges": 71,
+      "checked": 90,
+      "abandoned_first_hits": 3,
+      "second_hits_after_exchange": 8,
+      "starts": [
+        170,
+        173
+      ],
+      "reasons": [
+        {
+          "limit": 90,
+          "time": 80
+        },
+        {
+          "exchange": 71,
+          "limit": 88,
+          "time": 13,
+          "abort": 1
+        }
+      ]
+    },
+    "finish175": {
+      "n": 90,
+      "hits": {
+        "candidate": 7,
+        "reference": 6,
+        "only_candidate": 3,
+        "only_reference": 2,
+        "both": 4,
+        "neither": 81,
+        "difference": 0.011111111111111113,
+        "relative": 0.16666666666666674,
+        "exact_p": 1.0
+      },
+      "exchanges": 65,
+      "checked": 90,
+      "abandoned_first_hits": 2,
+      "second_hits_after_exchange": 3,
+      "starts": [
+        174,
+        176
+      ],
+      "reasons": [
+        {
+          "finish": 6,
+          "limit": 84,
+          "time": 84
+        },
+        {
+          "finish": 7,
+          "limit": 81,
+          "time": 22,
+          "exchange": 65,
+          "abort": 1
+        }
+      ]
+    }
+  },
+  "surge": {
+    "finish161": {
+      "n": 45,
+      "hits": {
+        "candidate": 0,
+        "reference": 0,
+        "only_candidate": 0,
+        "only_reference": 0,
+        "both": 0,
+        "neither": 45,
+        "difference": 0.0,
+        "relative": null,
+        "exact_p": 1.0
+      },
+      "exchanges": 33,
+      "checked": 42,
+      "abandoned_first_hits": 0,
+      "second_hits_after_exchange": 0,
+      "starts": [
+        90,
+        90
+      ],
+      "reasons": [
+        {
+          "gate": 89,
+          "bound": 1
+        },
+        {
+          "exchange": 33,
+          "gate": 56,
+          "bound": 1
+        }
+      ]
+    },
+    "progress90": {
+      "n": 45,
+      "hits": {
+        "candidate": 7,
+        "reference": 4,
+        "only_candidate": 3,
+        "only_reference": 0,
+        "both": 4,
+        "neither": 38,
+        "difference": 0.06666666666666667,
+        "relative": 0.75,
+        "exact_p": 0.25
+      },
+      "exchanges": 36,
+      "checked": 45,
+      "abandoned_first_hits": 0,
+      "second_hits_after_exchange": 3,
+      "starts": [
+        86,
+        86
+      ],
+      "reasons": [
+        {
+          "limit": 45,
+          "time": 41
+        },
+        {
+          "exchange": 36,
+          "limit": 43,
+          "time": 7
+        }
+      ]
+    },
+    "finish175": {
+      "n": 45,
+      "hits": {
+        "candidate": 1,
+        "reference": 0,
+        "only_candidate": 1,
+        "only_reference": 0,
+        "both": 0,
+        "neither": 44,
+        "difference": 0.022222222222222223,
+        "relative": null,
+        "exact_p": 1.0
+      },
+      "exchanges": 35,
+      "checked": 45,
+      "abandoned_first_hits": 0,
+      "second_hits_after_exchange": 1,
+      "starts": [
+        90,
+        90
+      ],
+      "reasons": [
+        {
+          "limit": 45,
+          "time": 45
+        },
+        {
+          "limit": 42,
+          "time": 12,
+          "exchange": 35,
+          "finish": 1
+        }
+      ]
+    }
+  },
+  "blend": {
+    "finish161": {
+      "n": 45,
+      "hits": {
+        "candidate": 0,
+        "reference": 0,
+        "only_candidate": 0,
+        "only_reference": 0,
+        "both": 0,
+        "neither": 45,
+        "difference": 0.0,
+        "relative": null,
+        "exact_p": 1.0
+      },
+      "exchanges": 30,
+      "checked": 42,
+      "abandoned_first_hits": 0,
+      "second_hits_after_exchange": 0,
+      "starts": [
+        90,
+        90
+      ],
+      "reasons": [
+        {
+          "gate": 89,
+          "bound": 1
+        },
+        {
+          "gate": 59,
+          "exchange": 30,
+          "bound": 1
+        }
+      ]
+    },
+    "progress90": {
+      "n": 45,
+      "hits": {
+        "candidate": 5,
+        "reference": 2,
+        "only_candidate": 4,
+        "only_reference": 1,
+        "both": 1,
+        "neither": 39,
+        "difference": 0.06666666666666665,
+        "relative": 1.5,
+        "exact_p": 0.375
+      },
+      "exchanges": 33,
+      "checked": 45,
+      "abandoned_first_hits": 1,
+      "second_hits_after_exchange": 4,
+      "starts": [
+        88,
+        89
+      ],
+      "reasons": [
+        {
+          "limit": 45,
+          "time": 43
+        },
+        {
+          "limit": 45,
+          "time": 11,
+          "exchange": 33
+        }
+      ]
+    },
+    "finish175": {
+      "n": 45,
+      "hits": {
+        "candidate": 2,
+        "reference": 0,
+        "only_candidate": 2,
+        "only_reference": 0,
+        "both": 0,
+        "neither": 43,
+        "difference": 0.044444444444444446,
+        "relative": null,
+        "exact_p": 0.5
+      },
+      "exchanges": 35,
+      "checked": 45,
+      "abandoned_first_hits": 0,
+      "second_hits_after_exchange": 2,
+      "starts": [
+        90,
+        90
+      ],
+      "reasons": [
+        {
+          "limit": 45,
+          "time": 45
+        },
+        {
+          "limit": 43,
+          "time": 10,
+          "exchange": 35,
+          "finish": 2
+        }
+      ]
+    }
+  },
+  "haste": {
+    "finish161": {
+      "n": 45,
+      "hits": {
+        "candidate": 0,
+        "reference": 0,
+        "only_candidate": 0,
+        "only_reference": 0,
+        "both": 0,
+        "neither": 45,
+        "difference": 0.0,
+        "relative": null,
+        "exact_p": 1.0
+      },
+      "exchanges": 29,
+      "checked": 41,
+      "abandoned_first_hits": 0,
+      "second_hits_after_exchange": 0,
+      "starts": [
+        90,
+        90
+      ],
+      "reasons": [
+        {
+          "gate": 90
+        },
+        {
+          "exchange": 29,
+          "gate": 61
+        }
+      ]
+    },
+    "progress90": {
+      "n": 45,
+      "hits": {
+        "candidate": 6,
+        "reference": 4,
+        "only_candidate": 3,
+        "only_reference": 1,
+        "both": 3,
+        "neither": 38,
+        "difference": 0.04444444444444444,
+        "relative": 0.5,
+        "exact_p": 0.625
+      },
+      "exchanges": 33,
+      "checked": 45,
+      "abandoned_first_hits": 1,
+      "second_hits_after_exchange": 3,
+      "starts": [
+        86,
+        87
+      ],
+      "reasons": [
+        {
+          "limit": 45,
+          "time": 41
+        },
+        {
+          "exchange": 33,
+          "limit": 45,
+          "time": 9
+        }
+      ]
+    },
+    "finish175": {
+      "n": 45,
+      "hits": {
+        "candidate": 2,
+        "reference": 2,
+        "only_candidate": 1,
+        "only_reference": 1,
+        "both": 1,
+        "neither": 42,
+        "difference": 0.0,
+        "relative": 0.0,
+        "exact_p": 1.0
+      },
+      "exchanges": 34,
+      "checked": 45,
+      "abandoned_first_hits": 1,
+      "second_hits_after_exchange": 1,
+      "starts": [
+        88,
+        89
+      ],
+      "reasons": [
+        {
+          "limit": 43,
+          "time": 43,
+          "finish": 2
+        },
+        {
+          "limit": 43,
+          "time": 10,
+          "exchange": 34,
+          "finish": 2
+        }
+      ]
+    }
+  }
+}

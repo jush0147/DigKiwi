@@ -1,7 +1,7 @@
 # DigKiwi
 
-> **Offline CPU research** · [Search width and the upper tail (繁體中文)](research/tail_value/README.md) · [Reproduce in English](research/tail_value/REPRODUCE.md) · [Previous timing study](research/cpu_slack/README.md)
-> In 480 paired starts, Wide cleared at least 90 garbage rows by piece 161 on 49 starts and Kite on 38. The difference was uncertain, and the upper decile showed no extra gain over the center. None of the nine policies finished within 161 pieces in this draw. The Windows release is unchanged.
+> **Offline CPU research** · [When to search longer or save a second start (繁體中文)](research/pivotal/README.md) · [Reproduce in English](research/pivotal/REPRODUCE.md) · [Previous breadth study](research/tail_value/README.md)
+> Six policies played 810 games across 180 fresh openings. None finished within 161 pieces. Adaptive search reduced median decision time. In three-minute simulations, one voluntary restart often left enough time for a complete second attempt, but it could also discard promising games. The Windows release is unchanged.
 
 **v0.3.0 for Windows x64** · [Download the launcher](https://github.com/jush0147/DigKiwi/releases/tag/v0.3.0) · [繁體中文使用指南](deploy/README.md) · [Independent review](deploy/AUDIT_REPORT.md) · [Release verification](deploy/VERIFICATION.md)
 

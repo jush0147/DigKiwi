@@ -1,0 +1,40 @@
+{
+  "counts": {
+    "ignored_inputs": 0,
+    "mismatches": 0,
+    "finish": 29,
+    "original": 5048,
+    "glide": 5048
+  },
+  "checked": [
+    "000-pivot.jsonl.gz",
+    "098-kite.jsonl.gz",
+    "100-wide.jsonl.gz",
+    "013-wide.jsonl.gz",
+    "013-haste.jsonl.gz",
+    "014-pivot.jsonl.gz",
+    "014-haste.jsonl.gz",
+    "112-kite.jsonl.gz",
+    "120-wide.jsonl.gz",
+    "037-kite.jsonl.gz",
+    "037-blend.jsonl.gz",
+    "038-pivot.jsonl.gz",
+    "043-wide.jsonl.gz",
+    "045-surge.jsonl.gz",
+    "138-wide.jsonl.gz",
+    "138-pivot.jsonl.gz",
+    "139-wide.jsonl.gz",
+    "148-pivot.jsonl.gz",
+    "061-pivot.jsonl.gz",
+    "061-surge.jsonl.gz",
+    "061-blend.jsonl.gz",
+    "155-pivot.jsonl.gz",
+    "159-wide.jsonl.gz",
+    "166-pivot.jsonl.gz",
+    "079-wide.jsonl.gz",
+    "081-pivot.jsonl.gz",
+    "081-surge.jsonl.gz",
+    "081-blend.jsonl.gz",
+    "086-haste.jsonl.gz"
+  ]
+}
