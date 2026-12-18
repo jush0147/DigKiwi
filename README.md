@@ -1,5 +1,8 @@
 # DigKiwi
 
+> **Offline CPU research branch** · [Results and methods (繁體中文)](research/cpu_slack/README.md) · [Reproduce in English](research/cpu_slack/REPRODUCE.md)
+> Each of six policies played the same 180 fresh starts. None finished within 161 pieces. A separate path planner reduced exposure to the ground-contact timeout in simulation. The Windows release is unchanged.
+
 **v0.3.0 for Windows x64** · [Download the launcher](https://github.com/jush0147/DigKiwi/releases/tag/v0.3.0) · [繁體中文使用指南](deploy/README.md) · [Independent review](deploy/AUDIT_REPORT.md) · [Release verification](deploy/VERIFICATION.md)
 
 Extract the Windows archive and double-click **DigKiwi.cmd**. The local dashboard lets you configure one private run, stop it, inspect per-turn logs and open official Replay links. It requires installed Google Chrome and explicit site permission for the dedicated hidden account. Opening the launcher never starts a game.

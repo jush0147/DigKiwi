@@ -1,0 +1,30 @@
+{
+  "uniform_159": {
+    "locks": 159,
+    "keys": 729,
+    "modified_keys": 724,
+    "max_before": 5,
+    "max_after": 4,
+    "sensitive_before": 0,
+    "sensitive_after": 0
+  },
+  "field_195": {
+    "locks": 195,
+    "keys": 917,
+    "modified_keys": 913,
+    "max_before": 5,
+    "max_after": 4,
+    "sensitive_before": 3,
+    "sensitive_after": 1
+  },
+  "stress": {
+    "transitions": 172754,
+    "positive_cases": 23068,
+    "remaining_2": 4473,
+    "remaining_4": 6571,
+    "remaining_3": 9400,
+    "remaining_1": 826,
+    "remaining_5": 1689,
+    "remaining_6": 109
+  }
+}

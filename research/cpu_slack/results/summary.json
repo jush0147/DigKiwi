@@ -1,0 +1,5195 @@
+{
+  "arms": {
+    "flux": {
+      "outcomes": {
+        "limit": 180
+      },
+      "hits": 0,
+      "avg": 83.72777777777777,
+      "best": 91,
+      "p90": 87,
+      "ge90": 9,
+      "ge95": 0,
+      "kept126": 8,
+      "ge90_kept": 6,
+      "paired": {
+        "delta": -2.0055555555555555,
+        "ci95": [
+          -2.55,
+          -1.4722222222222223
+        ],
+        "more_same_less": [
+          41,
+          17,
+          122
+        ]
+      },
+      "locks": 28980,
+      "total": {
+        "keys": 132232,
+        "glide": 131439,
+        "redundant": 800,
+        "reroutes": 267,
+        "plan_errors": 0,
+        "gravity": 127,
+        "gravity_glide": 2,
+        "long_raw": 26,
+        "long_glide": 0
+      },
+      "means": {
+        "bound": 116.53333333333333,
+        "gate": 113.26666666666667,
+        "keys": 734.6222222222223,
+        "glide": 730.2166666666667,
+        "seconds": 93.41698697777777,
+        "survival_raw": 0.9177622921740569,
+        "survival_glide": 1.0
+      },
+      "earlier": 178,
+      "linux_ms": [
+        2.003,
+        36.404,
+        66.127,
+        289.731
+      ],
+      "projected_ms": [
+        19.79925,
+        97.1205,
+        163.878,
+        666.987
+      ],
+      "over250": 37,
+      "over500": 1,
+      "extra_ms_per_game": 10.668144444444444,
+      "tail_before": {
+        "0": 24377,
+        "2": 1927,
+        "4": 604,
+        "1": 1262,
+        "3": 647,
+        "5": 137,
+        "6": 21,
+        "7": 5
+      },
+      "tail_after": {
+        "0": 24576,
+        "2": 1911,
+        "4": 553,
+        "1": 1295,
+        "3": 644,
+        "5": 1
+      }
+    },
+    "kite": {
+      "outcomes": {
+        "limit": 180
+      },
+      "hits": 0,
+      "avg": 85.73333333333333,
+      "best": 92,
+      "p90": 89,
+      "ge90": 13,
+      "ge95": 0,
+      "kept126": 28,
+      "ge90_kept": 12,
+      "paired": {
+        "delta": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "more_same_less": [
+          0,
+          180,
+          0
+        ]
+      },
+      "locks": 28980,
+      "total": {
+        "keys": 133402,
+        "glide": 132718,
+        "redundant": 690,
+        "reroutes": 307,
+        "plan_errors": 0,
+        "gravity": 143,
+        "gravity_glide": 4,
+        "long_raw": 29,
+        "long_glide": 0
+      },
+      "means": {
+        "bound": 122.31666666666666,
+        "gate": 119.29444444444445,
+        "keys": 741.1222222222223,
+        "glide": 737.3222222222222,
+        "seconds": 93.81554423472221,
+        "survival_raw": 0.9196857715010739,
+        "survival_glide": 1.0
+      },
+      "earlier": 175,
+      "linux_ms": [
+        9.295,
+        12.998,
+        18.793,
+        208.059
+      ],
+      "projected_ms": [
+        36.044250000000005,
+        44.682,
+        57.741,
+        483.18225
+      ],
+      "over250": 1,
+      "over500": 0,
+      "extra_ms_per_game": 1.2954569444444446,
+      "tail_before": {
+        "0": 24417,
+        "1": 1270,
+        "2": 1887,
+        "3": 623,
+        "4": 588,
+        "5": 166,
+        "6": 26,
+        "7": 3
+      },
+      "tail_after": {
+        "0": 24657,
+        "1": 1313,
+        "2": 1870,
+        "3": 611,
+        "4": 529
+      }
+    },
+    "sail": {
+      "outcomes": {
+        "limit": 180
+      },
+      "hits": 0,
+      "avg": 85.77222222222223,
+      "best": 94,
+      "p90": 88,
+      "ge90": 11,
+      "ge95": 0,
+      "kept126": 23,
+      "ge90_kept": 10,
+      "paired": {
+        "delta": 0.03888888888888889,
+        "ci95": [
+          -0.38333333333333336,
+          0.4777777777777778
+        ],
+        "more_same_less": [
+          69,
+          38,
+          73
+        ]
+      },
+      "locks": 28980,
+      "total": {
+        "keys": 133607,
+        "glide": 132958,
+        "redundant": 655,
+        "reroutes": 300,
+        "plan_errors": 0,
+        "gravity": 142,
+        "gravity_glide": 4,
+        "long_raw": 27,
+        "long_glide": 0
+      },
+      "means": {
+        "bound": 122.76666666666667,
+        "gate": 119.58888888888889,
+        "keys": 742.2611111111111,
+        "glide": 738.6555555555556,
+        "seconds": 93.89105594027777,
+        "survival_raw": 0.9122145175086351,
+        "survival_glide": 1.0
+      },
+      "earlier": 179,
+      "linux_ms": [
+        9.742,
+        27.858,
+        38.18,
+        118.718
+      ],
+      "projected_ms": [
+        37.03875,
+        77.82900000000001,
+        100.97475,
+        282.1425
+      ],
+      "over250": 3,
+      "over500": 0,
+      "extra_ms_per_game": 0.26049583333333337,
+      "tail_before": {
+        "0": 24377,
+        "1": 1325,
+        "2": 1901,
+        "3": 588,
+        "4": 596,
+        "5": 166,
+        "6": 21,
+        "7": 6
+      },
+      "tail_after": {
+        "0": 24611,
+        "1": 1368,
+        "2": 1889,
+        "3": 575,
+        "4": 537
+      }
+    },
+    "wide": {
+      "outcomes": {
+        "limit": 180
+      },
+      "hits": 0,
+      "avg": 85.91666666666667,
+      "best": 94,
+      "p90": 89,
+      "ge90": 17,
+      "ge95": 0,
+      "kept126": 29,
+      "ge90_kept": 12,
+      "paired": {
+        "delta": 0.18333333333333332,
+        "ci95": [
+          -0.4166666666666667,
+          0.7222222222222222
+        ],
+        "more_same_less": [
+          86,
+          26,
+          68
+        ]
+      },
+      "locks": 28980,
+      "total": {
+        "keys": 133384,
+        "glide": 132727,
+        "redundant": 669,
+        "reroutes": 296,
+        "plan_errors": 0,
+        "gravity": 148,
+        "gravity_glide": 4,
+        "long_raw": 27,
+        "long_glide": 0
+      },
+      "means": {
+        "bound": 123.09444444444445,
+        "gate": 119.95,
+        "keys": 741.0222222222222,
+        "glide": 737.3722222222223,
+        "seconds": 93.82524873472222,
+        "survival_raw": 0.923663841605018,
+        "survival_glide": 1.0
+      },
+      "earlier": 179,
+      "linux_ms": [
+        26.847,
+        37.641,
+        51.852,
+        201.466
+      ],
+      "projected_ms": [
+        75.507,
+        99.92625,
+        131.86275,
+        468.35025
+      ],
+      "over250": 28,
+      "over500": 0,
+      "extra_ms_per_game": 8.129456944444446,
+      "tail_before": {
+        "0": 24236,
+        "1": 1331,
+        "2": 1925,
+        "3": 691,
+        "4": 615,
+        "5": 155,
+        "6": 24,
+        "7": 3
+      },
+      "tail_after": {
+        "0": 24462,
+        "1": 1368,
+        "2": 1909,
+        "3": 684,
+        "4": 557
+      }
+    },
+    "dart": {
+      "outcomes": {
+        "limit": 180
+      },
+      "hits": 0,
+      "avg": 85.49444444444444,
+      "best": 92,
+      "p90": 89,
+      "ge90": 9,
+      "ge95": 0,
+      "kept126": 25,
+      "ge90_kept": 9,
+      "paired": {
+        "delta": -0.2388888888888889,
+        "ci95": [
+          -0.45,
+          -0.03888888888888889
+        ],
+        "more_same_less": [
+          6,
+          158,
+          16
+        ]
+      },
+      "locks": 28980,
+      "total": {
+        "keys": 133453,
+        "glide": 132781,
+        "redundant": 677,
+        "reroutes": 274,
+        "plan_errors": 0,
+        "gravity": 137,
+        "gravity_glide": 4,
+        "long_raw": 3,
+        "long_glide": 0
+      },
+      "means": {
+        "bound": 121.8,
+        "gate": 118.7,
+        "keys": 741.4055555555556,
+        "glide": 737.6722222222222,
+        "seconds": 93.83561333749999,
+        "survival_raw": 0.9922144522144523,
+        "survival_glide": 1.0
+      },
+      "earlier": 175,
+      "linux_ms": [
+        9.074,
+        13.037,
+        19.808,
+        156.296
+      ],
+      "projected_ms": [
+        35.54925,
+        44.704499999999996,
+        59.86275,
+        366.71325
+      ],
+      "over250": 5,
+      "over500": 0,
+      "extra_ms_per_game": 1.2710597222222222,
+      "tail_before": {
+        "0": 24377,
+        "1": 1311,
+        "2": 1905,
+        "3": 634,
+        "4": 587,
+        "5": 163,
+        "6": 3
+      },
+      "tail_after": {
+        "0": 24610,
+        "1": 1333,
+        "2": 1888,
+        "3": 618,
+        "4": 531
+      }
+    },
+    "shield": {
+      "outcomes": {
+        "limit": 180
+      },
+      "hits": 0,
+      "avg": 85.25,
+      "best": 92,
+      "p90": 89,
+      "ge90": 11,
+      "ge95": 0,
+      "kept126": 31,
+      "ge90_kept": 9,
+      "paired": {
+        "delta": -0.48333333333333334,
+        "ci95": [
+          -0.7388888888888889,
+          -0.24444444444444444
+        ],
+        "more_same_less": [
+          16,
+          119,
+          45
+        ]
+      },
+      "locks": 28980,
+      "total": {
+        "keys": 133552,
+        "glide": 132863,
+        "redundant": 695,
+        "reroutes": 307,
+        "plan_errors": 0,
+        "gravity": 145,
+        "gravity_glide": 3,
+        "long_raw": 27,
+        "long_glide": 0
+      },
+      "means": {
+        "bound": 122.65555555555555,
+        "gate": 119.89444444444445,
+        "keys": 741.9555555555555,
+        "glide": 738.1277777777777,
+        "seconds": 93.86049572222221,
+        "survival_raw": 0.924876136691439,
+        "survival_glide": 1.0
+      },
+      "earlier": 175,
+      "linux_ms": [
+        8.37,
+        12.97,
+        18.971,
+        93.507
+      ],
+      "projected_ms": [
+        34.08,
+        44.538,
+        57.9615,
+        225.44925
+      ],
+      "over250": 0,
+      "over500": 0,
+      "extra_ms_per_game": 0.0,
+      "tail_before": {
+        "0": 24350,
+        "1": 1302,
+        "2": 1902,
+        "3": 630,
+        "4": 600,
+        "6": 24,
+        "7": 3,
+        "5": 169
+      },
+      "tail_after": {
+        "0": 24588,
+        "1": 1344,
+        "2": 1890,
+        "3": 618,
+        "4": 539,
+        "5": 1
+      }
+    }
+  },
+  "clock_scenarios": {
+    "main": {
+      "flux": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 155,
+            "95": 114,
+            "100": 95
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 178,
+            "bound": 2
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 166,
+            "95": 131,
+            "100": 96
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 46,
+            "gate": 133,
+            "bound": 1
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 178,
+            "95": 172,
+            "100": 96
+          }
+        }
+      },
+      "kite": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 5,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 129,
+            "95": 98,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 140,
+            "95": 99,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 71,
+            "gate": 107,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 171,
+            "95": 163,
+            "100": 91
+          }
+        }
+      },
+      "sail": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 4,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 113,
+            "95": 94,
+            "100": 91
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 125,
+            "95": 95,
+            "100": 92
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 75,
+            "gate": 105
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 174,
+            "95": 161,
+            "100": 92
+          }
+        }
+      },
+      "wide": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 6,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 179,
+            "time": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 114,
+            "95": 93,
+            "100": 92
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 131,
+            "95": 98,
+            "100": 92
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 70,
+            "gate": 109,
+            "bound": 1
+          },
+          "gave_up90": 3,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 172,
+            "95": 162,
+            "100": 92
+          }
+        }
+      },
+      "dart": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 128,
+            "95": 99,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 141,
+            "95": 101,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 70,
+            "gate": 108,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 172,
+            "95": 164,
+            "100": 91
+          }
+        }
+      },
+      "shield": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 126,
+            "95": 98,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 137,
+            "95": 99,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 71,
+            "gate": 107,
+            "bound": 2
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 171,
+            "95": 163,
+            "100": 91
+          }
+        }
+      }
+    },
+    "original_paths": {
+      "flux": {
+        "play": {
+          "sessions": 90,
+          "assigned": 169,
+          "hits": 0,
+          "proxy90": 1,
+          "outcomes": {
+            "limit": 79,
+            "time": 71,
+            "abort": 19
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 170,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 151,
+            "abort": 19
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 142,
+            "95": 111,
+            "100": 95
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 170,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 150,
+            "abort": 18,
+            "bound": 2
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 158,
+            "95": 125,
+            "100": 95
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 171,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 45,
+            "gate": 108,
+            "abort": 17,
+            "bound": 1
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 170,
+            "95": 166,
+            "100": 95
+          }
+        }
+      },
+      "kite": {
+        "play": {
+          "sessions": 90,
+          "assigned": 166,
+          "hits": 0,
+          "proxy90": 2,
+          "outcomes": {
+            "limit": 76,
+            "abort": 23,
+            "time": 67
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 168,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 146,
+            "abort": 22
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 123,
+            "95": 97,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 168,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 141,
+            "abort": 22,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 131,
+            "95": 98,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 168,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 60,
+            "abort": 22,
+            "gate": 84,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 159,
+            "95": 154,
+            "100": 91
+          }
+        }
+      },
+      "sail": {
+        "play": {
+          "sessions": 90,
+          "assigned": 168,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 78,
+            "time": 68,
+            "abort": 22
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 172,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 154,
+            "abort": 18
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 110,
+            "95": 92,
+            "100": 91
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 172,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 153,
+            "abort": 18,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 116,
+            "95": 93,
+            "100": 92
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 172,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 68,
+            "gate": 86,
+            "abort": 18
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 164,
+            "95": 154,
+            "100": 92
+          }
+        }
+      },
+      "wide": {
+        "play": {
+          "sessions": 90,
+          "assigned": 169,
+          "hits": 0,
+          "proxy90": 6,
+          "outcomes": {
+            "limit": 79,
+            "time": 67,
+            "abort": 23
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 171,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 149,
+            "abort": 21,
+            "time": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 113,
+            "95": 94,
+            "100": 92
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 171,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 149,
+            "abort": 21,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 127,
+            "95": 98,
+            "100": 92
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 171,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 64,
+            "gate": 85,
+            "abort": 21,
+            "bound": 1
+          },
+          "gave_up90": 3,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 163,
+            "95": 158,
+            "100": 92
+          }
+        }
+      },
+      "dart": {
+        "play": {
+          "sessions": 90,
+          "assigned": 178,
+          "hits": 0,
+          "proxy90": 2,
+          "outcomes": {
+            "limit": 88,
+            "time": 88,
+            "abort": 2
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 179,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 178,
+            "abort": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 127,
+            "95": 97,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 179,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 173,
+            "bound": 5,
+            "abort": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 137,
+            "95": 100,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 179,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 67,
+            "gate": 109,
+            "abort": 1,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 169,
+            "95": 163,
+            "100": 91
+          }
+        }
+      },
+      "shield": {
+        "play": {
+          "sessions": 90,
+          "assigned": 168,
+          "hits": 0,
+          "proxy90": 2,
+          "outcomes": {
+            "limit": 78,
+            "abort": 21,
+            "time": 69
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 168,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 146,
+            "abort": 22
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 122,
+            "95": 97,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 168,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 141,
+            "abort": 22,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 129,
+            "95": 98,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 168,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 60,
+            "abort": 22,
+            "gate": 84,
+            "bound": 2
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 159,
+            "95": 154,
+            "100": 91
+          }
+        }
+      }
+    },
+    "2pps": {
+      "flux": {
+        "play": {
+          "sessions": 90,
+          "assigned": 90,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 135,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 90,
+            "time": 45
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 155,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 88,
+            "time": 65,
+            "bound": 2
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 174,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 71,
+            "gate": 90,
+            "time": 13
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 161,
+            "95": 161,
+            "100": 161
+          }
+        }
+      },
+      "kite": {
+        "play": {
+          "sessions": 90,
+          "assigned": 90,
+          "hits": 0,
+          "proxy90": 5,
+          "outcomes": {
+            "limit": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 108,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 90,
+            "time": 18
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 125,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 87,
+            "time": 35,
+            "bound": 3
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 157,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 59,
+            "gate": 89,
+            "time": 8,
+            "bound": 1
+          },
+          "gave_up90": 3,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 149,
+            "95": 149,
+            "100": 149
+          }
+        }
+      },
+      "sail": {
+        "play": {
+          "sessions": 90,
+          "assigned": 90,
+          "hits": 0,
+          "proxy90": 4,
+          "outcomes": {
+            "limit": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 100,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 90,
+            "time": 10
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 114,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 89,
+            "time": 24,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 154,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 59,
+            "gate": 90,
+            "time": 5
+          },
+          "gave_up90": 3,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 149,
+            "95": 149,
+            "100": 149
+          }
+        }
+      },
+      "wide": {
+        "play": {
+          "sessions": 90,
+          "assigned": 90,
+          "hits": 0,
+          "proxy90": 6,
+          "outcomes": {
+            "limit": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 103,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 90,
+            "time": 13
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 117,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 90,
+            "time": 27
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 150,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 53,
+            "gate": 90,
+            "time": 7
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 143,
+            "95": 143,
+            "100": 143
+          }
+        }
+      },
+      "dart": {
+        "play": {
+          "sessions": 90,
+          "assigned": 90,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 110,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 90,
+            "time": 20
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 124,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 87,
+            "time": 34,
+            "bound": 3
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 157,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 59,
+            "gate": 89,
+            "time": 8,
+            "bound": 1
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 149,
+            "95": 149,
+            "100": 149
+          }
+        }
+      },
+      "shield": {
+        "play": {
+          "sessions": 90,
+          "assigned": 90,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 105,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 90,
+            "time": 15
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 119,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 86,
+            "time": 29,
+            "bound": 4
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 156,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 59,
+            "gate": 89,
+            "time": 7,
+            "bound": 1
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 149,
+            "95": 149,
+            "100": 149
+          }
+        }
+      }
+    },
+    "30s_setup": {
+      "flux": {
+        "play": {
+          "sessions": 90,
+          "assigned": 90,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 92,
+            "time": 88
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 94,
+            "time": 84,
+            "bound": 2
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 78,
+            "gate": 91,
+            "time": 11
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 168,
+            "95": 160,
+            "100": 90
+          }
+        }
+      },
+      "kite": {
+        "play": {
+          "sessions": 90,
+          "assigned": 90,
+          "hits": 0,
+          "proxy90": 5,
+          "outcomes": {
+            "limit": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 87,
+            "time": 90,
+            "bound": 3
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 66,
+            "gate": 87,
+            "time": 24,
+            "bound": 3
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 156,
+            "95": 145,
+            "100": 90
+          }
+        }
+      },
+      "sail": {
+        "play": {
+          "sessions": 90,
+          "assigned": 90,
+          "hits": 0,
+          "proxy90": 4,
+          "outcomes": {
+            "limit": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 89,
+            "time": 90,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 64,
+            "gate": 89,
+            "time": 26,
+            "bound": 1
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 154,
+            "95": 143,
+            "100": 90
+          }
+        }
+      },
+      "wide": {
+        "play": {
+          "sessions": 90,
+          "assigned": 90,
+          "hits": 0,
+          "proxy90": 6,
+          "outcomes": {
+            "limit": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 67,
+            "gate": 89,
+            "time": 23,
+            "bound": 1
+          },
+          "gave_up90": 3,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 157,
+            "95": 148,
+            "100": 90
+          }
+        }
+      },
+      "dart": {
+        "play": {
+          "sessions": 90,
+          "assigned": 90,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 87,
+            "time": 90,
+            "bound": 3
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 66,
+            "gate": 87,
+            "time": 24,
+            "bound": 3
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 156,
+            "95": 145,
+            "100": 90
+          }
+        }
+      },
+      "shield": {
+        "play": {
+          "sessions": 90,
+          "assigned": 90,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 86,
+            "time": 90,
+            "bound": 4
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 66,
+            "gate": 89,
+            "time": 24,
+            "bound": 1
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 156,
+            "95": 145,
+            "100": 90
+          }
+        }
+      }
+    },
+    "slow_cpu": {
+      "flux": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 153,
+            "95": 114,
+            "100": 95
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 178,
+            "bound": 2
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 165,
+            "95": 130,
+            "100": 96
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 47,
+            "gate": 132,
+            "bound": 1
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 178,
+            "95": 173,
+            "100": 96
+          }
+        }
+      },
+      "kite": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 5,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 129,
+            "95": 98,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 140,
+            "95": 99,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 71,
+            "gate": 107,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 171,
+            "95": 163,
+            "100": 91
+          }
+        }
+      },
+      "sail": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 4,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 113,
+            "95": 94,
+            "100": 91
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 124,
+            "95": 95,
+            "100": 92
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 74,
+            "gate": 106
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 173,
+            "95": 159,
+            "100": 92
+          }
+        }
+      },
+      "wide": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 6,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 179,
+            "time": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 114,
+            "95": 93,
+            "100": 92
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 131,
+            "95": 98,
+            "100": 92
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 72,
+            "gate": 107,
+            "bound": 1
+          },
+          "gave_up90": 3,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 173,
+            "95": 163,
+            "100": 92
+          }
+        }
+      },
+      "dart": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 128,
+            "95": 99,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 141,
+            "95": 101,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 70,
+            "gate": 108,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 172,
+            "95": 164,
+            "100": 91
+          }
+        }
+      },
+      "shield": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 126,
+            "95": 98,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 137,
+            "95": 99,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 71,
+            "gate": 107,
+            "bound": 2
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 171,
+            "95": 163,
+            "100": 91
+          }
+        }
+      }
+    },
+    "fast_cpu": {
+      "flux": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 155,
+            "95": 114,
+            "100": 95
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 178,
+            "bound": 2
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 166,
+            "95": 131,
+            "100": 96
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 46,
+            "gate": 133,
+            "bound": 1
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 178,
+            "95": 172,
+            "100": 96
+          }
+        }
+      },
+      "kite": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 5,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 129,
+            "95": 98,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 140,
+            "95": 99,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 71,
+            "gate": 107,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 171,
+            "95": 163,
+            "100": 91
+          }
+        }
+      },
+      "sail": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 4,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 113,
+            "95": 94,
+            "100": 91
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 125,
+            "95": 95,
+            "100": 92
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 75,
+            "gate": 105
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 174,
+            "95": 161,
+            "100": 92
+          }
+        }
+      },
+      "wide": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 6,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 179,
+            "time": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 114,
+            "95": 93,
+            "100": 92
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 131,
+            "95": 98,
+            "100": 92
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 69,
+            "gate": 110,
+            "bound": 1
+          },
+          "gave_up90": 3,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 171,
+            "95": 161,
+            "100": 92
+          }
+        }
+      },
+      "dart": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 128,
+            "95": 99,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 141,
+            "95": 101,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 70,
+            "gate": 108,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 172,
+            "95": 164,
+            "100": 91
+          }
+        }
+      },
+      "shield": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 126,
+            "95": 98,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 137,
+            "95": 99,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 71,
+            "gate": 107,
+            "bound": 2
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 171,
+            "95": 163,
+            "100": 91
+          }
+        }
+      }
+    },
+    "slow_input": {
+      "flux": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 89,
+            "abort": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 172,
+            "time": 7,
+            "abort": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 105,
+            "95": 94,
+            "100": 91
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 176,
+            "bound": 2,
+            "abort": 1,
+            "time": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 117,
+            "95": 95,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 87,
+            "gate": 92,
+            "abort": 1
+          },
+          "gave_up90": 3,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 178,
+            "95": 178,
+            "100": 178
+          }
+        }
+      },
+      "kite": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 5,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 150,
+            "time": 30
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 96,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 160,
+            "time": 16,
+            "bound": 4
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 98,
+            "95": 91,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 75,
+            "gate": 95,
+            "time": 7,
+            "bound": 3
+          },
+          "gave_up90": 3,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 166,
+            "95": 165,
+            "100": 165
+          }
+        }
+      },
+      "sail": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 4,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 149,
+            "time": 31
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 92,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 167,
+            "time": 12,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 93,
+            "95": 92,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 74,
+            "gate": 100,
+            "time": 6
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 164,
+            "95": 164,
+            "100": 164
+          }
+        }
+      },
+      "wide": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 6,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 144,
+            "time": 36
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 92,
+            "95": 91,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 164,
+            "time": 15,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 96,
+            "95": 92,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 75,
+            "gate": 102,
+            "bound": 1,
+            "time": 2
+          },
+          "gave_up90": 3,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 165,
+            "95": 165,
+            "100": 165
+          }
+        }
+      },
+      "dart": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 151,
+            "time": 29
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 96,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 163,
+            "time": 13,
+            "bound": 4
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 98,
+            "95": 91,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 80,
+            "gate": 93,
+            "time": 4,
+            "bound": 3
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 170,
+            "95": 170,
+            "100": 170
+          }
+        }
+      },
+      "shield": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 148,
+            "time": 32
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 95,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 156,
+            "time": 19,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 97,
+            "95": 91,
+            "100": 90
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 76,
+            "gate": 95,
+            "time": 7,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 167,
+            "95": 166,
+            "100": 166
+          }
+        }
+      }
+    },
+    "contact_55": {
+      "flux": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 155,
+            "95": 114,
+            "100": 95
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 178,
+            "bound": 2
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 166,
+            "95": 131,
+            "100": 96
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 46,
+            "gate": 133,
+            "bound": 1
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 178,
+            "95": 172,
+            "100": 96
+          }
+        }
+      },
+      "kite": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 5,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 129,
+            "95": 98,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 140,
+            "95": 99,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 71,
+            "gate": 107,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 171,
+            "95": 163,
+            "100": 91
+          }
+        }
+      },
+      "sail": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 4,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 113,
+            "95": 94,
+            "100": 91
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 125,
+            "95": 95,
+            "100": 92
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 75,
+            "gate": 105
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 174,
+            "95": 161,
+            "100": 92
+          }
+        }
+      },
+      "wide": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 6,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 179,
+            "time": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 114,
+            "95": 93,
+            "100": 92
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 131,
+            "95": 98,
+            "100": 92
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 70,
+            "gate": 109,
+            "bound": 1
+          },
+          "gave_up90": 3,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 172,
+            "95": 162,
+            "100": 92
+          }
+        }
+      },
+      "dart": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 128,
+            "95": 99,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 141,
+            "95": 101,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 70,
+            "gate": 108,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 172,
+            "95": 164,
+            "100": 91
+          }
+        }
+      },
+      "shield": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 126,
+            "95": 98,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 137,
+            "95": 99,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 71,
+            "gate": 107,
+            "bound": 2
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 171,
+            "95": 163,
+            "100": 91
+          }
+        }
+      }
+    },
+    "contact_70": {
+      "flux": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 89,
+            "abort": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 179,
+            "abort": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 155,
+            "95": 114,
+            "100": 95
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 177,
+            "bound": 2,
+            "abort": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 166,
+            "95": 131,
+            "100": 96
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 46,
+            "gate": 132,
+            "abort": 1,
+            "bound": 1
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 178,
+            "95": 172,
+            "100": 96
+          }
+        }
+      },
+      "kite": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 5,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 129,
+            "95": 98,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 140,
+            "95": 99,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 71,
+            "gate": 107,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 171,
+            "95": 163,
+            "100": 91
+          }
+        }
+      },
+      "sail": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 4,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 113,
+            "95": 94,
+            "100": 91
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 125,
+            "95": 95,
+            "100": 92
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 75,
+            "gate": 105
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 174,
+            "95": 161,
+            "100": 92
+          }
+        }
+      },
+      "wide": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 6,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 179,
+            "time": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 114,
+            "95": 93,
+            "100": 92
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 131,
+            "95": 98,
+            "100": 92
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 70,
+            "gate": 109,
+            "bound": 1
+          },
+          "gave_up90": 3,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 172,
+            "95": 162,
+            "100": 92
+          }
+        }
+      },
+      "dart": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 128,
+            "95": 99,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 141,
+            "95": 101,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 70,
+            "gate": 108,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 172,
+            "95": 164,
+            "100": 91
+          }
+        }
+      },
+      "shield": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 126,
+            "95": 98,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 137,
+            "95": 99,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 71,
+            "gate": 107,
+            "bound": 2
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 171,
+            "95": 163,
+            "100": 91
+          }
+        }
+      }
+    },
+    "ideal_contact": {
+      "flux": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 155,
+            "95": 114,
+            "100": 95
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 178,
+            "bound": 2
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 166,
+            "95": 131,
+            "100": 96
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 46,
+            "gate": 133,
+            "bound": 1
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 178,
+            "95": 172,
+            "100": 96
+          }
+        }
+      },
+      "kite": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 5,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 129,
+            "95": 98,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 140,
+            "95": 99,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 71,
+            "gate": 107,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 171,
+            "95": 163,
+            "100": 91
+          }
+        }
+      },
+      "sail": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 4,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 113,
+            "95": 94,
+            "100": 91
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 125,
+            "95": 95,
+            "100": 92
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 75,
+            "gate": 105
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 174,
+            "95": 161,
+            "100": 92
+          }
+        }
+      },
+      "wide": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 6,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 179,
+            "time": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 114,
+            "95": 93,
+            "100": 92
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 131,
+            "95": 98,
+            "100": 92
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 70,
+            "gate": 109,
+            "bound": 1
+          },
+          "gave_up90": 3,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 172,
+            "95": 162,
+            "100": 92
+          }
+        }
+      },
+      "dart": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 128,
+            "95": 99,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 141,
+            "95": 101,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 70,
+            "gate": 108,
+            "bound": 2
+          },
+          "gave_up90": 2,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 172,
+            "95": 164,
+            "100": 91
+          }
+        }
+      },
+      "shield": {
+        "play": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 3,
+          "outcomes": {
+            "limit": 90,
+            "time": 90
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 90,
+            "95": 90,
+            "100": 90
+          }
+        },
+        "bound": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 126,
+            "95": 98,
+            "100": 90
+          }
+        },
+        "gate": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 137,
+            "95": 99,
+            "100": 91
+          }
+        },
+        "reserve": {
+          "sessions": 90,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "give_up": 71,
+            "gate": 107,
+            "bound": 2
+          },
+          "gave_up90": 1,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 171,
+            "95": 163,
+            "100": 91
+          }
+        }
+      }
+    },
+    "five_minutes": {
+      "flux": {
+        "play": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 6,
+          "outcomes": {
+            "limit": 120,
+            "time": 60
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 120,
+            "95": 120,
+            "100": 120
+          }
+        },
+        "bound": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        },
+        "gate": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 178,
+            "bound": 2
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        },
+        "reserve": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 178,
+            "bound": 2
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        }
+      },
+      "kite": {
+        "play": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 9,
+          "outcomes": {
+            "limit": 120,
+            "time": 60
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 120,
+            "95": 120,
+            "100": 120
+          }
+        },
+        "bound": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        },
+        "gate": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        },
+        "reserve": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        }
+      },
+      "sail": {
+        "play": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 8,
+          "outcomes": {
+            "limit": 120,
+            "time": 60
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 120,
+            "95": 120,
+            "100": 120
+          }
+        },
+        "bound": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        },
+        "gate": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        },
+        "reserve": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        }
+      },
+      "wide": {
+        "play": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 9,
+          "outcomes": {
+            "limit": 120,
+            "time": 60
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 120,
+            "95": 120,
+            "100": 120
+          }
+        },
+        "bound": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        },
+        "gate": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        },
+        "reserve": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 179,
+            "bound": 1
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        }
+      },
+      "dart": {
+        "play": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 7,
+          "outcomes": {
+            "limit": 120,
+            "time": 60
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 120,
+            "95": 120,
+            "100": 120
+          }
+        },
+        "bound": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        },
+        "gate": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        },
+        "reserve": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        }
+      },
+      "shield": {
+        "play": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 7,
+          "outcomes": {
+            "limit": 120,
+            "time": 60
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 120,
+            "95": 120,
+            "100": 120
+          }
+        },
+        "bound": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "bound": 180
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        },
+        "gate": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        },
+        "reserve": {
+          "sessions": 60,
+          "assigned": 180,
+          "hits": 0,
+          "proxy90": 0,
+          "outcomes": {
+            "gate": 175,
+            "bound": 5
+          },
+          "gave_up90": 0,
+          "gave_up_hits": 0,
+          "slots": {
+            "90": 180,
+            "95": 180,
+            "100": 180
+          }
+        }
+      }
+    }
+  },
+  "contact_windows": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0.4671328671328671,
+    "7": 0.9985994397759104,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1
+  }
+}
