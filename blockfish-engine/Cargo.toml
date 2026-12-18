@@ -282,3 +282,8 @@ required-features = ["tail-study", "block-stacker"]
 [[example]]
 name = "pivotal_probe"
 required-features = ["pivotal-audit"]
+
+[[example]]
+name = "paired_eval_4p"
+required-features = ["pivotal-study", "block-stacker", "zero-profile"]
+

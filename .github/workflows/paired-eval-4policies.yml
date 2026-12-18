@@ -1,0 +1,60 @@
+name: Paired 4-Policy 5000-Seed Eval
+
+on:
+  push:
+    branches:
+      - research/paired-eval-4policies-5000
+    paths:
+      - 'research/paired_eval/draw.json'
+
+permissions:
+  contents: read
+
+jobs:
+  eval-shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Record runner environment
+        run: |
+          rustc --version
+          lscpu | grep -E "Model name|CPU\(s\):" || true
+          nproc
+
+      - name: Build paired_eval_4p (locked release, standard x86-64)
+        run: |
+          cargo build --release --locked -p blockfish \
+            --features "pivotal-study block-stacker zero-profile" \
+            --example paired_eval_4p
+
+      - name: Run shard ${{ matrix.shard }} (250 seeds x 4 strategies = 1000 full games)
+        run: |
+          mkdir -p shard_out
+          SHARD_PAD=$(printf "%02d" ${{ matrix.shard }})
+          python3 research/paired_eval/generate_seeds.py shard \
+            --draw research/paired_eval/draw.json \
+            --index ${{ matrix.shard }} \
+            | target/release/examples/paired_eval_4p --threads "$(nproc)" \
+            > "shard_out/shard_${SHARD_PAD}.jsonl"
+          wc -l "shard_out/shard_${SHARD_PAD}.jsonl"
+          test "$(wc -l < "shard_out/shard_${SHARD_PAD}.jsonl")" -eq 1000
+          gzip -9 "shard_out/shard_${SHARD_PAD}.jsonl"
+          sha256sum "shard_out/shard_${SHARD_PAD}.jsonl.gz"
+
+      - name: Upload shard artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: paired-eval-shard-${{ matrix.shard }}
+          path: shard_out/shard_*.jsonl.gz
+          retention-days: 14
