@@ -98,5 +98,43 @@ class EvidenceTests(unittest.TestCase):
                 self.assertEqual(len(set(keys)),32)
 
 
+class PriorityTests(unittest.TestCase):
+    def test_distinct_wide_draw_and_results(self):
+        data=HERE/'wide'
+        info=json.loads((data/'draw.json').read_bytes())
+        self.assertEqual(info['freeze'],'5294f6eb2d4e2f035305b7c0ccbcf6381c0955e8')
+        self.assertEqual(len(set(info['seeds'])),48)
+        original=json.loads((DATA/'draw.json').read_bytes())
+        self.assertTrue(set(info['seeds']).isdisjoint(original['seeds']))
+        self.assertEqual(info['binaries']['wide'],original['binary_sha256'])
+        self.assertNotEqual(info['binaries']['wide'],info['binaries']['priority'])
+        with (data/'differences.csv').open() as f:
+            differences=list(csv.DictReader(f))
+        summary=json.loads((data/'summary.json').read_bytes())
+        self.assertEqual(len(differences),48)
+        self.assertEqual(sum(bool(r['first_locked']) for r in differences),summary['changed'])
+        self.assertAlmostEqual(sum(int(r['delta']) for r in differences)/48,summary['D']['difference'])
+        for arm in ('wide','priority'):
+            for cap in (2,3):
+                t=summary[arm]['sessions'][str(cap)]
+                self.assertEqual(t['sessions']*cap,48)
+                self.assertLessEqual(t['starts'],48)
+
+    def test_bfs_regression(self):
+        old=json.loads((DATA/'scan.json').read_bytes())
+        patch=json.loads((DATA/'priority.json').read_bytes())
+        for arm in ('pivot','reach'):
+            self.assertEqual(sum(old[arm].values()),144*160)
+            self.assertEqual(sum(patch['scan'][arm].values()),144*160)
+            self.assertEqual(old[arm]['unsupported'],patch['scan'][arm]['unsupported'])
+        self.assertEqual(patch['mismatches'],[])
+        self.assertEqual(patch['exceptions'],[])
+        witness=next(r for r in patch['decisions']['differences'] if (r['i'],r['t'])==(112,110))
+        self.assertEqual(witness['pivot'],witness['patched'])
+        self.assertNotEqual(witness['frozen'],witness['patched'])
+        for arm in json.loads((DATA/'follow.json').read_bytes()).values():
+            self.assertEqual(arm['focus20']['losses'],32)
+
+
 if __name__=='__main__':
     unittest.main()

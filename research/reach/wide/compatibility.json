@@ -1,0 +1,47 @@
+{
+  "flux": {
+    "seed": "15818451016100473251",
+    "control": {
+      "locks": 159,
+      "keys": 729,
+      "digest": "56958011507cad29d8c0fe574e8147c65f52061ef467740d01fc307d0b926f98"
+    },
+    "priority": {
+      "locks": 159,
+      "keys": 731,
+      "digest": "d2d5e8721a5f03d4745841ad5f1faf74c98cb675a42a928219761b9ef20e2830"
+    },
+    "first_keys": 49,
+    "first_public": 50
+  },
+  "wide": {
+    "seed": "18526576308197504",
+    "control": {
+      "locks": 166,
+      "keys": 757,
+      "digest": "42b5afb598fa1fb1eea9a147950d030a41c464ef0f67e15216ef35f691faba56"
+    },
+    "priority": {
+      "locks": 166,
+      "keys": 757,
+      "digest": "42b5afb598fa1fb1eea9a147950d030a41c464ef0f67e15216ef35f691faba56"
+    },
+    "first_keys": null,
+    "first_public": null
+  },
+  "pivot": {
+    "seed": "13435937666463390727",
+    "control": {
+      "locks": 167,
+      "keys": 766,
+      "digest": "bac111e5397a49ec526987cbfc4b8bae3b4be2b85b7a81b2b882180ff7af7e7f"
+    },
+    "priority": {
+      "locks": 167,
+      "keys": 766,
+      "digest": "bac111e5397a49ec526987cbfc4b8bae3b4be2b85b7a81b2b882180ff7af7e7f"
+    },
+    "first_keys": null,
+    "first_public": null
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "wide": {
+    "n": 48,
+    "hits": 0,
+    "upper95": 0.06050340934889431,
+    "digs": 86.08333333333333,
+    "ge90": 1,
+    "finish175": 0,
+    "best": null,
+    "locks": 8400,
+    "ms_per_start": 5022.903958333333,
+    "linux_ms": [
+      24.991,
+      57.221,
+      107.894,
+      207.432
+    ],
+    "sessions": {
+      "n": 5785,
+      "over": 25,
+      "mean_to_161": 43.76942862730382,
+      "mean_start": 42.77321739855372,
+      "2": {
+        "sessions": 24,
+        "hits": 0,
+        "starts": 48,
+        "timeouts": 0,
+        "aborts": 0,
+        "upper95": 0.11734615615494881
+      },
+      "3": {
+        "sessions": 16,
+        "hits": 0,
+        "starts": 48,
+        "timeouts": 0,
+        "aborts": 0,
+        "upper95": 0.17074972298248092
+      }
+    }
+  },
+  "priority": {
+    "n": 48,
+    "hits": 0,
+    "upper95": 0.06050340934889431,
+    "digs": 86.29166666666667,
+    "ge90": 2,
+    "finish175": 0,
+    "best": null,
+    "locks": 8400,
+    "ms_per_start": 5414.101291666667,
+    "linux_ms": [
+      28.689,
+      61.794,
+      119.362,
+      289.172
+    ],
+    "sessions": {
+      "n": 5811,
+      "over": 33,
+      "mean_to_161": 43.77998064301994,
+      "mean_start": 42.933532381427526,
+      "2": {
+        "sessions": 24,
+        "hits": 0,
+        "starts": 48,
+        "timeouts": 0,
+        "aborts": 0,
+        "upper95": 0.11734615615494881
+      },
+      "3": {
+        "sessions": 16,
+        "hits": 0,
+        "starts": 48,
+        "timeouts": 0,
+        "aborts": 0,
+        "upper95": 0.17074972298248092
+      }
+    }
+  },
+  "D": {
+    "difference": 0.20833333333333334,
+    "ci95": [
+      -0.1875,
+      0.7708333333333334
+    ],
+    "ge90": {
+      "candidate": 2,
+      "reference": 1,
+      "only_candidate": 1,
+      "only_reference": 0,
+      "both": 1,
+      "neither": 46,
+      "difference": 0.020833333333333332,
+      "relative": 1.0,
+      "exact_p": 1.0
+    }
+  },
+  "finish175": {
+    "candidate": 0,
+    "reference": 0,
+    "only_candidate": 0,
+    "only_reference": 0,
+    "both": 0,
+    "neither": 48,
+    "difference": 0.0,
+    "relative": null,
+    "exact_p": 1.0
+  },
+  "changed": 5,
+  "better": 2,
+  "worse": 2,
+  "ties": 44
+}

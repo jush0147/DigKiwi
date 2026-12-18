@@ -1,7 +1,7 @@
 # DigKiwi
 
-> **Offline CPU research** · [Paired diagnostics (繁體中文)](research/paired_diagnostics/README.md) · [Reproduce in English](research/paired_diagnostics/REPRODUCE.md) · [Neon's 5,000 openings](research/paired_eval/REPORT.md) · [Earlier study](research/pivotal/README.md)
-> Pivot used fewer pieces on average. Wide had more finishes within 170, with substantial uncertainty. Replaying 148 strong positions produced one distinct 165-piece path on a known opening. No run reached 161. These are development results. The Windows release is unchanged.
+> **Offline CPU research** · [Reach and ordered kicks (繁體中文)](research/reach/README.md) · [Reproduce in English](research/reach/REPRODUCE.md) · [Earlier paired diagnostics](research/paired_diagnostics/README.md) · [Neon's 5,000 openings](research/paired_eval/REPORT.md)
+> Reach predicted short-term digging better than the earlier Exchange score. A separate Wide experiment tested a kick-order correction. Neither paired study observed a finish within 161 pieces. The patch is isolated and the Windows release is unchanged.
 
 **v0.3.0 for Windows x64** · [Download the launcher](https://github.com/jush0147/DigKiwi/releases/tag/v0.3.0) · [繁體中文使用指南](deploy/README.md) · [Independent review](deploy/AUDIT_REPORT.md) · [Release verification](deploy/VERIFICATION.md)
 
