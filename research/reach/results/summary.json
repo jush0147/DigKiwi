@@ -1,0 +1,648 @@
+{
+  "n": 144,
+  "arms": {
+    "pivot": {
+      "outcomes": {
+        "limit": 144
+      },
+      "hits": 0,
+      "avg": 85.71527777777777,
+      "best": 92,
+      "p90": 90,
+      "ge90": 16,
+      "ge95": 0,
+      "kept126": 33,
+      "ge90_kept": 13,
+      "paired": {
+        "delta": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "more_same_less": [
+          0,
+          144,
+          0
+        ]
+      },
+      "locks": 23184,
+      "total": {
+        "keys": 107292,
+        "glide": 106775,
+        "redundant": 536,
+        "reroutes": 250,
+        "plan_errors": 0,
+        "gravity": 132,
+        "gravity_glide": 4,
+        "long_raw": 23,
+        "long_glide": 0
+      },
+      "means": {
+        "bound": 122.40972222222223,
+        "gate": 119.51388888888889,
+        "keys": 745.0833333333334,
+        "glide": 741.4930555555555,
+        "seconds": 94.09508214409722,
+        "survival_raw": 0.9079891374641478,
+        "survival_glide": 1.0
+      },
+      "earlier": 141,
+      "linux_ms": [
+        20.813,
+        61.509,
+        83.237,
+        266.552
+      ],
+      "projected_ms": [
+        62.03175,
+        153.7395,
+        203.1495,
+        614.82975
+      ],
+      "over250": 95,
+      "over500": 1,
+      "extra_ms_per_game": 41.38582465277778,
+      "tail_before": {
+        "0": 19382,
+        "5": 120,
+        "2": 1502,
+        "4": 535,
+        "1": 1075,
+        "3": 547,
+        "6": 17,
+        "7": 5,
+        "8": 1
+      },
+      "tail_after": {
+        "0": 19564,
+        "1": 1109,
+        "2": 1487,
+        "4": 483,
+        "3": 541
+      },
+      "upper95": 0.02058879229949584,
+      "finishes175": 3,
+      "quantiles": [
+        82.0,
+        86.0,
+        90.0,
+        91.0
+      ]
+    },
+    "reach": {
+      "outcomes": {
+        "limit": 144
+      },
+      "hits": 0,
+      "avg": 85.97916666666667,
+      "best": 93,
+      "p90": 89,
+      "ge90": 14,
+      "ge95": 0,
+      "kept126": 33,
+      "ge90_kept": 13,
+      "paired": {
+        "delta": 0.2638888888888889,
+        "ci95": [
+          -0.3263888888888889,
+          0.8958333333333334
+        ],
+        "more_same_less": [
+          61,
+          26,
+          57
+        ]
+      },
+      "locks": 23184,
+      "total": {
+        "keys": 106918,
+        "glide": 106391,
+        "redundant": 535,
+        "reroutes": 238,
+        "plan_errors": 0,
+        "gravity": 117,
+        "gravity_glide": 2,
+        "long_raw": 24,
+        "long_glide": 0
+      },
+      "means": {
+        "bound": 123.41666666666667,
+        "gate": 120.02083333333333,
+        "keys": 742.4861111111111,
+        "glide": 738.8263888888889,
+        "seconds": 93.94395501041666,
+        "survival_raw": 0.897824710387956,
+        "survival_glide": 1.0
+      },
+      "earlier": 143,
+      "linux_ms": [
+        21.169,
+        66.751,
+        89.478,
+        258.293
+      ],
+      "projected_ms": [
+        62.85975,
+        165.58125,
+        216.65625,
+        596.2155
+      ],
+      "over250": 100,
+      "over500": 4,
+      "extra_ms_per_game": 43.35202430555555,
+      "tail_before": {
+        "0": 19381,
+        "5": 114,
+        "2": 1518,
+        "3": 536,
+        "1": 1104,
+        "4": 507,
+        "7": 7,
+        "6": 17
+      },
+      "tail_after": {
+        "0": 19558,
+        "1": 1146,
+        "2": 1504,
+        "3": 531,
+        "4": 445
+      },
+      "upper95": 0.02058879229949584,
+      "finishes175": 5,
+      "quantiles": [
+        82.0,
+        86.0,
+        89.0,
+        92.0
+      ]
+    }
+  },
+  "sessions": {
+    "pivot": {
+      "main": {
+        "sessions": 72,
+        "assigned": 144,
+        "hits": 0,
+        "proxy90": 0,
+        "outcomes": {
+          "gate": 141,
+          "bound": 3
+        },
+        "gave_up90": 0,
+        "gave_up_hits": 0,
+        "slots": {
+          "90": 110,
+          "95": 84,
+          "100": 74
+        },
+        "upper95": 0.04075368623063991
+      },
+      "2pps": {
+        "sessions": 72,
+        "assigned": 100,
+        "hits": 0,
+        "proxy90": 0,
+        "outcomes": {
+          "gate": 70,
+          "time": 28,
+          "bound": 2
+        },
+        "gave_up90": 0,
+        "gave_up_hits": 0,
+        "slots": {
+          "90": 72,
+          "95": 72,
+          "100": 72
+        },
+        "upper95": 0.04075368623063991
+      },
+      "five_minutes": {
+        "sessions": 48,
+        "assigned": 144,
+        "hits": 0,
+        "proxy90": 0,
+        "outcomes": {
+          "gate": 141,
+          "bound": 3
+        },
+        "gave_up90": 0,
+        "gave_up_hits": 0,
+        "slots": {
+          "90": 144,
+          "95": 144,
+          "100": 144
+        },
+        "upper95": 0.06050340934889431
+      },
+      "slow_cpu": {
+        "sessions": 72,
+        "assigned": 144,
+        "hits": 0,
+        "proxy90": 0,
+        "outcomes": {
+          "gate": 141,
+          "bound": 3
+        },
+        "gave_up90": 0,
+        "gave_up_hits": 0,
+        "slots": {
+          "90": 102,
+          "95": 82,
+          "100": 74
+        },
+        "upper95": 0.04075368623063991
+      },
+      "voluntary": {
+        "finish161": {
+          "keep": {
+            "n": 72,
+            "starts": 144,
+            "hits": 0,
+            "upper95": 0.04075368623063991,
+            "reasons": {
+              "gate": 141,
+              "bound": 3
+            }
+          },
+          "optional": {
+            "n": 72,
+            "starts": 144,
+            "hits": 0,
+            "upper95": 0.04075368623063991,
+            "reasons": {
+              "exchange": 36,
+              "gate": 106,
+              "bound": 2
+            }
+          },
+          "exchanges": 36,
+          "abandoned_hits": 0,
+          "second_hits": 0,
+          "paired": {
+            "candidate": 0,
+            "reference": 0,
+            "only_candidate": 0,
+            "only_reference": 0,
+            "both": 0,
+            "neither": 72,
+            "difference": 0.0,
+            "relative": null,
+            "exact_p": 1.0
+          }
+        },
+        "progress90": {
+          "keep": {
+            "n": 72,
+            "starts": 135,
+            "hits": 9,
+            "upper95": null,
+            "reasons": {
+              "limit": 72,
+              "time": 63
+            }
+          },
+          "optional": {
+            "n": 72,
+            "starts": 135,
+            "hits": 13,
+            "upper95": null,
+            "reasons": {
+              "exchange": 43,
+              "limit": 72,
+              "time": 20
+            }
+          },
+          "exchanges": 43,
+          "abandoned_hits": 0,
+          "second_hits": 4,
+          "paired": {
+            "candidate": 13,
+            "reference": 9,
+            "only_candidate": 4,
+            "only_reference": 0,
+            "both": 9,
+            "neither": 59,
+            "difference": 0.05555555555555555,
+            "relative": 0.4444444444444444,
+            "exact_p": 0.125
+          }
+        },
+        "finish175": {
+          "keep": {
+            "n": 72,
+            "starts": 143,
+            "hits": 1,
+            "upper95": null,
+            "reasons": {
+              "limit": 71,
+              "time": 71,
+              "finish": 1
+            }
+          },
+          "optional": {
+            "n": 72,
+            "starts": 143,
+            "hits": 3,
+            "upper95": null,
+            "reasons": {
+              "exchange": 44,
+              "limit": 69,
+              "time": 27,
+              "finish": 3
+            }
+          },
+          "exchanges": 44,
+          "abandoned_hits": 0,
+          "second_hits": 2,
+          "paired": {
+            "candidate": 3,
+            "reference": 1,
+            "only_candidate": 2,
+            "only_reference": 0,
+            "both": 1,
+            "neither": 69,
+            "difference": 0.027777777777777776,
+            "relative": 2.0,
+            "exact_p": 0.5
+          }
+        }
+      }
+    },
+    "reach": {
+      "main": {
+        "sessions": 72,
+        "assigned": 144,
+        "hits": 0,
+        "proxy90": 0,
+        "outcomes": {
+          "gate": 143,
+          "bound": 1
+        },
+        "gave_up90": 0,
+        "gave_up_hits": 0,
+        "slots": {
+          "90": 110,
+          "95": 88,
+          "100": 72
+        },
+        "upper95": 0.04075368623063991
+      },
+      "2pps": {
+        "sessions": 72,
+        "assigned": 97,
+        "hits": 0,
+        "proxy90": 0,
+        "outcomes": {
+          "gate": 71,
+          "time": 25,
+          "bound": 1
+        },
+        "gave_up90": 0,
+        "gave_up_hits": 0,
+        "slots": {
+          "90": 72,
+          "95": 72,
+          "100": 72
+        },
+        "upper95": 0.04075368623063991
+      },
+      "five_minutes": {
+        "sessions": 48,
+        "assigned": 144,
+        "hits": 0,
+        "proxy90": 0,
+        "outcomes": {
+          "gate": 143,
+          "bound": 1
+        },
+        "gave_up90": 0,
+        "gave_up_hits": 0,
+        "slots": {
+          "90": 144,
+          "95": 144,
+          "100": 144
+        },
+        "upper95": 0.06050340934889431
+      },
+      "slow_cpu": {
+        "sessions": 72,
+        "assigned": 144,
+        "hits": 0,
+        "proxy90": 0,
+        "outcomes": {
+          "gate": 143,
+          "bound": 1
+        },
+        "gave_up90": 0,
+        "gave_up_hits": 0,
+        "slots": {
+          "90": 100,
+          "95": 80,
+          "100": 72
+        },
+        "upper95": 0.04075368623063991
+      },
+      "voluntary": {
+        "finish161": {
+          "keep": {
+            "n": 72,
+            "starts": 144,
+            "hits": 0,
+            "upper95": 0.04075368623063991,
+            "reasons": {
+              "gate": 143,
+              "bound": 1
+            }
+          },
+          "optional": {
+            "n": 72,
+            "starts": 144,
+            "hits": 0,
+            "upper95": 0.04075368623063991,
+            "reasons": {
+              "exchange": 39,
+              "gate": 104,
+              "bound": 1
+            }
+          },
+          "exchanges": 39,
+          "abandoned_hits": 0,
+          "second_hits": 0,
+          "paired": {
+            "candidate": 0,
+            "reference": 0,
+            "only_candidate": 0,
+            "only_reference": 0,
+            "both": 0,
+            "neither": 72,
+            "difference": 0.0,
+            "relative": null,
+            "exact_p": 1.0
+          }
+        },
+        "progress90": {
+          "keep": {
+            "n": 72,
+            "starts": 139,
+            "hits": 5,
+            "upper95": null,
+            "reasons": {
+              "limit": 72,
+              "time": 67
+            }
+          },
+          "optional": {
+            "n": 72,
+            "starts": 139,
+            "hits": 11,
+            "upper95": null,
+            "reasons": {
+              "exchange": 49,
+              "limit": 72,
+              "time": 18
+            }
+          },
+          "exchanges": 49,
+          "abandoned_hits": 0,
+          "second_hits": 6,
+          "paired": {
+            "candidate": 11,
+            "reference": 5,
+            "only_candidate": 6,
+            "only_reference": 0,
+            "both": 5,
+            "neither": 61,
+            "difference": 0.08333333333333334,
+            "relative": 1.2000000000000002,
+            "exact_p": 0.03125
+          }
+        },
+        "finish175": {
+          "keep": {
+            "n": 72,
+            "starts": 141,
+            "hits": 3,
+            "upper95": null,
+            "reasons": {
+              "limit": 69,
+              "time": 69,
+              "finish": 3
+            }
+          },
+          "optional": {
+            "n": 72,
+            "starts": 141,
+            "hits": 5,
+            "upper95": null,
+            "reasons": {
+              "exchange": 49,
+              "limit": 67,
+              "time": 20,
+              "finish": 5
+            }
+          },
+          "exchanges": 49,
+          "abandoned_hits": 0,
+          "second_hits": 2,
+          "paired": {
+            "candidate": 5,
+            "reference": 3,
+            "only_candidate": 2,
+            "only_reference": 0,
+            "both": 3,
+            "neither": 67,
+            "difference": 0.027777777777777783,
+            "relative": 0.6666666666666667,
+            "exact_p": 0.5
+          }
+        }
+      }
+    }
+  },
+  "paired_sessions": {
+    "main": {
+      "candidate": 0,
+      "reference": 0,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 0,
+      "neither": 72,
+      "difference": 0.0,
+      "relative": null,
+      "exact_p": 1.0
+    },
+    "2pps": {
+      "candidate": 0,
+      "reference": 0,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 0,
+      "neither": 72,
+      "difference": 0.0,
+      "relative": null,
+      "exact_p": 1.0
+    },
+    "five_minutes": {
+      "candidate": 0,
+      "reference": 0,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 0,
+      "neither": 48,
+      "difference": 0.0,
+      "relative": null,
+      "exact_p": 1.0
+    },
+    "slow_cpu": {
+      "candidate": 0,
+      "reference": 0,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 0,
+      "neither": 72,
+      "difference": 0.0,
+      "relative": null,
+      "exact_p": 1.0
+    }
+  },
+  "D": {
+    "difference": 0.2638888888888889,
+    "ci95": [
+      -0.3335069444444443,
+      0.8888888888888888
+    ],
+    "ge90": {
+      "candidate": 14,
+      "reference": 16,
+      "only_candidate": 9,
+      "only_reference": 11,
+      "both": 5,
+      "neither": 119,
+      "difference": -0.013888888888888881,
+      "relative": -0.125,
+      "exact_p": 0.8238029479980469
+    }
+  },
+  "finish175": {
+    "candidate": 5,
+    "reference": 3,
+    "only_candidate": 4,
+    "only_reference": 2,
+    "both": 1,
+    "neither": 137,
+    "difference": 0.013888888888888892,
+    "relative": 0.6666666666666667,
+    "exact_p": 0.6875
+  },
+  "finish161": {
+    "candidate": 0,
+    "reference": 0,
+    "only_candidate": 0,
+    "only_reference": 0,
+    "both": 0,
+    "neither": 144,
+    "difference": 0.0,
+    "relative": null,
+    "exact_p": 1.0
+  }
+}

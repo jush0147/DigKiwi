@@ -1,0 +1,563 @@
+{
+  "calibration": {
+    "n": 159,
+    "pps": {
+      "flux": 3.698746123584607,
+      "kite": 3.765099763170707,
+      "tilt": 3.756727152528397,
+      "wide": 3.76356320434709,
+      "pivot": 3.7443717973077484,
+      "bc4": 0.5662464483069212
+    },
+    "scale": 1.1202329118645449,
+    "correlation": 0.9382426750820918,
+    "ratios": [
+      1.1202329118645449,
+      1.2555761973348338,
+      1.3902143050695694,
+      2.1705568548325456
+    ],
+    "pivot_ms": [
+      13.927,
+      51.001,
+      64.209,
+      68.471
+    ],
+    "reach_estimated_ms": [
+      14.843424392544602,
+      52.50804994739617,
+      63.68165965488015,
+      63.84538617588079
+    ],
+    "reach_paired_estimated_ms": [
+      14.565131974813932,
+      52.22150883294658,
+      65.08159313993289,
+      68.4436911951984
+    ]
+  },
+  "pivot": {
+    "main": {
+      "pps": 3.68,
+      "allowance": 100,
+      "scale": 1.1202329118645449,
+      "finish161": {
+        "n": 17210,
+        "over": 238,
+        "mean_to_161": 43.81240341398703,
+        "mean_start": 42.53074000046259,
+        "2": {
+          "sessions": 72,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "progress90": {
+        "n": 23184,
+        "over": 172,
+        "mean_to_161": 43.78597764217204,
+        "mean_start": 53.78597764217204,
+        "2": {
+          "sessions": 72,
+          "hits": 15,
+          "starts": 135,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 14,
+          "starts": 132,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "finish175": {
+        "n": 25196,
+        "over": 708,
+        "mean_to_161": 43.78597764217204,
+        "mean_start": 57.662401177475616,
+        "2": {
+          "sessions": 72,
+          "hits": 3,
+          "starts": 143,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 3,
+          "starts": 142,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      }
+    },
+    "prefix": {
+      "pps": 3.7443717973077484,
+      "allowance": 100,
+      "scale": 1.1202329118645449,
+      "finish161": {
+        "n": 17210,
+        "over": 238,
+        "mean_to_161": 43.06027026998704,
+        "mean_start": 41.97241480169449,
+        "2": {
+          "sessions": 72,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "progress90": {
+        "n": 23184,
+        "over": 172,
+        "mean_to_161": 43.03384449817206,
+        "mean_start": 53.03384449817205,
+        "2": {
+          "sessions": 72,
+          "hits": 15,
+          "starts": 135,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 14,
+          "starts": 132,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "finish175": {
+        "n": 25196,
+        "over": 708,
+        "mean_to_161": 43.03384449817206,
+        "mean_start": 56.84499491901187,
+        "2": {
+          "sessions": 72,
+          "hits": 3,
+          "starts": 143,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 3,
+          "starts": 142,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      }
+    },
+    "tight": {
+      "pps": 3.68,
+      "allowance": 65,
+      "scale": 1.1202329118645449,
+      "finish161": {
+        "n": 17210,
+        "over": 1441,
+        "mean_to_161": 44.096905726278045,
+        "mean_start": 42.73667130872814,
+        "2": {
+          "sessions": 72,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "progress90": {
+        "n": 23184,
+        "over": 1431,
+        "mean_to_161": 43.920949307583456,
+        "mean_start": 53.920949307583456,
+        "2": {
+          "sessions": 72,
+          "hits": 15,
+          "starts": 135,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 14,
+          "starts": 132,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "finish175": {
+        "n": 25196,
+        "over": 2237,
+        "mean_to_161": 43.920949307583456,
+        "mean_start": 57.95622457329819,
+        "2": {
+          "sessions": 72,
+          "hits": 3,
+          "starts": 143,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 3,
+          "starts": 142,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      }
+    },
+    "slow": {
+      "pps": 3.68,
+      "allowance": 65,
+      "scale": 2.25,
+      "finish161": {
+        "n": 17210,
+        "over": 6645,
+        "mean_to_161": 45.89485621875,
+        "mean_start": 44.01548352800423,
+        "2": {
+          "sessions": 72,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "progress90": {
+        "n": 23184,
+        "over": 4882,
+        "mean_to_161": 45.25394580381944,
+        "mean_start": 55.25394580381944,
+        "2": {
+          "sessions": 72,
+          "hits": 15,
+          "starts": 135,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 14,
+          "starts": 132,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "finish175": {
+        "n": 25196,
+        "over": 6406,
+        "mean_to_161": 45.25394580381944,
+        "mean_start": 60.06080613843599,
+        "2": {
+          "sessions": 72,
+          "hits": 3,
+          "starts": 143,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 2,
+          "starts": 142,
+          "timeouts": 24,
+          "aborts": 0
+        }
+      }
+    }
+  },
+  "reach": {
+    "main": {
+      "pps": 3.68,
+      "allowance": 100,
+      "scale": 1.1202329118645449,
+      "finish161": {
+        "n": 17283,
+        "over": 414,
+        "mean_to_161": 43.82796605606578,
+        "mean_start": 42.681039255133165,
+        "2": {
+          "sessions": 72,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "progress90": {
+        "n": 23184,
+        "over": 239,
+        "mean_to_161": 43.79001150685671,
+        "mean_start": 53.79001150685671,
+        "2": {
+          "sessions": 72,
+          "hits": 13,
+          "starts": 139,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 12,
+          "starts": 130,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "finish175": {
+        "n": 25192,
+        "over": 757,
+        "mean_to_161": 43.79001150685671,
+        "mean_start": 57.6590539799433,
+        "2": {
+          "sessions": 72,
+          "hits": 5,
+          "starts": 141,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 4,
+          "starts": 138,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      }
+    },
+    "prefix": {
+      "pps": 3.7443717973077484,
+      "allowance": 100,
+      "scale": 1.1202329118645449,
+      "finish161": {
+        "n": 17283,
+        "over": 414,
+        "mean_to_161": 43.075832912065806,
+        "mean_start": 42.12034579724187,
+        "2": {
+          "sessions": 72,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "progress90": {
+        "n": 23184,
+        "over": 239,
+        "mean_to_161": 43.03787836285673,
+        "mean_start": 53.03787836285672,
+        "2": {
+          "sessions": 72,
+          "hits": 13,
+          "starts": 139,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 12,
+          "starts": 130,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "finish175": {
+        "n": 25192,
+        "over": 757,
+        "mean_to_161": 43.03787836285673,
+        "mean_start": 56.841777489102725,
+        "2": {
+          "sessions": 72,
+          "hits": 5,
+          "starts": 141,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 4,
+          "starts": 138,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      }
+    },
+    "tight": {
+      "pps": 3.68,
+      "allowance": 65,
+      "scale": 1.1202329118645449,
+      "finish161": {
+        "n": 17283,
+        "over": 1916,
+        "mean_to_161": 44.17903681224583,
+        "mean_start": 42.94608978539274,
+        "2": {
+          "sessions": 72,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "progress90": {
+        "n": 23184,
+        "over": 1536,
+        "mean_to_161": 43.98113237360847,
+        "mean_start": 53.98113237360847,
+        "2": {
+          "sessions": 72,
+          "hits": 13,
+          "starts": 139,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 12,
+          "starts": 130,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "finish175": {
+        "n": 25192,
+        "over": 2335,
+        "mean_to_161": 43.98113237360847,
+        "mean_start": 58.00363681625091,
+        "2": {
+          "sessions": 72,
+          "hits": 5,
+          "starts": 141,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 4,
+          "starts": 138,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      }
+    },
+    "slow": {
+      "pps": 3.68,
+      "allowance": 65,
+      "scale": 2.25,
+      "finish161": {
+        "n": 17283,
+        "over": 7607,
+        "mean_to_161": 46.42328146874999,
+        "mean_start": 44.60008343961353,
+        "2": {
+          "sessions": 72,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 0,
+          "starts": 144,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "progress90": {
+        "n": 23184,
+        "over": 6105,
+        "mean_to_161": 45.61133027083333,
+        "mean_start": 55.61133027083333,
+        "2": {
+          "sessions": 72,
+          "hits": 13,
+          "starts": 139,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 12,
+          "starts": 130,
+          "timeouts": 0,
+          "aborts": 0
+        }
+      },
+      "finish175": {
+        "n": 25192,
+        "over": 7608,
+        "mean_to_161": 45.61133027083333,
+        "mean_start": 60.403387916062805,
+        "2": {
+          "sessions": 72,
+          "hits": 5,
+          "starts": 141,
+          "timeouts": 0,
+          "aborts": 0
+        },
+        "3": {
+          "sessions": 48,
+          "hits": 4,
+          "starts": 138,
+          "timeouts": 30,
+          "aborts": 0
+        }
+      }
+    }
+  }
+}

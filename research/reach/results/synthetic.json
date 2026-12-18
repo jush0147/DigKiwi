@@ -1,0 +1,100 @@
+{
+  "all": {
+    "changes": 20,
+    "positive": 7,
+    "negative": 8,
+    "worlds": 32,
+    "at15": {
+      "mean": -0.3375,
+      "wins": 87,
+      "ties": 422,
+      "losses": 131,
+      "min": -8,
+      "max": 3
+    },
+    "at20": {
+      "mean": -0.353125,
+      "wins": 105,
+      "ties": 382,
+      "losses": 153,
+      "min": -10,
+      "max": 4
+    },
+    "saved13": 8,
+    "lost13": 6
+  },
+  "alive": {
+    "changes": 18,
+    "positive": 7,
+    "negative": 6,
+    "worlds": 32,
+    "at15": {
+      "mean": -0.3541666666666667,
+      "wins": 81,
+      "ties": 378,
+      "losses": 117,
+      "min": -8,
+      "max": 2
+    },
+    "at20": {
+      "mean": -0.3472222222222222,
+      "wins": 100,
+      "ties": 344,
+      "losses": 132,
+      "min": -10,
+      "max": 4
+    },
+    "saved13": 8,
+    "lost13": 4
+  },
+  "model": {
+    "changes": 16,
+    "positive": 7,
+    "negative": 6,
+    "worlds": 32,
+    "at15": {
+      "mean": -0.419921875,
+      "wins": 74,
+      "ties": 317,
+      "losses": 121,
+      "min": -8,
+      "max": 3
+    },
+    "at20": {
+      "mean": -0.431640625,
+      "wins": 93,
+      "ties": 285,
+      "losses": 134,
+      "min": -10,
+      "max": 4
+    },
+    "saved13": 8,
+    "lost13": 5,
+    "predicted": 0.23221875,
+    "corr15": -0.28177390036427596
+  },
+  "veto": {
+    "changes": 4,
+    "positive": 0,
+    "negative": 2,
+    "worlds": 32,
+    "at15": {
+      "mean": -0.0078125,
+      "wins": 13,
+      "ties": 105,
+      "losses": 10,
+      "min": -3,
+      "max": 1
+    },
+    "at20": {
+      "mean": -0.0390625,
+      "wins": 12,
+      "ties": 97,
+      "losses": 19,
+      "min": -3,
+      "max": 2
+    },
+    "saved13": 0,
+    "lost13": 1
+  }
+}

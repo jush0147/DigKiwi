@@ -1,0 +1,13 @@
+{
+  "pivot": {
+    "unsupported": 126,
+    "beam1_legal1": 17337,
+    "beam0_legal0": 5570,
+    "beam1_legal0": 7
+  },
+  "reach": {
+    "unsupported": 126,
+    "beam1_legal1": 17305,
+    "beam0_legal0": 5609
+  }
+}

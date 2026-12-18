@@ -1,0 +1,114 @@
+{
+  "mismatches": [],
+  "scan": {
+    "pivot": {
+      "unsupported": 126,
+      "beam1_legal1": 17337,
+      "beam0_legal0": 5577
+    },
+    "reach": {
+      "unsupported": 126,
+      "beam1_legal1": 17305,
+      "beam0_legal0": 5609
+    }
+  },
+  "exceptions": [],
+  "decisions": {
+    "n": 432,
+    "differences": [
+      {
+        "i": 20,
+        "t": 110,
+        "pivot": [
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "frozen": [
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "patched": [
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ]
+      },
+      {
+        "i": 104,
+        "t": 100,
+        "pivot": [
+          "Hold",
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ],
+        "frozen": [
+          "Hold",
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ],
+        "patched": [
+          "CW",
+          "Right",
+          "Right",
+          "Right",
+          "Right",
+          "HD"
+        ]
+      },
+      {
+        "i": 109,
+        "t": 120,
+        "pivot": [
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "frozen": [
+          "Left",
+          "Left",
+          "HD"
+        ],
+        "patched": [
+          "Hold",
+          "CCW",
+          "Right",
+          "HD"
+        ]
+      },
+      {
+        "i": 112,
+        "t": 110,
+        "pivot": [
+          "Hold",
+          "Left",
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ],
+        "frozen": [
+          "Left",
+          "Left",
+          "Rot180",
+          "HD"
+        ],
+        "patched": [
+          "Hold",
+          "Left",
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ]
+      }
+    ]
+  }
+}

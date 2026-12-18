@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "ignored_inputs": 0,
+    "mismatches": 0,
+    "finish": 8,
+    "original": 1388,
+    "glide": 1388
+  },
+  "checked": [
+    "037-reach.jsonl.gz",
+    "063-pivot.jsonl.gz",
+    "078-reach.jsonl.gz",
+    "085-reach.jsonl.gz",
+    "086-pivot.jsonl.gz",
+    "086-reach.jsonl.gz",
+    "096-reach.jsonl.gz",
+    "131-pivot.jsonl.gz"
+  ]
+}

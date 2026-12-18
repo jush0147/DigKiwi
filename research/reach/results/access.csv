@@ -1,0 +1,41 @@
+i,t,arm,voids,covered,beam1,actual,keys
+1,100,pivot,0,0,1,1,Hold Left SD Left Left CW HD
+1,100,reach,0,1,0,0,
+5,100,pivot,1,0,1,1,CW HD
+5,100,reach,1,0,1,1,SD CCW Right HD
+28,100,pivot,0,0,0,0,
+28,100,reach,0,0,1,1,Hold CCW HD
+41,100,pivot,0,0,0,0,
+41,100,reach,0,0,1,1,SD CCW Right HD
+45,110,pivot,0,0,1,1,Left Rot180 HD
+45,110,reach,0,0,1,1,Left Left Left CCW HD
+46,120,pivot,0,1,0,0,
+46,120,reach,0,0,1,1,Hold SD Right Right CCW HD
+51,100,pivot,0,0,1,1,Hold Right Right Right Right CW HD
+51,100,reach,0,1,0,0,
+55,110,pivot,4,1,0,0,
+55,110,reach,3,0,1,1,Hold SD Left Left Left CW HD
+64,120,pivot,0,1,0,0,
+64,120,reach,0,1,0,0,
+72,110,pivot,5,1,0,0,
+72,110,reach,0,1,0,0,
+86,110,pivot,0,1,0,0,
+86,110,reach,0,0,1,1,Right Right Right CW HD
+95,120,pivot,0,0,1,1,Right SD CCW Right HD
+95,120,reach,0,0,1,1,Right Right Right CW HD
+102,110,pivot,0,0,1,1,Right Right Right Rot180 HD
+102,110,reach,0,0,1,1,Right Right CW HD
+106,100,pivot,1,0,1,1,Hold Left Left CCW HD
+106,100,reach,1,0,0,0,
+106,120,pivot,0,1,0,0,
+106,120,reach,1,1,0,0,
+112,110,pivot,1,0,0,0,
+112,110,reach,7,1,1,0,
+124,100,pivot,0,0,1,1,Left Left Left CCW HD
+124,100,reach,1,0,1,1,Left Left Left CCW HD
+128,110,pivot,0,0,1,1,SD Left CW HD
+128,110,reach,0,0,1,1,SD Left Left CCW HD
+132,100,pivot,5,1,0,0,
+132,100,reach,1,0,1,1,CCW HD
+138,110,pivot,0,0,1,1,SD Right CCW HD
+138,110,reach,0,0,1,1,SD Right CCW HD

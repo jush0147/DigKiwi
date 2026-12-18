@@ -1,0 +1,138 @@
+{
+  "kite": {
+    "focus20": {
+      "mean": -6.53125,
+      "wins": 0,
+      "ties": 0,
+      "losses": 32,
+      "min": -10,
+      "max": -3
+    },
+    "focus15": {
+      "mean": -5.84375,
+      "wins": 0,
+      "ties": 0,
+      "losses": 32,
+      "min": -8,
+      "max": -3
+    },
+    "common8": {
+      "mean": -0.35625,
+      "wins": 28,
+      "ties": 91,
+      "losses": 41,
+      "min": -10,
+      "max": 4
+    },
+    "others8": {
+      "mean": -0.019736842105263157,
+      "wins": 28,
+      "ties": 91,
+      "losses": 33,
+      "min": -3,
+      "max": 4
+    }
+  },
+  "wide": {
+    "focus20": {
+      "mean": -6.8125,
+      "wins": 0,
+      "ties": 0,
+      "losses": 32,
+      "min": -11,
+      "max": -2
+    },
+    "focus15": {
+      "mean": -5.8125,
+      "wins": 0,
+      "ties": 0,
+      "losses": 32,
+      "min": -8,
+      "max": -4
+    },
+    "common8": {
+      "mean": -0.4375,
+      "wins": 24,
+      "ties": 94,
+      "losses": 42,
+      "min": -10,
+      "max": 3
+    },
+    "others8": {
+      "mean": -0.07894736842105263,
+      "wins": 24,
+      "ties": 94,
+      "losses": 34,
+      "min": -5,
+      "max": 3
+    }
+  },
+  "pivot": {
+    "focus20": {
+      "mean": -6.75,
+      "wins": 0,
+      "ties": 0,
+      "losses": 32,
+      "min": -11,
+      "max": -2
+    },
+    "focus15": {
+      "mean": -5.75,
+      "wins": 0,
+      "ties": 0,
+      "losses": 32,
+      "min": -8,
+      "max": -4
+    },
+    "common8": {
+      "mean": -0.38125,
+      "wins": 25,
+      "ties": 103,
+      "losses": 32,
+      "min": -10,
+      "max": 3
+    },
+    "others8": {
+      "mean": -0.013157894736842105,
+      "wins": 25,
+      "ties": 103,
+      "losses": 24,
+      "min": -3,
+      "max": 3
+    }
+  },
+  "reach": {
+    "focus20": {
+      "mean": -6.75,
+      "wins": 0,
+      "ties": 0,
+      "losses": 32,
+      "min": -11,
+      "max": -2
+    },
+    "focus15": {
+      "mean": -5.78125,
+      "wins": 0,
+      "ties": 0,
+      "losses": 32,
+      "min": -8,
+      "max": -4
+    },
+    "common8": {
+      "mean": -0.375,
+      "wins": 26,
+      "ties": 100,
+      "losses": 34,
+      "min": -11,
+      "max": 3
+    },
+    "others8": {
+      "mean": 0.006578947368421052,
+      "wins": 26,
+      "ties": 100,
+      "losses": 26,
+      "min": -2,
+      "max": 3
+    }
+  }
+}

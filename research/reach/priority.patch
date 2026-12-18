@@ -1,0 +1,55 @@
+--- a/blockfish-engine/src/ai/flux.rs
++++ b/blockfish-engine/src/ai/flux.rs
+@@ -41,6 +41,8 @@
+ struct Shift {
+     mask: u64,
+     delta: u32,
++    columns: u64,
++    offset: i16,
+ }
+ impl Shift {
+     fn new(y: i16, x: i16) -> Self {
+@@ -52,6 +54,8 @@
+         };
+         Self {
+             mask: cols * COL & r,
++            columns: cols * COL,
++            offset: y * 10 + x,
+             delta: ((y * 10 + x) as u32) & 63,
+         }
+     }
+@@ -138,6 +142,18 @@
+         if tucks == 0 {
+             return drops;
+         }
++        // A valid kick above the six-row cap still suppresses later kicks.
++        // Store only its occupancy for kick priority, never as a new node.
++        // Bit (y+1)*10+x uses the same normalized coordinates as valid.
++        let mut above = [0u128; 4];
++        for (r, shape) in self.forms.iter().enumerate() {
++            let [u, v, w, z] = shape.shifts;
++            let collision = (a >> u) | (a >> v) | (a >> w) | (a >> z);
++            let columns = (shape.range & ROW) as u128;
++            // Ten possible anchor rows, including targets beyond the cap.
++            let grid = ((1u128 << 100) - 1) / ROW as u128;
++            above[r] = ((columns * grid) & !((shape.range | collision) as u128)) << 10;
++        }
+         let mut front = self.ind.map(|i| drops[i]);
+         let mut seen = front;
+         let mut result = drops;
+@@ -155,7 +171,14 @@
+                     for shift in &turn.delta[..turn.n] {
+                         let hit = shift.apply(left) & target;
+                         next[turn.to] |= hit;
+-                        left &= !hit.rotate_right(shift.delta);
++                        let upper = above[self.ind[turn.to]];
++                        let higher = if shift.offset >= 0 {
++                            upper >> shift.offset
++                        } else {
++                            upper << -shift.offset
++                        };
++                        let suppressed = higher as u64 & shift.columns;
++                        left &= !(hit.rotate_right(shift.delta) | suppressed);
+                         if left == 0 {
+                             break;
+                         }
