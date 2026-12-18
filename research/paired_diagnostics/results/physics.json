@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "ignored_inputs": 0,
+    "mismatches": 0,
+    "prefixes": 148,
+    "finish": 378,
+    "locks_including_repeated_prefixes": 105549,
+    "limit": 228
+  },
+  "simulator": "ed6a70f4c1f866ab51dc95b6eb3d3979a8d88050cf61b14a955b23d7acb82f74"
+}

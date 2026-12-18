@@ -1,0 +1,20 @@
+[
+  {
+    "seed": "3891492812704061089",
+    "source": "flux",
+    "digs": 59,
+    "suffix": "pivot",
+    "locks": 165,
+    "keys": 757,
+    "keys_sha256": "e193648ed4c91f4ab988a338d47509057816a003c0a9d488797763b5a9f604e5"
+  },
+  {
+    "seed": "3891492812704061089",
+    "source": "flux",
+    "digs": 59,
+    "suffix": "surge",
+    "locks": 165,
+    "keys": 757,
+    "keys_sha256": "e193648ed4c91f4ab988a338d47509057816a003c0a9d488797763b5a9f604e5"
+  }
+]

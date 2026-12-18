@@ -1,7 +1,7 @@
 # DigKiwi
 
-> **Offline CPU research** · [When to search longer or save a second start (繁體中文)](research/pivotal/README.md) · [Reproduce in English](research/pivotal/REPRODUCE.md) · [Previous breadth study](research/tail_value/README.md)
-> Six policies played 810 games across 180 fresh openings. None finished within 161 pieces. Adaptive search reduced median decision time. In three-minute simulations, one voluntary restart often left enough time for a complete second attempt, but it could also discard promising games. The Windows release is unchanged.
+> **Offline CPU research** · [Paired diagnostics (繁體中文)](research/paired_diagnostics/README.md) · [Reproduce in English](research/paired_diagnostics/REPRODUCE.md) · [Neon's 5,000 openings](research/paired_eval/REPORT.md) · [Earlier study](research/pivotal/README.md)
+> Pivot used fewer pieces on average. Wide had more finishes within 170, with substantial uncertainty. Replaying 148 strong positions produced one distinct 165-piece path on a known opening. No run reached 161. These are development results. The Windows release is unchanged.
 
 **v0.3.0 for Windows x64** · [Download the launcher](https://github.com/jush0147/DigKiwi/releases/tag/v0.3.0) · [繁體中文使用指南](deploy/README.md) · [Independent review](deploy/AUDIT_REPORT.md) · [Release verification](deploy/VERIFICATION.md)
 
