@@ -1,0 +1,87 @@
+{
+  "focus_seed": "13258705270386813673",
+  "locked": 110,
+  "remaining": 40,
+  "arms": {
+    "kite": {
+      "dead_count": 0,
+      "focus20": {
+        "mean": -6.53125,
+        "wins": 0,
+        "ties": 0,
+        "losses": 32,
+        "min": -10,
+        "max": -3
+      },
+      "focus15": {
+        "mean": -5.84375,
+        "wins": 0,
+        "ties": 0,
+        "losses": 32,
+        "min": -8,
+        "max": -3
+      },
+      "exact_match_with_archived_follow_json": true
+    },
+    "wide": {
+      "dead_count": 0,
+      "focus20": {
+        "mean": -6.8125,
+        "wins": 0,
+        "ties": 0,
+        "losses": 32,
+        "min": -11,
+        "max": -2
+      },
+      "focus15": {
+        "mean": -5.8125,
+        "wins": 0,
+        "ties": 0,
+        "losses": 32,
+        "min": -8,
+        "max": -4
+      },
+      "exact_match_with_archived_follow_json": true
+    },
+    "pivot": {
+      "dead_count": 0,
+      "focus20": {
+        "mean": -6.75,
+        "wins": 0,
+        "ties": 0,
+        "losses": 32,
+        "min": -11,
+        "max": -2
+      },
+      "focus15": {
+        "mean": -5.75,
+        "wins": 0,
+        "ties": 0,
+        "losses": 32,
+        "min": -8,
+        "max": -4
+      },
+      "exact_match_with_archived_follow_json": true
+    },
+    "reach": {
+      "dead_count": 0,
+      "focus20": {
+        "mean": -6.75,
+        "wins": 0,
+        "ties": 0,
+        "losses": 32,
+        "min": -11,
+        "max": -2
+      },
+      "focus15": {
+        "mean": -5.78125,
+        "wins": 0,
+        "ties": 0,
+        "losses": 32,
+        "min": -8,
+        "max": -4
+      },
+      "exact_match_with_archived_follow_json": true
+    }
+  }
+}
