@@ -49,3 +49,30 @@ PYTHONPATH="$D" python3 -B -c 'import json,replay,sys;print(replay.check(list(ma
 ```
 
 Runner 只讀 seed 建局，決策器只讀當前公開觀測。不得將過去紀錄的動作送入決策。重播器獨立重建兩個亂數流、逐鍵移動、旋轉、落鎖、行消除、補行、袋遮罩及終局，驗證前一手所得盤面與下一手觀測一致。
+
+## 只核對已封存結果
+
+無須重新決策即可用封存逐手檔獨立核對。自 repo 根目錄，先設定 D 如上，V 指向新的暫存目錄。
+
+```bash
+set -eu
+D="$PWD/research/wide_panels"
+V="$(mktemp -d)"
+python3 -B "$D/archive.py" "$V" unpack
+python3 -B "$D/analyse.py" "$V" "$V/readback"
+for f in summary.json selection.json stages.csv games.csv best-A.csv best-B.csv; do
+  cmp "$D/results/$f" "$V/readback/$f"
+done
+python3 -B "$D/history.py" "$V" "$V/readback"
+cmp "$D/results/history.csv" "$V/readback/history.csv"
+```
+
+analyse.py 逐片重算來源雜湊、檢查首敗和每道門檻，從首敗陣列重新抽查，逐局由 Python 物理重播，對照兩建置的完整決策和已保留的前綴。history.py 另需 Sprint 原始研究物件。完整去重檢查用 panels.py。要重新檢查全部開局及前綴，可在有兩套執行檔及本次重算分片的工作目錄 W 執行下列指令。prefix.py 也可與 screen 同時啟動，依序等待各分片完成。early.py 僅為提早執行已知需重跑的封存案例複核及全過局，完整流程已有相同工作，不必再執行。
+
+```bash
+python3 -B "$D/prefix.py" "$W"
+python3 -B "$D/analyse.py" "$W" "$W/report"
+python3 -B "$D/recheck.py" "$W" "$W/report" "$W/native/release/digkiwi-decide"
+```
+
+prefix.py 用第二建置重算全部 0 顆特徵與通過者分數，再從首片到末片逐鍵重建全部 V2 前綴。results/control 每片記錄 256 個開局分數頻數、分數串流 SHA-256 和核驗成本。results/saved.zip 是歷史案例，complete.zip 是這次全過及抽查，confirm.zip 是第二建置獨立確認。reverse.json 另記只傳送倒序公開觀測的複核，程式對照完整落點和按鍵。執行時間因機器和排程而異。原始資料的分析結果應可重建，新的執行時間不會與封存相同。

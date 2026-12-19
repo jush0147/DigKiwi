@@ -47,12 +47,13 @@ def unpack(archive,root):
                         assert path.read_bytes()==data
                     else:
                         panels.save(path,data)
-    for file in (archive/'shards').glob('*'):
-        target=root/'shards'/file.name
-        if target.exists():
-            assert file.read_bytes()==target.read_bytes()
-        else:
-            panels.save(target,file.read_bytes())
+    for area in ('shards','control'):
+        for file in (archive/area).glob('*'):
+            target=root/area/file.name
+            if target.exists():
+                assert file.read_bytes()==target.read_bytes()
+            else:
+                panels.save(target,file.read_bytes())
     if (archive/'selection.json').exists():
         panels.save(root/'selection.json',(archive/'selection.json').read_bytes())
     if not (root/'check').exists():
