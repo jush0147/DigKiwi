@@ -44,7 +44,7 @@ all 按這三階段依序執行。A00 到 A63 及 B00 到 B63 各為 524,288 個
 ## 單局
 
 ```bash
-"$W/native/release/digkiwi-play" --strategy wide_v2 --seed 6275815928270748296 --trace > "$W/game.jsonl"
+"$W/native/release/digkiwi-play" --strategy wide_v2 --seed 14235046517448194451 --trace > "$W/game.jsonl"
 PYTHONPATH="$D" python3 -B -c 'import json,replay,sys;print(replay.check(list(map(json.loads,sys.stdin))))' < "$W/game.jsonl"
 ```
 
@@ -76,3 +76,20 @@ python3 -B "$D/recheck.py" "$W" "$W/report" "$W/native/release/digkiwi-decide"
 ```
 
 prefix.py 用第二建置重算全部 0 顆特徵與通過者分數，再從首片到末片逐鍵重建全部 V2 前綴。results/control 每片記錄 256 個開局分數頻數、分數串流 SHA-256 和核驗成本。results/saved.zip 是歷史案例，complete.zip 是這次全過及抽查，confirm.zip 是第二建置獨立確認。reverse.json 另記只傳送倒序公開觀測的複核，程式對照完整落點和按鍵。執行時間因機器和排程而異。原始資料的分析結果應可重建，新的執行時間不會與封存相同。
+
+重算最佳局所在整片和總成本可在已跑完的新工作目錄執行以下指令。
+
+```bash
+python3 -B "$D/repeat_shard.py" "$W" "$W/report"
+python3 -B "$D/costs.py" "$W" "$W/report"
+```
+
+若只是讀回既有成本，先依上文解包至 V，執行下列指令。後兩個時鐘記錄是原始額外驗證的輸入。校準和預檢時間使用本次原實驗的排程，其他工作目錄若改為循序執行，需另計這兩個階段的經過時間。games.csv 的 confirmed 欄只標記是否另有第二套建置的完整重算。所有列皆已經過原版 Runner 和獨立物理驗證。CSV 內 seed 為十進位整數字串，試算表匯入時須把該欄當成文字，避免截斷有效位數。
+
+```bash
+cp "$D/results/reverse.json" "$D/results/repeat.json" "$V/readback/"
+python3 -B "$D/costs.py" "$V" "$V/readback"
+cmp "$D/results/costs.csv" "$V/readback/costs.csv"
+cmp "$D/results/timing.json" "$V/readback/timing.json"
+(cd "$D" && sha256sum -c SHA256SUMS)
+```
