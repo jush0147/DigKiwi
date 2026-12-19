@@ -40,6 +40,10 @@ struct Node {
 #[derive(Copy, Clone, Default)]
 struct Shift {
     mask: u64,
+    #[cfg(feature = "extreme")]
+    columns: u64,
+    #[cfg(feature = "extreme")]
+    offset: i16,
     delta: u32,
 }
 impl Shift {
@@ -52,6 +56,10 @@ impl Shift {
         };
         Self {
             mask: cols * COL & r,
+            #[cfg(feature = "extreme")]
+            columns: cols * COL,
+            #[cfg(feature = "extreme")]
+            offset: y * 10 + x,
             delta: ((y * 10 + x) as u32) & 63,
         }
     }
@@ -138,6 +146,25 @@ impl Piece {
         if tucks == 0 {
             return drops;
         }
+        #[cfg(feature = "extreme")]
+        // A valid kick above the six-row cap still suppresses later kicks.
+        // Store only its occupancy for kick priority, never as a new node.
+        // Bit (y+1)*10+x uses the same normalized coordinates as valid.
+        // Note: valid[r] shifts shape.range left by 10 and masks to 60 bits
+        // (y in 0..=4), so horizontal-I's y=5 row in shape.range is NOT in
+        // valid[r] and MUST remain in above[r] via `& ((1u64 << 50) - 1)`.
+        let mut above = [0u128; 4];
+        #[cfg(feature = "extreme")]
+        for (r, shape) in self.forms.iter().enumerate() {
+            let [u, v, w, z] = shape.shifts;
+            let collision = (a >> u) | (a >> v) | (a >> w) | (a >> z);
+            let columns = (shape.range & ROW) as u128;
+            // Ten possible anchor rows, including targets beyond the cap.
+            let grid = ((1u128 << 100) - 1) / ROW as u128;
+            above[r] = ((columns * grid)
+                & !(((shape.range & ((1u64 << 50) - 1)) | collision) as u128))
+                << 10;
+        }
         let mut front = self.ind.map(|i| drops[i]);
         let mut seen = front;
         let mut result = drops;
@@ -155,7 +182,19 @@ impl Piece {
                     for shift in &turn.delta[..turn.n] {
                         let hit = shift.apply(left) & target;
                         next[turn.to] |= hit;
-                        left &= !hit.rotate_right(shift.delta);
+                        #[cfg(not(feature = "extreme"))]
+                        let suppressed = 0;
+                        #[cfg(feature = "extreme")]
+                        let suppressed = {
+                            let upper = above[self.ind[turn.to]];
+                            let higher = if shift.offset >= 0 {
+                                upper >> shift.offset
+                            } else {
+                                upper << -shift.offset
+                            };
+                            higher as u64 & shift.columns
+                        };
+                        left &= !(hit.rotate_right(shift.delta) | suppressed);
                         if left == 0 {
                             break;
                         }
@@ -453,6 +492,20 @@ impl Search {
         width: usize,
         main: bool,
     ) -> Vec<Node> {
+        self.run_inner::<false>(cap, holes, q, rem, g, held, width, main)
+    }
+
+    fn run_inner<const QUICK: bool>(
+        &mut self,
+        cap: u64,
+        holes: &[u64; 16],
+        q: &[u8],
+        rem: usize,
+        g: usize,
+        held: bool,
+        width: usize,
+        main: bool,
+    ) -> Vec<Node> {
         let n = q.len();
         let mut roots = Vec::new();
         self.beam.clear();
@@ -494,6 +547,20 @@ impl Search {
                             };
                             self.nodes += 1;
                             let cap = sift(placed);
+                            // Cheap structural pruning only in the shallow opening beam.
+                            // A rejected child can still be good. Never a bound.
+                            if QUICK && depth > 1 {
+                                let roof = cap | (cap >> 10);
+                                let roof = roof | (roof >> 20);
+                                let gaps = ((roof | (roof >> 20)) ^ cap).count_ones();
+                                let edges = ((cap ^ (cap >> 1)) & (COL * 511)).count_ones();
+                                let covered = (cap & holes[dd] != 0) as u32;
+                                if 3 * gaps + edges + 2 * covered + 2 * (cap >> 30).count_ones()
+                                    > 11
+                                {
+                                    continue;
+                                }
+                            }
                             let first = if depth == 1 {
                                 Move {
                                     pos,
@@ -852,6 +919,100 @@ mod tests {
             );
             st.run(mv.inputs);
             rem -= st.hard_drop().1 as u16;
+        }
+    }
+
+    #[cfg(feature = "extreme")]
+    fn exact_cap_landings(
+        fst: &FastShapeTable,
+        gen: &mut FastPlaceGen,
+        cap: u64,
+        hole_col: usize,
+        piece: u8,
+    ) -> [u64; 4] {
+        let mut b = FastBoard::empty();
+        b.rows = 12;
+        b.garbage_rows = 1;
+        b.data[0] = ((1u16 << 10) - 1) ^ (1u16 << hole_col);
+        for row in 0..6 {
+            b.data[row + 1] = ((cap >> (10 * row)) & 0x3ff) as u16;
+        }
+        let mut moves = vec![];
+        gen.generate_for_state(fst, &b, Some(piece), None, &mut moves);
+        let mut exact = [0u64; 4];
+        for fp in moves {
+            if fp.norm_i < 6 {
+                let o = &fst.shapes[piece as usize].orients[fp.tf.2 as usize];
+                exact[o.local_mat_idx as usize] |= 1u64 << (fp.norm_i * 10 + fp.norm_j);
+            }
+        }
+        exact
+    }
+
+    #[cfg(feature = "extreme")]
+    #[test]
+    fn landings_above_cap_kick_suppresses_horizontal_i_y5() {
+        // Witness where Astra's priority.patch still hallucinates an illegal I placement
+        // because shape.range for horizontal I includes y=5, which valid[r] drops.
+        let fst = FastShapeTable::jstris_180();
+        let search = Search::new(&fst);
+        let mut gen = FastPlaceGen::new();
+        let cap: u64 = 0x0000_0890_28f4_63d;
+        let hole_col: usize = 5;
+        let piece = color_to_idx(crate::Color::n('I')) as u8;
+        let exact = exact_cap_landings(&fst, &mut gen, cap, hole_col, piece);
+        let got = search.shapes[piece as usize].landings(cap, 1u64 << hole_col);
+        for idx in 0..4 {
+            assert_eq!(
+                got[idx] & !exact[idx],
+                0,
+                "false positive in I orientation {idx}: got={:#x}, exact={:#x}",
+                got[idx],
+                exact[idx]
+            );
+        }
+    }
+
+    #[cfg(feature = "extreme")]
+    #[test]
+    fn landings_never_hallucinates_illegal_placements_random_caps() {
+        let fst = FastShapeTable::jstris_180();
+        let search = Search::new(&fst);
+        let mut gen = FastPlaceGen::new();
+        let mut rng: u64 = 0x5eed_cafe_1234_5678;
+        let next_u64 = |s: &mut u64| {
+            *s = s
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
+            *s
+        };
+        for _ in 0..2000 {
+            let hole_col = (next_u64(&mut rng) % 10) as usize;
+            let mut cap = 0u64;
+            let density = 1 + (next_u64(&mut rng) % 8) as usize;
+            for row in 0..6 {
+                let mut rmask = 0u64;
+                for col in 0..10 {
+                    if (next_u64(&mut rng) % 10) < density as u64 {
+                        rmask |= 1u64 << col;
+                    }
+                }
+                if rmask == 0x3ff {
+                    rmask ^= 1u64 << (next_u64(&mut rng) % 10);
+                }
+                cap |= rmask << (10 * row);
+            }
+            for piece in 0..7u8 {
+                let exact = exact_cap_landings(&fst, &mut gen, cap, hole_col, piece);
+                let got = search.shapes[piece as usize].landings(cap, 1u64 << hole_col);
+                for idx in 0..4 {
+                    assert_eq!(
+                        got[idx] & !exact[idx],
+                        0,
+                        "false positive for piece={piece} idx={idx} cap={cap:#017x} hole={hole_col}"
+                    );
+                }
+            }
         }
     }
 }

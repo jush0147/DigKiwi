@@ -1,0 +1,632 @@
+{
+  "reference": {
+    "bound": null,
+    "cleared": 100,
+    "limit": null,
+    "pieces": 165,
+    "seed": "13561664937333871548",
+    "source": "reject",
+    "status": "finish",
+    "strategy": "wide",
+    "route": "01b08252a7e37e1d",
+    "us": 2928883,
+    "d": [
+      13,
+      32,
+      59,
+      83,
+      97
+    ]
+  },
+  "games": [
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 180,
+      "seed": "9531058061625064245",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "97d6b664bf2cef26",
+      "us": 4494377,
+      "d": [
+        11,
+        29,
+        56,
+        79,
+        88
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 191,
+      "seed": "9531058061625064245",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "ff972ad981120468",
+      "us": 2429730,
+      "d": [
+        11,
+        28,
+        50,
+        70,
+        83
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 190,
+      "seed": "12554047488611458413",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "272e8e9d76da4b20",
+      "us": 5170628,
+      "d": [
+        13,
+        30,
+        53,
+        74,
+        85
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 189,
+      "seed": "12554047488611458413",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "c2fc4db911935948",
+      "us": 2699373,
+      "d": [
+        11,
+        30,
+        50,
+        72,
+        85
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 186,
+      "seed": "14453283608291004770",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "d88462920f4112ee",
+      "us": 5056214,
+      "d": [
+        12,
+        33,
+        52,
+        77,
+        87
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 190,
+      "seed": "14453283608291004770",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "902e98de93d7bbdf",
+      "us": 2821752,
+      "d": [
+        11,
+        28,
+        51,
+        73,
+        83
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 189,
+      "seed": "14271342670056105251",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "471ad0f0f033d5a0",
+      "us": 4905626,
+      "d": [
+        12,
+        30,
+        53,
+        73,
+        84
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 189,
+      "seed": "14271342670056105251",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "49f66c3fd8103e38",
+      "us": 2664186,
+      "d": [
+        12,
+        27,
+        49,
+        72,
+        83
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 180,
+      "seed": "12355291528076075247",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "07ae6105db88b2e5",
+      "us": 4974719,
+      "d": [
+        13,
+        29,
+        56,
+        78,
+        89
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 192,
+      "seed": "12355291528076075247",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "45d892754fbb90b1",
+      "us": 2838675,
+      "d": [
+        11,
+        28,
+        51,
+        73,
+        83
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 188,
+      "seed": "6687993552933330270",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "8fb23edbfd780170",
+      "us": 4913742,
+      "d": [
+        17,
+        33,
+        55,
+        75,
+        86
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 181,
+      "seed": "6687993552933330270",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "73c408e9e6669746",
+      "us": 2437427,
+      "d": [
+        17,
+        32,
+        56,
+        77,
+        89
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 178,
+      "seed": "7569694603229569485",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "82a614e07f98100c",
+      "us": 4563031,
+      "d": [
+        14,
+        30,
+        54,
+        78,
+        89
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 183,
+      "seed": "7569694603229569485",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "6baf8a8d4f6cf692",
+      "us": 2466941,
+      "d": [
+        11,
+        29,
+        54,
+        77,
+        86
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 187,
+      "seed": "2980845617883614686",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "15e45c66233ea1cc",
+      "us": 4853761,
+      "d": [
+        13,
+        30,
+        52,
+        72,
+        85
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 188,
+      "seed": "2980845617883614686",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "0fa93a2ba32225d7",
+      "us": 2428983,
+      "d": [
+        12,
+        26,
+        54,
+        74,
+        84
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 186,
+      "seed": "8785774742534809182",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "67ebcb2a22411988",
+      "us": 4554848,
+      "d": [
+        13,
+        31,
+        54,
+        75,
+        86
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 191,
+      "seed": "8785774742534809182",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "f6c33de636697be9",
+      "us": 2492294,
+      "d": [
+        13,
+        28,
+        52,
+        72,
+        83
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 192,
+      "seed": "18336217977750567508",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "8d9c4544e0aad04d",
+      "us": 4814292,
+      "d": [
+        13,
+        27,
+        53,
+        75,
+        83
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 190,
+      "seed": "18336217977750567508",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "1acf9bc81b823d73",
+      "us": 2594825,
+      "d": [
+        13,
+        29,
+        52,
+        73,
+        84
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 171,
+      "seed": "1472732272171548848",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "7d66f7a392b220b2",
+      "us": 4496798,
+      "d": [
+        17,
+        34,
+        59,
+        80,
+        93
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 195,
+      "seed": "1472732272171548848",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "3881648c3193628c",
+      "us": 2601565,
+      "d": [
+        13,
+        28,
+        49,
+        69,
+        80
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 176,
+      "seed": "6049571201549994576",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "0a3676610dc15965",
+      "us": 4480475,
+      "d": [
+        15,
+        33,
+        56,
+        77,
+        91
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 183,
+      "seed": "6049571201549994576",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "24e348fd2c8be702",
+      "us": 2503868,
+      "d": [
+        12,
+        31,
+        54,
+        75,
+        86
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 186,
+      "seed": "17185768681282027542",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "38ced8ad2c51c401",
+      "us": 4898169,
+      "d": [
+        13,
+        30,
+        54,
+        77,
+        86
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 193,
+      "seed": "17185768681282027542",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "8fce2c285d356902",
+      "us": 2711893,
+      "d": [
+        12,
+        26,
+        49,
+        71,
+        81
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 188,
+      "seed": "4668576763097472309",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "5ae9cb25029c2df6",
+      "us": 5268675,
+      "d": [
+        13,
+        29,
+        52,
+        74,
+        84
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 188,
+      "seed": "4668576763097472309",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "a13a27f2ad9cf6c1",
+      "us": 2546866,
+      "d": [
+        12,
+        28,
+        51,
+        73,
+        84
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 185,
+      "seed": "1801486568444666215",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "81a8d8e29dca1dbd",
+      "us": 5057615,
+      "d": [
+        11,
+        28,
+        53,
+        76,
+        88
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 190,
+      "seed": "1801486568444666215",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "6b3d61654b0b53f5",
+      "us": 2809333,
+      "d": [
+        12,
+        28,
+        51,
+        72,
+        82
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 181,
+      "seed": "50163580559523908",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "wide",
+      "route": "043da0f744d6061e",
+      "us": 4995950,
+      "d": [
+        16,
+        34,
+        55,
+        76,
+        88
+      ]
+    },
+    {
+      "bound": null,
+      "cleared": 100,
+      "limit": null,
+      "pieces": 185,
+      "seed": "50163580559523908",
+      "source": "reject",
+      "status": "finish",
+      "strategy": "sprint",
+      "route": "706780432f94f97f",
+      "us": 2758331,
+      "d": [
+        16,
+        33,
+        54,
+        75,
+        85
+      ]
+    }
+  ],
+  "cpu_s": 120.73440000000001
+}

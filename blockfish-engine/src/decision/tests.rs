@@ -155,3 +155,22 @@ fn bound_matches_explicit_best_case_bags() {
     }
     assert_eq!(checked, 28575);
 }
+
+#[test]
+#[cfg(feature = "extreme")]
+fn sprint_reuses_no_prior_observation_and_switches_to_wide() {
+    let mut player = Engine::new(Strategy::Sprint).unwrap();
+    let obs = opening();
+    let first = player.decide(&obs, None).unwrap();
+    let rating = player.prefix_rating().unwrap();
+    let mut late = opening();
+    late.locked = 105;
+    late.remaining = 40;
+    let mut wide = Engine::new(Strategy::Wide).unwrap();
+    assert_eq!(player.decide(&late, None), wide.decide(&late, None));
+    assert_eq!(player.prefix_rating(), wide.prefix_rating());
+    assert_eq!(player.decide(&obs, None).unwrap(), first);
+    assert_eq!(player.prefix_rating(), Some(rating));
+    player.decide(&obs, Some(Bound { target: 100 })).unwrap();
+    assert_eq!(player.prefix_rating(), None);
+}

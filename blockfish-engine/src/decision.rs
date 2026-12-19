@@ -20,6 +20,10 @@ pub enum Strategy {
     Flux,
     Kite,
     Tilt,
+    #[cfg(feature = "extreme")]
+    Wide,
+    #[cfg(feature = "extreme")]
+    Sprint,
 }
 
 impl FromStr for Strategy {
@@ -30,6 +34,10 @@ impl FromStr for Strategy {
             "flux" => Ok(Self::Flux),
             "kite" => Ok(Self::Kite),
             "tilt" => Ok(Self::Tilt),
+            #[cfg(feature = "extreme")]
+            "wide" => Ok(Self::Wide),
+            #[cfg(feature = "extreme")]
+            "sprint" => Ok(Self::Sprint),
             _ => Err("expected bc4, flux, kite or tilt"),
         }
     }
@@ -183,6 +191,8 @@ pub enum Decision {
 pub struct Engine {
     ai: FastAI,
     pilot: Option<Pilot>,
+    #[cfg(feature = "extreme")]
+    rating: Option<i32>,
 }
 
 impl Engine {
@@ -223,12 +233,29 @@ impl Engine {
         }
         let pilot = match strategy {
             Strategy::Kite | Strategy::Tilt => Some(Pilot::new(strategy == Strategy::Tilt)),
+            #[cfg(feature = "extreme")]
+            Strategy::Wide | Strategy::Sprint => Some(Pilot::extreme(strategy)),
             _ => None,
         };
-        Ok(Self { ai, pilot })
+        Ok(Self {
+            ai,
+            pilot,
+            #[cfg(feature = "extreme")]
+            rating: None,
+        })
+    }
+
+    /// Prefix score for offline screening. Never read by the player.
+    #[cfg(feature = "extreme")]
+    pub fn prefix_rating(&self) -> Option<i32> {
+        self.rating
     }
 
     pub fn decide(&mut self, obs: &Observation, bound: Option<Bound>) -> Result<Decision, Invalid> {
+        #[cfg(feature = "extreme")]
+        {
+            self.rating = None;
+        }
         if let Some(bound) = bound {
             let upper = bound.upper(obs)?;
             if upper < obs.remaining {
@@ -245,7 +272,13 @@ impl Engine {
         let result = match &mut self.pilot {
             Some(pilot) => pilot
                 .decide(&mut self.ai, &s, ctx, obs.locked as usize)
-                .map(|(m, inputs, _, _)| (m, inputs)),
+                .map(|(m, inputs, _rating, _)| {
+                    #[cfg(feature = "extreme")]
+                    {
+                        self.rating = Some(_rating);
+                    }
+                    (m, inputs)
+                }),
             None => self
                 .ai
                 .search_with_ctx(&s, ctx)

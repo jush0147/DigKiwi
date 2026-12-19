@@ -148,6 +148,8 @@ pub struct Pilot {
     fst: FastShapeTable,
     work: Scratch,
     tilted: bool,
+    #[cfg(feature = "extreme")]
+    study: Option<crate::decision::Strategy>,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -156,6 +158,8 @@ impl Pilot {
             flux: Search::new(&fst),
             fst,
             tilted,
+            #[cfg(feature = "extreme")]
+            study: None,
             work: Scratch {
                 buf: vec![],
                 table: vec![usize::MAX; 16384],
@@ -163,6 +167,13 @@ impl Pilot {
             },
         }
     }
+    #[cfg(feature = "extreme")]
+    pub(crate) fn extreme(strategy: crate::decision::Strategy) -> Self {
+        let mut p = Self::new(false);
+        p.study = Some(strategy);
+        p
+    }
+
     pub fn decide(
         &mut self,
         ai: &mut FastAI,
@@ -209,6 +220,23 @@ impl Pilot {
                 })
             })
     }
+    fn placement(&self, m: Move, g: usize) -> FastPlace {
+        let o = &self.fst.shapes[m.piece as usize].orients[m.rot as usize];
+        let y = (m.pos + 10) as i16 / 10 + g as i16 - 1;
+        let x = (m.pos + 10) as i16 % 10;
+        FastPlace {
+            norm_i: y,
+            norm_j: x,
+            color_idx: m.piece,
+            did_hold: m.swap,
+            tf: (
+                y - o.offset.0,
+                x - o.offset.1,
+                Orientation::from_u8(m.rot).unwrap(),
+            ),
+        }
+    }
+
     fn plan(
         &mut self,
         ai: &mut FastAI,
@@ -257,6 +285,61 @@ impl Pilot {
             worlds = worlds.max(28);
             width = width.max(192);
             horizon = 12;
+        }
+        #[cfg(feature = "extreme")]
+        if self.study.is_some() {
+            w = w.max(768);
+            width = width.max(256);
+        }
+        #[cfg(feature = "extreme")]
+        if self.study == Some(crate::decision::Strategy::Sprint) {
+            match locks {
+                0..=55 => {
+                    let breadth = match locks {
+                        0 => 6,
+                        1..=7 => 12,
+                        8..=19 => 24,
+                        20..=35 => 48,
+                        _ => 96,
+                    };
+                    let mut h = [0; 16];
+                    h.copy_from_slice(&holes[..16]);
+                    self.flux.nodes = 0;
+                    let nodes = if locks < 8 {
+                        self.flux.run_inner::<true>(
+                            cap,
+                            &h,
+                            &q[..n],
+                            rem,
+                            g,
+                            s.hold.is_some(),
+                            breadth,
+                            true,
+                        )
+                    } else {
+                        self.flux
+                            .run(cap, &h, &q[..n], rem, g, s.hold.is_some(), breadth, true)
+                    };
+                    for node in nodes {
+                        let fp = self.placement(node.first, g);
+                        if let Some(keys) = ai.inputs_for_place(&s.matrix, fp) {
+                            return Some((fp, keys, node.cost, self.flux.nodes));
+                        }
+                    }
+                    return None;
+                }
+                56..=79 => {
+                    w = 144;
+                    worlds = 5;
+                    width = 36;
+                }
+                80..=103 => {
+                    w = 288;
+                    worlds = 8;
+                    width = 80;
+                }
+                _ => (),
+            }
         }
         let target = left <= horizon && rem <= left;
         if target {
@@ -425,21 +508,7 @@ impl Pilot {
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
         for (_, idx) in order {
-            let m = first[idx];
-            let o = &self.fst.shapes[m.piece as usize].orients[m.rot as usize];
-            let y = (m.pos + 10) as i16 / 10 + g as i16 - 1;
-            let x = (m.pos + 10) as i16 % 10;
-            let fp = FastPlace {
-                norm_i: y,
-                norm_j: x,
-                color_idx: m.piece,
-                did_hold: m.swap,
-                tf: (
-                    y - o.offset.0,
-                    x - o.offset.1,
-                    Orientation::from_u8(m.rot).unwrap(),
-                ),
-            };
+            let fp = self.placement(first[idx], g);
             if let Some(keys) = ai.inputs_for_place(&s.matrix, fp) {
                 return Some((fp, keys, prefix[0].cost, self.work.nodes));
             }

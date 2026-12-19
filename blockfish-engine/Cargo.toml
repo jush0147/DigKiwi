@@ -43,6 +43,7 @@ required-features = ["decision", "block-stacker"]
 [features]
 # Portable policy API. Historical profiling and research runners are opt-in.
 decision = []
+extreme = ["decision"]
 research-tools = ["block-stacker"]
 flux = ["decision", "block-stacker", "zero-profile"]
 bounded = ["flux"]
@@ -265,3 +266,7 @@ required-features = ["research-tools"]
 [[example]]
 name = "wp_top3_rootcause"
 required-features = ["research-tools"]
+
+[[example]]
+name = "extreme"
+required-features = ["extreme", "block-stacker"]
