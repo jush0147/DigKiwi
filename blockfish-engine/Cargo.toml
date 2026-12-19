@@ -50,6 +50,7 @@ pivotal-study = ["tail-study"]
 pivotal-audit = ["pivotal-study"]
 reach-study = ["pivotal-study"]
 convert-study = ["reach-study"]
+relay-study = ["pivotal-study"]
 ledge-study = ["reach-study"]
 ledge-audit = ["ledge-study"]
 research-tools = ["block-stacker"]
@@ -319,3 +320,7 @@ required-features = ["reach-study", "block-stacker"]
 [[example]]
 name = "convert_probe"
 required-features = ["convert-study", "pivotal-audit"]
+
+[[example]]
+name = "relay_pairs"
+required-features = ["relay-study", "pivotal-audit", "block-stacker"]

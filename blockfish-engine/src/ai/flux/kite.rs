@@ -6,6 +6,8 @@ mod convert;
 mod pivotal;
 #[cfg(feature = "reach-study")]
 pub mod reach;
+#[cfg(feature = "relay-study")]
+mod relay;
 #[cfg(feature = "slack-study")]
 mod shield;
 #[cfg(feature = "tail-study")]
@@ -305,6 +307,11 @@ impl Pilot {
         };
         #[cfg(all(feature = "slack-study", not(feature = "reach-study")))]
         let plan_kind = self.study;
+        #[cfg(feature = "relay-study")]
+        let plan_kind = match plan_kind {
+            Some(Strategy::Relay) => Some(Strategy::Wide),
+            other => other,
+        };
         #[cfg(feature = "slack-study")]
         match plan_kind {
             #[cfg(feature = "tail-study")]
@@ -574,6 +581,41 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        #[cfg(feature = "relay-study")]
+        if self.study == Some(Strategy::Relay)
+            && s.hold.is_some()
+            && g >= 3
+            && rem > 12
+            && order.len() >= 2
+            && samples > 0
+            && crate::decision::supply(
+                left,
+                s.hold.iter().chain(s.queue.iter()).map(|c| c.as_char()),
+                ctx.next_bag_mask?,
+            ) >= rem
+        {
+            // The suffix sampler above has written past the public window.
+            // Pass only the original seven pieces and visible holes.
+            let selected = self.relay(
+                cap,
+                &holes[..g],
+                std::array::from_fn(|i| q[i]),
+                ctx.next_bag_mask?,
+                rem,
+                left,
+                &first,
+                &order,
+                1 + samples * (100 + PRIOR),
+            );
+            #[cfg(feature = "pivotal-audit")]
+            if matches!(self.allocation[0], 2 | 3) {
+                let candidate = first[order[self.allocation[7] as usize].1];
+                self.alternative = ai.inputs_for_place(&s.matrix, self.placement(candidate, g));
+            }
+            if let Some(index) = selected {
+                order.swap(0, index);
+            }
+        }
         #[cfg(feature = "slack-study")]
         if matches!(
             self.study,

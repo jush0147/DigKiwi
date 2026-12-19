@@ -1,0 +1,22 @@
+{
+  "protocol": "digkiwi-paired-3p-convert-v1",
+  "freeze_commit": "d7ff105c6f5c0458ab9b5ac9c16bf954d87ac865",
+  "strategies": [
+    "wide_v0",
+    "wide_v2",
+    "convert"
+  ],
+  "total_seeds": 5000,
+  "shards": 20,
+  "per_shard": 250,
+  "key": "5d65d7f7b179046bae005c47a243a21c440e14c10dcd97f5adbd9e6091f6bc1a",
+  "seeds_sha256": "a151eb73281ef86e27d514b5abfff9c802808d59077cf358cf95269dd454c9c8",
+  "excluded_manifests_verified": {
+    "corpus_check_fresh": "paired_eval(5000)+bounded(412)+release_02(10)+cpu_slack(180)+tail_value(480)+pivotal(180)+flux(33554496)",
+    "research/reach/results/draw.json": 144,
+    "research/reach/wide/draw.json": 48,
+    "research/ledge/results/draw.json": 60,
+    "research/convert/results/draw.json": 96
+  },
+  "utc": "2026-12-19T08:59:33.045179+00:00"
+}

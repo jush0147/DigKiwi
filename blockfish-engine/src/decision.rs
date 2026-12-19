@@ -28,6 +28,8 @@ pub enum Strategy {
     Reach,
     #[cfg(feature = "convert-study")]
     Convert,
+    #[cfg(feature = "relay-study")]
+    Relay,
     #[cfg(feature = "pivotal-study")]
     Blend,
     #[cfg(feature = "tail-study")]
@@ -74,6 +76,8 @@ impl FromStr for Strategy {
             "reach" => Ok(Self::Reach),
             #[cfg(feature = "convert-study")]
             "convert" => Ok(Self::Convert),
+            #[cfg(feature = "relay-study")]
+            "relay" => Ok(Self::Relay),
             #[cfg(feature = "pivotal-study")]
             "blend" => Ok(Self::Blend),
             #[cfg(feature = "slack-study")]
