@@ -1,0 +1,627 @@
+{
+  "batch": {
+    "records": [
+      {
+        "a": 244,
+        "digs": 7,
+        "i": 0,
+        "locks": 9,
+        "marks": [
+          [
+            9,
+            7,
+            2263
+          ]
+        ],
+        "moves": [],
+        "path": "RRR2RHOLLWHLLWLLHOCHOCRRHWLHSRWRRHORHCRRRRH",
+        "stage": 1
+      },
+      {
+        "a": 236,
+        "digs": 6,
+        "i": 1,
+        "locks": 9,
+        "marks": [
+          [
+            9,
+            6,
+            2091
+          ]
+        ],
+        "moves": [],
+        "path": "LLLWHCRRRRHWLHOWHOCRRRHORHOWLHLLLWHORRRRH",
+        "stage": 1
+      },
+      {
+        "a": 235,
+        "digs": 6,
+        "i": 2,
+        "locks": 9,
+        "marks": [
+          [
+            9,
+            6,
+            1364
+          ]
+        ],
+        "moves": [],
+        "path": "OLLL2HORRRSWRHOCHCRRHWLHRHLLLWHOLLHH",
+        "stage": 1
+      },
+      {
+        "a": 240,
+        "digs": 7,
+        "i": 3,
+        "locks": 9,
+        "marks": [
+          [
+            9,
+            7,
+            1565
+          ]
+        ],
+        "moves": [],
+        "path": "CRRHOCHOCRRRRHO2LHLLLWHO2LHOLHRRRCHOCRRRRH",
+        "stage": 1
+      },
+      {
+        "a": 237,
+        "digs": 6,
+        "i": 4,
+        "locks": 9,
+        "marks": [
+          [
+            9,
+            6,
+            2600
+          ]
+        ],
+        "moves": [],
+        "path": "ORR2HWLHCRRRRHOLLLWHWHRHOCRRRHRRSRWHLLLH",
+        "stage": 1
+      },
+      {
+        "a": 236,
+        "digs": 7,
+        "i": 5,
+        "locks": 9,
+        "marks": [
+          [
+            9,
+            7,
+            385
+          ]
+        ],
+        "moves": [],
+        "path": "LLL2HWLHCHRRRR2HORRWHOHLLLWHOCRRRHORRH",
+        "stage": 1
+      },
+      {
+        "a": 235,
+        "digs": 7,
+        "i": 6,
+        "locks": 9,
+        "marks": [
+          [
+            9,
+            7,
+            2772
+          ]
+        ],
+        "moves": [],
+        "path": "CRHCRRHORRRRCHLLLWH2LHLLHWHOSCLLLHOCRH",
+        "stage": 1
+      },
+      {
+        "a": 238,
+        "digs": 8,
+        "i": 7,
+        "locks": 9,
+        "marks": [
+          [
+            9,
+            8,
+            2585
+          ]
+        ],
+        "moves": [],
+        "path": "ORRR2RHOLLWHCRHWHOLLLWHRRR2HORRRHOLLLWHOCRRRRH",
+        "stage": 1
+      },
+      {
+        "a": 236,
+        "digs": 10,
+        "i": 8,
+        "locks": 16,
+        "marks": [
+          [
+            9,
+            7,
+            3581
+          ],
+          [
+            16,
+            10,
+            5735
+          ]
+        ],
+        "moves": [],
+        "path": "OLL2HOCHOCRRHSCRRRHCLLLLHOSRWRRHOLLLLHLLLLH2LHORR2HOCRRRRHRR2HWLHOWSCHOWHOCRRRRH",
+        "stage": 2
+      },
+      {
+        "a": 234,
+        "digs": 7,
+        "i": 9,
+        "locks": 9,
+        "marks": [
+          [
+            9,
+            7,
+            2119
+          ]
+        ],
+        "moves": [],
+        "path": "ORRR2RHO2HCRHOLLL2HOCHOLLLWHORRRHCRRRRHOLLLLH",
+        "stage": 1
+      },
+      {
+        "a": 235,
+        "digs": 6,
+        "i": 10,
+        "locks": 9,
+        "marks": [
+          [
+            9,
+            6,
+            892
+          ]
+        ],
+        "moves": [],
+        "path": "OCHCRHOLLLWHRRRR2HOWLHRRR2RHORRRRHOCRRHLH",
+        "stage": 1
+      },
+      {
+        "a": 235,
+        "digs": 7,
+        "i": 11,
+        "locks": 9,
+        "marks": [
+          [
+            9,
+            7,
+            2529
+          ]
+        ],
+        "moves": [],
+        "path": "OCRRHOWHLLL2HCHCRRRRHOLLLLHOLSCHWHOCRRRRH",
+        "stage": 1
+      }
+    ],
+    "sha256": "52686cf0d6bb68db0457e6b96757d02cd606dda73c76716efb771c7984dced1f",
+    "words": "729a8c84182c253d61e29a79d3c6ccabd31fd2de0a8332313452743ac74236af768d1f9cd8c3a6199ed47d41ec6d427270ac3c87fef7969e319d67fdd7561d9dd10861555f280458407d4f045d1014d687a126b17daf3309a2613ecce1db70f0"
+  },
+  "builds": [
+    {
+      "digkiwi-decide": "33ab10ea02a5d4d18140337de1cf86178d40a16d0eee65fb7c11ec8a8ccd4bc4",
+      "digkiwi-play": "f30d0313ce75068c66a249cf7d877f88dd4797fa0f97c7c251a22c7977be9b4d",
+      "examples/wide_panel": "9eb381bddc3c4bc04114b372ae41acbafa97e8dc4985eb1288ec04cf8fa19e7f"
+    },
+    {
+      "digkiwi-decide": "81fffa9fda1be7ce0738ec2c1090ccb35756db1feaa4a416057d1316d072a3d5",
+      "digkiwi-play": "7ab08970748820055690d0cfab3cafbbc62866dfa3eb40a680c59883c4f40aea",
+      "examples/wide_panel": "9bd8848d360705a1aabc8f9919aec8ce1d3d581281b6413f17aea80c3b9d6bc4"
+    }
+  ],
+  "cpu_s": 126.770418,
+  "end": 1797719799.8591812,
+  "env": {
+    "baseline": "0bc5b2fda9371099ad3e431cfa0635020c4b6575",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "features": "convert-study,block-stacker",
+    "files": {
+      "Cargo.lock": "d9ab294c06291e295111e6758a69430c6b43d3a519d24f37ee09ade2e2bdf31d",
+      "blockfish-engine/src/ai/flux/kite.rs": "5aee02e26b907460a8f90bbeea1f0fa8a62c24c72cf26174be17a4950d59c223",
+      "blockfish-engine/src/bin/play.rs": "7bb266f980e11d13ab4b5e2df6efa0c1584ae578201bd077b1d4898a91ee263f",
+      "blockfish-engine/src/decision.rs": "d600d7c4adbb8b781419c4942dffdb2e553ed0cae6a302b89e7d0c720e758e98",
+      "deploy/v2-windows.json": "16938b69f083a5c24ebc1bba11c5f6b0a667d0846b7458adbe976a454c639e48",
+      "models/flux.txt": "df0ebc5053ce65c6a0d216d006d0b716f8a058d69087ec3cb98ecba3ebdd7776",
+      "models/spatial_bc4.txt": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
+      "research/wide_panels/screen.rs": "639309df57ca74133bfd9bef72fc8528253ea594d096002c3857ad6813b13bad",
+      "support/guideline.json": "56c45f46cc32244c3bba57b38e8fe37d040bb5907b9e62b8a80ce3ab1f102787"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "policy": "ff9b9571b5ac2acb627f7abac55d46a08b6bf3bc",
+    "python": "3.12.14",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+    "strategy": "wide_v2"
+  },
+  "flags": [
+    "-C target-cpu=native",
+    ""
+  ],
+  "hist": {
+    "A": "bf9f2ac46a536b765df17f056e0ce2194fcfbcb9dc9593c5cbd6f9e67436ff09",
+    "B": "f1261a9749e5ae46e0bdcbbdb53f72d4269d2c1d301d63ee85db1737b5af1024"
+  },
+  "start": 1797719641.1049888,
+  "tests": [
+    {
+      "forced": {
+        "a": 0,
+        "digs": 100,
+        "i": 0,
+        "locks": 165,
+        "marks": [
+          [
+            9,
+            6,
+            1132
+          ],
+          [
+            16,
+            8,
+            4099
+          ],
+          [
+            26,
+            13,
+            8023
+          ],
+          [
+            40,
+            22,
+            17734
+          ],
+          [
+            56,
+            32,
+            27960
+          ],
+          [
+            76,
+            43,
+            39561
+          ],
+          [
+            96,
+            56,
+            51420
+          ],
+          [
+            112,
+            67,
+            62262
+          ]
+        ],
+        "stage": 0
+      },
+      "game": {
+        "bound": null,
+        "cleared": 100,
+        "d112": 67,
+        "d12": 6,
+        "d140": 83,
+        "d150": 88,
+        "d159": 95,
+        "d161": 97,
+        "d24": 13,
+        "d56": 32,
+        "d6": 3,
+        "d88": 51,
+        "keys": 770,
+        "limit": null,
+        "pieces": 165,
+        "route": "01b08252a7e37e1d",
+        "seed": "13561664937333871548",
+        "source": "reject",
+        "status": "finish",
+        "strategy": "wide_v2"
+      },
+      "trace": "da91c6b9e1a705679a741047d8b9b83393a286707e129cc59369ff288529ce7a",
+      "windows": true
+    },
+    {
+      "forced": {
+        "a": 0,
+        "digs": 100,
+        "i": 0,
+        "locks": 172,
+        "marks": [
+          [
+            9,
+            6,
+            2529
+          ],
+          [
+            16,
+            10,
+            6613
+          ],
+          [
+            26,
+            15,
+            9493
+          ],
+          [
+            40,
+            25,
+            19755
+          ],
+          [
+            56,
+            34,
+            29911
+          ],
+          [
+            76,
+            46,
+            41601
+          ],
+          [
+            96,
+            57,
+            53595
+          ],
+          [
+            112,
+            66,
+            62901
+          ]
+        ],
+        "stage": 0
+      },
+      "game": {
+        "bound": null,
+        "cleared": 100,
+        "d112": 66,
+        "d12": 8,
+        "d140": 82,
+        "d150": 87,
+        "d159": 93,
+        "d161": 94,
+        "d24": 14,
+        "d56": 34,
+        "d6": 5,
+        "d88": 52,
+        "keys": 797,
+        "limit": null,
+        "pieces": 172,
+        "route": "490b0699ea4e8c4f",
+        "seed": "8927141098130747419",
+        "source": "reject",
+        "status": "finish",
+        "strategy": "wide_v2"
+      },
+      "trace": "93c957c4a879dca81e4b9b466d267836d252ec2a2dbe424954ee4f3648b4788b",
+      "windows": true
+    },
+    {
+      "forced": {
+        "a": 0,
+        "digs": 100,
+        "i": 0,
+        "locks": 184,
+        "marks": [
+          [
+            9,
+            6,
+            2082
+          ],
+          [
+            16,
+            9,
+            5018
+          ],
+          [
+            26,
+            14,
+            9769
+          ],
+          [
+            40,
+            22,
+            17744
+          ],
+          [
+            56,
+            30,
+            25609
+          ],
+          [
+            76,
+            41,
+            37153
+          ],
+          [
+            96,
+            52,
+            47717
+          ],
+          [
+            112,
+            60,
+            55936
+          ]
+        ],
+        "stage": 0
+      },
+      "game": {
+        "bound": null,
+        "cleared": 100,
+        "d112": 60,
+        "d12": 7,
+        "d140": 73,
+        "d150": 81,
+        "d159": 85,
+        "d161": 85,
+        "d24": 13,
+        "d56": 30,
+        "d6": 4,
+        "d88": 46,
+        "keys": 840,
+        "limit": null,
+        "pieces": 184,
+        "route": "e9ae2961534ea05f",
+        "seed": "3674775034044664793",
+        "source": "reject",
+        "status": "finish",
+        "strategy": "wide_v2"
+      },
+      "trace": "2fb486e4c30ae618df822204240a5de1e8ab5e7186582d2e83ff53b1095335f3",
+      "windows": true
+    },
+    {
+      "forced": {
+        "a": 244,
+        "digs": 100,
+        "i": 0,
+        "locks": 180,
+        "marks": [
+          [
+            9,
+            7,
+            2263
+          ],
+          [
+            16,
+            9,
+            5396
+          ],
+          [
+            26,
+            15,
+            10925
+          ],
+          [
+            40,
+            22,
+            17649
+          ],
+          [
+            56,
+            30,
+            26634
+          ],
+          [
+            76,
+            43,
+            39086
+          ],
+          [
+            96,
+            54,
+            49368
+          ],
+          [
+            112,
+            65,
+            58658
+          ]
+        ],
+        "stage": 1
+      },
+      "game": {
+        "bound": null,
+        "cleared": 100,
+        "d112": 65,
+        "d12": 7,
+        "d140": 77,
+        "d150": 83,
+        "d159": 86,
+        "d161": 88,
+        "d24": 13,
+        "d56": 30,
+        "d6": 6,
+        "d88": 51,
+        "keys": 831,
+        "limit": null,
+        "pieces": 180,
+        "route": "c6e71fe55808719f",
+        "seed": "4405976294266542706",
+        "source": "reject",
+        "status": "finish",
+        "strategy": "wide_v2"
+      },
+      "trace": "1cd94e0f69229433ca1520beaca8b0c5d44455e504c8d29c4eb0759d3a245e2b",
+      "windows": false
+    },
+    {
+      "forced": {
+        "a": 235,
+        "digs": 100,
+        "i": 0,
+        "locks": 187,
+        "marks": [
+          [
+            9,
+            7,
+            2772
+          ],
+          [
+            16,
+            11,
+            7541
+          ],
+          [
+            26,
+            18,
+            13646
+          ],
+          [
+            40,
+            24,
+            20572
+          ],
+          [
+            56,
+            32,
+            27914
+          ],
+          [
+            76,
+            42,
+            36616
+          ],
+          [
+            96,
+            52,
+            47545
+          ],
+          [
+            112,
+            61,
+            56975
+          ]
+        ],
+        "stage": 1
+      },
+      "game": {
+        "bound": null,
+        "cleared": 100,
+        "d112": 61,
+        "d12": 9,
+        "d140": 75,
+        "d150": 80,
+        "d159": 84,
+        "d161": 86,
+        "d24": 17,
+        "d56": 32,
+        "d6": 5,
+        "d88": 50,
+        "keys": 840,
+        "limit": null,
+        "pieces": 187,
+        "route": "5817d7721dd85633",
+        "seed": "11427593777061866608",
+        "source": "reject",
+        "status": "finish",
+        "strategy": "wide_v2"
+      },
+      "trace": "c0ce698029d708745fa06f4b93b7c2f90bc3bf65359707c7073ca921e255c281",
+      "windows": false
+    }
+  ]
+}
