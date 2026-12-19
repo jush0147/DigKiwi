@@ -310,3 +310,7 @@ required-features = ["reach-study", "split-study"]
 [[example]]
 name = "ledge_audit"
 required-features = ["ledge-audit"]
+
+[[example]]
+name = "ledge_labels"
+required-features = ["reach-study", "block-stacker"]

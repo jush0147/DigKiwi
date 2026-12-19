@@ -1,0 +1,171 @@
+{
+  "neon40": {
+    "v0_mean_pieces": 187.225,
+    "v2_mean_pieces": 185.2,
+    "mean_diff_v2_minus_v0": -2.025,
+    "diverged_path_games": 18,
+    "diverged_piece_games": 6,
+    "ci95": [
+      -4.1,
+      -0.3
+    ],
+    "piece_changes": {
+      "7": 6,
+      "8": -22,
+      "9": -21,
+      "16": -7,
+      "21": -17,
+      "28": -20
+    },
+    "completed": {
+      "v0": 39,
+      "v2": 40,
+      "both": 39,
+      "v0_mean": 186.82051282051282,
+      "v2_mean": 185.2,
+      "common_mean": -1.5128205128205128,
+      "common_ci95": [
+        -3.358974358974359,
+        -0.02564102564102564
+      ],
+      "common_better": 4,
+      "common_worse": 1,
+      "penalized_delta": -2.975
+    },
+    "incomplete": [
+      {
+        "i": 8,
+        "seed": "2219400493472933352",
+        "v0": [
+          "topout",
+          203,
+          83
+        ],
+        "v2": [
+          "finish",
+          181,
+          100
+        ]
+      }
+    ]
+  },
+  "witnesses": {
+    "flux": {
+      "v0": {
+        "locks": 159,
+        "keys": 729,
+        "public": [],
+        "placements": [],
+        "actions": []
+      },
+      "v2": {
+        "locks": 159,
+        "keys": 731,
+        "public": [
+          50
+        ],
+        "placements": [
+          49,
+          50
+        ],
+        "actions": [
+          49,
+          50
+        ]
+      },
+      "ledge": {
+        "locks": 159,
+        "keys": 731,
+        "public": [
+          50
+        ],
+        "placements": [
+          49,
+          50
+        ],
+        "actions": [
+          49,
+          50
+        ]
+      }
+    },
+    "wide": {
+      "v0": {
+        "locks": 166,
+        "keys": 757,
+        "public": [],
+        "placements": [],
+        "actions": []
+      },
+      "v2": {
+        "locks": 166,
+        "keys": 757,
+        "public": [],
+        "placements": [],
+        "actions": []
+      },
+      "ledge": {
+        "locks": 166,
+        "keys": 757,
+        "public": [],
+        "placements": [],
+        "actions": []
+      }
+    },
+    "pivot": {
+      "v0": {
+        "locks": 167,
+        "keys": 766,
+        "public": [],
+        "placements": [],
+        "actions": []
+      },
+      "v2": {
+        "locks": 167,
+        "keys": 766,
+        "public": [],
+        "placements": [],
+        "actions": []
+      },
+      "ledge": {
+        "locks": 167,
+        "keys": 766,
+        "public": [],
+        "placements": [],
+        "actions": []
+      }
+    },
+    "topout": {
+      "v0": {
+        "bound": null,
+        "cleared": 83,
+        "limit": null,
+        "pieces": 203,
+        "seed": "2219400493472933352",
+        "source": "reject",
+        "status": "topout",
+        "strategy": "wide"
+      },
+      "v2": {
+        "bound": null,
+        "cleared": 100,
+        "limit": null,
+        "pieces": 181,
+        "seed": "2219400493472933352",
+        "source": "reject",
+        "status": "finish",
+        "strategy": "wide"
+      },
+      "ledge": {
+        "bound": null,
+        "cleared": 100,
+        "limit": null,
+        "pieces": 181,
+        "seed": "2219400493472933352",
+        "source": "reject",
+        "status": "finish",
+        "strategy": "wide"
+      }
+    }
+  }
+}

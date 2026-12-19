@@ -1,0 +1,208 @@
+[
+  {
+    "locked": 129,
+    "remaining": 20,
+    "actions": [
+      [
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CCW",
+        "HD"
+      ]
+    ],
+    "flux": {
+      "original": [
+        [
+          159,
+          100
+        ],
+        [
+          159,
+          100
+        ]
+      ],
+      "flux_first": {
+        "hits": 5,
+        "mean161": 97.1875,
+        "gain20": 10.640625
+      },
+      "wide_first": {
+        "hits": 5,
+        "mean161": 97.28125,
+        "gain20": 10.65625
+      },
+      "both": 4,
+      "lost": 1,
+      "gained": 1
+    },
+    "wide": {
+      "original": [
+        [
+          null,
+          99
+        ],
+        [
+          null,
+          96
+        ]
+      ],
+      "flux_first": {
+        "hits": 3,
+        "mean161": 97.171875,
+        "gain20": 10.53125
+      },
+      "wide_first": {
+        "hits": 4,
+        "mean161": 97.28125,
+        "gain20": 10.546875
+      },
+      "both": 3,
+      "lost": 0,
+      "gained": 1
+    }
+  },
+  {
+    "locked": 131,
+    "remaining": 19,
+    "actions": [
+      [
+        "Right",
+        "Right",
+        "CCW",
+        "HD"
+      ],
+      [
+        "CCW",
+        "Right",
+        "HD"
+      ]
+    ],
+    "flux": {
+      "original": [
+        [
+          159,
+          100
+        ],
+        [
+          null,
+          99
+        ]
+      ],
+      "flux_first": {
+        "hits": 1,
+        "mean161": 96.65625,
+        "gain20": 10.375
+      },
+      "wide_first": {
+        "hits": 6,
+        "mean161": 97.34375,
+        "gain20": 10.640625
+      },
+      "both": 0,
+      "lost": 1,
+      "gained": 6
+    },
+    "wide": {
+      "original": [
+        [
+          null,
+          96
+        ],
+        [
+          null,
+          99
+        ]
+      ],
+      "flux_first": {
+        "hits": 5,
+        "mean161": 97.234375,
+        "gain20": 10.8125
+      },
+      "wide_first": {
+        "hits": 6,
+        "mean161": 97.515625,
+        "gain20": 10.75
+      },
+      "both": 1,
+      "lost": 4,
+      "gained": 5
+    }
+  },
+  {
+    "locked": 133,
+    "remaining": 18,
+    "actions": [
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "CCW",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ]
+    ],
+    "flux": {
+      "original": [
+        [
+          159,
+          100
+        ],
+        [
+          null,
+          96
+        ]
+      ],
+      "flux_first": {
+        "hits": 0,
+        "mean161": 96.59375,
+        "gain20": 10.265625
+      },
+      "wide_first": {
+        "hits": 4,
+        "mean161": 96.59375,
+        "gain20": 10.015625
+      },
+      "both": 0,
+      "lost": 0,
+      "gained": 4
+    },
+    "wide": {
+      "original": [
+        [
+          159,
+          100
+        ],
+        [
+          null,
+          96
+        ]
+      ],
+      "flux_first": {
+        "hits": 1,
+        "mean161": 96.625,
+        "gain20": 10.046875
+      },
+      "wide_first": {
+        "hits": 0,
+        "mean161": 96.96875,
+        "gain20": 10.390625
+      },
+      "both": 0,
+      "lost": 1,
+      "gained": 0
+    }
+  }
+]

@@ -1,7 +1,7 @@
 # DigKiwi
 
-> **Offline CPU research** · [Reach and ordered kicks (繁體中文)](research/reach/README.md) · [Reproduce in English](research/reach/REPRODUCE.md) · [Earlier paired diagnostics](research/paired_diagnostics/README.md) · [Neon's 5,000 openings](research/paired_eval/REPORT.md)
-> Reach predicted short-term digging better than the earlier Exchange score. A separate Wide experiment tested a kick-order correction. Neither paired study observed a finish within 161 pieces. The patch is isolated and the Windows release is unchanged.
+> **Offline CPU research** · [Ledge study (繁體中文)](research/ledge/README.md) · [Reproduce in English](research/ledge/REPRODUCE.md) · [Neon's independent audit](research/reach_audit/REPORT.md) · [Earlier Reach study](research/reach/README.md)
+> This branch adopts Neon's V2 kick fix. An optional extension recovered missed landings in two stress tests. On 60 new paired openings it changed no Wide decisions through piece 161. All three builds had zero finishes within that limit. The Windows release is unchanged.
 
 **v0.3.0 for Windows x64** · [Download the launcher](https://github.com/jush0147/DigKiwi/releases/tag/v0.3.0) · [繁體中文使用指南](deploy/README.md) · [Independent review](deploy/AUDIT_REPORT.md) · [Release verification](deploy/VERIFICATION.md)
 
@@ -60,6 +60,8 @@ On [300 earlier seeds](research/neon_baseline/results/summary.json), Kite averag
 ## Verify the 159-piece game
 
 [Neon’s independent audit](https://github.com/jush0147/DigKiwi/blob/66f7ff3944a6fa6c4c4cdf67aeb7ff347b11a52a/research/flux_audit/REPORT.md) reproduced the weights and checked all 159 placements. The [corrected trace](research/neon_baseline/results/15818451016100473251.jsonl.gz) preserves every board and landing in the [original](research/flux/evidence/159.tsv). The revised finesse solver reduced the input count from 1,011 to 729. [Reproduce both versions](docs/testing.md#verify-the-two-flux-transcripts).
+
+On this branch, [V2 still finishes in 159](research/ledge/development/review.json). Two Z placements trade order and the input count is 731. Use [the V0 build](research/ledge/REPRODUCE.md#build-the-frozen-policies-and-separate-research-tools) for the historical 729-input trajectory.
 
 DigKiwi’s PCG seeds do not transfer to Jstris, which uses Alea. The simulator omits gravity, lock delay and real input timing. No real-time guarantee is implied.
 

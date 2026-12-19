@@ -1,0 +1,24 @@
+{
+  "fixed": {
+    "n": 180,
+    "actions": 3,
+    "changed": 2,
+    "mean": 0.044444444444444446,
+    "better": 2,
+    "worse": 0,
+    "min": 0,
+    "max": 4,
+    "swapped9": 0
+  },
+  "first_shift": {
+    "n": 153,
+    "actions": 10,
+    "changed": 7,
+    "mean": 0.16993464052287582,
+    "better": 6,
+    "worse": 1,
+    "min": -1,
+    "max": 8,
+    "swapped9": 1
+  }
+}

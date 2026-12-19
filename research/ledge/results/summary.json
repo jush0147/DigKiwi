@@ -1,0 +1,318 @@
+{
+  "v0": {
+    "n": 60,
+    "hits": 0,
+    "upper95": 0.04870291331009746,
+    "finishes": 60,
+    "mean": 185.58333333333334,
+    "best": 171,
+    "digs": 85.78333333333333,
+    "ge90": 5,
+    "le170": 0,
+    "le175": 1,
+    "cpu_s": 5.546665366666665,
+    "locks": 11135,
+    "linux_ms": [
+      31.485,
+      77.115,
+      131.707,
+      432.863
+    ],
+    "windows": {
+      "2-100": {
+        "n": 30,
+        "hits": 0,
+        "starts": 60,
+        "upper95": 0.09503385285530419
+      },
+      "3-100": {
+        "n": 20,
+        "hits": 0,
+        "starts": 60,
+        "upper95": 0.13910834066826516
+      },
+      "2-65": {
+        "n": 30,
+        "hits": 0,
+        "starts": 60,
+        "upper95": 0.09503385285530419
+      },
+      "3-65": {
+        "n": 20,
+        "hits": 0,
+        "starts": 60,
+        "upper95": 0.13910834066826516
+      }
+    }
+  },
+  "v2": {
+    "n": 60,
+    "hits": 0,
+    "upper95": 0.04870291331009746,
+    "finishes": 60,
+    "mean": 185.16666666666666,
+    "best": 171,
+    "digs": 85.91666666666667,
+    "ge90": 5,
+    "le170": 0,
+    "le175": 1,
+    "cpu_s": 5.410598066666668,
+    "locks": 11110,
+    "linux_ms": [
+      31.408,
+      79.896,
+      126.426,
+      215.568
+    ],
+    "windows": {
+      "2-100": {
+        "n": 30,
+        "hits": 0,
+        "starts": 60,
+        "upper95": 0.09503385285530419
+      },
+      "3-100": {
+        "n": 20,
+        "hits": 0,
+        "starts": 60,
+        "upper95": 0.13910834066826516
+      },
+      "2-65": {
+        "n": 30,
+        "hits": 0,
+        "starts": 60,
+        "upper95": 0.09503385285530419
+      },
+      "3-65": {
+        "n": 20,
+        "hits": 0,
+        "starts": 60,
+        "upper95": 0.13910834066826516
+      }
+    }
+  },
+  "ledge": {
+    "n": 60,
+    "hits": 0,
+    "upper95": 0.04870291331009746,
+    "finishes": 60,
+    "mean": 185.16666666666666,
+    "best": 171,
+    "digs": 85.91666666666667,
+    "ge90": 5,
+    "le170": 0,
+    "le175": 1,
+    "cpu_s": 5.593740283333331,
+    "locks": 11110,
+    "linux_ms": [
+      32.214,
+      78.292,
+      132.311,
+      367.879
+    ],
+    "windows": {
+      "2-100": {
+        "n": 30,
+        "hits": 0,
+        "starts": 60,
+        "upper95": 0.09503385285530419
+      },
+      "3-100": {
+        "n": 20,
+        "hits": 0,
+        "starts": 60,
+        "upper95": 0.13910834066826516
+      },
+      "2-65": {
+        "n": 30,
+        "hits": 0,
+        "starts": 60,
+        "upper95": 0.09503385285530419
+      },
+      "3-65": {
+        "n": 20,
+        "hits": 0,
+        "starts": 60,
+        "upper95": 0.13910834066826516
+      }
+    }
+  },
+  "v2_minus_v0": {
+    "penalty": {
+      "mean": -0.4166666666666667,
+      "ci95": [
+        -1.1666666666666667,
+        0.08333333333333333
+      ],
+      "low": 3,
+      "equal": 56,
+      "high": 1
+    },
+    "digs": {
+      "mean": 0.13333333333333333,
+      "ci95": [
+        -0.016666666666666666,
+        0.35
+      ],
+      "low": 1,
+      "equal": 56,
+      "high": 3
+    },
+    "cpu_s": {
+      "mean": -0.13606729999999848,
+      "ci95": [
+        -0.6218577295833337,
+        0.3684017920833334
+      ],
+      "low": 30,
+      "equal": 0,
+      "high": 30
+    },
+    "hit": {
+      "candidate": 0,
+      "reference": 0,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 0,
+      "neither": 60,
+      "difference": 0.0,
+      "relative": null,
+      "exact_p": 1.0
+    },
+    "ge90": {
+      "candidate": 5,
+      "reference": 5,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 5,
+      "neither": 55,
+      "difference": 0.0,
+      "relative": 0.0,
+      "exact_p": 1.0
+    },
+    "le170": {
+      "candidate": 0,
+      "reference": 0,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 0,
+      "neither": 60,
+      "difference": 0.0,
+      "relative": null,
+      "exact_p": 1.0
+    },
+    "le175": {
+      "candidate": 1,
+      "reference": 1,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 1,
+      "neither": 59,
+      "difference": 0.0,
+      "relative": 0.0,
+      "exact_p": 1.0
+    },
+    "sessions": {
+      "candidate": 0,
+      "reference": 0,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 0,
+      "neither": 30,
+      "difference": 0.0,
+      "relative": null,
+      "exact_p": 1.0
+    },
+    "changed": 15,
+    "cpu_ratio": 0.9754686300677684
+  },
+  "ledge_minus_v2": {
+    "penalty": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "low": 0,
+      "equal": 60,
+      "high": 0
+    },
+    "digs": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "low": 0,
+      "equal": 60,
+      "high": 0
+    },
+    "cpu_s": {
+      "mean": 0.18314221666666514,
+      "ci95": [
+        -0.3320465054166697,
+        0.7046227187499967
+      ],
+      "low": 25,
+      "equal": 0,
+      "high": 35
+    },
+    "hit": {
+      "candidate": 0,
+      "reference": 0,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 0,
+      "neither": 60,
+      "difference": 0.0,
+      "relative": null,
+      "exact_p": 1.0
+    },
+    "ge90": {
+      "candidate": 5,
+      "reference": 5,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 5,
+      "neither": 55,
+      "difference": 0.0,
+      "relative": 0.0,
+      "exact_p": 1.0
+    },
+    "le170": {
+      "candidate": 0,
+      "reference": 0,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 0,
+      "neither": 60,
+      "difference": 0.0,
+      "relative": null,
+      "exact_p": 1.0
+    },
+    "le175": {
+      "candidate": 1,
+      "reference": 1,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 1,
+      "neither": 59,
+      "difference": 0.0,
+      "relative": 0.0,
+      "exact_p": 1.0
+    },
+    "sessions": {
+      "candidate": 0,
+      "reference": 0,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 0,
+      "neither": 30,
+      "difference": 0.0,
+      "relative": null,
+      "exact_p": 1.0
+    },
+    "changed": 6,
+    "cpu_ratio": 1.033848793499365
+  }
+}
