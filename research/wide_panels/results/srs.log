@@ -1,0 +1,5 @@
+running 2 tests
+test finesse::test::test_shape_table_kicks_match_block_stacker_jstris_180 ... ok
+test ai::fast::test::test_fast_places_match_place_finder_jstris_180 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.04s

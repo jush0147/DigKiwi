@@ -1,5 +1,4 @@
 """Compare actual revealed streams in previous and current traces, after play."""
-from collections import Counter
 import csv
 from itertools import islice
 from pathlib import Path

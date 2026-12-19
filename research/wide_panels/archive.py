@@ -1,5 +1,4 @@
 """Save locally completed shards or finished Runner records for transport."""
-import json
 from pathlib import Path
 import shutil
 import sys
@@ -7,7 +6,6 @@ from zipfile import ZipFile,ZipInfo,ZIP_STORED,ZIP_DEFLATED
 
 import games
 import panels
-import study
 
 
 def pack(root,out,area):

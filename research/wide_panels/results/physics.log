@@ -1,0 +1,8 @@
+running 5 tests
+test ruleset::test::test_guideline_o_kicks ... ok
+test ruleset::test::test_normalize_rot ... ok
+test stacker::test::test_prng ... ok
+test stacker::test::test_hold_once_per_lock_and_config_fidelity ... ok
+test ruleset::test::test_rotate_coord ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
