@@ -144,12 +144,12 @@ impl Pilot {
 
 use std::sync::OnceLock;
 
-struct Model {
+pub(super) struct Model {
     base: i32,
     trees: Vec<Vec<[i32; 4]>>,
 }
 impl Model {
-    fn read(text: &str) -> Self {
+    pub(super) fn read(text: &str) -> Self {
         let mut lines = text.lines();
         let base = lines.next().unwrap().parse().unwrap();
         let mut trees = vec![];
@@ -167,7 +167,7 @@ impl Model {
         assert_eq!(trees.len(), 180);
         Self { base, trees }
     }
-    fn eval(&self, x: &[i32]) -> i32 {
+    pub(super) fn eval(&self, x: &[i32]) -> i32 {
         let mut value = self.base;
         for tree in &self.trees {
             let mut i = 0;

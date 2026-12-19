@@ -1,5 +1,7 @@
 //! Prefix sharing for a finite lock budget. The planner has no access to
 //! Stacker, the environment RNG, game IDs or the benchmark's draw stream.
+#[cfg(feature = "convert-study")]
+mod convert;
 #[cfg(feature = "pivotal-study")]
 mod pivotal;
 #[cfg(feature = "reach-study")]
@@ -199,6 +201,10 @@ impl Pilot {
         locks: usize,
     ) -> Option<(FastPlace, Vec<Input>, i32, usize)> {
         if let Some(result) = self.plan(ai, s, ctx, locks) {
+            #[cfg(feature = "convert-study")]
+            if self.study == Some(Strategy::Convert) {
+                return Some(self.convert(ai, s, ctx, locks, result));
+            }
             return Some(result);
         }
         // The compact representation can run out of space. Try the original
@@ -291,6 +297,11 @@ impl Pilot {
             Some(Strategy::Pivot)
         } else {
             self.study
+        };
+        #[cfg(feature = "convert-study")]
+        let plan_kind = match plan_kind {
+            Some(Strategy::Convert) => Some(Strategy::Wide),
+            other => other,
         };
         #[cfg(all(feature = "slack-study", not(feature = "reach-study")))]
         let plan_kind = self.study;

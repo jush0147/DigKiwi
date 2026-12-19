@@ -49,6 +49,7 @@ tail-train = ["tail-study"]
 pivotal-study = ["tail-study"]
 pivotal-audit = ["pivotal-study"]
 reach-study = ["pivotal-study"]
+convert-study = ["reach-study"]
 ledge-study = ["reach-study"]
 ledge-audit = ["ledge-study"]
 research-tools = ["block-stacker"]
@@ -314,3 +315,7 @@ required-features = ["ledge-audit"]
 [[example]]
 name = "ledge_labels"
 required-features = ["reach-study", "block-stacker"]
+
+[[example]]
+name = "convert_probe"
+required-features = ["convert-study", "pivotal-audit"]
