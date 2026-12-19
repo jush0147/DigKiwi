@@ -65,9 +65,15 @@ Intel Core i5-1135G7，Windows x64，Node 24.15.0，Release 原生執行檔。[�
 
 若已派發 F4 但 9 秒內未能同步，控制台連跑可使用一次同分頁重整。重整前重新檢查目前畫面、網址、分頁、帳號、私人房和焦點。重整另計開局，沿用整批限制。成功載入後重建監視與取樣，重新核對開場。沒有繞過網站驗證或存取限制。以 `node deploy/history-check.mjs` 可重算本機 PB 日誌及前後關係。斷網 Chrome 用合成頁面測試提示淡出、持續、重疊、漏倒數、未知遮罩和失焦。沒有為修正而新增實戰。
 
+## 停止與重啟的離線驗證
+
+執行 `node --test deploy/window-session.test.mjs`。測試使用斷網的臨時 Chrome、合成頁面和獨立的臨時日誌與開局帳本。以同一分頁依次啟動 Wide 和 Pivot，兩次各用新的原生決策器，第二批只按一次 F4。核對兩批的第一手均為 0 顆、100 行、空 Hold 與五顆預覽，累計統計仍含兩局。
+
+回歸案例涵蓋等待私人房、決策中、等待硬降、按住軟降、核對 Replay、等待重開時的取消。檢查已按下的按鍵只放開一次、舊控制器無法再送鍵、已確認的完賽不因中止而消失。另檢查異常畫面的本機回看、失焦、房間改變、額外分頁及手動關閉視窗。跨批重用視窗及實際網站的登入期限尚未連線驗收。
+
 ## 顯示器與尚待驗證項目
 
-實機採直接 Canvas 格心或 Windows 前景視窗的 276 個格心。Windows 路徑用 [BitBlt](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-bitblt) 讀取桌面，不閃切分頁、不重載、不強制前景。Windows [顯示器電源狀態](https://learn.microsoft.com/en-us/windows/win32/power/power-setting-guids)與能否取得持續更新的桌面需分開驗證。顯示器關閉後合成器和顯示驅動仍須提供新畫面。鎖定、休眠、最小化或失焦均不能作為正常運行模式。
+實機採直接 Canvas 格心或 Windows 前景視窗的 276 個格心。Windows 路徑用 [BitBlt](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-bitblt) 讀取桌面，取樣期間不切換分頁、不重載、不強制前景。Windows [顯示器電源狀態](https://learn.microsoft.com/en-us/windows/win32/power/power-setting-guids)與能否取得持續更新的桌面需分開驗證。顯示器關閉後合成器和顯示驅動仍須提供新畫面。鎖定、休眠、最小化或失焦均不能作為正常運行模式。
 
 可在沒有進行遊戲時執行 `node deploy/sample-check.mjs --monitor`，臨時離線 Chrome 會顯示測試色塊，約 30 秒內反覆比較變動的 Canvas 和 Windows 取樣。檢查黑屏、凍結、焦點及異常延遲。工具不改變電源狀態，不讀網站。若只在亮屏時通過，不能據此推論熄屏可用。
 

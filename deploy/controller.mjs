@@ -112,6 +112,7 @@ export async function race(io, bot, first, { pps, bound = null }) {
         } catch (error) {
           if (!io.recover || !/^(blocked shift|blocked rotation|landing mismatch)/.test(error.message))
             throw error
+          io.log('incident', { turn: o.locked, key, reason: error.message.split('\n')[0] })
           await refresh()
           repair(pose, 'gravity')
           i--
@@ -137,9 +138,10 @@ export async function race(io, bot, first, { pps, bound = null }) {
           await io.guard()
           if (key === 'HD' || key === 'Hold') {
             // Re-read only. A second hard drop or swap could consume another piece.
-            nextFrame = await io.read()
             io.log('resample', { turn: o.locked, key, reason: error.message.split('\n')[0] })
+            nextFrame = await io.read()
           } else {
+            io.log('incident', { turn: o.locked, key, reason: error.message.split('\n')[0] })
             count++
             sent.push(key)
             const seen = await observeTwice(io, o, q, pose, target, key, deadline())
@@ -249,6 +251,7 @@ export async function race(io, bot, first, { pps, bound = null }) {
             pose = verify(nextFrame, target, key, at)
           } else {
             if (!recoverableKey(error)) throw error
+            io.log('incident', { turn: o.locked, key, reason: error.message.split('\n')[0] })
             const seen = await observeTwice(io, o, q, pose, target, key, deadline())
             pose = verify(seen.frame, seen.actual)
             frame = seen.frame

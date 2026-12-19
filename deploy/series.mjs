@@ -84,7 +84,7 @@ export async function runSeries(input) {
     entered = start
   const completed = [...(input.recentFinishes ?? [])].sort((a, b) => a - b)
   let last,
-    method = 'navigate',
+    method = input.resume ? 'F4' : 'navigate',
     usedReload = false
   for (let index = 1; ; index++) {
     signal.throwIfAborted()

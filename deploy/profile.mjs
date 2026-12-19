@@ -106,9 +106,10 @@ export async function openProfile(name, signal, notify) {
         throw Error('無法開啟專用 Chrome。請先關閉登入、驗證與回放視窗，再檢查帳號。')
       throw e
     })
+  const cancelOpening = () => void context.close().catch(() => {})
   try {
     signal?.throwIfAborted()
-    signal?.addEventListener('abort', () => void context.close().catch(() => {}), { once: true })
+    signal?.addEventListener('abort', cancelOpening, { once: true })
     const page = context.pages()[0] ?? (await context.newPage())
     const single = () => assert(context.pages().length === 1, '請關閉專用 Chrome 的其他分頁。')
     single()
@@ -124,6 +125,9 @@ export async function openProfile(name, signal, notify) {
     if (/Target page, context or browser has been closed/i.test(e.message))
       throw Error('專用視窗已關閉，未完成帳號檢查。')
     throw e
+  } finally {
+    // The verified window is now owned by the launcher, not this batch.
+    signal?.removeEventListener('abort', cancelOpening)
   }
 }
 

@@ -35,8 +35,8 @@ function readAccount(dir) {
   assert(validAccount(name), '請檢查 local/account.txt 的專用帳號名稱。')
   return name
 }
-function run(args) {
-  return fork(join(import.meta.dirname, 'live.mjs'), args, {
+function run() {
+  return fork(join(import.meta.dirname, 'live.mjs'), ['--launcher'], {
     windowsHide: true,
     stdio: ['ignore', 'inherit', 'inherit', 'ipc'],
     execArgv: [],
@@ -89,6 +89,7 @@ export function summarize(file, id) {
     entered: false,
     runMs: 0,
     recoveries: 0,
+    snapshots: 0,
   }
   let base,
     batch,
@@ -113,6 +114,7 @@ export function summarize(file, id) {
       Object.assign(s, { at: e.at, strategy: e.strategy, cap: e.pps, bound: e.bound })
     }
     if (Number.isFinite(e.ms)) s.runMs = Math.max(s.runMs, e.ms)
+    if (isSnapshot(e)) s.snapshots++
     switch (e.event) {
       case 'recovery':
         s.recoveries++
@@ -238,6 +240,41 @@ export function summarize(file, id) {
   }
   return s
 }
+const isSnapshot = (e) =>
+  ['incident', 'resample', 'last_visible_centres'].includes(e.event) &&
+  Array.isArray(e.sample?.board) &&
+  e.sample.board.length === 200 &&
+  Array.isArray(e.sample.hold) &&
+  e.sample.hold.length === 16 &&
+  Array.isArray(e.sample.next) &&
+  e.sample.next.length === 60
+export function incidentFrames(file) {
+  const frames = []
+  let turn = 0
+  for (const line of readFileSync(file, 'utf8').trim().split(/\r?\n/)) {
+    let e
+    try {
+      e = JSON.parse(line)
+    } catch {
+      break
+    }
+    if (e.event === 'request') turn++
+    if (!isSnapshot(e)) continue
+    const { board, hold, next, remaining } = e.sample
+    frames.push({
+      board,
+      hold,
+      next,
+      remaining,
+      turn,
+      ms: e.ms,
+      event: e.event,
+      reason: e.reason,
+      key: e.key,
+    })
+  }
+  return frames
+}
 export function turnDetails(file) {
   const turns = []
   for (const line of readFileSync(file, 'utf8').trim().split(/\r?\n/)) {
@@ -302,17 +339,22 @@ export function turnDetails(file) {
 
 export class Desk {
   #child = null
+  #worker = null
+  #retiring = null
+  #retained = false
   #checking = null
   #closed = false
   constructor({
     dir = logDir,
-    launch = run,
+    launch,
+    workerFactory = run,
     open = openExternal,
     check = checkOnly,
     onUpdate = () => {},
   } = {}) {
     this.dir = dir
     this.launch = launch
+    this.workerFactory = workerFactory
     this.open = open
     this.check = check
     this.onUpdate = onUpdate
@@ -320,7 +362,7 @@ export class Desk {
     mkdirSync(dir, { recursive: true })
   }
   get active() {
-    return !!this.#child || !!this.#checking
+    return !!this.#child || !!this.#checking || !!this.#retiring
   }
   stop() {
     if (this.#checking) {
@@ -336,8 +378,25 @@ export class Desk {
     this.onUpdate({ event: 'stopping' })
   }
   close() {
+    if (this.#closed) return this.#retiring
     this.#closed = true
     this.stop()
+    return this.#release()
+  }
+  #release() {
+    if (this.#retiring) return this.#retiring
+    const child = this.#worker
+    if (!child) return
+    this.#retiring = new Promise((resolve) => {
+      child.once('exit', resolve)
+      if (child.connected)
+        child.send('close', (err) => {
+          if (err && child.connected) child.disconnect()
+        })
+    }).finally(() => {
+      this.#retiring = null
+    })
+    return this.#retiring
   }
   records() {
     const rows = readdirSync(this.dir, { withFileTypes: true })
@@ -356,10 +415,15 @@ export class Desk {
     }
     assert(!this.active, '請先停止目前對局。')
     const dir = this.dir
+    if (action === 'release') {
+      await this.#release()
+      return true
+    }
     if (action === 'init') {
       const history = this.records()
       return {
         account: readAccount(dir),
+        retained: this.#retained,
         ready: existsSync(binary('decide')) && existsSync(binary('sample')),
         history,
         stats: archive(dir, history),
@@ -372,6 +436,7 @@ export class Desk {
     }
     if (action === 'folder') return this.open('folder', dir)
     if (['login', 'verify', 'check'].includes(action)) {
+      assert(!this.#retained, '請先按「關閉遊戲視窗」，再進行登入或帳號檢查。')
       const name = readAccount(dir)
       assert(name, '請先設定專用帳號。')
       if (action === 'login') return this.open('login')
@@ -391,12 +456,13 @@ export class Desk {
         this.#checking = null
       }
     }
-    if (action === 'log' || action === 'replay' || action === 'details') {
+    if (action === 'log' || action === 'replay' || action === 'details' || action === 'snapshots') {
       assert(typeof data === 'string' && sessionName.test(data), '無效的紀錄代號。')
       const file = join(dir, data + '.jsonl')
       assert(lstatSync(file).isFile(), '無效的紀錄。')
       const entry = summarize(file, data)
       assert(entry, '無此實戰紀錄。')
+      if (action === 'snapshots') return { frames: incidentFrames(file), reason: entry.reason }
       if (action === 'details') {
         const turns = turnDetails(file)
         if (entry.review && turns.length === entry.review.locked)
@@ -412,38 +478,77 @@ export class Desk {
     assert(readAccount(dir), '請先設定專用隱藏帳號。')
     assert(existsSync(binary('decide')), '請先執行 build.ps1 或使用完整 Windows 版。')
     assert(existsSync(binary('sample')), '缺少 Windows 畫面取樣器。請執行 build.ps1。')
-    const child = this.launch(args)
-    this.#child = child
-    const end = (code) => {
-      if (this.#child !== child) return
-      this.#child = null
-      if (!this.#closed) this.onUpdate({ event: 'ended', code })
+    if (!this.launch && !this.#worker) {
+      const host = (this.#worker = this.workerFactory())
+      const idleClosed = ({ event }) => {
+        if (event !== 'window_closed' || this.#worker !== host || this.#child || !this.#retained) return
+        this.#retained = false
+        if (!this.#closed && !this.#retiring) this.onUpdate({ event })
+      }
+      host.on('message', idleClosed)
+      host.once('exit', () => {
+        host.off('message', idleClosed)
+        if (this.#worker !== host) return
+        idleClosed({ event: 'window_closed' })
+        this.#worker = null
+        this.#retained = false
+      })
+      host.on('error', () => {
+        if (host.connected) host.disconnect()
+      })
     }
-    child.on('message', (msg) => {
-      if (this.#child === child && !this.#closed && msg.event === 'saved' && sessionName.test(msg.id)) {
+    const child = this.launch ? this.launch(args) : this.#worker
+    assert(child.connected, '控制程序已離線。')
+    child.stopping = false
+    this.#child = child
+    let currentId, lastSavedId
+    const end = (code, retained = false) => {
+      if (this.#child !== child) return
+      child.off('message', onMessage)
+      child.off('error', onError)
+      child.off('exit', onExit)
+      this.#child = null
+      this.#retained = retained
+      if (!this.#closed)
+        this.onUpdate({
+          event: 'ended',
+          code,
+          retained,
+          current: !!currentId && currentId === lastSavedId,
+        })
+    }
+    const onMessage = (msg) => {
+      if (msg.event === 'session') currentId = msg.id
+      if (msg.event === 'ended' && child === this.#worker) return end(msg.code, !!msg.retained)
+      if (this.#child === child && msg.event === 'saved' && sessionName.test(msg.id)) {
         try {
           const row = summarize(join(dir, msg.id + '.jsonl'), msg.id)
           assert(row)
           this.history.set(row.id, row)
-          this.onUpdate({
-            event: 'saved',
-            record: row,
-            stats: archive(dir, [...this.history.values()].reverse()),
-          })
+          const stats = archive(dir, [...this.history.values()].reverse())
+          lastSavedId = msg.id
+          if (!this.#closed) this.onUpdate({ event: 'saved', record: row, stats })
         } catch {
-          this.onUpdate({ event: 'stop', reason: '紀錄保存失敗，已停止挑戰。' })
+          if (!this.#closed) this.onUpdate({ event: 'stop', reason: '紀錄保存失敗，已停止挑戰。' })
           this.stop()
         }
         return
       }
       if (this.#child === child && !this.#closed) this.onUpdate(msg)
-    })
-    child.once('error', (err) => {
+    }
+    const onError = (err) => {
       if (!this.#closed) this.onUpdate({ event: 'stop', reason: err.message })
       if (!child.pid) end(1)
       else this.stop()
-    })
-    child.once('exit', end)
+    }
+    const onExit = (code) => end(code)
+    child.on('message', onMessage)
+    child.once('error', onError)
+    child.once('exit', onExit)
+    if (child === this.#worker)
+      child.send({ action: 'start', args }, (err) => {
+        if (err) onError(err)
+      })
     return true
   }
 }

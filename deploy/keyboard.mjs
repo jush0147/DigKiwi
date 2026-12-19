@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { setTimeout as sleep } from 'node:timers/promises'
+import { heldKeys } from './held-keys.mjs'
+import { setTimeout as delay } from 'node:timers/promises'
 import { pixels } from './pixels.mjs'
 import { decode, track, readSpawn, terminalRows } from './vision.mjs'
 import { guard } from './guard.mjs'
@@ -42,11 +43,29 @@ export function sameFootprintRotation(key, pose, target, rows) {
     isDeepStrictEqual(occupied(pose), occupied(target))
   )
 }
-export async function controller(page, { url, account, log, signal, das, native = false }) {
+export async function controller(page, { url, account, log, signal, das, native = false, onInterrupt }) {
   const now = () => performance.now()
+  signal.throwIfAborted()
   const watcher = await page.evaluateHandle(guard, account)
+  const input = heldKeys(page.keyboard, signal)
+  const sleep = (ms) => delay(ms, undefined, { signal })
+  let closed = false,
+    dispose
+  if (onInterrupt) {
+    void watcher
+      .evaluate((fn) => fn.interrupted)
+      .then(
+        (reason) => {
+          if (!closed && reason) onInterrupt(reason)
+        },
+        () => {
+          if (!closed) onInterrupt('game tab changed')
+        },
+      )
+  }
   const tab = () => {
     signal.throwIfAborted()
+    assert(!closed, 'closed input controller')
     assert(page.url() === url && page.context().pages().length === 1, 'game tab changed')
   }
   const check = async (code = '', ticket) => {
@@ -57,6 +76,8 @@ export async function controller(page, { url, account, log, signal, das, native 
     return result
   }
   let lastSample, presented, dropTime
+  const cancelCapture = () => presented?.close?.()
+  signal.addEventListener('abort', cancelCapture, { once: true })
   const capture = async (transition = false, last = false) => {
     if (native && presented) {
       for (let attempt = 0; attempt < 2; attempt++) {
@@ -170,7 +191,7 @@ export async function controller(page, { url, account, log, signal, das, native 
           // snapshot again when arming the trusted F4. No blind retry.
           if (await check('F4', view)) {
             gate.dispatched()
-            await page.keyboard.press('F4')
+            await input.press('F4')
             await check()
             log('restart', { key: 'F4' })
             break
@@ -213,6 +234,7 @@ export async function controller(page, { url, account, log, signal, das, native 
         presented = native
           ? await windowsSampler(page, watcher, () => log('canvas_relocated', {}))
           : await compositor(page)
+        tab()
         log('capture', {
           source: native ? 'visible canvas centres, Windows' : 'visible canvas centres, composited',
         })
@@ -250,8 +272,7 @@ export async function controller(page, { url, account, log, signal, das, native 
     }
     if (key === 'SD') {
       // Only Instant soft drop. Release even on focus loss or bad frame.
-      try {
-        await page.keyboard.down(code)
+      return input.press(code, async () => {
         while (now() - t < 180) {
           if (!presented) await sleep(8)
           const f = await read()
@@ -265,11 +286,9 @@ export async function controller(page, { url, account, log, signal, das, native 
           if (track(f, rows, pose).y === target.y) return f
         }
         throw Error('soft drop timeout')
-      } finally {
-        await page.keyboard.up(code)
-      }
+      })
     }
-    await page.keyboard.press(code)
+    await input.press(code)
     if (key === 'HD') dropTime = now()
     if (key === 'Left' || key === 'Right') assert(now() - t < das - 10, 'tap too close to DAS')
     do {
@@ -329,7 +348,21 @@ export async function controller(page, { url, account, log, signal, das, native 
     reloadReady,
     diagnostic: () => lastSample,
     lastDrop: () => dropTime,
-    close: () => presented?.close?.(),
+    close() {
+      if (dispose) return dispose
+      closed = true
+      dispose = (async () => {
+        signal.removeEventListener('abort', cancelCapture)
+        cancelCapture()
+        try {
+          await input.close()
+        } finally {
+          await watcher.evaluate((fn) => fn.dispose()).catch(() => {})
+          await watcher.dispose().catch(() => {})
+        }
+      })()
+      return dispose
+    },
     next: async (nextLog) => {
       await check()
       presented?.close?.()

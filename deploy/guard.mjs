@@ -2,12 +2,19 @@ export function guard(accountName) {
   // Installed only in the dedicated game tab. No page object or game variable access.
   let reason = '',
     expected = ''
+  const listeners = new AbortController()
+  const options = { signal: listeners.signal, capture: true }
+  let interrupt
+  const interrupted = new Promise((resolve) => {
+    interrupt = resolve
+  })
   const abort = (why) => {
     reason ||= why
+    interrupt(reason)
   }
-  window.addEventListener('blur', () => abort('blur'))
-  document.addEventListener('visibilitychange', () => abort('visibility changed'))
-  window.addEventListener('pointerdown', () => abort('pointer stop'), true)
+  window.addEventListener('blur', () => abort('blur'), options)
+  document.addEventListener('visibilitychange', () => abort('visibility changed'), options)
+  window.addEventListener('pointerdown', () => abort('pointer stop'), options)
   window.addEventListener(
     'keydown',
     (e) => {
@@ -21,10 +28,10 @@ export function guard(accountName) {
         e.ctrlKey ||
         e.shiftKey
       )
-        abort('manual key or repeat')
+        abort(e.code === 'Escape' ? 'manual key or repeat: Escape' : 'manual key or repeat')
       expected = ''
     },
-    true,
+    options,
   )
   const visible = (el) => el.checkVisibility({ opacityProperty: true, visibilityProperty: true })
   function snapshot() {
@@ -36,7 +43,7 @@ export function guard(accountName) {
       .filter(Boolean)
     return { remaining: /^\d+$/.test(value) ? Number(value) : null, captions }
   }
-  return (code, ticket) => {
+  const check = (code, ticket) => {
     if (reason) throw Error(reason)
     if (expected) throw Error('missing keydown')
     if (
@@ -94,4 +101,12 @@ export function guard(accountName) {
       return true
     }
   }
+  check.interrupted = interrupted
+  check.dispose = () => {
+    listeners.abort()
+    expected = ''
+    reason = 'disarmed'
+    interrupt(null)
+  }
+  return check
 }
