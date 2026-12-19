@@ -1,0 +1,73 @@
+name: Paired 3-Policy 5000-Seed Eval (V0 Wide / V2 Wide / Convert)
+
+on:
+  push:
+    branches:
+      - research/convert-v2-paired-eval-5000
+    paths:
+      - 'research/convert_paired_eval/draw.json'
+
+permissions:
+  contents: read
+
+jobs:
+  eval-shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Record runner environment
+        run: |
+          rustc --version
+          lscpu | grep -E "Model name|CPU\(s\):" || true
+          nproc
+
+      - name: Build paired_eval_3p V0 (Original Wide b3418ba7) and V2 (V2 Wide + Convert)
+        run: |
+          cargo build --release --locked -p blockfish \
+            --features "convert-study block-stacker zero-profile legacy-v0-landings" \
+            --example paired_eval_3p \
+            --target-dir target_v0
+          cargo build --release --locked -p blockfish \
+            --features "convert-study block-stacker zero-profile" \
+            --example paired_eval_3p \
+            --target-dir target_v2
+
+      - name: Run shard ${{ matrix.shard }} (250 seeds x 3 strategies = 750 full games)
+        run: |
+          mkdir -p shard_out
+          SHARD_PAD=$(printf "%02d" ${{ matrix.shard }})
+          python3 research/convert_paired_eval/generate_seeds.py shard \
+            --draw research/convert_paired_eval/draw.json \
+            --index ${{ matrix.shard }} > shard_seeds.txt
+          wc -l shard_seeds.txt
+          test "$(wc -l < shard_seeds.txt)" -eq 250
+
+          target_v0/release/examples/paired_eval_3p \
+            --threads "$(nproc)" --arms wide_v0 < shard_seeds.txt \
+            > "shard_out/shard_${SHARD_PAD}.jsonl"
+          target_v2/release/examples/paired_eval_3p \
+            --threads "$(nproc)" --arms wide_v2,convert < shard_seeds.txt \
+            >> "shard_out/shard_${SHARD_PAD}.jsonl"
+
+          wc -l "shard_out/shard_${SHARD_PAD}.jsonl"
+          test "$(wc -l < "shard_out/shard_${SHARD_PAD}.jsonl")" -eq 750
+          gzip -9 "shard_out/shard_${SHARD_PAD}.jsonl"
+          sha256sum "shard_out/shard_${SHARD_PAD}.jsonl.gz"
+
+      - name: Upload shard artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: convert-paired-eval-shard-${{ matrix.shard }}
+          path: shard_out/shard_*.jsonl.gz
+          retention-days: 14

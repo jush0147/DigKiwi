@@ -52,6 +52,7 @@ reach-study = ["pivotal-study"]
 convert-study = ["reach-study"]
 ledge-study = ["reach-study"]
 ledge-audit = ["ledge-study"]
+legacy-v0-landings = []
 research-tools = ["block-stacker"]
 flux = ["decision", "block-stacker", "zero-profile"]
 bounded = ["flux"]
@@ -319,3 +320,7 @@ required-features = ["reach-study", "block-stacker"]
 [[example]]
 name = "convert_probe"
 required-features = ["convert-study", "pivotal-audit"]
+
+[[example]]
+name = "paired_eval_3p"
+required-features = ["convert-study", "block-stacker", "zero-profile"]

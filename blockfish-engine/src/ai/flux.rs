@@ -153,23 +153,27 @@ impl Piece {
         if EXTENDED {
             return self.traverse(a, valid);
         }
-        // A valid kick above the six-row cap still suppresses later kicks.
-        // Store only its occupancy for kick priority, never as a new node.
-        // Bit (y+1)*10+x uses the same normalized coordinates as valid.
-        // Note: valid[r] shifts shape.range left by 10 and masks to 60 bits
-        // (y in 0..=4), so horizontal-I's y=5 row in shape.range is NOT in
-        // valid[r] and MUST remain in above[r] via `& ((1u64 << 50) - 1)`.
-        let mut above = [0u128; 4];
-        for (r, shape) in self.forms.iter().enumerate() {
-            let [u, v, w, z] = shape.shifts;
-            let collision = (a >> u) | (a >> v) | (a >> w) | (a >> z);
-            let columns = (shape.range & ROW) as u128;
-            // Ten possible anchor rows, including targets beyond the cap.
-            let grid = ((1u128 << 100) - 1) / ROW as u128;
-            above[r] = ((columns * grid)
-                & !(((shape.range & ((1u64 << 50) - 1)) | collision) as u128))
-                << 10;
-        }
+        #[cfg(not(feature = "legacy-v0-landings"))]
+        let above = {
+            // A valid kick above the six-row cap still suppresses later kicks.
+            // Store only its occupancy for kick priority, never as a new node.
+            // Bit (y+1)*10+x uses the same normalized coordinates as valid.
+            // Note: valid[r] shifts shape.range left by 10 and masks to 60 bits
+            // (y in 0..=4), so horizontal-I's y=5 row in shape.range is NOT in
+            // valid[r] and MUST remain in above[r] via `& ((1u64 << 50) - 1)`.
+            let mut above = [0u128; 4];
+            for (r, shape) in self.forms.iter().enumerate() {
+                let [u, v, w, z] = shape.shifts;
+                let collision = (a >> u) | (a >> v) | (a >> w) | (a >> z);
+                let columns = (shape.range & ROW) as u128;
+                // Ten possible anchor rows, including targets beyond the cap.
+                let grid = ((1u128 << 100) - 1) / ROW as u128;
+                above[r] = ((columns * grid)
+                    & !(((shape.range & ((1u64 << 50) - 1)) | collision) as u128))
+                    << 10;
+            }
+            above
+        };
         let mut front = self.ind.map(|i| drops[i]);
         let mut seen = front;
         let mut result = drops;
@@ -187,14 +191,21 @@ impl Piece {
                     for shift in &turn.delta[..turn.n] {
                         let hit = shift.apply(left) & target;
                         next[turn.to] |= hit;
-                        let upper = above[self.ind[turn.to]];
-                        let higher = if shift.offset >= 0 {
-                            upper >> shift.offset
-                        } else {
-                            upper << -shift.offset
-                        };
-                        let suppressed = higher as u64 & shift.columns;
-                        left &= !(hit.rotate_right(shift.delta) | suppressed);
+                        #[cfg(not(feature = "legacy-v0-landings"))]
+                        {
+                            let upper = above[self.ind[turn.to]];
+                            let higher = if shift.offset >= 0 {
+                                upper >> shift.offset
+                            } else {
+                                upper << -shift.offset
+                            };
+                            let suppressed = higher as u64 & shift.columns;
+                            left &= !(hit.rotate_right(shift.delta) | suppressed);
+                        }
+                        #[cfg(feature = "legacy-v0-landings")]
+                        {
+                            left &= !hit.rotate_right(shift.delta);
+                        }
                         if left == 0 {
                             break;
                         }
