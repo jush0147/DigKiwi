@@ -1,0 +1,31 @@
+{
+  "base": "0bc5b2fda9371099ad3e431cfa0635020c4b6575",
+  "batch": 131072,
+  "binaries": {
+    "digkiwi-decide": "dad2fd6e9376ca604e08175e456a9db6f9c31b67583f94242319308106748ad5",
+    "digkiwi-play": "dad125c29a7dd8aa554750618871d8d211749c081893a15ad3b71c3ea9ca8177",
+    "examples/extreme": "f9fec7bdab4277389dbf7d16aae3cdbaf9b9f6bf52dcaafd1e5134c043a5e51f"
+  },
+  "budget": 6000,
+  "commit": "3b3728b2e70747ff916326f555af7c5292bc4308",
+  "gates": [
+    0,
+    3,
+    9,
+    15,
+    22,
+    32,
+    42,
+    54,
+    65,
+    76,
+    88,
+    100,
+    112
+  ],
+  "key": "67e8d14403b50df8eb5942f277a2ac267013d202f6cf1b04a25453a4d4220716",
+  "max_batches": 256,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "rustflags": "-C target-cpu=native",
+  "utc": "2026-12-19T18:09:49.364307+00:00"
+}
