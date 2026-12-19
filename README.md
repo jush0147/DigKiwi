@@ -1,7 +1,7 @@
 # DigKiwi
 
-> **Offline CPU research** · [Ledge study (繁體中文)](research/ledge/README.md) · [Reproduce in English](research/ledge/REPRODUCE.md) · [Neon's independent audit](research/reach_audit/REPORT.md) · [Earlier Reach study](research/reach/README.md)
-> This branch adopts Neon's V2 kick fix. An optional extension recovered missed landings in two stress tests. On 60 new paired openings it changed no Wide decisions through piece 161. All three builds had zero finishes within that limit. The Windows release is unchanged.
+> **Offline CPU research** · [Convert on V2 (繁體中文)](research/convert/README.md) · [Reproduce in English](research/convert/REPRODUCE.md) · [Ledge study](research/ledge/README.md) · [Neon's kick audit](research/reach_audit/REPORT.md)
+> Convert compares two legal first actions under different continuation policies. On 96 new paired openings it reached 90 digs by piece 161 on 17 starts versus 10 for V2 Wide (paired p = 0.189). Neither finished within 161 pieces. The Windows release is unchanged.
 
 **v0.3.0 for Windows x64** · [Download the launcher](https://github.com/jush0147/DigKiwi/releases/tag/v0.3.0) · [繁體中文使用指南](deploy/README.md) · [Independent review](deploy/AUDIT_REPORT.md) · [Release verification](deploy/VERIFICATION.md)
 
