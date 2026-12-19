@@ -66,7 +66,7 @@ function setup() {
   return { services, commands, launched, opened, id }
 }
 test('explicitly armed single-game arguments, four strategies, PPS and Bound validation', () => {
-  for (const strategy of ['bc4', 'flux', 'kite', 'tilt', 'wide', 'pivot'])
+  for (const strategy of ['bc4', 'flux', 'kite', 'tilt', 'wide', 'pivot', 'wide_v2', 'convert'])
     for (const pps of [0.25, 2, 4]) {
       assert.deepEqual(launchArgs({ ...options, strategy, pps }), [
         '--one-confirmed-game',
@@ -241,9 +241,16 @@ test('offline Chrome launcher: configure, filter, open, live stats, emergency an
     assert(await page.isVisible('#minutes'))
     await page.check('#stopGoal')
     await page.fill('#target', '168')
+    assert.equal(await page.locator('[data-s][aria-pressed=true]').innerText(), 'V2 Wide')
+    for (const name of ['wide_v2', 'convert']) {
+      await page.click('[data-s=' + name + ']')
+      assert.equal(await page.locator('[data-s][aria-pressed=true]').getAttribute('data-s'), name)
+      assert.equal(await page.locator('#scope option[value=' + name + ']').count(), 1)
+      assert.match(await page.innerText('#note'), /尚待實機完賽驗收/)
+    }
     await page.click('[data-s=wide]')
     await page.click('[data-s=pivot]')
-    assert.equal(await page.locator('[data-s]').count(), 6)
+    assert.equal(await page.locator('[data-s]').count(), 8)
     await page.uncheck('#stopGoal')
     await page.selectOption('#mode', 'single')
     await page.click('#verify')

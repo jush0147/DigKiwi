@@ -162,6 +162,11 @@ impl FastAI {
         }
     }
 
+    #[cfg(feature = "convert-study")]
+    pub(crate) fn enable_v2_landings(&mut self) {
+        self.searcher.enable_v2_landings();
+    }
+
     #[cfg(feature = "decision")]
     pub(crate) fn enable_flux(&mut self, enabled: bool) {
         self.searcher.use_flux = enabled;

@@ -3,13 +3,13 @@ import { createInterface } from 'node:readline'
 import { mkdirSync, openSync, writeSync, closeSync, readFileSync } from 'node:fs'
 import { createHash, randomUUID } from 'node:crypto'
 import { join } from 'node:path'
-import { engine, binary, strategies } from './engine.mjs'
+import { engine, binary, defaultStrategy, strategies } from './engine.mjs'
 import { info } from './protocol.mjs'
 import { Session } from './session.mjs'
 
 const { values: v } = parseArgs({
   options: {
-    strategy: { type: 'string', default: 'flux' },
+    strategy: { type: 'string', default: defaultStrategy },
     pps: { type: 'string', default: '2' },
     bound: { type: 'string' },
     stdio: { type: 'boolean' },
@@ -18,7 +18,7 @@ const { values: v } = parseArgs({
 })
 if (v.help || !v.stdio) {
   console.error(
-    'Offline only: node deploy/adapter.mjs --stdio [--strategy flux|kite|tilt|wide|pivot|bc4] [--pps 2] [--bound 161]',
+    `Offline only: node deploy/adapter.mjs --stdio [--strategy ${strategies.join('|')}] [--pps 2] [--bound 161]`,
   )
   process.exit(0)
 }

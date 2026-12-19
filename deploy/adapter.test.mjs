@@ -102,17 +102,18 @@ for (const name of strategies)
       h.session.close()
     }
   })
-test('real Bound and no auto-restart', async () => {
-  const h = await ready(engine('flux', 1), { bound: 1 })
-  try {
-    const r = await suggest(h)
-    assert.equal(r.reason, 'bound')
-    assert.deepEqual(r.moves, [])
-    await assert.rejects(h.send(first.frame))
-  } finally {
-    h.session.close()
-  }
-})
+for (const strategy of ['flux', 'wide_v2', 'convert'])
+  test(strategy + ' real Bound and no auto-restart', async () => {
+    const h = await ready(engine(strategy, 1), { bound: 1 })
+    try {
+      const r = await suggest(h)
+      assert.equal(r.reason, 'bound')
+      assert.deepEqual(r.moves, [])
+      await assert.rejects(h.send(first.frame))
+    } finally {
+      h.session.close()
+    }
+  })
 test('no network, browser, hidden queue or simulator imported by the decision path', () => {
   for (const name of ['adapter', 'engine', 'physics', 'protocol', 'safety', 'session']) {
     const src = readFileSync(new URL('./' + name + '.mjs', import.meta.url), 'utf8')

@@ -1,5 +1,9 @@
 //! Prefix sharing for a finite lock budget. The planner has no access to
 //! Stacker, the environment RNG, game IDs or the benchmark's draw stream.
+#[cfg(feature = "convert-study")]
+mod convert;
+#[cfg(feature = "convert-study")]
+mod reach;
 #[cfg(feature = "pivotal-study")]
 mod pivotal;
 #[cfg(feature = "slack-study")]
@@ -186,6 +190,10 @@ impl Pilot {
     #[cfg(feature = "slack-study")]
     pub(crate) fn study(strategy: Strategy) -> Self {
         let mut pilot = Self::new(false);
+        #[cfg(feature = "convert-study")]
+        if strategy.v2_landings() {
+            pilot.flux.enable_v2_landings();
+        }
         pilot.study = Some(strategy);
         pilot
     }
@@ -197,6 +205,10 @@ impl Pilot {
         locks: usize,
     ) -> Option<(FastPlace, Vec<Input>, i32, usize)> {
         if let Some(result) = self.plan(ai, s, ctx, locks) {
+            #[cfg(feature = "convert-study")]
+            if self.study == Some(Strategy::Convert) {
+                return Some(self.convert(ai, s, ctx, locks, result));
+            }
             return Some(result);
         }
         // The compact representation can run out of space. Try the original
@@ -285,7 +297,13 @@ impl Pilot {
             horizon = 12;
         }
         #[cfg(feature = "slack-study")]
-        match self.study {
+        match self.study.map(|strategy| {
+            #[cfg(feature = "convert-study")]
+            if strategy.v2_landings() {
+                return Strategy::Wide;
+            }
+            strategy
+        }) {
             #[cfg(feature = "tail-study")]
             Some(Strategy::Span) => {
                 w = w.max(1152);

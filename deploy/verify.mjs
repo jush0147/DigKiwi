@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { cpus } from 'node:os'
 import assert from 'node:assert/strict'
-import { binary, engine, strategies, root } from './engine.mjs'
+import { binary, engine, root } from './engine.mjs'
 
 const dir = root + '/deploy/local/six-strategy'
 mkdirSync(dir, { recursive: true })
@@ -68,7 +68,8 @@ const report = {
 console.log(report)
 const save = () => writeFileSync(dir + '/windows.json', JSON.stringify(report, null, 2) + '\n')
 save()
-for (const strategy of strategies) {
+// Preserve the original six-arm workload. The V2 benchmark lives in verify-v2.mjs.
+for (const strategy of ['flux', 'kite', 'tilt', 'wide', 'pivot', 'bc4']) {
   const bot = engine(strategy)
   const raw = []
   report.commands[strategy] = []

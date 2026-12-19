@@ -52,6 +52,18 @@ pub enum Strategy {
     Deep,
     #[cfg(feature = "slack-study")]
     Wide,
+    #[cfg(feature = "convert-study")]
+    #[serde(rename = "wide_v2")]
+    WideV2,
+    #[cfg(feature = "convert-study")]
+    Convert,
+}
+
+#[cfg(feature = "convert-study")]
+impl Strategy {
+    pub(crate) fn v2_landings(self) -> bool {
+        matches!(self, Self::WideV2 | Self::Convert)
+    }
 }
 
 impl FromStr for Strategy {
@@ -70,6 +82,10 @@ impl FromStr for Strategy {
             "blend" => Ok(Self::Blend),
             #[cfg(feature = "slack-study")]
             "wide" => Ok(Self::Wide),
+            #[cfg(feature = "convert-study")]
+            "wide_v2" => Ok(Self::WideV2),
+            #[cfg(feature = "convert-study")]
+            "convert" => Ok(Self::Convert),
             #[cfg(feature = "slack-study")]
             "deep" => Ok(Self::Deep),
             #[cfg(feature = "slack-study")]
@@ -281,6 +297,11 @@ impl Engine {
             ..BeamConfig::default()
         });
         ai.enable_flux(!bc4);
+        // Convert's alternate Flux action must use the same geometry as its Wide action.
+        #[cfg(feature = "convert-study")]
+        if strategy.v2_landings() {
+            ai.enable_v2_landings();
+        }
         ai.set_landing_cache(LandingCache::On);
         if !bc4 {
             ai.set_panel(Some(Panel::Margin));

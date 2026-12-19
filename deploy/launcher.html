@@ -186,7 +186,7 @@
       }
       .choices {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 5px;
       }
       .choices button {
@@ -675,14 +675,16 @@
             <div>
               <legend>策略</legend>
               <div class="choices" role="group" aria-label="策略">
-                <button type="button" data-s="bc4" aria-pressed="false">BC-4</button
-                ><button type="button" data-s="flux" aria-pressed="true">Flux</button
-                ><button type="button" data-s="kite" aria-pressed="false">Kite</button
-                ><button type="button" data-s="tilt" aria-pressed="false">Tilt</button>
+                <button type="button" data-s="bc4" aria-pressed="false">BC-4</button>
+                <button type="button" data-s="flux" aria-pressed="false">Flux</button>
+                <button type="button" data-s="kite" aria-pressed="false">Kite</button>
+                <button type="button" data-s="tilt" aria-pressed="false">Tilt</button>
                 <button type="button" data-s="wide" aria-pressed="false">Wide</button>
                 <button type="button" data-s="pivot" aria-pressed="false">Pivot</button>
+                <button type="button" data-s="wide_v2" aria-pressed="true">V2 Wide</button>
+                <button type="button" data-s="convert" aria-pressed="false">Convert</button>
               </div>
-              <p class="hint" id="note">已有 2 PPS 上限的完賽紀錄。</p>
+              <p class="hint" id="note">已實測 Bound，尚待實機完賽驗收。</p>
             </div>
             <div>
               <div class="row">
@@ -913,7 +915,7 @@
       'use strict'
       const $ = (id) => document.getElementById(id),
         call = (action, data) => window.desktop('__BRIDGE_KEY__', action, data)
-      let strategy = 'flux',
+      let strategy = document.querySelector('[data-s][aria-pressed="true"]').dataset.s,
         account = '',
         available = false,
         retained = false,
@@ -943,6 +945,8 @@
         tilt: 'Tilt',
         wide: 'Wide',
         pivot: 'Pivot',
+        wide_v2: 'V2 Wide',
+        convert: 'Convert',
       }
       for (const [id, name] of Object.entries(names)) $('scope').add(new Option(name, id))
       const duration = (ms) =>
@@ -1013,16 +1017,15 @@
         )
       }
       function renderMode() {
-        const warn = ['pivot', 'bc4'].includes(strategy)
-        $('note').textContent =
-          strategy === 'bc4'
-            ? '決策較慢，實機未驗證，可能超時停機。'
-            : strategy === 'wide'
-              ? '已有 167 顆實戰紀錄。新版重開流程已通過離線測試。'
-              : warn
-                ? '已通過離線驗證，尚未連線驗收。'
-                : '速度為上限。異常時會先核對可見盤面。'
-        $('note').classList.toggle('warning', warn)
+        const notes = {
+          bc4: '決策較慢，實機未驗證，可能超時停機。',
+          wide: '已有 167 顆實戰紀錄。新版重開流程已通過離線測試。',
+          pivot: '已通過離線驗證，尚未連線驗收。',
+          wide_v2: '已實測 Bound，尚待實機完賽驗收。',
+          convert: '中盤決策較慢。已實測 Bound，尚待實機完賽驗收。',
+        }
+        $('note').textContent = notes[strategy] ?? '速度為上限。異常時會先核對可見盤面。'
+        $('note').classList.toggle('warning', ['pivot', 'bc4'].includes(strategy))
         $('limit').disabled = !$('bound').checked
         const mode = $('mode').value
         const many = mode !== 'single'

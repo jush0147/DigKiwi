@@ -8,7 +8,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { controller } from './keyboard.mjs'
 import { race } from './controller.mjs'
-import { binary, engine } from './engine.mjs'
+import { binary, defaultStrategy, engine } from './engine.mjs'
 import { reserve } from './safety.mjs'
 import { runSeries, policy } from './series.mjs'
 import { faultKind } from './recovery.mjs'
@@ -41,7 +41,7 @@ export async function runBatch(
       rate: { type: 'string' },
       'finish-rate': { type: 'string' },
       'reload-once': { type: 'boolean' },
-      strategy: { type: 'string', default: 'flux' },
+      strategy: { type: 'string' },
       pps: { type: 'string', default: '2' },
       bound: { type: 'string' },
     },
@@ -56,7 +56,7 @@ export async function runBatch(
     return 0
   }
   let account, url
-  const strategy = v.strategy,
+  const strategy = v.strategy ?? (engineering ? 'flux' : defaultStrategy),
     pps = Number(v.pps),
     bound = v.bound === undefined ? null : Number(v.bound)
   configuration({ strategy, pps, bound })

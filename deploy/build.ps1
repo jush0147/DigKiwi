@@ -6,11 +6,11 @@ try {
         $env:RUSTUP_HOME = "$PWD\target\tools\rustup"
         $env:Path = "$env:CARGO_HOME\bin;$env:Path"
     }
-    cargo build --locked --release -p blockfish --features pivotal-study,block-stacker --bins
+    cargo build --locked --release -p blockfish --features convert-study,block-stacker --bins
     if ($LASTEXITCODE -ne 0) { throw 'Native release build failed' }
     rustc --edition 2021 -O deploy/sampler.rs -o target/release/digkiwi-sample.exe
     if ($LASTEXITCODE -ne 0) { throw 'Windows canvas sampler build failed' }
-    cargo test --locked --release -p blockfish --features pivotal-study --lib --test pivotal
+    cargo test --locked --release -p blockfish --features convert-study,block-stacker --lib --test pivotal --test convert
     if ($LASTEXITCODE -ne 0) { throw 'Rust tests failed' }
     npm --prefix deploy ci --ignore-scripts --no-audit --no-fund
     if ($LASTEXITCODE -ne 0) { throw 'npm ci failed' }

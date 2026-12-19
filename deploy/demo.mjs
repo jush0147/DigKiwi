@@ -6,10 +6,10 @@ import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { fixture } from './fixture.mjs'
 import { rules, info } from './protocol.mjs'
-import { strategies } from './engine.mjs'
+import { defaultStrategy, strategies } from './engine.mjs'
 const { values: v } = parseArgs({
   options: {
-    strategy: { type: 'string', default: 'flux' },
+    strategy: { type: 'string', default: defaultStrategy },
     opening: { type: 'boolean' },
     bound: { type: 'string' },
     pps: { type: 'string', default: '2' },

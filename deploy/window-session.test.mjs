@@ -507,14 +507,14 @@ test('retained launcher supports changing strategy, fresh counters and explicit 
   const app = await launcher({ headless: true, services: { dir, workerFactory: () => host } })
   const p = app.page
   try {
-    await p.click('[data-s="wide"]')
+    // First use the default, then switch to Convert in the retained window.
     await p.click('#start')
     await p.waitForSelector('#stop')
     host.emit('message', { event: 'lock', remaining: 32, locked: 109, keys: 489, pps: 3.7 })
     await p.waitForFunction(() => document.querySelector('#locked').textContent === '109')
     await p.keyboard.press('Escape')
     await p.waitForSelector('#parked')
-    await p.click('[data-s="pivot"]')
+    await p.click('[data-s="convert"]')
     await p.click('#start')
     await p.waitForSelector('#stop')
     for (const id of ['locked', 'keys', 'cleared']) assert.equal(await p.innerText('#' + id), '0')
@@ -527,8 +527,9 @@ test('retained launcher supports changing strategy, fresh counters and explicit 
     assert.equal(commands.filter((c) => c === 'stop').length, 2)
     assert.deepEqual(
       commands.filter((c) => c.action === 'start').map((c) => c.args[c.args.indexOf('--strategy') + 1]),
-      ['wide', 'pivot'],
+      ['wide_v2', 'convert'],
     )
+    assert.deepEqual(commands[0].args, ['--one-confirmed-game', '--strategy', 'wide_v2', '--pps', '2'])
     assert.equal(readFileSync(join(dir, 'account.txt'), 'utf8'), 'offline')
   } finally {
     await app.ctx.close()
@@ -565,6 +566,25 @@ test('goal reached keeps the verified window and replay, same page uses F4 for t
     assert.equal(stats.all.best.locked, 167)
     assert.match(stats.all.best.replay, /123$/)
     assert.equal(h.window.replays.take([stats.all.best.replay]), undefined)
+  } finally {
+    await h.close()
+  }
+})
+test('both new engines obey Bound, release the lock and switch using just one trusted F4', async () => {
+  const h = await harness()
+  try {
+    for (const strategy of ['wide_v2', 'convert']) {
+      assert.equal(await h.run({}, { ...opt, strategy }), 0)
+      assert.equal(h.messages.filter((m) => m.event === 'game').at(-1).status, 'bound')
+      assert(!existsSync(join(h.safetyDir, 'session.lock')))
+    }
+    assert.deepEqual(await h.page.evaluate(() => window.events), [
+      ['keydown', 'F4'],
+      ['keyup', 'F4'],
+    ])
+    assert.deepEqual(h.counts(), [1, 1])
+    const { stats } = await new Desk({ dir: h.dir }).dispatch('init')
+    assert.deepEqual([stats.wide.starts, stats.wide_v2.bound, stats.convert.bound], [0, 1, 1])
   } finally {
     await h.close()
   }

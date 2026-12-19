@@ -537,6 +537,13 @@ impl BeamSearcher {
         result
     }
 
+    #[cfg(feature = "convert-study")]
+    pub(super) fn enable_v2_landings(&mut self) {
+        let mut search = super::flux::Search::new(&self.fst);
+        search.enable_v2_landings();
+        self.flux = Some(Box::new(search));
+    }
+
     #[cfg(feature = "decision")]
     fn search_flux(
         &mut self,

@@ -1,5 +1,7 @@
 # Windows 挑戰版驗證
 
+以下是原六策略版的測量。現行八策略版見 [V2 Wide 與 Convert 的本機驗證](V2-WINDOWS.md)。
+
 這份紀錄適用於 `codex/windows-challenge-session`，基於本機 `02464153`。保留原始 [v0.3.0 驗證](VERIFICATION.md)及 [Neon 報告](AUDIT_REPORT.md)的範圍。操作方式見[控制台指南](README.md)。
 
 ## 策略來源與重現

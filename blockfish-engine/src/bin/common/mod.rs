@@ -54,7 +54,13 @@ impl Options {
                     } else {
                         "digkiwi-decide"
                     };
-                    let extra = if cfg!(feature = "pivotal-study") { "|wide|pivot" } else { "" };
+                    let extra = if cfg!(feature = "convert-study") {
+                        "|wide|pivot|wide_v2|convert"
+                    } else if cfg!(feature = "pivotal-study") {
+                        "|wide|pivot"
+                    } else {
+                        ""
+                    };
                     println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET]", usage, extra);
                     std::process::exit(0);
                 }

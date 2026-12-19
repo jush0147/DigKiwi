@@ -7,6 +7,7 @@ import { controller } from './keyboard.mjs'
 import { race } from './controller.mjs'
 import { engine, binary, strategies } from './engine.mjs'
 import { move, spawn, cells, drop, afterHold } from './physics.mjs'
+import { pairedTrace } from './v2-fixture.mjs'
 import { palette, readSpawn } from './vision.mjs'
 function picture(board, pose = spawn(board.rows, board.current)) {
   const marks = []
@@ -28,24 +29,28 @@ function picture(board, pose = spawn(board.rows, board.current)) {
 const strategy = process.argv[3] ?? 'flux'
 assert(strategies.includes(strategy))
 const prefix = process.argv.includes('--prefix')
-const n = prefix ? 25 : 159
-const turns = execFileSync(
-  binary('play'),
-  [
-    '--strategy',
-    strategy,
-    '--uniform',
-    '--seed',
-    '15818451016100473251',
-    '--trace',
-    ...(prefix ? ['--limit', String(n + 1)] : []),
-  ],
-  { encoding: 'utf8', windowsHide: true },
-)
-  .trim()
-  .split(/\r?\n/)
-  .map(JSON.parse)
-assert.equal(turns.pop().pieces, prefix ? n + 1 : n)
+const paired = process.argv.includes('--paired')
+assert(!paired || !prefix, 'choose a prefix or a paired game')
+const turns = paired
+  ? pairedTrace(strategy)
+  : execFileSync(
+      binary('play'),
+      [
+        '--strategy',
+        strategy,
+        '--uniform',
+        '--seed',
+        '15818451016100473251',
+        '--trace',
+        ...(prefix ? ['--limit', '26'] : []),
+      ],
+      { encoding: 'utf8', windowsHide: true },
+    )
+      .trim()
+      .split(/\r?\n/)
+      .map(JSON.parse)
+const n = paired ? turns.length : prefix ? 25 : 159
+if (!paired) assert.equal(turns.pop().pieces, prefix ? n + 1 : n)
 const frames = [picture(turns[0].observation)],
   commands = []
 for (const [i, { observation: o, decision: d }] of turns.entries()) {
@@ -82,7 +87,7 @@ for (const [i, { observation: o, decision: d }] of turns.entries()) {
     )
   }
 }
-const headless = prefix
+const headless = prefix || paired
 const b = await chromium.launch({
   channel: 'chrome',
   headless,
@@ -93,10 +98,10 @@ try {
   const page = await b.newPage({ viewport: headless ? { width: 1050, height: 640 } : null })
   await page.context().setOffline(true)
   await page.setContent(
-    '<style>body{background:black;color:white;margin:0;height:1600px}#stage{display:flex;gap:12px;margin:110px auto 0;width:392px}canvas{display:block}section{position:relative}section canvas+canvas{position:absolute;top:0;left:0}</style><nav><span class="umd-uname">offline</span></nav><div id="ch1"><a href="/u/offline">offline</a> your private room • OFFLINE DISPLAY TEST • 159 PIECES</div><div id="lrem">100</div><div id="stage"></div>',
+    '<style>body{background:black;color:white;margin:0;height:1600px}#stage{display:flex;gap:12px;margin:110px auto 0;width:392px}canvas{display:block}section{position:relative}section canvas+canvas{position:absolute;top:0;left:0}</style><nav><span class="umd-uname">offline</span></nav><div id="ch1"><a href="/u/offline">offline</a> your private room • OFFLINE DISPLAY TEST</div><div id="lrem">100</div><div id="stage"></div>',
   )
   await page.evaluate(
-    ({ frames, palette, commands, prefix }) => {
+    ({ frames, palette, commands, prefix, headless }) => {
       const layers = {}
       for (const [key, id, w, h] of [
         ['hold', 'holdCanvas', 4, 4],
@@ -105,12 +110,12 @@ try {
       ]) {
         const group = document.createElement('section')
         document.getElementById('stage').append(group)
-        for (const visible of prefix ? [true] : [true, false]) {
+        for (const visible of headless ? [true] : [true, false]) {
           const c = document.createElement('canvas')
           c.width = w * 20
           c.height = h * 20
           if (visible) layers[key] = c.getContext('2d')
-          if (!visible || prefix) c.id = id
+          if (!visible || headless) c.id = id
           group.append(c)
         }
       }
@@ -152,7 +157,7 @@ try {
         if (!prefix && i === commands.length) caption.textContent = 'FINISH!'
       })
     },
-    { frames, palette, commands, prefix },
+    { frames, palette, commands, prefix, headless },
   )
   await page.locator('#myCanvas').evaluate((el) => el.scrollIntoView({ block: 'center' }))
   const log = [],
@@ -164,7 +169,7 @@ try {
     signal,
     log: record,
     das: 133,
-    native: !prefix,
+    native: !headless,
   })
   try {
     const first = await io.start()
@@ -184,7 +189,11 @@ try {
         {
           decide(o, ms) {
             if (prefix && o.locked === n) throw done
-            return bot.decide(o, ms)
+            if (paired) assert.deepEqual(o, turns[o.locked].observation)
+            return bot.decide(o, ms).then((decision) => {
+              if (paired) assert.deepEqual(decision, turns[o.locked].decision)
+              return decision
+            })
           },
           stop: () => bot.stop(),
         },
@@ -199,7 +208,8 @@ try {
     }
     const hd = log.filter((e) => e.event === 'input' && e.key === 'HD')
     const gaps = hd.slice(1).map((e, i) => e.at - hd[i].at)
-    assert.equal(res.keys, prefix ? commands.length : 729)
+    assert.equal(res.keys, prefix || paired ? commands.length : 729)
+    assert.equal(hd.length, n)
     assert.equal(res.status, prefix ? 'prefix' : 'finish')
     assert(Math.min(...gaps) >= 1000 / pps)
     console.log(
@@ -207,6 +217,7 @@ try {
         offline: true,
         strategy,
         synthetic: true,
+        paired,
         restarts: 1,
         ...res,
         pps: (n * 1000) / res.elapsed_ms,
@@ -226,7 +237,7 @@ try {
     )
     throw e
   } finally {
-    io.close()
+    await io.close()
   }
 } finally {
   await b.close()

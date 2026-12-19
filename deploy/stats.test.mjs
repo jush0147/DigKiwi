@@ -96,3 +96,28 @@ test('reopening reads original logs once each, archives PB replay with raw bytes
   writeFileSync(join(dir, id + '.jsonl'), text + '\n')
   assert.throws(() => archive(dir, new Desk({ dir }).records()), /校驗/)
 })
+
+test('original Wide, V2 Wide and Convert keep distinct PB and strategy histories', () => {
+  const rows = ['wide', 'wide_v2', 'convert'].map((strategy, i) => ({
+    id: randomUUID(),
+    strategy,
+    entered: true,
+    cleared: 100,
+    status: 'finish',
+    locked: [172, 165, 167][i],
+    ms: 50000,
+    runMs: 51000,
+  }))
+  const data = statistics(rows)
+  for (const r of rows) {
+    assert.equal(data[r.strategy].starts, 1)
+    assert.equal(data[r.strategy].best.id, r.id)
+    assert.deepEqual(data[r.strategy].histogram, { [r.locked]: 1 })
+  }
+  assert.equal(data.all.starts, 3)
+  assert.equal(data.all.best.id, rows[1].id)
+  const previous = statistics(rows.slice(0, 1))
+  assert.deepEqual(previous.wide, data.wide)
+  assert.equal(previous.wide_v2.best, null)
+  assert.equal(previous.convert.best, null)
+})
