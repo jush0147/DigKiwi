@@ -4,6 +4,8 @@
 //! in the sequence of holes. Near the representation limit the search
 //! may omit moves or overestimate kicks. The engine always constructs a
 //! real input path on the original matrix before returning an action.
+#[cfg(feature = "ledge-study")]
+pub(super) mod ledge;
 use super::{
     fast::{color_to_idx, FastBoard, FastPlace, FastShapeTable},
     GameContext, Snapshot,
@@ -117,7 +119,12 @@ impl Piece {
     // Bit j + 10*(y+1) represents normalized column j, height y.
     // Start from all direct drops. Expand resting positions with shifts
     // and ordered kicks, then drop again until the frontier is empty.
+    #[inline]
     fn landings(&self, a: u64, hole: u64) -> [u64; 4] {
+        self.reachable::<{ cfg!(feature = "ledge-study") }>(a, hole)
+    }
+
+    fn reachable<const EXTENDED: bool>(&self, a: u64, hole: u64) -> [u64; 4] {
         let mut valid = [0; 4];
         let mut rest = [0; 4];
         let mut drops = [0; 4];
@@ -141,6 +148,10 @@ impl Piece {
         }
         if tucks == 0 {
             return drops;
+        }
+        #[cfg(feature = "ledge-study")]
+        if EXTENDED {
+            return self.traverse(a, valid);
         }
         // A valid kick above the six-row cap still suppresses later kicks.
         // Store only its occupancy for kick priority, never as a new node.

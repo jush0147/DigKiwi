@@ -1,0 +1,110 @@
+"""One prospective draw, three frozen programs, four independent worker processes."""
+import argparse
+from concurrent.futures import ProcessPoolExecutor
+from datetime import datetime, timezone
+import gzip
+from hashlib import sha256
+from itertools import permutations
+import json
+from pathlib import Path
+import resource
+import secrets
+import subprocess
+import sys
+
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent))
+from paired_diagnostics.corpus import check_fresh
+
+N=60
+ARMS=('v0','v2','ledge')
+SIZES=dict.fromkeys(ARMS,N)
+ORDERS=list(permutations(ARMS))
+
+
+def jobs():
+    for i in range(N):
+        for a in ORDERS[i%len(ORDERS)]:
+            yield i,a
+
+
+def name(i,a):
+    return f'{i:03}-{a}.jsonl.gz'
+
+
+def check(data,seed,arm):
+    end=json.loads(data.splitlines()[-1])
+    assert arm in ARMS and end['strategy']=='wide' and end['seed']==seed
+    assert end['source']=='reject' and end['limit']==240 and end['bound'] is None
+    assert end['status'] in ('finish','topout','limit','no_move')
+    assert end['pieces']<=240 and (end['status']!='limit' or end['pieces']==240)
+    return end
+
+
+def validate(seeds):
+    assert len(seeds)==N
+    check_fresh(seeds)
+    for sub in ('results','wide'):
+        previous=json.loads((HERE.parent/'reach'/sub/'draw.json').read_bytes())['seeds']
+        assert set(seeds).isdisjoint(previous)
+
+
+def play(task):
+    i,a,seed,binary,raw=task
+    dest=raw/name(i,a)
+    cpu=dest.with_suffix('.cpu')
+    if dest.exists():
+        check(gzip.decompress(dest.read_bytes()),seed,a)
+        assert float(cpu.read_text())>0
+        return
+    start=resource.getrusage(resource.RUSAGE_CHILDREN)
+    blob=subprocess.check_output([binary,'--strategy','wide','--seed',seed,'--limit','240','--trace'])
+    stop=resource.getrusage(resource.RUSAGE_CHILDREN)
+    check(blob,seed,a)
+    cpu.write_text(str((stop.ru_utime-start.ru_utime)+(stop.ru_stime-start.ru_stime)))
+    tmp=dest.with_suffix('.partial')
+    tmp.write_bytes(gzip.compress(blob,mtime=0))
+    tmp.replace(dest)
+    print(i,a,flush=True)
+
+
+def run(folder,binaries,raw,reproduce):
+    bins=dict(zip(ARMS,binaries,strict=True))
+    hashes={k:sha256(v.read_bytes()).hexdigest() for k,v in bins.items()}
+    assert len(set(hashes.values()))==3
+    manifest=folder/'draw.json'
+    if raw is None:
+        assert not reproduce and not subprocess.check_output(['git','status','--porcelain'])
+        freeze=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+        seeds=[str(secrets.randbits(64)) for _ in range(N)]
+        validate(seeds)
+        record=dict(freeze=freeze,time=datetime.now(timezone.utc).isoformat(),binaries=hashes,
+                    sizes=SIZES,seeds=seeds)
+        folder.mkdir(exist_ok=True)
+        with manifest.open('x') as f:
+            f.write(json.dumps(record,indent=2)+'\n')
+        return
+    data=json.loads(manifest.read_bytes())
+    validate(data['seeds'])
+    assert data['sizes']==SIZES and (reproduce or hashes==data['binaries'])
+    raw.mkdir(exist_ok=True,parents=True)
+    if (raw/'draw.json').exists():
+        assert (raw/'draw.json').read_bytes()==manifest.read_bytes()
+        assert json.loads((raw/'hashes.json').read_bytes())==hashes
+    else:
+        assert not any(raw.iterdir())
+        (raw/'hashes.json').write_text(json.dumps(hashes))
+        (raw/'draw.json').write_bytes(manifest.read_bytes())
+    tasks=[(i,a,data['seeds'][i],bins[a],raw) for i,a in jobs()]
+    with ProcessPoolExecutor(4) as pool:
+        list(pool.map(play,tasks))
+
+
+if __name__=='__main__':
+    assert __debug__
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('folder',type=Path)
+    p.add_argument('binaries',nargs=3,type=Path)
+    p.add_argument('--raw',type=Path)
+    p.add_argument('--reproduce',action='store_true')
+    run(**vars(p.parse_args()))

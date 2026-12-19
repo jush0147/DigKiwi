@@ -1,0 +1,76 @@
+{
+  "pivot": {
+    "pairs": 45291,
+    "in_window": 1038072,
+    "omitted_i5": 757,
+    "above_cap": 36938,
+    "fp": [
+      0,
+      0
+    ],
+    "missed": [
+      20,
+      0
+    ],
+    "pairs_missing": [
+      13,
+      0
+    ],
+    "missed_digs": [
+      0,
+      0
+    ],
+    "no_dig_instead": [
+      0,
+      0
+    ],
+    "recovered": [
+      2,
+      0,
+      0,
+      16,
+      2,
+      0,
+      0
+    ],
+    "skipped": 126,
+    "states": 22914
+  },
+  "reach": {
+    "pairs": 45293,
+    "in_window": 1041964,
+    "omitted_i5": 630,
+    "above_cap": 32779,
+    "fp": [
+      0,
+      0
+    ],
+    "missed": [
+      4,
+      0
+    ],
+    "pairs_missing": [
+      4,
+      0
+    ],
+    "missed_digs": [
+      0,
+      0
+    ],
+    "no_dig_instead": [
+      0,
+      0
+    ],
+    "recovered": [
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0
+    ],
+    "skipped": 126,
+    "states": 22914
+  }
+}
