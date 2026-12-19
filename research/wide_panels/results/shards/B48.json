@@ -1,0 +1,56 @@
+{
+  "counts": [
+    524124,
+    118,
+    28,
+    12,
+    5,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "cpu_s": 38.68245800000011,
+  "end": 1797721149.6196864,
+  "env": {
+    "baseline": "0bc5b2fda9371099ad3e431cfa0635020c4b6575",
+    "binaries": {
+      "digkiwi-decide": "33ab10ea02a5d4d18140337de1cf86178d40a16d0eee65fb7c11ec8a8ccd4bc4",
+      "digkiwi-play": "f30d0313ce75068c66a249cf7d877f88dd4797fa0f97c7c251a22c7977be9b4d",
+      "examples/wide_panel": "9eb381bddc3c4bc04114b372ae41acbafa97e8dc4985eb1288ec04cf8fa19e7f"
+    },
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "features": "convert-study,block-stacker",
+    "files": {
+      "Cargo.lock": "d9ab294c06291e295111e6758a69430c6b43d3a519d24f37ee09ade2e2bdf31d",
+      "blockfish-engine/src/ai/flux/kite.rs": "5aee02e26b907460a8f90bbeea1f0fa8a62c24c72cf26174be17a4950d59c223",
+      "blockfish-engine/src/bin/play.rs": "7bb266f980e11d13ab4b5e2df6efa0c1584ae578201bd077b1d4898a91ee263f",
+      "blockfish-engine/src/decision.rs": "d600d7c4adbb8b781419c4942dffdb2e553ed0cae6a302b89e7d0c720e758e98",
+      "deploy/v2-windows.json": "16938b69f083a5c24ebc1bba11c5f6b0a667d0846b7458adbe976a454c639e48",
+      "models/flux.txt": "df0ebc5053ce65c6a0d216d006d0b716f8a058d69087ec3cb98ecba3ebdd7776",
+      "models/spatial_bc4.txt": "d99ae1f07e629e95e115f30fb3e46fecee20eb3d14c5b9e2a94dc52da1238412",
+      "research/wide_panels/screen.rs": "639309df57ca74133bfd9bef72fc8528253ea594d096002c3857ad6813b13bad",
+      "support/guideline.json": "56c45f46cc32244c3bba57b38e8fe37d040bb5907b9e62b8a80ce3ab1f102787"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "policy": "ff9b9571b5ac2acb627f7abac55d46a08b6bf3bc",
+    "preflight": "bf070c247de533d4a1604589ce9e9bf5a4d7ff17bc1136b4209b1ffe1b1e0bda",
+    "python": "3.12.14",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+    "rustflags": "-C target-cpu=native",
+    "strategy": "wide_v2"
+  },
+  "locks": 2078,
+  "screen_cpu_s": 38.64245600000004,
+  "sha256": "3d084c0645ca4fe89475d0bc6d8bee029f593beadb46379460d280a813fd60fd",
+  "spec": {
+    "begin": 25165824,
+    "end_exclusive": 25690112,
+    "input": "f0965cfed189a199e1cc8facace32305c7382618dbf4f30c45e66dd9a17d1bf3",
+    "panel": "B",
+    "tag": "B48"
+  },
+  "start": 1797721109.6279128
+}
