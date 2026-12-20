@@ -1,0 +1,12 @@
+{
+  "pairs": 129120,
+  "covered": 4800,
+  "tests": 73730,
+  "locks": 2194767,
+  "soft_drops": 6387,
+  "example": {
+    "locks": 115,
+    "digs": 100,
+    "keys": 522
+  }
+}
