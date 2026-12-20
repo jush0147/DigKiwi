@@ -106,8 +106,13 @@ fn bound_is_opt_in_and_strict() {
     let obs = opening();
     let tight = Bound { target: 115 };
     let short = Bound { target: 114 };
-    assert_eq!(tight.upper(&obs).unwrap(), 100);
-    assert!(!tight.should_stop(&obs).unwrap());
+    // The supply alone is exactly enough. The cap proof rules out 115.
+    assert_eq!(tight.supply_upper(&obs).unwrap(), 100);
+    assert_eq!(tight.upper(&obs).unwrap(), 99);
+    assert!(tight.should_stop(&obs).unwrap());
+    // The reviewed Combo run exhausts the search limit at 116. Keep playing.
+    let open = Bound { target: 116 };
+    assert!(!open.should_stop(&obs).unwrap());
     assert!(short.should_stop(&obs).unwrap());
     assert_eq!(Bound { target: 0 }.upper(&obs).unwrap(), 0);
     for arm in [
@@ -119,11 +124,75 @@ fn bound_is_opt_in_and_strict() {
         let mut engine = Engine::new(arm).unwrap();
         assert_eq!(
             engine.decide(&obs, Some(short)).unwrap(),
-            Decision::Stop { upper: 99 }
+            Decision::Stop {
+                upper: 99,
+                combo: None
+            }
+        );
+        let stop = engine.decide(&obs, Some(tight)).unwrap();
+        assert_eq!(
+            serde_json::to_value(stop).unwrap(),
+            serde_json::json!({
+                "action":"stop", "upper":99, "combo":{"target":115, "supply_upper":100}
+            })
         );
         let without = engine.decide(&obs, None).unwrap();
         assert!(matches!(without, Decision::Play { .. }));
-        assert_eq!(engine.decide(&obs, Some(tight)).unwrap(), without);
+        assert_eq!(engine.decide(&obs, Some(open)).unwrap(), without);
+    }
+}
+
+#[test]
+fn conditional_bag_and_dynamic_targets() {
+    // V2 Wide 12156953420883861284. The unseen bag suffix is JLSTZ.
+    let mut o = Observation {
+        current: 'T',
+        hold: Some('O'),
+        next: ['J', 'L', 'I', 'I', 'O'],
+        locked: 114,
+        remaining: 40,
+        garbage_rows: 9,
+        rows: [
+            991, 895, 1007, 1015, 1007, 1019, 511, 991, 1022, 798, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        ],
+    };
+    assert_eq!(o.bag_mask().unwrap(), 124);
+    for target in [0, 113, 114, 115, 158, 159, 166, u16::MAX] {
+        let b = Bound { target };
+        let supply = b.supply_upper(&o).unwrap();
+        let upper = b.upper(&o).unwrap();
+        assert_eq!(b.should_stop(&o).unwrap(), target <= 159);
+        if target == 159 {
+            assert_eq!((supply, upper), (40, 39));
+        } else {
+            assert_eq!(supply, upper);
+        }
+    }
+    o.next[4] = 'I';
+    assert!(Bound { target: 159 }.should_stop(&o).is_err());
+}
+
+#[test]
+fn partial_bag_cost_matches_all_draws() {
+    let mut best = [0usize; 128];
+    for n in 1..=140 {
+        let mut next = [0usize; 128];
+        for mask in 1..=127u8 {
+            let total = non_o_supply(n - 1, std::iter::empty(), mask);
+            for p in 0..7 {
+                if mask & (1 << p) == 0 {
+                    continue;
+                }
+                let tail = mask ^ (1 << p);
+                let actual =
+                    usize::from(p != 1) + best[if tail == 0 { 127 } else { tail as usize }];
+                let loss = usize::from(p == 1 && n < mask.count_ones() as usize);
+                assert_eq!(total, actual + loss);
+                next[mask as usize] = next[mask as usize].max(actual);
+            }
+            assert_eq!(total, next[mask as usize]);
+        }
+        best = next;
     }
 }
 
@@ -154,4 +223,19 @@ fn bound_matches_explicit_best_case_bags() {
         }
     }
     assert_eq!(checked, 28575);
+}
+
+#[cfg(feature = "slack-study")]
+#[test]
+fn study_arms_use_the_pilot_and_respect_bound() {
+    for arm in [
+        "wide", "deep", "tempo", "swift", "stride", "sail", "shield", "dart",
+    ] {
+        let mut engine = Engine::new(arm.parse().unwrap()).unwrap();
+        assert!(engine.pilot.is_some());
+        assert!(matches!(
+            engine.decide(&opening(), Some(Bound { target: 50 })),
+            Ok(Decision::Stop { .. })
+        ));
+    }
 }

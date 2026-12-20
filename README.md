@@ -1,10 +1,12 @@
 # DigKiwi
 
+**Windows challenge branch** · [繁體中文操作指南](deploy/README.md) · [V2 Wide and Convert results](deploy/V2-WINDOWS.md) · [Earlier measurements](deploy/CHALLENGE.md). Build this checkout with `deploy/build.ps1`, then open `DigKiwi.cmd`. The launcher defaults to V2 Wide, 4 PPS and one game. Convert and all six earlier strategies are available with separate statistics. Both new strategies have offline reproductions and live Bound logs. Full live finishes remain unverified. These changes are separate from the archived v0.3.0 release below.
+
 **v0.3.0 for Windows x64** · [Download the launcher](https://github.com/jush0147/DigKiwi/releases/tag/v0.3.0) · [繁體中文使用指南](deploy/README.md) · [Independent review](deploy/AUDIT_REPORT.md) · [Release verification](deploy/VERIFICATION.md)
 
 Extract the Windows archive and double-click **DigKiwi.cmd**. The local dashboard lets you configure one private run, stop it, inspect per-turn logs and open official Replay links. It requires installed Google Chrome and explicit site permission for the dedicated hidden account. Opening the launcher never starts a game.
 
-The earlier Windows deployment finished one authorized 100L game with Flux, Bound off and a 2 PPS cap. Official playback showed **195 pieces in 2:43.872 at 1.19 PPS**. The v0.3.0 UI and fixes were tested offline. Live runs with other strategies, caps or Bound remain unverified.
+The earlier Windows deployment finished one authorized 100L game with Flux, Bound off and a 2 PPS cap. Official playback showed **195 pieces in 2:43.872 at 1.19 PPS**. The v0.3.0 UI and fixes were tested offline. The challenge branch documents subsequent local playback checks separately.
 
 [繁體中文研究報告](research/neon_baseline/README.md) · [Flux 159 中文報告](research/flux/README.md) · [Watch the replay](https://youtu.be/d-f8ahGFKUU) · [Decision API](docs/decision.md) · [Verification](docs/testing.md)
 
@@ -32,7 +34,7 @@ Expect `"status":"finish"`, `"cleared":100` and `"pieces":159`. The published ga
 | `kite` | Shares continuations between first moves that reach equivalent positions. Compares sampled outcomes against a 161-piece goal. |
 | `tilt` | Uses Kite’s search and gives favorable sampled futures more weight when no finish is found. |
 
-Kite and Tilt reuse the Flux weights. All four use [Neon’s corrected simulator and movement rules](research/bounded_audit/REPORT.md). Enable **`--bound 161`** to stop when even an optimistic supply of non-O pieces cannot cover the remaining garbage. Bound defaults to off.
+Kite and Tilt reuse the Flux weights. All four use [Neon’s corrected simulator and movement rules](research/bounded_audit/REPORT.md). On this branch **`--bound 161`** enables the non-O supply test and [Combo](deploy/BOUND.md) for a target of 161 locks. Only a proof that the target is impossible stops play. Bound defaults to off.
 
 ## Paired evaluation
 

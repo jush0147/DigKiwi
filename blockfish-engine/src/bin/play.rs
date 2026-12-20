@@ -49,7 +49,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 json!({
                     "observation": obs, "decision": decision, "wall_us": elapsed,
                     "deadline": st.deadline(), "spawned": st.garbage_spawned(),
-                    "mask": obs.bag_mask()?, "upper_161": (Bound { target: 161 }).upper(&obs)?
+                    "mask": obs.bag_mask()?, "upper_161": (Bound { target: 161 }).supply_upper(&obs)?
                 })
             );
         }

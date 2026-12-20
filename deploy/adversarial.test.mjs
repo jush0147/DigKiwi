@@ -20,31 +20,37 @@ const fieldLines = readFileSync(new URL('./evidence/field-100l.jsonl', import.me
   .map(JSON.parse)
 const obs0 = fieldLines.find((e) => e.event === 'request').observation
 
-test('Rust digkiwi-decide directly rejects unknown fields, 6th preview, 21st row, invalid bag and future info', () => {
-  const payloads = [
-    { ...obs0, seed: 'invalid-offline-injection' },
-    { ...obs0, rng: 12345 },
-    { ...obs0, bag_mask: 127 },
-    { ...obs0, next_bag_mask: 127 },
-    { ...obs0, deadline: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
-    { ...obs0, next: [...obs0.next, 'O'] },
-    { ...obs0, rows: [...obs0.rows, 0] },
-    { ...obs0, current: obs0.next[0] },
-    { ...obs0, hold: 'I', locked: 0 },
-    { ...obs0, remaining: 0 },
-    { ...obs0, garbage_rows: 10 },
-    { ...obs0, rows: obs0.rows.map((r, i) => (i === 0 ? 1023 : r)) },
-    { ...obs0, rows: obs0.rows.map((r, i) => (i === 1 ? obs0.rows[0] : r)) },
-  ]
-  const input = payloads.map((p) => JSON.stringify(p)).join('\n') + '\n'
-  const out = spawnSync(binary('decide'), ['--strategy', 'flux'], { input, encoding: 'utf8' })
-  assert.equal(out.status, 0)
-  const replies = out.stdout.trim().split(/\r?\n/).map(JSON.parse)
-  assert.equal(replies.length, payloads.length)
-  for (const [idx, r] of replies.entries()) {
-    assert.equal(r.action, 'error', `Payload ${idx} was not rejected: ${JSON.stringify(r)}`)
-  }
-})
+for (const policy of ['flux', 'wide_v2', 'convert'])
+  test(
+    'Rust digkiwi-decide ' +
+      policy +
+      ' directly rejects unknown fields, 6th preview, 21st row, invalid bag and future info',
+    () => {
+      const payloads = [
+        { ...obs0, seed: 'invalid-offline-injection' },
+        { ...obs0, rng: 12345 },
+        { ...obs0, bag_mask: 127 },
+        { ...obs0, next_bag_mask: 127 },
+        { ...obs0, deadline: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+        { ...obs0, next: [...obs0.next, 'O'] },
+        { ...obs0, rows: [...obs0.rows, 0] },
+        { ...obs0, current: obs0.next[0] },
+        { ...obs0, hold: 'I', locked: 0 },
+        { ...obs0, remaining: 0 },
+        { ...obs0, garbage_rows: 10 },
+        { ...obs0, rows: obs0.rows.map((r, i) => (i === 0 ? 1023 : r)) },
+        { ...obs0, rows: obs0.rows.map((r, i) => (i === 1 ? obs0.rows[0] : r)) },
+      ]
+      const input = payloads.map((p) => JSON.stringify(p)).join('\n') + '\n'
+      const out = spawnSync(binary('decide'), ['--strategy', policy], { input, encoding: 'utf8' })
+      assert.equal(out.status, 0)
+      const replies = out.stdout.trim().split(/\r?\n/).map(JSON.parse)
+      assert.equal(replies.length, payloads.length)
+      for (const [idx, r] of replies.entries()) {
+        assert.equal(r.action, 'error', `Payload ${idx} was not rejected: ${JSON.stringify(r)}`)
+      }
+    },
+  )
 
 test('JS observation() neutralizes toJSON/getters and rejects sparse, extra or malformed fields', () => {
   const evilNext = [...obs0.next]
@@ -72,7 +78,7 @@ test('vision.mjs rejects mid-game terminal grey pixels, floating garbage and hal
   const makeBoard = () =>
     Array.from({ length: 200 }, (_, i) => {
       const y = 19 - Math.floor(i / 10)
-      return obs0.rows[y] & (1 << i % 10) ? rgb('G') : clear
+      return obs0.rows[y] & (1 << (i % 10)) ? rgb('G') : clear
     })
   const makePreview = (piece, h) => {
     const px = Array(h * 4).fill(clear)

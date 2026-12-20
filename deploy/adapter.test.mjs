@@ -65,6 +65,59 @@ async function suggest(h, frame = first.frame) {
 }
 const play = (reply) => ({ type: 'play', turn: reply.turn, move: reply.moves[0], inputs: reply.inputs })
 
+test('Combo keeps every move of the 159-lock finish at its exact target', async () => {
+  const h = await ready(engine('flux', 159), { pps: 4, bound: 159 })
+  try {
+    for (const turn of turns) {
+      const reply = await suggest(h, turn.frame)
+      assert.deepEqual(reply.inputs, turn.decision.inputs)
+      await h.send(play(reply))
+    }
+    assert.equal((await h.send(finish)).locked, 159)
+  } finally {
+    h.session.close()
+  }
+})
+
+test('Combo rejects mismatched proof metadata before it can authorize a restart', async () => {
+  for (const [upper, combo] of [
+    [99, null],
+    [99, { target: 116, supply_upper: 100 }],
+    [99, { target: 115, supply_upper: 99 }],
+    [99, { target: 115, supply_upper: 103 }],
+    [99, { target: 115, supply_upper: 100.5 }],
+    [98, { target: 115, supply_upper: 100 }],
+    [100, { target: 115, supply_upper: 100 }],
+  ]) {
+    const bot = { decide: async () => ({ action: 'stop', upper, combo }), stop() {} }
+    const h = await ready(bot, { bound: 115 })
+    await assert.rejects(suggest(h), /invalid stop/)
+    assert(h.session.done && !h.events.some((e) => e.event === 'suggestion'))
+  }
+})
+
+test('native decision process distinguishes a midgame Combo proof from a non-O cutoff', async () => {
+  const o = {
+    current: 'T', hold: 'O', next: ['J', 'L', 'I', 'I', 'O'], locked: 114,
+    remaining: 40, garbage_rows: 9,
+    rows: [991, 895, 1007, 1015, 1007, 1019, 511, 991, 1022, 798, ...Array(10).fill(0)],
+  }
+  for (const strategy of ['wide_v2', 'convert']) {
+    for (const bound of [158, 159, 166, null]) {
+      const bot = engine(strategy, bound)
+      try {
+        const d = await bot.decide(o)
+        if (bound === 158) assert.deepEqual(d, { action: 'stop', upper: 39 })
+        else if (bound === 159)
+          assert.deepEqual(d, { action: 'stop', upper: 39, combo: { target: 159, supply_upper: 40 } })
+        else assert.equal(d.action, 'play')
+      } finally {
+        bot.stop()
+      }
+    }
+  }
+})
+
 test('all 159 observations and 729 inputs through the real persistent decision executable', async () => {
   const h = await ready(engine('flux'), { pps: 4 })
   let keys = 0
@@ -102,17 +155,18 @@ for (const name of strategies)
       h.session.close()
     }
   })
-test('real Bound and no auto-restart', async () => {
-  const h = await ready(engine('flux', 1), { bound: 1 })
-  try {
-    const r = await suggest(h)
-    assert.equal(r.reason, 'bound')
-    assert.deepEqual(r.moves, [])
-    await assert.rejects(h.send(first.frame))
-  } finally {
-    h.session.close()
-  }
-})
+for (const strategy of ['flux', 'wide_v2', 'convert'])
+  test(strategy + ' real Bound and no auto-restart', async () => {
+    const h = await ready(engine(strategy, 1), { bound: 1 })
+    try {
+      const r = await suggest(h)
+      assert.equal(r.reason, 'bound')
+      assert.deepEqual(r.moves, [])
+      await assert.rejects(h.send(first.frame))
+    } finally {
+      h.session.close()
+    }
+  })
 test('no network, browser, hidden queue or simulator imported by the decision path', () => {
   for (const name of ['adapter', 'engine', 'physics', 'protocol', 'safety', 'session']) {
     const src = readFileSync(new URL('./' + name + '.mjs', import.meta.url), 'utf8')

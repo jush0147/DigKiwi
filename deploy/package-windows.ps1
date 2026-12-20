@@ -33,7 +33,7 @@ try {
             [IO.Compression.ZipFileExtensions]::ExtractToFile($archive.GetEntry("$node/$file"),"$root/deploy/runtime/$file")
         }
     } finally { $archive.Dispose() }
-    foreach ($exe in @('digkiwi-play.exe','digkiwi-decide.exe')) {
+    foreach ($exe in @('digkiwi-play.exe','digkiwi-decide.exe','digkiwi-sample.exe')) {
         Copy-Item -LiteralPath "target/release/$exe" -Destination "$root/target/release/$exe"
     }
     foreach ($module in @('playwright-core','pngjs')) {

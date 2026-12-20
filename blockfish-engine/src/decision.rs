@@ -12,6 +12,8 @@ use crate::{
 use serde::{Deserialize, Serialize};
 use std::{convert::TryFrom, str::FromStr, sync::Arc};
 
+mod combo;
+
 #[derive(Debug, Copy, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Strategy {
@@ -20,6 +22,50 @@ pub enum Strategy {
     Flux,
     Kite,
     Tilt,
+    #[cfg(feature = "pivotal-study")]
+    Haste,
+    #[cfg(feature = "pivotal-study")]
+    Pivot,
+    #[cfg(feature = "pivotal-study")]
+    Blend,
+    #[cfg(feature = "tail-study")]
+    Surge,
+    #[cfg(feature = "tail-study")]
+    Span,
+    #[cfg(feature = "tail-study")]
+    Crest,
+    #[cfg(feature = "tail-study")]
+    Lift,
+    #[cfg(feature = "tail-study")]
+    Mean,
+    #[cfg(feature = "slack-study")]
+    Shield,
+    #[cfg(feature = "slack-study")]
+    Dart,
+    #[cfg(feature = "slack-study")]
+    Sail,
+    #[cfg(feature = "slack-study")]
+    Swift,
+    #[cfg(feature = "slack-study")]
+    Stride,
+    #[cfg(feature = "slack-study")]
+    Tempo,
+    #[cfg(feature = "slack-study")]
+    Deep,
+    #[cfg(feature = "slack-study")]
+    Wide,
+    #[cfg(feature = "convert-study")]
+    #[serde(rename = "wide_v2")]
+    WideV2,
+    #[cfg(feature = "convert-study")]
+    Convert,
+}
+
+#[cfg(feature = "convert-study")]
+impl Strategy {
+    pub(crate) fn v2_landings(self) -> bool {
+        matches!(self, Self::WideV2 | Self::Convert)
+    }
 }
 
 impl FromStr for Strategy {
@@ -30,6 +76,42 @@ impl FromStr for Strategy {
             "flux" => Ok(Self::Flux),
             "kite" => Ok(Self::Kite),
             "tilt" => Ok(Self::Tilt),
+            #[cfg(feature = "pivotal-study")]
+            "haste" => Ok(Self::Haste),
+            #[cfg(feature = "pivotal-study")]
+            "pivot" => Ok(Self::Pivot),
+            #[cfg(feature = "pivotal-study")]
+            "blend" => Ok(Self::Blend),
+            #[cfg(feature = "slack-study")]
+            "wide" => Ok(Self::Wide),
+            #[cfg(feature = "convert-study")]
+            "wide_v2" => Ok(Self::WideV2),
+            #[cfg(feature = "convert-study")]
+            "convert" => Ok(Self::Convert),
+            #[cfg(feature = "slack-study")]
+            "deep" => Ok(Self::Deep),
+            #[cfg(feature = "slack-study")]
+            "tempo" => Ok(Self::Tempo),
+            #[cfg(feature = "slack-study")]
+            "stride" => Ok(Self::Stride),
+            #[cfg(feature = "slack-study")]
+            "swift" => Ok(Self::Swift),
+            #[cfg(feature = "slack-study")]
+            "sail" => Ok(Self::Sail),
+            #[cfg(feature = "slack-study")]
+            "dart" => Ok(Self::Dart),
+            #[cfg(feature = "slack-study")]
+            "shield" => Ok(Self::Shield),
+            #[cfg(feature = "tail-study")]
+            "mean" => Ok(Self::Mean),
+            #[cfg(feature = "tail-study")]
+            "lift" => Ok(Self::Lift),
+            #[cfg(feature = "tail-study")]
+            "crest" => Ok(Self::Crest),
+            #[cfg(feature = "tail-study")]
+            "span" => Ok(Self::Span),
+            #[cfg(feature = "tail-study")]
+            "surge" => Ok(Self::Surge),
             _ => Err("expected bc4, flux, kite or tilt"),
         }
     }
@@ -125,17 +207,39 @@ impl Observation {
     }
 }
 
-/// Independent non-O supply bound. The target counts locks from game start.
+/// Independent stop rule. The target counts locks from game start.
 #[derive(Debug, Clone, Copy)]
 pub struct Bound {
     pub target: u16,
 }
 
 impl Bound {
-    pub fn upper(self, obs: &Observation) -> Result<u16, Invalid> {
+    /// Original non-O upper bound, retained for compatible offline diagnostics.
+    pub fn supply_upper(self, obs: &Observation) -> Result<u16, Invalid> {
         let mask = obs.validate()?;
         let left = usize::from(self.target.saturating_sub(obs.locked));
         Ok(supply(left, obs.hold.into_iter().chain(obs.queue()), mask) as u16)
+    }
+
+    fn certificate(self, obs: &Observation, mask: u8) -> (u16, Option<ComboProof>) {
+        let left = usize::from(self.target.saturating_sub(obs.locked));
+        let count = non_o_supply(left, obs.hold.into_iter().chain(obs.queue()), mask);
+        let supply_upper = left.min(count) as u16;
+        if supply_upper >= obs.remaining && combo::excludes(obs, mask, left, count) {
+            // Excluding all R digs proves at most R-1. This need not be tight.
+            let proof = ComboProof {
+                target: self.target,
+                supply_upper,
+            };
+            (obs.remaining - 1, Some(proof))
+        } else {
+            (supply_upper, None)
+        }
+    }
+
+    /// Certified upper bound on additional garbage digs within the budget.
+    pub fn upper(self, obs: &Observation) -> Result<u16, Invalid> {
+        Ok(self.certificate(obs, obs.validate()?).0)
     }
 
     pub fn should_stop(self, obs: &Observation) -> Result<bool, Invalid> {
@@ -145,7 +249,11 @@ impl Bound {
 
 // At most B+1 source pieces can contribute to B locks. Allow non-O pieces
 // first in each unseen bag and at most one garbage clear per non-O lock.
-fn supply(left: usize, source: impl Iterator<Item = char>, mask: u8) -> usize {
+pub(crate) fn supply(left: usize, source: impl Iterator<Item = char>, mask: u8) -> usize {
+    left.min(non_o_supply(left, source, mask))
+}
+
+fn non_o_supply(left: usize, source: impl Iterator<Item = char>, mask: u8) -> usize {
     let mut unknown = left + 1;
     let mut usable = 0;
     for c in source.take(left + 1) {
@@ -154,12 +262,13 @@ fn supply(left: usize, source: impl Iterator<Item = char>, mask: u8) -> usize {
     }
     let residual = mask.count_ones() as usize;
     let later = unknown.saturating_sub(residual);
-    left.min(
-        usable
-            + unknown.min(residual - usize::from(mask & 2 != 0))
-            + later / 7 * 6
-            + (later % 7).min(6),
-    )
+    usable + unknown.min(residual - usize::from(mask & 2 != 0)) + later / 7 * 6 + (later % 7).min(6)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ComboProof {
+    pub target: u16,
+    pub supply_upper: u16,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -176,6 +285,8 @@ pub enum Decision {
     },
     Stop {
         upper: u16,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        combo: Option<ComboProof>,
     },
     NoMove,
 }
@@ -217,25 +328,51 @@ impl Engine {
             ..BeamConfig::default()
         });
         ai.enable_flux(!bc4);
+        // Convert's alternate Flux action must use the same geometry as its Wide action.
+        #[cfg(feature = "convert-study")]
+        if strategy.v2_landings() {
+            ai.enable_v2_landings();
+        }
         ai.set_landing_cache(LandingCache::On);
         if !bc4 {
             ai.set_panel(Some(Panel::Margin));
         }
         let pilot = match strategy {
             Strategy::Kite | Strategy::Tilt => Some(Pilot::new(strategy == Strategy::Tilt)),
-            _ => None,
+            Strategy::Bc4 | Strategy::Flux => None,
+            #[cfg(feature = "slack-study")]
+            _ => Some(Pilot::study(strategy)),
         };
         Ok(Self { ai, pilot })
     }
 
+    /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
+    #[cfg(feature = "pivotal-study")]
+    pub fn allocation(&self) -> [i32; 8] {
+        self.pilot.as_ref().map_or([0; 8], |p| p.allocation)
+    }
+
+    #[cfg(feature = "pivotal-audit")]
+    pub fn alternative(&self) -> Option<&[Input]> {
+        self.pilot.as_ref()?.alternative.as_deref()
+    }
+
     pub fn decide(&mut self, obs: &Observation, bound: Option<Bound>) -> Result<Decision, Invalid> {
-        if let Some(bound) = bound {
-            let upper = bound.upper(obs)?;
-            if upper < obs.remaining {
-                return Ok(Decision::Stop { upper });
+        #[cfg(feature = "pivotal-study")]
+        if let Some(p) = &mut self.pilot {
+            p.allocation = [0; 8];
+            #[cfg(feature = "pivotal-audit")]
+            {
+                p.alternative = None;
             }
         }
         let mask = obs.validate()?;
+        if let Some(bound) = bound {
+            let (upper, combo) = bound.certificate(obs, mask);
+            if upper < obs.remaining {
+                return Ok(Decision::Stop { upper, combo });
+            }
+        }
         let s = obs.snapshot()?;
         let ctx = GameContext {
             garbage_rows: Some(obs.garbage_rows),

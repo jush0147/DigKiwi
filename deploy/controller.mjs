@@ -3,6 +3,7 @@ import { Session } from './session.mjs'
 import { rules, tbpMove } from './protocol.mjs'
 import { readSpawn, track } from './vision.mjs'
 import { afterHold, move, plan, predict, fall } from './physics.mjs'
+import { observeTwice, reroute, recoverableKey, faultKind } from './recovery.mjs'
 
 // Remove only the verified active piece and its ghost. No raster data enters Session.
 export function visibleBoard(f, rows) {
@@ -38,51 +39,147 @@ export async function race(io, bot, first, { pps, bound = null }) {
         board: visibleBoard(frame, o.rows),
       })
       const reply = await session.receive({ type: 'suggest', turn: o.locked })
-      if (reply.reason === 'bound')
-        return { status: 'bound', locked: o.locked, remaining: o.remaining, upper: reply.upper }
+      if (reply.reason === 'bound') {
+        // Bound may cause a legal restart. Require the same visible state even
+        // when no more piece inputs will be sent for this attempt.
+        await io.guard()
+        const current = await io.read()
+        assert.equal(current.remaining, o.remaining, 'Bound counter changed')
+        assert.equal(current.garbage_rows, o.garbage_rows, 'Bound garbage changed')
+        assert.equal(current.hold, o.hold, 'Bound Hold changed')
+        assert.deepEqual(current.next, o.next, 'Bound queue changed')
+        track(current, o.rows, pose)
+        const result = { status: 'bound', locked: o.locked, remaining: o.remaining, upper: reply.upper }
+        if (reply.combo) result.combo = reply.combo
+        return result
+      }
       const d = session.decision
-      const pred = predict(o, plan(o, d))
+      const destination = plan(o, d)
+      const pred = predict(o, destination)
       const sent = []
+      let repairs = 0
+      function repair(actual, reason) {
+        assert(++repairs <= 2, 'no safe route')
+        const suffix = reroute(o, actual, destination)
+        d.inputs = session.repair(sent, actual, suffix)
+        io.log('recovery', { turn: o.locked, reason, pose: actual, suffix })
+      }
       let q = afterHold(o, false),
-        ground = null
-      function verify(f, p) {
+        ground = null,
+        contact = null
+      const deadline = () => (ground === null ? Infinity : Math.min(ground + 350, contact + 4000))
+      function verify(f, p, key, at) {
         assert.equal(f.remaining, o.remaining, 'counter changed during piece')
         assert.equal(f.garbage_rows, o.garbage_rows, 'garbage changed during piece')
         assert.equal(f.hold, q.hold, 'Hold mismatch')
         assert.deepEqual(f.next.slice(0, q.queue.length), q.queue, 'preview shift mismatch')
         const actual = track(f, o.rows, p)
-        if (!fall(o.rows, actual)) ground ??= io.now()
-        if (ground !== null) assert(io.now() - ground < 350, 'ground contact timeout')
+        // Do not credit idle frames or speculative inputs. Only an observed
+        // successful lateral step renews L1. Keep a separate total L2 budget.
+        assert(io.now() < deadline(), 'ground contact timeout')
+        if (!fall(o.rows, actual)) {
+          contact ??= at ?? io.now()
+          ground ??= contact
+        }
+        if (ground !== null && (key === 'Left' || key === 'Right')) ground = at
+        assert(io.now() < deadline(), 'ground contact timeout')
         return actual
       }
-      await io.guard()
-      frame = await io.read()
-      pose = verify(frame, pose)
-      for (const [i, key] of d.inputs.entries()) {
+      const refresh = async () => {
+        await io.guard()
+        frame = await io.read()
+        pose = verify(frame, pose)
+      }
+      if (io.lastDrop && io.now() - (io.lastDrop() ?? start) < 100) await io.guard()
+      else await refresh()
+      for (let i = 0; i < d.inputs.length; i++) {
+        const key = d.inputs[i]
+        // Spend the interval positioning. Leave room for a final visual
+        // check during long waits, and start a tuck up to 200 ms early.
+        // Hard drop alone consumes the PPS slot. Never bank an overrun.
+        if (key === 'HD' || key === 'SD') {
+          const lead = key === 'HD' ? 0 : Math.min(200, (d.inputs.length - i - 1) * 45)
+          const wait = () => session.pace.wait(io.now()) - lead
+          if (wait() > 80) {
+            await io.sleep(Math.floor(wait() - 40))
+            await refresh()
+          }
+          while (wait() > 0) await io.sleep(Math.ceil(wait()))
+          if (key === 'HD') session.pace.check(io.now())
+        }
         // Re-run the remaining path at the actual height after gravity and each input.
-        const landing = plan(o, d, pose, i)
+        let landing
+        try {
+          landing = plan(o, d, pose, i)
+        } catch (error) {
+          if (!io.recover || !/^(blocked shift|blocked rotation|landing mismatch)/.test(error.message))
+            throw error
+          io.log('incident', { turn: o.locked, key, reason: error.message.split('\n')[0] })
+          await refresh()
+          repair(pose, 'gravity')
+          i--
+          continue
+        }
         const target = move(o, pose, key)
         const at = io.now()
-        if (ground !== null) assert(at - ground < 350, 'lock delay budget exhausted')
+        assert(at < deadline(), 'lock delay budget exhausted')
         io.log('input', { turn: o.locked, key, pose, at })
-        const nextFrame = await io.send(
-          key,
-          frame,
-          pose,
-          target,
-          o.rows,
-          pred.remaining === 0 && key === 'HD',
-          ground === null ? Infinity : ground + 350,
-        )
+        let nextFrame
+        try {
+          nextFrame = await io.send(
+            key,
+            frame,
+            pose,
+            target,
+            o.rows,
+            pred.remaining === 0 && key === 'HD',
+            deadline(),
+          )
+        } catch (error) {
+          if (!io.recover || !recoverableKey(error) || (key === 'HD' && !pred.remaining)) throw error
+          await io.guard()
+          if (key === 'HD' || key === 'Hold') {
+            // Re-read only. A second hard drop or swap could consume another piece.
+            io.log('resample', { turn: o.locked, key, reason: error.message.split('\n')[0] })
+            nextFrame = await io.read()
+          } else {
+            io.log('incident', { turn: o.locked, key, reason: error.message.split('\n')[0] })
+            count++
+            sent.push(key)
+            const seen = await observeTwice(io, o, q, pose, target, key, deadline())
+            pose = verify(seen.frame, seen.actual)
+            frame = seen.frame
+            repair(pose, error.message.split('\n')[0])
+            continue
+          }
+        }
         count++
         sent.push(key)
         if (key === 'HD') {
+          // Use completion of the actual key press, never a scheduled timestamp.
+          const pressed = io.lastDrop?.() ?? io.now()
+          assert(pressed >= at && pressed <= io.now(), 'invalid hard drop time')
+          session.pace.confirm(pressed)
           if (pred.remaining) {
-            assert.equal(nextFrame.hold, q.hold, 'post-lock Hold')
-            seen = readSpawn(nextFrame, pred, q.queue)
-            assert.deepEqual(seen.o.next.slice(0, 4), q.queue.slice(1), 'post-lock queue')
-            assert.equal(seen.o.remaining, pred.remaining, 'line counter')
-            assert.equal(seen.o.garbage_rows, pred.garbage_rows, 'garbage count')
+            const confirmSpawn = (f) => {
+              assert.equal(f.hold, q.hold, 'post-lock Hold')
+              assert.equal(f.remaining, pred.remaining, 'line counter')
+              assert.equal(f.garbage_rows, pred.garbage_rows, 'garbage count')
+              assert.deepEqual(f.next.slice(0, 4), q.queue.slice(1), 'post-lock queue')
+              return readSpawn(f, pred, q.queue)
+            }
+            try {
+              seen = confirmSpawn(nextFrame)
+            } catch (error) {
+              if (!io.recover || faultKind(error) !== 'operation') throw error
+              // Some renders update the board and previews a frame apart.
+              // Never send an input or infer a new preview from this frame.
+              io.log('resample', { turn: o.locked, key, reason: error.message.split('\n')[0] })
+              await io.sleep(16)
+              await io.guard()
+              nextFrame = await io.read()
+              seen = confirmSpawn(nextFrame)
+            }
           } else {
             if (nextFrame.greyRows) {
               assert.deepEqual(nextFrame.greyRows, pred.expected, 'grey terminal board mismatch')
@@ -93,7 +190,12 @@ export async function race(io, bot, first, { pps, bound = null }) {
               })
               if (nextFrame.remaining === null) {
                 session.close('final cells matched, counter hidden')
-                return { status: 'awaiting_replay', keys: count, elapsed_ms: io.now() - start }
+                return {
+                  status: 'awaiting_replay',
+                  candidate: pred.locked,
+                  keys: count,
+                  elapsed_ms: io.now() - start,
+                }
               }
             }
             assert.equal(nextFrame.remaining, 0, 'finish not confirmed')
@@ -139,7 +241,26 @@ export async function race(io, bot, first, { pps, bound = null }) {
           break
         }
         if (key === 'Hold') q = afterHold(o, true)
-        pose = verify(nextFrame, target)
+        try {
+          pose = verify(nextFrame, target, key, at)
+        } catch (error) {
+          if (!io.recover) throw error
+          if (key === 'Hold' && faultKind(error) === 'operation') {
+            io.log('resample', { turn: o.locked, key, reason: error.message.split('\n')[0] })
+            await io.sleep(16)
+            await io.guard()
+            nextFrame = await io.read()
+            pose = verify(nextFrame, target, key, at)
+          } else {
+            if (!recoverableKey(error)) throw error
+            io.log('incident', { turn: o.locked, key, reason: error.message.split('\n')[0] })
+            const seen = await observeTwice(io, o, q, pose, target, key, deadline())
+            pose = verify(seen.frame, seen.actual)
+            frame = seen.frame
+            repair(pose, error.message.split('\n')[0])
+            continue
+          }
+        }
         if (q.queue.length < 5) q = { ...q, queue: nextFrame.next.slice() }
         frame = nextFrame
         io.log('key_ack', { pose, hold: frame.hold, next: frame.next, elapsed_ms: io.now() - at })

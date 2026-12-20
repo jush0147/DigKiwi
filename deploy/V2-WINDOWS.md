@@ -1,0 +1,55 @@
+# V2 Wide 與 Convert 的 Windows 驗證
+
+本版從 [658aef18](https://github.com/jush0147/DigKiwi/commit/658aef18) 的 Windows 控制台延伸，預設 **V2 Wide、4 PPS、單局、Bound 關閉**。原版 Wide 仍用 `wide`，V2 Wide 使用 `wide_v2`，Convert 使用 `convert`。三者分開統計。操作方式見[控制台指南](README.md)。
+
+## 研究依據
+
+- [Neon 的 V2 審查與修正](https://github.com/jush0147/DigKiwi/blob/9b3069d431aa3e9c1668c953a44766bc6b810b82/research/reach_audit/REPORT.md)修復較早的合法踢牆位於壓縮視窗之上時，後續踢牆被誤判可用的問題，涵蓋水平 I 的 y=5 案例。修正依引擎實例啟用，原版六套策略保留舊判定。
+- [Convert 原始策略](https://github.com/jush0147/DigKiwi/blob/bcabc724c33abda2a46e300f18e1de8712286cba/blockfish-engine/src/ai/flux/kite/convert.rs)及兩個決策樹模型 mean.txt、curve.txt 與 bcabc724 的 Git 物件完全一致。取用同一提交中必要的特徵與模型讀取程式。Wide 主選和 Flux 候選都用 V2，未啟用 Ledge 或額外遊戲操作。
+- [15,000 局獨立配對評估](https://github.com/jush0147/DigKiwi/blob/2aacb7658b2fa00a87fa2a012fbad7f2eb87c980/research/convert_paired_eval/REPORT.md)中，V2 Wide 平均 184.8224 顆，原版 185.5562 顆。Convert 在 ≤175 顆有改善，≤170 的差異未達顯著。預設使用 V2 Wide。以下本機測試只核對整合與執行成本，未重跑整份盲測。
+
+## 指定局重現
+
+使用研究的 Jstris 100L 模擬器初袋規則，不加 `--uniform`，不設 Bound。依 [paired_eval_3p.rs](https://github.com/jush0147/DigKiwi/blob/2aacb7658b2fa00a87fa2a012fbad7f2eb87c980/blockfish-engine/examples/paired_eval_3p.rs) 的按鍵編碼與逐手換行重算 FNV-1a。八筆測例的顆數、鍵數、第 161 顆時已挖行數及按鍵雜湊均與原始表格相符。
+
+| 策略 | 離線開局編號 | 顆數 | 鍵數 | 第 161 顆已挖行數 | 按鍵雜湊 |
+|---|---|---:|---:|---:|---|
+| Wide | 13561664937333871548 | 165 | 773 | 97 | `6088af6309c6c4ec` |
+| V2 Wide | 13561664937333871548 | 165 | 770 | 97 | `01b08252a7e37e1d` |
+| Convert | 8927141098130747419 | 167 | 756 | 97 | `d05a76792a388002` |
+| Convert | 16635777308647422653 | 167 | 781 | 95 | `3c404994e5b0f88f` |
+| Convert | 736921201940953599 | 167 | 782 | 95 | `9a0cc6db1fea0985` |
+
+原始六策略使用升級前後的本機模擬器比對，排除 wall_us 後的逐手 JSON 相符。Flux 159 顆 729 鍵、Wide 193 顆、Kite 189 顆、Tilt 190 顆、Pivot 180 顆均跑完整局。BC-4 成本較高，本次僅比較前四手。此對照使用早期 Flux 的 uniform 開局，與表中的配對開局不同。
+
+## 本機速度
+
+Windows x64、Core i5-1135G7、Rust 1.100.1 Release、Node 24.15.0。詳見[離線原始數據及程式雜湊](v2-windows.json)。
+
+| 策略 | 平均 ms | P50 ms | P95 ms | P99 ms | 最慢 ms | 斷網 Chrome PPS | 最短硬降意圖間隔 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Wide | 20.454 | 18.983 | 35.379 | 68.043 | 79.279 | 3.771 | 254.959 |
+| V2 Wide | 20.607 | 19.130 | 35.498 | 68.293 | 80.276 | 3.769 | 254.121 |
+| Convert | 25.870 | 20.107 | 59.171 | 76.883 | 80.000 | 3.767 | 253.437 |
+
+**決策延遲**以三局 V2 Wide 的 165、172、184 個公開局面作為共用輸入，每策略 521 手，三輪輪換順序。每局每策略使用獨立常駐子程序，暖機一次，以牆鐘計入 JSON Lines 往返，百分位採向上取整名次。三套策略合計 1,563 次均低於 250 ms。V2 Wide 平均延遲比原版多約 0.75%，Convert 比 V2 Wide 多約 25.5%。這是本機牆鐘測量，與研究的 CPU 時間分開解讀。
+
+**斷網 Chrome** 以 8927141098130747419 為共同開場，各自生成完整軌跡，在臨時頁面執行一次 F4，再用正式決策器、2D Canvas 格心和瀏覽器鍵盤跑完整 100L。逐手比對觀測和決策。三者各完成一局，依序為 172、172、167 顆。時間從辨識開場算起，不含倒數。測試沒有真實重力、網路或 Windows 前景取樣成本。
+
+**建議**可設定 4 PPS 上限。操作確認、轉入和排程仍需時間，不保證平均每秒落四顆。未調快按鍵、跳過確認或累積補發。使用者的專用帳號已有兩套新策略的 Bound 停損紀錄，完整實機 100L 和官方 Replay 尚待驗證。本次整合未由開發工具開啟線上對局，實戰日誌與帳號資料均留在本機。
+
+## 重跑
+
+先按照[建置說明](README.md)建立 Windows 執行檔，建置功能為 `convert-study,block-stacker`。以下驗證在儲存庫根目錄執行，全程離線。時間結果寫入 `target/v2-check/latency.json`。原有 `verify.mjs` 仍保留原六策略工作量。
+
+```powershell
+node deploy/verify-legacy.mjs
+node deploy/verify-v2.mjs
+node deploy/speed-check.mjs 4 wide --paired
+node deploy/speed-check.mjs 4 wide_v2 --paired
+node deploy/speed-check.mjs 4 convert --paired
+node --test 'deploy/*.test.mjs'
+node deploy/audit.mjs
+```
+
+本機通過 93 項 Rust 測試、109 項 Node 與斷網 Chrome 測試。涵蓋水平 I 見證、2,000 個壓縮盤面各七種方塊、拒收隱藏欄位和第六顆預覽、按鍵合法性、Bound 優先、PPS、焦點保護、急停放鍵、重啟及獨立統計。離線模擬器識別碼不傳給實戰決策子程序。

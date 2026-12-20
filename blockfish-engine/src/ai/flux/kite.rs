@@ -1,7 +1,19 @@
 //! Prefix sharing for a finite lock budget. The planner has no access to
 //! Stacker, the environment RNG, game IDs or the benchmark's draw stream.
+#[cfg(feature = "convert-study")]
+mod convert;
+#[cfg(feature = "convert-study")]
+mod reach;
+#[cfg(feature = "pivotal-study")]
+mod pivotal;
+#[cfg(feature = "slack-study")]
+mod shield;
+#[cfg(feature = "tail-study")]
+pub mod tail;
 use super::*;
 use crate::ai::fast::FastPlaceGen;
+#[cfg(feature = "slack-study")]
+use crate::decision::Strategy;
 use crate::{ai::FastAI, Input};
 
 #[derive(Clone, Copy, Default)]
@@ -148,6 +160,12 @@ pub struct Pilot {
     fst: FastShapeTable,
     work: Scratch,
     tilted: bool,
+    #[cfg(feature = "slack-study")]
+    study: Option<Strategy>,
+    #[cfg(feature = "pivotal-study")]
+    pub(crate) allocation: [i32; 8],
+    #[cfg(feature = "pivotal-audit")]
+    pub(crate) alternative: Option<Vec<Input>>,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -156,12 +174,28 @@ impl Pilot {
             flux: Search::new(&fst),
             fst,
             tilted,
+            #[cfg(feature = "slack-study")]
+            study: None,
+            #[cfg(feature = "pivotal-study")]
+            allocation: [0; 8],
+            #[cfg(feature = "pivotal-audit")]
+            alternative: None,
             work: Scratch {
                 buf: vec![],
                 table: vec![usize::MAX; 16384],
                 nodes: 0,
             },
         }
+    }
+    #[cfg(feature = "slack-study")]
+    pub(crate) fn study(strategy: Strategy) -> Self {
+        let mut pilot = Self::new(false);
+        #[cfg(feature = "convert-study")]
+        if strategy.v2_landings() {
+            pilot.flux.enable_v2_landings();
+        }
+        pilot.study = Some(strategy);
+        pilot
     }
     pub fn decide(
         &mut self,
@@ -171,6 +205,10 @@ impl Pilot {
         locks: usize,
     ) -> Option<(FastPlace, Vec<Input>, i32, usize)> {
         if let Some(result) = self.plan(ai, s, ctx, locks) {
+            #[cfg(feature = "convert-study")]
+            if self.study == Some(Strategy::Convert) {
+                return Some(self.convert(ai, s, ctx, locks, result));
+            }
             return Some(result);
         }
         // The compact representation can run out of space. Try the original
@@ -258,6 +296,51 @@ impl Pilot {
             width = width.max(192);
             horizon = 12;
         }
+        #[cfg(feature = "slack-study")]
+        match self.study.map(|strategy| {
+            #[cfg(feature = "convert-study")]
+            if strategy.v2_landings() {
+                return Strategy::Wide;
+            }
+            strategy
+        }) {
+            #[cfg(feature = "tail-study")]
+            Some(Strategy::Span) => {
+                w = w.max(1152);
+                width = width.max(384);
+            }
+            #[cfg(feature = "tail-study")]
+            Some(Strategy::Surge) => {
+                w = w.max(768);
+                width = width.max(256);
+            }
+            #[cfg(feature = "pivotal-study")]
+            Some(Strategy::Blend | Strategy::Pivot | Strategy::Haste) => {
+                w = w.max(768);
+                width = width.max(256);
+            }
+            Some(Strategy::Sail) if rem > 12 => {
+                worlds = 36;
+            }
+            Some(Strategy::Wide | Strategy::Tempo) => {
+                w = w.max(768);
+                width = width.max(256);
+            }
+            Some(Strategy::Stride) if rem > 12 => {
+                w = 512;
+                width = 192;
+                horizon = 9;
+                // Equal representation of each possible first reveal.
+                let bucket = mask.count_ones() as usize;
+                worlds = 12usize.div_ceil(bucket) * bucket;
+            }
+            Some(Strategy::Deep) => {
+                w = w.max(512);
+                width = width.max(128);
+                horizon = 14;
+            }
+            _ => (),
+        }
         let target = left <= horizon && rem <= left;
         if target {
             horizon = left
@@ -299,6 +382,29 @@ impl Pilot {
             available |= x.roots
         }
         let mut rng = 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (rem as u64);
+        #[cfg(feature = "pivotal-study")]
+        if rem > 18
+            && !prefix.is_empty()
+            && matches!(
+                self.study,
+                Some(Strategy::Pivot | Strategy::Blend | Strategy::Haste)
+            )
+        {
+            return self.pivotal(
+                ai,
+                s,
+                cap,
+                g,
+                rem,
+                &prefix,
+                &first,
+                shared,
+                &q[..n],
+                mask,
+                &holes,
+                rng,
+            );
+        }
         let mut layer = vec![];
         let mut samples = 0;
         let mut finishes = [0i64; 128];
@@ -363,6 +469,24 @@ impl Pilot {
                     if layer[0].cost == GOAL {
                         break;
                     }
+                    #[cfg(feature = "tail-study")]
+                    if depth == horizon
+                        && rem > 18
+                        && matches!(
+                            self.study,
+                            Some(
+                                Strategy::Mean | Strategy::Lift | Strategy::Crest | Strategy::Surge
+                            )
+                        )
+                    {
+                        tail::rerank(
+                            &self.flux,
+                            &mut layer,
+                            &holes,
+                            m,
+                            self.study == Some(Strategy::Mean),
+                        );
+                    }
                 }
                 let best = layer[0].cost;
                 outcomes.push((
@@ -373,13 +497,34 @@ impl Pilot {
                         .map(|x| (x.cost, x.roots))
                         .collect::<Vec<_>>(),
                 ));
+                // If at least nine of the first twelve sampled best
+                // continuations agree, keep the stock Kite vote.
+                #[cfg(feature = "slack-study")]
+                if self.study == Some(Strategy::Sail) && worlds == 36 && i == 11 {
+                    let mut votes = [0u8; 128];
+                    for (_, moves) in &outcomes {
+                        let mut roots = moves[0].1;
+                        while roots != 0 {
+                            votes[roots.trailing_zeros() as usize] += 1;
+                            roots &= roots - 1;
+                        }
+                    }
+                    if votes.iter().any(|&n| n >= 9) {
+                        break;
+                    }
+                }
             }
             let anchor = outcomes.iter().map(|(c, _)| *c).min()?;
             for (top, moves) in outcomes {
                 // Approximate the value of an extra dig in a rare favorable
                 // continuation. Center before exponentiating. Never tilt votes
                 // across terminal and nonterminal scores.
-                let weight = if self.tilted && anchor != GOAL {
+                #[cfg(feature = "tail-study")]
+                let tilted = self.tilted
+                    || (rem > 18 && matches!(self.study, Some(Strategy::Crest | Strategy::Surge)));
+                #[cfg(not(feature = "tail-study"))]
+                let tilted = self.tilted;
+                let weight = if tilted && anchor != GOAL {
                     (1000.0 * (-1.1 * (top - anchor) as f64 / 1000.0).exp())
                         .round()
                         .max(1.0) as i64
@@ -424,27 +569,126 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
-        for (_, idx) in order {
-            let m = first[idx];
-            let o = &self.fst.shapes[m.piece as usize].orients[m.rot as usize];
-            let y = (m.pos + 10) as i16 / 10 + g as i16 - 1;
-            let x = (m.pos + 10) as i16 % 10;
-            let fp = FastPlace {
-                norm_i: y,
-                norm_j: x,
-                color_idx: m.piece,
-                did_hold: m.swap,
-                tf: (
-                    y - o.offset.0,
-                    x - o.offset.1,
-                    Orientation::from_u8(m.rot).unwrap(),
-                ),
+        #[cfg(feature = "slack-study")]
+        if matches!(
+            self.study,
+            Some(Strategy::Tempo | Strategy::Swift | Strategy::Stride)
+        ) {
+            // One input costs ~57 ms outside the search window. Price it
+            // at 0.03 or 0.06 of a dig, but never trade a deadline vote for speed.
+            let unit = 1 + samples * (100 + PRIOR);
+            let price = if self.study == Some(Strategy::Tempo) {
+                60
+            } else {
+                30
             };
+            let mut chosen = None;
+            for ((wins, score), idx) in order {
+                if let Some(((prev, value), _)) = chosen {
+                    if (wins, score) <= (prev, value) {
+                        break;
+                    }
+                }
+                let mut fp = self.placement(first[idx], g);
+                if self.study != Some(Strategy::Tempo) && s.hold == Some(s.queue[0]) {
+                    fp.did_hold = false;
+                }
+                if let Some(keys) = ai.inputs_for_place(&s.matrix, fp) {
+                    // Reserve a margin against the 350 ms contact guard.
+                    let tail = keys
+                        .iter()
+                        .position(|k| *k == Input::SD)
+                        .map_or(0, |i| keys.len() - i - 2);
+                    let risky = price == 30 && tail >= 5;
+                    let value = score
+                        - unit * (price * (keys.len() as i64 - 1) + if risky { 1200 } else { 0 });
+                    if chosen
+                        .as_ref()
+                        .map_or(true, |(best, _)| (wins, value) > *best)
+                    {
+                        chosen = Some(((wins, value), (fp, keys, prefix[0].cost, self.work.nodes)));
+                    }
+                }
+            }
+            return chosen.map(|(_, out)| out);
+        }
+        // Preserve the stock order except for routes with six or more
+        // non-HD keys after first SD. Only substitute within the same
+        // deadline vote count. Keep the original if no substitute exists.
+        #[cfg(feature = "slack-study")]
+        let mut reserve = None;
+        #[cfg(feature = "slack-study")]
+        let upper = if self.study == Some(Strategy::Shield) {
+            crate::decision::supply(
+                left,
+                s.hold.iter().chain(s.queue.iter()).map(|c| c.as_char()),
+                ctx.next_bag_mask?,
+            )
+        } else {
+            0
+        };
+        for ((_wins, _), idx) in order {
+            #[cfg(feature = "slack-study")]
+            if let Some((wins, _)) = reserve {
+                if _wins < wins && self.study == Some(Strategy::Dart) {
+                    break;
+                }
+            }
+            let fp = self.placement(first[idx], g);
             if let Some(keys) = ai.inputs_for_place(&s.matrix, fp) {
-                return Some((fp, keys, prefix[0].cost, self.work.nodes));
+                let choice = (fp, keys, prefix[0].cost, self.work.nodes);
+                #[cfg(feature = "slack-study")]
+                if self.study == Some(Strategy::Dart)
+                    && choice
+                        .1
+                        .iter()
+                        .position(|k| *k == Input::SD)
+                        .is_some_and(|i| choice.1.len() >= i + 8)
+                {
+                    reserve.get_or_insert((_wins, choice));
+                    continue;
+                }
+                #[cfg(feature = "slack-study")]
+                if upper > 0
+                    && shield::rejects(
+                        &self.flux,
+                        first[idx],
+                        s.hold.is_some(),
+                        cap,
+                        &holes[..g],
+                        &q[..n],
+                        left,
+                        rem,
+                        upper,
+                    )
+                {
+                    reserve.get_or_insert((_wins, choice));
+                    continue;
+                }
+                return Some(choice);
             }
         }
+        #[cfg(feature = "slack-study")]
+        if let Some((_, choice)) = reserve {
+            return Some(choice);
+        }
         None
+    }
+    fn placement(&self, m: Move, g: usize) -> FastPlace {
+        let o = &self.fst.shapes[m.piece as usize].orients[m.rot as usize];
+        let y = (m.pos + 10) as i16 / 10 + g as i16 - 1;
+        let x = (m.pos + 10) as i16 % 10;
+        FastPlace {
+            norm_i: y,
+            norm_j: x,
+            color_idx: m.piece,
+            did_hold: m.swap,
+            tf: (
+                y - o.offset.0,
+                x - o.offset.1,
+                Orientation::from_u8(m.rot).unwrap(),
+            ),
+        }
     }
 }
 

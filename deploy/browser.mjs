@@ -1,74 +1,52 @@
-import { chromium } from 'playwright-core'
-import { join } from 'node:path'
+import { openProfile, visibleStatus } from './profile.mjs'
 import assert from 'node:assert/strict'
+import { setTimeout as sleep } from 'node:timers/promises'
 import { readFileSync } from 'node:fs'
 import { origin, validAccount } from './runtime.mjs'
 export { origin }
 export const account = readFileSync(new URL('./local/account.txt', import.meta.url), 'utf8').trim()
 assert(validAccount(account), 'invalid local account')
 export const url = origin + '/?play=3&mode=3'
-export async function dedicated(signal) {
-  assert(process.platform === 'win32' && process.env.LOCALAPPDATA)
-  const context = await chromium.launchPersistentContext(
-    join(process.env.LOCALAPPDATA, 'DigKiwi', 'Chrome'),
-    {
-      channel: 'chrome',
-      headless: false,
-      chromiumSandbox: true,
-      viewport: null,
-      args: ['--start-maximized', '--mute-audio'],
-      timeout: 20000,
-    },
-  )
-  try {
-    signal?.throwIfAborted()
-    signal?.addEventListener(
-      'abort',
-      () => {
-        void context.close().catch(() => {})
-      },
-      { once: true },
-    )
-    const page = context.pages()[0] ?? (await context.newPage())
-    assert(context.pages().length === 1, 'Close additional tabs in the dedicated profile')
-    page.setDefaultTimeout(10000)
-    await page.goto(origin + '/u/' + account, { waitUntil: 'domcontentloaded', timeout: 30000 })
-    console.log(
-      'Checking dedicated hidden account:',
-      (await page.title()).replaceAll(account, '[profile]'),
-    )
-    await page.getByText('Hidden account', { exact: true }).waitFor({ timeout: 90000 })
-    assert.equal(page.url(), origin + '/u/' + account)
-    assert.equal((await page.locator('nav .umd-uname').textContent()).trim(), account, 'Wrong sign-in')
-    assert.equal((await page.locator('h1').first().innerText()).trim(), account)
-    return { context, page }
-  } catch (e) {
-    await context.close()
-    throw e
-  }
+export function dedicated(signal, notify) {
+  return openProfile(account, signal, notify)
 }
 
-export async function standby(page) {
-  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 })
-  await page
-    .locator('#ch1 a[href="/u/' + account + '"]')
-    .first()
-    .waitFor({ timeout: 35000 })
-    .catch(async (e) => {
-      console.error(
-        'Waiting room:',
-        await page.title(),
-        await page
-          .locator('#stage')
-          .innerText()
-          .catch(() => ''),
-      )
-      throw e
-    })
-  await page.locator('#lrem').getByText('100', { exact: true }).waitFor()
+export async function standby(page, reload = false, signal, onDocument) {
+  signal?.throwIfAborted()
+  if (reload) assert.equal(page.url(), url, 'wrong reload target')
+  const opts = { waitUntil: 'domcontentloaded', timeout: 30000 }
+  const response = reload ? await page.reload(opts) : await page.goto(url, opts)
+  signal?.throwIfAborted()
+  if (
+    !response ||
+    !response.ok() ||
+    page.url() !== url ||
+    (await page.evaluate(visibleStatus, {})) === 'challenge'
+  )
+    throw Error('進入模式時遭遇網站驗證或存取限制。此局已記帳，未送鍵。請勿重開，請向站方確認。')
+  signal?.throwIfAborted()
+  await onDocument?.()
+  // A stopped challenge must never leave a delayed scroll or game input.
+  const until = performance.now() + 35000
+  while (true) {
+    signal?.throwIfAborted()
+    assert.equal(page.url(), url)
+    if (
+      (await page
+        .locator('#ch1 a[href="/u/' + account + '"]')
+        .first()
+        .isVisible()) &&
+      (await page.locator('#lrem').getByText('100', { exact: true }).isVisible())
+    )
+      break
+    if (performance.now() >= until) throw Error('私人房或開場尚未確認，已停止。')
+    await sleep(80, undefined, { signal })
+  }
+  signal?.throwIfAborted()
   assert.equal(page.url(), url)
   assert((await page.locator('#ch1').innerText()).includes('You are signed in as ' + account + '.'))
   assert.match(await page.locator('#ch1').innerText(), /your private room/)
-  await page.locator('#myCanvas').evaluate((el) => el.scrollIntoView({ block: 'center' }))
+  signal?.throwIfAborted()
+  await page.evaluate(() => document.querySelector('#myCanvas').scrollIntoView({ block: 'center' }))
   assert(await page.evaluate(() => document.hasFocus() && !document.hidden), 'game tab not focused')
 }

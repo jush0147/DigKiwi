@@ -84,6 +84,7 @@
       header {
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
         gap: 13px;
         padding: 15px 0;
         border-bottom: 1px solid var(--edge);
@@ -136,6 +137,18 @@
       }
       #profile {
         font-weight: 600;
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .account-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      #check {
+        padding: 5px 10px;
+        font-size: 13px;
       }
       .plain {
         background: none;
@@ -172,7 +185,8 @@
         margin-bottom: 7px;
       }
       .choices {
-        display: flex;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
         gap: 5px;
       }
       .choices button {
@@ -409,6 +423,29 @@
         width: 100%;
         margin-bottom: 12px;
       }
+      #scene {
+        width: min(510px, 95vw);
+        max-height: 92vh;
+        overflow: auto;
+      }
+      #frame {
+        display: block;
+        width: min(100%, 360px);
+        margin: 12px auto;
+        border-radius: 8px;
+        background: #0b100f;
+      }
+      #sceneNote {
+        overflow-wrap: anywhere;
+      }
+      #parked {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
       #detail {
         width: min(760px, 96vw);
         max-height: 90vh;
@@ -445,6 +482,10 @@
         opacity: 1;
       }
       @media (max-width: 760px) {
+        .account-actions {
+          width: 100%;
+          justify-content: flex-end;
+        }
         .columns {
           grid-template-columns: 1fr;
           gap: 21px;
@@ -490,6 +531,118 @@
           animation: none !important;
         }
       }
+      .summary {
+        border-top: 1px solid var(--edge);
+        padding: 16px 0 22px;
+      }
+      .summary .row,
+      .history > .row,
+      .batchline {
+        flex-wrap: wrap;
+      }
+      #scope,
+      #mode,
+      #filter {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+      #metrics {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 12px;
+        margin: 15px 0;
+      }
+      #metrics b {
+        display: block;
+        font-size: 21px;
+        letter-spacing: -0.4px;
+      }
+      #metrics > div:first-child b,
+      .record {
+        color: var(--lime);
+      }
+      .breakdown {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        border-top: 1px solid #28312f;
+        padding-top: 13px;
+      }
+      #histogram {
+        display: flex;
+        align-items: end;
+        gap: 8px;
+        max-height: 106px;
+        min-height: 68px;
+        overflow: auto;
+        margin-top: 5px;
+      }
+      .bin {
+        display: grid;
+        justify-items: center;
+        min-width: 33px;
+        gap: 2px;
+        font-size: 12px;
+      }
+      .bin i {
+        display: block;
+        background: #91ba61;
+        width: 28px;
+        border-radius: 3px 3px 0 0;
+      }
+      #hits {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 12px;
+        gap: 6px;
+      }
+      #hits b {
+        font-size: 18px;
+        display: block;
+      }
+      #hits > div {
+        padding: 6px 8px;
+        background: #202825;
+        border-radius: 5px;
+      }
+      #frequency summary {
+        font-size: 12px;
+        color: var(--soft);
+        cursor: pointer;
+      }
+      #frequency .row {
+        margin-top: 8px;
+      }
+      .batchline {
+        font-size: 13px;
+        color: var(--soft);
+      }
+      #sessionTime {
+        color: var(--paper);
+        font-variant-numeric: tabular-nums;
+      }
+      .columns > *,
+      .breakdown > * {
+        min-width: 0;
+      }
+      @media (max-width: 900px) {
+        #metrics {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .breakdown {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+      }
+      @media (max-width: 490px) {
+        #metrics {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .summary .row,
+        .history > .row {
+          gap: 6px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -506,27 +659,42 @@
           />
         </svg>
         <h1>DigKiwi</h1>
-        <span class="version">v0.3.0</span><span class="grow"></span><span class="track">私人單人房</span
-        ><span id="profile"></span><button class="plain" id="login">設定帳號</button>
+        <span class="version">挑戰版 · Windows</span><span class="grow"></span
+        ><span class="track">私人單人房</span><span id="profile"></span>
+        <div class="account-actions">
+          <button class="plain" id="login">設定帳號</button>
+          <button class="plain" id="verify" title="用一般專用 Chrome 開啟帳號頁，不開局" hidden>
+            人工驗證 ↗
+          </button>
+          <button id="check" title="核對專用隱藏帳號，不開局" hidden>只檢查帳號</button>
+        </div>
       </header>
       <div class="columns">
         <form id="settings">
           <fieldset id="controls">
             <div>
-              <legend>策略</legend>
-              <div class="choices" role="group" aria-label="策略">
-                <button type="button" data-s="bc4" aria-pressed="false">BC-4</button
-                ><button type="button" data-s="flux" aria-pressed="true">Flux</button
-                ><button type="button" data-s="kite" aria-pressed="false">Kite</button
-                ><button type="button" data-s="tilt" aria-pressed="false">Tilt</button>
+              <div class="row">
+                <legend>策略</legend><span class="grow"></span>
+                <small id="savedSettings" role="status"></small>
+                <button type="button" id="resetSettings" class="plain">恢復預設</button>
               </div>
-              <p class="hint" id="note">已有 2 PPS 上限的完賽紀錄。</p>
+              <div class="choices" role="group" aria-label="策略">
+                <button type="button" data-s="bc4" aria-pressed="false">BC-4</button>
+                <button type="button" data-s="flux" aria-pressed="false">Flux</button>
+                <button type="button" data-s="kite" aria-pressed="false">Kite</button>
+                <button type="button" data-s="tilt" aria-pressed="false">Tilt</button>
+                <button type="button" data-s="wide" aria-pressed="false">Wide</button>
+                <button type="button" data-s="pivot" aria-pressed="false">Pivot</button>
+                <button type="button" data-s="wide_v2" aria-pressed="true">V2 Wide</button>
+                <button type="button" data-s="convert" aria-pressed="false">Convert</button>
+              </div>
+              <p class="hint" id="note">已實測 Bound，尚待實機完賽驗收。</p>
             </div>
             <div>
               <div class="row">
                 <label for="pps">速度上限 <small> PPS</small></label
                 ><span class="grow"></span
-                ><input type="number" id="pps" min="0.25" max="4" step="0.01" value="2" required />
+                ><input type="number" id="pps" min="0.25" max="4" step="0.01" value="4" required />
               </div>
               <input
                 type="range"
@@ -534,7 +702,7 @@
                 max="4"
                 step="0.01"
                 aria-label="調整速度上限"
-                value="2"
+                value="4"
                 id="slider"
               />
             </div>
@@ -544,16 +712,73 @@
                 ><span class="grow"></span><label for="limit" class="hint">顆數目標</label
                 ><input id="limit" type="number" value="161" min="1" max="65535" required disabled />
               </div>
-              <small>確定無法在目標顆數內完成時才停止。</small>
+              <small>含 Combo 檢查，證明目標無法達成才停損。</small>
             </div>
-            <label class="row"><input type="checkbox" id="consent" />已確認專用隱藏帳號與本局授權</label>
+            <div>
+              <div class="row">
+                <label for="mode">運行方式</label><span class="grow"></span>
+                <select id="mode">
+                  <option value="single">單局</option>
+                  <option value="batch">指定局數</option>
+                  <option value="time">指定時間</option>
+                  <option value="goal">持續挑戰</option>
+                </select>
+                <input
+                  id="attempts"
+                  aria-label="最多嘗試局數"
+                  type="number"
+                  min="2"
+                  step="1"
+                  value="5"
+                  hidden
+                  disabled
+                  required
+                />
+                <input
+                  id="minutes"
+                  type="number"
+                  min="1"
+                  step="1"
+                  value="30"
+                  aria-label="運行分鐘"
+                  required
+                  hidden
+                  disabled
+                />
+                <small id="unit" hidden>分鐘</small>
+              </div>
+              <small id="seriesHint"></small>
+            </div>
+            <div id="multi" hidden>
+              <div class="row">
+                <label class="row"><input type="checkbox" id="stopGoal" />達標即停</label
+                ><span class="grow"></span> <label class="hint" for="target">完賽顆數 ≤</label
+                ><input type="number" id="target" min="100" max="65535" value="170" required disabled />
+              </div>
+              <label class="row"
+                ><input type="checkbox" id="reloadOnce" checked />F4 未同步時，整批最多重整一次</label
+              >
+              <small>重整會開新局並計次。失焦、未知視窗與網站驗證時停機。</small>
+              <details id="frequency">
+                <summary>重開與完賽頻率</summary>
+                <div class="row">
+                  <label for="restartRate">每分鐘最多開局</label><span class="grow"></span
+                  ><input id="restartRate" type="number" min="1" max="12" value="6" required />
+                </div>
+                <div class="row">
+                  <label for="finishRate">每小時最多完賽</label><span class="grow"></span
+                  ><input id="finishRate" type="number" min="1" max="12" value="6" required />
+                </div>
+              </details>
+            </div>
           </fieldset>
-          <button id="start" type="submit" disabled>啟動一局</button
+          <button id="start" type="button" disabled>啟動一局</button
           ><button type="button" id="stop" hidden>■　緊急停止</button>
         </form>
         <section class="monitor" aria-label="本局進度">
           <div class="row">
             <h2>100L Cheese Race</h2>
+            <span id="attempt" class="hint"></span>
             <span class="grow"></span>
             <div class="status" id="state" role="status">待命</div>
           </div>
@@ -580,9 +805,35 @@
             <div><small>決策 ms</small><strong id="latency">—</strong></div>
           </div>
           <p id="message" role="alert">啟動後請保持遊戲視窗在前景。</p>
-          <div class="row hint"><kbd>Esc</kbd> 急停　·　失焦即停　·　不自動重開</div>
+          <div class="row batchline">
+            <kbd>Esc</kbd> 急停　·　失焦即停<span class="grow"></span><span id="sessionTime"></span>
+          </div>
         </section>
       </div>
+      <div id="parked" hidden>
+        <small>專用視窗已保留 · 再次啟動會在原分頁以 F4 開新局</small>
+        <button class="plain" id="release">關閉遊戲視窗</button>
+      </div>
+      <section class="summary" aria-label="累計挑戰統計">
+        <div class="row">
+          <h2>挑戰統計</h2>
+          <select id="scope" aria-label="統計策略">
+            <option value="all">所有策略</option></select
+          ><span class="grow"></span> <button id="best" class="plain" hidden>最佳 Replay ↗</button
+          ><span class="hint" id="summaryTime"></span>
+        </div>
+        <div id="metrics"></div>
+        <div class="breakdown">
+          <div>
+            <small>完賽顆數分布</small>
+            <div id="histogram"></div>
+          </div>
+          <div>
+            <small>目標命中次數</small>
+            <div id="hits"></div>
+          </div>
+        </div>
+      </section>
       <section class="history">
         <div class="row">
           <h2>實戰紀錄</h2>
@@ -590,6 +841,11 @@
           <select aria-label="篩選紀錄" id="filter">
             <option value="all">全部紀錄</option>
             <option value="replay">有 Replay</option>
+            <option value="snapshots">有異常畫面</option>
+            <option value="finish">已完賽</option>
+            <option value="bound">Bound 淘汰</option>
+            <option value="operation">操作異常</option>
+            <option value="topout">頂出</option>
             <option value="stop">已中止</option>
           </select>
           <button class="plain" id="folder">開啟資料夾 ↗</button>
@@ -627,6 +883,23 @@
           <button id="cancel">取消</button><button id="save" class="right">儲存名稱</button>
         </div>
       </dialog>
+      <dialog id="scene">
+        <div class="row">
+          <h2>異常畫面</h2>
+          <button class="plain right" id="closeScene">關閉 ×</button>
+        </div>
+        <p id="sceneNote"></p>
+        <canvas
+          id="frame"
+          width="720"
+          height="812"
+          aria-label="可見盤面、Hold 與 Next-5 格心重建"
+        ></canvas>
+        <div class="row">
+          <button id="backFrame">‹</button><span id="sceneIndex"></span><button id="nextFrame">›</button>
+          <span class="grow"></span><small>依可見格心重建</small>
+        </div>
+      </dialog>
       <dialog id="detail">
         <div class="row">
           <h2>逐手紀錄</h2>
@@ -646,10 +919,14 @@
       'use strict'
       const $ = (id) => document.getElementById(id),
         call = (action, data) => window.desktop('__BRIDGE_KEY__', action, data)
-      let strategy = 'flux',
+      let strategy = document.querySelector('[data-s][aria-pressed="true"]').dataset.s,
         account = '',
         available = false,
+        retained = false,
         historyList = [],
+        stats = {},
+        batchStart = 0,
+        waitingUntil = 0,
         busy = false,
         started = 0,
         ended = false,
@@ -658,11 +935,79 @@
         finish: '已完賽',
         awaiting_replay: '待核對回放',
         bound: 'Bound 停損',
+        topout: '頂出',
+        operation: '操作異常',
+        preflight: '未開局',
         stop: '已中止',
         interrupted: '紀錄未結束',
         partial: '紀錄不完整',
       }
-      const names = { bc4: 'BC-4', flux: 'Flux', kite: 'Kite', tilt: 'Tilt' }
+      const names = {
+        bc4: 'BC-4',
+        flux: 'Flux',
+        kite: 'Kite',
+        tilt: 'Tilt',
+        wide: 'Wide',
+        pivot: 'Pivot',
+        wide_v2: 'V2 Wide',
+        convert: 'Convert',
+      }
+      for (const [id, name] of Object.entries(names)) $('scope').add(new Option(name, id))
+      const duration = (ms) =>
+        [Math.floor(ms / 3600000), Math.floor(ms / 60000) % 60, Math.floor(ms / 1000) % 60]
+          .map((n) => String(n).padStart(2, '0'))
+          .join(':')
+      function statistics() {
+        const s = stats[$('scope').value]
+        if (!s) return
+        $('summaryTime').textContent = '累計 ' + duration(s.runtimeMs)
+        $('best').hidden = !s.best?.replay
+        $('best').disabled = busy
+        $('best').onclick = () => call('replay', s.best.id).catch(error)
+        const metric = (name, value) => {
+          const div = document.createElement('div')
+          const label = document.createElement('small'),
+            num = document.createElement('b')
+          label.textContent = name
+          num.textContent = value
+          div.append(label, num)
+          return div
+        }
+        $('metrics').replaceChildren(
+          ...[
+            ['最佳顆數', s.best?.locked ?? '—'],
+            ['開局', s.starts],
+            ['完賽', s.finishes],
+            [s.combo ? 'Bound 淘汰（含 Combo ' + s.combo + '）' : 'Bound 淘汰', s.bound],
+            ['頂出', s.topout],
+            ['操作異常局', s.operation],
+            ['平均 PPS', s.pps.toFixed(2)],
+            ['開局 / 小時', s.startsPerHour.toFixed(1)],
+            ['完賽 / 小時', s.finishesPerHour.toFixed(2)],
+            ['重新規劃', s.recovered],
+            ['待核對', s.pending],
+            ['其他中止', s.stopped],
+          ].map((x) => metric(...x)),
+        )
+        $('hits').replaceChildren(...Object.entries(s.hits).map(([n, c]) => metric('≤ ' + n, c)))
+        const hist = $('histogram')
+        hist.replaceChildren()
+        const peak = Math.max(1, ...Object.values(s.histogram))
+        for (const [n, count] of Object.entries(s.histogram)) {
+          const bar = metric(n, count)
+          bar.className = 'bin'
+          const rect = document.createElement('i')
+          rect.style.height = Math.max(3, Math.round((50 * count) / peak)) + 'px'
+          bar.append(bar.lastChild, rect, bar.firstChild)
+          bar.title = n + ' 顆 · ' + count + ' 次'
+          hist.append(bar)
+        }
+        if (!s.finishes) hist.textContent = '尚無已確認完賽。'
+      }
+      $('scope').onchange = () => {
+        statistics()
+        draw()
+      }
       function message(text, error = false) {
         $('message').textContent = text
         $('message').className = error ? 'error' : ''
@@ -676,26 +1021,49 @@
         )
       }
       function renderMode() {
-        const warn = strategy !== 'flux' || $('bound').checked || +$('pps').value !== 2
-        $('note').textContent =
-          strategy === 'bc4'
-            ? '決策較慢，實機未驗證，可能超時停機。'
-            : warn
-              ? '這組設定尚未實機驗證。'
-              : '已有 2 PPS 上限的完賽紀錄。'
-        $('note').classList.toggle('warning', warn)
+        const notes = {
+          bc4: '決策較慢，實機未驗證，可能超時停機。',
+          wide: '已有 167 顆實戰紀錄。新版重開流程已通過離線測試。',
+          pivot: '已通過離線驗證，尚未連線驗收。',
+          wide_v2: '已實測 Bound，尚待實機完賽驗收。',
+          convert: '中盤決策較慢。已實測 Bound，尚待實機完賽驗收。',
+        }
+        $('note').textContent = notes[strategy] ?? '速度為上限。異常時會先核對可見盤面。'
+        $('note').classList.toggle('warning', ['pivot', 'bc4'].includes(strategy))
         $('limit').disabled = !$('bound').checked
-        $('start').disabled =
-          busy || !account || !available || !$('consent').checked || !$('settings').checkValidity()
+        const mode = $('mode').value
+        const many = mode !== 'single'
+        $('attempts').hidden = $('attempts').disabled = mode !== 'batch'
+        $('limit').min = many ? 100 : 1
+        $('multi').hidden = !many
+        $('minutes').hidden = $('minutes').disabled = $('unit').hidden = mode !== 'time'
+        $('target').disabled = !many || !$('stopGoal').checked
+        $('reloadOnce').disabled = $('restartRate').disabled = $('finishRate').disabled = !many
+        $('seriesHint').textContent = many
+          ? mode === 'time'
+            ? '時間到後完成當局，不再開局。'
+            : '沿用分頁按 F4。完賽後仍可繼續。'
+          : '自動核對專用帳號，只跑一局。'
+        $('start').textContent =
+          mode === 'batch'
+            ? '開始連跑'
+            : mode === 'time'
+              ? '開始計時挑戰'
+              : many
+                ? '開始持續挑戰'
+                : '啟動一局'
+        $('start').disabled = busy || !account || !available || !$('settings').checkValidity()
       }
       function setBusy(v) {
         busy = v
         $('controls').disabled = v
+        $('parked').hidden = v || !retained
         $('start').hidden = v
         $('stop').hidden = !v
         $('stop').disabled = false
-        $('login').disabled = v
+        for (const id of ['login', 'verify', 'check']) $(id).disabled = v
         $('folder').disabled = v
+        $('best').disabled = v
         document.body.classList.toggle('live', v)
         for (const b of $('list').querySelectorAll('button')) b.disabled = v
         renderMode()
@@ -705,10 +1073,17 @@
         const mode = $('filter').value
         const rows = historyList.filter(
           (s) =>
-            mode === 'all' ||
-            (mode === 'replay' ? s.replay : ['stop', 'interrupted', 'partial'].includes(s.status)),
+            ($('scope').value === 'all' || $('scope').value === s.strategy) &&
+            (mode === 'all' ||
+              (mode === 'snapshots'
+                ? s.snapshots > 0
+                : mode === 'replay'
+                  ? s.replay
+                  : mode === 'stop'
+                    ? ['preflight', 'stop', 'interrupted', 'partial'].includes(s.status)
+                    : mode === (s.review ? 'finish' : s.status))),
         )
-        $('count').textContent = rows.length + ' 局'
+        $('count').textContent = rows.length + ' 筆'
         $('empty').hidden = !!rows.length
         $('empty').textContent =
           mode === 'all' ? '尚無實戰紀錄。每局的逐手日誌會自動儲存在本機。' : '沒有符合的紀錄。'
@@ -719,7 +1094,7 @@
           for (const t of [
             label,
             names[s.strategy] || '—',
-            s.review ? '回放已核對' : statusText[s.status] || '未知',
+            s.review ? '回放已核對' : s.combo ? 'Combo 停損' : statusText[s.status] || '未知',
             (s.review ? 100 : s.cleared) + ' / 100',
             s.review?.locked ?? s.locked,
             (s.review?.pps ?? s.pps)?.toFixed?.(2) || '—',
@@ -737,15 +1112,20 @@
             .filter(Boolean)
             .join(' · ')
           const files = document.createElement('td')
-          for (const action of s.replay ? ['details', 'replay'] : ['details']) {
+          const actions = ['details']
+          if (s.snapshots > 0) actions.push('snapshots')
+          if (s.replay) actions.push('replay')
+          for (const action of actions) {
             const b = document.createElement('button')
-            b.textContent = action === 'details' ? '逐手日誌' : 'Replay ↗'
+            b.textContent =
+              action === 'details' ? '逐手日誌' : action === 'snapshots' ? '異常畫面' : 'Replay ↗'
             if (action === 'replay') b.className = 'play'
             b.disabled = busy
             b.onclick = () =>
               call(action, s.id)
                 .then((result) => {
                   if (action === 'replay') message('請先關閉回放視窗再啟動遊戲。')
+                  else if (action === 'snapshots') showFrames(result)
                   else details(result)
                 })
                 .catch(error)
@@ -755,13 +1135,54 @@
           $('list').append(tr)
         }
       }
+      function showFrames({ frames, reason }) {
+        if (!frames.length) return message('這筆紀錄沒有可用的格心。', true)
+        const ctx = $('frame').getContext('2d')
+        const drawCells = (values, x, y, w, size) => {
+          values.forEach((s, j) => {
+            const [r, g, b, a] = String(s).split(',').map(Number)
+            ctx.fillStyle = a ? 'rgba(' + [r, g, b, a / 255].join(',') + ')' : '#17201f'
+            ctx.fillRect(x + (j % w) * size, y + Math.floor(j / w) * size, size - 2, size - 2)
+          })
+        }
+        const show = (i) => {
+          const f = frames[i]
+          $('sceneNote').textContent =
+            '第 ' +
+            f.turn +
+            ' 手 · ' +
+            (f.ms / 1000).toFixed(2) +
+            ' 秒 · ' +
+            (f.key || '') +
+            ' ' +
+            (f.reason || reason || '最後取樣')
+          ctx.fillStyle = '#0b100f'
+          ctx.fillRect(0, 0, 720, 812)
+          ctx.font = 'bold 22px sans-serif'
+          ctx.fillStyle = '#bbed80'
+          ctx.fillText('HOLD', 26, 40)
+          ctx.fillText('NEXT 5', 560, 40)
+          ctx.fillText('剩餘 ' + (f.remaining ?? '—') + ' 行', 182, 40)
+          drawCells(f.hold, 26, 66, 4, 33)
+          drawCells(f.board, 180, 66, 10, 36)
+          drawCells(f.next, 560, 66, 4, 33)
+          $('backFrame').disabled = i === 0
+          $('nextFrame').disabled = i === frames.length - 1
+          $('sceneIndex').textContent = i + 1 + ' / ' + frames.length
+          $('backFrame').onclick = () => show(i - 1)
+          $('nextFrame').onclick = () => show(i + 1)
+        }
+        show(0)
+        $('closeScene').onclick = () => $('scene').close()
+        $('scene').showModal()
+      }
       function details({ entry: s, turns }) {
         $('detailMeta').textContent = [
           names[s.strategy],
           s.cap + ' PPS',
           'Bound ' + (s.bound ?? '關閉'),
           s.keys + ' 次輸入意圖',
-          s.review ? '已核對回放 ' + s.review.time : '',
+          s.review ? '已核對回放 ' + s.review.time : s.resultTime ? '結算時間 ' + s.resultTime : '',
           s.reason,
         ]
           .filter(Boolean)
@@ -806,15 +1227,72 @@
       function displayAccount() {
         $('profile').textContent = account || '尚未設定'
         $('login').textContent = account ? '專用登入 ↗' : '設定帳號'
+        $('verify').hidden = $('check').hidden = !account
         if (!account) message('請先在右上角設定已獲授權的專用帳號。')
-        if (!available) message('缺少原生決策程式。請執行 build.ps1 或解壓完整 Windows 版。', true)
+        if (!available)
+          message('缺少決策程式或畫面取樣器。請執行 build.ps1 或解壓對應的完整 Windows 版。', true)
         renderMode()
       }
+      let defaults, saved, revision = 0
+      function applySettings(values) {
+        saved = { ...values }
+        strategy = values.strategy
+        for (const b of document.querySelectorAll('[data-s]'))
+          b.setAttribute('aria-pressed', b.dataset.s === strategy)
+        for (const [key, value] of Object.entries(values)) {
+          if (key === 'strategy') continue
+          if (key === 'frequency') $(key).open = value
+          else if (typeof value === 'boolean') $(key).checked = value
+          else $(key).value = value
+        }
+        $('slider').value = values.pps
+        renderMode()
+      }
+      async function remember(reset = false) {
+        if (!defaults) return
+        const values = { ...saved, strategy }
+        for (const key of Object.keys(defaults)) {
+          if (key === 'strategy') continue
+          const el = $(key)
+          if (key === 'frequency') values[key] = el.open
+          else if (el.type === 'checkbox') values[key] = el.checked
+          else if (el.type !== 'number') values[key] = el.value
+          else if (el.validity.valid && Number.isFinite(el.valueAsNumber)) values[key] = el.valueAsNumber
+        }
+        if (!reset && JSON.stringify(values) === JSON.stringify(saved)) return
+        saved = values
+        const id = ++revision
+        $('savedSettings').textContent = '儲存中'
+        try {
+          await call('preferences', values)
+          if (revision === id) $('savedSettings').textContent = reset ? '已恢復' : '已儲存'
+        } catch {
+          if (revision === id) $('savedSettings').textContent = '儲存失敗'
+        }
+      }
+      $('resetSettings').onclick = () => {
+        if (busy || !defaults) return
+        applySettings(defaults)
+        statistics()
+        draw()
+        remember(true)
+      }
+      $('settings').addEventListener('input', () => remember())
+      $('frequency').addEventListener('toggle', () => remember())
+      for (const id of ['filter', 'scope']) $(id).addEventListener('change', () => remember())
       async function refresh() {
         const data = await call('init')
+        if (!defaults) {
+          defaults = data.defaults
+          applySettings(data.preferences)
+        }
         account = data.account
         available = data.ready
+        retained = !!data.retained
+        $('parked').hidden = busy || !retained
         historyList = data.history
+        stats = data.stats
+        statistics()
         displayAccount()
         draw()
       }
@@ -834,11 +1312,79 @@
       }
       setInterval(() => {
         if (started) clock(performance.now() - started)
+        if (batchStart) $('sessionTime').textContent = '本批 ' + duration(performance.now() - batchStart)
+        if (waitingUntil)
+          message(
+            '頻率保護中，約 ' +
+              Math.max(0, Math.ceil((waitingUntil - performance.now()) / 1000)) +
+              ' 秒後重開。Esc 可停止。',
+          )
       }, 100)
       window.receive = (e) => {
         switch (e.event) {
+          case 'window_closed':
+            retained = false
+            $('parked').hidden = true
+            break
+          case 'session':
+            waitingUntil = 0
+            ended = claimed = false
+            started = 0
+            clock(0)
+            progress(0)
+            $('locked').textContent = $('keys').textContent = '0'
+            $('rate').textContent = $('latency').textContent = '—'
+            $('attempt').textContent =
+              typeof e.attempts === 'string'
+                ? '第 ' + e.index + ' 局'
+                : e.index + ' / ' + e.attempts + ' 局'
+            if (e.index > 1) {
+              $('state').textContent = '準備重開'
+              message('沿用專用視窗，等待新局倒數。')
+            }
+            break
+          case 'series':
+            if (e.status === 'waiting') {
+              waitingUntil = performance.now() + e.delay
+              $('state').textContent = '等待重開'
+            } else {
+              waitingUntil = 0
+              message(e.reason, true)
+            }
+            break
+          case 'saved':
+            historyList = historyList.filter((row) => row.id !== e.record.id)
+            historyList.unshift(e.record)
+            stats = e.stats
+            statistics()
+            draw()
+            break
+          case 'recovery':
+            message('已確認方塊位置，改走能抵達原落點的路徑。')
+            break
+          case 'profile':
+            $('state').textContent = '網站驗證'
+            message(e.reason)
+            break
+          case 'reload':
+            $('state').textContent = '重整中'
+            message('F4 後未能同步，沿用專用分頁重整。本批不會再次重整。')
+            break
+          case 'focus_wait':
+            $('state').textContent = '等待遊戲視窗'
+            message('請在 6 秒內點一下遊戲視窗上方的空白標題列。請勿點盤面。')
+            break
+          case 'reuse':
+            $('state').textContent = '準備新局'
+            message('已核對原本的專用分頁，準備以 F4 開新局。')
+            break
+          case 'settling':
+            $('state').textContent = '等待結算'
+            message('正在核對上一局的完賽或最佳紀錄提示。')
+            break
           case 'start':
             $('state').textContent = '等待開場'
+            message('帳號已核對。請保持遊戲視窗在前景。')
             break
           case 'opening':
             $('state').textContent = '進行中'
@@ -866,10 +1412,18 @@
             started = 0
             $('state').textContent = statusText[e.status]
             if (e.keys != null) $('keys').textContent = e.keys
+            if (e.status === 'finish') {
+              progress(100)
+              $('locked').textContent = e.locked
+              if (Number.isFinite(e.pps)) $('rate').textContent = e.pps.toFixed(2)
+            }
             message(
-              e.status === 'bound'
-                ? '已無法達成顆數目標，未重開。'
-                : '已停止送鍵，正在查找官方 Replay。',
+              e.reason ||
+                (e.status === 'bound'
+                  ? e.combo ? 'Combo 已證明本局無法達成顆數目標。' : '非 O 方塊供應不足，已停損。'
+                  : claimed
+                    ? '已儲存本局官方 Replay。'
+                    : '本局已結束。'),
             )
             break
           case 'replay':
@@ -877,21 +1431,23 @@
             message('已保存官方 Replay 連結。請在實戰紀錄中核對播放。')
             break
           case 'stop':
+            waitingUntil = 0
             ended = true
             started = 0
             $('state').textContent = '已中止'
             message(e.reason === 'emergency stop' ? '已緊急停止。' : e.reason, true)
             break
           case 'ended':
+            batchStart = waitingUntil = 0
             started = 0
-            $('consent').checked = false
+            retained = !!e.retained
             setBusy(false)
             if (!ended) {
               $('state').textContent = '已中止'
               message('程序已結束，請查看本機日誌。', true)
             } else if (!claimed && ['已完賽', '待核對回放'].includes($('state').textContent))
               message('未找到官方連結，請在站方紀錄核對。', true)
-            refresh().catch(error)
+            if (!e.current) refresh().catch(error)
             break
         }
       }
@@ -901,6 +1457,7 @@
           for (const other of document.querySelectorAll('[data-s]'))
             other.setAttribute('aria-pressed', other === b)
           renderMode()
+          remember()
         }
       $('slider').oninput = () => {
         $('pps').value = $('slider').value
@@ -910,14 +1467,65 @@
         $('slider').value = $('pps').value
         renderMode()
       }
-      for (const id of ['bound', 'limit', 'consent']) $(id).oninput = renderMode
+      for (const id of [
+        'bound',
+        'limit',
+        'attempts',
+        'mode',
+        'target',
+        'stopGoal',
+        'minutes',
+        'restartRate',
+        'finishRate',
+      ])
+        $(id).oninput = renderMode
       $('filter').onchange = draw
       $('folder').onclick = () => call('folder').catch(error)
-      $('login').onclick = () => {
-        if (!account) return $('setup').showModal()
-        call('login')
-          .then(() => message('完成登入後請關閉專用 Chrome，再開始單局。'))
-          .catch(error)
+      $('release').onclick = async () => {
+        if (busy) return
+        setBusy(true)
+        try {
+          await call('release')
+          retained = false
+          message('專用遊戲視窗已關閉。登入設定與歷史紀錄已保留。')
+        } catch (e) {
+          error(e)
+        } finally {
+          setBusy(false)
+        }
+      }
+      for (const id of ['login', 'verify']) {
+        $(id).onclick = () => {
+          if (!account) return $('setup').showModal()
+          renderMode()
+          call(id)
+            .then(() =>
+              message(
+                id === 'login'
+                  ? '親自登入後請關閉專用 Chrome，再按「只檢查帳號」。'
+                  : '請在一般 Chrome 親自完成驗證。看到 Hidden account 後，關閉專用視窗，再按「只檢查帳號」。',
+              ),
+            )
+            .catch(error)
+        }
+      }
+      $('check').onclick = async () => {
+        if (busy || !account) return
+        setBusy(true)
+        $('state').textContent = '核對帳號'
+        $('stop').textContent = '取消檢查'
+        message('只檢查登入與 Hidden account，完成後會關閉專用視窗，不會開局。')
+        try {
+          await call('check')
+          $('state').textContent = '帳號已核對'
+          message('已確認專用隱藏帳號，未開局。啟動一局時會重新核對。')
+        } catch (e) {
+          $('state').textContent = '未開局'
+          error(e)
+        } finally {
+          $('stop').textContent = '■　緊急停止'
+          setBusy(false)
+        }
       }
       $('cancel').onclick = () => $('setup').close()
       $('save').onclick = async () => {
@@ -931,15 +1539,30 @@
           $('setup').close()
         }
       }
-      $('settings').onsubmit = async (e) => {
+      $('settings').onsubmit = (e) => e.preventDefault()
+      $('start').onclick = async (e) => {
         e.preventDefault()
         if (busy || $('start').disabled) return
         const data = {
           strategy,
           pps: +$('pps').value,
           bound: $('bound').checked ? +$('limit').value : null,
-          confirmed: $('consent').checked,
+          confirmed: true,
+          attempts:
+            $('mode').value === 'time'
+              ? 'time'
+              : $('mode').value === 'goal'
+                ? 'goal'
+                : $('mode').value === 'batch'
+                  ? +$('attempts').value
+                  : 1,
+          minutes: $('mode').value === 'time' ? +$('minutes').value : null,
+          target: $('target').disabled ? null : +$('target').value,
+          rate: $('restartRate').disabled ? 6 : +$('restartRate').value,
+          finishRate: $('finishRate').disabled ? 6 : +$('finishRate').value,
+          reloadOnce: !$('reloadOnce').disabled && $('reloadOnce').checked,
         }
+        batchStart = performance.now()
         setBusy(true)
         ended = false
         claimed = false
@@ -948,12 +1571,18 @@
         progress(0)
         $('locked').textContent = $('keys').textContent = '0'
         $('rate').textContent = $('latency').textContent = '—'
-        $('state').textContent = '核對帳號'
-        message('正在確認 Hidden account 與私人房，請保持遊戲視窗在前景。')
+        waitingUntil = 0
+        $('attempt').textContent = '—'
+        $('state').textContent = retained ? '核對專用分頁' : '核對帳號'
+        message(
+          retained
+            ? '正在核對專用分頁並初始化新挑戰。'
+            : '正在確認 Hidden account 與私人房，請保持遊戲視窗在前景。',
+        )
         try {
           await call('start', data)
         } catch (e) {
-          $('consent').checked = false
+          batchStart = 0
           setBusy(false)
           $('state').textContent = '已中止'
           error(e)

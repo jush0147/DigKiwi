@@ -4,6 +4,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { History, exact, rules, startObservation, publicBoard, tbpMove } from './protocol.mjs'
 import { afterHold, plan, predict } from './physics.mjs'
 import { Pace } from './safety.mjs'
+import { validBoundStop } from './series.mjs'
 
 // One session per process. No input may be queued behind an outstanding decision.
 // This is the consumer of a proposed host interface, not a Jstris network client.
@@ -31,6 +32,7 @@ export class Session {
     this.log = log
     this.clock = clock
     this.wait = wait
+    this.canvas = canvas
     this.pace = new Pace(pps, clock.now())
   }
   get done() {
@@ -38,6 +40,19 @@ export class Session {
   }
   get phase() {
     return this.#phase
+  }
+  repair(sent, pose, suffix) {
+    assert(this.canvas && this.#phase === 'play' && this.#pending, 'no pending canvas input')
+    assert(
+      isDeepStrictEqual(sent, this.#pending.inputs.slice(0, sent.length)) && !sent.includes('HD'),
+      'repair prefix',
+    )
+    assert(suffix.length && !suffix.includes('Hold'), 'invalid repair')
+    const inputs = [...sent, ...suffix]
+    const landing = plan(this.#obs, { ...this.#decision, inputs }, pose, sent.length)
+    assert(isDeepStrictEqual(tbpMove(landing), this.#pending.action), 'repair changed landing')
+    this.#pending.inputs = inputs
+    return inputs
   }
   close(reason = 'stopped') {
     if (this.done) return
@@ -75,7 +90,7 @@ export class Session {
         const o = startObservation(m)
         this.#history.accept(o, this.#previous)
         this.#obs = o
-        this.pace.confirm(this.clock.now())
+        if (!this.canvas) this.pace.confirm(this.clock.now())
         this.log('spawn', { actual: o })
         this.#phase = 'suggest'
         return
@@ -91,12 +106,11 @@ export class Session {
         const decision_ms = this.clock.now() - t
         this.log('decision', { turn: m.turn, decision_ms, decision: d })
         if (d.action === 'stop') {
-          assert(
-            this.bound !== null && Number.isInteger(d.upper) && d.upper >= 0 && d.upper < o.remaining,
-            'invalid stop',
-          )
+          assert(validBoundStop(this.bound, o, d), 'invalid stop')
           this.close('bound')
-          return { type: 'suggestion', turn: m.turn, moves: [], reason: 'bound', upper: d.upper }
+          const stop = { type: 'suggestion', turn: m.turn, moves: [], reason: 'bound', upper: d.upper }
+          if (d.combo) stop.combo = { target: d.combo.target, supply_upper: d.combo.supply_upper }
+          return stop
         }
         const landing = plan(o, d)
         this.#decision = d
@@ -106,10 +120,14 @@ export class Session {
         // At most two new previews are revealed by a lock after an empty Hold.
         this.#pending = { ...prediction, hold: q.hold, known: q.queue, action, inputs: d.inputs }
         const signal = this.#abort.signal
-        while (this.pace.wait(this.clock.now()) > 0)
-          await this.wait(Math.ceil(this.pace.wait(this.clock.now())), undefined, { signal })
+        // The Canvas executor can position while the drop interval elapses.
+        // A structured host owns its inputs, so keep its original suggestion gate.
+        if (!this.canvas) {
+          while (this.pace.wait(this.clock.now()) > 0)
+            await this.wait(Math.ceil(this.pace.wait(this.clock.now())), undefined, { signal })
+          this.pace.check(this.clock.now())
+        }
         signal.throwIfAborted()
-        this.pace.check(this.clock.now())
         this.#phase = 'play'
         const result = { type: 'suggestion', turn: m.turn, moves: [action], inputs: d.inputs }
         this.log('suggestion', { ...result, elapsed_ms: this.clock.now() - t })

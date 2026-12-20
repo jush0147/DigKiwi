@@ -47,6 +47,9 @@ function setup() {
   put(randomUUID(), null, true)
   const services = {
     dir,
+    check: async () => {
+      throw Error('Unexpected profile check')
+    },
     open: (...args) => {
       opened.push(args)
       return true
@@ -63,7 +66,7 @@ function setup() {
   return { services, commands, launched, opened, id }
 }
 test('explicitly armed single-game arguments, four strategies, PPS and Bound validation', () => {
-  for (const strategy of ['bc4', 'flux', 'kite', 'tilt'])
+  for (const strategy of ['bc4', 'flux', 'kite', 'tilt', 'wide', 'pivot', 'wide_v2', 'convert'])
     for (const pps of [0.25, 2, 4]) {
       assert.deepEqual(launchArgs({ ...options, strategy, pps }), [
         '--one-confirmed-game',
@@ -128,6 +131,48 @@ test('history ignores simulations and untrusted replay links and never launches 
     ['log', join(services.dir, id + '.jsonl')],
   ])
 })
+test('manual profile is pinned, preflight never plays and cancellation excludes concurrent starts', async () => {
+  const { services, opened, launched } = setup()
+  const desk = new Desk({
+    ...services,
+    check: (name, signal) =>
+      new Promise((resolve) => {
+        assert.equal(name, 'offline')
+        signal.addEventListener('abort', () => resolve(true))
+      }),
+  })
+  await assert.rejects(desk.dispatch('verify'))
+  await assert.rejects(desk.dispatch('check'))
+  await desk.dispatch('profile', 'offline')
+  await desk.dispatch('verify', 'https://untrusted.example/')
+  assert.deepEqual(opened, [['verify', 'offline']])
+  for (const action of ['stop', 'close']) {
+    const pending = desk.dispatch('check')
+    assert(desk.active)
+    for (const other of ['login', 'verify', 'check', 'start'])
+      await assert.rejects(desk.dispatch(other, options))
+    desk[action]()
+    await assert.rejects(pending, /取消檢查/)
+    assert(!desk.active)
+  }
+  assert.equal(launched.length, 0)
+  assert.equal(desk.records().length, 2)
+})
+test('a profile stop before start differs from a zero-key attempt after start', () => {
+  const { services } = setup()
+  const desk = new Desk(services)
+  for (const entered of [false, true]) {
+    const id = randomUUID()
+    const events = [
+      { event: 'session', offline: false, id },
+      { event: 'profile', status: 'challenge' },
+      ...(entered ? [{ event: 'start' }] : []),
+      { event: 'stop', reason: 'test' },
+    ]
+    writeFileSync(join(services.dir, id + '.jsonl'), events.map((e) => JSON.stringify(e)).join('\n'))
+    assert.equal(desk.records().find((e) => e.id === id).status, entered ? 'stop' : 'preflight')
+  }
+})
 test('a review is displayed only for the exact unchanged log and replay', () => {
   const { services, id } = setup(),
     desk = new Desk(services)
@@ -152,6 +197,16 @@ test('a review is displayed only for the exact unchanged log and replay', () => 
 })
 test('offline Chrome launcher: configure, filter, open, live stats, emergency and disarm', async () => {
   const { services, opened, commands, launched } = setup()
+  let checks = 0
+  services.check = async (name, signal, notify) => {
+    assert.equal(name, 'offline')
+    if (++checks === 1) throw Error('Cloudflare 驗證未通過。請按「人工驗證」。')
+    if (checks === 2) {
+      notify({ status: 'challenge', reason: '等待網站驗證' })
+      await new Promise((resolve) => signal.addEventListener('abort', resolve))
+    }
+    return true
+  }
   const { ctx, page, desk } = await launcher({ headless: !process.env.DIGKIWI_WINDOW_TEST, services })
   try {
     page.setDefaultTimeout(5000)
@@ -172,11 +227,56 @@ test('offline Chrome launcher: configure, filter, open, live stats, emergency an
     await page.click('.play')
     await page.waitForFunction(() => document.getElementById('message').textContent.includes('回放視窗'))
     assert.equal(opened.length, 1)
+    await page.selectOption('#mode', 'batch')
+    assert(!(await page.isChecked('#bound')))
+    assert(await page.isVisible('#attempts'))
+    await page.focus('#attempts')
+    await page.keyboard.press('Enter')
+    assert.equal(launched.length, 0)
+    await page.fill('#attempts', '1')
+    assert(await page.isDisabled('#start'))
+    await page.selectOption('#mode', 'goal')
+    assert(await page.isEnabled('#start'))
+    await page.selectOption('#mode', 'time')
+    assert(await page.isVisible('#minutes'))
+    await page.check('#stopGoal')
+    await page.fill('#target', '168')
+    assert.equal(await page.locator('[data-s][aria-pressed=true]').innerText(), 'V2 Wide')
+    for (const name of ['wide_v2', 'convert']) {
+      await page.click('[data-s=' + name + ']')
+      assert.equal(await page.locator('[data-s][aria-pressed=true]').getAttribute('data-s'), name)
+      assert.equal(await page.locator('#scope option[value=' + name + ']').count(), 1)
+      assert.match(await page.innerText('#note'), /尚待實機完賽驗收/)
+    }
+    await page.click('[data-s=wide]')
+    await page.click('[data-s=pivot]')
+    assert.equal(await page.locator('[data-s]').count(), 8)
+    await page.uncheck('#stopGoal')
+    await page.selectOption('#mode', 'single')
+    await page.click('#verify')
+    await page.waitForFunction(() =>
+      document.querySelector('#message').textContent.includes('Hidden account'),
+    )
+    assert.deepEqual(opened.at(-1), ['verify', 'offline'])
+    assert(await page.isEnabled('#start'))
+    await page.click('#check')
+    await page.waitForFunction(() =>
+      document.querySelector('#message').textContent.includes('Cloudflare'),
+    )
+    await page.click('#check')
+    await page.waitForFunction(() => document.querySelector('#state').textContent === '網站驗證')
+    assert(await page.isDisabled('#verify'))
+    assert.equal(await page.innerText('#stop'), '取消檢查')
+    await page.keyboard.press('Escape')
+    await page.waitForFunction(() => document.querySelector('#message').textContent.includes('取消檢查'))
+    await page.click('#check')
+    await page.waitForFunction(() => document.querySelector('#state').textContent === '帳號已核對')
+    assert(await page.isEnabled('#start'))
+    assert.equal(launched.length, 0)
     await page.click('[data-s=kite]')
     await page.fill('#pps', '1.75')
     await page.check('#bound')
     await page.fill('#limit', '165')
-    await page.check('#consent')
     assert(await page.isEnabled('#start'))
     await page.click('#start')
     await page.waitForSelector('#stop')
@@ -212,9 +312,23 @@ test('offline Chrome launcher: configure, filter, open, live stats, emergency an
     child.emit('message', { event: 'stop', reason: 'emergency stop' })
     child.emit('exit', 1)
     await page.waitForSelector('#start')
-    assert(await page.isDisabled('#start'))
+    assert(await page.isEnabled('#start'))
     assert(!desk.active)
     assert.equal(launched.length, 1)
+    await page.selectOption('#mode', 'batch')
+    await page.fill('#attempts', '3')
+    await page.click('#start')
+    await page.waitForSelector('#stop')
+    assert.deepEqual(launched[1].args.slice(0, 2), ['--attempts', '3'])
+    assert(launched[1].args.includes('--reload-once'))
+    launched[1].child.emit('message', { event: 'session', index: 2, attempts: 3 })
+    await page.waitForFunction(() => document.getElementById('attempt').textContent === '2 / 3 局')
+    if (process.env.DIGKIWI_BATCH_PREVIEW)
+      await page.screenshot({ path: process.env.DIGKIWI_BATCH_PREVIEW, fullPage: true })
+    assert.equal(await page.innerText('#locked'), '0')
+    launched[1].child.emit('message', { event: 'game', status: 'bound', remaining: 12, attempts: 3 })
+    launched[1].child.emit('exit', 0)
+    await page.waitForSelector('#start')
     for (const width of [920, 720, 390]) {
       await page.setViewportSize({ width, height: 610 })
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))

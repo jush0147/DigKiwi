@@ -7,6 +7,37 @@ import { cells, move, plan, spawn, drop, predict, afterHold } from './physics.mj
 import { decode, palette, readSpawn, track, terminalRows } from './vision.mjs'
 import { race } from './controller.mjs'
 
+test('split board and preview renders after Hold or HD get one guarded reread without a second key', async () => {
+  for (const key of ['Hold', 'HD'])
+    for (const persistent of [true, false]) {
+      const io = fixture(),
+        send = io.send,
+        read = io.read
+      let stale
+      io.recover = true
+      io.send = async (...args) => {
+        const actual = await send(...args)
+        if (args[0] !== key) return actual
+        stale = args[1]
+        return stale
+      }
+      io.read = async () => (persistent && stale ? stale : read())
+      const game = race(
+        io,
+        { decide: async (o) => (o.locked ? { action: 'stop', upper: 0 } : first), stop() {} },
+        draw(opening),
+        { pps: 4, bound: 175 },
+      )
+      if (persistent)
+        await assert.rejects(
+          game,
+          /Hold mismatch|post-lock queue|line counter|garbage count|unexpected active/,
+        )
+      else assert.equal((await game).locked, 1)
+      assert.equal(io.events.filter((e) => e.type === 'input' && e.key === key).length, 1)
+      assert.equal(io.events.filter((e) => e.type === 'resample').length, 1)
+    }
+})
 const turns = execFileSync(
   binary('play'),
   ['--strategy', 'flux', '--uniform', '--seed', '15818451016100473251', '--trace'],
@@ -95,6 +126,7 @@ function draw(o, p = spawn(o.rows, o.current), hold = o.hold, next = o.next) {
   return decode({ board, hold: preview(hold, 4), next: next.flatMap((v) => preview(v, 3)) }, o.remaining)
 }
 function fixture(fault = '', trace = turns) {
+  let current = draw(trace[0].observation)
   let time = 0,
     i = 0,
     q = trace[0].observation.next,
@@ -108,10 +140,10 @@ function fixture(fault = '', trace = turns) {
     guard: async () => {
       if (fault === 'blur') throw Error('blur')
     },
-    read: async () => draw(trace[i].observation),
+    read: async () => current,
     send: async (key, before, pose, target, rows, last) => {
       const o = trace[i].observation
-      time += fault === 'ground' && i === 18 ? 138 : 17
+      time += fault === 'ground' && i === 18 ? (key === 'CCW' ? 300 : 80) : 17
       if (fault === 'miss') return before
       if (key === 'HD') {
         i++
@@ -119,7 +151,7 @@ function fixture(fault = '', trace = turns) {
         const next = trace[i].observation
         q = next.next
         held = false
-        const f = draw(next)
+        const f = (current = draw(next))
         if (fault === 'garbage') f.rows[4] ^= 8
         if (fault === 'counter') f.remaining++
         if (fault === 'queue') f.next[0] = 'I'
@@ -130,7 +162,7 @@ function fixture(fault = '', trace = turns) {
         held = true
         if (!o.hold) q = [...q.slice(1), trace[i + 1].observation.next[3]]
       }
-      return draw(o, target, held ? o.current : o.hold, q)
+      return (current = draw(o, target, held ? o.current : o.hold, q))
     },
     log: (type, event) => log.push({ type, ...event }),
     events: log,
@@ -250,6 +282,45 @@ test('complete rendered 159-piece trace via real JSON Lines process, all 729 inp
     bot.stop()
   }
 })
+test('missed floor rotations after instant drop are rerouted through a full recorded Flux game', async () => {
+  const io = fixture(),
+    send = io.send
+  io.recover = true
+  const missed = new Set()
+  io.send = async (...args) => {
+    const { turn, key } = io.events.at(-1)
+    const inputs = turns[turn].decision.inputs
+    if (
+      ['CW', 'CCW'].includes(key) &&
+      inputs.includes('SD') &&
+      io.events.filter((e) => e.type === 'input' && e.turn === turn).at(-2)?.key === 'SD' &&
+      !missed.has(turn)
+    ) {
+      missed.add(turn)
+      await io.sleep(85)
+      throw Error('no visual acknowledgement for ' + key)
+    }
+    return send(...args)
+  }
+  const result = await race(
+    io,
+    {
+      decide: async (o) => structuredClone(turns[o.locked].decision),
+      stop() {},
+    },
+    draw(opening),
+    { pps: 4 },
+  )
+  assert.deepEqual([...missed], [14, 25, 76, 147, 158])
+  assert.equal(result.locked, 159)
+  assert.equal(result.status, 'finish')
+  assert.equal(io.events.filter((e) => e.type === 'recovery').length, 5)
+  assert.deepEqual(
+    io.events.filter((e) => e.type === 'request').map((e) => e.observation),
+    turns.map((t) => t.observation),
+  )
+  assert.equal(io.events.filter((e) => e.type === 'input' && e.key === 'HD').length, 159)
+})
 test('allow-list rejects other fields, malformed masks, bag symbols and extra previews', () => {
   for (const other of [
     { seed: '123' },
@@ -292,6 +363,84 @@ test('Bound via native process, no restart', async () => {
   } finally {
     bot.stop()
   }
+})
+test('visible missed shift and transient pixels are re-observed, keeping the original landing', async () => {
+  for (const reason of ['no visual acknowledgement for Left', 'unsupported pixel 172,12,44,255']) {
+    const io = fixture(),
+      send = io.send
+    let fault = true
+    io.recover = true
+    io.send = async (...args) => {
+      if (fault && args[0] === 'Left') {
+        fault = false
+        if (reason.startsWith('unsupported')) await send(...args)
+        throw Error(reason)
+      }
+      return send(...args)
+    }
+    const bot = { decide: async (o) => (o.locked ? { action: 'stop', upper: 0 } : first), stop() {} }
+    const result = await race(io, bot, draw(opening), { pps: 4, bound: 175 })
+    assert.equal(result.locked, 1)
+    assert.equal(io.events.filter((e) => e.type === 'recovery').length, 1)
+    assert.deepEqual(io.events.find((e) => e.type === 'lock').actual, turns[1].observation)
+    assert.equal(io.events.filter((e) => e.key === 'HD').length, 1)
+  }
+})
+test('late HD and Hold use a fresh confirmed frame, never a duplicate key', async () => {
+  for (const key of ['HD', 'Hold']) {
+    const io = fixture(),
+      send = io.send
+    io.recover = true
+    io.send = async (...args) => {
+      const frame = await send(...args)
+      if (args[0] === key) throw Error('late visual acknowledgement')
+      return frame
+    }
+    const result = await race(
+      io,
+      { decide: async (o) => (o.locked ? { action: 'stop', upper: 0 } : first), stop() {} },
+      draw(opening),
+      { pps: 4, bound: 175 },
+    )
+    assert.equal(result.locked, 1)
+    assert.equal(io.events.filter((e) => e.type === 'input' && e.key === key).length, 1)
+  }
+})
+test('recovery cannot change Hold, accept a corrupted board, retry forever or swallow focus loss', async () => {
+  for (const kind of ['hold', 'board', 'repeat', 'focus']) {
+    const io = fixture(),
+      send = io.send,
+      read = io.read
+    io.recover = true
+    let lost = false
+    io.send = async (...args) => {
+      if (args[0] !== 'Left') return send(...args)
+      lost = true
+      throw Error('no visual acknowledgement for Left')
+    }
+    io.read = async () => {
+      const f = structuredClone(await read())
+      if (lost && kind === 'hold') f.hold = 'L'
+      if (lost && kind === 'board') f.rows[2] ^= 4
+      if (lost && kind === 'focus') throw Error('lost game focus')
+      return f
+    }
+    await assert.rejects(
+      race(io, { decide: async () => first, stop() {} }, draw(opening), { pps: 4 }),
+      /unconfirmed position|no safe route|lost game focus/,
+    )
+    assert(io.events.filter((e) => e.type === 'recovery').length <= 2)
+    assert(!io.events.some((e) => e.key === 'HD'))
+  }
+})
+test('a Bound decision on a changed preview cannot authorize another attempt', async () => {
+  const io = fixture()
+  io.read = async () => ({ ...draw(opening), next: [] })
+  await assert.rejects(
+    race(io, engine('flux', 1), draw(opening), { pps: 4, bound: 1 }),
+    /Bound queue changed/,
+  )
+  assert(!io.events.some((e) => e.type === 'input'))
 })
 for (const fault of ['blur', 'miss', 'counter', 'garbage', 'queue', 'hold']) {
   test('stop immediately on ' + fault, async () => {
