@@ -1,0 +1,14 @@
+{
+  "rows": 48150,
+  "inputs": 202,
+  "digest": "0f2123f9ae6b96b10780fa53b27c8f4c1a633a2bed398fab390e3513cfc3d4d2",
+  "sklearn": "1.8.0",
+  "validation": {
+    "n": 9581,
+    "mse": 1.10684015295822,
+    "constant": 1.488901255257866,
+    "auc12": 0.7574454442728891,
+    "auc13": 0.8026697338140962
+  },
+  "model": "9c4a009e4ccfaba5ef4f7217556e0758c15a3dcfba8c57b9fd0b73a6bf439149"
+}

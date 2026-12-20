@@ -67,13 +67,52 @@ impl Pilot {
     // holes are zero masks and cannot earn any extra digs in this feature.
     // Beam widths and scores are features, never a proof of impossibility.
     fn profile(&mut self, st: &State, width: usize) -> Option<Vec<i32>> {
+        self.prefix_profile(st, width, 6)
+    }
+
+    // Pre-reveal afterstate of a proposed lock. Only cap geometry and the
+    // chosen swap come from the checked input route. Unseen holes stay zero.
+    #[cfg(feature = "reserve-study")]
+    pub fn reserve_features(
+        &mut self,
+        o: &Observation,
+        swap: bool,
+        dig: usize,
+        cap: [u16; 6],
+    ) -> Option<Vec<i32>> {
+        let g = o.garbage_rows as usize;
+        if !(3..=9).contains(&g) || dig > 1 || cap.iter().any(|&r| r >= 1023) {
+            return None;
+        }
+        let mut st = State {
+            cap: 0,
+            q: [0; 7],
+            mask: o.bag_mask().ok()?,
+            g: g - dig,
+            h: [0; 20],
+        };
+        for row in cap.iter().rev() {
+            st.cap = (st.cap << 10) | u64::from(*row);
+        }
+        for j in 0..st.g {
+            st.h[j] = ROW ^ u64::from(o.rows[st.g - 1 - j]);
+        }
+        let held = o.hold?;
+        let hand = if swap { o.current } else { held };
+        for (j, c) in std::iter::once(hand).chain(o.next.iter().copied()).enumerate() {
+            st.q[j] = "IOTSZJL".find(c)? as u8;
+        }
+        self.prefix_profile(&st, 12, 5)
+    }
+
+    fn prefix_profile(&mut self, st: &State, width: usize, depth: usize) -> Option<Vec<i32>> {
         let mut x = Vec::with_capacity(150);
         let State { cap, q, h, g, mask } = *st;
         x.extend(board(cap, &h, q[0], &self.flux));
         x.push(g as i32);
         x.push(mask.count_ones() as i32);
         for c in 0..7 {
-            x.push(q.iter().position(|&p| p == c).map_or(8, |v| v as i32));
+            x.push(q[..=depth].iter().position(|&p| p == c).map_or(8, |v| v as i32));
             x.push(i32::from(mask & (1 << c) != 0));
         }
         for i in 0..7 {
@@ -99,7 +138,7 @@ impl Pilot {
             ..Default::default()
         }];
         let mut tmp = Vec::new();
-        for t in 1..=6 {
+        for t in 1..=depth {
             self.work.layer(
                 &self.flux,
                 &layer,

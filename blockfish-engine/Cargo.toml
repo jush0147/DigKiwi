@@ -59,6 +59,7 @@ strata-study = ["prism-study"]
 strata-audit = ["strata-study"]
 strata-grid = ["strata-audit"]
 strata-bag-audit = ["strata-audit"]
+reserve-study = ["strata-study"]
 relay-study = ["pivotal-study"]
 ledge-study = ["reach-study"]
 ledge-audit = ["ledge-study"]
@@ -353,3 +354,13 @@ required-features = ["strata-study"]
 [[example]]
 name = "strata_probe"
 required-features = ["strata-audit"]
+
+[[example]]
+name = "reserve_combo"
+path = "../research/reserve/combo/bench.rs"
+required-features = ["decision"]
+
+[[example]]
+name = "reserve_features"
+path = "../research/reserve/features.rs"
+required-features = ["reserve-study"]
