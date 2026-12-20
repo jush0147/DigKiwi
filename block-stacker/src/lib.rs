@@ -2,7 +2,7 @@ mod ruleset;
 mod stacker;
 
 #[allow(unused)]
-mod random;
+pub mod random;
 
 /// One of `"ILJSZTO"`
 pub type PieceType = char;

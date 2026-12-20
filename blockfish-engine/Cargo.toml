@@ -287,3 +287,11 @@ required-features = ["pivotal-audit"]
 [[example]]
 name = "paired_eval_4p"
 required-features = ["pivotal-study", "block-stacker", "zero-profile"]
+
+[[example]]
+name = "fp_probe"
+required-features = ["block-stacker", "convert-study", "zero-profile"]
+
+[[example]]
+name = "train_rich"
+required-features = ["block-stacker", "convert-study"]

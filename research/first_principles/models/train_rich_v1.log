@@ -1,0 +1,16 @@
+=== FVI Round 0 (steps=40000x4, width=48, block=6, gamma=0.96) ===
+  collected 319802 mirrored samples in 44.9s | avg_digs/6p = 2.6512 (226.31 pieces/100L)
+    epoch  1/12 | rmse=795.3
+    epoch 12/12 | rmse=708.2
+  saved research/first_principles/models/rich_v1.txt.r0
+=== FVI Round 1 (steps=40000x4, width=64, block=6, gamma=0.97) ===
+  collected 302578 mirrored samples in 159.3s | avg_digs/6p = 2.6018 (230.61 pieces/100L)
+    epoch  1/14 | rmse=667.1
+    epoch 14/14 | rmse=1113.0
+  saved research/first_principles/models/rich_v1.txt.r1
+=== FVI Round 2 (steps=45000x4, width=96, block=6, gamma=0.975) ===
+  collected 329600 mirrored samples in 163.3s | avg_digs/6p = 2.7419 (218.83 pieces/100L)
+    epoch  1/16 | rmse=634.5
+    epoch 16/16 | rmse=794.8
+  saved research/first_principles/models/rich_v1.txt.r2
+=== FVI Round 3 (steps=45000x4, width=128, block=8, gamma=0.97) ===

@@ -3,6 +3,10 @@
 #[cfg(feature = "convert-study")]
 mod convert;
 #[cfg(feature = "convert-study")]
+pub mod fp;
+#[cfg(feature = "convert-study")]
+pub mod rich;
+#[cfg(feature = "convert-study")]
 mod reach;
 #[cfg(feature = "pivotal-study")]
 mod pivotal;

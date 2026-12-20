@@ -1,0 +1,25 @@
+=== FVI Round 0 (steps=50000x4, width=48, block=6, gamma=0.95) ===
+  collected 399788 mirrored samples in 53.0s | avg_digs/6p = 2.6673 (224.94 pieces/100L)
+    epoch  1/16 | lr=0.00100 | rmse=823.3
+    epoch  9/16 | lr=0.00033 | rmse=718.7
+    epoch 16/16 | lr=0.00021 | rmse=716.8
+  saved research/first_principles/models/fast_v2.txt.r0
+=== FVI Round 1 (steps=50000x4, width=64, block=6, gamma=0.96) ===
+  collected 394476 mirrored samples in 104.7s | avg_digs/6p = 2.7733 (216.35 pieces/100L)
+    epoch  1/18 | lr=0.00080 | rmse=675.4
+    epoch 10/18 | lr=0.00025 | rmse=681.8
+    epoch 18/18 | lr=0.00015 | rmse=680.8
+  saved research/first_principles/models/fast_v2.txt.r1
+=== FVI Round 2 (steps=55000x4, width=96, block=6, gamma=0.965) ===
+  collected 435556 mirrored samples in 161.7s | avg_digs/6p = 2.7919 (214.91 pieces/100L)
+    epoch  1/20 | lr=0.00070 | rmse=676.4
+    epoch 11/20 | lr=0.00020 | rmse=674.7
+    epoch 20/20 | lr=0.00012 | rmse=674.6
+  saved research/first_principles/models/fast_v2.txt.r2
+=== FVI Round 3 (steps=60000x4, width=128, block=6, gamma=0.97) ===
+  collected 474912 mirrored samples in 234.1s | avg_digs/6p = 2.8033 (214.03 pieces/100L)
+    epoch  1/22 | lr=0.00060 | rmse=668.2
+    epoch 12/22 | lr=0.00016 | rmse=671.3
+    epoch 22/22 | lr=0.00010 | rmse=671.1
+  saved research/first_principles/models/fast_v2.txt.r3
+Saved final FluxV2Eval weights to research/first_principles/models/fast_v2.txt

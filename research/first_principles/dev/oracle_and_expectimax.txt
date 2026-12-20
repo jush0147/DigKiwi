@@ -1,0 +1,3 @@
+oracle_pieces_only | n=32 | mean=178.28 ± 3.35 | best=170 med=178 max=184 | <=175: 6 <=170: 1 <=165: 0 <=159: 0 | d159=88.06 | cpu=12.95s/g | fb=  0 to=0 | wall=107.2s
+oracle_holes_only  | n=32 | mean=182.84 ± 5.57 | best=173 med=183 max=197 | <=175: 4 <=170: 0 <=165: 0 <=159: 0 | d159=86.03 | cpu= 6.88s/g | fb=  0 to=0 | wall=56.2s
+expectimax_k3_64   | n=64 | mean=184.62 ± 4.30 | best=175 med=184 max=196 | <=175: 1 <=170: 0 <=165: 0 <=159: 0 | d159=85.08 | cpu=12.18s/g | fb=  0 to=0 | wall=200.7s
