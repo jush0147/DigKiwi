@@ -166,7 +166,7 @@ impl Pilot {
         Some([v[0], v[2], v[4]])
     }
 
-    fn chance(
+    pub(super) fn chance(
         &mut self,
         s: &Snapshot,
         ctx: GameContext,

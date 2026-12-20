@@ -1,0 +1,402 @@
+{
+  "rows": 824,
+  "valid": 824,
+  "scales": [
+    250,
+    50000,
+    10000,
+    65000,
+    500,
+    15000,
+    15000,
+    300,
+    180
+  ],
+  "coef": [
+    29,
+    143,
+    55,
+    40,
+    38,
+    32,
+    101,
+    167,
+    231
+  ],
+  "cut": 100000,
+  "weights_sha256": "f22fbc8d97b3988281e5dd2703d1ff67d2f55932df2893a5472cb085424f6872",
+  "fit_positions": {
+    "starts": 252,
+    "sources": {
+      "4": 148,
+      "7": 53,
+      "2": 44,
+      "5": 19,
+      "3": 36,
+      "1": 22,
+      "6": 23
+    },
+    "flux": {
+      "positions": 756,
+      "offered": 130,
+      "swaps": 16,
+      "improved": 2,
+      "hurt": 4,
+      "flat_swaps": 10,
+      "best_gain": 33,
+      "realized": -3,
+      "utility_delta": -1,
+      "ge12": {
+        "before": 178,
+        "after": 177,
+        "gained": 1,
+        "lost": 2,
+        "available": 7
+      },
+      "ge13": {
+        "before": 53,
+        "after": 54,
+        "gained": 1,
+        "lost": 0,
+        "available": 2
+      }
+    },
+    "short": {
+      "positions": 756,
+      "offered": 156,
+      "swaps": 19,
+      "improved": 3,
+      "hurt": 5,
+      "flat_swaps": 11,
+      "best_gain": 41,
+      "realized": -3,
+      "utility_delta": -1,
+      "ge12": {
+        "before": 178,
+        "after": 177,
+        "gained": 1,
+        "lost": 2,
+        "available": 8
+      },
+      "ge13": {
+        "before": 53,
+        "after": 54,
+        "gained": 1,
+        "lost": 0,
+        "available": 3
+      }
+    },
+    "runner_up": {
+      "positions": 756,
+      "offered": 243,
+      "swaps": 34,
+      "improved": 6,
+      "hurt": 4,
+      "flat_swaps": 24,
+      "best_gain": 36,
+      "realized": 3,
+      "utility_delta": 9,
+      "ge12": {
+        "before": 178,
+        "after": 179,
+        "gained": 2,
+        "lost": 1,
+        "available": 6
+      },
+      "ge13": {
+        "before": 53,
+        "after": 54,
+        "gained": 1,
+        "lost": 0,
+        "available": 1
+      }
+    },
+    "all": {
+      "positions": 756,
+      "offered": 308,
+      "swaps": 38,
+      "improved": 7,
+      "hurt": 6,
+      "flat_swaps": 25,
+      "best_gain": 64,
+      "realized": 1,
+      "utility_delta": 5,
+      "ge12": {
+        "before": 178,
+        "after": 178,
+        "gained": 2,
+        "lost": 2,
+        "available": 10
+      },
+      "ge13": {
+        "before": 53,
+        "after": 54,
+        "gained": 1,
+        "lost": 0,
+        "available": 3
+      }
+    },
+    "convert": {
+      "positions": 756,
+      "offered": 121,
+      "swaps": 15,
+      "improved": 1,
+      "hurt": 8,
+      "flat_swaps": 6,
+      "best_gain": 27,
+      "realized": -15,
+      "utility_delta": -21,
+      "ge12": {
+        "before": 178,
+        "after": 175,
+        "gained": 0,
+        "lost": 3,
+        "available": 4
+      },
+      "ge13": {
+        "before": 53,
+        "after": 53,
+        "gained": 0,
+        "lost": 0,
+        "available": 1
+      }
+    },
+    "always": {
+      "positions": 756,
+      "offered": 308,
+      "swaps": 308,
+      "improved": 50,
+      "hurt": 79,
+      "flat_swaps": 179,
+      "best_gain": 64,
+      "realized": -52,
+      "utility_delta": -86,
+      "ge12": {
+        "before": 178,
+        "after": 169,
+        "gained": 10,
+        "lost": 19,
+        "available": 10
+      },
+      "ge13": {
+        "before": 53,
+        "after": 49,
+        "gained": 3,
+        "lost": 7,
+        "available": 3
+      }
+    },
+    "oracle": {
+      "positions": 756,
+      "offered": 308,
+      "swaps": 51,
+      "improved": 51,
+      "hurt": 0,
+      "flat_swaps": 0,
+      "best_gain": 64,
+      "realized": 64,
+      "utility_delta": 96,
+      "ge12": {
+        "before": 178,
+        "after": 188,
+        "gained": 10,
+        "lost": 0,
+        "available": 10
+      },
+      "ge13": {
+        "before": 53,
+        "after": 56,
+        "gained": 3,
+        "lost": 0,
+        "available": 3
+      }
+    }
+  },
+  "transfer": {
+    "starts": 120,
+    "sources": {
+      "4": 68,
+      "1": 14,
+      "3": 26,
+      "6": 15,
+      "7": 22,
+      "2": 15,
+      "5": 15
+    },
+    "flux": {
+      "positions": 360,
+      "offered": 77,
+      "swaps": 2,
+      "improved": 0,
+      "hurt": 0,
+      "flat_swaps": 2,
+      "best_gain": 27,
+      "realized": 0,
+      "utility_delta": 0,
+      "ge12": {
+        "before": 79,
+        "after": 79,
+        "gained": 0,
+        "lost": 0,
+        "available": 6
+      },
+      "ge13": {
+        "before": 23,
+        "after": 23,
+        "gained": 0,
+        "lost": 0,
+        "available": 2
+      }
+    },
+    "short": {
+      "positions": 360,
+      "offered": 78,
+      "swaps": 3,
+      "improved": 0,
+      "hurt": 0,
+      "flat_swaps": 3,
+      "best_gain": 24,
+      "realized": 0,
+      "utility_delta": 0,
+      "ge12": {
+        "before": 79,
+        "after": 79,
+        "gained": 0,
+        "lost": 0,
+        "available": 5
+      },
+      "ge13": {
+        "before": 23,
+        "after": 23,
+        "gained": 0,
+        "lost": 0,
+        "available": 1
+      }
+    },
+    "runner_up": {
+      "positions": 360,
+      "offered": 120,
+      "swaps": 10,
+      "improved": 1,
+      "hurt": 0,
+      "flat_swaps": 9,
+      "best_gain": 38,
+      "realized": 2,
+      "utility_delta": 2,
+      "ge12": {
+        "before": 79,
+        "after": 79,
+        "gained": 0,
+        "lost": 0,
+        "available": 6
+      },
+      "ge13": {
+        "before": 23,
+        "after": 23,
+        "gained": 0,
+        "lost": 0,
+        "available": 1
+      }
+    },
+    "all": {
+      "positions": 360,
+      "offered": 148,
+      "swaps": 10,
+      "improved": 1,
+      "hurt": 0,
+      "flat_swaps": 9,
+      "best_gain": 50,
+      "realized": 2,
+      "utility_delta": 2,
+      "ge12": {
+        "before": 79,
+        "after": 79,
+        "gained": 0,
+        "lost": 0,
+        "available": 8
+      },
+      "ge13": {
+        "before": 23,
+        "after": 23,
+        "gained": 0,
+        "lost": 0,
+        "available": 2
+      }
+    },
+    "convert": {
+      "positions": 360,
+      "offered": 73,
+      "swaps": 16,
+      "improved": 4,
+      "hurt": 2,
+      "flat_swaps": 10,
+      "best_gain": 27,
+      "realized": 5,
+      "utility_delta": 9,
+      "ge12": {
+        "before": 79,
+        "after": 79,
+        "gained": 1,
+        "lost": 1,
+        "available": 6
+      },
+      "ge13": {
+        "before": 23,
+        "after": 24,
+        "gained": 1,
+        "lost": 0,
+        "available": 2
+      }
+    },
+    "always": {
+      "positions": 360,
+      "offered": 148,
+      "swaps": 148,
+      "improved": 30,
+      "hurt": 20,
+      "flat_swaps": 98,
+      "best_gain": 50,
+      "realized": 16,
+      "utility_delta": 28,
+      "ge12": {
+        "before": 79,
+        "after": 83,
+        "gained": 8,
+        "lost": 4,
+        "available": 8
+      },
+      "ge13": {
+        "before": 23,
+        "after": 24,
+        "gained": 2,
+        "lost": 1,
+        "available": 2
+      }
+    },
+    "oracle": {
+      "positions": 360,
+      "offered": 148,
+      "swaps": 34,
+      "improved": 34,
+      "hurt": 0,
+      "flat_swaps": 0,
+      "best_gain": 50,
+      "realized": 50,
+      "utility_delta": 74,
+      "ge12": {
+        "before": 79,
+        "after": 87,
+        "gained": 8,
+        "lost": 0,
+        "available": 8
+      },
+      "ge13": {
+        "before": 23,
+        "after": 25,
+        "gained": 2,
+        "lost": 0,
+        "available": 2
+      }
+    }
+  }
+}

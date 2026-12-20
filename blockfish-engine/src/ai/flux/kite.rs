@@ -8,6 +8,8 @@ mod pivotal;
 pub mod reach;
 #[cfg(feature = "relay-study")]
 mod relay;
+#[cfg(feature = "scout-study")]
+mod scout;
 #[cfg(feature = "slack-study")]
 mod shield;
 #[cfg(feature = "tail-study")]
@@ -166,6 +168,8 @@ pub struct Pilot {
     study: Option<Strategy>,
     #[cfg(feature = "pivotal-study")]
     pub(crate) allocation: [i32; 8],
+    #[cfg(feature = "scout-audit")]
+    pub(crate) offers: Vec<serde_json::Value>,
     #[cfg(feature = "pivotal-audit")]
     pub(crate) alternative: Option<Vec<Input>>,
 }
@@ -180,6 +184,8 @@ impl Pilot {
             study: None,
             #[cfg(feature = "pivotal-study")]
             allocation: [0; 8],
+            #[cfg(feature = "scout-audit")]
+            offers: Vec::new(),
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
             work: Scratch {
@@ -311,6 +317,8 @@ impl Pilot {
         #[cfg(feature = "convert-study")]
         let plan_kind = match plan_kind {
             Some(Strategy::Convert) => Some(Strategy::Wide),
+            #[cfg(feature = "scout-study")]
+            Some(Strategy::Scout) => Some(Strategy::Wide),
             other => other,
         };
         #[cfg(all(feature = "slack-study", not(feature = "reach-study")))]
@@ -400,6 +408,8 @@ impl Pilot {
             }
         }
         let mut scores = [0i64; 128];
+        #[cfg(feature = "scout-study")]
+        let mut headroom = [0i32; 128];
         let mut available = 0u128;
         for x in &prefix {
             available |= x.roots
@@ -574,6 +584,10 @@ impl Pilot {
                         let idx = fresh.trailing_zeros() as usize;
                         fresh &= fresh - 1;
                         scores[idx] += weight * i64::from(credit);
+                        #[cfg(feature = "scout-study")]
+                        if self.study == Some(Strategy::Scout) && top - anchor < 500 {
+                            headroom[idx] += credit;
+                        }
                         if success {
                             finishes[idx] += 1
                         }
@@ -598,6 +612,23 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        #[cfg(feature = "scout-study")]
+        if self.study == Some(Strategy::Scout)
+            && (8..120).contains(&locks)
+            && s.hold.is_some()
+            && g >= 3
+            && rem > 20
+            && !order.is_empty()
+        {
+            // No synthetic draw or hole from the Wide search may be passed
+            // back to the independent short generator.
+            if let Some(route) = self.scout(
+                ai, s, ctx, locks, cap, &holes[..g], &q[..n], &first, &order,
+                1 + samples * (100 + PRIOR), &headroom, prefix[0].cost,
+            ) {
+                return Some(route);
+            }
+        }
         #[cfg(feature = "relay-study")]
         if self.study == Some(Strategy::Relay)
             && s.hold.is_some()

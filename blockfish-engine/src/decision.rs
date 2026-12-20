@@ -28,6 +28,8 @@ pub enum Strategy {
     Reach,
     #[cfg(feature = "convert-study")]
     Convert,
+    #[cfg(feature = "scout-study")]
+    Scout,
     #[cfg(feature = "relay-study")]
     Relay,
     #[cfg(feature = "carry-study")]
@@ -78,6 +80,8 @@ impl FromStr for Strategy {
             "reach" => Ok(Self::Reach),
             #[cfg(feature = "convert-study")]
             "convert" => Ok(Self::Convert),
+            #[cfg(feature = "scout-study")]
+            "scout" => Ok(Self::Scout),
             #[cfg(feature = "relay-study")]
             "relay" => Ok(Self::Relay),
             #[cfg(feature = "carry-study")]
@@ -321,10 +325,17 @@ impl Engine {
         self.pilot.as_ref()?.alternative.as_deref()
     }
 
+    #[cfg(feature = "scout-audit")]
+    pub fn offers(&self) -> &[serde_json::Value] {
+        self.pilot.as_ref().map_or(&[], |p| p.offers.as_slice())
+    }
+
     pub fn decide(&mut self, obs: &Observation, bound: Option<Bound>) -> Result<Decision, Invalid> {
         #[cfg(feature = "pivotal-study")]
         if let Some(p) = &mut self.pilot {
             p.allocation = [0; 8];
+            #[cfg(feature = "scout-audit")]
+            p.offers.clear();
             #[cfg(feature = "pivotal-audit")]
             {
                 p.alternative = None;

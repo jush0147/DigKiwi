@@ -1,0 +1,19 @@
+{
+  "wide": {
+    "seed": "13273381061764516753",
+    "locks": 194
+  },
+  "convert": {
+    "seed": "6858310438429397249",
+    "locks": 189
+  },
+  "flux_v2": {
+    "seed": "15818451016100473251",
+    "locks": 159,
+    "keys": 731
+  },
+  "binaries": {
+    "digkiwi-play": "a9f7f634d39e2950281a6f85699f9d08d7d7b182160dfa978b2c0ed4e1e1cc07",
+    "digkiwi-decide": "fdcde9566bae070b505867ca32a120e431e70dcecd4b0dc1db5009555e101b1c"
+  }
+}
