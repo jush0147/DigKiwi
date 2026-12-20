@@ -31,6 +31,10 @@ fn board(cap: u64, h: &[u64], hand: u8, geom: &Search) -> [i32; 6] {
 impl Pilot {
     /// This offline entry point extracts exactly the features used at play.
     pub fn reach_features(&mut self, o: &Observation) -> Option<Vec<i32>> {
+        self.profile_observation(o, 64)
+    }
+
+    fn profile_observation(&mut self, o: &Observation, width: usize) -> Option<Vec<i32>> {
         let g = o.garbage_rows as usize;
         if !(3..=9).contains(&g) || o.rows[g + 6..].iter().any(|&r| r != 0) {
             return None;
@@ -51,13 +55,18 @@ impl Pilot {
         for (j, c) in [o.hold?, o.current].iter().chain(o.next.iter()).enumerate() {
             st.q[j] = "IOTSZJL".find(*c)? as u8;
         }
-        self.profile(&st)
+        self.profile(&st, width)
+    }
+
+    #[cfg(feature = "strata-study")]
+    pub fn strata_features(&mut self, o: &Observation) -> Option<Vec<i32>> {
+        self.profile_observation(o, 12)
     }
 
     // At most six locks, all seven source pieces already visible. Unknown
     // holes are zero masks and cannot earn any extra digs in this feature.
     // Beam widths and scores are features, never a proof of impossibility.
-    fn profile(&mut self, st: &State) -> Option<Vec<i32>> {
+    fn profile(&mut self, st: &State, width: usize) -> Option<Vec<i32>> {
         let mut x = Vec::with_capacity(150);
         let State { cap, q, h, g, mask } = *st;
         x.extend(board(cap, &h, q[0], &self.flux));
@@ -99,7 +108,7 @@ impl Pilot {
                 q[t],
                 100,
                 t,
-                64,
+                width,
                 &mut Vec::new(),
                 true,
                 true,
@@ -248,7 +257,7 @@ impl Pilot {
                     }
                 }
             }
-            let f = self.profile(&st)?;
+            let f = self.profile(&st, 64)?;
             let v = estimates(&f);
             for i in 0..2 {
                 values[i] += v[i];

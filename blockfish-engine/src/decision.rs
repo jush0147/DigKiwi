@@ -32,6 +32,12 @@ pub enum Strategy {
     Scout,
     #[cfg(feature = "prism-study")]
     Prism,
+    #[cfg(feature = "strata-study")]
+    Strata,
+    #[cfg(feature = "strata-study")]
+    StrataXL,
+    #[cfg(feature = "strata-study")]
+    Orbit,
     #[cfg(feature = "relay-study")]
     Relay,
     #[cfg(feature = "carry-study")]
@@ -86,6 +92,12 @@ impl FromStr for Strategy {
             "scout" => Ok(Self::Scout),
             #[cfg(feature = "prism-study")]
             "prism" => Ok(Self::Prism),
+            #[cfg(feature = "strata-study")]
+            "strata" => Ok(Self::Strata),
+            #[cfg(feature = "strata-study")]
+            "strataxl" => Ok(Self::StrataXL),
+            #[cfg(feature = "strata-study")]
+            "orbit" => Ok(Self::Orbit),
             #[cfg(feature = "relay-study")]
             "relay" => Ok(Self::Relay),
             #[cfg(feature = "carry-study")]
@@ -339,6 +351,11 @@ impl Engine {
         self.pilot.as_ref().map_or(&[], |p| p.prism_log.as_slice())
     }
 
+    #[cfg(feature = "strata-audit")]
+    pub fn strata_log(&self) -> &[serde_json::Value] {
+        self.pilot.as_ref().map_or(&[], |p| p.strata_log.as_slice())
+    }
+
     pub fn decide(&mut self, obs: &Observation, bound: Option<Bound>) -> Result<Decision, Invalid> {
         #[cfg(feature = "pivotal-study")]
         if let Some(p) = &mut self.pilot {
@@ -347,6 +364,8 @@ impl Engine {
             p.offers.clear();
             #[cfg(feature = "prism-audit")]
             p.prism_log.clear();
+            #[cfg(feature = "strata-audit")]
+            p.strata_log.clear();
             #[cfg(feature = "pivotal-audit")]
             {
                 p.alternative = None;

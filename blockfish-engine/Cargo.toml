@@ -55,6 +55,10 @@ scout-study = ["convert-study"]
 scout-audit = ["scout-study"]
 prism-study = ["convert-study", "relay-study"]
 prism-audit = ["prism-study"]
+strata-study = ["prism-study"]
+strata-audit = ["strata-study"]
+strata-grid = ["strata-audit"]
+strata-bag-audit = ["strata-audit"]
 relay-study = ["pivotal-study"]
 ledge-study = ["reach-study"]
 ledge-audit = ["ledge-study"]
@@ -341,3 +345,11 @@ required-features = ["reach-study", "split-study"]
 [[example]]
 name = "prism_probe"
 required-features = ["prism-audit"]
+
+[[example]]
+name = "strata_features"
+required-features = ["strata-study"]
+
+[[example]]
+name = "strata_probe"
+required-features = ["strata-audit"]

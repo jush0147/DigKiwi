@@ -10,7 +10,7 @@ const OVERLAP: i32 = 600;
 
 // Containment in thousandths of the smaller endpoint mass. An Item may
 // carry several root bits. It contributes at most once to each set.
-fn overlap(prefix: &[Item], a: usize, b: usize) -> i32 {
+pub(super) fn overlap(prefix: &[Item], a: usize, b: usize) -> i32 {
     let mut mass = [0i64; 3];
     for x in prefix {
         let weight = 700 - i64::from(x.cost - prefix[0].cost);

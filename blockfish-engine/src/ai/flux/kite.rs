@@ -6,6 +6,8 @@ mod convert;
 mod pivotal;
 #[cfg(feature = "prism-study")]
 mod prism;
+#[cfg(feature = "strata-study")]
+mod strata;
 #[cfg(feature = "reach-study")]
 pub mod reach;
 #[cfg(feature = "relay-study")]
@@ -174,6 +176,8 @@ pub struct Pilot {
     pub(crate) offers: Vec<serde_json::Value>,
     #[cfg(feature = "prism-audit")]
     pub(crate) prism_log: Vec<serde_json::Value>,
+    #[cfg(feature = "strata-audit")]
+    pub(crate) strata_log: Vec<serde_json::Value>,
     #[cfg(feature = "pivotal-audit")]
     pub(crate) alternative: Option<Vec<Input>>,
 }
@@ -192,6 +196,8 @@ impl Pilot {
             offers: Vec::new(),
             #[cfg(feature = "prism-audit")]
             prism_log: Vec::new(),
+            #[cfg(feature = "strata-audit")]
+            strata_log: Vec::new(),
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
             work: Scratch {
@@ -334,6 +340,8 @@ impl Pilot {
             Some(Strategy::Relay) => Some(Strategy::Wide),
             #[cfg(feature = "prism-study")]
             Some(Strategy::Prism) => Some(Strategy::Wide),
+            #[cfg(feature = "strata-study")]
+            Some(Strategy::Strata | Strategy::StrataXL | Strategy::Orbit) => Some(Strategy::Wide),
             other => other,
         };
         #[cfg(feature = "carry-study")]
@@ -478,6 +486,15 @@ impl Pilot {
                     q[j] = p.trailing_zeros() as u8;
                     m ^= 1 << q[j]
                 }
+                #[cfg(feature = "strata-study")]
+                if self.study == Some(Strategy::Orbit)
+                    && (3..=4).contains(&mask.count_ones())
+                    && horizon >= n
+                {
+                    // Consume exactly the stock RNG calls above. Keep the first
+                    // stratum, next bag and hole stream paired with V2 Wide.
+                    strata::balance(&mut q[n..=horizon], mask, i, cap ^ rem as u64);
+                }
                 // Jstris rounded ten-column weights, rejecting adjacent repeats.
                 for j in g..20 {
                     loop {
@@ -620,6 +637,27 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        #[cfg(feature = "strata-study")]
+        if matches!(self.study, Some(Strategy::Strata | Strategy::StrataXL))
+            && s.hold.is_some()
+            && rem >= 35
+            && g >= 3
+            && (8..=119).contains(&locks)
+            && order.len() >= 4
+            && samples > 0
+            && crate::decision::supply(
+                159 - locks,
+                s.hold.iter().chain(s.queue.iter()).map(|c| c.as_char()),
+                ctx.next_bag_mask?,
+            ) >= rem
+        {
+            if let Some(route) = self.strata(
+                ai, s, cap, &holes[..g], std::array::from_fn(|i| q[i]),
+                ctx.next_bag_mask?, rem, locks, &prefix, &first, &order, 1 + samples * (100 + PRIOR),
+            ) {
+                return Some(route);
+            }
+        }
         #[cfg(feature = "prism-study")]
         if self.study == Some(Strategy::Prism)
             && s.hold.is_some()
