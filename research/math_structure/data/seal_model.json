@@ -187,6 +187,100 @@
     },
     "games": 64
   },
+  "bc4": {
+    "n_events": 396,
+    "pred_total": 235.92,
+    "obs_immediate_seals": 68,
+    "pred_rate": 0.59576,
+    "obs_rate": 0.17172,
+    "ratio_obs_over_pred": 0.2882,
+    "z_score": -19.33,
+    "total_S_locks_after_dig": 85,
+    "S_locks_per_event": 0.2146,
+    "visible_next_hole_g_ge_2": {
+      "n": 396,
+      "pred_rate": 0.59576,
+      "obs_rate": 0.17172,
+      "ratio_obs_over_pred": 0.2882,
+      "z_score": -19.33
+    },
+    "hidden_next_hole_g_eq_1": {
+      "n": 0
+    },
+    "by_l1_pop": {
+      "0": {
+        "n": 2,
+        "pred_rate": 0.0,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": null,
+        "z_score": 0.0
+      },
+      "1": {
+        "n": 8,
+        "pred_rate": 0.0625,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": 0.0,
+        "z_score": -0.75
+      },
+      "2": {
+        "n": 11,
+        "pred_rate": 0.17914,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": 0.0,
+        "z_score": -1.56
+      },
+      "3": {
+        "n": 24,
+        "pred_rate": 0.26639,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": 0.0,
+        "z_score": -2.98
+      },
+      "4": {
+        "n": 42,
+        "pred_rate": 0.34559,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": 0.0,
+        "z_score": -4.76
+      },
+      "5": {
+        "n": 39,
+        "pred_rate": 0.46352,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": 0.0,
+        "z_score": -5.85
+      },
+      "6": {
+        "n": 65,
+        "pred_rate": 0.55656,
+        "obs_rate": 0.10769,
+        "ratio_obs_over_pred": 0.1935,
+        "z_score": -7.33
+      },
+      "7": {
+        "n": 69,
+        "pred_rate": 0.66416,
+        "obs_rate": 0.2029,
+        "ratio_obs_over_pred": 0.3055,
+        "z_score": -8.15
+      },
+      "8": {
+        "n": 71,
+        "pred_rate": 0.77045,
+        "obs_rate": 0.33803,
+        "ratio_obs_over_pred": 0.4387,
+        "z_score": -8.69
+      },
+      "9": {
+        "n": 65,
+        "pred_rate": 0.88863,
+        "obs_rate": 0.35385,
+        "ratio_obs_over_pred": 0.3982,
+        "z_score": -13.75
+      }
+    },
+    "games": 4
+  },
   "neon159": {
     "n_events": 99,
     "pred_total": 54.09,

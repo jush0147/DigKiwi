@@ -30,8 +30,8 @@
     "0": 57,
     "1": 7
   },
-  "w1_time_ms_mean": 68.43,
-  "w1_time_ms_total": 4379.81,
+  "w1_time_ms_mean": 81.03,
+  "w1_time_ms_total": 5186.22,
   "neon_159": {
     "seed": "neon159_15818451016100473251",
     "LB0": 116,
@@ -44,6 +44,6 @@
     "maxdigs_161": 139,
     "upper_161": "",
     "upper_minus_maxdigs": "",
-    "time_ms": 47.61
+    "time_ms": 48.14
   }
 }

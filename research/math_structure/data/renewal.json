@@ -428,6 +428,40 @@
         }
       ]
     },
+    "bc4": {
+      "games": 4,
+      "mean_renewals_per_game": 0.5,
+      "games_with_any_renewal": 2,
+      "games_ended_J_eq_0": 0,
+      "total_closed_segments": 2,
+      "zero_prep_segments": 0,
+      "min_segment_len": 43,
+      "max_segment_len": 132,
+      "mean_segment_len": 87.5,
+      "mean_segment_d_over_n": 0.5134,
+      "max_non_renewal_gap": 182,
+      "mean_longest_non_renewal_gap": 159.0,
+      "segment_length_hist": {
+        "43": 1,
+        "132": 1
+      },
+      "top_short_segments": [
+        {
+          "n": 43,
+          "d": 22,
+          "C": 15,
+          "lost": 0,
+          "d_over_n": 0.5116
+        },
+        {
+          "n": 132,
+          "d": 68,
+          "C": 46,
+          "lost": 0,
+          "d_over_n": 0.5152
+        }
+      ]
+    },
     "neon159": {
       "games": 1,
       "mean_renewals_per_game": 2.0,

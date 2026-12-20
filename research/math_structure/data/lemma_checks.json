@@ -1,6 +1,6 @@
 {
-  "games_checked": 129,
-  "total_locks_checked": 24172,
+  "games_checked": 133,
+  "total_locks_checked": 24909,
   "total_cells_lost": 0,
   "games_with_lost_cells": 0,
   "violation_totals": {
@@ -59,6 +59,16 @@
       "mean_o_locks": 26.172,
       "mean_non_o_nodig": 58.969,
       "mean_l1_clears": 54.203,
+      "mean_lost": 0.0
+    },
+    "bc4": {
+      "games": 4,
+      "mean_N": 184.25,
+      "mean_C": 62.75,
+      "mean_J": 9.5,
+      "mean_o_locks": 26.25,
+      "mean_non_o_nodig": 58.0,
+      "mean_l1_clears": 53.5,
       "mean_lost": 0.0
     }
   }

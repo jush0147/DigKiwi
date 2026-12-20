@@ -177,6 +177,95 @@
       }
     ]
   },
+  "bc4": {
+    "games": 4,
+    "mean_N": 184.25,
+    "mean_O": 26.25,
+    "mean_non_o_prep": 58.0,
+    "mean_S": 21.25,
+    "mean_T": 3.0,
+    "mean_V_fit": 30.25,
+    "mean_V_nofit": 3.5,
+    "share_of_prep": {
+      "S": 0.3664,
+      "T": 0.0517,
+      "V_fit": 0.5216,
+      "V_nofit": 0.0603
+    },
+    "mean_C": 62.75,
+    "mean_J": 9.5,
+    "mean_l1_before_dig": 6.17,
+    "mean_l1_before_sealed": 8.244,
+    "l1_before_dig_hist": [
+      3,
+      7,
+      15,
+      23,
+      46,
+      49,
+      51,
+      79,
+      69,
+      58
+    ],
+    "buckets_by_dug_20": [
+      {
+        "range": "0..19",
+        "mean_junk": 11.52,
+        "mean_l1_dig": 5.92,
+        "O": 21,
+        "S": 15,
+        "T": 2,
+        "V_fit": 22,
+        "V_nofit": 5,
+        "DIG": 80
+      },
+      {
+        "range": "20..39",
+        "mean_junk": 12.33,
+        "mean_l1_dig": 6.39,
+        "O": 23,
+        "S": 16,
+        "T": 4,
+        "V_fit": 34,
+        "V_nofit": 2,
+        "DIG": 80
+      },
+      {
+        "range": "40..59",
+        "mean_junk": 12.24,
+        "mean_l1_dig": 6.38,
+        "O": 20,
+        "S": 19,
+        "T": 4,
+        "V_fit": 18,
+        "V_nofit": 5,
+        "DIG": 80
+      },
+      {
+        "range": "60..79",
+        "mean_junk": 11.5,
+        "mean_l1_dig": 6.19,
+        "O": 22,
+        "S": 16,
+        "T": 2,
+        "V_fit": 28,
+        "V_nofit": 1,
+        "DIG": 80
+      },
+      {
+        "range": "80..99",
+        "mean_junk": 11.28,
+        "mean_l1_dig": 5.97,
+        "O": 19,
+        "S": 19,
+        "T": 0,
+        "V_fit": 19,
+        "V_nofit": 1,
+        "DIG": 80
+      }
+    ]
+  },
   "neon159": {
     "games": 1,
     "mean_N": 159.0,
