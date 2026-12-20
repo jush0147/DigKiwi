@@ -1,0 +1,15 @@
+[package]
+name = "cheese-extremum-check"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+block-stacker = { path = "../../block-stacker" }
+serde_json = "1"
+
+[[bin]]
+name = "check"
+path = "check.rs"

@@ -1,0 +1,9 @@
+alternating100.jsonl digs=100 locks=272 keys=1154 normal=98 left=8 peak=7
+alternating16.jsonl digs=16 locks=41 keys=173 normal=14 left=8 peak=7
+alternating44.jsonl digs=44 locks=118 keys=500 normal=42 left=8 peak=7
+best100.jsonl digs=100 locks=115 keys=495 normal=36 left=0 peak=3
+empty10.jsonl digs=10 locks=10 keys=46 normal=3 left=0 peak=3
+empty24.jsonl digs=24 locks=26 keys=117 normal=8 left=0 peak=3
+empty26.jsonl digs=26 locks=29 keys=130 normal=9 left=0 peak=3
+empty40.jsonl digs=40 locks=45 keys=197 normal=14 left=0 peak=3
+openings.tsv permutations=5040 accepted=4800 prefix_locks=65520 joined=5040
