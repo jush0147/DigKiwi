@@ -1,7 +1,7 @@
 # DigKiwi
 
-> **Offline CPU research** · [Convert on V2 (繁體中文)](research/convert/README.md) · [Reproduce in English](research/convert/REPRODUCE.md) · [Ledge study](research/ledge/README.md) · [Neon's kick audit](research/reach_audit/REPORT.md)
-> Convert compares two legal first actions under different continuation policies. On 96 new paired openings it reached 90 digs by piece 161 on 17 starts versus 10 for V2 Wide (paired p = 0.189). Neither finished within 161 pieces. The Windows release is unchanged.
+> **Offline CPU research** · [Sprint vs Flux and V2 Wide (繁體中文)](research/sprint3/README.md) · [Reproduce in English](research/sprint3/REPRODUCE.md) · [Carry](research/sub160/README.md) · [Relay](research/relay/README.md) · [Convert](research/convert/README.md)
+> The sub-160 study uses 120 fresh openings with the same piece and garbage streams for all three policies. All 360 games finished without screening or early stops. V2 Wide averaged 185.71 pieces, Sprint 189.78 and Flux 190.24. None reached 170 or fewer. The [protocol](research/sprint3/PLAN.md) and [draw](research/sprint3/results/draw.json) were committed before play. The Windows release is unchanged.
 
 **v0.3.0 for Windows x64** · [Download the launcher](https://github.com/jush0147/DigKiwi/releases/tag/v0.3.0) · [繁體中文使用指南](deploy/README.md) · [Independent review](deploy/AUDIT_REPORT.md) · [Release verification](deploy/VERIFICATION.md)
 
