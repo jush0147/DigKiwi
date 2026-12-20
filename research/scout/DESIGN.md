@@ -1,0 +1,11 @@
+# Scout development protocol
+
+Use **one common continuation** for every label. On each public board, compare the alternative first input with V2 Wide and then play 19 further moves of V2 Wide. The proxy utility of clearing d garbage lines in those 20 pieces is d + 2 I(d ≥ 12) + 4 I(d ≥ 13). This keeps a continuous signal around two near-record milestones. It does not measure sub-160 odds.
+
+Training uses the old 479 Convert contrasts and additional V2 Wide controls from Convert, Relay and Carry (252 starts). Take three slots per start as specified in collect.py, independent of results. Use the remaining 120 V2 Wide controls from Sprint3 only for a transfer diagnostic. All are old corpora. No position from Sprint3 may set weights, thresholds, features or candidate sources. Use a positive ridge fit with nine predetermined scaled contrasts, no intercept, shrinkage n/16 and a +0.10 margin. The primary learner uses the paired differences for every available contrast, including ties. Do not refit after transfer.
+
+Measure the available improvements and actual improvements for each source separately and for their capped union. Include all positions in denominators. Report the retrospective oracle with its foresight bias. Separately test whether one chosen change survives when the continuation is extended, holding the policy fixed.
+
+Candidates are executable inputs, not placements from a replay. Start with V2 Wide. Offer V2 Flux and a short known-piece beam with the Sprint schedule from lock 8 through 55 and width 96 thereafter. Also consider the second Wide proposal within a normalized gap of 180. Merge repeated inputs, retain at most two alternatives in that priority order. Fixed eligibility is locks 8–119 with Hold, visible garbage ≥3, remaining >20 and six-row compatible cap. Keep Wide in unsupported cases.
+
+Use the unchanged Convert extraction of seven differences plus two Wide signals, the vote deficit and total credit difference in worlds whose best score lies within 500 of the most favorable. Real hidden pieces, future holes, host RNG, clocks and player identifiers are excluded. Compare to both unchanged controls on prospective games. Commit code and weights before sampling.
