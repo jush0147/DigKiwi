@@ -673,7 +673,11 @@
         <form id="settings">
           <fieldset id="controls">
             <div>
-              <legend>策略</legend>
+              <div class="row">
+                <legend>策略</legend><span class="grow"></span>
+                <small id="savedSettings" role="status"></small>
+                <button type="button" id="resetSettings" class="plain">恢復預設</button>
+              </div>
               <div class="choices" role="group" aria-label="策略">
                 <button type="button" data-s="bc4" aria-pressed="false">BC-4</button>
                 <button type="button" data-s="flux" aria-pressed="false">Flux</button>
@@ -690,7 +694,7 @@
               <div class="row">
                 <label for="pps">速度上限 <small> PPS</small></label
                 ><span class="grow"></span
-                ><input type="number" id="pps" min="0.25" max="4" step="0.01" value="2" required />
+                ><input type="number" id="pps" min="0.25" max="4" step="0.01" value="4" required />
               </div>
               <input
                 type="range"
@@ -698,7 +702,7 @@
                 max="4"
                 step="0.01"
                 aria-label="調整速度上限"
-                value="2"
+                value="4"
                 id="slider"
               />
             </div>
@@ -1229,8 +1233,59 @@
           message('缺少決策程式或畫面取樣器。請執行 build.ps1 或解壓對應的完整 Windows 版。', true)
         renderMode()
       }
+      let defaults, saved, revision = 0
+      function applySettings(values) {
+        saved = { ...values }
+        strategy = values.strategy
+        for (const b of document.querySelectorAll('[data-s]'))
+          b.setAttribute('aria-pressed', b.dataset.s === strategy)
+        for (const [key, value] of Object.entries(values)) {
+          if (key === 'strategy') continue
+          if (key === 'frequency') $(key).open = value
+          else if (typeof value === 'boolean') $(key).checked = value
+          else $(key).value = value
+        }
+        $('slider').value = values.pps
+        renderMode()
+      }
+      async function remember(reset = false) {
+        if (!defaults) return
+        const values = { ...saved, strategy }
+        for (const key of Object.keys(defaults)) {
+          if (key === 'strategy') continue
+          const el = $(key)
+          if (key === 'frequency') values[key] = el.open
+          else if (el.type === 'checkbox') values[key] = el.checked
+          else if (el.type !== 'number') values[key] = el.value
+          else if (el.validity.valid && Number.isFinite(el.valueAsNumber)) values[key] = el.valueAsNumber
+        }
+        if (!reset && JSON.stringify(values) === JSON.stringify(saved)) return
+        saved = values
+        const id = ++revision
+        $('savedSettings').textContent = '儲存中'
+        try {
+          await call('preferences', values)
+          if (revision === id) $('savedSettings').textContent = reset ? '已恢復' : '已儲存'
+        } catch {
+          if (revision === id) $('savedSettings').textContent = '儲存失敗'
+        }
+      }
+      $('resetSettings').onclick = () => {
+        if (busy || !defaults) return
+        applySettings(defaults)
+        statistics()
+        draw()
+        remember(true)
+      }
+      $('settings').addEventListener('input', () => remember())
+      $('frequency').addEventListener('toggle', () => remember())
+      for (const id of ['filter', 'scope']) $(id).addEventListener('change', () => remember())
       async function refresh() {
         const data = await call('init')
+        if (!defaults) {
+          defaults = data.defaults
+          applySettings(data.preferences)
+        }
         account = data.account
         available = data.ready
         retained = !!data.retained
@@ -1315,6 +1370,10 @@
             $('state').textContent = '重整中'
             message('F4 後未能同步，沿用專用分頁重整。本批不會再次重整。')
             break
+          case 'focus_wait':
+            $('state').textContent = '等待遊戲視窗'
+            message('請在 6 秒內點一下遊戲視窗上方的空白標題列。請勿點盤面。')
+            break
           case 'reuse':
             $('state').textContent = '準備新局'
             message('已核對原本的專用分頁，準備以 F4 開新局。')
@@ -1398,6 +1457,7 @@
           for (const other of document.querySelectorAll('[data-s]'))
             other.setAttribute('aria-pressed', other === b)
           renderMode()
+          remember()
         }
       $('slider').oninput = () => {
         $('pps').value = $('slider').value

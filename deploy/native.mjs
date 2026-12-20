@@ -1,4 +1,6 @@
-import { spawn } from 'node:child_process'
+import { execFile, spawn } from 'node:child_process'
+import { promisify } from 'node:util'
+import { setTimeout as sleep } from 'node:timers/promises'
 import assert from 'node:assert/strict'
 import { isDeepStrictEqual } from 'node:util'
 import { binary } from './engine.mjs'
@@ -21,7 +23,7 @@ export function translated(a, b) {
   })
 }
 
-export async function windowsSampler(page, watcher, onShift = () => {}) {
+export async function chromePid(page) {
   const browser = page.context().browser()
   const client = await browser.newBrowserCDPSession()
   let pid
@@ -30,9 +32,39 @@ export async function windowsSampler(page, watcher, onShift = () => {}) {
     const { processInfo } = await client.send('SystemInfo.getProcessInfo')
     pid = processInfo.find((p) => p.type === 'browser')?.id
     assert(Number.isInteger(pid) && pid > 0)
+    return pid
   } finally {
     await client.detach()
   }
+}
+
+const run = promisify(execFile)
+export async function foreground(game, launcher, signal, activate = false, exe = binary('sample')) {
+  signal.throwIfAborted()
+  const mode = activate ? '--activate' : '--foreground'
+  const { stdout } = await run(exe, [mode, String(game), String(launcher)], {
+    windowsHide: true, timeout: 1500, signal,
+  })
+  return stdout.trim()
+}
+
+export async function focusGame(page, launcher, signal, notify, probe = foreground) {
+  const pid = await chromePid(page)
+  const status = await probe(pid, launcher, signal, true)
+  assert(['ready', 'waiting'].includes(status), '請確認專用遊戲視窗未最小化，並關閉其他專用視窗。')
+  if (status === 'waiting') notify()
+  const deadline = performance.now() + 6000
+  do {
+    await sleep(status === 'ready' ? 60 : 120, undefined, { signal })
+    const current = await probe(pid, launcher, signal, false)
+    if (current === 'ready') return
+    if (status === 'ready' || current !== 'waiting') break
+  } while (performance.now() < deadline)
+  throw Error('遊戲視窗未取得前景，未送出 F4。請再按啟動，依提示點遊戲視窗標題列。')
+}
+
+export async function windowsSampler(page, watcher, onShift = () => {}) {
+  const pid = await chromePid(page)
   let layout = await page.evaluate(geometry)
   let worker = bindGrid(page, pid, layout)
   const sample = async () => {

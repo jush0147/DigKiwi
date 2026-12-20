@@ -7,6 +7,7 @@ import { existsSync, writeSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash, randomUUID } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { controller } from './keyboard.mjs'
+import { focusGame } from './native.mjs'
 import { race } from './controller.mjs'
 import { binary, defaultStrategy, engine } from './engine.mjs'
 import { reserve } from './safety.mjs'
@@ -24,6 +25,8 @@ export async function runBatch(
     loadBrowser = () => import('./browser.mjs'),
     makeEngine = engine,
     makeController = controller,
+    launcherPid,
+    activate = focusGame,
     runRace = race,
     dir = logDir,
     safetyDir,
@@ -235,6 +238,9 @@ export async function runBatch(
           assert(method === 'F4', 'invalid reuse method')
           signal.throwIfAborted()
           io = await bind()
+          if (launcherPid !== undefined) {
+            await activate(page, launcherPid, signal, () => update('focus_wait', {}))
+          }
           await io.guard()
           log('reuse', { method })
           window.replays.remember(await visibleLinks(page))
@@ -409,12 +415,12 @@ async function main() {
     }
   }
   const launcher = process.connected && process.argv.length === 3 && process.argv[2] === '--launcher'
-  async function start(args) {
+  async function start(args, launcherPid) {
     if (active || closing) return
     const abort = (active = new AbortController())
     let code = 1
     try {
-      code = await runBatch(args, { window, abort, emit: send })
+      code = await runBatch(args, { window, abort, emit: send, launcherPid })
     } catch (e) {
       send({ event: 'stop', reason: '無法啟動挑戰或保存紀錄。' })
       console.error(e)
@@ -441,7 +447,8 @@ async function main() {
   process.on('message', (message) => {
     if (message === 'close') void shutdown()
     else if (message === 'stop') stop()
-    else if (message?.action === 'start' && Array.isArray(message.args)) void start(message.args)
+    else if (message?.action === 'start' && Array.isArray(message.args))
+      void start(message.args, message.launcherPid)
   })
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) await main()

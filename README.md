@@ -1,6 +1,6 @@
 # DigKiwi
 
-**Windows challenge branch** · [繁體中文操作指南](deploy/README.md) · [V2 Wide and Convert results](deploy/V2-WINDOWS.md) · [Earlier measurements](deploy/CHALLENGE.md). Build this checkout with `deploy/build.ps1`, then open `DigKiwi.cmd`. The launcher defaults to V2 Wide, 2 PPS and one game. Convert and all six earlier strategies are available with separate statistics. Both new strategies have offline reproductions and live Bound logs. Full live finishes remain unverified. These changes are separate from the archived v0.3.0 release below.
+**Windows challenge branch** · [繁體中文操作指南](deploy/README.md) · [V2 Wide and Convert results](deploy/V2-WINDOWS.md) · [Earlier measurements](deploy/CHALLENGE.md). Build this checkout with `deploy/build.ps1`, then open `DigKiwi.cmd`. The launcher defaults to V2 Wide, 4 PPS and one game. Convert and all six earlier strategies are available with separate statistics. Both new strategies have offline reproductions and live Bound logs. Full live finishes remain unverified. These changes are separate from the archived v0.3.0 release below.
 
 **v0.3.0 for Windows x64** · [Download the launcher](https://github.com/jush0147/DigKiwi/releases/tag/v0.3.0) · [繁體中文使用指南](deploy/README.md) · [Independent review](deploy/AUDIT_REPORT.md) · [Release verification](deploy/VERIFICATION.md)
 

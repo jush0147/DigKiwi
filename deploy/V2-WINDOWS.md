@@ -1,6 +1,6 @@
 # V2 Wide 與 Convert 的 Windows 驗證
 
-本版從 [658aef18](https://github.com/jush0147/DigKiwi/commit/658aef18) 的 Windows 控制台延伸，預設 **V2 Wide、2 PPS、單局、Bound 關閉**。原版 Wide 仍用 `wide`，V2 Wide 使用 `wide_v2`，Convert 使用 `convert`。三者分開統計。操作方式見[控制台指南](README.md)。
+本版從 [658aef18](https://github.com/jush0147/DigKiwi/commit/658aef18) 的 Windows 控制台延伸，預設 **V2 Wide、4 PPS、單局、Bound 關閉**。原版 Wide 仍用 `wide`，V2 Wide 使用 `wide_v2`，Convert 使用 `convert`。三者分開統計。操作方式見[控制台指南](README.md)。
 
 ## 研究依據
 

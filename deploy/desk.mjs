@@ -9,6 +9,7 @@ import { checkOnly, profileUrl } from './profile.mjs'
 import { policy } from './series.mjs'
 import { archive } from './stats.mjs'
 import { resultTime } from './transition.mjs'
+import { defaults, preferences } from './preferences.mjs'
 
 export function launchArgs(input) {
   assert(input?.confirmed === true, '請由控制台啟動挑戰。')
@@ -348,6 +349,7 @@ export class Desk {
     dir = logDir,
     launch,
     workerFactory = run,
+    launcherPid,
     open = openExternal,
     check = checkOnly,
     onUpdate = () => {},
@@ -355,6 +357,7 @@ export class Desk {
     this.dir = dir
     this.launch = launch
     this.workerFactory = workerFactory
+    this.launcherPid = launcherPid
     this.open = open
     this.check = check
     this.onUpdate = onUpdate
@@ -413,6 +416,7 @@ export class Desk {
       this.stop()
       return
     }
+    if (action === 'preferences') return preferences(this.dir, data)
     assert(!this.active, '請先停止目前對局。')
     const dir = this.dir
     if (action === 'release') {
@@ -423,6 +427,8 @@ export class Desk {
       const history = this.records()
       return {
         account: readAccount(dir),
+          preferences: preferences(dir),
+          defaults,
         retained: this.#retained,
         ready: existsSync(binary('decide')) && existsSync(binary('sample')),
         history,
@@ -546,7 +552,7 @@ export class Desk {
     child.once('error', onError)
     child.once('exit', onExit)
     if (child === this.#worker)
-      child.send({ action: 'start', args }, (err) => {
+      child.send({ action: 'start', args, launcherPid: this.launcherPid }, (err) => {
         if (err) onError(err)
       })
     return true

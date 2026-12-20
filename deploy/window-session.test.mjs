@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { GameWindow } from './window-session.mjs'
+import { focusGame } from './native.mjs'
 import { heldKeys } from './held-keys.mjs'
 import { runBatch } from './live.mjs'
 import { Desk, launchArgs } from './desk.mjs'
@@ -105,6 +106,42 @@ async function harness(onClosed) {
     },
   }
 }
+
+test('split window handoff precedes F4 and cannot steal focus back or reserve a failed start', async () => {
+  const h = await harness()
+  try {
+    assert.equal(await h.run(), 0)
+    const calls = []
+    const simulate = (...states) => ({
+      launcherPid: 123,
+      activate: (page, pid, signal, notify) =>
+        focusGame(page, pid, signal, notify, async (game, launcher, token, activate) => {
+          assert.equal(launcher, 123)
+          assert.equal(token, signal)
+          assert(game > 0)
+          calls.push(activate)
+          return states.shift()
+        }),
+    })
+    assert.equal(await h.run(simulate('blocked')), 1)
+    assert.equal(await h.run(simulate('ready', 'blocked')), 1)
+    const abort = new AbortController()
+    assert.equal(await h.run({
+      ...simulate('waiting', 'ready'),
+      abort,
+      emit: e => { if (e.event === 'focus_wait') abort.abort() },
+    }), 1)
+    assert(abort.signal.aborted)
+    assert.deepEqual(await h.page.evaluate(() => window.events), [])
+    assert.equal(JSON.parse(readFileSync(join(h.safetyDir, 'starts.json'))).starts.length, 1)
+    assert.equal(await h.run(simulate('waiting', 'ready')), 0)
+    assert.deepEqual(calls, [true, true, false, true, true, false])
+    assert.deepEqual(await h.page.evaluate(() => window.events), [['keydown','F4'],['keyup','F4']])
+    assert.deepEqual(h.counts(), [1, 1])
+  } finally {
+    await h.close()
+  }
+})
 
 test('cancel during dispatch releases only owned keys exactly once and blocks every later down', async () => {
   for (const key of ['KeyC', 'Space', 'ArrowDown', 'F4', 'ArrowLeft']) {
@@ -529,7 +566,7 @@ test('retained launcher supports changing strategy, fresh counters and explicit 
       commands.filter((c) => c.action === 'start').map((c) => c.args[c.args.indexOf('--strategy') + 1]),
       ['wide_v2', 'convert'],
     )
-    assert.deepEqual(commands[0].args, ['--one-confirmed-game', '--strategy', 'wide_v2', '--pps', '2'])
+    assert.deepEqual(commands[0].args, ['--one-confirmed-game', '--strategy', 'wide_v2', '--pps', '4'])
     assert.equal(readFileSync(join(dir, 'account.txt'), 'utf8'), 'offline')
   } finally {
     await app.ctx.close()

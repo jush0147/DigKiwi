@@ -2,6 +2,7 @@ import { chromium } from 'playwright-core'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { Desk } from './desk.mjs'
+import { chromePid } from './native.mjs'
 import { randomUUID } from 'node:crypto'
 
 export async function launcher({ headless = false, services = {} } = {}) {
@@ -18,6 +19,7 @@ export async function launcher({ headless = false, services = {} } = {}) {
   let desk
   try {
     desk = new Desk({
+      launcherPid: headless ? undefined : await chromePid(page),
       ...services,
       onUpdate: (e) => {
         if (!page.isClosed()) void page.evaluate((e) => window.receive(e), e).catch(() => desk.close())

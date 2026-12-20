@@ -22,6 +22,9 @@ struct Point {
 extern "system" {
     fn SetProcessDpiAwarenessContext(ctx: Handle) -> i32;
     fn GetForegroundWindow() -> Handle;
+    fn SetForegroundWindow(h: Handle) -> i32;
+    fn EnumWindows(cb: unsafe extern "system" fn(Handle, isize) -> i32, param: isize) -> i32;
+    fn IsIconic(h: Handle) -> i32;
     fn GetWindowThreadProcessId(h: Handle, pid: *mut u32) -> u32;
     fn GetWindowRect(h: Handle, r: *mut Rect) -> i32;
     fn GetClassNameW(h: Handle, s: *mut u16, n: i32) -> i32;
@@ -203,6 +206,59 @@ unsafe fn run() {
     DeleteDC(mem);
     ReleaseDC(0, screen);
 }
+unsafe fn owner(h: Handle) -> u32 {
+    let mut pid = 0;
+    GetWindowThreadProcessId(h, &mut pid);
+    pid
+}
+
+struct Target {
+    pid: u32,
+    windows: Vec<Handle>,
+}
+
+unsafe extern "system" fn find_window(h: Handle, p: isize) -> i32 {
+    let target = &mut *(p as *mut Target);
+    if owner(h) == target.pid && IsWindowVisible(h) != 0 && class(h) == "Chrome_WidgetWin_1" {
+        target.windows.push(h);
+    }
+    1
+}
+
+// Only an explicit launcher start may request activation, once. A zero
+// launcher PID is a read-only foreground check. Never resize or send input.
+unsafe fn foreground(game: u32, launcher: u32, activate: bool) -> &'static str {
+    let mut target = Target { pid: game, windows: vec![] };
+    if game == 0 || game == launcher ||
+        EnumWindows(find_window, &mut target as *mut _ as isize) == 0 ||
+        target.windows.len() != 1 {
+        return "blocked";
+    }
+    let h = target.windows[0];
+    if IsIconic(h) != 0 {
+        return "blocked";
+    }
+    let current = GetForegroundWindow();
+    if current == h {
+        return "ready";
+    }
+    if launcher == 0 || owner(current) != launcher || class(current) != "Chrome_WidgetWin_1" {
+        return "blocked";
+    }
+    if activate {
+        SetForegroundWindow(h);
+    }
+    if GetForegroundWindow() == h { "ready" } else { "waiting" }
+}
+
 fn main() {
+    let mut args = std::env::args().skip(1);
+    if let Some(mode) = args.next() {
+        assert!(mode == "--foreground" || mode == "--activate");
+        let game = args.next().unwrap().parse().unwrap();
+        let launcher = args.next().unwrap().parse().unwrap();
+        println!("{}", unsafe { foreground(game, launcher, mode == "--activate") });
+        return;
+    }
     unsafe { run() }
 }
