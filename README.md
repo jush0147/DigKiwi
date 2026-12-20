@@ -1,7 +1,7 @@
 # DigKiwi
 
-> **Offline CPU research** · [Sprint vs Flux and V2 Wide (繁體中文)](research/sprint3/README.md) · [Reproduce in English](research/sprint3/REPRODUCE.md) · [Carry](research/sub160/README.md) · [Relay](research/relay/README.md) · [Convert](research/convert/README.md)
-> The sub-160 study uses 120 fresh openings with the same piece and garbage streams for all three policies. All 360 games finished without screening or early stops. V2 Wide averaged 185.71 pieces, Sprint 189.78 and Flux 190.24. None reached 170 or fewer. The [protocol](research/sprint3/PLAN.md) and [draw](research/sprint3/results/draw.json) were committed before play. The Windows release is unchanged.
+> **Offline CPU research** · [Scout study (繁體中文)](research/scout/README.md) · [Reproduce in English](research/scout/REPRODUCE.md) · [Sprint comparison](research/sprint3/README.md) · [Carry](research/sub160/README.md) · [Relay](research/relay/README.md) · [Convert](research/convert/README.md)
+> Scout scores alternative moves against V2 Wide using paired continuations. On 60 fresh openings per policy, Scout, Convert and V2 Wide all finished every game. None reached 170 pieces or fewer. In 28 of 60 single-move interventions, Wide returned to its original public position within seven locks. The Windows release is unchanged.
 
 **v0.3.0 for Windows x64** · [Download the launcher](https://github.com/jush0147/DigKiwi/releases/tag/v0.3.0) · [繁體中文使用指南](deploy/README.md) · [Independent review](deploy/AUDIT_REPORT.md) · [Release verification](deploy/VERIFICATION.md)
 

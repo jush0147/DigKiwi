@@ -1,0 +1,340 @@
+{
+  "positions": 148,
+  "alternatives": 175,
+  "starts": 93,
+  "all": {
+    "factual": {
+      "n": 175,
+      "won": 35,
+      "lost": 24,
+      "flat": 116,
+      "digs": 17,
+      "utility": 25,
+      "gain12": 8,
+      "loss12": 6,
+      "gain13": 2,
+      "loss13": 1
+    },
+    "rejoined": {
+      "7": 71,
+      "20": 77
+    },
+    "unseen": {
+      "n": 350,
+      "won": 65,
+      "lost": 80,
+      "flat": 205,
+      "digs": -24,
+      "utility": -76,
+      "gain12": 15,
+      "loss12": 27,
+      "gain13": 1,
+      "loss13": 8
+    }
+  },
+  "first": {
+    "factual": {
+      "n": 148,
+      "won": 30,
+      "lost": 20,
+      "flat": 98,
+      "digs": 16,
+      "utility": 28,
+      "gain12": 8,
+      "loss12": 4,
+      "gain13": 2,
+      "loss13": 1
+    },
+    "rejoined": {
+      "7": 62,
+      "20": 68
+    },
+    "unseen": {
+      "n": 296,
+      "won": 51,
+      "lost": 72,
+      "flat": 173,
+      "digs": -29,
+      "utility": -77,
+      "gain12": 14,
+      "loss12": 26,
+      "gain13": 1,
+      "loss13": 7
+    }
+  },
+  "scout": {
+    "factual": {
+      "n": 10,
+      "won": 1,
+      "lost": 0,
+      "flat": 9,
+      "digs": 2,
+      "utility": 2,
+      "gain12": 0,
+      "loss12": 0,
+      "gain13": 0,
+      "loss13": 0
+    },
+    "rejoined": {
+      "7": 5,
+      "20": 6
+    },
+    "unseen": {
+      "n": 20,
+      "won": 3,
+      "lost": 3,
+      "flat": 14,
+      "digs": 0,
+      "utility": -4,
+      "gain12": 0,
+      "loss12": 2,
+      "gain13": 0,
+      "loss13": 0
+    }
+  },
+  "convert": {
+    "factual": {
+      "n": 16,
+      "won": 4,
+      "lost": 2,
+      "flat": 10,
+      "digs": 5,
+      "utility": 9,
+      "gain12": 1,
+      "loss12": 1,
+      "gain13": 1,
+      "loss13": 0
+    },
+    "rejoined": {
+      "7": 2,
+      "20": 3
+    },
+    "unseen": {
+      "n": 32,
+      "won": 6,
+      "lost": 12,
+      "flat": 14,
+      "digs": -12,
+      "utility": -18,
+      "gain12": 2,
+      "loss12": 3,
+      "gain13": 1,
+      "loss13": 2
+    }
+  },
+  "hindsight": {
+    "factual": {
+      "n": 34,
+      "won": 34,
+      "lost": 0,
+      "flat": 0,
+      "digs": 50,
+      "utility": 74,
+      "gain12": 8,
+      "loss12": 0,
+      "gain13": 2,
+      "loss13": 0
+    },
+    "rejoined": {
+      "7": 0,
+      "20": 0
+    },
+    "unseen": {
+      "n": 68,
+      "won": 18,
+      "lost": 25,
+      "flat": 25,
+      "digs": -10,
+      "utility": -32,
+      "gain12": 4,
+      "loss12": 9,
+      "gain13": 0,
+      "loss13": 3
+    }
+  },
+  "original_gain12": {
+    "factual": {
+      "n": 8,
+      "won": 8,
+      "lost": 0,
+      "flat": 0,
+      "digs": 15,
+      "utility": 39,
+      "gain12": 8,
+      "loss12": 0,
+      "gain13": 2,
+      "loss13": 0
+    },
+    "rejoined": {
+      "7": 0,
+      "20": 0
+    },
+    "unseen": {
+      "n": 16,
+      "won": 6,
+      "lost": 9,
+      "flat": 1,
+      "digs": -5,
+      "utility": -15,
+      "gain12": 3,
+      "loss12": 6,
+      "gain13": 0,
+      "loss13": 1
+    }
+  },
+  "all_original_gain12": {
+    "factual": {
+      "n": 8,
+      "won": 8,
+      "lost": 0,
+      "flat": 0,
+      "digs": 15,
+      "utility": 39,
+      "gain12": 8,
+      "loss12": 0,
+      "gain13": 2,
+      "loss13": 0
+    },
+    "rejoined": {
+      "7": 0,
+      "20": 0
+    },
+    "unseen": {
+      "n": 16,
+      "won": 6,
+      "lost": 9,
+      "flat": 1,
+      "digs": -5,
+      "utility": -15,
+      "gain12": 3,
+      "loss12": 6,
+      "gain13": 0,
+      "loss13": 1
+    }
+  },
+  "original_gain13": {
+    "factual": {
+      "n": 2,
+      "won": 2,
+      "lost": 0,
+      "flat": 0,
+      "digs": 4,
+      "utility": 16,
+      "gain12": 2,
+      "loss12": 0,
+      "gain13": 2,
+      "loss13": 0
+    },
+    "rejoined": {
+      "7": 0,
+      "20": 0
+    },
+    "unseen": {
+      "n": 4,
+      "won": 3,
+      "lost": 1,
+      "flat": 0,
+      "digs": 3,
+      "utility": 5,
+      "gain12": 1,
+      "loss12": 0,
+      "gain13": 0,
+      "loss13": 0
+    }
+  },
+  "all_original_gain13": {
+    "factual": {
+      "n": 2,
+      "won": 2,
+      "lost": 0,
+      "flat": 0,
+      "digs": 4,
+      "utility": 16,
+      "gain12": 2,
+      "loss12": 0,
+      "gain13": 2,
+      "loss13": 0
+    },
+    "rejoined": {
+      "7": 0,
+      "20": 0
+    },
+    "unseen": {
+      "n": 4,
+      "won": 3,
+      "lost": 1,
+      "flat": 0,
+      "digs": 3,
+      "utility": 5,
+      "gain12": 1,
+      "loss12": 0,
+      "gain13": 0,
+      "loss13": 0
+    }
+  },
+  "available12": {
+    "by_world": [
+      8,
+      4,
+      11
+    ],
+    "repeat_any": 3,
+    "repeat_same": 3,
+    "repeat_same_both": 0
+  },
+  "available13": {
+    "by_world": [
+      2,
+      0,
+      1
+    ],
+    "repeat_any": 0,
+    "repeat_same": 0,
+    "repeat_same_both": 0
+  },
+  "unmerged_after0": {
+    "n": 175,
+    "unseen": {
+      "n": 350,
+      "won": 65,
+      "lost": 80,
+      "flat": 205,
+      "digs": -24,
+      "utility": -76,
+      "gain12": 15,
+      "loss12": 27,
+      "gain13": 1,
+      "loss13": 8
+    }
+  },
+  "unmerged_after7": {
+    "n": 104,
+    "unseen": {
+      "n": 208,
+      "won": 58,
+      "lost": 63,
+      "flat": 87,
+      "digs": -12,
+      "utility": -50,
+      "gain12": 14,
+      "loss12": 21,
+      "gain13": 1,
+      "loss13": 7
+    }
+  },
+  "unmerged_after20": {
+    "n": 98,
+    "unseen": {
+      "n": 196,
+      "won": 55,
+      "lost": 61,
+      "flat": 80,
+      "digs": -14,
+      "utility": -52,
+      "gain12": 13,
+      "loss12": 20,
+      "gain13": 0,
+      "loss13": 6
+    }
+  }
+}

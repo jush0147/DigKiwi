@@ -7,7 +7,10 @@ from pathlib import Path
 import secrets
 import struct
 
-from collect import HERE,RESEARCH,lines,store,games,rpc
+if __package__:
+    from .collect import HERE,RESEARCH,lines,store,games,rpc
+else:
+    from collect import HERE,RESEARCH,lines,store,games,rpc
 
 
 def packets(folder):

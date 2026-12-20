@@ -1,0 +1,344 @@
+{
+  "study": {
+    "all": {
+      "total": {
+        "n": 345,
+        "rejoined7": 112,
+        "rejoined20": 127,
+        "improved": 57,
+        "worse": 92,
+        "gained12": 10,
+        "lost12": 25,
+        "source_mask": {
+          "1": 22,
+          "2": 44,
+          "3": 36,
+          "4": 148,
+          "5": 19,
+          "6": 23,
+          "7": 53
+        }
+      },
+      "tie": {
+        "n": 69,
+        "rejoined7": 58,
+        "rejoined20": 61,
+        "improved": 2,
+        "worse": 1,
+        "gained12": 0,
+        "lost12": 1,
+        "source_mask": {
+          "1": 1,
+          "2": 2,
+          "3": 1,
+          "4": 33,
+          "5": 7,
+          "6": 6,
+          "7": 19
+        }
+      },
+      "different": {
+        "n": 276,
+        "rejoined7": 54,
+        "rejoined20": 66,
+        "improved": 55,
+        "worse": 91,
+        "gained12": 10,
+        "lost12": 24,
+        "source_mask": {
+          "1": 21,
+          "2": 42,
+          "3": 35,
+          "4": 115,
+          "5": 12,
+          "6": 17,
+          "7": 34
+        }
+      }
+    },
+    "selected": {
+      "total": {
+        "n": 38,
+        "rejoined7": 18,
+        "rejoined20": 21,
+        "improved": 7,
+        "worse": 6,
+        "gained12": 2,
+        "lost12": 2,
+        "source_mask": {
+          "1": 0,
+          "2": 2,
+          "3": 2,
+          "4": 17,
+          "5": 2,
+          "6": 3,
+          "7": 12
+        }
+      },
+      "tie": {
+        "n": 7,
+        "rejoined7": 7,
+        "rejoined20": 7,
+        "improved": 0,
+        "worse": 0,
+        "gained12": 0,
+        "lost12": 0,
+        "source_mask": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1,
+          "5": 1,
+          "6": 2,
+          "7": 3
+        }
+      },
+      "different": {
+        "n": 31,
+        "rejoined7": 11,
+        "rejoined20": 14,
+        "improved": 7,
+        "worse": 6,
+        "gained12": 2,
+        "lost12": 2,
+        "source_mask": {
+          "1": 0,
+          "2": 2,
+          "3": 2,
+          "4": 16,
+          "5": 1,
+          "6": 1,
+          "7": 9
+        }
+      }
+    }
+  },
+  "transfer": {
+    "all": {
+      "total": {
+        "n": 175,
+        "rejoined7": 71,
+        "rejoined20": 77,
+        "improved": 35,
+        "worse": 24,
+        "gained12": 8,
+        "lost12": 6,
+        "source_mask": {
+          "1": 14,
+          "2": 15,
+          "3": 26,
+          "4": 68,
+          "5": 15,
+          "6": 15,
+          "7": 22
+        }
+      },
+      "tie": {
+        "n": 41,
+        "rejoined7": 36,
+        "rejoined20": 38,
+        "improved": 2,
+        "worse": 0,
+        "gained12": 1,
+        "lost12": 0,
+        "source_mask": {
+          "1": 0,
+          "2": 3,
+          "3": 2,
+          "4": 15,
+          "5": 5,
+          "6": 5,
+          "7": 11
+        }
+      },
+      "different": {
+        "n": 134,
+        "rejoined7": 35,
+        "rejoined20": 39,
+        "improved": 33,
+        "worse": 24,
+        "gained12": 7,
+        "lost12": 6,
+        "source_mask": {
+          "1": 14,
+          "2": 12,
+          "3": 24,
+          "4": 53,
+          "5": 10,
+          "6": 10,
+          "7": 11
+        }
+      }
+    },
+    "selected": {
+      "total": {
+        "n": 10,
+        "rejoined7": 5,
+        "rejoined20": 6,
+        "improved": 1,
+        "worse": 0,
+        "gained12": 0,
+        "lost12": 0,
+        "source_mask": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 7,
+          "5": 0,
+          "6": 1,
+          "7": 2
+        }
+      },
+      "tie": {
+        "n": 3,
+        "rejoined7": 3,
+        "rejoined20": 3,
+        "improved": 0,
+        "worse": 0,
+        "gained12": 0,
+        "lost12": 0,
+        "source_mask": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1,
+          "5": 0,
+          "6": 0,
+          "7": 2
+        }
+      },
+      "different": {
+        "n": 7,
+        "rejoined7": 2,
+        "rejoined20": 3,
+        "improved": 1,
+        "worse": 0,
+        "gained12": 0,
+        "lost12": 0,
+        "source_mask": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 6,
+          "5": 0,
+          "6": 1,
+          "7": 0
+        }
+      }
+    }
+  },
+  "trial_first": {
+    "all": {
+      "total": {
+        "n": 60,
+        "rejoined7": 28,
+        "rejoined20": 29,
+        "improved": 8,
+        "worse": 11,
+        "gained12": 1,
+        "lost12": 3,
+        "source_mask": {
+          "1": 1,
+          "2": 1,
+          "3": 3,
+          "4": 33,
+          "5": 3,
+          "6": 5,
+          "7": 14
+        }
+      },
+      "tie": {
+        "n": 17,
+        "rejoined7": 13,
+        "rejoined20": 13,
+        "improved": 2,
+        "worse": 0,
+        "gained12": 0,
+        "lost12": 0,
+        "source_mask": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 14,
+          "5": 0,
+          "6": 1,
+          "7": 2
+        }
+      },
+      "different": {
+        "n": 43,
+        "rejoined7": 15,
+        "rejoined20": 16,
+        "improved": 6,
+        "worse": 11,
+        "gained12": 1,
+        "lost12": 3,
+        "source_mask": {
+          "1": 1,
+          "2": 1,
+          "3": 3,
+          "4": 19,
+          "5": 3,
+          "6": 4,
+          "7": 12
+        }
+      }
+    },
+    "selected": {
+      "total": {
+        "n": 60,
+        "rejoined7": 28,
+        "rejoined20": 29,
+        "improved": 8,
+        "worse": 11,
+        "gained12": 1,
+        "lost12": 3,
+        "source_mask": {
+          "1": 1,
+          "2": 1,
+          "3": 3,
+          "4": 33,
+          "5": 3,
+          "6": 5,
+          "7": 14
+        }
+      },
+      "tie": {
+        "n": 17,
+        "rejoined7": 13,
+        "rejoined20": 13,
+        "improved": 2,
+        "worse": 0,
+        "gained12": 0,
+        "lost12": 0,
+        "source_mask": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 14,
+          "5": 0,
+          "6": 1,
+          "7": 2
+        }
+      },
+      "different": {
+        "n": 43,
+        "rejoined7": 15,
+        "rejoined20": 16,
+        "improved": 6,
+        "worse": 11,
+        "gained12": 1,
+        "lost12": 3,
+        "source_mask": {
+          "1": 1,
+          "2": 1,
+          "3": 3,
+          "4": 19,
+          "5": 3,
+          "6": 4,
+          "7": 12
+        }
+      }
+    }
+  }
+}

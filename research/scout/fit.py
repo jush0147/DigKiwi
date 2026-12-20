@@ -9,7 +9,10 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import nnls
 
-from collect import HERE,RESEARCH,lines
+if __package__:
+    from .collect import HERE,RESEARCH,lines
+else:
+    from collect import HERE,RESEARCH,lines
 
 # Rounded scales from the absolute deviations of the legacy proposals.
 SCALE=np.array([250,50000,10000,65000,500,15000,15000,300,180],dtype=np.int64)
