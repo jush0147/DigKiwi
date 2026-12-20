@@ -1,0 +1,148 @@
+{
+  "scout": {
+    "n": 60,
+    "worlds": 4,
+    "all": {
+      "selected": 60,
+      "won": 16,
+      "lost": 14,
+      "estimated_total": 0.75,
+      "actual_total": 5,
+      "ge12": -1,
+      "ge13": 2,
+      "actual_per_offer": {
+        "value": 0.08333333333333333,
+        "ci95": [
+          -0.23333333333333334,
+          0.3999999999999999
+        ]
+      },
+      "vs_all": {
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "favorable_grid": {
+      "selected": 20,
+      "won": 7,
+      "lost": 4,
+      "estimated_total": 12.0,
+      "actual_total": 5,
+      "ge12": 0,
+      "ge13": 1,
+      "actual_per_offer": {
+        "value": 0.08333333333333333,
+        "ci95": [
+          -0.10000000000000003,
+          0.2833333333333333
+        ]
+      },
+      "vs_all": {
+        "value": 3.469446951953614e-18,
+        "ci95": [
+          -0.25,
+          0.25
+        ]
+      }
+    },
+    "positive_original_oracle": {
+      "selected": 16,
+      "won": 16,
+      "lost": 0,
+      "estimated_total": -1.0,
+      "actual_total": 26,
+      "ge12": 8,
+      "ge13": 4,
+      "actual_per_offer": {
+        "value": 0.4333333333333333,
+        "ci95": [
+          0.23333333333333334,
+          0.6500000000000001
+        ]
+      },
+      "vs_all": {
+        "value": 0.35,
+        "ci95": [
+          0.18333333333333332,
+          0.55
+        ]
+      }
+    }
+  },
+  "prism": {
+    "n": 58,
+    "worlds": 4,
+    "all": {
+      "selected": 58,
+      "won": 22,
+      "lost": 17,
+      "estimated_total": 5.0,
+      "actual_total": 9,
+      "ge12": -2,
+      "ge13": 1,
+      "actual_per_offer": {
+        "value": 0.15517241379310348,
+        "ci95": [
+          -0.15517241379310348,
+          0.4655172413793104
+        ]
+      },
+      "vs_all": {
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "favorable_grid": {
+      "selected": 25,
+      "won": 8,
+      "lost": 9,
+      "estimated_total": 17.75,
+      "actual_total": 2,
+      "ge12": 0,
+      "ge13": 1,
+      "actual_per_offer": {
+        "value": 0.034482758620689655,
+        "ci95": [
+          -0.15517241379310345,
+          0.24137931034482757
+        ]
+      },
+      "vs_all": {
+        "value": -0.12068965517241381,
+        "ci95": [
+          -0.3620689655172414,
+          0.12068965517241381
+        ]
+      }
+    },
+    "positive_original_oracle": {
+      "selected": 22,
+      "won": 22,
+      "lost": 0,
+      "estimated_total": 0.5,
+      "actual_total": 31,
+      "ge12": 6,
+      "ge13": 1,
+      "actual_per_offer": {
+        "value": 0.5344827586206896,
+        "ci95": [
+          0.3448275862068965,
+          0.7413793103448276
+        ]
+      },
+      "vs_all": {
+        "value": 0.3793103448275862,
+        "ci95": [
+          0.22413793103448276,
+          0.5689655172413792
+        ]
+      }
+    }
+  }
+}

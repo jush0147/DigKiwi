@@ -1,7 +1,7 @@
 # DigKiwi
 
-> **Offline CPU research** · [Scout study (繁體中文)](research/scout/README.md) · [Reproduce in English](research/scout/REPRODUCE.md) · [Sprint comparison](research/sprint3/README.md) · [Carry](research/sub160/README.md) · [Relay](research/relay/README.md) · [Convert](research/convert/README.md)
-> Scout scores alternative moves against V2 Wide using paired continuations. On 60 fresh openings per policy, Scout, Convert and V2 Wide all finished every game. None reached 170 pieces or fewer. In 28 of 60 single-move interventions, Wide returned to its original public position within seven locks. The Windows release is unchanged.
+> **Offline CPU research** · [Prism study (繁體中文)](research/prism/README.md) · [Reproduce in English](research/prism/REPRODUCE.md) · [Scout](research/scout/README.md) · [Sprint comparison](research/sprint3/README.md) · [Carry](research/sub160/README.md) · [Relay](research/relay/README.md) · [Convert](research/convert/README.md)
+> Prism uses overlap between reachable positions to decide which alternatives merit more search. On 58 common openings, a single change followed by V2 Wide led back to Wide's position within 20 locks in 3 cases for Prism and 17 for Scout. The advantage of a move often reversed under new draws and garbage holes. All three policies finished 60 fresh games each, with no sub-160 finishes. The Windows release is unchanged.
 
 **v0.3.0 for Windows x64** · [Download the launcher](https://github.com/jush0147/DigKiwi/releases/tag/v0.3.0) · [繁體中文使用指南](deploy/README.md) · [Independent review](deploy/AUDIT_REPORT.md) · [Release verification](deploy/VERIFICATION.md)
 

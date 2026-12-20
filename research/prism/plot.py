@@ -56,7 +56,7 @@ def draw(folder):
     a.grid(axis='y',color=grid,lw=.8)
     a.set_xlim(0,43)
     a.set_xticks([0,7,14,20,28,35,42])
-    a.set_ylim(0,1)
+    a.set_ylim(0,.5)
     a.yaxis.set_major_formatter(PercentFormatter(1))
     a.set_xlabel('Locks since the fork, including the change')
     a.legend(loc='upper left',frameon=False,ncol=2,handlelength=1.2,columnspacing=1.2)
