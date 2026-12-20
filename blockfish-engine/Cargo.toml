@@ -121,6 +121,11 @@ required-features = ["split-study"]
 # Archived tools are available by name, outside the production build/test graph.
 
 [[example]]
+name = "bag_cap"
+path = "../research/bag_cap/bench.rs"
+required-features = ["decision"]
+
+[[example]]
 name = "astra_9l"
 required-features = ["research-tools"]
 
