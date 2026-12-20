@@ -12,9 +12,9 @@ From the repository root with a stable Rust toolchain, run this command on Linux
 cargo build --release --locked -p blockfish --features decision --bin digkiwi-decide
 ```
 
-For the [Windows challenge build](../deploy/CHALLENGE.md), run `deploy/build.ps1` or substitute `--features pivotal-study` in the command above. That build additionally supports `--strategy wide` and `--strategy pivot` with the same seven-field input contract. The simulator needs `--features pivotal-study,block-stacker`. Rebuilding with only `decision` replaces the local executable with the four-strategy build.
+For the [Windows release build](../deploy/README.md), run `deploy/build.ps1` or substitute `--features convert-study` in the command above. That build additionally supports `--strategy wide`, `--strategy pivot`, `--strategy wide_v2` and `--strategy convert` with the same seven-field input contract. The simulator needs `--features convert-study,block-stacker`. Rebuilding with only `decision` replaces the local executable with the four-strategy build.
 
-The executable embeds both models. It reads UTF-8 JSON Lines on stdin and flushes one JSON response per line on stdout. Start a long-lived process with `--strategy bc4|flux|kite|tilt` and optionally `--bound 161`. Omit both flags for BC-4 without early stopping. Use `--version` to identify the executable. On Windows, for example, run this from PowerShell.
+The executable embeds the models required by the selected features. It reads UTF-8 JSON Lines on stdin and flushes one JSON response per line on stdout. Start a long-lived process with `--strategy bc4|flux|kite|tilt` and optionally `--bound 161`. Omit both flags for BC-4 without early stopping. Use `--version` to identify the executable. On Windows, for example, run this from PowerShell.
 
 ```powershell
 Get-Content docs/opening.jsonl | .\target\release\digkiwi-decide.exe --strategy flux --bound 161

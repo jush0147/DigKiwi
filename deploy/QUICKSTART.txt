@@ -1,4 +1,4 @@
-DigKiwi | Windows 挑戰版
+DigKiwi | v0.4.0 Windows x64 · 請先完整解壓並安裝 Google Chrome
 
 1. 雙擊根目錄 DigKiwi.cmd。本機控制台啟動時不會開局。
 2. 初次使用先設定經站方授權的專用隱藏帳號，在「專用登入」完成登入後關閉該視窗。

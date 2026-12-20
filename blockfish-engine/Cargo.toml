@@ -1,6 +1,6 @@
 [package]
 name = "blockfish"
-version = "0.3.0"
+version = "0.4.0"
 authors = ["iitalics <iitalics@gmail.com>", "mystery <mystery#3553>"]
 edition = "2018"
 autoexamples = false

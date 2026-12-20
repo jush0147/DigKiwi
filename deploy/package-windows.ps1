@@ -34,6 +34,11 @@ try {
         }
     } finally { $archive.Dispose() }
     foreach ($exe in @('digkiwi-play.exe','digkiwi-decide.exe','digkiwi-sample.exe')) {
+        $bytes = [IO.File]::ReadAllBytes("$PWD/target/release/$exe")
+        if ([Text.Encoding]::ASCII.GetString($bytes).Contains($HOME) -or
+            [Text.Encoding]::Unicode.GetString($bytes).Contains($HOME)) {
+            throw "Local profile path in $exe. Rebuild using deploy/build.ps1."
+        }
         Copy-Item -LiteralPath "target/release/$exe" -Destination "$root/target/release/$exe"
     }
     foreach ($module in @('playwright-core','pngjs')) {

@@ -1,16 +1,28 @@
 # DigKiwi
 
-**Windows challenge branch** · [繁體中文操作指南](deploy/README.md) · [V2 Wide and Convert results](deploy/V2-WINDOWS.md) · [Earlier measurements](deploy/CHALLENGE.md). Build this checkout with `deploy/build.ps1`, then open `DigKiwi.cmd`. The launcher defaults to V2 Wide, 4 PPS and one game. Convert and all six earlier strategies are available with separate statistics. Both new strategies have offline reproductions and live Bound logs. Full live finishes remain unverified. These changes are separate from the archived v0.3.0 release below.
+**v0.4.0 · Windows x64** · [Download ZIP](https://github.com/jush0147/DigKiwi/releases/download/v0.4.0/DigKiwi-v0.4.0-windows-x64.zip) · [SHA-256](https://github.com/jush0147/DigKiwi/releases/tag/v0.4.0) · [繁體中文安裝與操作](deploy/README.md) · [Changes](CHANGELOG.md)
 
-**v0.3.0 for Windows x64** · [Download the launcher](https://github.com/jush0147/DigKiwi/releases/tag/v0.3.0) · [繁體中文使用指南](deploy/README.md) · [Independent review](deploy/AUDIT_REPORT.md) · [Release verification](deploy/VERIFICATION.md)
+DigKiwi is a CPU player for 100-line Cheese Race. **V2 Wide** is the Windows default. The controller sees the board, public counters, current piece, Hold and five previews. The decision process never receives the seed, hidden queue or future holes.
 
-Extract the Windows archive and double-click **DigKiwi.cmd**. The local dashboard lets you configure one private run, stop it, inspect per-turn logs and open official Replay links. It requires installed Google Chrome and explicit site permission for the dedicated hidden account. Opening the launcher never starts a game.
+Extract the whole ZIP on Windows x64 with Google Chrome installed. Open **DigKiwi.cmd** for the local dashboard or **deploy/Offline.cmd** for simulation. No build is required. Opening the dashboard starts no game. Fresh settings select one game, a 4 PPS ceiling and Bound off. Use live controls only with site permission for a dedicated hidden account in private play.
 
-The earlier Windows deployment finished one authorized 100L game with Flux, Bound off and a 2 PPS cap. Official playback showed **195 pieces in 2:43.872 at 1.19 PPS**. The v0.3.0 UI and fixes were tested offline. The challenge branch documents subsequent local playback checks separately.
+[Release checks and field results](docs/v0.4.0.md) · [Bound proof and limits](deploy/BOUND.md) · [Windows timings](deploy/V2-WINDOWS.md) · [Research index](docs/research.md)
+
+## Choosing a Windows strategy
+
+[5,000 shared blind openings](https://github.com/jush0147/DigKiwi/tree/2aacb765/research/convert_paired_eval), no Bound. Lower is better for pieces and CPU time. Each mean counts that strategy’s finishes. Threshold counts and CPU averages include all starts.
+
+| Strategy | Finishes | Mean pieces | Best | ≤175 | ≤170 | CPU s/start |
+|---|---:|---:|---:|---:|---:|---:|
+| Original Wide | 4,998 | 185.5562 | 165 | 144 | 8 | 6.579 |
+| **V2 Wide** | **5,000** | **184.8224** | 165 | 149 | 9 | 6.634 |
+| Convert | 5,000 | 184.8382 | 167 | 191 | 11 | 8.262 |
+
+On the 4,998 openings all three finished, mean pieces were 185.5562, 184.8233 and 184.8367 respectively. Convert reached ≤175 more often at about 25% higher CPU cost than V2 Wide. The ≤170 difference is inconclusive. None reached ≤161. [Recompute from archived rows](scripts/check-paired-v04.py).
+
+**Selected offline finishes** include Flux 159 and [V2 Wide 164](https://github.com/jush0147/DigKiwi/tree/1e1ec6ba/research/wide_panels). **Best verified live finish** was original Wide at 167 pieces in 45.329 s (3.68 PPS). V2 Wide and Convert have live stop records only, with no verified live finishes. No online game was started for this release.
 
 [繁體中文研究報告](research/neon_baseline/README.md) · [Flux 159 中文報告](research/flux/README.md) · [Watch the replay](https://youtu.be/d-f8ahGFKUU) · [Decision API](docs/decision.md) · [Verification](docs/testing.md)
-
-DigKiwi plays **100-line Cheese Race** on CPU in Rust. Each decision uses only the board, public counters, current piece, Hold and five previews (Next-5). The seed, hidden queue and future holes stay private.
 
 **Flux finished in 159 pieces offline.** This is not an official Jstris record. Of [33,554,432 screened starts](research/flux/evidence/study.zip), 245 reached the final evaluation and one finished within 161 pieces. Screening can miss winners. The selected games cannot establish a success rate. A [separate unfiltered sample](research/flux/evidence/typical.csv) scored 0/64.
 
@@ -19,7 +31,7 @@ DigKiwi plays **100-line Cheese Race** on CPU in Rust. Each decision uses only t
 From the repository root with stable Rust, reproduce the 159-piece run.
 
 ```sh
-cargo build --locked --release -p blockfish --features decision,block-stacker --bins
+cargo build --locked --release -p blockfish --features convert-study,block-stacker --bins
 target/release/digkiwi-play --seed 15818451016100473251 --uniform --strategy flux
 ```
 
@@ -29,14 +41,18 @@ Expect `"status":"finish"`, `"cleared":100` and `"pieces":159`. The published ga
 
 | `--strategy` | How it plays |
 | --- | --- |
-| **`bc4` (default)** | Evaluates full-height boards with a [spatial network](models/spatial_bc4.txt) across 16 sampled futures at depth 8, width 28. |
+| **`wide_v2` (Windows default)** | Wide search with corrected rotation kick priority, including horizontal I at y=5. |
+| `convert` | Tests a Flux alternative to V2 Wide in selected positions using two frozen models. |
+| `wide` | Original wider search with historical reachability and separate statistics. |
+| `pivot` | Reconsiders selected first moves using sampled continuations. |
+| **`bc4` (Rust CLI default)** | Evaluates full-height boards with a [spatial network](models/spatial_bc4.txt) across 16 sampled futures at depth 8, width 28. |
 | `flux` | Packs six rows above the garbage into 64 bits, scores them with a [4,096-entry table](models/flux.txt) and widens the search near the finish. |
 | `kite` | Shares continuations between first moves that reach equivalent positions. Compares sampled outcomes against a 161-piece goal. |
 | `tilt` | Uses Kite’s search and gives favorable sampled futures more weight when no finish is found. |
 
-Kite and Tilt reuse the Flux weights. All four use [Neon’s corrected simulator and movement rules](research/bounded_audit/REPORT.md). On this branch **`--bound 161`** enables the non-O supply test and [Combo](deploy/BOUND.md) for a target of 161 locks. Only a proof that the target is impossible stops play. Bound defaults to off.
+Kite and Tilt reuse the Flux weights. The original four use [Neon’s corrected simulator and movement rules](research/bounded_audit/REPORT.md). **`--bound 161`** enables the non-O supply test and [Combo](deploy/BOUND.md) for a target of 161 locks. Only a proof that the target is impossible stops play. Bound defaults to off.
 
-## Paired evaluation
+## Historical four-player comparison (v0.2.0)
 
 We [froze the players](https://github.com/jush0147/DigKiwi/commit/12642c4a4323fd32dacda5e6d91dda66721c98c5) before drawing ten new seeds. Every player finished all ten games with Bound off. **Each scored 0/10 within 161 pieces.**
 

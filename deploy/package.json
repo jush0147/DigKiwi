@@ -1,6 +1,6 @@
 {
   "name": "digkiwi-structured-adapter",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "dependencies": {
     "playwright-core": "1.56.1",

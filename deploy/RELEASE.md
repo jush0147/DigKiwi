@@ -1,12 +1,12 @@
-# DigKiwi v0.3.0 · Windows 100L 控制台
+# DigKiwi v0.4.0 · Windows x64
 
-下載 **DigKiwi-v0.3.0-windows-x64.zip** 並完整解壓，雙擊根目錄的 **DigKiwi.cmd**。需要 Windows x64 與 Google Chrome。ZIP 已附 Node.js、原生決策器及相依套件。啟動控制台不會開始遊戲。
+下載 **DigKiwi-v0.4.0-windows-x64.zip** 與同名 .sha256，核對 SHA-256 後完整解壓，雙擊 **DigKiwi.cmd**。需要 Google Chrome，已附 Node.js 與原生執行檔。控制台啟動時不會開局。離線示範請開 **deploy/Offline.cmd**。
 
-- 單局選擇 BC-4、Flux、Kite 或 Tilt，設定 0.25 至 4 PPS，選擇是否啟用 Bound 及顆數目標。
-- 即時顯示清行、顆數、平均 PPS、操作數、耗時與決策延遲。Esc、失焦、關閉控制台或緊急停止按鈕可中止。
-- 逐手檢視本機 JSONL 與官方 Replay 連結。保留 Next-5 隔離、逐鍵確認、並行鎖與開局記帳。無自動重開、固定冷卻或每日配額。
-- 整合 Neon 獨立審查與對抗測試，修正完賽字幕、灰色終盤、日誌初始化與系統時鐘回撥清理。
+- 預設 V2 Wide、4 PPS 上限、單局、Bound 關閉。新增 Convert，保留原版 Wide、Pivot、Flux、Kite、Tilt、BC-4 與各自的歷史統計。
+- 支援同分頁連跑、前景確認、急停放鍵、個人最佳畫面處理、有限重整與偏好保存。Esc 或失焦停止控制，遊戲仍會自行落下方塊。
+- 可選七袋 Combo Bound。只有能證明在目標顆數內無法完賽才停。目標 159 允許第 159 顆完成。
+- 5,000 個配對開局中，V2 Wide 全數完成，平均 184.8224 顆。Convert 的 ≤175 次數較高，≤170 優勢未證實。篩選案例有 Flux 159、V2 Wide 164。已核對實戰最佳為原版 Wide 167，V2 Wide 與 Convert 尚無已核對實戰完賽。
 
-僅供經站方同意的專用隱藏帳號測試私人 100L。請避免密集開局、大量提交或進入一般排行榜。先前授權實測的 Flux 在 2 PPS 上限、Bound 關閉時完成 195 顆、2:43.872、1.19 PPS。新版控制台、終局修正、其他策略及 Bound 僅經離線測試，本次發行沒有新開局。
+僅供站方授權的專用隱藏帳號私人測試。本次發行全程離線驗證，未啟動線上對局。請勿上傳 deploy/local 或專用瀏覽器資料。
 
-[操作指南](https://github.com/jush0147/DigKiwi/blob/v0.3.0/deploy/README.md) · [獨立審查](https://github.com/jush0147/DigKiwi/blob/v0.3.0/deploy/AUDIT_REPORT.md) · [測試與限制](https://github.com/jush0147/DigKiwi/blob/v0.3.0/deploy/VERIFICATION.md)
+[安裝與操作](https://github.com/jush0147/DigKiwi/blob/v0.4.0/deploy/README.md) · [測試與限制](https://github.com/jush0147/DigKiwi/blob/v0.4.0/docs/v0.4.0.md) · [版本變更](https://github.com/jush0147/DigKiwi/blob/v0.4.0/CHANGELOG.md)

@@ -6,6 +6,15 @@ try {
         $env:RUSTUP_HOME = "$PWD\target\tools\rustup"
         $env:Path = "$env:CARGO_HOME\bin;$env:Path"
     }
+    # Keep absolute checkout and Cargo cache paths out of distributed binaries.
+    $oldFlags = $env:CARGO_ENCODED_RUSTFLAGS
+    $flags = @()
+    if ($oldFlags) { $flags += $oldFlags }
+    elseif ($env:RUSTFLAGS) { $flags += $env:RUSTFLAGS -split ' ' }
+    $cache = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $HOME '.cargo' }
+    $flags += "--remap-path-prefix=$PWD=/digkiwi"
+    $flags += "--remap-path-prefix=$cache=/cargo"
+    $env:CARGO_ENCODED_RUSTFLAGS = $flags -join [char]31
     cargo build --locked --release -p blockfish --features convert-study,block-stacker --bins
     if ($LASTEXITCODE -ne 0) { throw 'Native release build failed' }
     rustc --edition 2021 -O deploy/sampler.rs -o target/release/digkiwi-sample.exe
@@ -19,5 +28,6 @@ try {
     node deploy/audit.mjs
     if ($LASTEXITCODE -ne 0) { throw 'Evidence checks failed' }
 } finally {
+    $env:CARGO_ENCODED_RUSTFLAGS = $oldFlags
     Pop-Location
 }
