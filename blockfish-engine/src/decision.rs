@@ -30,6 +30,8 @@ pub enum Strategy {
     Convert,
     #[cfg(feature = "scout-study")]
     Scout,
+    #[cfg(feature = "prism-study")]
+    Prism,
     #[cfg(feature = "relay-study")]
     Relay,
     #[cfg(feature = "carry-study")]
@@ -82,6 +84,8 @@ impl FromStr for Strategy {
             "convert" => Ok(Self::Convert),
             #[cfg(feature = "scout-study")]
             "scout" => Ok(Self::Scout),
+            #[cfg(feature = "prism-study")]
+            "prism" => Ok(Self::Prism),
             #[cfg(feature = "relay-study")]
             "relay" => Ok(Self::Relay),
             #[cfg(feature = "carry-study")]
@@ -330,12 +334,19 @@ impl Engine {
         self.pilot.as_ref().map_or(&[], |p| p.offers.as_slice())
     }
 
+    #[cfg(feature = "prism-audit")]
+    pub fn prism_log(&self) -> &[serde_json::Value] {
+        self.pilot.as_ref().map_or(&[], |p| p.prism_log.as_slice())
+    }
+
     pub fn decide(&mut self, obs: &Observation, bound: Option<Bound>) -> Result<Decision, Invalid> {
         #[cfg(feature = "pivotal-study")]
         if let Some(p) = &mut self.pilot {
             p.allocation = [0; 8];
             #[cfg(feature = "scout-audit")]
             p.offers.clear();
+            #[cfg(feature = "prism-audit")]
+            p.prism_log.clear();
             #[cfg(feature = "pivotal-audit")]
             {
                 p.alternative = None;

@@ -6,9 +6,9 @@ const STEPS: usize = 21;
 const BEAM: usize = 12;
 const MAX_GAP: i32 = 260;
 
-struct World {
-    pieces: [u8; STEPS + 6], // held, current, five previews, hypothetical draws
-    holes: [u64; STEPS + 9], // indexed by row, not by the time of its reveal
+pub(super) struct World {
+    pub(super) pieces: [u8; STEPS + 6], // held, current, five previews, hypothetical draws
+    pub(super) holes: [u64; STEPS + 9], // indexed by row, not by the time of its reveal
 }
 
 fn roll(r: &mut u64) -> u32 {
@@ -19,7 +19,7 @@ fn roll(r: &mut u64) -> u32 {
 }
 
 impl World {
-    fn new(visible: &[u64], queue: [u8; 7], mut mask: u8, i: usize) -> Self {
+    pub(super) fn new(visible: &[u64], queue: [u8; 7], mut mask: u8, i: usize) -> Self {
         let mut pieces = [0; STEPS + 6];
         let mut holes = [0; STEPS + 9];
         pieces[..7].copy_from_slice(&queue);
@@ -50,15 +50,16 @@ impl World {
     }
 }
 
-struct Race {
-    cap: u64,
-    hand: u8,
-    digs: usize,
-    visible: usize,
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) struct Race {
+    pub(super) cap: u64,
+    pub(super) hand: u8,
+    pub(super) digs: usize,
+    pub(super) visible: usize,
 }
 
 impl Race {
-    fn play(&mut self, geom: &Search, mv: Move, current: u8, rem: usize) {
+    pub(super) fn play(&mut self, geom: &Search, mv: Move, current: u8, rem: usize) {
         debug_assert_eq!(mv.piece, if mv.swap { self.hand } else { current });
         if mv.swap {
             self.hand = current;
@@ -82,14 +83,14 @@ impl Race {
 }
 
 #[derive(Default)]
-struct Buffers {
+pub(super) struct Buffers {
     layer: Vec<Item>,
     tmp: Vec<Item>,
     moves: Vec<Move>,
 }
 
 impl Pilot {
-    fn next_move(
+    pub(super) fn next_move(
         &mut self,
         b: &mut Buffers,
         state: &Race,

@@ -53,6 +53,8 @@ reach-study = ["pivotal-study"]
 convert-study = ["reach-study"]
 scout-study = ["convert-study"]
 scout-audit = ["scout-study"]
+prism-study = ["convert-study", "relay-study"]
+prism-audit = ["prism-study"]
 relay-study = ["pivotal-study"]
 ledge-study = ["reach-study"]
 ledge-audit = ["ledge-study"]
@@ -331,3 +333,11 @@ required-features = ["relay-study", "pivotal-audit", "block-stacker"]
 [[example]]
 name = "scout_probe"
 required-features = ["scout-audit"]
+
+[[example]]
+name = "prism_pairs"
+required-features = ["reach-study", "split-study"]
+
+[[example]]
+name = "prism_probe"
+required-features = ["prism-audit"]

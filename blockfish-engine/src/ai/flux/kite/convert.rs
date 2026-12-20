@@ -7,7 +7,7 @@ use std::sync::OnceLock;
 
 type Route = (FastPlace, Vec<Input>, i32, usize);
 
-fn estimates(f: &[i32], dig: i32) -> [i32; 6] {
+pub(super) fn estimates(f: &[i32], dig: i32) -> [i32; 6] {
     static MODELS: OnceLock<[reach::Model; 2]> = OnceLock::new();
     let [mean, curve] = MODELS.get_or_init(|| {
         [

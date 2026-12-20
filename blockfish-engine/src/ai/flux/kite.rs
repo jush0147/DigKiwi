@@ -4,6 +4,8 @@
 mod convert;
 #[cfg(feature = "pivotal-study")]
 mod pivotal;
+#[cfg(feature = "prism-study")]
+mod prism;
 #[cfg(feature = "reach-study")]
 pub mod reach;
 #[cfg(feature = "relay-study")]
@@ -170,6 +172,8 @@ pub struct Pilot {
     pub(crate) allocation: [i32; 8],
     #[cfg(feature = "scout-audit")]
     pub(crate) offers: Vec<serde_json::Value>,
+    #[cfg(feature = "prism-audit")]
+    pub(crate) prism_log: Vec<serde_json::Value>,
     #[cfg(feature = "pivotal-audit")]
     pub(crate) alternative: Option<Vec<Input>>,
 }
@@ -186,6 +190,8 @@ impl Pilot {
             allocation: [0; 8],
             #[cfg(feature = "scout-audit")]
             offers: Vec::new(),
+            #[cfg(feature = "prism-audit")]
+            prism_log: Vec::new(),
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
             work: Scratch {
@@ -326,6 +332,8 @@ impl Pilot {
         #[cfg(feature = "relay-study")]
         let plan_kind = match plan_kind {
             Some(Strategy::Relay) => Some(Strategy::Wide),
+            #[cfg(feature = "prism-study")]
+            Some(Strategy::Prism) => Some(Strategy::Wide),
             other => other,
         };
         #[cfg(feature = "carry-study")]
@@ -612,6 +620,27 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        #[cfg(feature = "prism-study")]
+        if self.study == Some(Strategy::Prism)
+            && s.hold.is_some()
+            && rem >= 35
+            && g >= 3
+            && locks + 26 <= 159
+            && order.len() >= 2
+            && samples > 0
+            && crate::decision::supply(
+                159 - locks,
+                s.hold.iter().chain(s.queue.iter()).map(|c| c.as_char()),
+                ctx.next_bag_mask?,
+            ) >= rem
+        {
+            if let Some(route) = self.prism(
+                ai, s, cap, &holes[..g], std::array::from_fn(|i| q[i]),
+                ctx.next_bag_mask?, rem, locks, &prefix, &first, &order, 1 + samples * (100 + PRIOR),
+            ) {
+                return Some(route);
+            }
+        }
         #[cfg(feature = "scout-study")]
         if self.study == Some(Strategy::Scout)
             && (8..120).contains(&locks)
