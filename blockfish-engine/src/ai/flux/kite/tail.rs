@@ -181,3 +181,27 @@ pub(super) fn rerank(geom: &Search, layer: &mut Vec<Item>, holes: &[u64], m: u8,
     }
     layer.sort_by_key(|p| p.cost);
 }
+
+// Learn a bounded residual from unscreened V2 Wide routes. Only sampled
+// worlds supply future rows and bag state. The public prefix is unchanged.
+#[cfg(feature = "carry-study")]
+pub(super) fn carry(geom: &Search, layer: &mut Vec<Item>, holes: &[u64], mask: u8, margin: i32) {
+    static MODEL: OnceLock<Model> = OnceLock::new();
+    let model = MODEL.get_or_init(|| {
+        Model::parse(include_str!(
+            "../../../../../research/sub160/development/carry.txt"
+        ))
+    });
+    let bag = if mask == 0 { 127 } else { mask };
+    // Corrections are at most 350 per leaf. The current leader can
+    // get worse by 350 while another leaf improves by 350. Outside
+    // this interval a leaf cannot receive any positive vote.
+    let cutoff = layer[0].cost + margin + 700;
+    let viable = layer.partition_point(|x| x.cost < cutoff);
+    layer.truncate(viable);
+    for x in layer.iter_mut() {
+        let f = describe(geom, x.cap, x.hand, bag, &holes[x.d as usize..]);
+        x.cost -= model.evaluate(&f).clamp(-700, 700) / 2;
+    }
+    layer.sort_by_key(|x| x.cost);
+}

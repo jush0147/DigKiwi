@@ -30,6 +30,8 @@ pub enum Strategy {
     Convert,
     #[cfg(feature = "relay-study")]
     Relay,
+    #[cfg(feature = "carry-study")]
+    Carry,
     #[cfg(feature = "pivotal-study")]
     Blend,
     #[cfg(feature = "tail-study")]
@@ -78,6 +80,8 @@ impl FromStr for Strategy {
             "convert" => Ok(Self::Convert),
             #[cfg(feature = "relay-study")]
             "relay" => Ok(Self::Relay),
+            #[cfg(feature = "carry-study")]
+            "carry" => Ok(Self::Carry),
             #[cfg(feature = "pivotal-study")]
             "blend" => Ok(Self::Blend),
             #[cfg(feature = "slack-study")]

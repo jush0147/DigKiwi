@@ -281,7 +281,15 @@ impl Pilot {
         }
         // Commit only to this lock. All comparisons use the same sampled
         // suffix for a given world. The executable need not know any test key.
-        let left = 161usize.saturating_sub(locks);
+        #[cfg(feature = "carry-study")]
+        let deadline = if self.study == Some(Strategy::Carry) {
+            159usize
+        } else {
+            161usize
+        };
+        #[cfg(not(feature = "carry-study"))]
+        let deadline = 161usize;
+        let left = deadline.saturating_sub(locks);
         let mut w = 256;
         let mut worlds = 12;
         let mut width = 88;
@@ -310,6 +318,11 @@ impl Pilot {
         #[cfg(feature = "relay-study")]
         let plan_kind = match plan_kind {
             Some(Strategy::Relay) => Some(Strategy::Wide),
+            other => other,
+        };
+        #[cfg(feature = "carry-study")]
+        let plan_kind = match plan_kind {
+            Some(Strategy::Carry) => Some(Strategy::Wide),
             other => other,
         };
         #[cfg(feature = "slack-study")]
@@ -480,6 +493,10 @@ impl Pilot {
                     std::mem::swap(&mut tmp, &mut layer);
                     if layer[0].cost == GOAL {
                         break;
+                    }
+                    #[cfg(feature = "carry-study")]
+                    if depth == horizon && rem >= 22 && self.study == Some(Strategy::Carry) {
+                        tail::carry(&self.flux, &mut layer, &holes, m, MARGIN);
                     }
                     #[cfg(feature = "tail-study")]
                     if depth == horizon
