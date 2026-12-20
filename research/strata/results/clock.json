@@ -1,0 +1,2001 @@
+{
+  "reference": {
+    "wide": {
+      "0": {
+        "windows": 12,
+        "starts": 48,
+        "slots159": 37,
+        "hits": 0,
+        "ends": {
+          "bound": 48
+        },
+        "elapsed_s": 173.79036710643058,
+        "active_pps": 3.6161071250815384,
+        "start_s": 43.447591776607645,
+        "through159_s": 53.96879552892023,
+        "cost_ratio_to_stock": 1.0,
+        "slot_ratio_needed": 1.0
+      },
+      "50": {
+        "windows": 12,
+        "starts": 46,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36,
+          "time": 10
+        },
+        "elapsed_s": 174.0626184607535,
+        "active_pps": 3.2786937269627354,
+        "start_s": 46.97676608935964,
+        "through159_s": 58.5354425041232,
+        "cost_ratio_to_stock": 1.0812283067585835,
+        "slot_ratio_needed": 1.0277777777777777
+      },
+      "100": {
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 157.7966778816107,
+        "active_pps": 2.8186192095811666,
+        "start_s": 52.99679203869206,
+        "through159_s": 66.45114136893274,
+        "cost_ratio_to_stock": 1.2197866411372826,
+        "slot_ratio_needed": 1.0277777777777777
+      },
+      "150": {
+        "windows": 12,
+        "starts": 36,
+        "slots159": 24,
+        "hits": 0,
+        "ends": {
+          "bound": 35,
+          "time": 1
+        },
+        "elapsed_s": 175.77056083675242,
+        "active_pps": 2.4711972862505713,
+        "start_s": 59.04158370535871,
+        "through159_s": 74.40114136893276,
+        "cost_ratio_to_stock": 1.358914989096057,
+        "slot_ratio_needed": 1.5416666666666667
+      },
+      "300": {
+        "windows": 12,
+        "starts": 24,
+        "slots159": 22,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 154.26272084704962,
+        "active_pps": 1.7879396207238178,
+        "start_s": 77.17595870535872,
+        "through159_s": 98.25114136893274,
+        "cost_ratio_to_stock": 1.7763000329723813,
+        "slot_ratio_needed": 1.6818181818181819
+      },
+      "600": {
+        "windows": 12,
+        "starts": 24,
+        "slots159": 12,
+        "hits": 0,
+        "ends": {
+          "bound": 12,
+          "time": 12
+        },
+        "elapsed_s": 180.0,
+        "active_pps": 1.1684351256632068,
+        "start_s": 113.44470870535872,
+        "through159_s": 145.95114136893275,
+        "cost_ratio_to_stock": 2.6110701207250293,
+        "slot_ratio_needed": 3.0833333333333335
+      }
+    },
+    "orbit": {
+      "0": {
+        "windows": 12,
+        "starts": 48,
+        "slots159": 38,
+        "hits": 0,
+        "ends": {
+          "bound": 47,
+          "time": 1
+        },
+        "elapsed_s": 173.0822351121018,
+        "active_pps": 3.6071327600232657,
+        "start_s": 43.42641823722386,
+        "through159_s": 54.08698758481506,
+        "cost_ratio_to_stock": 0.9995126648332396,
+        "slot_ratio_needed": 0.9736842105263158
+      },
+      "50": {
+        "windows": 12,
+        "starts": 44,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 38,
+          "time": 6
+        },
+        "elapsed_s": 169.18724126258115,
+        "active_pps": 3.246016881752683,
+        "start_s": 47.11124396325466,
+        "through159_s": 58.822145979989706,
+        "cost_ratio_to_stock": 1.0843234811605724,
+        "slot_ratio_needed": 1.0277777777777777
+      },
+      "100": {
+        "windows": 12,
+        "starts": 36,
+        "slots159": 34,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 158.45272519904003,
+        "active_pps": 2.787994253812047,
+        "start_s": 53.118711201375596,
+        "through159_s": 66.7553351783523,
+        "cost_ratio_to_stock": 1.2225927612856766,
+        "slot_ratio_needed": 1.088235294117647
+      },
+      "150": {
+        "windows": 12,
+        "starts": 36,
+        "slots159": 24,
+        "hits": 0,
+        "ends": {
+          "bound": 32,
+          "time": 4
+        },
+        "elapsed_s": 174.6232710668862,
+        "active_pps": 2.4619329582756024,
+        "start_s": 59.13850286804226,
+        "through159_s": 74.70533517835231,
+        "cost_ratio_to_stock": 1.36114570335939,
+        "slot_ratio_needed": 1.5416666666666667
+      },
+      "300": {
+        "windows": 12,
+        "starts": 24,
+        "slots159": 21,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 154.84311867697514,
+        "active_pps": 1.7882779932640793,
+        "start_s": 77.19787786804226,
+        "through159_s": 98.55533517835231,
+        "cost_ratio_to_stock": 1.7768045295805301,
+        "slot_ratio_needed": 1.7619047619047619
+      },
+      "600": {
+        "windows": 12,
+        "starts": 24,
+        "slots159": 12,
+        "hits": 0,
+        "ends": {
+          "bound": 12,
+          "time": 12
+        },
+        "elapsed_s": 180.0,
+        "active_pps": 1.162605167651754,
+        "start_s": 113.31662786804226,
+        "through159_s": 146.2553351783523,
+        "cost_ratio_to_stock": 2.608122182022811,
+        "slot_ratio_needed": 3.0833333333333335
+      }
+    },
+    "strata": {
+      "0": {
+        "windows": 12,
+        "starts": 47,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 45,
+          "time": 2
+        },
+        "elapsed_s": 172.68012318100068,
+        "active_pps": 3.5663288403923357,
+        "start_s": 44.381787164730355,
+        "through159_s": 54.61442450120745,
+        "cost_ratio_to_stock": 1.0215016609649163,
+        "slot_ratio_needed": 1.0277777777777777
+      },
+      "50": {
+        "windows": 12,
+        "starts": 40,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 37,
+          "time": 3
+        },
+        "elapsed_s": 159.2560451709708,
+        "active_pps": 3.167669548410333,
+        "start_s": 48.54457149992766,
+        "through159_s": 59.928777100051626,
+        "cost_ratio_to_stock": 1.1173132851534535,
+        "slot_ratio_needed": 1.0277777777777777
+      },
+      "100": {
+        "windows": 12,
+        "starts": 36,
+        "slots159": 33,
+        "hits": 0,
+        "ends": {
+          "bound": 35,
+          "time": 1
+        },
+        "elapsed_s": 163.68049920110812,
+        "active_pps": 2.74464570610781,
+        "start_s": 54.648106969666,
+        "through159_s": 67.86532145980114,
+        "cost_ratio_to_stock": 1.2577936943121613,
+        "slot_ratio_needed": 1.121212121212121
+      },
+      "150": {
+        "windows": 12,
+        "starts": 36,
+        "slots159": 24,
+        "hits": 0,
+        "ends": {
+          "bound": 30,
+          "time": 6
+        },
+        "elapsed_s": 178.46727486097538,
+        "active_pps": 2.411505973586382,
+        "start_s": 60.76060696966599,
+        "through159_s": 75.81532145980115,
+        "cost_ratio_to_stock": 1.3984804332096432,
+        "slot_ratio_needed": 1.5416666666666667
+      },
+      "300": {
+        "windows": 12,
+        "starts": 24,
+        "slots159": 18,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 159.02692516354742,
+        "active_pps": 1.765626587623453,
+        "start_s": 79.098106969666,
+        "through159_s": 99.66532145980115,
+        "cost_ratio_to_stock": 1.8205406499020904,
+        "slot_ratio_needed": 2.0555555555555554
+      },
+      "600": {
+        "windows": 12,
+        "starts": 24,
+        "slots159": 12,
+        "hits": 0,
+        "ends": {
+          "bound": 12,
+          "time": 12
+        },
+        "elapsed_s": 180.0,
+        "active_pps": 1.1562809832412946,
+        "start_s": 115.77310696966599,
+        "through159_s": 147.36532145980112,
+        "cost_ratio_to_stock": 2.664661083286984,
+        "slot_ratio_needed": 3.0833333333333335
+      }
+    },
+    "strataxl": {
+      "0": {
+        "windows": 12,
+        "starts": 48,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 46,
+          "time": 2
+        },
+        "elapsed_s": 176.9031516723568,
+        "active_pps": 3.499706924553382,
+        "start_s": 44.59373230460741,
+        "through159_s": 55.05236348390674,
+        "cost_ratio_to_stock": 1.0263798401967321,
+        "slot_ratio_needed": 1.0277777777777777
+      },
+      "50": {
+        "windows": 12,
+        "starts": 40,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36,
+          "time": 4
+        },
+        "elapsed_s": 158.80560237381914,
+        "active_pps": 3.12364870767107,
+        "start_s": 48.516223561975515,
+        "through159_s": 60.050947617367825,
+        "cost_ratio_to_stock": 1.116660822340373,
+        "slot_ratio_needed": 1.0277777777777777
+      },
+      "100": {
+        "windows": 12,
+        "starts": 36,
+        "slots159": 32,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 163.8033043868135,
+        "active_pps": 2.7026359346974376,
+        "start_s": 54.56236460399754,
+        "through159_s": 67.97969628323689,
+        "cost_ratio_to_stock": 1.2558202278399726,
+        "slot_ratio_needed": 1.15625
+      },
+      "150": {
+        "windows": 12,
+        "starts": 36,
+        "slots159": 24,
+        "hits": 0,
+        "ends": {
+          "bound": 30,
+          "time": 6
+        },
+        "elapsed_s": 178.68373766658445,
+        "active_pps": 2.3788673460109466,
+        "start_s": 60.62486460399754,
+        "through159_s": 75.92969628323691,
+        "cost_ratio_to_stock": 1.3953561549673326,
+        "slot_ratio_needed": 1.5416666666666667
+      },
+      "300": {
+        "windows": 12,
+        "starts": 24,
+        "slots159": 20,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 159.18380675499688,
+        "active_pps": 1.745670293406787,
+        "start_s": 78.81236460399754,
+        "through159_s": 99.77969628323689,
+        "cost_ratio_to_stock": 1.8139639363494118,
+        "slot_ratio_needed": 1.85
+      },
+      "600": {
+        "windows": 12,
+        "starts": 24,
+        "slots159": 12,
+        "hits": 0,
+        "ends": {
+          "bound": 12,
+          "time": 12
+        },
+        "elapsed_s": 180.0,
+        "active_pps": 1.1383232522706592,
+        "start_s": 115.18736460399754,
+        "through159_s": 147.4796962832369,
+        "cost_ratio_to_stock": 2.6511794991135704,
+        "slot_ratio_needed": 3.0833333333333335
+      }
+    }
+  },
+  "stress": {
+    "wide": [
+      {
+        "scenario": [
+          1000,
+          0.001,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 37,
+        "hits": 0,
+        "ends": {
+          "bound": 48
+        },
+        "elapsed_s": 173.8772268837954,
+        "active_pps": 3.6137599365533775,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.001,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 149.4335214006097,
+        "active_pps": 3.0160632622718326,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.001,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 22,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 154.34095282903158,
+        "active_pps": 1.7868982011132268,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.5,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 37,
+        "hits": 0,
+        "ends": {
+          "bound": 48
+        },
+        "elapsed_s": 173.8772268837954,
+        "active_pps": 3.6137599365533775,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.5,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 149.4335214006097,
+        "active_pps": 3.0160632622718326,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.5,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 22,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 154.34095282903158,
+        "active_pps": 1.7868982011132268,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.999,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 37,
+        "hits": 0,
+        "ends": {
+          "bound": 48
+        },
+        "elapsed_s": 173.8772268837954,
+        "active_pps": 3.6137599365533775,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.999,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 149.4335214006097,
+        "active_pps": 3.0160632622718326,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.999,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 22,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 154.34095282903158,
+        "active_pps": 1.7868982011132268,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.001,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 37,
+        "hits": 0,
+        "ends": {
+          "bound": 48
+        },
+        "elapsed_s": 173.8772268837954,
+        "active_pps": 3.6137599365533775,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.001,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 149.4335214006097,
+        "active_pps": 3.0160632622718326,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.001,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 22,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 154.34095282903158,
+        "active_pps": 1.7868982011132268,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.5,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 37,
+        "hits": 0,
+        "ends": {
+          "bound": 48
+        },
+        "elapsed_s": 173.8772268837954,
+        "active_pps": 3.6137599365533775,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.5,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 149.4335214006097,
+        "active_pps": 3.0160632622718326,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.5,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 22,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 154.34095282903158,
+        "active_pps": 1.7868982011132268,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.999,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 37,
+        "hits": 0,
+        "ends": {
+          "bound": 48
+        },
+        "elapsed_s": 173.8772268837954,
+        "active_pps": 3.6137599365533775,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.999,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 149.4335214006097,
+        "active_pps": 3.0160632622718326,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.999,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 22,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 154.34095282903158,
+        "active_pps": 1.7868982011132268,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      }
+    ],
+    "orbit": [
+      {
+        "scenario": [
+          1000,
+          0.001,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 38,
+        "hits": 0,
+        "ends": {
+          "bound": 47,
+          "time": 1
+        },
+        "elapsed_s": 173.15031871166187,
+        "active_pps": 3.605087338737522,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.001,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 149.98321448992374,
+        "active_pps": 2.984870181055399,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.001,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 21,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 154.91877408238057,
+        "active_pps": 1.7872749972958955,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.5,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 38,
+        "hits": 0,
+        "ends": {
+          "bound": 47,
+          "time": 1
+        },
+        "elapsed_s": 173.15031871166187,
+        "active_pps": 3.605087338737522,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.5,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 149.98321448992374,
+        "active_pps": 2.984870181055399,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.5,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 21,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 154.91877408238057,
+        "active_pps": 1.7872749972958955,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 1,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.999,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 38,
+        "hits": 0,
+        "ends": {
+          "bound": 47,
+          "time": 1
+        },
+        "elapsed_s": 173.15031871166187,
+        "active_pps": 3.605087338737522,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.999,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 149.98321448992374,
+        "active_pps": 2.984870181055399,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.999,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 21,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 154.91877408238057,
+        "active_pps": 1.7872749972958955,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.001,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 38,
+        "hits": 0,
+        "ends": {
+          "bound": 47,
+          "time": 1
+        },
+        "elapsed_s": 173.15031871166187,
+        "active_pps": 3.605087338737522,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.001,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 149.98321448992374,
+        "active_pps": 2.984870181055399,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.001,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 21,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 154.91877408238057,
+        "active_pps": 1.7872749972958955,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 1,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.5,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 38,
+        "hits": 0,
+        "ends": {
+          "bound": 47,
+          "time": 1
+        },
+        "elapsed_s": 173.15031871166187,
+        "active_pps": 3.605087338737522,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.5,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 149.98321448992374,
+        "active_pps": 2.984870181055399,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 1,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.5,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 21,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 154.91877408238057,
+        "active_pps": 1.7872749972958955,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.999,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 38,
+        "hits": 0,
+        "ends": {
+          "bound": 47,
+          "time": 1
+        },
+        "elapsed_s": 173.15031871166187,
+        "active_pps": 3.605087338737522,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.999,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 149.98321448992374,
+        "active_pps": 2.984870181055399,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.999,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 21,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 154.91877408238057,
+        "active_pps": 1.7872749972958955,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 1,
+          "contact": 0
+        }
+      }
+    ],
+    "strata": [
+      {
+        "scenario": [
+          1000,
+          0.001,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 47,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 45,
+          "time": 2
+        },
+        "elapsed_s": 172.72551154252824,
+        "active_pps": 3.564607199714051,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.001,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 35,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 154.40199462870294,
+        "active_pps": 2.946490205562542,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.001,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 18,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 159.06826074913303,
+        "active_pps": 1.7651016730529476,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.5,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 47,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 45,
+          "time": 2
+        },
+        "elapsed_s": 172.72551154252824,
+        "active_pps": 3.564607199714051,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.5,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 35,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 154.40199462870294,
+        "active_pps": 2.946490205562542,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.5,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 18,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 159.06826074913303,
+        "active_pps": 1.7651016730529476,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.999,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 47,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 45,
+          "time": 2
+        },
+        "elapsed_s": 172.72551154252824,
+        "active_pps": 3.564607199714051,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.999,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 35,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 154.40199462870294,
+        "active_pps": 2.946490205562542,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.999,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 18,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 159.06826074913303,
+        "active_pps": 1.7651016730529476,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.001,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 47,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 45,
+          "time": 2
+        },
+        "elapsed_s": 172.72551154252824,
+        "active_pps": 3.564607199714051,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.001,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 35,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 154.40199462870294,
+        "active_pps": 2.946490205562542,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.001,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 18,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 159.06826074913303,
+        "active_pps": 1.7651016730529476,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.5,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 47,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 45,
+          "time": 2
+        },
+        "elapsed_s": 172.72551154252824,
+        "active_pps": 3.564607199714051,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 1,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.5,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 35,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 154.40199462870294,
+        "active_pps": 2.946490205562542,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.5,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 18,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 159.06826074913303,
+        "active_pps": 1.7651016730529476,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.999,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 47,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 45,
+          "time": 2
+        },
+        "elapsed_s": 172.72551154252824,
+        "active_pps": 3.564607199714051,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.999,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 35,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 154.40199462870294,
+        "active_pps": 2.946490205562542,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.999,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 18,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 159.06826074913303,
+        "active_pps": 1.7651016730529476,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      }
+    ],
+    "strataxl": [
+      {
+        "scenario": [
+          1000,
+          0.001,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 46,
+          "time": 2
+        },
+        "elapsed_s": 176.9720207702848,
+        "active_pps": 3.497626739615476,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.001,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 154.72111757407575,
+        "active_pps": 2.8995128099430616,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.001,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 20,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 159.25256801625815,
+        "active_pps": 1.7448081164420075,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.5,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 46,
+          "time": 2
+        },
+        "elapsed_s": 176.9720207702848,
+        "active_pps": 3.497626739615476,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.5,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 154.72111757407575,
+        "active_pps": 2.8995128099430616,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.5,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 20,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 159.25256801625815,
+        "active_pps": 1.7448081164420075,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.999,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 46,
+          "time": 2
+        },
+        "elapsed_s": 176.9720207702848,
+        "active_pps": 3.497626739615476,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.999,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 154.72111757407575,
+        "active_pps": 2.8995128099430616,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          1000,
+          0.999,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 20,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 159.25256801625815,
+        "active_pps": 1.7448081164420075,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.001,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 46,
+          "time": 2
+        },
+        "elapsed_s": 176.9720207702848,
+        "active_pps": 3.497626739615476,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.001,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 154.72111757407575,
+        "active_pps": 2.8995128099430616,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.001,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 20,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 159.25256801625815,
+        "active_pps": 1.7448081164420075,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.5,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 46,
+          "time": 2
+        },
+        "elapsed_s": 176.9720207702848,
+        "active_pps": 3.497626739615476,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.5,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 35,
+        "slots159": 35,
+        "hits": 0,
+        "ends": {
+          "bound": 34,
+          "guard": 1
+        },
+        "elapsed_s": 149.39720412598066,
+        "active_pps": 2.8954628709850154,
+        "errors": {
+          "games_before_bound": 1,
+          "route": 1,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.5,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 20,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 159.25256801625815,
+        "active_pps": 1.7448081164420075,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.999,
+          25,
+          0
+        ],
+        "windows": 12,
+        "starts": 48,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 46,
+          "time": 2
+        },
+        "elapsed_s": 176.9720207702848,
+        "active_pps": 3.497626739615476,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.999,
+          60.1,
+          0
+        ],
+        "windows": 12,
+        "starts": 36,
+        "slots159": 36,
+        "hits": 0,
+        "ends": {
+          "bound": 36
+        },
+        "elapsed_s": 154.72111757407575,
+        "active_pps": 2.8995128099430616,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      },
+      {
+        "scenario": [
+          500,
+          0.999,
+          25,
+          300
+        ],
+        "windows": 12,
+        "starts": 24,
+        "slots159": 20,
+        "hits": 0,
+        "ends": {
+          "bound": 24
+        },
+        "elapsed_s": 159.25256801625815,
+        "active_pps": 1.7448081164420075,
+        "errors": {
+          "games_before_bound": 0,
+          "route": 0,
+          "contact": 0
+        }
+      }
+    ]
+  }
+}
