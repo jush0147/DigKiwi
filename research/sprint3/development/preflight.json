@@ -1,0 +1,35 @@
+{
+  "sprint": {
+    "bound": null,
+    "cleared": 100,
+    "limit": null,
+    "pieces": 163,
+    "seed": "4178226060909997688",
+    "source": "reject",
+    "status": "finish",
+    "strategy": "sprint",
+    "keys": 764
+  },
+  "wide_v2": {
+    "bound": null,
+    "cleared": 100,
+    "limit": null,
+    "pieces": 164,
+    "seed": "14235046517448194451",
+    "source": "reject",
+    "status": "finish",
+    "strategy": "wide_v2",
+    "keys": 763
+  },
+  "flux": {
+    "bound": null,
+    "cleared": 100,
+    "limit": null,
+    "pieces": 159,
+    "seed": "15818451016100473251",
+    "source": "uniform",
+    "status": "finish",
+    "strategy": "flux",
+    "keys": 729
+  }
+}
