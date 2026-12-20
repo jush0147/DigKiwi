@@ -119,6 +119,7 @@ export async function runBatch(
         status,
         reason,
         decision_ms,
+        ...(event === 'game' && data.combo ? { combo: true } : {}),
         replay,
         index,
         attempts,

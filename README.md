@@ -34,7 +34,7 @@ Expect `"status":"finish"`, `"cleared":100` and `"pieces":159`. The published ga
 | `kite` | Shares continuations between first moves that reach equivalent positions. Compares sampled outcomes against a 161-piece goal. |
 | `tilt` | Uses Kite’s search and gives favorable sampled futures more weight when no finish is found. |
 
-Kite and Tilt reuse the Flux weights. All four use [Neon’s corrected simulator and movement rules](research/bounded_audit/REPORT.md). Enable **`--bound 161`** to stop when even an optimistic supply of non-O pieces cannot cover the remaining garbage. Bound defaults to off.
+Kite and Tilt reuse the Flux weights. All four use [Neon’s corrected simulator and movement rules](research/bounded_audit/REPORT.md). On this branch **`--bound 161`** enables the non-O supply test and [Combo](deploy/BOUND.md) for a target of 161 locks. Only a proof that the target is impossible stops play. Bound defaults to off.
 
 ## Paired evaluation
 

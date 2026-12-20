@@ -49,7 +49,9 @@ export async function race(io, bot, first, { pps, bound = null }) {
         assert.equal(current.hold, o.hold, 'Bound Hold changed')
         assert.deepEqual(current.next, o.next, 'Bound queue changed')
         track(current, o.rows, pose)
-        return { status: 'bound', locked: o.locked, remaining: o.remaining, upper: reply.upper }
+        const result = { status: 'bound', locked: o.locked, remaining: o.remaining, upper: reply.upper }
+        if (reply.combo) result.combo = reply.combo
+        return result
       }
       const d = session.decision
       const destination = plan(o, d)

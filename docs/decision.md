@@ -75,10 +75,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-Pass `None` for no stop rule. Call `Bound::should_stop` without constructing a player if you only need the certificate. For B remaining locks, at most B+1 source pieces are accessible with Hold. The bound places non-O pieces first in every unseen bag. A non-O can dig at most one row and O cannot fill a single hole. This argument depends on the cheese geometry above and a seven-bag. Changing the target changes only the certificate. Kite and Tilt retain their original 161-lock planning objective.
+Pass `None` for no stop rule. Call `Bound::should_stop` without constructing a player if you only need the certificate. For B remaining locks, at most B+1 source pieces are accessible with Hold. `Bound::supply_upper` places non-O pieces first in every unseen bag. A non-O can dig at most one row and O cannot fill a single hole. This argument depends on the cheese geometry above and a seven-bag. Changing the target changes only the certificate. Kite and Tilt retain their original 161-lock planning objective.
+
+`Bound::upper` also applies [Combo](../deploy/BOUND.md) when the supply upper bound exceeds the remaining garbage count by zero to two. Both relaxations have independent work limits. A complete negative from either one certifies at most `remaining - 1` further digs. In that case the stop message includes the target and original supply upper bound. For a position with 40 rows remaining it can look like this.
+
+```json
+{"action":"stop","upper":39,"combo":{"target":159,"supply_upper":40}}
+```
+
+Supply-only stops still omit `combo`. Rust clients can match `Decision::Stop { upper, .. }` to handle both. The stop test remains `upper < remaining`. No new fields are accepted on input.
 
 ## Offline driver
 
-Build with `--features decision,block-stacker --bin digkiwi-play`. Pass `--seed N` to the simulator, `--strategy NAME` to select a player, and `--trace` to log public observations, actions, solver wall time in microseconds and diagnostic simulator state. Only the nested `observation` is a decision request. The trace includes the Bound upper limit for 161 as a diagnostic even when stopping is disabled. The final line is the game summary. Seed values are decimal strings to avoid precision loss in JavaScript.
+Build with `--features decision,block-stacker --bin digkiwi-play`. Pass `--seed N` to the simulator, `--strategy NAME` to select a player, and `--trace` to log public observations, actions, solver wall time in microseconds and diagnostic simulator state. Only the nested `observation` is a decision request. The trace retains the original supply-only `upper_161` diagnostic even when stopping is disabled. The final line is the game summary. Seed values are decimal strings to avoid precision loss in JavaScript.
 
 `--limit N` caps play at N locks. `--bound N` permits a certified early stop for a target of N locks. By default, play continues to finish, top-out or failure. `--uniform` disables first-bag SZ/ZS rejection for the historical Flux run. It does not change the hole distribution. The legacy `digkiwi` batch format and `digkiwi-replay` viewer are separate from these JSON Lines.

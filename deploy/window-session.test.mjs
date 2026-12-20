@@ -607,6 +607,34 @@ test('goal reached keeps the verified window and replay, same page uses F4 for t
     await h.close()
   }
 })
+test('Combo stops two native attempts with one F4, no piece inputs, and separate proof logs', async () => {
+  const h = await harness()
+  try {
+    assert.equal(await h.run({}, { ...opt, strategy: 'wide_v2', attempts: 2, rate: 12, bound: 115 }), 0)
+    const games = h.messages.filter((e) => e.event === 'game')
+    assert.equal(games.length, 2)
+    for (const game of games) {
+      assert.equal(game.status, 'bound')
+      assert.equal(game.combo, true)
+      const events = readFileSync(join(h.dir, game.id + '.jsonl'), 'utf8').trim().split('\n').map(JSON.parse)
+      const stop = events.find((e) => e.event === 'game')
+      assert.deepEqual(stop.combo, { target: 115, supply_upper: 100 })
+      assert.equal(stop.upper, 99)
+      assert.equal(stop.remaining, 100)
+      assert(!events.some((e) => ['input', 'suggestion', 'lock'].includes(e.event)))
+    }
+    assert(!existsSync(join(h.safetyDir, 'session.lock')))
+    assert.deepEqual(await h.page.evaluate(() => window.events), [
+      ['keydown', 'F4'],
+      ['keyup', 'F4'],
+    ])
+    const { stats } = await new Desk({ dir: h.dir }).dispatch('init')
+    assert.deepEqual([stats.all.starts, stats.all.bound, stats.all.combo], [2, 2, 2])
+  } finally {
+    await h.close()
+  }
+})
+
 test('both new engines obey Bound, release the lock and switch using just one trusted F4', async () => {
   const h = await harness()
   try {
@@ -622,6 +650,7 @@ test('both new engines obey Bound, release the lock and switch using just one tr
     assert.deepEqual(h.counts(), [1, 1])
     const { stats } = await new Desk({ dir: h.dir }).dispatch('init')
     assert.deepEqual([stats.wide.starts, stats.wide_v2.bound, stats.convert.bound], [0, 1, 1])
+    assert.equal(stats.all.combo, 0)
   } finally {
     await h.close()
   }

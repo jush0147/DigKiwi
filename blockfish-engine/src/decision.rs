@@ -12,6 +12,8 @@ use crate::{
 use serde::{Deserialize, Serialize};
 use std::{convert::TryFrom, str::FromStr, sync::Arc};
 
+mod combo;
+
 #[derive(Debug, Copy, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Strategy {
@@ -205,17 +207,39 @@ impl Observation {
     }
 }
 
-/// Independent non-O supply bound. The target counts locks from game start.
+/// Independent stop rule. The target counts locks from game start.
 #[derive(Debug, Clone, Copy)]
 pub struct Bound {
     pub target: u16,
 }
 
 impl Bound {
-    pub fn upper(self, obs: &Observation) -> Result<u16, Invalid> {
+    /// Original non-O upper bound, retained for compatible offline diagnostics.
+    pub fn supply_upper(self, obs: &Observation) -> Result<u16, Invalid> {
         let mask = obs.validate()?;
         let left = usize::from(self.target.saturating_sub(obs.locked));
         Ok(supply(left, obs.hold.into_iter().chain(obs.queue()), mask) as u16)
+    }
+
+    fn certificate(self, obs: &Observation, mask: u8) -> (u16, Option<ComboProof>) {
+        let left = usize::from(self.target.saturating_sub(obs.locked));
+        let count = non_o_supply(left, obs.hold.into_iter().chain(obs.queue()), mask);
+        let supply_upper = left.min(count) as u16;
+        if supply_upper >= obs.remaining && combo::excludes(obs, mask, left, count) {
+            // Excluding all R digs proves at most R-1. This need not be tight.
+            let proof = ComboProof {
+                target: self.target,
+                supply_upper,
+            };
+            (obs.remaining - 1, Some(proof))
+        } else {
+            (supply_upper, None)
+        }
+    }
+
+    /// Certified upper bound on additional garbage digs within the budget.
+    pub fn upper(self, obs: &Observation) -> Result<u16, Invalid> {
+        Ok(self.certificate(obs, obs.validate()?).0)
     }
 
     pub fn should_stop(self, obs: &Observation) -> Result<bool, Invalid> {
@@ -226,6 +250,10 @@ impl Bound {
 // At most B+1 source pieces can contribute to B locks. Allow non-O pieces
 // first in each unseen bag and at most one garbage clear per non-O lock.
 pub(crate) fn supply(left: usize, source: impl Iterator<Item = char>, mask: u8) -> usize {
+    left.min(non_o_supply(left, source, mask))
+}
+
+fn non_o_supply(left: usize, source: impl Iterator<Item = char>, mask: u8) -> usize {
     let mut unknown = left + 1;
     let mut usable = 0;
     for c in source.take(left + 1) {
@@ -234,12 +262,13 @@ pub(crate) fn supply(left: usize, source: impl Iterator<Item = char>, mask: u8) 
     }
     let residual = mask.count_ones() as usize;
     let later = unknown.saturating_sub(residual);
-    left.min(
-        usable
-            + unknown.min(residual - usize::from(mask & 2 != 0))
-            + later / 7 * 6
-            + (later % 7).min(6),
-    )
+    usable + unknown.min(residual - usize::from(mask & 2 != 0)) + later / 7 * 6 + (later % 7).min(6)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ComboProof {
+    pub target: u16,
+    pub supply_upper: u16,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -256,6 +285,8 @@ pub enum Decision {
     },
     Stop {
         upper: u16,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        combo: Option<ComboProof>,
     },
     NoMove,
 }
@@ -335,13 +366,13 @@ impl Engine {
                 p.alternative = None;
             }
         }
+        let mask = obs.validate()?;
         if let Some(bound) = bound {
-            let upper = bound.upper(obs)?;
+            let (upper, combo) = bound.certificate(obs, mask);
             if upper < obs.remaining {
-                return Ok(Decision::Stop { upper });
+                return Ok(Decision::Stop { upper, combo });
             }
         }
-        let mask = obs.validate()?;
         let s = obs.snapshot()?;
         let ctx = GameContext {
             garbage_rows: Some(obs.garbage_rows),

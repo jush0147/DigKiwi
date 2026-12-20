@@ -83,6 +83,17 @@ test('single, counted, timed and continuous modes keep Bound optional', () => {
     assert.throws(() => launchArgs({ ...settings, ...opt }))
 })
 const finish = { status: 'finish', remaining: 0, locked: 172 }
+test('a Combo restart must match the attempt target and its remaining budget', () => {
+  const result = {
+    status: 'bound', locked: 114, remaining: 40, upper: 39, combo: { target: 159, supply_upper: 40 },
+  }
+  const opts = { attempts: 3, index: 1, bound: 159, result }
+  assert(shouldRestart(opts))
+  for (const bound of [null, 158, 166]) assert(!shouldRestart({ ...opts, bound }))
+  for (const change of [{ locked: 120 }, { upper: 40 }, { upper: 38 }, { combo: {} }])
+    assert(!shouldRestart({ ...opts, result: { ...result, ...change } }))
+})
+
 test('early Bound, topout, ordinary finish and recoverable failures continue, target stops', () => {
   const allowed = (result) =>
     shouldRestart({ attempts: 'goal', bound: 175, index: 1, result, target: 170 })

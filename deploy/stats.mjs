@@ -36,6 +36,7 @@ function totals(rows) {
     starts: 0,
     finishes: 0,
     bound: 0,
+    combo: 0,
     topout: 0,
     operation: 0,
     pending: 0,
@@ -73,7 +74,10 @@ function totals(rows) {
           at: row.at,
           replay: replayUrl(row.replay),
         }
-    } else if (['bound', 'topout', 'operation'].includes(row.status)) s[row.status]++
+    } else if (row.status === 'bound') {
+      s.bound++
+      if (row.combo) s.combo++
+    } else if (['topout', 'operation'].includes(row.status)) s[row.status]++
     else if (row.status === 'awaiting_replay') s.pending++
     else s.stopped++
   }

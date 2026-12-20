@@ -37,6 +37,23 @@ export function policy(input) {
   )
   return { attempts, bound, minutes, target, rate, finishRate, reloadOnce }
 }
+// Both stop paths must certify upper < remaining. For Combo the original
+// supply upper is separate, and must agree with the target and the slack gate.
+export function validBoundStop(bound, { locked, remaining }, { upper, combo }) {
+  return (
+    Number.isInteger(bound) && bound >= 1 && bound <= 65535 &&
+    Number.isInteger(locked) && locked >= 100 - remaining && locked <= bound &&
+    Number.isInteger(remaining) && remaining > 0 && remaining <= 100 &&
+    Number.isInteger(upper) && upper >= 0 && upper < remaining &&
+    (combo === undefined ||
+      (combo?.target === bound &&
+        upper === remaining - 1 &&
+        Number.isInteger(combo.supply_upper) &&
+        combo.supply_upper >= remaining &&
+        combo.supply_upper <= Math.min(remaining + 2, bound - locked)))
+  )
+}
+
 export function shouldRestart(input) {
   const { attempts, bound, target } = policy(input)
   const { index, result } = input
@@ -51,18 +68,7 @@ export function shouldRestart(input) {
     )
   if (result?.status === 'topout' || result?.status === 'operation') return true
   if (result?.status !== 'bound' || bound === null) return false
-  const { locked, remaining, upper } = result
-  return (
-    Number.isInteger(locked) &&
-    locked >= 100 - remaining &&
-    locked <= bound &&
-    Number.isInteger(remaining) &&
-    remaining > 0 &&
-    remaining <= 100 &&
-    Number.isInteger(upper) &&
-    upper >= 0 &&
-    upper < remaining
-  )
+  return validBoundStop(bound, result, result)
 }
 
 // A timed run finishes the current attempt, never enters another after the deadline.

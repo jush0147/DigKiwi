@@ -158,6 +158,7 @@ export function summarize(file, id) {
         s.status = ['finish', 'bound', 'awaiting_replay', 'operation', 'topout'].includes(e.status)
           ? e.status
           : 'interrupted'
+        if (s.status === 'bound' && e.combo) s.combo = true
         if (e.reason) s.reason = String(e.reason).slice(0, 160)
         if (e.elapsed_ms > 0) s.playMs = e.elapsed_ms
         if (
@@ -330,6 +331,7 @@ export function turnDetails(file) {
         break
       case 'game':
         if (row.status === 'finish') t.outcome = '完賽'
+        else if (row.status === 'bound') t.outcome = row.combo ? 'Combo 停損' : '非 O 供應不足'
         else t.outcome = row.status
         if (row.reason) t.reason = row.reason
         break

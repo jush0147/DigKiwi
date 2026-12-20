@@ -4,6 +4,7 @@ DigKiwi | Windows 挑戰版
 2. 初次使用先設定經站方授權的專用隱藏帳號，在「專用登入」完成登入後關閉該視窗。
    遇到網站驗證請按「人工驗證」親自處理，再用「只檢查帳號」核對。請勿重複開局測試登入。
 3. 預設 V2 Wide、4 PPS、單局、Bound 關閉。可切換 Convert、Wide、Pivot、BC-4、Flux、Kite 或 Tilt。
+   勾選 Bound 即包含 Combo 檢查，只有證明無法在目標顆數內完賽才停損。挑戰 sub-160 請設 159。
    上限 4 PPS。原版 Wide 已實戰完成 167 顆。V2 Wide、Convert 與 Pivot 尚待實機完賽驗收。
    V2 Wide 與 Convert 的統計分開保存。使用原版 Wide 可繼續累計舊紀錄。
 4. 選單局、指定局數、指定分鐘或持續挑戰，按啟動。連跑可勾選「達標即停」。
