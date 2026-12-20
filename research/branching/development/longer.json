@@ -1,0 +1,50 @@
+{
+  "all": {
+    "n": 2947,
+    "ties": 286,
+    "unequal": 129,
+    "full_range": 22,
+    "disjoint": 18,
+    "loses_to_wide": 30,
+    "wins_vs_wide": 56,
+    "mean": {
+      "best7": 0.17750981627805518,
+      "highest7": 0.1763916492962981,
+      "lowest7": 0.1537964354387836,
+      "selected7": 0.1717638599382746,
+      "wide7": 0.16929443986620776
+    }
+  },
+  "positive": {
+    "n": 1164,
+    "ties": 286,
+    "unequal": 129,
+    "full_range": 22,
+    "disjoint": 18,
+    "loses_to_wide": 30,
+    "wins_vs_wide": 56,
+    "mean": {
+      "best7": 0.44941703485517925,
+      "highest7": 0.4465860742922599,
+      "lowest7": 0.3893798069055801,
+      "selected7": 0.4348694976272296,
+      "wide7": 0.42861745213549335
+    }
+  },
+  "accepted": {
+    "n": 78,
+    "ties": 26,
+    "unequal": 4,
+    "full_range": 0,
+    "disjoint": 9,
+    "loses_to_wide": 6,
+    "wins_vs_wide": 39,
+    "mean": {
+      "best7": 0.24699328449328448,
+      "highest7": 0.2273046398046398,
+      "lowest7": 0.2169261294261294,
+      "selected7": 0.22547313797313798,
+      "wide7": 0.022161172161172162
+    }
+  }
+}

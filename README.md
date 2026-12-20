@@ -1,5 +1,8 @@
 # DigKiwi
 
+> **Branching · offline CPU study** · [Results (繁體中文)](research/branching/README.md) · [Reproduce in English](research/branching/REPRODUCE.md) · [80 paired starts](research/branching/results/paired.csv)
+> An exact Next-5 search cleared six holes in eight locks more often, then lost the lead at the seventh hole. Across all 80 starts it cost 2.46 extra pieces per finish. [One position with a provable reversal](research/branching/development/example.json) shows why extending the goal by one hole can change the unique best first move.
+>
 > **Junction · offline mathematics** · [Results (繁體中文)](research/junction/README.md) · [Reproduce in English](research/junction/REPRODUCE.md) · [Independent studies](research/junction/REVIEW.md)
 > For one fixed 115-piece construction, exactly 240 six-hole patterns cover all 4,800 allowed first bags. A public decision rule preserves every feasible continuation between the specified bag boundaries. [Replay the constructed input](research/junction/data/example.jsonl). The result gives no estimate of live record odds.
 >
