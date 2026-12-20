@@ -1,0 +1,474 @@
+{
+  "brute_force_soundness_tests": 16000,
+  "elapsed_sec": 122.966085493,
+  "exp_1a_full_bounds_200": {
+    "baseline_closed": 25,
+    "common_unsat_budgets_ge10": 475,
+    "geomean_work_speedup": 8.501946553589043,
+    "limit": 300000,
+    "newly_closed": 28,
+    "prune_hits_t11_t12_t13_t14": [
+      7837568,
+      132357321,
+      2487132,
+      4005299
+    ],
+    "strict_lb_increases": 106,
+    "upgraded_closed": 53
+  },
+  "exp_1b_early_stop": {
+    "strategies": {
+      "flux": {
+        "games": 300,
+        "games_stopped_earlier": 159,
+        "max_locks_saved": 8,
+        "mean_locks_saved": 1.0933333333333337,
+        "mean_stop_t13": 114.4,
+        "mean_stop_u_nono": 115.49333333333334
+      },
+      "kite": {
+        "games": 300,
+        "games_stopped_earlier": 181,
+        "max_locks_saved": 7,
+        "mean_locks_saved": 1.2233333333333434,
+        "mean_stop_t13": 121.47333333333333,
+        "mean_stop_u_nono": 122.69666666666667
+      }
+    },
+    "t13_extra_hits_before_u_nono": 340,
+    "total_turns_checked": 72057
+  },
+  "flux_159_check": {
+    "false_unsat": 0,
+    "max_t13_lb": 21,
+    "turns": 159
+  },
+  "footprints": [
+    {
+      "cells_row0": 1,
+      "cells_row1": 1,
+      "cells_row2": 1,
+      "cells_row3": 0,
+      "hole_col_in_bbox": 0,
+      "mat_cols": 1,
+      "mat_rows": 4,
+      "parity_shift_b_minus_w": 0,
+      "piece": "I",
+      "rot": 1,
+      "row_masks": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "valid_holes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "cells_row0": 2,
+      "cells_row1": 1,
+      "cells_row2": 0,
+      "cells_row3": 0,
+      "hole_col_in_bbox": 0,
+      "mat_cols": 2,
+      "mat_rows": 3,
+      "parity_shift_b_minus_w": 2,
+      "piece": "T",
+      "rot": 1,
+      "row_masks": [
+        1,
+        3,
+        1
+      ],
+      "valid_holes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "cells_row0": 3,
+      "cells_row1": 0,
+      "cells_row2": 0,
+      "cells_row3": 0,
+      "hole_col_in_bbox": 1,
+      "mat_cols": 3,
+      "mat_rows": 2,
+      "parity_shift_b_minus_w": -2,
+      "piece": "T",
+      "rot": 2,
+      "row_masks": [
+        2,
+        7
+      ],
+      "valid_holes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "cells_row0": 2,
+      "cells_row1": 1,
+      "cells_row2": 0,
+      "cells_row3": 0,
+      "hole_col_in_bbox": 1,
+      "mat_cols": 2,
+      "mat_rows": 3,
+      "parity_shift_b_minus_w": -2,
+      "piece": "T",
+      "rot": 3,
+      "row_masks": [
+        2,
+        3,
+        2
+      ],
+      "valid_holes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "cells_row0": 2,
+      "cells_row1": 1,
+      "cells_row2": 0,
+      "cells_row3": 0,
+      "hole_col_in_bbox": 1,
+      "mat_cols": 2,
+      "mat_rows": 3,
+      "parity_shift_b_minus_w": 0,
+      "piece": "S",
+      "rot": 1,
+      "row_masks": [
+        2,
+        3,
+        1
+      ],
+      "valid_holes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "cells_row0": 2,
+      "cells_row1": 1,
+      "cells_row2": 0,
+      "cells_row3": 0,
+      "hole_col_in_bbox": 0,
+      "mat_cols": 2,
+      "mat_rows": 3,
+      "parity_shift_b_minus_w": 0,
+      "piece": "Z",
+      "rot": 1,
+      "row_masks": [
+        1,
+        3,
+        2
+      ],
+      "valid_holes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "cells_row0": 1,
+      "cells_row1": 2,
+      "cells_row2": 0,
+      "cells_row3": 0,
+      "hole_col_in_bbox": 0,
+      "mat_cols": 2,
+      "mat_rows": 3,
+      "parity_shift_b_minus_w": 0,
+      "piece": "J",
+      "rot": 1,
+      "row_masks": [
+        1,
+        1,
+        3
+      ],
+      "valid_holes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "cells_row0": 3,
+      "cells_row1": 0,
+      "cells_row2": 0,
+      "cells_row3": 0,
+      "hole_col_in_bbox": 2,
+      "mat_cols": 3,
+      "mat_rows": 2,
+      "parity_shift_b_minus_w": 0,
+      "piece": "J",
+      "rot": 2,
+      "row_masks": [
+        4,
+        7
+      ],
+      "valid_holes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "cells_row0": 3,
+      "cells_row1": 0,
+      "cells_row2": 0,
+      "cells_row3": 0,
+      "hole_col_in_bbox": 0,
+      "mat_cols": 3,
+      "mat_rows": 2,
+      "parity_shift_b_minus_w": 0,
+      "piece": "L",
+      "rot": 2,
+      "row_masks": [
+        1,
+        7
+      ],
+      "valid_holes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "cells_row0": 1,
+      "cells_row1": 2,
+      "cells_row2": 0,
+      "cells_row3": 0,
+      "hole_col_in_bbox": 1,
+      "mat_cols": 2,
+      "mat_rows": 3,
+      "parity_shift_b_minus_w": 0,
+      "piece": "L",
+      "rot": 3,
+      "row_masks": [
+        2,
+        2,
+        3
+      ],
+      "valid_holes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "footprints_count": 10,
+  "per_col_piece_dig_orients": [
+    [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      3,
+      1,
+      1,
+      1,
+      2
+    ],
+    [
+      1,
+      0,
+      3,
+      1,
+      1,
+      2,
+      2
+    ],
+    [
+      1,
+      0,
+      3,
+      1,
+      1,
+      2,
+      2
+    ],
+    [
+      1,
+      0,
+      3,
+      1,
+      1,
+      2,
+      2
+    ],
+    [
+      1,
+      0,
+      3,
+      1,
+      1,
+      2,
+      2
+    ],
+    [
+      1,
+      0,
+      3,
+      1,
+      1,
+      2,
+      2
+    ],
+    [
+      1,
+      0,
+      3,
+      1,
+      1,
+      2,
+      2
+    ],
+    [
+      1,
+      0,
+      3,
+      1,
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  ],
+  "per_col_total_dig_orients": [
+    5,
+    9,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    9,
+    5
+  ],
+  "row0_max_deposit": [
+    1,
+    0,
+    3,
+    2,
+    2,
+    3,
+    3
+  ],
+  "witness_checks": {
+    "430004": {
+      "false_unsat": 0,
+      "max_t13_lb": 22,
+      "turns": 161
+    },
+    "500425": {
+      "false_unsat": 0,
+      "max_t13_lb": 22,
+      "turns": 160
+    }
+  },
+  "z2_symmetry": {
+    "geom_relax_exact_mirror": true,
+    "kick_180_exact_mirror": true,
+    "kick_180_mismatches": [],
+    "kick_90_exact_mirror": false,
+    "kick_90_mismatches": [
+      "I:0->1(mir [(0, 0), (0, 2), (0, -1), (-1, 2), (2, -1)]) vs I:0->3([(0, 0), (0, -1), (0, 2), (2, -1), (-1, 2)])",
+      "I:0->3(mir [(0, 0), (0, 1), (0, -2), (2, 1), (-1, -2)]) vs I:0->1([(0, 0), (0, -2), (0, 1), (-1, -2), (2, 1)])",
+      "I:1->2(mir [(0, 0), (0, 1), (0, -2), (2, 1), (-1, -2)]) vs I:3->2([(0, 0), (0, -2), (0, 1), (-1, -2), (2, 1)])",
+      "I:1->0(mir [(0, 0), (0, -2), (0, 1), (1, -2), (-2, 1)]) vs I:3->0([(0, 0), (0, 1), (0, -2), (-2, 1), (1, -2)])",
+      "I:2->3(mir [(0, 0), (0, -2), (0, 1), (1, -2), (-2, 1)]) vs I:2->1([(0, 0), (0, 1), (0, -2), (-2, 1), (1, -2)])",
+      "I:2->1(mir [(0, 0), (0, -1), (0, 2), (-2, -1), (1, 2)]) vs I:2->3([(0, 0), (0, 2), (0, -1), (1, 2), (-2, -1)])",
+      "I:3->0(mir [(0, 0), (0, -1), (0, 2), (-2, -1), (1, 2)]) vs I:1->0([(0, 0), (0, 2), (0, -1), (1, 2), (-2, -1)])",
+      "I:3->2(mir [(0, 0), (0, 2), (0, -1), (-1, 2), (2, -1)]) vs I:1->2([(0, 0), (0, -1), (0, 2), (2, -1), (-1, 2)])"
+    ],
+    "spawn_details": [
+      "T(spawn=18,3) mirrored=[(19, 4), (19, 5), (19, 6), (20, 5)] vs T(spawn=18,3)=[(19, 3), (19, 4), (19, 5), (20, 4)]",
+      "S(spawn=18,3) mirrored=[(19, 5), (19, 6), (20, 4), (20, 5)] vs Z(spawn=18,3)=[(19, 4), (19, 5), (20, 3), (20, 4)]",
+      "Z(spawn=18,3) mirrored=[(19, 4), (19, 5), (20, 5), (20, 6)] vs S(spawn=18,3)=[(19, 3), (19, 4), (20, 4), (20, 5)]",
+      "J(spawn=18,3) mirrored=[(19, 4), (19, 5), (19, 6), (20, 6)] vs L(spawn=18,3)=[(19, 3), (19, 4), (19, 5), (20, 5)]",
+      "L(spawn=18,3) mirrored=[(19, 4), (19, 5), (19, 6), (20, 4)] vs J(spawn=18,3)=[(19, 3), (19, 4), (19, 5), (20, 3)]"
+    ],
+    "spawn_exact_mirror": false
+  }
+}

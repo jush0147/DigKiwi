@@ -1,0 +1,46 @@
+{
+  "burgiel_survival_audit": {
+    "note": "Under iid uniform 7-piece arrivals, no bounded cap height admits a 100% adversarial survival class (consistent with Burgiel 1997).",
+    "w4_h3_strict_surviving": 0,
+    "w5_h3_strict_surviving": 0,
+    "w6_h2_strict_surviving": 0
+  },
+  "duality_checks": {
+    "martingale_max_abs_mean": 4.440892098500626e-16,
+    "strong_dual_max_err_h3": 7.30837612650248e-12
+  },
+  "elapsed_sec": 374.645568593,
+  "k_reset": 6,
+  "recovery_models": [
+    {
+      "hmax": 3,
+      "n_caps_with_recovery": 1702,
+      "n_normal_caps": 1697,
+      "overflow_entry_rate": 0.039495,
+      "pcs_per_line_k0": 3.651561281078672,
+      "recovery_lock_frac": 0.23697,
+      "rho_k0": 0.2738554615478341,
+      "w": 4
+    },
+    {
+      "hmax": 2,
+      "n_caps_with_recovery": 2446,
+      "n_normal_caps": 2441,
+      "overflow_entry_rate": 0.08211,
+      "pcs_per_line_k0": 4.321865899294942,
+      "recovery_lock_frac": 0.49266,
+      "rho_k0": 0.23138154290329493,
+      "w": 6
+    }
+  ],
+  "value_of_info_w4_h3": {
+    "hold0_k0_pcs_per_line": 5.965624152057625,
+    "hold0_k0_rho": 0.1676270536847492,
+    "hold1_k0_pcs_per_line": 3.651561281078672,
+    "hold1_k0_rho": 0.2738554615478341,
+    "hold1_k1_pcs_per_line": 2.9567145985673573,
+    "hold1_k1_rho": 0.3382132318366266,
+    "oracle_mean_pcs_per_line": 1.8618333333333335,
+    "oracle_se_pcs_per_line": 0.012595580969788535
+  }
+}
