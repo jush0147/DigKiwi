@@ -5,6 +5,7 @@ import gzip
 import json
 from pathlib import Path
 import sys
+import zipfile
 
 OUT = Path("target/bag_cap")
 
@@ -27,9 +28,11 @@ def unpack(rows, group, end, startup=0):
     return dict(group=group, end=end, turns=turns, startup=startup)
 
 
-def local():
+def local(folder):
+    if not folder.is_dir():
+        raise ValueError("Expected an existing local JSONL log directory")
     counts = Counter()
-    for path in sorted(Path("deploy/local").glob("*.jsonl")):
+    for path in sorted(folder.glob("*.jsonl")):
         with path.open("rb") as f:
             try:
                 meta = json.loads(f.readline())
@@ -55,8 +58,25 @@ def local():
     print(dict(counts), file=sys.stderr)
 
 
+def archive():
+    with zipfile.ZipFile("research/neon_baseline/results/corrected.zip") as z:
+        paths = sorted(n for n in z.namelist() if n.startswith("corrected-"))
+        assert len(paths) == 900
+        for path in paths:
+            *records, meta = map(json.loads, gzip.decompress(z.read(path)).splitlines())
+            assert meta["status"] == "limit" and meta["pieces"] == len(records) == 161
+            turns = []
+            for r in records:
+                o = dict(current=r["cur"], hold=r["hold"], next=r["q"], rows=r["rows"],
+                         garbage_rows=r["g"], remaining=r["remaining"], locked=r["turn"])
+                turns.append(dict(obs=o, ms=0, play=r["selected"][:4], swap=r["selected"][4]))
+            yield dict(group="archive-" + meta["arm"], end=len(turns), turns=turns, startup=0)
+
+
 def public():
-    for path in sorted(OUT.glob("*.jsonl.gz")):
+    paths=sorted(OUT.glob("*.jsonl.gz"))
+    assert len(paths)==130
+    for path in paths:
         rows = [json.loads(l) for l in gzip.open(path, "rb")]
         meta = rows.pop()
         assert meta["status"] == "finish" and len(rows) == meta["pieces"]
@@ -75,9 +95,11 @@ def public():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["local", "public"])
+    ap.add_argument("kind", choices=["local", "public", "archive"])
+    ap.add_argument("--logs", type=Path, default=Path("deploy/local"))
     args = ap.parse_args()
     OUT.mkdir(exist_ok=True, parents=True)
     with (OUT / (args.kind + ".jsonl")).open("w") as f:
-        for game in local() if args.kind == "local" else public():
+        inputs = {"local":lambda:local(args.logs), "public":public, "archive":archive}
+        for game in inputs[args.kind]():
             f.write(json.dumps(game, separators=(",", ":")) + "\n")

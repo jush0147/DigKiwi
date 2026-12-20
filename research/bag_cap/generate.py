@@ -13,6 +13,11 @@ def generate(job):
     path = Path("target/bag_cap") / f"{policy}-{seed}.jsonl.gz"
     path.parent.mkdir(exist_ok=True, parents=True)
     if path.exists():
+        with gzip.open(path,"rb") as f:
+            rows=f.read().splitlines()
+        result=json.loads(rows[-1])
+        assert result["status"]=="finish" and result["pieces"]==len(rows)-1
+        assert result["strategy"]==policy and int(result["seed"])==seed
         return
     raw = subprocess.check_output([sys.argv[1], "--strategy", policy, "--seed", str(seed), "--trace"])
     result = json.loads(raw.splitlines()[-1])

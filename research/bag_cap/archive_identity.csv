@@ -1,0 +1,5 @@
+target,mode,n,gain,wins,losses,open_20k,excluded_20k,limit_20k,unchecked
+159,Combo,900,0.15556,122,0,26,61,35,0
+161,Combo,900,0.13556,100,0,17,49,34,0
+159,Bag,900,0.06778,50,0,14,30,6,0
+161,Bag,900,0.05444,38,0,9,28,1,0
