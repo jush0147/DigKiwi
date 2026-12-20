@@ -1,0 +1,72 @@
+{
+  "flux159": {
+    "pieces": 159,
+    "status": "finish",
+    "progress": [
+      61,
+      86,
+      100
+    ],
+    "keys": 731
+  },
+  "legacy_flux_keys": 729,
+  "changed_at": [
+    49,
+    50
+  ],
+  "wide165": {
+    "pieces": 165,
+    "status": "finish",
+    "progress": [
+      59,
+      83,
+      97
+    ],
+    "keys": 770
+  },
+  "relay": {
+    "pieces": 183,
+    "status": "finish",
+    "progress": [
+      57,
+      76,
+      88
+    ],
+    "keys": 839
+  },
+  "first_change_locked": 57,
+  "forks": [
+    {
+      "t": 49,
+      "log": [
+        3,
+        2,
+        7,
+        1,
+        0,
+        0,
+        -1,
+        1
+      ],
+      "wide": 13,
+      "forced": 13,
+      "relay": 14
+    },
+    {
+      "t": 57,
+      "log": [
+        2,
+        3,
+        6,
+        1,
+        7,
+        1,
+        7,
+        2
+      ],
+      "wide": 13,
+      "forced": 13,
+      "relay": 13
+    }
+  ]
+}

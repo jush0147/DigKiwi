@@ -1,0 +1,183 @@
+{
+  "wide": {
+    "n": 96,
+    "hits": 0,
+    "upper95": 0.03072367683353283,
+    "finishes": 96,
+    "mean": 185.35416666666666,
+    "best": 173,
+    "digs": 85.9375,
+    "ge90": 9,
+    "le170": 0,
+    "le175": 2,
+    "cpu_s": 6.9067844062500034,
+    "locks": 17794,
+    "linux_ms": [
+      23.225,
+      104.248,
+      260.089,
+      390.398
+    ],
+    "windows": {
+      "2-100": {
+        "n": 48,
+        "hits": 0,
+        "starts": 96,
+        "upper95": 0.06050340934889431
+      },
+      "3-100": {
+        "n": 32,
+        "hits": 0,
+        "starts": 96,
+        "upper95": 0.0893681989862648
+      },
+      "2-65": {
+        "n": 48,
+        "hits": 0,
+        "starts": 96,
+        "upper95": 0.06050340934889431
+      },
+      "3-65": {
+        "n": 32,
+        "hits": 0,
+        "starts": 96,
+        "upper95": 0.0893681989862648
+      }
+    }
+  },
+  "relay": {
+    "n": 96,
+    "hits": 0,
+    "upper95": 0.03072367683353283,
+    "finishes": 96,
+    "mean": 185.1875,
+    "best": 173,
+    "digs": 85.91666666666667,
+    "ge90": 9,
+    "le170": 0,
+    "le175": 4,
+    "cpu_s": 12.40316189583333,
+    "locks": 17778,
+    "linux_ms": [
+      70.966,
+      237.231,
+      303.385,
+      765.82
+    ],
+    "windows": {
+      "2-100": {
+        "n": 48,
+        "hits": 0,
+        "starts": 96,
+        "upper95": 0.06050340934889431
+      },
+      "3-100": {
+        "n": 32,
+        "hits": 0,
+        "starts": 96,
+        "upper95": 0.0893681989862648
+      },
+      "2-65": {
+        "n": 48,
+        "hits": 0,
+        "starts": 96,
+        "upper95": 0.06050340934889431
+      },
+      "3-65": {
+        "n": 32,
+        "hits": 0,
+        "starts": 96,
+        "upper95": 0.0893681989862648
+      }
+    }
+  },
+  "relay_minus_wide": {
+    "penalty": {
+      "mean": -0.16666666666666666,
+      "ci95": [
+        -1.0625,
+        0.7395833333333334
+      ],
+      "low": 30,
+      "equal": 38,
+      "high": 28
+    },
+    "digs": {
+      "mean": -0.020833333333333332,
+      "ci95": [
+        -0.4791666666666667,
+        0.4375
+      ],
+      "low": 23,
+      "equal": 45,
+      "high": 28
+    },
+    "cpu_s": {
+      "mean": 5.4963774895833275,
+      "ci95": [
+        3.708829478385408,
+        7.230975143229162
+      ],
+      "low": 18,
+      "equal": 0,
+      "high": 78
+    },
+    "hit": {
+      "candidate": 0,
+      "reference": 0,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 0,
+      "neither": 96,
+      "difference": 0.0,
+      "relative": null,
+      "exact_p": 1.0
+    },
+    "ge90": {
+      "candidate": 9,
+      "reference": 9,
+      "only_candidate": 4,
+      "only_reference": 4,
+      "both": 5,
+      "neither": 83,
+      "difference": 0.0,
+      "relative": 0.0,
+      "exact_p": 1.0
+    },
+    "le170": {
+      "candidate": 0,
+      "reference": 0,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 0,
+      "neither": 96,
+      "difference": 0.0,
+      "relative": null,
+      "exact_p": 1.0
+    },
+    "le175": {
+      "candidate": 4,
+      "reference": 2,
+      "only_candidate": 2,
+      "only_reference": 0,
+      "both": 2,
+      "neither": 92,
+      "difference": 0.020833333333333332,
+      "relative": 1.0,
+      "exact_p": 0.5
+    },
+    "sessions": {
+      "candidate": 0,
+      "reference": 0,
+      "only_candidate": 0,
+      "only_reference": 0,
+      "both": 0,
+      "neither": 48,
+      "difference": 0.0,
+      "relative": null,
+      "exact_p": 1.0
+    },
+    "changed": 75,
+    "cpu_ratio": 1.7957939854919478
+  }
+}
