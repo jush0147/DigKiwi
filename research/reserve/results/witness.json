@@ -1,0 +1,86 @@
+{
+  "180/3": {
+    "base": {
+      "hit": 120
+    },
+    "combo": {
+      "hit": 120
+    },
+    "renewal": {
+      "hit": 120
+    },
+    "guarded": {
+      "hit": 120
+    },
+    "reserve": {
+      "hit": 120
+    }
+  },
+  "180/4": {
+    "base": {
+      "hit": 102,
+      "time": 18
+    },
+    "combo": {
+      "hit": 114,
+      "time": 6
+    },
+    "renewal": {
+      "hit": 120
+    },
+    "guarded": {
+      "hit": 120
+    },
+    "reserve": {
+      "soft": 74,
+      "hit": 46
+    }
+  },
+  "150/4": {
+    "base": {
+      "hit": 90,
+      "not_started": 30
+    },
+    "combo": {
+      "hit": 90,
+      "not_started": 30
+    },
+    "renewal": {
+      "hit": 120
+    },
+    "guarded": {
+      "hit": 120
+    },
+    "reserve": {
+      "soft": 54,
+      "hit": 64,
+      "not_started": 1,
+      "time": 1
+    }
+  },
+  "180/6": {
+    "base": {
+      "hit": 67,
+      "not_started": 40,
+      "time": 13
+    },
+    "combo": {
+      "hit": 79,
+      "not_started": 40,
+      "time": 1
+    },
+    "renewal": {
+      "hit": 119,
+      "time": 1
+    },
+    "guarded": {
+      "hit": 119,
+      "time": 1
+    },
+    "reserve": {
+      "soft": 68,
+      "hit": 49,
+      "not_started": 3
+    }
+  }
+}

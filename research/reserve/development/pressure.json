@@ -1,0 +1,319 @@
+{
+  "180/3": {
+    "combo": {
+      "windows": 200,
+      "starts": 579,
+      "slots": 579,
+      "hits": 21,
+      "upper95": null,
+      "elapsed_s": 145.8094594594588,
+      "ends": {
+        "proof": 547,
+        "limit": 11,
+        "hit": 21
+      },
+      "soft_losses": 0,
+      "soft_last": 0,
+      "soft_no_room": 0,
+      "added": 0,
+      "lost": 0
+    },
+    "renewal": {
+      "windows": 200,
+      "starts": 580,
+      "slots": 580,
+      "hits": 18,
+      "upper95": null,
+      "elapsed_s": 91.17837837837752,
+      "ends": {
+        "soft": 486,
+        "proof": 66,
+        "limit": 10,
+        "hit": 18
+      },
+      "soft_losses": 3,
+      "soft_last": 163,
+      "soft_no_room": 7,
+      "added": 0,
+      "lost": 3
+    },
+    "guarded": {
+      "windows": 200,
+      "starts": 580,
+      "slots": 580,
+      "hits": 20,
+      "upper95": null,
+      "elapsed_s": 109.64189189189125,
+      "ends": {
+        "soft": 323,
+        "proof": 227,
+        "limit": 10,
+        "hit": 20
+      },
+      "soft_losses": 1,
+      "soft_last": 0,
+      "soft_no_room": 0,
+      "added": 0,
+      "lost": 1
+    },
+    "reserve": {
+      "windows": 200,
+      "starts": 579,
+      "slots": 579,
+      "hits": 21,
+      "upper95": null,
+      "elapsed_s": 145.8094594594588,
+      "ends": {
+        "proof": 547,
+        "limit": 11,
+        "hit": 21
+      },
+      "soft_losses": 0,
+      "soft_last": 0,
+      "soft_no_room": 0,
+      "added": 0,
+      "lost": 0
+    }
+  },
+  "180/4": {
+    "combo": {
+      "windows": 150,
+      "starts": 440,
+      "slots": 440,
+      "hits": 12,
+      "upper95": null,
+      "elapsed_s": 147.52252252252185,
+      "ends": {
+        "proof": 421,
+        "limit": 7,
+        "hit": 12
+      },
+      "soft_losses": 0,
+      "soft_last": 0,
+      "soft_no_room": 0,
+      "added": 0,
+      "lost": 0
+    },
+    "renewal": {
+      "windows": 150,
+      "starts": 581,
+      "slots": 575,
+      "hits": 17,
+      "upper95": null,
+      "elapsed_s": 121.54414414414354,
+      "ends": {
+        "soft": 488,
+        "proof": 65,
+        "limit": 10,
+        "hit": 17,
+        "time": 1
+      },
+      "soft_losses": 3,
+      "soft_last": 109,
+      "soft_no_room": 37,
+      "added": 6,
+      "lost": 1
+    },
+    "guarded": {
+      "windows": 150,
+      "starts": 581,
+      "slots": 575,
+      "hits": 18,
+      "upper95": null,
+      "elapsed_s": 137.34954954954915,
+      "ends": {
+        "soft": 378,
+        "proof": 170,
+        "limit": 11,
+        "hit": 18,
+        "time": 4
+      },
+      "soft_losses": 2,
+      "soft_last": 0,
+      "soft_no_room": 0,
+      "added": 7,
+      "lost": 1
+    },
+    "reserve": {
+      "windows": 150,
+      "starts": 579,
+      "slots": 570,
+      "hits": 18,
+      "upper95": null,
+      "elapsed_s": 169.56756756756715,
+      "ends": {
+        "soft": 310,
+        "proof": 234,
+        "limit": 11,
+        "hit": 18,
+        "time": 6
+      },
+      "soft_losses": 3,
+      "soft_last": 0,
+      "soft_no_room": 0,
+      "added": 8,
+      "lost": 2
+    }
+  },
+  "150/4": {
+    "combo": {
+      "windows": 150,
+      "starts": 440,
+      "slots": 308,
+      "hits": 9,
+      "upper95": null,
+      "elapsed_s": 146.23783783783801,
+      "ends": {
+        "proof": 347,
+        "time": 80,
+        "limit": 4,
+        "hit": 9
+      },
+      "soft_losses": 0,
+      "soft_last": 0,
+      "soft_no_room": 0,
+      "added": 0,
+      "lost": 0
+    },
+    "renewal": {
+      "windows": 150,
+      "starts": 563,
+      "slots": 526,
+      "hits": 13,
+      "upper95": null,
+      "elapsed_s": 117.2900900900904,
+      "ends": {
+        "soft": 470,
+        "proof": 55,
+        "limit": 9,
+        "time": 16,
+        "hit": 13
+      },
+      "soft_losses": 3,
+      "soft_last": 91,
+      "soft_no_room": 114,
+      "added": 5,
+      "lost": 1
+    },
+    "guarded": {
+      "windows": 150,
+      "starts": 538,
+      "slots": 526,
+      "hits": 14,
+      "upper95": null,
+      "elapsed_s": 127.01081081081124,
+      "ends": {
+        "soft": 341,
+        "proof": 161,
+        "limit": 10,
+        "hit": 14,
+        "time": 12
+      },
+      "soft_losses": 1,
+      "soft_last": 0,
+      "soft_no_room": 0,
+      "added": 6,
+      "lost": 1
+    },
+    "reserve": {
+      "windows": 150,
+      "starts": 552,
+      "slots": 550,
+      "hits": 15,
+      "upper95": null,
+      "elapsed_s": 139.37297297297343,
+      "ends": {
+        "soft": 359,
+        "proof": 164,
+        "limit": 12,
+        "hit": 15,
+        "time": 2
+      },
+      "soft_losses": 2,
+      "soft_last": 0,
+      "soft_no_room": 0,
+      "added": 8,
+      "lost": 2
+    }
+  },
+  "180/6": {
+    "combo": {
+      "windows": 100,
+      "starts": 285,
+      "slots": 285,
+      "hits": 15,
+      "upper95": null,
+      "elapsed_s": 143.6891891891885,
+      "ends": {
+        "proof": 269,
+        "hit": 15,
+        "limit": 1
+      },
+      "soft_losses": 0,
+      "soft_last": 0,
+      "soft_no_room": 0,
+      "added": 0,
+      "lost": 0
+    },
+    "renewal": {
+      "windows": 100,
+      "starts": 473,
+      "slots": 432,
+      "hits": 16,
+      "upper95": null,
+      "elapsed_s": 148.70810810810764,
+      "ends": {
+        "soft": 391,
+        "proof": 50,
+        "time": 13,
+        "hit": 16,
+        "limit": 3
+      },
+      "soft_losses": 2,
+      "soft_last": 28,
+      "soft_no_room": 91,
+      "added": 2,
+      "lost": 1
+    },
+    "guarded": {
+      "windows": 100,
+      "starts": 440,
+      "slots": 432,
+      "hits": 16,
+      "upper95": null,
+      "elapsed_s": 152.8486486486482,
+      "ends": {
+        "soft": 297,
+        "proof": 118,
+        "time": 5,
+        "hit": 16,
+        "limit": 4
+      },
+      "soft_losses": 2,
+      "soft_last": 0,
+      "soft_no_room": 0,
+      "added": 2,
+      "lost": 1
+    },
+    "reserve": {
+      "windows": 100,
+      "starts": 498,
+      "slots": 494,
+      "hits": 14,
+      "upper95": null,
+      "elapsed_s": 160.1648648648645,
+      "ends": {
+        "soft": 373,
+        "proof": 101,
+        "limit": 7,
+        "hit": 14,
+        "time": 3
+      },
+      "soft_losses": 5,
+      "soft_last": 0,
+      "soft_no_room": 0,
+      "added": 3,
+      "lost": 4
+    }
+  }
+}

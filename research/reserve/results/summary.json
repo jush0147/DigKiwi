@@ -1,0 +1,1289 @@
+{
+  "n": 120,
+  "mean": 184.15,
+  "best": 165,
+  "median": 184.0,
+  "cpu_s": 12.086437266666668,
+  "hits": {
+    "159": 0,
+    "165": 1,
+    "167": 1,
+    "170": 1,
+    "175": 7
+  },
+  "upper159": 0.024655401055656334,
+  "d159": 85.3,
+  "sd159": 2.677638492993344,
+  "ge90": 6,
+  "ge94": 1,
+  "max159": 96,
+  "base": 121.08333333333333,
+  "combo": 116.49166666666666,
+  "earlier": 120,
+  "gain": {
+    "mean": 4.591666666666667,
+    "ci95": [
+      4.308333333333334,
+      4.866666666666666
+    ]
+  },
+  "combo_ms": {
+    "mean": 18.25797166666667,
+    "ci95": [
+      15.547603498958333,
+      21.11786391291667
+    ]
+  },
+  "net_s": {
+    "mean": 1.2227330193243242,
+    "ci95": [
+      1.1463825382546227,
+      1.2975523898271903
+    ]
+  },
+  "six": {
+    "count": [
+      11,
+      110,
+      572,
+      1204,
+      925,
+      276,
+      22
+    ],
+    "var": 1.0172388421667036,
+    "adjacent": -0.36590572739994004,
+    "var156_per_block": 0.2592006033182503
+  },
+  "sessions": {
+    "159-100-180-4-0": {
+      "base": {
+        "windows": 30,
+        "starts": 120,
+        "slots": 102,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 170.70270270270234,
+        "ends": {
+          "proof": 118,
+          "time": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 30,
+        "starts": 120,
+        "slots": 114,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 165.93693693693658,
+        "ends": {
+          "proof": 120
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 30,
+        "starts": 120,
+        "slots": 120,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 158.3873873873871,
+        "ends": {
+          "soft": 48,
+          "proof": 72
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "renewal": {
+        "windows": 30,
+        "starts": 120,
+        "slots": 120,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 75.35135135135064,
+        "ends": {
+          "soft": 120
+        },
+        "soft_losses": 0,
+        "soft_last": 30,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "guarded": {
+        "windows": 30,
+        "starts": 120,
+        "slots": 120,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 98.3153153153149,
+        "ends": {
+          "soft": 90,
+          "proof": 30
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      }
+    },
+    "159-100-150-4-0": {
+      "base": {
+        "windows": 30,
+        "starts": 90,
+        "slots": 90,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 128.50450450450498,
+        "ends": {
+          "proof": 90
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 30,
+        "starts": 90,
+        "slots": 90,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 124.86486486486537,
+        "ends": {
+          "proof": 90
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 30,
+        "starts": 119,
+        "slots": 118,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 134.8378378378382,
+        "ends": {
+          "soft": 70,
+          "proof": 48,
+          "time": 1
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "renewal": {
+        "windows": 30,
+        "starts": 120,
+        "slots": 120,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 75.3513513513514,
+        "ends": {
+          "soft": 120
+        },
+        "soft_losses": 0,
+        "soft_last": 30,
+        "soft_no_room": 2,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "guarded": {
+        "windows": 30,
+        "starts": 120,
+        "slots": 120,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 98.31531531531564,
+        "ends": {
+          "soft": 90,
+          "proof": 30
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      }
+    },
+    "159-100-180-3-0": {
+      "base": {
+        "windows": 40,
+        "starts": 120,
+        "slots": 120,
+        "hits": 0,
+        "upper95": 0.0721575245055146,
+        "elapsed_s": 128.1756756756752,
+        "ends": {
+          "proof": 120
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 40,
+        "starts": 120,
+        "slots": 120,
+        "hits": 0,
+        "upper95": 0.0721575245055146,
+        "elapsed_s": 124.45270270270221,
+        "ends": {
+          "proof": 120
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 40,
+        "starts": 120,
+        "slots": 120,
+        "hits": 0,
+        "upper95": 0.0721575245055146,
+        "elapsed_s": 124.45270270270221,
+        "ends": {
+          "proof": 120
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "renewal": {
+        "windows": 40,
+        "starts": 120,
+        "slots": 120,
+        "hits": 0,
+        "upper95": 0.0721575245055146,
+        "elapsed_s": 56.513513513512706,
+        "ends": {
+          "soft": 120
+        },
+        "soft_losses": 0,
+        "soft_last": 40,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "guarded": {
+        "windows": 40,
+        "starts": 120,
+        "slots": 120,
+        "hits": 0,
+        "upper95": 0.0721575245055146,
+        "elapsed_s": 79.97972972972916,
+        "ends": {
+          "soft": 80,
+          "proof": 40
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      }
+    },
+    "159-100-180-6-0": {
+      "base": {
+        "windows": 20,
+        "starts": 80,
+        "slots": 67,
+        "hits": 0,
+        "upper95": 0.13910834066826516,
+        "elapsed_s": 170.39189189189156,
+        "ends": {
+          "proof": 80
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 20,
+        "starts": 80,
+        "slots": 79,
+        "hits": 0,
+        "upper95": 0.13910834066826516,
+        "elapsed_s": 165.58108108108075,
+        "ends": {
+          "proof": 80
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 20,
+        "starts": 117,
+        "slots": 117,
+        "hits": 0,
+        "upper95": 0.13910834066826516,
+        "elapsed_s": 164.41891891891876,
+        "ends": {
+          "soft": 94,
+          "proof": 23
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "renewal": {
+        "windows": 20,
+        "starts": 120,
+        "slots": 119,
+        "hits": 0,
+        "upper95": 0.13910834066826516,
+        "elapsed_s": 113.0270270270266,
+        "ends": {
+          "soft": 120
+        },
+        "soft_losses": 0,
+        "soft_last": 20,
+        "soft_no_room": 3,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "guarded": {
+        "windows": 20,
+        "starts": 120,
+        "slots": 119,
+        "hits": 0,
+        "upper95": 0.13910834066826516,
+        "elapsed_s": 136.21621621621603,
+        "ends": {
+          "soft": 99,
+          "proof": 20,
+          "time": 1
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      }
+    },
+    "159-100-180-4-1": {
+      "base": {
+        "windows": 30,
+        "starts": 119,
+        "slots": 94,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 172.91465049136818,
+        "ends": {
+          "proof": 116,
+          "time": 3
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 30,
+        "starts": 120,
+        "slots": 100,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 169.5923580347286,
+        "ends": {
+          "proof": 118,
+          "time": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 30,
+        "starts": 120,
+        "slots": 117,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 160.62374684267178,
+        "ends": {
+          "soft": 56,
+          "proof": 64
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "renewal": {
+        "windows": 30,
+        "starts": 120,
+        "slots": 120,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 76.50726121248476,
+        "ends": {
+          "soft": 120
+        },
+        "soft_losses": 0,
+        "soft_last": 30,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "guarded": {
+        "windows": 30,
+        "starts": 120,
+        "slots": 120,
+        "hits": 0,
+        "upper95": 0.09503385285530419,
+        "elapsed_s": 100.0684641052799,
+        "ends": {
+          "soft": 90,
+          "proof": 30
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      }
+    },
+    "159-90-180-4-0": {
+      "base": {
+        "windows": 30,
+        "starts": 86,
+        "slots": 86,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 145.27027027026958,
+        "ends": {
+          "proof": 79,
+          "hit": 5,
+          "limit": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 30,
+        "starts": 86,
+        "slots": 86,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 145.27027027026958,
+        "ends": {
+          "proof": 79,
+          "hit": 5,
+          "limit": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 30,
+        "starts": 110,
+        "slots": 109,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 162.82882882882834,
+        "ends": {
+          "soft": 61,
+          "proof": 40,
+          "hit": 5,
+          "limit": 3,
+          "time": 1
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "renewal": {
+        "windows": 30,
+        "starts": 110,
+        "slots": 109,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 111.90990990990917,
+        "ends": {
+          "soft": 95,
+          "proof": 8,
+          "hit": 5,
+          "limit": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 24,
+        "soft_no_room": 7,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "guarded": {
+        "windows": 30,
+        "starts": 110,
+        "slots": 109,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 130.34234234234185,
+        "ends": {
+          "soft": 71,
+          "proof": 30,
+          "hit": 5,
+          "limit": 3,
+          "time": 1
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      }
+    },
+    "159-90-150-4-0": {
+      "base": {
+        "windows": 30,
+        "starts": 86,
+        "slots": 59,
+        "hits": 4,
+        "upper95": null,
+        "elapsed_s": 143.5405405405407,
+        "ends": {
+          "proof": 63,
+          "time": 19,
+          "hit": 4
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 30,
+        "starts": 86,
+        "slots": 59,
+        "hits": 4,
+        "upper95": null,
+        "elapsed_s": 143.5405405405407,
+        "ends": {
+          "proof": 63,
+          "time": 19,
+          "hit": 4
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 30,
+        "starts": 108,
+        "slots": 106,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 136.16216216216256,
+        "ends": {
+          "soft": 69,
+          "proof": 29,
+          "hit": 5,
+          "time": 2,
+          "limit": 3
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 1,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "renewal": {
+        "windows": 30,
+        "starts": 109,
+        "slots": 104,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 110.98198198198224,
+        "ends": {
+          "soft": 93,
+          "proof": 8,
+          "hit": 5,
+          "limit": 1,
+          "time": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 22,
+        "soft_no_room": 19,
+        "versus_combo": {
+          "added": 1,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "guarded": {
+        "windows": 30,
+        "starts": 106,
+        "slots": 104,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 126.38738738738773,
+        "ends": {
+          "soft": 68,
+          "proof": 29,
+          "hit": 5,
+          "time": 2,
+          "limit": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 1,
+          "lost": 0,
+          "p": 1.0
+        }
+      }
+    },
+    "159-90-180-3-0": {
+      "base": {
+        "windows": 40,
+        "starts": 115,
+        "slots": 115,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 145.48648648648583,
+        "ends": {
+          "proof": 107,
+          "hit": 5,
+          "limit": 3
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 40,
+        "starts": 115,
+        "slots": 115,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 145.48648648648583,
+        "ends": {
+          "proof": 107,
+          "hit": 5,
+          "limit": 3
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 40,
+        "starts": 115,
+        "slots": 115,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 145.48648648648583,
+        "ends": {
+          "proof": 107,
+          "hit": 5,
+          "limit": 3
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "renewal": {
+        "windows": 40,
+        "starts": 115,
+        "slots": 115,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 87.24999999999909,
+        "ends": {
+          "soft": 100,
+          "proof": 8,
+          "hit": 5,
+          "limit": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 32,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "guarded": {
+        "windows": 40,
+        "starts": 115,
+        "slots": 115,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 108.13513513513449,
+        "ends": {
+          "soft": 68,
+          "proof": 39,
+          "hit": 5,
+          "limit": 3
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      }
+    },
+    "159-90-180-6-0": {
+      "base": {
+        "windows": 20,
+        "starts": 60,
+        "slots": 60,
+        "hits": 2,
+        "upper95": null,
+        "elapsed_s": 152.04054054053995,
+        "ends": {
+          "proof": 57,
+          "hit": 2,
+          "limit": 1
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 20,
+        "starts": 60,
+        "slots": 60,
+        "hits": 2,
+        "upper95": null,
+        "elapsed_s": 152.04054054053995,
+        "ends": {
+          "proof": 57,
+          "hit": 2,
+          "limit": 1
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 20,
+        "starts": 107,
+        "slots": 104,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 164.74324324324303,
+        "ends": {
+          "soft": 79,
+          "proof": 18,
+          "hit": 5,
+          "time": 3,
+          "limit": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 3,
+          "lost": 0,
+          "p": 0.25
+        }
+      },
+      "renewal": {
+        "windows": 20,
+        "starts": 102,
+        "slots": 92,
+        "hits": 4,
+        "upper95": null,
+        "elapsed_s": 155.17567567567534,
+        "ends": {
+          "soft": 87,
+          "proof": 6,
+          "hit": 4,
+          "time": 3,
+          "limit": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 7,
+        "soft_no_room": 19,
+        "versus_combo": {
+          "added": 2,
+          "lost": 0,
+          "p": 0.5
+        }
+      },
+      "guarded": {
+        "windows": 20,
+        "starts": 95,
+        "slots": 92,
+        "hits": 4,
+        "upper95": null,
+        "elapsed_s": 157.5270270270267,
+        "ends": {
+          "soft": 68,
+          "proof": 17,
+          "hit": 4,
+          "time": 3,
+          "limit": 3
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 2,
+          "lost": 0,
+          "p": 0.5
+        }
+      }
+    },
+    "159-90-180-4-1": {
+      "base": {
+        "windows": 30,
+        "starts": 86,
+        "slots": 86,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 148.6127612554716,
+        "ends": {
+          "proof": 79,
+          "hit": 5,
+          "limit": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 30,
+        "starts": 86,
+        "slots": 86,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 148.6127612554716,
+        "ends": {
+          "proof": 79,
+          "hit": 5,
+          "limit": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 30,
+        "starts": 110,
+        "slots": 101,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 165.01968405431072,
+        "ends": {
+          "soft": 67,
+          "time": 3,
+          "proof": 32,
+          "hit": 5,
+          "limit": 3
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "renewal": {
+        "windows": 30,
+        "starts": 110,
+        "slots": 109,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 114.36791897085395,
+        "ends": {
+          "soft": 95,
+          "proof": 8,
+          "hit": 5,
+          "limit": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 24,
+        "soft_no_room": 7,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "guarded": {
+        "windows": 30,
+        "starts": 110,
+        "slots": 109,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 133.1766539533255,
+        "ends": {
+          "soft": 71,
+          "proof": 30,
+          "hit": 5,
+          "limit": 3,
+          "time": 1
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      }
+    },
+    "175-100-180-4-0": {
+      "base": {
+        "windows": 30,
+        "starts": 85,
+        "slots": 85,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 152.18918918918837,
+        "ends": {
+          "proof": 80,
+          "hit": 5
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 30,
+        "starts": 85,
+        "slots": 85,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 148.5585585585578,
+        "ends": {
+          "proof": 80,
+          "hit": 5
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 30,
+        "starts": 111,
+        "slots": 110,
+        "hits": 4,
+        "upper95": null,
+        "elapsed_s": 162.66666666666623,
+        "ends": {
+          "soft": 61,
+          "proof": 45,
+          "hit": 4,
+          "time": 1
+        },
+        "soft_losses": 2,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 1,
+          "p": 1.0
+        }
+      }
+    },
+    "175-100-150-4-0": {
+      "base": {
+        "windows": 30,
+        "starts": 85,
+        "slots": 59,
+        "hits": 4,
+        "upper95": null,
+        "elapsed_s": 143.0360360360361,
+        "ends": {
+          "proof": 55,
+          "time": 26,
+          "hit": 4
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 30,
+        "starts": 85,
+        "slots": 59,
+        "hits": 4,
+        "upper95": null,
+        "elapsed_s": 142.86486486486493,
+        "ends": {
+          "proof": 55,
+          "time": 26,
+          "hit": 4
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 30,
+        "starts": 107,
+        "slots": 105,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 136.1891891891896,
+        "ends": {
+          "soft": 71,
+          "proof": 29,
+          "hit": 5,
+          "time": 2
+        },
+        "soft_losses": 1,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 1,
+          "lost": 0,
+          "p": 1.0
+        }
+      }
+    },
+    "175-100-180-3-0": {
+      "base": {
+        "windows": 40,
+        "starts": 114,
+        "slots": 114,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 152.81081081081007,
+        "ends": {
+          "proof": 109,
+          "hit": 5
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 40,
+        "starts": 114,
+        "slots": 114,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 149.20270270270197,
+        "ends": {
+          "proof": 109,
+          "hit": 5
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 40,
+        "starts": 114,
+        "slots": 114,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 149.20270270270197,
+        "ends": {
+          "proof": 109,
+          "hit": 5
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      }
+    },
+    "175-100-180-6-0": {
+      "base": {
+        "windows": 20,
+        "starts": 60,
+        "slots": 60,
+        "hits": 2,
+        "upper95": null,
+        "elapsed_s": 160.8918918918912,
+        "ends": {
+          "proof": 58,
+          "hit": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 20,
+        "starts": 60,
+        "slots": 60,
+        "hits": 2,
+        "upper95": null,
+        "elapsed_s": 156.99999999999935,
+        "ends": {
+          "proof": 58,
+          "hit": 2
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 20,
+        "starts": 107,
+        "slots": 104,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 163.86486486486461,
+        "ends": {
+          "soft": 82,
+          "proof": 17,
+          "hit": 5,
+          "time": 3
+        },
+        "soft_losses": 1,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 3,
+          "lost": 0,
+          "p": 0.25
+        }
+      }
+    },
+    "175-100-180-4-1": {
+      "base": {
+        "windows": 30,
+        "starts": 85,
+        "slots": 84,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 156.93729468592244,
+        "ends": {
+          "proof": 79,
+          "hit": 5,
+          "time": 1
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "combo": {
+        "windows": 30,
+        "starts": 85,
+        "slots": 85,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 152.60249848436843,
+        "ends": {
+          "proof": 80,
+          "hit": 5
+        },
+        "soft_losses": 0,
+        "soft_last": 0,
+        "soft_no_room": 0
+      },
+      "reserve": {
+        "windows": 30,
+        "starts": 110,
+        "slots": 98,
+        "hits": 5,
+        "upper95": null,
+        "elapsed_s": 163.36046191778894,
+        "ends": {
+          "soft": 61,
+          "proof": 43,
+          "hit": 5,
+          "time": 1
+        },
+        "soft_losses": 1,
+        "soft_last": 0,
+        "soft_no_room": 0,
+        "versus_combo": {
+          "added": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      }
+    }
+  }
+}
