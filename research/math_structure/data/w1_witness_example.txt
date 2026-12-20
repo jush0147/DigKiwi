@@ -1,0 +1,118 @@
+=== Witness for 8309793438951225431 (lb0=116, lb1=117) ===
+n=  0 d= 0-> 1 play I DIG(h=4) mask=0000010000 Z=0->2
+n=  1 d= 1-> 2 play Z DIG(h=2) mask=0000001100 Z=2->3
+n=  2 d= 2-> 3 hold J DIG(h=7) mask=0011100000 Z=3->3
+n=  3 d= 3-> 3 play S LOW mask=0000000011 Z=3->5
+n=  4 d= 3-> 3 play O LOW+CLEAR Z=5->7 reset_R=1111001001(|6|) Z'=1
+n=  5 d= 3-> 4 play L DIG(h=2) mask=0000000100 Z=1->3
+n=  6 d= 4-> 5 play Z DIG(h=4) mask=0000110000 Z=3->4
+n=  7 d= 5-> 6 play I DIG(h=1)+CLEAR Z=4->6 reset_R=1001110001(|5|) Z'=1
+n=  8 d= 6-> 7 hold T DIG(h=2) mask=0000001110 Z=1->1
+n=  9 d= 7-> 8 play S DIG(h=8)+CLEAR Z=1->2 reset_R=0000000000(|0|) Z'=2
+n= 10 d= 8-> 9 play T DIG(h=2) mask=0000001100 Z=2->3
+n= 11 d= 9->10 play L DIG(h=4) mask=0000010000 Z=3->5
+n= 12 d=10->11 play J DIG(h=6) mask=0001000000 Z=5->7
+n= 13 d=11->12 play S DIG(h=1) mask=0000000011 Z=7->8
+n= 14 d=12->12 hold O h=O->2 HIGH S=0001011111 Z=8->12
+n= 15 d=12->12 play O h=T->2 HIGH S=0001011111 Z=12->16
+n= 16 d=12->13 play I DIG(h=5) mask=0000100000 Z=16->18
+n= 17 d=13->14 hold T DIG(h=8)+CLEAR Z=18->18 reset_R=0000000001(|1|) Z'=17
+n= 18 d=14->15 hold J DIG(h=5) mask=0000100000 Z=17->19
+n= 19 d=15->16 hold Z DIG(h=1) mask=0000000110 Z=19->20
+n= 20 d=16->17 hold L DIG(h=6) mask=0001000000 Z=20->22
+n= 21 d=17->18 hold Z DIG(h=8) mask=1100000000 Z=22->23
+n= 22 d=18->19 play L DIG(h=7) mask=0010000000 Z=23->25
+n= 23 d=19->20 play T DIG(h=3)+CLEAR Z=25->26 reset_R=0000000001(|1|) Z'=25
+n= 24 d=20->21 hold I DIG(h=4) mask=0000010000 Z=25->27
+n= 25 d=21->22 play J DIG(h=3) mask=0000001110 Z=27->27
+n= 26 d=22->23 play S DIG(h=9) mask=1100000000 Z=27->28
+n= 27 d=23->24 play J DIG(h=7)+CLEAR Z=28->28 reset_R=1100110000(|4|) Z'=24
+n= 28 d=24->25 play Z DIG(h=6) mask=0011000000 Z=24->25
+n= 29 d=25->26 play S DIG(h=3) mask=0000001100 Z=25->26
+n= 30 d=26->27 play T DIG(h=1)+CLEAR Z=26->27 reset_R=0000000010(|1|) Z'=26
+n= 31 d=27->28 play I DIG(h=2) mask=0000000100 Z=26->28
+n= 32 d=28->29 play L DIG(h=0) mask=0000000001 Z=28->30
+n= 33 d=29->29 play O h=O->1 HIGH S=0000000111 Z=30->34
+n= 34 d=29->30 play T DIG(h=6) mask=0011100000 Z=34->34
+n= 35 d=30->31 play S DIG(h=4) mask=0000011000 Z=34->35
+n= 36 d=31->31 hold O LOW+CLEAR Z=35->37 reset_R=0100000000(|1|) Z'=36
+n= 37 d=31->32 play J DIG(h=2) mask=0000000100 Z=36->38
+n= 38 d=32->33 play Z DIG(h=3) mask=0000011000 Z=38->39
+n= 39 d=33->33 play O h=I->0 HIGH S=0100011100 Z=39->43
+n= 40 d=33->34 play L DIG(h=9) mask=1000000000 Z=43->45
+n= 41 d=34->35 play L DIG(h=1) mask=0000000010 Z=45->47
+n= 42 d=35->36 play S DIG(h=7) mask=0011000000 Z=47->48
+n= 43 d=36->37 play J DIG(h=5) mask=0000100000 Z=48->50
+n= 44 d=37->38 hold I DIG(h=0)+CLEAR Z=50->52 reset_R=1110001100(|5|) Z'=47
+n= 45 d=38->39 play T DIG(h=5) mask=0001110000 Z=47->47
+n= 46 d=39->40 play Z DIG(h=0)+CLEAR Z=47->48 reset_R=0000011100(|3|) Z'=45
+n= 47 d=40->40 hold O LOW mask=1100000000 Z=45->47
+n= 48 d=40->41 play L DIG(h=5) mask=0011100000 Z=47->47
+n= 49 d=41->42 play S DIG(h=1)+CLEAR Z=47->48 reset_R=0011111000(|5|) Z'=43
+n= 50 d=42->43 play J DIG(h=2) mask=0000000100 Z=43->45
+n= 51 d=43->44 play I DIG(h=1) mask=0000000010 Z=45->47
+n= 52 d=44->45 hold I DIG(h=0) mask=0000000001 Z=47->49
+n= 53 d=45->46 play T DIG(h=9)+CLEAR Z=49->50 reset_R=0010011000(|3|) Z'=47
+n= 54 d=46->47 play Z DIG(h=1) mask=0000000110 Z=47->48
+n= 55 d=47->48 play J DIG(h=0) mask=0000000001 Z=48->50
+n= 56 d=48->48 hold O LOW mask=1100000000 Z=50->52
+n= 57 d=48->49 play Z DIG(h=5)+CLEAR Z=52->53 reset_R=0000000001(|1|) Z'=52
+n= 58 d=49->50 play L DIG(h=1) mask=0000000010 Z=52->54
+n= 59 d=50->51 play T DIG(h=6) mask=0001100000 Z=54->55
+n= 60 d=51->51 play O h=I->0 HIGH S=0001100011 Z=55->59
+n= 61 d=51->52 play S DIG(h=8) mask=0110000000 Z=59->60
+n= 62 d=52->53 hold I DIG(h=4) mask=0000010000 Z=60->62
+n= 63 d=53->54 play T DIG(h=3) mask=0000001100 Z=62->63
+n= 64 d=54->55 play I DIG(h=9)+CLEAR Z=63->65 reset_R=0000000001(|1|) Z'=64
+n= 65 d=55->56 play Z DIG(h=2) mask=0000001100 Z=64->65
+n= 66 d=56->57 play L DIG(h=6) mask=0001000000 Z=65->67
+n= 67 d=57->57 hold O h=O->5 HIGH S=0001001101 Z=67->71
+n= 68 d=57->58 play S DIG(h=5) mask=0000110000 Z=71->72
+n= 69 d=58->59 hold J DIG(h=7) mask=0010000000 Z=72->74
+n= 70 d=59->60 play L DIG(h=1) mask=0000000010 Z=74->76
+n= 71 d=60->61 hold Z DIG(h=8)+CLEAR Z=76->77 reset_R=0000000000(|0|) Z'=77
+n= 72 d=61->62 play J DIG(h=2) mask=0000000100 Z=77->79
+n= 73 d=62->63 play S DIG(h=7) mask=0011000000 Z=79->80
+n= 74 d=63->64 hold T DIG(h=3) mask=0000011000 Z=80->81
+n= 75 d=64->64 hold O LOW mask=1100000000 Z=81->83
+n= 76 d=64->65 play Z DIG(h=0) mask=0000000011 Z=83->84
+n= 77 d=65->66 play I DIG(h=5)+CLEAR Z=84->86 reset_R=1000000000(|1|) Z'=85
+n= 78 d=66->67 hold I DIG(h=0) mask=0000000001 Z=85->87
+n= 79 d=67->68 play J DIG(h=3) mask=0000001000 Z=87->89
+n= 80 d=68->69 play L DIG(h=6) mask=0001000000 Z=89->91
+n= 81 d=69->69 play O h=T->2 HIGH S=1001001001 Z=91->95
+n= 82 d=69->70 play S DIG(h=8) mask=0110000000 Z=95->96
+n= 83 d=70->71 play Z DIG(h=4) mask=0000110000 Z=96->97
+n= 84 d=71->72 hold T DIG(h=1)+CLEAR Z=97->98 reset_R=0011100000(|3|) Z'=95
+n= 85 d=72->72 play O LOW mask=1100000000 Z=95->97
+n= 86 d=72->73 play J DIG(h=2) mask=0000000100 Z=97->99
+n= 87 d=73->74 hold S DIG(h=1) mask=0000000011 Z=99->100
+n= 88 d=74->75 hold T DIG(h=3)+CLEAR Z=100->101 reset_R=0000000011(|2|) Z'=99
+n= 89 d=75->76 play L DIG(h=2) mask=0000000100 Z=99->101
+n= 90 d=76->77 hold I DIG(h=3) mask=0000001000 Z=101->103
+n= 91 d=77->78 play L DIG(h=7) mask=0010000000 Z=103->105
+n= 92 d=78->78 hold O LOW mask=1100000000 Z=105->107
+n= 93 d=78->79 play J DIG(h=6) mask=0001000000 Z=107->109
+n= 94 d=79->80 hold S DIG(h=5)+CLEAR Z=109->110 reset_R=0000000100(|1|) Z'=109
+n= 95 d=80->81 play Z DIG(h=0) mask=0000000011 Z=109->110
+n= 96 d=81->82 hold T DIG(h=7) mask=0111000000 Z=110->110
+n= 97 d=82->83 play L DIG(h=9) mask=1000000000 Z=110->112
+n= 98 d=83->84 play T DIG(h=4)+CLEAR Z=112->112 reset_R=0000000111(|3|) Z'=109
+n= 99 d=84->85 play I DIG(h=9) mask=1000000000 Z=109->111
+n=100 d=85->86 play Z DIG(h=3) mask=0000011000 Z=111->112
+n=101 d=86->87 hold I DIG(h=7) mask=0010000000 Z=112->114
+n=102 d=87->88 play J DIG(h=8) mask=0100000000 Z=114->116
+n=103 d=88->89 hold S DIG(h=6)+CLEAR Z=116->117 reset_R=0000100000(|1|) Z'=116
+n=104 d=89->90 play Z DIG(h=0) mask=0000000011 Z=116->117
+n=105 d=90->90 play O LOW mask=1100000000 Z=117->119
+n=106 d=90->91 play S DIG(h=7) mask=0011000000 Z=119->120
+n=107 d=91->92 play L DIG(h=2)+CLEAR Z=120->120 reset_R=1110000000(|3|) Z'=117
+n=108 d=92->93 play I DIG(h=5) mask=0000100000 Z=117->119
+n=109 d=93->94 play T DIG(h=3) mask=0000011000 Z=119->120
+n=110 d=94->95 play J DIG(h=2) mask=0000000111 Z=120->120
+n=111 d=95->96 play I DIG(h=6)+CLEAR Z=120->122 reset_R=0000000001(|1|) Z'=121
+n=112 d=96->97 play T DIG(h=2) mask=0000000110 Z=121->122
+n=113 d=97->97 play O LOW mask=1100000000 Z=122->124
+n=114 d=97->98 play S DIG(h=4) mask=0000011000 Z=124->125
+n=115 d=98->99 play J DIG(h=7)+CLEAR Z=125->125 reset_R=0000000000(|0|) Z'=125
+n=116 d=99->100 play L DIG(h=2) mask=0000000100 Z=125->127

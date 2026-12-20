@@ -1,0 +1,939 @@
+{
+  "I": {
+    "distinct_orientations": 2,
+    "bottom_widths": [
+      1,
+      4
+    ],
+    "abs_col_parity_values": [
+      0,
+      4
+    ],
+    "orientations": [
+      {
+        "rot": 0,
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "row0_width": 4,
+        "abs_col_parity": 0
+      },
+      {
+        "rot": 1,
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "row0_width": 1,
+        "abs_col_parity": 4
+      }
+    ],
+    "dig_entries": [
+      {
+        "rot": 1,
+        "l1_min": 0,
+        "l1_max": 0,
+        "l1_offsets": [
+          0
+        ],
+        "l1_len": 1,
+        "z_add": 2,
+        "cells_rel": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "above_rel": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    ],
+    "w1_dig_segments": [
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "O": {
+    "distinct_orientations": 1,
+    "bottom_widths": [
+      2
+    ],
+    "abs_col_parity_values": [
+      0
+    ],
+    "orientations": [
+      {
+        "rot": 0,
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "row0_width": 2,
+        "abs_col_parity": 0
+      }
+    ],
+    "dig_entries": [],
+    "w1_dig_segments": []
+  },
+  "T": {
+    "distinct_orientations": 4,
+    "bottom_widths": [
+      1,
+      3
+    ],
+    "abs_col_parity_values": [
+      0,
+      2
+    ],
+    "orientations": [
+      {
+        "rot": 0,
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "row0_width": 3,
+        "abs_col_parity": 0
+      },
+      {
+        "rot": 1,
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "row0_width": 1,
+        "abs_col_parity": 2
+      },
+      {
+        "rot": 2,
+        "cells": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "row0_width": 1,
+        "abs_col_parity": 0
+      },
+      {
+        "rot": 3,
+        "cells": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "row0_width": 1,
+        "abs_col_parity": 2
+      }
+    ],
+    "dig_entries": [
+      {
+        "rot": 1,
+        "l1_min": 0,
+        "l1_max": 1,
+        "l1_offsets": [
+          0,
+          1
+        ],
+        "l1_len": 2,
+        "z_add": 1,
+        "cells_rel": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "above_rel": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "rot": 2,
+        "l1_min": -1,
+        "l1_max": 1,
+        "l1_offsets": [
+          -1,
+          0,
+          1
+        ],
+        "l1_len": 3,
+        "z_add": 0,
+        "cells_rel": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "above_rel": []
+      },
+      {
+        "rot": 3,
+        "l1_min": -1,
+        "l1_max": 0,
+        "l1_offsets": [
+          -1,
+          0
+        ],
+        "l1_len": 2,
+        "z_add": 1,
+        "cells_rel": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "above_rel": [
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "w1_dig_segments": [
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "S": {
+    "distinct_orientations": 2,
+    "bottom_widths": [
+      1,
+      2
+    ],
+    "abs_col_parity_values": [
+      0
+    ],
+    "orientations": [
+      {
+        "rot": 0,
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "row0_width": 2,
+        "abs_col_parity": 0
+      },
+      {
+        "rot": 1,
+        "cells": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "row0_width": 1,
+        "abs_col_parity": 0
+      }
+    ],
+    "dig_entries": [
+      {
+        "rot": 1,
+        "l1_min": -1,
+        "l1_max": 0,
+        "l1_offsets": [
+          -1,
+          0
+        ],
+        "l1_len": 2,
+        "z_add": 1,
+        "cells_rel": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            -1
+          ]
+        ],
+        "above_rel": [
+          [
+            1,
+            -1
+          ]
+        ]
+      }
+    ],
+    "w1_dig_segments": [
+      [
+        -1,
+        0
+      ]
+    ]
+  },
+  "Z": {
+    "distinct_orientations": 2,
+    "bottom_widths": [
+      1,
+      2
+    ],
+    "abs_col_parity_values": [
+      0
+    ],
+    "orientations": [
+      {
+        "rot": 0,
+        "cells": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "row0_width": 2,
+        "abs_col_parity": 0
+      },
+      {
+        "rot": 1,
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "row0_width": 1,
+        "abs_col_parity": 0
+      }
+    ],
+    "dig_entries": [
+      {
+        "rot": 1,
+        "l1_min": 0,
+        "l1_max": 1,
+        "l1_offsets": [
+          0,
+          1
+        ],
+        "l1_len": 2,
+        "z_add": 1,
+        "cells_rel": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "above_rel": [
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "w1_dig_segments": [
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "J": {
+    "distinct_orientations": 4,
+    "bottom_widths": [
+      1,
+      2,
+      3
+    ],
+    "abs_col_parity_values": [
+      2
+    ],
+    "orientations": [
+      {
+        "rot": 0,
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "row0_width": 3,
+        "abs_col_parity": 2
+      },
+      {
+        "rot": 1,
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "row0_width": 1,
+        "abs_col_parity": 2
+      },
+      {
+        "rot": 2,
+        "cells": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "row0_width": 1,
+        "abs_col_parity": 2
+      },
+      {
+        "rot": 3,
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "row0_width": 2,
+        "abs_col_parity": 2
+      }
+    ],
+    "dig_entries": [
+      {
+        "rot": 1,
+        "l1_min": 0,
+        "l1_max": 0,
+        "l1_offsets": [
+          0
+        ],
+        "l1_len": 1,
+        "z_add": 2,
+        "cells_rel": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "above_rel": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "rot": 2,
+        "l1_min": -2,
+        "l1_max": 0,
+        "l1_offsets": [
+          -2,
+          -1,
+          0
+        ],
+        "l1_len": 3,
+        "z_add": 0,
+        "cells_rel": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "above_rel": []
+      }
+    ],
+    "w1_dig_segments": [
+      [
+        -2,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "L": {
+    "distinct_orientations": 4,
+    "bottom_widths": [
+      1,
+      2,
+      3
+    ],
+    "abs_col_parity_values": [
+      2
+    ],
+    "orientations": [
+      {
+        "rot": 0,
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "row0_width": 3,
+        "abs_col_parity": 2
+      },
+      {
+        "rot": 1,
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "row0_width": 2,
+        "abs_col_parity": 2
+      },
+      {
+        "rot": 2,
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "row0_width": 1,
+        "abs_col_parity": 2
+      },
+      {
+        "rot": 3,
+        "cells": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "row0_width": 1,
+        "abs_col_parity": 2
+      }
+    ],
+    "dig_entries": [
+      {
+        "rot": 2,
+        "l1_min": 0,
+        "l1_max": 2,
+        "l1_offsets": [
+          0,
+          1,
+          2
+        ],
+        "l1_len": 3,
+        "z_add": 0,
+        "cells_rel": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "above_rel": []
+      },
+      {
+        "rot": 3,
+        "l1_min": 0,
+        "l1_max": 0,
+        "l1_offsets": [
+          0
+        ],
+        "l1_len": 1,
+        "z_add": 2,
+        "cells_rel": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            -1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "above_rel": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "w1_dig_segments": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  }
+}

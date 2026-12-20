@@ -1,0 +1,269 @@
+{
+  "flux": {
+    "games": 64,
+    "mean_N": 190.062,
+    "mean_O": 26.844,
+    "mean_non_o_prep": 63.219,
+    "mean_S": 24.953,
+    "mean_T": 2.516,
+    "mean_V_fit": 30.422,
+    "mean_V_nofit": 5.328,
+    "share_of_prep": {
+      "S": 0.3947,
+      "T": 0.0398,
+      "V_fit": 0.4812,
+      "V_nofit": 0.0843
+    },
+    "mean_C": 64.859,
+    "mean_J": 11.656,
+    "mean_l1_before_dig": 6.047,
+    "mean_l1_before_sealed": 8.293,
+    "l1_before_dig_hist": [
+      69,
+      111,
+      258,
+      431,
+      648,
+      853,
+      973,
+      1165,
+      1095,
+      797
+    ],
+    "buckets_by_dug_20": [
+      {
+        "range": "0..19",
+        "mean_junk": 10.61,
+        "mean_l1_dig": 5.78,
+        "O": 364,
+        "S": 362,
+        "T": 31,
+        "V_fit": 420,
+        "V_nofit": 65,
+        "DIG": 1280
+      },
+      {
+        "range": "20..39",
+        "mean_junk": 11.66,
+        "mean_l1_dig": 6.12,
+        "O": 354,
+        "S": 385,
+        "T": 25,
+        "V_fit": 400,
+        "V_nofit": 77,
+        "DIG": 1280
+      },
+      {
+        "range": "40..59",
+        "mean_junk": 11.65,
+        "mean_l1_dig": 6.21,
+        "O": 350,
+        "S": 285,
+        "T": 44,
+        "V_fit": 384,
+        "V_nofit": 79,
+        "DIG": 1280
+      },
+      {
+        "range": "60..79",
+        "mean_junk": 11.33,
+        "mean_l1_dig": 6.12,
+        "O": 339,
+        "S": 288,
+        "T": 36,
+        "V_fit": 410,
+        "V_nofit": 64,
+        "DIG": 1280
+      },
+      {
+        "range": "80..99",
+        "mean_junk": 11.42,
+        "mean_l1_dig": 6.01,
+        "O": 311,
+        "S": 277,
+        "T": 25,
+        "V_fit": 333,
+        "V_nofit": 56,
+        "DIG": 1280
+      }
+    ]
+  },
+  "kite": {
+    "games": 64,
+    "mean_N": 185.141,
+    "mean_O": 26.172,
+    "mean_non_o_prep": 58.969,
+    "mean_S": 24.375,
+    "mean_T": 1.922,
+    "mean_V_fit": 27.75,
+    "mean_V_nofit": 4.922,
+    "share_of_prep": {
+      "S": 0.4134,
+      "T": 0.0326,
+      "V_fit": 0.4706,
+      "V_nofit": 0.0835
+    },
+    "mean_C": 62.781,
+    "mean_J": 12.75,
+    "mean_l1_before_dig": 5.995,
+    "mean_l1_before_sealed": 8.276,
+    "l1_before_dig_hist": [
+      73,
+      118,
+      282,
+      454,
+      637,
+      836,
+      963,
+      1245,
+      1027,
+      765
+    ],
+    "buckets_by_dug_20": [
+      {
+        "range": "0..19",
+        "mean_junk": 11.12,
+        "mean_l1_dig": 5.8,
+        "O": 338,
+        "S": 279,
+        "T": 26,
+        "V_fit": 401,
+        "V_nofit": 59,
+        "DIG": 1280
+      },
+      {
+        "range": "20..39",
+        "mean_junk": 11.31,
+        "mean_l1_dig": 6.09,
+        "O": 345,
+        "S": 315,
+        "T": 25,
+        "V_fit": 348,
+        "V_nofit": 62,
+        "DIG": 1280
+      },
+      {
+        "range": "40..59",
+        "mean_junk": 11.35,
+        "mean_l1_dig": 6.07,
+        "O": 339,
+        "S": 330,
+        "T": 21,
+        "V_fit": 352,
+        "V_nofit": 62,
+        "DIG": 1280
+      },
+      {
+        "range": "60..79",
+        "mean_junk": 11.21,
+        "mean_l1_dig": 5.99,
+        "O": 345,
+        "S": 327,
+        "T": 27,
+        "V_fit": 371,
+        "V_nofit": 62,
+        "DIG": 1280
+      },
+      {
+        "range": "80..99",
+        "mean_junk": 11.36,
+        "mean_l1_dig": 6.02,
+        "O": 308,
+        "S": 309,
+        "T": 24,
+        "V_fit": 304,
+        "V_nofit": 70,
+        "DIG": 1280
+      }
+    ]
+  },
+  "neon159": {
+    "games": 1,
+    "mean_N": 159.0,
+    "mean_O": 22.0,
+    "mean_non_o_prep": 37.0,
+    "mean_S": 16.0,
+    "mean_T": 0.0,
+    "mean_V_fit": 15.0,
+    "mean_V_nofit": 6.0,
+    "share_of_prep": {
+      "S": 0.4324,
+      "T": 0.0,
+      "V_fit": 0.4054,
+      "V_nofit": 0.1622
+    },
+    "mean_C": 52.0,
+    "mean_J": 16.0,
+    "mean_l1_before_dig": 5.75,
+    "mean_l1_before_sealed": 8.25,
+    "l1_before_dig_hist": [
+      3,
+      4,
+      4,
+      7,
+      6,
+      20,
+      13,
+      18,
+      11,
+      14
+    ],
+    "buckets_by_dug_20": [
+      {
+        "range": "0..19",
+        "mean_junk": 10.45,
+        "mean_l1_dig": 5.65,
+        "O": 4,
+        "S": 3,
+        "T": 0,
+        "V_fit": 1,
+        "V_nofit": 1,
+        "DIG": 20
+      },
+      {
+        "range": "20..39",
+        "mean_junk": 11.06,
+        "mean_l1_dig": 5.05,
+        "O": 6,
+        "S": 4,
+        "T": 0,
+        "V_fit": 5,
+        "V_nofit": 1,
+        "DIG": 20
+      },
+      {
+        "range": "40..59",
+        "mean_junk": 10.19,
+        "mean_l1_dig": 5.9,
+        "O": 4,
+        "S": 1,
+        "T": 0,
+        "V_fit": 6,
+        "V_nofit": 1,
+        "DIG": 20
+      },
+      {
+        "range": "60..79",
+        "mean_junk": 10.81,
+        "mean_l1_dig": 6.05,
+        "O": 4,
+        "S": 3,
+        "T": 0,
+        "V_fit": 2,
+        "V_nofit": 3,
+        "DIG": 20
+      },
+      {
+        "range": "80..99",
+        "mean_junk": 10.07,
+        "mean_l1_dig": 6.1,
+        "O": 4,
+        "S": 5,
+        "T": 0,
+        "V_fit": 1,
+        "V_nofit": 0,
+        "DIG": 20
+      }
+    ]
+  }
+}

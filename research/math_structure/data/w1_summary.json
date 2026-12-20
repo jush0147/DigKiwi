@@ -1,0 +1,49 @@
+{
+  "n_seeds": 64,
+  "lb1_violations": 0,
+  "maxdigs_violations": 0,
+  "LB0_mean": 115.625,
+  "LB0_min_max": [
+    115,
+    116
+  ],
+  "LB1_mean": 116.703,
+  "LB1_min_max": [
+    115,
+    119
+  ],
+  "gap_mean": 1.078,
+  "gap_hist": {
+    "0": 14,
+    "1": 35,
+    "2": 11,
+    "3": 4
+  },
+  "flux_minus_LB1_mean": 73.359,
+  "flux_minus_LB1_min_max": [
+    58,
+    86
+  ],
+  "maxdigs_161_mean": 138.891,
+  "upper_161_mean": 139.0,
+  "upper_minus_maxdigs_hist": {
+    "0": 57,
+    "1": 7
+  },
+  "w1_time_ms_mean": 68.43,
+  "w1_time_ms_total": 4379.81,
+  "neon_159": {
+    "seed": "neon159_15818451016100473251",
+    "LB0": 116,
+    "LB1": 117,
+    "gap": 1,
+    "flux_N": 159,
+    "kite_N": "",
+    "bc4_N": "",
+    "flux_minus_LB1": 42,
+    "maxdigs_161": 139,
+    "upper_161": "",
+    "upper_minus_maxdigs": "",
+    "time_ms": 47.61
+  }
+}

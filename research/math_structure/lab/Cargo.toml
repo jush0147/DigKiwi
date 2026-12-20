@@ -1,0 +1,10 @@
+[workspace]
+
+[package]
+name = "digkiwi-math-lab"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "w1"
+path = "src/bin/w1.rs"

@@ -1,0 +1,466 @@
+{
+  "feasible_segments_n_le_20": [
+    {
+      "n": 3,
+      "d": 2,
+      "C": 1,
+      "prep": 1,
+      "d_over_n": 0.6667
+    },
+    {
+      "n": 5,
+      "d": 0,
+      "C": 2,
+      "prep": 5,
+      "d_over_n": 0.0
+    },
+    {
+      "n": 6,
+      "d": 4,
+      "C": 2,
+      "prep": 2,
+      "d_over_n": 0.6667
+    },
+    {
+      "n": 8,
+      "d": 2,
+      "C": 3,
+      "prep": 6,
+      "d_over_n": 0.25
+    },
+    {
+      "n": 9,
+      "d": 6,
+      "C": 3,
+      "prep": 3,
+      "d_over_n": 0.6667
+    },
+    {
+      "n": 10,
+      "d": 0,
+      "C": 4,
+      "prep": 10,
+      "d_over_n": 0.0
+    },
+    {
+      "n": 10,
+      "d": 10,
+      "C": 3,
+      "prep": 0,
+      "d_over_n": 1.0
+    },
+    {
+      "n": 11,
+      "d": 4,
+      "C": 4,
+      "prep": 7,
+      "d_over_n": 0.3636
+    },
+    {
+      "n": 12,
+      "d": 8,
+      "C": 4,
+      "prep": 4,
+      "d_over_n": 0.6667
+    },
+    {
+      "n": 13,
+      "d": 2,
+      "C": 5,
+      "prep": 11,
+      "d_over_n": 0.1538
+    },
+    {
+      "n": 13,
+      "d": 12,
+      "C": 4,
+      "prep": 1,
+      "d_over_n": 0.9231
+    },
+    {
+      "n": 14,
+      "d": 6,
+      "C": 5,
+      "prep": 8,
+      "d_over_n": 0.4286
+    },
+    {
+      "n": 15,
+      "d": 0,
+      "C": 6,
+      "prep": 15,
+      "d_over_n": 0.0
+    },
+    {
+      "n": 15,
+      "d": 10,
+      "C": 5,
+      "prep": 5,
+      "d_over_n": 0.6667
+    },
+    {
+      "n": 16,
+      "d": 4,
+      "C": 6,
+      "prep": 12,
+      "d_over_n": 0.25
+    },
+    {
+      "n": 16,
+      "d": 14,
+      "C": 5,
+      "prep": 2,
+      "d_over_n": 0.875
+    },
+    {
+      "n": 17,
+      "d": 8,
+      "C": 6,
+      "prep": 9,
+      "d_over_n": 0.4706
+    },
+    {
+      "n": 18,
+      "d": 2,
+      "C": 7,
+      "prep": 16,
+      "d_over_n": 0.1111
+    },
+    {
+      "n": 18,
+      "d": 12,
+      "C": 6,
+      "prep": 6,
+      "d_over_n": 0.6667
+    },
+    {
+      "n": 19,
+      "d": 6,
+      "C": 7,
+      "prep": 13,
+      "d_over_n": 0.3158
+    },
+    {
+      "n": 19,
+      "d": 16,
+      "C": 6,
+      "prep": 3,
+      "d_over_n": 0.8421
+    },
+    {
+      "n": 20,
+      "d": 0,
+      "C": 8,
+      "prep": 20,
+      "d_over_n": 0.0
+    },
+    {
+      "n": 20,
+      "d": 10,
+      "C": 7,
+      "prep": 10,
+      "d_over_n": 0.5
+    },
+    {
+      "n": 20,
+      "d": 20,
+      "C": 6,
+      "prep": 0,
+      "d_over_n": 1.0
+    }
+  ],
+  "impossible_n_le_20": [
+    1,
+    2,
+    4,
+    7
+  ],
+  "total_congruence_violations": 0,
+  "by_strategy": {
+    "flux": {
+      "games": 64,
+      "mean_renewals_per_game": 0.703,
+      "games_with_any_renewal": 36,
+      "games_ended_J_eq_0": 0,
+      "total_closed_segments": 45,
+      "zero_prep_segments": 0,
+      "min_segment_len": 3,
+      "max_segment_len": 188,
+      "mean_segment_len": 82.0,
+      "mean_segment_d_over_n": 0.5267,
+      "max_non_renewal_gap": 200,
+      "mean_longest_non_renewal_gap": 165.562,
+      "segment_length_hist": {
+        "3": 2,
+        "9": 3,
+        "12": 1,
+        "14": 1,
+        "23": 5,
+        "32": 1,
+        "34": 2,
+        "37": 1,
+        "40": 2,
+        "43": 2,
+        "46": 1,
+        "52": 1,
+        "54": 1,
+        "72": 1,
+        "82": 1,
+        "96": 1,
+        "97": 1,
+        "98": 1,
+        "110": 1,
+        "115": 1,
+        "118": 1,
+        "124": 1,
+        "129": 1,
+        "130": 1,
+        "136": 1,
+        "148": 1,
+        "171": 2,
+        "173": 1,
+        "174": 1,
+        "176": 1,
+        "182": 1,
+        "185": 1,
+        "186": 1,
+        "188": 1
+      },
+      "top_short_segments": [
+        {
+          "n": 3,
+          "d": 2,
+          "C": 1,
+          "lost": 0,
+          "d_over_n": 0.6667
+        },
+        {
+          "n": 3,
+          "d": 2,
+          "C": 1,
+          "lost": 0,
+          "d_over_n": 0.6667
+        },
+        {
+          "n": 9,
+          "d": 6,
+          "C": 3,
+          "lost": 0,
+          "d_over_n": 0.6667
+        },
+        {
+          "n": 9,
+          "d": 6,
+          "C": 3,
+          "lost": 0,
+          "d_over_n": 0.6667
+        },
+        {
+          "n": 9,
+          "d": 6,
+          "C": 3,
+          "lost": 0,
+          "d_over_n": 0.6667
+        },
+        {
+          "n": 12,
+          "d": 8,
+          "C": 4,
+          "lost": 0,
+          "d_over_n": 0.6667
+        },
+        {
+          "n": 14,
+          "d": 6,
+          "C": 5,
+          "lost": 0,
+          "d_over_n": 0.4286
+        },
+        {
+          "n": 23,
+          "d": 12,
+          "C": 8,
+          "lost": 0,
+          "d_over_n": 0.5217
+        },
+        {
+          "n": 23,
+          "d": 12,
+          "C": 8,
+          "lost": 0,
+          "d_over_n": 0.5217
+        },
+        {
+          "n": 23,
+          "d": 12,
+          "C": 8,
+          "lost": 0,
+          "d_over_n": 0.5217
+        }
+      ]
+    },
+    "kite": {
+      "games": 64,
+      "mean_renewals_per_game": 0.781,
+      "games_with_any_renewal": 36,
+      "games_ended_J_eq_0": 0,
+      "total_closed_segments": 50,
+      "zero_prep_segments": 0,
+      "min_segment_len": 6,
+      "max_segment_len": 186,
+      "mean_segment_len": 90.8,
+      "mean_segment_d_over_n": 0.5344,
+      "max_non_renewal_gap": 191,
+      "mean_longest_non_renewal_gap": 150.0,
+      "segment_length_hist": {
+        "6": 1,
+        "12": 1,
+        "17": 1,
+        "20": 1,
+        "23": 1,
+        "26": 2,
+        "29": 2,
+        "41": 1,
+        "49": 1,
+        "52": 1,
+        "55": 1,
+        "66": 2,
+        "69": 1,
+        "70": 1,
+        "73": 1,
+        "75": 2,
+        "84": 1,
+        "91": 1,
+        "92": 1,
+        "95": 1,
+        "97": 2,
+        "101": 2,
+        "102": 1,
+        "106": 1,
+        "109": 2,
+        "110": 1,
+        "113": 1,
+        "115": 1,
+        "118": 1,
+        "121": 1,
+        "122": 2,
+        "127": 1,
+        "130": 2,
+        "132": 1,
+        "141": 1,
+        "142": 1,
+        "147": 1,
+        "167": 1,
+        "171": 1,
+        "183": 1,
+        "186": 1
+      },
+      "top_short_segments": [
+        {
+          "n": 6,
+          "d": 4,
+          "C": 2,
+          "lost": 0,
+          "d_over_n": 0.6667
+        },
+        {
+          "n": 12,
+          "d": 8,
+          "C": 4,
+          "lost": 0,
+          "d_over_n": 0.6667
+        },
+        {
+          "n": 17,
+          "d": 8,
+          "C": 6,
+          "lost": 0,
+          "d_over_n": 0.4706
+        },
+        {
+          "n": 20,
+          "d": 10,
+          "C": 7,
+          "lost": 0,
+          "d_over_n": 0.5
+        },
+        {
+          "n": 23,
+          "d": 12,
+          "C": 8,
+          "lost": 0,
+          "d_over_n": 0.5217
+        },
+        {
+          "n": 26,
+          "d": 14,
+          "C": 9,
+          "lost": 0,
+          "d_over_n": 0.5385
+        },
+        {
+          "n": 26,
+          "d": 14,
+          "C": 9,
+          "lost": 0,
+          "d_over_n": 0.5385
+        },
+        {
+          "n": 29,
+          "d": 16,
+          "C": 10,
+          "lost": 0,
+          "d_over_n": 0.5517
+        },
+        {
+          "n": 29,
+          "d": 16,
+          "C": 10,
+          "lost": 0,
+          "d_over_n": 0.5517
+        },
+        {
+          "n": 41,
+          "d": 24,
+          "C": 14,
+          "lost": 0,
+          "d_over_n": 0.5854
+        }
+      ]
+    },
+    "neon159": {
+      "games": 1,
+      "mean_renewals_per_game": 2.0,
+      "games_with_any_renewal": 1,
+      "games_ended_J_eq_0": 0,
+      "total_closed_segments": 2,
+      "zero_prep_segments": 0,
+      "min_segment_len": 56,
+      "max_segment_len": 71,
+      "mean_segment_len": 63.5,
+      "mean_segment_d_over_n": 0.6134,
+      "max_non_renewal_gap": 71,
+      "mean_longest_non_renewal_gap": 71.0,
+      "segment_length_hist": {
+        "56": 1,
+        "71": 1
+      },
+      "top_short_segments": [
+        {
+          "n": 56,
+          "d": 34,
+          "C": 19,
+          "lost": 0,
+          "d_over_n": 0.6071
+        },
+        {
+          "n": 71,
+          "d": 44,
+          "C": 24,
+          "lost": 0,
+          "d_over_n": 0.6197
+        }
+      ]
+    }
+  }
+}

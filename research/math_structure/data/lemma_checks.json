@@ -1,0 +1,65 @@
+{
+  "games_checked": 129,
+  "total_locks_checked": 24172,
+  "total_cells_lost": 0,
+  "games_with_lost_cells": 0,
+  "violation_totals": {
+    "lemma1_multi_dig": 0,
+    "lemma1_o_dig": 0,
+    "lemma1_sealed_dig": 0,
+    "lemma1_dig_not_hanging": 0,
+    "lemma3_junk_shift": 0,
+    "lemma3_adj_same_hole": 0,
+    "lemma4_col_conservation": 0,
+    "lemma4_total_identity": 0,
+    "lemma4_parity": 0
+  },
+  "neon_159": {
+    "N": 159,
+    "digs": 100,
+    "nodigs": 59,
+    "o_locks": 22,
+    "non_o_nodig": 37,
+    "C": 52,
+    "J": 16,
+    "lost": 0,
+    "l1_clears": 45,
+    "parity_placed": 8,
+    "parity_digs": 8,
+    "parity_J": 0,
+    "parity_lost": 0,
+    "violations": {
+      "lemma1_multi_dig": 0,
+      "lemma1_o_dig": 0,
+      "lemma1_sealed_dig": 0,
+      "lemma1_dig_not_hanging": 0,
+      "lemma3_junk_shift": 0,
+      "lemma3_adj_same_hole": 0,
+      "lemma4_col_conservation": 0,
+      "lemma4_total_identity": 0,
+      "lemma4_parity": 0
+    }
+  },
+  "summary_by_strategy": {
+    "flux": {
+      "games": 64,
+      "mean_N": 190.062,
+      "mean_C": 64.859,
+      "mean_J": 11.656,
+      "mean_o_locks": 26.844,
+      "mean_non_o_nodig": 63.219,
+      "mean_l1_clears": 55.172,
+      "mean_lost": 0.0
+    },
+    "kite": {
+      "games": 64,
+      "mean_N": 185.141,
+      "mean_C": 62.781,
+      "mean_J": 12.75,
+      "mean_o_locks": 26.172,
+      "mean_non_o_nodig": 58.969,
+      "mean_l1_clears": 54.203,
+      "mean_lost": 0.0
+    }
+  }
+}

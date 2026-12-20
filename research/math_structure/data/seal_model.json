@@ -1,0 +1,284 @@
+{
+  "flux": {
+    "n_events": 6336,
+    "pred_total": 3776.2,
+    "obs_immediate_seals": 1106,
+    "pred_rate": 0.59599,
+    "obs_rate": 0.17456,
+    "ratio_obs_over_pred": 0.2929,
+    "z_score": -76.92,
+    "total_S_locks_after_dig": 1597,
+    "S_locks_per_event": 0.2521,
+    "visible_next_hole_g_ge_2": {
+      "n": 6336,
+      "pred_rate": 0.59599,
+      "obs_rate": 0.17456,
+      "ratio_obs_over_pred": 0.2929,
+      "z_score": -76.92
+    },
+    "hidden_next_hole_g_eq_1": {
+      "n": 0
+    },
+    "by_l1_pop": {
+      "0": {
+        "n": 27,
+        "pred_rate": 0.0,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": null,
+        "z_score": 0.0
+      },
+      "1": {
+        "n": 107,
+        "pred_rate": 0.07147,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": 0.0,
+        "z_score": -2.92
+      },
+      "2": {
+        "n": 221,
+        "pred_rate": 0.16231,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": 0.0,
+        "z_score": -6.64
+      },
+      "3": {
+        "n": 398,
+        "pred_rate": 0.26317,
+        "obs_rate": 0.01005,
+        "ratio_obs_over_pred": 0.0382,
+        "z_score": -11.59
+      },
+      "4": {
+        "n": 570,
+        "pred_rate": 0.35321,
+        "obs_rate": 0.01404,
+        "ratio_obs_over_pred": 0.0397,
+        "z_score": -17.08
+      },
+      "5": {
+        "n": 773,
+        "pred_rate": 0.45452,
+        "obs_rate": 0.03493,
+        "ratio_obs_over_pred": 0.0768,
+        "z_score": -23.6
+      },
+      "6": {
+        "n": 966,
+        "pred_rate": 0.55915,
+        "obs_rate": 0.05694,
+        "ratio_obs_over_pred": 0.1018,
+        "z_score": -31.61
+      },
+      "7": {
+        "n": 1105,
+        "pred_rate": 0.66625,
+        "obs_rate": 0.14389,
+        "ratio_obs_over_pred": 0.216,
+        "z_score": -36.99
+      },
+      "8": {
+        "n": 1184,
+        "pred_rate": 0.7773,
+        "obs_rate": 0.31757,
+        "ratio_obs_over_pred": 0.4086,
+        "z_score": -38.17
+      },
+      "9": {
+        "n": 985,
+        "pred_rate": 0.89199,
+        "obs_rate": 0.48426,
+        "ratio_obs_over_pred": 0.5429,
+        "z_score": -41.41
+      }
+    },
+    "games": 64
+  },
+  "kite": {
+    "n_events": 6336,
+    "pred_total": 3751.12,
+    "obs_immediate_seals": 1146,
+    "pred_rate": 0.59203,
+    "obs_rate": 0.18087,
+    "ratio_obs_over_pred": 0.3055,
+    "z_score": -75.11,
+    "total_S_locks_after_dig": 1560,
+    "S_locks_per_event": 0.2462,
+    "visible_next_hole_g_ge_2": {
+      "n": 6336,
+      "pred_rate": 0.59203,
+      "obs_rate": 0.18087,
+      "ratio_obs_over_pred": 0.3055,
+      "z_score": -75.11
+    },
+    "hidden_next_hole_g_eq_1": {
+      "n": 0
+    },
+    "by_l1_pop": {
+      "0": {
+        "n": 28,
+        "pred_rate": 0.0,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": null,
+        "z_score": 0.0
+      },
+      "1": {
+        "n": 103,
+        "pred_rate": 0.0666,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": 0.0,
+        "z_score": -2.77
+      },
+      "2": {
+        "n": 238,
+        "pred_rate": 0.16268,
+        "obs_rate": 0.0084,
+        "ratio_obs_over_pred": 0.0517,
+        "z_score": -6.54
+      },
+      "3": {
+        "n": 399,
+        "pred_rate": 0.25137,
+        "obs_rate": 0.00501,
+        "ratio_obs_over_pred": 0.0199,
+        "z_score": -11.46
+      },
+      "4": {
+        "n": 578,
+        "pred_rate": 0.3458,
+        "obs_rate": 0.01038,
+        "ratio_obs_over_pred": 0.03,
+        "z_score": -17.1
+      },
+      "5": {
+        "n": 797,
+        "pred_rate": 0.45319,
+        "obs_rate": 0.04391,
+        "ratio_obs_over_pred": 0.0969,
+        "z_score": -23.37
+      },
+      "6": {
+        "n": 897,
+        "pred_rate": 0.55963,
+        "obs_rate": 0.07135,
+        "ratio_obs_over_pred": 0.1275,
+        "z_score": -29.63
+      },
+      "7": {
+        "n": 1134,
+        "pred_rate": 0.66442,
+        "obs_rate": 0.13933,
+        "ratio_obs_over_pred": 0.2097,
+        "z_score": -37.6
+      },
+      "8": {
+        "n": 1195,
+        "pred_rate": 0.77485,
+        "obs_rate": 0.34226,
+        "ratio_obs_over_pred": 0.4417,
+        "z_score": -35.93
+      },
+      "9": {
+        "n": 967,
+        "pred_rate": 0.89224,
+        "obs_rate": 0.48604,
+        "ratio_obs_over_pred": 0.5447,
+        "z_score": -40.91
+      }
+    },
+    "games": 64
+  },
+  "neon159": {
+    "n_events": 99,
+    "pred_total": 54.09,
+    "obs_immediate_seals": 14,
+    "pred_rate": 0.54635,
+    "obs_rate": 0.14141,
+    "ratio_obs_over_pred": 0.2588,
+    "z_score": -9.23,
+    "total_S_locks_after_dig": 16,
+    "S_locks_per_event": 0.1616,
+    "visible_next_hole_g_ge_2": {
+      "n": 99,
+      "pred_rate": 0.54635,
+      "obs_rate": 0.14141,
+      "ratio_obs_over_pred": 0.2588,
+      "z_score": -9.23
+    },
+    "hidden_next_hole_g_eq_1": {
+      "n": 0
+    },
+    "by_l1_pop": {
+      "0": {
+        "n": 1,
+        "pred_rate": 0.0,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": null,
+        "z_score": 0.0
+      },
+      "1": {
+        "n": 4,
+        "pred_rate": 0.07812,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": 0.0,
+        "z_score": -0.59
+      },
+      "2": {
+        "n": 4,
+        "pred_rate": 0.09191,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": 0.0,
+        "z_score": -0.64
+      },
+      "3": {
+        "n": 7,
+        "pred_rate": 0.24737,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": 0.0,
+        "z_score": -1.53
+      },
+      "4": {
+        "n": 6,
+        "pred_rate": 0.34681,
+        "obs_rate": 0.0,
+        "ratio_obs_over_pred": 0.0,
+        "z_score": -1.8
+      },
+      "5": {
+        "n": 18,
+        "pred_rate": 0.43607,
+        "obs_rate": 0.05556,
+        "ratio_obs_over_pred": 0.1274,
+        "z_score": -3.27
+      },
+      "6": {
+        "n": 14,
+        "pred_rate": 0.53309,
+        "obs_rate": 0.07143,
+        "ratio_obs_over_pred": 0.134,
+        "z_score": -3.47
+      },
+      "7": {
+        "n": 16,
+        "pred_rate": 0.66544,
+        "obs_rate": 0.125,
+        "ratio_obs_over_pred": 0.1878,
+        "z_score": -4.6
+      },
+      "8": {
+        "n": 17,
+        "pred_rate": 0.76535,
+        "obs_rate": 0.29412,
+        "ratio_obs_over_pred": 0.3843,
+        "z_score": -4.59
+      },
+      "9": {
+        "n": 12,
+        "pred_rate": 0.88542,
+        "obs_rate": 0.41667,
+        "ratio_obs_over_pred": 0.4706,
+        "z_score": -5.11
+      }
+    },
+    "games": 1
+  }
+}
