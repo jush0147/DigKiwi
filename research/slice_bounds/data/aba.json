@@ -1,0 +1,29 @@
+{
+  "ABA_mass": "271/2312",
+  "legal_hole_counts_per_bag": {
+    "0": 3360,
+    "4": 128,
+    "6": 736,
+    "10": 128,
+    "12": 304,
+    "24": 144
+  },
+  "area": {
+    "cases": 140848,
+    "words": 74,
+    "rounded_given_ABA": "4272037/11707200",
+    "decimal": 0.3649068094847615
+  },
+  "pair": {
+    "cases": 134080,
+    "words": 74,
+    "rounded_given_ABA": "4107577/11707200",
+    "decimal": 0.3508590440071067
+  },
+  "legal": {
+    "cases": 13312,
+    "words": 36,
+    "rounded_given_ABA": "11351/365850",
+    "decimal": 0.031026376930435973
+  }
+}
