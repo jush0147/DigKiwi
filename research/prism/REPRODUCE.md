@@ -29,6 +29,7 @@ python3 "$R/analyze.py" "$D"
 python3 "$R/retention.py" "$D"
 python3 "$R/grid.py" "$D"
 python3 "$R/crossed.py" "$D"
+python3 "$R/horizon.py" "$D"
 python3 "$R/transfer.py" "$E" --folder "$D"
 diff -rq "$D" "$R/results"
 diff -rq "$E" "$R/development"
@@ -88,9 +89,10 @@ python3 "$R/development.py" "$E" --binary "$P"
 python3 "$R/noise.py" "$E"
 python3 "$R/grid.py" "$N" --host "$H" --probe "$P" --cache "$W/grid-cache"
 python3 "$R/crossed.py" "$N"
+python3 "$R/horizon.py" "$N"
 python3 "$R/transfer.py" "$E" --folder "$N"
 diff -rq "$E" "$R/development"
-for f in grid.csv grid.jsonl.gz crossed.json transfer.json; do diff "$N/$f" "$D/$f"; done
+for f in grid.csv grid.jsonl.gz crossed.json horizon.json transfer.json; do diff "$N/$f" "$D/$f"; done
 ```
 
 [prism_pairs](../../blockfish-engine/examples/prism_pairs.rs) uses a separate conditional Stacker build. It reconstructs the prefix, verifies the observed board, replaces both hidden streams, verifies the board again, forces each fixed action and asks Wide to play the remaining 19 moves. [The grid check](grid.mjs) replays all these branches with the JavaScript physics, validates each preview and garbage row at its stream index and enforces the shared factors. No actions or results from these samples enter the primary comparison.
