@@ -1,0 +1,25 @@
+{
+  "best": 4796,
+  "excluded": {
+    "37815": [
+      "OTILSZJ",
+      "OTLISZJ",
+      "TOILSZJ",
+      "TOLISZJ"
+    ],
+    "62184": [
+      "OTIJZSL",
+      "OTJIZSL",
+      "TOIJZSL",
+      "TOJIZSL"
+    ]
+  },
+  "cover": [
+    "37815",
+    "62184"
+  ],
+  "counts": [
+    4796,
+    4796
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "simulator_sha256": "ed6a70f4c1f866ab51dc95b6eb3d3979a8d88050cf61b14a955b23d7acb82f74",
+  "counts": {
+    "ignored_inputs": 0,
+    "mismatches": 0,
+    "games": 48,
+    "static_plan_errors": 0,
+    "locks": 8881,
+    "original161": 7728,
+    "glide161": 7728,
+    "after161": 1153
+  },
+  "hidden_locks": {},
+  "games_sha256": "f99c7c734a708813e8d72a389c05438c1578244248c8f723bbe7e39cd4931b86"
+}

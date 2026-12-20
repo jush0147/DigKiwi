@@ -1,0 +1,18 @@
+{
+  "orders": 4800,
+  "holes": 65610,
+  "feasible_holes": 49124,
+  "checked": 67,
+  "template_count": 88,
+  "no_source_choice": 16486,
+  "valid_pairs": 314928000,
+  "feasible_pairs": 97556032,
+  "max_bags": 4796,
+  "possible_mass": 73784016896,
+  "den": 98525380608,
+  "weighted_pairs": 142732484206784,
+  "joint_den": 472921826918400,
+  "free_bag": 0.7488833480335617,
+  "random_bag": 0.30180988925134067,
+  "with_last_bag": 0.1293470953934317
+}
