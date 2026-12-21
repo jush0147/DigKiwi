@@ -1,0 +1,12 @@
+arg 0 locks 2814 geometry 7997203 emitted 4579263 sent 0 sorted 0 kept 0 opened 0/0 late 0 fin 0
+bound checks 0 legal 0 equal 0
+arg 3380 locks 2814 geometry 7436646 emitted 5927614 sent 5555302 sorted 784811 kept 587982 opened 66614/657021 late 56724 fin 801687
+bound checks 0 legal 0 equal 0
+arg 3100 locks 2814 geometry 7067336 emitted 9672550 sent 9307236 sorted 784811 kept 587982 opened 150390/730952 late 142431 fin 801687
+bound checks 0 legal 0 equal 0
+arg 8316 locks 2814 geometry 2827869 emitted 3131643 sent 2766329 sorted 784811 kept 587982 opened 260571/1061380 late 252579 fin 801687
+bound checks 9046225 legal 8981608 equal 3625
+arg 12316 locks 2814 geometry 2706451 emitted 2917575 sent 2750925 sorted 784811 kept 587982 opened 280009/1086586 late 271743 fin 540443
+bound checks 9734374 legal 9669365 equal 3780
+arg 12300 locks 2814 geometry 2454870 emitted 2514799 sent 2348149 sorted 784811 kept 587982 opened 572752/1379758 late 564314 fin 540443
+bound checks 18072793 legal 17965289 equal 6943

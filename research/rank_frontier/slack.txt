@@ -1,0 +1,5 @@
+2 {'total': 28495235, 'exceptions': 2679965, 'legal': 25226275, 'equal': 83683, 'fixed': 18874590, 'coarse': 9845826, 'fast': 2508814, 'sharp': 744896, 'real': 740776, 'sure': 676070}
+3 {'total': 36384898, 'exceptions': 3254100, 'legal': 32713810, 'equal': 18358, 'fixed': 25985085, 'coarse': 14291081, 'fast': 2928395, 'sharp': 671318, 'real': 668496, 'sure': 598580}
+4 {'total': 36142563, 'exceptions': 3071035, 'legal': 32869850, 'equal': 13794, 'fixed': 26835882, 'coarse': 16823064, 'fast': 3184909, 'sharp': 636846, 'real': 634444, 'sure': 561971}
+5 {'total': 35684765, 'exceptions': 2901859, 'legal': 32665536, 'equal': 13279, 'fixed': 27144635, 'coarse': 696892, 'fast': 70138, 'sharp': 3280, 'real': 3267, 'sure': 1929}
+0 {'total': 136707461, 'exceptions': 11906959, 'legal': 123475471, 'equal': 129114, 'fixed': 98840192, 'coarse': 41656863, 'fast': 8692256, 'sharp': 2056340, 'real': 2046983, 'sure': 1838550}

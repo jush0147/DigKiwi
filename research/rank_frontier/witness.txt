@@ -1,0 +1,20 @@
+game 1 lock 18 depth 1 rank 2 board 607e1f8 hold Z digs 1 score 13 correct 7799 single -1
+  old parent 1 old code 3744 raw 44 current parent 0 current code -1
+  old parent 3 old code 4477 raw 77 current parent 1 current code 7799
+game 1 lock 18 depth 2 rank 4 board 1827c hold J digs 1 score 9 correct 1840 single -1
+  old parent 2 old code 18 raw 44 current parent 0 current code -1
+  old parent 3 old code 4418 raw 40 current parent 1 current code 1840
+  old parent 36 old code 44 raw 58 current parent 3 current code 4058
+game 1 lock 26 depth 3 rank 16 board a0281a36 hold J digs 1 score 40 correct 1155 single 5519
+  old parent 2 old code 155 raw 51 current parent 1 current code 5519
+  old parent 24 old code 155 raw 59 current parent 11 current code 1155
+game 1 lock 29 depth 2 rank 12 board e5bff7 hold L digs 0 score 193 correct 1861 single 6158
+  old parent 1 old code 5618 raw 61 current parent 1 current code 1861
+  old parent 39 old code 2118 raw 56 current parent 0 current code -1
+  new source code 6158
+game 2 lock 34 depth 3 rank 2 board 7c1d7f hold O digs 1 score 95 correct 1852 single -1
+  old parent 1 old code 1218 raw 0 current parent 0 current code -1
+  old parent 7 old code 1218 raw 63 current parent 2 current code 1852
+game 2 lock 63 depth 4 rank 2 board a63 hold S digs 0 score 104 correct 15 single 40
+  old parent 3 old code 1800 raw 55 current parent 3 current code 40
+  old parent 6 old code 1800 raw 50 current parent 7 current code 15

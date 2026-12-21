@@ -1,0 +1,4 @@
+boards 1046529 skylines 59047 tests 95656140 feasible 94925198 legal drops 1685397608 fast tight 216414 fixed 86367910 widest 52 largest improvement 208
+example J r 1 x 4 h 4 fast 45
+top 47 bottom 47 delta 121
+top 47 bottom 0 delta 161

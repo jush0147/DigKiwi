@@ -1,0 +1,118 @@
+depth 1 eligibility {'ok': 14948}
+oldparents sum 602881 avg 40.3319 positive 14948 max 56
+newparents sum 14948 avg 1.0 positive 14948 max 1
+common sum 14948 avg 1.0 positive 14948 max 1
+kept sum 647720 avg 43.3315 positive 14948 max 56
+oldstates sum 21536872 avg 1440.7862 positive 14948 max 3802
+edges sum 25234171 avg 1688.1303 positive 14948 max 3808
+head sum 1058204 avg 70.7923 positive 14948 max 108
+global sum 118229 avg 7.9094 positive 14948 max 38
+full sum 1 avg 0.0001 positive 1 max 1
+carried sum 118229 avg 7.9094 positive 14948 max 38
+lost sum 10276 avg 0.6874 positive 3465 max 17
+wrong sum 0 avg 0.0 positive 0 max 0
+b56 sum 118229 avg 7.9094 positive 14948 max 38
+b112 sum 220702 avg 14.7647 positive 14948 max 48
+b224 sum 368445 avg 24.6484 positive 14948 max 56
+affected sum 14942 avg 0.9996 positive 14942 max 1
+extra sum 529491 avg 35.4222 positive 14942 max 55
+worst sum 529491 avg 35.4222 positive 14942 max 55
+global missing or wrong events 3465
+k 0 safe/full/stored 118229 6 1660914 avg/%/avg 7.9094 0.0401 111.1128
+k 1 safe/full/stored 133171 25 2263356 avg/%/avg 8.909 0.1672 151.4153
+k 2 safe/full/stored 148094 52 2865503 avg/%/avg 9.9073 0.3479 191.6981
+k 4 safe/full/stored 177870 93 4068739 avg/%/avg 11.8993 0.6222 272.1929
+k 8 safe/full/stored 236994 326 6464298 avg/%/avg 15.8546 2.1809 432.4524
+k 16 safe/full/stored 351107 1285 11175999 avg/%/avg 23.4886 8.5965 747.6585
+k 32 safe/full/stored 539069 5942 19259921 avg/%/avg 36.063 39.7511 1288.4614
+
+depth 2 eligibility {'ok': 14948}
+oldparents sum 837085 avg 55.9998 positive 14948 max 56
+newparents sum 647720 avg 43.3315 positive 14948 max 56
+common sum 118229 avg 7.9094 positive 14948 max 38
+kept sum 837088 avg 56.0 positive 14948 max 56
+oldstates sum 33256108 avg 2224.7865 positive 14948 max 3708
+edges sum 35351296 avg 2364.9516 positive 14948 max 3808
+head sum 1082893 avg 72.444 positive 14948 max 126
+global sum 240888 avg 16.1151 positive 14948 max 56
+full sum 44 avg 0.0029 positive 44 max 1
+carried sum 226265 avg 15.1368 positive 14948 max 56
+lost sum 6324 avg 0.4231 positive 2543 max 17
+wrong sum 3674 avg 0.2458 positive 1597 max 15
+b56 sum 240888 avg 16.1151 positive 14948 max 56
+b112 sum 411275 avg 27.5137 positive 14948 max 56
+b224 sum 604756 avg 40.4573 positive 14948 max 56
+affected sum 88966 avg 5.9517 positive 14901 max 20
+extra sum 532922 avg 35.6517 positive 14901 max 80
+worst sum 256368 avg 17.1507 positive 14901 max 55
+global missing or wrong events 3037
+k 0 safe/full/stored 244143 47 1919928 avg/%/avg 16.3328 0.3144 128.4405
+k 1 safe/full/stored 275111 103 2756832 avg/%/avg 18.4045 0.6891 184.4282
+k 2 safe/full/stored 308507 214 3593564 avg/%/avg 20.6387 1.4316 240.4043
+k 4 safe/full/stored 378413 695 5266382 avg/%/avg 25.3153 4.6495 352.3135
+k 8 safe/full/stored 511421 2646 8601919 avg/%/avg 34.2133 17.7014 575.4562
+k 16 safe/full/stored 701232 7744 15176789 avg/%/avg 46.9114 51.8063 1015.3057
+k 32 safe/full/stored 828200 14031 26653158 avg/%/avg 55.4054 93.8654 1783.0585
+
+depth 3 eligibility {'ok': 14938, 'hit': 10}
+oldparents sum 836528 avg 56.0 positive 14938 max 56
+newparents sum 836528 avg 56.0 positive 14938 max 56
+common sum 226506 avg 15.1631 positive 14938 max 56
+kept sum 836528 avg 56.0 positive 14938 max 56
+oldstates sum 34068275 avg 2280.645 positive 14938 max 3649
+edges sum 35470876 avg 2374.5398 positive 14938 max 3808
+head sum 1043809 avg 69.8761 positive 14938 max 112
+global sum 380531 avg 25.474 positive 14938 max 56
+full sum 601 avg 0.0402 positive 601 max 1
+carried sum 338582 avg 22.6658 positive 14938 max 56
+lost sum 1928 avg 0.1291 positive 1113 max 12
+wrong sum 30139 avg 2.0176 positive 8336 max 29
+b56 sum 380531 avg 25.474 positive 14938 max 56
+b112 sum 577245 avg 38.6427 positive 14938 max 56
+b224 sum 721248 avg 48.2828 positive 14938 max 56
+affected sum 100035 avg 6.6967 positive 14320 max 26
+extra sum 375837 avg 25.1598 positive 14320 max 74
+worst sum 152209 avg 10.1894 positive 14320 max 49
+global missing or wrong events 8694
+k 0 safe/full/stored 385946 618 1880290 avg/%/avg 25.8365 4.1371 125.8729
+k 1 safe/full/stored 426252 1151 2716662 avg/%/avg 28.5347 7.7052 181.8625
+k 2 safe/full/stored 471288 1901 3552862 avg/%/avg 31.5496 12.7259 237.8405
+k 4 safe/full/stored 556977 3706 5224692 avg/%/avg 37.2859 24.8092 349.7585
+k 8 safe/full/stored 680564 7432 8558584 avg/%/avg 45.5592 49.7523 572.9404
+k 16 safe/full/stored 793525 12099 15120339 avg/%/avg 53.1212 80.9948 1012.2064
+k 32 safe/full/stored 835247 14790 26611935 avg/%/avg 55.9142 99.0092 1781.4925
+
+depth 4 eligibility {'ok': 14913, 'hit': 25, 'past': 10}
+oldparents sum 835128 avg 56.0 positive 14913 max 56
+newparents sum 835128 avg 56.0 positive 14913 max 56
+common sum 338633 avg 22.7072 positive 14913 max 56
+kept sum 835128 avg 56.0 positive 14913 max 56
+oldstates sum 34381767 avg 2305.4896 positive 14913 max 3684
+edges sum 35501718 avg 2380.5886 positive 14913 max 3808
+head sum 17531 avg 1.1756 positive 14913 max 5
+global sum 15872 avg 1.0643 positive 14913 max 15
+full sum 0 avg 0.0 positive 0 max 0
+carried sum 14913 avg 1.0 positive 14913 max 1
+lost sum 0 avg 0.0 positive 0 max 0
+wrong sum 332 avg 0.0223 positive 332 max 1
+b56 sum 508579 avg 34.1031 positive 14913 max 56
+b112 sum 696140 avg 46.6801 positive 14913 max 56
+b224 sum 787250 avg 52.7895 positive 14913 max 56
+affected sum 216779 avg 14.5362 positive 14913 max 49
+extra sum 773965 avg 51.8987 positive 14913 max 108
+worst sum 244183 avg 16.3738 positive 14913 max 51
+global missing or wrong events 332
+k 0 safe/full/stored 19166 0 852659 avg/%/avg 1.2852 0.0 57.1756
+k 1 safe/full/stored 74350 6 1687787 avg/%/avg 4.9856 0.0402 113.1756
+k 2 safe/full/stored 129856 21 2522915 avg/%/avg 8.7076 0.1408 169.1756
+k 4 safe/full/stored 240971 223 4193171 avg/%/avg 16.1585 1.4953 281.1756
+k 8 safe/full/stored 466133 2514 7533508 avg/%/avg 31.2568 16.8578 505.1638
+k 16 safe/full/stored 699091 8231 14124038 avg/%/avg 46.878 55.1935 947.0957
+k 32 safe/full/stored 829062 14320 25896404 avg/%/avg 55.5932 96.0236 1736.4986
+
+A vs A, savings % ns/ens/actual/e_actual 0.0 0.0 0.0 0.0
+B vs A, savings % ns/ens/actual/e_actual 14.3083 14.7202 6.3085 7.8056
+Q vs A, savings % ns/ens/actual/e_actual 17.4478 17.3068 11.0153 11.7119
+S vs A, savings % ns/ens/actual/e_actual 54.078 53.9166 64.3681 63.7416
+F vs A, savings % ns/ens/actual/e_actual 54.3717 54.0936 65.9058 64.7789
+Z vs A, savings % ns/ens/actual/e_actual 51.9027 51.5485 69.0835 67.752
