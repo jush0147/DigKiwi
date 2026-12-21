@@ -5,6 +5,18 @@ name = "digkiwi-math-lab"
 version = "0.1.0"
 edition = "2021"
 
+[dependencies]
+block-stacker = { path = "../../../block-stacker" }
+serde_json = "1.0"
+
 [[bin]]
 name = "w1"
 path = "src/bin/w1.rs"
+
+[[bin]]
+name = "reach_audit"
+path = "src/bin/reach_audit.rs"
+
+[[bin]]
+name = "duality_mdp"
+path = "src/bin/duality_mdp.rs"

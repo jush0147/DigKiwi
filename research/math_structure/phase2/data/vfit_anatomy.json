@@ -1,0 +1,248 @@
+{
+  "by_strategy": {
+    "bc4": {
+      "V_clean": 36,
+      "V_clean_detail": {
+        "alt_only_can_clean_dig": 13,
+        "by_piece": {
+          "I": 10,
+          "J": 3,
+          "L": 2,
+          "S": 4,
+          "T": 10,
+          "Z": 7
+        },
+        "clears_high": 0,
+        "clears_l1": 1,
+        "cur_can_clean_dig": 23,
+        "g_eq_2": 0,
+        "g_ge_3": 36,
+        "l1_runs_before_hist": {
+          "1": 21,
+          "2": 10,
+          "3": 5
+        },
+        "mean_junk_delta": 3.722,
+        "mean_l1_runs_after": 1.417,
+        "mean_l1_runs_before": 1.556,
+        "mean_max_h_delta": 1.194,
+        "no_clear": 35,
+        "used_hold": 9
+      },
+      "V_seal1": 42,
+      "V_seal1_by_piece": {
+        "I": 9,
+        "J": 6,
+        "L": 9,
+        "S": 6,
+        "T": 4,
+        "Z": 8
+      },
+      "V_seal2": 41,
+      "V_seal2_by_piece": {
+        "I": 15,
+        "J": 3,
+        "L": 4,
+        "S": 6,
+        "T": 5,
+        "Z": 8
+      },
+      "V_unreach": 2,
+      "V_unreach_by_piece": {
+        "S": 1,
+        "Z": 1
+      },
+      "locks_checked": 737,
+      "locks_missed": 0,
+      "shares": {
+        "V_clean": 0.2975,
+        "V_seal1": 0.3471,
+        "V_seal2": 0.3388,
+        "V_unreach": 0.0165
+      },
+      "vfit_total": 121
+    },
+    "flux": {
+      "V_clean": 424,
+      "V_clean_detail": {
+        "alt_only_can_clean_dig": 147,
+        "by_piece": {
+          "I": 108,
+          "J": 65,
+          "L": 62,
+          "S": 56,
+          "T": 52,
+          "Z": 81
+        },
+        "clears_high": 4,
+        "clears_l1": 22,
+        "cur_can_clean_dig": 277,
+        "g_eq_2": 1,
+        "g_ge_3": 423,
+        "l1_runs_before_hist": {
+          "1": 210,
+          "2": 169,
+          "3": 41,
+          "4": 4
+        },
+        "mean_junk_delta": 3.292,
+        "mean_l1_runs_after": 1.559,
+        "mean_l1_runs_before": 1.62,
+        "mean_max_h_delta": 0.849,
+        "no_clear": 398,
+        "used_hold": 203
+      },
+      "V_seal1": 889,
+      "V_seal1_by_piece": {
+        "I": 210,
+        "J": 148,
+        "L": 136,
+        "S": 154,
+        "T": 111,
+        "Z": 130
+      },
+      "V_seal2": 630,
+      "V_seal2_by_piece": {
+        "I": 147,
+        "J": 96,
+        "L": 90,
+        "S": 121,
+        "T": 89,
+        "Z": 87
+      },
+      "V_unreach": 4,
+      "V_unreach_by_piece": {
+        "J": 1,
+        "T": 2,
+        "Z": 1
+      },
+      "locks_checked": 12164,
+      "locks_missed": 0,
+      "shares": {
+        "V_clean": 0.2178,
+        "V_seal1": 0.4566,
+        "V_seal2": 0.3236,
+        "V_unreach": 0.0021
+      },
+      "vfit_total": 1947
+    },
+    "kite": {
+      "V_clean": 421,
+      "V_clean_detail": {
+        "alt_only_can_clean_dig": 144,
+        "by_piece": {
+          "I": 124,
+          "J": 83,
+          "L": 61,
+          "S": 60,
+          "T": 48,
+          "Z": 45
+        },
+        "clears_high": 2,
+        "clears_l1": 20,
+        "cur_can_clean_dig": 277,
+        "g_eq_2": 0,
+        "g_ge_3": 421,
+        "l1_runs_before_hist": {
+          "1": 212,
+          "2": 163,
+          "3": 43,
+          "4": 3
+        },
+        "mean_junk_delta": 3.406,
+        "mean_l1_runs_after": 1.542,
+        "mean_l1_runs_before": 1.613,
+        "mean_max_h_delta": 0.981,
+        "no_clear": 399,
+        "used_hold": 223
+      },
+      "V_seal1": 801,
+      "V_seal1_by_piece": {
+        "I": 208,
+        "J": 135,
+        "L": 124,
+        "S": 129,
+        "T": 84,
+        "Z": 121
+      },
+      "V_seal2": 549,
+      "V_seal2_by_piece": {
+        "I": 153,
+        "J": 86,
+        "L": 79,
+        "S": 76,
+        "T": 74,
+        "Z": 81
+      },
+      "V_unreach": 5,
+      "V_unreach_by_piece": {
+        "L": 1,
+        "S": 1,
+        "T": 2,
+        "Z": 1
+      },
+      "locks_checked": 11849,
+      "locks_missed": 0,
+      "shares": {
+        "V_clean": 0.237,
+        "V_seal1": 0.451,
+        "V_seal2": 0.3091,
+        "V_unreach": 0.0028
+      },
+      "vfit_total": 1776
+    },
+    "neon159": {
+      "V_clean": 4,
+      "V_clean_detail": {
+        "alt_only_can_clean_dig": 2,
+        "by_piece": {
+          "I": 1,
+          "S": 2,
+          "Z": 1
+        },
+        "clears_high": 0,
+        "clears_l1": 0,
+        "cur_can_clean_dig": 2,
+        "g_eq_2": 0,
+        "g_ge_3": 4,
+        "l1_runs_before_hist": {
+          "1": 2,
+          "2": 2
+        },
+        "mean_junk_delta": 4.0,
+        "mean_l1_runs_after": 1.25,
+        "mean_l1_runs_before": 1.5,
+        "mean_max_h_delta": 0.5,
+        "no_clear": 4,
+        "used_hold": 1
+      },
+      "V_seal1": 6,
+      "V_seal1_by_piece": {
+        "S": 1,
+        "T": 1,
+        "Z": 4
+      },
+      "V_seal2": 5,
+      "V_seal2_by_piece": {
+        "I": 3,
+        "L": 1,
+        "Z": 1
+      },
+      "V_unreach": 0,
+      "V_unreach_by_piece": {},
+      "locks_checked": 159,
+      "locks_missed": 0,
+      "shares": {
+        "V_clean": 0.2667,
+        "V_seal1": 0.4,
+        "V_seal2": 0.3333,
+        "V_unreach": 0.0
+      },
+      "vfit_total": 15
+    }
+  },
+  "coverage_rate": 1.0,
+  "missed_examples": [],
+  "total_locks_checked": 24909,
+  "total_locks_missed": 0
+}

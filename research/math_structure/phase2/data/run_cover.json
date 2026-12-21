@@ -1,0 +1,118 @@
+{
+  "row_slice_contiguity_verified": true,
+  "total_events": 2473,
+  "geo_violations": 0,
+  "queue_violations": 0,
+  "by_strategy": {
+    "flux": {
+      "n_events": 1189,
+      "mean_l1_pop": 8.059,
+      "mean_k_runs": 1.186,
+      "mean_m_geo": 1.203,
+      "mean_m_queue": 1.235,
+      "mean_actual": 2.205,
+      "geo_tight_count": 480,
+      "geo_tight_rate": 0.4037,
+      "queue_tight_count": 502,
+      "queue_tight_rate": 0.4222,
+      "queue_strictly_better_than_geo": 39,
+      "slack_geo_hist": {
+        "0": 480,
+        "1": 393,
+        "2": 204,
+        "3": 74,
+        "4": 26,
+        "5": 9,
+        "6": 1,
+        "7": 2
+      },
+      "slack_queue_hist": {
+        "0": 502,
+        "1": 384,
+        "2": 194,
+        "3": 72,
+        "4": 25,
+        "5": 9,
+        "6": 1,
+        "7": 2
+      }
+    },
+    "kite": {
+      "n_events": 1200,
+      "mean_l1_pop": 8.032,
+      "mean_k_runs": 1.196,
+      "mean_m_geo": 1.205,
+      "mean_m_queue": 1.238,
+      "mean_actual": 2.125,
+      "geo_tight_count": 527,
+      "geo_tight_rate": 0.4392,
+      "queue_tight_count": 549,
+      "queue_tight_rate": 0.4575,
+      "queue_strictly_better_than_geo": 40,
+      "slack_geo_hist": {
+        "0": 527,
+        "1": 371,
+        "2": 201,
+        "3": 77,
+        "4": 20,
+        "5": 4
+      },
+      "slack_queue_hist": {
+        "0": 549,
+        "1": 363,
+        "2": 191,
+        "3": 73,
+        "4": 20,
+        "5": 4
+      }
+    },
+    "bc4": {
+      "n_events": 69,
+      "mean_l1_pop": 7.942,
+      "mean_k_runs": 1.217,
+      "mean_m_geo": 1.217,
+      "mean_m_queue": 1.232,
+      "mean_actual": 2.014,
+      "geo_tight_count": 32,
+      "geo_tight_rate": 0.4638,
+      "queue_tight_count": 33,
+      "queue_tight_rate": 0.4783,
+      "queue_strictly_better_than_geo": 1,
+      "slack_geo_hist": {
+        "0": 32,
+        "1": 23,
+        "2": 12,
+        "3": 1,
+        "5": 1
+      },
+      "slack_queue_hist": {
+        "0": 33,
+        "1": 22,
+        "2": 12,
+        "3": 1,
+        "5": 1
+      }
+    },
+    "neon159": {
+      "n_events": 15,
+      "mean_l1_pop": 7.933,
+      "mean_k_runs": 1.2,
+      "mean_m_geo": 1.2,
+      "mean_m_queue": 1.267,
+      "mean_actual": 1.667,
+      "geo_tight_count": 8,
+      "geo_tight_rate": 0.5333,
+      "queue_tight_count": 9,
+      "queue_tight_rate": 0.6,
+      "queue_strictly_better_than_geo": 1,
+      "slack_geo_hist": {
+        "0": 8,
+        "1": 7
+      },
+      "slack_queue_hist": {
+        "0": 9,
+        "1": 6
+      }
+    }
+  }
+}

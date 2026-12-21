@@ -1,0 +1,180 @@
+{
+  "hole_kernel": "JstrisRounded (reject duplicate)",
+  "model": "Clean-Reset single-layer L1 average-cost MDP (idealized, NOT a lower bound on full game)",
+  "runs": [
+    {
+      "elapsed_s": 0.147,
+      "eta_star_digs_per_lock": 0.7178429197637854,
+      "expected_locks_100L": 139.30624269848084,
+      "iters": 101,
+      "k": 1,
+      "mean_l1_before_dig": 2.03607541382625,
+      "mean_l1_before_sealed": 5.8422417358101235,
+      "mu_l1_residual": 8.398802427527483e-13,
+      "rho_star_locks_per_dig": 1.3930624269848084,
+      "rvi_span": 8.20892243069693e-10,
+      "seal_R": {
+        "1": {
+          "R": 1.0,
+          "obs_rate": 0.2658,
+          "pred_rate": 0.2658
+        }
+      },
+      "sealed_state_mass": 0.2821570801671262,
+      "source": "free_non_o",
+      "states": 10230,
+      "stationary_dig_rate": 0.717842919832873,
+      "vfit_skip_rate_given_can_dig": 0.0
+    },
+    {
+      "elapsed_s": 1.217,
+      "eta_star_digs_per_lock": 0.804219578740349,
+      "expected_locks_100L": 124.34415008476942,
+      "iters": 96,
+      "k": 2,
+      "mean_l1_before_dig": 2.996006926955355,
+      "mean_l1_before_sealed": 6.226021228387162,
+      "mu_l1_residual": 8.855906348937777e-13,
+      "rho_star_locks_per_dig": 1.2434415008476942,
+      "rvi_span": 7.437486182482189e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.3744,
+          "obs_rate": 0.09912,
+          "pred_rate": 0.26471
+        },
+        "2": {
+          "R": 1.057,
+          "obs_rate": 0.34693,
+          "pred_rate": 0.32821
+        }
+      },
+      "sealed_state_mass": 0.09363122721045189,
+      "source": "free_non_o",
+      "states": 92070,
+      "stationary_dig_rate": 0.804219578734672,
+      "vfit_skip_rate_given_can_dig": 0.11270158143300882
+    },
+    {
+      "elapsed_s": 11.072,
+      "eta_star_digs_per_lock": 0.8553365168371063,
+      "expected_locks_100L": 116.91304887786569,
+      "iters": 96,
+      "k": 3,
+      "mean_l1_before_dig": 3.5513998119337544,
+      "mean_l1_before_sealed": 6.615707893800483,
+      "mu_l1_residual": 8.792689665167749e-13,
+      "rho_star_locks_per_dig": 1.1691304887786569,
+      "rvi_span": 9.206093665170556e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.1011,
+          "obs_rate": 0.0292,
+          "pred_rate": 0.28878
+        },
+        "2": {
+          "R": 0.7807,
+          "obs_rate": 0.26985,
+          "pred_rate": 0.34563
+        },
+        "3": {
+          "R": 1.0253,
+          "obs_rate": 0.34736,
+          "pred_rate": 0.33878
+        }
+      },
+      "sealed_state_mass": 0.026156620346967283,
+      "source": "free_non_o",
+      "states": 828630,
+      "stationary_dig_rate": 0.855336516975668,
+      "vfit_skip_rate_given_can_dig": 0.12168985809564159
+    },
+    {
+      "elapsed_s": 0.956,
+      "eta_star_digs_per_lock": 0.4711990893176458,
+      "expected_locks_100L": 212.22451882242024,
+      "iters": 126,
+      "k": 1,
+      "mean_l1_before_dig": 2.2190096548037794,
+      "mean_l1_before_sealed": 6.8131682365781945,
+      "mu_l1_residual": 8.816688898445146e-13,
+      "rho_star_locks_per_dig": 2.1222451882242024,
+      "rvi_span": 9.936386158315713e-10,
+      "seal_R": {
+        "1": {
+          "R": 1.0,
+          "obs_rate": 0.28958,
+          "pred_rate": 0.28958
+        }
+      },
+      "sealed_state_mass": 0.37434907120910405,
+      "source": "iid_7",
+      "states": 10230,
+      "stationary_dig_rate": 0.47119908921143105,
+      "vfit_skip_rate_given_can_dig": 0.022335593671179304
+    },
+    {
+      "elapsed_s": 8.337,
+      "eta_star_digs_per_lock": 0.50952019052107,
+      "expected_locks_100L": 196.2630762438152,
+      "iters": 122,
+      "k": 2,
+      "mean_l1_before_dig": 2.9403695944648596,
+      "mean_l1_before_sealed": 7.684371610214196,
+      "mu_l1_residual": 9.064968702511509e-13,
+      "rho_star_locks_per_dig": 1.9626307624381518,
+      "rvi_span": 9.485944252318745e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.6248,
+          "obs_rate": 0.21867,
+          "pred_rate": 0.35001
+        },
+        "2": {
+          "R": 1.0362,
+          "obs_rate": 0.43604,
+          "pred_rate": 0.42081
+        }
+      },
+      "sealed_state_mass": 0.21707185563569395,
+      "source": "iid_7",
+      "states": 92070,
+      "stationary_dig_rate": 0.5095201904322519,
+      "vfit_skip_rate_given_can_dig": 0.1359245244454997
+    },
+    {
+      "elapsed_s": 73.133,
+      "eta_star_digs_per_lock": 0.5292970345704908,
+      "expected_locks_100L": 188.9298323410164,
+      "iters": 119,
+      "k": 3,
+      "mean_l1_before_dig": 3.4401115713140635,
+      "mean_l1_before_sealed": 8.063472399892678,
+      "mu_l1_residual": 9.356773410493958e-13,
+      "rho_star_locks_per_dig": 1.8892983234101641,
+      "rvi_span": 9.088627628273116e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.4618,
+          "obs_rate": 0.18176,
+          "pred_rate": 0.39358
+        },
+        "2": {
+          "R": 0.8688,
+          "obs_rate": 0.39758,
+          "pred_rate": 0.45763
+        },
+        "3": {
+          "R": 1.0153,
+          "obs_rate": 0.45677,
+          "pred_rate": 0.4499
+        }
+      },
+      "sealed_state_mass": 0.1664045974184163,
+      "source": "iid_7",
+      "states": 828630,
+      "stationary_dig_rate": 0.5292970346647711,
+      "vfit_skip_rate_given_can_dig": 0.14491591843128446
+    }
+  ]
+}

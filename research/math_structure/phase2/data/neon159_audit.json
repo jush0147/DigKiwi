@@ -1,0 +1,207 @@
+{
+  "neon_seed": "15818451016100473251",
+  "neon_source": "uniform",
+  "neon_note": "neon159 uses uniform first-bag source (not Jstris S/Z reject), historical single game",
+  "theoretical_jstris_rounded": {
+    "E_aba_per_100": 11.45,
+    "p_aba": 0.11684,
+    "E_adj1_per_100": 21.848,
+    "E_edge_per_100": 11.724,
+    "E_mean_abs_delta": 3.3724,
+    "E_parity_flips_per_100": 55.303
+  },
+  "hole_stream_comparison": {
+    "aba": {
+      "neon159": 13,
+      "panel64": {
+        "mean": 11.953,
+        "sd": 3.671,
+        "min": 5,
+        "p10": 7,
+        "median": 12,
+        "p90": 16,
+        "max": 24
+      },
+      "neon_pct_in_panel64": 0.7031
+    },
+    "adj1": {
+      "neon159": 15,
+      "panel64": {
+        "mean": 21.391,
+        "sd": 4.503,
+        "min": 12,
+        "p10": 16,
+        "median": 21,
+        "p90": 27,
+        "max": 33
+      },
+      "neon_pct_in_panel64": 0.0625
+    },
+    "edge": {
+      "neon159": 11,
+      "panel64": {
+        "mean": 11.281,
+        "sd": 2.914,
+        "min": 5,
+        "p10": 7,
+        "median": 11,
+        "p90": 15,
+        "max": 18
+      },
+      "neon_pct_in_panel64": 0.5625
+    },
+    "mean_abs_delta": {
+      "neon159": 3.3535,
+      "panel64": {
+        "mean": 3.371,
+        "sd": 0.241,
+        "min": 2.7474747474747474,
+        "p10": 3.101010101010101,
+        "median": 3.3636363636363638,
+        "p90": 3.6262626262626263,
+        "max": 4.101010101010101
+      },
+      "neon_pct_in_panel64": 0.5
+    },
+    "parity_flips": {
+      "neon159": 54,
+      "panel64": {
+        "mean": 54.75,
+        "sd": 4.886,
+        "min": 42,
+        "p10": 48,
+        "median": 55,
+        "p90": 61,
+        "max": 66
+      },
+      "neon_pct_in_panel64": 0.4531
+    }
+  },
+  "bounds_comparison": {
+    "LB0": {
+      "neon159": 116,
+      "panel64": {
+        "mean": 115.625,
+        "sd": 0.488,
+        "min": 115,
+        "p10": 115,
+        "median": 116,
+        "p90": 116,
+        "max": 116
+      }
+    },
+    "forced_O": {
+      "neon159": 16,
+      "panel64": {
+        "mean": 15.625,
+        "sd": 0.488,
+        "min": 15,
+        "p10": 15,
+        "median": 16,
+        "p90": 16,
+        "max": 16
+      }
+    },
+    "LB1": {
+      "neon159": 117,
+      "panel64": {
+        "mean": 116.703,
+        "sd": 0.92,
+        "min": 115,
+        "p10": 115,
+        "median": 117,
+        "p90": 118,
+        "max": 119
+      }
+    },
+    "gap_LB1_minus_LB0": {
+      "neon159": 1,
+      "panel64": {
+        "mean": 1.078,
+        "sd": 0.803,
+        "min": 0,
+        "p10": 0,
+        "median": 1,
+        "p90": 2,
+        "max": 3
+      }
+    }
+  },
+  "neon159_R_1_to_3": {
+    "1": {
+      "visible": {
+        "n": 99,
+        "pred_rate": 0.54635,
+        "obs_rate": 0.14141,
+        "R": 0.2588,
+        "z": -9.23,
+        "pred_total": 54.09,
+        "obs_total": 14
+      },
+      "hidden": {
+        "n": 0
+      },
+      "all": {
+        "n": 99,
+        "pred_rate": 0.54635,
+        "obs_rate": 0.14141,
+        "R": 0.2588,
+        "z": -9.23,
+        "pred_total": 54.09,
+        "obs_total": 14
+      }
+    },
+    "2": {
+      "visible": {
+        "n": 98,
+        "pred_rate": 0.58259,
+        "obs_rate": 0.43878,
+        "R": 0.7531,
+        "z": -3.27,
+        "pred_total": 57.09,
+        "obs_total": 43
+      },
+      "hidden": {
+        "n": 0
+      },
+      "all": {
+        "n": 98,
+        "pred_rate": 0.58259,
+        "obs_rate": 0.43878,
+        "R": 0.7531,
+        "z": -3.27,
+        "pred_total": 57.09,
+        "obs_total": 43
+      }
+    },
+    "3": {
+      "visible": {
+        "n": 96,
+        "pred_rate": 0.57581,
+        "obs_rate": 0.48958,
+        "R": 0.8503,
+        "z": -1.94,
+        "pred_total": 55.28,
+        "obs_total": 47
+      },
+      "hidden": {
+        "n": 1,
+        "pred_rate": 0.94136,
+        "obs_rate": 1.0,
+        "R": 1.0623,
+        "z": 0.25,
+        "pred_total": 0.94,
+        "obs_total": 1
+      },
+      "all": {
+        "n": 97,
+        "pred_rate": 0.57958,
+        "obs_rate": 0.49485,
+        "R": 0.8538,
+        "z": -1.92,
+        "pred_total": 56.22,
+        "obs_total": 48
+      }
+    }
+  }
+}
