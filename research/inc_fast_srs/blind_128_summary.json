@@ -1,0 +1,208 @@
+{
+  "159": {
+    "n_games": 128,
+    "finishes": 128,
+    "mean_wide_v2_pieces": 184.4609,
+    "self_target_false_stops": 0,
+    "prod_mean_stop": 116.4297,
+    "st8k": {
+      "mean_stop": 115.3828,
+      "delta_vs_prod": -1.0469,
+      "ci95_delta_locks": [
+        -1.2266,
+        -0.875
+      ],
+      "earlier_tied_later": [
+        82,
+        46,
+        0
+      ],
+      "mean_cert_ms": 43.304,
+      "mean_saved_wide_ms": 38.546,
+      "mean_net_cpu_ms": -4.759,
+      "ci95_net_cpu_ms": [
+        -14.638,
+        4.635
+      ],
+      "live_4pps_saved_ms": 261.72,
+      "max_call_ms": 59.88
+    },
+    "inc4k": {
+      "mean_stop": 115.6641,
+      "delta_vs_prod": -0.7656,
+      "ci95_delta_locks": [
+        -0.9297,
+        -0.6172
+      ],
+      "earlier_tied_later": [
+        67,
+        61,
+        0
+      ],
+      "mean_cert_ms": 21.141,
+      "mean_saved_wide_ms": 28.326,
+      "mean_net_cpu_ms": 7.185,
+      "ci95_net_cpu_ms": [
+        1.125,
+        13.52
+      ],
+      "live_4pps_saved_ms": 191.41,
+      "max_call_ms": 59.73
+    },
+    "inc8k": {
+      "mean_stop": 115.3516,
+      "delta_vs_prod": -1.0781,
+      "ci95_delta_locks": [
+        -1.2578,
+        -0.9062
+      ],
+      "earlier_tied_later": [
+        83,
+        45,
+        0
+      ],
+      "mean_cert_ms": 35.737,
+      "mean_saved_wide_ms": 39.608,
+      "mean_net_cpu_ms": 3.871,
+      "ci95_net_cpu_ms": [
+        -4.212,
+        11.904
+      ],
+      "live_4pps_saved_ms": 269.53,
+      "max_call_ms": 80.01
+    },
+    "inc16k": {
+      "mean_stop": 115.2109,
+      "delta_vs_prod": -1.2188,
+      "ci95_delta_locks": [
+        -1.4141,
+        -1.0312
+      ],
+      "earlier_tied_later": [
+        88,
+        40,
+        0
+      ],
+      "mean_cert_ms": 59.147,
+      "mean_saved_wide_ms": 45.033,
+      "mean_net_cpu_ms": -14.113,
+      "ci95_net_cpu_ms": [
+        -25.724,
+        -2.891
+      ],
+      "live_4pps_saved_ms": 304.69,
+      "max_call_ms": 112.27
+    },
+    "inc8k_vs_st8k_cert_ms": {
+      "delta_ms": -7.568,
+      "ci95_ms": [
+        -10.191,
+        -5.337
+      ],
+      "delta_pct": -17.48
+    }
+  },
+  "161": {
+    "n_games": 128,
+    "finishes": 128,
+    "mean_wide_v2_pieces": 184.4609,
+    "self_target_false_stops": 0,
+    "prod_mean_stop": 119.2891,
+    "st8k": {
+      "mean_stop": 118.375,
+      "delta_vs_prod": -0.9141,
+      "ci95_delta_locks": [
+        -1.0938,
+        -0.7422
+      ],
+      "earlier_tied_later": [
+        71,
+        57,
+        0
+      ],
+      "mean_cert_ms": 51.341,
+      "mean_saved_wide_ms": 33.367,
+      "mean_net_cpu_ms": -17.975,
+      "ci95_net_cpu_ms": [
+        -29.409,
+        -7.218
+      ],
+      "live_4pps_saved_ms": 228.52,
+      "max_call_ms": 120.34
+    },
+    "inc4k": {
+      "mean_stop": 118.5859,
+      "delta_vs_prod": -0.7031,
+      "ci95_delta_locks": [
+        -0.8594,
+        -0.5547
+      ],
+      "earlier_tied_later": [
+        58,
+        70,
+        0
+      ],
+      "mean_cert_ms": 25.709,
+      "mean_saved_wide_ms": 25.872,
+      "mean_net_cpu_ms": 0.163,
+      "ci95_net_cpu_ms": [
+        -6.642,
+        6.769
+      ],
+      "live_4pps_saved_ms": 175.78,
+      "max_call_ms": 65.92
+    },
+    "inc8k": {
+      "mean_stop": 118.3594,
+      "delta_vs_prod": -0.9297,
+      "ci95_delta_locks": [
+        -1.1094,
+        -0.7578
+      ],
+      "earlier_tied_later": [
+        72,
+        56,
+        0
+      ],
+      "mean_cert_ms": 45.678,
+      "mean_saved_wide_ms": 33.947,
+      "mean_net_cpu_ms": -11.732,
+      "ci95_net_cpu_ms": [
+        -21.96,
+        -2.01
+      ],
+      "live_4pps_saved_ms": 232.42,
+      "max_call_ms": 128.8
+    },
+    "inc16k": {
+      "mean_stop": 118.2109,
+      "delta_vs_prod": -1.0781,
+      "ci95_delta_locks": [
+        -1.2578,
+        -0.8984
+      ],
+      "earlier_tied_later": [
+        81,
+        47,
+        0
+      ],
+      "mean_cert_ms": 77.349,
+      "mean_saved_wide_ms": 39.645,
+      "mean_net_cpu_ms": -37.704,
+      "ci95_net_cpu_ms": [
+        -52.503,
+        -24.113
+      ],
+      "live_4pps_saved_ms": 269.53,
+      "max_call_ms": 220.27
+    },
+    "inc8k_vs_st8k_cert_ms": {
+      "delta_ms": -5.663,
+      "ci95_ms": [
+        -8.472,
+        -3.394
+      ],
+      "delta_pct": -11.03
+    }
+  }
+}
