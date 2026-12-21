@@ -1,0 +1,12 @@
+{
+  "costs": {
+    "paths": 125,
+    "locks": 253,
+    "keys": 1099
+  },
+  "frontier": {
+    "paths": 2261,
+    "locks": 14762,
+    "keys": 65893
+  }
+}

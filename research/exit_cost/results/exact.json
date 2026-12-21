@@ -1,0 +1,17 @@
+{
+  "exact": 146,
+  "at_least_7": 20,
+  "tightened": [
+    [
+      40,
+      "branch"
+    ]
+  ],
+  "total_clipped": [
+    94,
+    302
+  ],
+  "gap_vs_observed_wide": 37,
+  "later": 34,
+  "equal": 18
+}

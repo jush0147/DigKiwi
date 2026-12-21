@@ -1,0 +1,122 @@
+{
+  "frontier": {
+    "9": {
+      "initial": 22,
+      "survives": 9,
+      "action": 13,
+      "reveal": 10,
+      "action_direct": 7,
+      "action_within_preview": 3,
+      "action_matches_tape": 3,
+      "reveal_direct": 10,
+      "reveal_within_preview": 0,
+      "reveal_matches_tape": 0,
+      "achieved": 3,
+      "oracle_initial_no": 29
+    },
+    "10": {
+      "initial": 13,
+      "reveal": 17,
+      "survives": 13,
+      "action": 11,
+      "action_direct": 4,
+      "action_within_preview": 2,
+      "action_matches_tape": 2,
+      "reveal_direct": 14,
+      "reveal_within_preview": 0,
+      "reveal_matches_tape": 0,
+      "achieved": 7,
+      "oracle_initial_no": 24
+    },
+    "11": {
+      "initial": 6,
+      "reveal": 16,
+      "survives": 19,
+      "action": 13,
+      "action_direct": 6,
+      "action_within_preview": 4,
+      "action_matches_tape": 5,
+      "reveal_direct": 14,
+      "reveal_within_preview": 0,
+      "reveal_matches_tape": 0,
+      "achieved": 11,
+      "oracle_initial_no": 17
+    },
+    "12": {
+      "action": 12,
+      "reveal": 16,
+      "survives": 25,
+      "initial": 1,
+      "action_direct": 6,
+      "action_within_preview": 2,
+      "action_matches_tape": 2,
+      "reveal_direct": 15,
+      "reveal_within_preview": 0,
+      "reveal_matches_tape": 0,
+      "achieved": 14,
+      "oracle_initial_no": 10
+    }
+  },
+  "exit_delays": {
+    "sealed": {
+      "sum_wide": 82,
+      "sum_branch": 119,
+      "total_gap_vs_actual_wide": -146,
+      "later": 3
+    },
+    "k1": {
+      "sum_wide": 87,
+      "sum_branch": 171,
+      "total_gap_vs_actual_wide": -94,
+      "later": 8
+    },
+    "k2": {
+      "sum_wide": 93,
+      "sum_branch": 262,
+      "total_gap_vs_actual_wide": -3,
+      "later": 23
+    },
+    "k3": {
+      "sum_wide": 93,
+      "sum_branch": 291,
+      "total_gap_vs_actual_wide": 26,
+      "later": 30
+    },
+    "k4": {
+      "sum_wide": 93,
+      "sum_branch": 299,
+      "total_gap_vs_actual_wide": 34,
+      "later": 33
+    },
+    "k5": {
+      "sum_wide": 93,
+      "sum_branch": 299,
+      "total_gap_vs_actual_wide": 34,
+      "later": 33
+    },
+    "k6": {
+      "sum_wide": 93,
+      "sum_branch": 299,
+      "total_gap_vs_actual_wide": 34,
+      "later": 33
+    },
+    "upper": {
+      "sum_wide": 94,
+      "sum_branch": 303,
+      "total_gap_vs_actual_wide": 38,
+      "later": 34
+    },
+    "actual": {
+      "sum_wide": 128,
+      "sum_branch": 436,
+      "total_gap_vs_actual_wide": 171,
+      "later": 48
+    }
+  },
+  "exact_capped": {
+    "wide": 72,
+    "branch": 71
+  },
+  "capped_no_six": 19,
+  "k4_not_k6": 0
+}

@@ -1,0 +1,5 @@
+{
+  "transitions": 429,
+  "bellman_pairs": 162,
+  "deterministic_queries": 19518
+}

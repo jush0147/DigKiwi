@@ -1,0 +1,418 @@
+{
+  "initial": {
+    "current": "Z",
+    "garbage_rows": 7,
+    "hold": "O",
+    "locked": 36,
+    "next": [
+      "I",
+      "J",
+      "S",
+      "L",
+      "S"
+    ],
+    "remaining": 82,
+    "rows": [
+      959,
+      895,
+      1019,
+      1021,
+      1019,
+      991,
+      895,
+      832,
+      768,
+      256,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "counts": {
+    "first_three": [
+      1,
+      2,
+      1
+    ],
+    "after_L_S": [
+      51,
+      1020
+    ],
+    "at_12": {
+      "I": {
+        "states": 31276,
+        "entrance": 24,
+        "dig_states": {
+          "O": 24,
+          "T": 35,
+          "Z": 24,
+          "J": 24,
+          "L": 35
+        }
+      },
+      "O": {
+        "states": 22592,
+        "entrance": 0,
+        "dig_states": {
+          "I": 0,
+          "T": 0,
+          "Z": 0,
+          "J": 0,
+          "L": 0
+        }
+      },
+      "T": {
+        "states": 50452,
+        "entrance": 0,
+        "dig_states": {
+          "I": 0,
+          "O": 0,
+          "Z": 0,
+          "J": 0,
+          "L": 0
+        }
+      },
+      "Z": {
+        "states": 31582,
+        "entrance": 0,
+        "dig_states": {
+          "I": 0,
+          "O": 0,
+          "T": 0,
+          "J": 0,
+          "L": 0
+        }
+      },
+      "J": {
+        "states": 50058,
+        "entrance": 22,
+        "dig_states": {
+          "I": 32,
+          "O": 22,
+          "T": 32,
+          "Z": 22,
+          "L": 32
+        }
+      },
+      "L": {
+        "states": 35532,
+        "entrance": 17,
+        "dig_states": {
+          "I": 17,
+          "O": 17,
+          "T": 17,
+          "Z": 17,
+          "J": 17
+        }
+      }
+    }
+  },
+  "inputs": {
+    "right": [
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "CCW",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ]
+    ],
+    "delay": [
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "CW",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "Right",
+        "HD"
+      ],
+      [
+        "HD"
+      ],
+      [
+        "Left",
+        "Left",
+        "CCW",
+        "SD",
+        "Rot180",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ]
+    ],
+    "I": [
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "CW",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "CCW",
+        "HD"
+      ],
+      [
+        "HD"
+      ],
+      [
+        "CW",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ]
+    ],
+    "J": [
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "CW",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "CCW",
+        "HD"
+      ],
+      [
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ]
+    ],
+    "L": [
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "CW",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "CCW",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Left",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "SD",
+        "Left",
+        "Left",
+        "SD",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "SD",
+        "CCW",
+        "HD"
+      ]
+    ],
+    "actual": [
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "CW",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "CW",
+        "Right",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "CW",
+        "Right",
+        "HD"
+      ],
+      [
+        "CCW",
+        "Left",
+        "HD"
+      ],
+      [
+        "CCW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ]
+    ]
+  }
+}

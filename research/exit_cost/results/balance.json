@@ -1,0 +1,83 @@
+{
+  "9": {
+    "initial": 20.442857142857143,
+    "end": 9,
+    "decision": 13.833333333333334,
+    "bad_reveal": 3.4214285714285713,
+    "good_reveal": 5.811904761904762,
+    "decisions": 26,
+    "partial": 13,
+    "partial_loss": 4.4,
+    "openings_with_loss": 24,
+    "after_two": {
+      "decisions": 5,
+      "partial": 0,
+      "loss": 4.2,
+      "partial_loss": 0.0
+    },
+    "step_loss": [
+      7.433333333333334,
+      2.2,
+      1.2,
+      0.0,
+      2.0,
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "10": {
+    "initial": 24.834920634920636,
+    "end": 13,
+    "decision": 14.042063492063493,
+    "bad_reveal": 5.4603174603174605,
+    "good_reveal": 7.667460317460318,
+    "decisions": 31,
+    "partial": 20,
+    "partial_loss": 8.40515873015873,
+    "openings_with_loss": 28,
+    "after_two": {
+      "decisions": 5,
+      "partial": 0,
+      "loss": 3.7333333333333334,
+      "partial_loss": 0.0
+    },
+    "step_loss": [
+      8.35873015873016,
+      1.95,
+      1.4,
+      0.3333333333333333,
+      2.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "11": {
+    "initial": 31.078769841269843,
+    "end": 19,
+    "decision": 14.822420634920634,
+    "bad_reveal": 7.2125,
+    "good_reveal": 9.956150793650794,
+    "decisions": 35,
+    "partial": 22,
+    "partial_loss": 6.509722222222222,
+    "openings_with_loss": 33,
+    "after_two": {
+      "decisions": 7,
+      "partial": 2,
+      "loss": 5.890476190476191,
+      "partial_loss": 1.0571428571428572
+    },
+    "step_loss": [
+      7.1287698412698415,
+      1.8031746031746032,
+      1.0571428571428572,
+      0.8333333333333334,
+      2.0,
+      1.0,
+      0.0,
+      1.0
+    ]
+  }
+}
