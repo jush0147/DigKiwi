@@ -1,0 +1,31 @@
+returns 2844 ranked out 2801 absent 43 stopped 0
+since [(2, 2780), (3, 64)]
+depth [(1, 293), (2, 2551)]
+refill [(0, 2449), (1, 395)]
+prior rank 57 1062
+prior best at most 56, largest intermediate 112
+events 14948 games 320
+kept 647720 43.331549 min/10/50/90/max 9 26 51.0 56 56
+shared 118229 7.909352 min/10/50/90/max 1 2 7.0 15 38
+from_first 107953 7.221903 min/10/50/90/max 1 2 6.0 14 38
+backup_rank 25965 1.737022 min/10/50/90/max 1 1 1.0 3 21
+chosen_rank 32978 2.206181 min/10/50/90/max 1 1 1.0 4 53
+full 6 0.000401 min/10/50/90/max 0 0 0.0 0 1
+reached 14317 0.957787 min/10/50/90/max 0 1 1.0 1 1
+backup retained and chosen 12092
+changed inside 2225
+outside 631
+restricted changes 665
+restricted changes inside 34
+restricted changes when backup chosen 22
+extra matches due to duplicate histories 10276
+events with such duplicates 3465
+A vs T, G, D, N, H, W, C savings %
+T 41.48401 43.12376 53.27045 54.66323
+G 33.01861 37.31667 46.78495 50.2772
+D 28.67249 30.32042 38.54326 39.6857
+N 26.14443 10.9995 35.68324 17.90628
+H -0.40163 -0.42911 0.00513 0.00285
+W 3.02553 3.62646 4.35458 4.65738
+C 57.14082 48.78698 69.09166 61.33478
+gap share % 0.018504435305887527 never 181838979
