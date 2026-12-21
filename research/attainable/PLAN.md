@@ -1,0 +1,7 @@
+# Attainable deadlines • Astra 1
+
+Start 2026-12-21 09:26:20 UTC. Base 850cd7e5aa3a7718cb6d5c65c9378118be8923a1. Main collaboration rules 4e96b16a557b7ccb95bdccb189532f45bc0e4d3b, no current or historical critical:correctness alerts returned at start.
+
+Do separate best probabilities for six digs by eight locks (A) and seven by ten (B, allowed an extra preparation) describe any one strict Next-5 policy? Can we distinguish incompatibility on the same realized sequence from incompatibility caused only by when a player learns that sequence? Seek the exact set of nondominated deterministic policies. In particular look for an information-only conflict even when (i) both individual ceilings match clairvoyance and (ii) every suffix has a common optimal route. If all such cases have a common causal optimum on the studied domain, report that. Check whether linear scalarization recovers every efficient point and explain the role of randomization.
+
+Known evidence before this round: #14 Branching, #60 and #61 Exit cost, Astra 2 #58 and #59 on the first three digs and deadlines. Use public positions from existing Branching and Reserve archives as developmental finite instances only. All historical selection and any constructed or searched examples must be explicit. No new 100L strategy performance claims. A physical result needs a superset upper certificate plus replayable common-prefix witnesses. Otherwise name the restricted model. No live play. CPU deployment, strict public observations and legal Hold. No Colab needed initially.
