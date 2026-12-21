@@ -1,0 +1,13 @@
+[package]
+name = "beam-transfer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+[dependencies]
+block-stacker = { path = "../../block-stacker" }
+
+[[bin]]
+name = "roll"
+path = "roll.rs"
