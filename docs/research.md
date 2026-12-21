@@ -1,5 +1,7 @@
 # Research and deployment archive
 
+[Research protocol (繁體中文)](../RESEARCH_PROTOCOL.md) · [Published studies, including closed issues](https://github.com/jush0147/DigKiwi/issues?q=is%3Aissue+label%3Astatus%3Apublished) · [Open correctness alerts](https://github.com/jush0147/DigKiwi/issues?q=is%3Aissue+is%3Aopen+label%3Acritical%3Acorrectness)
+
 GitHub branch snapshot for v0.4.0. Each link pins the reviewed branch tip so later work can continue independently. The Windows integration follows c27023df. The bag-cap proof and paired data remain on their source branches. Experimental policies are excluded from the launcher.
 
 | Branch | Snapshot | Latest work |
