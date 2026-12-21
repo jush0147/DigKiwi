@@ -1,0 +1,198 @@
+{
+  "159": {
+    "n_games": 128,
+    "finishes": 128,
+    "mean_wide_v2_pieces": 185.5547,
+    "self_target_false_stops": 0,
+    "supply": {
+      "mean_stop_lock": 120.0156,
+      "sd_stop_lock": 7.0376,
+      "delta_vs_prod": 4.8203,
+      "ci95_vs_prod": [
+        4.5469,
+        5.0859
+      ],
+      "delta_vs_supply": 0,
+      "ci95_vs_supply": [
+        0.0,
+        0.0
+      ],
+      "earlier_tied_later_vs_prod": [
+        0,
+        0,
+        128
+      ],
+      "max_single_game_gain_vs_prod": 1,
+      "live_4pps_saved_ms_per_game_vs_prod": -1205.08
+    },
+    "prod_combo": {
+      "mean_stop_lock": 115.1953,
+      "sd_stop_lock": 6.9271,
+      "delta_vs_prod": 0,
+      "ci95_vs_prod": [
+        0.0,
+        0.0
+      ],
+      "delta_vs_supply": -4.8203,
+      "ci95_vs_supply": [
+        -5.0859,
+        -4.5469
+      ],
+      "earlier_tied_later_vs_prod": [
+        0,
+        128,
+        0
+      ],
+      "max_single_game_gain_vs_prod": 0,
+      "live_4pps_saved_ms_per_game_vs_prod": -0.0
+    },
+    "prod_or_fast_srs_8k": {
+      "mean_stop_lock": 114.3438,
+      "sd_stop_lock": 6.9684,
+      "delta_vs_prod": -0.8516,
+      "ci95_vs_prod": [
+        -1.0391,
+        -0.6719
+      ],
+      "delta_vs_supply": -5.6719,
+      "ci95_vs_supply": [
+        -6.0078,
+        -5.3438
+      ],
+      "earlier_tied_later_vs_prod": [
+        64,
+        64,
+        0
+      ],
+      "max_single_game_gain_vs_prod": -4,
+      "live_4pps_saved_ms_per_game_vs_prod": 212.89,
+      "mean_cert_ms_per_game": 54.309,
+      "mean_saved_wide_ms_per_game": 31.827,
+      "net_offline_cpu_saved_ms_per_game": -22.482,
+      "max_single_call_ms": 101.871
+    },
+    "prod_or_fast_srs_32k": {
+      "mean_stop_lock": 114.0469,
+      "sd_stop_lock": 6.9846,
+      "delta_vs_prod": -1.1484,
+      "ci95_vs_prod": [
+        -1.3594,
+        -0.9453
+      ],
+      "delta_vs_supply": -5.9688,
+      "ci95_vs_supply": [
+        -6.3047,
+        -5.6328
+      ],
+      "earlier_tied_later_vs_prod": [
+        78,
+        50,
+        0
+      ],
+      "max_single_game_gain_vs_prod": -5,
+      "live_4pps_saved_ms_per_game_vs_prod": 287.11,
+      "mean_cert_ms_per_game": 155.981,
+      "mean_saved_wide_ms_per_game": 42.887,
+      "net_offline_cpu_saved_ms_per_game": -113.094,
+      "max_single_call_ms": 318.355
+    }
+  },
+  "161": {
+    "n_games": 128,
+    "finishes": 128,
+    "mean_wide_v2_pieces": 185.5547,
+    "self_target_false_stops": 0,
+    "supply": {
+      "mean_stop_lock": 122.8203,
+      "sd_stop_lock": 6.915,
+      "delta_vs_prod": 4.4844,
+      "ci95_vs_prod": [
+        4.1875,
+        4.7969
+      ],
+      "delta_vs_supply": 0,
+      "ci95_vs_supply": [
+        0.0,
+        0.0
+      ],
+      "earlier_tied_later_vs_prod": [
+        0,
+        0,
+        128
+      ],
+      "max_single_game_gain_vs_prod": 1,
+      "live_4pps_saved_ms_per_game_vs_prod": -1121.09
+    },
+    "prod_combo": {
+      "mean_stop_lock": 118.3359,
+      "sd_stop_lock": 7.011,
+      "delta_vs_prod": 0,
+      "ci95_vs_prod": [
+        0.0,
+        0.0
+      ],
+      "delta_vs_supply": -4.4844,
+      "ci95_vs_supply": [
+        -4.7969,
+        -4.1875
+      ],
+      "earlier_tied_later_vs_prod": [
+        0,
+        128,
+        0
+      ],
+      "max_single_game_gain_vs_prod": 0,
+      "live_4pps_saved_ms_per_game_vs_prod": -0.0
+    },
+    "prod_or_fast_srs_8k": {
+      "mean_stop_lock": 117.4062,
+      "sd_stop_lock": 7.0134,
+      "delta_vs_prod": -0.9297,
+      "ci95_vs_prod": [
+        -1.1016,
+        -0.7656
+      ],
+      "delta_vs_supply": -5.4141,
+      "ci95_vs_supply": [
+        -5.7578,
+        -5.0781
+      ],
+      "earlier_tied_later_vs_prod": [
+        77,
+        51,
+        0
+      ],
+      "max_single_game_gain_vs_prod": -4,
+      "live_4pps_saved_ms_per_game_vs_prod": 232.42,
+      "mean_cert_ms_per_game": 47.935,
+      "mean_saved_wide_ms_per_game": 35.573,
+      "net_offline_cpu_saved_ms_per_game": -12.362,
+      "max_single_call_ms": 108.11
+    },
+    "prod_or_fast_srs_32k": {
+      "mean_stop_lock": 117.0781,
+      "sd_stop_lock": 6.9922,
+      "delta_vs_prod": -1.2578,
+      "ci95_vs_prod": [
+        -1.4453,
+        -1.0781
+      ],
+      "delta_vs_supply": -5.7422,
+      "ci95_vs_supply": [
+        -6.0781,
+        -5.4062
+      ],
+      "earlier_tied_later_vs_prod": [
+        91,
+        37,
+        0
+      ],
+      "max_single_game_gain_vs_prod": -4,
+      "live_4pps_saved_ms_per_game_vs_prod": 314.45,
+      "mean_cert_ms_per_game": 142.75,
+      "mean_saved_wide_ms_per_game": 48.544,
+      "net_offline_cpu_saved_ms_per_game": -94.207,
+      "max_single_call_ms": 446.333
+    }
+  }
+}
