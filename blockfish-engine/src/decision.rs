@@ -357,6 +357,18 @@ impl Engine {
         self.pilot.as_ref()?.alternative.as_deref()
     }
 
+    #[cfg(feature = "reuse-study")]
+    pub fn set_reuse_mode(&mut self, mode: crate::ai::kite::ReuseMode) {
+        if let Some(p) = &mut self.pilot {
+            p.set_reuse_mode(mode);
+        }
+    }
+
+    #[cfg(feature = "reuse-study")]
+    pub fn reuse_profile(&self) -> Option<crate::ai::kite::ReuseProfile> {
+        self.pilot.as_ref().map(|p| p.reuse_profile())
+    }
+
     pub fn decide(&mut self, obs: &Observation, bound: Option<Bound>) -> Result<Decision, Invalid> {
         #[cfg(feature = "pivotal-study")]
         if let Some(p) = &mut self.pilot {

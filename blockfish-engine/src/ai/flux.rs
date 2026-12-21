@@ -229,6 +229,101 @@ impl Piece {
         }
         result
     }
+
+    #[cfg(feature = "reuse-study")]
+    fn landings_cached(
+        &self,
+        a: u64,
+        hole: u64,
+        piece_idx: usize,
+        cache: &mut LandCache,
+        all_mode: bool,
+    ) -> [u64; 4] {
+        cache.calls += 1;
+        let hole_col = if hole == 0 { 10u64 } else { hole.trailing_zeros() as u64 };
+        let key = a | (hole_col << 60);
+        if all_mode {
+            let slot = ((key.wrapping_mul(0x9e3779b97f4a7c15)) >> (64 - LAND_CACHE_BITS)) as usize;
+            let entry = &cache.slots[piece_idx][slot];
+            if entry.0 == key {
+                cache.hits += 1;
+                return entry.1;
+            }
+            let res = self.landings(a, hole);
+            cache.slots[piece_idx][slot] = (key, res);
+            return res;
+        }
+        // Tuck-only mode: compute direct drops first; if tucks == 0 return immediately!
+        let mut valid = [0; 4];
+        let mut rest = [0; 4];
+        let mut drops = [0; 4];
+        let mut tucks = 0;
+        for (r, shape) in self.forms.iter().enumerate() {
+            let [u, v, w, z] = shape.shifts;
+            let collision = (a >> u) | (a >> v) | (a >> w) | (a >> z);
+            let dig = if shape.dig == 0 {
+                0
+            } else {
+                let dig = (hole >> u) & shape.range;
+                dig & !((a >> (v - 10)) | (a >> (w - 10)) | (a >> (z - 10)))
+            };
+            let roof = collision | (collision >> 10);
+            let roof = roof | (roof >> 20);
+            let roof = roof | (roof >> 20);
+            valid[r] = ((shape.range & !collision) << 10) & (COL * ROW) | dig;
+            rest[r] = valid[r] & !(valid[r] << 10);
+            drops[r] = rest[r] & !roof;
+            tucks |= rest[r] & roof;
+        }
+        if tucks == 0 {
+            return drops;
+        }
+        cache.tuck_calls += 1;
+        let slot = ((key.wrapping_mul(0x9e3779b97f4a7c15)) >> (64 - LAND_CACHE_BITS)) as usize;
+        let entry = &cache.slots[piece_idx][slot];
+        if entry.0 == key {
+            cache.tuck_hits += 1;
+            return entry.1;
+        }
+        let res = self.landings(a, hole);
+        cache.slots[piece_idx][slot] = (key, res);
+        res
+    }
+}
+
+#[cfg(feature = "reuse-study")]
+const LAND_CACHE_BITS: usize = 12; // 4096 entries per piece
+#[cfg(feature = "reuse-study")]
+const LAND_CACHE_SIZE: usize = 1 << LAND_CACHE_BITS;
+
+#[cfg(feature = "reuse-study")]
+pub(super) struct LandCache {
+    slots: Vec<Vec<(u64, [u64; 4])>>,
+    pub calls: u64,
+    pub hits: u64,
+    pub tuck_calls: u64,
+    pub tuck_hits: u64,
+}
+#[cfg(feature = "reuse-study")]
+impl LandCache {
+    pub fn new() -> Self {
+        Self {
+            slots: vec![vec![(u64::MAX, [0; 4]); LAND_CACHE_SIZE]; 7],
+            calls: 0,
+            hits: 0,
+            tuck_calls: 0,
+            tuck_hits: 0,
+        }
+    }
+    pub fn reset(&mut self) {
+        for v in &mut self.slots {
+            v.fill((u64::MAX, [0; 4]));
+        }
+        self.calls = 0;
+        self.hits = 0;
+        self.tuck_calls = 0;
+        self.tuck_hits = 0;
+    }
 }
 
 const GOAL: i32 = -1_000_000;

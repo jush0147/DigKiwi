@@ -25,6 +25,37 @@ struct Item {
     d: u8,
 }
 
+#[cfg(feature = "reuse-study")]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum ReuseMode {
+    #[default]
+    None,
+    WorldD1,
+    SplitD1,
+    SplitD1D2,
+    TuckCache,
+}
+
+#[cfg(feature = "reuse-study")]
+#[derive(Debug, Clone, Copy, Default)]
+pub struct ReuseProfile {
+    pub prefix_us: u64,
+    pub world_d1_us: u64,
+    pub world_d2_us: u64,
+    pub world_rest_us: u64,
+    pub finesse_us: u64,
+    pub d1_eligible_locks: u64,
+    pub d1_total_locks: u64,
+    pub d1_world_hits: u64,
+    pub d1_world_total: u64,
+    pub d2_world_hits: u64,
+    pub d2_world_total: u64,
+    pub land_calls: u64,
+    pub land_hits: u64,
+    pub tuck_calls: u64,
+    pub tuck_hits: u64,
+}
+
 // A bit identifies a first placement, not a continuation. All states
 // at the same depth see the same next piece. Equal (cap, hand, digs)
 // therefore have the same suffix problem in one sampled world.
@@ -32,8 +63,118 @@ struct Scratch {
     buf: Vec<Item>,
     table: Vec<usize>,
     nodes: usize,
+    #[cfg(feature = "reuse-study")]
+    land_cache: LandCache,
+    #[cfg(feature = "reuse-study")]
+    reuse_mode: ReuseMode,
 }
 impl Scratch {
+    #[cfg(feature = "reuse-study")]
+    fn expand_parents_into_buf(
+        &mut self,
+        geom: &Search,
+        parents: &[Item],
+        h: &[u64; 20],
+        c: u8,
+        rem: usize,
+        w: usize,
+        final_layer: bool,
+        bound: &mut i32,
+    ) {
+        for parent in parents {
+            let a = parent.cap;
+            let d = parent.d as usize;
+            let old = parent.hand;
+            for (piece, hand, swap) in [(old, c, true), (c, old, false)] {
+                if !swap && c == old {
+                    continue;
+                }
+                let p = &geom.shapes[piece as usize];
+                let land = match self.reuse_mode {
+                    ReuseMode::TuckCache => {
+                        p.landings_cached(a, h[d], piece as usize, &mut self.land_cache, false)
+                    }
+                    _ => p.landings(a, h[d]),
+                };
+                for (shape, &bits) in p.forms.iter().zip(land.iter()) {
+                    let mut spots = bits;
+                    while spots != 0 {
+                        let i = spots.trailing_zeros();
+                        spots &= spots - 1;
+                        let (placed, dd) = if i < 10 {
+                            (a | ((shape.mask >> 10) << i), d + 1)
+                        } else {
+                            (a | (shape.mask << (i - 10)), d)
+                        };
+                        self.nodes += 1;
+                        let cap = sift(placed);
+                        let cost = if dd == rem {
+                            GOAL
+                        } else {
+                            let penalty = predict(cap, hand, &h[dd..], &geom.weights)
+                                + 50 * (cap >> 30).count_ones() as i32
+                                + 5 * cap.count_ones() as i32;
+                            let factor = if final_layer { 1000 } else { 920 };
+                            let tail = match rem - dd {
+                                1 => 24,
+                                2 => 16,
+                                3 => 8,
+                                _ => 0,
+                            };
+                            penalty - factor * dd as i32 - tail * cap.count_ones() as i32
+                        };
+                        if cost > *bound {
+                            continue;
+                        }
+                        self.buf.push(Item {
+                            cap,
+                            d: dd as u8,
+                            hand,
+                            cost,
+                            roots: parent.roots,
+                        });
+                        if self.buf.len() >= w * 4 {
+                            self.buf.select_nth_unstable_by_key(w * 2, |x| x.cost);
+                            *bound = self.buf[w * 2].cost;
+                            self.buf.truncate(w * 2);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "reuse-study")]
+    fn finalize_buf(&mut self, dst: &mut Vec<Item>, w: usize) {
+        self.buf.sort_unstable_by_key(|x| x.cost);
+        dst.clear();
+        let mut cutoff = i32::MAX;
+        for x in &self.buf {
+            if x.cost > cutoff {
+                break;
+            }
+            let hash = (x.cap | ((1 + x.hand as u64) << 60)).wrapping_mul(0x9e3779b97f4a7c15);
+            let slot = &mut self.table[(hash >> 50) as usize];
+            if let Some(y) = dst.get_mut(*slot) {
+                if y.cap == x.cap && y.hand == x.hand && y.d == x.d {
+                    y.roots |= x.roots;
+                    continue;
+                }
+            }
+            if dst.len() < w {
+                *slot = dst.len();
+                dst.push(*x);
+                if dst.len() == w || x.cost == GOAL {
+                    cutoff = x.cost
+                }
+            }
+        }
+        for x in dst.iter() {
+            let hash = (x.cap | ((1 + x.hand as u64) << 60)).wrapping_mul(0x9e3779b97f4a7c15);
+            self.table[(hash >> 50) as usize] = usize::MAX;
+        }
+    }
+
     fn layer(
         &mut self,
         geom: &Search,
@@ -59,6 +200,14 @@ impl Scratch {
                     continue;
                 }
                 let p = &geom.shapes[piece as usize];
+                #[cfg(feature = "reuse-study")]
+                let land = match self.reuse_mode {
+                    ReuseMode::TuckCache => {
+                        p.landings_cached(a, h[d], piece as usize, &mut self.land_cache, false)
+                    }
+                    _ => p.landings(a, h[d]),
+                };
+                #[cfg(not(feature = "reuse-study"))]
                 let land = p.landings(a, h[d]);
                 for (shape, &bits) in p.forms.iter().zip(land.iter()) {
                     let mut spots = bits;
@@ -166,6 +315,8 @@ pub struct Pilot {
     pub(crate) allocation: [i32; 8],
     #[cfg(feature = "pivotal-audit")]
     pub(crate) alternative: Option<Vec<Input>>,
+    #[cfg(feature = "reuse-study")]
+    pub(crate) profile: ReuseProfile,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -180,12 +331,33 @@ impl Pilot {
             allocation: [0; 8],
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
+            #[cfg(feature = "reuse-study")]
+            profile: ReuseProfile::default(),
             work: Scratch {
                 buf: vec![],
                 table: vec![usize::MAX; 16384],
                 nodes: 0,
+                #[cfg(feature = "reuse-study")]
+                land_cache: LandCache::new(),
+                #[cfg(feature = "reuse-study")]
+                reuse_mode: ReuseMode::None,
             },
         }
+    }
+    #[cfg(feature = "reuse-study")]
+    pub(crate) fn set_reuse_mode(&mut self, mode: ReuseMode) {
+        self.work.reuse_mode = mode;
+        self.work.land_cache.reset();
+        self.profile = ReuseProfile::default();
+    }
+    #[cfg(feature = "reuse-study")]
+    pub(crate) fn reuse_profile(&self) -> ReuseProfile {
+        let mut p = self.profile;
+        p.land_calls = self.work.land_cache.calls;
+        p.land_hits = self.work.land_cache.hits;
+        p.tuck_calls = self.work.land_cache.tuck_calls;
+        p.tuck_hits = self.work.land_cache.tuck_hits;
+        p
     }
     #[cfg(feature = "slack-study")]
     pub(crate) fn study(strategy: Strategy) -> Self {
@@ -357,6 +529,8 @@ impl Pilot {
         }];
         let mut tmp = vec![];
         self.work.nodes = 0;
+        #[cfg(feature = "reuse-study")]
+        let t_pref = std::time::Instant::now();
         for depth in 1..=shared {
             self.work.layer(
                 &self.flux,
@@ -375,6 +549,10 @@ impl Pilot {
             if prefix.first()?.cost == GOAL {
                 break;
             }
+        }
+        #[cfg(feature = "reuse-study")]
+        {
+            self.profile.prefix_us += t_pref.elapsed().as_micros() as u64;
         }
         let mut scores = [0i64; 128];
         let mut available = 0u128;
@@ -411,6 +589,54 @@ impl Pilot {
         let mut has_success = false;
         let mut outcomes = Vec::with_capacity(worlds);
         if available.count_ones() > 1 && prefix[0].cost != GOAL {
+            #[cfg(feature = "reuse-study")]
+            let (
+                use_world_d1,
+                use_split_d1,
+                use_split_d2,
+                safe_d1,
+                bound_d1,
+                mut d1_cache,
+                mut d2_split_cache,
+                mut d2_cache,
+            ) = {
+                let prefix_slice = &prefix[..prefix.len().min(width)];
+                let max_d = prefix_slice.iter().map(|x| x.d as usize).max().unwrap_or(0);
+                let eligible = max_d + 4 < g && shared + 1 <= horizon;
+                self.profile.d1_total_locks += 1;
+                if eligible {
+                    self.profile.d1_eligible_locks += 1;
+                }
+                let use_world_d1 = eligible && self.work.reuse_mode == ReuseMode::WorldD1;
+                let use_split_d1 = shared + 1 <= horizon
+                    && matches!(self.work.reuse_mode, ReuseMode::SplitD1 | ReuseMode::SplitD1D2);
+                let use_split_d2 = shared + 2 <= horizon
+                    && self.work.reuse_mode == ReuseMode::SplitD1D2;
+                let mut safe_d1 = Vec::new();
+                let mut bound_d1 = Vec::new();
+                if use_split_d1 {
+                    for &x in prefix_slice {
+                        if (x.d as usize) + 4 < g {
+                            safe_d1.push(x);
+                        } else {
+                            bound_d1.push(x);
+                        }
+                    }
+                }
+                let d1_cache: [Option<Vec<Item>>; 7] = Default::default();
+                let d2_split_cache: [Option<(Vec<Item>, Vec<Item>)>; 7] = Default::default();
+                let d2_cache: Vec<Option<Vec<Item>>> = vec![None; 49];
+                (
+                    use_world_d1,
+                    use_split_d1,
+                    use_split_d2,
+                    safe_d1,
+                    bound_d1,
+                    d1_cache,
+                    d2_split_cache,
+                    d2_cache,
+                )
+            };
             for i in 0..worlds {
                 let mut roll = || {
                     rng ^= rng << 13;
@@ -449,6 +675,177 @@ impl Pilot {
                 layer.clear();
                 layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
                 for depth in shared + 1..=horizon {
+                    #[cfg(feature = "reuse-study")]
+                    let is_d1 = depth == shared + 1;
+                    #[cfg(feature = "reuse-study")]
+                    let is_d2 = depth == shared + 2;
+                    #[cfg(feature = "reuse-study")]
+                    let t_w = std::time::Instant::now();
+                    #[cfg(feature = "reuse-study")]
+                    if is_d1 {
+                        self.profile.d1_world_total += 1;
+                        let p1 = q[depth] as usize;
+                        if use_world_d1 {
+                            if let Some(cached) = &d1_cache[p1] {
+                                self.profile.d1_world_hits += 1;
+                                if cached.is_empty() {
+                                    self.profile.world_d1_us += t_w.elapsed().as_micros() as u64;
+                                    break;
+                                }
+                                layer.clear();
+                                layer.extend_from_slice(cached);
+                                self.profile.world_d1_us += t_w.elapsed().as_micros() as u64;
+                                if layer[0].cost == GOAL {
+                                    break;
+                                }
+                                continue;
+                            }
+                        } else if use_split_d1 {
+                            let hit = d1_cache[p1].is_some();
+                            if hit {
+                                self.profile.d1_world_hits += 1;
+                            } else {
+                                self.work.buf.clear();
+                                let mut bnd = i32::MAX;
+                                self.work.expand_parents_into_buf(
+                                    &self.flux,
+                                    &safe_d1,
+                                    &holes,
+                                    q[depth],
+                                    rem,
+                                    width,
+                                    depth == horizon,
+                                    &mut bnd,
+                                );
+                                let mut safe_out = Vec::new();
+                                self.work.finalize_buf(&mut safe_out, width);
+                                d1_cache[p1] = Some(safe_out);
+                            }
+                            let safe_out = d1_cache[p1].as_ref().unwrap();
+                            if bound_d1.is_empty() {
+                                if safe_out.is_empty() {
+                                    self.profile.world_d1_us += t_w.elapsed().as_micros() as u64;
+                                    break;
+                                }
+                                layer.clear();
+                                layer.extend_from_slice(safe_out);
+                                self.profile.world_d1_us += t_w.elapsed().as_micros() as u64;
+                                if layer[0].cost == GOAL {
+                                    break;
+                                }
+                                continue;
+                            } else {
+                                self.work.buf.clear();
+                                self.work.buf.extend_from_slice(safe_out);
+                                let mut bnd = if safe_out.len() == width {
+                                    safe_out[width - 1].cost
+                                } else {
+                                    i32::MAX
+                                };
+                                self.work.expand_parents_into_buf(
+                                    &self.flux,
+                                    &bound_d1,
+                                    &holes,
+                                    q[depth],
+                                    rem,
+                                    width,
+                                    depth == horizon,
+                                    &mut bnd,
+                                );
+                                self.work.finalize_buf(&mut tmp, width);
+                                self.profile.world_d1_us += t_w.elapsed().as_micros() as u64;
+                                if tmp.is_empty() {
+                                    break;
+                                }
+                                std::mem::swap(&mut tmp, &mut layer);
+                                if layer[0].cost == GOAL {
+                                    break;
+                                }
+                                continue;
+                            }
+                        }
+                    } else if is_d2 {
+                        self.profile.d2_world_total += 1;
+                        if use_split_d2 && bound_d1.is_empty() {
+                            let p1 = q[shared + 1] as usize;
+                            let p2 = q[depth] as usize;
+                            let key = p1 * 7 + p2;
+                            if d2_split_cache[p1].is_none() {
+                                let mut s2 = Vec::new();
+                                let mut b2 = Vec::new();
+                                for &x in &layer {
+                                    if (x.d as usize) + 4 < g {
+                                        s2.push(x);
+                                    } else {
+                                        b2.push(x);
+                                    }
+                                }
+                                d2_split_cache[p1] = Some((s2, b2));
+                            }
+                            let (safe_d2, bound_d2) = d2_split_cache[p1].as_ref().unwrap();
+                            if d2_cache[key].is_some() {
+                                self.profile.d2_world_hits += 1;
+                            } else {
+                                self.work.buf.clear();
+                                let mut bnd = i32::MAX;
+                                self.work.expand_parents_into_buf(
+                                    &self.flux,
+                                    safe_d2,
+                                    &holes,
+                                    q[depth],
+                                    rem,
+                                    width,
+                                    depth == horizon,
+                                    &mut bnd,
+                                );
+                                let mut safe_out = Vec::new();
+                                self.work.finalize_buf(&mut safe_out, width);
+                                d2_cache[key] = Some(safe_out);
+                            }
+                            let safe_out = d2_cache[key].as_ref().unwrap();
+                            if bound_d2.is_empty() {
+                                if safe_out.is_empty() {
+                                    self.profile.world_d2_us += t_w.elapsed().as_micros() as u64;
+                                    break;
+                                }
+                                layer.clear();
+                                layer.extend_from_slice(safe_out);
+                                self.profile.world_d2_us += t_w.elapsed().as_micros() as u64;
+                                if layer[0].cost == GOAL {
+                                    break;
+                                }
+                                continue;
+                            } else {
+                                self.work.buf.clear();
+                                self.work.buf.extend_from_slice(safe_out);
+                                let mut bnd = if safe_out.len() == width {
+                                    safe_out[width - 1].cost
+                                } else {
+                                    i32::MAX
+                                };
+                                self.work.expand_parents_into_buf(
+                                    &self.flux,
+                                    bound_d2,
+                                    &holes,
+                                    q[depth],
+                                    rem,
+                                    width,
+                                    depth == horizon,
+                                    &mut bnd,
+                                );
+                                self.work.finalize_buf(&mut tmp, width);
+                                self.profile.world_d2_us += t_w.elapsed().as_micros() as u64;
+                                if tmp.is_empty() {
+                                    break;
+                                }
+                                std::mem::swap(&mut tmp, &mut layer);
+                                if layer[0].cost == GOAL {
+                                    break;
+                                }
+                                continue;
+                            }
+                        }
+                    }
                     self.work.layer(
                         &self.flux,
                         &layer,
@@ -462,6 +859,21 @@ impl Pilot {
                         true,
                         depth == horizon,
                     );
+                    #[cfg(feature = "reuse-study")]
+                    if is_d1 && use_world_d1 {
+                        d1_cache[q[depth] as usize] = Some(tmp.clone());
+                    }
+                    #[cfg(feature = "reuse-study")]
+                    {
+                        let dt = t_w.elapsed().as_micros() as u64;
+                        if is_d1 {
+                            self.profile.world_d1_us += dt;
+                        } else if is_d2 {
+                            self.profile.world_d2_us += dt;
+                        } else {
+                            self.profile.world_rest_us += dt;
+                        }
+                    }
                     if tmp.is_empty() {
                         break;
                     }
