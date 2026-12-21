@@ -1,0 +1,404 @@
+{
+  "games": 133,
+  "total_locks": 24909,
+  "placed_cells": {
+    "left_0_4": 49731,
+    "right_5_9": 49905,
+    "diff_L_minus_R": -174,
+    "z_overall": -0.55,
+    "per_col": [
+      9375,
+      10137,
+      10031,
+      10156,
+      10032,
+      10128,
+      10119,
+      10074,
+      10190,
+      9394
+    ],
+    "pairs": [
+      {
+        "cols": "0 vs 9",
+        "left": 9375,
+        "right": 9394,
+        "diff": -19,
+        "z": -0.14
+      },
+      {
+        "cols": "1 vs 8",
+        "left": 10137,
+        "right": 10190,
+        "diff": -53,
+        "z": -0.37
+      },
+      {
+        "cols": "2 vs 7",
+        "left": 10031,
+        "right": 10074,
+        "diff": -43,
+        "z": -0.3
+      },
+      {
+        "cols": "3 vs 6",
+        "left": 10156,
+        "right": 10119,
+        "diff": 37,
+        "z": 0.26
+      },
+      {
+        "cols": "4 vs 5",
+        "left": 10032,
+        "right": 10128,
+        "diff": -96,
+        "z": -0.68
+      }
+    ]
+  },
+  "dig_holes_null": {
+    "left_0_4": 6535,
+    "right_5_9": 6632,
+    "diff_L_minus_R": -97,
+    "z_overall": -0.85,
+    "per_col": [
+      744,
+      1477,
+      1388,
+      1519,
+      1407,
+      1486,
+      1464,
+      1421,
+      1515,
+      746
+    ],
+    "pairs": [
+      {
+        "cols": "0 vs 9",
+        "left": 744,
+        "right": 746,
+        "diff": -2,
+        "z": -0.05
+      },
+      {
+        "cols": "1 vs 8",
+        "left": 1477,
+        "right": 1515,
+        "diff": -38,
+        "z": -0.69
+      },
+      {
+        "cols": "2 vs 7",
+        "left": 1388,
+        "right": 1421,
+        "diff": -33,
+        "z": -0.62
+      },
+      {
+        "cols": "3 vs 6",
+        "left": 1519,
+        "right": 1464,
+        "diff": 55,
+        "z": 1.01
+      },
+      {
+        "cols": "4 vs 5",
+        "left": 1407,
+        "right": 1486,
+        "diff": -79,
+        "z": -1.47
+      }
+    ]
+  },
+  "post_dig_seals_by_prev_hole": {
+    "left_0_4": 1200,
+    "right_5_9": 1134,
+    "diff_L_minus_R": 66,
+    "z_overall": 1.37,
+    "per_col": [
+      137,
+      262,
+      257,
+      287,
+      257,
+      239,
+      263,
+      246,
+      256,
+      130
+    ],
+    "pairs": [
+      {
+        "cols": "0 vs 9",
+        "left": 137,
+        "right": 130,
+        "diff": 7,
+        "z": 0.43
+      },
+      {
+        "cols": "1 vs 8",
+        "left": 262,
+        "right": 256,
+        "diff": 6,
+        "z": 0.26
+      },
+      {
+        "cols": "2 vs 7",
+        "left": 257,
+        "right": 246,
+        "diff": 11,
+        "z": 0.49
+      },
+      {
+        "cols": "3 vs 6",
+        "left": 287,
+        "right": 263,
+        "diff": 24,
+        "z": 1.02
+      },
+      {
+        "cols": "4 vs 5",
+        "left": 257,
+        "right": 239,
+        "diff": 18,
+        "z": 0.81
+      }
+    ]
+  },
+  "vfit_by_hole": {
+    "left_0_4": 1927,
+    "right_5_9": 1932,
+    "diff_L_minus_R": -5,
+    "z_overall": -0.08,
+    "per_col": [
+      171,
+      456,
+      411,
+      429,
+      460,
+      448,
+      453,
+      408,
+      441,
+      182
+    ],
+    "pairs": [
+      {
+        "cols": "0 vs 9",
+        "left": 171,
+        "right": 182,
+        "diff": -11,
+        "z": -0.59
+      },
+      {
+        "cols": "1 vs 8",
+        "left": 456,
+        "right": 441,
+        "diff": 15,
+        "z": 0.5
+      },
+      {
+        "cols": "2 vs 7",
+        "left": 411,
+        "right": 408,
+        "diff": 3,
+        "z": 0.1
+      },
+      {
+        "cols": "3 vs 6",
+        "left": 429,
+        "right": 453,
+        "diff": -24,
+        "z": -0.81
+      },
+      {
+        "cols": "4 vs 5",
+        "left": 460,
+        "right": 448,
+        "diff": 12,
+        "z": 0.4
+      }
+    ]
+  },
+  "vseal1_by_hole": {
+    "left_0_4": 875,
+    "right_5_9": 863,
+    "diff_L_minus_R": 12,
+    "z_overall": 0.29,
+    "per_col": [
+      75,
+      205,
+      199,
+      182,
+      214,
+      200,
+      209,
+      161,
+      209,
+      84
+    ],
+    "pairs": [
+      {
+        "cols": "0 vs 9",
+        "left": 75,
+        "right": 84,
+        "diff": -9,
+        "z": -0.71
+      },
+      {
+        "cols": "1 vs 8",
+        "left": 205,
+        "right": 209,
+        "diff": -4,
+        "z": -0.2
+      },
+      {
+        "cols": "2 vs 7",
+        "left": 199,
+        "right": 161,
+        "diff": 38,
+        "z": 2.0
+      },
+      {
+        "cols": "3 vs 6",
+        "left": 182,
+        "right": 209,
+        "diff": -27,
+        "z": -1.37
+      },
+      {
+        "cols": "4 vs 5",
+        "left": 214,
+        "right": 200,
+        "diff": 14,
+        "z": 0.69
+      }
+    ]
+  },
+  "vclean_by_hole": {
+    "left_0_4": 439,
+    "right_5_9": 446,
+    "diff_L_minus_R": -7,
+    "z_overall": -0.24,
+    "per_col": [
+      37,
+      86,
+      91,
+      109,
+      116,
+      98,
+      112,
+      111,
+      89,
+      36
+    ],
+    "pairs": [
+      {
+        "cols": "0 vs 9",
+        "left": 37,
+        "right": 36,
+        "diff": 1,
+        "z": 0.12
+      },
+      {
+        "cols": "1 vs 8",
+        "left": 86,
+        "right": 89,
+        "diff": -3,
+        "z": -0.23
+      },
+      {
+        "cols": "2 vs 7",
+        "left": 91,
+        "right": 111,
+        "diff": -20,
+        "z": -1.41
+      },
+      {
+        "cols": "3 vs 6",
+        "left": 109,
+        "right": 112,
+        "diff": -3,
+        "z": -0.2
+      },
+      {
+        "cols": "4 vs 5",
+        "left": 116,
+        "right": 98,
+        "diff": 18,
+        "z": 1.23
+      }
+    ]
+  },
+  "i_vertical_by_col": {
+    "left_0_4": 1465,
+    "right_5_9": 1446,
+    "diff_L_minus_R": 19,
+    "z_overall": 0.35,
+    "per_col": [
+      672,
+      105,
+      248,
+      215,
+      225,
+      221,
+      176,
+      239,
+      125,
+      685
+    ],
+    "pairs": [
+      {
+        "cols": "0 vs 9",
+        "left": 672,
+        "right": 685,
+        "diff": -13,
+        "z": -0.35
+      },
+      {
+        "cols": "1 vs 8",
+        "left": 105,
+        "right": 125,
+        "diff": -20,
+        "z": -1.32
+      },
+      {
+        "cols": "2 vs 7",
+        "left": 248,
+        "right": 239,
+        "diff": 9,
+        "z": 0.41
+      },
+      {
+        "cols": "3 vs 6",
+        "left": 215,
+        "right": 176,
+        "diff": 39,
+        "z": 1.97
+      },
+      {
+        "cols": "4 vs 5",
+        "left": 225,
+        "right": 221,
+        "diff": 4,
+        "z": 0.19
+      }
+    ]
+  },
+  "i_vertical_rot1_vs_rot3": {
+    "rot1": 2820,
+    "rot3": 91,
+    "z": 50.58
+  },
+  "S_vs_Z_total": {
+    "S": 3557,
+    "Z": 3564,
+    "z": -0.08
+  },
+  "J_vs_L_total": {
+    "J": 3565,
+    "L": 3564,
+    "z": 0.01
+  }
+}

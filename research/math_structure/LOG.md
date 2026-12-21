@@ -37,3 +37,19 @@
   - **2B ($k$ 步前瞻衰減與 `neon159` 審計)**：實戰政策的前瞻壓抑比 $R(k)$ 隨 $k=1..8$ 如何衰減？隱藏洞組（$g \le k$）作為負對照是否貼近 `1.00`（$|z| \le 3.5$）？歷史 `neon159` 在洞核統計與下界上是否屬異常幸運開局？
   - **2C (Run-Cover 解封下界與密度–清行對偶 MDP)**：列切片連通性推出的封洞解封下界 $m_{\min}(S)$ 與 $m_{\min}^{\text{queue}}$ 在 133 局全部封洞事件上是否 **0 違例**？理想化 Clean-Reset 單層 MDP 在 $k=1,2,3$ 下的精確最優前瞻邊際收益 $\rho^*(k)$、挖前密度與 $R^*(1)$ 與實戰有何結構對照？
 
+---
+
+## 第三階段（Phase 3）：兩區質量通量守恆、$L_2$ Carryover 雕塑、Carryover/$k=4$ 精確 MDP 與 $\mathbb{Z}_2$ 鏡像破缺審查
+
+- **開始時間（UTC）**：`2026-12-21T05:31:59Z`
+- **基準分支／SHA**：`research/opus/duality-and-lookahead` @ `3a634b4363217e054cd9743cb6b7475d1d6fb98b`
+- **工作分支**：`research/opus/carryover-flux-and-symmetry`
+- **協議更新確認**：已閱讀 `main` 最新 `AGENTS.md`（新增「自主研究與『繼續』」）與 `RESEARCH_PROTOCOL.md`。
+- **正確性警報查詢紀錄**：`2026-12-21T05:29:39Z`（`--state all --label critical:correctness`）→ **0 筆**。
+- **交流階段參考之團隊已發表研究**：#19（Astra 2 三行模型對比 #27 W1）、#22（Neon 組合下界與 $\mathbb{Z}_2$ 鏡像審計）、#26（Neon 資訊鴻溝分解與 oracle 差距）、#45（Neon Risk-Fusion）、#47（Astra 2 鏡像反例 `030 / LOSTIJZ` vs `969 / JOZTILS`）、#61（Astra 1 出口成本）。
+- **研究問題與可推翻條件**：
+  - **3A（兩區質量通量守恆與封洞冗餘拆解）**：驗證 $A_1 + \Phi_{2\to 1} = 10 C_1 + |L_1^{\text{final}}|$ 與 $A_{\ge 2} = 10 C_{\ge 2} + \Phi_{2\to 1} + |L_{\ge 2}^{\text{final}}| + \text{lost}$ 在 133 局 / 24,909 鎖上 **0 違例**；檢定 $L_1$ 消除後落入的 $L_2$ 是否顯著避開當前/下一洞（$L_2$ 雕塑）；將封洞冗餘精確拆解為 `pre_clear_slack + reseal_extra_locks + post_unseal_voluntary`。
+  - **3B（Carryover-Reset 對偶 MDP 與 $k=4$ 擴展）**：掃描 $m \in \{0..5\}$（盲隨機 vs 避洞雕塑）量化 $\Phi_{2\to 1}$ 對最優密度與平均鎖數的驅動力；將 `free_non_o` 擴展至精確 $k=4$（7,457,670 狀態）驗證幾何衰減律。
+  - **3C（獨立審查 #47 與 100L 左右不對稱檢定）**：獨立以 `Ruleset::jstris_180()` BFS＋`Stacker` 檢驗 `030 / LOSTIJZ` vs `969 / JOZTILS` 之 5 鎖可行性（若得出與 #47 矛盾則交回/通報）；檢定 133 局實戰左半（`0..4`）vs 右半（`5..9`）與 `I` 塊豎放朝向是否存在顯著 $\mathbb{Z}_2$ 偏移。
+
+

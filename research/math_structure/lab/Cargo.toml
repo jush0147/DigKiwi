@@ -20,3 +20,11 @@ path = "src/bin/reach_audit.rs"
 [[bin]]
 name = "duality_mdp"
 path = "src/bin/duality_mdp.rs"
+
+[[bin]]
+name = "carryover_mdp"
+path = "src/bin/carryover_mdp.rs"
+
+[[bin]]
+name = "mirror_audit"
+path = "src/bin/mirror_audit.rs"

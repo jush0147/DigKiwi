@@ -1,0 +1,401 @@
+{
+  "total_games": 133,
+  "total_conservation_violations": 0,
+  "total_slack_decomp_violations": 0,
+  "by_strategy": {
+    "flux": {
+      "games": 64,
+      "mean_N": 190.062,
+      "mean_A1_dig": 182.0,
+      "mean_A1_nodig": 95.547,
+      "mean_A2_dig": 118.0,
+      "mean_A2_nodig": 264.703,
+      "mean_A1_total": 277.547,
+      "mean_A2_total": 382.703,
+      "share_A1_of_4N": 0.3651,
+      "mean_C1": 55.172,
+      "mean_C2": 9.688,
+      "share_C1_of_C": 0.8506,
+      "mean_Phi": 280.953,
+      "m_carry_mean": 5.0923,
+      "carry_hist": [
+        45,
+        139,
+        276,
+        439,
+        526,
+        577,
+        530,
+        410,
+        367,
+        222
+      ],
+      "clear_kinds_total": {
+        "dig_and_l1": 2011,
+        "nodig_l1": 1520,
+        "high_only": 296,
+        "multi_junk": 321
+      },
+      "clear_kinds_per_game": {
+        "dig_and_l1": 31.422,
+        "nodig_l1": 23.75,
+        "high_only": 4.625,
+        "multi_junk": 5.016
+      },
+      "sculpting": {
+        "n_all_l1_clears": 3529,
+        "nodig_L1_reseal_vs_unif": {
+          "n": 1520,
+          "obs_rate": 0.08224,
+          "pred_rate": 0.52842,
+          "R": 0.1556,
+          "z": -38.76
+        },
+        "dig_L1_seal_h_after_vs_kern": {
+          "n": 2009,
+          "obs_rate": 0.09756,
+          "pred_rate": 0.48316,
+          "R": 0.2019,
+          "z": -39.1
+        },
+        "all_L1_seal_h_next_vs_kern": {
+          "n": 3510,
+          "obs_rate": 0.31225,
+          "pred_rate": 0.5455,
+          "R": 0.5724,
+          "z": -31.74
+        },
+        "dig_L1_seal_h_next_vs_kern": {
+          "n": 1992,
+          "obs_rate": 0.30171,
+          "pred_rate": 0.52852,
+          "R": 0.5709,
+          "z": -23.15
+        },
+        "nodig_L1_seal_h_next_vs_kern": {
+          "n": 1518,
+          "obs_rate": 0.32609,
+          "pred_rate": 0.56777,
+          "R": 0.5743,
+          "z": -21.75
+        }
+      },
+      "sealed_slack_decomp": {
+        "n_episodes": 1189,
+        "mean_actual": 2.2052,
+        "mean_m_queue": 1.2355,
+        "mean_total_slack": 0.9697,
+        "mean_pre_clear_slack": 0.4071,
+        "mean_reseal_extra_locks": 0.1211,
+        "mean_post_unseal_voluntary": 0.4415,
+        "shares_of_slack": {
+          "pre_clear": 0.4198,
+          "reseal": 0.1249,
+          "post_unseal": 0.4553
+        },
+        "resealed_after_first_clear_count": 92,
+        "resealed_after_first_clear_rate": 0.0774,
+        "n_l1_clears_hist": {
+          "1": 1064,
+          "2": 114,
+          "3": 9,
+          "4": 2
+        }
+      }
+    },
+    "kite": {
+      "games": 64,
+      "mean_N": 185.141,
+      "mean_A1_dig": 184.203,
+      "mean_A1_nodig": 90.812,
+      "mean_A2_dig": 115.797,
+      "mean_A2_nodig": 249.75,
+      "mean_A1_total": 275.016,
+      "mean_A2_total": 365.547,
+      "share_A1_of_4N": 0.3714,
+      "mean_C1": 54.203,
+      "mean_C2": 8.578,
+      "share_C1_of_C": 0.8634,
+      "mean_Phi": 273.703,
+      "m_carry_mean": 5.0496,
+      "carry_hist": [
+        50,
+        140,
+        294,
+        415,
+        496,
+        592,
+        481,
+        480,
+        335,
+        186
+      ],
+      "clear_kinds_total": {
+        "dig_and_l1": 1971,
+        "nodig_l1": 1498,
+        "high_only": 246,
+        "multi_junk": 302
+      },
+      "clear_kinds_per_game": {
+        "dig_and_l1": 30.797,
+        "nodig_l1": 23.406,
+        "high_only": 3.844,
+        "multi_junk": 4.719
+      },
+      "sculpting": {
+        "n_all_l1_clears": 3463,
+        "nodig_L1_reseal_vs_unif": {
+          "n": 1498,
+          "obs_rate": 0.07477,
+          "pred_rate": 0.5259,
+          "R": 0.1422,
+          "z": -39.02
+        },
+        "dig_L1_seal_h_after_vs_kern": {
+          "n": 1965,
+          "obs_rate": 0.08346,
+          "pred_rate": 0.47359,
+          "R": 0.1762,
+          "z": -39.06
+        },
+        "all_L1_seal_h_next_vs_kern": {
+          "n": 3440,
+          "obs_rate": 0.31366,
+          "pred_rate": 0.53917,
+          "R": 0.5818,
+          "z": -30.37
+        },
+        "dig_L1_seal_h_next_vs_kern": {
+          "n": 1946,
+          "obs_rate": 0.30576,
+          "pred_rate": 0.51979,
+          "R": 0.5882,
+          "z": -21.49
+        },
+        "nodig_L1_seal_h_next_vs_kern": {
+          "n": 1494,
+          "obs_rate": 0.32396,
+          "pred_rate": 0.5644,
+          "R": 0.574,
+          "z": -21.59
+        }
+      },
+      "sealed_slack_decomp": {
+        "n_episodes": 1200,
+        "mean_actual": 2.125,
+        "mean_m_queue": 1.2383,
+        "mean_total_slack": 0.8867,
+        "mean_pre_clear_slack": 0.4017,
+        "mean_reseal_extra_locks": 0.115,
+        "mean_post_unseal_voluntary": 0.37,
+        "shares_of_slack": {
+          "pre_clear": 0.453,
+          "reseal": 0.1297,
+          "post_unseal": 0.4173
+        },
+        "resealed_after_first_clear_count": 95,
+        "resealed_after_first_clear_rate": 0.0792,
+        "n_l1_clears_hist": {
+          "1": 1084,
+          "2": 112,
+          "3": 4
+        }
+      }
+    },
+    "bc4": {
+      "games": 4,
+      "mean_N": 184.25,
+      "mean_A1_dig": 181.5,
+      "mean_A1_nodig": 84.75,
+      "mean_A2_dig": 118.5,
+      "mean_A2_nodig": 252.25,
+      "mean_A1_total": 266.25,
+      "mean_A2_total": 370.75,
+      "share_A1_of_4N": 0.3613,
+      "mean_C1": 53.5,
+      "mean_C2": 9.25,
+      "share_C1_of_C": 0.8526,
+      "mean_Phi": 274.5,
+      "m_carry_mean": 5.1308,
+      "carry_hist": [
+        2,
+        9,
+        17,
+        29,
+        30,
+        30,
+        33,
+        27,
+        22,
+        15
+      ],
+      "clear_kinds_total": {
+        "dig_and_l1": 136,
+        "nodig_l1": 78,
+        "high_only": 17,
+        "multi_junk": 20
+      },
+      "clear_kinds_per_game": {
+        "dig_and_l1": 34.0,
+        "nodig_l1": 19.5,
+        "high_only": 4.25,
+        "multi_junk": 5.0
+      },
+      "sculpting": {
+        "n_all_l1_clears": 214,
+        "nodig_L1_reseal_vs_unif": {
+          "n": 78,
+          "obs_rate": 0.03846,
+          "pred_rate": 0.5359,
+          "R": 0.0718,
+          "z": -9.77
+        },
+        "dig_L1_seal_h_after_vs_kern": {
+          "n": 136,
+          "obs_rate": 0.10294,
+          "pred_rate": 0.48386,
+          "R": 0.2127,
+          "z": -10.1
+        },
+        "all_L1_seal_h_next_vs_kern": {
+          "n": 212,
+          "obs_rate": 0.31132,
+          "pred_rate": 0.5517,
+          "R": 0.5643,
+          "z": -8.09
+        },
+        "dig_L1_seal_h_next_vs_kern": {
+          "n": 135,
+          "obs_rate": 0.2963,
+          "pred_rate": 0.53347,
+          "R": 0.5554,
+          "z": -6.34
+        },
+        "nodig_L1_seal_h_next_vs_kern": {
+          "n": 77,
+          "obs_rate": 0.33766,
+          "pred_rate": 0.58365,
+          "R": 0.5785,
+          "z": -5.03
+        }
+      },
+      "sealed_slack_decomp": {
+        "n_episodes": 69,
+        "mean_actual": 2.0145,
+        "mean_m_queue": 1.2319,
+        "mean_total_slack": 0.7826,
+        "mean_pre_clear_slack": 0.3478,
+        "mean_reseal_extra_locks": 0.0725,
+        "mean_post_unseal_voluntary": 0.3623,
+        "shares_of_slack": {
+          "pre_clear": 0.4444,
+          "reseal": 0.0926,
+          "post_unseal": 0.463
+        },
+        "resealed_after_first_clear_count": 3,
+        "resealed_after_first_clear_rate": 0.0435,
+        "n_l1_clears_hist": {
+          "1": 64,
+          "2": 5
+        }
+      }
+    },
+    "neon159": {
+      "games": 1,
+      "mean_N": 159.0,
+      "mean_A1_dig": 181.0,
+      "mean_A1_nodig": 61.0,
+      "mean_A2_dig": 119.0,
+      "mean_A2_nodig": 175.0,
+      "mean_A1_total": 242.0,
+      "mean_A2_total": 294.0,
+      "share_A1_of_4N": 0.3805,
+      "mean_C1": 45.0,
+      "mean_C2": 7.0,
+      "share_C1_of_C": 0.8654,
+      "mean_Phi": 215.0,
+      "m_carry_mean": 4.7778,
+      "carry_hist": [
+        2,
+        3,
+        1,
+        6,
+        6,
+        12,
+        5,
+        5,
+        2,
+        3
+      ],
+      "clear_kinds_total": {
+        "dig_and_l1": 30,
+        "nodig_l1": 15,
+        "high_only": 1,
+        "multi_junk": 6
+      },
+      "clear_kinds_per_game": {
+        "dig_and_l1": 30.0,
+        "nodig_l1": 15.0,
+        "high_only": 1.0,
+        "multi_junk": 6.0
+      },
+      "sculpting": {
+        "n_all_l1_clears": 45,
+        "nodig_L1_reseal_vs_unif": {
+          "n": 15,
+          "obs_rate": 0.0,
+          "pred_rate": 0.51333,
+          "R": 0.0,
+          "z": -4.5
+        },
+        "dig_L1_seal_h_after_vs_kern": {
+          "n": 30,
+          "obs_rate": 0.1,
+          "pred_rate": 0.43284,
+          "R": 0.231,
+          "z": -4.06
+        },
+        "all_L1_seal_h_next_vs_kern": {
+          "n": 45,
+          "obs_rate": 0.2,
+          "pred_rate": 0.50564,
+          "R": 0.3955,
+          "z": -4.72
+        },
+        "dig_L1_seal_h_next_vs_kern": {
+          "n": 30,
+          "obs_rate": 0.16667,
+          "pred_rate": 0.48162,
+          "R": 0.3461,
+          "z": -3.9
+        },
+        "nodig_L1_seal_h_next_vs_kern": {
+          "n": 15,
+          "obs_rate": 0.26667,
+          "pred_rate": 0.55368,
+          "R": 0.4816,
+          "z": -2.67
+        }
+      },
+      "sealed_slack_decomp": {
+        "n_episodes": 15,
+        "mean_actual": 1.6667,
+        "mean_m_queue": 1.2667,
+        "mean_total_slack": 0.4,
+        "mean_pre_clear_slack": 0.4,
+        "mean_reseal_extra_locks": 0.0,
+        "mean_post_unseal_voluntary": 0.0,
+        "shares_of_slack": {
+          "pre_clear": 1.0,
+          "reseal": 0.0,
+          "post_unseal": 0.0
+        },
+        "resealed_after_first_clear_count": 0,
+        "resealed_after_first_clear_rate": 0.0,
+        "n_l1_clears_hist": {
+          "1": 15
+        }
+      }
+    }
+  }
+}

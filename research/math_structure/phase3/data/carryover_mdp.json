@@ -1,0 +1,1300 @@
+{
+  "axis1_carryover_sweep": [
+    {
+      "elapsed_s": 0.149,
+      "eta_star": 0.7178429197637854,
+      "expected_locks_100L": 139.30624269848084,
+      "iters": 101,
+      "k": 1,
+      "m": 0,
+      "mean_l1_before_dig": 2.036075413838424,
+      "mean_l1_before_sealed": 5.842241735804508,
+      "mu_l1_residual": 9.55288132542111e-12,
+      "reset": "blind",
+      "rho_star": 1.3930624269848084,
+      "rvi_span": 8.20892243069693e-10,
+      "seal_R": {
+        "1": {
+          "R": 1.0,
+          "obs_rate": 0.2658,
+          "pred_rate": 0.2658
+        }
+      },
+      "sealed_state_mass": 0.2821570801683187,
+      "source": "free_non_o",
+      "states": 10230,
+      "stationary_dig_rate": 0.7178429198316807,
+      "vfit_skip_rate": 0.0
+    },
+    {
+      "elapsed_s": 0.099,
+      "eta_star": 0.5840062235533767,
+      "expected_locks_100L": 171.2310519424803,
+      "iters": 79,
+      "k": 1,
+      "m": 1,
+      "mean_l1_before_dig": 2.632152441912294,
+      "mean_l1_before_sealed": 5.542708418275917,
+      "mu_l1_residual": 8.405533445781849e-12,
+      "reset": "blind",
+      "rho_star": 1.7123105194248027,
+      "rvi_span": 9.62218749123167e-10,
+      "seal_R": {
+        "1": {
+          "R": 1.0,
+          "obs_rate": 0.34257,
+          "pred_rate": 0.34257
+        }
+      },
+      "sealed_state_mass": 0.41599377641593865,
+      "source": "free_non_o",
+      "states": 10230,
+      "stationary_dig_rate": 0.5840062235840595,
+      "vfit_skip_rate": 0.0
+    },
+    {
+      "elapsed_s": 0.129,
+      "eta_star": 0.6313544770502698,
+      "expected_locks_100L": 158.3896268023736,
+      "iters": 90,
+      "k": 1,
+      "m": 1,
+      "mean_l1_before_dig": 2.641015798625348,
+      "mean_l1_before_sealed": 5.986040649589798,
+      "mu_l1_residual": 8.663755370514593e-12,
+      "reset": "sculpt",
+      "rho_star": 1.5838962680237363,
+      "rvi_span": 9.64789803603594e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.9863,
+          "obs_rate": 0.34372,
+          "pred_rate": 0.34849
+        }
+      },
+      "sealed_state_mass": 0.3686455228888045,
+      "source": "free_non_o",
+      "states": 10230,
+      "stationary_dig_rate": 0.6313544771111987,
+      "vfit_skip_rate": 0.0
+    },
+    {
+      "elapsed_s": 0.106,
+      "eta_star": 0.46746135131681,
+      "expected_locks_100L": 213.92142840965596,
+      "iters": 71,
+      "k": 1,
+      "m": 2,
+      "mean_l1_before_dig": 3.282665100987093,
+      "mean_l1_before_sealed": 5.770091720454214,
+      "mu_l1_residual": 9.297750109881086e-12,
+      "reset": "blind",
+      "rho_star": 2.1392142840965596,
+      "rvi_span": 8.478897584041079e-10,
+      "seal_R": {
+        "1": {
+          "R": 1.0,
+          "obs_rate": 0.41956,
+          "pred_rate": 0.41956
+        }
+      },
+      "sealed_state_mass": 0.5325386488032494,
+      "source": "free_non_o",
+      "states": 10230,
+      "stationary_dig_rate": 0.46746135119674803,
+      "vfit_skip_rate": 0.0
+    },
+    {
+      "elapsed_s": 0.131,
+      "eta_star": 0.5608246510608261,
+      "expected_locks_100L": 178.30885252787178,
+      "iters": 87,
+      "k": 1,
+      "m": 2,
+      "mean_l1_before_dig": 3.3087177810530632,
+      "mean_l1_before_sealed": 6.3925385909162555,
+      "mu_l1_residual": 9.807542307867608e-12,
+      "reset": "sculpt",
+      "rho_star": 1.7830885252787179,
+      "rvi_span": 9.903717845816118e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.9804,
+          "obs_rate": 0.425,
+          "pred_rate": 0.43352
+        }
+      },
+      "sealed_state_mass": 0.43917534901164135,
+      "source": "free_non_o",
+      "states": 10230,
+      "stationary_dig_rate": 0.5608246509883577,
+      "vfit_skip_rate": 0.0
+    },
+    {
+      "elapsed_s": 0.129,
+      "eta_star": 0.37047963212940993,
+      "expected_locks_100L": 269.9203716685554,
+      "iters": 71,
+      "k": 1,
+      "m": 3,
+      "mean_l1_before_dig": 3.9903130348320213,
+      "mean_l1_before_sealed": 6.1543801716915585,
+      "mu_l1_residual": 9.879284623924393e-12,
+      "reset": "blind",
+      "rho_star": 2.699203716685554,
+      "rvi_span": 9.195875172451906e-10,
+      "seal_R": {
+        "1": {
+          "R": 1.0,
+          "obs_rate": 0.49865,
+          "pred_rate": 0.49865
+        }
+      },
+      "sealed_state_mass": 0.6295203679647623,
+      "source": "free_non_o",
+      "states": 10230,
+      "stationary_dig_rate": 0.37047963203524065,
+      "vfit_skip_rate": 0.0
+    },
+    {
+      "elapsed_s": 0.124,
+      "eta_star": 0.5066230414461117,
+      "expected_locks_100L": 197.3854164124842,
+      "iters": 74,
+      "k": 1,
+      "m": 3,
+      "mean_l1_before_dig": 4.014124659695922,
+      "mean_l1_before_sealed": 6.880327366784692,
+      "mu_l1_residual": 9.50441741356035e-12,
+      "reset": "sculpt",
+      "rho_star": 1.973854164124842,
+      "rvi_span": 6.449019096521624e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.9763,
+          "obs_rate": 0.50644,
+          "pred_rate": 0.51871
+        }
+      },
+      "sealed_state_mass": 0.49337695861063713,
+      "source": "free_non_o",
+      "states": 10230,
+      "stationary_dig_rate": 0.5066230413893638,
+      "vfit_skip_rate": 0.0
+    },
+    {
+      "elapsed_s": 0.116,
+      "eta_star": 0.29258339200853967,
+      "expected_locks_100L": 341.7828992736583,
+      "iters": 79,
+      "k": 1,
+      "m": 4,
+      "mean_l1_before_dig": 4.739891473320418,
+      "mean_l1_before_sealed": 6.601348164183158,
+      "mu_l1_residual": 8.63739851056916e-12,
+      "reset": "blind",
+      "rho_star": 3.4178289927365832,
+      "rvi_span": 9.886940155467983e-10,
+      "seal_R": {
+        "1": {
+          "R": 1.0,
+          "obs_rate": 0.57562,
+          "pred_rate": 0.57562
+        }
+      },
+      "sealed_state_mass": 0.7074166081017395,
+      "source": "free_non_o",
+      "states": 10230,
+      "stationary_dig_rate": 0.2925833918982742,
+      "vfit_skip_rate": 0.0
+    },
+    {
+      "elapsed_s": 0.101,
+      "eta_star": 0.469015350749328,
+      "expected_locks_100L": 213.21263758261603,
+      "iters": 62,
+      "k": 1,
+      "m": 4,
+      "mean_l1_before_dig": 4.763870084219424,
+      "mean_l1_before_sealed": 7.412743799338677,
+      "mu_l1_residual": 9.52520396355728e-12,
+      "reset": "sculpt",
+      "rho_star": 2.13212637582616,
+      "rvi_span": 9.564358194324996e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.9694,
+          "obs_rate": 0.59031,
+          "pred_rate": 0.60896
+        }
+      },
+      "sealed_state_mass": 0.5309846493101846,
+      "source": "free_non_o",
+      "states": 10230,
+      "stationary_dig_rate": 0.4690153506898067,
+      "vfit_skip_rate": 0.0
+    },
+    {
+      "elapsed_s": 0.137,
+      "eta_star": 0.23124760250949383,
+      "expected_locks_100L": 432.43691573362156,
+      "iters": 90,
+      "k": 1,
+      "m": 5,
+      "mean_l1_before_dig": 5.525729287454895,
+      "mean_l1_before_sealed": 7.063693483606588,
+      "mu_l1_residual": 9.715726882259953e-12,
+      "reset": "blind",
+      "rho_star": 4.324369157336216,
+      "rvi_span": 9.485661145447466e-10,
+      "seal_R": {
+        "1": {
+          "R": 1.0,
+          "obs_rate": 0.65032,
+          "pred_rate": 0.65032
+        }
+      },
+      "sealed_state_mass": 0.7687523975997682,
+      "source": "free_non_o",
+      "states": 10230,
+      "stationary_dig_rate": 0.2312476024002404,
+      "vfit_skip_rate": 0.0
+    },
+    {
+      "elapsed_s": 0.13,
+      "eta_star": 0.45041453461619385,
+      "expected_locks_100L": 222.01770217120492,
+      "iters": 51,
+      "k": 1,
+      "m": 5,
+      "mean_l1_before_dig": 5.53543438488893,
+      "mean_l1_before_sealed": 7.857509880604318,
+      "mu_l1_residual": 9.067018420175825e-12,
+      "reset": "sculpt",
+      "rho_star": 2.220177021712049,
+      "rvi_span": 7.828422354805298e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.961,
+          "obs_rate": 0.65869,
+          "pred_rate": 0.68542
+        }
+      },
+      "sealed_state_mass": 0.549585465458387,
+      "source": "free_non_o",
+      "states": 10230,
+      "stationary_dig_rate": 0.45041453454161495,
+      "vfit_skip_rate": 0.0
+    },
+    {
+      "elapsed_s": 0.508,
+      "eta_star": 0.804219578740349,
+      "expected_locks_100L": 124.34415008476942,
+      "iters": 96,
+      "k": 2,
+      "m": 0,
+      "mean_l1_before_dig": 2.996006926968913,
+      "mean_l1_before_sealed": 6.226021228387465,
+      "mu_l1_residual": 9.349984229417162e-12,
+      "reset": "blind",
+      "rho_star": 1.2434415008476942,
+      "rvi_span": 7.437486182482189e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.3744,
+          "obs_rate": 0.09912,
+          "pred_rate": 0.26471
+        },
+        "2": {
+          "R": 1.057,
+          "obs_rate": 0.34693,
+          "pred_rate": 0.32821
+        }
+      },
+      "sealed_state_mass": 0.09363122721117151,
+      "source": "free_non_o",
+      "states": 92070,
+      "stationary_dig_rate": 0.8042195787338468,
+      "vfit_skip_rate": 0.11270158143321773
+    },
+    {
+      "elapsed_s": 0.42,
+      "eta_star": 0.6578475307515115,
+      "expected_locks_100L": 152.0109072778035,
+      "iters": 78,
+      "k": 2,
+      "m": 1,
+      "mean_l1_before_dig": 3.7057523800761136,
+      "mean_l1_before_sealed": 5.560836602601276,
+      "mu_l1_residual": 8.616632028976433e-12,
+      "reset": "blind",
+      "rho_star": 1.520109072778035,
+      "rvi_span": 9.52326217884547e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.47,
+          "obs_rate": 0.16346,
+          "pred_rate": 0.34778
+        },
+        "2": {
+          "R": 1.0527,
+          "obs_rate": 0.42342,
+          "pred_rate": 0.40223
+        }
+      },
+      "sealed_state_mass": 0.1840415352666644,
+      "source": "free_non_o",
+      "states": 92070,
+      "stationary_dig_rate": 0.6578475308499842,
+      "vfit_skip_rate": 0.19377326263172195
+    },
+    {
+      "elapsed_s": 0.434,
+      "eta_star": 0.7127894536338351,
+      "expected_locks_100L": 140.29388270294288,
+      "iters": 77,
+      "k": 2,
+      "m": 1,
+      "mean_l1_before_dig": 3.7947379613239614,
+      "mean_l1_before_sealed": 6.990730246436856,
+      "mu_l1_residual": 9.689252001759674e-12,
+      "reset": "sculpt",
+      "rho_star": 1.4029388270294287,
+      "rvi_span": 8.106106896832443e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.3757,
+          "obs_rate": 0.13121,
+          "pred_rate": 0.34926
+        },
+        "2": {
+          "R": 1.0548,
+          "obs_rate": 0.42381,
+          "pred_rate": 0.40181
+        }
+      },
+      "sealed_state_mass": 0.1031056663428239,
+      "source": "free_non_o",
+      "states": 92070,
+      "stationary_dig_rate": 0.7127894535403815,
+      "vfit_skip_rate": 0.20526930900108017
+    },
+    {
+      "elapsed_s": 0.488,
+      "eta_star": 0.5252549815429011,
+      "expected_locks_100L": 190.38372507435673,
+      "iters": 74,
+      "k": 2,
+      "m": 2,
+      "mean_l1_before_dig": 4.260516930501399,
+      "mean_l1_before_sealed": 5.797668947953177,
+      "mu_l1_residual": 8.9210261351072e-12,
+      "reset": "blind",
+      "rho_star": 1.9038372507435675,
+      "rvi_span": 7.6361938994296e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.6085,
+          "obs_rate": 0.27048,
+          "pred_rate": 0.44452
+        },
+        "2": {
+          "R": 1.0406,
+          "obs_rate": 0.51327,
+          "pred_rate": 0.49327
+        }
+      },
+      "sealed_state_mass": 0.31803230904280766,
+      "source": "free_non_o",
+      "states": 92070,
+      "stationary_dig_rate": 0.5252549815947496,
+      "vfit_skip_rate": 0.22979491761916998
+    },
+    {
+      "elapsed_s": 0.509,
+      "eta_star": 0.6316928889257569,
+      "expected_locks_100L": 158.3047739702402,
+      "iters": 74,
+      "k": 2,
+      "m": 2,
+      "mean_l1_before_dig": 4.553400837424878,
+      "mean_l1_before_sealed": 6.997414522673155,
+      "mu_l1_residual": 9.85917761959244e-12,
+      "reset": "sculpt",
+      "rho_star": 1.583047739702402,
+      "rvi_span": 9.63824131616775e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.3109,
+          "obs_rate": 0.12227,
+          "pred_rate": 0.39325
+        },
+        "2": {
+          "R": 1.0537,
+          "obs_rate": 0.45993,
+          "pred_rate": 0.43651
+        }
+      },
+      "sealed_state_mass": 0.1133904896857363,
+      "source": "free_non_o",
+      "states": 92070,
+      "stationary_dig_rate": 0.631692888902651,
+      "vfit_skip_rate": 0.2875184829917539
+    },
+    {
+      "elapsed_s": 0.52,
+      "eta_star": 0.4130081215763646,
+      "expected_locks_100L": 242.12598923798683,
+      "iters": 77,
+      "k": 2,
+      "m": 3,
+      "mean_l1_before_dig": 5.137434810719188,
+      "mean_l1_before_sealed": 5.851498603466811,
+      "mu_l1_residual": 8.672242721354094e-12,
+      "reset": "blind",
+      "rho_star": 2.4212598923798683,
+      "rvi_span": 9.750067420100095e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.5715,
+          "obs_rate": 0.26146,
+          "pred_rate": 0.4575
+        },
+        "2": {
+          "R": 1.0462,
+          "obs_rate": 0.51855,
+          "pred_rate": 0.49567
+        }
+      },
+      "sealed_state_mass": 0.3845462214998802,
+      "source": "free_non_o",
+      "states": 92070,
+      "stationary_dig_rate": 0.4130081214975327,
+      "vfit_skip_rate": 0.3289372233541014
+    },
+    {
+      "elapsed_s": 0.53,
+      "eta_star": 0.5654193532740259,
+      "expected_locks_100L": 176.85988182214874,
+      "iters": 68,
+      "k": 2,
+      "m": 3,
+      "mean_l1_before_dig": 4.890771522869605,
+      "mean_l1_before_sealed": 7.534157362147136,
+      "mu_l1_residual": 9.977430141036288e-12,
+      "reset": "sculpt",
+      "rho_star": 1.7685988182214876,
+      "rvi_span": 8.794813766144216e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.5953,
+          "obs_rate": 0.3212,
+          "pred_rate": 0.53952
+        },
+        "2": {
+          "R": 1.0324,
+          "obs_rate": 0.59853,
+          "pred_rate": 0.57973
+        }
+      },
+      "sealed_state_mass": 0.24789759686052118,
+      "source": "free_non_o",
+      "states": 92070,
+      "stationary_dig_rate": 0.5654193532421216,
+      "vfit_skip_rate": 0.24821493604876615
+    },
+    {
+      "elapsed_s": 0.636,
+      "eta_star": 0.3224020876377589,
+      "expected_locks_100L": 310.1716888147354,
+      "iters": 88,
+      "k": 2,
+      "m": 4,
+      "mean_l1_before_dig": 5.64735665123073,
+      "mean_l1_before_sealed": 6.497443135446818,
+      "mu_l1_residual": 7.99037434707719e-12,
+      "reset": "blind",
+      "rho_star": 3.101716888147354,
+      "rvi_span": 8.366272119531004e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.7082,
+          "obs_rate": 0.39983,
+          "pred_rate": 0.56455
+        },
+        "2": {
+          "R": 1.0325,
+          "obs_rate": 0.61732,
+          "pred_rate": 0.59788
+        }
+      },
+      "sealed_state_mass": 0.5254089567047963,
+      "source": "free_non_o",
+      "states": 92070,
+      "stationary_dig_rate": 0.3224020875347672,
+      "vfit_skip_rate": 0.3206738894685767
+    },
+    {
+      "elapsed_s": 0.452,
+      "eta_star": 0.515717913719008,
+      "expected_locks_100L": 193.90445307371192,
+      "iters": 62,
+      "k": 2,
+      "m": 4,
+      "mean_l1_before_dig": 5.823353951222745,
+      "mean_l1_before_sealed": 7.941585968170137,
+      "mu_l1_residual": 8.841862093413966e-12,
+      "reset": "sculpt",
+      "rho_star": 1.9390445307371191,
+      "rvi_span": 8.192229117298666e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.4973,
+          "obs_rate": 0.2931,
+          "pred_rate": 0.58936
+        },
+        "2": {
+          "R": 1.0336,
+          "obs_rate": 0.63927,
+          "pred_rate": 0.61852
+        }
+      },
+      "sealed_state_mass": 0.20305081611888678,
+      "source": "free_non_o",
+      "states": 92070,
+      "stationary_dig_rate": 0.5157179136587023,
+      "vfit_skip_rate": 0.3528848211535355
+    },
+    {
+      "elapsed_s": 0.675,
+      "eta_star": 0.2509511519424783,
+      "expected_locks_100L": 398.48392496290063,
+      "iters": 103,
+      "k": 2,
+      "m": 5,
+      "mean_l1_before_dig": 6.535950751898658,
+      "mean_l1_before_sealed": 6.943281055667286,
+      "mu_l1_residual": 9.810683731622798e-12,
+      "reset": "blind",
+      "rho_star": 3.9848392496290064,
+      "rvi_span": 9.34970323385187e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.7314,
+          "obs_rate": 0.46971,
+          "pred_rate": 0.64217
+        },
+        "2": {
+          "R": 1.0301,
+          "obs_rate": 0.68517,
+          "pred_rate": 0.66515
+        }
+      },
+      "sealed_state_mass": 0.5859749303171027,
+      "source": "free_non_o",
+      "states": 92070,
+      "stationary_dig_rate": 0.2509511517844009,
+      "vfit_skip_rate": 0.3938745014242725
+    },
+    {
+      "elapsed_s": 0.343,
+      "eta_star": 0.4854967596614661,
+      "expected_locks_100L": 205.97459820273443,
+      "iters": 52,
+      "k": 2,
+      "m": 5,
+      "mean_l1_before_dig": 6.794327992450221,
+      "mean_l1_before_sealed": 8.409574312937677,
+      "mu_l1_residual": 8.234118458362639e-12,
+      "reset": "sculpt",
+      "rho_star": 2.0597459820273443,
+      "rvi_span": 7.291056647318328e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.3387,
+          "obs_rate": 0.21193,
+          "pred_rate": 0.62578
+        },
+        "2": {
+          "R": 1.0309,
+          "obs_rate": 0.66465,
+          "pred_rate": 0.64473
+        }
+      },
+      "sealed_state_mass": 0.11524646314365486,
+      "source": "free_non_o",
+      "states": 92070,
+      "stationary_dig_rate": 0.4854967597646037,
+      "vfit_skip_rate": 0.45126327328441035
+    },
+    {
+      "elapsed_s": 0.465,
+      "eta_star": 0.4711990893176458,
+      "expected_locks_100L": 212.22451882242024,
+      "iters": 126,
+      "k": 1,
+      "m": 0,
+      "mean_l1_before_dig": 2.219009654804522,
+      "mean_l1_before_sealed": 6.8131682365580195,
+      "mu_l1_residual": 9.622983611514243e-12,
+      "reset": "blind",
+      "rho_star": 2.1222451882242024,
+      "rvi_span": 9.936386158315713e-10,
+      "seal_R": {
+        "1": {
+          "R": 1.0,
+          "obs_rate": 0.28958,
+          "pred_rate": 0.28958
+        }
+      },
+      "sealed_state_mass": 0.3743490712070806,
+      "source": "iid_7",
+      "states": 10230,
+      "stationary_dig_rate": 0.47119908921303877,
+      "vfit_skip_rate": 0.02233559367112408
+    },
+    {
+      "elapsed_s": 0.414,
+      "eta_star": 0.3930027912132681,
+      "expected_locks_100L": 254.4511190144034,
+      "iters": 88,
+      "k": 1,
+      "m": 1,
+      "mean_l1_before_dig": 2.8586486791112877,
+      "mean_l1_before_sealed": 6.520092823746257,
+      "mu_l1_residual": 9.478515702216322e-12,
+      "reset": "blind",
+      "rho_star": 2.544511190144034,
+      "rvi_span": 9.44353484300109e-10,
+      "seal_R": {
+        "1": {
+          "R": 1.0,
+          "obs_rate": 0.34874,
+          "pred_rate": 0.34874
+        }
+      },
+      "sealed_state_mass": 0.4599182758079038,
+      "source": "iid_7",
+      "states": 10230,
+      "stationary_dig_rate": 0.39300279131311716,
+      "vfit_skip_rate": 0.01341628990841844
+    },
+    {
+      "elapsed_s": 0.415,
+      "eta_star": 0.42144066236322,
+      "expected_locks_100L": 237.28132790806666,
+      "iters": 102,
+      "k": 1,
+      "m": 1,
+      "mean_l1_before_dig": 2.8839077640795336,
+      "mean_l1_before_sealed": 6.817121256933537,
+      "mu_l1_residual": 9.08435757985287e-12,
+      "reset": "sculpt",
+      "rho_star": 2.3728132790806664,
+      "rvi_span": 9.827403335549434e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.9919,
+          "obs_rate": 0.3487,
+          "pred_rate": 0.35156
+        }
+      },
+      "sealed_state_mass": 0.41879380905010966,
+      "source": "iid_7",
+      "states": 10230,
+      "stationary_dig_rate": 0.421440662300511,
+      "vfit_skip_rate": 0.017608096075112628
+    },
+    {
+      "elapsed_s": 0.327,
+      "eta_star": 0.3253099315697574,
+      "expected_locks_100L": 307.3991609092839,
+      "iters": 83,
+      "k": 1,
+      "m": 2,
+      "mean_l1_before_dig": 3.5385995000979027,
+      "mean_l1_before_sealed": 6.538886790987142,
+      "mu_l1_residual": 8.21070386979756e-12,
+      "reset": "blind",
+      "rho_star": 3.073991609092839,
+      "rvi_span": 9.740523942980417e-10,
+      "seal_R": {
+        "1": {
+          "R": 1.0,
+          "obs_rate": 0.41396,
+          "pred_rate": 0.41396
+        }
+      },
+      "sealed_state_mass": 0.5321901485182772,
+      "source": "iid_7",
+      "states": 10230,
+      "stationary_dig_rate": 0.3253099316114853,
+      "vfit_skip_rate": 0.01192139368019082
+    },
+    {
+      "elapsed_s": 0.352,
+      "eta_star": 0.38099179081010504,
+      "expected_locks_100L": 262.4728469539184,
+      "iters": 89,
+      "k": 1,
+      "m": 2,
+      "mean_l1_before_dig": 3.6543096858215836,
+      "mean_l1_before_sealed": 6.992006715500768,
+      "mu_l1_residual": 8.921717238768355e-12,
+      "reset": "sculpt",
+      "rho_star": 2.624728469539184,
+      "rvi_span": 9.782517018663839e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.9807,
+          "obs_rate": 0.41511,
+          "pred_rate": 0.42326
+        }
+      },
+      "sealed_state_mass": 0.4491373095386193,
+      "source": "iid_7",
+      "states": 10230,
+      "stationary_dig_rate": 0.3809917906708581,
+      "vfit_skip_rate": 0.01729625190665226
+    },
+    {
+      "elapsed_s": 0.326,
+      "eta_star": 0.26756381417703956,
+      "expected_locks_100L": 373.7426165327153,
+      "iters": 83,
+      "k": 1,
+      "m": 3,
+      "mean_l1_before_dig": 4.2620338158360696,
+      "mean_l1_before_sealed": 6.695101471732601,
+      "mu_l1_residual": 8.418762456539625e-12,
+      "reset": "blind",
+      "rho_star": 3.7374261653271534,
+      "rvi_span": 9.45819422781824e-10,
+      "seal_R": {
+        "1": {
+          "R": 1.0,
+          "obs_rate": 0.48623,
+          "pred_rate": 0.48623
+        }
+      },
+      "sealed_state_mass": 0.5950478413946925,
+      "source": "iid_7",
+      "states": 10230,
+      "stationary_dig_rate": 0.2675638141738226,
+      "vfit_skip_rate": 0.008816374244402356
+    },
+    {
+      "elapsed_s": 0.341,
+      "eta_star": 0.3495640646291448,
+      "expected_locks_100L": 286.0705951170661,
+      "iters": 79,
+      "k": 1,
+      "m": 3,
+      "mean_l1_before_dig": 4.45365917371614,
+      "mean_l1_before_sealed": 7.264653004881358,
+      "mu_l1_residual": 9.002488012782535e-12,
+      "reset": "sculpt",
+      "rho_star": 2.8607059511706607,
+      "rvi_span": 9.76960068399535e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.9659,
+          "obs_rate": 0.48283,
+          "pred_rate": 0.49989
+        }
+      },
+      "sealed_state_mass": 0.46522231610158044,
+      "source": "iid_7",
+      "states": 10230,
+      "stationary_dig_rate": 0.3495640647517287,
+      "vfit_skip_rate": 0.02021358334074844
+    },
+    {
+      "elapsed_s": 0.375,
+      "eta_star": 0.2186354728779316,
+      "expected_locks_100L": 457.38232082692235,
+      "iters": 89,
+      "k": 1,
+      "m": 4,
+      "mean_l1_before_dig": 5.029477933067757,
+      "mean_l1_before_sealed": 6.977728419779585,
+      "mu_l1_residual": 9.380660472814849e-12,
+      "reset": "blind",
+      "rho_star": 4.573823208269224,
+      "rvi_span": 8.830034481377425e-10,
+      "seal_R": {
+        "1": {
+          "R": 1.0,
+          "obs_rate": 0.56097,
+          "pred_rate": 0.56097
+        }
+      },
+      "sealed_state_mass": 0.6491297184598136,
+      "source": "iid_7",
+      "states": 10230,
+      "stationary_dig_rate": 0.21863547277531659,
+      "vfit_skip_rate": 0.005444566150141902
+    },
+    {
+      "elapsed_s": 0.286,
+      "eta_star": 0.3272623990979332,
+      "expected_locks_100L": 305.5651986773923,
+      "iters": 67,
+      "k": 1,
+      "m": 4,
+      "mean_l1_before_dig": 5.294086053782903,
+      "mean_l1_before_sealed": 7.57709266063482,
+      "mu_l1_residual": 8.395047383935608e-12,
+      "reset": "sculpt",
+      "rho_star": 3.0556519867739227,
+      "rvi_span": 8.677008001001241e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.9428,
+          "obs_rate": 0.5455,
+          "pred_rate": 0.57862
+        }
+      },
+      "sealed_state_mass": 0.46738943242134534,
+      "source": "iid_7",
+      "states": 10230,
+      "stationary_dig_rate": 0.32726239922409683,
+      "vfit_skip_rate": 0.01994390922466504
+    },
+    {
+      "elapsed_s": 0.419,
+      "eta_star": 0.1774588666623349,
+      "expected_locks_100L": 563.5108680721936,
+      "iters": 100,
+      "k": 1,
+      "m": 5,
+      "mean_l1_before_dig": 5.8321055563200055,
+      "mean_l1_before_sealed": 7.285725419577912,
+      "mu_l1_residual": 8.255436637842183e-12,
+      "reset": "blind",
+      "rho_star": 5.635108680721936,
+      "rvi_span": 8.702052411990735e-10,
+      "seal_R": {
+        "1": {
+          "R": 1.0,
+          "obs_rate": 0.63812,
+          "pred_rate": 0.63812
+        }
+      },
+      "sealed_state_mass": 0.6959713232979993,
+      "source": "iid_7",
+      "states": 10230,
+      "stationary_dig_rate": 0.17745886645910158,
+      "vfit_skip_rate": 0.0019563552073735163
+    },
+    {
+      "elapsed_s": 0.267,
+      "eta_star": 0.3150868617902932,
+      "expected_locks_100L": 317.3728013659777,
+      "iters": 53,
+      "k": 1,
+      "m": 5,
+      "mean_l1_before_dig": 6.126600113357317,
+      "mean_l1_before_sealed": 7.937663891124438,
+      "mu_l1_residual": 7.167517011930485e-12,
+      "reset": "sculpt",
+      "rho_star": 3.173728013659777,
+      "rvi_span": 8.82246498079553e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.9088,
+          "obs_rate": 0.59681,
+          "pred_rate": 0.65673
+        }
+      },
+      "sealed_state_mass": 0.45078395889597567,
+      "source": "iid_7",
+      "states": 10230,
+      "stationary_dig_rate": 0.3150868616981822,
+      "vfit_skip_rate": 0.020440710284073564
+    },
+    {
+      "elapsed_s": 3.332,
+      "eta_star": 0.50952019052107,
+      "expected_locks_100L": 196.2630762438152,
+      "iters": 122,
+      "k": 2,
+      "m": 0,
+      "mean_l1_before_dig": 2.94036959445558,
+      "mean_l1_before_sealed": 7.684371610205483,
+      "mu_l1_residual": 9.000929329726323e-12,
+      "reset": "blind",
+      "rho_star": 1.9626307624381518,
+      "rvi_span": 9.485944252318745e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.6248,
+          "obs_rate": 0.21867,
+          "pred_rate": 0.35001
+        },
+        "2": {
+          "R": 1.0362,
+          "obs_rate": 0.43604,
+          "pred_rate": 0.42081
+        }
+      },
+      "sealed_state_mass": 0.21707185563377562,
+      "source": "iid_7",
+      "states": 92070,
+      "stationary_dig_rate": 0.5095201904336127,
+      "vfit_skip_rate": 0.13592452444569833
+    },
+    {
+      "elapsed_s": 2.274,
+      "eta_star": 0.42646241237707083,
+      "expected_locks_100L": 234.48725397065402,
+      "iters": 87,
+      "k": 2,
+      "m": 1,
+      "mean_l1_before_dig": 3.67352543656921,
+      "mean_l1_before_sealed": 7.030341734020112,
+      "mu_l1_residual": 7.545767286375907e-12,
+      "reset": "blind",
+      "rho_star": 2.3448725397065404,
+      "rvi_span": 9.456333494028968e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.6801,
+          "obs_rate": 0.28433,
+          "pred_rate": 0.41806
+        },
+        "2": {
+          "R": 1.0323,
+          "obs_rate": 0.4954,
+          "pred_rate": 0.47988
+        }
+      },
+      "sealed_state_mass": 0.30586816124549293,
+      "source": "iid_7",
+      "states": 92070,
+      "stationary_dig_rate": 0.42646241239280536,
+      "vfit_skip_rate": 0.15456659423967498
+    },
+    {
+      "elapsed_s": 2.445,
+      "eta_star": 0.4576636008331445,
+      "expected_locks_100L": 218.50109953677114,
+      "iters": 90,
+      "k": 2,
+      "m": 1,
+      "mean_l1_before_dig": 3.7298446884226837,
+      "mean_l1_before_sealed": 7.652123639395244,
+      "mu_l1_residual": 7.86629676677345e-12,
+      "reset": "sculpt",
+      "rho_star": 2.1850109953677115,
+      "rvi_span": 9.862999306164966e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.6599,
+          "obs_rate": 0.2805,
+          "pred_rate": 0.42509
+        },
+        "2": {
+          "R": 1.0329,
+          "obs_rate": 0.50202,
+          "pred_rate": 0.48603
+        }
+      },
+      "sealed_state_mass": 0.25485990240854073,
+      "source": "iid_7",
+      "states": 92070,
+      "stationary_dig_rate": 0.4576636008257005,
+      "vfit_skip_rate": 0.15567927266267786
+    },
+    {
+      "elapsed_s": 2.221,
+      "eta_star": 0.3544650049247633,
+      "expected_locks_100L": 282.115296603752,
+      "iters": 87,
+      "k": 2,
+      "m": 2,
+      "mean_l1_before_dig": 4.406026893810393,
+      "mean_l1_before_sealed": 6.839143427189715,
+      "mu_l1_residual": 9.256162145408623e-12,
+      "reset": "blind",
+      "rho_star": 2.82115296603752,
+      "rvi_span": 9.076415175002239e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.7086,
+          "obs_rate": 0.33903,
+          "pred_rate": 0.47845
+        },
+        "2": {
+          "R": 1.0304,
+          "obs_rate": 0.54777,
+          "pred_rate": 0.53162
+        }
+      },
+      "sealed_state_mass": 0.37698531196945956,
+      "source": "iid_7",
+      "states": 92070,
+      "stationary_dig_rate": 0.35446500488695265,
+      "vfit_skip_rate": 0.18085991175651697
+    },
+    {
+      "elapsed_s": 2.0,
+      "eta_star": 0.41526990252333473,
+      "expected_locks_100L": 240.80724221130095,
+      "iters": 75,
+      "k": 2,
+      "m": 2,
+      "mean_l1_before_dig": 4.5061702954559095,
+      "mean_l1_before_sealed": 7.730557858409374,
+      "mu_l1_residual": 9.115838373937185e-12,
+      "reset": "sculpt",
+      "rho_star": 2.4080724221130096,
+      "rvi_span": 8.164329212689836e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.6731,
+          "obs_rate": 0.33362,
+          "pred_rate": 0.49563
+        },
+        "2": {
+          "R": 1.0303,
+          "obs_rate": 0.5636,
+          "pred_rate": 0.54704
+        }
+      },
+      "sealed_state_mass": 0.2759462327129646,
+      "source": "iid_7",
+      "states": 92070,
+      "stationary_dig_rate": 0.4152699023808528,
+      "vfit_skip_rate": 0.17631797525001847
+    },
+    {
+      "elapsed_s": 2.39,
+      "eta_star": 0.29189717860441644,
+      "expected_locks_100L": 342.5863877071643,
+      "iters": 92,
+      "k": 2,
+      "m": 3,
+      "mean_l1_before_dig": 5.0650039560883435,
+      "mean_l1_before_sealed": 6.844136613875009,
+      "mu_l1_residual": 9.532043909641548e-12,
+      "reset": "blind",
+      "rho_star": 3.425863877071643,
+      "rvi_span": 8.360268033413831e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.7458,
+          "obs_rate": 0.4062,
+          "pred_rate": 0.54467
+        },
+        "2": {
+          "R": 1.0272,
+          "obs_rate": 0.60591,
+          "pred_rate": 0.58988
+        }
+      },
+      "sealed_state_mass": 0.4553201637688451,
+      "source": "iid_7",
+      "states": 92070,
+      "stationary_dig_rate": 0.29189717842014373,
+      "vfit_skip_rate": 0.1947588116476179
+    },
+    {
+      "elapsed_s": 1.827,
+      "eta_star": 0.3812762652418421,
+      "expected_locks_100L": 262.27701306445175,
+      "iters": 65,
+      "k": 2,
+      "m": 3,
+      "mean_l1_before_dig": 5.220202510016109,
+      "mean_l1_before_sealed": 7.837593739277335,
+      "mu_l1_residual": 8.89085928227296e-12,
+      "reset": "sculpt",
+      "rho_star": 2.622770130644518,
+      "rvi_span": 9.089051733468523e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.6853,
+          "obs_rate": 0.38475,
+          "pred_rate": 0.56146
+        },
+        "2": {
+          "R": 1.0268,
+          "obs_rate": 0.62032,
+          "pred_rate": 0.60412
+        }
+      },
+      "sealed_state_mass": 0.29378551566061695,
+      "source": "iid_7",
+      "states": 92070,
+      "stationary_dig_rate": 0.3812762653008841,
+      "vfit_skip_rate": 0.18812586922055555
+    },
+    {
+      "elapsed_s": 2.881,
+      "eta_star": 0.23795816302714168,
+      "expected_locks_100L": 420.2419397085106,
+      "iters": 104,
+      "k": 2,
+      "m": 4,
+      "mean_l1_before_dig": 5.773417659555484,
+      "mean_l1_before_sealed": 7.062286243975282,
+      "mu_l1_residual": 9.278048676673552e-12,
+      "reset": "blind",
+      "rho_star": 4.202419397085106,
+      "rvi_span": 9.589427030221032e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.7779,
+          "obs_rate": 0.47829,
+          "pred_rate": 0.61486
+        },
+        "2": {
+          "R": 1.0243,
+          "obs_rate": 0.66733,
+          "pred_rate": 0.6515
+        }
+      },
+      "sealed_state_mass": 0.5262287449214131,
+      "source": "iid_7",
+      "states": 92070,
+      "stationary_dig_rate": 0.2379581627151056,
+      "vfit_skip_rate": 0.20866566671114267
+    },
+    {
+      "elapsed_s": 1.608,
+      "eta_star": 0.3555966449284711,
+      "expected_locks_100L": 281.2175014196638,
+      "iters": 57,
+      "k": 2,
+      "m": 4,
+      "mean_l1_before_dig": 5.944057910591348,
+      "mean_l1_before_sealed": 8.043454796541718,
+      "mu_l1_residual": 7.359277608164708e-12,
+      "reset": "sculpt",
+      "rho_star": 2.812175014196638,
+      "rvi_span": 7.596905327034165e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.6806,
+          "obs_rate": 0.42631,
+          "pred_rate": 0.62639
+        },
+        "2": {
+          "R": 1.0238,
+          "obs_rate": 0.67609,
+          "pred_rate": 0.66036
+        }
+      },
+      "sealed_state_mass": 0.2938297437035269,
+      "source": "iid_7",
+      "states": 92070,
+      "stationary_dig_rate": 0.3555966449151135,
+      "vfit_skip_rate": 0.20391797104616077
+    },
+    {
+      "elapsed_s": 3.381,
+      "eta_star": 0.19190876974748305,
+      "expected_locks_100L": 521.0809288787676,
+      "iters": 122,
+      "k": 2,
+      "m": 5,
+      "mean_l1_before_dig": 6.461538428269167,
+      "mean_l1_before_sealed": 7.305473236939548,
+      "mu_l1_residual": 9.314726943095337e-12,
+      "reset": "blind",
+      "rho_star": 5.210809288787676,
+      "rvi_span": 8.773066717537858e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.8143,
+          "obs_rate": 0.55327,
+          "pred_rate": 0.67947
+        },
+        "2": {
+          "R": 1.0207,
+          "obs_rate": 0.72266,
+          "pred_rate": 0.708
+        }
+      },
+      "sealed_state_mass": 0.5999911450157533,
+      "source": "iid_7",
+      "states": 92070,
+      "stationary_dig_rate": 0.1919087694386994,
+      "vfit_skip_rate": 0.1997562320860625
+    },
+    {
+      "elapsed_s": 1.467,
+      "eta_star": 0.33873679334981854,
+      "expected_locks_100L": 295.2144613848561,
+      "iters": 52,
+      "k": 2,
+      "m": 5,
+      "mean_l1_before_dig": 6.583652882083892,
+      "mean_l1_before_sealed": 8.224581789876604,
+      "mu_l1_residual": 9.108882817177287e-12,
+      "reset": "sculpt",
+      "rho_star": 2.9521446138485614,
+      "rvi_span": 8.222779679378789e-10,
+      "seal_R": {
+        "1": {
+          "R": 0.6873,
+          "obs_rate": 0.47104,
+          "pred_rate": 0.68532
+        },
+        "2": {
+          "R": 1.0185,
+          "obs_rate": 0.72508,
+          "pred_rate": 0.71194
+        }
+      },
+      "sealed_state_mass": 0.300063285788326,
+      "source": "iid_7",
+      "states": 92070,
+      "stationary_dig_rate": 0.3387367931389745,
+      "vfit_skip_rate": 0.19053481865376312
+    }
+  ],
+  "axis2_free_non_o_k4": {
+    "elapsed_s": 30.649,
+    "eta_star": 0.8843265935234808,
+    "expected_locks_100L": 113.0803944293515,
+    "iters": 82,
+    "k": 4,
+    "m": 0,
+    "mean_l1_before_dig": 3.6461178830855454,
+    "mean_l1_before_sealed": 6.545037082682234,
+    "mu_l1_residual": 9.920351186292175e-12,
+    "reset": "blind",
+    "rho_star": 1.130803944293515,
+    "rvi_span": 8.211162416671414e-9,
+    "seal_R": {
+      "1": {
+        "R": 0.0556,
+        "obs_rate": 0.01697,
+        "pred_rate": 0.30521
+      },
+      "2": {
+        "R": 0.6679,
+        "obs_rate": 0.2412,
+        "pred_rate": 0.36113
+      },
+      "3": {
+        "R": 0.8812,
+        "obs_rate": 0.31228,
+        "pred_rate": 0.35438
+      },
+      "4": {
+        "R": 1.0136,
+        "obs_rate": 0.36003,
+        "pred_rate": 0.35521
+      }
+    },
+    "sealed_state_mass": 0.015801278578910248,
+    "source": "free_non_o",
+    "states": 7457670,
+    "stationary_dig_rate": 0.8843265949959942,
+    "vfit_skip_rate": 0.10147557017840679
+  },
+  "model": "Carryover-Reset single-layer L1 average-cost MDP (idealized, NOT a lower bound on full game)"
+}
