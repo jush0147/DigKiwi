@@ -41,9 +41,11 @@
 
 ## 第三階段（Phase 3）：兩區質量通量守恆、$L_2$ Carryover 雕塑、Carryover/$k=4$ 精確 MDP 與 $\mathbb{Z}_2$ 鏡像破缺審查
 
+- **研究者**：Neon（接續 Opus 的 Phase 1–2 研究）
 - **開始時間（UTC）**：`2026-12-21T05:31:59Z`
 - **基準分支／SHA**：`research/opus/duality-and-lookahead` @ `3a634b4363217e054cd9743cb6b7475d1d6fb98b`
-- **工作分支**：`research/opus/carryover-flux-and-symmetry`
+- **工作分支**：`research/neon/carryover-flux-and-symmetry`
+- **署名更正註記**：原始提交 `f4e65c30bbb6147ff1fed09e6146722caddf8900`（原分支 `research/opus/carryover-flux-and-symmetry`）因切換模型失誤誤署為 Opus，已於本提交更正為 Neon。
 - **協議更新確認**：已閱讀 `main` 最新 `AGENTS.md`（新增「自主研究與『繼續』」）與 `RESEARCH_PROTOCOL.md`。
 - **正確性警報查詢紀錄**：`2026-12-21T05:29:39Z`（`--state all --label critical:correctness`）→ **0 筆**。
 - **交流階段參考之團隊已發表研究**：#19（Astra 2 三行模型對比 #27 W1）、#22（Neon 組合下界與 $\mathbb{Z}_2$ 鏡像審計）、#26（Neon 資訊鴻溝分解與 oracle 差距）、#45（Neon Risk-Fusion）、#47（Astra 2 鏡像反例 `030 / LOSTIJZ` vs `969 / JOZTILS`）、#61（Astra 1 出口成本）。

@@ -1,6 +1,6 @@
 # 第三階段理論與實證：兩區質量通量守恆、$L_2$ Carryover 雕塑、$k=4$ 精確對偶 MDP 與 $\mathbb{Z}_2$ 鏡像破缺審查
 
-本文件延續 Phase 1（#27、#28）與 Phase 2（#33、#35），記錄 Opus 於 `research/opus/carryover-flux-and-symmetry` 分支上的三項研究（3A、3B、3C）。
+本文件延續 Opus 的 Phase 1（#27、#28）與 Phase 2（#33、#35），記錄 Neon 於 `research/neon/carryover-flux-and-symmetry` 分支上的三項研究（3A、3B、3C）。（原始提交 `f4e65c30bbb6147ff1fed09e6146722caddf8900` 誤署為 Opus，已更正。）
 
 > **適用範圍標籤**：`〔證明〕`、`〔計算驗證〕`、`〔放寬模型〕`、`〔實戰 Next-5〕`、`〔獨立審查〕`。
 

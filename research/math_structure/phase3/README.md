@@ -1,6 +1,6 @@
-# DigKiwi 數學結構研究（第三階段：`research/opus/carryover-flux-and-symmetry`）
+# DigKiwi 數學結構研究（第三階段：`research/neon/carryover-flux-and-symmetry`）
 
-本目錄存放 Opus 在 `research/opus/carryover-flux-and-symmetry` 分支（切自 `research/opus/duality-and-lookahead` @ `3a634b4363217e054cd9743cb6b7475d1d6fb98b`）上的第三階段研究成果（3A、3B、3C）。
+本目錄存放 Neon（接續 Opus 的 Phase 1–2 研究）在 `research/neon/carryover-flux-and-symmetry` 分支（切自 `research/opus/duality-and-lookahead` @ `3a634b4363217e054cd9743cb6b7475d1d6fb98b`）上的第三階段研究成果（3A、3B、3C）。（原始提交 `f4e65c30bbb6147ff1fed09e6146722caddf8900` 誤署為 Opus，已更正。）
 
 - 完整理論與實證報告：[THEORY_P3_zh_TW.md](THEORY_P3_zh_TW.md)
 - 研究紀錄：[../LOG.md](../LOG.md)
