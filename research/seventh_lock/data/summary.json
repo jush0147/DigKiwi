@@ -1,0 +1,122 @@
+{
+  "total": 3888000,
+  "at_most_six": 3874092,
+  "worst_seven": 12060,
+  "worst_eight": 1848,
+  "frontier": [
+    [
+      0,
+      0,
+      284
+    ],
+    [
+      2,
+      0,
+      62
+    ],
+    [
+      2,
+      1,
+      28
+    ],
+    [
+      2,
+      2,
+      122
+    ],
+    [
+      4,
+      0,
+      132
+    ],
+    [
+      4,
+      1,
+      26
+    ],
+    [
+      4,
+      2,
+      66
+    ],
+    [
+      4,
+      4,
+      402
+    ],
+    [
+      5,
+      1,
+      6
+    ],
+    [
+      5,
+      2,
+      66
+    ],
+    [
+      5,
+      4,
+      118
+    ],
+    [
+      5,
+      5,
+      536
+    ]
+  ],
+  "late_hits": 6558,
+  "safe_hits": 5328,
+  "conflict": 504,
+  "complete_loss": 194,
+  "score_asymmetry": [
+    [
+      "JOTIZLS",
+      "IJTZ",
+      4,
+      "LOTISJZ",
+      "IJLST",
+      4
+    ],
+    [
+      "JTOIZLS",
+      "IJTZ",
+      4,
+      "LTOISJZ",
+      "IJLST",
+      4
+    ],
+    [
+      "OJTIZLS",
+      "IJTZ",
+      4,
+      "OLTISJZ",
+      "IJLST",
+      4
+    ],
+    [
+      "OTJIZLS",
+      "IJTZ",
+      4,
+      "OTLISJZ",
+      "IJLST",
+      4
+    ],
+    [
+      "TJOIZLS",
+      "IJTZ",
+      4,
+      "TLOISJZ",
+      "IJLST",
+      4
+    ],
+    [
+      "TOJIZLS",
+      "IJTZ",
+      4,
+      "TOLISJZ",
+      "IJLST",
+      4
+    ]
+  ]
+}

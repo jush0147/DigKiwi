@@ -1,0 +1,6 @@
+IJ rows 1 orders 31 possible 13 example OSTLOZ states 725
+IJ rows 2 orders 31 possible 2 example OSTZOL states 5501
+IJ rows 3 orders 31 possible 0 example - states 47607
+IS rows 1 orders 31 possible 15 example JOTLOZ states 178
+IS rows 2 orders 31 possible 2 example JOTZOL states 7988
+IS rows 3 orders 31 possible 0 example - states 135649
