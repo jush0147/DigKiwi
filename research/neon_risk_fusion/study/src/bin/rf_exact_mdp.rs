@@ -940,18 +940,20 @@ fn choose_action_rf(
         return mv;
     }
 
-    // Generate worlds
+    // Generate worlds (length == horizon so terminal dig at depth = horizon - 1 has a hole index)
     let mut worlds: Vec<Vec<(usize, usize)>> = Vec::new();
     if horizon == 2 {
-        // Exact enumeration of all 7 * (w - 1) = 21 1-step outcomes! Zero MC variance!
+        // Exact enumeration of all 7 * (w - 1) * (w - 1) = 63 2-step outcomes (zero MC variance!)
         for ncur in 0..7 {
-            for r_nh in 0..(w - 1) {
-                worlds.push(vec![(ncur, r_nh)]);
+            for r_nh0 in 0..(w - 1) {
+                for r_nh1 in 0..(w - 1) {
+                    worlds.push(vec![(ncur, r_nh0), (0, r_nh1)]);
+                }
             }
         }
     } else {
         for _ in 0..16 {
-            let seq: Vec<(usize, usize)> = (0..(horizon - 1))
+            let seq: Vec<(usize, usize)> = (0..horizon)
                 .map(|_| (rng.gen_usize(7), rng.gen_usize(w - 1)))
                 .collect();
             worlds.push(seq);
