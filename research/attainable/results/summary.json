@@ -1,0 +1,72 @@
+{
+  "direct": {
+    "cases": 450,
+    "both_positive": 156,
+    "a_only_gap": 3,
+    "b_only_gap": 23,
+    "tradeoff": 87,
+    "solo": 25,
+    "geometry": 83,
+    "information": 24,
+    "pure": 0,
+    "unsupported": 7,
+    "points": 863,
+    "max_points": 19,
+    "total_gap": 458,
+    "total_solo": 50,
+    "total_geometry": 442,
+    "total_information": 66
+  },
+  "outer": {
+    "cases": 450,
+    "both_positive": 208,
+    "a_only_gap": 4,
+    "b_only_gap": 48,
+    "tradeoff": 112,
+    "solo": 50,
+    "geometry": 108,
+    "information": 47,
+    "pure": 3,
+    "unsupported": 12,
+    "points": 1022,
+    "max_points": 16,
+    "total_gap": 610,
+    "total_solo": 130,
+    "total_geometry": 607,
+    "total_information": 133
+  },
+  "exact_frontiers": 274,
+  "different_bounds": 176,
+  "exact_positive": 94,
+  "exact_points": 421,
+  "exact_tradeoffs": 35,
+  "exact_unsupported": [
+    {
+      "game": 4,
+      "locked": 17,
+      "pairs": [
+        [
+          19,
+          9
+        ]
+      ]
+    },
+    {
+      "game": 5,
+      "locked": 94,
+      "pairs": [
+        [
+          11,
+          12
+        ],
+        [
+          10,
+          13
+        ]
+      ]
+    }
+  ],
+  "certified_conflict": 60,
+  "certified_compatible": 239,
+  "unresolved": 151
+}

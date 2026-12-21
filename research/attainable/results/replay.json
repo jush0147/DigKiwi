@@ -1,0 +1,33 @@
+{
+  "direct": {
+    "trees": 863,
+    "paths": 20712,
+    "locks": 125339,
+    "keys": 572678,
+    "softDrops": 0,
+    "maxKeys": 8
+  },
+  "cover": {
+    "trees": 25,
+    "paths": 499,
+    "locks": 4958,
+    "keys": 23586,
+    "softDrops": 361,
+    "maxKeys": 9
+  },
+  "witness": {
+    "trees": 211,
+    "paths": 211,
+    "locks": 2088,
+    "keys": 10231,
+    "softDrops": 256,
+    "maxKeys": 10
+  },
+  "second_engine": {
+    "cases": 450,
+    "paths": 21422,
+    "locks": 132385,
+    "keys": 606495,
+    "mismatch": 0
+  }
+}
