@@ -1,0 +1,64 @@
+{
+  "n_games": 64,
+  "finishes": 64,
+  "total_locks_none": 11859,
+  "mean_pieces_none": 185.2969,
+  "none": {
+    "mean_ms_per_game": 7440.5,
+    "median_game_p50_ms": 35.789,
+    "median_game_p99_ms": 114.189
+  },
+  "world_d1": {
+    "mean_ms_per_game": 7161.73,
+    "delta_ms_vs_none": -278.78,
+    "ci95_delta_ms": [
+      -321.51,
+      -235.46
+    ],
+    "mean_pct_vs_none": -3.714,
+    "ci95_pct": [
+      -4.262,
+      -3.162
+    ],
+    "faster_games": 62,
+    "exact_match_games": 64,
+    "divergent_games": [],
+    "mean_piece_diff": 0,
+    "d1_hit_rate_pct": 19.1,
+    "median_game_p50_ms": 34.411,
+    "median_game_p99_ms": 113.791
+  },
+  "split_d1": {
+    "mean_ms_per_game": 6903.37,
+    "delta_ms_vs_none": -537.14,
+    "ci95_delta_ms": [
+      -589.46,
+      -487.98
+    ],
+    "mean_pct_vs_none": -7.178,
+    "ci95_pct": [
+      -7.824,
+      -6.556
+    ],
+    "faster_games": 64,
+    "exact_match_games": 62,
+    "divergent_games": [
+      [
+        7,
+        "9456060711197790214",
+        161,
+        0
+      ],
+      [
+        20,
+        "5014388909481430247",
+        142,
+        -1
+      ]
+    ],
+    "mean_piece_diff": -0.0156,
+    "d1_hit_rate_pct": 67.02,
+    "median_game_p50_ms": 32.76,
+    "median_game_p99_ms": 106.764
+  }
+}
