@@ -1,0 +1,16 @@
+played across two refills game 1 locks 43 to 47 last pair 15 57
+five-lock witness game 1 start 43
+games 420 locks 97537 pairs 97117 events 19823 double_attempts 235777
+pattern 1 starts 16413 follows 13015 kept 16413 15378 13765 12389 4140
+pattern 2 starts 3410 follows 3034 kept 3410 3378 2879 2296 695
+double_origin_winner 273 also_played 243
+age crossed selected at_event played old_prefix old_child_retained
+1 0 11097 0 8898 10980 10730
+1 1 1088 1088 913 1073 974
+1 2 0 0 0 0 0
+2 0 5015 0 4019 4837 4655
+2 1 1837 1100 1504 1739 1605
+2 2 0 0 0 0 0
+3 0 20659 0 16167 20004 6232
+3 1 20313 6294 16020 19116 5916
+3 2 987 987 791 933 280

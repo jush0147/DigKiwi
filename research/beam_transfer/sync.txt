@@ -1,0 +1,5 @@
+double game 1 locks 43 to 46 garbage 8 9 8 9 attempts 102
+reopened game 4 lock 23 layer 1 old_top 4 next 8 dig_edges 1
+games 420 locks 97537 parents 20455089 equal_mass_pairs 461630061
+matches 7555029 reopened 2489 with_dig 304 dig_edges 388
+events 19823 distance_2 3410 double_used 1568 games_with_double 406 double_attempts 235777
