@@ -1,0 +1,16 @@
+[workspace]
+
+[package]
+name = "neon-pairwise-nnue"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+block-stacker = { path = "../../../block-stacker", features = ["conditional-evaluation"] }
+blockfish = { path = "../../../blockfish-engine", features = ["decision", "block-stacker", "flux"] }
+serde = { version = "1.0.118", features = ["derive"] }
+serde_json = "1.0.60"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

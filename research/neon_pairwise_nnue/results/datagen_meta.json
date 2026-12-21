@@ -1,0 +1,13 @@
+{
+  "dev_games": 80,
+  "dev_samples": 100359,
+  "dev_groups": 13015,
+  "dev_wall_s": 108.150088763,
+  "crn_boards": 200,
+  "crn_wall_s": 318.835090922,
+  "teacher_horizon": 10,
+  "teacher_worlds": 12,
+  "teacher_width": 80,
+  "crn_futures": 16,
+  "crn_horizon": 20
+}
