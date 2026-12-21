@@ -1,0 +1,140 @@
+{
+  "counts": {
+    "total": 3888000,
+    "legal_over6": 13908,
+    "ABA_7": 11796,
+    "ABA_6": 100968,
+    "ABA_5": 305924,
+    "sonic_gain": 114026,
+    "teleport_gain": 73990,
+    "legal3": 2712840,
+    "hard_over6_legal3": 156,
+    "ABA_4": 13312,
+    "legal_over6_ground3": 56
+  },
+  "ideal_rounded": {
+    "hard_over6_legal3": [
+      "67/2611200",
+      2.5658700980392158e-05
+    ],
+    "legal3": [
+      "792413/1109760",
+      0.7140399726066897
+    ],
+    "legal_over6": [
+      "173591/99878400",
+      0.0017380234364987824
+    ],
+    "legal_over6_ground3": [
+      "7/691200",
+      1.0127314814814815e-05
+    ],
+    "sonic_gain": [
+      "10644551/399513600",
+      0.026643776332019736
+    ],
+    "teleport_gain": [
+      "1535467/79902720",
+      0.019216705013296167
+    ]
+  },
+  "mirror_pairs": {
+    "7/6": 64,
+    "6/5": 270
+  },
+  "marginal": {
+    "legal": [
+      2712840,
+      531960,
+      477298,
+      151994,
+      13908
+    ],
+    "ground": [
+      2757744,
+      525808,
+      445896,
+      145896,
+      12656
+    ],
+    "straight": [
+      2678256,
+      508008,
+      482640,
+      196276,
+      22820
+    ]
+  },
+  "legal_ground_straight": {
+    "333": 2678256,
+    "334": 13304,
+    "335": 16036,
+    "336": 5088,
+    "337": 156,
+    "434": 17912,
+    "435": 6904,
+    "436": 3392,
+    "437": 120,
+    "444": 476792,
+    "445": 19276,
+    "446": 7336,
+    "447": 228,
+    "535": 9992,
+    "536": 5188,
+    "537": 736,
+    "545": 13112,
+    "546": 7204,
+    "547": 924,
+    "555": 417320,
+    "556": 21386,
+    "557": 1436,
+    "636": 436,
+    "637": 168,
+    "646": 680,
+    "647": 216,
+    "656": 5450,
+    "657": 304,
+    "666": 140116,
+    "667": 4624,
+    "737": 56,
+    "747": 40,
+    "767": 1156,
+    "777": 12656
+  },
+  "examples": {
+    "333": "13 IJLOSTZ 3 I>lllll!J>lll!L2! 3 3 -",
+    "334": "14 JLIOSTZ 4 Lrr!I>lllll!J>lll!S>l! 3 3 J>llll!Ldll2!I>l!",
+    "335": "12 IJLOSTZ 5 I!Jrrrr!L2lll!S>llll!T>ll! 3 3 I>lllll!J>lll!Ldl2!",
+    "336": "12 IJLOZST 6 I>lllll!J<rrr!L2ll!Orrrr!Z!S>lll! 3 3 I>lllll!J>lll!Ldl2!",
+    "337": "15 JLOSZIT 7 - 3 3 J>llll!Ldll2!S>!",
+    "434": "13 JZILOST 4 Jrrr!I>lllll!Z>lll!L2! 3 4 -",
+    "435": "12 IJTZLOS 5 I>lllll!Jr!Trrrr!L2ll!Z>ll! 3 4 I>lllll!J>lll!Tlll!Ldl2!",
+    "436": "12 IJOZLST 6 I>lllll!J>lll!Orrrr!Z!Lrr!T>ll! 3 4 I>lllll!J>lll!Ollll!Ldl2!",
+    "437": "15 JOZLSIT 7 - 3 4 J>llll!Ollll!Ldll2!Z>r!",
+    "444": "13 IJOSLTZ 4 I>lllll!J>lll!Ollll!L2! 4 4 -",
+    "445": "12 IJOTLSZ 5 I>lllll!Jr!Trrrr!L2ll!S>lll! 4 4 I>lllll!J>lll!Ollll!Ldl2!",
+    "446": "12 IJOSLTZ 6 I>lllll!J>lll!Or!S!L2rrrr!T>ll! 4 4 I>lllll!J>lll!Ollll!Ldl2!",
+    "447": "15 JOSLZIT 7 - 4 4 J>llll!Ollll!Ldll2!S>!",
+    "535": "13 JLZIOTS 5 Jrrrr!L2lll!I!Z>lll!T>l! 3 5 -",
+    "536": "12 IJOZSLT 6 I>lllll!J>lll!Orrrr!Z!Lrr!T>ll! 3 5 I>lllll!J>lll!Ollll!Zlll!Ldl2!",
+    "537": "13 JLZOSIT 7 - 3 5 J>llll!L>!Ol!Zllldr<!Idll>dl><!",
+    "545": "12 JLISZOT 5 Jrrrr!L2lll!I!S>llll!Z>ll! 4 5 -",
+    "546": "12 IJOSZLT 6 I>lllll!J>lll!Or!S!L2rrrr!Z>ll! 4 5 I>lllll!J>lll!O!S>l!Zllldr<!",
+    "547": "13 JLOZSIT 7 - 4 5 J>llll!L>!Ol!Zllldr<!Idll>dl><!",
+    "555": "10 IJLTZOS 5 I!L2lll!Trrrr!Z>lll!J>llll! 5 5 -",
+    "556": "12 IJOSTLZ 6 I>lllll!J>lll!Ol!Srrrr!Trr!L<ll! 5 5 I>lllll!J>lll!Ollll!Slll!Ldl2!",
+    "557": "13 JLOSZIT 7 - 5 5 J>llll!L>!Ol!Zllldr<!Idll>dl><!",
+    "636": "13 JLZOTSI 6 J<!L2lll!Or!Trrrr!Z>lll!I>ll! 3 6 -",
+    "637": "13 JLZOSTI 7 - 3 6 J>llll!Ldll2!Z>!Orrrr!Tdr<rd>!S>ll!",
+    "646": "13 JLOZTSI 6 J<!L2lll!Or!Trrrr!Z>lll!I>ll! 4 6 -",
+    "647": "13 JLOZSTI 7 - 4 6 J>llll!L>!Ol!Zllldr<!Sll!Idlll>d><!",
+    "656": "12 JLTZIOS 6 Jr!Trrrr!Zr!I>lllll!L2ll!S>lll! 5 6 -",
+    "657": "12 LZJTIOS 7 - 5 6 Z>!J>llll!Ll<d<!Trrrdl!Orrrr!I>lll!",
+    "666": "10 IJLOSZT 6 I!L2lll!Orrrr!S>rr!Z>lll!J>llll! 6 6 -",
+    "667": "10 ILOSTJZ 7 - 6 6 L2lll!Ol!Srr!Tdrrr<rd>!J>lll!I>lllll!",
+    "737": "120 IJZOSTL 7 - 3 7 -",
+    "747": "120 IJOZSTL 7 - 4 7 -",
+    "767": "10 JLOSIZT 7 - 6 7 -",
+    "777": "10 IJLOSTZ 7 - 7 7 -"
+  }
+}

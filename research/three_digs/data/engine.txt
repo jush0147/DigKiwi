@@ -1,0 +1,14 @@
+030 LOSTIJZ within5=false nodes=1550 outcomes=1549
+969 JOZTILS within5=true nodes=961 outcomes=961
+969 JOZTILS bottom-up=[993, 67, 2]
+I origin=(0,3) to=(0,3) rot=3 kick=(0,0)
+I origin=(0,3) to=(-1,1) rot=2 kick=(-1,-2)
+I cleared=1 dig=0
+030 LOSTIJZ bottom-up=[543, 776, 256]
+I origin=(0,3) to=(0,3) rot=1 kick=(0,0)
+I origin=(0,3) to=(2,2) rot=2 kick=(2,-1)
+I cleared=0 dig=0
+rows 950400 straight 946848 shorter 26050
+rows 993600 straight 985742 shorter 31050
+rows 993600 straight 985742 shorter 30988
+rows 950400 straight 946848 shorter 25938
