@@ -1,0 +1,6 @@
+# Exit cost • Astra 1
+Started 2026-12-21 04:57:55 UTC on 5bb12e7ebba04128b9cd7f99e5614edc097dfe1a (Branching). Main protocol at 3ab78db122e5f04d4eade925c94d3b14fed521d8. No open or historical critical:correctness issues returned at start.
+
+Does the geometric debt left by a fast dig window force additional preparation before further progress? Hypothesis: constraints on how the next piece can enter, and on how existing rows can be erased, can certify a strictly greater cost than one preparation for sealed boards, and account for a material part of the observed crossover. A counterexample to a universal bound, or no improvement over a single obstructed-cell test on actual traces, would refute the corresponding claims. Seek exact statements and check the size and limitations on historical data before proposing any change in deployment.
+
+Known sources: Astra 1 #14 Branching including 80 previously published paired games, #55 Lift, #51 Reserve, prior DigKiwi rules and simulator. All reuse is developmental, including post-selected states. CPU only, Current, separate Hold, Next-5 and public board/history for any decision. Never supply hidden sequences to a player. No online play, no formal performance claim on reused games. Formal policy testing, if warranted, requires separate freeze and new draw.
