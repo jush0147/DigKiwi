@@ -1,0 +1,24 @@
+boards of wide: gain of one switch per lock, as a share of the pace
+  narrow plays on, 10 locks    +3.4219 [+3.1693, +3.6882] %
+  V2 Wide plays on, 40 locks   +0.5676 [+0.2411, +0.9039] %
+  correlation over switches of the gain with either player on 0.13 (both noisy)
+  hoped 0.00 to 0.12             446 switches, narrow 10 +0.0264 [+0.0165, +0.0363]  V2 Wide 40 +0.0061 [-0.0234, +0.0367]
+  hoped 0.12 to 0.19             445 switches, narrow 10 +0.0903 [+0.0748, +0.1059]  V2 Wide 40 -0.0170 [-0.0560, +0.0244]
+  hoped 0.19 to 0.31             446 switches, narrow 10 +0.1654 [+0.1483, +0.1826]  V2 Wide 40 +0.0286 [-0.0242, +0.0817]
+  hoped 0.31 to 2.03             446 switches, narrow 10 +0.4262 [+0.3990, +0.4541]  V2 Wide 40 +0.0997 [+0.0642, +0.1364]
+  V2 Wide ranked it 2           1257 switches, narrow 10 +0.1785 [+0.1648, +0.1918]  V2 Wide 40 +0.0286 [+0.0077, +0.0489]
+  V2 Wide ranked it 3            334 switches, narrow 10 +0.1706 [+0.1449, +0.1960]  V2 Wide 40 +0.0041 [-0.0379, +0.0477]
+  V2 Wide ranked it 4            141 switches, narrow 10 +0.1748 [+0.1338, +0.2172]  V2 Wide 40 +0.1069 [+0.0271, +0.1855]
+  V2 Wide ranked it 5             51 switches, narrow 10 +0.1915 [+0.1378, +0.2456]  V2 Wide 40 +0.0008 [-0.1629, +0.1713]
+boards of own: gain of one switch per lock, as a share of the pace
+  narrow plays on, 10 locks    +2.5402 [+2.3285, +2.7519] %
+  V2 Wide plays on, 40 locks   +0.4366 [+0.0634, +0.8150] %
+  correlation over switches of the gain with either player on 0.09 (both noisy)
+  hoped 0.00 to 0.11             364 switches, narrow 10 +0.0168 [+0.0069, +0.0268]  V2 Wide 40 -0.0118 [-0.0454, +0.0241]
+  hoped 0.11 to 0.17             363 switches, narrow 10 +0.0814 [+0.0620, +0.1008]  V2 Wide 40 +0.0168 [-0.0208, +0.0553]
+  hoped 0.17 to 0.30             364 switches, narrow 10 +0.1638 [+0.1400, +0.1874]  V2 Wide 40 +0.0229 [-0.0232, +0.0731]
+  hoped 0.30 to 1.41             364 switches, narrow 10 +0.3875 [+0.3609, +0.4152]  V2 Wide 40 +0.0838 [+0.0302, +0.1392]
+  V2 Wide ranked it 2           1083 switches, narrow 10 +0.1611 [+0.1460, +0.1766]  V2 Wide 40 +0.0209 [-0.0053, +0.0471]
+  V2 Wide ranked it 3            253 switches, narrow 10 +0.1608 [+0.1324, +0.1890]  V2 Wide 40 +0.0815 [+0.0248, +0.1383]
+  V2 Wide ranked it 4             89 switches, narrow 10 +0.1928 [+0.1389, +0.2518]  V2 Wide 40 -0.0514 [-0.1194, +0.0174]
+  V2 Wide ranked it 5             30 switches, narrow 10 +0.1363 [+0.0330, +0.2407]  V2 Wide 40 +0.0660 [-0.1580, +0.3176]

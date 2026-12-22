@@ -1,0 +1,27 @@
+wide: 64 seeds, 17280 boards, 1783 changed (10.3%), 0.5340 rows per lock, 0 resets
+own: 64 seeds, 17280 boards, 1455 changed (8.4%), 0.5385 rows per lock, 0 resets
+rows per changed lock on boards of wide
+  promised by the choosing futures   +0.2434 [+0.2347, +0.2520]
+  narrow plays on, 10 locks          +0.1771 [+0.1664, +0.1878]
+  narrow plays on, 20 locks          +0.1762 [+0.1639, +0.1888]
+  narrow plays on, 40 locks          +0.1736 [+0.1584, +0.1888]
+  V2 Wide plays on, 10 locks         +0.0427 [+0.0314, +0.0545]
+  V2 Wide plays on, 20 locks         +0.0308 [+0.0149, +0.0469]
+  V2 Wide plays on, 40 locks         +0.0294 [+0.0121, +0.0467]
+rows per changed lock on boards of own
+  promised by the choosing futures   +0.2256 [+0.2161, +0.2353]
+  narrow plays on, 10 locks          +0.1625 [+0.1497, +0.1753]
+  narrow plays on, 20 locks          +0.1662 [+0.1525, +0.1801]
+  narrow plays on, 40 locks          +0.1609 [+0.1429, +0.1794]
+  V2 Wide plays on, 10 locks         +0.0401 [+0.0272, +0.0531]
+  V2 Wide plays on, 20 locks         +0.0379 [+0.0219, +0.0547]
+  V2 Wide plays on, 40 locks         +0.0279 [+0.0040, +0.0516]
+where the offline gain goes
+  A - B value at the end             +0.0035 [-0.0081, +0.0155]
+    not shown to be a cause
+  B - C who plays on                 +0.1442 [+0.1233, +0.1655]
+    a cause
+  C - D other boards                 +0.0015 [-0.0277, +0.0307]
+    not shown to be a cause
+D predicts 0.66 pieces a game [0.09, 1.21], measured 1.04 [0.31, 1.77]
+  difference [-1.31, 0.53], compatible
