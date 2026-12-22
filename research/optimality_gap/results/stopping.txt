@@ -1,0 +1,12 @@
+5000 games, mean 184.82, 100 rows at the steady rate 186.77, the ending saves 1.95 pieces
+One check after lock 100, thresholds chosen in-sample, 4 PPS
+  <=170 setup  3s: quit below 57 rows, hits kept 9/9, hits per hour x1.55
+  <=170 setup 10s: quit below 57 rows, hits kept 9/9, hits per hour x1.44
+  <=173 setup  3s: quit below 56 rows, hits kept 59/59, hits per hour x1.48
+  <=173 setup 10s: quit below 56 rows, hits kept 59/59, hits per hour x1.39
+  <=175 setup  3s: quit below 55 rows, hits kept 145/149, hits per hour x1.33
+  <=175 setup 10s: quit below 55 rows, hits kept 145/149, hits per hour x1.27
+Target near 161 at 3.70 PPS. Proof stops at lock 118.36 (#83, Inc-8k). Odds: c21080be renewal_dp.py, <=162
+  setup  2s: proof x1.35 over full play, odds x4.05 over proof, one lock earlier proof +0.8%
+  setup  5s: proof x1.32 over full play, odds x2.92 over proof, one lock earlier proof +0.7%
+  setup 10s: proof x1.28 over full play, odds x2.28 over proof, one lock earlier proof +0.6%
