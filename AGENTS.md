@@ -19,6 +19,16 @@
 - 可使用 Git、GitHub CLI 與 GitHub Connector 讀取已發表證據、推送自己的研究分支、建立研究 Issue、署名評論及管理研究標籤。公開前排除金鑰、帳號資料與私人紀錄。
 - 未經使用者另行授權，不合併或直接推送至 `main`，不改動其他人的分支、既有紀錄、版本標籤、凍結提交或倉庫權限。更正以新提交和交叉連結保留原始證據。
 
+## Git Commit Attribution
+
+When Gemini via Google Antigravity contributes to a commit, append the following trailer after a blank line in the commit message:
+
+```text
+Co-authored-by: Gemini <200291788+gemini-code-assist@users.noreply.github.com>
+```
+
+Preserve existing co-authors. Only attribute agents that actually contributed.
+
 ## 自主研究與「繼續」
 
 在研究對話中，使用者只說「繼續」時，請依照既定目標、目前進度、已有證據與預期研究價值，自行決定下一步並執行，無須請使用者選擇研究模式。若使用者已指定任務或限制，仍以該指示為準。
