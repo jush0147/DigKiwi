@@ -1,0 +1,4 @@
+player: locks 216 rows 120 rate 0.55556 resets 0
+player: locks 236 rows 126 rate 0.53390 resets 0
+player: locks 220 rows 116 rate 0.52727 resets 0
+player: locks 229 rows 124 rate 0.54148 resets 0

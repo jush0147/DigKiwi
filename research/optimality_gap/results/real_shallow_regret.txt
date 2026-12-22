@@ -1,0 +1,7 @@
+600 boards
+switch beyond 0 se, 24.6% of boards: +5.38% [+3.25, +7.51]
+switch beyond 1 se, 13.3% of boards: +5.13% [+3.18, +7.09]
+switch beyond 1.5 se, 9.6% of boards: +4.60% [+2.72, +6.49]
+switch beyond 2 se, 6.2% of boards: +3.87% [+2.07, +5.66]
+switch beyond 2.5 se, 3.2% of boards: +2.82% [+1.16, +4.48]
+switch beyond 3 se, 1.8% of boards: +2.09% [+0.54, +3.65]
