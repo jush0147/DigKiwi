@@ -66,7 +66,7 @@ function setup() {
   return { services, commands, launched, opened, id }
 }
 test('explicitly armed single-game arguments, four strategies, PPS and Bound validation', () => {
-  for (const strategy of ['bc4', 'flux', 'kite', 'tilt', 'wide', 'pivot', 'wide_v2', 'wide_v2_48', 'convert'])
+  for (const strategy of ['bc4', 'flux', 'kite', 'tilt', 'wide', 'pivot', 'wide_v2', 'wide_v2_48', 'wide_v2_48_leaf', 'convert'])
     for (const pps of [0.25, 2, 4]) {
       assert.deepEqual(launchArgs({ ...options, strategy, pps }), [
         '--one-confirmed-game',
@@ -242,7 +242,7 @@ test('offline Chrome launcher: configure, filter, open, live stats, emergency an
     await page.check('#stopGoal')
     await page.fill('#target', '168')
     assert.equal(await page.locator('[data-s][aria-pressed=true]').innerText(), 'V2 Wide 48')
-    for (const name of ['wide_v2', 'wide_v2_48', 'convert']) {
+    for (const name of ['wide_v2', 'wide_v2_48', 'wide_v2_48_leaf', 'convert']) {
       await page.click('[data-s=' + name + ']')
       assert.equal(await page.locator('[data-s][aria-pressed=true]').getAttribute('data-s'), name)
       assert.equal(await page.locator('#scope option[value=' + name + ']').count(), 1)
@@ -250,7 +250,7 @@ test('offline Chrome launcher: configure, filter, open, live stats, emergency an
     }
     await page.click('[data-s=wide]')
     await page.click('[data-s=pivot]')
-    assert.equal(await page.locator('[data-s]').count(), 9)
+    assert.equal(await page.locator('[data-s]').count(), 10)
     await page.uncheck('#stopGoal')
     await page.selectOption('#mode', 'single')
     await page.click('#verify')

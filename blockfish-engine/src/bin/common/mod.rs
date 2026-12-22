@@ -6,6 +6,8 @@ pub struct Options {
     /// Times as many sampled futures per lock, and threads to search them.
     pub samples: usize,
     pub threads: usize,
+    /// Score boards with the learned correction.
+    pub leaf: bool,
     pub bound: Option<Bound>,
     pub seed: Option<u64>,
     pub uniform: bool,
@@ -19,6 +21,7 @@ impl Default for Options {
             strategy: Strategy::default(),
             samples: 1,
             threads: 1,
+            leaf: false,
             bound: None,
             seed: None,
             uniform: false,
@@ -47,6 +50,7 @@ impl Options {
                         opt.threads = n
                     }
                 }
+                "--leaf" => opt.leaf = true,
                 "--bound" => {
                     let target = args
                         .next()
@@ -90,7 +94,7 @@ impl Options {
                     } else {
                         ""
                     };
-                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N]", usage, extra);
+                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--leaf]", usage, extra);
                     std::process::exit(0);
                 }
                 _ => return Err("unknown option, see --help"),

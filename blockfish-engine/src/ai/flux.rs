@@ -240,6 +240,8 @@ pub(super) struct Search {
     next: Vec<Node>,
     table: Vec<u64>,
     weights: [i16; SIZE],
+    /// Learned correction to the weights above.
+    leaf: Option<leaf::Leaf>,
     pub nodes: usize,
 }
 impl Search {
@@ -296,6 +298,7 @@ impl Search {
             #[cfg(feature = "tail-train")]
             teacher_depth: 0,
             weights,
+            leaf: None,
             beam: vec![],
             next: vec![],
             table: vec![0; 4096],
@@ -1015,3 +1018,4 @@ mod tests {
 
 #[cfg(feature = "decision")]
 pub mod kite;
+mod leaf;

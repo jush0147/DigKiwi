@@ -8,6 +8,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let opt = common::Options::parse(false)?;
     let mut engine = Engine::new(opt.strategy)?;
     engine.sample(opt.samples, opt.threads);
+    if opt.leaf {
+        engine.learn()
+    }
     let mut out = io::stdout().lock();
     for line in io::stdin().lock().lines() {
         let response = match serde_json::from_str::<Observation>(&line?) {
