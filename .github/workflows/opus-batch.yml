@@ -1,0 +1,100 @@
+name: Opus batch
+
+on:
+  push:
+    branches: [research/opus/batch]
+    paths: [research/batch/jobs.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: opus-batch
+  cancel-in-progress: false
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.read.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: echo "jobs=$(jq -c . research/batch/jobs.json)" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        job: ${{ fromJson(needs.list.outputs.jobs) }}
+    name: ${{ matrix.job.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: batch
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.job.commit }}
+          path: src
+          persist-credentials: false
+      - name: Build and run
+        env:
+          NAME: ${{ matrix.job.name }}
+          COMMIT: ${{ matrix.job.commit }}
+          BUILD: ${{ matrix.job.build }}
+          RUN: ${{ matrix.job.run }}
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.97.0 --profile minimal --no-self-update
+          export RUSTUP_TOOLCHAIN=1.97.0 CARGO_TARGET_DIR="$PWD/target" OUT="$PWD/out/$NAME" NET="$PWD/narrow.bin"
+          export BIN="$CARGO_TARGET_DIR/release/examples"
+          gunzip -c batch/research/batch/narrow.bin.gz > "$NET"
+          mkdir -p "$OUT"
+          cd src
+          bash -euo pipefail -c "$BUILD"
+          start=$(date +%s)
+          bash -euo pipefail -c "$RUN"
+          {
+            echo "commit $COMMIT"
+            echo "build $BUILD"
+            echo "run $RUN"
+            echo "seconds $(( $(date +%s) - start ))"
+            rustc --version
+            lscpu | grep -E '^(Model name|CPU\(s\))'
+          } > "$OUT/about.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.job.name }}
+          path: out
+          if-no-files-found: warn
+
+  # The only job that may write, and only to this branch.
+  collect:
+    needs: run
+    if: always() && needs.run.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/opus/batch
+      - uses: actions/download-artifact@v4
+        with:
+          path: research/batch/results
+          merge-multiple: true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/batch/results
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Store the results of batch run $GITHUB_RUN_ID"
+          git push origin HEAD:research/opus/batch
