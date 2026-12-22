@@ -895,3 +895,145 @@ impl Probe {
         first
     }
 }
+
+/// One lock the rollouts would change, priced by both continuations at several distances.
+pub struct Price {
+    pub board: u64,
+    pub rank: usize,
+    /// Rows the selecting futures promised.
+    pub hoped: f64,
+    /// Mean paired gain in rows on fresh futures, with the value left added at every mark.
+    pub narrow: [f64; 3],
+    pub wide: [f64; 3],
+}
+pub const MARKS: [usize; 3] = [10, 20, 40];
+impl Race {
+    /// Rows dug plus minus the cost to go at every mark, when `next` plays on.
+    fn marks(&self, r: &Root, s: u64, judge: &mut Planner, net: &Net, next: &mut impl FnMut(&Race) -> Option<Root>) -> [f64; 3] {
+        let mut sim = Race { rng: s, hole_rng: Some(!s), ..self.clone() };
+        let mut v = r.dig as u8 as f64;
+        sim.lock(r);
+        let mut out = [0.; 3];
+        for left in 0..=MARKS[2] {
+            if let Some(k) = MARKS.iter().position(|&m| m == left) {
+                out[k] = v - sim.plan(judge, net, 0.525).map_or(20., |x| x.0 as f64);
+            }
+            if left == MARKS[2] {
+                break;
+            }
+            let Some(r) = next(&sim) else {
+                for (k, &m) in MARKS.iter().enumerate() {
+                    if m > left {
+                        out[k] = v - 20.
+                    }
+                }
+                break;
+            };
+            v += r.dig as u8 as f64;
+            sim.lock(&r);
+        }
+        out
+    }
+}
+/// Walks an endless race with V2 Wide or with the rollout player and prices every changed lock.
+/// Returns the prices, the boards tried and the player's own locks and rows.
+pub fn price(net: &Net, seed: u64, x: &Plan2, own: bool, checks: [usize; 2]) -> (Vec<Price>, Tally) {
+    let mut engine = crate::decision::Engine::new(crate::decision::Strategy::WideV2).unwrap();
+    let mut p = Planner::new(x.width, x.width);
+    let mut q = Planner::new(x.width, x.width);
+    let mut race = Race::new(seed);
+    let mut out = vec![];
+    let mut t = Tally { locks: 0, digs: 0, resets: 0 };
+    let (mut wait, mut board) = (60, 0);
+    let mut top = |race: &Race, geom: &Search, n: usize| -> Vec<Root> {
+        if engine.decide(&race.observe(), None).is_err() {
+            return vec![];
+        }
+        engine.ranked().iter().take(n).map(|&m| race.result(geom, m)).collect()
+    };
+    while board < x.boards {
+        let mut roots = top(&race, &p.geom, x.candidates);
+        let mut play = 0;
+        if wait == 0 && roots.len() > 1 {
+            // Separate dice for choosing and for either price.
+            let dice = |k: u64, f: usize| seed.wrapping_mul(0xd1342543de82ef95) ^ (k << 56 | board << 20 | f as u64).wrapping_mul(0x9fb21c651e98df25);
+            let runs = race.rollouts(&roots, &mut p, net, x, |f| dice(1, f));
+            let n = x.futures as f64;
+            let mut best = (0., 0);
+            for (i, run) in runs.iter().enumerate().skip(1) {
+                let d: Vec<f64> = run.iter().zip(&runs[0]).map(|(a, b)| a - b).collect();
+                let gain = d.iter().sum::<f64>() / n;
+                let var = d.iter().map(|x| (x - gain).powi(2)).sum::<f64>() / (n - 1.);
+                if gain > (var / n).sqrt() && gain > best.0 {
+                    best = (gain, i)
+                }
+            }
+            if best.1 > 0 {
+                let mut row = Price { board: seed << 32 | board, rank: best.1, hoped: best.0, narrow: [0.; 3], wide: [0.; 3] };
+                for f in 0..checks[0] {
+                    let mut next = |s: &Race| s.plan(&mut p, net, 0.525).map(|x| x.1);
+                    let [a, b] = [0, best.1].map(|i| race.marks(&roots[i], dice(2, f), &mut q, net, &mut next));
+                    for k in 0..3 {
+                        row.narrow[k] += (b[k] - a[k]) / checks[0] as f64
+                    }
+                }
+                for f in 0..checks[1] {
+                    let mut next = |s: &Race| top(s, &p.geom, 1).pop();
+                    let [a, b] = [0, best.1].map(|i| race.marks(&roots[i], dice(3, f), &mut q, net, &mut next));
+                    for k in 0..3 {
+                        row.wide[k] += (b[k] - a[k]) / checks[1] as f64
+                    }
+                }
+                out.push(row);
+                if own {
+                    play = best.1
+                }
+            }
+            board += 1;
+            wait = if own { 1 } else { 6 };
+        }
+        wait = u64::saturating_sub(wait, 1);
+        t.locks += 1;
+        if roots.is_empty() {
+            t.resets += 1;
+            race.reset();
+            wait = 60
+        } else {
+            let r = roots.swap_remove(play);
+            t.digs += r.dig as u64;
+            race.lock(&r)
+        }
+    }
+    (out, t)
+}
+
+#[cfg(test)]
+mod price_tests {
+    use super::*;
+    #[test]
+    fn first_mark_is_the_rollout() {
+        let net = &Net::new(false);
+        let (mut p, mut q) = (Planner::new(32, 32), Planner::new(32, 32));
+        let mut race = Race::new(7);
+        let mut seen = 0;
+        for k in 0..60 {
+            let Some((_, r, _)) = race.plan(&mut p, net, 0.525) else {
+                race.reset();
+                continue;
+            };
+            if k % 6 == 5 {
+                let roots: Vec<Root> = p.ranked.iter().take(3).map(|x| race.result(&q.geom, x.1)).collect();
+                for s in 0..4 {
+                    let a = race.future(&roots, &mut p, net, MARKS[0], s);
+                    for (r, a) in roots.iter().zip(a) {
+                        let mut next = |x: &Race| x.plan(&mut p, net, 0.525).map(|x| x.1);
+                        assert_eq!(race.marks(r, s, &mut q, net, &mut next)[0], a);
+                        seen += 1
+                    }
+                }
+            }
+            race.lock(&r)
+        }
+        assert!(seen > 50)
+    }
+}
