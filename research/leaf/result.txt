@@ -1,0 +1,24 @@
+plain   : 3000 games, 0 top outs, mean 184.37, sd 4.89, best 167, <=170 5, <=175 97, player cpu 0.144 s per lock
+narrow  : 3000 games, 0 top outs, mean 183.52, sd 4.63, best 168, <=170 8, <=175 128, player cpu 0.353 s per lock
+residual: 3000 games, 0 top outs, mean 183.93, sd 4.82, best 167, <=170 4, <=175 120, player cpu 0.245 s per lock
+more    : 3000 games, 0 top outs, mean 184.14, sd 4.80, best 166, <=170 10, <=175 109, player cpu 0.381 s per lock
+3000 complete seeds
+narrow minus plain
+  pieces         -0.856 [-1.090, -0.621] at 97.5%, sd 5.84
+  luck removed   -0.831 [-1.008, -0.652] at 97.5%, sd 4.48
+    a real gain
+residual minus plain
+  pieces         -0.439 [-0.672, -0.205] at 97.5%, sd 5.70
+  luck removed   -0.439 [-0.617, -0.263] at 97.5%, sd 4.32
+    a real gain
+narrow minus more
+  pieces         -0.621 [-0.828, -0.417] at 95%, sd 5.74
+  luck removed   -0.683 [-0.841, -0.524] at 95%, sd 4.44
+    a better leaf is worth its time
+without a verdict
+more minus plain
+  pieces         -0.235 [-0.419, -0.052] at 95%, sd 5.12
+  luck removed   -0.148 [-0.288, -0.007] at 95%, sd 3.95
+residual minus more
+  pieces         -0.204 [-0.412, -0.001] at 95%, sd 5.72
+  luck removed   -0.290 [-0.446, -0.134] at 95%, sd 4.37
