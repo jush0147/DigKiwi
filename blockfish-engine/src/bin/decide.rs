@@ -7,6 +7,7 @@ use std::io::{self, BufRead, Write};
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let opt = common::Options::parse(false)?;
     let mut engine = Engine::new(opt.strategy)?;
+    engine.sample(opt.samples, opt.threads);
     let mut out = io::stdout().lock();
     for line in io::stdin().lock().lines() {
         let response = match serde_json::from_str::<Observation>(&line?) {

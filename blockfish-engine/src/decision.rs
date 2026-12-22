@@ -346,6 +346,15 @@ impl Engine {
         Ok(Self { ai, pilot })
     }
 
+    /// Samples `times` as many futures per lock on `threads` threads. Only for
+    /// strategies that vote over sampled futures. Threads change the time a
+    /// decision takes, never the decision.
+    pub fn sample(&mut self, times: usize, threads: usize) {
+        if let Some(p) = &mut self.pilot {
+            p.sample(times, threads)
+        }
+    }
+
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
     pub fn allocation(&self) -> [i32; 8] {

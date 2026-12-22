@@ -2,7 +2,7 @@
 
 **v0.4.0 · Windows x64** · [Download ZIP](https://github.com/jush0147/DigKiwi/releases/download/v0.4.0/DigKiwi-v0.4.0-windows-x64.zip) · [SHA-256](https://github.com/jush0147/DigKiwi/releases/tag/v0.4.0) · [繁體中文安裝與操作](deploy/README.md) · [Changes](CHANGELOG.md)
 
-DigKiwi is a CPU player for 100-line Cheese Race. **V2 Wide** is the Windows default. The controller sees the board, public counters, current piece, Hold and five previews. The decision process never receives the seed, hidden queue or future holes.
+DigKiwi is a CPU player for 100-line Cheese Race. **V2 Wide 48**, which is V2 Wide with [four times as many sampled futures](https://github.com/jush0147/DigKiwi/issues/107), is the default when the Windows console is built from source. The v0.4.0 download defaults to V2 Wide. The controller sees the board, public counters, current piece, Hold and five previews. The decision process never receives the seed, hidden queue or future holes.
 
 Extract the whole ZIP on Windows x64 with Google Chrome installed. Open **DigKiwi.cmd** for the local dashboard or **deploy/Offline.cmd** for simulation. No build is required. Opening the dashboard starts no game. Fresh settings select one game, a 4 PPS ceiling and Bound off. Use live controls only with site permission for a dedicated hidden account in private play.
 

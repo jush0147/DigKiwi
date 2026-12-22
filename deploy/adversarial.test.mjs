@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { observation, binary } from './engine.mjs'
+import { observation, binary, player } from './engine.mjs'
 import { History } from './protocol.mjs'
 import { decode, readSpawn, terminalRows, palette } from './vision.mjs'
 import { Pace, reserve } from './safety.mjs'
@@ -20,7 +20,7 @@ const fieldLines = readFileSync(new URL('./evidence/field-100l.jsonl', import.me
   .map(JSON.parse)
 const obs0 = fieldLines.find((e) => e.event === 'request').observation
 
-for (const policy of ['flux', 'wide_v2', 'convert'])
+for (const policy of ['flux', 'wide_v2', 'wide_v2_48', 'convert'])
   test(
     'Rust digkiwi-decide ' +
       policy +
@@ -42,7 +42,7 @@ for (const policy of ['flux', 'wide_v2', 'convert'])
         { ...obs0, rows: obs0.rows.map((r, i) => (i === 1 ? obs0.rows[0] : r)) },
       ]
       const input = payloads.map((p) => JSON.stringify(p)).join('\n') + '\n'
-      const out = spawnSync(binary('decide'), ['--strategy', policy], { input, encoding: 'utf8' })
+      const out = spawnSync(binary('decide'), player(policy), { input, encoding: 'utf8' })
       assert.equal(out.status, 0)
       const replies = out.stdout.trim().split(/\r?\n/).map(JSON.parse)
       assert.equal(replies.length, payloads.length)

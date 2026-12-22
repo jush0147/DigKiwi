@@ -15,6 +15,7 @@ use crate::ai::fast::FastPlaceGen;
 #[cfg(feature = "slack-study")]
 use crate::decision::Strategy;
 use crate::{ai::FastAI, Input};
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 #[derive(Clone, Copy, Default)]
 struct Item {
@@ -31,9 +32,61 @@ struct Item {
 struct Scratch {
     buf: Vec<Item>,
     table: Vec<usize>,
+    layer: Vec<Item>,
+    next: Vec<Item>,
     nodes: usize,
 }
+/// One sampled future: the queue, the holes and what is left of its last bag.
+struct World {
+    q: [u8; 16],
+    holes: [u64; 20],
+    #[cfg_attr(not(feature = "tail-study"), allow(dead_code))]
+    bag: u8,
+}
+/// Searches every world and keeps their order. The number of helpers changes
+/// the time a decision takes, never the decision.
+fn spread<R: Send>(
+    work: &mut Scratch,
+    crew: &mut [Scratch],
+    worlds: &[World],
+    search: impl Fn(&mut Scratch, &World) -> R + Sync,
+) -> Vec<R> {
+    if crew.is_empty() {
+        return worlds.iter().map(|x| search(work, x)).collect();
+    }
+    let next = AtomicUsize::new(0);
+    let run = |work: &mut Scratch| {
+        let mut done = vec![];
+        loop {
+            let i = next.fetch_add(1, Ordering::Relaxed);
+            match worlds.get(i) {
+                Some(x) => done.push((i, search(work, x))),
+                None => break done,
+            }
+        }
+    };
+    let mut all = std::thread::scope(|s| {
+        let run = &run;
+        let crew: Vec<_> = crew.iter_mut().map(|x| s.spawn(move || run(x))).collect();
+        let mut all = run(work);
+        for x in crew {
+            all.extend(x.join().unwrap())
+        }
+        all
+    });
+    all.sort_unstable_by_key(|x| x.0);
+    all.into_iter().map(|x| x.1).collect()
+}
 impl Scratch {
+    fn new() -> Self {
+        Self {
+            buf: vec![],
+            table: vec![usize::MAX; 16384],
+            layer: vec![],
+            next: vec![],
+            nodes: 0,
+        }
+    }
     fn layer(
         &mut self,
         geom: &Search,
@@ -159,6 +212,10 @@ pub struct Pilot {
     flux: Search,
     fst: FastShapeTable,
     work: Scratch,
+    /// One more thread for each of these.
+    crew: Vec<Scratch>,
+    /// Times as many sampled futures as the strategy asks for.
+    times: usize,
     tilted: bool,
     #[cfg(feature = "slack-study")]
     study: Option<Strategy>,
@@ -180,12 +237,14 @@ impl Pilot {
             allocation: [0; 8],
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
-            work: Scratch {
-                buf: vec![],
-                table: vec![usize::MAX; 16384],
-                nodes: 0,
-            },
+            work: Scratch::new(),
+            crew: vec![],
+            times: 1,
         }
+    }
+    pub(crate) fn sample(&mut self, times: usize, threads: usize) {
+        self.times = times.max(1);
+        self.crew = (1..threads).map(|_| Scratch::new()).collect();
     }
     #[cfg(feature = "slack-study")]
     pub(crate) fn study(strategy: Strategy) -> Self {
@@ -341,6 +400,7 @@ impl Pilot {
             }
             _ => (),
         }
+        worlds *= self.times;
         let target = left <= horizon && rem <= left;
         if target {
             horizon = left
@@ -405,12 +465,14 @@ impl Pilot {
                 rng,
             );
         }
-        let mut layer = vec![];
         let mut samples = 0;
         let mut finishes = [0i64; 128];
         let mut has_success = false;
         let mut outcomes = Vec::with_capacity(worlds);
         if available.count_ones() > 1 && prefix[0].cost != GOAL {
+            // Deal every world before searching any, so that the order of the
+            // dice does not depend on the number of threads.
+            let mut dealt = Vec::with_capacity(worlds);
             for i in 0..worlds {
                 let mut roll = || {
                     rng ^= rng << 13;
@@ -446,19 +508,28 @@ impl Pilot {
                         }
                     }
                 }
+                dealt.push(World { q, holes, bag: m })
+            }
+            let flux = &self.flux;
+            #[cfg(feature = "tail-study")]
+            let study = self.study;
+            let search = |work: &mut Scratch, world: &World| {
+                let mut layer = std::mem::take(&mut work.layer);
+                let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
                 layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
                 for depth in shared + 1..=horizon {
-                    self.work.layer(
-                        &self.flux,
+                    work.layer(
+                        flux,
                         &layer,
                         &mut tmp,
-                        &holes,
-                        q[depth],
+                        &world.holes,
+                        world.q[depth],
                         rem,
                         depth,
                         width,
-                        &mut first,
+                        // Only the first lock adds moves, and it is always shared.
+                        &mut vec![],
                         true,
                         depth == horizon,
                     );
@@ -473,46 +544,54 @@ impl Pilot {
                     if depth == horizon
                         && rem > 18
                         && matches!(
-                            self.study,
+                            study,
                             Some(
                                 Strategy::Mean | Strategy::Lift | Strategy::Crest | Strategy::Surge
                             )
                         )
                     {
                         tail::rerank(
-                            &self.flux,
+                            flux,
                             &mut layer,
-                            &holes,
-                            m,
-                            self.study == Some(Strategy::Mean),
+                            &world.holes,
+                            world.bag,
+                            study == Some(Strategy::Mean),
                         );
                     }
                 }
                 let best = layer[0].cost;
-                outcomes.push((
-                    best,
-                    layer
-                        .iter()
-                        .take_while(|x| x.cost < best + MARGIN)
-                        .map(|x| (x.cost, x.roots))
-                        .collect::<Vec<_>>(),
-                ));
-                // If at least nine of the first twelve sampled best
-                // continuations agree, keep the stock Kite vote.
-                #[cfg(feature = "slack-study")]
-                if self.study == Some(Strategy::Sail) && worlds == 36 && i == 11 {
-                    let mut votes = [0u8; 128];
-                    for (_, moves) in &outcomes {
-                        let mut roots = moves[0].1;
-                        while roots != 0 {
-                            votes[roots.trailing_zeros() as usize] += 1;
-                            roots &= roots - 1;
-                        }
-                    }
-                    if votes.iter().any(|&n| n >= 9) {
-                        break;
+                let near = layer
+                    .iter()
+                    .take_while(|x| x.cost < best + MARGIN)
+                    .map(|x| (x.cost, x.roots))
+                    .collect::<Vec<_>>();
+                work.layer = layer;
+                work.next = tmp;
+                (best, near)
+            };
+            #[allow(unused_mut)]
+            let mut start = 0;
+            // If at least nine of the first twelve sampled best
+            // continuations agree, keep the stock Kite vote.
+            #[cfg(feature = "slack-study")]
+            if self.study == Some(Strategy::Sail) && worlds == 36 {
+                start = 12;
+                outcomes = spread(&mut self.work, &mut self.crew, &dealt[..start], search);
+                let mut votes = [0u8; 128];
+                for (_, moves) in &outcomes {
+                    let mut roots = moves[0].1;
+                    while roots != 0 {
+                        votes[roots.trailing_zeros() as usize] += 1;
+                        roots &= roots - 1;
                     }
                 }
+                if votes.iter().any(|&n| n >= 9) {
+                    start = worlds
+                }
+            }
+            outcomes.extend(spread(&mut self.work, &mut self.crew, &dealt[start..], search));
+            for other in &mut self.crew {
+                self.work.nodes += std::mem::take(&mut other.nodes)
             }
             let anchor = outcomes.iter().map(|(c, _)| *c).min()?;
             for (top, moves) in outcomes {
