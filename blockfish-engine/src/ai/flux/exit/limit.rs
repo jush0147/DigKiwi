@@ -60,10 +60,12 @@ struct Eye {
     roots: Vec<Root>,
     plans: Vec<[f32; 7]>,
     ends: Vec<Pos>,
+    /// The leaf behind the best plan for each last piece, without lookahead past it.
+    tips: [(f32, Leaf); 7],
 }
 impl Eye {
     fn new(width: usize) -> Self {
-        Self { p: Planner::new(width, 0), roots: vec![], plans: vec![], ends: vec![] }
+        Self { p: Planner::new(width, 0), roots: vec![], plans: vec![], ends: vec![], tips: Default::default() }
     }
     /// `q` is Hold, Current, then the known pieces. `last` means no garbage is still hidden.
     fn look(&mut self, net: &Net, k: &Knobs, dice: u64, cap: u64, q: &[u8], bag: u8, holes: &[u64], last: bool) {
@@ -141,12 +143,19 @@ impl Eye {
         p.layer = layer;
         p.next = next;
         let spent = k.pace * q.len() as f32;
+        if k.worlds == 0 && k.ahead == 2 {
+            return self.twice(net, k, q.len(), bag, holes, last);
+        }
+        self.tips = [(20., Leaf::default()); 7];
         if k.worlds == 0 {
             for x in &self.ends {
                 for piece in (0..7u8).filter(|c| bag >> c & 1 != 0) {
                     let rest = if bag == 1 << piece { 127 } else { bag ^ 1 << piece };
-                    if let Some(v) = self.p.answer(net, k, x, piece, rest, holes, last) {
-                        lower(&mut self.plans, x.roots, piece as usize, v + spent)
+                    if let Some((v, leaf)) = self.p.answer(net, k, x, piece, rest, holes, last) {
+                        lower(&mut self.plans, x.roots, piece as usize, v + spent);
+                        if v + spent < self.tips[piece as usize].0 {
+                            self.tips[piece as usize] = (v + spent, leaf)
+                        }
                     }
                 }
             }
@@ -193,7 +202,7 @@ impl Eye {
                     let end = step + 1 == k.ahead;
                     for x in &line {
                         self.p.spread(net, k, x, c, rest, &far, last, depth, |y, done| {
-                            if done || end {
+                            if done || end && !net.big {
                                 lower(&mut plans, y.roots, piece as usize, y.cost)
                             } else {
                                 next.push(y)
@@ -201,6 +210,14 @@ impl Eye {
                         });
                     }
                     if end {
+                        if next.len() > FINAL {
+                            next.select_nth_unstable_by(FINAL, |x, y| x.cost.total_cmp(&y.cost));
+                            next.truncate(FINAL)
+                        }
+                        for y in &next {
+                            let v = y.cost + net.extra(y.cap, y.hand, rest, &far[y.digs as usize..]);
+                            lower(&mut plans, y.roots, piece as usize, v)
+                        }
                         break;
                     }
                     if next.len() > 4 * k.thin {
@@ -226,6 +243,61 @@ impl Eye {
             }
         }
         self.plans = sum;
+    }
+    /// Averages one more piece: every plan may answer it, but the first lock may not.
+    fn twice(&mut self, net: &Net, k: &Knobs, depth: usize, bag: u8, holes: &[u64], last: bool) {
+        let mut next = std::mem::take(&mut self.p.next);
+        let mut line = std::mem::take(&mut self.p.layer);
+        let spent = k.pace * (depth + 1) as f32;
+        for piece in (0..7u8).filter(|c| bag >> c & 1 != 0) {
+            let rest = if bag == 1 << piece { 127 } else { bag ^ 1 << piece };
+            next.clear();
+            let mut sum = vec![0f32; self.plans.len()];
+            let mut sure = vec![20f32; self.plans.len()];
+            for x in &self.ends {
+                self.p.spread(net, k, x, piece, rest, holes, last, depth, |y, done| {
+                    if done {
+                        let mut r = y.roots;
+                        while r != 0 {
+                            let v = &mut sure[r.trailing_zeros() as usize];
+                            r &= r - 1;
+                            *v = v.min(y.cost)
+                        }
+                    } else {
+                        next.push(y)
+                    }
+                });
+            }
+            if next.len() > 4 * k.thin {
+                next.select_nth_unstable_by(4 * k.thin, |x, y| x.cost.total_cmp(&y.cost));
+                next.truncate(4 * k.thin);
+            }
+            next.sort_unstable_by(|x, y| x.cost.total_cmp(&y.cost));
+            line.clear();
+            merge(&next, &mut line, &mut self.p.table, k.thin);
+            for c in (0..7u8).filter(|c| rest >> c & 1 != 0) {
+                let left = if rest == 1 << c { 127 } else { rest ^ 1 << c };
+                let mut best = sure.clone();
+                for y in &line {
+                    if let Some((v, _)) = self.p.answer(net, k, y, c, left, holes, last) {
+                        let mut r = y.roots;
+                        while r != 0 {
+                            let b = &mut best[r.trailing_zeros() as usize];
+                            r &= r - 1;
+                            *b = b.min(v + spent)
+                        }
+                    }
+                }
+                for (s, b) in sum.iter_mut().zip(&best) {
+                    *s += b / rest.count_ones() as f32
+                }
+            }
+            for (p, s) in self.plans.iter_mut().zip(&sum) {
+                p[piece as usize] = p[piece as usize].min(*s)
+            }
+        }
+        self.p.next = next;
+        self.p.layer = line;
     }
     /// Luck of the piece and of the garbage shown after lock `t`, in rows, and the cost to go.
     /// `at` is ordinary rows, Hold, rows dug and rows shown so far. `before` were shown earlier.
@@ -304,10 +376,12 @@ impl Planner {
             }
         }
     }
-    fn answer(&self, net: &Net, k: &Knobs, x: &Pos, c: u8, bag: u8, holes: &[u64], last: bool) -> Option<f32> {
+    fn answer(&self, net: &Net, k: &Knobs, x: &Pos, c: u8, bag: u8, holes: &[u64], last: bool) -> Option<(f32, Leaf)> {
         let d = x.digs as usize;
         let rest = &holes[d..];
-        let mut best = f32::MAX;
+        let mut best = (f32::MAX, Leaf::default());
+        // Replies that a big net looks at again, best first.
+        let mut top = [(f32::MAX, 0u64, 0u8, 0usize); 6];
         for (piece, hand) in [(x.hand, c), (c, x.hand)] {
             let shape = &self.geom.shapes[piece as usize];
             let land = shape.landings(x.cap, rest.first().copied().unwrap_or(0));
@@ -318,15 +392,39 @@ impl Planner {
                     spots &= spots - 1;
                     let dig = (i < 10) as usize;
                     let a = sift(if dig == 1 { x.cap | (form.mask >> 10) << i } else { x.cap | form.mask << (i - 10) });
-                    let v = if last && dig == rest.len() { k.end } else { self.value(net, a, hand, bag, &rest[dig..]) };
-                    best = best.min(v - (d + dig) as f32)
+                    if last && dig == rest.len() {
+                        let v = k.end - (d + dig) as f32;
+                        if v < best.0 {
+                            best.0 = v
+                        }
+                        continue;
+                    }
+                    let v = self.value(net, a, hand, bag, &rest[dig..]) - (d + dig) as f32;
+                    if !net.big {
+                        if v < best.0 {
+                            best = (v, Leaf::new(a, hand, bag, &rest[dig..]))
+                        }
+                    } else if v < top[5].0 {
+                        let mut i = 5;
+                        while i > 0 && v < top[i - 1].0 {
+                            top[i] = top[i - 1];
+                            i -= 1
+                        }
+                        top[i] = (v, a, hand, dig)
+                    }
                 }
             }
             if piece == hand {
                 break;
             }
         }
-        (best < f32::MAX).then_some(best)
+        for &(v, a, hand, dig) in top.iter().filter(|x| x.0 < f32::MAX) {
+            let v = v + net.extra(a, hand, bag, &rest[dig..]);
+            if v < best.0 {
+                best = (v, Leaf::new(a, hand, bag, &rest[dig..]))
+            }
+        }
+        (best.0 < f32::MAX).then_some(best)
     }
 }
 /// Chance of every next hole after `x`: rounding makes the edge columns half as likely.
@@ -491,4 +589,96 @@ impl Gauge {
         let d = 100 - o.remaining as usize;
         Some(self.eye.price(net, &self.k, tape, t, (cap, hand, d, d + g), before).0)
     }
+}
+
+/// An endless race read by several judges on the same path. One row per lock and judge: how much
+/// the judge contradicts itself once the luck is off, then the luck of the piece and the garbage.
+/// The exact value would contradict itself only where the player errs.
+pub fn doubts(player: (&Net, usize, usize), judges: &[(&Net, Knobs)], seed: u64, locks: usize) -> Vec<Vec<[f32; 3]>> {
+    let mut r = Race::new(seed);
+    let mut tape = Tape { pieces: vec![], holes: vec![] };
+    while tape.pieces.len() < locks + 80 {
+        let mut o: Vec<u8> = (0..7).collect();
+        for i in (1..7).rev() {
+            o.swap(i, r.roll(i as u32 + 1) as usize)
+        }
+        tape.pieces.extend(o)
+    }
+    while tape.holes.len() < locks + 80 {
+        let x = 1 << ((r.roll(18) + 1) / 2);
+        if tape.holes.last() != Some(&x) {
+            tape.holes.push(x)
+        }
+    }
+    let mut eyes: Vec<Eye> = judges.iter().map(|j| Eye::new(j.1.eye)).collect();
+    let mut p = Planner::new(player.1, player.2);
+    let (mut cap, mut hand, mut d, mut seen) = (0u64, tape.pieces[0], 0usize, 9usize);
+    let mut owed = vec![0f32; judges.len()];
+    let mut out = vec![];
+    for t in 0..locks + 60 {
+        let mut q = vec![hand];
+        q.extend(&tape.pieces[t + 1..t + 7]);
+        let before = seen;
+        let Some((_, r, _)) = p.plan(player.0, cap, &q, tape.bag(t + 7), &tape.holes[d..seen], 0.525) else { break };
+        cap = r.cap;
+        hand = r.hand;
+        d += r.dig as usize;
+        if r.dig {
+            seen = seen.max(d + 3)
+        } else if !r.lines {
+            seen = d + 9
+        }
+        let mut row = vec![];
+        for ((eye, (net, k)), o) in eyes.iter_mut().zip(judges).zip(&mut owed) {
+            let (luck, got) = eye.price(net, k, &tape, t + 1, (cap, hand, d, seen), before);
+            row.push([got + luck[0] + luck[1] + k.pace - r.dig as u8 as f32 - *o, luck[0], luck[1]]);
+            *o = got;
+        }
+        if t >= 60 {
+            out.push(row)
+        }
+    }
+    out
+}
+/// Self-play like `log`, with the luck of each reveal taken off the surprise.
+pub fn clean(net: &Net, seed: u64, locks: usize, width: usize, pace: f32) -> Vec<Rec> {
+    let k = Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace, end: 0. };
+    let mut race = Race::new(seed);
+    let mut dice = Race::new(!seed);
+    let mut eye = Eye::new(width);
+    let mut out: Vec<Rec> = vec![];
+    let mut before: Option<(f32, Leaf, f32, usize)> = None;
+    for _ in 0..locks {
+        let last = race.q[6];
+        let bag = if race.bag == 127 { 0 } else { race.bag } | 1 << last;
+        eye.look(net, &k, 0, race.cap, &race.q[..6], bag, &race.holes, false);
+        let (each, mean) = eye.read(bag);
+        let (_, leaf) = eye.tips[last as usize];
+        let now = each[last as usize];
+        let pick = eye.kids(last).into_iter().min_by(|x, y| x.0.total_cmp(&y.0));
+        if let Some((old, leaf, dug, known)) = before.take() {
+            let mut luck = mean - now;
+            if race.holes.len() > known && now < 20. {
+                let mut other = race.clone();
+                other.holes.truncate(known);
+                other.rng = (dice.roll(1 << 31) as u64) << 32 | dice.roll(1 << 31) as u64;
+                other.garbage(race.holes.len());
+                eye.look(net, &k, 0, race.cap, &race.q[..6], bag, &other.holes, false);
+                luck += eye.read(bag).1 - mean
+            }
+            let delta = if now < 20. { pace - dug + now + luck - old } else { f32::NAN };
+            out.push(Rec::new(&leaf, delta))
+        }
+        match pick.filter(|_| now < 20.) {
+            Some((_, r)) => {
+                before = Some((now, leaf, r.dig as u8 as f32, race.holes.len() - r.dig as usize));
+                race.lock(&r)
+            }
+            None => race.reset(),
+        }
+    }
+    if let Some(x) = out.last_mut() {
+        x.delta = f32::NAN
+    }
+    out
 }

@@ -4,8 +4,11 @@ use super::*;
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 
 pub mod limit;
+pub mod mix;
 
 const NONE: usize = 10;
+/// Final boards that a big net looks at again.
+const FINAL: usize = 48;
 const WIN: usize = 1 << 15;
 /// Table sizes, in the order `Net::index` emits them.
 const TABLES: [usize; 24] = [
@@ -23,11 +26,34 @@ const TABLES: [usize; 24] = [
     64 * 128, // unseen bag by cells
 ];
 pub const LOOKUPS: usize = 30;
+/// Larger patterns of the big net, after the tables above.
+const MORE: [usize; 14] = [
+    11 << 20, 11 << 20, 11 << 20, // two rows by hole: 0,1 by first and second, 1,2 by first
+    7 << 20, 7 << 20, // hand by 5x4 patch above the first two holes
+    11 << 20, 11 << 20, // ten column heights, up to three, by the first two holes
+    7 << 20, // hand by column heights
+    7 * 121 * 1024, 1331 * 1024, // row by hole order, with and without hand
+    128 * 11 * 1024, // unseen bag by row and hole
+    7 * 11 << 16, // 4x4 windows by hole
+    7 * 7 << 16, // 4x4 windows by hand
+    7 * 128 << 15, // hand and unseen bag by 5x3 patch
+];
+const MORE_LOOKUPS: usize = 26;
 
 pub struct Net {
     w: Vec<AtomicU32>,
     /// Signed and absolute error sums, for per-weight step sizes.
     err: Vec<[AtomicU32; 2]>,
+    /// Searches look twice at their final boards: the net has a slower second part.
+    big: bool,
+    mix: Option<mix::Mix>,
+}
+/// What a net adds to the pattern tables of the small one.
+#[derive(Clone, Copy, PartialEq)]
+pub enum Kind {
+    Small,
+    Big,
+    Mix,
 }
 fn get(a: &AtomicU32) -> f32 {
     f32::from_bits(a.load(Relaxed))
@@ -37,22 +63,44 @@ fn add(a: &AtomicU32, x: f32) {
 }
 impl Net {
     pub fn new(train: bool) -> Self {
-        let n = TABLES.iter().sum();
+        Self::sized(train, Kind::Small)
+    }
+    pub fn sized(train: bool, kind: Kind) -> Self {
+        let small = TABLES.iter().sum::<usize>();
+        let n = small + if kind == Kind::Big { MORE.iter().sum() } else { 0 };
         let zero = || AtomicU32::new(0);
         Self {
             w: (0..n).map(|_| zero()).collect(),
             err: (0..if train { n } else { 0 }).map(|_| [zero(), zero()]).collect(),
+            big: kind != Kind::Small,
+            mix: (kind == Kind::Mix).then(|| mix::Mix::new(small, train)),
         }
     }
     pub fn save(&self, path: &str) {
-        let v: Vec<u8> = self.w.iter().flat_map(|x| x.load(Relaxed).to_le_bytes().to_vec()).collect();
+        let mix = self.mix.iter().flat_map(|m| m.weights()).map(|x| x.to_bits());
+        let v: Vec<u8> = self.w.iter().map(|x| x.load(Relaxed)).chain(mix).flat_map(|x| x.to_le_bytes()).collect();
         std::fs::write(path, v).unwrap()
     }
+    /// A net of the kind that the size of the file shows.
+    pub fn open(path: &str) -> Self {
+        let n = std::fs::metadata(path).unwrap().len() as usize / 4;
+        let small = TABLES.iter().sum::<usize>();
+        let kind = if n == small { Kind::Small } else if n == small + MORE.iter().sum::<usize>() { Kind::Big } else { Kind::Mix };
+        let net = Self::sized(false, kind);
+        net.load(path);
+        net
+    }
+    /// A small file may start any net.
     pub fn load(&self, path: &str) {
         let v = std::fs::read(path).unwrap();
-        assert_eq!(v.len(), self.w.len() * 4);
-        for (w, b) in self.w.iter().zip(v.chunks_exact(4)) {
-            w.store(u32::from_le_bytes([b[0], b[1], b[2], b[3]]), Relaxed)
+        let mut v = v.chunks_exact(4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
+        let n = v.len();
+        assert!(n == self.w.len() + self.mix.as_ref().map_or(0, |m| m.len()) || n == TABLES.iter().sum::<usize>());
+        for (w, x) in self.w.iter().zip(&mut v) {
+            w.store(x, Relaxed)
+        }
+        if let (Some(m), true) = (&self.mix, v.len() > 0) {
+            m.set(v.map(f32::from_bits))
         }
     }
     #[inline(always)]
@@ -129,21 +177,108 @@ impl Net {
         put(bag * 64 + cells, true);
         debug_assert_eq!(t, TABLES.len());
     }
+    /// The larger patterns only.
+    #[inline(always)]
+    fn index_more(a: u64, hand: u8, bag: u8, h: &[u64], mut emit: impl FnMut(usize)) {
+        let col = |i: usize| match h.get(i) {
+            Some(&x) if x != 0 => x.trailing_zeros() as usize,
+            _ => NONE,
+        };
+        let c = [col(0), col(1), col(2)];
+        let row = |i: u32| ((a >> (10 * i)) & ROW) as usize;
+        let (r0, r1, r2) = (row(0), row(1), row(2));
+        let (hand, bag) = (hand as usize, bag as usize);
+        let any = r0 | r1 | r2 | row(3) | row(4) | row(5);
+        let wall = |r: usize| r << 2 | 0x7003;
+        let (w0, w1, w2) = (wall(r0), wall(r1), wall(r2));
+        let five = |i: usize| {
+            if c[i] == NONE { return 0 }
+            (w0 >> c[i] & 31) | (w1 >> c[i] & 31) << 5 | (w2 >> c[i] & 31) << 10
+        };
+        let mut base = TABLES.iter().sum::<usize>();
+        let mut t = 0;
+        let mut put = |i: usize, last: bool| {
+            debug_assert!(i < MORE[t]);
+            emit(base + i);
+            if last {
+                base += MORE[t];
+                t += 1
+            }
+        };
+        put(c[0] << 20 | r1 << 10 | r0, true);
+        put(c[1] << 20 | r1 << 10 | r0, true);
+        put(c[0] << 20 | r2 << 10 | r1, true);
+        let w3 = wall(row(3));
+        for i in 0..2 {
+            let top = if c[i] == NONE { 0 } else { w3 >> c[i] & 31 };
+            put(hand << 20 | top << 15 | five(i), true);
+        }
+        // Heights 0 to 3 as two bit planes: a cell in row 2 or 3 and above, or parity of the rest.
+        let up = |i: u32| row(i) | row(i + 1) | if i < 4 { row(i + 2) | row(i + 3) } else { 0 };
+        let (h1, h2, h3) = (any, r1 | up(2), up(2));
+        let tall = h2 << 10 | (h1 & !h2 | h3);
+        put(c[0] << 20 | tall, true);
+        put(c[1] << 20 | tall, true);
+        put(hand << 20 | tall, true);
+        put(((hand * 11 + c[0]) * 11 + c[1]) << 10 | r0, true);
+        put(((c[0] * 11 + c[1]) * 11 + c[2]) << 10 | r0, true);
+        put((bag * 11 + c[0]) << 10 | r0, true);
+        for (k, n) in [(c[0], 11), (hand, 7)] {
+            for x in 0..7 {
+                let f = |r: u32| (a >> (10 * r + x)) as usize & 15;
+                put((x as usize * n + k) << 16 | f(0) | f(1) << 4 | f(2) << 8 | f(3) << 12, x == 6);
+            }
+        }
+        put((hand * 128 + bag) << 15 | five(0), true);
+        debug_assert_eq!(t, MORE.len());
+    }
     #[inline(always)]
     pub(super) fn residual(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
         let mut s = 0.;
         Self::index(a, hand, bag, h, |i| s += get(&self.w[i]));
         s
     }
+    /// What the larger patterns add. Searches rank with the small net and add this at the end.
+    #[inline(always)]
+    pub(super) fn extra(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
+        let mut s = 0.;
+        if let Some(m) = &self.mix {
+            return m.value(&Self::ids(a, hand, bag, h));
+        }
+        if self.big {
+            Self::index_more(a, hand, bag, h, |i| s += get(&self.w[i]));
+        }
+        s
+    }
+    fn ids(a: u64, hand: u8, bag: u8, h: &[u64]) -> [usize; LOOKUPS] {
+        let (mut ids, mut n) = ([0; LOOKUPS], 0);
+        Self::index(a, hand, bag, h, |i| {
+            ids[n] = i;
+            n += 1
+        });
+        ids
+    }
+    /// The larger nets keep the small part they started from.
     fn update(&self, leaf: &Leaf, delta: f32, rate: f32) {
-        Self::index(leaf.cap, leaf.hand, leaf.bag, &leaf.holes[..leaf.seen], |i| {
+        if let Some(m) = &self.mix {
+            let ids = Self::ids(leaf.cap, leaf.hand, leaf.bag, &leaf.holes[..leaf.seen]);
+            return m.update(&ids, delta, rate);
+        }
+        let n = if self.big { MORE_LOOKUPS } else { LOOKUPS } as f32;
+        let step = |i: usize| {
             let [e, a] = &self.err[i];
             let abs = get(a);
             let step = if abs > 0. { (get(e).abs() / abs).max(0.02) } else { 1. };
-            add(&self.w[i], rate * step * delta / LOOKUPS as f32);
+            add(&self.w[i], rate * step * delta / n);
             add(e, delta);
             add(a, delta.abs());
-        })
+        };
+        let h = &leaf.holes[..leaf.seen];
+        if self.big {
+            Self::index_more(leaf.cap, leaf.hand, leaf.bag, h, step)
+        } else {
+            Self::index(leaf.cap, leaf.hand, leaf.bag, h, step)
+        }
     }
 }
 
@@ -260,8 +395,18 @@ impl Planner {
                             }
                             // The visible garbage ran out before the queue did.
                             if depth == last || dd == holes.len() {
-                                if best.map_or(true, |b| cost < b.0) {
+                                if !net.big && best.map_or(true, |b| cost < b.0) {
                                     best = Some((cost, node, dd))
+                                }
+                                if net.big && self.chance == 0 {
+                                    self.ends.push((node, depth as u8));
+                                    if self.ends.len() >= 4 * FINAL {
+                                        self.ends.select_nth_unstable_by(FINAL, |x, y| x.0.cost.total_cmp(&y.0.cost));
+                                        if depth == last {
+                                            bound = self.ends[FINAL].0.cost;
+                                        }
+                                        self.ends.truncate(FINAL);
+                                    }
                                 }
                                 if self.chance > 0 {
                                     self.ends.push((node, depth as u8));
@@ -291,6 +436,19 @@ impl Planner {
             self.layer.clear();
             self.next.sort_unstable_by(|x, y| x.cost.partial_cmp(&y.cost).unwrap());
             merge(&self.next, &mut self.layer, &mut self.table, self.width);
+        }
+        if net.big {
+            if self.ends.len() > FINAL && self.chance == 0 {
+                self.ends.select_nth_unstable_by(FINAL, |x, y| x.0.cost.total_cmp(&y.0.cost));
+                self.ends.truncate(FINAL);
+            }
+            for (x, _) in &self.ends {
+                let dd = x.digs as usize;
+                let cost = x.cost + net.extra(x.cap, x.hand, bag, &holes[dd..]);
+                if best.map_or(true, |b| cost < b.0) {
+                    best = Some((cost, *x, dd))
+                }
+            }
         }
         let (cost, node, dd) = best?;
         if self.chance == 0 {
@@ -567,6 +725,133 @@ pub fn train(net: &Net, pace: &AtomicU32, seed: u64, locks: u64, width: usize, c
         }
     }
     t
+}
+
+/// One board the player steered toward and how much the next search changed its mind.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct Rec {
+    cap: u64,
+    /// Rows, as in `train`. NaN marks a broken chain: the target after it is unknown.
+    delta: f32,
+    hand: u8,
+    bag: u8,
+    holes: u16,
+}
+/// `clean` takes the luck of each reveal off the surprise, at about six times the cost.
+pub fn log(net: &Net, seed: u64, locks: u64, width: usize, chance: usize, pace: f32, clean: bool) -> Vec<Rec> {
+    let mut race = Race::new(seed);
+    let mut p = Planner::new(width, chance);
+    let mut out: Vec<Rec> = vec![];
+    let mut before: Option<(f32, Leaf, f32)> = None;
+    let mut dice = Race::new(!seed);
+    let mut luck = 0.;
+    for _ in 0..locks {
+        let now = race.plan(&mut p, net, pace);
+        if let Some((old, leaf, dug)) = before.take() {
+            let delta = now.as_ref().map_or(f32::NAN, |x| pace - dug + x.0 + luck - old);
+            out.push(Rec::new(&leaf, delta))
+        }
+        match now {
+            Some((cost, r, leaf)) => {
+                before = Some((cost, leaf[0], r.dig as u8 as f32));
+                let known = race.holes.len() - r.dig as usize;
+                race.lock(&r);
+                if clean {
+                    let (mean, cost) = race.last_piece(&mut p, net);
+                    luck = (mean - cost) as f32;
+                    if race.holes.len() > known {
+                        let mut other = race.clone();
+                        other.holes.truncate(known);
+                        other.rng = (dice.roll(1 << 31) as u64) << 32 | dice.roll(1 << 31) as u64;
+                        other.garbage(race.holes.len());
+                        luck += (other.last_piece(&mut p, net).0 - mean) as f32
+                    }
+                }
+            }
+            None => race.reset(),
+        }
+    }
+    if let Some(x) = out.last_mut() {
+        x.delta = f32::NAN
+    }
+    out
+}
+impl Rec {
+    fn new(leaf: &Leaf, delta: f32) -> Self {
+        let holes = (0..4).map(|i| if i < leaf.seen { leaf.holes[i].trailing_zeros() as u16 } else { 15 } << (4 * i)).sum();
+        Rec { cap: leaf.cap, delta, hand: leaf.hand, bag: leaf.bag, holes }
+    }
+    fn leaf(&self) -> Leaf {
+        let mut l = Leaf { cap: self.cap, hand: self.hand, bag: self.bag, ..Default::default() };
+        for i in 0..4 {
+            let c = self.holes >> (4 * i) & 15;
+            if c < 10 {
+                l.holes[i] = 1 << c;
+                l.seen = i + 1
+            }
+        }
+        l
+    }
+}
+/// How far each board's value should move: the discounted sum of later surprises, less their mean,
+/// which only says that the pace in the log was off.
+pub fn targets(recs: &[Rec], lambda: f32) -> Vec<f32> {
+    let mut out = vec![0f32; recs.len()];
+    let known = || recs.iter().map(|r| r.delta as f64).filter(|x| !x.is_nan());
+    let mean = (known().sum::<f64>() / known().count().max(1) as f64) as f32;
+    let mut sum = f32::NAN;
+    for (o, r) in out.iter_mut().zip(recs).rev() {
+        sum = if r.delta.is_nan() { f32::NAN } else { r.delta - mean + if sum.is_nan() { 0. } else { lambda * sum } };
+        *o = sum
+    }
+    out
+}
+impl Net {
+    /// One pass over the boards by several threads. `old` made the targets.
+    pub fn fit(&self, old: &Net, recs: &[Rec], y: &[f32], rate: f32, threads: usize) {
+        // Golden-ratio steps visit every board once, far from its neighbors in time.
+        let gcd = |mut a: usize, mut b: usize| {
+            while b != 0 {
+                (a, b) = (b, a % b)
+            }
+            a
+        };
+        let mut step = (recs.len() as f64 * 0.6180339887) as usize | 1;
+        while gcd(step, recs.len()) != 1 {
+            step += 1
+        }
+        std::thread::scope(|s| {
+            for k in 0..threads {
+                s.spawn(move || {
+                    for i in (k..recs.len()).step_by(threads) {
+                        let at = (i as u128 * step as u128 % recs.len() as u128) as usize;
+                        let (r, y) = (&recs[at], y[at]);
+                        if y.is_nan() {
+                            continue;
+                        }
+                        let l = r.leaf();
+                        let h = &l.holes[..l.seen];
+                        let want = y + old.extra(l.cap, l.hand, l.bag, h);
+                        self.update(&l, want - self.extra(l.cap, l.hand, l.bag, h), rate)
+                    }
+                });
+            }
+        })
+    }
+    /// Mean squared change still wanted, before and after.
+    pub fn miss(&self, old: &Net, recs: &[Rec], y: &[f32]) -> (f64, f64) {
+        let (mut a, mut b, mut n) = (0., 0., 0.);
+        for (r, y) in recs.iter().zip(y).filter(|x| !x.1.is_nan()) {
+            let l = r.leaf();
+            let h = &l.holes[..l.seen];
+            let e = y + old.extra(l.cap, l.hand, l.bag, h) - self.extra(l.cap, l.hand, l.bag, h);
+            a += (*y as f64).powi(2);
+            b += (e as f64).powi(2);
+            n += 1.;
+        }
+        (a / n, b / n)
+    }
 }
 
 impl Race {

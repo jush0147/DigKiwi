@@ -1,5 +1,6 @@
 //! limit NET search WIDTH FAN FEE_PIECE FEE_GARBAGE TRUST JUDGE < seeds
 //! limit NET gauge JUDGE.. < seeds
+//! limit NET doubts LOCKS WIDTH CHANCE NET=JUDGE.. < seeds
 //! A judge is EYE:DEEP:WORLDS:AHEAD:THIN. Gauge prints seed,locks and both kinds of luck per
 //! judge for a game of V2 Wide.
 //! seed,locks,fair,boards,cpu seconds. Offline only: it reads the future of the game.
@@ -7,7 +8,7 @@
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::exit::{
-        limit::{search, Found, Gauge, Knobs, Tape},
+        limit::{doubts, search, Found, Gauge, Knobs, Tape},
         Net,
     },
     decision::{Decision, Engine, Observation, Strategy},
@@ -61,8 +62,7 @@ fn judge(x: &str) -> Knobs {
 }
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
-    let net = Net::new(false);
-    net.load(&a[0]);
+    let net = Net::open(&a[0]);
     let mut engine = Engine::new(Strategy::WideV2).unwrap();
     let seeds = std::io::stdin().lock().lines().map(|x| x.unwrap().trim().parse::<u64>().unwrap());
     if a[1] == "gauge" {
@@ -92,6 +92,17 @@ fn main() {
             }
             let v: Vec<_> = sum.iter().flatten().map(|x| format!("{:.3}", x)).collect();
             println!("{},{},{}", seed, if dug == 100 { locks } else { 999 }, v.join(","));
+        }
+        return;
+    }
+    if a[1] == "doubts" {
+        let nets: Vec<(Net, Knobs)> = a[5..].iter().map(|x| x.split_once('=').unwrap()).map(|(n, j)| (Net::open(n), judge(j))).collect();
+        let judges: Vec<_> = nets.iter().map(|x| (&x.0, x.1)).collect();
+        let n = |i: usize| a[i].parse::<usize>().unwrap();
+        for seed in seeds {
+            for row in doubts((&net, n(3), n(4)), &judges, seed, n(2)) {
+                println!("{}", row.iter().flatten().map(|x| format!("{:.4}", x)).collect::<Vec<_>>().join(","))
+            }
         }
         return;
     }
