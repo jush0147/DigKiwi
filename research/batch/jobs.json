@@ -1,66 +1,122 @@
 [
  {
-  "name": "again-mix-big-0.01-0.7",
-  "commit": "c9235f092c0449a2e9660750a13deb5e5cc24346",
-  "data": "51188493480",
-  "pattern": "data-self-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
-  "run": "bash research/legal_limit/train2.sh mix big 0.01 0.7 2"
+  "name": "ending-0",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 930001 930100 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
  },
  {
-  "name": "again-mix-small-0.01-0.7",
-  "commit": "c9235f092c0449a2e9660750a13deb5e5cc24346",
-  "data": "51188493480",
-  "pattern": "data-self-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
-  "run": "bash research/legal_limit/train2.sh mix small 0.01 0.7 2"
+  "name": "ending-1",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 930101 930200 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
  },
  {
-  "name": "again-mix-small-0.01-0.9",
-  "commit": "c9235f092c0449a2e9660750a13deb5e5cc24346",
-  "data": "51188493480",
-  "pattern": "data-self-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
-  "run": "bash research/legal_limit/train2.sh mix small 0.01 0.9 2"
+  "name": "ending-2",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 930201 930300 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
  },
  {
-  "name": "again-cells-small-0.01-0.7",
-  "commit": "c9235f092c0449a2e9660750a13deb5e5cc24346",
-  "data": "51188493480",
-  "pattern": "data-self-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
-  "run": "bash research/legal_limit/train2.sh cells small 0.01 0.7 1"
+  "name": "ending-3",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 930301 930400 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
  },
  {
-  "name": "again-small-small-0.1-0.7",
-  "commit": "c9235f092c0449a2e9660750a13deb5e5cc24346",
-  "data": "51188493480",
-  "pattern": "data-self-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
-  "run": "bash research/legal_limit/train2.sh small small 0.1 0.7 2"
+  "name": "ending-4",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 930401 930500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
  },
  {
-  "name": "again-small-old-0.1-0.7",
-  "commit": "c9235f092c0449a2e9660750a13deb5e5cc24346",
-  "data": "51188493480",
-  "pattern": "data-self-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
-  "run": "bash research/legal_limit/train2.sh small old 0.1 0.7 2"
+  "name": "ending-5",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 930501 930600 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
  },
  {
-  "name": "again-small-small-0.1-0",
-  "commit": "c9235f092c0449a2e9660750a13deb5e5cc24346",
-  "data": "51188493480",
-  "pattern": "data-self-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
-  "run": "bash research/legal_limit/train2.sh small small 0.1 0 2"
+  "name": "ending-6",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 930601 930700 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
  },
  {
-  "name": "again-mix-big-0.003-0.7",
-  "commit": "c9235f092c0449a2e9660750a13deb5e5cc24346",
-  "data": "51188493480",
-  "pattern": "data-self-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
-  "run": "bash research/legal_limit/train2.sh mix big 0.003 0.7 2"
+  "name": "ending-7",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 930701 930800 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
+ },
+ {
+  "name": "ending-8",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 930801 930900 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
+ },
+ {
+  "name": "ending-9",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 930901 931000 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
+ },
+ {
+  "name": "ending-10",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 931001 931100 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
+ },
+ {
+  "name": "ending-11",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 931101 931200 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
+ },
+ {
+  "name": "ending-12",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 931201 931300 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
+ },
+ {
+  "name": "ending-13",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 931301 931400 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
+ },
+ {
+  "name": "ending-14",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 931401 931500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
+ },
+ {
+  "name": "ending-15",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 931501 931600 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
+ },
+ {
+  "name": "ending-16",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 931601 931700 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
+ },
+ {
+  "name": "ending-17",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 931701 931800 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
+ },
+ {
+  "name": "ending-18",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 931801 931900 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
+ },
+ {
+  "name": "ending-19",
+  "commit": "02fcd58465b4a2fd4c121639ba9def2c904218b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending",
+  "run": "seq 931901 932000 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/ending\" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one"
  }
 ]
