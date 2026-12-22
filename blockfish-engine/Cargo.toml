@@ -347,6 +347,10 @@ name = "leaf"
 required-features = ["exit-study", "v2-eval-study"]
 
 [[example]]
+name = "ending"
+required-features = ["exit-study"]
+
+[[example]]
 name = "deep"
 required-features = ["exit-study"]
 

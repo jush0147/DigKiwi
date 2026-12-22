@@ -115,7 +115,7 @@ impl Scratch {
                             let cost = match &geom.exit {
                                 // Trained without an end in sight, so fade out near it.
                                 Some((net, bag)) => {
-                                    let fade = ((rem - dd) as f32 / 10.).min(1.);
+                                    let fade = ((rem - dd) as f32 / geom.fade).min(1.);
                                     let v = net.residual(cap, hand, *bag, &h[dd..dd + 4]);
                                     cost + (factor - 1000) * dd as i32 + (1000. * fade * v) as i32
                                 }
@@ -208,12 +208,14 @@ pub struct Knobs {
     /// Best final boards of each world that the second part of a large net scores again.
     /// The others get no credit.
     pub refine: usize,
+    /// The net counts in full while at least this many rows remain below the final board.
+    pub fade: usize,
 }
 #[cfg(feature = "exit-study")]
 impl Default for Knobs {
     fn default() -> Self {
         let get = |name| std::env::var(name).ok().and_then(|x: String| x.parse::<usize>().ok());
-        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0 }
+        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, fade: 10 }
     }
 }
 
@@ -457,6 +459,7 @@ impl Pilot {
         let shared = (n - 1).min(if g == rem { n } else { g }).min(horizon);
         #[cfg(feature = "exit-study")]
         if let Some(x) = &mut self.flux.exit {
+            self.flux.fade = self.knobs.fade as f32;
             x.1 = mask;
             let net = x.0.clone();
             if let (Some(planner), true) = (&mut self.solo, rem > 12) {
@@ -621,7 +624,7 @@ impl Pilot {
                     layer.truncate(self.knobs.refine);
                     for x in &mut layer {
                         let d = x.d as usize;
-                        let fade = ((rem - d) as f32 / 10.).min(1.);
+                        let fade = ((rem - d) as f32 / self.flux.fade).min(1.);
                         x.cost += (1000. * fade * net.extra(x.cap, x.hand, *bag, &holes[d..d + 4])) as i32
                     }
                     layer.sort_unstable_by_key(|x| x.cost)
