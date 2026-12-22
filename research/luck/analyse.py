@@ -1,4 +1,4 @@
-"""python3 analyse.py cross|trace   Exact definitions are in README.md."""
+"""python3 analyse.py cross|trace|judges   Exact definitions are in README.md."""
 import glob, json, sys
 import numpy as np
 
@@ -38,6 +38,30 @@ def trace(files):
         print(f'  minus luck in {name:8s} slope {w[1:].round(2)}, mean {a.mean():.2f}, sd {a.std(ddof=1):.2f}, variance left {np.var(a) / np.var(n):.1%} [{np.percentile(r, 2.5):.1%}, {np.percentile(r, 97.5):.1%}]')
 
 
+def judges(files):
+    names = ['Flux, no look ahead', 'Flux, next piece averaged', 'learned, no look ahead', 'learned, next piece averaged']
+    x = np.array([[float(v) for v in l.split(',')] for f in files for l in open(f) if l.count(',') == 12 and l.endswith('\n')])
+    n, k = len(x), (x.shape[1] - 1) // 3
+    pick = rng.integers(n, size=(4000, n))
+    fold = np.arange(n) % 10
+    print(f'{n} stretches of 185 locks, rows dug {x[:, 0].mean():.2f}, sd {x[:, 0].std(ddof=1):.2f}')
+    left = []
+    for j in range(k):
+        drift, a, b = x[:, 1 + 3 * j:4 + 3 * j].T
+        for label, X in (('pieces', a[:, None]), ('both', np.c_[a, b])):
+            y = x[:, 0] + drift  # drift is how much the board improved from start to end
+            r = np.empty(n)
+            for f in range(10):
+                w = np.linalg.lstsq(np.c_[np.ones((fold != f).sum()), X[fold != f]], y[fold != f], rcond=None)[0]
+                r[fold == f] = y[fold == f] - X[fold == f] @ w[1:]
+            left.append(r)
+            v = [np.var(r[i]) / np.var(y[i]) for i in pick]
+            print(f'  {names[j]:29s} {label:6s} slope {w[1:].round(2)}, luck sd {a.std():.2f} {b.std():.2f}, variance left {np.var(r) / np.var(y):.1%} [{np.percentile(v, 2.5):.1%}, {np.percentile(v, 97.5):.1%}]')
+
+
 if __name__ == '__main__':
     kind, name = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else 'kite'
-    {'cross': cross, 'trace': trace}[kind](sorted(glob.glob(f'results/{kind}/{name}-*')))
+    if kind == 'judges':
+        judges(sorted(glob.glob('results/judges/*')))
+    else:
+        {'cross': cross, 'trace': trace}[kind](sorted(glob.glob(f'results/{kind}/{name}-*')))

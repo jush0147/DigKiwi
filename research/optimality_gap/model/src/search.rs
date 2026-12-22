@@ -196,6 +196,22 @@ impl<'a> Search<'a> {
         }
         out
     }
+    /// The value this leaf and the known pieces give a position.
+    pub fn appraise(&mut self, st: &State, ahead: bool, known: &[u8]) -> f32 {
+        let q = self.g.full[st.full];
+        let mut layer = vec![Node { cap: st.cap as u32, hand: st.hand as u8, digs: 0, roots: 0, value: 0. }];
+        for j in 0..self.g.m {
+            layer = self.layer(&layer, q.line[j] as usize, known, j == 0, j + 1 == self.g.m && !ahead);
+        }
+        let top = |l: &[Node]| l.iter().map(|x| x.value).fold(-RESET, f32::max);
+        if !ahead {
+            return top(&layer);
+        }
+        let set: Vec<usize> = (0..P).filter(|p| q.bag >> p & 1 != 0).collect();
+        // A line that has dug every known hole keeps its value instead of the next piece.
+        let done: Vec<Node> = layer.iter().filter(|x| x.digs as usize == known.len()).copied().collect();
+        set.iter().map(|&p| top(&self.layer(&layer, p, known, false, true)).max(top(&done))).sum::<f32>() / set.len() as f32
+    }
     pub fn choose(&mut self, st: &State, acts: &[Act], rng: &mut Rng) -> Act {
         if acts.len() == 1 {
             self.total = vec![0.];

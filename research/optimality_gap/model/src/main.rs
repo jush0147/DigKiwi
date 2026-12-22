@@ -1,5 +1,6 @@
-//! optimality-gap PIECES WINDOW HOLES LOCKS [BOARDS LEAF DEPTH]
+//! optimality-gap PIECES WINDOW HOLES LOCKS [BOARDS LEAF DEPTH | luck LEAF DEPTH]
 mod game;
+mod luck;
 mod play;
 mod search;
 mod solve;
@@ -75,6 +76,11 @@ fn main() {
         leaves.push((format!("flux+{sd}"), l));
     }
     leaves.push(("table".into(), exact));
+    if a.get(4).map_or(false, |x| x == "luck") {
+        let find = |n: &str| &leaves.iter().find(|l| l.0 == n).unwrap().1;
+        let judges: Vec<_> = ["cells", "flux+0.4", "flux+0.2", "flux", "rich", "table"].iter().flat_map(|n| [false, true].map(|b| (format!("{n}{}", if b { ", next piece averaged" } else { "" }), find(n), b))).collect();
+        return luck::compare(g, s, (find(&a[5]), a[6].parse().unwrap()), &judges, 185, locks / 185);
+    }
     if let Some(boards) = a.get(4) {
         let i = leaves.iter().position(|l| l.0 == a[5]).unwrap();
         return rehearse(g, s, &leaves[i].1, a[6].parse().unwrap(), &leaves[1].1, boards.parse().unwrap());
