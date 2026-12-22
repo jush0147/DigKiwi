@@ -293,6 +293,7 @@ required-features = ["pivotal-study", "block-stacker", "zero-profile"]
 name = "luck"
 required-features = ["split-study"]
 
+[[example]]
 name = "exit_value"
 required-features = ["exit-study"]
 
