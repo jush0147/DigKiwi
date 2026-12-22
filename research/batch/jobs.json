@@ -1,62 +1,158 @@
 [
  {
-  "name": "fair-0",
-  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
-  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"1,100p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
+  "name": "probe-64-0",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"1,16p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-0.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-0.csv\")\" -eq 16"
  },
  {
-  "name": "fair-1",
-  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
-  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"101,200p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
+  "name": "probe-64-1",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"17,32p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-1.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-1.csv\")\" -eq 16"
  },
  {
-  "name": "fair-2",
-  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
-  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"201,300p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
+  "name": "probe-64-2",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"33,48p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-2.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-2.csv\")\" -eq 16"
  },
  {
-  "name": "fair-3",
-  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
-  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"301,400p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
+  "name": "probe-64-3",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"49,64p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-3.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-3.csv\")\" -eq 16"
  },
  {
-  "name": "fair-4",
-  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
-  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"401,500p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
+  "name": "probe-64-4",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"65,80p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-4.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-4.csv\")\" -eq 16"
  },
  {
-  "name": "fair-5",
-  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
-  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"501,600p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
+  "name": "probe-64-5",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"81,96p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-5.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-5.csv\")\" -eq 16"
  },
  {
-  "name": "fair-6",
-  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
-  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"601,700p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
+  "name": "probe-64-6",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"97,112p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-6.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-6.csv\")\" -eq 16"
  },
  {
-  "name": "fair-7",
-  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
-  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"701,800p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
+  "name": "probe-64-7",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"113,128p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-7.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-7.csv\")\" -eq 16"
  },
  {
-  "name": "fair-8",
-  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
-  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"801,900p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
+  "name": "probe-64-8",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"129,144p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-8.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-8.csv\")\" -eq 16"
  },
  {
-  "name": "fair-9",
-  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
-  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"901,1000p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
+  "name": "probe-64-9",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"145,160p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-9.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-9.csv\")\" -eq 16"
+ },
+ {
+  "name": "probe-64-10",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"161,176p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-10.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-10.csv\")\" -eq 16"
+ },
+ {
+  "name": "probe-64-11",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"177,192p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-11.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-11.csv\")\" -eq 16"
+ },
+ {
+  "name": "probe-64-12",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"193,208p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-12.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-12.csv\")\" -eq 16"
+ },
+ {
+  "name": "probe-64-13",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"209,224p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-13.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-13.csv\")\" -eq 16"
+ },
+ {
+  "name": "probe-64-14",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"225,240p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-14.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-14.csv\")\" -eq 16"
+ },
+ {
+  "name": "probe-64-15",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"241,256p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 64 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/64-15.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/64-15.csv\")\" -eq 16"
+ },
+ {
+  "name": "probe-16-0",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"1,32p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 16 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/16-0.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/16-0.csv\")\" -eq 32"
+ },
+ {
+  "name": "probe-16-1",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"33,64p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 16 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/16-1.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/16-1.csv\")\" -eq 32"
+ },
+ {
+  "name": "probe-16-2",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"65,96p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 16 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/16-2.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/16-2.csv\")\" -eq 32"
+ },
+ {
+  "name": "probe-16-3",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"97,128p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 16 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/16-3.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/16-3.csv\")\" -eq 32"
+ },
+ {
+  "name": "probe-16-4",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"129,160p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 16 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/16-4.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/16-4.csv\")\" -eq 32"
+ },
+ {
+  "name": "probe-16-5",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"161,192p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 16 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/16-5.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/16-5.csv\")\" -eq 32"
+ },
+ {
+  "name": "probe-16-6",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"193,224p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 16 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/16-6.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/16-6.csv\")\" -eq 32"
+ },
+ {
+  "name": "probe-16-7",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"225,256p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 16 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/16-7.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/16-7.csv\")\" -eq 32"
+ },
+ {
+  "name": "probe-0-0",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"1,128p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/0-0.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/0-0.csv\")\" -eq 128"
+ },
+ {
+  "name": "probe-0-1",
+  "commit": "845b54302b0068c6cdd69d2cca147e8d8b50ece2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "sed -n \"129,256p\" research/probe/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/0-1.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/0-1.csv\")\" -eq 128"
  }
 ]
