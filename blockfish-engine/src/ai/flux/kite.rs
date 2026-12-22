@@ -723,7 +723,7 @@ impl Pilot {
         }
         None
     }
-    fn placement(&self, m: Move, g: usize) -> FastPlace {
+    pub(crate) fn placement(&self, m: Move, g: usize) -> FastPlace {
         let o = &self.fst.shapes[m.piece as usize].orients[m.rot as usize];
         let y = (m.pos + 10) as i16 / 10 + g as i16 - 1;
         let x = (m.pos + 10) as i16 % 10;

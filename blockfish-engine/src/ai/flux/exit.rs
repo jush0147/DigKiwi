@@ -621,6 +621,51 @@ pub struct Plan2 {
     /// Audit the learned shallow player instead, as a control.
     pub shallow: bool,
 }
+impl Race {
+    /// Rows gained by each first lock over the same sampled futures, then the value left.
+    fn rollouts(&self, roots: &[Root], p: &mut Planner, net: &Net, x: &Plan2, dice: impl Fn(usize) -> u64) -> Vec<Vec<f64>> {
+        let mut runs = vec![vec![0f64; x.futures]; roots.len()];
+        for f in 0..x.futures {
+            let s = dice(f);
+            for (r, run) in roots.iter().zip(&mut runs) {
+                let mut sim = Race { rng: s, hole_rng: Some(!s), ..self.clone() };
+                let mut v = r.dig as u8 as f64;
+                sim.lock(r);
+                let mut left = x.locks;
+                run[f] = loop {
+                    match sim.plan(p, net, 0.525) {
+                        None => break v - 20.,
+                        Some((cost, ..)) if left == 0 => break v - cost as f64,
+                        Some((_, r, _)) => {
+                            v += r.dig as u8 as f64;
+                            sim.lock(&r);
+                            left -= 1
+                        }
+                    }
+                };
+            }
+        }
+        runs
+    }
+    /// The public view of a real game as an endless race. None when it does not fit six rows.
+    fn read(o: &crate::decision::Observation) -> Option<Self> {
+        let g = o.garbage_rows as usize;
+        let ordinary = &o.rows[g..];
+        if g == 0 || o.hold.is_none() || ordinary[6..].iter().any(|&r| r != 0) {
+            return None;
+        }
+        let id = |c: char| (0..7u8).find(|&p| crate::ai::fast::idx_to_color(p as usize).as_char() == c).unwrap();
+        Some(Race {
+            rng: 0,
+            hole_rng: None,
+            locks: 0,
+            cap: (0..6).map(|y| (ordinary[y] as u64) << (10 * y)).sum(),
+            q: [o.hold.unwrap(), o.current].iter().chain(&o.next).map(|&c| id(c)).collect(),
+            bag: o.bag_mask().unwrap(),
+            holes: (0..g).map(|d| ROW & !(o.rows[g - 1 - d] as u64)).collect(),
+        })
+    }
+}
 pub fn regret(net: &Net, seed: u64, x: &Plan2) -> (Vec<Trial>, Tally) {
     let mut engine = crate::decision::Engine::new(crate::decision::Strategy::WideV2).unwrap();
     let mut p = Planner::new(x.width, x.width);
@@ -639,27 +684,7 @@ pub fn regret(net: &Net, seed: u64, x: &Plan2) -> (Vec<Trial>, Tally) {
         };
         let ranked: Vec<Root> = order.iter().take(x.candidates).map(|&m| race.result(&p.geom, m)).collect();
         if wait == 0 && ranked.len() > 1 {
-            let mut runs = vec![vec![0f64; x.futures]; ranked.len()];
-            for f in 0..x.futures {
-                let s = seed.wrapping_mul(0xd1342543de82ef95) ^ (board << 20 | f as u64).wrapping_mul(0x9fb21c651e98df25);
-                for (r, run) in ranked.iter().zip(&mut runs) {
-                    let mut sim = Race { rng: s, hole_rng: Some(!s), ..race.clone() };
-                    let mut v = r.dig as u8 as f64;
-                    sim.lock(r);
-                    let mut left = x.locks;
-                    run[f] = loop {
-                        match sim.plan(&mut p, net, 0.525) {
-                            None => break v - 20.,
-                            Some((cost, ..)) if left == 0 => break v - cost as f64,
-                            Some((_, r, _)) => {
-                                v += r.dig as u8 as f64;
-                                sim.lock(&r);
-                                left -= 1
-                            }
-                        }
-                    };
-                }
-            }
+            let runs = race.rollouts(&ranked, &mut p, net, x, |f| seed.wrapping_mul(0xd1342543de82ef95) ^ (board << 20 | f as u64).wrapping_mul(0x9fb21c651e98df25));
             let half = x.futures / 2;
             for (rank, run) in runs.iter().enumerate() {
                 let d: Vec<f64> = run.iter().zip(&runs[0]).map(|(a, b)| a - b).collect();
@@ -781,20 +806,7 @@ impl Judge {
     /// which never depends on what was revealed.
     pub fn surprise(&mut self, o: &crate::decision::Observation, new: usize) -> Option<[f64; 2]> {
         let g = o.garbage_rows as usize;
-        let ordinary = &o.rows[g..];
-        if g == 0 || o.hold.is_none() || ordinary[6..].iter().any(|&r| r != 0) {
-            return None;
-        }
-        let id = |c: char| (0..7u8).find(|&p| crate::ai::fast::idx_to_color(p as usize).as_char() == c).unwrap();
-        let race = Race {
-            rng: 0,
-            hole_rng: None,
-            locks: 0,
-            cap: (0..6).map(|y| (ordinary[y] as u64) << (10 * y)).sum(),
-            q: [o.hold.unwrap(), o.current].iter().chain(&o.next).map(|&c| id(c)).collect(),
-            bag: o.bag_mask().unwrap(),
-            holes: (0..g).map(|d| ROW & !(o.rows[g - 1 - d] as u64)).collect(),
-        };
+        let race = Race::read(o)?;
         let (mean, cost) = race.last_piece(&mut self.p, &self.net);
         let mut garbage = 0.;
         for _ in 0..if new > 0 && new < g { self.tries } else { 0 } {
@@ -805,5 +817,61 @@ impl Judge {
             garbage += (other.last_piece(&mut self.p, &self.net).0 - mean) / self.tries as f64;
         }
         Some([mean - cost, garbage])
+    }
+}
+
+/// V2 Wide proposes, rollouts decide. Futures come from its own dice, never from the game.
+pub struct Probe {
+    engine: crate::decision::Engine,
+    net: std::sync::Arc<Net>,
+    p: Planner,
+    dice: Race,
+    plan: Plan2,
+    /// V2 Wide plays alone once less garbage than this is left.
+    until: u16,
+    /// Locks tried, locks changed and rows expected from the changes.
+    pub tried: u32,
+    pub changed: u32,
+    pub hoped: f64,
+}
+impl Probe {
+    pub fn new(net: std::sync::Arc<Net>, plan: Plan2, until: u16, seed: u64) -> Self {
+        let engine = crate::decision::Engine::new(crate::decision::Strategy::WideV2).unwrap();
+        let p = Planner::new(plan.width, plan.width);
+        Self { engine, net, p, dice: Race::new(seed), plan, until, tried: 0, changed: 0, hoped: 0. }
+    }
+    pub fn decide(&mut self, o: &crate::decision::Observation) -> crate::decision::Decision {
+        let first = self.engine.decide(o, None).unwrap();
+        if o.remaining < self.until || self.plan.futures == 0 {
+            return first;
+        }
+        let Some(race) = Race::read(o) else { return first };
+        let order: Vec<Move> = self.engine.ranked().iter().take(self.plan.candidates).copied().collect();
+        if order.len() < 2 {
+            return first;
+        }
+        let roots: Vec<Root> = order.iter().map(|&m| race.result(&self.p.geom, m)).collect();
+        let base = (self.dice.roll(1 << 31) as u64) << 32 | self.dice.roll(1 << 31) as u64;
+        let runs = race.rollouts(&roots, &mut self.p, &self.net, &self.plan, |f| base ^ (f as u64 + 1).wrapping_mul(0x9fb21c651e98df25));
+        self.tried += 1;
+        // The rule fixed on the solved game: change only beyond one standard error.
+        let n = self.plan.futures as f64;
+        let mut best = (0., 0);
+        for (i, run) in runs.iter().enumerate().skip(1) {
+            let d: Vec<f64> = run.iter().zip(&runs[0]).map(|(a, b)| a - b).collect();
+            let gain = d.iter().sum::<f64>() / n;
+            let var = d.iter().map(|x| (x - gain).powi(2)).sum::<f64>() / (n - 1.);
+            if gain > (var / n).sqrt() && gain > best.0 {
+                best = (gain, i)
+            }
+        }
+        if best.1 > 0 {
+            if let Some(d) = self.engine.realize(o, order[best.1]) {
+                self.changed += 1;
+                self.hoped += best.0;
+                return d;
+            }
+        }
+        first
     }
 }

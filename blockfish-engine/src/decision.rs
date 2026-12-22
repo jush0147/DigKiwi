@@ -358,6 +358,20 @@ impl Engine {
         self.pilot.as_ref().map_or(&[], |p| &p.ranked)
     }
 
+    /// Inputs for a first lock other than the preferred one. None when it cannot be reached.
+    #[cfg(feature = "exit-study")]
+    pub(crate) fn realize(&mut self, obs: &Observation, m: crate::ai::Move) -> Option<Decision> {
+        let place = self.pilot.as_ref()?.placement(m, obs.garbage_rows as usize);
+        let inputs = self.ai.inputs_for_place(&obs.snapshot().ok()?.matrix, place)?;
+        Some(Decision::Play {
+            piece: idx_to_color(place.color_idx as usize).as_char(),
+            row: place.norm_i,
+            column: place.norm_j,
+            rotation: place.tf.2 as u8,
+            inputs,
+        })
+    }
+
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
     pub fn allocation(&self) -> [i32; 8] {

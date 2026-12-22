@@ -306,6 +306,10 @@ name = "exit_regret"
 required-features = ["exit-study"]
 
 [[example]]
+name = "probe"
+required-features = ["exit-study", "convert-study"]
+
+[[example]]
 name = "fair"
 required-features = ["exit-study", "convert-study"]
 
