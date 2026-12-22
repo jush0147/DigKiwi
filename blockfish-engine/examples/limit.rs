@@ -1,0 +1,111 @@
+//! limit NET search WIDTH FAN FEE_PIECE FEE_GARBAGE TRUST JUDGE < seeds
+//! limit NET gauge JUDGE.. < seeds
+//! A judge is EYE:DEEP:WORLDS:AHEAD:THIN. Gauge prints seed,locks and both kinds of luck per
+//! judge for a game of V2 Wide.
+//! seed,locks,fair,boards,cpu seconds. Offline only: it reads the future of the game.
+//! Every path is played again in the real game, input by input.
+use block_stacker::{Config, Ruleset, Stacker};
+use blockfish::{
+    ai::exit::{
+        limit::{search, Found, Gauge, Knobs, Tape},
+        Net,
+    },
+    decision::{Decision, Engine, Observation, Strategy},
+    Input, StackerExt,
+};
+use std::{convert::TryInto, io::BufRead, rc::Rc};
+
+fn tape(seed: u64) -> Tape {
+    let st = Stacker::new(Rc::new(Ruleset::jstris_180()), Config::jstris_100l(Some(seed)));
+    let mut rows = [0u16; 20];
+    for ((i, j), _) in st.matrix() {
+        rows[i as usize] |= 1 << j;
+    }
+    let mut holes: Vec<u64> = (0..9).map(|d| 1023 & !(rows[8 - d] as u64)).collect();
+    holes.extend(st.peek_future_holes(91).iter().map(|&c| 1u64 << c));
+    let id = |c: char| "IOTSZJL".find(c).unwrap() as u8;
+    Tape { pieces: st.peek_future_pieces(420).iter().map(|p| id(*p)).collect(), holes }
+}
+/// Panics unless the path clears all 100 rows with exactly this many locks.
+fn replay(seed: u64, x: &Found, engine: &mut Engine) {
+    let mut st = Stacker::new(Rc::new(Ruleset::jstris_180()), Config::jstris_100l(Some(seed)));
+    let mut dug = 0;
+    for i in 0..x.locks {
+        assert!(dug < 100 && !st.is_top_out(), "{seed} lock {i}");
+        let o = observe(&st, dug, i);
+        let Some(Decision::Play { inputs: mut keys, .. }) = x.inputs(i, engine, &o) else { panic!("{seed} lock {i} cannot be entered") };
+        assert_eq!(keys.pop(), Some(Input::HD));
+        st.run(keys);
+        dug += st.hard_drop().1 as u16;
+    }
+    assert_eq!(dug, 100, "{seed}");
+}
+fn observe(st: &Stacker, dug: u16, locked: usize) -> Observation {
+    let mut rows = [0u16; 20];
+    for ((i, j), _) in st.matrix() {
+        rows[i as usize] |= 1 << j;
+    }
+    Observation {
+        current: st.current_piece_type().unwrap(),
+        next: st.next().try_into().unwrap(),
+        hold: st.held(),
+        garbage_rows: st.garbage_rows() as u16,
+        remaining: 100 - dug,
+        locked: locked as u16,
+        rows,
+    }
+}
+fn judge(x: &str) -> Knobs {
+    let v: Vec<usize> = x.split(':').map(|x| x.parse().unwrap()).collect();
+    Knobs { width: 0, fan: 0, eye: v[0], deep: v[1], worlds: v[2], ahead: v[3], thin: v[4], fee: [1.; 2], trust: 1., pace: 0.535, end: 0. }
+}
+fn main() {
+    let a: Vec<String> = std::env::args().skip(1).collect();
+    let net = Net::new(false);
+    net.load(&a[0]);
+    let mut engine = Engine::new(Strategy::WideV2).unwrap();
+    let seeds = std::io::stdin().lock().lines().map(|x| x.unwrap().trim().parse::<u64>().unwrap());
+    if a[1] == "gauge" {
+        let mut judges: Vec<Gauge> = a[2..].iter().map(|x| Gauge::new(judge(x))).collect();
+        for seed in seeds {
+            let t = tape(seed);
+            let mut st = Stacker::new(Rc::new(Ruleset::jstris_180()), Config::jstris_100l(Some(seed)));
+            let (mut dug, mut locks, mut shown) = (0, 0, 9);
+            let mut sum = vec![[0f32; 2]; judges.len()];
+            while dug < 100 {
+                let Decision::Play { mut inputs, .. } = engine.decide(&observe(&st, dug, locks), None).unwrap() else { break };
+                assert_eq!(inputs.pop(), Some(Input::HD));
+                st.run(inputs);
+                dug += st.hard_drop().1 as u16;
+                locks += 1;
+                if dug == 100 || st.is_top_out() {
+                    break;
+                }
+                let o = observe(&st, dug, locks);
+                for (s, j) in sum.iter_mut().zip(&mut judges) {
+                    if let Some(z) = j.read(&net, &t, locks, &o, shown) {
+                        s[0] += z[0];
+                        s[1] += z[1];
+                    }
+                }
+                shown = dug as usize + o.garbage_rows as usize;
+            }
+            let v: Vec<_> = sum.iter().flatten().map(|x| format!("{:.3}", x)).collect();
+            println!("{},{},{}", seed, if dug == 100 { locks } else { 999 }, v.join(","));
+        }
+        return;
+    }
+    let f = |i: usize| a[i].parse::<f32>().unwrap();
+    let k = Knobs { width: a[2].parse().unwrap(), fan: a[3].parse().unwrap(), fee: [f(4), f(5)], trust: f(6), ..judge(&a[7]) };
+    for seed in seeds {
+        let t = std::time::Instant::now();
+        match search(&net, &tape(seed), &k) {
+            Some(x) => {
+                let cpu = t.elapsed().as_secs_f64();
+                replay(seed, &x, &mut engine);
+                println!("{},{},{:.3},{},{:.1}", seed, x.locks, x.fair, x.boards, cpu)
+            }
+            None => println!("{},999,999,0,{:.1}", seed, t.elapsed().as_secs_f64()),
+        }
+    }
+}

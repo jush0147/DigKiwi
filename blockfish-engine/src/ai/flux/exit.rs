@@ -3,6 +3,8 @@
 use super::*;
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 
+pub mod limit;
+
 const NONE: usize = 10;
 const WIN: usize = 1 << 15;
 /// Table sizes, in the order `Net::index` emits them.
