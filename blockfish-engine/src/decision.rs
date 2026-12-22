@@ -190,7 +190,7 @@ impl Observation {
         self.bag_mask()
     }
 
-    fn snapshot(&self) -> Result<Snapshot, Invalid> {
+    pub fn snapshot(&self) -> Result<Snapshot, Invalid> {
         let mut matrix = BasicMatrix::with_cols(10);
         for (i, &row) in self.rows.iter().enumerate() {
             for j in 0..10 {

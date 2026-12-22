@@ -1,13 +1,28 @@
 //! Where the luck of a 100L game sits.
 //! luck streams < seeds       holes and pieces every game with that seed will meet
+//! luck trace STRATEGY SEED GAMES ALTERNATIVES   luck of every reveal, judged by the public score
 //! luck cross STRATEGY SEED BLOCKS   four games per block from two piece orders and two garbage orders
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
+    ai::{fast::idx_to_color, kite::Pilot, GameContext},
     decision::{Decision, Engine, Observation},
     Input, StackerExt,
 };
 use std::{convert::TryInto, io::BufRead, rc::Rc};
 
+struct Rng(u64);
+impl Rng {
+    fn next(&mut self) -> u64 {
+        self.0 = self.0.wrapping_add(0x9e3779b97f4a7c15);
+        let mut x = self.0;
+        x = (x ^ (x >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+        x = (x ^ (x >> 27)).wrapping_mul(0x94d049bb133111eb);
+        x ^ (x >> 31)
+    }
+    fn below(&mut self, n: u64) -> u16 {
+        (self.next() % n) as u16
+    }
+}
 fn observe(st: &Stacker, dug: u16, locked: u16) -> Observation {
     let mut rows = [0u16; 20];
     for ((i, j), _) in st.matrix() {
@@ -78,6 +93,70 @@ fn check(rules: &Rc<Ruleset>) {
         }
     }
 }
+fn score(p: &mut Pilot, o: &Observation) -> f64 {
+    let ctx = GameContext { garbage_rows: Some(o.garbage_rows), remaining_garbage: Some(o.remaining), next_bag_mask: Some(o.bag_mask().unwrap()) };
+    p.progress(&o.snapshot().unwrap(), ctx)
+}
+/// Mean score over every piece that could have appeared, and the score of the one that did.
+fn over_pieces(p: &mut Pilot, o: &Observation) -> (f64, f64) {
+    let last = (0..7).find(|&i| idx_to_color(i).as_char() == o.next[4]).unwrap();
+    let left = o.bag_mask().unwrap();
+    let could = if left == 127 { 0 } else { left } | 1 << last;
+    let (mut sum, mut real) = (0., 0.);
+    for i in (0..7).filter(|i| could & 1 << i != 0) {
+        let mut x = o.clone();
+        x.next[4] = idx_to_color(i).as_char();
+        let v = score(p, &x);
+        sum += v;
+        if i == last {
+            real = v
+        }
+    }
+    (sum / could.count_ones() as f64, real)
+}
+/// One game. For each lock: score, surprise in the new piece, surprise in the new garbage.
+/// Both surprises average zero whatever the player does, because only hidden draws are varied.
+fn trace(engine: &mut Engine, p: &mut Pilot, mut st: Stacker, rng: &mut Rng, tries: usize) -> (u16, Vec<[f64; 3]>) {
+    let (mut dug, mut locks, mut out) = (0, 0, vec![]);
+    while dug < 100 {
+        let Decision::Play { mut inputs, .. } = engine.decide(&observe(&st, dug, locks), None).unwrap() else { return (999, out) };
+        inputs.pop();
+        st.run(inputs);
+        let before = st.garbage_rows();
+        let dig = st.hard_drop().1;
+        dug += dig as u16;
+        locks += 1;
+        if dug == 100 {
+            break;
+        }
+        if st.is_top_out() {
+            return (999, out);
+        }
+        let o = observe(&st, dug, locks);
+        let (mean, real) = over_pieces(p, &o);
+        let new = o.garbage_rows as usize + dig - before;
+        let mut garbage = 0.;
+        if new > 0 && tries > 0 {
+            let above = row(&st, new as u16);
+            for _ in 0..tries {
+                let (mut x, mut last) = (o.clone(), above);
+                for i in (0..new).rev() {
+                    last = loop {
+                        let u = rng.below(18);
+                        let c = if u == 17 { 9 } else { (u + 1) / 2 };
+                        if c != last {
+                            break c;
+                        }
+                    };
+                    x.rows[i] = 1023 ^ 1 << last;
+                }
+                garbage += (mean - over_pieces(p, &x).0) / tries as f64;
+            }
+        }
+        out.push([real, real - mean, garbage]);
+    }
+    (locks, out)
+}
 fn main() {
     let a: Vec<_> = std::env::args().skip(1).collect();
     let rules = Rc::new(Ruleset::jstris_180());
@@ -94,6 +173,17 @@ fn main() {
     }
     let mut engine = Engine::new(a[1].parse().unwrap()).unwrap();
     let base: u64 = a[2].parse().unwrap();
+    if a[0] == "trace" {
+        let (mut rng, mut p) = (Rng(base), Pilot::new(false));
+        for _ in 0..a[3].parse().unwrap() {
+            let seed = rng.next();
+            let st = Stacker::new(rules.clone(), Config::jstris_100l(Some(seed)));
+            let (n, t) = trace(&mut engine, &mut p, st, &mut rng, a[4].parse().unwrap());
+            let t: Vec<_> = t.iter().map(|x| x.map(|v| (v * 1000.).round() / 1000.)).collect();
+            println!("{}", serde_json::json!({"seed": seed, "locks": n, "trace": t}));
+        }
+        return;
+    }
     let mix = |k: u64| (base ^ k.wrapping_mul(0x9e3779b97f4a7c15)).wrapping_mul(0xbf58476d1ce4e5b9) ^ base.rotate_left(29);
     for block in 0..a[3].parse().unwrap() {
         let s = |k: u64| mix(block * 4 + k + 1);
