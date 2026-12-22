@@ -1,0 +1,24 @@
+k=1 optimum for 100 digs 210.7158
+window  1: cost of the last added dig varies by 6.07e0 across states
+window  2: cost of the last added dig varies by 3.22e0 across states
+window  3: cost of the last added dig varies by 1.17e0 across states
+window  4: cost of the last added dig varies by 4.96e-1 across states
+window  5: cost of the last added dig varies by 3.42e-1 across states
+window  6: cost of the last added dig varies by 1.85e-1 across states
+window  9: cost of the last added dig varies by 2.89e-2 across states
+window 12: cost of the last added dig varies by 3.35e-3 across states
+window 18: cost of the last added dig varies by 9.47e-5 across states
+window 27: cost of the last added dig varies by 4.32e-7 across states
+rolling window of 1 digs: +6.3670
+rolling window of 2 digs: +2.1025
+rolling window of 3 digs: +0.5279
+rolling window of 4 digs: +0.2428
+rolling window of 6 digs: +0.0159
+rolling window of 9 digs: +0.0001
+separate 9-dig blocks, exit ignored: +1.0297
+separate 9-dig blocks + full exit value: +0.0382
+  same, with the true value at the final seam: +0.000000
+separate 9-dig blocks + exit by cells filled (10 numbers): +0.7621
+separate 9-dig blocks + exit by upcoming holes blocked (2 numbers): +1.0257
+separate 9-dig blocks + exit by cells + blocked (19 numbers): +0.5420
+separate 9-dig blocks + exit by cells + blocked + gap count (59 numbers): +0.1430

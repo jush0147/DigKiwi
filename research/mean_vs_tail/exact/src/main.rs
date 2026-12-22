@@ -140,8 +140,83 @@ fn par<T: Send>(n: usize, f: impl Fn(usize) -> T + Sync) -> Vec<T> {
     });
     v.sort_by_key(|x| x.0); v.into_iter().map(|x| x.1).collect()
 }
+/// How far can a 100-line race be reduced to short windows? Costs are negated locks.
+impl Model {
+    /// Fewest expected locks for n more digs, then `end` as the (negated) value of the exit state.
+    fn windows(&self, n: usize, end: Vec<f64>) -> Vec<(Vec<f64>, Policy)> {
+        let mut out: Vec<(Vec<f64>, Policy)> = vec![(end, vec![])];
+        for _ in 0..n {
+            let e = self.after(&out.last().unwrap().0);
+            let mut v = out.last().unwrap().0.iter().map(|x| x - 2.).collect::<Vec<_>>();
+            let mut pol = vec![0; self.n() * 7];
+            loop {
+                let mut t = self.backup(&v, &e, 0., 1., Some(&mut pol));
+                for x in &mut t { *x -= 1. }
+                let d = t.iter().zip(&v).map(|(a, b)| (a - b).abs()).fold(0., f64::max);
+                v = t;
+                if d < 1e-11 { break }
+            }
+            out.push((v, pol));
+        }
+        out
+    }
+    /// Exact mean locks for R digs when the r-th remaining dig is played by pick(r).
+    fn mean<'a>(&self, pick: impl Fn(usize) -> &'a Policy) -> f64 {
+        let n = self.n();
+        let mut w = vec![0.; n];
+        for r in 1..=R {
+            let (pol, e) = (pick(r), self.after(&w));
+            let mut v: Vec<f64> = w.iter().map(|x| x + 2.).collect();
+            loop {
+                let t: Vec<f64> = (0..n).map(|i| { let base = i / M * M; 1. + (0..7).map(|p| {
+                    let q = pol[i * 7 + p]; let j = base + (q & 1023) as usize;
+                    if q >> 15 == 1 { e[j] } else { v[j] } }).sum::<f64>() / 7. }).collect();
+                let d = t.iter().zip(&v).map(|(a, b)| (a - b).abs()).fold(0., f64::max);
+                v = t;
+                if d < 1e-10 { break }
+            }
+            w = v;
+        }
+        self.h.start.iter().enumerate().map(|(i, p)| p * w[i * M]).sum()
+    }
+}
+fn reduce(k: usize) {
+    let m = Model { h: holes(k), acts: table(&moves()) };
+    let n = m.n();
+    let full = m.windows(R, vec![0.; n]);
+    let best = -m.h.start.iter().enumerate().map(|(i, p)| p * full[R].0[i * M]).sum::<f64>();
+    println!("k={k} optimum for 100 digs {best:.4}");
+    for r in [1, 2, 3, 4, 5, 6, 9, 12, 18, 27] {
+        let (lo, hi) = full[r].0.iter().zip(&full[r - 1].0).map(|(a, b)| b - a).fold((9e9f64, -9e9f64), |x, y| (x.0.min(y), x.1.max(y)));
+        println!("window {r:2}: cost of the last added dig varies by {:.2e} across states", hi - lo);
+    }
+    for w in [1, 2, 3, 4, 6, 9] { println!("rolling window of {w} digs: +{:.4}", m.mean(|r| &full[w.min(r)].1) - best) }
+    let left = |r: usize| (9 - (R - r) % 9).min(r);
+    println!("separate 9-dig blocks, exit ignored: +{:.4}", m.mean(|r| &full[left(r)].1) - best);
+    // Value of leaving a block in state s, from the far-from-the-end solution.
+    let h: Vec<f64> = full[60].0.iter().map(|x| x - full[60].0[0]).collect();
+    let exact = m.windows(9, h.clone());
+    println!("separate 9-dig blocks + full exit value: +{:.4}", m.mean(|r| if r <= R % 9 { &full[r].1 } else { &exact[left(r)].1 }) - best);
+    // The seam before the final partial block needs its own near-the-end value.
+    let last = m.windows(9, full[R % 9].0.clone());
+    println!("  same, with the true value at the final seam: +{:.6}", m.mean(|r| if r <= R % 9 { &full[r].1 } else if r <= R % 9 + 9 { &last[left(r)].1 } else { &exact[left(r)].1 }) - best);
+    // Low-dimensional exit values: average h within classes of (row, holes).
+    let class = |kind: usize, i: usize| { let (s, t) = (i % M, m.h.tup[i / M]);
+        let runs = (!s & F & !((!s & F) << 1)).count_ones() as usize;
+        let shut = (s >> t[0] & 1) + if k > 1 { 2 * (s >> t[1] & 1) } else { 0 };
+        let fill = s.count_ones() as usize;
+        match kind { 0 => fill, 1 => shut, 2 => shut * 11 + fill, _ => (shut * 11 + fill) * 7 + runs } };
+    for (kind, name) in ["cells filled", "upcoming holes blocked", "cells + blocked", "cells + blocked + gap count"].iter().enumerate() {
+        let mut a = std::collections::BTreeMap::new();
+        for i in 0..n { let x = a.entry(class(kind, i)).or_insert((0., 0.)); x.0 += h[i]; x.1 += 1. }
+        let end = (0..n).map(|i| { let x = a[&class(kind, i)]; x.0 / x.1 }).collect();
+        let w = m.windows(9, end);
+        println!("separate 9-dig blocks + exit by {name} ({} numbers): +{:.4}", a.len(), m.mean(|r| if r <= R % 9 { &full[r].1 } else { &w[left(r)].1 }) - best);
+    }
+}
 fn main() {
     let a: Vec<usize> = std::env::args().skip(1).map(|x| x.parse().unwrap()).collect();
+    if a.len() == 1 { return reduce(a[0]) }
     let (k, long, short) = (a[0], a[1], a[2]);
     let m = Model { h: holes(k), acts: table(&moves()) };
     println!("policy,beta,locks,cdf");
