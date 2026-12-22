@@ -1,404 +1,98 @@
 [
  {
-  "name": "leaf-narrow-0",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1,150p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-0.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-0.csv\")\" -eq 150"
+  "name": "clean-0",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-0.log\" \"$NET\" 16 2000000 2000 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-1",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"151,300p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-1.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-1.csv\")\" -eq 150"
+  "name": "clean-1",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-1.log\" \"$NET\" 16 2000000 2001 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-2",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"301,450p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-2.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-2.csv\")\" -eq 150"
+  "name": "clean-2",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-2.log\" \"$NET\" 16 2000000 2002 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-3",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"451,600p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-3.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-3.csv\")\" -eq 150"
+  "name": "clean-3",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-3.log\" \"$NET\" 16 2000000 2003 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-4",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"601,750p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-4.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-4.csv\")\" -eq 150"
+  "name": "clean-4",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-4.log\" \"$NET\" 16 2000000 2004 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-5",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"751,900p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-5.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-5.csv\")\" -eq 150"
+  "name": "clean-5",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-5.log\" \"$NET\" 16 2000000 2005 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-6",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"901,1050p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-6.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-6.csv\")\" -eq 150"
+  "name": "clean-6",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-6.log\" \"$NET\" 16 2000000 2006 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-7",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1051,1200p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-7.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-7.csv\")\" -eq 150"
+  "name": "clean-7",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-7.log\" \"$NET\" 16 2000000 2007 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-8",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1201,1350p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-8.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-8.csv\")\" -eq 150"
+  "name": "clean-8",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-8.log\" \"$NET\" 16 2000000 2008 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-9",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1351,1500p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-9.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-9.csv\")\" -eq 150"
+  "name": "clean-9",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-9.log\" \"$NET\" 16 2000000 2009 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-10",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1501,1650p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-10.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-10.csv\")\" -eq 150"
+  "name": "clean-10",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-10.log\" \"$NET\" 16 2000000 2010 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-11",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1651,1800p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-11.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-11.csv\")\" -eq 150"
+  "name": "clean-11",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-11.log\" \"$NET\" 16 2000000 2011 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-12",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1801,1950p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-12.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-12.csv\")\" -eq 150"
+  "name": "clean-12",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-12.log\" \"$NET\" 16 2000000 2012 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-13",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1951,2100p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-13.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-13.csv\")\" -eq 150"
+  "name": "clean-13",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-13.log\" \"$NET\" 16 2000000 2013 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-14",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2101,2250p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-14.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-14.csv\")\" -eq 150"
+  "name": "clean-14",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-14.log\" \"$NET\" 16 2000000 2014 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "leaf-narrow-15",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2251,2400p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-15.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-15.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-narrow-16",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2401,2550p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-16.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-16.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-narrow-17",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2551,2700p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-17.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-17.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-narrow-18",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2701,2850p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-18.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-18.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-narrow-19",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2851,3000p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/narrow-19.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/narrow-19.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-0",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1,150p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-0.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-0.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-1",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"151,300p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-1.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-1.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-2",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"301,450p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-2.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-2.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-3",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"451,600p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-3.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-3.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-4",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"601,750p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-4.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-4.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-5",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"751,900p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-5.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-5.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-6",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"901,1050p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-6.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-6.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-7",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1051,1200p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-7.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-7.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-8",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1201,1350p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-8.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-8.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-9",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1351,1500p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-9.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-9.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-10",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1501,1650p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-10.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-10.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-11",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1651,1800p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-11.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-11.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-12",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1801,1950p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-12.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-12.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-13",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1951,2100p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-13.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-13.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-14",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2101,2250p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-14.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-14.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-15",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2251,2400p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-15.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-15.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-16",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2401,2550p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-16.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-16.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-17",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2551,2700p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-17.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-17.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-18",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2701,2850p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-18.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-18.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-more-19",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2851,3000p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 12 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-19.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-19.csv\")\" -eq 150"
- },
- {
-  "name": "leaf-residual-0",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1,200p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-0.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-0.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-residual-1",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"201,400p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-1.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-1.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-residual-2",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"401,600p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-2.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-2.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-residual-3",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"601,800p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-3.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-3.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-residual-4",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"801,1000p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-4.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-4.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-residual-5",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1001,1200p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-5.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-5.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-residual-6",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1201,1400p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-6.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-6.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-residual-7",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1401,1600p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-7.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-7.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-residual-8",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1601,1800p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-8.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-8.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-residual-9",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1801,2000p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-9.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-9.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-residual-10",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2001,2200p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-10.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-10.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-residual-11",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2201,2400p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-11.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-11.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-residual-12",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2401,2600p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-12.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-12.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-residual-13",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2601,2800p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-13.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-13.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-residual-14",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2801,3000p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 residual > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/residual-14.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/residual-14.csv\")\" -eq 200"
- },
- {
-  "name": "leaf-plain-0",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1,250p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-0.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-0.csv\")\" -eq 250"
- },
- {
-  "name": "leaf-plain-1",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"251,500p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-1.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-1.csv\")\" -eq 250"
- },
- {
-  "name": "leaf-plain-2",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"501,750p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-2.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-2.csv\")\" -eq 250"
- },
- {
-  "name": "leaf-plain-3",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"751,1000p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-3.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-3.csv\")\" -eq 250"
- },
- {
-  "name": "leaf-plain-4",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1001,1250p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-4.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-4.csv\")\" -eq 250"
- },
- {
-  "name": "leaf-plain-5",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1251,1500p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-5.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-5.csv\")\" -eq 250"
- },
- {
-  "name": "leaf-plain-6",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1501,1750p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-6.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-6.csv\")\" -eq 250"
- },
- {
-  "name": "leaf-plain-7",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"1751,2000p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-7.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-7.csv\")\" -eq 250"
- },
- {
-  "name": "leaf-plain-8",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2001,2250p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-8.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-8.csv\")\" -eq 250"
- },
- {
-  "name": "leaf-plain-9",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2251,2500p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-9.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-9.csv\")\" -eq 250"
- },
- {
-  "name": "leaf-plain-10",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2501,2750p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-10.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-10.csv\")\" -eq 250"
- },
- {
-  "name": "leaf-plain-11",
-  "commit": "81aa7adb1a8023dce117c69807f0e9bd145235e7",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf",
-  "run": "sed -n \"2751,3000p\" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/leaf\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 4 plain > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-11.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-11.csv\")\" -eq 250"
+  "name": "clean-15",
+  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-15.log\" \"$NET\" 16 2000000 2015 | tee \"$OUT/log.txt\""
  }
 ]
