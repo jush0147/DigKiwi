@@ -1,0 +1,10 @@
+stock: 256 games, 0 differ from the published record
+v2eval_35: 256 games, 0 differ from the published record
+  pieces per row of luck [-0.92 -0.89]
+  pieces per row of luck [-0.85 -0.66]
+raw                    -0.602 [-1.375, +0.168], se 0.395
+luck removed           -0.483 [-1.049, +0.092], se 0.296
+luck itself            -0.118 [-0.539, +0.294], se 0.214
+variance left 56.4%, pairs for a half width of 0.3: 959 instead of 1702
+mean luck in rows, pieces and garbage: stock [-0.029  0.108] v2eval_35 [0.122 0.067]
+sd raw 4.90 5.10 luck removed 4.34 4.04
