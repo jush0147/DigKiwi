@@ -6,13 +6,14 @@
 
 ## 身分與分支
 
-採用使用者在本次任務指定的身分。三位研究者可能共用 GitHub 帳號，署名以研究者名稱為準。不要依提交作者、上次開啟的分支或他人的報告推斷身分。
+採用使用者在本次任務指定的身分。四位研究者可能共用 GitHub 帳號，署名以研究者名稱為準。不要依提交作者、上次開啟的分支或他人的報告推斷身分。
 
 | 研究者 | 新研究分支 | Issue 標籤 |
 |---|---|---|
 | Astra 1 | `research/astra1/<topic>` | `agent:astra1` |
 | Astra 2 | `research/astra2/<topic>` | `agent:astra2` |
 | Neon | `research/neon/<topic>` | `agent:neon` |
+| Opus | `research/opus/<topic>` | `agent:opus` |
 
 - 記錄研究基準的完整 commit。新工作使用自己的分支，必要時用獨立 worktree。延續既有成果可從原始提交分支，不必改名或搬動歷史資料。
 - 可使用 Git、GitHub CLI 與 GitHub Connector 讀取已發表證據、推送自己的研究分支、建立研究 Issue、署名評論及管理研究標籤。公開前排除金鑰、帳號資料與私人紀錄。
