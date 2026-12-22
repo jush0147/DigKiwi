@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: opus-batch
@@ -43,6 +44,15 @@ jobs:
           ref: ${{ matrix.job.commit }}
           path: src
           persist-credentials: false
+      # Data that an earlier run of this workflow kept.
+      - uses: actions/download-artifact@v4
+        if: matrix.job.data
+        with:
+          pattern: data-*
+          path: data-in
+          merge-multiple: true
+          run-id: ${{ matrix.job.data }}
+          github-token: ${{ github.token }}
       - name: Build and run
         env:
           NAME: ${{ matrix.job.name }}
@@ -52,7 +62,7 @@ jobs:
         run: |
           set -euo pipefail
           rustup toolchain install 1.97.0 --profile minimal --no-self-update
-          export RUSTUP_TOOLCHAIN=1.97.0 CARGO_TARGET_DIR="$PWD/target" OUT="$PWD/out/$NAME" DATA="$PWD/data" NET="$PWD/narrow.bin"
+          export RUSTUP_TOOLCHAIN=1.97.0 CARGO_TARGET_DIR="$PWD/target" OUT="$PWD/out/$NAME" DATA="$PWD/data" DATA_IN="$PWD/data-in" NET="$PWD/narrow.bin"
           export BIN="$CARGO_TARGET_DIR/release/examples"
           gunzip -c batch/research/batch/narrow.bin.gz > "$NET"
           mkdir -p "$OUT" "$DATA"

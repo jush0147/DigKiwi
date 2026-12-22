@@ -1,98 +1,86 @@
 [
  {
-  "name": "clean-0",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-0.log\" \"$NET\" 16 2000000 2000 | tee \"$OUT/log.txt\""
+  "name": "train-small-0.3-0.7",
+  "commit": "27d5b47ddd88b874d94322eb00684ab4fa65b4ab",
+  "data": "51160615528",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
+  "run": "bash research/legal_limit/train.sh small 0.3 0.7 2"
  },
  {
-  "name": "clean-1",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-1.log\" \"$NET\" 16 2000000 2001 | tee \"$OUT/log.txt\""
+  "name": "train-small-0.1-0.7",
+  "commit": "27d5b47ddd88b874d94322eb00684ab4fa65b4ab",
+  "data": "51160615528",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
+  "run": "bash research/legal_limit/train.sh small 0.1 0.7 2"
  },
  {
-  "name": "clean-2",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-2.log\" \"$NET\" 16 2000000 2002 | tee \"$OUT/log.txt\""
+  "name": "train-small-0.03-0.7",
+  "commit": "27d5b47ddd88b874d94322eb00684ab4fa65b4ab",
+  "data": "51160615528",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
+  "run": "bash research/legal_limit/train.sh small 0.03 0.7 2"
  },
  {
-  "name": "clean-3",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-3.log\" \"$NET\" 16 2000000 2003 | tee \"$OUT/log.txt\""
+  "name": "train-small-0.1-0.5",
+  "commit": "27d5b47ddd88b874d94322eb00684ab4fa65b4ab",
+  "data": "51160615528",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
+  "run": "bash research/legal_limit/train.sh small 0.1 0.5 2"
  },
  {
-  "name": "clean-4",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-4.log\" \"$NET\" 16 2000000 2004 | tee \"$OUT/log.txt\""
+  "name": "train-small-0.1-0.9",
+  "commit": "27d5b47ddd88b874d94322eb00684ab4fa65b4ab",
+  "data": "51160615528",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
+  "run": "bash research/legal_limit/train.sh small 0.1 0.9 2"
  },
  {
-  "name": "clean-5",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-5.log\" \"$NET\" 16 2000000 2005 | tee \"$OUT/log.txt\""
+  "name": "train-small-0.1-0",
+  "commit": "27d5b47ddd88b874d94322eb00684ab4fa65b4ab",
+  "data": "51160615528",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
+  "run": "bash research/legal_limit/train.sh small 0.1 0 2"
  },
  {
-  "name": "clean-6",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-6.log\" \"$NET\" 16 2000000 2006 | tee \"$OUT/log.txt\""
+  "name": "train-mix-0.01-0.7",
+  "commit": "27d5b47ddd88b874d94322eb00684ab4fa65b4ab",
+  "data": "51160615528",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
+  "run": "bash research/legal_limit/train.sh mix 0.01 0.7 1"
  },
  {
-  "name": "clean-7",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-7.log\" \"$NET\" 16 2000000 2007 | tee \"$OUT/log.txt\""
+  "name": "train-mix-0.01-0.9",
+  "commit": "27d5b47ddd88b874d94322eb00684ab4fa65b4ab",
+  "data": "51160615528",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
+  "run": "bash research/legal_limit/train.sh mix 0.01 0.9 1"
  },
  {
-  "name": "clean-8",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-8.log\" \"$NET\" 16 2000000 2008 | tee \"$OUT/log.txt\""
+  "name": "train-cells-0.01-0.7",
+  "commit": "27d5b47ddd88b874d94322eb00684ab4fa65b4ab",
+  "data": "51160615528",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
+  "run": "bash research/legal_limit/train.sh cells 0.01 0.7 1"
  },
  {
-  "name": "clean-9",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-9.log\" \"$NET\" 16 2000000 2009 | tee \"$OUT/log.txt\""
+  "name": "train-cells-0.01-0.9",
+  "commit": "27d5b47ddd88b874d94322eb00684ab4fa65b4ab",
+  "data": "51160615528",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
+  "run": "bash research/legal_limit/train.sh cells 0.01 0.9 1"
  },
  {
-  "name": "clean-10",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-10.log\" \"$NET\" 16 2000000 2010 | tee \"$OUT/log.txt\""
+  "name": "train-cells-0.003-0.7",
+  "commit": "27d5b47ddd88b874d94322eb00684ab4fa65b4ab",
+  "data": "51160615528",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
+  "run": "bash research/legal_limit/train.sh cells 0.003 0.7 1"
  },
  {
-  "name": "clean-11",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-11.log\" \"$NET\" 16 2000000 2011 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "clean-12",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-12.log\" \"$NET\" 16 2000000 2012 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "clean-13",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-13.log\" \"$NET\" 16 2000000 2013 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "clean-14",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-14.log\" \"$NET\" 16 2000000 2014 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "clean-15",
-  "commit": "ca7b129bec721fb8e022619830d048d9188b6933",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "CLEAN=1 \"$BIN/exit_value\" log \"$DATA/clean-15.log\" \"$NET\" 16 2000000 2015 | tee \"$OUT/log.txt\""
+  "name": "train-cells-0.01-0.5",
+  "commit": "27d5b47ddd88b874d94322eb00684ab4fa65b4ab",
+  "data": "51160615528",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit",
+  "run": "bash research/legal_limit/train.sh cells 0.01 0.5 1"
  }
 ]
