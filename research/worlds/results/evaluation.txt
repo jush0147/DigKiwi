@@ -1,0 +1,11 @@
+ 12 worlds: 1000 games, 0 top outs, mean 185.06, sd 5.19, best 165, <=170 1, <=175 31, player cpu 0.04 s per lock
+ 48 worlds: 1000 games, 0 top outs, mean 184.47, sd 5.15, best 170, <=170 1, <=175 49, player cpu 0.12 s per lock
+192 worlds: 400 games, 0 top outs, mean 184.21, sd 4.68, best 170, <=170 1, <=175 18, player cpu 0.59 s per lock
+48 worlds minus 12, 1000 pairs
+  pieces                           -0.60 [-0.98, -0.22], sd 6.21
+  pieces while 20 rows remained    -0.54 [-0.88, -0.19], sd 5.54
+  pieces, luck removed             -0.60 [-0.90, -0.31], sd 4.70
+192 worlds minus 12, 400 pairs
+  pieces                           -0.94 [-1.53, -0.38], sd 5.84
+  pieces while 20 rows remained    -0.58 [-1.12, -0.05], sd 5.42
+  pieces, luck removed             -0.98 [-1.43, -0.54], sd 4.55
