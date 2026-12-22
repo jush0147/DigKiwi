@@ -368,6 +368,11 @@ impl Pilot {
             }
             _ => (),
         }
+        // Offline study only: more sampled futures per lock, everything else unchanged.
+        #[cfg(feature = "exit-study")]
+        if let Some(k) = std::env::var("WORLDS").ok().and_then(|x| x.parse::<usize>().ok()) {
+            worlds *= k
+        }
         let target = left <= horizon && rem <= left;
         if target {
             horizon = left
