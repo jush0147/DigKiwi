@@ -764,3 +764,46 @@ pub fn luck(player: (&Net, usize), judges: &[(&Net, usize, usize)], seed: u64, s
     }
     out
 }
+
+/// Reads the luck of reveals in real 100L games, for any player.
+pub struct Judge {
+    net: Net,
+    p: Planner,
+    dice: Race,
+    tries: usize,
+}
+impl Judge {
+    pub fn new(net: Net, width: usize, chance: usize, tries: usize, seed: u64) -> Self {
+        Self { net, p: Planner::new(width, chance), dice: Race::new(seed), tries }
+    }
+    /// Expected minus actual cost, in rows, for the piece and the `new` garbage rows that this
+    /// observation shows for the first time. Positive is lucky. None when the board cannot be read,
+    /// which never depends on what was revealed.
+    pub fn surprise(&mut self, o: &crate::decision::Observation, new: usize) -> Option<[f64; 2]> {
+        let g = o.garbage_rows as usize;
+        let ordinary = &o.rows[g..];
+        if g == 0 || o.hold.is_none() || ordinary[6..].iter().any(|&r| r != 0) {
+            return None;
+        }
+        let id = |c: char| (0..7u8).find(|&p| crate::ai::fast::idx_to_color(p as usize).as_char() == c).unwrap();
+        let race = Race {
+            rng: 0,
+            hole_rng: None,
+            locks: 0,
+            cap: (0..6).map(|y| (ordinary[y] as u64) << (10 * y)).sum(),
+            q: [o.hold.unwrap(), o.current].iter().chain(&o.next).map(|&c| id(c)).collect(),
+            bag: o.bag_mask().unwrap(),
+            holes: (0..g).map(|d| ROW & !(o.rows[g - 1 - d] as u64)).collect(),
+        };
+        let (mean, cost) = race.last_piece(&mut self.p, &self.net);
+        let mut garbage = 0.;
+        for _ in 0..if new > 0 && new < g { self.tries } else { 0 } {
+            let mut other = race.clone();
+            other.holes.truncate(g - new);
+            other.rng = (self.dice.roll(1 << 31) as u64) << 32 | self.dice.roll(1 << 31) as u64;
+            other.garbage(g);
+            garbage += (other.last_piece(&mut self.p, &self.net).0 - mean) / self.tries as f64;
+        }
+        Some([mean - cost, garbage])
+    }
+}
