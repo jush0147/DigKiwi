@@ -1,3 +1,2 @@
 *.part
-# Written while the audit runs. Added once complete.
-real_wide.txt
+*.err
