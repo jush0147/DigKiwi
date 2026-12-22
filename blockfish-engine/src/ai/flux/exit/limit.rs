@@ -652,8 +652,9 @@ impl Gauge {
 
 /// An endless race read by several judges on the same path. One row per lock and judge: how much
 /// the judge contradicts itself once the luck is off, then the luck of the piece and the garbage.
-/// The exact value would contradict itself only where the player errs.
-pub fn doubts(player: (&Net, usize, usize), judges: &[(&Net, Knobs)], seed: u64, locks: usize) -> Vec<Vec<[f32; 3]>> {
+/// The exact value would contradict itself only where the player errs. A player of width zero
+/// follows the last judge. Also returns the rows dug.
+pub fn doubts(player: (&Net, usize, usize), judges: &[(&Net, Knobs)], seed: u64, locks: usize) -> (Vec<Vec<[f32; 3]>>, usize) {
     let mut r = Race::new(seed);
     let mut tape = Tape { pieces: vec![], holes: vec![] };
     while tape.pieces.len() < locks + 80 {
@@ -670,7 +671,8 @@ pub fn doubts(player: (&Net, usize, usize), judges: &[(&Net, Knobs)], seed: u64,
         }
     }
     let mut eyes: Vec<Eye> = judges.iter().map(|j| Eye::new(j.1.eye)).collect();
-    let mut p = Planner::new(player.1, player.2);
+    let mut p = Planner::new(player.1.max(16), player.2);
+    let (mut dug, mut told) = (0, None);
     let (mut cap, mut hand, mut d, mut seen) = (0u64, tape.pieces[0], 0usize, 9usize);
     let mut owed = vec![0f32; judges.len()];
     let mut out = vec![];
@@ -678,7 +680,13 @@ pub fn doubts(player: (&Net, usize, usize), judges: &[(&Net, Knobs)], seed: u64,
         let mut q = vec![hand];
         q.extend(&tape.pieces[t + 1..t + 7]);
         let before = seen;
-        let Some((_, r, _)) = p.plan(player.0, cap, &q, tape.bag(t + 7), &tape.holes[d..seen], 0.525) else { break };
+        let r: Root = match told.take() {
+            Some(r) => r,
+            None => match p.plan(player.0, cap, &q, tape.bag(t + 7), &tape.holes[d..seen], 0.525) {
+                Some((_, r, _)) => r,
+                None => break,
+            },
+        };
         cap = r.cap;
         hand = r.hand;
         d += r.dig as usize;
@@ -693,11 +701,16 @@ pub fn doubts(player: (&Net, usize, usize), judges: &[(&Net, Knobs)], seed: u64,
             row.push([got + luck[0] + luck[1] + k.pace - r.dig as u8 as f32 - *o, luck[0], luck[1]]);
             *o = got;
         }
+        if player.1 == 0 {
+            let kids = eyes.last().unwrap().kids(tape.pieces[t + 7]);
+            told = kids.into_iter().min_by(|x, y| x.0.total_cmp(&y.0)).filter(|x| x.0 < 20.).map(|x| x.1)
+        }
         if t >= 60 {
+            dug += r.dig as usize;
             out.push(row)
         }
     }
-    out
+    (out, dug)
 }
 /// Self-play like `log`, with the luck of each reveal taken off the surprise.
 /// `emit` gets the board steered toward and the surprise, which is NaN when the player got stuck.

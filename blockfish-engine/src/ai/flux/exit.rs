@@ -251,14 +251,14 @@ impl Net {
     pub(super) fn extra(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
         let mut s = 0.;
         if let Some(m) = &self.mix {
-            return m.value(self.ids(a, hand, bag, h, &mut [0; 320]));
+            return m.value(self.ids(a, hand, bag, h, &mut [0; 480]));
         }
         if self.big {
             Self::index_more(a, hand, bag, h, |i| s += get(&self.w[i]));
         }
         s
     }
-    fn ids<'a>(&self, a: u64, hand: u8, bag: u8, h: &[u64], ids: &'a mut [usize; 320]) -> &'a [usize] {
+    fn ids<'a>(&self, a: u64, hand: u8, bag: u8, h: &[u64], ids: &'a mut [usize; 480]) -> &'a [usize] {
         let mut n = 0;
         let mut put = |i: usize| {
             ids[n] = i;
@@ -299,7 +299,7 @@ impl Net {
     /// The larger nets keep the small part they started from.
     fn update(&self, leaf: &Leaf, delta: f32, rate: f32) {
         if let Some(m) = &self.mix {
-            let mut ids = [0; 320];
+            let mut ids = [0; 480];
             return m.update(self.ids(leaf.cap, leaf.hand, leaf.bag, &leaf.holes[..leaf.seen], &mut ids), delta, rate);
         }
         let n = if self.big { MORE_LOOKUPS } else { LOOKUPS } as f32;

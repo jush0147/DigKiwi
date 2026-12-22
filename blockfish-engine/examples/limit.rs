@@ -1,6 +1,7 @@
 //! limit NET search WIDTH FAN FEE_PIECE FEE_GARBAGE TRUST JUDGE < seeds
 //! limit NET gauge JUDGE.. < seeds
 //! limit NET doubts LOCKS WIDTH CHANCE NET=JUDGE.. < seeds
+//! With WIDTH 0 the last judge plays.
 //! A judge is EYE:DEEP:WORLDS:AHEAD:THIN[:SOFT_PLANS:SOFT_FIRST:CAP]. Gauge prints seed,locks and both kinds of luck per
 //! judge for a game of V2 Wide.
 //! seed,locks,fair,boards,cpu seconds. Offline only: it reads the future of the game.
@@ -102,7 +103,9 @@ fn main() {
         let judges: Vec<_> = nets.iter().map(|x| (&x.0, x.1)).collect();
         let n = |i: usize| a[i].parse::<usize>().unwrap();
         for seed in seeds {
-            for row in doubts((&net, n(3), n(4)), &judges, seed, n(2)) {
+            let (rows, dug) = doubts((&net, n(3), n(4)), &judges, seed, n(2));
+            eprintln!("{},{},{}", seed, rows.len(), dug);
+            for row in rows {
                 println!("{}", row.iter().flatten().map(|x| format!("{:.4}", x)).collect::<Vec<_>>().join(","))
             }
         }
