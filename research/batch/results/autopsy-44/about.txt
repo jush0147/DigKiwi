@@ -1,0 +1,7 @@
+commit 7403de9ba48db3b265f62805c94bf606464b3154
+build cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy
+run sed -n "89,90p" research/autopsy/seeds.txt | "$BIN/autopsy" "$NET" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > "$OUT/autopsy-44.csv"; test "$(grep -c end "$OUT/autopsy-44.csv")" -eq 2
+seconds 1139
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
