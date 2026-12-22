@@ -1,0 +1,19 @@
+N,locks,mean,min,max 96 17752 184.91666666666666 172 194
+p_upper at zero hits 0.03072367683353283
+returns 3355 {3: 187, 4: 216, 5: 398, 6: 635, 7: 845, 8: 1074}
+16462594726098985187 127 9 73 [2, 5, 2, 8, 2, 3, 5, 7, 3] {'action': 'play', 'column': 2, 'inputs': ['Left', 'Left', 'CW', 'HD'], 'piece': 'J', 'rotation': 1, 'row': 8}
+16462594726098985187 128 8 74 [5, 2, 8, 2, 3, 5, 7, 3] {'action': 'play', 'column': 9, 'inputs': ['Right', 'Right', 'SD', 'Right', 'CW', 'HD'], 'piece': 'I', 'rotation': 1, 'row': 9}
+16462594726098985187 129 8 74 [5, 2, 8, 2, 3, 5, 7, 3] {'action': 'play', 'column': 0, 'inputs': ['Left', 'Left', 'Left', 'Left', 'HD'], 'piece': 'O', 'rotation': 0, 'row': 10}
+16462594726098985187 130 9 74 [5, 2, 8, 2, 3, 5, 7, 3, 9] {'action': 'play', 'column': 5, 'inputs': ['Hold', 'CW', 'Right', 'HD'], 'piece': 'Z', 'rotation': 1, 'row': 8}
+7822461489662632519 106 7 55 [0, 9, 8, 1, 8, 9, 2] {'action': 'play', 'column': 0, 'inputs': ['Hold', 'Left', 'Left', 'SD', 'Left', 'CW', 'HD'], 'piece': 'I', 'rotation': 1, 'row': 6}
+7822461489662632519 107 6 56 [9, 8, 1, 8, 9, 2] {'action': 'play', 'column': 1, 'inputs': ['Left', 'Left', 'Rot180', 'HD'], 'piece': 'J', 'rotation': 2, 'row': 6}
+7822461489662632519 108 9 56 [9, 8, 1, 8, 9, 2, 5, 4, 8] {'action': 'play', 'column': 9, 'inputs': ['Right', 'Right', 'SD', 'Right', 'CCW', 'HD'], 'piece': 'I', 'rotation': 1, 'row': 8}
+7822461489662632519 109 8 57 [8, 1, 8, 9, 2, 5, 4, 8] {'action': 'play', 'column': 7, 'inputs': ['Hold', 'CCW', 'Right', 'Right', 'Right', 'Right', 'HD'], 'piece': 'L', 'rotation': 3, 'row': 7}
+159 Stock calls 381 nodes 1029899 p50,p95,p99,max 2.162495 9.808692 19.657976 23.788988
+159 Aligned calls 373 nodes 933517 p50,p95,p99,max 2.730048 10.220092 18.925092 23.066718
+159 Direct calls 381 nodes 1029899 p50,p95,p99,max 1.508404 6.190039 10.952587 14.83352
+159 Both calls 373 nodes 933517 p50,p95,p99,max 1.971189 6.188311 11.368174 15.235436
+161 Stock calls 407 nodes 1132426 p50,p95,p99,max 2.310195 11.719444 18.595301 34.703068
+161 Aligned calls 398 nodes 1001916 p50,p95,p99,max 3.286238 13.709147 21.968007 41.096133
+161 Direct calls 407 nodes 1132426 p50,p95,p99,max 1.856566 8.215851 18.236656 30.059122
+161 Both calls 398 nodes 1001916 p50,p95,p99,max 2.103112 8.705872 17.445839 37.98345

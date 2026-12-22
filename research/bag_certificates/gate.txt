@@ -1,0 +1,20 @@
+159 never earlier by locks vs never {0: 96} earlier by locks vs always {-2: 1, -1: 12, 0: 83} total saved vs never 0 gains at return 0 requests with extra hits at return and elsewhere 0 0
+159 return earlier by locks vs never {0: 96} earlier by locks vs always {-2: 1, -1: 12, 0: 83} total saved vs never 0 gains at return 0 requests with extra hits at return and elsewhere 23 0
+159 other earlier by locks vs never {0: 85, 1: 10, 2: 1} earlier by locks vs always {-1: 2, 0: 94} total saved vs never 12 gains at return 0 requests with extra hits at return and elsewhere 0 185
+159 always earlier by locks vs never {0: 83, 1: 12, 2: 1} earlier by locks vs always {0: 96} total saved vs never 14 gains at return 1 requests with extra hits at return and elsewhere 23 184
+159 cut_stock minus never delay {0: 95, 1: 1} total 1
+159 cut_aligned minus always delay {0: 94, 1: 2} total 2
+159 once minus never delay {0: 94, 1: 2} total 2
+159 once minus always delay {0: 82, 1: 12, 2: 2} total 16
+159 cut_aligned minus cut_stock delay {-2: 2, -1: 9, 0: 85} total -13
+interaction Counter({0: 94, 1: 2})
+161 never earlier by locks vs never {0: 96} earlier by locks vs always {-2: 2, -1: 10, 0: 84} total saved vs never 0 gains at return 0 requests with extra hits at return and elsewhere 0 0
+161 return earlier by locks vs never {0: 93, 1: 3} earlier by locks vs always {-2: 2, -1: 7, 0: 87} total saved vs never 3 gains at return 3 requests with extra hits at return and elsewhere 34 0
+161 other earlier by locks vs never {0: 87, 1: 7, 2: 2} earlier by locks vs always {-1: 3, 0: 93} total saved vs never 11 gains at return 0 requests with extra hits at return and elsewhere 0 197
+161 always earlier by locks vs never {0: 84, 1: 10, 2: 2} earlier by locks vs always {0: 96} total saved vs never 14 gains at return 3 requests with extra hits at return and elsewhere 35 196
+161 cut_stock minus never delay {0: 95, 1: 1} total 1
+161 cut_aligned minus always delay {0: 93, 1: 3} total 3
+161 once minus never delay {0: 91, 1: 5} total 5
+161 once minus always delay {0: 80, 1: 13, 2: 3} total 19
+161 cut_aligned minus cut_stock delay {-2: 2, -1: 8, 0: 86} total -12
+interaction Counter({0: 96})

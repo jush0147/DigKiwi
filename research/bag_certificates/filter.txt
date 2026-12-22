@@ -1,0 +1,13 @@
+159 cut_aligned {'queries': 373, 'exhausted': 193, 'became_proof': 2, 'nodes': 940009, 'strong_nodes': 933517, 'removed': 26356, 'retained': 913653, 'new_proofs': 937535}
+159 cut_stock {'queries': 373, 'exhausted': 209, 'became_proof': 13, 'nodes': 1012760, 'strong_nodes': 933517, 'removed': 253366, 'retained': 759394, 'new_proofs': 797169}
+159 never {'queries': 373, 'exhausted': 209, 'became_proof': 13, 'nodes': 1011690, 'strong_nodes': 933517, 'removed': 249630, 'retained': 762060, 'new_proofs': 785969}
+159 once {'queries': 373, 'exhausted': 211, 'became_proof': 14, 'nodes': 1041467, 'strong_nodes': 933517, 'removed': 346460, 'retained': 695007, 'new_proofs': 1038988}
+159 other {'queries': 373, 'exhausted': 193, 'became_proof': 2, 'nodes': 937882, 'strong_nodes': 933517, 'removed': 16711, 'retained': 921171, 'new_proofs': 921313}
+159 return {'queries': 373, 'exhausted': 209, 'became_proof': 13, 'nodes': 1009758, 'strong_nodes': 933517, 'removed': 240343, 'retained': 769415, 'new_proofs': 790606}
+161 cut_aligned {'queries': 398, 'exhausted': 206, 'became_proof': 3, 'nodes': 1019766, 'strong_nodes': 1001916, 'removed': 50902, 'retained': 968864, 'new_proofs': 1017162}
+161 cut_stock {'queries': 398, 'exhausted': 222, 'became_proof': 13, 'nodes': 1108817, 'strong_nodes': 1001916, 'removed': 272367, 'retained': 836450, 'new_proofs': 885913}
+161 never {'queries': 398, 'exhausted': 221, 'became_proof': 12, 'nodes': 1106374, 'strong_nodes': 1001916, 'removed': 264857, 'retained': 841517, 'new_proofs': 859646}
+161 once {'queries': 398, 'exhausted': 232, 'became_proof': 16, 'nodes': 1157818, 'strong_nodes': 1001916, 'removed': 415867, 'retained': 741951, 'new_proofs': 1155233}
+161 other {'queries': 398, 'exhausted': 206, 'became_proof': 3, 'nodes': 1013404, 'strong_nodes': 1001916, 'removed': 34381, 'retained': 979023, 'new_proofs': 982995}
+161 return {'queries': 398, 'exhausted': 218, 'became_proof': 9, 'nodes': 1099610, 'strong_nodes': 1001916, 'removed': 241021, 'retained': 858589, 'new_proofs': 873953}
+all all {'queries': 4626, 'exhausted': 2529, 'became_proof': 113, 'nodes': 12459355, 'strong_nodes': 11612598, 'removed': 2412261, 'retained': 10047094, 'new_proofs': 11046482}

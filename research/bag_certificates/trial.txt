@@ -1,0 +1,25 @@
+N 96 status {'finish': 96} at most 161 0 at most 159 0
+Stock feasible observations 752 false 0
+Aligned feasible observations 752 false 0
+Direct feasible observations 752 false 0
+Both feasible observations 752 false 0
+T 159 prod 115.51041666666667
+Stock earlier than prod 38 stop [114.92708, 113.72254, 116.13162] cpu [13.1264, 10.99646, 15.25635] saved 12.14373 net [-0.98267, -5.10972, 3.14439] max cert 23.788988
+Aligned earlier than prod 44 stop [114.78125, 113.58233, 115.98017] cpu [14.56657, 12.14668, 16.98646] saved 15.19383 net [0.62726, -3.79498, 5.0495] max cert 23.066718
+Direct earlier than prod 38 stop [114.92708, 113.72254, 116.13162] cpu [8.39071, 7.02923, 9.7522] saved 12.14373 net [3.75302, -0.07396, 7.58] max cert 14.83352
+Both earlier than prod 44 stop [114.78125, 113.58233, 115.98017] cpu [8.97796, 7.51705, 10.43887] saved 15.19383 net [6.21587, 2.09385, 10.33789] max cert 15.235436
+Both Stock delta stop [-0.14583, -0.22251, -0.06915] earlier/same/later 13 83 0 delta cpu [-4.14844, -5.03761, -3.25927] delta net [7.19853, 5.27583, 9.12123]
+Both Direct delta stop [-0.14583, -0.22251, -0.06915] earlier/same/later 13 83 0 delta cpu [0.58725, 0.2617, 0.91279] delta net [2.46285, 0.85969, 4.06601]
+Both Aligned delta stop [0, 0.0, 0.0] earlier/same/later 0 96 0 delta cpu [-5.58861, -6.67726, -4.49996] delta net [5.58861, 4.49996, 6.67726]
+Direct Stock delta stop [0, 0.0, 0.0] earlier/same/later 0 96 0 delta cpu [-4.73569, -5.62492, -3.84645] delta net [4.73569, 3.84645, 5.62492]
+Aligned Stock delta stop [-0.14583, -0.22251, -0.06915] earlier/same/later 13 83 0 delta cpu [1.44017, 0.75826, 2.12208] delta net [1.60992, -0.00754, 3.22739]
+T 161 prod 118.8125
+Stock earlier than prod 50 stop [118.03125, 116.83717, 119.22533] cpu [16.8429, 13.65865, 20.02716] saved 16.22805 net [-0.61486, -5.23141, 4.0017] max cert 34.703068
+Aligned earlier than prod 55 stop [117.88542, 116.68451, 119.08632] cpu [18.51889, 15.00311, 22.03467] saved 19.20088 net [0.68199, -4.68303, 6.04701] max cert 41.096133
+Direct earlier than prod 50 stop [118.03125, 116.83717, 119.22533] cpu [11.08465, 8.99915, 13.17016] saved 16.22805 net [5.14339, 0.77377, 9.51302] max cert 30.059122
+Both earlier than prod 55 stop [117.88542, 116.68451, 119.08632] cpu [11.77459, 9.59343, 13.95576] saved 19.20088 net [7.42629, 2.69322, 12.15935] max cert 37.98345
+Both Stock delta stop [-0.14583, -0.22782, -0.06384] earlier/same/later 12 84 0 delta cpu [-5.06831, -6.55098, -3.58564] delta net [8.04114, 5.81281, 10.26948]
+Both Direct delta stop [-0.14583, -0.22782, -0.06384] earlier/same/later 12 84 0 delta cpu [0.68994, 0.07226, 1.30763] delta net [2.28289, 0.49384, 4.07195]
+Both Aligned delta stop [0, 0.0, 0.0] earlier/same/later 0 96 0 delta cpu [-6.7443, -8.3555, -5.1331] delta net [6.7443, 5.1331, 8.3555]
+Direct Stock delta stop [0, 0.0, 0.0] earlier/same/later 0 96 0 delta cpu [-5.75825, -7.27456, -4.24194] delta net [5.75825, 4.24194, 7.27456]
+Aligned Stock delta stop [-0.14583, -0.22782, -0.06384] earlier/same/later 12 84 0 delta cpu [1.67599, 0.64965, 2.70232] delta net [1.29685, -0.66997, 3.26367]
