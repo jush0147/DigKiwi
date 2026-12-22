@@ -1,0 +1,7 @@
+TIOSTZJ n=3 counts=[452, 277, 0] attempts=5508
+TIOSTZJ n=4 counts=[625, 104, 0] attempts=35476
+TIOSTZJ n=5 counts=[678, 51, 0] attempts=753171
+TIOSTZJ n=6 counts=[718, 11, 0] attempts=10103974
+TIOSTZJO n=7 counts=[10, 1, 0] attempts=5510751
+TIOSTZJOZ n=8 counts=[0, 1, 0] attempts=181600168
+TIOSTZJZO n=8 counts=[1, 0, 0] attempts=369107

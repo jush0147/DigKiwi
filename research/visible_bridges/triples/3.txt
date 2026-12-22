@@ -1,0 +1,729 @@
+010 impossible
+012 impossible
+013 impossible
+014 witnessed >lllll!H>lll!>l!
+015 witnessed >lllll!H>lll!>!
+016 witnessed >lllll!H>lll!>r!
+017 witnessed >lllll!H>lll!>rr!
+018 witnessed >lllll!H>lll!>rrr!
+019 witnessed >lllll!H>lll!>rrrr!
+020 impossible
+021 impossible
+023 impossible
+024 witnessed >lllll!H<ll!>l!
+025 witnessed >lllll!H>ll!>!
+026 witnessed >lllll!H>ll!>r!
+027 witnessed >lllll!H>ll!>rr!
+028 witnessed >lllll!H>ll!>rrr!
+029 witnessed >lllll!H>ll!>rrrr!
+030 impossible
+031 impossible
+032 witnessed >lllll!H>l!>lll!
+034 impossible
+035 witnessed >lllll!H<l!>!
+036 witnessed >lllll!H>l!>r!
+037 witnessed >lllll!H>l!>rr!
+038 witnessed >lllll!H>l!>rrr!
+039 witnessed >lllll!H>l!>rrrr!
+040 impossible
+041 impossible
+042 witnessed >lllll!H>!>lll!
+043 witnessed >lllll!H>!>ll!
+045 impossible
+046 witnessed >lllll!H<!>r!
+047 witnessed >lllll!H>!>rr!
+048 witnessed >lllll!H>!>rrr!
+049 witnessed >lllll!H>!>rrrr!
+050 impossible
+051 impossible
+052 witnessed >lllll!H>r!>lll!
+053 witnessed >lllll!H>r!>ll!
+054 witnessed >lllll!H>r!>l!
+056 impossible
+057 witnessed >lllll!H<r!>rr!
+058 witnessed >lllll!H>r!>rrr!
+059 witnessed >lllll!H>r!>rrrr!
+060 impossible
+061 impossible
+062 witnessed >lllll!H>rr!>lll!
+063 witnessed >lllll!H>rr!>ll!
+064 witnessed >lllll!H>rr!>l!
+065 witnessed >lllll!H>rr!>!
+067 impossible
+068 witnessed >lllll!H<rr!>rrr!
+069 witnessed >lllll!H>rr!>rrrr!
+070 impossible
+071 impossible
+072 witnessed >lllll!H>rrr!>lll!
+073 witnessed >lllll!H>rrr!>ll!
+074 witnessed >lllll!H>rrr!>l!
+075 witnessed >lllll!H>rrr!>!
+076 witnessed >lllll!H>rrr!>r!
+078 impossible
+079 witnessed >lllll!H<rrr!>rrrr!
+080 impossible
+081 impossible
+082 witnessed >lllll!H>rrrr!>lll!
+083 witnessed >lllll!H>rrrr!>ll!
+084 witnessed >lllll!H>rrrr!>l!
+085 witnessed >lllll!H>rrrr!>!
+086 witnessed >lllll!H>rrrr!>r!
+087 witnessed >lllll!H>rrrr!>rr!
+089 impossible
+090 impossible
+091 impossible
+092 witnessed >lllll!H<rrrrr!>lll!
+093 witnessed >lllll!H<rrrrr!>ll!
+094 witnessed >lllll!H<rrrrr!>l!
+095 witnessed >lllll!H<rrrrr!>!
+096 witnessed >lllll!H<rrrrr!>r!
+097 witnessed >lllll!H<rrrrr!>rr!
+098 witnessed H>llll!H>rrrr!>rrr!
+101 impossible
+102 impossible
+103 impossible
+104 witnessed H>lll!H>lllll!>l!
+105 witnessed H>lll!H>lllll!>!
+106 witnessed H>lll!H>lllll!>r!
+107 witnessed H>lll!H>lllll!>rr!
+108 witnessed H>lll!H>lllll!>rrr!
+109 witnessed H>lll!H>lllll!>rrrr!
+120 impossible
+121 impossible
+123 impossible
+124 witnessed H<lll!H>lll!>l!
+125 witnessed >llll!H>ll!>!
+126 witnessed >llll!H>ll!>r!
+127 witnessed >llll!H>ll!>rr!
+128 witnessed >llll!H>ll!>rrr!
+129 witnessed >llll!H>ll!>rrrr!
+130 impossible
+131 impossible
+132 impossible
+134 impossible
+135 witnessed >llll!H<l!>!
+136 witnessed >llll!H>l!>r!
+137 witnessed >llll!H>l!>rr!
+138 witnessed >llll!H>l!>rrr!
+139 witnessed >llll!H>l!>rrrr!
+140 impossible
+141 impossible
+142 impossible
+143 witnessed >llll!H>!>ll!
+145 impossible
+146 witnessed >llll!H<!>r!
+147 witnessed >llll!H>!>rr!
+148 witnessed >llll!H>!>rrr!
+149 witnessed >llll!H>!>rrrr!
+150 impossible
+151 impossible
+152 impossible
+153 witnessed >llll!H>r!>ll!
+154 witnessed >llll!H>r!>l!
+156 impossible
+157 witnessed >llll!H<r!>rr!
+158 witnessed >llll!H>r!>rrr!
+159 witnessed >llll!H>r!>rrrr!
+160 impossible
+161 impossible
+162 impossible
+163 witnessed >llll!H>rr!>ll!
+164 witnessed >llll!H>rr!>l!
+165 witnessed >llll!H>rr!>!
+167 impossible
+168 witnessed >llll!H<rr!>rrr!
+169 witnessed >llll!H>rr!>rrrr!
+170 impossible
+171 impossible
+172 impossible
+173 witnessed >llll!H>rrr!>ll!
+174 witnessed >llll!H>rrr!>l!
+175 witnessed >llll!H>rrr!>!
+176 witnessed >llll!H>rrr!>r!
+178 impossible
+179 witnessed >llll!H<rrr!>rrrr!
+180 impossible
+181 impossible
+182 impossible
+183 witnessed >llll!H>rrrr!>ll!
+184 witnessed >llll!H>rrrr!>l!
+185 witnessed >llll!H>rrrr!>!
+186 witnessed >llll!H>rrrr!>r!
+187 witnessed >llll!H>rrrr!>rr!
+189 impossible
+190 impossible
+191 impossible
+192 impossible
+193 witnessed >llll!H<rrrrr!>ll!
+194 witnessed >llll!H<rrrrr!>l!
+195 witnessed >llll!H<rrrrr!>!
+196 witnessed >llll!H<rrrrr!>r!
+197 witnessed >llll!H<rrrrr!>rr!
+198 witnessed H>lll!H>rrrr!>rrr!
+201 impossible
+202 impossible
+203 impossible
+204 witnessed >lll!H>llll!>l!
+205 witnessed >lll!H>llll!>!
+206 witnessed >lll!H>llll!>r!
+207 witnessed >lll!H>llll!>rr!
+208 witnessed >lll!H>llll!>rrr!
+209 witnessed >lll!H>llll!>rrrr!
+210 impossible
+212 impossible
+213 impossible
+214 witnessed >lll!H<lll!>l!
+215 witnessed >lll!H<lll!>!
+216 witnessed >lll!H<lll!>r!
+217 witnessed >lll!H<lll!>rr!
+218 witnessed >lll!H<lll!>rrr!
+219 witnessed >lll!H<lll!>rrrr!
+230 impossible
+231 witnessed >lll!H>l!>llll!
+232 impossible
+234 impossible
+235 witnessed H<ll!H>ll!>!
+236 witnessed >lll!H>l!>r!
+237 witnessed >lll!H>l!>rr!
+238 witnessed >lll!H>l!>rrr!
+239 witnessed >lll!H>l!>rrrr!
+240 impossible
+241 witnessed >lll!H>!>llll!
+242 impossible
+243 impossible
+245 impossible
+246 witnessed >lll!H<!>r!
+247 witnessed >lll!H>!>rr!
+248 witnessed >lll!H>!>rrr!
+249 witnessed >lll!H>!>rrrr!
+250 impossible
+251 witnessed >lll!H>r!>llll!
+252 impossible
+253 impossible
+254 witnessed >lll!H>r!>l!
+256 impossible
+257 witnessed >lll!H<r!>rr!
+258 witnessed >lll!H>r!>rrr!
+259 witnessed >lll!H>r!>rrrr!
+260 impossible
+261 witnessed >lll!H>rr!>llll!
+262 impossible
+263 impossible
+264 witnessed >lll!H>rr!>l!
+265 witnessed >lll!H>rr!>!
+267 impossible
+268 witnessed >lll!H<rr!>rrr!
+269 witnessed >lll!H>rr!>rrrr!
+270 impossible
+271 witnessed >lll!H>rrr!>llll!
+272 impossible
+273 impossible
+274 witnessed >lll!H>rrr!>l!
+275 witnessed >lll!H>rrr!>!
+276 witnessed >lll!H>rrr!>r!
+278 impossible
+279 witnessed >lll!H<rrr!>rrrr!
+280 impossible
+281 witnessed >lll!H>rrrr!>llll!
+282 impossible
+283 impossible
+284 witnessed >lll!H>rrrr!>l!
+285 witnessed >lll!H>rrrr!>!
+286 witnessed >lll!H>rrrr!>r!
+287 witnessed >lll!H>rrrr!>rr!
+289 impossible
+290 impossible
+291 witnessed >lll!H<rrrrr!>llll!
+292 impossible
+293 impossible
+294 witnessed >lll!H<rrrrr!>l!
+295 witnessed >lll!H<rrrrr!>!
+296 witnessed >lll!H<rrrrr!>r!
+297 witnessed >lll!H<rrrrr!>rr!
+298 witnessed H>ll!H>rrrr!>rrr!
+301 impossible
+302 witnessed H>l!H>lllll!>lll!
+303 impossible
+304 impossible
+305 witnessed >ll!H>llll!>!
+306 witnessed >ll!H>llll!>r!
+307 witnessed >ll!H>llll!>rr!
+308 witnessed >ll!H>llll!>rrr!
+309 witnessed >ll!H>llll!>rrrr!
+310 impossible
+312 impossible
+313 impossible
+314 impossible
+315 witnessed >ll!H>lll!>!
+316 witnessed >ll!H>lll!>r!
+317 witnessed >ll!H>lll!>rr!
+318 witnessed >ll!H>lll!>rrr!
+319 witnessed >ll!H>lll!>rrrr!
+320 impossible
+321 witnessed H>l!H>lll!>llll!
+323 impossible
+324 impossible
+325 witnessed >ll!H<ll!>!
+326 witnessed >ll!H<ll!>r!
+327 witnessed >ll!H<ll!>rr!
+328 witnessed >ll!H<ll!>rrr!
+329 witnessed >ll!H<ll!>rrrr!
+340 impossible
+341 witnessed >ll!H>!>llll!
+342 witnessed >ll!H>!>lll!
+343 impossible
+345 impossible
+346 witnessed H<l!H>l!>r!
+347 witnessed >ll!H>!>rr!
+348 witnessed >ll!H>!>rrr!
+349 witnessed >ll!H>!>rrrr!
+350 impossible
+351 witnessed >ll!H>r!>llll!
+352 witnessed >ll!H>r!>lll!
+353 impossible
+354 impossible
+356 impossible
+357 witnessed >ll!H<r!>rr!
+358 witnessed >ll!H>r!>rrr!
+359 witnessed >ll!H>r!>rrrr!
+360 impossible
+361 witnessed >ll!H>rr!>llll!
+362 witnessed >ll!H>rr!>lll!
+363 impossible
+364 impossible
+365 witnessed >ll!H>rr!>!
+367 impossible
+368 witnessed >ll!H<rr!>rrr!
+369 witnessed >ll!H>rr!>rrrr!
+370 impossible
+371 witnessed >ll!H>rrr!>llll!
+372 witnessed >ll!H>rrr!>lll!
+373 impossible
+374 impossible
+375 witnessed >ll!H>rrr!>!
+376 witnessed >ll!H>rrr!>r!
+378 impossible
+379 witnessed >ll!H<rrr!>rrrr!
+380 impossible
+381 witnessed >ll!H>rrrr!>llll!
+382 witnessed >ll!H>rrrr!>lll!
+383 impossible
+384 impossible
+385 witnessed >ll!H>rrrr!>!
+386 witnessed >ll!H>rrrr!>r!
+387 witnessed >ll!H>rrrr!>rr!
+389 impossible
+390 impossible
+391 witnessed >ll!H<rrrrr!>llll!
+392 witnessed >ll!H<rrrrr!>lll!
+393 impossible
+394 impossible
+395 witnessed >ll!H<rrrrr!>!
+396 witnessed >ll!H<rrrrr!>r!
+397 witnessed >ll!H<rrrrr!>rr!
+398 witnessed H>l!H>rrrr!>rrr!
+401 impossible
+402 witnessed H>!H>lllll!>lll!
+403 witnessed >l!H>llll!>ll!
+404 impossible
+405 impossible
+406 witnessed >l!H>llll!>r!
+407 witnessed >l!H>llll!>rr!
+408 witnessed >l!H>llll!>rrr!
+409 witnessed >l!H>llll!>rrrr!
+410 impossible
+412 impossible
+413 witnessed >l!H<lll!>ll!
+414 impossible
+415 impossible
+416 witnessed >l!H>lll!>r!
+417 witnessed >l!H>lll!>rr!
+418 witnessed >l!H>lll!>rrr!
+419 witnessed >l!H>lll!>rrrr!
+420 impossible
+421 witnessed >l!H>ll!>llll!
+423 impossible
+424 impossible
+425 impossible
+426 witnessed >l!H>ll!>r!
+427 witnessed >l!H>ll!>rr!
+428 witnessed >l!H>ll!>rrr!
+429 witnessed >l!H>ll!>rrrr!
+430 impossible
+431 witnessed >l!H<l!>llll!
+432 witnessed H>!H>ll!>lll!
+434 impossible
+435 impossible
+436 witnessed >l!H<l!>r!
+437 witnessed >l!H<l!>rr!
+438 witnessed >l!H<l!>rrr!
+439 witnessed >l!H<l!>rrrr!
+450 impossible
+451 witnessed >l!H>r!>llll!
+452 witnessed >l!H>r!>lll!
+453 witnessed >l!H>r!>ll!
+454 impossible
+456 impossible
+457 witnessed H<!H>!>rr!
+458 witnessed >l!H>r!>rrr!
+459 witnessed >l!H>r!>rrrr!
+460 impossible
+461 witnessed >l!H>rr!>llll!
+462 witnessed >l!H>rr!>lll!
+463 witnessed >l!H>rr!>ll!
+464 impossible
+465 impossible
+467 impossible
+468 witnessed >l!H<rr!>rrr!
+469 witnessed >l!H>rr!>rrrr!
+470 impossible
+471 witnessed >l!H>rrr!>llll!
+472 witnessed >l!H>rrr!>lll!
+473 witnessed >l!H>rrr!>ll!
+474 impossible
+475 impossible
+476 witnessed >l!H>rrr!>r!
+478 impossible
+479 witnessed >l!H<rrr!>rrrr!
+480 impossible
+481 witnessed >l!H>rrrr!>llll!
+482 witnessed >l!H>rrrr!>lll!
+483 witnessed >l!H>rrrr!>ll!
+484 impossible
+485 impossible
+486 witnessed >l!H>rrrr!>r!
+487 witnessed >l!H>rrrr!>rr!
+489 impossible
+490 impossible
+491 witnessed >l!H<rrrrr!>llll!
+492 witnessed >l!H<rrrrr!>lll!
+493 witnessed >l!H<rrrrr!>ll!
+494 impossible
+495 impossible
+496 witnessed >l!H<rrrrr!>r!
+497 witnessed >l!H<rrrrr!>rr!
+498 witnessed H>!H>rrrr!>rrr!
+501 impossible
+502 witnessed H>r!H>lllll!>lll!
+503 witnessed >!H>llll!>ll!
+504 witnessed >!H>llll!>l!
+505 impossible
+506 impossible
+507 witnessed >!H>llll!>rr!
+508 witnessed >!H>llll!>rrr!
+509 witnessed >!H>llll!>rrrr!
+510 impossible
+512 impossible
+513 witnessed >!H<lll!>ll!
+514 witnessed >!H>lll!>l!
+515 impossible
+516 impossible
+517 witnessed >!H>lll!>rr!
+518 witnessed >!H>lll!>rrr!
+519 witnessed >!H>lll!>rrrr!
+520 impossible
+521 witnessed >!H>ll!>llll!
+523 impossible
+524 witnessed >!H<ll!>l!
+525 impossible
+526 impossible
+527 witnessed >!H>ll!>rr!
+528 witnessed >!H>ll!>rrr!
+529 witnessed >!H>ll!>rrrr!
+530 impossible
+531 witnessed >!H>l!>llll!
+532 witnessed >!H>l!>lll!
+534 impossible
+535 impossible
+536 impossible
+537 witnessed >!H>l!>rr!
+538 witnessed >!H>l!>rrr!
+539 witnessed >!H>l!>rrrr!
+540 impossible
+541 witnessed >!H<!>llll!
+542 witnessed >!H<!>lll!
+543 witnessed H>r!H>l!>ll!
+545 impossible
+546 impossible
+547 witnessed >!H<!>rr!
+548 witnessed >!H<!>rrr!
+549 witnessed >!H<!>rrrr!
+560 impossible
+561 witnessed >!H>rr!>llll!
+562 witnessed >!H>rr!>lll!
+563 witnessed >!H>rr!>ll!
+564 witnessed >!H>rr!>l!
+565 impossible
+567 impossible
+568 witnessed H<r!H>r!>rrr!
+569 witnessed >!H>rr!>rrrr!
+570 impossible
+571 witnessed >!H>rrr!>llll!
+572 witnessed >!H>rrr!>lll!
+573 witnessed >!H>rrr!>ll!
+574 witnessed >!H>rrr!>l!
+575 impossible
+576 impossible
+578 impossible
+579 witnessed >!H<rrr!>rrrr!
+580 impossible
+581 witnessed >!H>rrrr!>llll!
+582 witnessed >!H>rrrr!>lll!
+583 witnessed >!H>rrrr!>ll!
+584 witnessed >!H>rrrr!>l!
+585 impossible
+586 impossible
+587 witnessed >!H>rrrr!>rr!
+589 impossible
+590 impossible
+591 witnessed >!H<rrrrr!>llll!
+592 witnessed >!H<rrrrr!>lll!
+593 witnessed >!H<rrrrr!>ll!
+594 witnessed >!H<rrrrr!>l!
+595 impossible
+596 impossible
+597 witnessed >!H<rrrrr!>rr!
+598 witnessed H>r!H>rrrr!>rrr!
+601 impossible
+602 witnessed H>rr!H>lllll!>lll!
+603 witnessed >r!H>llll!>ll!
+604 witnessed >r!H>llll!>l!
+605 witnessed >r!H>llll!>!
+606 impossible
+607 impossible
+608 witnessed >r!H>llll!>rrr!
+609 witnessed >r!H>llll!>rrrr!
+610 impossible
+612 impossible
+613 witnessed >r!H<lll!>ll!
+614 witnessed >r!H>lll!>l!
+615 witnessed >r!H>lll!>!
+616 impossible
+617 impossible
+618 witnessed >r!H>lll!>rrr!
+619 witnessed >r!H>lll!>rrrr!
+620 impossible
+621 witnessed >r!H>ll!>llll!
+623 impossible
+624 witnessed >r!H<ll!>l!
+625 witnessed >r!H>ll!>!
+626 impossible
+627 impossible
+628 witnessed >r!H>ll!>rrr!
+629 witnessed >r!H>ll!>rrrr!
+630 impossible
+631 witnessed >r!H>l!>llll!
+632 witnessed >r!H>l!>lll!
+634 impossible
+635 witnessed >r!H<l!>!
+636 impossible
+637 impossible
+638 witnessed >r!H>l!>rrr!
+639 witnessed >r!H>l!>rrrr!
+640 impossible
+641 witnessed >r!H>!>llll!
+642 witnessed >r!H>!>lll!
+643 witnessed >r!H>!>ll!
+645 impossible
+646 impossible
+647 impossible
+648 witnessed >r!H>!>rrr!
+649 witnessed >r!H>!>rrrr!
+650 impossible
+651 witnessed >r!H<r!>llll!
+652 witnessed >r!H<r!>lll!
+653 witnessed >r!H<r!>ll!
+654 witnessed H>rr!H>!>l!
+656 impossible
+657 impossible
+658 witnessed >r!H<r!>rrr!
+659 witnessed >r!H<r!>rrrr!
+670 impossible
+671 witnessed >r!H>rrr!>llll!
+672 witnessed >r!H>rrr!>lll!
+673 witnessed >r!H>rrr!>ll!
+674 witnessed >r!H>rrr!>l!
+675 witnessed >r!H>rrr!>!
+676 impossible
+678 impossible
+679 witnessed H<rr!H>rr!>rrrr!
+680 impossible
+681 witnessed >r!H>rrrr!>llll!
+682 witnessed >r!H>rrrr!>lll!
+683 witnessed >r!H>rrrr!>ll!
+684 witnessed >r!H>rrrr!>l!
+685 witnessed >r!H>rrrr!>!
+686 impossible
+687 impossible
+689 impossible
+690 impossible
+691 witnessed >r!H<rrrrr!>llll!
+692 witnessed >r!H<rrrrr!>lll!
+693 witnessed >r!H<rrrrr!>ll!
+694 witnessed >r!H<rrrrr!>l!
+695 witnessed >r!H<rrrrr!>!
+696 impossible
+697 impossible
+698 witnessed H<rr!H>rrrr!>rrr!
+701 impossible
+702 witnessed H>rrr!H>lllll!>lll!
+703 witnessed >rr!H>llll!>ll!
+704 witnessed >rr!H>llll!>l!
+705 witnessed >rr!H>llll!>!
+706 witnessed >rr!H>llll!>r!
+707 impossible
+708 impossible
+709 witnessed >rr!H>llll!>rrrr!
+710 impossible
+712 impossible
+713 witnessed >rr!H<lll!>ll!
+714 witnessed >rr!H>lll!>l!
+715 witnessed >rr!H>lll!>!
+716 witnessed >rr!H>lll!>r!
+717 impossible
+718 impossible
+719 witnessed >rr!H>lll!>rrrr!
+720 impossible
+721 witnessed >rr!H>ll!>llll!
+723 impossible
+724 witnessed >rr!H<ll!>l!
+725 witnessed >rr!H>ll!>!
+726 witnessed >rr!H>ll!>r!
+727 impossible
+728 impossible
+729 witnessed >rr!H>ll!>rrrr!
+730 impossible
+731 witnessed >rr!H>l!>llll!
+732 witnessed >rr!H>l!>lll!
+734 impossible
+735 witnessed >rr!H<l!>!
+736 witnessed >rr!H>l!>r!
+737 impossible
+738 impossible
+739 witnessed >rr!H>l!>rrrr!
+740 impossible
+741 witnessed >rr!H>!>llll!
+742 witnessed >rr!H>!>lll!
+743 witnessed >rr!H>!>ll!
+745 impossible
+746 witnessed >rr!H<!>r!
+747 impossible
+748 impossible
+749 witnessed >rr!H>!>rrrr!
+750 impossible
+751 witnessed >rr!H>r!>llll!
+752 witnessed >rr!H>r!>lll!
+753 witnessed >rr!H>r!>ll!
+754 witnessed >rr!H>r!>l!
+756 impossible
+757 impossible
+758 impossible
+759 witnessed >rr!H>r!>rrrr!
+760 impossible
+761 witnessed >rr!H<rr!>llll!
+762 witnessed >rr!H<rr!>lll!
+763 witnessed >rr!H<rr!>ll!
+764 witnessed >rr!H<rr!>l!
+765 witnessed H>rrr!H>r!>!
+767 impossible
+768 impossible
+769 witnessed >rr!H<rr!>rrrr!
+780 impossible
+781 witnessed >rr!H>rrrr!>llll!
+782 witnessed >rr!H>rrrr!>lll!
+783 witnessed >rr!H>rrrr!>ll!
+784 witnessed >rr!H>rrrr!>l!
+785 witnessed >rr!H>rrrr!>!
+786 witnessed >rr!H>rrrr!>r!
+787 impossible
+789 impossible
+790 impossible
+791 witnessed >rr!H<rrrrr!>llll!
+792 witnessed >rr!H<rrrrr!>lll!
+793 witnessed >rr!H<rrrrr!>ll!
+794 witnessed >rr!H<rrrrr!>l!
+795 witnessed >rr!H<rrrrr!>!
+796 witnessed >rr!H<rrrrr!>r!
+797 impossible
+798 impossible
+901 impossible
+902 witnessed H<rrrrr!H>lllll!>lll!
+903 witnessed >rrrr!H>llll!>ll!
+904 witnessed >rrrr!H>llll!>l!
+905 witnessed >rrrr!H>llll!>!
+906 witnessed >rrrr!H>llll!>r!
+907 witnessed >rrrr!H>llll!>rr!
+908 witnessed >rrrr!H>llll!>rrr!
+909 impossible
+910 impossible
+912 impossible
+913 witnessed >rrrr!H<lll!>ll!
+914 witnessed >rrrr!H>lll!>l!
+915 witnessed >rrrr!H>lll!>!
+916 witnessed >rrrr!H>lll!>r!
+917 witnessed >rrrr!H>lll!>rr!
+918 witnessed >rrrr!H>lll!>rrr!
+919 impossible
+920 impossible
+921 witnessed >rrrr!H>ll!>llll!
+923 impossible
+924 witnessed >rrrr!H<ll!>l!
+925 witnessed >rrrr!H>ll!>!
+926 witnessed >rrrr!H>ll!>r!
+927 witnessed >rrrr!H>ll!>rr!
+928 witnessed >rrrr!H>ll!>rrr!
+929 impossible
+930 impossible
+931 witnessed >rrrr!H>l!>llll!
+932 witnessed >rrrr!H>l!>lll!
+934 impossible
+935 witnessed >rrrr!H<l!>!
+936 witnessed >rrrr!H>l!>r!
+937 witnessed >rrrr!H>l!>rr!
+938 witnessed >rrrr!H>l!>rrr!
+939 impossible
+940 impossible
+941 witnessed >rrrr!H>!>llll!
+942 witnessed >rrrr!H>!>lll!
+943 witnessed >rrrr!H>!>ll!
+945 impossible
+946 witnessed >rrrr!H<!>r!
+947 witnessed >rrrr!H>!>rr!
+948 witnessed >rrrr!H>!>rrr!
+949 impossible
+950 impossible
+951 witnessed >rrrr!H>r!>llll!
+952 witnessed >rrrr!H>r!>lll!
+953 witnessed >rrrr!H>r!>ll!
+954 witnessed >rrrr!H>r!>l!
+956 impossible
+957 witnessed >rrrr!H<r!>rr!
+958 witnessed >rrrr!H>r!>rrr!
+959 impossible
+960 impossible
+961 witnessed >rrrr!H>rr!>llll!
+962 witnessed >rrrr!H>rr!>lll!
+963 witnessed >rrrr!H>rr!>ll!
+964 witnessed >rrrr!H>rr!>l!
+965 witnessed >rrrr!H>rr!>!
+967 impossible
+968 witnessed >rrrr!H<rr!>rrr!
+969 impossible
+970 impossible
+971 witnessed >rrrr!H>rrr!>llll!
+972 witnessed >rrrr!H>rrr!>lll!
+973 witnessed >rrrr!H>rrr!>ll!
+974 witnessed >rrrr!H>rrr!>l!
+975 witnessed >rrrr!H>rrr!>!
+976 witnessed >rrrr!H>rrr!>r!
+978 impossible
+979 impossible
+980 impossible
+981 witnessed >rrrr!H<rrrr!>llll!
+982 witnessed >rrrr!H<rrrr!>lll!
+983 witnessed >rrrr!H<rrrr!>ll!
+984 witnessed >rrrr!H<rrrr!>l!
+985 witnessed >rrrr!H<rrrr!>!
+986 witnessed >rrrr!H<rrrr!>r!
+987 impossible
+989 impossible

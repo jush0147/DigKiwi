@@ -1,0 +1,11 @@
+010 witnessed H>llll!rrrr!Hr!rr!Hl!H>lll!H>llll!
+020 witnessed H>llll!rrrr!Hr!Hl!H<ll!rr!H>llll!
+030 witnessed lll!rrrr!Hr!H>rr!>llll!H2l!H>llll!
+040 witnessed H>llll!rrrr!>l!<ll!Hr!rr!H>llll!
+050 witnessed H>llll!rrrr!>lll!2r!>l!2rr!H>lllll!
+060 witnessed H>llll!l!>r!<ll!Hrrr!rrrr!H>llll!
+070 witnessed H>llll!l!>lll!2rrr!>r!2rrrr!H>lllll!
+080 witnessed H>llll!l!>lll!Hrrr!>r!H2rrrr!H>llll!
+090 witnessed l!rr!l!l!>llll!H<rrrrr!H>llll!
+212 witnessed r!rrrr!r!r!>ll!H<lll!H>ll!
+989 impossible

@@ -1,0 +1,54 @@
+fresh {'positions': 23729, 'returns': 4541, 'window': 1058, 'eligible': 1058, 'g5': 563, 'g4': 290, 'games': 128, 'g3': 205}
+g 0 N 1058 zeros 41229 old 53 any 41 plans 298 ends 668
+fixed equal-root avg 0.014612969478906874 all 0
+hole equal-root avg 0.015479384097684443 all 0
+piece equal-root avg 0.014612969478906874 all 0
+two equal-root avg 0.015361236649669319 all 0
+live equal-root avg 0.015479384097684443 all 0
+oracle equal-root avg 0.017383642965692895 all 1
+joint>fixed,>hole,>piece,oracle>joint 8 0 8 12
+k {0: 1017, 1: 33, 2: 7, 3: 1}
+clair_k {0: 1017, 1: 29, 2: 12}
+g 3 N 205 zeros 8087 old 27 any 21 plans 230 ends 569
+fixed equal-root avg 0.044225251076040174 all 0
+hole equal-root avg 0.04727403156384505 all 0
+piece equal-root avg 0.044225251076040174 all 0
+two equal-root avg 0.04666427546628407 all 0
+live equal-root avg 0.04727403156384505 all 0
+oracle equal-root avg 0.05532639885222382 all 1
+joint>fixed,>hole,>piece,oracle>joint 5 0 5 9
+k {0: 184, 1: 16, 2: 4, 3: 1}
+clair_k {0: 184, 1: 12, 2: 9}
+g 4 N 290 zeros 11303 old 16 any 11 plans 57 ends 85
+fixed equal-root avg 0.011206896551724138 all 0
+hole equal-root avg 0.01206896551724138 all 0
+piece equal-root avg 0.011206896551724138 all 0
+two equal-root avg 0.01206896551724138 all 0
+live equal-root avg 0.01206896551724138 all 0
+oracle equal-root avg 0.013324036511156186 all 0
+joint>fixed,>hole,>piece,oracle>joint 2 0 2 3
+k {0: 279, 1: 9, 2: 2}
+clair_k {0: 279, 1: 8, 2: 3}
+g 5 N 563 zeros 21839 old 10 any 9 plans 11 ends 14
+fixed equal-root avg 0.005584982660915165 all 0
+hole equal-root avg 0.005658990949843525 all 0
+piece equal-root avg 0.005584982660915165 all 0
+two equal-root avg 0.005658990949843525 all 0
+live equal-root avg 0.005658990949843525 all 0
+oracle equal-root avg 0.005658990949843525 all 0
+joint>fixed,>hole,>piece,oracle>joint 1 0 1 0
+k {0: 554, 1: 8, 2: 1}
+clair_k {0: 554, 1: 9}
+all games 128 {'finish': 128} 4541 returns
+at most 159/161 0 0
+openings with at least one [('eligible', 128), ('opportunity', 39), ('improve', 8), ('advantage2', 1)]
+fixed 0.12078532584908963 0.08409977231041409 0.15747087938776516
+two 0.12697022168242297 0.08863299723070484 0.1653074461341411
+hole 0.12794678418242297 0.0893714041471769 0.16652216421766905
+piece 0.12078532584908963 0.08409977231041409 0.15747087938776516
+live 0.12794678418242297 0.0893714041471769 0.16652216421766905
+oracle 0.14368667388830533 0.09879148045053437 0.1885818673260763
+live-fixed 0.007161458333333333 0.002008542549982545 0.01231437411668412
+live-two 0.0009765625 -0.0009374999999999997 0.002890625
+live-hole 0.0 0.0 0.0
+oracle-live 0.015739889705882353 0.0063274705786601285 0.025152308833104577

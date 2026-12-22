@@ -1,0 +1,18 @@
+projection counts {'I': 35, 'O': 19, 'S': 35, 'T': 53, 'Z': 35, 'J': 28, 'o': 10}
+IS OTZJo [] 0
+IT OSZJo [] 0
+IJ OSTZo [] 0
+SI OTZJo [384] 0
+ST IOZJo [384] 3
+   {'I': (60, 0), 'O': (3, 3), 'Z': (192, 96), 'J': (0, 4), 'o': (0, 24)}
+   {'I': (60, 0), 'O': (3, 3), 'Z': (192, 96), 'J': (0, 16), 'o': (0, 12)}
+   {'I': (60, 0), 'O': (3, 3), 'Z': (192, 96), 'J': (0, 28), 'o': (0, 0)}
+SJ IOTZo [] 0
+TI OSZJo [384] 0
+TS IOZJo [] 0
+TJ IOSZo [] 0
+JI OSTZo [448] 0
+JS IOTZo [448] 0
+JT IOSZo [448] 0
+obstruction 221 source words
+covers 3 compatible schedules 0

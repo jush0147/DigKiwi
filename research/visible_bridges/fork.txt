@@ -1,0 +1,10 @@
+{'id': 'adaptive', 'g': 3, 'draws': 1, 'den': 16, 'choices': 41, 'old': 4, 'ends': 7, 'fixed': 14, 'hole': 16, 'piece': 14, 'live': 16, 'two': 16, 'oracle': 16, 'k': 2, 'clair_k': 1}
+Hrrr! Hll2!H>!r>! J [1008, 416, 384, 0] 0123
+Hrrrr! Hll2!H>!Hrr>! S [976, 960, 768, 0] 01235
+Hrrrr! Hll2!H>!r>! J [1008, 800, 768, 0] 0123
+Hllll! Hlvl2!H>!Hrr>! S [979, 195, 0, 0] 235
+Hllll! Hlvl2!H>!r>! J [1011, 35, 0, 0] 23
+Hll! Hlll<!H>!r>! J [32, 0, 0, 0] 01234789
+Hll! Hlll<!H>!Hrr>! S [991, 192, 0, 0] 5
+roots 1 starts 41 native_dig_queries 136 old_routes 7 final_moves 49
+replayed all [0, 9, 0]
