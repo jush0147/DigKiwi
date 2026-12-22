@@ -1,0 +1,43 @@
+# Builds the Windows executables of this research branch. Reads the repository only.
+name: opus-windows
+on:
+  push:
+    branches: [research/opus/parallel]
+    paths: ['blockfish-engine/**', 'deploy/**', '.github/workflows/opus-windows.yml']
+permissions:
+  contents: read
+concurrency:
+  group: opus-windows
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.15.0
+      - name: Build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:RUSTFLAGS = "--remap-path-prefix=$PWD=/digkiwi --remap-path-prefix=$HOME\.cargo=/cargo -C target-feature=+crt-static"
+          cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play --bin digkiwi-decide
+          if ($LASTEXITCODE -ne 0) { throw 'build failed' }
+          rustc --edition 2021 -O deploy/sampler.rs -o target/release/digkiwi-sample.exe
+          if ($LASTEXITCODE -ne 0) { throw 'sampler failed' }
+          New-Item -ItemType Directory -Force out/target/release, out/research/parallel | Out-Null
+          Copy-Item target/release/digkiwi-play.exe, target/release/digkiwi-decide.exe, target/release/digkiwi-sample.exe out/target/release
+          Copy-Item research/parallel/laptop.mjs out/research/parallel
+          "$env:GITHUB_SHA`n$(rustc --version)" | Set-Content out/BUILD.txt -Encoding utf8
+          Get-FileHash out/target/release/*.exe | Format-Table -AutoSize Hash, Path
+      - name: Try it
+        run: node out/research/parallel/laptop.mjs 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digkiwi-windows
+          path: out
+          if-no-files-found: error
