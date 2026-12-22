@@ -624,28 +624,48 @@ pub struct Plan2 {
 impl Race {
     /// Rows gained by each first lock over the same sampled futures, then the value left.
     fn rollouts(&self, roots: &[Root], p: &mut Planner, net: &Net, x: &Plan2, dice: impl Fn(usize) -> u64) -> Vec<Vec<f64>> {
-        let mut runs = vec![vec![0f64; x.futures]; roots.len()];
-        for f in 0..x.futures {
-            let s = dice(f);
-            for (r, run) in roots.iter().zip(&mut runs) {
-                let mut sim = Race { rng: s, hole_rng: Some(!s), ..self.clone() };
-                let mut v = r.dig as u8 as f64;
-                sim.lock(r);
-                let mut left = x.locks;
-                run[f] = loop {
-                    match sim.plan(p, net, 0.525) {
-                        None => break v - 20.,
-                        Some((cost, ..)) if left == 0 => break v - cost as f64,
-                        Some((_, r, _)) => {
-                            v += r.dig as u8 as f64;
-                            sim.lock(&r);
-                            left -= 1
-                        }
+        let each: Vec<Vec<f64>> = (0..x.futures).map(|f| self.future(roots, p, net, x.locks, dice(f))).collect();
+        (0..roots.len()).map(|i| each.iter().map(|v| v[i]).collect()).collect()
+    }
+    /// The same numbers from several threads, one planner each.
+    fn rollouts_on(&self, roots: &[Root], crew: &mut [Planner], net: &Net, x: &Plan2, dice: impl Fn(usize) -> u64 + Sync) -> Vec<Vec<f64>> {
+        let next = std::sync::atomic::AtomicUsize::new(0);
+        let each = std::sync::Mutex::new(vec![vec![]; x.futures]);
+        std::thread::scope(|s| {
+            let (next, each, dice) = (&next, &each, &dice);
+            for p in crew {
+                s.spawn(move || loop {
+                    let f = next.fetch_add(1, Relaxed);
+                    if f >= x.futures {
+                        break;
                     }
-                };
+                    let v = self.future(roots, p, net, x.locks, dice(f));
+                    each.lock().unwrap()[f] = v;
+                });
             }
-        }
-        runs
+        });
+        let each = each.into_inner().unwrap();
+        (0..roots.len()).map(|i| each.iter().map(|v| v[i]).collect()).collect()
+    }
+    /// One sampled future, played out after every first lock.
+    fn future(&self, roots: &[Root], p: &mut Planner, net: &Net, locks: usize, s: u64) -> Vec<f64> {
+        roots.iter().map(|r| {
+            let mut sim = Race { rng: s, hole_rng: Some(!s), ..self.clone() };
+            let mut v = r.dig as u8 as f64;
+            sim.lock(r);
+            let mut left = locks;
+            loop {
+                match sim.plan(p, net, 0.525) {
+                    None => break v - 20.,
+                    Some((cost, ..)) if left == 0 => break v - cost as f64,
+                    Some((_, r, _)) => {
+                        v += r.dig as u8 as f64;
+                        sim.lock(&r);
+                        left -= 1
+                    }
+                }
+            }
+        }).collect()
     }
     /// The public view of a real game as an endless race. None when it does not fit six rows.
     fn read(o: &crate::decision::Observation) -> Option<Self> {
@@ -824,7 +844,7 @@ impl Judge {
 pub struct Probe {
     engine: crate::decision::Engine,
     net: std::sync::Arc<Net>,
-    p: Planner,
+    crew: Vec<Planner>,
     dice: Race,
     plan: Plan2,
     /// V2 Wide plays alone once less garbage than this is left.
@@ -835,10 +855,10 @@ pub struct Probe {
     pub hoped: f64,
 }
 impl Probe {
-    pub fn new(net: std::sync::Arc<Net>, plan: Plan2, until: u16, seed: u64) -> Self {
+    pub fn new(net: std::sync::Arc<Net>, plan: Plan2, until: u16, seed: u64, threads: usize) -> Self {
         let engine = crate::decision::Engine::new(crate::decision::Strategy::WideV2).unwrap();
-        let p = Planner::new(plan.width, plan.width);
-        Self { engine, net, p, dice: Race::new(seed), plan, until, tried: 0, changed: 0, hoped: 0. }
+        let crew = (0..threads).map(|_| Planner::new(plan.width, plan.width)).collect();
+        Self { engine, net, crew, dice: Race::new(seed), plan, until, tried: 0, changed: 0, hoped: 0. }
     }
     pub fn decide(&mut self, o: &crate::decision::Observation) -> crate::decision::Decision {
         let first = self.engine.decide(o, None).unwrap();
@@ -850,9 +870,9 @@ impl Probe {
         if order.len() < 2 {
             return first;
         }
-        let roots: Vec<Root> = order.iter().map(|&m| race.result(&self.p.geom, m)).collect();
+        let roots: Vec<Root> = order.iter().map(|&m| race.result(&self.crew[0].geom, m)).collect();
         let base = (self.dice.roll(1 << 31) as u64) << 32 | self.dice.roll(1 << 31) as u64;
-        let runs = race.rollouts(&roots, &mut self.p, &self.net, &self.plan, |f| base ^ (f as u64 + 1).wrapping_mul(0x9fb21c651e98df25));
+        let runs = race.rollouts_on(&roots, &mut self.crew, &self.net, &self.plan, |f| base ^ (f as u64 + 1).wrapping_mul(0x9fb21c651e98df25));
         self.tried += 1;
         // The rule fixed on the solved game: change only beyond one standard error.
         let n = self.plan.futures as f64;

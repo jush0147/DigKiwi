@@ -1,4 +1,4 @@
-//! probe NET FUTURES CANDIDATES LOCKS WIDTH UNTIL SALT < seeds
+//! probe NET FUTURES CANDIDATES LOCKS WIDTH UNTIL SALT [THREADS [TIMES]] < seeds
 //! Real 100L games where V2 Wide proposes first locks and rollouts choose. Zero futures is V2 Wide.
 //! seed,locks (999 after a top out),locks spent before UNTIL,tried,changed,rows hoped for,skipped
 //! reveals, cpu seconds of the player, then the luck of every reveal as in fair.
@@ -41,7 +41,7 @@ fn main() {
         let seed: u64 = line.unwrap().trim().parse().unwrap();
         let plan = Plan2 { boards: 0, futures: n(1), locks: n(3), candidates: n(2), width: n(4), shallow: false };
         // The player's dice depend on the salt and the number of the lock, not on the game.
-        let mut player = Probe::new(net.clone(), plan, until, a[6].parse().unwrap());
+        let mut player = Probe::new(net.clone(), plan, until, a[6].parse().unwrap(), a.get(7).map_or(1, |x| x.parse().unwrap()));
         let mut st = Stacker::new(rules.clone(), Config::jstris_100l(Some(seed)));
         let (mut dug, mut locks, mut early, mut skipped, mut sum) = (0u16, 0u16, 0, 0, [[0f64; 2]; 6]);
         let mut time = 0.;
@@ -49,6 +49,10 @@ fn main() {
             let t = Instant::now();
             let d = player.decide(&observe(&st, dug, locks));
             time += t.elapsed().as_secs_f64();
+            if let Some(path) = a.get(8) {
+                let mut f = std::fs::OpenOptions::new().create(true).append(true).open(path).unwrap();
+                std::io::Write::write_all(&mut f, format!("{} {:.4}\n", locks, t.elapsed().as_secs_f64()).as_bytes()).unwrap()
+            }
             let Decision::Play { mut inputs, .. } = d else {
                 locks = 999;
                 break;
