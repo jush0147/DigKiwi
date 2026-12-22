@@ -1,194 +1,386 @@
 [
  {
-  "name": "even-more-0",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"1,250p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-0.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-0.csv\")\" -eq 250"
+  "name": "autopsy-0",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"1,2p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-0.csv\"; test \"$(grep -c end \"$OUT/autopsy-0.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-1",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"251,500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-1.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-1.csv\")\" -eq 250"
+  "name": "autopsy-1",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"3,4p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-1.csv\"; test \"$(grep -c end \"$OUT/autopsy-1.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-2",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"501,750p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-2.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-2.csv\")\" -eq 250"
+  "name": "autopsy-2",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"5,6p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-2.csv\"; test \"$(grep -c end \"$OUT/autopsy-2.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-3",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"751,1000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-3.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-3.csv\")\" -eq 250"
+  "name": "autopsy-3",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"7,8p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-3.csv\"; test \"$(grep -c end \"$OUT/autopsy-3.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-4",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"1001,1250p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-4.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-4.csv\")\" -eq 250"
+  "name": "autopsy-4",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"9,10p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-4.csv\"; test \"$(grep -c end \"$OUT/autopsy-4.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-5",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"1251,1500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-5.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-5.csv\")\" -eq 250"
+  "name": "autopsy-5",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"11,12p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-5.csv\"; test \"$(grep -c end \"$OUT/autopsy-5.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-6",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"1501,1750p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-6.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-6.csv\")\" -eq 250"
+  "name": "autopsy-6",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"13,14p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-6.csv\"; test \"$(grep -c end \"$OUT/autopsy-6.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-7",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"1751,2000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-7.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-7.csv\")\" -eq 250"
+  "name": "autopsy-7",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"15,16p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-7.csv\"; test \"$(grep -c end \"$OUT/autopsy-7.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-8",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"2001,2250p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-8.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-8.csv\")\" -eq 250"
+  "name": "autopsy-8",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"17,18p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-8.csv\"; test \"$(grep -c end \"$OUT/autopsy-8.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-9",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"2251,2500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-9.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-9.csv\")\" -eq 250"
+  "name": "autopsy-9",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"19,20p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-9.csv\"; test \"$(grep -c end \"$OUT/autopsy-9.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-10",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"2501,2750p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-10.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-10.csv\")\" -eq 250"
+  "name": "autopsy-10",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"21,22p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-10.csv\"; test \"$(grep -c end \"$OUT/autopsy-10.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-11",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"2751,3000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-11.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-11.csv\")\" -eq 250"
+  "name": "autopsy-11",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"23,24p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-11.csv\"; test \"$(grep -c end \"$OUT/autopsy-11.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-12",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"3001,3250p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-12.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-12.csv\")\" -eq 250"
+  "name": "autopsy-12",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"25,26p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-12.csv\"; test \"$(grep -c end \"$OUT/autopsy-12.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-13",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"3251,3500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-13.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-13.csv\")\" -eq 250"
+  "name": "autopsy-13",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"27,28p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-13.csv\"; test \"$(grep -c end \"$OUT/autopsy-13.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-14",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"3501,3750p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-14.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-14.csv\")\" -eq 250"
+  "name": "autopsy-14",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"29,30p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-14.csv\"; test \"$(grep -c end \"$OUT/autopsy-14.csv\")\" -eq 2"
  },
  {
-  "name": "even-more-15",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export WORLDS=4; sed -n \"3751,4000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-15.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-15.csv\")\" -eq 250"
+  "name": "autopsy-15",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"31,32p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-15.csv\"; test \"$(grep -c end \"$OUT/autopsy-15.csv\")\" -eq 2"
  },
  {
-  "name": "even-plain-0",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=0; sed -n \"1,500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-0.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-0.csv\")\" -eq 500"
+  "name": "autopsy-16",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"33,34p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-16.csv\"; test \"$(grep -c end \"$OUT/autopsy-16.csv\")\" -eq 2"
  },
  {
-  "name": "even-plain-1",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=0; sed -n \"501,1000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-1.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-1.csv\")\" -eq 500"
+  "name": "autopsy-17",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"35,36p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-17.csv\"; test \"$(grep -c end \"$OUT/autopsy-17.csv\")\" -eq 2"
  },
  {
-  "name": "even-plain-2",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=0; sed -n \"1001,1500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-2.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-2.csv\")\" -eq 500"
+  "name": "autopsy-18",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"37,38p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-18.csv\"; test \"$(grep -c end \"$OUT/autopsy-18.csv\")\" -eq 2"
  },
  {
-  "name": "even-plain-3",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=0; sed -n \"1501,2000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-3.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-3.csv\")\" -eq 500"
+  "name": "autopsy-19",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"39,40p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-19.csv\"; test \"$(grep -c end \"$OUT/autopsy-19.csv\")\" -eq 2"
  },
  {
-  "name": "even-plain-4",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=0; sed -n \"2001,2500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-4.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-4.csv\")\" -eq 500"
+  "name": "autopsy-20",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"41,42p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-20.csv\"; test \"$(grep -c end \"$OUT/autopsy-20.csv\")\" -eq 2"
  },
  {
-  "name": "even-plain-5",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=0; sed -n \"2501,3000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-5.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-5.csv\")\" -eq 500"
+  "name": "autopsy-21",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"43,44p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-21.csv\"; test \"$(grep -c end \"$OUT/autopsy-21.csv\")\" -eq 2"
  },
  {
-  "name": "even-plain-6",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=0; sed -n \"3001,3500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-6.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-6.csv\")\" -eq 500"
+  "name": "autopsy-22",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"45,46p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-22.csv\"; test \"$(grep -c end \"$OUT/autopsy-22.csv\")\" -eq 2"
  },
  {
-  "name": "even-plain-7",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=0; sed -n \"3501,4000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-7.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-7.csv\")\" -eq 500"
+  "name": "autopsy-23",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"47,48p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-23.csv\"; test \"$(grep -c end \"$OUT/autopsy-23.csv\")\" -eq 2"
  },
  {
-  "name": "even-even-0",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=1; sed -n \"1,500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-0.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-0.csv\")\" -eq 500"
+  "name": "autopsy-24",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"49,50p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-24.csv\"; test \"$(grep -c end \"$OUT/autopsy-24.csv\")\" -eq 2"
  },
  {
-  "name": "even-even-1",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=1; sed -n \"501,1000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-1.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-1.csv\")\" -eq 500"
+  "name": "autopsy-25",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"51,52p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-25.csv\"; test \"$(grep -c end \"$OUT/autopsy-25.csv\")\" -eq 2"
  },
  {
-  "name": "even-even-2",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=1; sed -n \"1001,1500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-2.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-2.csv\")\" -eq 500"
+  "name": "autopsy-26",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"53,54p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-26.csv\"; test \"$(grep -c end \"$OUT/autopsy-26.csv\")\" -eq 2"
  },
  {
-  "name": "even-even-3",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=1; sed -n \"1501,2000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-3.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-3.csv\")\" -eq 500"
+  "name": "autopsy-27",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"55,56p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-27.csv\"; test \"$(grep -c end \"$OUT/autopsy-27.csv\")\" -eq 2"
  },
  {
-  "name": "even-even-4",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=1; sed -n \"2001,2500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-4.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-4.csv\")\" -eq 500"
+  "name": "autopsy-28",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"57,58p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-28.csv\"; test \"$(grep -c end \"$OUT/autopsy-28.csv\")\" -eq 2"
  },
  {
-  "name": "even-even-5",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=1; sed -n \"2501,3000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-5.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-5.csv\")\" -eq 500"
+  "name": "autopsy-29",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"59,60p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-29.csv\"; test \"$(grep -c end \"$OUT/autopsy-29.csv\")\" -eq 2"
  },
  {
-  "name": "even-even-6",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=1; sed -n \"3001,3500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-6.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-6.csv\")\" -eq 500"
+  "name": "autopsy-30",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"61,62p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-30.csv\"; test \"$(grep -c end \"$OUT/autopsy-30.csv\")\" -eq 2"
  },
  {
-  "name": "even-even-7",
-  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
-  "run": "export EVEN=1; sed -n \"3501,4000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-7.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-7.csv\")\" -eq 500"
+  "name": "autopsy-31",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"63,64p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-31.csv\"; test \"$(grep -c end \"$OUT/autopsy-31.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-32",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"65,66p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-32.csv\"; test \"$(grep -c end \"$OUT/autopsy-32.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-33",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"67,68p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-33.csv\"; test \"$(grep -c end \"$OUT/autopsy-33.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-34",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"69,70p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-34.csv\"; test \"$(grep -c end \"$OUT/autopsy-34.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-35",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"71,72p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-35.csv\"; test \"$(grep -c end \"$OUT/autopsy-35.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-36",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"73,74p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-36.csv\"; test \"$(grep -c end \"$OUT/autopsy-36.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-37",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"75,76p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-37.csv\"; test \"$(grep -c end \"$OUT/autopsy-37.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-38",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"77,78p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-38.csv\"; test \"$(grep -c end \"$OUT/autopsy-38.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-39",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"79,80p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-39.csv\"; test \"$(grep -c end \"$OUT/autopsy-39.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-40",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"81,82p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-40.csv\"; test \"$(grep -c end \"$OUT/autopsy-40.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-41",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"83,84p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-41.csv\"; test \"$(grep -c end \"$OUT/autopsy-41.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-42",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"85,86p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-42.csv\"; test \"$(grep -c end \"$OUT/autopsy-42.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-43",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"87,88p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-43.csv\"; test \"$(grep -c end \"$OUT/autopsy-43.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-44",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"89,90p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-44.csv\"; test \"$(grep -c end \"$OUT/autopsy-44.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-45",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"91,92p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-45.csv\"; test \"$(grep -c end \"$OUT/autopsy-45.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-46",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"93,94p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-46.csv\"; test \"$(grep -c end \"$OUT/autopsy-46.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-47",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"95,96p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-47.csv\"; test \"$(grep -c end \"$OUT/autopsy-47.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-48",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"97,98p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-48.csv\"; test \"$(grep -c end \"$OUT/autopsy-48.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-49",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"99,100p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-49.csv\"; test \"$(grep -c end \"$OUT/autopsy-49.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-50",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"101,102p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-50.csv\"; test \"$(grep -c end \"$OUT/autopsy-50.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-51",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"103,104p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-51.csv\"; test \"$(grep -c end \"$OUT/autopsy-51.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-52",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"105,106p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-52.csv\"; test \"$(grep -c end \"$OUT/autopsy-52.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-53",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"107,108p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-53.csv\"; test \"$(grep -c end \"$OUT/autopsy-53.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-54",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"109,110p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-54.csv\"; test \"$(grep -c end \"$OUT/autopsy-54.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-55",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"111,112p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-55.csv\"; test \"$(grep -c end \"$OUT/autopsy-55.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-56",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"113,114p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-56.csv\"; test \"$(grep -c end \"$OUT/autopsy-56.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-57",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"115,116p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-57.csv\"; test \"$(grep -c end \"$OUT/autopsy-57.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-58",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"117,118p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-58.csv\"; test \"$(grep -c end \"$OUT/autopsy-58.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-59",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"119,120p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-59.csv\"; test \"$(grep -c end \"$OUT/autopsy-59.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-60",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"121,122p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-60.csv\"; test \"$(grep -c end \"$OUT/autopsy-60.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-61",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"123,124p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-61.csv\"; test \"$(grep -c end \"$OUT/autopsy-61.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-62",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"125,126p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-62.csv\"; test \"$(grep -c end \"$OUT/autopsy-62.csv\")\" -eq 2"
+ },
+ {
+  "name": "autopsy-63",
+  "commit": "7403de9ba48db3b265f62805c94bf606464b3154",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy",
+  "run": "sed -n \"127,128p\" research/autopsy/seeds.txt | \"$BIN/autopsy\" \"$NET\" research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4 > \"$OUT/autopsy-63.csv\"; test \"$(grep -c end \"$OUT/autopsy-63.csv\")\" -eq 2"
  }
 ]
