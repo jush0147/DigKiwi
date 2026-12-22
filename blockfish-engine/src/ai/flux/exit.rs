@@ -554,7 +554,9 @@ impl Planner {
     fn reply(&self, net: &Net, x: &Pos, c: u8, bag: u8, holes: &[u64]) -> Option<(f32, Leaf)> {
         let d = x.digs as usize;
         let rest = &holes[d..];
-        let mut best: Option<(f32, u64, u8, usize)> = None;
+        // Best first. Only a net with a second part looks past the first.
+        let mut top = [(f32::MAX, 0u64, 0u8, 0usize); 6];
+        let keep = if net.big { 6 } else { 1 };
         for (piece, hand) in [(x.hand, c), (c, x.hand)] {
             let shape = &self.geom.shapes[piece as usize];
             let land = shape.landings(x.cap, rest.first().copied().unwrap_or(0));
@@ -566,8 +568,15 @@ impl Planner {
                     let dig = (i < 10) as usize;
                     let a = sift(if dig == 1 { x.cap | (form.mask >> 10) << i } else { x.cap | form.mask << (i - 10) });
                     let v = self.value(net, a, hand, bag, &rest[dig..]) - (d + dig) as f32;
-                    if best.map_or(true, |b| v < b.0) {
-                        best = Some((v, a, hand, dig))
+                    let mut i = keep;
+                    while i > 0 && v < top[i - 1].0 {
+                        if i < keep {
+                            top[i] = top[i - 1]
+                        }
+                        i -= 1
+                    }
+                    if i < keep {
+                        top[i] = (v, a, hand, dig)
                     }
                 }
             }
@@ -575,7 +584,9 @@ impl Planner {
                 break;
             }
         }
-        best.map(|(v, a, hand, dig)| (v, Leaf::new(a, hand, bag, &rest[dig..])))
+        top[..keep].iter().filter(|x| x.0 < f32::MAX)
+            .map(|&(v, a, hand, dig)| (v + net.extra(a, hand, bag, &rest[dig..]), Leaf::new(a, hand, bag, &rest[dig..])))
+            .reduce(|x, y| if y.0 < x.0 { y } else { x })
     }
     /// First lock and scaled cost for a real position.
     pub(super) fn root(&mut self, net: &Net, cap: u64, q: &[u8], bag: u8, holes: &[u64], held: bool) -> Option<(Move, i32)> {
@@ -846,8 +857,9 @@ pub fn targets(recs: &[Rec], lambda: f32) -> Vec<f32> {
     out
 }
 impl Net {
-    /// One pass over the boards by several threads. `want` is what the second part should say.
-    pub fn fit(&self, recs: &[Rec], want: &[f32], rate: f32, threads: usize) {
+    /// A stretch of one pass over the boards, by several threads. `want` is what the trained part
+    /// should say: the second part, or the tables of a small net.
+    pub fn fit(&self, recs: &[Rec], want: &[f32], rate: f32, threads: usize, span: std::ops::Range<usize>) {
         // Golden-ratio steps visit every board once, far from its neighbors in time.
         let gcd = |mut a: usize, mut b: usize| {
             while b != 0 {
@@ -861,8 +873,9 @@ impl Net {
         }
         std::thread::scope(|s| {
             for k in 0..threads {
+                let span = span.clone();
                 s.spawn(move || {
-                    for i in (k..recs.len()).step_by(threads) {
+                    for i in (span.start + k..span.end).step_by(threads) {
                         let at = (i as u128 * step as u128 % recs.len() as u128) as usize;
                         let (r, want) = (&recs[at], want[at]);
                         if want.is_nan() {
@@ -870,17 +883,20 @@ impl Net {
                         }
                         let l = r.leaf();
                         let h = &l.holes[..l.seen];
-                        self.update(&l, want - self.extra(l.cap, l.hand, l.bag, h), rate)
+                        self.update(&l, want - self.trained(!self.big, &l, h), rate)
                     }
                 });
             }
         })
     }
-    /// What the second part of this net says about logged boards.
-    pub fn says(&self, recs: &[Rec]) -> Vec<f32> {
+    fn trained(&self, tables: bool, l: &Leaf, h: &[u64]) -> f32 {
+        if tables { self.residual(l.cap, l.hand, l.bag, h) } else { self.extra(l.cap, l.hand, l.bag, h) }
+    }
+    /// What the tables or the second part of this net say about logged boards.
+    pub fn says(&self, recs: &[Rec], tables: bool) -> Vec<f32> {
         recs.iter().map(|r| {
             let l = r.leaf();
-            self.extra(l.cap, l.hand, l.bag, &l.holes[..l.seen])
+            self.trained(tables, &l, &l.holes[..l.seen])
         }).collect()
     }
 }

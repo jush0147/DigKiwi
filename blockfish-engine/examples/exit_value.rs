@@ -50,7 +50,7 @@ fn main() {
                 std::ptr::copy_nonoverlapping(v.as_ptr(), log.as_mut_ptr() as *mut u8, v.len() / 16 * 16);
                 log.set_len(v.len() / 16)
             }
-            let said = Net::open(by).says(&log);
+            let said = Net::open(by).says(&log, kind == Kind::Small);
             let aim: Vec<f32> = targets(&log, n(3) as f32).iter().zip(&said).map(|(y, s)| y + s).collect();
             let cut = log.len() / 20 * 19;
             recs.extend_from_slice(&log[..cut]);
@@ -61,12 +61,19 @@ fn main() {
             let d: Vec<f64> = x.iter().zip(y).filter(|x| !x.1.is_nan()).map(|(a, b)| (a - b) as f64).collect();
             d.iter().map(|x| x * x).sum::<f64>() / d.len() as f64
         };
+        let show = |name: String| {
+            let each: Vec<[f64; 2]> = tests.iter().map(|(r, old, y)| [miss(old, y), miss(&net.says(r, kind == Kind::Small), y)]).collect();
+            let mean = |i: usize| each.iter().map(|x| x[i]).sum::<f64>() / each.len() as f64;
+            println!("{name} of {} boards, held out {:.5} -> {:.5}, {:.0}s", recs.len(), mean(0), mean(1), start.elapsed().as_secs_f64());
+        };
+        const PARTS: usize = 8;
         for epoch in 0..n(5) as usize {
-            net.fit(&recs, &want, n(4) as f32, THREADS as usize);
-            let each: Vec<String> = tests.iter().map(|(r, old, y)| format!("{:.4}->{:.4}", miss(old, y), miss(&net.says(r), y))).collect();
-            println!("epoch {epoch} {} boards, held out {}, {:.0}s", recs.len(), each.join(" "), start.elapsed().as_secs_f64());
+            for part in 0..PARTS {
+                net.fit(&recs, &want, n(4) as f32, THREADS as usize, recs.len() * part / PARTS..recs.len() * (part + 1) / PARTS);
+                show(format!("pass {epoch} part {}", part + 1));
+            }
+            net.save(&a[1]);
         }
-        net.save(&a[1]);
         return;
     }
     let training = a[0] == "train";
