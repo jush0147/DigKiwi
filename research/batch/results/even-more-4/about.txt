@@ -1,0 +1,8 @@
+commit e1b7cba645769a8a6ab0759c1cf9062f083b3436
+build cargo build --locked --release -p blockfish --features exit-study --example probe
+run export WORLDS=4; sed -n "1001,1250p" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | "$BIN/probe" "$NET" 0 5 10 32 20 1 > "$OUT/{}.one"'; cat "$OUT"/*.one > "$OUT/more-4.csv"; rm "$OUT"/*.one; test "$(wc -l < "$OUT/more-4.csv")" -eq 250
+seconds 1939
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      136%
