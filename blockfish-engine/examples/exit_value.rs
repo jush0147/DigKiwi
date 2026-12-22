@@ -50,8 +50,7 @@ fn main() {
                 std::ptr::copy_nonoverlapping(v.as_ptr(), log.as_mut_ptr() as *mut u8, v.len() / 16 * 16);
                 log.set_len(v.len() / 16)
             }
-            let said = Net::open(by).says(&log, kind == Kind::Small);
-            let aim: Vec<f32> = targets(&log, n(3) as f32).iter().zip(&said).map(|(y, s)| y + s).collect();
+            let (said, aim) = net.wants(&Net::open(by), &log, &targets(&log, n(3) as f32));
             let cut = log.len() / 20 * 19;
             recs.extend_from_slice(&log[..cut]);
             want.extend_from_slice(&aim[..cut]);

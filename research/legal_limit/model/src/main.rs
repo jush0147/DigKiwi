@@ -1,5 +1,6 @@
-//! legal-limit PIECES TAPES LOCKS BEAM: is the penalized clairvoyant a good meter for the best
+//! legal-limit PIECES TAPES LOCKS BEAM [widths]: is the penalized clairvoyant a good meter for the best
 //! player who cannot see ahead? Checked where that best player is known exactly.
+//! With `widths`, how fast narrow searches approach BEAM when the judge also ranks the boards.
 #[allow(dead_code)]
 #[path = "../../../optimality_gap/model/src/game.rs"]
 mod game;
@@ -98,8 +99,8 @@ fn best(g: &Game, s: &Solution, st: &State, acts: &[Act]) -> Act {
 }
 /// Most rows a player who knows the tape can get after paying `fee` per row of luck,
 /// counting the exact value of what is left. Any honest player averages no more.
-fn clairvoyant(g: &Game, truth: &Value, judge: &Value, fee: f32, t: &Tape, beam: usize) -> f32 {
-    let owed = |x: (u32, u8, u16), i: usize| truth.v[at(g, x.0 as usize, t.holes[x.2 as usize], x.1 as usize, t.full[i])];
+fn clairvoyant(g: &Game, truth: &Value, judge: &Value, rank: &Value, fee: f32, t: &Tape, beam: usize) -> f32 {
+    let owe = |by: &Value, x: (u32, u8, u16), i: usize| by.v[at(g, x.0 as usize, t.holes[x.2 as usize], x.1 as usize, t.full[i])];
     let first = (t.start.cap as u32, t.start.hand as u8, 0u16);
     let mut layer = vec![(first, 0f32)];
     for i in 0..t.full.len() - 1 {
@@ -122,12 +123,12 @@ fn clairvoyant(g: &Game, truth: &Value, judge: &Value, fee: f32, t: &Tape, beam:
         }
         layer = next.into_iter().collect();
         if layer.len() > beam {
-            layer.select_nth_unstable_by(beam, |a, b| (b.1 + owed(b.0, i + 1)).total_cmp(&(a.1 + owed(a.0, i + 1))).then(a.0.cmp(&b.0)));
+            layer.select_nth_unstable_by(beam, |a, b| (b.1 + owe(rank, b.0, i + 1)).total_cmp(&(a.1 + owe(rank, a.0, i + 1))).then(a.0.cmp(&b.0)));
             layer.truncate(beam)
         }
     }
     let end = t.full.len() - 1;
-    layer.iter().map(|x| x.1 + owed(x.0, end)).fold(f32::MIN, f32::max) - owed(first, 0)
+    layer.iter().map(|x| x.1 + owe(truth, x.0, end)).fold(f32::MIN, f32::max) - owe(truth, first, 0)
 }
 /// Share of the variance of an honest best player's luck that a judge leaves unexplained,
 /// at the given fee. Successive surprises are uncorrelated, so single ones suffice.
@@ -167,10 +168,13 @@ fn main() {
     let seen = visits(g, s);
     let exact = Leaf::exact(g, s);
     let set: Vec<Tape> = (0..tapes as u64).map(|i| tape(g, s, 100 + i, locks)).collect();
+    if a.get(4).map_or(false, |x| x == "widths") {
+        return widths(g, s, &truth, &exact, &seen, &set, locks, beam);
+    }
     println!("leaf,ahead,fee,unexplained,rate,se,above_percent");
     let report = |name: &str, ahead: usize, fee: f32, judge: &Value| {
         let mut got = vec![0f32; tapes];
-        parallel(&mut got, 1, |i, x| x[0] = clairvoyant(g, &truth, judge, fee, &set[i], beam) / locks as f32);
+        parallel(&mut got, 1, |i, x| x[0] = clairvoyant(g, &truth, judge, &truth, fee, &set[i], beam) / locks as f32);
         let m = got.iter().sum::<f32>() / tapes as f32;
         let se = (got.iter().map(|x| (x - m).powi(2)).sum::<f32>() / (tapes * (tapes - 1)) as f32).sqrt();
         println!("{name},{ahead},{fee},{:.4},{m:.5},{se:.5},{:.2}", blind(g, s, &truth, judge, fee), 100. * (m as f64 / s.rate - 1.));
@@ -189,5 +193,36 @@ fn main() {
             }
         }
         eprintln!("{name} done at {:.0}s", clock.elapsed().as_secs_f64());
+    }
+}
+
+/// The rate each width finds, and how far it is below the widest on the same tapes.
+fn widths(g: &Game, s: &Solution, truth: &Value, exact: &Leaf, seen: &[f32], set: &[Tape], locks: usize, beam: usize) {
+    println!("leaf,ahead,width,rate,percent_of_best,short_percent,short_se");
+    let fits: Vec<Leaf> = (1..3).map(|i| Leaf::fit(g, exact, seen, i).0).collect();
+    for (name, leaf) in [("flux", &fits[0]), ("rich", &fits[1])] {
+        let mut v = Value::from(g, |cap, h, hand, _| leaf.at(cap, hand, [g.holes[h][0] as usize, g.holes[h][1] as usize]));
+        for ahead in 1..=5 {
+            v = v.deepen(g);
+            if ahead < 3 {
+                continue;
+            }
+            let run = |w: usize| {
+                let mut got = vec![0f32; set.len()];
+                parallel(&mut got, 1, |i, x| x[0] = clairvoyant(g, truth, &v, &v, 1., &set[i], w) / locks as f32);
+                got
+            };
+            let full = run(beam);
+            let n = set.len() as f64;
+            let mut w = 1;
+            while w <= beam {
+                let got = if w == beam { full.clone() } else { run(w) };
+                let gaps: Vec<f64> = got.iter().zip(&full).map(|(x, y)| 100. * (y - x) as f64 / s.rate).collect();
+                let (m, short) = (got.iter().map(|&x| x as f64).sum::<f64>() / n, gaps.iter().sum::<f64>() / n);
+                let se = (gaps.iter().map(|x| (x - short).powi(2)).sum::<f64>() / n / (n - 1.)).sqrt();
+                println!("{name},{ahead},{w},{m:.5},{:.2},{short:.3},{se:.3}", 100. * m / s.rate);
+                w *= 2
+            }
+        }
     }
 }

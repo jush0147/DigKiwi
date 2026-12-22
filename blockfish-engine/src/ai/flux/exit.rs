@@ -899,6 +899,16 @@ impl Net {
             self.trained(tables, &l, &l.holes[..l.seen])
         }).collect()
     }
+    /// What the trained part of this net should say where `by`, which played, came to be off by `aim`,
+    /// and what it should have said for no change.
+    pub fn wants(&self, by: &Net, recs: &[Rec], aim: &[f32]) -> (Vec<f32>, Vec<f32>) {
+        recs.iter().zip(aim).map(|(r, aim)| {
+            let l = r.leaf();
+            let h = &l.holes[..l.seen];
+            let said = by.trained(true, &l, h) + by.trained(false, &l, h) - if self.big { self.trained(true, &l, h) } else { 0. };
+            (said, said + aim)
+        }).unzip()
+    }
 }
 
 impl Race {
