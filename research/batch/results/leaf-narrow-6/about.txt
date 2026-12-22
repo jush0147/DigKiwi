@@ -1,0 +1,7 @@
+commit 81aa7adb1a8023dce117c69807f0e9bd145235e7
+build cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf
+run sed -n "901,1050p" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | "$BIN/leaf" "$NET" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > "$OUT/{}.one"'; cat "$OUT"/*.one > "$OUT/narrow-6.csv"; rm "$OUT"/*.one; test "$(wc -l < "$OUT/narrow-6.csv")" -eq 150
+seconds 1920
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor

@@ -1,0 +1,8 @@
+commit 81aa7adb1a8023dce117c69807f0e9bd145235e7
+build cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example leaf
+run sed -n "601,750p" research/leaf/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | "$BIN/leaf" "$NET" research/v2_leaf_eval/v2_eval_full.txt 4 narrow > "$OUT/{}.one"'; cat "$OUT"/*.one > "$OUT/narrow-4.csv"; rm "$OUT"/*.one; test "$(wc -l < "$OUT/narrow-4.csv")" -eq 150
+seconds 3123
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+CPU(s) scaling MHz:                      124%
