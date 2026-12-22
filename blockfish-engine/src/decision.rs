@@ -347,7 +347,7 @@ impl Engine {
     }
 
     #[cfg(feature = "exit-study")]
-    pub fn set_exit(&mut self, net: Arc<crate::ai::exit::Net>, solo: Option<usize>) {
+    pub fn set_exit(&mut self, net: Arc<crate::ai::exit::Net>, solo: Option<(usize, usize)>) {
         if let Some(p) = &mut self.pilot {
             p.set_exit(net, solo)
         }

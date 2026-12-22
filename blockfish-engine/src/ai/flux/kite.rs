@@ -205,9 +205,9 @@ impl Pilot {
     /// Add a learned exit value. A solo width replaces sampled futures
     /// with a known-queue search until twelve rows remain.
     #[cfg(feature = "exit-study")]
-    pub(crate) fn set_exit(&mut self, net: std::sync::Arc<super::exit::Net>, solo: Option<usize>) {
+    pub(crate) fn set_exit(&mut self, net: std::sync::Arc<super::exit::Net>, solo: Option<(usize, usize)>) {
         self.flux.exit = Some((net, 127));
-        self.solo = solo.map(super::exit::Planner::new);
+        self.solo = solo.map(|(w, c)| super::exit::Planner::new(w, c));
     }
     #[cfg(feature = "slack-study")]
     pub(crate) fn study(strategy: Strategy) -> Self {

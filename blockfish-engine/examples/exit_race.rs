@@ -1,5 +1,5 @@
 //! Paired complete 100L games through the real engine and rules.
-//! exit_race SEEDS_FILE NET THREADS ARM.. where ARM is wide, net or solo:WIDTH
+//! exit_race SEEDS_FILE NET THREADS ARM.. where ARM is wide, net or solo:WIDTH:CHANCE
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{ai::exit::Net, decision::{Decision, Engine, Observation, Strategy}, Input, StackerExt};
 use std::{convert::TryInto, sync::{atomic::{AtomicUsize, Ordering::Relaxed}, Arc}, time::Instant};
@@ -50,7 +50,10 @@ fn main() {
                 let mut engines: Vec<Engine> = arms.iter().map(|arm| {
                     let mut e = Engine::new(Strategy::WideV2).unwrap();
                     if arm != "wide" {
-                        e.set_exit(net.clone(), arm.strip_prefix("solo:").map(|w| w.parse().unwrap()));
+                        e.set_exit(net.clone(), arm.strip_prefix("solo:").map(|x| {
+                            let (w, c) = x.split_once(':').unwrap();
+                            (w.parse().unwrap(), c.parse().unwrap())
+                        }));
                     }
                     e
                 }).collect();

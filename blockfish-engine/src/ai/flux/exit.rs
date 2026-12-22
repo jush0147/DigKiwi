@@ -153,13 +153,21 @@ pub struct Leaf {
     hand: u8,
     bag: u8,
 }
+impl Leaf {
+    fn new(cap: u64, hand: u8, bag: u8, holes: &[u64]) -> Self {
+        let mut leaf = Leaf { cap, hand, bag, seen: holes.len().min(4), ..Default::default() };
+        leaf.holes[..leaf.seen].copy_from_slice(&holes[..leaf.seen]);
+        leaf
+    }
+}
 #[derive(Clone, Copy, Default)]
 struct Pos {
     cap: u64,
     cost: f32,
     hand: u8,
     digs: u8,
-    root: u8,
+    /// First locks that reach this board.
+    roots: u128,
 }
 #[derive(Clone, Copy, Default)]
 struct Root {
@@ -177,12 +185,16 @@ pub struct Planner {
     roots: Vec<Root>,
     table: Vec<u64>,
     pub width: usize,
+    /// Leaves whose next, unseen piece is averaged over the bag. Zero trusts the leaf.
+    pub chance: usize,
+    ends: Vec<(Pos, u8)>,
 }
+type Plan = (f32, Root, Vec<Leaf>);
 impl Planner {
-    pub fn new(width: usize) -> Self {
+    pub fn new(width: usize, chance: usize) -> Self {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
-        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width }
+        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, ends: vec![] }
     }
     /// In rows: a board's cost under Flux plus the learned correction.
     fn value(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -197,7 +209,8 @@ impl Planner {
     }
     /// `q` is Hold, Current, then every known piece. Returns cost-to-go in rows,
     /// the chosen first lock and the leaf it leads to. `pace` is rows per lock.
-    fn plan(&mut self, net: &Net, cap: u64, q: &[u8], bag: u8, holes: &[u64], pace: f32) -> Option<(f32, Root, Leaf)> {
+    fn plan(&mut self, net: &Net, cap: u64, q: &[u8], bag: u8, holes: &[u64], pace: f32) -> Option<Plan> {
+        self.ends.clear();
         self.roots.clear();
         self.layer.clear();
         self.layer.push(Pos { cap, hand: q[0], ..Default::default() });
@@ -232,12 +245,12 @@ impl Planner {
                             if cost >= bound {
                                 continue;
                             }
-                            let mut node = Pos { cap: a, cost, hand, digs: dd as u8, root: p.root };
+                            let mut node = Pos { cap: a, cost, hand, digs: dd as u8, roots: p.roots };
                             if depth == 1 {
-                                if self.roots.len() == 255 {
+                                if self.roots.len() == 128 {
                                     continue;
                                 }
-                                node.root = self.roots.len() as u8;
+                                node.roots = 1 << self.roots.len();
                                 let mv = Move { pos: i as i8 - 10, rot: form.rot, piece, swap };
                                 self.roots.push(Root { cap: a, hand, dig, lines: dig || a != placed, mv });
                             }
@@ -245,6 +258,17 @@ impl Planner {
                             if depth == last || dd == holes.len() {
                                 if best.map_or(true, |b| cost < b.0) {
                                     best = Some((cost, node, dd))
+                                }
+                                if self.chance > 0 {
+                                    self.ends.push((node, depth as u8));
+                                    if self.ends.len() >= 8 * self.chance + 64 {
+                                        let w = 4 * self.chance;
+                                        self.ends.select_nth_unstable_by(w, |x, y| x.0.cost.partial_cmp(&y.0.cost).unwrap());
+                                        if depth == last {
+                                            bound = self.ends[w].0.cost;
+                                        }
+                                        self.ends.truncate(w);
+                                    }
                                 }
                                 continue;
                             }
@@ -262,36 +286,119 @@ impl Planner {
             self.layer = layer;
             self.layer.clear();
             self.next.sort_unstable_by(|x, y| x.cost.partial_cmp(&y.cost).unwrap());
-            for x in &self.next {
-                let key = Node { cap: x.cap, hand: x.hand, digs: x.digs, ..Default::default() }.key() | 1;
-                let slot = &mut self.table[(key >> 52) as usize];
-                if *slot != key {
-                    *slot = key;
-                    self.layer.push(*x);
-                    if self.layer.len() == self.width {
-                        break;
+            merge(&self.next, &mut self.layer, &mut self.table, self.width);
+        }
+        let (cost, node, dd) = best?;
+        if self.chance == 0 {
+            let leaf = Leaf::new(node.cap, node.hand, bag, &holes[dd..]);
+            return Some((cost, self.roots[node.roots.trailing_zeros() as usize], vec![leaf]));
+        }
+        // The next piece is public right after the first lock, and the later locks
+        // may depend on it. So average over it per first lock, not per leaf.
+        let mut ends = std::mem::take(&mut self.ends);
+        let mut layer = std::mem::take(&mut self.layer);
+        let mut plans: Vec<[(f32, Leaf); 7]> = vec![[(20., Leaf::default()); 7]; self.roots.len()];
+        let mut seen = 0u128;
+        for known in [false, true] {
+            // Leaves that spent the queue, then those that ran out of visible rows.
+            let mut some: Vec<Pos> = ends.iter().filter(|x| ((x.1 as usize) < last) == known).map(|x| Pos { hand: x.0.hand | x.1 << 3, ..x.0 }).collect();
+            some.sort_unstable_by(|x, y| x.cost.partial_cmp(&y.cost).unwrap());
+            layer.clear();
+            merge(&some, &mut layer, &mut self.table, self.chance);
+            for x in &layer {
+                let depth = (x.hand >> 3) as usize;
+                let x = Pos { hand: x.hand & 7, ..*x };
+                seen |= x.roots;
+                let mut old = None;
+                for piece in (0..7u8).filter(|p| bag >> p & 1 != 0) {
+                    let hit = if known {
+                        *old.get_or_insert_with(|| self.reply(net, &x, q[depth + 1], bag, holes))
+                    } else {
+                        let rest = if bag == 1 << piece { 127 } else { bag ^ 1 << piece };
+                        self.reply(net, &x, piece, rest, holes)
+                    };
+                    if let Some((v, leaf)) = hit {
+                        let v = v + pace * (depth + 1) as f32;
+                        let mut roots = x.roots;
+                        while roots != 0 {
+                            let slot = &mut plans[roots.trailing_zeros() as usize][piece as usize];
+                            roots &= roots - 1;
+                            if v < slot.0 {
+                                *slot = (v, leaf)
+                            }
+                        }
                     }
                 }
             }
-            for x in &self.layer {
-                let key = Node { cap: x.cap, hand: x.hand, digs: x.digs, ..Default::default() }.key() | 1;
-                self.table[(key >> 52) as usize] = 0;
+        }
+        ends.clear();
+        self.ends = ends;
+        self.layer = layer;
+        let n = bag.count_ones() as f32;
+        let set = |p: &usize| bag >> p & 1 != 0;
+        let mut top: Option<(f32, usize)> = None;
+        for i in (0..plans.len()).filter(|i| seen >> i & 1 != 0) {
+            let v = (0..7).filter(set).map(|p| plans[i][p].0).sum::<f32>() / n;
+            if top.map_or(true, |t| v < t.0) {
+                top = Some((v, i))
             }
         }
-        let (cost, node, dd) = best?;
-        let mut leaf = Leaf { cap: node.cap, hand: node.hand, bag, ..Default::default() };
-        for x in &holes[dd..] {
-            if leaf.seen < 4 {
-                leaf.holes[leaf.seen] = *x;
-                leaf.seen += 1
+        let (v, i) = top?;
+        let leaves = (0..7).filter(set).map(|p| plans[i][p]).filter(|x| x.0 < 20.).map(|x| x.1).collect();
+        Some((v, self.roots[i], leaves))
+    }
+    /// Best answer to one more piece.
+    fn reply(&self, net: &Net, x: &Pos, c: u8, bag: u8, holes: &[u64]) -> Option<(f32, Leaf)> {
+        let d = x.digs as usize;
+        let rest = &holes[d..];
+        let mut best: Option<(f32, u64, u8, usize)> = None;
+        for (piece, hand) in [(x.hand, c), (c, x.hand)] {
+            let shape = &self.geom.shapes[piece as usize];
+            let land = shape.landings(x.cap, rest.first().copied().unwrap_or(0));
+            for (form, &bits) in shape.forms.iter().zip(land.iter()) {
+                let mut spots = bits;
+                while spots != 0 {
+                    let i = spots.trailing_zeros();
+                    spots &= spots - 1;
+                    let dig = (i < 10) as usize;
+                    let a = sift(if dig == 1 { x.cap | (form.mask >> 10) << i } else { x.cap | form.mask << (i - 10) });
+                    let v = self.value(net, a, hand, bag, &rest[dig..]) - (d + dig) as f32;
+                    if best.map_or(true, |b| v < b.0) {
+                        best = Some((v, a, hand, dig))
+                    }
+                }
+            }
+            if piece == hand {
+                break;
             }
         }
-        Some((cost, self.roots[node.root as usize], leaf))
+        best.map(|(v, a, hand, dig)| (v, Leaf::new(a, hand, bag, &rest[dig..])))
     }
     /// First lock and scaled cost for a real position.
     pub(super) fn root(&mut self, net: &Net, cap: u64, q: &[u8], bag: u8, holes: &[u64], held: bool) -> Option<(Move, i32)> {
         let (cost, r, _) = self.plan(net, cap, q, bag, holes, 0.535)?;
         Some((Move { swap: r.mv.swap == held, ..r.mv }, (1000. * cost) as i32))
+    }
+}
+
+/// Keep the best distinct boards, with every first lock that reaches them.
+fn merge(src: &[Pos], dst: &mut Vec<Pos>, table: &mut [u64], width: usize) {
+    let slot = |x: &Pos| (Node { cap: x.cap, hand: x.hand, digs: x.digs, ..Default::default() }.key() >> 52) as usize;
+    for x in src {
+        let i = slot(x);
+        if let Some(y) = (table[i] as usize).checked_sub(1).map(|k| &mut dst[k]) {
+            if (y.cap, y.hand, y.digs) == (x.cap, x.hand, x.digs) {
+                y.roots |= x.roots;
+                continue;
+            }
+        }
+        if dst.len() < width {
+            dst.push(*x);
+            table[i] = dst.len() as u64;
+        }
+    }
+    for x in dst.iter() {
+        table[slot(x)] = 0
     }
 }
 
@@ -343,7 +450,7 @@ impl Race {
             }
         }
     }
-    fn plan(&self, p: &mut Planner, net: &Net, pace: f32) -> Option<(f32, Root, Leaf)> {
+    fn plan(&self, p: &mut Planner, net: &Net, pace: f32) -> Option<Plan> {
         if self.bag.count_ones() == 1 {
             // One unseen piece in the bag is not a guess.
             let mut q = self.q.clone();
@@ -374,9 +481,9 @@ pub struct Tally {
     pub resets: u64,
 }
 /// Rows dug by a fixed value.
-pub fn measure(net: &Net, seed: u64, locks: u64, width: usize, pace: f32) -> Tally {
+pub fn measure(net: &Net, seed: u64, locks: u64, width: usize, chance: usize, pace: f32) -> Tally {
     let mut race = Race::new(seed);
-    let mut p = Planner::new(width);
+    let mut p = Planner::new(width, chance);
     let mut t = Tally { locks, digs: 0, resets: 0 };
     for _ in 0..locks {
         match race.plan(&mut p, net, pace) {
@@ -393,18 +500,19 @@ pub fn measure(net: &Net, seed: u64, locks: u64, width: usize, pace: f32) -> Tal
     t
 }
 /// TDLeaf(lambda) on the leaves the player actually steered toward.
-pub fn train(net: &Net, pace: &AtomicU32, seed: u64, locks: u64, width: usize, rate: f32, lambda: f32) -> Tally {
+pub fn train(net: &Net, pace: &AtomicU32, seed: u64, locks: u64, width: usize, chance: usize, rate: f32, lambda: f32) -> Tally {
     const SPAN: usize = 12;
     let mut race = Race::new(seed);
-    let mut p = Planner::new(width);
+    let mut p = Planner::new(width, chance);
     let mut t = Tally { locks, digs: 0, resets: 0 };
-    let mut trail: std::collections::VecDeque<(Leaf, f32)> = Default::default();
-    let mut before: Option<(f32, Leaf, f32)> = None;
+    let mut trail: std::collections::VecDeque<(Vec<Leaf>, f32)> = Default::default();
+    let mut before: Option<(f32, Vec<Leaf>, f32)> = None;
     for _ in 0..locks {
         let rho = get(pace);
         let now = race.plan(&mut p, net, rho);
         // Boxed in: worth far more than any ordinary board.
-        let cost = now.map_or(20., |x| x.0);
+        let cost = now.as_ref().map_or(20., |x| x.0);
+        let boxed = now.is_none();
         if let Some((old, leaf, dug)) = before.take() {
             let delta = (rho - dug + cost - old).max(-4.).min(4.);
             trail.push_back((leaf, 0.));
@@ -413,10 +521,13 @@ pub fn train(net: &Net, pace: &AtomicU32, seed: u64, locks: u64, width: usize, r
                 x.1 += k * delta;
                 k *= lambda;
             }
-            if trail.len() == SPAN || now.is_none() {
-                while let Some((leaf, d)) = trail.pop_front() {
-                    net.update(&leaf, d, rate);
-                    if now.is_some() {
+            if trail.len() == SPAN || boxed {
+                while let Some((leaves, d)) = trail.pop_front() {
+                    // The searched value is a mean over leaves, so each gets its share.
+                    for leaf in &leaves {
+                        net.update(leaf, d, rate / leaves.len() as f32)
+                    }
+                    if !boxed {
                         break;
                     }
                 }

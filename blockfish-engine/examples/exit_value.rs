@@ -1,6 +1,6 @@
 //! Train or measure the value of the board a short window leaves behind.
-//! exit_value train OUT width rate lambda locks_per_thread rounds seed [IN]
-//! exit_value measure NET|flux width locks_per_thread seed
+//! exit_value train OUT width chance rate lambda locks_per_thread rounds seed [IN]
+//! exit_value measure NET|flux width chance locks_per_thread seed
 use blockfish::ai::exit::{measure, train, Net, Tally};
 use std::{sync::atomic::{AtomicU32, Ordering::Relaxed}, time::Instant};
 
@@ -18,14 +18,14 @@ fn main() {
     let training = a[0] == "train";
     let net = &Net::new(training);
     if training {
-        if let Some(x) = a.get(8) { net.load(x) }
+        if let Some(x) = a.get(9) { net.load(x) }
         let pace = &AtomicU32::new(0.53f32.to_bits());
-        for round in 0..n(6) as u64 {
+        for round in 0..n(7) as u64 {
             let ts: Vec<Tally> = std::thread::scope(|s| {
                 let hs: Vec<_> = (0..THREADS).map(|k| {
-                    let seed = (n(7) as u64) << 32 | round << 8 | k;
-                    let (w, r, l, m) = (n(2) as usize, n(3) as f32, n(4) as f32, n(5) as u64);
-                    s.spawn(move || train(net, pace, seed.wrapping_mul(0xd1342543de82ef95), m, w, r, l))
+                    let seed = (n(8) as u64) << 32 | round << 8 | k;
+                    let (w, c, r, l, m) = (n(2) as usize, n(3) as usize, n(4) as f32, n(5) as f32, n(6) as u64);
+                    s.spawn(move || train(net, pace, seed.wrapping_mul(0xd1342543de82ef95), m, w, c, r, l))
                 }).collect();
                 hs.into_iter().map(|h| h.join().unwrap()).collect()
             });
@@ -36,11 +36,11 @@ fn main() {
         if a[1] != "flux" { net.load(&a[1]) }
         let chunks = 5;
         let ts: Vec<Tally> = std::thread::scope(|s| {
-            let hs: Vec<_> = (0..THREADS).map(|k| s.spawn({ let (w, m, sd) = (n(2) as usize, n(3) as u64, n(4) as u64); move || {
-                (0..chunks).map(|c| measure(net, (sd << 32 | k << 8 | c).wrapping_mul(0x9fb21c651e98df25), m / chunks, w, 0.535)).collect::<Vec<_>>()
+            let hs: Vec<_> = (0..THREADS).map(|k| s.spawn({ let (w, ch, m, sd) = (n(2) as usize, n(3) as usize, n(4) as u64, n(5) as u64); move || {
+                (0..chunks).map(|c| measure(net, (sd << 32 | k << 8 | c).wrapping_mul(0x9fb21c651e98df25), m / chunks, w, ch, 0.535)).collect::<Vec<_>>()
             }})).collect();
             hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
         });
-        report(&format!("{} width {}", a[1], a[2]), &ts, start);
+        report(&format!("{} width {} chance {}", a[1], a[2], a[3]), &ts, start);
     }
 }
