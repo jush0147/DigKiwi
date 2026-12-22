@@ -1,0 +1,550 @@
+//! Average-reward self-play for the value of a board left behind by a short window.
+//! Endless garbage, public information only: the search never samples a future.
+use super::*;
+use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
+
+const NONE: usize = 10;
+const WIN: usize = 1 << 15;
+/// Table sizes, in the order `Net::index` emits them.
+const TABLES: [usize; 24] = [
+    1024 * 11, 1024 * 11, 1024 * 11, 1024 * 11, 1024 * 11, 1024 * 11, // rows by hole
+    WIN * 11, WIN * 11, WIN * 11, // 5x3 patch above each of three holes
+    7 << 16, // 4x4 windows, seven positions
+    1024 * 11, 1024 * 11, // two rows, left and right half
+    7 * 512 * 11, 7 * 512 * 11, // hand by 3x3 patch
+    7 * 128 * 16, // hand, unseen bag, covered holes
+    64 * 16, 1331 * 16, // cells and hole order by covered holes
+    7 * 1024, 7 * 1024, // hand by row
+    128 * 512, // unseen bag by 3x3 patch
+    64 * 200, // cells by enclosed gaps and transitions
+    1024 * 11, 1024 * 11, // rows by third and fourth hole
+    64 * 128, // unseen bag by cells
+];
+pub const LOOKUPS: usize = 30;
+
+pub struct Net {
+    w: Vec<AtomicU32>,
+    /// Signed and absolute error sums, for per-weight step sizes.
+    err: Vec<[AtomicU32; 2]>,
+}
+fn get(a: &AtomicU32) -> f32 {
+    f32::from_bits(a.load(Relaxed))
+}
+fn add(a: &AtomicU32, x: f32) {
+    a.store((get(a) + x).to_bits(), Relaxed)
+}
+impl Net {
+    pub fn new(train: bool) -> Self {
+        let n = TABLES.iter().sum();
+        let zero = || AtomicU32::new(0);
+        Self {
+            w: (0..n).map(|_| zero()).collect(),
+            err: (0..if train { n } else { 0 }).map(|_| [zero(), zero()]).collect(),
+        }
+    }
+    pub fn save(&self, path: &str) {
+        let v: Vec<u8> = self.w.iter().flat_map(|x| x.load(Relaxed).to_le_bytes().to_vec()).collect();
+        std::fs::write(path, v).unwrap()
+    }
+    pub fn load(&self, path: &str) {
+        let v = std::fs::read(path).unwrap();
+        assert_eq!(v.len(), self.w.len() * 4);
+        for (w, b) in self.w.iter().zip(v.chunks_exact(4)) {
+            w.store(u32::from_le_bytes([b[0], b[1], b[2], b[3]]), Relaxed)
+        }
+    }
+    #[inline(always)]
+    fn index(a: u64, hand: u8, bag: u8, h: &[u64], mut emit: impl FnMut(usize)) {
+        let col = |i: usize| match h.get(i) {
+            Some(&x) if x != 0 => x.trailing_zeros() as usize,
+            _ => NONE,
+        };
+        let c = [col(0), col(1), col(2), col(3)];
+        let row = |i: u32| ((a >> (10 * i)) & ROW) as usize;
+        let (r0, r1, r2) = (row(0), row(1), row(2));
+        let (hand, bag) = (hand as usize, bag as usize);
+        let cells = a.count_ones() as usize;
+        let any = r0 | r1 | r2 | row(3) | row(4) | row(5);
+        let mut covered = 0;
+        for i in 0..4 {
+            if c[i] < NONE && any >> c[i] & 1 != 0 {
+                covered |= 1 << i
+            }
+        }
+        // Walls count as filled. An unknown hole has an empty patch.
+        let wall = |r: usize| r << 2 | 0x7003;
+        let (w0, w1, w2) = (wall(r0), wall(r1), wall(r2));
+        let five = |i: usize| {
+            if c[i] == NONE { return 0 }
+            (w0 >> c[i] & 31) | (w1 >> c[i] & 31) << 5 | (w2 >> c[i] & 31) << 10
+        };
+        let three = |i: usize| {
+            if c[i] == NONE { return 0 }
+            let s = c[i] + 1;
+            (w0 >> s & 7) | (w1 >> s & 7) << 3 | (w2 >> s & 7) << 6
+        };
+        let mut t = 0;
+        let mut base = 0;
+        let mut put = |i: usize, last: bool| {
+            debug_assert!(i < TABLES[t]);
+            emit(base + i);
+            if last {
+                base += TABLES[t];
+                t += 1
+            }
+        };
+        put(r0 * 11 + c[0], true);
+        put(r0 * 11 + c[1], true);
+        put(r1 * 11 + c[0], true);
+        put(r1 * 11 + c[1], true);
+        put(r0 * 11 + c[2], true);
+        put(r2 * 11 + c[0], true);
+        for i in 0..3 {
+            put(five(i) * 11 + c[i], true);
+        }
+        for x in 0..7 {
+            let f = |r: u32| (a >> (10 * r + x)) as usize & 15;
+            put((x as usize) << 16 | f(0) | f(1) << 4 | f(2) << 8 | f(3) << 12, x == 6);
+        }
+        put((r0 & 31 | (r1 & 31) << 5) * 11 + c[0], true);
+        put((r0 >> 5 | (r1 >> 5) << 5) * 11 + c[0], true);
+        put((hand * 512 + three(0)) * 11 + c[0], true);
+        put((hand * 512 + three(1)) * 11 + c[1], true);
+        put((hand * 128 + bag) * 16 + covered, true);
+        put(cells * 16 + covered, true);
+        put(((c[0] * 11 + c[1]) * 11 + c[2]) * 16 + covered, true);
+        put(hand * 1024 + r0, true);
+        put(hand * 1024 + r1, true);
+        put(bag * 512 + three(0), true);
+        let p = a | a >> 10;
+        let p = p | p >> 20;
+        let p = p | p >> 20;
+        let gaps = (p ^ a).count_ones().min(9) as usize;
+        let turns = ((a ^ a >> 1) & (COL * 511)).count_ones().min(19) as usize;
+        put(cells * 200 + gaps * 20 + turns, true);
+        put(r1 * 11 + c[2], true);
+        put(r0 * 11 + c[3], true);
+        put(bag * 64 + cells, true);
+        debug_assert_eq!(t, TABLES.len());
+    }
+    #[inline(always)]
+    pub(super) fn residual(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
+        let mut s = 0.;
+        Self::index(a, hand, bag, h, |i| s += get(&self.w[i]));
+        s
+    }
+    fn update(&self, leaf: &Leaf, delta: f32, rate: f32) {
+        Self::index(leaf.cap, leaf.hand, leaf.bag, &leaf.holes[..leaf.seen], |i| {
+            let [e, a] = &self.err[i];
+            let abs = get(a);
+            let step = if abs > 0. { (get(e).abs() / abs).max(0.02) } else { 1. };
+            add(&self.w[i], rate * step * delta / LOOKUPS as f32);
+            add(e, delta);
+            add(a, delta.abs());
+        })
+    }
+}
+
+#[derive(Clone, Copy, Default)]
+pub struct Leaf {
+    cap: u64,
+    holes: [u64; 4],
+    seen: usize,
+    hand: u8,
+    bag: u8,
+}
+impl Leaf {
+    fn new(cap: u64, hand: u8, bag: u8, holes: &[u64]) -> Self {
+        let mut leaf = Leaf { cap, hand, bag, seen: holes.len().min(4), ..Default::default() };
+        leaf.holes[..leaf.seen].copy_from_slice(&holes[..leaf.seen]);
+        leaf
+    }
+}
+#[derive(Clone, Copy, Default)]
+struct Pos {
+    cap: u64,
+    cost: f32,
+    hand: u8,
+    digs: u8,
+    /// First locks that reach this board.
+    roots: u128,
+}
+#[derive(Clone, Copy, Default)]
+struct Root {
+    cap: u64,
+    hand: u8,
+    dig: bool,
+    lines: bool,
+    mv: Move,
+}
+
+pub struct Planner {
+    pub geom: Search,
+    layer: Vec<Pos>,
+    next: Vec<Pos>,
+    roots: Vec<Root>,
+    table: Vec<u64>,
+    pub width: usize,
+    /// Leaves whose next, unseen piece is averaged over the bag. Zero trusts the leaf.
+    pub chance: usize,
+    ends: Vec<(Pos, u8)>,
+}
+type Plan = (f32, Root, Vec<Leaf>);
+impl Planner {
+    pub fn new(width: usize, chance: usize) -> Self {
+        let mut geom = Search::new(&FastShapeTable::jstris_180());
+        geom.enable_v2_landings();
+        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, ends: vec![] }
+    }
+    /// In rows: a board's cost under Flux plus the learned correction.
+    fn value(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
+        let mut pad = [0u64; 4];
+        for (x, y) in pad.iter_mut().zip(h) {
+            *x = *y
+        }
+        let base = predict(a, hand, &pad, &self.geom.weights)
+            + 50 * (a >> 30).count_ones() as i32
+            + 5 * a.count_ones() as i32;
+        base as f32 / 1000. + net.residual(a, hand, bag, h)
+    }
+    /// `q` is Hold, Current, then every known piece. Returns cost-to-go in rows,
+    /// the chosen first lock and the leaf it leads to. `pace` is rows per lock.
+    fn plan(&mut self, net: &Net, cap: u64, q: &[u8], bag: u8, holes: &[u64], pace: f32) -> Option<Plan> {
+        self.ends.clear();
+        self.roots.clear();
+        self.layer.clear();
+        self.layer.push(Pos { cap, hand: q[0], ..Default::default() });
+        let mut best: Option<(f32, Pos, usize)> = None;
+        let last = q.len() - 1;
+        for depth in 1..=last {
+            self.next.clear();
+            let mut bound = f32::MAX;
+            // Pieces still in the queue are not part of the unseen bag. The bag
+            // table therefore only means something at the last depth.
+            let layer = std::mem::take(&mut self.layer);
+            for p in &layer {
+                let d = p.digs as usize;
+                let (h, c) = (p.hand, q[depth]);
+                for (piece, hand, swap) in [(h, c, true), (c, h, false)] {
+                    if !swap && c == h {
+                        continue;
+                    }
+                    let shape = &self.geom.shapes[piece as usize];
+                    let land = shape.landings(p.cap, holes[d]);
+                    for (form, &bits) in shape.forms.iter().zip(land.iter()) {
+                        let mut spots = bits;
+                        while spots != 0 {
+                            let i = spots.trailing_zeros();
+                            spots &= spots - 1;
+                            let dig = i < 10;
+                            let placed = if dig { p.cap | (form.mask >> 10) << i } else { p.cap | form.mask << (i - 10) };
+                            let a = sift(placed);
+                            let dd = d + dig as usize;
+                            let v = self.value(net, a, hand, bag, &holes[dd..]);
+                            let cost = v - dd as f32 + pace * depth as f32;
+                            if cost >= bound {
+                                continue;
+                            }
+                            let mut node = Pos { cap: a, cost, hand, digs: dd as u8, roots: p.roots };
+                            if depth == 1 {
+                                if self.roots.len() == 128 {
+                                    continue;
+                                }
+                                node.roots = 1 << self.roots.len();
+                                let mv = Move { pos: i as i8 - 10, rot: form.rot, piece, swap };
+                                self.roots.push(Root { cap: a, hand, dig, lines: dig || a != placed, mv });
+                            }
+                            // The visible garbage ran out before the queue did.
+                            if depth == last || dd == holes.len() {
+                                if best.map_or(true, |b| cost < b.0) {
+                                    best = Some((cost, node, dd))
+                                }
+                                if self.chance > 0 {
+                                    self.ends.push((node, depth as u8));
+                                    if self.ends.len() >= 8 * self.chance + 64 {
+                                        let w = 4 * self.chance;
+                                        self.ends.select_nth_unstable_by(w, |x, y| x.0.cost.partial_cmp(&y.0.cost).unwrap());
+                                        if depth == last {
+                                            bound = self.ends[w].0.cost;
+                                        }
+                                        self.ends.truncate(w);
+                                    }
+                                }
+                                continue;
+                            }
+                            self.next.push(node);
+                            if depth > 1 && self.next.len() >= 3 * self.width {
+                                let w = self.width;
+                                self.next.select_nth_unstable_by(w, |x, y| x.cost.partial_cmp(&y.cost).unwrap());
+                                bound = self.next[w].cost;
+                                self.next.truncate(w);
+                            }
+                        }
+                    }
+                }
+            }
+            self.layer = layer;
+            self.layer.clear();
+            self.next.sort_unstable_by(|x, y| x.cost.partial_cmp(&y.cost).unwrap());
+            merge(&self.next, &mut self.layer, &mut self.table, self.width);
+        }
+        let (cost, node, dd) = best?;
+        if self.chance == 0 {
+            let leaf = Leaf::new(node.cap, node.hand, bag, &holes[dd..]);
+            return Some((cost, self.roots[node.roots.trailing_zeros() as usize], vec![leaf]));
+        }
+        // The next piece is public right after the first lock, and the later locks
+        // may depend on it. So average over it per first lock, not per leaf.
+        let mut ends = std::mem::take(&mut self.ends);
+        let mut layer = std::mem::take(&mut self.layer);
+        let mut plans: Vec<[(f32, Leaf); 7]> = vec![[(20., Leaf::default()); 7]; self.roots.len()];
+        let mut seen = 0u128;
+        for known in [false, true] {
+            // Leaves that spent the queue, then those that ran out of visible rows.
+            let mut some: Vec<Pos> = ends.iter().filter(|x| ((x.1 as usize) < last) == known).map(|x| Pos { hand: x.0.hand | x.1 << 3, ..x.0 }).collect();
+            some.sort_unstable_by(|x, y| x.cost.partial_cmp(&y.cost).unwrap());
+            layer.clear();
+            merge(&some, &mut layer, &mut self.table, self.chance);
+            for x in &layer {
+                let depth = (x.hand >> 3) as usize;
+                let x = Pos { hand: x.hand & 7, ..*x };
+                seen |= x.roots;
+                let mut old = None;
+                for piece in (0..7u8).filter(|p| bag >> p & 1 != 0) {
+                    let hit = if known {
+                        *old.get_or_insert_with(|| self.reply(net, &x, q[depth + 1], bag, holes))
+                    } else {
+                        let rest = if bag == 1 << piece { 127 } else { bag ^ 1 << piece };
+                        self.reply(net, &x, piece, rest, holes)
+                    };
+                    if let Some((v, leaf)) = hit {
+                        let v = v + pace * (depth + 1) as f32;
+                        let mut roots = x.roots;
+                        while roots != 0 {
+                            let slot = &mut plans[roots.trailing_zeros() as usize][piece as usize];
+                            roots &= roots - 1;
+                            if v < slot.0 {
+                                *slot = (v, leaf)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        ends.clear();
+        self.ends = ends;
+        self.layer = layer;
+        let n = bag.count_ones() as f32;
+        let set = |p: &usize| bag >> p & 1 != 0;
+        let mut top: Option<(f32, usize)> = None;
+        for i in (0..plans.len()).filter(|i| seen >> i & 1 != 0) {
+            let v = (0..7).filter(set).map(|p| plans[i][p].0).sum::<f32>() / n;
+            if top.map_or(true, |t| v < t.0) {
+                top = Some((v, i))
+            }
+        }
+        let (v, i) = top?;
+        let leaves = (0..7).filter(set).map(|p| plans[i][p]).filter(|x| x.0 < 20.).map(|x| x.1).collect();
+        Some((v, self.roots[i], leaves))
+    }
+    /// Best answer to one more piece.
+    fn reply(&self, net: &Net, x: &Pos, c: u8, bag: u8, holes: &[u64]) -> Option<(f32, Leaf)> {
+        let d = x.digs as usize;
+        let rest = &holes[d..];
+        let mut best: Option<(f32, u64, u8, usize)> = None;
+        for (piece, hand) in [(x.hand, c), (c, x.hand)] {
+            let shape = &self.geom.shapes[piece as usize];
+            let land = shape.landings(x.cap, rest.first().copied().unwrap_or(0));
+            for (form, &bits) in shape.forms.iter().zip(land.iter()) {
+                let mut spots = bits;
+                while spots != 0 {
+                    let i = spots.trailing_zeros();
+                    spots &= spots - 1;
+                    let dig = (i < 10) as usize;
+                    let a = sift(if dig == 1 { x.cap | (form.mask >> 10) << i } else { x.cap | form.mask << (i - 10) });
+                    let v = self.value(net, a, hand, bag, &rest[dig..]) - (d + dig) as f32;
+                    if best.map_or(true, |b| v < b.0) {
+                        best = Some((v, a, hand, dig))
+                    }
+                }
+            }
+            if piece == hand {
+                break;
+            }
+        }
+        best.map(|(v, a, hand, dig)| (v, Leaf::new(a, hand, bag, &rest[dig..])))
+    }
+    /// First lock and scaled cost for a real position.
+    pub(super) fn root(&mut self, net: &Net, cap: u64, q: &[u8], bag: u8, holes: &[u64], held: bool) -> Option<(Move, i32)> {
+        let (cost, r, _) = self.plan(net, cap, q, bag, holes, 0.535)?;
+        Some((Move { swap: r.mv.swap == held, ..r.mv }, (1000. * cost) as i32))
+    }
+}
+
+/// Keep the best distinct boards, with every first lock that reaches them.
+fn merge(src: &[Pos], dst: &mut Vec<Pos>, table: &mut [u64], width: usize) {
+    let slot = |x: &Pos| (Node { cap: x.cap, hand: x.hand, digs: x.digs, ..Default::default() }.key() >> 52) as usize;
+    for x in src {
+        let i = slot(x);
+        if let Some(y) = (table[i] as usize).checked_sub(1).map(|k| &mut dst[k]) {
+            if (y.cap, y.hand, y.digs) == (x.cap, x.hand, x.digs) {
+                y.roots |= x.roots;
+                continue;
+            }
+        }
+        if dst.len() < width {
+            dst.push(*x);
+            table[i] = dst.len() as u64;
+        }
+    }
+    for x in dst.iter() {
+        table[slot(x)] = 0
+    }
+}
+
+/// An endless race under the audited refill and draw rules.
+pub struct Race {
+    rng: u64,
+    cap: u64,
+    q: Vec<u8>,
+    bag: u8,
+    holes: Vec<u64>,
+}
+impl Race {
+    pub fn new(seed: u64) -> Self {
+        let mut r = Self { rng: seed, cap: 0, q: vec![], bag: 127, holes: vec![] };
+        r.reset();
+        r
+    }
+    fn reset(&mut self) {
+        self.cap = 0;
+        self.holes.clear();
+        self.garbage(9);
+        self.pieces();
+    }
+    fn roll(&mut self, n: u32) -> u32 {
+        self.rng = self.rng.wrapping_add(0x9e3779b97f4a7c15);
+        let mut x = self.rng;
+        x = (x ^ (x >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+        x = (x ^ (x >> 27)).wrapping_mul(0x94d049bb133111eb);
+        (((x ^ (x >> 31)) >> 32) * n as u64 >> 32) as u32
+    }
+    fn pieces(&mut self) {
+        while self.q.len() < 7 {
+            let mut p = self.bag;
+            for _ in 0..self.roll(self.bag.count_ones()) {
+                p &= p - 1
+            }
+            self.q.push(p.trailing_zeros() as u8);
+            self.bag ^= p & p.wrapping_neg();
+            if self.bag == 0 {
+                self.bag = 127
+            }
+        }
+    }
+    fn garbage(&mut self, rows: usize) {
+        while self.holes.len() < rows {
+            let x = 1 << ((self.roll(18) + 1) / 2);
+            if self.holes.last() != Some(&x) {
+                self.holes.push(x)
+            }
+        }
+    }
+    fn plan(&self, p: &mut Planner, net: &Net, pace: f32) -> Option<Plan> {
+        if self.bag.count_ones() == 1 {
+            // One unseen piece in the bag is not a guess.
+            let mut q = self.q.clone();
+            q.push(self.bag.trailing_zeros() as u8);
+            return p.plan(net, self.cap, &q, 127, &self.holes, pace);
+        }
+        p.plan(net, self.cap, &self.q, self.bag, &self.holes, pace)
+    }
+    fn lock(&mut self, r: &Root) {
+        self.cap = r.cap;
+        self.q[0] = r.hand;
+        self.q.remove(1);
+        if r.dig {
+            self.holes.remove(0);
+            if self.holes.len() < 3 {
+                self.garbage(self.holes.len() + 1)
+            }
+        } else if !r.lines {
+            self.garbage(9)
+        }
+        self.pieces();
+    }
+}
+
+pub struct Tally {
+    pub locks: u64,
+    pub digs: u64,
+    pub resets: u64,
+}
+/// Rows dug by a fixed value.
+pub fn measure(net: &Net, seed: u64, locks: u64, width: usize, chance: usize, pace: f32) -> Tally {
+    let mut race = Race::new(seed);
+    let mut p = Planner::new(width, chance);
+    let mut t = Tally { locks, digs: 0, resets: 0 };
+    for _ in 0..locks {
+        match race.plan(&mut p, net, pace) {
+            Some((_, r, _)) => {
+                t.digs += r.dig as u64;
+                race.lock(&r)
+            }
+            None => {
+                t.resets += 1;
+                race.reset()
+            }
+        }
+    }
+    t
+}
+/// TDLeaf(lambda) on the leaves the player actually steered toward.
+pub fn train(net: &Net, pace: &AtomicU32, seed: u64, locks: u64, width: usize, chance: usize, rate: f32, lambda: f32) -> Tally {
+    const SPAN: usize = 12;
+    let mut race = Race::new(seed);
+    let mut p = Planner::new(width, chance);
+    let mut t = Tally { locks, digs: 0, resets: 0 };
+    let mut trail: std::collections::VecDeque<(Vec<Leaf>, f32)> = Default::default();
+    let mut before: Option<(f32, Vec<Leaf>, f32)> = None;
+    for _ in 0..locks {
+        let rho = get(pace);
+        let now = race.plan(&mut p, net, rho);
+        // Boxed in: worth far more than any ordinary board.
+        let cost = now.as_ref().map_or(20., |x| x.0);
+        let boxed = now.is_none();
+        if let Some((old, leaf, dug)) = before.take() {
+            let delta = (rho - dug + cost - old).max(-4.).min(4.);
+            trail.push_back((leaf, 0.));
+            let mut k = 1.;
+            for x in trail.iter_mut().rev() {
+                x.1 += k * delta;
+                k *= lambda;
+            }
+            if trail.len() == SPAN || boxed {
+                while let Some((leaves, d)) = trail.pop_front() {
+                    // The searched value is a mean over leaves, so each gets its share.
+                    for leaf in &leaves {
+                        net.update(leaf, d, rate / leaves.len() as f32)
+                    }
+                    if !boxed {
+                        break;
+                    }
+                }
+            }
+        }
+        match now {
+            Some((cost, r, leaf)) => {
+                before = Some((cost, leaf, r.dig as u8 as f32));
+                t.digs += r.dig as u64;
+                add(pace, 2e-5 * (r.dig as u8 as f32 - rho));
+                race.lock(&r)
+            }
+            None => {
+                t.resets += 1;
+                race.reset()
+            }
+        }
+    }
+    t
+}

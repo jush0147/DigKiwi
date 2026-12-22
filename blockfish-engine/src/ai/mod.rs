@@ -15,6 +15,8 @@ pub mod fast;
 mod flux;
 #[cfg(feature = "decision")]
 pub use flux::kite;
+#[cfg(feature = "exit-study")]
+pub use flux::exit;
 pub use fast::landing::LandingCache;
 pub mod fast_eval;
 #[cfg(feature = "zero-profile")]

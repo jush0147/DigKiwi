@@ -1,0 +1,18 @@
+round 0 pace 0.4947 rows/lock 0.49311 se 0.00011 pieces/100 202.80 se 0.04 resets 0 secs 114
+round 1 pace 0.4980 rows/lock 0.49670 se 0.00018 pieces/100 201.33 se 0.07 resets 0 secs 232
+round 2 pace 0.4974 rows/lock 0.49758 se 0.00024 pieces/100 200.97 se 0.10 resets 0 secs 336
+round 3 pace 0.4978 rows/lock 0.49832 se 0.00028 pieces/100 200.67 se 0.11 resets 0 secs 436
+round 4 pace 0.5000 rows/lock 0.49913 se 0.00019 pieces/100 200.35 se 0.08 resets 0 secs 531
+round 5 pace 0.4984 rows/lock 0.49954 se 0.00025 pieces/100 200.18 se 0.10 resets 0 secs 640
+round 6 pace 0.5009 rows/lock 0.49957 se 0.00010 pieces/100 200.17 se 0.04 resets 0 secs 748
+round 7 pace 0.5015 rows/lock 0.50003 se 0.00036 pieces/100 199.99 se 0.15 resets 0 secs 843
+round 0 pace 0.4994 rows/lock 0.49942 se 0.00017 pieces/100 200.23 se 0.07 resets 0 secs 105
+round 1 pace 0.5001 rows/lock 0.49997 se 0.00010 pieces/100 200.01 se 0.04 resets 0 secs 206
+round 2 pace 0.5001 rows/lock 0.50037 se 0.00014 pieces/100 199.85 se 0.06 resets 0 secs 300
+round 3 pace 0.5011 rows/lock 0.50011 se 0.00032 pieces/100 199.96 se 0.13 resets 0 secs 404
+round 4 pace 0.5007 rows/lock 0.50096 se 0.00027 pieces/100 199.62 se 0.11 resets 0 secs 508
+round 5 pace 0.5005 rows/lock 0.50053 se 0.00025 pieces/100 199.79 se 0.10 resets 0 secs 597
+/tmp/claude-0/s/350832206963/scratchpad/a2.bin width 16 rows/lock 0.50061 se 0.00076 pieces/100 199.76 se 0.30 resets 0 secs 18
+/tmp/claude-0/s/350832206963/scratchpad/a2.bin width 64 rows/lock 0.51215 se 0.00093 pieces/100 195.26 se 0.36 resets 0 secs 25
+/tmp/claude-0/s/350832206963/scratchpad/a2.bin width 256 rows/lock 0.51438 se 0.00107 pieces/100 194.41 se 0.40 resets 0 secs 25
+flux width 256 rows/lock 0.50354 se 0.00156 pieces/100 198.59 se 0.62 resets 0 secs 29
