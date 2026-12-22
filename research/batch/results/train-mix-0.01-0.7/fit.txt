@@ -1,0 +1,8 @@
+pass 0 part 1 of 121599696 boards, held out 0.11265 -> 0.09626, 84s
+pass 0 part 2 of 121599696 boards, held out 0.11265 -> 0.09358, 162s
+pass 0 part 3 of 121599696 boards, held out 0.11265 -> 0.09214, 241s
+pass 0 part 4 of 121599696 boards, held out 0.11265 -> 0.09119, 320s
+pass 0 part 5 of 121599696 boards, held out 0.11265 -> 0.09050, 399s
+pass 0 part 6 of 121599696 boards, held out 0.11265 -> 0.08996, 477s
+pass 0 part 7 of 121599696 boards, held out 0.11265 -> 0.08949, 555s
+pass 0 part 8 of 121599696 boards, held out 0.11265 -> 0.08912, 634s

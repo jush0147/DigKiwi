@@ -1,0 +1,16 @@
+pass 0 part 1 of 121599696 boards, held out 0.06218 -> 0.05079, 14s
+pass 0 part 2 of 121599696 boards, held out 0.06218 -> 0.05034, 20s
+pass 0 part 3 of 121599696 boards, held out 0.06218 -> 0.05012, 25s
+pass 0 part 4 of 121599696 boards, held out 0.06218 -> 0.04998, 30s
+pass 0 part 5 of 121599696 boards, held out 0.06218 -> 0.04989, 35s
+pass 0 part 6 of 121599696 boards, held out 0.06218 -> 0.04982, 40s
+pass 0 part 7 of 121599696 boards, held out 0.06218 -> 0.04977, 46s
+pass 0 part 8 of 121599696 boards, held out 0.06218 -> 0.04973, 51s
+pass 1 part 1 of 121599696 boards, held out 0.06218 -> 0.04971, 56s
+pass 1 part 2 of 121599696 boards, held out 0.06218 -> 0.04968, 61s
+pass 1 part 3 of 121599696 boards, held out 0.06218 -> 0.04966, 66s
+pass 1 part 4 of 121599696 boards, held out 0.06218 -> 0.04965, 72s
+pass 1 part 5 of 121599696 boards, held out 0.06218 -> 0.04963, 77s
+pass 1 part 6 of 121599696 boards, held out 0.06218 -> 0.04961, 82s
+pass 1 part 7 of 121599696 boards, held out 0.06218 -> 0.04960, 87s
+pass 1 part 8 of 121599696 boards, held out 0.06218 -> 0.04959, 92s

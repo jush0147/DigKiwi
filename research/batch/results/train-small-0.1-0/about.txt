@@ -1,0 +1,8 @@
+commit 27d5b47ddd88b874d94322eb00684ab4fa65b4ab
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit
+run bash research/legal_limit/train.sh small 0.1 0 2
+seconds 957
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6973P-C
+CPU(s) scaling MHz:                      142%
