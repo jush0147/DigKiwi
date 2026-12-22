@@ -196,6 +196,9 @@ impl Planner {
     pub fn new(width: usize, chance: usize) -> Self {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
+        if std::env::var_os("AIR").is_some() {
+            geom.enable_air()
+        }
         Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, ends: vec![], ranked: vec![] }
     }
     /// In rows: a board's cost under Flux plus the learned correction.

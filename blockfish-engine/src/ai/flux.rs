@@ -84,6 +84,8 @@ impl Node {
 }
 struct Piece {
     v2: bool,
+    /// Moves may also start in mid air, as with a soft drop that can be stopped.
+    air: bool,
     forms: Vec<Shape>,
     turns: [[Turn; 3]; 4],
     ind: [usize; 4],
@@ -112,7 +114,7 @@ impl Piece {
                 }
             }
         }
-        Self { forms, turns, ind, v2: false }
+        Self { forms, turns, ind, v2: false, air: false }
     }
 
     // Bit j + 10*(y+1) represents normalized column j, height y.
@@ -120,18 +122,21 @@ impl Piece {
     // and ordered kicks, then drop again until the frontier is empty.
     #[inline]
     fn landings(&self, a: u64, hole: u64) -> [u64; 4] {
-        if self.v2 {
-            self.landings_for::<true>(a, hole)
+        if self.air {
+            self.landings_for::<true, true>(a, hole)
+        } else if self.v2 {
+            self.landings_for::<true, false>(a, hole)
         } else {
-            self.landings_for::<false>(a, hole)
+            self.landings_for::<false, false>(a, hole)
         }
     }
 
     // Neon 9b3069d. Select per search instance, never by a process-wide build flag.
-    fn landings_for<const V2: bool>(&self, a: u64, hole: u64) -> [u64; 4] {
+    fn landings_for<const V2: bool, const AIR: bool>(&self, a: u64, hole: u64) -> [u64; 4] {
         let mut valid = [0; 4];
         let mut rest = [0; 4];
         let mut drops = [0; 4];
+        let mut open = [0; 4];
         let mut tucks = 0;
         for (r, shape) in self.forms.iter().enumerate() {
             let [u, v, w, z] = shape.shifts;
@@ -148,6 +153,7 @@ impl Piece {
             valid[r] = ((shape.range & !collision) << 10) & (COL * ROW) | dig;
             rest[r] = valid[r] & !(valid[r] << 10);
             drops[r] = rest[r] & !roof;
+            open[r] = valid[r] & !roof;
             tucks |= rest[r] & roof;
         }
         if tucks == 0 {
@@ -172,7 +178,7 @@ impl Piece {
                     << 10;
             }
         }
-        let mut front = self.ind.map(|i| drops[i]);
+        let mut front = self.ind.map(|i| if AIR { open[i] } else { drops[i] });
         let mut seen = front;
         let mut result = drops;
         loop {
@@ -217,11 +223,11 @@ impl Piece {
                     moved |= fall;
                     fall &= !rest[i];
                 }
-                let add = moved & rest[i] & !seen[r];
+                let add = moved & if AIR { !0 } else { rest[i] } & !seen[r];
                 seen[r] |= add;
                 front[r] = add;
                 changed |= add;
-                result[i] |= add;
+                result[i] |= add & rest[i];
             }
             if changed == 0 {
                 break;
@@ -249,6 +255,13 @@ impl Search {
     pub(super) fn enable_v2_landings(&mut self) {
         for shape in &mut self.shapes {
             shape.v2 = true;
+        }
+    }
+
+    #[cfg(any(feature = "exit-study", test))]
+    pub(super) fn enable_air(&mut self) {
+        for shape in &mut self.shapes {
+            shape.air = true;
         }
     }
 
@@ -973,6 +986,99 @@ mod tests {
                 exact[idx]
             );
         }
+    }
+
+    /// Every landing reachable by single steps left, right, down and ordered kicks.
+    fn stepwise_landings(fst: &FastShapeTable, cap: u64, hole_col: usize, piece: u8) -> [u64; 4] {
+        let mut b = FastBoard::empty();
+        b.rows = 12;
+        b.garbage_rows = 1;
+        b.data[0] = 1023 ^ (1u16 << hole_col);
+        for row in 0..6 {
+            b.data[row + 1] = ((cap >> (10 * row)) & 1023) as u16;
+        }
+        let shape = &fst.shapes[piece as usize];
+        let mut seen = std::collections::HashSet::new();
+        let mut todo = vec![];
+        for r in 0..4 {
+            for j in shape.orients[r].col_min..=shape.orients[r].col_max {
+                todo.push((12i16, j, r));
+            }
+        }
+        let mut out = [0u64; 4];
+        while let Some((i, j, r)) = todo.pop() {
+            if !seen.insert((i, j, r)) {
+                continue;
+            }
+            let o = &shape.orients[r];
+            if shape.intersects(&b, i - 1, j, r) {
+                let (y, x) = (i + o.offset.0, j + o.offset.1);
+                if (0..6).contains(&y) {
+                    out[o.local_mat_idx as usize] |= 1 << (y * 10 + x);
+                }
+            } else {
+                todo.push((i - 1, j, r));
+            }
+            for d in [-1, 1] {
+                if !shape.intersects(&b, i, j + d, r) {
+                    todo.push((i, j + d, r));
+                }
+            }
+            for (to, kicks) in [
+                ((r + 1) % 4, &o.kicks_cw[..o.n_kicks_cw as usize]),
+                ((r + 3) % 4, &o.kicks_ccw[..o.n_kicks_ccw as usize]),
+                ((r + 2) % 4, &o.kicks_180[..o.n_kicks_180 as usize]),
+            ] {
+                if let Some(&(y, x)) = kicks.iter().find(|&&(y, x)| !shape.intersects(&b, i + y, j + x, to)) {
+                    todo.push((i + y, j + x, to));
+                }
+            }
+        }
+        out
+    }
+
+    #[test]
+    fn mid_air_landings_match_single_steps() {
+        let fst = FastShapeTable::jstris_180();
+        let mut search = Search::new(&fst);
+        search.enable_air();
+        let mut rng: u64 = 0x1234_5678_9abc_def1;
+        let mut roll = |n: u64| {
+            rng ^= rng << 13;
+            rng ^= rng >> 7;
+            rng ^= rng << 17;
+            (rng >> 33) % n
+        };
+        let mut resting = Search::new(&fst);
+        resting.enable_v2_landings();
+        let (mut total, mut missed, mut gained) = ([0; 6], [0; 6], [0; 6]);
+        for _ in 0..4000 {
+            let (hole, rows, dense) = (roll(10) as usize, 1 + roll(5), 2 + roll(7));
+            let mut cap = 0u64;
+            for y in 0..rows {
+                let mut m = (0..10).fold(0, |m, x| m | ((roll(10) < dense) as u64) << x);
+                if m == 1023 {
+                    m ^= 1 << roll(10);
+                }
+                cap |= m << (10 * y);
+            }
+            for piece in 0..7u8 {
+                let exact = stepwise_landings(&fst, cap, hole, piece);
+                let got = search.shapes[piece as usize].landings(cap, 1 << hole);
+                let old = resting.shapes[piece as usize].landings(cap, 1 << hole);
+                // Row -1 of the search is the garbage row, row 0 of the reference.
+                for r in 0..4 {
+                    let want = exact[r] & ((1 << 60) - 1);
+                    assert_eq!(got[r] & !want, 0, "illegal landing, cap {cap:#x} hole {hole} piece {piece}");
+                    total[rows as usize] += want.count_ones();
+                    missed[rows as usize] += (want & !got[r]).count_ones();
+                    gained[rows as usize] += (got[r] & !old[r]).count_ones();
+                }
+            }
+        }
+        println!("missed {missed:?}, only from mid air {gained:?}, of {total:?} by cap height");
+        // Taller caps lose landings that stick out of the six row window, as in every search here.
+        assert_eq!(missed[..3], [0; 3]);
     }
 
     #[test]
