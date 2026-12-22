@@ -128,7 +128,7 @@ impl Net {
         debug_assert_eq!(t, TABLES.len());
     }
     #[inline(always)]
-    fn residual(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
+    pub(super) fn residual(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
         let mut s = 0.;
         Self::index(a, hand, bag, h, |i| s += get(&self.w[i]));
         s
@@ -287,6 +287,11 @@ impl Planner {
             }
         }
         Some((cost, self.roots[node.root as usize], leaf))
+    }
+    /// First lock and scaled cost for a real position.
+    pub(super) fn root(&mut self, net: &Net, cap: u64, q: &[u8], bag: u8, holes: &[u64], held: bool) -> Option<(Move, i32)> {
+        let (cost, r, _) = self.plan(net, cap, q, bag, holes, 0.535)?;
+        Some((Move { swap: r.mv.swap == held, ..r.mv }, (1000. * cost) as i32))
     }
 }
 

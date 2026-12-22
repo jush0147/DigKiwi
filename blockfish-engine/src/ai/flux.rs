@@ -240,6 +240,8 @@ pub(super) struct Search {
     next: Vec<Node>,
     table: Vec<u64>,
     weights: [i16; SIZE],
+    #[cfg(feature = "exit-study")]
+    exit: Option<(std::sync::Arc<exit::Net>, u8)>,
     pub nodes: usize,
 }
 impl Search {
@@ -296,6 +298,8 @@ impl Search {
             #[cfg(feature = "tail-train")]
             teacher_depth: 0,
             weights,
+            #[cfg(feature = "exit-study")]
+            exit: None,
             beam: vec![],
             next: vec![],
             table: vec![0; 4096],
