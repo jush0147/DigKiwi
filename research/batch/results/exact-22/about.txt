@@ -1,0 +1,7 @@
+commit 9564ba082bf90050684c42567a23f7ae08b63c85
+build cd research/optimality_gap/model && cargo build --locked --release
+run for s in iIVO IVTO VOJL; do "$CARGO_TARGET_DIR/release/optimality-gap" $s 2 2 200000 luck flux 3 > "$OUT/$s-22.txt"; done
+seconds 483
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor

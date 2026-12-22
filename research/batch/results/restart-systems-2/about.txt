@@ -1,0 +1,7 @@
+commit 14538cd0b147ec5c4d02b5ec4650c39d2df6e260
+build cargo build --locked --release -p blockfish --features split-study,convert-study --example restart_trails
+run sed -n "9,12p" research/restart_value/systems.txt | xargs -P 4 -L 1 bash -c '"$BIN/restart_trails" $0 $1 $2 $3 > "$OUT/$1.jsonl"'
+seconds 1239
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor

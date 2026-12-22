@@ -1,0 +1,8 @@
+commit 14538cd0b147ec5c4d02b5ec4650c39d2df6e260
+build cargo build --locked --release -p blockfish --features split-study,convert-study --example restart_trails
+run sed -n "13,16p" research/restart_value/systems.txt | xargs -P 4 -L 1 bash -c '"$BIN/restart_trails" $0 $1 $2 $3 > "$OUT/$1.jsonl"'
+seconds 1125
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      135%

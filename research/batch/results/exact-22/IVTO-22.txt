@@ -1,0 +1,20 @@
+# IVTO window 2 holes 2: best rate 0.56150, 1.781 locks/row, 16s
+# optimal player: simulated 0.56126 loss 0.0e0 resets 1.0e-6
+# leaf cells: error 1.010 rows
+# leaf flux: error 0.690 rows
+# leaf rich: error 0.537 rows
+# player loses 2.15% of the best rate, 1072 stretches of 185 locks
+judge,single_reveal_correlation,slope,variance_left_percent
+cells,0.367,0.25,89.1
+cells, next piece averaged,0.561,0.48,71.0
+flux+0.4,0.398,0.24,86.3
+flux+0.4, next piece averaged,0.601,0.54,64.6
+flux+0.2,0.433,0.27,83.1
+flux+0.2, next piece averaged,0.629,0.58,60.6
+flux,0.448,0.28,81.9
+flux, next piece averaged,0.641,0.59,58.9
+rich,0.500,0.33,77.7
+rich, next piece averaged,0.713,0.69,51.9
+table,0.603,0.39,67.0
+table, next piece averaged,0.748,0.74,46.6
+exact value,1.000,1.04,4.7

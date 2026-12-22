@@ -1,0 +1,7 @@
+commit a36b7fe1d28f86d3e04180364bacc1a4852ca36b
+build cargo build --locked --release -p blockfish --features exit-study --example exit_regret
+run for s in 23 28 29; do "$BIN/exit_regret" "$NET" 25 64 10 5 32 $s wide > "$OUT/$s.csv" 2> "$OUT/$s.txt"; done
+seconds 522
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor

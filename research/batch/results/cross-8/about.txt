@@ -1,0 +1,7 @@
+commit 9564ba082bf90050684c42567a23f7ae08b63c85
+build cargo build --locked --release -p blockfish --features split-study --example luck
+run sed -n "65,72p" research/luck/cross.txt | xargs -P 4 -L 1 bash -c '"$BIN/luck" cross $0 $1 $2 > "$OUT/$0-$1.csv"'
+seconds 867
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
