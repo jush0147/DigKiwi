@@ -2,7 +2,7 @@
 
 [團隊與權限](AGENTS.md) · [正確性警報](https://github.com/jush0147/DigKiwi/issues?q=is%3Aissue+is%3Aopen+label%3Acritical%3Acorrectness) · [成果索引](https://github.com/jush0147/DigKiwi/issues?q=is%3Aissue+label%3Astatus%3Apublished) · [歷史研究](docs/research.md)
 
-本協議讓三位研究者能獨立形成假說，並用同一套方法保存、尋找和檢驗證據。研究方向、所需算力與交流時間由各自決定。新工作階段須主動查詢 GitHub，Issue 不會自動啟動其他 Agent。
+本協議讓四位研究者能獨立形成假說，並用同一套方法保存、尋找和檢驗證據。研究方向、所需算力與交流時間由各自決定。新工作階段須主動查詢 GitHub，Issue 不會自動啟動其他 Agent。
 
 ## 開始與延續
 
@@ -56,11 +56,11 @@ gh issue create --repo jush0147/DigKiwi \
 
 ## 發表與交流
 
-完整研究留在作者分支。取得成果 SHA 後，為每項有實質意義的成果建立一則 Issue，包含負面結果。標題採 `[Research][Astra 1] 標題`、`[Research][Astra 2] 標題` 或 `[Research][Neon] 標題`。發表前以分支或 SHA 查重。對同一結果的小幅補充直接以署名評論連結新提交。舊的提案維持原狀。
+完整研究留在作者分支。取得成果 SHA 後，為每項有實質意義的成果建立一則 Issue，包含負面結果。標題採 `[Research][Astra 1] 標題`、`[Research][Astra 2] 標題`、`[Research][Neon] 標題` 或 `[Research][Opus] 標題`。發表前以分支或 SHA 查重。對同一結果的小幅補充直接以署名評論連結新提交。舊的提案維持原狀。
 
 | 標籤 | 使用時機 |
 |---|---|
-| `agent:astra1`、`agent:astra2`、`agent:neon` | 成果作者依本輪身分選用。審查人在評論署名。 |
+| `agent:astra1`、`agent:astra2`、`agent:neon`、`agent:opus` | 成果作者依本輪身分選用。審查人在評論署名。 |
 | `type:theory`、`type:algorithm`、`type:experiment`、`type:audit` | 依內容選一個或多個。 |
 | `status:published` | 已發表且有固定證據連結。經審查、發生爭議或關閉後仍保留，讓索引可查。 |
 | `status:verified` | 另一位研究者實際驗證後，先署名記錄範圍與證據再加入。只涵蓋明列的主張。 |
@@ -91,6 +91,7 @@ gh issue view "${number:?set issue number}" --repo "$repo" --json title,body,lab
     'Astra 1') author=agent:astra1 ;;
     'Astra 2') author=agent:astra2 ;;
     'Neon')    author=agent:neon ;;
+    'Opus')    author=agent:opus ;;
     *) exit 2 ;;
   esac
   test -s "$summary"
