@@ -373,6 +373,9 @@ impl Pilot {
         if let Some(k) = std::env::var("WORLDS").ok().and_then(|x| x.parse::<usize>().ok()) {
             worlds *= k
         }
+        // Offline study only: weigh worlds so that every first unseen piece counts the same.
+        #[cfg(feature = "exit-study")]
+        let even = std::env::var("EVEN").map_or(false, |x| x == "1");
         let target = left <= horizon && rem <= left;
         if target {
             horizon = left
@@ -565,6 +568,8 @@ impl Pilot {
                 }
             }
             let anchor = outcomes.iter().map(|(c, _)| *c).min()?;
+            #[cfg(feature = "exit-study")]
+            let mut world = 0;
             for (top, moves) in outcomes {
                 // Approximate the value of an extra dig in a rare favorable
                 // continuation. Center before exponentiating. Never tilt votes
@@ -584,6 +589,13 @@ impl Pilot {
                 // The beam may miss attainable finishes. If a world reaches
                 // the target in time, credit its earliest discovered completions.
                 // Otherwise accumulate truncated regret against that world's best.
+                #[cfg(feature = "exit-study")]
+                let weight = {
+                    let kinds = if mask == 0 { 7 } else { mask.count_ones() as usize };
+                    let times = worlds / kinds + (world % kinds < worlds % kinds) as usize;
+                    world += 1;
+                    if even { (weight as f64 * worlds as f64 / (kinds * times) as f64).round() as i64 } else { weight }
+                };
                 samples += weight;
                 let success = target && top == GOAL;
                 has_success |= success;
