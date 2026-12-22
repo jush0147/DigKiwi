@@ -1,194 +1,194 @@
 [
  {
-  "name": "price-wide-0",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"1,4p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-0.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-0.csv\")\" -eq 4"
+  "name": "even-more-0",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"1,250p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-0.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-0.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-1",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"5,8p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-1.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-1.csv\")\" -eq 4"
+  "name": "even-more-1",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"251,500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-1.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-1.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-2",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"9,12p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-2.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-2.csv\")\" -eq 4"
+  "name": "even-more-2",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"501,750p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-2.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-2.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-3",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"13,16p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-3.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-3.csv\")\" -eq 4"
+  "name": "even-more-3",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"751,1000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-3.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-3.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-4",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"17,20p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-4.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-4.csv\")\" -eq 4"
+  "name": "even-more-4",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"1001,1250p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-4.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-4.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-5",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"21,24p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-5.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-5.csv\")\" -eq 4"
+  "name": "even-more-5",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"1251,1500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-5.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-5.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-6",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"25,28p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-6.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-6.csv\")\" -eq 4"
+  "name": "even-more-6",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"1501,1750p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-6.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-6.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-7",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"29,32p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-7.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-7.csv\")\" -eq 4"
+  "name": "even-more-7",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"1751,2000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-7.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-7.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-8",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"33,36p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-8.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-8.csv\")\" -eq 4"
+  "name": "even-more-8",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"2001,2250p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-8.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-8.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-9",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"37,40p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-9.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-9.csv\")\" -eq 4"
+  "name": "even-more-9",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"2251,2500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-9.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-9.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-10",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"41,44p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-10.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-10.csv\")\" -eq 4"
+  "name": "even-more-10",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"2501,2750p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-10.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-10.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-11",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"45,48p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-11.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-11.csv\")\" -eq 4"
+  "name": "even-more-11",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"2751,3000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-11.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-11.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-12",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"49,52p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-12.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-12.csv\")\" -eq 4"
+  "name": "even-more-12",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"3001,3250p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-12.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-12.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-13",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"53,56p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-13.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-13.csv\")\" -eq 4"
+  "name": "even-more-13",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"3251,3500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-13.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-13.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-14",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"57,60p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-14.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-14.csv\")\" -eq 4"
+  "name": "even-more-14",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"3501,3750p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-14.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-14.csv\")\" -eq 250"
  },
  {
-  "name": "price-wide-15",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"61,64p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" wide 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/wide-15.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/wide-15.csv\")\" -eq 4"
+  "name": "even-more-15",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export WORLDS=4; sed -n \"3751,4000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/more-15.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/more-15.csv\")\" -eq 250"
  },
  {
-  "name": "price-own-0",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"65,68p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-0.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-0.csv\")\" -eq 4"
+  "name": "even-plain-0",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=0; sed -n \"1,500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-0.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-0.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-1",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"69,72p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-1.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-1.csv\")\" -eq 4"
+  "name": "even-plain-1",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=0; sed -n \"501,1000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-1.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-1.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-2",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"73,76p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-2.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-2.csv\")\" -eq 4"
+  "name": "even-plain-2",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=0; sed -n \"1001,1500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-2.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-2.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-3",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"77,80p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-3.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-3.csv\")\" -eq 4"
+  "name": "even-plain-3",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=0; sed -n \"1501,2000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-3.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-3.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-4",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"81,84p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-4.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-4.csv\")\" -eq 4"
+  "name": "even-plain-4",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=0; sed -n \"2001,2500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-4.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-4.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-5",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"85,88p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-5.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-5.csv\")\" -eq 4"
+  "name": "even-plain-5",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=0; sed -n \"2501,3000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-5.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-5.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-6",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"89,92p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-6.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-6.csv\")\" -eq 4"
+  "name": "even-plain-6",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=0; sed -n \"3001,3500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-6.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-6.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-7",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"93,96p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-7.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-7.csv\")\" -eq 4"
+  "name": "even-plain-7",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=0; sed -n \"3501,4000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/plain-7.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/plain-7.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-8",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"97,100p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-8.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-8.csv\")\" -eq 4"
+  "name": "even-even-0",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=1; sed -n \"1,500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-0.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-0.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-9",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"101,104p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-9.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-9.csv\")\" -eq 4"
+  "name": "even-even-1",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=1; sed -n \"501,1000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-1.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-1.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-10",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"105,108p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-10.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-10.csv\")\" -eq 4"
+  "name": "even-even-2",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=1; sed -n \"1001,1500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-2.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-2.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-11",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"109,112p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-11.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-11.csv\")\" -eq 4"
+  "name": "even-even-3",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=1; sed -n \"1501,2000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-3.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-3.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-12",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"113,116p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-12.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-12.csv\")\" -eq 4"
+  "name": "even-even-4",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=1; sed -n \"2001,2500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-4.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-4.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-13",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"117,120p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-13.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-13.csv\")\" -eq 4"
+  "name": "even-even-5",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=1; sed -n \"2501,3000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-5.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-5.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-14",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"121,124p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-14.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-14.csv\")\" -eq 4"
+  "name": "even-even-6",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=1; sed -n \"3001,3500p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-6.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-6.csv\")\" -eq 500"
  },
  {
-  "name": "price-own-15",
-  "commit": "49833971572c74b0db1f63511280ce21d9ab64aa",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example price",
-  "run": "sed -n \"125,128p\" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/price\" \"$NET\" own 270 64 10 5 32 32 12 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/own-15.csv\"; rm \"$OUT\"/*.one; test \"$(grep -c end \"$OUT/own-15.csv\")\" -eq 4"
+  "name": "even-even-7",
+  "commit": "e1b7cba645769a8a6ab0759c1cf9062f083b3436",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example probe",
+  "run": "export EVEN=1; sed -n \"3501,4000p\" research/even/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/probe\" \"$NET\" 0 5 10 32 20 1 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/even-7.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/even-7.csv\")\" -eq 500"
  }
 ]
