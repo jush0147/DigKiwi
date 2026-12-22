@@ -85,7 +85,18 @@ impl Scratch {
                                 3 => 8,
                                 _ => 0,
                             };
-                            penalty - factor * dd as i32 - tail * cap.count_ones() as i32
+                            let cost = penalty - factor * dd as i32 - tail * cap.count_ones() as i32;
+                            #[cfg(feature = "exit-study")]
+                            let cost = match &geom.exit {
+                                // Trained without an end in sight, so fade out near it.
+                                Some((net, bag)) => {
+                                    let fade = ((rem - dd) as f32 / 10.).min(1.);
+                                    let v = net.residual(cap, hand, *bag, &h[dd..dd + 4]);
+                                    cost + (factor - 1000) * dd as i32 + (1000. * fade * v) as i32
+                                }
+                                None => cost,
+                            };
+                            cost
                         };
                         if cost > bound {
                             continue;
@@ -156,6 +167,11 @@ impl Scratch {
 /// The policy only sees a snapshot, a public context and the lock count.
 /// All state retained between calls is scratch space or read-only geometry.
 pub struct Pilot {
+    #[cfg(feature = "exit-study")]
+    solo: Option<super::exit::Planner>,
+    /// First locks of the last sampled vote, best first. Diagnostics only.
+    #[cfg(feature = "exit-study")]
+    pub(crate) ranked: Vec<Move>,
     flux: Search,
     fst: FastShapeTable,
     work: Scratch,
@@ -171,6 +187,10 @@ impl Pilot {
     pub fn new(tilted: bool) -> Self {
         let fst = FastShapeTable::jstris_180();
         Self {
+            #[cfg(feature = "exit-study")]
+            solo: None,
+            #[cfg(feature = "exit-study")]
+            ranked: vec![],
             flux: Search::new(&fst),
             fst,
             tilted,
@@ -186,6 +206,13 @@ impl Pilot {
                 nodes: 0,
             },
         }
+    }
+    /// Add a learned exit value. A solo width replaces sampled futures
+    /// with a known-queue search until twelve rows remain.
+    #[cfg(feature = "exit-study")]
+    pub(crate) fn set_exit(&mut self, net: std::sync::Arc<super::exit::Net>, solo: Option<(usize, usize)>) {
+        self.flux.exit = Some((net, 127));
+        self.solo = solo.map(|(w, c)| super::exit::Planner::new(w, c));
     }
     #[cfg(feature = "slack-study")]
     pub(crate) fn study(strategy: Strategy) -> Self {
@@ -349,6 +376,20 @@ impl Pilot {
         // Every prefix placement can be made without knowing another
         // piece or a hidden hole. The residual hand stays available.
         let shared = (n - 1).min(if g == rem { n } else { g }).min(horizon);
+        #[cfg(feature = "exit-study")]
+        if let Some(x) = &mut self.flux.exit {
+            x.1 = mask;
+            let net = x.0.clone();
+            if let (Some(planner), true) = (&mut self.solo, rem > 12) {
+                let r = planner.root(&net, cap, &q[..n], mask, &holes[..g], s.hold.is_some());
+                if let Some((m, cost)) = r {
+                    let fp = self.placement(m, g);
+                    if let Some(keys) = ai.inputs_for_place(&s.matrix, fp) {
+                        return Some((fp, keys, cost, 0));
+                    }
+                }
+            }
+        }
         let mut first = Vec::new();
         let mut prefix = vec![Item {
             cap,
@@ -445,6 +486,10 @@ impl Pilot {
                             break;
                         }
                     }
+                }
+                #[cfg(feature = "exit-study")]
+                if let Some(x) = &mut self.flux.exit {
+                    x.1 = if m == 0 { 127 } else { m }
                 }
                 layer.clear();
                 layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
@@ -569,6 +614,10 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        #[cfg(feature = "exit-study")]
+        {
+            self.ranked = order.iter().map(|x| first[x.1]).collect();
+        }
         #[cfg(feature = "slack-study")]
         if matches!(
             self.study,

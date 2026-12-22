@@ -48,6 +48,7 @@ tail-study = ["slack-study"]
 tail-train = ["tail-study"]
 pivotal-study = ["tail-study"]
 convert-study = ["pivotal-study"]
+exit-study = ["convert-study", "block-stacker"]
 pivotal-audit = ["pivotal-study"]
 research-tools = ["block-stacker"]
 flux = ["decision", "block-stacker", "zero-profile"]
@@ -291,3 +292,18 @@ required-features = ["pivotal-study", "block-stacker", "zero-profile"]
 [[example]]
 name = "luck"
 required-features = ["split-study"]
+
+name = "exit_value"
+required-features = ["exit-study"]
+
+[[example]]
+name = "exit_race"
+required-features = ["exit-study"]
+
+[[example]]
+name = "exit_regret"
+required-features = ["exit-study"]
+
+[[example]]
+name = "judges"
+required-features = ["exit-study"]

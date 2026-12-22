@@ -346,6 +346,18 @@ impl Engine {
         Ok(Self { ai, pilot })
     }
 
+    #[cfg(feature = "exit-study")]
+    pub fn set_exit(&mut self, net: Arc<crate::ai::exit::Net>, solo: Option<(usize, usize)>) {
+        if let Some(p) = &mut self.pilot {
+            p.set_exit(net, solo)
+        }
+    }
+
+    #[cfg(feature = "exit-study")]
+    pub(crate) fn ranked(&self) -> &[crate::ai::Move] {
+        self.pilot.as_ref().map_or(&[], |p| &p.ranked)
+    }
+
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
     pub fn allocation(&self) -> [i32; 8] {
