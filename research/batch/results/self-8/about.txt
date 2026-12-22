@@ -1,0 +1,7 @@
+commit 4f00fc8cf844e2420a5b130ddec03fda60e377cf
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run LOCKS=1500000 bash research/legal_limit/record.sh 8
+seconds 2011
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
