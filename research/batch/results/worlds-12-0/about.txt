@@ -1,0 +1,7 @@
+commit 543e8384c779d9fdd7054cca9c57b713ab6955f9
+build cargo build --locked --release -p blockfish --features exit-study --example probe
+run export WORLDS=1; sed -n "1,500p" research/worlds/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | "$BIN/probe" "$NET" 0 5 10 32 20 1 > "$OUT/{}.one"'; cat "$OUT"/*.one > "$OUT/1-1.csv"; rm "$OUT"/*.one; test "$(wc -l < "$OUT/1-1.csv")" -eq 500
+seconds 829
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
