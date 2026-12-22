@@ -1,0 +1,4 @@
+2708 2704 {'all': 3430, 'K': 710, 'D': 566}
+JL edges unavailable by straight descent for either order
+[('01', 'lll>l!lvl2!'), ('98', 'rrrr<r!rrvr2!')]
+replayed all [0, 9, 81]

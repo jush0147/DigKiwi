@@ -1,0 +1,41 @@
+old {'positions': 41363, 'returns': 7849, 'window': 1869, 'eligible': 1868, 'g5': 937, 'g3': 419, 'g4': 512, 'games': 224, 'empty_hold': 1}
+g 0 N 1868 zeros 73573 old 128 any 105 plans 553 ends 1272
+fixed equal-root avg 0.01840782619257553 all 0
+hole equal-root avg 0.020581956015811035 all 0
+piece equal-root avg 0.01841619075360337 all 0
+two equal-root avg 0.020314290062920244 all 0
+live equal-root avg 0.020581956015811035 all 0
+oracle equal-root avg 0.023602382601863016 all 1
+joint>fixed,>hole,>piece,oracle>joint 30 0 30 36
+k {0: 1763, 1: 75, 2: 27, 3: 2, 4: 1}
+clair_k {0: 1763, 1: 69, 2: 32, 3: 4}
+g 3 N 419 zeros 15969 old 55 any 46 plans 377 ends 801
+fixed equal-root avg 0.04111680471711358 all 0
+hole equal-root avg 0.04628492208339183 all 0
+piece equal-root avg 0.04111680471711358 all 0
+two equal-root avg 0.045688263372174645 all 0
+live equal-root avg 0.04628492208339183 all 0
+oracle equal-root avg 0.055243577144461604 all 0
+joint>fixed,>hole,>piece,oracle>joint 16 0 16 20
+k {0: 373, 1: 30, 2: 14, 3: 2}
+clair_k {0: 373, 1: 26, 2: 17, 3: 3}
+g 4 N 512 zeros 19968 old 38 any 30 plans 118 ends 332
+fixed equal-root avg 0.01790125229779412 all 0
+hole equal-root avg 0.02083093979779412 all 0
+piece equal-root avg 0.01790125229779412 all 0
+two equal-root avg 0.02034265854779412 all 0
+live equal-root avg 0.02083093979779412 all 0
+oracle equal-root avg 0.02302820542279412 all 0
+joint>fixed,>hole,>piece,oracle>joint 9 0 9 8
+k {0: 482, 1: 21, 2: 8, 4: 1}
+clair_k {0: 482, 1: 22, 2: 8}
+g 5 N 937 zeros 37636 old 35 any 29 plans 58 ends 139
+fixed equal-root avg 0.008529815341291266 all 0
+hole equal-root avg 0.008952262868861525 all 0
+piece equal-root avg 0.008546490901590091 all 0
+two equal-root avg 0.008952262868861525 all 0
+live equal-root avg 0.008952262868861525 all 0
+oracle equal-root avg 0.009767076521110045 all 1
+joint>fixed,>hole,>piece,oracle>joint 5 0 5 8
+k {0: 908, 1: 24, 2: 5}
+clair_k {0: 908, 1: 21, 2: 7, 3: 1}
