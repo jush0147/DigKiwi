@@ -1,0 +1,11 @@
+ 0 futures: 256 games, 0 top outs, mean 185.45, sd 4.88, best 174, <=170 0, <=175 3, changed 0.0% of tried locks, hoped for 0.00 rows, player cpu 0.03 s per lock
+16 futures: 256 games, 0 top outs, mean 185.15, sd 5.21, best 167, <=170 1, <=175 5, changed 7.6% of tried locks, hoped for 3.78 rows, player cpu 1.49 s per lock
+64 futures: 256 games, 0 top outs, mean 184.40, sd 4.49, best 173, <=170 0, <=175 7, changed 8.6% of tried locks, hoped for 2.81 rows, player cpu 5.60 s per lock
+64 futures minus V2 Wide, 256 pairs
+  pieces                           -1.04 [-1.77, -0.31], sd 5.99
+  pieces while 20 rows remained    -0.83 [-1.48, -0.19], sd 5.39
+  pieces, luck removed             -1.10 [-1.70, -0.51], sd 4.88
+16 futures minus V2 Wide, 256 pairs
+  pieces                           -0.29 [-1.07, +0.49], sd 6.42
+  pieces while 20 rows remained    +0.29 [-0.42, +0.97], sd 5.71
+  pieces, luck removed             -0.15 [-0.75, +0.45], sd 4.87
