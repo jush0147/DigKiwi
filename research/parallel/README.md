@@ -30,6 +30,17 @@ digkiwi-play --seed 7 --strategy wide_v2 --samples 4 --threads 4
 
 單位為毫秒。每列只量一次，雲端機的速度會浮動，單執行緒那列可能偏慢。尚未在實戰機與瀏覽器同時執行時測量。
 
+## 在自己的電腦測速
+
+離線執行，不開瀏覽器，不需要帳號。需要 Rust 與 Node.js 22.16 以上，在儲存庫根目錄執行：
+
+```bash
+git fetch origin research/opus/parallel
+git switch research/opus/parallel
+cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play
+node research/parallel/laptop.mjs
+```
+
 ## 尚未做
 
 Windows 控制台還不會帶入這兩個選項，發行版行為不變。
