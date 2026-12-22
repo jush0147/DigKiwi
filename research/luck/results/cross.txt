@@ -1,0 +1,10 @@
+first registration, 400 blocks
+397 blocks, mean 186.40, sd 6.17
+  garbage alone    6.4% [-0.5%, 13.6%]
+  pieces alone     0.7% [-6.0%, 7.2%]
+  their meeting   92.9% [84.0%, 101.5%]
+all 4,000 blocks
+3988 blocks, mean 186.27, sd 6.35
+  garbage alone    4.2% [2.0%, 6.6%]
+  pieces alone     0.9% [-1.4%, 3.2%]
+  their meeting   94.9% [91.5%, 98.2%]

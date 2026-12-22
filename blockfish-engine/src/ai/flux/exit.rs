@@ -1007,6 +1007,158 @@ pub fn price(net: &Net, seed: u64, x: &Plan2, own: bool, checks: [usize; 2]) -> 
     (out, t)
 }
 
+/// A board where rollouts see a large mistake of V2 Wide.
+pub struct Autopsy {
+    pub board: u64,
+    /// Rows the selecting futures promised for the lock of the rollouts.
+    pub hoped: f64,
+    /// Ordinary rows, hand and queue, bag mask and hidden depth of every garbage hole.
+    pub cap: u64,
+    pub q: Vec<u8>,
+    pub bag: u8,
+    pub holes: Vec<u8>,
+    /// Which distinct first lock every player picks. First V2 Wide, then the rollouts, then the variants.
+    pub picks: Vec<usize>,
+    /// For every distinct lock, the mean gain over V2 Wide's lock when V2 Wide plays on for half of
+    /// the locks and for all of them, then the variance of the latter over futures.
+    pub gain: Vec<[f64; 3]>,
+}
+/// Walks an endless race with V2 Wide, finds boards where rollouts promise at least `least` rows,
+/// and asks every variant for its lock there. All locks are priced on the same fresh futures.
+pub fn autopsy(net: &Net, seed: u64, x: &Plan2, least: f64, variants: &mut [crate::decision::Engine], checks: [usize; 2], threads: usize) -> (Vec<Autopsy>, Tally) {
+    use crate::decision::{Engine, Strategy};
+    let mut engine = Engine::new(Strategy::WideV2).unwrap();
+    let mut crew: Vec<Planner> = (0..threads).map(|_| Planner::new(x.width, x.width)).collect();
+    let mut hands: Vec<(Engine, Planner)> = (0..threads).map(|_| (Engine::new(Strategy::WideV2).unwrap(), Planner::new(x.width, x.width))).collect();
+    fn top(e: &mut Engine, race: &Race, geom: &Search, n: usize) -> Vec<Root> {
+        if e.decide(&race.observe(), None).is_err() {
+            return vec![];
+        }
+        e.ranked().iter().take(n).map(|&m| race.result(geom, m)).collect()
+    }
+    let mut race = Race::new(seed);
+    let mut out = vec![];
+    let mut t = Tally { locks: 0, digs: 0, resets: 0 };
+    let (mut wait, mut board) = (60, 0);
+    while board < x.boards {
+        let mut roots = top(&mut engine, &race, &crew[0].geom, x.candidates);
+        if wait == 0 && roots.len() > 1 {
+            let dice = |k: u64, f: usize| seed.wrapping_mul(0xd1342543de82ef95) ^ (k << 56 | board << 20 | f as u64).wrapping_mul(0x9fb21c651e98df25);
+            let runs = race.rollouts_on(&roots, &mut crew, net, x, |f| dice(1, f));
+            let n = x.futures as f64;
+            let mut best = (0., 0);
+            for (i, run) in runs.iter().enumerate().skip(1) {
+                let d: Vec<f64> = run.iter().zip(&runs[0]).map(|(a, b)| a - b).collect();
+                let gain = d.iter().sum::<f64>() / n;
+                let var = d.iter().map(|x| (x - gain).powi(2)).sum::<f64>() / (n - 1.);
+                if gain > (var / n).sqrt() && gain > best.0 {
+                    best = (gain, i)
+                }
+            }
+            if best.1 > 0 && best.0 >= least {
+                let geom = &crew[0].geom;
+                let mut all: Vec<Option<Root>> = vec![];
+                let mut jobs: Vec<_> = variants.iter_mut().map(|e| (e, None)).collect();
+                for some in jobs.chunks_mut(threads) {
+                    std::thread::scope(|s| {
+                        for (e, r) in some {
+                            let race = &race;
+                            s.spawn(move || *r = top(e, race, geom, 1).pop());
+                        }
+                    });
+                }
+                all.push(roots.first().map(|r| race.result(geom, r.mv)));
+                all.push(Some(race.result(geom, roots[best.1].mv)));
+                all.extend(jobs.into_iter().map(|j| j.1));
+                let mut each: Vec<Root> = vec![];
+                let picks = all.into_iter().map(|r| {
+                    // A variant without an answer counts as the lock of V2 Wide.
+                    let Some(r) = r else { return 0 };
+                    each.iter().position(|e| (e.cap, e.hand, e.dig) == (r.cap, r.hand, r.dig)).unwrap_or_else(|| {
+                        each.push(r);
+                        each.len() - 1
+                    })
+                }).collect();
+                let next = std::sync::atomic::AtomicUsize::new(0);
+                let seen = std::sync::Mutex::new(vec![vec![]; checks[0]]);
+                std::thread::scope(|s| {
+                    let (next, seen, dice, race, each) = (&next, &seen, &dice, &race, &each);
+                    for (e, p) in &mut hands {
+                        s.spawn(move || loop {
+                            let f = next.fetch_add(1, Relaxed);
+                            if f >= checks[0] {
+                                break;
+                            }
+                            let v: Vec<[f64; 2]> = each.iter().map(|r| race.played(r, dice(4, f), p, net, checks[1], &mut |s| top(e, s, geom, 1).pop())).collect();
+                            seen.lock().unwrap()[f] = v;
+                        });
+                    }
+                });
+                let seen = seen.into_inner().unwrap();
+                let m = checks[0] as f64;
+                let gain = (0..each.len()).map(|i| {
+                    let mean = |k: usize| seen.iter().map(|v| v[i][k] - v[0][k]).sum::<f64>() / m;
+                    let all = mean(1);
+                    [mean(0), all, seen.iter().map(|v| (v[i][1] - v[0][1] - all).powi(2)).sum::<f64>() / (m - 1.)]
+                }).collect();
+                out.push(Autopsy {
+                    board,
+                    hoped: best.0,
+                    cap: race.cap,
+                    q: race.q.clone(),
+                    bag: race.bag,
+                    holes: race.holes.iter().map(|h| h.trailing_zeros() as u8).collect(),
+                    picks,
+                    gain,
+                });
+            }
+            board += 1;
+            wait = 6;
+        }
+        wait = u64::saturating_sub(wait, 1);
+        t.locks += 1;
+        if roots.is_empty() {
+            t.resets += 1;
+            race.reset();
+            wait = 60
+        } else {
+            let r = roots.swap_remove(0);
+            t.digs += r.dig as u64;
+            race.lock(&r)
+        }
+    }
+    (out, t)
+}
+impl Race {
+    /// Rows dug plus minus the cost to go, after half of the locks and after all of them.
+    fn played(&self, r: &Root, s: u64, judge: &mut Planner, net: &Net, locks: usize, next: &mut impl FnMut(&Race) -> Option<Root>) -> [f64; 2] {
+        let mut sim = Race { rng: s, hole_rng: Some(!s), ..self.clone() };
+        let mut v = r.dig as u8 as f64;
+        sim.lock(r);
+        let mut out = [0.; 2];
+        for left in 0..=locks {
+            for (k, &at) in [locks / 2, locks].iter().enumerate() {
+                if at == left {
+                    out[k] = v - sim.plan(judge, net, 0.525).map_or(20., |x| x.0 as f64)
+                }
+            }
+            if left == locks {
+                break;
+            }
+            let Some(r) = next(&sim) else {
+                if left < locks / 2 {
+                    out[0] = v - 20.
+                }
+                out[1] = v - 20.;
+                break;
+            };
+            v += r.dig as u8 as f64;
+            sim.lock(&r);
+        }
+        out
+    }
+}
+
 #[cfg(test)]
 mod price_tests {
     use super::*;

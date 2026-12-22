@@ -75,7 +75,32 @@ impl Scratch {
                         let cost = if dd == rem {
                             GOAL
                         } else {
-                            let penalty = predict(cap, hand, &h[dd..], &geom.weights)
+                            #[cfg(feature = "v2-eval-study")]
+                            let base_pred = if rem > 12 {
+                                let w_ref = geom
+                                    .v2_weights
+                                    .as_deref()
+                                    .unwrap_or(&geom.weights);
+                                let extra_delta = if let Some(ref extra) = geom.v2_extra {
+                                    v2_eval::predict_extra_only(cap, hand, &h[dd..], extra)
+                                } else if final_layer {
+                                    if let Some(ref delta) = geom.v2_delta {
+                                        (v2_eval::predict_v2_residual(cap, hand, &h[dd..], delta)
+                                            * geom.v2_scale_pct)
+                                            / 100
+                                    } else {
+                                        0
+                                    }
+                                } else {
+                                    0
+                                };
+                                predict(cap, hand, &h[dd..], w_ref) + extra_delta
+                            } else {
+                                predict(cap, hand, &h[dd..], &geom.weights)
+                            };
+                            #[cfg(not(feature = "v2-eval-study"))]
+                            let base_pred = predict(cap, hand, &h[dd..], &geom.weights);
+                            let penalty = base_pred
                                 + 50 * (cap >> 30).count_ones() as i32
                                 + 5 * cap.count_ones() as i32;
                             let factor = if final_layer { 1000 } else { 920 };
@@ -164,11 +189,38 @@ impl Scratch {
     }
 }
 
+/// Offline study only: what a study may change about the sampled vote. Zero or one is stock.
+#[cfg(feature = "exit-study")]
+#[derive(Clone, Copy, Debug)]
+pub struct Knobs {
+    /// Times as many sampled worlds.
+    pub worlds: usize,
+    /// Times as wide beams, before and after the reveal.
+    pub beams: usize,
+    /// More locks looked ahead while more than twelve rows remain.
+    pub deeper: usize,
+    /// A continuation this far behind the best of its world, in thousandths of a row, gets no credit.
+    pub margin: i32,
+    /// Weigh worlds so that every first unseen piece counts the same.
+    pub even: bool,
+    /// Other dice for the sampled worlds.
+    pub salt: u64,
+}
+#[cfg(feature = "exit-study")]
+impl Default for Knobs {
+    fn default() -> Self {
+        let get = |name| std::env::var(name).ok().and_then(|x: String| x.parse::<usize>().ok());
+        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0 }
+    }
+}
+
 /// The policy only sees a snapshot, a public context and the lock count.
 /// All state retained between calls is scratch space or read-only geometry.
 pub struct Pilot {
     #[cfg(feature = "exit-study")]
     solo: Option<super::exit::Planner>,
+    #[cfg(feature = "exit-study")]
+    pub(crate) knobs: Knobs,
     /// First locks of the last sampled vote, best first. Diagnostics only.
     #[cfg(feature = "exit-study")]
     pub(crate) ranked: Vec<Move>,
@@ -189,6 +241,8 @@ impl Pilot {
         Self {
             #[cfg(feature = "exit-study")]
             solo: None,
+            #[cfg(feature = "exit-study")]
+            knobs: Knobs::default(),
             #[cfg(feature = "exit-study")]
             ranked: vec![],
             flux: Search::new(&fst),
@@ -223,6 +277,15 @@ impl Pilot {
         }
         pilot.study = Some(strategy);
         pilot
+    }
+    #[cfg(feature = "v2-eval-study")]
+    pub(crate) fn set_v2_delta(
+        &mut self,
+        delta: Box<[i16; v2_eval::V2_TOTAL_SIZE]>,
+        scale_pct: i32,
+        final_only: bool,
+    ) {
+        self.flux.set_v2_delta(delta, scale_pct, final_only);
     }
     pub fn decide(
         &mut self,
@@ -368,14 +431,19 @@ impl Pilot {
             }
             _ => (),
         }
-        // Offline study only: more sampled futures per lock, everything else unchanged.
         #[cfg(feature = "exit-study")]
-        if let Some(k) = std::env::var("WORLDS").ok().and_then(|x| x.parse::<usize>().ok()) {
-            worlds *= k
+        let Knobs { even, salt, margin, .. } = self.knobs;
+        #[cfg(not(feature = "exit-study"))]
+        let margin = MARGIN;
+        #[cfg(feature = "exit-study")]
+        {
+            worlds *= self.knobs.worlds;
+            w *= self.knobs.beams;
+            width *= self.knobs.beams;
+            if rem > 12 {
+                horizon += self.knobs.deeper
+            }
         }
-        // Offline study only: weigh worlds so that every first unseen piece counts the same.
-        #[cfg(feature = "exit-study")]
-        let even = std::env::var("EVEN").map_or(false, |x| x == "1");
         let target = left <= horizon && rem <= left;
         if target {
             horizon = left
@@ -431,6 +499,10 @@ impl Pilot {
             available |= x.roots
         }
         let mut rng = 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (rem as u64);
+        #[cfg(feature = "exit-study")]
+        {
+            rng ^= salt
+        }
         #[cfg(feature = "pivotal-study")]
         if rem > 18
             && !prefix.is_empty()
@@ -546,7 +618,7 @@ impl Pilot {
                     best,
                     layer
                         .iter()
-                        .take_while(|x| x.cost < best + MARGIN)
+                        .take_while(|x| x.cost < best + margin)
                         .map(|x| (x.cost, x.roots))
                         .collect::<Vec<_>>(),
                 ));
@@ -601,7 +673,7 @@ impl Pilot {
                 has_success |= success;
                 let mut seen = 0u128;
                 for (cost, roots) in moves {
-                    let credit = MARGIN - (cost - top);
+                    let credit = margin - (cost - top);
                     let mut fresh = roots & !seen;
                     while fresh != 0 {
                         let idx = fresh.trailing_zeros() as usize;

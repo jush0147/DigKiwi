@@ -346,10 +346,30 @@ impl Engine {
         Ok(Self { ai, pilot })
     }
 
+    #[cfg(feature = "v2-eval-study")]
+    pub fn new_v2_eval(
+        delta: Box<[i16; crate::ai::v2_eval::V2_TOTAL_SIZE]>,
+        scale_pct: i32,
+        final_only: bool,
+    ) -> std::io::Result<Self> {
+        let mut eng = Self::new(Strategy::WideV2)?;
+        if let Some(p) = &mut eng.pilot {
+            p.set_v2_delta(delta, scale_pct, final_only);
+        }
+        Ok(eng)
+    }
+
     #[cfg(feature = "exit-study")]
     pub fn set_exit(&mut self, net: Arc<crate::ai::exit::Net>, solo: Option<(usize, usize)>) {
         if let Some(p) = &mut self.pilot {
             p.set_exit(net, solo)
+        }
+    }
+
+    #[cfg(feature = "exit-study")]
+    pub fn set_knobs(&mut self, knobs: crate::ai::kite::Knobs) {
+        if let Some(p) = &mut self.pilot {
+            p.knobs = knobs
         }
     }
 

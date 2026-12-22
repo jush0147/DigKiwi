@@ -1,0 +1,113 @@
+{
+  "n_seeds": 256,
+  "stock": {
+    "n": 256,
+    "finishes": 256,
+    "mean_pieces": 184.7109,
+    "sd_pieces": 4.9016,
+    "min_pieces": 170,
+    "p10_pieces": 179,
+    "median_pieces": 185,
+    "p90_pieces": 191,
+    "max_pieces": 198,
+    "le_170": 1,
+    "le_175": 10,
+    "le_180": 49,
+    "mean_game_ms": 8078.5,
+    "mean_lock_ms": 43.736,
+    "mean_p99_ms": 122.83,
+    "max_lock_ms": 215.551,
+    "total_locks": 47286,
+    "over_250_locks": 0
+  },
+  "v2eval_35": {
+    "n": 256,
+    "finishes": 256,
+    "mean_pieces": 184.1094,
+    "sd_pieces": 5.0955,
+    "min_pieces": 168,
+    "p10_pieces": 178,
+    "median_pieces": 184,
+    "p90_pieces": 191,
+    "max_pieces": 200,
+    "le_170": 3,
+    "le_175": 9,
+    "le_180": 61,
+    "mean_game_ms": 13780.31,
+    "mean_lock_ms": 74.849,
+    "mean_p99_ms": 132.767,
+    "max_lock_ms": 223.34,
+    "total_locks": 47132,
+    "over_250_locks": 0
+  },
+  "paired_delta_v2_minus_stock": {
+    "mean": -0.6016,
+    "sd": 6.3138,
+    "se": 0.3946,
+    "ci95_bootstrap": [
+      -1.3711,
+      0.1523
+    ],
+    "ci95_normal": [
+      -1.375,
+      0.1719
+    ],
+    "t_stat": -1.5244,
+    "p_one_sided_less": 0.0637,
+    "p_two_sided": 0.1274,
+    "wins": 116,
+    "ties": 32,
+    "losses": 108,
+    "decision_supported_ci_upper_lt_0": false
+  },
+  "shards": [
+    {
+      "shard": 0,
+      "stock_mean": 184.5469,
+      "v2eval_35_mean": 185.1094,
+      "delta": 0.5625,
+      "se": 0.7705,
+      "wtl": [
+        26,
+        6,
+        32
+      ]
+    },
+    {
+      "shard": 1,
+      "stock_mean": 184.4219,
+      "v2eval_35_mean": 183.5312,
+      "delta": -0.8906,
+      "se": 0.7089,
+      "wtl": [
+        30,
+        8,
+        26
+      ]
+    },
+    {
+      "shard": 2,
+      "stock_mean": 185.5625,
+      "v2eval_35_mean": 183.5,
+      "delta": -2.0625,
+      "se": 0.915,
+      "wtl": [
+        33,
+        11,
+        20
+      ]
+    },
+    {
+      "shard": 3,
+      "stock_mean": 184.3125,
+      "v2eval_35_mean": 184.2969,
+      "delta": -0.0156,
+      "se": 0.7249,
+      "wtl": [
+        27,
+        7,
+        30
+      ]
+    }
+  ]
+}

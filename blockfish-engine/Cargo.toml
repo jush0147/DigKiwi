@@ -48,6 +48,7 @@ tail-study = ["slack-study"]
 tail-train = ["tail-study"]
 pivotal-study = ["tail-study"]
 convert-study = ["pivotal-study"]
+v2-eval-study = ["convert-study", "block-stacker"]
 exit-study = ["convert-study", "block-stacker"]
 pivotal-audit = ["pivotal-study"]
 research-tools = ["block-stacker"]
@@ -290,6 +291,22 @@ name = "paired_eval_4p"
 required-features = ["pivotal-study", "block-stacker", "zero-profile"]
 
 [[example]]
+name = "collect_v2_data"
+required-features = ["v2-eval-study"]
+
+[[example]]
+name = "train_v2_eval"
+required-features = ["v2-eval-study"]
+
+[[example]]
+name = "eval_v2_dev"
+required-features = ["v2-eval-study"]
+
+[[example]]
+name = "blind_v2_eval"
+required-features = ["v2-eval-study"]
+
+[[example]]
 name = "luck"
 required-features = ["split-study"]
 
@@ -315,8 +332,12 @@ required-features = ["exit-study", "convert-study"]
 
 [[example]]
 name = "fair"
-required-features = ["exit-study", "convert-study"]
+required-features = ["exit-study", "v2-eval-study"]
 
 [[example]]
 name = "judges"
 required-features = ["exit-study"]
+
+[[example]]
+name = "autopsy"
+required-features = ["exit-study", "v2-eval-study"]

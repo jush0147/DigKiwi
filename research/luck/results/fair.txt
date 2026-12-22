@@ -1,0 +1,13 @@
+4997 finished games, 0 differ from the published record
+pieces per row of luck, from each half: [[-1.22, -1.03], [-1.12, -0.77]]
+variance left after taking the luck out:
+  kite     999 games, mean 186.49 -> 186.35, sd 7.00 -> 5.97, left 72.8% [58.8%, 81.8%]; mean luck pieces -0.138 (se 0.088), garbage +0.046 (se 0.045)
+  flux     1000 games, mean 190.42 -> 190.45, sd 6.39 -> 5.22, left 66.8% [62.4%, 71.4%]; mean luck pieces +0.079 (se 0.086), garbage -0.071 (se 0.041)
+  wide     998 games, mean 185.91 -> 185.81, sd 7.21 -> 6.35, left 77.6% [65.9%, 84.6%]; mean luck pieces -0.107 (se 0.089), garbage +0.021 (se 0.043)
+  wide_v2  1000 games, mean 184.83 -> 184.89, sd 5.04 -> 3.99, left 62.6% [57.6%, 68.2%]; mean luck pieces +0.058 (se 0.083), garbage +0.002 (se 0.044)
+  convert  1000 games, mean 184.78 -> 184.82, sd 5.06 -> 4.07, left 64.5% [59.6%, 70.1%]; mean luck pieces +0.024 (se 0.081), garbage +0.016 (se 0.043)
+paired differences:
+  wide - kite: raw -0.61 se 0.29, fair -0.57 se 0.25, variance left 73.7% [58.8%, 81.3%], all 4994 seeds -0.76 se 0.12
+  wide - flux: raw -4.48 se 0.29, fair -4.63 se 0.24, variance left 69.7% [61.1%, 77.7%], all 4993 seeds -4.86 se 0.12
+  kite - flux: raw -3.93 se 0.28, fair -4.09 se 0.24, variance left 69.6% [59.9%, 76.8%], all 4997 seeds -4.10 se 0.12
+  wide_v2 - convert: raw +0.05 se 0.18, fair +0.07 se 0.14, variance left 61.5% [56.1%, 67.5%], all 5000 seeds -0.02 se 0.08

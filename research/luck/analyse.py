@@ -66,7 +66,11 @@ def judges(files):
 
 if __name__ == '__main__':
     kind, name = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else 'kite'
-    if kind == 'judges':
+    if kind == 'cross':
+        first = [f"results/cross/kite-{l.split()[1]}.csv" for l in open('cross.txt')]
+        print('first registration, 400 blocks'); cross(first[:8])
+        print('all 4,000 blocks'); cross(first)
+    elif kind == 'judges':
         for d in ('judges', 'judges_flux'):
             print('player:', {'judges': 'learned', 'judges_flux': 'Flux'}[d])
             judges(sorted(glob.glob(f'results/{d}/*.csv')))

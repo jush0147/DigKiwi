@@ -1,10 +1,14 @@
-//! fair NET WIDTH TRIES STRATEGY < seeds
+//! fair NET WIDTH TRIES STRATEGY [RESIDUAL_WEIGHTS SCALE_PERCENT] < seeds
+//! With weights, the player is wide_v2 plus the residual table of #105 at that scale.
 //! Real 100L games with the luck of every reveal, summed by how much garbage was left:
 //! seed,strategy,locks (999 after a top out),skipped reveals, then pieces and garbage for
 //! remaining 80-99, 60-79, 40-59, 20-39, 10-19 and 1-9. In rows, positive is lucky.
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
-    ai::exit::{Judge, Net},
+    ai::{
+        exit::{Judge, Net},
+        v2_eval::V2_TOTAL_SIZE,
+    },
     decision::{Decision, Engine, Observation},
     Input, StackerExt,
 };
@@ -31,10 +35,17 @@ fn main() {
     net.load(&a[0]);
     let mut judge = Judge::new(net, a[1].parse().unwrap(), a[1].parse().unwrap(), a[2].parse().unwrap(), 1);
     let rules = Rc::new(Ruleset::jstris_180());
+    let delta = a.get(4).map(|path| {
+        let v: Vec<i16> = std::fs::read_to_string(path).unwrap().split_whitespace().map(|x| x.parse().unwrap()).collect();
+        Box::new(TryInto::<[i16; V2_TOTAL_SIZE]>::try_into(v).unwrap())
+    });
     for line in std::io::stdin().lock().lines() {
         let seed: u64 = line.unwrap().trim().parse().unwrap();
         // A fresh engine per game, so that a game depends on nothing but its seed.
-        let mut engine = Engine::new(a[3].parse().unwrap()).unwrap();
+        let mut engine = match &delta {
+            Some(d) => Engine::new_v2_eval(d.clone(), a[5].parse().unwrap(), false).unwrap(),
+            None => Engine::new(a[3].parse().unwrap()).unwrap(),
+        };
         let mut st = Stacker::new(rules.clone(), Config::jstris_100l(Some(seed)));
         let (mut dug, mut locks, mut skipped, mut sum) = (0u16, 0u16, 0, [[0f64; 2]; 6]);
         while dug < 100 {

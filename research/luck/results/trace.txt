@@ -1,0 +1,4 @@
+150 games, mean 186.89, sd 6.37, mean luck [-0.55 -0.17] +- [0.28 0.09], sd of luck [3.42 1.06]
+  minus luck in pieces   slope [-0.55], mean 186.57, sd 6.13, variance left 92.5% [84.4%, 102.0%]
+  minus luck in garbage  slope [-1.08], mean 186.70, sd 6.29, variance left 97.6% [92.4%, 103.0%]
+  minus luck in both     slope [-0.52 -0.94], mean 186.43, sd 6.07, variance left 90.9% [81.4%, 101.5%]
