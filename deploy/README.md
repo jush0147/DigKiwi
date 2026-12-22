@@ -1,6 +1,6 @@
 # DigKiwi · Windows 實戰控制台
 
-v0.4.0 只供站方授權的隱藏帳號測試私人 100L Cheese Race。目前有八套策略，預設使用 **V2 Wide**。[新版離線驗證與測速](V2-WINDOWS.md) · [原六策略測量](CHALLENGE.md) · [資訊隔離](INTEGRATION.md) · [v0.3.0 驗證](VERIFICATION.md) · [原版獨立審查](AUDIT_REPORT.md)
+v0.4.0 只供站方授權的隱藏帳號測試私人 100L Cheese Race。目前有九個策略選項，預設使用 **V2 Wide 48**。v0.4.0 壓縮檔沒有這個選項，預設仍是 V2 Wide，要使用請[從原始碼建置](#從原始碼建置與離線示範)。[新版離線驗證與測速](V2-WINDOWS.md) · [原六策略測量](CHALLENGE.md) · [資訊隔離](INTEGRATION.md) · [v0.3.0 驗證](VERIFICATION.md) · [原版獨立審查](AUDIT_REPORT.md)
 
 本機既有 Kite 最佳局在即時日誌留下 171 個鎖定事件。第 172 次硬降後盤面轉灰，官方回放顯示 **172 顆、46.287 秒、3.72 PPS**。舊日誌原封保留，回放核對結果另存。原有 [Flux 195 顆驗收](NEON.md)也保留。
 
@@ -8,7 +8,7 @@ v0.4.0 只供站方授權的隱藏帳號測試私人 100L Cheese Race。目前�
 
 1. 在 Windows x64 安裝 Google Chrome。從 [v0.4.0 發布頁](https://github.com/jush0147/DigKiwi/releases/tag/v0.4.0) 下載 **DigKiwi-v0.4.0-windows-x64.zip** 和同名 .sha256，用 PowerShell 的 `Get-FileHash .\DigKiwi-v0.4.0-windows-x64.zip` 核對摘要。完整解壓至可寫入的新目錄，保留資料夾結構。已含 Node、相依套件與原生執行檔，無須另裝 Rust。只想離線試跑可直接開啟 **deploy\Offline.cmd**，選 7 和 O 測試 V2 Wide 開場。升級前請關閉舊控制台及專用視窗，備份舊版 deploy/local。要沿用紀錄時只在本機將它複製到新目錄的 deploy/local，勿覆蓋已有紀錄。
 2. 雙擊根目錄的 **DigKiwi.cmd**。控制台在離線的臨時 Chrome 中開啟，只顯示設定與本機紀錄。首次使用按「設定帳號」，填核准的隱藏帳號名稱。按「專用登入」親自登入並關閉專用視窗。不要在控制台輸入密碼。舊版的 deploy/local 可在本機保留，切勿放上公開儲存庫。
-3. 選擇策略、PPS 上限與 Bound。預設為 V2 Wide、4 PPS、單局、Bound 關閉。按啟動按鈕就會開始，不再每次勾選。首次開啟專用視窗會核對 Hidden account。以後在原分頁直接核對帳號、私人房、網址和焦點。進入單人網址可能直接倒數，請保持專用視窗在前景，避免視窗蓋住方塊區。若要同看控制台可用第二螢幕，切換遊戲焦點會急停。
+3. 選擇策略、PPS 上限與 Bound。預設為 V2 Wide 48、4 PPS、單局、Bound 關閉。已保存過設定的電腦會沿用上次選的策略。按啟動按鈕就會開始，不再每次勾選。首次開啟專用視窗會核對 Hidden account。以後在原分頁直接核對帳號、私人房、網址和焦點。進入單人網址可能直接倒數，請保持專用視窗在前景，避免視窗蓋住方塊區。若要同看控制台可用第二螢幕，切換遊戲焦點會急停。
 4. 右側顯示已挖行數、已鎖定顆數、平均 PPS、操作次數、最新決策毫秒數與本機計時。**Esc、點擊遊戲頁、切換視窗、控制台的緊急停止或關閉控制台**都會阻止後續操作。
 5. 在「實戰紀錄」篩選有 Replay 的局，按「逐手日誌」查閱每次觀測、落點、預定路徑、操作意圖與確認結果。可以打開原始 JSONL 或複製連結。「Replay ↗」只開啟網站提供的官方數字編號網址。回放視窗用完請關閉。沒有連結時需向站方紀錄核對。
 
@@ -26,11 +26,12 @@ v0.4.0 只供站方授權的隱藏帳號測試私人 100L Cheese Race。目前�
 
 ## 同分頁連跑
 
-控制台下排的 **Wide** 沿用原版策略及其歷史紀錄。**V2 Wide** 和 **Convert** 各自統計，舊日誌不會改名。換策略時先停止，選好後再次啟動即可。
+控制台下排的 **Wide** 沿用原版策略及其歷史紀錄。**V2 Wide**、**V2 Wide 48** 和 **Convert** 各自統計，舊日誌不會改名。換策略時先停止，選好後再次啟動即可。
 
 | 選項 | 使用建議 |
 |---|---|
-| V2 Wide（預設） | 採用 Neon 修正的踢牆順序判定。配對評估中的平均顆數與穩定性較佳。 |
+| V2 Wide 48（預設） | 與 V2 Wide 同一套演算法，每手抽 48 組未來而不是 12 組，最多用 8 個執行緒，並留兩個給瀏覽器。離線平均約少 0.7 顆。 |
+| V2 Wide | 採用 Neon 修正的踢牆順序判定。配對評估中的平均顆數與穩定性較佳。 |
 | Convert | 部分中盤局面會比較兩個合法候選走法。決策通常較慢，尚無證據顯示 ≤170 顆更有優勢。 |
 | Wide | 原版，已有 **167 顆、45.329 秒、3.68 PPS** 的實戰紀錄。 |
 | BC-4、Flux、Kite、Tilt、Pivot | 既有策略。BC-4 在本機無法穩定達到 4 PPS。 |
@@ -46,7 +47,7 @@ PPS 設定是硬降速度上限。設為 4 時，三套受測策略在同一個�
 
 **Bound 停損**決定何時放棄當局。**達標即停**決定完賽幾顆以內要結束整批。兩項獨立設定。例如選 Kite、上限 4 PPS、30 分鐘、Bound 175、達標 170，則 171 至 175 顆完賽後仍繼續，170 顆或更少就停止。關閉 Bound 也能連跑。
 
-勾選 Bound 就會啟用 [Combo 停損](BOUND.md)，八套策略共用。先檢查非 O 供應，接近目標極限時再用袋內片種、Hold、可見洞序與堆疊排除無解。搜尋未定時繼續。以 167 顆為個人紀錄時，欲刷新可設 166，挑戰 sub-160 可設 159。統計中的「Bound 淘汰」已包含 Combo 次數，舊日誌仍可讀。從 Git 更新後需重新建置 Rust 決策器才能使用新版。
+勾選 Bound 就會啟用 [Combo 停損](BOUND.md)，所有策略共用。先檢查非 O 供應，接近目標極限時再用袋內片種、Hold、可見洞序與堆疊排除無解。搜尋未定時繼續。以 167 顆為個人紀錄時，欲刷新可設 166，挑戰 sub-160 可設 159。統計中的「Bound 淘汰」已包含 Combo 次數，舊日誌仍可讀。從 Git 更新後需重新建置 Rust 決策器才能使用新版。
 
 連跑沿用同一專用分頁。普通完賽、可辨識的頂出、Bound 和可恢復的單局操作失敗都能接續下一局。前 9 行不再另設門檻。每次只送一次 F4，核對新倒數、100 行、空 Hold 和合法盤面。每局建立新引擎與 JSONL。
 
@@ -81,6 +82,7 @@ node deploy/audit.mjs
 建置完成後雙擊 [Offline.cmd](Offline.cmd)，選策略和開場、完整局或 Bound 161。預設只跑離線。命令列也可以指定速度。
 
 ```powershell
+node deploy/demo.mjs --strategy wide_v2_48 --opening
 node deploy/demo.mjs --strategy wide_v2 --opening
 node deploy/demo.mjs --strategy convert --opening
 node deploy/demo.mjs --strategy flux --pps 2
@@ -104,7 +106,7 @@ node deploy/demo.mjs --strategy bc4 --opening
 node deploy/live.mjs --one-confirmed-game --strategy wide_v2 --pps 2
 ```
 
-無啟動旗標只顯示說明。連跑可用 `--attempts 5`、`--attempts time --minutes 30` 或 `--attempts goal` 取代 `--one-confirmed-game`。可另加 `--bound 175`、`--target 170`、`--rate 6` 及 `--finish-rate 6`。策略接受 `wide_v2`（預設）、`convert`、`flux`、`kite`、`tilt`、`wide`、`pivot`、`bc4`。PPS 上限 0.25 至 4，預設 2。決策、移動與等待可以重疊，每次硬降送鍵完成後重新計時，不補發延誤的輸入。實際速度由決策、按鍵數和畫面回應速度決定。程式不會登入、發聊天訊息、填驗證碼或呼叫成績提交 API。
+無啟動旗標只顯示說明。連跑可用 `--attempts 5`、`--attempts time --minutes 30` 或 `--attempts goal` 取代 `--one-confirmed-game`。可另加 `--bound 175`、`--target 170`、`--rate 6` 及 `--finish-rate 6`。策略接受 `wide_v2_48`（預設）、`wide_v2`、`convert`、`flux`、`kite`、`tilt`、`wide`、`pivot`、`bc4`。PPS 上限 0.25 至 4，預設 2。決策、移動與等待可以重疊，每次硬降送鍵完成後重新計時，不補發延誤的輸入。實際速度由決策、按鍵數和畫面回應速度決定。程式不會登入、發聊天訊息、填驗證碼或呼叫成績提交 API。
 
 **命令列緊急停止** 可按 Esc、切換視窗、點擊頁面或在終端按 Ctrl+C。直接執行 live.mjs 時，命令結束會關閉專用瀏覽器。要在多批挑戰間保留視窗，請使用 DigKiwi.cmd。若程式當機留下 `session.lock`，會拒絕新局，應先核對日誌及程序。有任何異常請保留紀錄，不要清空計數。
 

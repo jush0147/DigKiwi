@@ -65,4 +65,6 @@ node research/parallel/laptop.mjs
 
 ## 尚未做
 
-`main` 與發行版行為不變。這個分支的 Windows 控制台多了一個 **V2 Wide 48** 選項，統計與 V2 Wide 分開，預設仍是 V2 Wide。尚未實機驗收。
+真實 Jstris 完賽與官方 Replay 尚待核對。
+
+2026-12-22 經專案負責人同意，Windows 控制台的 **V2 Wide 48** 選項放進 `main` 並設為預設，統計與 V2 Wide 分開。v0.4.0 發行檔不變。命令列的 `--samples` 與 `--threads` 預設仍為 1。

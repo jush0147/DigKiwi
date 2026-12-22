@@ -1,6 +1,6 @@
 # V2 Wide 與 Convert 的 Windows 驗證
 
-本版從 [658aef18](https://github.com/jush0147/DigKiwi/commit/658aef18) 的 Windows 控制台延伸，預設 **V2 Wide、4 PPS、單局、Bound 關閉**。原版 Wide 仍用 `wide`，V2 Wide 使用 `wide_v2`，Convert 使用 `convert`。三者分開統計。操作方式見[控制台指南](README.md)。
+本版從 [658aef18](https://github.com/jush0147/DigKiwi/commit/658aef18) 的 Windows 控制台延伸，發布時預設 **V2 Wide、4 PPS、單局、Bound 關閉**。之後的原始碼改以 [V2 Wide 48](#v2-wide-48) 為預設。原版 Wide 仍用 `wide`，V2 Wide 使用 `wide_v2`，Convert 使用 `convert`。三者分開統計。操作方式見[控制台指南](README.md)。
 
 ## 研究依據
 
@@ -38,6 +38,16 @@ Windows x64、Core i5-1135G7、Rust 1.100.1 Release、Node 24.15.0。詳見[離�
 
 **建議**可設定 4 PPS 上限。操作確認、轉入和排程仍需時間，不保證平均每秒落四顆。未調快按鍵、跳過確認或累積補發。使用者的專用帳號已有兩套新策略的 Bound 停損紀錄，完整實機 100L 和官方 Replay 尚待驗證。本次整合未由開發工具開啟線上對局，實戰日誌與帳號資料均留在本機。
 
+## V2 Wide 48
+
+控制台代號 `wide_v2_48`。決策演算法就是 `wide_v2`，每手抽 48 組未來而不是 12 組，分給多個執行緒計算。執行緒數只影響時間，不影響任何決策。
+
+- **強度**：[5,000 組離線配對](https://github.com/jush0147/DigKiwi/issues/107)中，平均少 0.68 顆，95% 區間 0.51 至 0.84。≤175 顆從 141 局增為 203 局。≤170 顆為 8 與 12 局，差異未定。
+- **決策時間**：同一台 i5-1135G7，兩局共 370 手，8 個執行緒，平均 22 ms、P95 45 ms、最慢 73 ms。同時測的 12 組為 21、48、61 ms。這裡取執行檔自報的時間，與上表的往返時間不同。
+- **斷網 Chrome**：控制台設定用 6 個執行緒，無可見視窗，上限 4 PPS，共同開場各一局。12 組為 3.76 PPS，48 組為 3.68 PPS。
+
+完整測量見[研究紀錄](https://github.com/jush0147/DigKiwi/blob/1657e161da8133dc25d6d14198d4058714f11b76/research/parallel/README.md)。核心較少的電腦會較慢，可改選 V2 Wide。完整實機 100L 與官方 Replay 尚待驗證。
+
 ## 重跑
 
 先按照[建置說明](README.md)建立 Windows 執行檔，建置功能為 `convert-study,block-stacker`。以下驗證在儲存庫根目錄執行，全程離線。時間結果寫入 `target/v2-check/latency.json`。原有 `verify.mjs` 仍保留原六策略工作量。
@@ -48,6 +58,7 @@ node deploy/verify-v2.mjs
 node deploy/speed-check.mjs 4 wide --paired
 node deploy/speed-check.mjs 4 wide_v2 --paired
 node deploy/speed-check.mjs 4 convert --paired
+node deploy/speed-check.mjs 4 wide_v2_48 --paired
 node --test 'deploy/*.test.mjs'
 node deploy/audit.mjs
 ```

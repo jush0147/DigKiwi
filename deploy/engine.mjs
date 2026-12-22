@@ -7,8 +7,8 @@ import assert from 'node:assert/strict'
 export const root = resolve(import.meta.dirname, '..')
 export const binary = (name) =>
   resolve(root, 'target/release/digkiwi-' + name + (process.platform === 'win32' ? '.exe' : ''))
-export const defaultStrategy = 'wide_v2'
-export const strategies = [defaultStrategy, 'wide_v2_48', 'convert', 'flux', 'kite', 'tilt', 'wide', 'pivot', 'bc4']
+export const defaultStrategy = 'wide_v2_48'
+export const strategies = [defaultStrategy, 'wide_v2', 'convert', 'flux', 'kite', 'tilt', 'wide', 'pivot', 'bc4']
 // V2 Wide with four times as many sampled futures. Threads change the time, never a move.
 // Two are left for the browser and the console.
 const threads = Math.min(8, Math.max(1, availableParallelism() - 2))

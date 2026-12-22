@@ -16,7 +16,7 @@ export const examples = [
   ['convert', '16635777308647422653', 167, 781, 95, '3c404994e5b0f88f'],
   ['convert', '736921201940953599', 167, 782, 95, '9a0cc6db1fea0985'],
   ['wide_v2', '3674775034044664793', 184, 840, 85, 'e9ae2961534ea05f'],
-  // From this branch's simulator, not from the published table.
+  // From the simulator, not from the published table.
   ['wide_v2_48', pairedOpening, 183, 842, 87, 'c6b5d1c3a95671e9'],
 ]
 
