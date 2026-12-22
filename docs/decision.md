@@ -20,6 +20,8 @@ The executable embeds the models required by the selected features. It reads UTF
 Get-Content docs/opening.jsonl | .\target\release\digkiwi-decide.exe --strategy flux --bound 161
 ```
 
+`--samples TIMES` makes the strategies that vote over sampled futures use that many times more of them per lock. `--threads N` searches them on N threads. Threads change the time a decision takes, never the decision. Both default to 1. `--samples 4 --threads 4` with `wide_v2` saved 0.70 pieces per game over [4,000 paired games](https://github.com/jush0147/DigKiwi/issues/107) at about the usual time per lock.
+
 On Linux the equivalent command is
 
 ```sh

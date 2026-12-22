@@ -15,6 +15,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     cfg.jstris_first_bag = !opt.uniform;
     let mut st = Stacker::new(Ruleset::jstris_180().into(), cfg);
     let mut engine = Engine::new(opt.strategy)?;
+    engine.sample(opt.samples, opt.threads);
     let mut remaining = 100;
     let mut locked = 0;
     let status = loop {

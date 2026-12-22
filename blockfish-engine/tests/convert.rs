@@ -62,3 +62,23 @@ fn hidden_fields_and_sixth_preview_are_rejected() {
         assert!(serde_json::from_value::<Observation>(o).is_err());
     }
 }
+
+#[test]
+fn threads_never_change_a_decision() {
+    let o = fork();
+    let late = Observation {
+        locked: 168,
+        remaining: 11,
+        ..o.clone()
+    };
+    let play = |times, threads| {
+        let mut e = Engine::new(Strategy::WideV2).unwrap();
+        e.sample(times, threads);
+        [&o, &late, &o].map(|o| e.decide(o, None).unwrap())
+    };
+    for times in [1, 4] {
+        assert_eq!(play(times, 1), play(times, 3));
+    }
+    let stock = Engine::new(Strategy::WideV2).unwrap().decide(&o, None);
+    assert_eq!(play(1, 1)[0], stock.unwrap());
+}
