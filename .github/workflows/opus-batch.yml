@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 20
       matrix:
         job: ${{ fromJson(needs.list.outputs.jobs) }}
     name: ${{ matrix.job.name }}
@@ -48,9 +48,10 @@ jobs:
       - uses: actions/download-artifact@v4
         if: matrix.job.data
         with:
-          pattern: data-*
+          pattern: ${{ matrix.job.pattern || 'data-*' }}
           path: data-in
-          merge-multiple: true
+          # Each in a folder of its own when their files share names.
+          merge-multiple: ${{ !matrix.job.apart }}
           run-id: ${{ matrix.job.data }}
           github-token: ${{ github.token }}
       - name: Build and run
