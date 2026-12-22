@@ -190,7 +190,7 @@ impl Observation {
         self.bag_mask()
     }
 
-    fn snapshot(&self) -> Result<Snapshot, Invalid> {
+    pub fn snapshot(&self) -> Result<Snapshot, Invalid> {
         let mut matrix = BasicMatrix::with_cols(10);
         for (i, &row) in self.rows.iter().enumerate() {
             for j in 0..10 {
@@ -357,6 +357,18 @@ impl Engine {
             p.set_v2_delta(delta, scale_pct, final_only);
         }
         Ok(eng)
+    }
+
+    #[cfg(feature = "exit-study")]
+    pub fn set_exit(&mut self, net: Arc<crate::ai::exit::Net>, solo: Option<(usize, usize)>) {
+        if let Some(p) = &mut self.pilot {
+            p.set_exit(net, solo)
+        }
+    }
+
+    #[cfg(feature = "exit-study")]
+    pub(crate) fn ranked(&self) -> &[crate::ai::Move] {
+        self.pilot.as_ref().map_or(&[], |p| &p.ranked)
     }
 
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.

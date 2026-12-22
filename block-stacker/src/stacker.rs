@@ -959,6 +959,15 @@ mod test {
 // public: the residual bag after the preview and the bottom hole.
 #[cfg(feature = "conditional-evaluation")]
 impl Stacker {
+    /// A 100L start whose pieces come from one seed and whose garbage comes from another.
+    pub fn crossed(rules: Rc<Ruleset>, pieces: u64, holes: u64) -> Self {
+        let mut a = Self::new(rules.clone(), Config::jstris_100l(Some(pieces)));
+        let b = Self::new(rules, Config::jstris_100l(Some(holes)));
+        a.matrix = b.matrix;
+        a.cheese = b.cheese;
+        a
+    }
+
     pub fn resample_unseen(&mut self, pieces: u64, holes: u64, residual: Vec<PieceType>) {
         let x = (0..10)
             .find(|&x| self.matrix.get((0, x)).is_none())

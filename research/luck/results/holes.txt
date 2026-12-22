@@ -1,0 +1,22 @@
+4987 fit seeds, 4998 test seeds
+correlation between strategies on the same seed:
+  flux-kite 0.11, flux-pivot 0.08, flux-wide 0.08, kite-pivot 0.16, kite-wide 0.18, pivot-wide 0.24
+  convert-wide_v0 0.27, convert-wide_v2 0.33, wide_v0-wide_v2 0.79
+share of the V2 Wide variance explained on unseen seeds (sign kept), and correlation:
+  garbage: column               -0.0%  -0.003 [-0.032, +0.026]
+  garbage: step to next          2.4%  +0.154 [+0.127, +0.181]
+  garbage: step to second        0.8%  +0.092 [+0.062, +0.119]
+  garbage: step to third         0.0%  +0.014 [-0.015, +0.042]
+  garbage: both steps            3.0%  +0.172 [+0.145, +0.200]
+  garbage: exact pair            1.7%  +0.131 [+0.102, +0.159]
+  garbage: all                   3.3%  +0.182 [+0.157, +0.207]
+  pieces: piece then piece       0.0%  +0.015 [-0.012, +0.042]
+  pieces: piece, any, piece      0.0%  +0.013 [-0.016, +0.042]
+  pieces: place in bag           0.0%  +0.004 [-0.024, +0.031]
+  pieces: three in a row         0.0%  +0.012 [-0.016, +0.039]
+  pieces: all                    0.0%  +0.009 [-0.018, +0.036]
+extra pieces for each step between holes, fit seeds then test seeds, standard error about 0.02:
+  step to next    1:+0.13 2:-0.01 3:-0.04 4:-0.07 5:-0.07 6:-0.04 7:-0.02 8:+0.03 9:+0.06
+  step to next    1:+0.13 2:-0.04 3:-0.06 4:-0.05 5:-0.04 6:-0.01 7:+0.03 8:-0.02 9:-0.01
+  step to second  0:+0.13 1:+0.02 2:-0.02 3:-0.04 4:-0.01 5:-0.02 6:-0.03 7:-0.04 8:-0.02 9:-0.05
+  step to second  0:+0.13 1:+0.02 2:-0.02 3:-0.06 4:-0.04 5:-0.03 6:-0.01 7:+0.01 8:+0.01 9:+0.12

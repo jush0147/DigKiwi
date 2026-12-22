@@ -22,7 +22,7 @@ struct Shape {
     rot: u8,
 }
 #[derive(Default, Clone, Copy, PartialEq, Eq)]
-struct Move {
+pub(crate) struct Move {
     pos: i8,
     rot: u8,
     piece: u8,
@@ -250,6 +250,8 @@ pub(super) struct Search {
     pub(super) v2_scale_pct: i32,
     #[cfg(feature = "v2-eval-study")]
     pub(super) v2_final_only: bool,
+    #[cfg(feature = "exit-study")]
+    exit: Option<(std::sync::Arc<exit::Net>, u8)>,
     pub nodes: usize,
 }
 impl Search {
@@ -351,6 +353,8 @@ impl Search {
             v2_scale_pct: 100,
             #[cfg(feature = "v2-eval-study")]
             v2_final_only: false,
+            #[cfg(feature = "exit-study")]
+            exit: None,
             beam: vec![],
             next: vec![],
             table: vec![0; 4096],
@@ -1089,3 +1093,5 @@ mod tests {
 pub mod kite;
 #[cfg(feature = "v2-eval-study")]
 pub mod v2_eval;
+#[cfg(feature = "exit-study")]
+pub mod exit;

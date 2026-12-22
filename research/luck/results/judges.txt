@@ -1,0 +1,26 @@
+player: learned
+400 stretches of 185 locks, rows dug 95.72, sd 3.06
+  Flux, no look ahead           pieces slope [0.32], luck sd 3.76 1.27, variance left 84.1% [77.5%, 91.0%]
+  Flux, no look ahead           both   slope [0.32 0.28], luck sd 3.76 1.27, variance left 83.6% [76.6%, 91.1%]
+  Flux, next piece averaged     pieces slope [0.47], luck sd 3.38 1.21, variance left 72.8% [65.8%, 80.7%]
+  Flux, next piece averaged     both   slope [0.47 0.48], luck sd 3.38 1.21, variance left 69.3% [62.0%, 77.8%]
+  learned, no look ahead        pieces slope [0.66], luck sd 2.79 1.22, variance left 63.9% [57.0%, 71.2%]
+  learned, no look ahead        both   slope [0.67 0.33], luck sd 2.79 1.22, variance left 61.9% [55.2%, 69.1%]
+  learned, next piece averaged  pieces slope [0.77], luck sd 2.67 1.31, variance left 54.2% [47.7%, 61.5%]
+  learned, next piece averaged  both   slope [0.78 0.51], luck sd 2.67 1.31, variance left 50.0% [43.5%, 57.6%]
+  Flux, next piece averaged minus Flux, no look ahead: -14.3% [-20.5%, -7.7%]
+  learned, no look ahead minus Flux, no look ahead: -21.8% [-29.2%, -14.3%]
+  learned, next piece averaged minus Flux, no look ahead: -33.7% [-41.7%, -25.7%]
+player: Flux
+400 stretches of 185 locks, rows dug 93.94, sd 3.57
+  Flux, no look ahead           pieces slope [0.34], luck sd 3.76 1.26, variance left 86.1% [80.1%, 92.7%]
+  Flux, no look ahead           both   slope [0.36 0.56], luck sd 3.76 1.26, variance left 82.1% [75.3%, 89.2%]
+  Flux, next piece averaged     pieces slope [0.51], luck sd 3.49 1.19, variance left 71.0% [63.7%, 78.9%]
+  Flux, next piece averaged     both   slope [0.51 0.53], luck sd 3.49 1.19, variance left 68.3% [61.0%, 76.1%]
+  learned, no look ahead        pieces slope [0.65], luck sd 2.75 1.19, variance left 69.2% [62.0%, 77.3%]
+  learned, no look ahead        both   slope [0.65 0.3 ], luck sd 2.75 1.19, variance left 68.0% [60.7%, 76.0%]
+  learned, next piece averaged  pieces slope [0.79], luck sd 2.70 1.28, variance left 57.6% [51.1%, 64.8%]
+  learned, next piece averaged  both   slope [0.78 0.47], luck sd 2.70 1.28, variance left 54.6% [48.3%, 61.6%]
+  Flux, next piece averaged minus Flux, no look ahead: -13.8% [-19.3%, -8.1%]
+  learned, no look ahead minus Flux, no look ahead: -14.1% [-20.9%, -7.2%]
+  learned, next piece averaged minus Flux, no look ahead: -27.4% [-34.5%, -20.4%]

@@ -1,0 +1,12 @@
+round 0 pace 0.5180 rows/lock 0.51734 se 0.00036 pieces/100 193.30 se 0.14 resets 0 secs 214
+round 1 pace 0.5173 rows/lock 0.51694 se 0.00039 pieces/100 193.44 se 0.15 resets 0 secs 445
+round 2 pace 0.5166 rows/lock 0.51723 se 0.00021 pieces/100 193.34 se 0.08 resets 0 secs 677
+round 3 pace 0.5178 rows/lock 0.51787 se 0.00037 pieces/100 193.10 se 0.14 resets 0 secs 915
+round 4 pace 0.5175 rows/lock 0.51765 se 0.00024 pieces/100 193.18 se 0.09 resets 0 secs 1125
+round 5 pace 0.5178 rows/lock 0.51765 se 0.00019 pieces/100 193.18 se 0.07 resets 0 secs 1335
+round 0 pace 0.5183 rows/lock 0.51788 se 0.00024 pieces/100 193.09 se 0.09 resets 0 secs 185
+round 1 pace 0.5168 rows/lock 0.51712 se 0.00039 pieces/100 193.38 se 0.15 resets 0 secs 396
+/tmp/claude-0/s/350832206963/scratchpad/a2.bin width 32 chance 32 rows/lock 0.51669 se 0.00167 pieces/100 193.54 se 0.63 resets 0 secs 9
+/tmp/claude-0/s/350832206963/scratchpad/b2.bin width 32 chance 32 rows/lock 0.52006 se 0.00183 pieces/100 192.28 se 0.68 resets 0 secs 9
+/tmp/claude-0/s/350832206963/scratchpad/a2.bin width 128 chance 256 rows/lock 0.52662 se 0.00196 pieces/100 189.89 se 0.71 resets 0 secs 44
+/tmp/claude-0/s/350832206963/scratchpad/b2.bin width 128 chance 256 rows/lock 0.52356 se 0.00187 pieces/100 191.00 se 0.68 resets 0 secs 46
