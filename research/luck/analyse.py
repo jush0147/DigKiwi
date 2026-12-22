@@ -54,14 +54,21 @@ def judges(files):
             for f in range(10):
                 w = np.linalg.lstsq(np.c_[np.ones((fold != f).sum()), X[fold != f]], y[fold != f], rcond=None)[0]
                 r[fold == f] = y[fold == f] - X[fold == f] @ w[1:]
-            left.append(r)
+            left.append((r, y))
             v = [np.var(r[i]) / np.var(y[i]) for i in pick]
             print(f'  {names[j]:29s} {label:6s} slope {w[1:].round(2)}, luck sd {a.std():.2f} {b.std():.2f}, variance left {np.var(r) / np.var(y):.1%} [{np.percentile(v, 2.5):.1%}, {np.percentile(v, 97.5):.1%}]')
+    # Every judge on the same stretches, against the first one.
+    share = np.array([[np.var(r[i]) / np.var(y[i]) for i in pick] for r, y in left])
+    for j in range(1, k):
+        d = share[2 * j + 1] - share[1]
+        print(f'  {names[j]} minus {names[0]}: {d.mean():+.1%} [{np.percentile(d, 2.5):+.1%}, {np.percentile(d, 97.5):+.1%}]')
 
 
 if __name__ == '__main__':
     kind, name = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else 'kite'
     if kind == 'judges':
-        judges(sorted(glob.glob('results/judges/*')))
+        for d in ('judges', 'judges_flux'):
+            print('player:', {'judges': 'learned', 'judges_flux': 'Flux'}[d])
+            judges(sorted(glob.glob(f'results/{d}/*.csv')))
     else:
         {'cross': cross, 'trace': trace}[kind](sorted(glob.glob(f'results/{kind}/{name}-*')))
