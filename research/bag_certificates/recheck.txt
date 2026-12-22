@@ -1,0 +1,13 @@
+replay: every non-time field matches 256 rows
+original 159 finished 128 prod 116.4296875
+st8k stop / saved ms / cert ms / net ms / earlier 115.3828125 38.5456484375 43.3044140625 -4.758765625 82
+inc4k stop / saved ms / cert ms / net ms / earlier 115.6640625 28.326234375 21.1413046875 7.1849296875 67
+inc8k stop / saved ms / cert ms / net ms / earlier 115.3515625 39.60753125 35.736640625 3.870890625 83
+inc16k stop / saved ms / cert ms / net ms / earlier 115.2109375 45.0334296875 59.146921875 -14.1134921875 88
+Inc8 minus stateless cert ms -7.5677734375
+original 161 finished 128 prod 119.2890625
+st8k stop / saved ms / cert ms / net ms / earlier 118.375 33.366828125 51.341421875 -17.97459375 71
+inc4k stop / saved ms / cert ms / net ms / earlier 118.5859375 25.871765625 25.70890625 0.162859375 58
+inc8k stop / saved ms / cert ms / net ms / earlier 118.359375 33.9468359375 45.6784296875 -11.73159375 72
+inc16k stop / saved ms / cert ms / net ms / earlier 118.2109375 39.6450390625 77.3489609375 -37.703921875 81
+Inc8 minus stateless cert ms -5.6629921875

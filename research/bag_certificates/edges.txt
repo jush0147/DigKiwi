@@ -1,0 +1,7 @@
+source ISJOZTLI held false Stock new nodes 1 reuses 0 first_hold 0
+source ISJOZTLI held false Aligned new nodes 0 reuses 1 first_hold 0
+source SIJOZTLI held true Stock new nodes 1 reuses 0 first_hold 0
+source SIJOZTLI held true Aligned new nodes 0 reuses 1 first_hold 1
+static A 159 D 99 carry O spare 0 final draw S result None
+static A 159 D 99 carry O spare 0 final draw I result Some(SurvDugAll)
+contexts 216840 reveals 216713 supply tests 2383843 losses 113676

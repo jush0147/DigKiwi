@@ -1,0 +1,24 @@
+all 128 23611 4494
+159 Stock rows 548 true 130 games 96 with hit 22 all hits 3838 different 0 nodes 555701
+159 Aligned rows 543 true 129 games 95 with hit 48 all hits 5894 different 2111 nodes 522612
+159 Joint rows 542 true 128 games 94 with hit 52 all hits 6451 different 2572 nodes 521898
+161 Stock rows 553 true 135 games 100 with hit 20 all hits 9661 different 0 nodes 577697
+161 Aligned rows 546 true 129 games 97 with hit 45 all hits 10007 different 2076 nodes 549193
+161 Joint rows 546 true 129 games 97 with hit 45 all hits 10007 different 2076 nodes 549193
+0 Stock rows 1018 true 4 games 3 with hit 0 all hits 0 different 0 nodes 2532
+0 Aligned rows 1018 true 4 games 3 with hit 1 all hits 6 different 6 nodes 2526
+Stock {'checked': 242182, 'cold_nodes': 876364, 'cross': 242182, 'other': 0, 'refill': 15233, 'different': 0, 'hyp_to_known': 0}
+Aligned {'checked': 149603, 'cold_nodes': 2520557, 'cross': 149603, 'other': 0, 'refill': 16628, 'different': 67300, 'hyp_to_known': 22528}
+Joint {'checked': 138540, 'cold_nodes': 2220407, 'cross': 136911, 'other': 1629, 'refill': 16460, 'different': 62196, 'hyp_to_known': 20687}
+paired 159 all 500 games 126
+191 hits calls, counts {'nodes': 2145829, 'expand': 1349491, 'checked': 88067, 'different': 0, 'hyp_to_known': 0}
+299 hits calls, counts {'nodes': 1933391, 'expand': 1557236, 'checked': 62703, 'different': 31191, 'hyp_to_known': 10992}
+paired 159 return 103 games 77
+21 hits calls, counts {'nodes': 554790, 'expand': 392578, 'checked': 3834, 'different': 0, 'hyp_to_known': 0}
+48 hits calls, counts {'nodes': 522612, 'expand': 404985, 'checked': 5894, 'different': 2111, 'hyp_to_known': 946}
+paired 161 all 495 games 124
+180 hits calls, counts {'nodes': 2351531, 'expand': 1733040, 'checked': 105543, 'different': 0, 'hyp_to_known': 0}
+293 hits calls, counts {'nodes': 2164199, 'expand': 2010523, 'checked': 74614, 'different': 29831, 'hyp_to_known': 9909}
+paired 161 return 104 games 83
+20 hits calls, counts {'nodes': 575850, 'expand': 525476, 'checked': 9661, 'different': 0, 'hyp_to_known': 0}
+45 hits calls, counts {'nodes': 549193, 'expand': 523806, 'checked': 10007, 'different': 2076, 'hyp_to_known': 1168}

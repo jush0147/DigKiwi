@@ -1,0 +1,43 @@
+target 159
+Physics 552 {'nodes': 2280962, 'expand': 1283695, 'reuse': 1408543, 'local': 732605, 'cross': 0, 'other': 0, 'reveal': 0, 'different': 0, 'refill': 0, 'checked': 0, 'interrupted': 0, 'cold_nodes': 0, 'hyp_to_known': 0, 'first_hold': 0, 'hypotheses': 846137}
+unique seeds 128 results {'Exhausted': 202, 'SurvDugAll': 222, 'ProvedFalse': 128} zero node hits 0 peak failed table 8190
+mean stop 115.3828125 before prod 82
+Stock 548 {'nodes': 2153553, 'expand': 1352682, 'reuse': 996498, 'local': 663311, 'cross': 88071, 'other': 0, 'reveal': 0, 'different': 0, 'refill': 4336, 'checked': 88071, 'interrupted': 0, 'cold_nodes': 364501, 'hyp_to_known': 0, 'first_hold': 0, 'hypotheses': 696726}
+unique seeds 128 results {'Exhausted': 194, 'SurvDugAll': 226, 'ProvedFalse': 128} zero node hits 0 peak failed table 61277
+mean stop 115.3515625 before prod 83
+Aligned 543 {'nodes': 1933391, 'expand': 1557236, 'reuse': 634894, 'local': 607507, 'cross': 62703, 'other': 0, 'reveal': 31191, 'different': 31191, 'refill': 6313, 'checked': 62703, 'interrupted': 0, 'cold_nodes': 1060550, 'hyp_to_known': 10992, 'first_hold': 0, 'hypotheses': 725294}
+unique seeds 128 results {'Exhausted': 184, 'SurvDugAll': 231, 'ProvedFalse': 128} zero node hits 19 peak failed table 56743
+mean stop 115.3125 before prod 85
+Joint 542 {'nodes': 1931479, 'expand': 1555253, 'reuse': 634356, 'local': 606644, 'cross': 62297, 'other': 1629, 'reveal': 30819, 'different': 32365, 'refill': 6198, 'checked': 63926, 'interrupted': 0, 'cold_nodes': 1062649, 'hyp_to_known': 10778, 'first_hold': 0, 'hypotheses': 724911}
+unique seeds 128 results {'Exhausted': 183, 'SurvDugAll': 231, 'ProvedFalse': 128} zero node hits 18 peak failed table 108654
+mean stop 115.3046875 before prod 85
+Aligned Stock earlier/tie/later 5 123 0 delta -0.0390625
+changes [('9889310623372942315', -1), ('6949455239381193847', -1), ('7407181216355707312', -1), ('3156688536469796745', -1), ('682929733777406922', -1)]
+Stock Physics earlier/tie/later 3 125 0 delta -0.03125
+changes [('10713916042382897726', -2), ('14465012372822619038', -1), ('7768505910795601514', -1)]
+Joint Aligned earlier/tie/later 1 127 0 delta -0.0078125
+changes [('13822236283531233002', -1)]
+target 161
+Physics 555 {'nodes': 2429272, 'expand': 1594662, 'reuse': 1755490, 'local': 755707, 'cross': 0, 'other': 0, 'reveal': 0, 'different': 0, 'refill': 0, 'checked': 0, 'interrupted': 0, 'cold_nodes': 0, 'hyp_to_known': 0, 'first_hold': 0, 'hypotheses': 949554}
+unique seeds 128 results {'Exhausted': 232, 'SurvDugAll': 194, 'ProvedFalse': 128, 'SurvOther': 1} zero node hits 0 peak failed table 8190
+mean stop 118.375 before prod 71
+Stock 553 {'nodes': 2358406, 'expand': 1733581, 'reuse': 1444753, 'local': 720105, 'cross': 105548, 'other': 0, 'reveal': 0, 'different': 0, 'refill': 10896, 'checked': 105548, 'interrupted': 0, 'cold_nodes': 408607, 'hyp_to_known': 0, 'first_hold': 0, 'hypotheses': 860414}
+unique seeds 128 results {'Exhausted': 226, 'SurvDugAll': 198, 'ProvedFalse': 128, 'SurvOther': 1} zero node hits 0 peak failed table 84729
+mean stop 118.359375 before prod 72
+Aligned 546 {'nodes': 2164199, 'expand': 2010523, 'reuse': 1106492, 'local': 682118, 'cross': 74614, 'other': 0, 'reveal': 29831, 'different': 29831, 'refill': 10262, 'checked': 74614, 'interrupted': 0, 'cold_nodes': 1157758, 'hyp_to_known': 9909, 'first_hold': 0, 'hypotheses': 894490}
+unique seeds 128 results {'Exhausted': 215, 'SurvDugAll': 202, 'ProvedFalse': 128, 'SurvOther': 1} zero node hits 14 peak failed table 80655
+mean stop 118.3046875 before prod 77
+Joint 546 {'nodes': 2164199, 'expand': 2007266, 'reuse': 1109749, 'local': 682118, 'cross': 74614, 'other': 0, 'reveal': 29831, 'different': 29831, 'refill': 10262, 'checked': 74614, 'interrupted': 0, 'cold_nodes': 1157758, 'hyp_to_known': 9909, 'first_hold': 0, 'hypotheses': 894490}
+unique seeds 128 results {'Exhausted': 215, 'SurvDugAll': 202, 'ProvedFalse': 128, 'SurvOther': 1} zero node hits 14 peak failed table 121399
+mean stop 118.3046875 before prod 77
+Aligned Stock earlier/tie/later 7 121 0 delta -0.0546875
+changes [('3733655111537621493', -1), ('16893349118271332881', -1), ('15538968369965689069', -1), ('8172103447684889881', -1), ('3772711330190198400', -1), ('1496562017852085402', -1), ('3156688536469796745', -1)]
+Stock Physics earlier/tie/later 2 126 0 delta -0.015625
+changes [('6667015077585661036', -1), ('682929733777406922', -1)]
+Joint Aligned earlier/tie/later 0 128 0 delta 0
+changes []
+target 0
+Stock 1018 {'nodes': 723200, 'expand': 396827, 'reuse': 315765, 'local': 205599, 'cross': 48563, 'other': 0, 'reveal': 0, 'different': 0, 'refill': 1, 'checked': 48563, 'interrupted': 0, 'cold_nodes': 103256, 'hyp_to_known': 0, 'first_hold': 0, 'hypotheses': 188839}
+unique seeds 128 results {'SurvDugAll': 1000, 'Exhausted': 18} zero node hits 0 peak failed table 83416
+Aligned 1018 {'nodes': 552902, 'expand': 417886, 'reuse': 181880, 'local': 162675, 'cross': 12286, 'other': 0, 'reveal': 6278, 'different': 6278, 'refill': 53, 'checked': 12286, 'interrupted': 0, 'cold_nodes': 302249, 'hyp_to_known': 1627, 'first_hold': 0, 'hypotheses': 191348}
+unique seeds 128 results {'SurvDugAll': 1001, 'Exhausted': 17} zero node hits 0 peak failed table 82558
