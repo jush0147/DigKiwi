@@ -291,3 +291,7 @@ required-features = ["pivotal-study", "block-stacker", "zero-profile"]
 [[example]]
 name = "tail_split"
 required-features = ["split-study", "convert-study"]
+
+[[example]]
+name = "restart_trails"
+required-features = ["split-study", "convert-study"]
