@@ -1,0 +1,8 @@
+commit ca7b129bec721fb8e022619830d048d9188b6933
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run CLEAN=1 "$BIN/exit_value" log "$DATA/clean-13.log" "$NET" 16 2000000 2013 | tee "$OUT/log.txt"
+seconds 1508
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6973P-C
+CPU(s) scaling MHz:                      158%

@@ -1,0 +1,7 @@
+commit ca7b129bec721fb8e022619830d048d9188b6933
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run CLEAN=1 "$BIN/exit_value" log "$DATA/clean-9.log" "$NET" 16 2000000 2009 | tee "$OUT/log.txt"
+seconds 2412
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
