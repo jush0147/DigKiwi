@@ -1,7 +1,7 @@
 // Offline test host ONLY. The live-facing adapter does not import this module.
 // Build independent, post-lock snapshots from the released simulator's observations.
 import { execFileSync } from 'node:child_process'
-import { binary } from './engine.mjs'
+import { binary, player } from './engine.mjs'
 import { cells, plan } from './physics.mjs'
 import assert from 'node:assert/strict'
 
@@ -21,7 +21,7 @@ export function snapshot(o) {
   }
 }
 export function fixture(strategy = 'flux', openingOnly = false) {
-  const args = ['--strategy', strategy, '--uniform', '--seed', '15818451016100473251', '--trace']
+  const args = [...player(strategy), '--uniform', '--seed', '15818451016100473251', '--trace']
   if (openingOnly) args.push('--limit', '1')
   const records = execFileSync(binary('play'), args, {
     encoding: 'utf8',

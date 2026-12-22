@@ -2,7 +2,7 @@
 // Only the simulator receives an opening identifier. Never import this in live play.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { binary, observation } from './engine.mjs'
+import { binary, observation, player } from './engine.mjs'
 import { plan, predict } from './physics.mjs'
 
 export const pairedOpening = '8927141098130747419'
@@ -16,6 +16,8 @@ export const examples = [
   ['convert', '16635777308647422653', 167, 781, 95, '3c404994e5b0f88f'],
   ['convert', '736921201940953599', 167, 782, 95, '9a0cc6db1fea0985'],
   ['wide_v2', '3674775034044664793', 184, 840, 85, 'e9ae2961534ea05f'],
+  // From this branch's simulator, not from the published table.
+  ['wide_v2_48', pairedOpening, 183, 842, 87, 'c6b5d1c3a95671e9'],
 ]
 
 // Same key encoding and per-turn newline as paired_eval_3p.rs.
@@ -39,7 +41,7 @@ export function pairedTrace(strategy, seed = pairedOpening) {
   const row = examples.find((r) => r[0] === strategy && r[1] === seed)
   assert(row, 'missing paired reference')
   const [, , pieces, keys, digs, digest] = row
-  const turns = execFileSync(binary('play'), ['--strategy', strategy, '--seed', seed, '--trace'], {
+  const turns = execFileSync(binary('play'), [...player(strategy), '--seed', seed, '--trace'], {
     windowsHide: true,
     encoding: 'utf8',
     maxBuffer: 4 * 1024 * 1024,
@@ -53,7 +55,7 @@ export function pairedTrace(strategy, seed = pairedOpening) {
     limit: null,
     source: 'reject',
     seed,
-    strategy,
+    strategy: player(strategy)[1],
     status: 'finish',
     cleared: 100,
     pieces,

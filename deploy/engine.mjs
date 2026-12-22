@@ -1,13 +1,21 @@
 import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
 import { resolve } from 'node:path'
+import { availableParallelism } from 'node:os'
 import assert from 'node:assert/strict'
 
 export const root = resolve(import.meta.dirname, '..')
 export const binary = (name) =>
   resolve(root, 'target/release/digkiwi-' + name + (process.platform === 'win32' ? '.exe' : ''))
 export const defaultStrategy = 'wide_v2'
-export const strategies = [defaultStrategy, 'convert', 'flux', 'kite', 'tilt', 'wide', 'pivot', 'bc4']
+export const strategies = [defaultStrategy, 'wide_v2_48', 'convert', 'flux', 'kite', 'tilt', 'wide', 'pivot', 'bc4']
+// V2 Wide with four times as many sampled futures. Threads change the time, never a move.
+// Two are left for the browser and the console.
+const threads = Math.min(8, Math.max(1, availableParallelism() - 2))
+export const player = (strategy) =>
+  strategy === 'wide_v2_48'
+    ? ['--strategy', 'wide_v2', '--samples', '4', '--threads', String(threads)]
+    : ['--strategy', strategy]
 const piece = (v) => typeof v === 'string' && /^[IJLOSTZ]$/.test(v)
 const int = (v, max, min = 0) => Number.isInteger(v) && v >= min && v <= max
 export function observation(o) {
@@ -34,7 +42,7 @@ export function observation(o) {
 }
 export function engine(strategy, bound = null) {
   assert(strategies.includes(strategy) && (bound === null || int(bound, 65535, 1)))
-  const args = ['--strategy', strategy]
+  const args = player(strategy)
   if (bound !== null) args.push('--bound', String(bound))
   // No host environment, browser, simulator path or credentials in the child configuration.
   const env = process.platform === 'win32' ? { SystemRoot: process.env.SystemRoot } : {}

@@ -20,6 +20,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24.15.0
+      - name: Keep every test offline
+        shell: pwsh
+        run: Add-Content "$env:SystemRoot/System32/drivers/etc/hosts" "`n127.0.0.1 jstris.jezevec10.com"
       - name: Build
         shell: pwsh
         run: |
@@ -36,8 +39,32 @@ jobs:
           Get-FileHash out/target/release/*.exe | Format-Table -AutoSize Hash, Path
       - name: Try it
         run: node out/research/parallel/laptop.mjs 1
+      - name: Console packages
+        run: npm --prefix deploy ci --ignore-scripts --no-audit --no-fund
+      # The same tracked files as deploy/package-windows.ps1, without a bundled Node.js.
+      - name: Package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $paths = git ls-files -- deploy LICENSE.txt DigKiwi.cmd support/guideline.json docs/opening.jsonl research/neon_baseline/results/15818451016100473251.jsonl.gz
+          foreach ($path in $paths) {
+            $dest = Join-Path out $path
+            New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
+            Copy-Item -LiteralPath $path -Destination $dest
+          }
+          New-Item -ItemType Directory -Force out/deploy/node_modules | Out-Null
+          foreach ($module in 'playwright-core','pngjs') { Copy-Item "deploy/node_modules/$module" "out/deploy/node_modules/$module" -Recurse }
       - uses: actions/upload-artifact@v4
         with:
           name: digkiwi-windows
           path: out
           if-no-files-found: error
+      - name: Browser speed, 12 and 48 futures
+        run: |
+          node deploy/speed-check.mjs 4 wide_v2 --paired
+          node deploy/speed-check.mjs 4 wide_v2_48 --paired
+      - name: Console tests
+        shell: bash
+        run: node --test --test-concurrency=2 'deploy/*.test.mjs'
+      - name: Rust tests
+        run: cargo test --locked --release -p blockfish --features convert-study,block-stacker --lib --test pivotal --test convert

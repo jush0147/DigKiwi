@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { chromium } from 'playwright-core'
 import { controller } from './keyboard.mjs'
 import { race } from './controller.mjs'
-import { engine, binary, strategies } from './engine.mjs'
+import { engine, binary, player, strategies } from './engine.mjs'
 import { move, spawn, cells, drop, afterHold } from './physics.mjs'
 import { pairedTrace } from './v2-fixture.mjs'
 import { palette, readSpawn } from './vision.mjs'
@@ -36,8 +36,7 @@ const turns = paired
   : execFileSync(
       binary('play'),
       [
-        '--strategy',
-        strategy,
+        ...player(strategy),
         '--uniform',
         '--seed',
         '15818451016100473251',
