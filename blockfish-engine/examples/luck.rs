@@ -171,6 +171,24 @@ fn main() {
     if a[0] == "check" {
         return check(&rules);
     }
+    if a[0] == "heights" {
+        let mut engine = Engine::new(a[1].parse().unwrap()).unwrap();
+        let mut count = [0; 21];
+        for seed in 1..=a[2].parse().unwrap() {
+            let mut st = Stacker::new(rules.clone(), Config::jstris_100l(Some(seed)));
+            let (mut dug, mut locks) = (0, 0);
+            while dug < 100 {
+                let o = observe(&st, dug, locks);
+                count[o.rows.iter().filter(|&&r| r != 0).count() - o.garbage_rows as usize] += 1;
+                let Decision::Play { mut inputs, .. } = engine.decide(&o, None).unwrap() else { break };
+                inputs.pop();
+                st.run(inputs);
+                dug += st.hard_drop().1 as u16;
+                locks += 1;
+            }
+        }
+        return println!("ordinary rows above the garbage at each spawn: {:?}", count);
+    }
     let mut engine = Engine::new(a[1].parse().unwrap()).unwrap();
     let base: u64 = a[2].parse().unwrap();
     if a[0] == "trace" {
