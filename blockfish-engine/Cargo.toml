@@ -48,6 +48,7 @@ tail-study = ["slack-study"]
 tail-train = ["tail-study"]
 pivotal-study = ["tail-study"]
 convert-study = ["pivotal-study"]
+exit-study = ["convert-study"]
 pivotal-audit = ["pivotal-study"]
 research-tools = ["block-stacker"]
 flux = ["decision", "block-stacker", "zero-profile"]
@@ -287,3 +288,7 @@ required-features = ["pivotal-audit"]
 [[example]]
 name = "paired_eval_4p"
 required-features = ["pivotal-study", "block-stacker", "zero-profile"]
+
+[[example]]
+name = "exit_value"
+required-features = ["exit-study"]

@@ -1015,3 +1015,5 @@ mod tests {
 
 #[cfg(feature = "decision")]
 pub mod kite;
+#[cfg(feature = "exit-study")]
+pub mod exit;
