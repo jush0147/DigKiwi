@@ -1,4 +1,4 @@
-//! optimality-gap PIECES WINDOW HOLES LOCKS
+//! optimality-gap PIECES WINDOW HOLES LOCKS [BOARDS LEAF DEPTH]
 mod game;
 mod play;
 mod search;
@@ -8,6 +8,51 @@ use play::*;
 use search::*;
 use solve::*;
 
+/// Rehearse the rollout measurement of the real game where the truth is known.
+/// The player is a sampled search, the rollouts use a weaker and cheaper one.
+fn rehearse(g: &Game, s: &Solution, leaf: &Leaf, depth: usize, weak: &Leaf, boards: usize) {
+    println!("board,rank,first,second,gain,var,truth");
+    let mut parts = vec![String::new(); 16];
+    parallel(&mut parts, 1, |part, out| {
+        let mut wide = Search::new(g, leaf, depth, 12);
+        let mut cheap = Search::new(g, weak, 1, 4);
+        let mut n = 0;
+        let mut t = 0;
+        play(g, s, 500 + part as u64, boards / 16 * 7, |st, acts, rng| {
+            let pick = wide.choose(st, acts, rng);
+            t += 1;
+            if t % 7 == 0 && acts.len() > 1 {
+                let mut order: Vec<usize> = (0..acts.len()).collect();
+                order.sort_by(|&a, &b| wide.total[b].total_cmp(&wide.total[a]));
+                order.truncate(4);
+                let best = acts.iter().map(|&a| st.worth(g, s, a)).fold(f32::MIN, f32::max);
+                let runs: Vec<Vec<f64>> = order.iter().map(|&i| (0..64u64).map(|f| {
+                    let mut luck = Rng((part as u64) << 40 | (n as u64) << 8 | f);
+                    let mut think = Rng(!luck.next());
+                    let mut x = *st;
+                    let mut v = x.step(g, Some(acts[i]), &mut luck);
+                    for _ in 0..12 {
+                        let a = x.acts(g);
+                        let c = if a.is_empty() { None } else { Some(cheap.choose(&x, &a, &mut think)) };
+                        v += x.step(g, c, &mut luck);
+                    }
+                    let h = &g.holes[x.holes];
+                    v + weak.at(x.cap, x.hand, [h[0] as usize, h[1] as usize]) as f64
+                }).collect()).collect();
+                let mean = |v: &[f64]| v.iter().sum::<f64>() / v.len() as f64;
+                for (rank, r) in runs.iter().enumerate() {
+                    let d: Vec<f64> = r.iter().zip(&runs[0]).map(|(a, b)| a - b).collect();
+                    let m = mean(&d);
+                    let var = d.iter().map(|x| (x - m).powi(2)).sum::<f64>() / 63.;
+                    out[0] += &format!("{},{rank},{:.5},{:.5},{m:.5},{var:.5},{:.5}\n", part * 100000 + n, mean(&r[..32]), mean(&r[32..]), st.worth(g, s, acts[order[rank]]) - best)
+                }
+                n += 1;
+            }
+            pick
+        });
+    });
+    print!("{}", parts.concat());
+}
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let (m, k, locks) = (a[1].parse().unwrap(), a[2].parse().unwrap(), a[3].parse::<usize>().unwrap());
@@ -30,6 +75,10 @@ fn main() {
         leaves.push((format!("flux+{sd}"), l));
     }
     leaves.push(("table".into(), exact));
+    if let Some(boards) = a.get(4) {
+        let i = leaves.iter().position(|l| l.0 == a[5]).unwrap();
+        return rehearse(g, s, &leaves[i].1, a[6].parse().unwrap(), &leaves[1].1, boards.parse().unwrap());
+    }
     println!("leaf,depth,worlds,beam,clip,loss_percent,se,rate,resets");
     let mut jobs = vec![];
     for (name, l) in &leaves {

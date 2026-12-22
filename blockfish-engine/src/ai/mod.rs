@@ -17,6 +17,8 @@ mod flux;
 pub use flux::kite;
 #[cfg(feature = "exit-study")]
 pub use flux::exit;
+#[cfg(feature = "exit-study")]
+pub(crate) use flux::Move;
 pub use fast::landing::LandingCache;
 pub mod fast_eval;
 #[cfg(feature = "zero-profile")]

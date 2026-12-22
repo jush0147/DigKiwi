@@ -188,13 +188,15 @@ pub struct Planner {
     /// Leaves whose next, unseen piece is averaged over the bag. Zero trusts the leaf.
     pub chance: usize,
     ends: Vec<(Pos, u8)>,
+    /// First locks of the last averaged search, cheapest first. Diagnostics only.
+    ranked: Vec<(f32, Move)>,
 }
 type Plan = (f32, Root, Vec<Leaf>);
 impl Planner {
     pub fn new(width: usize, chance: usize) -> Self {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
-        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, ends: vec![] }
+        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, ends: vec![], ranked: vec![] }
     }
     /// In rows: a board's cost under Flux plus the learned correction.
     fn value(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -337,12 +339,15 @@ impl Planner {
         let n = bag.count_ones() as f32;
         let set = |p: &usize| bag >> p & 1 != 0;
         let mut top: Option<(f32, usize)> = None;
+        self.ranked.clear();
         for i in (0..plans.len()).filter(|i| seen >> i & 1 != 0) {
             let v = (0..7).filter(set).map(|p| plans[i][p].0).sum::<f32>() / n;
+            self.ranked.push((v, self.roots[i].mv));
             if top.map_or(true, |t| v < t.0) {
                 top = Some((v, i))
             }
         }
+        self.ranked.sort_by(|x, y| x.0.total_cmp(&y.0));
         let (v, i) = top?;
         let leaves = (0..7).filter(set).map(|p| plans[i][p]).filter(|x| x.0 < 20.).map(|x| x.1).collect();
         Some((v, self.roots[i], leaves))
@@ -403,8 +408,12 @@ fn merge(src: &[Pos], dst: &mut Vec<Pos>, table: &mut [u64], width: usize) {
 }
 
 /// An endless race under the audited refill and draw rules.
+#[derive(Clone)]
 pub struct Race {
     rng: u64,
+    /// A separate stream for holes keeps paired futures aligned.
+    hole_rng: Option<u64>,
+    locks: u64,
     cap: u64,
     q: Vec<u8>,
     bag: u8,
@@ -412,7 +421,7 @@ pub struct Race {
 }
 impl Race {
     pub fn new(seed: u64) -> Self {
-        let mut r = Self { rng: seed, cap: 0, q: vec![], bag: 127, holes: vec![] };
+        let mut r = Self { rng: seed, hole_rng: None, locks: 0, cap: 0, q: vec![], bag: 127, holes: vec![] };
         r.reset();
         r
     }
@@ -443,11 +452,19 @@ impl Race {
         }
     }
     fn garbage(&mut self, rows: usize) {
+        let main = self.rng;
+        if let Some(x) = self.hole_rng {
+            self.rng = x
+        }
         while self.holes.len() < rows {
             let x = 1 << ((self.roll(18) + 1) / 2);
             if self.holes.last() != Some(&x) {
                 self.holes.push(x)
             }
+        }
+        if self.hole_rng.is_some() {
+            self.hole_rng = Some(self.rng);
+            self.rng = main
         }
     }
     fn plan(&self, p: &mut Planner, net: &Net, pace: f32) -> Option<Plan> {
@@ -460,6 +477,7 @@ impl Race {
         p.plan(net, self.cap, &self.q, self.bag, &self.holes, pace)
     }
     fn lock(&mut self, r: &Root) {
+        self.locks += 1;
         self.cap = r.cap;
         self.q[0] = r.hand;
         self.q.remove(1);
@@ -547,4 +565,129 @@ pub fn train(net: &Net, pace: &AtomicU32, seed: u64, locks: u64, width: usize, c
         }
     }
     t
+}
+
+impl Race {
+    /// The same public view the full engine gets, far from either end.
+    fn observe(&self) -> crate::decision::Observation {
+        let name = |p: u8| crate::ai::fast::idx_to_color(p as usize).as_char();
+        let g = self.holes.len();
+        let mut rows = [0u16; 20];
+        for (d, h) in self.holes.iter().enumerate() {
+            rows[g - 1 - d] = (ROW & !h) as u16
+        }
+        for y in 0..6 {
+            rows[g + y] = (self.cap >> (10 * y) & ROW) as u16
+        }
+        crate::decision::Observation {
+            current: name(self.q[1]),
+            next: std::array::from_fn(|i| name(self.q[i + 2])),
+            hold: Some(name(self.q[0])),
+            garbage_rows: g as u16,
+            remaining: 60,
+            locked: 42 + (self.locks % 7) as u16,
+            rows,
+        }
+    }
+    fn result(&self, geom: &Search, mv: Move) -> Root {
+        let (piece, hand) = if mv.swap { (self.q[0], self.q[1]) } else { (self.q[1], self.q[0]) };
+        assert_eq!(piece, mv.piece);
+        let shape = &geom.shapes[piece as usize];
+        let i = (mv.pos + 10) as u32;
+        let (form, bits) = shape.forms.iter().zip(shape.landings(self.cap, self.holes[0])).find(|x| x.0.rot == mv.rot).unwrap();
+        assert!(bits >> i & 1 != 0);
+        let dig = i < 10;
+        let placed = if dig { self.cap | (form.mask >> 10) << i } else { self.cap | form.mask << (i - 10) };
+        let cap = sift(placed);
+        Root { cap, hand, dig, lines: dig || cap != placed, mv }
+    }
+}
+/// How much better another first lock would have been, on boards V2 Wide reaches.
+/// One row per board and candidate: means of both halves of the paired futures.
+pub struct Trial {
+    pub board: u64,
+    pub rank: usize,
+    pub halves: [f64; 2],
+    /// Mean and variance of the paired difference to the lock V2 Wide prefers.
+    pub gain: f64,
+    pub var: f64,
+}
+pub struct Plan2 {
+    pub boards: u64,
+    pub futures: usize,
+    pub locks: usize,
+    pub candidates: usize,
+    pub width: usize,
+    /// Audit the learned shallow player instead, as a control.
+    pub shallow: bool,
+}
+pub fn regret(net: &Net, seed: u64, x: &Plan2) -> (Vec<Trial>, Tally) {
+    let mut engine = crate::decision::Engine::new(crate::decision::Strategy::WideV2).unwrap();
+    let mut p = Planner::new(x.width, x.width);
+    let mut race = Race::new(seed);
+    let mut out = vec![];
+    let mut t = Tally { locks: 0, digs: 0, resets: 0 };
+    let mut wait = 60;
+    let mut board = 0;
+    while board < x.boards {
+        let order: Vec<Move> = if x.shallow {
+            race.plan(&mut p, net, 0.525).unwrap();
+            p.ranked.iter().map(|x| x.1).collect()
+        } else {
+            engine.decide(&race.observe(), None).unwrap();
+            engine.ranked().to_vec()
+        };
+        let ranked: Vec<Root> = order.iter().take(x.candidates).map(|&m| race.result(&p.geom, m)).collect();
+        if wait == 0 && ranked.len() > 1 {
+            let mut runs = vec![vec![0f64; x.futures]; ranked.len()];
+            for f in 0..x.futures {
+                let s = seed.wrapping_mul(0xd1342543de82ef95) ^ (board << 20 | f as u64).wrapping_mul(0x9fb21c651e98df25);
+                for (r, run) in ranked.iter().zip(&mut runs) {
+                    let mut sim = Race { rng: s, hole_rng: Some(!s), ..race.clone() };
+                    let mut v = r.dig as u8 as f64;
+                    sim.lock(r);
+                    let mut left = x.locks;
+                    run[f] = loop {
+                        match sim.plan(&mut p, net, 0.525) {
+                            None => break v - 20.,
+                            Some((cost, ..)) if left == 0 => break v - cost as f64,
+                            Some((_, r, _)) => {
+                                v += r.dig as u8 as f64;
+                                sim.lock(&r);
+                                left -= 1
+                            }
+                        }
+                    };
+                }
+            }
+            let half = x.futures / 2;
+            for (rank, run) in runs.iter().enumerate() {
+                let d: Vec<f64> = run.iter().zip(&runs[0]).map(|(a, b)| a - b).collect();
+                let gain = d.iter().sum::<f64>() / d.len() as f64;
+                let mean = |v: &[f64]| v.iter().sum::<f64>() / v.len() as f64;
+                out.push(Trial {
+                    board: seed << 32 | board,
+                    rank,
+                    halves: [mean(&run[..half]), mean(&run[half..])],
+                    gain,
+                    var: d.iter().map(|x| (x - gain).powi(2)).sum::<f64>() / (d.len() - 1) as f64,
+                })
+            }
+            board += 1;
+            wait = 5 + race.roll(5) as u64;
+        }
+        wait = u64::saturating_sub(wait, 1);
+        t.locks += 1;
+        match ranked.first() {
+            Some(r) => {
+                t.digs += r.dig as u64;
+                race.lock(r)
+            }
+            None => {
+                t.resets += 1;
+                race.reset()
+            }
+        }
+    }
+    (out, t)
 }

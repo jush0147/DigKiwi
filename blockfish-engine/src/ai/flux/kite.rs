@@ -169,6 +169,9 @@ impl Scratch {
 pub struct Pilot {
     #[cfg(feature = "exit-study")]
     solo: Option<super::exit::Planner>,
+    /// First locks of the last sampled vote, best first. Diagnostics only.
+    #[cfg(feature = "exit-study")]
+    pub(crate) ranked: Vec<Move>,
     flux: Search,
     fst: FastShapeTable,
     work: Scratch,
@@ -186,6 +189,8 @@ impl Pilot {
         Self {
             #[cfg(feature = "exit-study")]
             solo: None,
+            #[cfg(feature = "exit-study")]
+            ranked: vec![],
             flux: Search::new(&fst),
             fst,
             tilted,
@@ -609,6 +614,10 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        #[cfg(feature = "exit-study")]
+        {
+            self.ranked = order.iter().map(|x| first[x.1]).collect();
+        }
         #[cfg(feature = "slack-study")]
         if matches!(
             self.study,

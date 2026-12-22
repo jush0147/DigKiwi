@@ -22,7 +22,7 @@ struct Shape {
     rot: u8,
 }
 #[derive(Default, Clone, Copy, PartialEq, Eq)]
-struct Move {
+pub(crate) struct Move {
     pos: i8,
     rot: u8,
     piece: u8,

@@ -353,6 +353,11 @@ impl Engine {
         }
     }
 
+    #[cfg(feature = "exit-study")]
+    pub(crate) fn ranked(&self) -> &[crate::ai::Move] {
+        self.pilot.as_ref().map_or(&[], |p| &p.ranked)
+    }
+
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
     pub fn allocation(&self) -> [i32; 8] {

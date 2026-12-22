@@ -11,6 +11,9 @@ fn slot(cap: usize, hand: usize, h: [usize; 2]) -> usize {
     ((cap * P + hand) * (W + 1) + h[0]) * (W + 1) + h[1]
 }
 impl Leaf {
+    pub fn at(&self, cap: usize, hand: usize, h: [usize; 2]) -> f32 {
+        self.0[slot(cap, hand, h)]
+    }
     /// Fill in unknown holes by averaging the known ones.
     fn close(mut v: Vec<f32>, g: &Game) -> Self {
         for cap in 0..g.caps.len() {
@@ -146,10 +149,12 @@ pub struct Search<'a> {
     /// Kite stops counting regret beyond this many rows.
     pub clip: f32,
     table: Vec<u32>,
+    /// Score of every first lock in the last decision.
+    pub total: Vec<f32>,
 }
 impl<'a> Search<'a> {
     pub fn new(g: &'a Game, leaf: &'a Leaf, depth: usize, worlds: usize) -> Self {
-        Self { g, leaf, depth, worlds, beam: 256, clip: f32::MAX, table: vec![0; g.caps.len() * P * 16] }
+        Self { g, leaf, depth, worlds, beam: 256, clip: f32::MAX, table: vec![0; g.caps.len() * P * 16], total: vec![] }
     }
     fn value(&self, x: &Node, holes: &[u8]) -> f32 {
         let h = |i: usize| holes.get(x.digs as usize + i).map_or(NONE, |&h| h as usize);
@@ -193,6 +198,7 @@ impl<'a> Search<'a> {
     }
     pub fn choose(&mut self, st: &State, acts: &[Act], rng: &mut Rng) -> Act {
         if acts.len() == 1 {
+            self.total = vec![0.];
             return acts[0];
         }
         let g = self.g;
@@ -251,6 +257,7 @@ impl<'a> Search<'a> {
             }
         }
         let i = (0..acts.len()).max_by(|&a, &b| total[a].total_cmp(&total[b])).unwrap();
+        self.total = total;
         acts[i]
     }
 }
