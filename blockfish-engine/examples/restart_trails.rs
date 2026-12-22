@@ -104,7 +104,8 @@ fn plain(seed: u64, games: usize) {
         while x.active() && x.locks < 400 {
             for (p, target) in proof.iter_mut().zip([159, 161]) {
                 if *p == 0 && x.locks < target {
-                    if let Decision::Stop { .. } = engine.decide(&x.observe(), Some(Bound { target })).unwrap() {
+                    let obs = x.observe();
+                    if (Bound { target }).upper(&obs).unwrap() < obs.remaining {
                         *p = x.locks
                     }
                 } else if *p == 0 {
