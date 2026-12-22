@@ -341,3 +341,7 @@ required-features = ["exit-study"]
 [[example]]
 name = "autopsy"
 required-features = ["exit-study", "v2-eval-study"]
+
+[[example]]
+name = "leaf"
+required-features = ["exit-study", "v2-eval-study"]
