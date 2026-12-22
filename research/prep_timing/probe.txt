@@ -1,0 +1,18 @@
+0
+50
+match {'id': 'dev-fresh.27.148', 'holes': '76318', 'pile': [889, 769, 512, 0, 0], 'tape': 'OIZSJLS', 'q': 'IJLOTZ', 'remaining': 19, 'actual': [895, 775, 512, 0, 0, 0, 0, 0, 0], 'carry': 'I'} {'id': 'dev-fresh.27.148', 'g': 5, 'all': 229, 'den': 480, 'single': 187, 'minimum': 3, 'a': 'Hlll!', 'slots': '124', 'positive': 125, 'gaps': 0}
+100
+150
+200
+250
+300
+match {'id': 'dev-fresh.52.98', 'holes': '26945', 'pile': [8, 0, 0, 0, 0], 'tape': 'LOJSTIZ', 'q': 'IJLOSTZ', 'remaining': 49, 'actual': [11, 3, 0, 0, 0, 0, 0, 0, 0], 'carry': 'L'} {'id': 'dev-fresh.52.98', 'g': 5, 'all': 543, 'den': 672, 'single': 521, 'minimum': 3, 'a': 'llll!', 'slots': '124', 'positive': 517, 'gaps': 131}
+350
+match {'id': 'dev-fresh.52.98', 'holes': '25948', 'pile': [8, 0, 0, 0, 0], 'tape': 'LOJSTIZ', 'q': 'IJLOSTZ', 'remaining': 49, 'actual': [11, 3, 0, 0, 0, 0, 0, 0, 0], 'carry': 'L'} {'id': 'dev-fresh.52.98', 'g': 5, 'all': 367, 'den': 672, 'single': 283, 'minimum': 3, 'a': 'llll!', 'slots': '145', 'positive': 202, 'gaps': 45}
+400
+450
+match {'id': 'dev-fresh.52.98', 'holes': '26947', 'pile': [8, 0, 0, 0, 0], 'tape': 'LOJSTIZ', 'q': 'IJLOSTZ', 'remaining': 49, 'actual': [11, 3, 0, 0, 0, 0, 0, 0, 0], 'carry': 'L'} {'id': 'dev-fresh.52.98', 'g': 5, 'all': 637, 'den': 672, 'single': 575, 'minimum': 3, 'a': 'llll!', 'slots': '045', 'positive': 682, 'gaps': 105}
+500
+550
+600
+match {'id': 'trial-fresh.25.133', 'holes': '59749', 'pile': [463, 4, 0, 0, 0], 'tape': 'TOLSJZI', 'q': 'IJLOSTZ', 'remaining': 26, 'actual': [463, 7, 3, 0, 0, 0, 0, 0, 0], 'carry': 'T'} {'id': 'trial-fresh.25.133', 'g': 5, 'all': 358, 'den': 714, 'single': 306, 'minimum': 3, 'a': 'llll!', 'slots': '034', 'positive': 286, 'gaps': 0}

@@ -1,0 +1,1 @@
+148 locks, dug 81, remaining 19, top-down [7, 6, 3, 1, 8], pile [889, 769, 512, 0, 0, 0, 0, 0, 0], O I ZSJLS

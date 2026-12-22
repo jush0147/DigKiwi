@@ -1,0 +1,5 @@
+roots 461 comparisons 2773825 empty 1861971 projected_keys 2272275 compared_endpoints 2681362
+roots 461 comparisons 2246539 empty 1521725 projected_keys 1838042 compared_endpoints 2235087
+roots 460 comparisons 2474972 empty 1675125 projected_keys 1997066 compared_endpoints 2383339
+roots 460 comparisons 2374677 empty 1623770 projected_keys 1975193 compared_endpoints 2272614
+total roots 1842 comparisons 9870013 empty 6682591 projected_keys 8082576 compared_endpoints 9572402

@@ -1,0 +1,7 @@
+garbage=3 states=135 low_endpoints=24 dig=[([(0, 9), (1, 8), (1, 9), (2, 9)], "rrrr<r! (1,1)")]
+garbage=4 states=135 low_endpoints=24 dig=[([(0, 9), (1, 8), (1, 9), (2, 9)], "rrrr<r! (1,1)")]
+garbage=5 states=135 low_endpoints=24 dig=[([(0, 9), (1, 8), (1, 9), (2, 9)], "rrrr<r! (1,1)")]
+garbage=6 states=135 low_endpoints=24 dig=[([(0, 9), (1, 8), (1, 9), (2, 9)], "rrrr<r! (1,1)")]
+garbage=7 states=101 low_endpoints=24 dig=[([(0, 9), (1, 8), (1, 9), (2, 9)], "rrrr<r! (1,1)")]
+garbage=8 states=101 low_endpoints=24 dig=[([(0, 9), (1, 8), (1, 9), (2, 9)], "rr<rr! (1,1)")]
+garbage=9 states=40 low_endpoints=18 dig=[]

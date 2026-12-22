@@ -1,0 +1,8 @@
+I open 34 reached valid zero-level poses 24576 support witnesses by rotation {0: 1023}
+J open 34 reached valid zero-level poses 19200 support witnesses by rotation {0: 1023}
+L open 34 reached valid zero-level poses 19200 support witnesses by rotation {0: 1023}
+O open 36 reached valid zero-level poses 36864 support witnesses by rotation {0: 1023}
+S open 34 reached valid zero-level poses 19456 support witnesses by rotation {0: 1022, 2: 1}
+T open 34 reached valid zero-level poses 21504 support witnesses by rotation {0: 1023}
+Z open 34 reached valid zero-level poses 19456 support witnesses by rotation {2: 1, 0: 1022}
+I 180 bridge 1023

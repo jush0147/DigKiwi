@@ -1,0 +1,53 @@
+pile (883, 33) holes 7145 known LSIJZTO fix None None
+grounded after trigger 50
+slot -1 classes 0 cells 0 weight 0
+slot 0 classes 0 cells 0 weight 0
+slot 1 classes 2 cells 27 weight 50
+  triggers [((895, 57), 'L')]
+  types [('LJZIT', 0), ('LJZTI', 0)]
+  I 013678
+  J 01678
+  L 13678
+  O -
+  S 178
+  T 01678
+  Z 067
+slot 2 classes 0 cells 0 weight 0
+slot 3 classes 0 cells 0 weight 0
+slot 4 classes 0 cells 0 weight 0
+pile (1022, 256) holes 0169 known OTIJZSL fix 5 T
+grounded after trigger 42
+slot -1 classes 0 cells 0 weight 0
+slot 0 classes 2 cells 1 weight 2
+  triggers [((1022, 264, 24, 8), 'O')]
+  types [('OIJZL', 0), ('OIZJL', 0)]
+  T 5
+slot 1 classes 3 cells 1 weight 2
+  triggers [((1022, 264, 24, 8), 'O'), ((1022, 280, 24), 'T')]
+  types [('IJZTL', 0), ('IOJZL', 0), ('IOZJL', 0)]
+  T 5
+slot 2 classes 1 cells 1 weight 2
+  triggers [((1022, 264, 24, 8), 'O')]
+  types [('IJOZL', 0)]
+  T 5
+slot 3 classes 3 cells 1 weight 2
+  triggers [((1022, 264, 24, 8), 'O'), ((1022, 280, 24), 'T')]
+  types [('IJZOL', 0), ('IJZSL', 0), ('ITZSL', 0)]
+  T 5
+slot 4 classes 0 cells 0 weight 0
+geometric possibilities [0, 1, 2, 3]
+pile (1022, 256) holes 0169 known OTIJZSL fix 5 T
+grounded after trigger 42
+restrict to ((1022, 280, 24), 'T')
+slot -1 classes 0 cells 0 weight 0
+slot 0 classes 0 cells 0 weight 0
+slot 1 classes 1 cells 1 weight 2
+  triggers [((1022, 280, 24), 'T')]
+  types [('IJZTL', 0)]
+  T 5
+slot 2 classes 0 cells 0 weight 0
+slot 3 classes 1 cells 1 weight 2
+  triggers [((1022, 280, 24), 'T')]
+  types [('ITZSL', 0)]
+  T 5
+slot 4 classes 0 cells 0 weight 0

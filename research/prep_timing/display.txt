@@ -1,0 +1,9 @@
+l! S cleared=0 dug=0 G=9 cap=[895, 57, 0, 0, 0, 0, 0, 0, 0]
+Hrrr<! L cleared=2 dug=1 G=8 cap=[249, 0, 0, 0, 0, 0, 0, 0, 0]
+Available dig I {[251, 2, 2, 0, 0, 0, 0, 0, 0]: "lll<!"}
+Available dig J {[251, 6, 0, 0, 0, 0, 0, 0, 0]: "lll>!"}
+rrrr<r! J cleared=0 dug=0 G=9 cap=[1017, 512, 512, 0, 0, 0, 0, 0, 0]
+ll<! Z cleared=2 dug=1 G=8 cap=[516, 512, 0, 0, 0, 0, 0, 0, 0]
+<! T cleared=1 dug=1 G=7 cap=[540, 528, 0, 0, 0, 0, 0, 0, 0]
+H>! I cleared=1 dug=1 G=6 cap=[572, 560, 32, 0, 0, 0, 0, 0, 0]
+lll<l! I cleared=1 dug=1 G=5 cap=[573, 561, 33, 0, 0, 0, 0, 0, 0]

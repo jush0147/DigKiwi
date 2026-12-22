@@ -1,0 +1,147 @@
+triggers 30736 pass old 271
+g 0 N 784 old 67
+none nonzero 52 mean 0.02570334 full 0 diff 200
+all nonzero 207 mean 0.11388023 full 4 diff 0
+late nonzero 63 mean 0.03724777 full 0 diff 185
+early nonzero 207 mean 0.11301008 full 4 diff 5
+ends nonzero 153 mean 0.0844755 full 3 diff 97
+forced nonzero 157 mean 0.08210509 full 2 diff 95
+wait nonzero 157 mean 0.08210509 full 2 diff 95
+maxdig nonzero 149 mean 0.07735074 full 1 diff 109
+zero nonzero 173 mean 0.09840135 full 3 diff 49
+clear nonzero 128 mean 0.06673499 full 2 diff 130
+no_refill nonzero 183 mean 0.09951084 full 4 diff 55
+no_voluntary nonzero 196 mean 0.10606583 full 4 diff 37
+single nonzero 207 mean 0.11330378 full 4 diff 10
+oracle_r nonzero 207 mean 0.11388023 full 4 diff 0
+blind nonzero 207 mean 0.11171023 full 4 diff 19
+hole nonzero 207 mean 0.11374964 full 4 diff 5
+piece nonzero 207 mean 0.11191219 full 4 diff 18
+actual nonzero 183 mean 0.10335899 full 4 diff 58
+actual_late nonzero 52 mean 0.03266593 full 0 diff 191
+actual_wait nonzero 132 mean 0.07166808 full 2 diff 123
+actual_no_vol nonzero 173 mean 0.0943917 full 4 diff 85
+actual_no_refill nonzero 163 mean 0.08942104 full 4 diff 96
+old_all nonzero 65 mean 0.04677488 full 3 diff 149
+oracle_a nonzero 207 mean 0.12472374 full 8 diff 67
+ANOVA total 784 sum 33.2806075 shares [0.8792446, 0.0380057, 0.0827498]
+ANOVA nq>1 498 sum 17.3201414 shares [0.7679688, 0.0730278, 0.1590034]
+g 3 N 200 old 36
+none nonzero 25 mean 0.04705882 full 0 diff 68
+all nonzero 72 mean 0.17996324 full 3 diff 0
+late nonzero 33 mean 0.07286765 full 0 diff 57
+early nonzero 72 mean 0.17667279 full 3 diff 3
+ends nonzero 66 mean 0.16152574 full 3 diff 15
+forced nonzero 62 mean 0.14066176 full 2 diff 24
+wait nonzero 62 mean 0.14066176 full 2 diff 24
+maxdig nonzero 62 mean 0.13386029 full 1 diff 29
+zero nonzero 57 mean 0.14667279 full 3 diff 21
+clear nonzero 54 mean 0.11766544 full 1 diff 39
+no_refill nonzero 69 mean 0.16996324 full 3 diff 9
+no_voluntary nonzero 71 mean 0.17496324 full 3 diff 5
+single nonzero 72 mean 0.17902574 full 3 diff 2
+oracle_r nonzero 72 mean 0.17996324 full 3 diff 0
+blind nonzero 72 mean 0.1765625 full 3 diff 6
+hole nonzero 72 mean 0.17996324 full 3 diff 0
+piece nonzero 72 mean 0.1765625 full 3 diff 6
+actual nonzero 65 mean 0.16154412 full 3 diff 25
+actual_late nonzero 26 mean 0.06382353 full 0 diff 62
+actual_wait nonzero 54 mean 0.12755515 full 2 diff 36
+actual_no_vol nonzero 64 mean 0.15716912 full 3 diff 28
+actual_no_refill nonzero 63 mean 0.15279412 full 3 diff 30
+old_all nonzero 34 mean 0.09272059 full 2 diff 42
+oracle_a nonzero 72 mean 0.19803309 full 6 diff 25
+ANOVA total 200 sum 13.0670956 shares [1.0, 0.0, 0.0]
+g 4 N 198 old 18
+none nonzero 15 mean 0.02831625 full 0 diff 54
+all nonzero 56 mean 0.13807026 full 1 diff 0
+late nonzero 17 mean 0.03834776 full 0 diff 51
+early nonzero 56 mean 0.13807026 full 1 diff 0
+ends nonzero 36 mean 0.07936393 full 0 diff 34
+forced nonzero 45 mean 0.10864072 full 0 diff 23
+wait nonzero 45 mean 0.10864072 full 0 diff 23
+maxdig nonzero 41 mean 0.10004434 full 0 diff 27
+zero nonzero 52 mean 0.12889743 full 0 diff 7
+clear nonzero 33 mean 0.07990696 full 1 diff 35
+no_refill nonzero 47 mean 0.10955683 full 1 diff 18
+no_voluntary nonzero 52 mean 0.12611139 full 1 diff 11
+single nonzero 56 mean 0.1377546 full 1 diff 1
+oracle_r nonzero 56 mean 0.13807026 full 1 diff 0
+blind nonzero 56 mean 0.13712329 full 1 diff 2
+hole nonzero 56 mean 0.13807026 full 1 diff 0
+piece nonzero 56 mean 0.13712329 full 1 diff 2
+actual nonzero 49 mean 0.12409145 full 1 diff 17
+actual_late nonzero 14 mean 0.03277116 full 0 diff 52
+actual_wait nonzero 38 mean 0.08636598 full 0 diff 33
+actual_no_vol nonzero 44 mean 0.10652591 full 1 diff 26
+actual_no_refill nonzero 39 mean 0.09513009 full 1 diff 30
+old_all nonzero 18 mean 0.04756723 full 1 diff 41
+oracle_a nonzero 56 mean 0.15436185 full 1 diff 24
+ANOVA total 198 sum 10.4808169 shares [0.8574652, 0.0334692, 0.1090656]
+ANOVA nq>1 165 sum 8.6722231 shares [0.8277395, 0.0404492, 0.1318113]
+g 5 N 386 old 13
+none nonzero 12 mean 0.01329802 full 0 diff 78
+all nonzero 79 mean 0.06723197 full 0 diff 0
+late nonzero 13 mean 0.01822762 full 0 diff 77
+early nonzero 79 mean 0.06716952 full 0 diff 2
+ends nonzero 51 mean 0.04717509 full 0 diff 48
+forced nonzero 50 mean 0.03815329 full 0 diff 48
+wait nonzero 50 mean 0.03815329 full 0 diff 48
+maxdig nonzero 46 mean 0.03643042 full 0 diff 53
+zero nonzero 64 mean 0.05774717 full 0 diff 21
+clear nonzero 41 mean 0.03358954 full 0 diff 56
+no_refill nonzero 67 mean 0.05785389 full 0 diff 28
+no_voluntary nonzero 73 mean 0.06008526 full 0 diff 21
+single nonzero 79 mean 0.06670882 full 0 diff 7
+oracle_r nonzero 79 mean 0.06723197 full 0 diff 0
+blind nonzero 79 mean 0.0650723 full 0 diff 11
+hole nonzero 79 mean 0.06696673 full 0 diff 5
+piece nonzero 79 mean 0.06548249 full 0 diff 10
+actual nonzero 69 mean 0.06257647 full 0 diff 16
+actual_late nonzero 12 mean 0.01646813 full 0 diff 77
+actual_wait nonzero 40 mean 0.0351717 full 0 diff 54
+actual_no_vol nonzero 65 mean 0.05564025 full 0 diff 31
+actual_no_refill nonzero 61 mean 0.05365676 full 0 diff 36
+old_all nonzero 13 mean 0.02256238 full 0 diff 66
+oracle_a nonzero 79 mean 0.07153665 full 1 diff 18
+ANOVA total 386 sum 9.732695 shares [0.7405721, 0.0939171, 0.1655107]
+ANOVA nq>1 333 sum 8.6479183 shares [0.7080301, 0.1056979, 0.1862721]
+all games 96 {'finish': 96}
+max 159/161 0 0
+eligible games 96
+none 42 0.20991060486694677 0.14697802859740117 0.27284318113649236
+all 88 0.9300218655170401 0.7889344529454065 1.0711092780886737
+late 46 0.3041901005193744 0.22203096971573338 0.3863492313230154
+early 88 0.9229156636612978 0.7821804461442805 1.0636508811783152
+ends 80 0.6898832319386088 0.5650776622925843 0.8146888015846333
+forced 79 0.6705248635912698 0.5517001035538585 0.7893496236286812
+wait 79 0.6705248635912698 0.5517001035538585 0.7893496236286812
+maxdig 78 0.6316977051237161 0.5176204927760444 0.7457749174713879
+zero 83 0.8036110016923436 0.6715812305532315 0.9356407728314556
+clear 74 0.545002388976424 0.4405095602030357 0.6494952177498121
+no_refill 86 0.8126718786472923 0.680812382633444 0.9445313746611406
+no_voluntary 87 0.8662042811916433 0.7326684611463052 0.9997401012369813
+single 88 0.9253142142273576 0.7853417761124604 1.0652866523422548
+oracle_r 88 0.9300218655170401 0.7889344529454065 1.0711092780886737
+blind 88 0.9123002195669935 0.7737330941486062 1.0508673449853807
+hole 88 0.9289553972630719 0.7881617590257469 1.0697490355003967
+piece 88 0.913949525122549 0.7753725135406414 1.0525265367044567
+actual 86 0.8440984075922036 0.708814004892267 0.9793828102921401
+actual_late 40 0.26677179986577965 0.188446213411243 0.3450973863203163
+actual_wait 72 0.5852892849848272 0.4708864349737559 0.6996921349958986
+actual_no_vol 84 0.7708655206874416 0.6419831059188386 0.8997479354560447
+actual_no_refill 83 0.7302717962184874 0.6041098078132257 0.8564337846237491
+old_all 47 0.38199486825980394 0.2832175237662573 0.4807722127533506
+oracle_a 88 1.0185772095296453 0.8629657209617787 1.1741886980975118
+all-no_voluntary 32 0.06381758432539683 0.03526793965923555 0.09236722899155811
+actual-actual_no_vol 27 0.0732328869047619 0.036257649116965454 0.11020812469255835
+all-late 86 0.6258317649976657 0.5145520816846023 0.7371114483107291
+all-wait 68 0.2594970019257703 0.19694157592914122 0.3220524279223994
+all-no_refill 43 0.1173499868697479 0.07740688395289638 0.15729308978659942
+all-single 9 0.0047076512896825394 0.001036850509495204 0.008378452069869875
+all-early 5 0.007106201855742297 -0.00287468933170885 0.017087093043193443
+oracle_r-all 0 0.0 0.0 0.0
+all-blind 17 0.017721645950046685 0.009321974544823265 0.026121317355270103
+all-hole 5 0.0010664682539682539 -0.00020800385578719697 0.0023409403637237045
+all-actual 46 0.0859234579248366 0.0605358556219934 0.11131106022767981
+all-old_all 80 0.5480269972572362 0.4397427137577414 0.6563112807567311

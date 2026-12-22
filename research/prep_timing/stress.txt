@@ -1,0 +1,25 @@
+{'id': 'synthetic.27.148', 'holes': '76318', 'pile': [889, 769, 512, 0, 0], 'tape': 'OIZSJLS', 'q': 'IJLOTZ', 'remaining': 19, 'actual': [895, 775, 512, 0, 0, 0, 0, 0, 0], 'carry': 'I'}
+triggers 25 witnesses 430 pairs Counter({('Hlll!', 'Hrr>!'): 430})
+support patterns, with -1 denoting no P
+(-1, 1, 2, 3, 4, 5) 5
+(-1, 2, 3, 4, 5) 60
+(-1, 4, 5) 8
+(-1, 5) 2
+(1,) 20
+(2, 3) 1
+(2, 3, 4) 1
+(2, 3, 4, 5) 16
+(3, 4, 5) 3
+(4,) 3
+(4, 5) 6
+disjoint support (1,) (4, 'I', 'J') [(1, 'Hlll!Hrr>!rr>!2vr!l<!lll<!rrr>!>!')]
+disjoint support (2, 3) (2, 'O', 'L') [(2, 'Hlll!Hrr>!r>!r>!H<!lll<!Hrrrr<!ll<!'), (3, 'Hlll!Hrr>!r>!H<!<!lll<!Hrrrr>!ll<!')]
+disjoint support (4,) (0, 'L', 'O') [(4, 'Hlll!Hrr>!r>!H<!ll2!l<!rrrr<!Hlll>l!')]
+size 0 max 140 of 480, best subsets [()]
+size 1 max 187 of 480, best subsets [(4,)]
+size 2 max 227 of 480, best subsets [(1, 4)]
+{(0, 1): 180, (0, 2): 174, (0, 3): 180, (0, 4): 187, (0, 5): 182, (1, 2): 214, (1, 3): 220, (1, 4): 227, (1, 5): 222, (2, 3): 180, (2, 4): 189, (2, 5): 186, (3, 4): 189, (3, 5): 186, (4, 5): 187}
+size 3 max 229 of 480, best subsets [(1, 2, 4), (1, 3, 4)]
+size 4 max 229 of 480, best subsets [(0, 1, 2, 4), (0, 1, 3, 4), (1, 2, 3, 4), (1, 2, 4, 5), (1, 3, 4, 5)]
+size 5 max 229 of 480, best subsets [(0, 1, 2, 3, 4), (0, 1, 2, 4, 5), (0, 1, 3, 4, 5), (1, 2, 3, 4, 5)]
+size 6 max 229 of 480, best subsets [(0, 1, 2, 3, 4, 5)]

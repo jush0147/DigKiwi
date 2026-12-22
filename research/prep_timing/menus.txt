@@ -1,0 +1,41 @@
+dev positions 1058 possible 262
+g 0 minimum,counts [(0, 4), (1, 237), (2, 21)] gaps 74 of 32589 positions with gaps 7
+g 3 minimum,counts [(0, 4), (1, 63), (2, 4)] gaps 6 of 5477 positions with gaps 2
+g 4 minimum,counts [(1, 69), (2, 7)] gaps 2 of 8427 positions with gaps 1
+g 5 minimum,counts [(1, 105), (2, 10)] gaps 66 of 18685 positions with gaps 4
+fresh.1.127 314 330 480 Hllll! 35
+fresh.12.21 65 69 112 Hrrrr<r! 13
+fresh.12.50 48 52 102 Hl! 13
+fresh.23.123 27 29 48 llll! 34
+fresh.27.148 224 230 480 Hlll! 05
+fresh.45.36 46 47 96 Hllll! 01
+fresh.52.98 565 625 672 llll! 14
+fresh.67.21 46 56 112 Hrrrr! 03
+fresh.78.79 14 15 16 lll<l! 02
+fresh.89.90 29 33 112 Hrrrr>! 24
+fresh.93.92 30 34 96 Hlll>l! 02
+fresh.93.148 56 59 480 H! 12
+fresh.95.123 74 76 96 Hrrr>r! 13
+fresh.96.8 272 293 480 l! 01
+fresh.96.67 11 13 16 ll! 12
+fresh.99.34 6 8 17 Hl<! 02
+fresh.102.125 12 14 16 Hll>! 02
+fresh.104.23 125 127 320 lll! 02
+fresh.109.138 14 15 32 rrr>! 14
+fresh.122.107 68 84 320 rr! 13
+fresh.123.88 15 17 51 r! 34
+trial positions 784 possible 207
+g 0 minimum,counts [(0, 7), (1, 190), (2, 10)] gaps 35 of 25932 positions with gaps 3
+g 3 minimum,counts [(0, 4), (1, 66), (2, 2)] gaps 0 of 6552 positions with gaps 0
+g 4 minimum,counts [(0, 2), (1, 53), (2, 1)] gaps 3 of 4471 positions with gaps 1
+g 5 minimum,counts [(0, 1), (1, 71), (2, 7)] gaps 32 of 14909 positions with gaps 2
+fresh.7.123 31 34 48 Hlll! 23
+fresh.14.48 91 93 112 rrrr>! 45
+fresh.21.96 11 12 16 rrr>r! 12
+fresh.25.133 280 324 672 llll! 04
+fresh.45.8 182 186 480 rrrr<r! 02
+fresh.45.137 60 64 96 r! 02
+fresh.66.35 213 215 672 llll! 01
+fresh.83.44 317 319 320 Hrrrr! 35
+fresh.84.37 263 282 320 llll! 02
+fresh.92.31 4 6 16 Hlll<l! 23

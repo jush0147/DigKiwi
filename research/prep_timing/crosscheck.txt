@@ -1,0 +1,27 @@
+a58a3682d04da79df3cb6cf9db0ff86c7d4cfd5f SHA256 manifest+csv in order 36ac0f76d6889e0f2d659558b771a57d2e51c3eb9de4ef371e3b050329d91b4f
+blocks 4000 excluded 12 sentinels 12
+first blocks 397 sum x4 (H,P,I,T) 7108 3668 52889 63665
+ pooled mean 186.40113 sd 6.16806 H,P,I % 6.3866 0.6927 92.9208
+ H contrast % 11.1647 [2.4911, 19.8382]
+ P contrast % 5.7614 [-2.8176, 14.3405]
+ I contrast % 83.0739 [69.0012, 97.1466]
+complete blocks 3988 sum x4 (H,P,I,T) 34426 13520 603436 651382
+ pooled mean 186.26918 sd 6.35233 H,P,I % 4.1542 0.9063 94.9395
+ H contrast % 5.2851 [2.4306, 8.1395]
+ P contrast % 2.0756 [-0.9537, 5.1049]
+ I contrast % 92.6393 [87.5933, 97.6854]
+cost capped 220 blocks 4000 sum x4 (H,P,I,T) 34146 16876 522081 573103
+ pooled mean 186.25231 sd 5.95901 H,P,I % 5.1393 2.0997 92.7610
+ H contrast % 5.9581 [3.0215, 8.8947]
+ P contrast % 2.9447 [-0.0211, 5.9105]
+ I contrast % 91.0972 [86.1493, 96.0452]
+cost capped 999 blocks 4000 sum x4 (H,P,I,T) 49448 116306 8420711 8586465
+ pooled mean 186.88244 sd 23.13770 H,P,I % 0.3343 1.1149 98.5508
+ H contrast % 0.5759 [-0.1350, 1.2867]
+ P contrast % 1.3545 [0.2170, 2.4921]
+ I contrast % 98.0696 [96.7688, 99.3704]
+at most 185 blocks 4000 sum x4 (H,P,I,T) 152 34 3782 3968
+ pooled mean 0.46863 sd 0.49901 H,P,I % 4.2229 1.2612 94.5159
+ H contrast % 3.8306 [0.7832, 6.8781]
+ P contrast % 0.8569 [-2.1448, 3.8585]
+ I contrast % 95.3125 [90.1370, 100.4880]

@@ -1,0 +1,59 @@
+{'id': 'fresh.51.119', 'holes': '7145', 'pile': [883, 33, 0, 0, 0], 'tape': 'LSIJZTO', 'q': 'IJLOSTZ', 'remaining': 33, 'actual': [895, 57, 0, 0, 0, 0, 0, 0, 0], 'carry': 'L'}
+trigger classes 50 observed representative l!
+{'id': 'fresh.51.119', 'g': 4, 'nq': 7, 'nr': 1, 'den': 112, 'n': 50, 'old': 0, 'best': 'l!', 'none': 0, 'all': 50, 'late': 0, 'early': 50, 'ends': 0, 'forced': 0, 'wait': 0, 'maxdig': 0, 'zero': 50, 'clear': 0, 'no_refill': 0, 'no_voluntary': 0, 'single': 50, 'oracle_r': 50, 'blind': 50, 'hole': 50, 'piece': 50, 'actual': 50, 'actual_late': 0, 'actual_wait': 0, 'actual_no_vol': 0, 'actual_no_refill': 0, 'old_all': 0, 'oracle_a': 50, 'vx': Fraction(359, 3136), 'vq': Fraction(19, 392), 'vi': Fraction(33, 392)}
+I 0 l!Hrrr<!rrrr<r!ll<!<!H>!lll<l!
+I 1 l!Hrrr<!rrrr<r!ll<!<!H>!lll<!
+I 3 l!Hrrr<!rrrr<r!ll<!H<!Hr>!l<!
+I 6 l!Hrrr<!rrrr<r!ll<!<!H>!r>!
+I 7 l!Hrrr<!rrrr<r!ll<!<!H>!rr>!
+I 8 l!Hrrr<!rrrr<r!ll<!<!H>!rrr>!
+J 0 l!Hrrr<!rrrr<r!ll<!<!H>!lll>l!
+J 1 l!Hrrr<!rrrr<r!ll<!<!H>!lll>!
+J 6 l!Hrrr<!rrrr<r!ll<!<!H>!rr>!
+J 7 l!Hrrr<!rrrr<r!ll<!<!H>!rrr>!
+J 8 l!Hrrr<!rrrr<r!ll<!<!H>!rrr2!
+L 1 l!Hrrr<!rrrr<r!ll<!<!H>!lll<!
+L 3 l!Hrrr<!rrrr<r!ll<!H<!Hr>!l<!
+L 6 l!Hrrr<!rrrr<r!ll<!<!H>!rrr2!
+L 7 l!Hrrr<!rrrr<r!ll<!<!H>!rrr<!
+L 8 l!Hrrr<!rrrr<r!ll<!<!H>!rrrr<!
+S 1 l!Hrrr<!rrrr<r!ll<!<!H>!lll<!
+S 7 l!Hrrr<!rrrr<r!ll<!<!H>!rr>!
+S 8 l!Hrrr<!rrrr<r!ll<!<!H>!rrr>!
+T 0 l!Hrrr<!rrrr<r!ll<!<!H>!lll>l!
+T 1 l!Hrrr<!rrrr<r!ll<!<!H>!lll<!
+T 6 l!Hrrr<!rrrr<r!ll<!<!H>!rr>!
+T 7 l!Hrrr<!rrrr<r!ll<!<!H>!rrr<!
+T 8 l!Hrrr<!rrrr<r!ll<!<!H>!rrrr<!
+Z 0 l!Hrrr<!rrrr<r!ll<!<!H>!lll<!
+Z 6 l!Hrrr<!rrrr<r!ll<!<!H>!rr>!
+Z 7 l!Hrrr<!rrrr<r!ll<!<!H>!rrr>!
+{'id': 'fresh.12.50', 'holes': '0169', 'pile': [1022, 256, 0, 0, 0], 'tape': 'OTIJZSL', 'q': 'IJOSTZ', 'remaining': 70, 'actual': [1022, 280, 24, 0, 0, 0, 0, 0, 0], 'carry': 'T'}
+trigger classes 42 observed representative Hl!
+['Hl!', 'lll<l!', 1, False, 'Z', 'T', 5, '-', 'lll<l!lll>l!l<vl!Hrr2!rrrr<r!r>!']
+['Hl!', 'lll<l!', 3, True, 'Z', 'T', 5, '-', 'lll<l!Hlll>!rr>!lll<!rrrr<r!Hr>!']
+{'id': 'fresh.14.156', 'holes': '54271', 'pile': [911, 256, 256, 0, 0], 'tape': 'OSITLIO', 'q': 'JLSTZ', 'remaining': 15, 'actual': [911, 259, 259, 0, 0, 0, 0, 0, 0], 'carry': 'S'}
+trigger classes 25 observed representative Hllll!
+Hrrr! T Hrrr!2vr!<!ll<!Hlv<<<!lll<!vr>!
+Hrrr! Z Hrrr!2vr!<!ll<!Hlv<<<!lll<!vr<!
+Hrrr>! J Hrrr>!r2!<!ll<!Hv<r!lll<!r>!
+Hrrr>! T Hrrr>!r2!<!ll<!Hv<r!lll<!r>!
+Hrrr>! Z Hrrr>!r2!<!ll<!Hv<r!lll<!r>!
+Hrrrr! J Hrrrr!r2!<!ll<!Hv<r!lll<!r>!
+Hrrrr! T Hrrrr!r2!<!ll<!Hv<r!lll<!r>!
+Hrrrr! Z Hrrrr!r2!<!ll<!Hv<r!lll<!r>!
+Hrrrr>! J Hrrrr>!r2!<!ll<!Hrr>!lll<!r>!
+Hrrrr>! T Hrrrr>!r2!<!ll<!Hrr>!lll<!r>!
+Hrrrr>! Z Hrrrr>!r2!<!ll<!Hrr>!lll<!r>!
+rr! L rr!<vr<!H<!ll<!H<vrrr!lll<!<vr!
+rrr! L rrr!2vr!H<!ll<!Hr<vrr!lll<!r<!
+rrr>! L rrr>!r2!H<!ll<!Hrrr<!lll<!r<!
+rrr>r! L rrr>r!r2!H<!ll<!Hrrr<!lll<!r<!
+Hrrr! TZ
+Hrrr>! JTZ
+Hrrrr! JTZ
+Hrrrr>! JTZ
+rr! L
+rrr! L
+rrr>! L
+rrr>r! L
