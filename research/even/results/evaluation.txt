@@ -1,0 +1,16 @@
+plain: 4000 games, 0 top outs, mean 184.96, sd 4.97, best 165, <=170 7, <=175 110, player cpu 0.040 s per lock
+even : 4000 games, 0 top outs, mean 185.04, sd 5.03, best 165, <=170 6, <=175 122, player cpu 0.043 s per lock
+more : 4000 games, 0 top outs, mean 184.27, sd 4.98, best 167, <=170 11, <=175 154, player cpu 0.138 s per lock
+4000 complete seeds
+even minus plain
+  pieces         +0.076 [-0.053, +0.204], sd 4.17
+  luck removed   +0.023 [-0.077, +0.119], sd 3.18
+    no practical effect
+more minus even
+  pieces         -0.772 [-0.961, -0.586], sd 6.00
+  luck removed   -0.650 [-0.792, -0.506], sd 4.63
+    a real gain
+more minus plain
+  pieces         -0.696 [-0.879, -0.509], sd 5.92
+  luck removed   -0.628 [-0.772, -0.482], sd 4.59
+    a real gain
