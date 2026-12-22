@@ -34,6 +34,13 @@ pub struct Knobs {
     pub pace: f32,
     /// Cost of an empty finish on the scale of the board value.
     pub end: f32,
+    /// Rows by which later reveals may reorder two plans. A board with many plans about as good as
+    /// the best one is worth more than that plan alone, because the player can still switch.
+    /// First over whole plans, then over first locks. Zero counts only the best.
+    pub soft: [f32; 2],
+    /// Outcomes of one reveal are kept within this many rows of their median, so that a board the
+    /// value misjudges badly cannot earn a fortune. Zero keeps them as they are.
+    pub cap: f32,
 }
 #[derive(Clone, Copy)]
 struct At {
@@ -52,6 +59,8 @@ pub struct Found {
     /// Pieces after taking the luck off.
     pub fair: f32,
     path: Vec<Move>,
+    /// Rows charged up to each lock.
+    pub paid: Vec<f32>,
     pub boards: u64,
 }
 /// Values of the locks that follow a public position, by the one piece not seen yet.
@@ -62,13 +71,20 @@ struct Eye {
     ends: Vec<Pos>,
     /// The leaf behind the best plan for each last piece, without lookahead past it.
     tips: [(f32, Leaf); 7],
+    /// Sums of `exp(-cost / soft)` over the plans of the last look.
+    many: [f32; 7],
+    soft: [f32; 2],
+    cap: f32,
 }
 impl Eye {
     fn new(width: usize) -> Self {
-        Self { p: Planner::new(width, 0), roots: vec![], plans: vec![], ends: vec![], tips: Default::default() }
+        Self { p: Planner::new(width, 0), roots: vec![], plans: vec![], ends: vec![], tips: Default::default(), many: [0.; 7], soft: [0.; 2], cap: 0. }
     }
     /// `q` is Hold, Current, then the known pieces. `last` means no garbage is still hidden.
     fn look(&mut self, net: &Net, k: &Knobs, dice: u64, cap: u64, q: &[u8], bag: u8, holes: &[u64], last: bool) {
+        self.many = [0.; 7];
+        self.soft = k.soft;
+        self.cap = k.cap;
         let p = &mut self.p;
         let w = p.width;
         self.roots.clear();
@@ -143,8 +159,17 @@ impl Eye {
         p.layer = layer;
         p.next = next;
         let spent = k.pace * q.len() as f32;
-        if k.worlds == 0 && k.ahead == 2 {
-            return self.twice(net, k, q.len(), bag, holes, last);
+        if k.worlds == 0 && k.ahead > 1 {
+            let ends = std::mem::take(&mut self.ends);
+            for piece in (0..7u8).filter(|c| bag >> c & 1 != 0) {
+                let rest = if bag == 1 << piece { 127 } else { bag ^ 1 << piece };
+                let v = self.honest(net, k, &ends, piece, rest, holes, last, q.len(), k.ahead - 1);
+                for (p, v) in self.plans.iter_mut().zip(v) {
+                    p[piece as usize] = p[piece as usize].min(v)
+                }
+            }
+            self.ends = ends;
+            return;
         }
         self.tips = [(20., Leaf::default()); 7];
         if k.worlds == 0 {
@@ -153,6 +178,9 @@ impl Eye {
                     let rest = if bag == 1 << piece { 127 } else { bag ^ 1 << piece };
                     if let Some((v, leaf)) = self.p.answer(net, k, x, piece, rest, holes, last) {
                         lower(&mut self.plans, x.roots, piece as usize, v + spent);
+                        if k.soft[0] > 0. {
+                            self.many[piece as usize] += (-(v + spent) / k.soft[0]).exp()
+                        }
                         if v + spent < self.tips[piece as usize].0 {
                             self.tips[piece as usize] = (v + spent, leaf)
                         }
@@ -244,60 +272,59 @@ impl Eye {
         }
         self.plans = sum;
     }
-    /// Averages one more piece: every plan may answer it, but the first lock may not.
-    fn twice(&mut self, net: &Net, k: &Knobs, depth: usize, bag: u8, holes: &[u64], last: bool) {
-        let mut next = std::mem::take(&mut self.p.next);
-        let mut line = std::mem::take(&mut self.p.layer);
-        let spent = k.pace * (depth + 1) as f32;
-        for piece in (0..7u8).filter(|c| bag >> c & 1 != 0) {
-            let rest = if bag == 1 << piece { 127 } else { bag ^ 1 << piece };
-            next.clear();
-            let mut sum = vec![0f32; self.plans.len()];
-            let mut sure = vec![20f32; self.plans.len()];
-            for x in &self.ends {
-                self.p.spread(net, k, x, piece, rest, holes, last, depth, |y, done| {
-                    if done {
-                        let mut r = y.roots;
-                        while r != 0 {
-                            let v = &mut sure[r.trailing_zeros() as usize];
-                            r &= r - 1;
-                            *v = v.min(y.cost)
-                        }
-                    } else {
-                        next.push(y)
-                    }
-                });
+    /// Cost of every first lock when `c` comes after `depth` locks and `more` pieces after it are
+    /// averaged. Later locks may answer each of them, the first lock may not.
+    #[allow(clippy::too_many_arguments)]
+    fn honest(&mut self, net: &Net, k: &Knobs, line: &[Pos], c: u8, bag: u8, holes: &[u64], last: bool, depth: usize, more: usize) -> Vec<f32> {
+        let mut out = vec![20f32; self.plans.len()];
+        let mut put = |mut r: u128, v: f32| {
+            while r != 0 {
+                let slot: &mut f32 = &mut out[r.trailing_zeros() as usize];
+                r &= r - 1;
+                *slot = slot.min(v)
             }
-            if next.len() > 4 * k.thin {
-                next.select_nth_unstable_by(4 * k.thin, |x, y| x.cost.total_cmp(&y.cost));
-                next.truncate(4 * k.thin);
-            }
-            next.sort_unstable_by(|x, y| x.cost.total_cmp(&y.cost));
-            line.clear();
-            merge(&next, &mut line, &mut self.p.table, k.thin);
-            for c in (0..7u8).filter(|c| rest >> c & 1 != 0) {
-                let left = if rest == 1 << c { 127 } else { rest ^ 1 << c };
-                let mut best = sure.clone();
-                for y in &line {
-                    if let Some((v, _)) = self.p.answer(net, k, y, c, left, holes, last) {
-                        let mut r = y.roots;
-                        while r != 0 {
-                            let b = &mut best[r.trailing_zeros() as usize];
-                            r &= r - 1;
-                            *b = b.min(v + spent)
-                        }
-                    }
-                }
-                for (s, b) in sum.iter_mut().zip(&best) {
-                    *s += b / rest.count_ones() as f32
+        };
+        if more == 0 {
+            for x in line {
+                if let Some((v, _)) = self.p.answer(net, k, x, c, bag, holes, last) {
+                    put(x.roots, v + k.pace * depth as f32)
                 }
             }
-            for (p, s) in self.plans.iter_mut().zip(&sum) {
-                p[piece as usize] = p[piece as usize].min(*s)
+            return out;
+        }
+        let mut next = vec![];
+        for x in line {
+            self.p.spread(net, k, x, c, bag, holes, last, depth, |y, done| if done { put(y.roots, y.cost) } else { next.push(y) });
+        }
+        if next.len() > 4 * k.thin {
+            next.select_nth_unstable_by(4 * k.thin, |x, y| x.cost.total_cmp(&y.cost));
+            next.truncate(4 * k.thin);
+        }
+        next.sort_unstable_by(|x, y| x.cost.total_cmp(&y.cost));
+        let mut line = vec![];
+        merge(&next, &mut line, &mut self.p.table, k.thin);
+        // A first lock that the cap drops later keeps its value from before the drop.
+        let mut base = vec![20f32; out.len()];
+        for x in &line {
+            let mut r = x.roots;
+            while r != 0 {
+                let slot = &mut base[r.trailing_zeros() as usize];
+                r &= r - 1;
+                *slot = slot.min(x.cost)
             }
         }
-        self.p.next = next;
-        self.p.layer = line;
+        let mut mean = vec![0f32; out.len()];
+        for piece in (0..7u8).filter(|p| bag >> p & 1 != 0) {
+            let rest = if bag == 1 << piece { 127 } else { bag ^ 1 << piece };
+            let v = self.honest(net, k, &line, piece, rest, holes, last, depth + 1, more - 1);
+            for ((m, v), b) in mean.iter_mut().zip(v).zip(&base) {
+                *m += if v < 20. { v } else { *b } / bag.count_ones() as f32
+            }
+        }
+        for (o, m) in out.iter_mut().zip(mean) {
+            *o = o.min(m)
+        }
+        out
     }
     /// Luck of the piece and of the garbage shown after lock `t`, in rows, and the cost to go.
     /// `at` is ordinary rows, Hold, rows dug and rows shown so far. `before` were shown earlier.
@@ -309,6 +336,8 @@ impl Eye {
         let bag = tape.bag(t + 6);
         let dice = (t as u64 + 1).wrapping_mul(0xd1342543de82ef95);
         let mut luck = [0f32; 2];
+        // Any judge may price any reveal. Garbage matters less and has more outcomes.
+        let cheap = &if k.worlds == 0 { Knobs { ahead: 0, soft: [0.; 2], ..*k } } else { *k };
         for j in before..now {
             if j - d >= k.deep {
                 break;
@@ -316,10 +345,20 @@ impl Eye {
             let mut h = tape.holes[d..=j].to_vec();
             let real = tape.holes[j].trailing_zeros() as usize;
             let w = odds(tape.holes[j - 1]);
+            let mut v = [0f32; 10];
             for c in (0..10).filter(|&c| w[c] > 0.) {
                 h[j - d] = 1 << c;
-                self.look(net, k, dice, cap, &six, bag, &h, j + 1 == total);
-                luck[1] += (w[c] - (c == real) as u8 as f32) * self.read(bag).1;
+                self.look(net, cheap, dice, cap, &six, bag, &h, j + 1 == total);
+                v[c] = self.read(bag).1;
+            }
+            if k.cap > 0. {
+                let mut o: Vec<f32> = (0..10).filter(|&c| w[c] > 0.).map(|c| v[c]).collect();
+                o.sort_unstable_by(f32::total_cmp);
+                let mid = o[(o.len() - 1) / 2];
+                v.iter_mut().for_each(|x| *x = x.max(mid - k.cap).min(mid + k.cap))
+            }
+            for c in (0..10).filter(|&c| w[c] > 0.) {
+                luck[1] += (w[c] - (c == real) as u8 as f32) * v[c]
             }
         }
         self.look(net, k, dice, cap, &six, bag, &tape.holes[d..now], now == total);
@@ -340,7 +379,24 @@ impl Eye {
                 *b = b.min(*v)
             }
         }
+        if self.soft[1] > 0. {
+            for (i, b) in best.iter_mut().enumerate() {
+                let sum: f32 = self.plans.iter().map(|x| ((*b - x[i]) / self.soft[1]).exp()).sum();
+                *b -= self.soft[1] * sum.ln()
+            }
+        }
+        for (b, m) in best.iter_mut().zip(self.many).filter(|x| x.1 > 0.) {
+            *b = -self.soft[0] * m.ln()
+        }
         let set = (0..7).filter(|p| bag >> p & 1 != 0);
+        if self.cap > 0. {
+            let mut v: Vec<f32> = set.clone().map(|p| best[p]).collect();
+            v.sort_unstable_by(f32::total_cmp);
+            let mid = v[(v.len() - 1) / 2];
+            for b in &mut best {
+                *b = b.max(mid - self.cap).min(mid + self.cap)
+            }
+        }
         (best, set.map(|p| best[p]).sum::<f32>() / bag.count_ones() as f32)
     }
 }
@@ -445,7 +501,7 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
     let mut eye = Eye::new(k.eye.max(1));
     let stay = Move { pos: 0, rot: 0, piece: 0, swap: false };
     let mut layer = vec![At { cap: 0, hand: tape.pieces[0], digs: 0, seen: total.min(9) as u8, paid: 0., score: 0., from: 0, mv: stay }];
-    let mut trail: Vec<Vec<(u32, Move)>> = vec![];
+    let mut trail: Vec<Vec<(u32, Move, f32)>> = vec![];
     let mut best: Option<(f32, usize, u32, Move)> = None;
     let mut boards = 0;
     let mut plans: Vec<Vec<(f32, Root)>> = vec![];
@@ -542,7 +598,7 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
                 plans.push(eye.kids(tape.pieces[t + 7]));
             }
         }
-        trail.push(next.iter().map(|x| (x.from, x.mv)).collect());
+        trail.push(next.iter().map(|x| (x.from, x.mv, x.paid)).collect());
         layer = next;
         if layer.is_empty() {
             break;
@@ -550,13 +606,16 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
     }
     let (cost, locks, mut at, mv) = best?;
     let mut path = vec![mv];
+    let mut paid = vec![];
     for row in trail[..locks - 1].iter().rev() {
-        let (from, mv) = row[at as usize];
+        let (from, mv, sum) = row[at as usize];
         path.push(mv);
+        paid.push(sum);
         at = from;
     }
     path.reverse();
-    Some(Found { locks, fair: cost / k.pace, path, boards })
+    paid.reverse();
+    Some(Found { locks, fair: cost / k.pace, path, paid, boards })
 }
 
 impl Found {
@@ -641,12 +700,13 @@ pub fn doubts(player: (&Net, usize, usize), judges: &[(&Net, Knobs)], seed: u64,
     out
 }
 /// Self-play like `log`, with the luck of each reveal taken off the surprise.
-pub fn clean(net: &Net, seed: u64, locks: usize, width: usize, pace: f32) -> Vec<Rec> {
-    let k = Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace, end: 0. };
+/// `emit` gets the board steered toward and the surprise, which is NaN when the player got stuck.
+fn clean(net: &Net, seed: u64, locks: usize, width: usize, pace: &AtomicU32, mut emit: impl FnMut(Leaf, f32)) -> Tally {
+    let mut k = Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: get(pace), end: 0., soft: [0.; 2], cap: 0. };
     let mut race = Race::new(seed);
     let mut dice = Race::new(!seed);
     let mut eye = Eye::new(width);
-    let mut out: Vec<Rec> = vec![];
+    let mut t = Tally { locks: locks as u64, digs: 0, resets: 0 };
     let mut before: Option<(f32, Leaf, f32, usize)> = None;
     for _ in 0..locks {
         let last = race.q[6];
@@ -666,19 +726,52 @@ pub fn clean(net: &Net, seed: u64, locks: usize, width: usize, pace: f32) -> Vec
                 eye.look(net, &k, 0, race.cap, &race.q[..6], bag, &other.holes, false);
                 luck += eye.read(bag).1 - mean
             }
-            let delta = if now < 20. { pace - dug + now + luck - old } else { f32::NAN };
-            out.push(Rec::new(&leaf, delta))
+            let delta = if now < 20. { k.pace - dug + now + luck - old } else { f32::NAN };
+            emit(leaf, delta)
         }
+        k.pace = get(pace);
         match pick.filter(|_| now < 20.) {
             Some((_, r)) => {
                 before = Some((now, leaf, r.dig as u8 as f32, race.holes.len() - r.dig as usize));
+                t.digs += r.dig as u64;
                 race.lock(&r)
             }
-            None => race.reset(),
+            None => {
+                t.resets += 1;
+                race.reset()
+            }
         }
     }
+    t
+}
+/// `clean` play, written down.
+pub fn clean_log(net: &Net, seed: u64, locks: usize, width: usize, pace: f32) -> Vec<Rec> {
+    let mut out = vec![];
+    clean(net, seed, locks, width, &AtomicU32::new(pace.to_bits()), |leaf, delta| out.push(Rec::new(&leaf, delta)));
     if let Some(x) = out.last_mut() {
         x.delta = f32::NAN
     }
     out
+}
+/// Learns from `clean` play while it plays. Same rule as `train`, without the luck in its targets.
+pub fn clean_train(net: &Net, pace: &AtomicU32, seed: u64, locks: usize, width: usize, rate: f32, lambda: f32) -> Tally {
+    const SPAN: usize = 12;
+    let mut trail: std::collections::VecDeque<(Leaf, f32)> = Default::default();
+    clean(net, seed, locks, width, pace, |leaf, delta| {
+        if delta.is_nan() {
+            return trail.clear();
+        }
+        // On average the surprise shows how far the pace is off.
+        add(pace, -1e-5 * delta);
+        trail.push_back((leaf, 0.));
+        let mut k = 1.;
+        for x in trail.iter_mut().rev() {
+            x.1 += k * delta.max(-4.).min(4.);
+            k *= lambda;
+        }
+        if trail.len() == SPAN {
+            let (leaf, d) = trail.pop_front().unwrap();
+            net.update(&leaf, d, rate)
+        }
+    })
 }

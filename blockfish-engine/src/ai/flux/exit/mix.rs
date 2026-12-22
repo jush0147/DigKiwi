@@ -11,7 +11,7 @@ pub struct Mix {
     w: UnsafeCell<Vec<f32>>,
     /// Sums of squared gradients, for step sizes that suit rare patterns.
     g: UnsafeCell<Vec<f32>>,
-    rows: usize,
+    pub rows: usize,
 }
 // Racy by design: concurrent updates may lose a little of each other, as in Hogwild.
 unsafe impl Sync for Mix {}
@@ -38,8 +38,12 @@ impl Mix {
         }
         Self { w: UnsafeCell::new(w), g: UnsafeCell::new(if train { vec![1e-2; n] } else { vec![] }), rows }
     }
+    /// Weights of a net with so many patterns.
+    pub fn size(rows: usize) -> usize {
+        rows * D + DENSE
+    }
     pub fn len(&self) -> usize {
-        self.rows * D + DENSE
+        Self::size(self.rows)
     }
     pub fn weights(&self) -> &[f32] {
         unsafe { &*self.w.get() }

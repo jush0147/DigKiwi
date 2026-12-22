@@ -54,7 +54,11 @@ pub enum Kind {
     Small,
     Big,
     Mix,
+    /// `Mix` that also sees single cells, by hole, by hand and by distance to the hole.
+    Cells,
 }
+/// Rows of the single-cell inputs after the pattern tables.
+const PLAIN: usize = 3 * 660 + 420 + 3 * 120 + 7 + 49 + 77 + 3 * 121;
 fn get(a: &AtomicU32) -> f32 {
     f32::from_bits(a.load(Relaxed))
 }
@@ -73,7 +77,11 @@ impl Net {
             w: (0..n).map(|_| zero()).collect(),
             err: (0..if train { n } else { 0 }).map(|_| [zero(), zero()]).collect(),
             big: kind != Kind::Small,
-            mix: (kind == Kind::Mix).then(|| mix::Mix::new(small, train)),
+            mix: match kind {
+                Kind::Mix => Some(mix::Mix::new(small, train)),
+                Kind::Cells => Some(mix::Mix::new(small + PLAIN, train)),
+                _ => None,
+            },
         }
     }
     pub fn save(&self, path: &str) {
@@ -85,7 +93,7 @@ impl Net {
     pub fn open(path: &str) -> Self {
         let n = std::fs::metadata(path).unwrap().len() as usize / 4;
         let small = TABLES.iter().sum::<usize>();
-        let kind = if n == small { Kind::Small } else if n == small + MORE.iter().sum::<usize>() { Kind::Big } else { Kind::Mix };
+        let kind = if n == small { Kind::Small } else if n == small + MORE.iter().sum::<usize>() { Kind::Big } else if n == small + mix::Mix::size(small) { Kind::Mix } else { Kind::Cells };
         let net = Self::sized(false, kind);
         net.load(path);
         net
@@ -243,26 +251,56 @@ impl Net {
     pub(super) fn extra(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
         let mut s = 0.;
         if let Some(m) = &self.mix {
-            return m.value(&Self::ids(a, hand, bag, h));
+            return m.value(self.ids(a, hand, bag, h, &mut [0; 320]));
         }
         if self.big {
             Self::index_more(a, hand, bag, h, |i| s += get(&self.w[i]));
         }
         s
     }
-    fn ids(a: u64, hand: u8, bag: u8, h: &[u64]) -> [usize; LOOKUPS] {
-        let (mut ids, mut n) = ([0; LOOKUPS], 0);
-        Self::index(a, hand, bag, h, |i| {
+    fn ids<'a>(&self, a: u64, hand: u8, bag: u8, h: &[u64], ids: &'a mut [usize; 320]) -> &'a [usize] {
+        let mut n = 0;
+        let mut put = |i: usize| {
             ids[n] = i;
             n += 1
-        });
-        ids
+        };
+        Self::index(a, hand, bag, h, &mut put);
+        if self.mix.as_ref().unwrap().rows > TABLES.iter().sum() {
+            let c: [usize; 4] = std::array::from_fn(|i| match h.get(i) {
+                Some(&x) if x != 0 => x.trailing_zeros() as usize,
+                _ => NONE,
+            });
+            let hand = hand as usize;
+            let base = TABLES.iter().sum::<usize>();
+            let mut left = a;
+            while left != 0 {
+                let cell = left.trailing_zeros() as usize;
+                left &= left - 1;
+                for i in 0..3 {
+                    put(base + i * 660 + c[i] * 60 + cell);
+                    if c[i] != NONE {
+                        put(base + 2400 + i * 120 + (cell % 10 + 9 - c[i]) + 20 * (cell / 10))
+                    }
+                }
+                put(base + 1980 + hand * 60 + cell);
+            }
+            let base = base + 2760;
+            for p in (0..7).filter(|p| bag >> p & 1 != 0) {
+                put(base + p);
+                put(base + 7 + hand * 7 + p)
+            }
+            put(base + 56 + hand * 11 + c[0]);
+            for i in 0..3 {
+                put(base + 133 + i * 121 + c[i] * 11 + c[i + 1])
+            }
+        }
+        &ids[..n]
     }
     /// The larger nets keep the small part they started from.
     fn update(&self, leaf: &Leaf, delta: f32, rate: f32) {
         if let Some(m) = &self.mix {
-            let ids = Self::ids(leaf.cap, leaf.hand, leaf.bag, &leaf.holes[..leaf.seen]);
-            return m.update(&ids, delta, rate);
+            let mut ids = [0; 320];
+            return m.update(self.ids(leaf.cap, leaf.hand, leaf.bag, &leaf.holes[..leaf.seen], &mut ids), delta, rate);
         }
         let n = if self.big { MORE_LOOKUPS } else { LOOKUPS } as f32;
         let step = |i: usize| {
@@ -808,8 +846,8 @@ pub fn targets(recs: &[Rec], lambda: f32) -> Vec<f32> {
     out
 }
 impl Net {
-    /// One pass over the boards by several threads. `old` made the targets.
-    pub fn fit(&self, old: &Net, recs: &[Rec], y: &[f32], rate: f32, threads: usize) {
+    /// One pass over the boards by several threads. `want` is what the second part should say.
+    pub fn fit(&self, recs: &[Rec], want: &[f32], rate: f32, threads: usize) {
         // Golden-ratio steps visit every board once, far from its neighbors in time.
         let gcd = |mut a: usize, mut b: usize| {
             while b != 0 {
@@ -826,31 +864,24 @@ impl Net {
                 s.spawn(move || {
                     for i in (k..recs.len()).step_by(threads) {
                         let at = (i as u128 * step as u128 % recs.len() as u128) as usize;
-                        let (r, y) = (&recs[at], y[at]);
-                        if y.is_nan() {
+                        let (r, want) = (&recs[at], want[at]);
+                        if want.is_nan() {
                             continue;
                         }
                         let l = r.leaf();
                         let h = &l.holes[..l.seen];
-                        let want = y + old.extra(l.cap, l.hand, l.bag, h);
                         self.update(&l, want - self.extra(l.cap, l.hand, l.bag, h), rate)
                     }
                 });
             }
         })
     }
-    /// Mean squared change still wanted, before and after.
-    pub fn miss(&self, old: &Net, recs: &[Rec], y: &[f32]) -> (f64, f64) {
-        let (mut a, mut b, mut n) = (0., 0., 0.);
-        for (r, y) in recs.iter().zip(y).filter(|x| !x.1.is_nan()) {
+    /// What the second part of this net says about logged boards.
+    pub fn says(&self, recs: &[Rec]) -> Vec<f32> {
+        recs.iter().map(|r| {
             let l = r.leaf();
-            let h = &l.holes[..l.seen];
-            let e = y + old.extra(l.cap, l.hand, l.bag, h) - self.extra(l.cap, l.hand, l.bag, h);
-            a += (*y as f64).powi(2);
-            b += (e as f64).powi(2);
-            n += 1.;
-        }
-        (a / n, b / n)
+            self.extra(l.cap, l.hand, l.bag, &l.holes[..l.seen])
+        }).collect()
     }
 }
 

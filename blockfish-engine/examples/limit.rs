@@ -1,9 +1,10 @@
 //! limit NET search WIDTH FAN FEE_PIECE FEE_GARBAGE TRUST JUDGE < seeds
 //! limit NET gauge JUDGE.. < seeds
 //! limit NET doubts LOCKS WIDTH CHANCE NET=JUDGE.. < seeds
-//! A judge is EYE:DEEP:WORLDS:AHEAD:THIN. Gauge prints seed,locks and both kinds of luck per
+//! A judge is EYE:DEEP:WORLDS:AHEAD:THIN[:SOFT_PLANS:SOFT_FIRST:CAP]. Gauge prints seed,locks and both kinds of luck per
 //! judge for a game of V2 Wide.
 //! seed,locks,fair,boards,cpu seconds. Offline only: it reads the future of the game.
+//! TRACE=1 also prints the rows charged up to each lock, on stderr.
 //! Every path is played again in the real game, input by input.
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
@@ -57,8 +58,9 @@ fn observe(st: &Stacker, dug: u16, locked: usize) -> Observation {
     }
 }
 fn judge(x: &str) -> Knobs {
-    let v: Vec<usize> = x.split(':').map(|x| x.parse().unwrap()).collect();
-    Knobs { width: 0, fan: 0, eye: v[0], deep: v[1], worlds: v[2], ahead: v[3], thin: v[4], fee: [1.; 2], trust: 1., pace: 0.535, end: 0. }
+    // The last three, in hundredths of a row, are optional.
+    let v: Vec<usize> = x.split(':').map(|x| x.parse().unwrap()).chain([0; 3]).collect();
+    Knobs { width: 0, fan: 0, eye: v[0], deep: v[1], worlds: v[2], ahead: v[3], thin: v[4], fee: [1.; 2], trust: 1., pace: 0.535, end: 0., soft: [v[5] as f32 / 100., v[6] as f32 / 100.], cap: v[7] as f32 / 100. }
 }
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
@@ -114,7 +116,10 @@ fn main() {
             Some(x) => {
                 let cpu = t.elapsed().as_secs_f64();
                 replay(seed, &x, &mut engine);
-                println!("{},{},{:.3},{},{:.1}", seed, x.locks, x.fair, x.boards, cpu)
+                println!("{},{},{:.3},{},{:.1}", seed, x.locks, x.fair, x.boards, cpu);
+                if std::env::var("TRACE").is_ok() {
+                    eprintln!("{}", x.paid.iter().map(|x| format!("{:.3}", x)).collect::<Vec<_>>().join(","))
+                }
             }
             None => println!("{},999,999,0,{:.1}", seed, t.elapsed().as_secs_f64()),
         }
