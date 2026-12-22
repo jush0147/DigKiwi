@@ -75,7 +75,32 @@ impl Scratch {
                         let cost = if dd == rem {
                             GOAL
                         } else {
-                            let penalty = predict(cap, hand, &h[dd..], &geom.weights)
+                            #[cfg(feature = "v2-eval-study")]
+                            let base_pred = if rem > 12 {
+                                let w_ref = geom
+                                    .v2_weights
+                                    .as_deref()
+                                    .unwrap_or(&geom.weights);
+                                let extra_delta = if let Some(ref extra) = geom.v2_extra {
+                                    v2_eval::predict_extra_only(cap, hand, &h[dd..], extra)
+                                } else if final_layer {
+                                    if let Some(ref delta) = geom.v2_delta {
+                                        (v2_eval::predict_v2_residual(cap, hand, &h[dd..], delta)
+                                            * geom.v2_scale_pct)
+                                            / 100
+                                    } else {
+                                        0
+                                    }
+                                } else {
+                                    0
+                                };
+                                predict(cap, hand, &h[dd..], w_ref) + extra_delta
+                            } else {
+                                predict(cap, hand, &h[dd..], &geom.weights)
+                            };
+                            #[cfg(not(feature = "v2-eval-study"))]
+                            let base_pred = predict(cap, hand, &h[dd..], &geom.weights);
+                            let penalty = base_pred
                                 + 50 * (cap >> 30).count_ones() as i32
                                 + 5 * cap.count_ones() as i32;
                             let factor = if final_layer { 1000 } else { 920 };
@@ -196,6 +221,15 @@ impl Pilot {
         }
         pilot.study = Some(strategy);
         pilot
+    }
+    #[cfg(feature = "v2-eval-study")]
+    pub(crate) fn set_v2_delta(
+        &mut self,
+        delta: Box<[i16; v2_eval::V2_TOTAL_SIZE]>,
+        scale_pct: i32,
+        final_only: bool,
+    ) {
+        self.flux.set_v2_delta(delta, scale_pct, final_only);
     }
     pub fn decide(
         &mut self,

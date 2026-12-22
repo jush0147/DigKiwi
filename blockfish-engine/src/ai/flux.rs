@@ -240,6 +240,16 @@ pub(super) struct Search {
     next: Vec<Node>,
     table: Vec<u64>,
     weights: [i16; SIZE],
+    #[cfg(feature = "v2-eval-study")]
+    pub(super) v2_delta: Option<Box<[i16; v2_eval::V2_TOTAL_SIZE]>>,
+    #[cfg(feature = "v2-eval-study")]
+    pub(super) v2_weights: Option<Box<[i16; SIZE]>>,
+    #[cfg(feature = "v2-eval-study")]
+    pub(super) v2_extra: Option<Box<[i16; v2_eval::V2_EXTRA_SIZE]>>,
+    #[cfg(feature = "v2-eval-study")]
+    pub(super) v2_scale_pct: i32,
+    #[cfg(feature = "v2-eval-study")]
+    pub(super) v2_final_only: bool,
     pub nodes: usize,
 }
 impl Search {
@@ -247,6 +257,41 @@ impl Search {
     pub(super) fn enable_v2_landings(&mut self) {
         for shape in &mut self.shapes {
             shape.v2 = true;
+        }
+    }
+
+    #[cfg(feature = "v2-eval-study")]
+    pub(super) fn set_v2_delta(
+        &mut self,
+        delta: Box<[i16; v2_eval::V2_TOTAL_SIZE]>,
+        scale_pct: i32,
+        final_only: bool,
+    ) {
+        self.v2_scale_pct = scale_pct;
+        self.v2_final_only = final_only;
+        if !final_only {
+            let mut w = Box::new(self.weights);
+            for i in 0..SIZE {
+                let adj = (delta[i] as i32 * scale_pct) / 100;
+                w[i] = (w[i] as i32 + adj).clamp(i16::MIN as i32, i16::MAX as i32) as i16;
+            }
+            let mut extra = Box::new([0i16; v2_eval::V2_EXTRA_SIZE]);
+            let mut any_nonzero = false;
+            for i in 0..v2_eval::V2_EXTRA_SIZE {
+                let v = ((delta[SIZE + i] as i32 * scale_pct) / 100)
+                    .clamp(i16::MIN as i32, i16::MAX as i32) as i16;
+                if v != 0 {
+                    any_nonzero = true;
+                }
+                extra[i] = v;
+            }
+            self.v2_weights = Some(w);
+            self.v2_extra = if any_nonzero { Some(extra) } else { None };
+            self.v2_delta = None;
+        } else {
+            self.v2_weights = None;
+            self.v2_extra = None;
+            self.v2_delta = Some(delta);
         }
     }
 
@@ -296,6 +341,16 @@ impl Search {
             #[cfg(feature = "tail-train")]
             teacher_depth: 0,
             weights,
+            #[cfg(feature = "v2-eval-study")]
+            v2_delta: None,
+            #[cfg(feature = "v2-eval-study")]
+            v2_weights: None,
+            #[cfg(feature = "v2-eval-study")]
+            v2_extra: None,
+            #[cfg(feature = "v2-eval-study")]
+            v2_scale_pct: 100,
+            #[cfg(feature = "v2-eval-study")]
+            v2_final_only: false,
             beam: vec![],
             next: vec![],
             table: vec![0; 4096],
@@ -740,6 +795,23 @@ fn predict(a: u64, hand: u8, h: &[u64], weights: &[i16; SIZE]) -> i32 {
     let base = features(a, hand, h, |i| cost += weights[i] as i32);
     cost + base
 }
+
+#[cfg(feature = "v2-eval-study")]
+pub fn stock_predict(a: u64, hand: u8, h: &[u64]) -> i32 {
+    use std::sync::OnceLock;
+    static WEIGHTS: OnceLock<[i16; SIZE]> = OnceLock::new();
+    let w = WEIGHTS.get_or_init(|| {
+        let mut weights = [0i16; SIZE];
+        let mut values = include_str!("../../../models/flux.txt").split_whitespace();
+        for slot in &mut weights {
+            if let Some(tok) = values.next() {
+                *slot = tok.parse().unwrap();
+            }
+        }
+        weights
+    });
+    predict(a, hand, h, w)
+}
 struct Contender {
     root: Node,
     total: i32,
@@ -1015,3 +1087,5 @@ mod tests {
 
 #[cfg(feature = "decision")]
 pub mod kite;
+#[cfg(feature = "v2-eval-study")]
+pub mod v2_eval;

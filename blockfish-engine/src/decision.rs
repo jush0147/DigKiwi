@@ -346,6 +346,19 @@ impl Engine {
         Ok(Self { ai, pilot })
     }
 
+    #[cfg(feature = "v2-eval-study")]
+    pub fn new_v2_eval(
+        delta: Box<[i16; crate::ai::v2_eval::V2_TOTAL_SIZE]>,
+        scale_pct: i32,
+        final_only: bool,
+    ) -> std::io::Result<Self> {
+        let mut eng = Self::new(Strategy::WideV2)?;
+        if let Some(p) = &mut eng.pilot {
+            p.set_v2_delta(delta, scale_pct, final_only);
+        }
+        Ok(eng)
+    }
+
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
     pub fn allocation(&self) -> [i32; 8] {
