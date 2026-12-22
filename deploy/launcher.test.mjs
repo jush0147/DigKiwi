@@ -241,7 +241,7 @@ test('offline Chrome launcher: configure, filter, open, live stats, emergency an
     assert(await page.isVisible('#minutes'))
     await page.check('#stopGoal')
     await page.fill('#target', '168')
-    assert.equal(await page.locator('[data-s][aria-pressed=true]').innerText(), 'V2 Wide')
+    assert.equal(await page.locator('[data-s][aria-pressed=true]').innerText(), 'V2 Wide 48')
     for (const name of ['wide_v2', 'wide_v2_48', 'convert']) {
       await page.click('[data-s=' + name + ']')
       assert.equal(await page.locator('[data-s][aria-pressed=true]').getAttribute('data-s'), name)
