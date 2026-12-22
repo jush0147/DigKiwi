@@ -1,164 +1,62 @@
 [
  {
-  "name": "audit-1",
-  "commit": "a36b7fe1d28f86d3e04180364bacc1a4852ca36b",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_regret",
-  "run": "for s in 23 28 29; do \"$BIN/exit_regret\" \"$NET\" 25 64 10 5 32 $s wide > \"$OUT/$s.csv\" 2> \"$OUT/$s.txt\"; done"
+  "name": "fair-0",
+  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
+  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"1,100p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
  },
  {
-  "name": "audit-2",
-  "commit": "a36b7fe1d28f86d3e04180364bacc1a4852ca36b",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_regret",
-  "run": "for s in 30 31 32; do \"$BIN/exit_regret\" \"$NET\" 25 64 10 5 32 $s wide > \"$OUT/$s.csv\" 2> \"$OUT/$s.txt\"; done"
+  "name": "fair-1",
+  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
+  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"101,200p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
  },
  {
-  "name": "audit-3",
-  "commit": "a36b7fe1d28f86d3e04180364bacc1a4852ca36b",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_regret",
-  "run": "for s in 33 34 35; do \"$BIN/exit_regret\" \"$NET\" 25 64 10 5 32 $s wide > \"$OUT/$s.csv\" 2> \"$OUT/$s.txt\"; done"
+  "name": "fair-2",
+  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
+  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"201,300p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
  },
  {
-  "name": "audit-4",
-  "commit": "a36b7fe1d28f86d3e04180364bacc1a4852ca36b",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_regret",
-  "run": "for s in 36 37 38; do \"$BIN/exit_regret\" \"$NET\" 25 64 10 5 32 $s wide > \"$OUT/$s.csv\" 2> \"$OUT/$s.txt\"; done"
+  "name": "fair-3",
+  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
+  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"301,400p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
  },
  {
-  "name": "cross-0",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cargo build --locked --release -p blockfish --features split-study --example luck",
-  "run": "sed -n \"1,8p\" research/luck/cross.txt | xargs -P 4 -L 1 bash -c '\"$BIN/luck\" cross $0 $1 $2 > \"$OUT/$0-$1.csv\"'"
+  "name": "fair-4",
+  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
+  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"401,500p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
  },
  {
-  "name": "cross-1",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cargo build --locked --release -p blockfish --features split-study --example luck",
-  "run": "sed -n \"9,16p\" research/luck/cross.txt | xargs -P 4 -L 1 bash -c '\"$BIN/luck\" cross $0 $1 $2 > \"$OUT/$0-$1.csv\"'"
+  "name": "fair-5",
+  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
+  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"501,600p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
  },
  {
-  "name": "cross-2",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cargo build --locked --release -p blockfish --features split-study --example luck",
-  "run": "sed -n \"17,24p\" research/luck/cross.txt | xargs -P 4 -L 1 bash -c '\"$BIN/luck\" cross $0 $1 $2 > \"$OUT/$0-$1.csv\"'"
+  "name": "fair-6",
+  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
+  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"601,700p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
  },
  {
-  "name": "cross-3",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cargo build --locked --release -p blockfish --features split-study --example luck",
-  "run": "sed -n \"25,32p\" research/luck/cross.txt | xargs -P 4 -L 1 bash -c '\"$BIN/luck\" cross $0 $1 $2 > \"$OUT/$0-$1.csv\"'"
+  "name": "fair-7",
+  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
+  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"701,800p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
  },
  {
-  "name": "cross-4",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cargo build --locked --release -p blockfish --features split-study --example luck",
-  "run": "sed -n \"33,40p\" research/luck/cross.txt | xargs -P 4 -L 1 bash -c '\"$BIN/luck\" cross $0 $1 $2 > \"$OUT/$0-$1.csv\"'"
+  "name": "fair-8",
+  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
+  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"801,900p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
  },
  {
-  "name": "cross-5",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cargo build --locked --release -p blockfish --features split-study --example luck",
-  "run": "sed -n \"41,48p\" research/luck/cross.txt | xargs -P 4 -L 1 bash -c '\"$BIN/luck\" cross $0 $1 $2 > \"$OUT/$0-$1.csv\"'"
- },
- {
-  "name": "cross-6",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cargo build --locked --release -p blockfish --features split-study --example luck",
-  "run": "sed -n \"49,56p\" research/luck/cross.txt | xargs -P 4 -L 1 bash -c '\"$BIN/luck\" cross $0 $1 $2 > \"$OUT/$0-$1.csv\"'"
- },
- {
-  "name": "cross-7",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cargo build --locked --release -p blockfish --features split-study --example luck",
-  "run": "sed -n \"57,64p\" research/luck/cross.txt | xargs -P 4 -L 1 bash -c '\"$BIN/luck\" cross $0 $1 $2 > \"$OUT/$0-$1.csv\"'"
- },
- {
-  "name": "cross-8",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cargo build --locked --release -p blockfish --features split-study --example luck",
-  "run": "sed -n \"65,72p\" research/luck/cross.txt | xargs -P 4 -L 1 bash -c '\"$BIN/luck\" cross $0 $1 $2 > \"$OUT/$0-$1.csv\"'"
- },
- {
-  "name": "cross-9",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cargo build --locked --release -p blockfish --features split-study --example luck",
-  "run": "sed -n \"73,80p\" research/luck/cross.txt | xargs -P 4 -L 1 bash -c '\"$BIN/luck\" cross $0 $1 $2 > \"$OUT/$0-$1.csv\"'"
- },
- {
-  "name": "restart-games",
-  "commit": "14538cd0b147ec5c4d02b5ec4650c39d2df6e260",
-  "build": "cargo build --locked --release -p blockfish --features split-study,convert-study --example restart_trails",
-  "run": "grep \" test\" research/restart_value/games.txt | tail -4 | xargs -P 4 -L 1 bash -c '\"$BIN/restart_trails\" $0 $1 $2 $3 > \"$OUT/$3-$1.jsonl\"'"
- },
- {
-  "name": "restart-systems-0",
-  "commit": "14538cd0b147ec5c4d02b5ec4650c39d2df6e260",
-  "build": "cargo build --locked --release -p blockfish --features split-study,convert-study --example restart_trails",
-  "run": "sed -n \"1,4p\" research/restart_value/systems.txt | xargs -P 4 -L 1 bash -c '\"$BIN/restart_trails\" $0 $1 $2 $3 > \"$OUT/$1.jsonl\"'"
- },
- {
-  "name": "restart-systems-1",
-  "commit": "14538cd0b147ec5c4d02b5ec4650c39d2df6e260",
-  "build": "cargo build --locked --release -p blockfish --features split-study,convert-study --example restart_trails",
-  "run": "sed -n \"5,8p\" research/restart_value/systems.txt | xargs -P 4 -L 1 bash -c '\"$BIN/restart_trails\" $0 $1 $2 $3 > \"$OUT/$1.jsonl\"'"
- },
- {
-  "name": "restart-systems-2",
-  "commit": "14538cd0b147ec5c4d02b5ec4650c39d2df6e260",
-  "build": "cargo build --locked --release -p blockfish --features split-study,convert-study --example restart_trails",
-  "run": "sed -n \"9,12p\" research/restart_value/systems.txt | xargs -P 4 -L 1 bash -c '\"$BIN/restart_trails\" $0 $1 $2 $3 > \"$OUT/$1.jsonl\"'"
- },
- {
-  "name": "restart-systems-3",
-  "commit": "14538cd0b147ec5c4d02b5ec4650c39d2df6e260",
-  "build": "cargo build --locked --release -p blockfish --features split-study,convert-study --example restart_trails",
-  "run": "sed -n \"13,16p\" research/restart_value/systems.txt | xargs -P 4 -L 1 bash -c '\"$BIN/restart_trails\" $0 $1 $2 $3 > \"$OUT/$1.jsonl\"'"
- },
- {
-  "name": "small-IVTO",
-  "commit": "a36b7fe1d28f86d3e04180364bacc1a4852ca36b",
-  "build": "cd research/optimality_gap/model && cargo build --locked --release",
-  "run": "\"$CARGO_TARGET_DIR/release/optimality-gap\" IVTO 3 3 16000 > \"$OUT/IVTO.csv\""
- },
- {
-  "name": "small-VOJL",
-  "commit": "a36b7fe1d28f86d3e04180364bacc1a4852ca36b",
-  "build": "cd research/optimality_gap/model && cargo build --locked --release",
-  "run": "\"$CARGO_TARGET_DIR/release/optimality-gap\" VOJL 3 3 16000 > \"$OUT/VOJL.csv\""
- },
- {
-  "name": "exact-22",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cd research/optimality_gap/model && cargo build --locked --release",
-  "run": "for s in iIVO IVTO VOJL; do \"$CARGO_TARGET_DIR/release/optimality-gap\" $s 2 2 200000 luck flux 3 > \"$OUT/$s-22.txt\"; done"
- },
- {
-  "name": "exact-33-iIVO",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cd research/optimality_gap/model && cargo build --locked --release",
-  "run": "\"$CARGO_TARGET_DIR/release/optimality-gap\" iIVO 3 3 200000 luck flux 3 > \"$OUT/iIVO-33.txt\""
- },
- {
-  "name": "exact-33-IVTO",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cd research/optimality_gap/model && cargo build --locked --release",
-  "run": "\"$CARGO_TARGET_DIR/release/optimality-gap\" IVTO 3 3 200000 luck flux 3 > \"$OUT/IVTO-33.txt\""
- },
- {
-  "name": "exact-33-VOJL",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cd research/optimality_gap/model && cargo build --locked --release",
-  "run": "\"$CARGO_TARGET_DIR/release/optimality-gap\" VOJL 3 3 200000 luck flux 3 > \"$OUT/VOJL-33.txt\""
- },
- {
-  "name": "judges-flux-0",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example judges",
-  "run": "seq 301 304 | xargs -P 4 -I{} bash -c '\"$BIN/judges\" flux 32 50 185 1 {} flux:32:0 flux:32:32 \"$NET:32:0\" \"$NET:32:32\" > \"$OUT/{}.csv\"'"
- },
- {
-  "name": "judges-flux-1",
-  "commit": "9564ba082bf90050684c42567a23f7ae08b63c85",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example judges",
-  "run": "seq 305 308 | xargs -P 4 -I{} bash -c '\"$BIN/judges\" flux 32 50 185 1 {} flux:32:0 flux:32:32 \"$NET:32:0\" \"$NET:32:32\" > \"$OUT/{}.csv\"'"
+  "name": "fair-9",
+  "commit": "ce38e63abfc24cdeeebfbb659aff331befda2b3e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair",
+  "run": "cd research/luck/fair; for x in \"g4 kite\" \"g4 flux\" \"g4 wide\" \"g3 wide_v2\" \"g3 convert\"; do set -- $x; sed -n \"901,1000p\" seeds_$1.txt | split -n r/4 - \"part.$2.\"; ls part.$2.* | xargs -P 4 -I{} sh -c '\"$BIN/fair\" \"$NET\" 32 1 '$2' < {} > \"$OUT/{}\"'; cat \"$OUT\"/part.$2.* > \"$OUT/$2.csv\"; rm \"$OUT\"/part.$2.*; done"
  }
 ]
