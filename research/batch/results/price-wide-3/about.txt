@@ -1,0 +1,7 @@
+commit 49833971572c74b0db1f63511280ce21d9ab64aa
+build cargo build --locked --release -p blockfish --features exit-study --example price
+run sed -n "13,16p" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | "$BIN/price" "$NET" wide 270 64 10 5 32 32 12 > "$OUT/{}.one"'; cat "$OUT"/*.one > "$OUT/wide-3.csv"; rm "$OUT"/*.one; test "$(grep -c end "$OUT/wide-3.csv")" -eq 4
+seconds 3858
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor

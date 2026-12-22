@@ -1,0 +1,7 @@
+commit 49833971572c74b0db1f63511280ce21d9ab64aa
+build cargo build --locked --release -p blockfish --features exit-study --example price
+run sed -n "105,108p" research/price/seeds.txt | xargs -P 4 -I{} sh -c 'echo {} | "$BIN/price" "$NET" own 270 64 10 5 32 32 12 > "$OUT/{}.one"'; cat "$OUT"/*.one > "$OUT/own-10.csv"; rm "$OUT"/*.one; test "$(grep -c end "$OUT/own-10.csv")" -eq 4
+seconds 2064
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
