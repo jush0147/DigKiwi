@@ -1,0 +1,7 @@
+commit ce38e63abfc24cdeeebfbb659aff331befda2b3e
+build cargo build --locked --release -p blockfish --features exit-study,convert-study --example fair
+run cd research/luck/fair; for x in "g4 kite" "g4 flux" "g4 wide" "g3 wide_v2" "g3 convert"; do set -- $x; sed -n "1,100p" seeds_$1.txt | split -n r/4 - "part.$2."; ls part.$2.* | xargs -P 4 -I{} sh -c '"$BIN/fair" "$NET" 32 1 '$2' < {} > "$OUT/{}"'; cat "$OUT"/part.$2.* > "$OUT/$2.csv"; rm "$OUT"/part.$2.*; done
+seconds 1193
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
