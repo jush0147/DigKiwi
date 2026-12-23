@@ -3,7 +3,7 @@
 //! honest=NET:WIDTH:AHEAD:THIN[:FINE:GUESS:STOP] (the exact average over the next AHEAD unseen pieces).
 //! honest JUDGE boards PLAYER COUNT GAP < seeds     Boards on the player's way, one per line.
 //! honest JUDGE pick PLAYER < boards                The lock the player chooses, and its seconds.
-//! honest JUDGE cost PLAYER < boards and locks      Cost of a lock, by an honest PLAYER, in rows.
+//! honest JUDGE cost PLAYER FIRST LAST < boards and locks      Cost of a lock, by an honest PLAYER, in rows.
 //! seed,locks,rows,luck of the pieces in rows,luck of the garbage in rows,resets,player seconds
 use blockfish::{
     ai::{
@@ -58,7 +58,7 @@ fn main() {
             "cost" => {
                 let (board, lock) = line.split_once(' ').unwrap();
                 let Player::Honest(judge, net) = &mut player else { panic!() };
-                println!("{line} {:.5}", cost(judge, net, board, lock, a[3].parse().unwrap()));
+                println!("{line} {:.5}", cost(judge, net, board, lock, a[3].parse().unwrap()..a[4].parse().unwrap()));
                 continue;
             }
             _ => {}

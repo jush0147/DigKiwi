@@ -1055,14 +1055,13 @@ pub fn pick(player: &mut Player, board: &str) -> String {
     }
 }
 /// Cost in rows of a lock, averaged over every piece it may reveal and answered by `judge`, with
-/// nine rows of garbage in sight. The hidden ones are drawn `draws` times, the same for every lock.
-pub fn cost(judge: &mut Honest, net: &Net, board: &str, lock: &str, draws: usize) -> f64 {
+/// nine rows of garbage in sight. The hidden ones are drawn once for every number in `draws`, the same for every lock.
+pub fn cost(judge: &mut Honest, net: &Net, board: &str, lock: &str, draws: std::ops::Range<usize>) -> f64 {
     let race = Race::parse(board);
     let v: Vec<u64> = lock.split(':').map(|x| x.parse().unwrap()).collect();
     let r = Root { cap: v[0], hand: v[1] as u8, dig: v[2] == 1, lines: v[3] == 1, mv: Move::default() };
     let (mut sum, mut n) = (0., 0);
-    let draws = if race.holes.len() < 10 { draws } else { 1 };
-    for w in 0..draws {
+    for w in draws {
         let mut x = race.clone();
         x.hole_rng = Some(race.cap ^ (w as u64 + 1).wrapping_mul(0xe7037ed1a0b428db));
         x.garbage(10);
