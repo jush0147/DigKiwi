@@ -1,26 +1,34 @@
 [
  {
-  "name": "store-51246690962",
-  "commit": "26dfaceba621267211d91d8cea56a7373ffdd8ed",
-  "data": "51246690962",
-  "pattern": "out-*",
-  "build": "true",
-  "run": "ls \"$DATA_IN\" | tee \"$OUT/kept.txt\"; cp -r \"$DATA_IN\"/. \"$OUT/..\""
+  "name": "see-whole-cel4",
+  "commit": "a9af383bf6a293609c3e4da3b88ca04e4d70d659",
+  "data": "51248020200",
+  "pattern": "data-third-*",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "WHOLE=1 SEE=cel4 TABLES=none bash research/legal_limit/nn/run3.sh 1024,256,64 150 0.7"
  },
  {
-  "name": "store-51260438785",
-  "commit": "26dfaceba621267211d91d8cea56a7373ffdd8ed",
-  "data": "51260438785",
-  "pattern": "out-*",
-  "build": "true",
-  "run": "ls \"$DATA_IN\" | tee \"$OUT/kept.txt\"; cp -r \"$DATA_IN\"/. \"$OUT/..\""
+  "name": "see-whole-sha2",
+  "commit": "a9af383bf6a293609c3e4da3b88ca04e4d70d659",
+  "data": "51248020200",
+  "pattern": "data-third-*",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "WHOLE=1 SEE=sha2 TABLES=none bash research/legal_limit/nn/run3.sh 1024,256,64 150 0.7"
  },
  {
-  "name": "store-51313554736",
-  "commit": "26dfaceba621267211d91d8cea56a7373ffdd8ed",
-  "data": "51313554736",
-  "pattern": "out-*",
-  "build": "true",
-  "run": "ls \"$DATA_IN\" | tee \"$OUT/kept.txt\"; cp -r \"$DATA_IN\"/. \"$OUT/..\""
+  "name": "see-whole-sha4",
+  "commit": "a9af383bf6a293609c3e4da3b88ca04e4d70d659",
+  "data": "51248020200",
+  "pattern": "data-third-*",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "WHOLE=1 SEE=sha4 TABLES=none bash research/legal_limit/nn/run3.sh 1024,256,64 150 0.7"
+ },
+ {
+  "name": "see-whole-cel2",
+  "commit": "a9af383bf6a293609c3e4da3b88ca04e4d70d659",
+  "data": "51248020200",
+  "pattern": "data-third-*",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "WHOLE=1 SEE=cel2 TABLES=none bash research/legal_limit/nn/run3.sh 1024,256,64 150 0.7"
  }
 ]
