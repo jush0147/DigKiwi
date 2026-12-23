@@ -1,0 +1,7 @@
+commit fea23065eeeb831b465f906ed2c060531dd46089
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp "$NET" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; "$BIN/exit_value" measure small.bin+1024-64-l0.9.bin 16 0 400000 41 | tee "$OUT/race.txt"; "$BIN/exit_value" measure small.bin+1024-64-l0.9.bin 64 64 100000 42 | tee -a "$OUT/race.txt"
+seconds 2201
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor

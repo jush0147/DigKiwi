@@ -1,0 +1,8 @@
+commit 4438f5ae2d46eb47006e38cbcd5ad2f20203aede
+build cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep
+run mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp "$NET" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940451 940600 | xargs -P 4 -I{} sh -c 'echo {} | "$BIN/deep" small.bin+1024-64.bin 4 a2.bin 0 > "$OUT/{}.one"'; cat "$OUT"/*.one > "$OUT/games.csv"; rm "$OUT"/*.one; test "$(wc -l < "$OUT/games.csv")" -eq 150
+seconds 2575
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      157%

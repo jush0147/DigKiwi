@@ -1,0 +1,2 @@
+none+none-2048-64.bin width 16 chance 0 rows/lock 0.49979 se 0.00021 pieces/100 200.08 se 0.08 resets 0 secs 236
+none+none-2048-64.bin width 64 chance 64 rows/lock 0.52384 se 0.00027 pieces/100 190.90 se 0.10 resets 0 secs 2158

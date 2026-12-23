@@ -1,0 +1,7 @@
+commit 26dfaceba621267211d91d8cea56a7373ffdd8ed
+build true
+run ls "$DATA_IN" | tee "$OUT/kept.txt"; cp -r "$DATA_IN"/. "$OUT/.."
+seconds 0
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
