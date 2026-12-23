@@ -48,7 +48,7 @@ if len(sys.argv) > 2:
         compare(k, arms[0], 95)
     sys.exit()
 lo, hi = compare('dense', 'narrow', 95)
-print('   ', 'a real gain' if hi < 0 else 'no practical effect' if lo > -.2 else 'undecided')
+print('   ', 'a real gain' if hi < 0 else 'a real loss' if lo > 0 else 'no practical effect' if lo > -.2 else 'undecided')
 if hi < 0:
     lo, hi = compare('dense', 'plain', 95)
     print('   ', 'a real gain' if hi < 0 else 'undecided')
