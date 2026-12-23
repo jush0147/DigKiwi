@@ -1,122 +1,182 @@
 [
  {
-  "name": "fourth-0",
+  "name": "dev-g512-0",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0 \"$BIN/exit_value\" log \"$DATA/part-0.log\" small.bin+dense.bin 16 450000 7000 | tee \"$OUT/log.txt\"; cp small.bin dense.bin \"$DATA\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940001 940100 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-1",
+  "name": "dev-g512-1",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0 \"$BIN/exit_value\" log \"$DATA/part-1.log\" small.bin+dense.bin 16 450000 7001 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940101 940200 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-2",
+  "name": "dev-g512-2",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0 \"$BIN/exit_value\" log \"$DATA/part-2.log\" small.bin+dense.bin 16 450000 7002 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940201 940300 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-3",
+  "name": "dev-g512-3",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0 \"$BIN/exit_value\" log \"$DATA/part-3.log\" small.bin+dense.bin 16 450000 7003 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940301 940400 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-4",
+  "name": "dev-g512-4",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0 \"$BIN/exit_value\" log \"$DATA/part-4.log\" small.bin+dense.bin 16 450000 7004 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940401 940500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-5",
+  "name": "dev-g512-5",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0 \"$BIN/exit_value\" log \"$DATA/part-5.log\" small.bin+dense.bin 16 450000 7005 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940501 940600 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-6",
+  "name": "dev-g512-6",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0 \"$BIN/exit_value\" log \"$DATA/part-6.log\" small.bin+dense.bin 16 450000 7006 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940601 940700 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-7",
+  "name": "dev-g512-7",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0 \"$BIN/exit_value\" log \"$DATA/part-7.log\" small.bin+dense.bin 16 450000 7007 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940701 940800 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-8",
+  "name": "dev-g512-8",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0 \"$BIN/exit_value\" log \"$DATA/part-8.log\" small.bin+dense.bin 16 450000 7008 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940801 940900 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-9",
+  "name": "dev-g512-9",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0 \"$BIN/exit_value\" log \"$DATA/part-9.log\" small.bin+dense.bin 16 450000 7009 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940901 941000 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-10",
+  "name": "dev-g512-10",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0.125 \"$BIN/exit_value\" log \"$DATA/part-10.log\" small.bin+dense.bin 16 450000 7010 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 941001 941100 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-11",
+  "name": "dev-g512-11",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0.125 \"$BIN/exit_value\" log \"$DATA/part-11.log\" small.bin+dense.bin 16 450000 7011 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 941101 941200 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-12",
+  "name": "dev-g512-12",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0.125 \"$BIN/exit_value\" log \"$DATA/part-12.log\" small.bin+dense.bin 16 450000 7012 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 941201 941300 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-13",
+  "name": "dev-g512-13",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0.125 \"$BIN/exit_value\" log \"$DATA/part-13.log\" small.bin+dense.bin 16 450000 7013 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 941301 941400 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-14",
+  "name": "dev-g512-14",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0.125 \"$BIN/exit_value\" log \"$DATA/part-14.log\" small.bin+dense.bin 16 450000 7014 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 941401 941500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-15",
+  "name": "dev-g2048-0",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0.125 \"$BIN/exit_value\" log \"$DATA/part-15.log\" small.bin+dense.bin 16 450000 7015 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940001 940100 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-16",
+  "name": "dev-g2048-1",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0.125 \"$BIN/exit_value\" log \"$DATA/part-16.log\" small.bin+dense.bin 16 450000 7016 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940101 940200 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-17",
+  "name": "dev-g2048-2",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0.125 \"$BIN/exit_value\" log \"$DATA/part-17.log\" small.bin+dense.bin 16 450000 7017 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940201 940300 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-18",
+  "name": "dev-g2048-3",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0.125 \"$BIN/exit_value\" log \"$DATA/part-18.log\" small.bin+dense.bin 16 450000 7018 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940301 940400 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  },
  {
-  "name": "fourth-19",
+  "name": "dev-g2048-4",
   "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; CLEAN=1 STRAY=0.125 \"$BIN/exit_value\" log \"$DATA/part-19.log\" small.bin+dense.bin 16 450000 7019 | tee \"$OUT/log.txt\""
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940401 940500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
+ },
+ {
+  "name": "dev-g2048-5",
+  "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940501 940600 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
+ },
+ {
+  "name": "dev-g2048-6",
+  "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940601 940700 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
+ },
+ {
+  "name": "dev-g2048-7",
+  "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940701 940800 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
+ },
+ {
+  "name": "dev-g2048-8",
+  "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940801 940900 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
+ },
+ {
+  "name": "dev-g2048-9",
+  "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 940901 941000 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
+ },
+ {
+  "name": "dev-g2048-10",
+  "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 941001 941100 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
+ },
+ {
+  "name": "dev-g2048-11",
+  "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 941101 941200 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
+ },
+ {
+  "name": "dev-g2048-12",
+  "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 941201 941300 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
+ },
+ {
+  "name": "dev-g2048-13",
+  "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 941301 941400 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
+ },
+ {
+  "name": "dev-g2048-14",
+  "commit": "c5e0c3828a19aa4580a72d69e5400c59d3722c57",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "mkdir n; gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > n/small.bin; cp ../batch/research/batch/results/nn-1024-64/net.bin n/judge.bin; cp ../batch/research/batch/results/gpu-2048-512-512-512-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; seq 941401 941500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 32 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 100"
  }
 ]
