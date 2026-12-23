@@ -1,0 +1,8 @@
+commit c5e0c3828a19aa4580a72d69e5400c59d3722c57
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run gunzip -c ../batch/research/batch/results/nets-self/small.bin.gz > small.bin; cp ../batch/research/batch/results/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; CLEAN=1 STRAY=0.125 "$BIN/exit_value" log "$DATA/part-13.log" small.bin+dense.bin 16 450000 7013 | tee "$OUT/log.txt"
+seconds 6481
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6973P-C
+CPU(s) scaling MHz:                      161%
