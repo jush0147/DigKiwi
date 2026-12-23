@@ -1,0 +1,7 @@
+commit 79563f52d1e2cfd6c91a7565481a453a25850c2f
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run SEE=DENS TABLES=none bash research/legal_limit/nn/run3.sh 1024,256,64 150 0.7
+seconds 9724
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
