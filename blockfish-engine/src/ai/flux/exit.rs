@@ -385,13 +385,15 @@ pub struct Planner {
     ends: Vec<(Pos, u8)>,
     /// First locks of the last averaged search, cheapest first. Diagnostics only.
     ranked: Vec<(f32, Move)>,
+    /// After an averaged search, the cost of its choice for every piece that may come next.
+    told: [f32; 7],
 }
 type Plan = (f32, Root, Vec<Leaf>);
 impl Planner {
     pub fn new(width: usize, chance: usize) -> Self {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
-        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, ends: vec![], ranked: vec![] }
+        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, ends: vec![], ranked: vec![], told: [0.; 7] }
     }
     /// In rows: a board's cost under Flux plus the learned correction.
     fn value(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -567,6 +569,7 @@ impl Planner {
         }
         self.ranked.sort_by(|x, y| x.0.total_cmp(&y.0));
         let (v, i) = top?;
+        self.told = std::array::from_fn(|p| plans[i][p].0);
         let leaves = (0..7).filter(set).map(|p| plans[i][p]).filter(|x| x.0 < 20.).map(|x| x.1).collect();
         Some((v, self.roots[i], leaves))
     }

@@ -3,6 +3,7 @@
 //! limit NET doubts LOCKS WIDTH CHANCE NET=JUDGE.. < seeds
 //! With WIDTH 0 the last judge plays.
 //! limit NET shift BOARDS WIDTH EYE < seeds
+//! limit NET noise BOARDS FUTURES LOCKS WIDTH CANDIDATES < seeds
 //! Error of the board value after looking 0, 2 and 4 pieces past the Next-5: two independent
 //! readings each, with later contradictions in full and at 0.7 per reveal.
 //! A judge is EYE:DEEP:WORLDS:AHEAD:THIN[:SOFT_PLANS:SOFT_FIRST:CAP]. Gauge prints seed,locks and both kinds of luck per
@@ -13,7 +14,7 @@
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::exit::{
-        limit::{doubts, search, shift, Found, Gauge, Knobs, Tape},
+        limit::{doubts, noise, search, shift, Found, Gauge, Knobs, Tape},
         Net,
     },
     decision::{Decision, Engine, Observation, Strategy},
@@ -105,6 +106,15 @@ fn main() {
         let n = |i: usize| a[i].parse::<usize>().unwrap();
         for seed in seeds {
             for row in shift(&net, seed, n(2), &[0, 2, 4], n(3), n(4), &[1., 0.7]) {
+                println!("{}", row.iter().flatten().map(|x| format!("{:.4}", x)).collect::<Vec<_>>().join(","))
+            }
+        }
+        return;
+    }
+    if a[1] == "noise" {
+        let n = |i: usize| a[i].parse::<usize>().unwrap();
+        for seed in seeds {
+            for row in noise(&net, seed, n(2), n(3), n(4), n(5), n(6)) {
                 println!("{}", row.iter().flatten().map(|x| format!("{:.4}", x)).collect::<Vec<_>>().join(","))
             }
         }

@@ -1076,3 +1076,80 @@ pub fn cost(judge: &mut Honest, net: &Net, board: &str, lock: &str, draws: std::
     }
     sum / n as f64 + judge.k.pace as f64 - r.dig as u8 as f64
 }
+impl Race {
+    /// `future` for one first lock, as is and with luck taken off: first that of every piece, read
+    /// from the search that chose the lock before it, then that of the garbage as well, which
+    /// costs one more search per reveal of garbage.
+    fn calm(&self, r: &Root, p: &mut Planner, net: &Net, locks: usize, s: u64) -> [f64; 3] {
+        let mut sim = Race { rng: s, hole_rng: Some(!s), ..self.clone() };
+        let mut dice = Race::new(s ^ 0x5851f42d4c957f2d);
+        let mut v = r.dig as u8 as f64;
+        let (mut piece, mut garbage) = (0., 0.);
+        let known = sim.holes.len() - r.dig as usize;
+        sim.lock(r);
+        let mut fresh = (sim.holes.len() > known).then_some(known);
+        let mut told: Option<(f64, [f32; 7])> = None;
+        let mut left = locks;
+        loop {
+            if let Some((mean, each)) = told.take() {
+                piece += mean - each[*sim.q.last().unwrap() as usize] as f64
+            }
+            let now = sim.plan(p, net, 0.525);
+            let each = p.told;
+            if let (Some((cost, ..)), Some(known)) = (&now, fresh) {
+                let mut other = sim.clone();
+                other.hole_rng = None;
+                other.holes.truncate(known);
+                other.rng = (dice.roll(1 << 31) as u64) << 32 | dice.roll(1 << 31) as u64;
+                other.garbage(sim.holes.len());
+                garbage += other.plan(p, net, 0.525).map_or(20., |x| x.0 as f64) - *cost as f64
+            }
+            match now {
+                None => break v -= 20.,
+                Some((cost, ..)) if left == 0 => break v -= cost as f64,
+                Some((cost, r, _)) => {
+                    v += r.dig as u8 as f64;
+                    if sim.bag.count_ones() > 1 {
+                        told = Some((cost as f64, each))
+                    }
+                    let known = sim.holes.len() - r.dig as usize;
+                    sim.lock(&r);
+                    fresh = (sim.holes.len() > known).then_some(known);
+                    left -= 1
+                }
+            }
+        }
+        [v, v - piece, v - piece - garbage]
+    }
+}
+/// How noisy are paired rollouts of the first locks V2 Wide likes best? One row per board and
+/// other lock: for every way to take luck off, the mean gain over V2 Wide's lock and its variance
+/// from one future to the next.
+pub fn noise(net: &Net, seed: u64, boards: usize, futures: usize, locks: usize, width: usize, candidates: usize) -> Vec<[[f64; 2]; 3]> {
+    let mut engine = crate::decision::Engine::new(crate::decision::Strategy::WideV2).unwrap();
+    let mut p = Planner::new(width, width);
+    let mut race = Race::new(seed);
+    let mut out = vec![];
+    for board in 0..60 + 6 * boards as u64 {
+        if engine.decide(&race.observe(), None).is_err() {
+            race.reset();
+            continue;
+        }
+        let roots: Vec<Root> = engine.ranked().iter().take(candidates).map(|&m| race.result(&p.geom, m)).collect();
+        if board >= 60 && board % 6 == 0 {
+            let runs: Vec<Vec<[f64; 3]>> = (0..futures).map(|f| {
+                let s = seed.wrapping_mul(0xd1342543de82ef95) ^ (board << 20 | f as u64).wrapping_mul(0x9fb21c651e98df25);
+                roots.iter().map(|r| race.calm(r, &mut p, net, locks, s)).collect()
+            }).collect();
+            for i in 1..roots.len() {
+                out.push(std::array::from_fn(|k| {
+                    let d: Vec<f64> = runs.iter().map(|x| x[i][k] - x[0][k]).collect();
+                    let m = d.iter().sum::<f64>() / d.len() as f64;
+                    [m, d.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (d.len() - 1) as f64]
+                }))
+            }
+        }
+        race.lock(&roots[0])
+    }
+    out
+}
