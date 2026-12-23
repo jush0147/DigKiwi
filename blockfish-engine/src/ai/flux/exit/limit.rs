@@ -44,6 +44,10 @@ pub struct Knobs {
     /// The tables pick this many times more boards after every lock, and the second part of the
     /// net picks among those. One leaves the choice to the tables.
     pub fine: usize,
+    /// Draws of the garbage below the visible rows, for a player that must choose.
+    pub guess: usize,
+    /// End a plan at its last visible row, where the net averages over what may come below.
+    pub stop: bool,
 }
 #[derive(Clone, Copy)]
 struct At {
@@ -141,7 +145,8 @@ impl Eye {
                                 self.roots.push(Root { cap: a, hand, dig, lines: dig || a != placed, mv });
                                 self.plans.push([20.; 7]);
                             }
-                            if done {
+                            if done || dd == holes.len() && k.stop {
+                                let cost = if done { cost } else { cost + net.extra(a, hand, bag, &[]) };
                                 let mut r = node.roots;
                                 while r != 0 {
                                     let i = r.trailing_zeros() as usize;
@@ -458,7 +463,9 @@ impl Planner {
                     let a = sift(if i < 10 { x.cap | (form.mask >> 10) << i } else { x.cap | form.mask << (i - 10) });
                     let done = last && dd == holes.len();
                     let v = if done { k.end } else { self.value(net, a, hand, bag, &holes[dd..]) };
-                    emit(Pos { cap: a, cost: v - dd as f32 + k.pace * depth as f32, hand, digs: dd as u8, roots: x.roots }, done)
+                    let stop = k.stop && !done && dd == holes.len();
+                    let v = if stop { v + net.extra(a, hand, bag, &[]) } else { v };
+                    emit(Pos { cap: a, cost: v - dd as f32 + k.pace * depth as f32, hand, digs: dd as u8, roots: x.roots }, done || stop)
                 }
             }
             if piece == hand {
@@ -749,7 +756,7 @@ pub fn doubts(player: (&Net, usize, usize), judges: &[(&Net, Knobs)], seed: u64,
 /// Self-play like `log`, with the luck of each reveal taken off the surprise.
 /// `emit` gets the board steered toward and the surprise, which is NaN when the player got stuck.
 fn clean(net: &Net, seed: u64, locks: usize, width: usize, pace: &AtomicU32, mut emit: impl FnMut(Leaf, f32)) -> Tally {
-    let mut k = Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: get(pace), end: 0., soft: [0.; 2], cap: 0., fine: 1 };
+    let mut k = Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: get(pace), end: 0., soft: [0.; 2], cap: 0., fine: 1, guess: 0, stop: false };
     let mut race = Race::new(seed);
     let mut dice = Race::new(!seed);
     let mut eye = Eye::new(width);
@@ -830,7 +837,7 @@ pub fn clean_train(net: &Net, pace: &AtomicU32, seed: u64, locks: usize, width: 
 /// once the luck is off. What both futures agree on is the error of the value on that board.
 /// Contradictions count by `lambda` to the power of the reveals before them.
 pub fn shift(net: &Net, seed: u64, boards: usize, more: &[usize], width: usize, eye: usize, lambda: &[f32]) -> Vec<Vec<[f32; 2]>> {
-    let k = Knobs { width: 0, fan: 0, eye, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: 0.525, end: 0., soft: [0.; 2], cap: 0., fine: 1 };
+    let k = Knobs { width: 0, fan: 0, eye, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: 0.525, end: 0., soft: [0.; 2], cap: 0., fine: 1, guess: 0, stop: false };
     let mut race = Race::new(seed);
     let mut p = Planner::new(16, 0);
     let mut far = Planner::new(width, 0);
@@ -914,16 +921,32 @@ impl Honest {
         Self { eye: Eye::new(k.eye), k }
     }
     fn choose(&mut self, net: &Net, r: &Race) -> Option<Root> {
+        self.say(net, r).map(|x| x.0)
+    }
+    /// The best first lock and the cost to go behind it, in rows.
+    fn say(&mut self, net: &Net, r: &Race) -> Option<(Root, f32)> {
         let (mut q, mut bag) = (r.q.clone(), r.bag);
         if bag.count_ones() == 1 {
             q.push(bag.trailing_zeros() as u8);
             bag = 127
         }
-        self.eye.look(net, &self.k, 0, r.cap, &q, bag, &r.holes, false);
-        let cost = |v: &[f32; 7]| (0..7).filter(|p| bag >> p & 1 != 0).map(|p| v[p]).sum::<f32>();
-        let x = &self.eye;
-        let best = x.plans.iter().map(cost).zip(&x.roots).min_by(|a, b| a.0.total_cmp(&b.0))?;
-        (best.0 < 20. * bag.count_ones() as f32).then_some(*best.1)
+        let mut sum = vec![];
+        let few = self.k.guess > 0 && r.holes.len() < 9;
+        let mut dice = Race::new(r.cap.wrapping_mul(0x9fb21c651e98df25) ^ r.q.iter().fold(0, |a, &p| a * 8 + p as u64));
+        for _ in 0..if few { self.k.guess } else { 1 } {
+            dice.holes.clone_from(&r.holes);
+            if few {
+                dice.garbage(9)
+            }
+            self.eye.look(net, &self.k, 0, r.cap, &q, bag, &dice.holes, false);
+            sum.resize(self.eye.roots.len(), 0f32);
+            for (s, v) in sum.iter_mut().zip(&self.eye.plans) {
+                *s += (0..7).filter(|p| bag >> p & 1 != 0).map(|p| v[p]).sum::<f32>() / bag.count_ones() as f32
+            }
+        }
+        let n = if few { self.k.guess } else { 1 } as f32;
+        let best = sum.iter().zip(&self.eye.roots).min_by(|a, b| a.0.total_cmp(b.0))?;
+        (*best.0 < 20. * n).then_some((*best.1, best.0 / n))
     }
 }
 /// Anyone who can choose the next lock of an endless race.
@@ -943,14 +966,7 @@ pub fn endless(player: &mut Player, judge: &mut Judge, seed: u64, locks: usize) 
     let (mut dug, mut luck, mut resets, mut time) = (0, [0.; 2], 0, 0.);
     for t in 0..locks + 60 {
         let start = std::time::Instant::now();
-        let r = match player {
-            Player::Engine(e) => match e.decide(&race.observe(), None) {
-                Ok(_) => e.ranked().first().map(|&m| race.result(&geom, m)),
-                Err(_) => None,
-            },
-            Player::Shallow(p, net) => race.plan(p, net, 0.535).map(|x| x.1),
-            Player::Honest(p, net) => p.choose(net, &race),
-        };
+        let r = player.answer(&race, &geom);
         let Some(r) = r else {
             resets += 1;
             race.reset();
@@ -978,4 +994,86 @@ impl Honest {
         let r = self.choose(net, &Race::read(o)?)?;
         engine.realize(o, r.mv)
     }
+}
+
+/// Boards of an endless race as text, so that many players can answer the same ones.
+impl Race {
+    fn write(&self) -> String {
+        let holes: String = self.holes.iter().map(|h| h.trailing_zeros().to_string()).collect();
+        let q: String = self.q.iter().map(|p| p.to_string()).collect();
+        format!("{}:{}:{}:{}:{}", self.cap, q, self.bag, holes, self.locks % 7)
+    }
+    fn parse(s: &str) -> Self {
+        let v: Vec<&str> = s.split(':').collect();
+        let digits = |s: &str| s.bytes().map(|b| b - b'0').collect::<Vec<u8>>();
+        Race {
+            rng: 0,
+            hole_rng: Some(0),
+            cap: v[0].parse().unwrap(),
+            q: digits(v[1]),
+            bag: v[2].parse().unwrap(),
+            holes: digits(v[3]).iter().map(|&c| 1 << c).collect(),
+            locks: v[4].parse().unwrap(),
+        }
+    }
+}
+impl Player<'_> {
+    fn answer(&mut self, race: &Race, geom: &Search) -> Option<Root> {
+        match self {
+            Player::Engine(e) => match e.decide(&race.observe(), None) {
+                Ok(_) => e.ranked().first().map(|&m| race.result(geom, m)),
+                Err(_) => None,
+            },
+            Player::Shallow(p, net) => race.plan(p, net, 0.535).map(|x| x.1),
+            Player::Honest(p, net) => p.choose(net, race),
+        }
+    }
+}
+/// Every `gap`-th board on the way of a player.
+pub fn boards(player: &mut Player, seed: u64, count: usize, gap: usize) -> Vec<String> {
+    let (mut race, geom) = (Race::new(seed), Planner::new(1, 0).geom);
+    let mut out = vec![];
+    for t in 1.. {
+        if t > 60 && t % gap == 0 {
+            out.push(race.write());
+            if out.len() == count {
+                break;
+            }
+        }
+        match player.answer(&race, &geom) {
+            Some(r) => race.lock(&r),
+            None => race.reset(),
+        }
+    }
+    out
+}
+/// The board the chosen lock leaves: ordinary rows, Hold, whether it dug and whether it cleared.
+pub fn pick(player: &mut Player, board: &str) -> String {
+    match player.answer(&Race::parse(board), &Planner::new(1, 0).geom) {
+        Some(r) => format!("{}:{}:{}:{}", r.cap, r.hand, r.dig as u8, r.lines as u8),
+        None => "none".into(),
+    }
+}
+/// Cost in rows of a lock, averaged over every piece it may reveal and answered by `judge`, with
+/// nine rows of garbage in sight. The hidden ones are drawn `draws` times, the same for every lock.
+pub fn cost(judge: &mut Honest, net: &Net, board: &str, lock: &str, draws: usize) -> f64 {
+    let race = Race::parse(board);
+    let v: Vec<u64> = lock.split(':').map(|x| x.parse().unwrap()).collect();
+    let r = Root { cap: v[0], hand: v[1] as u8, dig: v[2] == 1, lines: v[3] == 1, mv: Move::default() };
+    let (mut sum, mut n) = (0., 0);
+    let draws = if race.holes.len() < 10 { draws } else { 1 };
+    for w in 0..draws {
+        let mut x = race.clone();
+        x.hole_rng = Some(race.cap ^ (w as u64 + 1).wrapping_mul(0xe7037ed1a0b428db));
+        x.garbage(10);
+        for piece in (0..7u8).filter(|p| race.bag >> p & 1 != 0) {
+            let mut x = x.clone();
+            x.q.push(piece);
+            x.bag = if race.bag == 1 << piece { 127 } else { race.bag ^ 1 << piece };
+            x.lock(&r);
+            sum += judge.say(net, &x).map_or(20., |x| x.1 as f64);
+            n += 1
+        }
+    }
+    sum / n as f64 + judge.k.pace as f64 - r.dig as u8 as f64
 }

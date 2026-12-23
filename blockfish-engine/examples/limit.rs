@@ -64,7 +64,7 @@ fn observe(st: &Stacker, dug: u16, locked: usize) -> Observation {
 fn judge(x: &str) -> Knobs {
     // The last three, in hundredths of a row, are optional.
     let v: Vec<usize> = x.split(':').map(|x| x.parse().unwrap()).chain([0; 3]).collect();
-    Knobs { width: 0, fan: 0, eye: v[0], deep: v[1], worlds: v[2], ahead: v[3], thin: v[4], fee: [1.; 2], trust: 1., pace: 0.535, end: 0., soft: [v[5] as f32 / 100., v[6] as f32 / 100.], cap: v[7] as f32 / 100., fine: 1 }
+    Knobs { width: 0, fan: 0, eye: v[0], deep: v[1], worlds: v[2], ahead: v[3], thin: v[4], fee: [1.; 2], trust: 1., pace: 0.535, end: 0., soft: [v[5] as f32 / 100., v[6] as f32 / 100.], cap: v[7] as f32 / 100., fine: 1, guess: 0, stop: false }
 }
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
