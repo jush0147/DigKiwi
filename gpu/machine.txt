@@ -1,2 +1,2 @@
-Tesla T4, 99 %, 2735 MiB
+Tesla T4, 99 %, 2741 MiB
 11954 python3 /content/DigKiwi/research/legal_limit/nn/train.py /content/nets/gpu-2048-512-512-512-512-512-512-64/net.bin 2048,512,512,512,512,512,512,64 25 /content/data/part-0.log /content/data/part
