@@ -35,13 +35,17 @@ struct Scratch {
     layer: Vec<Item>,
     next: Vec<Item>,
     nodes: usize,
+    #[cfg(feature = "v3-eval-study")]
+    bag: u8,
 }
 /// One sampled future: the queue, the holes and what is left of its last bag.
 struct World {
     q: [u8; 16],
     holes: [u64; 20],
-    #[cfg_attr(not(feature = "tail-study"), allow(dead_code))]
+    #[cfg_attr(not(any(feature = "tail-study", feature = "v3-eval-study")), allow(dead_code))]
     bag: u8,
+    #[cfg(feature = "v3-eval-study")]
+    bags: [u8; 16],
 }
 /// Searches every world and keeps their order. The number of helpers changes
 /// the time a decision takes, never the decision.
@@ -85,6 +89,8 @@ impl Scratch {
             layer: vec![],
             next: vec![],
             nodes: 0,
+            #[cfg(feature = "v3-eval-study")]
+            bag: 127,
         }
     }
     fn layer(
@@ -128,7 +134,20 @@ impl Scratch {
                         let cost = if dd == rem {
                             GOAL
                         } else {
-                            let penalty = predict(cap, hand, &h[dd..], &geom.weights)
+                            #[cfg(feature = "v3-eval-study")]
+                            let base_pred = if rem > 12 {
+                                let w_ref =
+                                    geom.v3_v2_weights.as_deref().unwrap_or(&geom.weights);
+                                let v2_extra = geom.v3_v2_extra.as_deref().map_or(0, |ex| {
+                                    v3_eval::predict_v2_extra(cap, hand, &h[dd..], ex)
+                                });
+                                predict(cap, hand, &h[dd..], w_ref) + v2_extra
+                            } else {
+                                predict(cap, hand, &h[dd..], &geom.weights)
+                            };
+                            #[cfg(not(feature = "v3-eval-study"))]
+                            let base_pred = predict(cap, hand, &h[dd..], &geom.weights);
+                            let penalty = base_pred
                                 + 50 * (cap >> 30).count_ones() as i32
                                 + 5 * cap.count_ones() as i32;
                             let factor = if final_layer { 1000 } else { 920 };
@@ -138,7 +157,31 @@ impl Scratch {
                                 3 => 8,
                                 _ => 0,
                             };
-                            penalty - factor * dd as i32 - tail * cap.count_ones() as i32
+                            let cost =
+                                penalty - factor * dd as i32 - tail * cap.count_ones() as i32;
+                            #[cfg(feature = "v3-eval-study")]
+                            let cost = if let Some(ref narrow) = geom.v3_narrow {
+                                let base_adj = cost + (factor - 1000) * dd as i32;
+                                if geom.v3_prune_margin > 0
+                                    && bound < i32::MAX
+                                    && base_adj > bound.saturating_add(geom.v3_prune_margin)
+                                {
+                                    continue;
+                                }
+                                let n_val = narrow.eval_milli(
+                                    cap,
+                                    hand,
+                                    self.bag,
+                                    &h[dd..dd + 4],
+                                    rem - dd,
+                                    geom.v3_fade_rows,
+                                    geom.v3_narrow_scale,
+                                );
+                                base_adj + n_val
+                            } else {
+                                cost
+                            };
+                            cost
                         };
                         if cost > bound {
                             continue;
@@ -204,6 +247,137 @@ impl Scratch {
             self.table[(hash >> 50) as usize] = usize::MAX;
         }
     }
+
+    #[cfg(feature = "v3-eval-study")]
+    fn layer_merge_safe(
+        &mut self,
+        geom: &Search,
+        unsafe_parents: &[Item],
+        safe_top: &[Item],
+        safe_cutoff: i32,
+        dst: &mut Vec<Item>,
+        h: &[u64; 20],
+        c: u8,
+        rem: usize,
+        w: usize,
+    ) {
+        self.buf.clear();
+        self.buf.extend_from_slice(safe_top);
+        let mut bound = safe_cutoff;
+        for parent in unsafe_parents {
+            let a = parent.cap;
+            let d = parent.d as usize;
+            let old = parent.hand;
+            for (piece, hand, swap) in [(old, c, true), (c, old, false)] {
+                if !swap && c == old {
+                    continue;
+                }
+                let p = &geom.shapes[piece as usize];
+                let land = p.landings(a, h[d]);
+                for (shape, &bits) in p.forms.iter().zip(land.iter()) {
+                    let mut spots = bits;
+                    while spots != 0 {
+                        let i = spots.trailing_zeros();
+                        spots &= spots - 1;
+                        let (placed, dd) = if i < 10 {
+                            (a | ((shape.mask >> 10) << i), d + 1)
+                        } else {
+                            (a | (shape.mask << (i - 10)), d)
+                        };
+                        self.nodes += 1;
+                        let cap = sift(placed);
+                        let cost = if dd == rem {
+                            GOAL
+                        } else {
+                            let base_pred = if rem > 12 {
+                                let w_ref =
+                                    geom.v3_v2_weights.as_deref().unwrap_or(&geom.weights);
+                                let v2_extra = geom.v3_v2_extra.as_deref().map_or(0, |ex| {
+                                    v3_eval::predict_v2_extra(cap, hand, &h[dd..], ex)
+                                });
+                                predict(cap, hand, &h[dd..], w_ref) + v2_extra
+                            } else {
+                                predict(cap, hand, &h[dd..], &geom.weights)
+                            };
+                            let penalty = base_pred
+                                + 50 * (cap >> 30).count_ones() as i32
+                                + 5 * cap.count_ones() as i32;
+                            let tail = match rem - dd {
+                                1 => 24,
+                                2 => 16,
+                                3 => 8,
+                                _ => 0,
+                            };
+                            let cost = penalty - 920 * dd as i32 - tail * cap.count_ones() as i32;
+                            if let Some(ref narrow) = geom.v3_narrow {
+                                let base_adj = cost - 80 * dd as i32;
+                                if geom.v3_prune_margin > 0
+                                    && bound < i32::MAX
+                                    && base_adj > bound.saturating_add(geom.v3_prune_margin)
+                                {
+                                    continue;
+                                }
+                                let n_val = narrow.eval_milli(
+                                    cap,
+                                    hand,
+                                    self.bag,
+                                    &h[dd..dd + 4],
+                                    rem - dd,
+                                    geom.v3_fade_rows,
+                                    geom.v3_narrow_scale,
+                                );
+                                base_adj + n_val
+                            } else {
+                                cost
+                            }
+                        };
+                        if cost > bound {
+                            continue;
+                        }
+                        self.buf.push(Item {
+                            cap,
+                            d: dd as u8,
+                            hand,
+                            cost,
+                            roots: parent.roots,
+                        });
+                        if self.buf.len() >= w * 4 {
+                            self.buf.select_nth_unstable_by_key(w * 2, |x| x.cost);
+                            bound = bound.min(self.buf[w * 2].cost);
+                            self.buf.truncate(w * 2);
+                        }
+                    }
+                }
+            }
+        }
+        self.buf.sort_unstable_by_key(|x| x.cost);
+        dst.clear();
+        let mut cutoff = i32::MAX;
+        for x in &self.buf {
+            if x.cost > cutoff {
+                break;
+            }
+            let hash = (x.cap | ((1 + x.hand as u64) << 60)).wrapping_mul(0x9e3779b97f4a7c15);
+            let slot = &mut self.table[(hash >> 50) as usize];
+            if let Some(y) = dst.get_mut(*slot) {
+                if y.cap == x.cap && y.hand == x.hand && y.d == x.d {
+                    y.roots |= x.roots;
+                    continue;
+                }
+            }
+            if dst.len() < w {
+                *slot = dst.len();
+                dst.push(*x);
+                if dst.len() == w || x.cost == GOAL {
+                    cutoff = x.cost;
+                }
+            }
+        }
+        for x in dst.iter() {
+            let hash = (x.cap | ((1 + x.hand as u64) << 60)).wrapping_mul(0x9e3779b97f4a7c15);
+            self.table[(hash >> 50) as usize] = usize::MAX;
+        }
+    }
 }
 
 /// The policy only sees a snapshot, a public context and the lock count.
@@ -245,6 +419,10 @@ impl Pilot {
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
         self.crew = (1..threads).map(|_| Scratch::new()).collect();
+    }
+    #[cfg(feature = "v3-eval-study")]
+    pub(crate) fn set_v3_eval(&mut self, spec: v3_eval::V3Spec) {
+        self.flux.set_v3_eval(spec);
     }
     #[cfg(feature = "slack-study")]
     pub(crate) fn study(strategy: Strategy) -> Self {
@@ -417,6 +595,10 @@ impl Pilot {
         }];
         let mut tmp = vec![];
         self.work.nodes = 0;
+        #[cfg(feature = "v3-eval-study")]
+        {
+            self.work.bag = mask;
+        }
         for depth in 1..=shared {
             self.work.layer(
                 &self.flux,
@@ -481,6 +663,8 @@ impl Pilot {
                     (rng >> 32) as u32
                 };
                 let mut m = mask;
+                #[cfg(feature = "v3-eval-study")]
+                let mut bags = [mask; 16];
                 for j in n..=horizon {
                     if m == 0 {
                         m = 127
@@ -495,7 +679,11 @@ impl Pilot {
                         p &= p - 1
                     }
                     q[j] = p.trailing_zeros() as u8;
-                    m ^= 1 << q[j]
+                    m ^= 1 << q[j];
+                    #[cfg(feature = "v3-eval-study")]
+                    {
+                        bags[j] = if m == 0 { 127 } else { m };
+                    }
                 }
                 // Jstris rounded ten-column weights, rejecting adjacent repeats.
                 for j in g..20 {
@@ -508,8 +696,138 @@ impl Pilot {
                         }
                     }
                 }
-                dealt.push(World { q, holes, bag: m })
+                dealt.push(World {
+                    q,
+                    holes,
+                    bag: m,
+                    #[cfg(feature = "v3-eval-study")]
+                    bags,
+                })
             }
+            #[cfg(feature = "v3-eval-study")]
+            let (use_grouped, safe_parents_nonempty, unsafe_parents, single_safe, single_cutoff, cached_safe, cached_cutoff) = {
+                let can_group = self.flux.v3_grouped_d1
+                    && shared + 1 < horizon
+                    && (self.flux.v3_narrow.is_none() || self.flux.v3_exact_depth_bag);
+                let mut safe_p = Vec::new();
+                let mut unsafe_p = Vec::new();
+                let mut s_safe = Vec::new();
+                let mut s_cut = i32::MAX;
+                let mut c_safe: [Vec<Item>; 7] = Default::default();
+                let mut c_cut = [i32::MAX; 7];
+                if can_group {
+                    for &item in &prefix[..prefix.len().min(width)] {
+                        if (item.d as usize) + 4 < g {
+                            safe_p.push(item);
+                        } else {
+                            unsafe_p.push(item);
+                        }
+                    }
+                    if !safe_p.is_empty() {
+                        if shared + 1 < n {
+                            self.work.bag = mask;
+                            self.work.layer(
+                                &self.flux,
+                                &safe_p,
+                                &mut s_safe,
+                                &holes,
+                                q[shared + 1],
+                                rem,
+                                shared + 1,
+                                width,
+                                &mut vec![],
+                                true,
+                                false,
+                            );
+                            if s_safe.len() >= width {
+                                s_cut = s_safe[width - 1].cost;
+                            }
+                        } else {
+                            let pieces: Vec<u8> = (0u8..7)
+                                .filter(|&piece| (mask & (1 << piece)) != 0)
+                                .collect();
+                            if self.crew.is_empty() || pieces.len() <= 1 {
+                                for piece in pieces {
+                                    let nm = mask ^ (1 << piece);
+                                    self.work.bag = if nm == 0 { 127 } else { nm };
+                                    self.work.layer(
+                                        &self.flux,
+                                        &safe_p,
+                                        &mut c_safe[piece as usize],
+                                        &holes,
+                                        piece,
+                                        rem,
+                                        shared + 1,
+                                        width,
+                                        &mut vec![],
+                                        true,
+                                        false,
+                                    );
+                                    if c_safe[piece as usize].len() >= width {
+                                        c_cut[piece as usize] =
+                                            c_safe[piece as usize][width - 1].cost;
+                                    }
+                                }
+                            } else {
+                                let flux = &self.flux;
+                                let work_main = &mut self.work;
+                                let crew_slice = &mut self.crew;
+                                let safe_ref = safe_p.as_slice();
+                                let holes_ref = &holes;
+                                let next_p = AtomicUsize::new(0);
+                                let run_p = |work: &mut Scratch| {
+                                    let mut out = Vec::new();
+                                    loop {
+                                        let idx = next_p.fetch_add(1, Ordering::Relaxed);
+                                        let Some(&piece) = pieces.get(idx) else {
+                                            break out;
+                                        };
+                                        let nm = mask ^ (1 << piece);
+                                        work.bag = if nm == 0 { 127 } else { nm };
+                                        let mut dst = Vec::new();
+                                        work.layer(
+                                            flux,
+                                            safe_ref,
+                                            &mut dst,
+                                            holes_ref,
+                                            piece,
+                                            rem,
+                                            shared + 1,
+                                            width,
+                                            &mut vec![],
+                                            true,
+                                            false,
+                                        );
+                                        let cut = if dst.len() >= width {
+                                            dst[width - 1].cost
+                                        } else {
+                                            i32::MAX
+                                        };
+                                        out.push((piece as usize, dst, cut));
+                                    }
+                                };
+                                let all_p = std::thread::scope(|s| {
+                                    let run_p = &run_p;
+                                    let handles: Vec<_> = crew_slice
+                                        .iter_mut()
+                                        .map(|w| s.spawn(move || run_p(w)))
+                                        .collect();
+                                    let mut all = run_p(work_main);
+                                    for h in handles {
+                                        all.extend(h.join().unwrap());
+                                    }
+                                    all
+                                });
+                                for (pi, dst, cut) in all_p {
+                                    c_safe[pi] = dst;
+                                    c_cut[pi] = cut;
+                                }
+                            }
+                        }
+                    }
+                }
+                (can_group, !safe_p.is_empty(), unsafe_p, s_safe, s_cut, c_safe, c_cut)
+            };
             let flux = &self.flux;
             #[cfg(feature = "tail-study")]
             let study = self.study;
@@ -517,8 +835,62 @@ impl Pilot {
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
-                layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
-                for depth in shared + 1..=horizon {
+                #[cfg(feature = "v3-eval-study")]
+                let start_depth = if use_grouped && safe_parents_nonempty {
+                    let depth = shared + 1;
+                    work.bag = if flux.v3_exact_depth_bag {
+                        world.bags[depth]
+                    } else if world.bag == 0 {
+                        127
+                    } else {
+                        world.bag
+                    };
+                    let (s_top, s_cut) = if shared + 1 < n {
+                        (single_safe.as_slice(), single_cutoff)
+                    } else {
+                        let p = world.q[depth] as usize;
+                        (cached_safe[p].as_slice(), cached_cutoff[p])
+                    };
+                    if unsafe_parents.is_empty() {
+                        layer.extend_from_slice(s_top);
+                    } else {
+                        work.layer_merge_safe(
+                            flux,
+                            &unsafe_parents,
+                            s_top,
+                            s_cut,
+                            &mut layer,
+                            &world.holes,
+                            world.q[depth],
+                            rem,
+                            width,
+                        );
+                    }
+                    if layer.is_empty() || layer[0].cost == GOAL {
+                        horizon + 1
+                    } else {
+                        shared + 2
+                    }
+                } else {
+                    layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
+                    shared + 1
+                };
+                #[cfg(not(feature = "v3-eval-study"))]
+                let start_depth = {
+                    layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
+                    shared + 1
+                };
+                for depth in start_depth..=horizon {
+                    #[cfg(feature = "v3-eval-study")]
+                    {
+                        work.bag = if flux.v3_exact_depth_bag {
+                            world.bags[depth]
+                        } else if world.bag == 0 {
+                            127
+                        } else {
+                            world.bag
+                        };
+                    }
                     work.layer(
                         flux,
                         &layer,

@@ -346,6 +346,20 @@ impl Engine {
         Ok(Self { ai, pilot })
     }
 
+    #[cfg(feature = "v3-eval-study")]
+    pub fn new_v3_eval(
+        spec: crate::ai::v3_eval::V3Spec,
+        times: usize,
+        threads: usize,
+    ) -> std::io::Result<Self> {
+        let mut eng = Self::new(Strategy::WideV2)?;
+        if let Some(p) = &mut eng.pilot {
+            p.sample(times, threads);
+            p.set_v3_eval(spec);
+        }
+        Ok(eng)
+    }
+
     /// Samples `times` as many futures per lock on `threads` threads. Only for
     /// strategies that vote over sampled futures. Threads change the time a
     /// decision takes, never the decision.

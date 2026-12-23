@@ -240,6 +240,22 @@ pub(super) struct Search {
     next: Vec<Node>,
     table: Vec<u64>,
     weights: [i16; SIZE],
+    #[cfg(feature = "v3-eval-study")]
+    pub(super) v3_narrow: Option<std::sync::Arc<v3_eval::NarrowWeights>>,
+    #[cfg(feature = "v3-eval-study")]
+    pub(super) v3_narrow_scale: i32,
+    #[cfg(feature = "v3-eval-study")]
+    pub(super) v3_fade_rows: usize,
+    #[cfg(feature = "v3-eval-study")]
+    pub(super) v3_exact_depth_bag: bool,
+    #[cfg(feature = "v3-eval-study")]
+    pub(super) v3_v2_weights: Option<Box<[i16; SIZE]>>,
+    #[cfg(feature = "v3-eval-study")]
+    pub(super) v3_v2_extra: Option<Box<[i16; v3_eval::V2_EXTRA_SIZE]>>,
+    #[cfg(feature = "v3-eval-study")]
+    pub(super) v3_grouped_d1: bool,
+    #[cfg(feature = "v3-eval-study")]
+    pub(super) v3_prune_margin: i32,
     pub nodes: usize,
 }
 impl Search {
@@ -247,6 +263,37 @@ impl Search {
     pub(super) fn enable_v2_landings(&mut self) {
         for shape in &mut self.shapes {
             shape.v2 = true;
+        }
+    }
+
+    #[cfg(feature = "v3-eval-study")]
+    pub(super) fn set_v3_eval(&mut self, spec: v3_eval::V3Spec) {
+        self.v3_narrow = spec.narrow;
+        self.v3_narrow_scale = spec.narrow_scale_pct;
+        self.v3_fade_rows = spec.fade_rows;
+        self.v3_exact_depth_bag = spec.exact_depth_bag;
+        self.v3_grouped_d1 = spec.grouped_d1;
+        self.v3_prune_margin = spec.prune_margin;
+        if let Some(delta) = spec.v2_delta {
+            if spec.v2_scale_pct != 0 {
+                let mut w = Box::new(self.weights);
+                for i in 0..SIZE {
+                    let adj = (delta[i] as i32 * spec.v2_scale_pct) / 100;
+                    w[i] = (w[i] as i32 + adj).clamp(i16::MIN as i32, i16::MAX as i32) as i16;
+                }
+                let mut extra = Box::new([0i16; v3_eval::V2_EXTRA_SIZE]);
+                let mut any_nz = false;
+                for i in 0..v3_eval::V2_EXTRA_SIZE {
+                    let v = ((delta[SIZE + i] as i32 * spec.v2_scale_pct) / 100)
+                        .clamp(i16::MIN as i32, i16::MAX as i32) as i16;
+                    if v != 0 {
+                        any_nz = true;
+                    }
+                    extra[i] = v;
+                }
+                self.v3_v2_weights = Some(w);
+                self.v3_v2_extra = if any_nz { Some(extra) } else { None };
+            }
         }
     }
 
@@ -296,6 +343,22 @@ impl Search {
             #[cfg(feature = "tail-train")]
             teacher_depth: 0,
             weights,
+            #[cfg(feature = "v3-eval-study")]
+            v3_narrow: None,
+            #[cfg(feature = "v3-eval-study")]
+            v3_narrow_scale: 100,
+            #[cfg(feature = "v3-eval-study")]
+            v3_fade_rows: 10,
+            #[cfg(feature = "v3-eval-study")]
+            v3_exact_depth_bag: false,
+            #[cfg(feature = "v3-eval-study")]
+            v3_v2_weights: None,
+            #[cfg(feature = "v3-eval-study")]
+            v3_v2_extra: None,
+            #[cfg(feature = "v3-eval-study")]
+            v3_grouped_d1: false,
+            #[cfg(feature = "v3-eval-study")]
+            v3_prune_margin: 0,
             beam: vec![],
             next: vec![],
             table: vec![0; 4096],
@@ -1015,3 +1078,5 @@ mod tests {
 
 #[cfg(feature = "decision")]
 pub mod kite;
+#[cfg(feature = "v3-eval-study")]
+pub mod v3_eval;
