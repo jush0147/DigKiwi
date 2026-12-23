@@ -2,7 +2,7 @@
 //! exit_value train OUT width chance rate lambda locks_per_thread rounds seed [IN]
 //! KIND=big, KIND=mix or KIND=cells trains a larger second part. IN may be a small net.
 //! CLEAN=1 takes the luck of every reveal out of the training targets.
-//! exit_value log OUT NET width locks_per_thread seed   (CLEAN=1 takes the luck off)
+//! exit_value log OUT NET width locks_per_thread seed   (CLEAN=1 takes the luck off, then STRAY=0.1 tries a worse lock that often)
 //! KIND=.. exit_value fit OUT START lambda rate epochs NET=LOG..   (NET made the LOG; its last twentieth is held out)
 //! exit_value aim START lambda NET=LOG..   (writes LOG.aim: what a second part on top of the tables of START should say)
 //! exit_value miss lambda NET=LOG.. (error of the NET that made the LOG, then of NET2, on the last twentieth, NET2 from OTHER)
@@ -29,9 +29,10 @@ fn main() {
     };
     let clean = std::env::var("CLEAN").is_ok();
     if a[0] == "log" {
+        let stray = std::env::var("STRAY").map_or(0., |x| x.parse::<f32>().unwrap());
         let net = &Net::open(&a[2]);
         let recs: Vec<Vec<Rec>> = std::thread::scope(|s| {
-            let hs: Vec<_> = (0..THREADS).map(|k| s.spawn({ let (w, m, sd) = (n(3) as usize, n(4) as u64, n(5) as u64); move || { let sd = (sd << 32 | k).wrapping_mul(0x9fb21c651e98df25); if clean { limit::clean_log(net, sd, m as usize, w, 0.525) } else { log(net, sd, m, w, 0, 0.525, false) } } })).collect();
+            let hs: Vec<_> = (0..THREADS).map(|k| s.spawn({ let (w, m, sd) = (n(3) as usize, n(4) as u64, n(5) as u64); move || { let sd = (sd << 32 | k).wrapping_mul(0x9fb21c651e98df25); if clean { limit::clean_log(net, sd, m as usize, w, 0.525, stray) } else { log(net, sd, m, w, 0, 0.525, false) } } })).collect();
             hs.into_iter().map(|h| h.join().unwrap()).collect()
         });
         let recs = recs.concat();

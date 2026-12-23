@@ -755,7 +755,7 @@ pub fn doubts(player: (&Net, usize, usize), judges: &[(&Net, Knobs)], seed: u64,
 }
 /// Self-play like `log`, with the luck of each reveal taken off the surprise.
 /// `emit` gets the board steered toward and the surprise, which is NaN when the player got stuck.
-fn clean(net: &Net, seed: u64, locks: usize, width: usize, pace: &AtomicU32, mut emit: impl FnMut(Leaf, f32)) -> Tally {
+fn clean(net: &Net, seed: u64, locks: usize, width: usize, pace: &AtomicU32, stray: f32, mut emit: impl FnMut(Leaf, f32)) -> Tally {
     let mut k = Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: get(pace), end: 0., soft: [0.; 2], cap: 0., fine: 1, guess: 0, stop: false };
     let mut race = Race::new(seed);
     let mut dice = Race::new(!seed);
@@ -769,7 +769,8 @@ fn clean(net: &Net, seed: u64, locks: usize, width: usize, pace: &AtomicU32, mut
         let (each, mean) = eye.read(bag);
         let (_, leaf) = eye.tips[last as usize];
         let now = each[last as usize];
-        let pick = eye.kids(last).into_iter().min_by(|x, y| x.0.total_cmp(&y.0));
+        let mut kids = eye.kids(last);
+        let mut pick = kids.iter().copied().min_by(|x, y| x.0.total_cmp(&y.0));
         if let Some((old, leaf, dug, known)) = before.take() {
             let mut luck = mean - now;
             if race.holes.len() > known && now < 20. {
@@ -784,9 +785,25 @@ fn clean(net: &Net, seed: u64, locks: usize, width: usize, pace: &AtomicU32, mut
             emit(leaf, delta)
         }
         k.pace = get(pace);
+        // Now and then a lock that looks worse, by a row and a half at most, the better ones more
+        // often. What follows is judged as always, but nothing before it may answer for it.
+        let mut strayed = false;
+        if stray > 0. && now < 20. && dice.roll(1 << 20) < (stray * (1 << 20) as f32) as u32 {
+            kids.retain(|x| x.0 < now + 1.5);
+            kids.sort_unstable_by(|x, y| x.0.total_cmp(&y.0));
+            let rank = (kids.len() as f32).powf(dice.roll(1 << 20) as f32 / (1 << 20) as f32) as usize;
+            if let Some(x) = kids.get(rank) {
+                pick = Some(*x);
+                strayed = true
+            }
+        }
         match pick.filter(|_| now < 20.) {
             Some((_, r)) => {
-                before = Some((now, leaf, r.dig as u8 as f32, race.holes.len() - r.dig as usize));
+                if strayed {
+                    emit(leaf, f32::NAN)
+                } else {
+                    before = Some((now, leaf, r.dig as u8 as f32, race.holes.len() - r.dig as usize))
+                }
                 t.digs += r.dig as u64;
                 race.lock(&r)
             }
@@ -798,10 +815,10 @@ fn clean(net: &Net, seed: u64, locks: usize, width: usize, pace: &AtomicU32, mut
     }
     t
 }
-/// `clean` play, written down.
-pub fn clean_log(net: &Net, seed: u64, locks: usize, width: usize, pace: f32) -> Vec<Rec> {
+/// `clean` play, written down. `stray` is how often it tries a lock that looks worse.
+pub fn clean_log(net: &Net, seed: u64, locks: usize, width: usize, pace: f32, stray: f32) -> Vec<Rec> {
     let mut out = vec![];
-    clean(net, seed, locks, width, &AtomicU32::new(pace.to_bits()), |leaf, delta| out.push(Rec::new(&leaf, delta)));
+    clean(net, seed, locks, width, &AtomicU32::new(pace.to_bits()), stray, |leaf, delta| out.push(Rec::new(&leaf, delta)));
     if let Some(x) = out.last_mut() {
         x.delta = f32::NAN
     }
@@ -811,7 +828,7 @@ pub fn clean_log(net: &Net, seed: u64, locks: usize, width: usize, pace: f32) ->
 pub fn clean_train(net: &Net, pace: &AtomicU32, seed: u64, locks: usize, width: usize, rate: f32, lambda: f32) -> Tally {
     const SPAN: usize = 12;
     let mut trail: std::collections::VecDeque<(Leaf, f32)> = Default::default();
-    clean(net, seed, locks, width, pace, |leaf, delta| {
+    clean(net, seed, locks, width, pace, 0., |leaf, delta| {
         if delta.is_nan() {
             return trail.clear();
         }
