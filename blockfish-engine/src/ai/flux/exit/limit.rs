@@ -868,3 +868,80 @@ pub fn shift(net: &Net, seed: u64, boards: usize, more: &[usize], width: usize, 
     }
     out
 }
+
+/// A player that never guesses: it averages over every piece that may come next, `ahead` of them,
+/// and lets its later locks depend on them. Garbage below the visible rows stays unknown.
+pub struct Honest {
+    eye: Eye,
+    k: Knobs,
+}
+impl Honest {
+    pub fn new(k: Knobs) -> Self {
+        Self { eye: Eye::new(k.eye), k }
+    }
+    fn choose(&mut self, net: &Net, r: &Race) -> Option<Root> {
+        let (mut q, mut bag) = (r.q.clone(), r.bag);
+        if bag.count_ones() == 1 {
+            q.push(bag.trailing_zeros() as u8);
+            bag = 127
+        }
+        self.eye.look(net, &self.k, 0, r.cap, &q, bag, &r.holes, false);
+        let cost = |v: &[f32; 7]| (0..7).filter(|p| bag >> p & 1 != 0).map(|p| v[p]).sum::<f32>();
+        let x = &self.eye;
+        let best = x.plans.iter().map(cost).zip(&x.roots).min_by(|a, b| a.0.total_cmp(&b.0))?;
+        (best.0 < 20. * bag.count_ones() as f32).then_some(*best.1)
+    }
+}
+/// Anyone who can choose the next lock of an endless race.
+pub enum Player<'a> {
+    Engine(&'a mut crate::decision::Engine),
+    Shallow(Planner, &'a Net),
+    Honest(Honest, &'a Net),
+}
+/// Rows dug and luck of the reveals, in rows, after a start that does not count; resets; and
+/// seconds of the player.
+pub fn endless(player: &mut Player, judge: &mut Judge, seed: u64, locks: usize) -> (u64, [f64; 2], u64, f64) {
+    let mut race = Race::new(seed);
+    // Players that dig at different times should still meet the same pieces.
+    race.hole_rng = Some(!seed);
+    race.reset();
+    let geom = Planner::new(1, 0).geom;
+    let (mut dug, mut luck, mut resets, mut time) = (0, [0.; 2], 0, 0.);
+    for t in 0..locks + 60 {
+        let start = std::time::Instant::now();
+        let r = match player {
+            Player::Engine(e) => match e.decide(&race.observe(), None) {
+                Ok(_) => e.ranked().first().map(|&m| race.result(&geom, m)),
+                Err(_) => None,
+            },
+            Player::Shallow(p, net) => race.plan(p, net, 0.535).map(|x| x.1),
+            Player::Honest(p, net) => p.choose(net, &race),
+        };
+        let Some(r) = r else {
+            resets += 1;
+            race.reset();
+            continue;
+        };
+        let known = race.holes.len() - r.dig as usize;
+        if t >= 60 {
+            time += start.elapsed().as_secs_f64();
+            dug += r.dig as u64
+        }
+        race.lock(&r);
+        if t >= 60 {
+            if let Some(z) = judge.surprise(&race.observe(), race.holes.len() - known) {
+                luck[0] += z[0];
+                luck[1] += z[1]
+            }
+        }
+    }
+    (dug, luck, resets, time)
+}
+
+impl Honest {
+    /// The first lock in a real game. None when the board does not fit the search.
+    pub fn first(&mut self, net: &Net, engine: &mut crate::decision::Engine, o: &crate::decision::Observation) -> Option<crate::decision::Decision> {
+        let r = self.choose(net, &Race::read(o)?)?;
+        engine.realize(o, r.mv)
+    }
+}

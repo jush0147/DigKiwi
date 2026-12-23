@@ -351,6 +351,14 @@ name = "ending"
 required-features = ["exit-study"]
 
 [[example]]
+name = "game"
+required-features = ["exit-study"]
+
+[[example]]
+name = "honest"
+required-features = ["exit-study"]
+
+[[example]]
 name = "deep"
 required-features = ["exit-study"]
 
