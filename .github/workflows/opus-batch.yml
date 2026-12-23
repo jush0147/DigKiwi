@@ -96,10 +96,8 @@ jobs:
     if: always() && needs.run.result != 'skipped'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Runs may overlap. Only one at a time stores its results.
-    concurrency:
-      group: opus-batch-collect
-      cancel-in-progress: false
+    # Runs may overlap. A concurrency group would keep one waiting run and cancel the others, so
+    # every run stores its own results and tries again when another one was faster.
     permissions:
       contents: write
     steps:
@@ -117,4 +115,9 @@ jobs:
           git add research/batch/results
           git diff --cached --quiet && exit 0
           git commit -q -m "Store the results of batch run $GITHUB_RUN_ID"
-          git push origin HEAD:research/opus/batch
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull -q --rebase origin research/opus/batch && git push origin HEAD:research/opus/batch && exit 0
+            git rebase --abort 2> /dev/null || true
+            sleep $((i * 5))
+          done
+          exit 1
