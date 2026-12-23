@@ -49,6 +49,8 @@ pub struct Net {
     big: bool,
     mix: Option<mix::Mix>,
     dense: Option<dense::Dense>,
+    /// No tables: searches rank by Flux alone and look at the second part at the end.
+    plain: bool,
 }
 /// What a net adds to the pattern tables of the small one.
 #[derive(Clone, Copy, PartialEq)]
@@ -85,6 +87,7 @@ impl Net {
                 _ => None,
             },
             dense: None,
+            plain: false,
         }
     }
     pub fn save(&self, path: &str) {
@@ -93,12 +96,15 @@ impl Net {
         std::fs::write(path, v).unwrap()
     }
     /// A net of the kind that the size of the file shows, or TABLES+DENSE, a small net and a dense
-    /// network on top of it.
+    /// network on top of it. TABLES may be `none`.
     pub fn open(path: &str) -> Self {
         if let Some((tables, dense)) = path.split_once('+') {
             let net = Self::sized(false, Kind::Small);
-            net.load(tables);
-            return Self { big: true, dense: Some(dense::Dense::read(dense)), ..net };
+            let plain = tables == "none";
+            if !plain {
+                net.load(tables)
+            }
+            return Self { big: true, plain, dense: Some(dense::Dense::read(dense)), ..net };
         }
         let n = std::fs::metadata(path).unwrap().len() as usize / 4;
         let small = TABLES.iter().sum::<usize>();
@@ -252,7 +258,9 @@ impl Net {
     #[inline(always)]
     pub(super) fn residual(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
         let mut s = 0.;
-        Self::index(a, hand, bag, h, |i| s += get(&self.w[i]));
+        if !self.plain {
+            Self::index(a, hand, bag, h, |i| s += get(&self.w[i]));
+        }
         s
     }
     /// What the larger patterns add. Searches rank with the small net and add this at the end.
