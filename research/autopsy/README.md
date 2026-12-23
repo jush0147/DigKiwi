@@ -95,3 +95,9 @@ python3 after.py results      # 事後分析
 ```
 
 逐盤資料由 `cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example autopsy` 產生，參數為 `NET research/v2_leaf_eval/v2_eval_full.txt 270 0.3 64 20 4`，NET 是 #90 的 narrow 網路。[執行紀錄](https://github.com/jush0147/DigKiwi/actions/runs/51080660840)。
+
+## 補充：失誤盤面沒有簡單的共同點
+
+事後分析（`miss.py`，輸出在 `miss.txt`）。924 個盤面的前三個洞，和抽洞規則算出的理論比例比較：相鄰洞距 1 到 9、第三洞是否回到第一洞上方、洞是否在邊緣，共 22 項，最大偏離為 2.2 個標準誤，與純粹巧合相符。暫存、目前與下一顆的種類也接近平均，最大偏離 2.7 個標準誤（O 在暫存較少），暫存本來就不會是均勻的，不能當作線索。
+
+普通格的形狀沒有對照組，這裡不下結論。

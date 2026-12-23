@@ -1,0 +1,4 @@
+924 boards
+distance to the second hole 1                 22.9%  expected  22.1%  z +0.6
+distance to the second hole 2                 20.6%  expected  19.3%  z +1.0
+distance to the second hole 3                 17.9%  expected  16.6%  z +1.1
