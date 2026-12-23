@@ -1,0 +1,13 @@
+94999450 boards, 1204865 weights, mode plain [1024, 512, 512, 512, 64], mirror 1, target variance held out 0.32172
+125s, 228M boards, 2.40 passes, training 0.07440, held out 0.07024, with mirror 0.06820
+250s, 448M boards, 4.72 passes, training 0.06809, held out 0.06645, with mirror 0.06480
+375s, 668M boards, 7.03 passes, training 0.06620, held out 0.06492, with mirror 0.06336
+500s, 889M boards, 9.36 passes, training 0.06512, held out 0.06413, with mirror 0.06267
+625s, 1109M boards, 11.68 passes, training 0.06426, held out 0.06369, with mirror 0.06226
+750s, 1330M boards, 14.00 passes, training 0.06360, held out 0.06334, with mirror 0.06195
+875s, 1550M boards, 16.32 passes, training 0.06300, held out 0.06307, with mirror 0.06172
+1000s, 1770M boards, 18.63 passes, training 0.06250, held out 0.06288, with mirror 0.06155
+1125s, 1989M boards, 20.94 passes, training 0.06205, held out 0.06275, with mirror 0.06141
+1250s, 2210M boards, 23.26 passes, training 0.06172, held out 0.06265, with mirror 0.06132
+1375s, 2430M boards, 25.58 passes, training 0.06149, held out 0.06259, with mirror 0.06126
+end: 2650M boards, 27.89 passes, held out 0.06248, with mirror 0.06115, of 0.32172
