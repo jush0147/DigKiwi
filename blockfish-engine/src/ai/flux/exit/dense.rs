@@ -2,6 +2,8 @@
 //! place for an unseen one), Hold and the unseen bag. Trained by `research/legal_limit/nn/train.py`.
 //! A network may see less, to learn what matters: a file that starts with `SHA` and a digit reads
 //! column heights only and that many holes, `CEL` and a digit the cells and that many holes.
+//! In small letters, `sha2` and so on, the network gives the whole value of a board instead of what to
+//! add, so nothing it may not see can slip in through the hand-made score.
 //! Past the first layer, a layer as wide as the one before adds to it instead of replacing it.
 const BITS: usize = 60 + 44 + 7 + 7;
 
@@ -12,6 +14,8 @@ pub struct Dense {
     heights: bool,
     /// Holes it may read.
     seen: usize,
+    /// Gives the whole value of a board, not what to add to it.
+    pub(super) whole: bool,
 }
 /// Room for the widest layer.
 const MOST: usize = 4096;
@@ -23,10 +27,11 @@ thread_local! {
 impl Dense {
     pub fn read(path: &str) -> Self {
         let v = std::fs::read(path).unwrap();
-        let (heights, seen) = match &v[..4] {
-            b"DENS" => (false, 4),
-            [b'S', b'H', b'A', n @ b'0'..=b'4'] => (true, (n - b'0') as usize),
-            [b'C', b'E', b'L', n @ b'0'..=b'4'] => (false, (n - b'0') as usize),
+        let whole = v[..3].iter().all(|x| x.is_ascii_lowercase());
+        let (heights, seen) = match (&v[..3].to_ascii_uppercase()[..], v[3]) {
+            (b"DEN", b'S') => (false, 4),
+            (b"SHA", n @ b'0'..=b'4') => (true, (n - b'0') as usize),
+            (b"CEL", n @ b'0'..=b'4') => (false, (n - b'0') as usize),
             _ => panic!("not a dense network: {}", path),
         };
         let mut words = v[4..].chunks_exact(4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
@@ -38,7 +43,7 @@ impl Dense {
             (take(s[0] * s[1]), take(s[1]), s[1])
         }).collect();
         assert!(words.next().is_none());
-        Self { layers, heights, seen }
+        Self { layers, heights, seen, whole }
     }
     /// Rows to add to the value of a board.
     pub fn value(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {

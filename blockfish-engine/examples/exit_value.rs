@@ -56,7 +56,11 @@ fn main() {
         for x in &a[3..] {
             let (by, f) = x.split_once('=').unwrap();
             let log = read(f);
-            let aim = net.wants(&Net::open(by), &log, &targets(&log, n(2) as f32)).1;
+            let mut aim = net.wants(&Net::open(by), &log, &targets(&log, n(2) as f32)).1;
+            // For a network that gives the whole value.
+            if std::env::var("WHOLE").is_ok() {
+                aim.iter_mut().zip(net.first(&log)).for_each(|(a, x)| *a += x)
+            }
             std::fs::write(format!("{f}.aim"), aim.iter().flat_map(|x| x.to_le_bytes()).collect::<Vec<_>>()).unwrap()
         }
         return;

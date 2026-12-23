@@ -406,6 +406,11 @@ impl Planner {
             + 5 * a.count_ones() as i32;
         base as f32 / 1000. + net.residual(a, hand, bag, h)
     }
+    /// What the second part of a net changes about the value of a board.
+    fn finish(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
+        let old = if net.dense.as_ref().map_or(false, |d| d.whole) { self.value(net, a, hand, bag, h) } else { 0. };
+        net.extra(a, hand, bag, h) - old
+    }
     /// `q` is Hold, Current, then every known piece. Returns cost-to-go in rows,
     /// the chosen first lock and the leaf it leads to. `pace` is rows per lock.
     fn plan(&mut self, net: &Net, cap: u64, q: &[u8], bag: u8, holes: &[u64], pace: f32) -> Option<Plan> {
@@ -504,7 +509,7 @@ impl Planner {
             }
             for (x, _) in &self.ends {
                 let dd = x.digs as usize;
-                let cost = x.cost + net.extra(x.cap, x.hand, bag, &holes[dd..]);
+                let cost = x.cost + self.finish(net, x.cap, x.hand, bag, &holes[dd..]);
                 if best.map_or(true, |b| cost < b.0) {
                     best = Some((cost, *x, dd))
                 }
@@ -608,7 +613,7 @@ impl Planner {
             }
         }
         top[..keep].iter().filter(|x| x.0 < f32::MAX)
-            .map(|&(v, a, hand, dig)| (v + net.extra(a, hand, bag, &rest[dig..]), Leaf::new(a, hand, bag, &rest[dig..])))
+            .map(|&(v, a, hand, dig)| (v + self.finish(net, a, hand, bag, &rest[dig..]), Leaf::new(a, hand, bag, &rest[dig..])))
             .reduce(|x, y| if y.0 < x.0 { y } else { x })
     }
     /// First lock and scaled cost for a real position.
@@ -920,6 +925,14 @@ impl Net {
         recs.iter().map(|r| {
             let l = r.leaf();
             self.trained(tables, &l, &l.holes[..l.seen])
+        }).collect()
+    }
+    /// The value of logged boards before the second part of this net.
+    pub fn first(&self, recs: &[Rec]) -> Vec<f32> {
+        let p = Planner::new(1, 0);
+        recs.iter().map(|r| {
+            let l = r.leaf();
+            p.value(self, l.cap, l.hand, l.bag, &l.holes[..l.seen])
         }).collect()
     }
     /// What the trained part of this net should say where `by`, which played, came to be off by `aim`,
