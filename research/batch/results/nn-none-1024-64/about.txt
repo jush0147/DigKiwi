@@ -1,0 +1,7 @@
+commit 3bab2f339ff1618c65e61274980cbbaf78fad2f9
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run TABLES=none bash research/legal_limit/nn/run.sh 1024,64 150 0.7
+seconds 9392
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
