@@ -14,3 +14,11 @@ done
 python3 ablate.py 900    # 只給一部分資訊，能解釋多少
 python3 tropic.py 30     # 幾個範本取最小，能解釋多少
 ```
+
+## 一個盤面要幾個數字
+
+拿 4,000 個盤面，每個都問同樣的 800 個問題（四個洞、暫存、剩餘袋），答案是網路給的價值。用 3,000 個盤面找出共同的方向，再用一半的問題把其餘 1,000 個盤面定位，猜另一半的答案。盤面和洞是隨機配對的，很多組合實際不會出現。
+
+```bash
+python3 rank.py write rk && echo | limit TABLES+BEST says rk.log && python3 rank.py read rk && python3 rank2.py
+```
