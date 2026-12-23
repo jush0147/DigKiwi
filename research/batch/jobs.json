@@ -1,34 +1,26 @@
 [
  {
-  "name": "see-DENS",
-  "commit": "79563f52d1e2cfd6c91a7565481a453a25850c2f",
-  "data": "51248020200",
-  "pattern": "data-third-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "SEE=DENS TABLES=none bash research/legal_limit/nn/run3.sh 1024,256,64 150 0.7"
+  "name": "store-51246690962",
+  "commit": "26dfaceba621267211d91d8cea56a7373ffdd8ed",
+  "data": "51246690962",
+  "pattern": "out-*",
+  "build": "true",
+  "run": "ls \"$DATA_IN\" | tee \"$OUT/kept.txt\"; cp -r \"$DATA_IN\"/. \"$OUT/..\""
  },
  {
-  "name": "see-SHA2",
-  "commit": "79563f52d1e2cfd6c91a7565481a453a25850c2f",
-  "data": "51248020200",
-  "pattern": "data-third-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "SEE=SHA2 TABLES=none bash research/legal_limit/nn/run3.sh 1024,256,64 150 0.7"
+  "name": "store-51260438785",
+  "commit": "26dfaceba621267211d91d8cea56a7373ffdd8ed",
+  "data": "51260438785",
+  "pattern": "out-*",
+  "build": "true",
+  "run": "ls \"$DATA_IN\" | tee \"$OUT/kept.txt\"; cp -r \"$DATA_IN\"/. \"$OUT/..\""
  },
  {
-  "name": "see-SHA4",
-  "commit": "79563f52d1e2cfd6c91a7565481a453a25850c2f",
-  "data": "51248020200",
-  "pattern": "data-third-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "SEE=SHA4 TABLES=none bash research/legal_limit/nn/run3.sh 1024,256,64 150 0.7"
- },
- {
-  "name": "see-CEL2",
-  "commit": "79563f52d1e2cfd6c91a7565481a453a25850c2f",
-  "data": "51248020200",
-  "pattern": "data-third-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "SEE=CEL2 TABLES=none bash research/legal_limit/nn/run3.sh 1024,256,64 150 0.7"
+  "name": "store-51313554736",
+  "commit": "26dfaceba621267211d91d8cea56a7373ffdd8ed",
+  "data": "51313554736",
+  "pattern": "out-*",
+  "build": "true",
+  "run": "ls \"$DATA_IN\" | tee \"$OUT/kept.txt\"; cp -r \"$DATA_IN\"/. \"$OUT/..\""
  }
 ]
