@@ -1,0 +1,8 @@
+commit c9235f092c0449a2e9660750a13deb5e5cc24346
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value --example limit
+run bash research/legal_limit/train2.sh small small 0.1 0 2
+seconds 847
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      143%

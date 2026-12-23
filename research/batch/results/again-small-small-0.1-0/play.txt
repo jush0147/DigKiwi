@@ -1,0 +1,2 @@
+net.bin width 16 chance 0 rows/lock 0.50112 se 0.00031 pieces/100 199.55 se 0.12 resets 0 secs 100
+net.bin width 64 chance 64 rows/lock 0.52373 se 0.00024 pieces/100 190.94 se 0.09 resets 0 secs 374
