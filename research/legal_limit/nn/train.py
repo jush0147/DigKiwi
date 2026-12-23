@@ -2,7 +2,8 @@
 
 ARCH is a list of layer widths such as 1024,64. The first layer reads single bits only, so a player
 can sum it up from a few rows. The last twentieth of every log is held out, as in exit_value fit.
-Env: MIRROR=0 switches the mirrored copies off, RATE and BATCH, MODE=plain|cross|conv|res.
+Env: MIRROR=0 switches the mirrored copies off, RATE and BATCH, MODE=plain|cross|conv|res. FROM is
+a finished plain network of the same widths to start from.
 """
 import os, sys, time
 import numpy as np
@@ -108,6 +109,17 @@ class Res(nn.Module):
 
 
 net = {'plain': Plain, 'cross': Cross, 'res': Res}[mode](arch)
+if get('FROM', ''):
+    raw = open(os.environ['FROM'], 'rb').read()
+    sizes = [BITS] + arch + [1]
+    assert raw[:4] == b'DENS' and list(np.frombuffer(raw, '<u4', len(sizes) + 1, 4)) == [len(arch) + 1] + sizes
+    w = np.frombuffer(raw, '<f4', offset=8 + 4 * len(sizes))
+    with torch.no_grad():
+        for l, a, b in zip([net.first, *net.rest], sizes, sizes[1:]):
+            l.weight.copy_(torch.from_numpy(w[:a * b].reshape(a, b).T.copy()))
+            l.bias.copy_(torch.from_numpy(w[a * b:a * b + b].copy()))
+            w = w[a * b + b:]
+    assert not len(w)
 opt = torch.optim.AdamW(net.parameters(), lr=rate, weight_decay=0.)
 ema = {k: v.clone() for k, v in net.state_dict().items()}
 
