@@ -10,3 +10,4 @@
 1125s, 2011M boards, 21.17 passes, training 0.06148, held out 0.06221, with mirror 0.06097
 1250s, 2232M boards, 23.50 passes, training 0.06124, held out 0.06214, with mirror 0.06091
 1375s, 2453M boards, 25.82 passes, training 0.06106, held out 0.06209, with mirror 0.06087
+end: 2673M boards, 28.13 passes, held out 0.06196, with mirror 0.06074, of 0.12174
