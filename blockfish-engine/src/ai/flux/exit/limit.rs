@@ -788,3 +788,83 @@ pub fn clean_train(net: &Net, pace: &AtomicU32, seed: u64, locks: usize, width: 
         }
     })
 }
+
+/// How wrong is the board value where a search asks for it? The endless player `net` walks along.
+/// Every eighth lock it looks through the Next-5 and `more[i]` further draws, as V2 Wide does in
+/// each sampled future, and stops at the final board of the best plan. From there two independent
+/// futures reveal six pieces one by one, and the value contradicts itself by `row[i][future]` rows
+/// once the luck is off. What both futures agree on is the error of the value on that board.
+/// Contradictions count by `lambda` to the power of the reveals before them.
+pub fn shift(net: &Net, seed: u64, boards: usize, more: &[usize], width: usize, eye: usize, lambda: &[f32]) -> Vec<Vec<[f32; 2]>> {
+    let k = Knobs { width: 0, fan: 0, eye, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: 0.525, end: 0., soft: [0.; 2], cap: 0. };
+    let mut race = Race::new(seed);
+    let mut p = Planner::new(16, 0);
+    let mut far = Planner::new(width, 0);
+    let mut eye = Eye::new(eye);
+    let mut out = vec![];
+    let mut locks = 0u64;
+    while out.len() < boards {
+        let Some((_, r, _)) = race.plan(&mut p, net, k.pace) else {
+            race.reset();
+            continue;
+        };
+        race.lock(&r);
+        locks += 1;
+        if locks < 60 || locks % 8 != 0 {
+            continue;
+        }
+        let mut row = vec![];
+        for (i, &m) in more.iter().enumerate() {
+            let mut sim = Race { rng: seed ^ (locks << 8 | i as u64).wrapping_mul(0xd1342543de82ef95), ..race.clone() };
+            while sim.q.len() < 7 + m {
+                let n = sim.roll(sim.bag.count_ones());
+                let mut b = sim.bag;
+                for _ in 0..n {
+                    b &= b - 1
+                }
+                sim.q.push(b.trailing_zeros() as u8);
+                sim.bag ^= b & b.wrapping_neg();
+                if sim.bag == 0 {
+                    sim.bag = 127
+                }
+            }
+            if m > 0 {
+                sim.garbage(20)
+            }
+            let Some((_, _, leaf)) = far.plan(net, sim.cap, &sim.q, sim.bag, &sim.holes, k.pace) else { continue };
+            let leaf = leaf[0];
+            for l in lambda {
+                let mut both = [0f32; 2];
+                for (f, sum) in both.iter_mut().enumerate() {
+                    let mut x = Race { rng: seed ^ (locks << 16 | (i as u64) << 8 | 1 + f as u64).wrapping_mul(0x9fb21c651e98df25), ..race.clone() };
+                    x.cap = leaf.cap;
+                    x.holes = leaf.holes[..leaf.seen].to_vec();
+                    x.garbage(9);
+                    x.bag = leaf.bag;
+                    x.q = vec![leaf.hand];
+                    let mut old = far.value(net, x.cap, leaf.hand, leaf.bag, &x.holes) + net.extra(x.cap, leaf.hand, leaf.bag, &x.holes);
+                    let mut weight = 1.;
+                    for _ in 0..6 {
+                        eye.look(net, &k, 0, x.cap, &x.q, x.bag, &x.holes, false);
+                        let could: Vec<usize> = (0..7).filter(|p| x.bag >> p & 1 != 0).collect();
+                        let mean = could.iter().map(|&p| eye.tips[p].0).sum::<f32>() / could.len() as f32;
+                        *sum += weight * (mean - old);
+                        weight *= l;
+                        let c = could[x.roll(could.len() as u32) as usize];
+                        old = eye.tips[c].0;
+                        x.q.push(c as u8);
+                        x.bag ^= 1 << c;
+                        if x.bag == 0 {
+                            x.bag = 127
+                        }
+                    }
+                }
+                row.push(both)
+            }
+        }
+        if row.len() == more.len() * lambda.len() {
+            out.push(row)
+        }
+    }
+    out
+}
