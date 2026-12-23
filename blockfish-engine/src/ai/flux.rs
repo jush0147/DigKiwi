@@ -254,6 +254,8 @@ pub(super) struct Search {
     exit: Option<(std::sync::Arc<exit::Net>, u8)>,
     #[cfg(feature = "exit-study")]
     fade: f32,
+    #[cfg(feature = "exit-study")]
+    every: bool,
     pub nodes: usize,
 }
 impl Search {
@@ -359,6 +361,8 @@ impl Search {
             exit: None,
             #[cfg(feature = "exit-study")]
             fade: 10.,
+            #[cfg(feature = "exit-study")]
+            every: false,
             beam: vec![],
             next: vec![],
             table: vec![0; 4096],

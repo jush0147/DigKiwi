@@ -159,6 +159,12 @@ impl Scratch {
         }
         self.buf.sort_unstable_by_key(|x| x.cost);
         dst.clear();
+        #[cfg(feature = "exit-study")]
+        let every = geom.every;
+        #[cfg(not(feature = "exit-study"))]
+        let every = false;
+        // Twice as many boards when they are ranked again below.
+        let room = if every { 2 * w } else { w };
         // Retain the union of first moves reaching the same position.
         // Check the full state, including number of holes consumed.
         let mut cutoff = i32::MAX;
@@ -174,10 +180,10 @@ impl Scratch {
                     continue;
                 }
             }
-            if dst.len() < w {
+            if dst.len() < room {
                 *slot = dst.len();
                 dst.push(*x);
-                if dst.len() == w || x.cost == GOAL {
+                if dst.len() == room || x.cost == GOAL {
                     cutoff = x.cost
                 }
             }
@@ -185,6 +191,16 @@ impl Scratch {
         for x in dst.iter() {
             let hash = (x.cap | ((1 + x.hand as u64) << 60)).wrapping_mul(0x9e3779b97f4a7c15);
             self.table[(hash >> 50) as usize] = usize::MAX;
+        }
+        #[cfg(feature = "exit-study")]
+        if let (true, Some((net, bag))) = (every && dst[..].first().map_or(false, |x| x.cost != GOAL), &geom.exit) {
+            for x in dst.iter_mut() {
+                let d = x.d as usize;
+                let fade = ((rem - d) as f32 / geom.fade).min(1.);
+                x.cost += (1000. * fade * net.extra(x.cap, x.hand, *bag, &h[d..d + 4])) as i32
+            }
+            dst.sort_unstable_by_key(|x| x.cost);
+            dst.truncate(w)
         }
     }
 }
@@ -208,6 +224,8 @@ pub struct Knobs {
     /// Best final boards of each world that the second part of a large net scores again.
     /// The others get no credit.
     pub refine: usize,
+    /// The second part of the net also ranks the boards after every lock, not only the final ones.
+    pub every: bool,
     /// The net counts in full while at least this many rows remain below the final board.
     pub fade: usize,
 }
@@ -215,7 +233,7 @@ pub struct Knobs {
 impl Default for Knobs {
     fn default() -> Self {
         let get = |name| std::env::var(name).ok().and_then(|x: String| x.parse::<usize>().ok());
-        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, fade: 10 }
+        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, every: false, fade: 10 }
     }
 }
 
@@ -460,6 +478,7 @@ impl Pilot {
         #[cfg(feature = "exit-study")]
         if let Some(x) = &mut self.flux.exit {
             self.flux.fade = self.knobs.fade as f32;
+            self.flux.every = self.knobs.every;
             x.1 = mask;
             let net = x.0.clone();
             if let (Some(planner), true) = (&mut self.solo, rem > 12) {

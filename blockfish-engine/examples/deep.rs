@@ -1,6 +1,7 @@
 //! deep JUDGE TIMES NET REFINE < seeds
 //! Real 100L games of V2 Wide with TIMES as many sampled futures. NET adds to its leaf score, and
-//! the second part of a large NET scores the best REFINE final boards of each future again.
+//! the second part of a large NET scores the best REFINE final boards of each future again, or
+//! ranks the boards after every lock when REFINE is `every`. TIMES may be TIMES:BEAMS:FADE.
 //! JUDGE is the net that says how lucky each reveal was. NET may be `none`.
 //! seed,locks (999 after a top out),cpu seconds of the player,skipped reveals, then the luck of
 //! every reveal as in fair.
@@ -36,7 +37,16 @@ fn main() {
     let net = (a[2] != "none").then(|| Arc::new(Net::open(&a[2])));
     let stock = Knobs::default();
     assert!(stock.worlds == 1 && !stock.even, "unset WORLDS and EVEN");
-    let knobs = Knobs { worlds: a[1].parse().unwrap(), refine: a[3].parse().unwrap(), ..stock };
+    let n: Vec<usize> = a[1].split(':').map(|x| x.parse().unwrap()).collect();
+    let every = a[3] == "every";
+    let knobs = Knobs {
+        worlds: n[0],
+        beams: *n.get(1).unwrap_or(&1),
+        fade: *n.get(2).unwrap_or(&10),
+        refine: if every { 0 } else { a[3].parse().unwrap() },
+        every,
+        ..stock
+    };
     let rules = Rc::new(Ruleset::jstris_180());
     for line in std::io::stdin().lock().lines() {
         let seed: u64 = line.unwrap().trim().parse().unwrap();
