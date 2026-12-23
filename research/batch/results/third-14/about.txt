@@ -1,0 +1,8 @@
+commit 2415c36285bff779ee34f05d38a19d0e781e1192
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run bash research/legal_limit/nn/record.sh 14
+seconds 4700
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+CPU(s) scaling MHz:                      125%

@@ -1,0 +1,7 @@
+commit 2415c36285bff779ee34f05d38a19d0e781e1192
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run bash research/legal_limit/nn/record.sh 11
+seconds 3276
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
