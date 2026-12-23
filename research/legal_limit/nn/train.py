@@ -7,7 +7,8 @@ ARCH is a list of layer widths such as 1024,64. The first layer reads single bit
 can sum it up from a few rows. The last twentieth of every log is held out, as in exit_value fit.
 Env: MIRROR=0 switches the mirrored copies off, RATE and BATCH, MODE=plain|cross|conv|res. FROM is
 a finished plain network of the same widths to start from. Neighboring layers of the same width, past
-the first, are joined by a skip connection. A GPU is used when there is one; DEVICE=cpu forbids it.
+the first, are joined by a skip connection. SEE=SHA2 shows the network column heights and two holes only,
+SEE=CEL2 all cells and two holes; the engine reads such a file the same way. A GPU is used when there is one; DEVICE=cpu forbids it.
 """
 import os, sys, time
 import numpy as np
@@ -21,6 +22,8 @@ minutes = 0. if passes else float(minutes)
 get = lambda k, d: type(d)(os.environ.get(k, d))
 dev = torch.device(get('DEVICE', 'cuda' if torch.cuda.is_available() else 'cpu'))
 half = torch.bfloat16 if dev.type == 'cuda' and torch.cuda.is_bf16_supported(including_emulation=False) else torch.float16
+see = get('SEE', 'DENS')
+assert see == 'DENS' or see[:3] in ('SHA', 'CEL') and see[3:] in tuple('01234')
 rate, batch, mirror, mode = get('RATE', 2e-3), get('BATCH', 4096), get('MIRROR', 1), get('MODE', 'plain')
 rec = np.dtype([('cap', '<u8'), ('delta', '<f4'), ('hand', 'u1'), ('bag', 'u1'), ('holes', '<u2')])
 
@@ -30,6 +33,11 @@ def load(f):
     assert len(r) == len(y)
     cut = len(r) // 20 * 19
     ok = ~np.isnan(y)
+    if see[:3] == 'SHA':
+        for k in (10, 20, 40):
+            r['cap'] |= r['cap'] >> np.uint64(k)
+    if see != 'DENS':
+        r['holes'] |= np.uint16(0xffff << 4 * int(see[3]) & 0xffff)
     part = lambda a, b: (r[a:b][ok[a:b]], y[a:b][ok[a:b]])
     return part(0, cut), part(cut, len(r))
 
@@ -121,7 +129,7 @@ net = {'plain': Plain, 'cross': Cross, 'res': Res}[mode](arch).to(dev)
 if get('FROM', ''):
     raw = open(os.environ['FROM'], 'rb').read()
     sizes = [BITS] + arch + [1]
-    assert raw[:4] == b'DENS' and list(np.frombuffer(raw, '<u4', len(sizes) + 1, 4)) == [len(arch) + 1] + sizes
+    assert raw[:4] == see.encode() and list(np.frombuffer(raw, '<u4', len(sizes) + 1, 4)) == [len(arch) + 1] + sizes
     w = np.frombuffer(raw, '<f4', offset=8 + 4 * len(sizes))
     with torch.no_grad():
         for l, a, b in zip([net.first, *net.rest], sizes, sizes[1:]):
@@ -185,11 +193,11 @@ while True:
 a, b = held(1 << 23)
 print(f'end: {time.time() - start:.0f}s, {seen / 1e6:.0f}M boards, {seen / n:.2f} passes, held out {a:.5f}, with mirror {b:.5f}, of {base:.5f}')
 if mode == 'plain':
-    # Little-endian: 'DENS', number of layers, their widths; then per layer the weights input by
+    # Little-endian: SEE ('DENS' for everything), number of layers, their widths; then per layer the weights input by
     # input, and the biases.
     layers = [('first', BITS)] + [(f'rest.{i}', w) for i, w in enumerate(arch)]
     with open(out, 'wb') as f:
-        f.write(b'DENS' + np.array([len(layers), BITS] + arch + [1], '<u4').tobytes())
+        f.write(see.encode() + np.array([len(layers), BITS] + arch + [1], '<u4').tobytes())
         for name, _ in layers:
             f.write(ema[name + '.weight'].cpu().numpy().T.astype('<f4').tobytes() + ema[name + '.bias'].cpu().numpy().astype('<f4').tobytes())
 else:

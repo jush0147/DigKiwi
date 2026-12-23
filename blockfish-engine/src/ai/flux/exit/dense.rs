@@ -1,11 +1,17 @@
 //! A dense network on single bits: 60 cells bottom up, the next four holes by column (an eleventh
 //! place for an unseen one), Hold and the unseen bag. Trained by `research/legal_limit/nn/train.py`.
+//! A network may see less, to learn what matters: a file that starts with `SHA` and a digit reads
+//! column heights only and that many holes, `CEL` and a digit the cells and that many holes.
 //! Past the first layer, a layer as wide as the one before adds to it instead of replacing it.
 const BITS: usize = 60 + 44 + 7 + 7;
 
 pub struct Dense {
     /// Weights input by input, then biases, then the number of outputs.
     layers: Vec<(Vec<f32>, Vec<f32>, usize)>,
+    /// Every cell under the top of its column reads as filled.
+    heights: bool,
+    /// Holes it may read.
+    seen: usize,
 }
 /// Room for the widest layer.
 const MOST: usize = 4096;
@@ -17,7 +23,12 @@ thread_local! {
 impl Dense {
     pub fn read(path: &str) -> Self {
         let v = std::fs::read(path).unwrap();
-        assert_eq!(&v[..4], b"DENS");
+        let (heights, seen) = match &v[..4] {
+            b"DENS" => (false, 4),
+            [b'S', b'H', b'A', n @ b'0'..=b'4'] => (true, (n - b'0') as usize),
+            [b'C', b'E', b'L', n @ b'0'..=b'4'] => (false, (n - b'0') as usize),
+            _ => panic!("not a dense network: {}", path),
+        };
         let mut words = v[4..].chunks_exact(4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
         let n = words.next().unwrap() as usize;
         let sizes: Vec<usize> = (0..=n).map(|_| words.next().unwrap() as usize).collect();
@@ -27,7 +38,7 @@ impl Dense {
             (take(s[0] * s[1]), take(s[1]), s[1])
         }).collect();
         assert!(words.next().is_none());
-        Self { layers }
+        Self { layers, heights, seen }
     }
     /// Rows to add to the value of a board.
     pub fn value(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -42,19 +53,24 @@ impl Dense {
     }
     /// The inputs that are on.
     #[inline(always)]
-    fn read_bits(a: u64, hand: u8, bag: u8, h: &[u64], on: &mut [usize; 80]) -> usize {
+    fn read_bits(&self, a: u64, hand: u8, bag: u8, h: &[u64], on: &mut [usize; 80]) -> usize {
         let mut n = 0;
         let mut put = |i: usize| {
             on[n] = i;
             n += 1
         };
         let mut left = a;
+        if self.heights {
+            for k in [10, 20, 40] {
+                left |= left >> k
+            }
+        }
         while left != 0 {
             put(left.trailing_zeros() as usize);
             left &= left - 1
         }
         for i in 0..4 {
-            put(60 + 11 * i + h.get(i).filter(|&&x| x != 0).map_or(10, |x| x.trailing_zeros() as usize))
+            put(60 + 11 * i + h.get(i).filter(|&&x| x != 0 && i < self.seen).map_or(10, |x| x.trailing_zeros() as usize))
         }
         put(104 + hand as usize);
         for p in (0..7).filter(|p| bag >> p & 1 != 0) {
@@ -67,7 +83,7 @@ impl Dense {
     unsafe fn fast(&self, x: &mut Vec<f32>, y: &mut Vec<f32>, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
         use std::arch::x86_64::*;
         let mut on = [0usize; 80];
-        let n = Self::read_bits(a, hand, bag, h, &mut on);
+        let n = self.read_bits(a, hand, bag, h, &mut on);
         let (w, b, width) = &self.layers[0];
         let (zero, one) = (_mm256_setzero_ps(), _mm256_set1_ps(1.));
         // A block of outputs stays in registers while all inputs are added.
@@ -132,7 +148,7 @@ impl Dense {
     }
     fn pass(&self, x: &mut Vec<f32>, y: &mut Vec<f32>, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
         let mut on = [0usize; 80];
-        let n = Self::read_bits(a, hand, bag, h, &mut on);
+        let n = self.read_bits(a, hand, bag, h, &mut on);
         let (w, b, width) = &self.layers[0];
         for j in 0..*width {
             x[j] = (b[j] + on[..n].iter().map(|i| w[i * width + j]).sum::<f32>()).max(0.).min(1.)
