@@ -382,6 +382,9 @@ pub struct Planner {
     pub width: usize,
     /// Leaves whose next, unseen piece is averaged over the bag. Zero trusts the leaf.
     pub chance: usize,
+    /// After every lock but the last, the second part of a net ranks this many times `width` boards
+    /// again. Zero leaves the ranking to the tables. NEAR sets it.
+    pub near: usize,
     ends: Vec<(Pos, u8)>,
     /// First locks of the last averaged search, cheapest first. Diagnostics only.
     ranked: Vec<(f32, Move)>,
@@ -393,7 +396,8 @@ impl Planner {
     pub fn new(width: usize, chance: usize) -> Self {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
-        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, ends: vec![], ranked: vec![], told: [0.; 7] }
+        let near = std::env::var("NEAR").map_or(0, |x| x.parse().unwrap());
+        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, ends: vec![], ranked: vec![], told: [0.; 7] }
     }
     /// In rows: a board's cost under Flux plus the learned correction.
     fn value(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -420,6 +424,8 @@ impl Planner {
         self.layer.push(Pos { cap, hand: q[0], ..Default::default() });
         let mut best: Option<(f32, Pos, usize)> = None;
         let last = q.len() - 1;
+        let near = if net.big { self.near } else { 0 };
+        let room = self.width * near.max(1);
         for depth in 1..=last {
             self.next.clear();
             let mut bound = f32::MAX;
@@ -487,8 +493,8 @@ impl Planner {
                                 continue;
                             }
                             self.next.push(node);
-                            if depth > 1 && self.next.len() >= 3 * self.width {
-                                let w = self.width;
+                            if depth > 1 && self.next.len() >= 3 * room {
+                                let w = room;
                                 self.next.select_nth_unstable_by(w, |x, y| x.cost.partial_cmp(&y.cost).unwrap());
                                 bound = self.next[w].cost;
                                 self.next.truncate(w);
@@ -500,7 +506,19 @@ impl Planner {
             self.layer = layer;
             self.layer.clear();
             self.next.sort_unstable_by(|x, y| x.cost.partial_cmp(&y.cost).unwrap());
-            merge(&self.next, &mut self.layer, &mut self.table, self.width);
+            merge(&self.next, &mut self.layer, &mut self.table, room);
+            if near > 0 && depth < last {
+                // The unseen bag as it would be had the later queue not been shown.
+                let then = q[depth + 1..].iter().rev().fold(bag, |b, p| if b == 127 { 1 << p } else { b | 1 << p });
+                let mut layer = std::mem::take(&mut self.layer);
+                for x in &mut layer {
+                    let h = &holes[x.digs as usize..];
+                    x.cost = self.value(net, x.cap, x.hand, then, h) + self.finish(net, x.cap, x.hand, then, h) - x.digs as f32
+                }
+                layer.sort_unstable_by(|x, y| x.cost.total_cmp(&y.cost));
+                layer.truncate(self.width);
+                self.layer = layer
+            }
         }
         if net.big {
             if self.ends.len() > FINAL && self.chance == 0 {
