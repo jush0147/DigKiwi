@@ -1,78 +1,362 @@
 [
  {
-  "name": "see-whole-cov4",
-  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
-  "data": "51248020200",
-  "pattern": "data-third-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "WHOLE=1 SEE=cov4 TABLES=none bash research/legal_limit/nn/run3.sh 1024,256,64 150 0.7"
+  "name": "plain-0",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1,150p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
  },
  {
-  "name": "see-whole-cov2",
-  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
-  "data": "51248020200",
-  "pattern": "data-third-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "WHOLE=1 SEE=cov2 TABLES=none bash research/legal_limit/nn/run3.sh 1024,256,64 150 0.7"
+  "name": "plain-1",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 151,300p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
  },
  {
-  "name": "own-sha4-0",
-  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-sha4/net.bin sha4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-0.log\" small.bin+sha4.bin 16 1200000 7000 | tee \"$OUT/log.txt\""
+  "name": "plain-2",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 301,450p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
  },
  {
-  "name": "own-sha4-1",
-  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-sha4/net.bin sha4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-1.log\" small.bin+sha4.bin 16 1200000 7001 | tee \"$OUT/log.txt\""
+  "name": "plain-3",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 451,600p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
  },
  {
-  "name": "own-sha4-2",
-  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-sha4/net.bin sha4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-2.log\" small.bin+sha4.bin 16 1200000 7002 | tee \"$OUT/log.txt\""
+  "name": "plain-4",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 601,750p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
  },
  {
-  "name": "own-sha4-3",
-  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-sha4/net.bin sha4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-3.log\" small.bin+sha4.bin 16 1200000 7003 | tee \"$OUT/log.txt\""
+  "name": "plain-5",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 751,900p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
  },
  {
-  "name": "own-sha4-4",
-  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-sha4/net.bin sha4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-4.log\" small.bin+sha4.bin 16 1200000 7004 | tee \"$OUT/log.txt\""
+  "name": "plain-6",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 901,1050p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
  },
  {
-  "name": "own-sha4-5",
-  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-sha4/net.bin sha4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-5.log\" small.bin+sha4.bin 16 1200000 7005 | tee \"$OUT/log.txt\""
+  "name": "plain-7",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1051,1200p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
  },
  {
-  "name": "own-sha4-6",
-  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-sha4/net.bin sha4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-6.log\" small.bin+sha4.bin 16 1200000 7006 | tee \"$OUT/log.txt\""
+  "name": "plain-8",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1201,1350p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
  },
  {
-  "name": "own-sha4-7",
-  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-sha4/net.bin sha4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-7.log\" small.bin+sha4.bin 16 1200000 7007 | tee \"$OUT/log.txt\""
+  "name": "plain-9",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1351,1500p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
  },
  {
-  "name": "own-sha4-8",
-  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-sha4/net.bin sha4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-8.log\" small.bin+sha4.bin 16 1200000 7008 | tee \"$OUT/log.txt\""
+  "name": "plain-10",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1501,1650p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
  },
  {
-  "name": "own-sha4-9",
-  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-sha4/net.bin sha4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-9.log\" small.bin+sha4.bin 16 1200000 7009 | tee \"$OUT/log.txt\""
+  "name": "plain-11",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1651,1800p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "plain-12",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1801,1950p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "plain-13",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1951,2100p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "plain-14",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2101,2250p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "plain-15",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2251,2400p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "plain-16",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2401,2550p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "plain-17",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2551,2700p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "plain-18",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2701,2850p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "plain-19",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2851,3000p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 none 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-0",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1,150p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-1",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 151,300p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-2",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 301,450p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-3",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 451,600p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-4",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 601,750p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-5",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 751,900p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-6",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 901,1050p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-7",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1051,1200p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-8",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1201,1350p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-9",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1351,1500p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-10",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1501,1650p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-11",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1651,1800p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-12",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1801,1950p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-13",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1951,2100p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-14",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2101,2250p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-15",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2251,2400p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-16",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2401,2550p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-17",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2551,2700p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-18",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2701,2850p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "narrow-19",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2851,3000p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-0",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1,150p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-1",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 151,300p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-2",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 301,450p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-3",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 451,600p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-4",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 601,750p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-5",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 751,900p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-6",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 901,1050p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-7",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1051,1200p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-8",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1201,1350p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-9",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1351,1500p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-10",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1501,1650p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-11",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1651,1800p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-12",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1801,1950p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-13",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 1951,2100p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-14",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2101,2250p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-15",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2251,2400p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-16",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2401,2550p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-17",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2551,2700p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-18",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2701,2850p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
+ },
+ {
+  "name": "dense-19",
+  "commit": "af98471eef6ad6a60d050ca6832c2b19ea7be0ac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
+  "run": "S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp \"$NET\" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > \"$OUT/nets.txt\"; sed -n 2851,3000p \"$S\" | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+judge.bin 4 small.bin+net.bin 64 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
  }
 ]
