@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Shows from outside how gpu.ipynb is doing, and keeps every network that is finished in case Colab
-# goes away. Run it in Colab's terminal while the notebook trains: bash gpu_progress.sh [NETS] [REMOTE]
+# goes away. The notebook starts it by itself. Usage: gpu_progress.sh [NETS] [REMOTE]
 # Every two minutes it pushes what changed to research/opus/gpu-progress, a branch of its own, so the
 # last cell of the notebook still pushes the way it did. It ends when that cell logs out.
 set -euo pipefail
@@ -16,6 +16,7 @@ if "${g[@]}" fetch -q --depth 1 origin "$branch" 2> /dev/null; then
 else
   "${g[@]}" checkout -q --orphan "$branch"
 fi
+rm -rf gpu
 while login ${2:+x}; do
   mkdir -p gpu
   [ ! -d "$nets" ] || cp -r "$nets/." gpu/
