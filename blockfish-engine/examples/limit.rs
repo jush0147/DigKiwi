@@ -5,6 +5,7 @@
 //! limit NET shift BOARDS WIDTH EYE [PUPIL] < seeds
 //! limit NET teach BASE OUT BOARDS EYE REVEALS LAMBDA < seeds (OUT and OUT.aim as train.py reads
 //! them, BOARDS for each seed, one thread each. What the second part should say on top of BASE.)
+//! limit NET says LOG   (writes LOG.says, the value of every board)
 //! limit NET noise BOARDS FUTURES LOCKS WIDTH CANDIDATES < seeds
 //! Error of the board value after looking 0, 2 and 4 pieces past the Next-5: two independent
 //! readings each, with later contradictions in full and at 0.7 per reveal.
@@ -16,8 +17,8 @@
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::exit::{
-        limit::{doubts, noise, search, shift, teach, Found, Gauge, Knobs, Tape},
-        Net,
+        limit::{doubts, noise, search, says, shift, teach, Found, Gauge, Knobs, Tape},
+        Net, Rec,
     },
     decision::{Decision, Engine, Observation, Strategy},
     Input, StackerExt,
@@ -112,6 +113,16 @@ fn main() {
                 println!("{}", row.iter().flatten().map(|x| format!("{:.4}", x)).collect::<Vec<_>>().join(","))
             }
         }
+        return;
+    }
+    if a[1] == "says" {
+        let v = std::fs::read(&a[2]).unwrap();
+        let mut log: Vec<Rec> = Vec::with_capacity(v.len() / 16);
+        unsafe {
+            std::ptr::copy_nonoverlapping(v.as_ptr(), log.as_mut_ptr() as *mut u8, v.len() / 16 * 16);
+            log.set_len(v.len() / 16)
+        }
+        std::fs::write(format!("{}.says", a[2]), says(&net, &log).iter().flat_map(|x| x.to_le_bytes()).collect::<Vec<_>>()).unwrap();
         return;
     }
     if a[1] == "teach" {

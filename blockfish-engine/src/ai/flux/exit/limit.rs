@@ -1233,3 +1233,13 @@ pub fn teach(net: &Net, base: &Net, seed: u64, boards: usize, each: usize, eye: 
     out.truncate(boards);
     out
 }
+
+/// The whole value of every recorded board, in rows still to pay.
+pub fn says(net: &Net, recs: &[Rec]) -> Vec<f32> {
+    let p = Planner::new(1, 0);
+    recs.iter().map(|r| {
+        let l = r.leaf();
+        let h = &l.holes[..l.seen];
+        p.value(net, l.cap, l.hand, l.bag, h) + net.extra(l.cap, l.hand, l.bag, h)
+    }).collect()
+}
