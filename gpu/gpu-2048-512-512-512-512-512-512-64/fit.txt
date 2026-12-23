@@ -1,2 +1,3 @@
 94999450 boards, 2638977 weights, mode plain [2048, 512, 512, 512, 512, 512, 512, 64], mirror 1, target variance held out 0.12174
 125s, 109M boards, 1.15 passes, training 0.07586, held out 0.06816, with mirror 0.06666
+250s, 218M boards, 2.29 passes, training 0.06751, held out 0.06517, with mirror 0.06382
