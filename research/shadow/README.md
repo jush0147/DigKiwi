@@ -22,3 +22,19 @@ python3 tropic.py 30     # 幾個範本取最小，能解釋多少
 ```bash
 python3 rank.py write rk && echo | limit TABLES+BEST says rk.log && python3 rank.py read rk && python3 rank2.py
 ```
+
+## 今天的數字，明天還夠用嗎
+
+1,600 個盤面、400 個問題，另外告訴搜尋接下來 1、2、4 顆是什麼，由寬 24 的搜尋回答最佳計畫的價值（估值用上一輪的 1024、256、64）。先用「現在多難」定出每個盤面的數字，再看這些數字和兩兩乘積能猜中多少。盤面與問題都用沒看過的來打分數。
+
+| 已知的下幾顆 | 5 個數字 | 10 個 | 20 個 | 80 個（無乘積） |
+|---:|---:|---:|---:|---:|
+| 0（直接讀出） | 72% | 89% | 93% | 97% |
+| 1 | 66% | 82% | 85% | 87% |
+| 2 | 60% | 75% | 77% | 80% |
+| 4 | 54% | 67% | 67% | 71% |
+
+```bash
+sed 's/^B,Q=4000,800/B,Q=1600,400/' rank.py > rankk.py; python3 rankk.py write rq; echo | limit TABLES+BIG says rq.log
+for k in 1 2 4; do echo | limit TABLES+BIG ask rq.log 400 $k 24; done; python3 closed.py rq 1600 400
+```

@@ -1243,3 +1243,27 @@ pub fn says(net: &Net, recs: &[Rec]) -> Vec<f32> {
         p.value(net, l.cap, l.hand, l.bag, h) + net.extra(l.cap, l.hand, l.bag, h)
     }).collect()
 }
+
+/// The best plan for every recorded board once `pieces` more pieces are known, in rows still to pay.
+/// Record `i` asks question `i % questions`, and a question always brings the same pieces and the
+/// same garbage under the four recorded rows.
+pub fn ask(net: &Net, recs: &[Rec], from: usize, questions: usize, pieces: usize, width: usize) -> Vec<f32> {
+    let mut p = Planner::new(width, 0);
+    recs.iter().enumerate().map(|(i, r)| {
+        let l = r.leaf();
+        let mut x = Race::new(((from + i) % questions) as u64 ^ 0x5eed_0000);
+        x.holes = l.holes[..l.seen].to_vec();
+        x.garbage(9);
+        let (mut bag, mut q) = (l.bag, vec![l.hand]);
+        for _ in 0..pieces {
+            let could: Vec<u8> = (0..7).filter(|p| bag >> p & 1 != 0).collect();
+            let c = could[x.roll(could.len() as u32) as usize];
+            q.push(c);
+            bag ^= 1 << c;
+            if bag == 0 {
+                bag = 127
+            }
+        }
+        p.plan(net, l.cap, &q, bag, &x.holes, 0.525).map_or(20., |x| x.0)
+    }).collect()
+}
