@@ -228,12 +228,14 @@ pub struct Knobs {
     pub every: bool,
     /// The net counts in full while at least this many rows remain below the final board.
     pub fade: usize,
+    /// Locks looked ahead while more than twelve rows remain. Stock looks ten.
+    pub reach: usize,
 }
 #[cfg(feature = "exit-study")]
 impl Default for Knobs {
     fn default() -> Self {
         let get = |name| std::env::var(name).ok().and_then(|x: String| x.parse::<usize>().ok());
-        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, every: false, fade: 10 }
+        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, every: false, fade: 10, reach: 10 }
     }
 }
 
@@ -464,7 +466,7 @@ impl Pilot {
             w *= self.knobs.beams;
             width *= self.knobs.beams;
             if rem > 12 {
-                horizon += self.knobs.deeper
+                horizon = horizon + self.knobs.reach + self.knobs.deeper - 10
             }
         }
         let target = left <= horizon && rem <= left;

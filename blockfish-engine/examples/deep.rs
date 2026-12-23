@@ -1,7 +1,8 @@
 //! deep JUDGE TIMES NET REFINE < seeds
 //! Real 100L games of V2 Wide with TIMES as many sampled futures. NET adds to its leaf score, and
 //! the second part of a large NET scores the best REFINE final boards of each future again, or
-//! ranks the boards after every lock when REFINE is `every`. TIMES may be TIMES:BEAMS:FADE.
+//! ranks the boards after every lock when REFINE is `every`. TIMES may be
+//! TIMES:BEAMS:FADE:REACH:MARGIN.
 //! JUDGE is the net that says how lucky each reveal was. NET may be `none`.
 //! seed,locks (999 after a top out),cpu seconds of the player,skipped reveals, then the luck of
 //! every reveal as in fair.
@@ -43,6 +44,8 @@ fn main() {
         worlds: n[0],
         beams: *n.get(1).unwrap_or(&1),
         fade: *n.get(2).unwrap_or(&10),
+        reach: *n.get(3).unwrap_or(&10),
+        margin: *n.get(4).unwrap_or(&1100) as i32,
         refine: if every { 0 } else { a[3].parse().unwrap() },
         every,
         ..stock
