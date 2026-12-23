@@ -1,0 +1,7 @@
+commit 02fcd58465b4a2fd4c121639ba9def2c904218b6
+build cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example ending
+run seq 930601 930700 | xargs -P 4 -I{} sh -c 'echo {} | "$BIN/ending" 20 none:4:0:10:1 $NET:4:0:10:1 $NET:4:0:0:1 $NET:4:0:5:1 $NET:4:0:20:1 $NET:16:0:10:1 $NET:4:0:10:2 > "$OUT/{}.one"'; cat "$OUT"/*.one > "$OUT/games.csv"; rm "$OUT"/*.one
+seconds 5832
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
