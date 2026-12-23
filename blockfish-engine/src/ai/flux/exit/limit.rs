@@ -835,8 +835,9 @@ pub fn clean_train(net: &Net, pace: &AtomicU32, seed: u64, locks: usize, width: 
 /// each sampled future, and stops at the final board of the best plan. From there two independent
 /// futures reveal six pieces one by one, and the value contradicts itself by `row[i][future]` rows
 /// once the luck is off. What both futures agree on is the error of the value on that board.
-/// Contradictions count by `lambda` to the power of the reveals before them.
-pub fn shift(net: &Net, seed: u64, boards: usize, more: &[usize], width: usize, eye: usize, lambda: &[f32]) -> Vec<Vec<[f32; 2]>> {
+/// Contradictions count by `lambda` to the power of the reveals before them. With `pupil` it is the
+/// error of that net against what `net` teaches it: the value of `net` plus those contradictions.
+pub fn shift(net: &Net, pupil: Option<&Net>, seed: u64, boards: usize, more: &[usize], width: usize, eye: usize, lambda: &[f32]) -> Vec<Vec<[f32; 2]>> {
     let k = Knobs { width: 0, fan: 0, eye, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: 0.525, end: 0., soft: [0.; 2], cap: 0., fine: 1, guess: 0, stop: false };
     let mut race = Race::new(seed);
     let mut p = Planner::new(16, 0);
@@ -883,7 +884,11 @@ pub fn shift(net: &Net, seed: u64, boards: usize, more: &[usize], width: usize, 
                     x.garbage(9);
                     x.bag = leaf.bag;
                     x.q = vec![leaf.hand];
-                    let mut old = far.value(net, x.cap, leaf.hand, leaf.bag, &x.holes) + net.extra(x.cap, leaf.hand, leaf.bag, &x.holes);
+                    let mut says = |net: &Net| far.value(net, x.cap, leaf.hand, leaf.bag, &x.holes) + net.extra(x.cap, leaf.hand, leaf.bag, &x.holes);
+                    let mut old = says(net);
+                    if let Some(pupil) = pupil {
+                        *sum += old - says(pupil)
+                    }
                     let mut weight = 1.;
                     for _ in 0..6 {
                         eye.look(net, &k, 0, x.cap, &x.q, x.bag, &x.holes, false);
@@ -1151,5 +1156,63 @@ pub fn noise(net: &Net, seed: u64, boards: usize, futures: usize, locks: usize, 
         }
         race.lock(&roots[0])
     }
+    out
+}
+
+/// Lessons on boards the player only looked at. A recording teaches the final board of the plan the
+/// player chose, and the plan may turn away from that board as soon as a piece is revealed. Here the
+/// endless player `net` walks along, and after every lock `each` final boards of its search are drawn,
+/// the rank of each spread evenly on a log scale over the best 48. From there `reveals` pieces come
+/// one by one and the play goes on from that very board. The lesson is the value of `net` plus its
+/// contradictions, less what `base` says already.
+pub fn teach(net: &Net, base: &Net, seed: u64, boards: usize, each: usize, eye: usize, reveals: usize, lambda: f32) -> Vec<(Rec, f32)> {
+    let k = Knobs { width: 0, fan: 0, eye, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: 0.525, end: 0., soft: [0.; 2], cap: 0., fine: 1, guess: 0, stop: false };
+    assert!(net.big);
+    let mut race = Race::new(seed);
+    let mut dice = Race::new(!seed);
+    let mut p = Planner::new(16, 0);
+    let mut eye = Eye::new(eye);
+    let mut out = vec![];
+    while out.len() < boards {
+        let bag = if race.bag.count_ones() == 1 { 127 } else { race.bag };
+        let Some((_, r, _)) = race.plan(&mut p, net, k.pace) else {
+            race.reset();
+            continue;
+        };
+        let mut ends: Vec<(f32, Pos)> = p.ends.iter().map(|(x, _)| (x.cost + net.extra(x.cap, x.hand, bag, &race.holes[x.digs as usize..]), *x)).collect();
+        ends.sort_unstable_by(|x, y| x.0.total_cmp(&y.0));
+        for _ in 0..each {
+            let rank = (ends.len().max(1) as f32).powf(dice.roll(1 << 20) as f32 / (1 << 20) as f32) as usize - 1;
+            let Some((_, at)) = ends.get(rank) else { continue };
+            let leaf = Leaf::new(at.cap, at.hand, bag, &race.holes[at.digs as usize..]);
+            let mut x = Race { rng: (dice.roll(1 << 31) as u64) << 32 | dice.roll(1 << 31) as u64, ..race.clone() };
+            x.cap = leaf.cap;
+            x.holes = leaf.holes[..leaf.seen].to_vec();
+            x.garbage(9);
+            x.bag = leaf.bag;
+            x.q = vec![leaf.hand];
+            let said = |net: &Net| p.value(net, x.cap, leaf.hand, leaf.bag, &leaf.holes[..leaf.seen]) + net.extra(x.cap, leaf.hand, leaf.bag, &leaf.holes[..leaf.seen]);
+            let mut old = said(net);
+            let mut lesson = old - said(base);
+            let mut weight = 1.;
+            for _ in 0..reveals {
+                eye.look(net, &k, 0, x.cap, &x.q, x.bag, &x.holes, false);
+                let could: Vec<usize> = (0..7).filter(|p| x.bag >> p & 1 != 0).collect();
+                let mean = could.iter().map(|&p| eye.tips[p].0).sum::<f32>() / could.len() as f32;
+                lesson += weight * (mean - old);
+                weight *= lambda;
+                let c = could[x.roll(could.len() as u32) as usize];
+                old = eye.tips[c].0;
+                x.q.push(c as u8);
+                x.bag ^= 1 << c;
+                if x.bag == 0 {
+                    x.bag = 127
+                }
+            }
+            out.push((Rec::new(&leaf, 0.), lesson))
+        }
+        race.lock(&r)
+    }
+    out.truncate(boards);
     out
 }

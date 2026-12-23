@@ -2,7 +2,9 @@
 //! limit NET gauge JUDGE.. < seeds
 //! limit NET doubts LOCKS WIDTH CHANCE NET=JUDGE.. < seeds
 //! With WIDTH 0 the last judge plays.
-//! limit NET shift BOARDS WIDTH EYE < seeds
+//! limit NET shift BOARDS WIDTH EYE [PUPIL] < seeds
+//! limit NET teach BASE OUT BOARDS EYE REVEALS LAMBDA < seeds (OUT and OUT.aim as train.py reads
+//! them, BOARDS for each seed, one thread each. What the second part should say on top of BASE.)
 //! limit NET noise BOARDS FUTURES LOCKS WIDTH CANDIDATES < seeds
 //! Error of the board value after looking 0, 2 and 4 pieces past the Next-5: two independent
 //! readings each, with later contradictions in full and at 0.7 per reveal.
@@ -14,7 +16,7 @@
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::exit::{
-        limit::{doubts, noise, search, shift, Found, Gauge, Knobs, Tape},
+        limit::{doubts, noise, search, shift, teach, Found, Gauge, Knobs, Tape},
         Net,
     },
     decision::{Decision, Engine, Observation, Strategy},
@@ -104,11 +106,27 @@ fn main() {
     }
     if a[1] == "shift" {
         let n = |i: usize| a[i].parse::<usize>().unwrap();
+        let pupil = a.get(5).map(|x| Net::open(x));
         for seed in seeds {
-            for row in shift(&net, seed, n(2), &[0, 2, 4], n(3), n(4), &[1., 0.7]) {
+            for row in shift(&net, pupil.as_ref(), seed, n(2), &[0, 2, 4], n(3), n(4), &[1., 0.7]) {
                 println!("{}", row.iter().flatten().map(|x| format!("{:.4}", x)).collect::<Vec<_>>().join(","))
             }
         }
+        return;
+    }
+    if a[1] == "teach" {
+        let n = |i: usize| a[i].parse::<usize>().unwrap();
+        let base = Net::open(&a[2]);
+        let (net, base) = (&net, &base);
+        let (boards, eye, reveals, lambda) = (n(4), n(5), n(6), a[7].parse().unwrap());
+        let seeds: Vec<u64> = seeds.collect();
+        let all: Vec<_> = std::thread::scope(|s| {
+            let hs: Vec<_> = seeds.iter().map(|&seed| s.spawn(move || teach(net, base, seed, boards, 4, eye, reveals, lambda))).collect();
+            hs.into_iter().map(|h| h.join().unwrap()).collect::<Vec<_>>().concat()
+        });
+        let (recs, aim): (Vec<_>, Vec<f32>) = all.into_iter().unzip();
+        std::fs::write(&a[3], unsafe { std::slice::from_raw_parts(recs.as_ptr() as *const u8, std::mem::size_of_val(&recs[..])) }).unwrap();
+        std::fs::write(format!("{}.aim", a[3]), aim.iter().flat_map(|x| x.to_le_bytes()).collect::<Vec<_>>()).unwrap();
         return;
     }
     if a[1] == "noise" {
