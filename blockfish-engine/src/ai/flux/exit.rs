@@ -1185,6 +1185,31 @@ impl Judge {
     pub fn new(net: Net, width: usize, chance: usize, tries: usize, seed: u64) -> Self {
         Self { net, p: Planner::new(width, chance), dice: Race::new(seed), tries }
     }
+    /// Cost to go in rows for every piece that could have been shown last. None as in `surprise`.
+    pub fn forecast(&mut self, o: &crate::decision::Observation) -> Option<Vec<(char, f64)>> {
+        let mut o = o.clone();
+        let empty = o.hold.is_none();
+        if empty {
+            // Keeping the current piece for later is the same as holding it. The bag stays as it is.
+            o.hold = Some(o.current);
+            o.locked += 6
+        }
+        let mut race = Race::read(&o)?;
+        if empty {
+            race.q.remove(0);
+        }
+        let real = *race.q.last().unwrap();
+        let could = if race.bag == 127 { 0 } else { race.bag } | 1 << real;
+        Some((0..7u8).filter(|x| could >> x & 1 != 0).map(|x| {
+            let mut r = race.clone();
+            *r.q.last_mut().unwrap() = x;
+            r.bag = could ^ 1 << x;
+            if r.bag == 0 {
+                r.bag = 127
+            }
+            (crate::ai::fast::idx_to_color(x as usize).as_char(), r.plan(&mut self.p, &self.net, 0.525).map_or(20., |x| x.0 as f64))
+        }).collect())
+    }
     /// Expected minus actual cost, in rows, for the piece and the `new` garbage rows that this
     /// observation shows for the first time. Positive is lucky. None when the board cannot be read,
     /// which never depends on what was revealed.

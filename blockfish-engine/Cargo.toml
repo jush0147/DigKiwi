@@ -355,5 +355,9 @@ name = "deep"
 required-features = ["exit-study"]
 
 [[example]]
+name = "rare"
+required-features = ["exit-study", "split-study"]
+
+[[example]]
 name = "limit"
 required-features = ["exit-study"]
