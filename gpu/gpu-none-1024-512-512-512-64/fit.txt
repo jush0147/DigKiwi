@@ -1,0 +1,1 @@
+94999450 boards, 1204865 weights, mode plain [1024, 512, 512, 512, 64], mirror 1, target variance held out 0.32172
