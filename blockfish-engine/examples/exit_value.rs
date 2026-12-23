@@ -4,6 +4,8 @@
 //! CLEAN=1 takes the luck of every reveal out of the training targets.
 //! exit_value log OUT NET width locks_per_thread seed   (CLEAN=1 takes the luck off)
 //! KIND=.. exit_value fit OUT START lambda rate epochs NET=LOG..   (NET made the LOG; its last twentieth is held out)
+//! exit_value aim START lambda NET=LOG..   (writes LOG.aim: what a second part on top of the tables of START should say)
+//! exit_value miss lambda NET=LOG.. (error of the NET that made the LOG, then of NET2, on the last twentieth, NET2 from OTHER)
 //! exit_value measure NET|flux width chance locks_per_thread seed
 use blockfish::ai::exit::{limit, log, measure, targets, train, Kind, Net, Rec, Tally};
 use std::{sync::atomic::{AtomicU32, Ordering::Relaxed}, time::Instant};
@@ -38,18 +40,53 @@ fn main() {
         println!("{} boards in {:.0}s", recs.len(), start.elapsed().as_secs_f64());
         return;
     }
+    let read = |f: &str| {
+        let v = std::fs::read(f).unwrap();
+        let mut log: Vec<Rec> = Vec::with_capacity(v.len() / 16);
+        unsafe {
+            std::ptr::copy_nonoverlapping(v.as_ptr(), log.as_mut_ptr() as *mut u8, v.len() / 16 * 16);
+            log.set_len(v.len() / 16)
+        }
+        log
+    };
+    if a[0] == "aim" {
+        // Of the kind Mix, so that only its tables count as said.
+        let net = Net::sized(false, Kind::Mix);
+        net.load(&a[1]);
+        for x in &a[3..] {
+            let (by, f) = x.split_once('=').unwrap();
+            let log = read(f);
+            let aim = net.wants(&Net::open(by), &log, &targets(&log, n(2) as f32)).1;
+            std::fs::write(format!("{f}.aim"), aim.iter().flat_map(|x| x.to_le_bytes()).collect::<Vec<_>>()).unwrap()
+        }
+        return;
+    }
+    if a[0] == "miss" {
+        let other = Net::open(&std::env::var("OTHER").unwrap());
+        for x in &a[2..] {
+            let (by, f) = x.split_once('=').unwrap();
+            let log = read(f);
+            let aim = targets(&log, n(1) as f32);
+            let cut = log.len() / 20 * 19;
+            let by = Net::open(by);
+            let said = |net: &Net| -> Vec<f32> { net.says(&log[cut..], true).iter().zip(net.says(&log[cut..], false)).map(|(a, b)| a + b).collect() };
+            let (old, new) = (said(&by), said(&other));
+            let d: Vec<[f64; 2]> = (0..old.len()).filter(|&i| !aim[cut + i].is_nan()).map(|i| {
+                let want = old[i] + aim[cut + i];
+                [((old[i] - want) as f64).powi(2), ((new[i] - want) as f64).powi(2)]
+            }).collect();
+            let mean = |k: usize| d.iter().map(|x| x[k]).sum::<f64>() / d.len() as f64;
+            println!("{f} {:.5} {:.5}", mean(0), mean(1));
+        }
+        return;
+    }
     if a[0] == "fit" {
         let net = Net::sized(true, kind);
         net.load(&a[2]);
         let (mut recs, mut want, mut tests) = (vec![], vec![], vec![]);
         for x in &a[6..] {
             let (by, f) = x.split_once('=').unwrap();
-            let v = std::fs::read(f).unwrap();
-            let mut log: Vec<Rec> = Vec::with_capacity(v.len() / 16);
-            unsafe {
-                std::ptr::copy_nonoverlapping(v.as_ptr(), log.as_mut_ptr() as *mut u8, v.len() / 16 * 16);
-                log.set_len(v.len() / 16)
-            }
+            let log = read(f);
             let (said, aim) = net.wants(&Net::open(by), &log, &targets(&log, n(3) as f32));
             let cut = log.len() / 20 * 19;
             recs.extend_from_slice(&log[..cut]);

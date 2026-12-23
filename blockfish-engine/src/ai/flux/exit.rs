@@ -3,6 +3,7 @@
 use super::*;
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 
+mod dense;
 pub mod limit;
 pub mod mix;
 
@@ -47,6 +48,7 @@ pub struct Net {
     /// Searches look twice at their final boards: the net has a slower second part.
     big: bool,
     mix: Option<mix::Mix>,
+    dense: Option<dense::Dense>,
 }
 /// What a net adds to the pattern tables of the small one.
 #[derive(Clone, Copy, PartialEq)]
@@ -82,6 +84,7 @@ impl Net {
                 Kind::Cells => Some(mix::Mix::new(small + PLAIN, train)),
                 _ => None,
             },
+            dense: None,
         }
     }
     pub fn save(&self, path: &str) {
@@ -89,8 +92,14 @@ impl Net {
         let v: Vec<u8> = self.w.iter().map(|x| x.load(Relaxed)).chain(mix).flat_map(|x| x.to_le_bytes()).collect();
         std::fs::write(path, v).unwrap()
     }
-    /// A net of the kind that the size of the file shows.
+    /// A net of the kind that the size of the file shows, or TABLES+DENSE, a small net and a dense
+    /// network on top of it.
     pub fn open(path: &str) -> Self {
+        if let Some((tables, dense)) = path.split_once('+') {
+            let net = Self::sized(false, Kind::Small);
+            net.load(tables);
+            return Self { big: true, dense: Some(dense::Dense::read(dense)), ..net };
+        }
         let n = std::fs::metadata(path).unwrap().len() as usize / 4;
         let small = TABLES.iter().sum::<usize>();
         let kind = if n == small { Kind::Small } else if n == small + MORE.iter().sum::<usize>() { Kind::Big } else if n == small + mix::Mix::size(small) { Kind::Mix } else { Kind::Cells };
@@ -250,6 +259,9 @@ impl Net {
     #[inline(always)]
     pub(super) fn extra(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
         let mut s = 0.;
+        if let Some(d) = &self.dense {
+            return d.value(a, hand, bag, h);
+        }
         if let Some(m) = &self.mix {
             return m.value(self.ids(a, hand, bag, h, &mut [0; 480]));
         }

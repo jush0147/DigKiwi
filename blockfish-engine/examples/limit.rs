@@ -2,6 +2,9 @@
 //! limit NET gauge JUDGE.. < seeds
 //! limit NET doubts LOCKS WIDTH CHANCE NET=JUDGE.. < seeds
 //! With WIDTH 0 the last judge plays.
+//! limit NET shift BOARDS WIDTH EYE < seeds
+//! Error of the board value after looking 0, 2 and 4 pieces past the Next-5: two independent
+//! readings each, with later contradictions in full and at 0.7 per reveal.
 //! A judge is EYE:DEEP:WORLDS:AHEAD:THIN[:SOFT_PLANS:SOFT_FIRST:CAP]. Gauge prints seed,locks and both kinds of luck per
 //! judge for a game of V2 Wide.
 //! seed,locks,fair,boards,cpu seconds. Offline only: it reads the future of the game.
@@ -10,7 +13,7 @@
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::exit::{
-        limit::{doubts, search, Found, Gauge, Knobs, Tape},
+        limit::{doubts, search, shift, Found, Gauge, Knobs, Tape},
         Net,
     },
     decision::{Decision, Engine, Observation, Strategy},
@@ -95,6 +98,15 @@ fn main() {
             }
             let v: Vec<_> = sum.iter().flatten().map(|x| format!("{:.3}", x)).collect();
             println!("{},{},{}", seed, if dug == 100 { locks } else { 999 }, v.join(","));
+        }
+        return;
+    }
+    if a[1] == "shift" {
+        let n = |i: usize| a[i].parse::<usize>().unwrap();
+        for seed in seeds {
+            for row in shift(&net, seed, n(2), &[0, 2, 4], n(3), n(4), &[1., 0.7]) {
+                println!("{}", row.iter().flatten().map(|x| format!("{:.4}", x)).collect::<Vec<_>>().join(","))
+            }
         }
         return;
     }
