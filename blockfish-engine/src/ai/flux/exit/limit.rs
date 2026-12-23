@@ -41,6 +41,9 @@ pub struct Knobs {
     /// Outcomes of one reveal are kept within this many rows of their median, so that a board the
     /// value misjudges badly cannot earn a fortune. Zero keeps them as they are.
     pub cap: f32,
+    /// The tables pick this many times more boards after every lock, and the second part of the
+    /// net picks among those. One leaves the choice to the tables.
+    pub fine: usize,
 }
 #[derive(Clone, Copy)]
 struct At {
@@ -75,18 +78,27 @@ struct Eye {
     many: [f32; 7],
     soft: [f32; 2],
     cap: f32,
+    /// Best answers already found in this look. Pieces that come in another order often lead to
+    /// the same board with the same bag.
+    memo: Vec<(u64, u32, f32)>,
+    round: u32,
 }
 impl Eye {
     fn new(width: usize) -> Self {
-        Self { p: Planner::new(width, 0), roots: vec![], plans: vec![], ends: vec![], tips: Default::default(), many: [0.; 7], soft: [0.; 2], cap: 0. }
+        Self { p: Planner::new(width, 0), roots: vec![], plans: vec![], ends: vec![], tips: Default::default(), many: [0.; 7], soft: [0.; 2], cap: 0., memo: vec![(0, 0, 0.); 1 << 16], round: 0 }
     }
     /// `q` is Hold, Current, then the known pieces. `last` means no garbage is still hidden.
     fn look(&mut self, net: &Net, k: &Knobs, dice: u64, cap: u64, q: &[u8], bag: u8, holes: &[u64], last: bool) {
         self.many = [0.; 7];
+        self.round += 1;
+        if self.round == 1 << 17 {
+            self.memo.fill((0, 0, 0.));
+            self.round = 1
+        }
         self.soft = k.soft;
         self.cap = k.cap;
         let p = &mut self.p;
-        let w = p.width;
+        let w = p.width * k.fine;
         self.roots.clear();
         self.plans.clear();
         let mut layer = std::mem::take(&mut p.layer);
@@ -153,6 +165,7 @@ impl Eye {
             layer.clear();
             next.sort_unstable_by(|x, y| x.cost.total_cmp(&y.cost));
             merge(&next, &mut layer, &mut p.table, w);
+            refine(net, &mut layer, bag, holes, p.width);
         }
         self.ends.clear();
         self.ends.extend_from_slice(&layer);
@@ -286,7 +299,16 @@ impl Eye {
         };
         if more == 0 {
             for x in line {
-                if let Some((v, _)) = self.p.answer(net, k, x, c, bag, holes, last) {
+                let key = x.cap | (x.hand as u64) << 60;
+                // Three bits of piece, seven of bag, five of rows dug, then the look they belong to.
+                let tag = self.round << 15 | (x.digs as u32) << 10 | (bag as u32) << 3 | c as u32;
+                let slot = ((key ^ (tag as u64) << 40).wrapping_mul(0x9fb21c651e98df25) >> 48) as usize;
+                if (self.memo[slot].0, self.memo[slot].1) != (key, tag) {
+                    let v = self.p.answer(net, k, x, c, bag, holes, last).map_or(f32::MAX, |x| x.0);
+                    self.memo[slot] = (key, tag, v)
+                }
+                let v = self.memo[slot].2;
+                if v < f32::MAX {
                     put(x.roots, v + k.pace * depth as f32)
                 }
             }
@@ -296,13 +318,15 @@ impl Eye {
         for x in line {
             self.p.spread(net, k, x, c, bag, holes, last, depth, |y, done| if done { put(y.roots, y.cost) } else { next.push(y) });
         }
-        if next.len() > 4 * k.thin {
-            next.select_nth_unstable_by(4 * k.thin, |x, y| x.cost.total_cmp(&y.cost));
-            next.truncate(4 * k.thin);
+        let wide = k.thin * k.fine;
+        if next.len() > 4 * wide {
+            next.select_nth_unstable_by(4 * wide, |x, y| x.cost.total_cmp(&y.cost));
+            next.truncate(4 * wide);
         }
         next.sort_unstable_by(|x, y| x.cost.total_cmp(&y.cost));
         let mut line = vec![];
-        merge(&next, &mut line, &mut self.p.table, k.thin);
+        merge(&next, &mut line, &mut self.p.table, wide);
+        refine(net, &mut line, bag, holes, k.thin);
         // A first lock that the cap drops later keeps its value from before the drop.
         let mut base = vec![20f32; out.len()];
         for x in &line {
@@ -398,6 +422,16 @@ impl Eye {
             }
         }
         (best, set.map(|p| best[p]).sum::<f32>() / bag.count_ones() as f32)
+    }
+}
+/// Keeps the best `width` boards by the whole net, cheapest first, unless they all fit.
+fn refine(net: &Net, line: &mut Vec<Pos>, bag: u8, holes: &[u64], width: usize) {
+    if line.len() > width {
+        for x in line.iter_mut() {
+            x.cost += net.extra(x.cap, x.hand, bag, &holes[(x.digs as usize).min(holes.len())..])
+        }
+        line.sort_unstable_by(|x, y| x.cost.total_cmp(&y.cost));
+        line.truncate(width)
     }
 }
 /// Lower the cost of every first lock in `roots` for one unseen piece.
@@ -715,7 +749,7 @@ pub fn doubts(player: (&Net, usize, usize), judges: &[(&Net, Knobs)], seed: u64,
 /// Self-play like `log`, with the luck of each reveal taken off the surprise.
 /// `emit` gets the board steered toward and the surprise, which is NaN when the player got stuck.
 fn clean(net: &Net, seed: u64, locks: usize, width: usize, pace: &AtomicU32, mut emit: impl FnMut(Leaf, f32)) -> Tally {
-    let mut k = Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: get(pace), end: 0., soft: [0.; 2], cap: 0. };
+    let mut k = Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: get(pace), end: 0., soft: [0.; 2], cap: 0., fine: 1 };
     let mut race = Race::new(seed);
     let mut dice = Race::new(!seed);
     let mut eye = Eye::new(width);
@@ -796,7 +830,7 @@ pub fn clean_train(net: &Net, pace: &AtomicU32, seed: u64, locks: usize, width: 
 /// once the luck is off. What both futures agree on is the error of the value on that board.
 /// Contradictions count by `lambda` to the power of the reveals before them.
 pub fn shift(net: &Net, seed: u64, boards: usize, more: &[usize], width: usize, eye: usize, lambda: &[f32]) -> Vec<Vec<[f32; 2]>> {
-    let k = Knobs { width: 0, fan: 0, eye, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: 0.525, end: 0., soft: [0.; 2], cap: 0. };
+    let k = Knobs { width: 0, fan: 0, eye, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: 0.525, end: 0., soft: [0.; 2], cap: 0., fine: 1 };
     let mut race = Race::new(seed);
     let mut p = Planner::new(16, 0);
     let mut far = Planner::new(width, 0);

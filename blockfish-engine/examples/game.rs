@@ -1,5 +1,5 @@
 //! game JUDGE PLAYER UNTIL HONEST < seeds     Real 100L games, public information only.
-//! PLAYER is NET:TIMES:REFINE, V2 Wide with 12 x TIMES futures. HONEST is NET:WIDTH:AHEAD:THIN as in
+//! PLAYER is NET:TIMES:REFINE, V2 Wide with 12 x TIMES futures. HONEST is NET:WIDTH:AHEAD:THIN[:FINE] as in
 //! `honest`, and plays while at least UNTIL rows remain. Prints what `deep` prints.
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
@@ -47,7 +47,7 @@ fn main() {
         let mut engine = Engine::new(Strategy::WideV2).unwrap();
         engine.set_exit(net.clone(), None);
         engine.set_knobs(knobs);
-        let mut honest = Honest::new(Knobs { width: 0, fan: 0, eye: h[0], deep: 9, worlds: 0, ahead: h[1], thin: h[2], fee: [1.; 2], trust: 1., pace: 0.535, end: 0., soft: [0.; 2], cap: 0. });
+        let mut honest = Honest::new(Knobs { width: 0, fan: 0, eye: h[0], deep: 9, worlds: 0, ahead: h[1], thin: h[2], fee: [1.; 2], trust: 1., pace: 0.535, end: 0., soft: [0.; 2], cap: 0., fine: *h.get(3).unwrap_or(&1) });
         let mut time = 0.;
         let mut st = Stacker::new(rules.clone(), Config::jstris_100l(Some(seed)));
         let (mut dug, mut locks, mut skipped, mut sum) = (0u16, 0u16, 0, [[0f64; 2]; 6]);
