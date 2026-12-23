@@ -1,82 +1,26 @@
 [
  {
-  "name": "nets-self",
-  "commit": "886cbaf1e367faaeb893139829d305634c731bb5",
-  "data": "51188493480",
-  "pattern": "data-self-0",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "gzip -9 -c \"$DATA_IN/small.bin\" > \"$OUT/small.bin.gz\"; sha256sum \"$DATA_IN\"/*.bin | cut -c1-64 > \"$OUT/sha256.txt\""
- },
- {
-  "name": "nn-512-32",
-  "commit": "886cbaf1e367faaeb893139829d305634c731bb5",
+  "name": "nn-none-512-32",
+  "commit": "3bab2f339ff1618c65e61274980cbbaf78fad2f9",
   "data": "51188493480",
   "pattern": "data-self-*",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "bash research/legal_limit/nn/run.sh 512,32 150 0.7"
+  "run": "TABLES=none bash research/legal_limit/nn/run.sh 512,32 150 0.7"
  },
  {
-  "name": "nn-1024-64",
-  "commit": "886cbaf1e367faaeb893139829d305634c731bb5",
+  "name": "nn-none-1024-64",
+  "commit": "3bab2f339ff1618c65e61274980cbbaf78fad2f9",
   "data": "51188493480",
   "pattern": "data-self-*",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "bash research/legal_limit/nn/run.sh 1024,64 150 0.7"
+  "run": "TABLES=none bash research/legal_limit/nn/run.sh 1024,64 150 0.7"
  },
  {
-  "name": "nn-2048-64",
-  "commit": "886cbaf1e367faaeb893139829d305634c731bb5",
+  "name": "nn-none-2048-64",
+  "commit": "3bab2f339ff1618c65e61274980cbbaf78fad2f9",
   "data": "51188493480",
   "pattern": "data-self-*",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "bash research/legal_limit/nn/run.sh 2048,64 150 0.7"
- },
- {
-  "name": "nn-1024-256-64",
-  "commit": "886cbaf1e367faaeb893139829d305634c731bb5",
-  "data": "51188493480",
-  "pattern": "data-self-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "bash research/legal_limit/nn/run.sh 1024,256,64 150 0.7"
- },
- {
-  "name": "nn-cross-512-32",
-  "commit": "886cbaf1e367faaeb893139829d305634c731bb5",
-  "data": "51188493480",
-  "pattern": "data-self-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "MODE=cross bash research/legal_limit/nn/run.sh 512,32 150 0.7"
- },
- {
-  "name": "nn-res-512-1024-4",
-  "commit": "886cbaf1e367faaeb893139829d305634c731bb5",
-  "data": "51188493480",
-  "pattern": "data-self-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "MODE=res RATE=1e-3 bash research/legal_limit/nn/run.sh 512,1024,4 150 0.7"
- },
- {
-  "name": "nn-res-1024-2048-4",
-  "commit": "886cbaf1e367faaeb893139829d305634c731bb5",
-  "data": "51188493480",
-  "pattern": "data-self-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "MODE=res RATE=1e-3 bash research/legal_limit/nn/run.sh 1024,2048,4 150 0.7"
- },
- {
-  "name": "nn-1024-64-l0.5",
-  "commit": "886cbaf1e367faaeb893139829d305634c731bb5",
-  "data": "51188493480",
-  "pattern": "data-self-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "bash research/legal_limit/nn/run.sh 1024,64 150 0.5"
- },
- {
-  "name": "nn-1024-64-l0.9",
-  "commit": "886cbaf1e367faaeb893139829d305634c731bb5",
-  "data": "51188493480",
-  "pattern": "data-self-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "bash research/legal_limit/nn/run.sh 1024,64 150 0.9"
+  "run": "TABLES=none bash research/legal_limit/nn/run.sh 2048,64 150 0.7"
  }
 ]
