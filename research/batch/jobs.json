@@ -1,614 +1,152 @@
 [
- {
-  "name": "race-small",
-  "commit": "fea23065eeeb831b465f906ed2c060531dd46089",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; \"$BIN/exit_value\" measure small.bin 16 0 400000 41 | tee \"$OUT/race.txt\"; \"$BIN/exit_value\" measure small.bin 64 64 100000 42 | tee -a \"$OUT/race.txt\""
- },
- {
-  "name": "race-small+512-32",
-  "commit": "fea23065eeeb831b465f906ed2c060531dd46089",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; \"$BIN/exit_value\" measure small.bin+512-32.bin 16 0 400000 41 | tee \"$OUT/race.txt\"; \"$BIN/exit_value\" measure small.bin+512-32.bin 64 64 100000 42 | tee -a \"$OUT/race.txt\""
- },
- {
-  "name": "race-small+1024-64",
-  "commit": "fea23065eeeb831b465f906ed2c060531dd46089",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; \"$BIN/exit_value\" measure small.bin+1024-64.bin 16 0 400000 41 | tee \"$OUT/race.txt\"; \"$BIN/exit_value\" measure small.bin+1024-64.bin 64 64 100000 42 | tee -a \"$OUT/race.txt\""
- },
- {
-  "name": "race-small+2048-64",
-  "commit": "fea23065eeeb831b465f906ed2c060531dd46089",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; \"$BIN/exit_value\" measure small.bin+2048-64.bin 16 0 400000 41 | tee \"$OUT/race.txt\"; \"$BIN/exit_value\" measure small.bin+2048-64.bin 64 64 100000 42 | tee -a \"$OUT/race.txt\""
- },
- {
-  "name": "race-small+1024-256-64",
-  "commit": "fea23065eeeb831b465f906ed2c060531dd46089",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; \"$BIN/exit_value\" measure small.bin+1024-256-64.bin 16 0 400000 41 | tee \"$OUT/race.txt\"; \"$BIN/exit_value\" measure small.bin+1024-256-64.bin 64 64 100000 42 | tee -a \"$OUT/race.txt\""
- },
- {
-  "name": "race-small+1024-64-l0.5",
-  "commit": "fea23065eeeb831b465f906ed2c060531dd46089",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; \"$BIN/exit_value\" measure small.bin+1024-64-l0.5.bin 16 0 400000 41 | tee \"$OUT/race.txt\"; \"$BIN/exit_value\" measure small.bin+1024-64-l0.5.bin 64 64 100000 42 | tee -a \"$OUT/race.txt\""
- },
- {
-  "name": "race-small+1024-64-l0.9",
-  "commit": "fea23065eeeb831b465f906ed2c060531dd46089",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; \"$BIN/exit_value\" measure small.bin+1024-64-l0.9.bin 16 0 400000 41 | tee \"$OUT/race.txt\"; \"$BIN/exit_value\" measure small.bin+1024-64-l0.9.bin 64 64 100000 42 | tee -a \"$OUT/race.txt\""
- },
- {
-  "name": "race-none-512-32",
-  "commit": "fea23065eeeb831b465f906ed2c060531dd46089",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; \"$BIN/exit_value\" measure none+none-512-32.bin 16 0 400000 41 | tee \"$OUT/race.txt\"; \"$BIN/exit_value\" measure none+none-512-32.bin 64 64 100000 42 | tee -a \"$OUT/race.txt\""
- },
- {
-  "name": "race-none-1024-64",
-  "commit": "fea23065eeeb831b465f906ed2c060531dd46089",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; \"$BIN/exit_value\" measure none+none-1024-64.bin 16 0 400000 41 | tee \"$OUT/race.txt\"; \"$BIN/exit_value\" measure none+none-1024-64.bin 64 64 100000 42 | tee -a \"$OUT/race.txt\""
- },
- {
-  "name": "race-none-2048-64",
-  "commit": "fea23065eeeb831b465f906ed2c060531dd46089",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; \"$BIN/exit_value\" measure none+none-2048-64.bin 16 0 400000 41 | tee \"$OUT/race.txt\"; \"$BIN/exit_value\" measure none+none-2048-64.bin 64 64 100000 42 | tee -a \"$OUT/race.txt\""
- },
- {
-  "name": "dev-base-0",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940001 940150 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-base-1",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940151 940300 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-base-2",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940301 940450 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-base-3",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940451 940600 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-base-4",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940601 940750 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-base-5",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940751 940900 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-base-6",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940901 941050 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-base-7",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941051 941200 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-base-8",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941201 941350 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-base-9",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941351 941500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 a2.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-small-0",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940001 940150 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-small-1",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940151 940300 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-small-2",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940301 940450 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-small-3",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940451 940600 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-small-4",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940601 940750 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-small-5",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940751 940900 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-small-6",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940901 941050 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-small-7",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941051 941200 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-small-8",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941201 941350 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-small-9",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941351 941500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin 0 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-mid-0",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940001 940150 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-mid-1",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940151 940300 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-mid-2",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940301 940450 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-mid-3",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940451 940600 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-mid-4",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940601 940750 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-mid-5",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940751 940900 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-mid-6",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940901 941050 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-mid-7",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941051 941200 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-mid-8",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941201 941350 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-mid-9",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941351 941500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-big-0",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940001 940150 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-big-1",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940151 940300 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-big-2",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940301 940450 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-big-3",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940451 940600 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-big-4",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940601 940750 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-big-5",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940751 940900 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-big-6",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940901 941050 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-big-7",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941051 941200 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-big-8",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941201 941350 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-big-9",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941351 941500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-none-0",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940001 940150 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-none-1",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940151 940300 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-none-2",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940301 940450 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-none-3",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940451 940600 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-none-4",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940601 940750 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-none-5",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940751 940900 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-none-6",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940901 941050 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-none-7",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941051 941200 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-none-8",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941201 941350 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-none-9",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941351 941500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-few-0",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940001 940150 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 128 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-few-1",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940151 940300 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 128 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-few-2",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940301 940450 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 128 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-few-3",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940451 940600 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 128 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-few-4",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940601 940750 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 128 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-few-5",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940751 940900 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 128 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-few-6",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940901 941050 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 128 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-few-7",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941051 941200 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 128 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-few-8",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941201 941350 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 128 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-few-9",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941351 941500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-256-64.bin 128 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 150"
- },
- {
-  "name": "dev-none3-0",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940001 940125 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 12 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 125"
- },
- {
-  "name": "dev-none3-1",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940126 940250 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 12 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 125"
- },
- {
-  "name": "dev-none3-2",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940251 940375 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 12 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 125"
- },
- {
-  "name": "dev-none3-3",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940376 940500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 12 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 125"
- },
- {
-  "name": "dev-none3-4",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940501 940625 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 12 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 125"
- },
- {
-  "name": "dev-none3-5",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940626 940750 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 12 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 125"
- },
- {
-  "name": "dev-none3-6",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940751 940875 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 12 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 125"
- },
- {
-  "name": "dev-none3-7",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940876 941000 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 12 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 125"
- },
- {
-  "name": "dev-none3-8",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941001 941125 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 12 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 125"
- },
- {
-  "name": "dev-none3-9",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941126 941250 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 12 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 125"
- },
- {
-  "name": "dev-none3-10",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941251 941375 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 12 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 125"
- },
- {
-  "name": "dev-none3-11",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941376 941500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 12 none+none-1024-64.bin 999 > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 125"
- },
- {
-  "name": "dev-every-0",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940001 940075 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-1",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940076 940150 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-2",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940151 940225 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-3",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940226 940300 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-4",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940301 940375 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-5",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940376 940450 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-6",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940451 940525 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-7",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940526 940600 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-8",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940601 940675 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-9",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940676 940750 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-10",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940751 940825 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-11",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940826 940900 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-12",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940901 940975 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-13",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 940976 941050 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-14",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941051 941125 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-15",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941126 941200 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-16",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941201 941275 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-17",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941276 941350 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-18",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941351 941425 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- },
- {
-  "name": "dev-every-19",
-  "commit": "4438f5ae2d46eb47006e38cbcd5ad2f20203aede",
-  "build": "cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep",
-  "run": "mkdir n; R=../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp \"$NET\" n/a2.bin; for x in 512-32 1024-64 2048-64 1024-256-64 1024-64-l0.5 1024-64-l0.9 none-512-32 none-1024-64 none-2048-64; do cp $R/nn-$x/net.bin n/$x.bin; done; cd n; seq 941426 941500 | xargs -P 4 -I{} sh -c 'echo {} | \"$BIN/deep\" small.bin+1024-64.bin 4 small.bin+1024-64.bin every > \"$OUT/{}.one\"'; cat \"$OUT\"/*.one > \"$OUT/games.csv\"; rm \"$OUT\"/*.one; test \"$(wc -l < \"$OUT/games.csv\")\" -eq 75"
- }
+  {
+    "name": "third-0",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 0"
+  },
+  {
+    "name": "third-1",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 1"
+  },
+  {
+    "name": "third-2",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 2"
+  },
+  {
+    "name": "third-3",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 3"
+  },
+  {
+    "name": "third-4",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 4"
+  },
+  {
+    "name": "third-5",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 5"
+  },
+  {
+    "name": "third-6",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 6"
+  },
+  {
+    "name": "third-7",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 7"
+  },
+  {
+    "name": "third-8",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 8"
+  },
+  {
+    "name": "third-9",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 9"
+  },
+  {
+    "name": "third-10",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 10"
+  },
+  {
+    "name": "third-11",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 11"
+  },
+  {
+    "name": "third-12",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 12"
+  },
+  {
+    "name": "third-13",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 13"
+  },
+  {
+    "name": "third-14",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 14"
+  },
+  {
+    "name": "third-15",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 15"
+  },
+  {
+    "name": "third-16",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 16"
+  },
+  {
+    "name": "third-17",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 17"
+  },
+  {
+    "name": "third-18",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 18"
+  },
+  {
+    "name": "third-19",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 19"
+  },
+  {
+    "name": "third-20",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 20"
+  },
+  {
+    "name": "third-21",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 21"
+  },
+  {
+    "name": "third-22",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 22"
+  },
+  {
+    "name": "third-23",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 23"
+  },
+  {
+    "name": "third-24",
+    "commit": "2415c36285bff779ee34f05d38a19d0e781e1192",
+    "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+    "run": "bash research/legal_limit/nn/record.sh 24"
+  }
 ]
