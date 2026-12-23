@@ -100,3 +100,18 @@ python3 fair.py CONVERT_PAIRED_EVAL_GAMES.csv.gz PAIRED_EVAL_GAMES.csv.gz
 ```
 
 原始計算在 GitHub Actions 執行，指令、硬體與網路檔在 `research/opus/batch` 分支。兩份公開對局為 `2aacb765:research/convert_paired_eval` 與 `36c561fc:research/paired_eval`。
+
+## 補充：相鄰洞距能說明多少
+
+為 [#111](https://github.com/jush0147/DigKiwi/issues/111) 的洞距猜想補做，不在原登記內。用 9,985 個公開種子擬合洞距的影響，再到第一節 3,988 塊交叉配對上打分數。洞序單獨占成績變異 4.2%。
+
+|只看|占全部變異|占洞序單獨影響|
+|---|---:|---:|
+|與下一洞的距離|1.2% [0.8, 1.6]|29% [18, 57]|
+|再加與第二洞的距離|2.2% [1.8, 2.7]|53% [35, 103]|
+|所有局部特徵|2.5% [2.0, 3.1]|61% [40, 119]|
+
+```bash
+cd research/luck   # FIT、TEST 是 36c561fc:research/paired_eval/results/games_20000.csv.gz 與 2aacb765:research/convert_paired_eval/results/games_15000.csv.gz
+python3 gap.py FIT TEST seeds > seeds.txt && luck streams < seeds.txt > streams.csv && python3 gap.py FIT TEST streams.csv
+```
