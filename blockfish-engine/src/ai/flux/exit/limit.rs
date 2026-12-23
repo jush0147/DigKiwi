@@ -238,9 +238,9 @@ impl Eye {
                         });
                     }
                     if end {
-                        if next.len() > FINAL {
-                            next.select_nth_unstable_by(FINAL, |x, y| x.cost.total_cmp(&y.cost));
-                            next.truncate(FINAL)
+                        if next.len() > last_boards() {
+                            next.select_nth_unstable_by(last_boards(), |x, y| x.cost.total_cmp(&y.cost));
+                            next.truncate(last_boards())
                         }
                         for y in &next {
                             let v = y.cost + net.extra(y.cap, y.hand, rest, &far[y.digs as usize..]);

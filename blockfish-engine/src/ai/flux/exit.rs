@@ -9,7 +9,11 @@ pub mod mix;
 
 const NONE: usize = 10;
 /// Final boards that a big net looks at again.
-const FINAL: usize = 48;
+/// Last boards that the second part of a net scores, FINAL sets it. Twelve plays about as well as 48.
+fn last_boards() -> usize {
+    static N: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+    *N.get_or_init(|| std::env::var("FINAL").map_or(48, |x| x.parse().unwrap()))
+}
 const WIN: usize = 1 << 15;
 /// Table sizes, in the order `Net::index` emits them.
 const TABLES: [usize; 24] = [
@@ -418,6 +422,7 @@ impl Planner {
     /// `q` is Hold, Current, then every known piece. Returns cost-to-go in rows,
     /// the chosen first lock and the leaf it leads to. `pace` is rows per lock.
     fn plan(&mut self, net: &Net, cap: u64, q: &[u8], bag: u8, holes: &[u64], pace: f32) -> Option<Plan> {
+        let most = last_boards();
         self.ends.clear();
         self.roots.clear();
         self.layer.clear();
@@ -471,12 +476,12 @@ impl Planner {
                                 }
                                 if net.big && self.chance == 0 {
                                     self.ends.push((node, depth as u8));
-                                    if self.ends.len() >= 4 * FINAL {
-                                        self.ends.select_nth_unstable_by(FINAL, |x, y| x.0.cost.total_cmp(&y.0.cost));
+                                    if self.ends.len() >= 4 * most {
+                                        self.ends.select_nth_unstable_by(most, |x, y| x.0.cost.total_cmp(&y.0.cost));
                                         if depth == last {
-                                            bound = self.ends[FINAL].0.cost;
+                                            bound = self.ends[most].0.cost;
                                         }
-                                        self.ends.truncate(FINAL);
+                                        self.ends.truncate(most);
                                     }
                                 }
                                 if self.chance > 0 {
@@ -521,9 +526,9 @@ impl Planner {
             }
         }
         if net.big {
-            if self.ends.len() > FINAL && self.chance == 0 {
-                self.ends.select_nth_unstable_by(FINAL, |x, y| x.0.cost.total_cmp(&y.0.cost));
-                self.ends.truncate(FINAL);
+            if self.ends.len() > most && self.chance == 0 {
+                self.ends.select_nth_unstable_by(most, |x, y| x.0.cost.total_cmp(&y.0.cost));
+                self.ends.truncate(most);
             }
             for (x, _) in &self.ends {
                 let dd = x.digs as usize;
