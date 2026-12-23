@@ -1,0 +1,8 @@
+commit f283e576b864b29ec188ae0fe22d1216b1b894ef
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run START=nn-1024-256-64 bash research/legal_limit/nn/run3.sh 1024,256,64 150 0.5
+seconds 9613
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      135%
