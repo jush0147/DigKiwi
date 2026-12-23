@@ -8,7 +8,7 @@ can sum it up from a few rows. The last twentieth of every log is held out, as i
 Env: MIRROR=0 switches the mirrored copies off, RATE and BATCH, MODE=plain|cross|conv|res. FROM is
 a finished plain network of the same widths to start from. Neighboring layers of the same width, past
 the first, are joined by a skip connection. SEE=SHA2 shows the network column heights and two holes only,
-SEE=CEL2 all cells and two holes; the engine reads such a file the same way. In small letters the
+SEE=CEL2 all cells and two holes, SEE=COV2 heights, two holes and which columns cover an empty cell; the engine reads such a file the same way. In small letters the
 network gives the whole value of a board, and LOG.aim must come from exit_value aim with WHOLE=1. A GPU is used when there is one; DEVICE=cpu forbids it.
 """
 import os, sys, time
@@ -24,7 +24,7 @@ get = lambda k, d: type(d)(os.environ.get(k, d))
 dev = torch.device(get('DEVICE', 'cuda' if torch.cuda.is_available() else 'cpu'))
 half = torch.bfloat16 if dev.type == 'cuda' and torch.cuda.is_bf16_supported(including_emulation=False) else torch.float16
 see = get('SEE', 'DENS')
-assert see == 'DENS' or see[:3] in ('SHA', 'CEL', 'sha', 'cel') and see[3:] in tuple('01234')
+assert see == 'DENS' or see[:3] in ('SHA', 'CEL', 'COV', 'sha', 'cel', 'cov') and see[3:] in tuple('01234')
 rate, batch, mirror, mode = get('RATE', 2e-3), get('BATCH', 4096), get('MIRROR', 1), get('MODE', 'plain')
 rec = np.dtype([('cap', '<u8'), ('delta', '<f4'), ('hand', 'u1'), ('bag', 'u1'), ('holes', '<u2')])
 
@@ -34,9 +34,12 @@ def load(f):
     assert len(r) == len(y)
     cut = len(r) // 20 * 19
     ok = ~np.isnan(y)
-    if see[:3].upper() == 'SHA':
-        for k in (10, 20, 40):
-            r['cap'] |= r['cap'] >> np.uint64(k)
+    if see[:3].upper() in ('SHA', 'COV'):
+        fill = lambda x: [x.__ior__(x >> np.uint64(k)) for k in (10, 20, 40)][-1]
+        cells = r['cap'].copy()
+        fill(r['cap'])
+        if see[:3].upper() == 'COV':
+            r['cap'] &= ~(fill(r['cap'] & ~cells) & np.uint64(1023))
     if see != 'DENS':
         r['holes'] |= np.uint16(0xffff << 4 * int(see[3]) & 0xffff)
     part = lambda a, b: (r[a:b][ok[a:b]], y[a:b][ok[a:b]])

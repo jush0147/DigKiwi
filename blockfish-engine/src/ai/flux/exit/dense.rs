@@ -2,6 +2,7 @@
 //! place for an unseen one), Hold and the unseen bag. Trained by `research/legal_limit/nn/train.py`.
 //! A network may see less, to learn what matters: a file that starts with `SHA` and a digit reads
 //! column heights only and that many holes, `CEL` and a digit the cells and that many holes.
+//! `COV` is `SHA` that also learns which columns cover an empty cell: their lowest cell reads as empty.
 //! In small letters, `sha2` and so on, the network gives the whole value of a board instead of what to
 //! add, so nothing it may not see can slip in through the hand-made score.
 //! Past the first layer, a layer as wide as the one before adds to it instead of replacing it.
@@ -12,6 +13,8 @@ pub struct Dense {
     layers: Vec<(Vec<f32>, Vec<f32>, usize)>,
     /// Every cell under the top of its column reads as filled.
     heights: bool,
+    /// Except the lowest cell of a column that covers an empty one.
+    covers: bool,
     /// Holes it may read.
     seen: usize,
     /// Gives the whole value of a board, not what to add to it.
@@ -31,6 +34,7 @@ impl Dense {
         let (heights, seen) = match (&v[..3].to_ascii_uppercase()[..], v[3]) {
             (b"DEN", b'S') => (false, 4),
             (b"SHA", n @ b'0'..=b'4') => (true, (n - b'0') as usize),
+            (b"COV", n @ b'0'..=b'4') => (true, (n - b'0') as usize),
             (b"CEL", n @ b'0'..=b'4') => (false, (n - b'0') as usize),
             _ => panic!("not a dense network: {}", path),
         };
@@ -43,7 +47,7 @@ impl Dense {
             (take(s[0] * s[1]), take(s[1]), s[1])
         }).collect();
         assert!(words.next().is_none());
-        Self { layers, heights, seen, whole }
+        Self { layers, heights, covers: v[..3].eq_ignore_ascii_case(b"COV"), seen, whole }
     }
     /// Rows to add to the value of a board.
     pub fn value(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -68,6 +72,13 @@ impl Dense {
         if self.heights {
             for k in [10, 20, 40] {
                 left |= left >> k
+            }
+            if self.covers {
+                let mut under = left & !a;
+                for k in [10, 20, 40] {
+                    under |= under >> k
+                }
+                left &= !(under & 1023)
             }
         }
         while left != 0 {
