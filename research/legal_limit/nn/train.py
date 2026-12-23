@@ -3,7 +3,8 @@
 ARCH is a list of layer widths such as 1024,64. The first layer reads single bits only, so a player
 can sum it up from a few rows. The last twentieth of every log is held out, as in exit_value fit.
 Env: MIRROR=0 switches the mirrored copies off, RATE and BATCH, MODE=plain|cross|conv|res. FROM is
-a finished plain network of the same widths to start from.
+a finished plain network of the same widths to start from. Neighboring layers of the same width, past
+the first, are joined by a skip connection. A GPU is used when there is one; DEVICE=cpu forbids it.
 """
 import os, sys, time
 import numpy as np
@@ -13,6 +14,8 @@ from torch import nn
 torch.manual_seed(0)
 out, arch, minutes, logs = sys.argv[1], [int(x) for x in sys.argv[2].split(',')], float(sys.argv[3]), sys.argv[4:]
 get = lambda k, d: type(d)(os.environ.get(k, d))
+dev = torch.device(get('DEVICE', 'cuda' if torch.cuda.is_available() else 'cpu'))
+half = torch.bfloat16 if dev.type == 'cuda' and torch.cuda.is_bf16_supported(including_emulation=False) else torch.float16
 rate, batch, mirror, mode = get('RATE', 2e-3), get('BATCH', 4096), get('MIRROR', 1), get('MODE', 'plain')
 rec = np.dtype([('cap', '<u8'), ('delta', '<f4'), ('hand', 'u1'), ('bag', 'u1'), ('holes', '<u2')])
 
@@ -30,27 +33,27 @@ sets = [load(f) for f in logs]
 train = [np.concatenate([s[0][i] for s in sets]) for i in (0, 1)]
 test = [np.concatenate([s[1][i] for s in sets]) for i in (0, 1)]
 del sets
-tensors = lambda r, y: (torch.from_numpy(r['cap'].astype(np.int64)), torch.from_numpy(r['hand'].copy()),
-                        torch.from_numpy(r['bag'].copy()), torch.from_numpy(r['holes'].astype(np.int32)), torch.from_numpy(y))
+tensors = lambda r, y: tuple(torch.from_numpy(x).to(dev) for x in (
+    r['cap'].astype(np.int64), r['hand'].copy(), r['bag'].copy(), r['holes'].astype(np.int32), y))
 train, test = tensors(*train), tensors(*test)
 n = len(train[0])
-SWAP = torch.tensor([0, 1, 2, 4, 3, 6, 5])  # I O T S Z J L in a mirror
+SWAP = torch.tensor([0, 1, 2, 4, 3, 6, 5], device=dev)  # I O T S Z J L in a mirror
 BITS = 60 + 44 + 7 + 7
 
 
 def features(cap, hand, bag, holes, flip):
     """60 cells bottom up, four next holes by column (11th for unseen), Hold, unseen bag."""
     hand, bag, holes = hand.long(), bag.long(), holes.long()
-    x = torch.zeros(len(cap), BITS)
-    cells = cap[:, None] >> torch.arange(60) & 1
-    c = holes[:, None] >> torch.arange(0, 16, 4) & 15
-    b = bag[:, None] >> torch.arange(7) & 1
+    x = torch.zeros(len(cap), BITS, device=dev)
+    cells = cap[:, None] >> torch.arange(60, device=dev) & 1
+    c = holes[:, None] >> torch.arange(0, 16, 4, device=dev) & 15
+    b = bag[:, None] >> torch.arange(7, device=dev) & 1
     if flip:
         cells = cells.view(-1, 6, 10).flip(2).reshape(-1, 60)
         c = torch.where(c < 10, 9 - c, c)
         hand, b = SWAP[hand], b[:, SWAP]
     x[:, :60] = cells.float()
-    x.scatter_(1, 60 + torch.arange(4) * 11 + c.clamp(max=10), 1.)
+    x.scatter_(1, 60 + torch.arange(4, device=dev) * 11 + c.clamp(max=10), 1.)
     x.scatter_(1, 104 + hand[:, None], 1.)
     x[:, 111:] = b.float()
     return x
@@ -67,7 +70,8 @@ class Plain(nn.Module):
     def forward(self, x):
         x = self.first(x).clamp(0, 1)
         for i, l in enumerate(self.rest):
-            x = l(x if i == 0 else torch.relu(x))
+            y = l(x if i == 0 else torch.relu(x))
+            x = x + y if i > 0 and y.shape == x.shape else y
         return x[:, 0]
 
 
@@ -108,7 +112,7 @@ class Res(nn.Module):
         return self.last(x)[:, 0]
 
 
-net = {'plain': Plain, 'cross': Cross, 'res': Res}[mode](arch)
+net = {'plain': Plain, 'cross': Cross, 'res': Res}[mode](arch).to(dev)
 if get('FROM', ''):
     raw = open(os.environ['FROM'], 'rb').read()
     sizes = [BITS] + arch + [1]
@@ -122,22 +126,25 @@ if get('FROM', ''):
     assert not len(w)
 opt = torch.optim.AdamW(net.parameters(), lr=rate, weight_decay=0.)
 ema = {k: v.clone() for k, v in net.state_dict().items()}
+scale = torch.amp.GradScaler(enabled=dev.type == 'cuda' and half == torch.float16)
+cast = lambda: torch.autocast(dev.type, half, enabled=dev.type == 'cuda')
 
 
 def held(limit=1 << 21):
     keep = {k: v.clone() for k, v in net.state_dict().items()}
     net.load_state_dict(ema)
-    err, m = np.zeros(2), min(limit, len(test[0]))
+    err, m = 0., min(limit, len(test[0]))
     step = max(1, len(test[0]) // m)
-    with torch.no_grad():
+    with torch.no_grad(), cast():
         for i in range(0, m, 16384):
-            at = torch.arange(i, min(i + 16384, m)) * step
+            at = torch.arange(i, min(i + 16384, m), device=dev) * step
             *b, y = (t[at] for t in test)
             p = net(features(*b, False))
             q = (p + net(features(*b, True))) / 2
-            err += [((p - y) ** 2).sum().item(), ((q - y) ** 2).sum().item()]
+            p, q = p.float(), q.float()
+            err = err + torch.stack([((p - y) ** 2).sum(), ((q - y) ** 2).sum()]).double()
     net.load_state_dict(keep)
-    return err / m
+    return (err / m).tolist()
 
 
 base = test[4].var().item()
@@ -149,18 +156,21 @@ while True:
         break
     for g in opt.param_groups:  # warm up, then a cosine down to a hundredth
         g['lr'] = rate * min(1, (step + 1) / 1000) * (.01 + .99 * (1 + np.cos(np.pi * t)) / 2)
-    at = torch.randint(n, (batch,))
+    at = torch.randint(n, (batch,), device=dev)
     *b, y = (v[at] for v in train)
-    e = net(features(*b, bool(mirror) and step % 2 == 1)) - y
+    with cast():
+        e = net(features(*b, bool(mirror) and step % 2 == 1))
+    e = e.float() - y
     l = (e * e).mean()
     opt.zero_grad(set_to_none=True)
-    l.backward()
-    opt.step()
+    scale.scale(l).backward()
+    scale.step(opt)
+    scale.update()
     with torch.no_grad():
         k = min(.999, step / (step + 10))
-        for a, p in ema.items():
-            p.lerp_(net.state_dict()[a], 1 - k)
-    loss += (l.item() - loss) * .001 if step else l.item()
+        now = net.state_dict()
+        torch._foreach_lerp_(list(ema.values()), [now[a] for a in ema], 1 - k)
+        loss = loss + (l - loss) * .001 if step else l.detach()
     step += 1
     seen += batch
     if t > mark / 12:
@@ -176,6 +186,6 @@ if mode == 'plain':
     with open(out, 'wb') as f:
         f.write(b'DENS' + np.array([len(layers), BITS] + arch + [1], '<u4').tobytes())
         for name, _ in layers:
-            f.write(ema[name + '.weight'].numpy().T.astype('<f4').tobytes() + ema[name + '.bias'].numpy().astype('<f4').tobytes())
+            f.write(ema[name + '.weight'].cpu().numpy().T.astype('<f4').tobytes() + ema[name + '.bias'].cpu().numpy().astype('<f4').tobytes())
 else:
     torch.save({'mode': mode, 'arch': arch, 'state': ema}, out)

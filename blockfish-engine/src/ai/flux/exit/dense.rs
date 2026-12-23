@@ -1,5 +1,6 @@
 //! A dense network on single bits: 60 cells bottom up, the next four holes by column (an eleventh
 //! place for an unseen one), Hold and the unseen bag. Trained by `research/legal_limit/nn/train.py`.
+//! Past the first layer, a layer as wide as the one before adds to it instead of replacing it.
 const BITS: usize = 60 + 44 + 7 + 7;
 
 pub struct Dense {
@@ -88,13 +89,14 @@ impl Dense {
         }
         let mut have = *width;
         let mut some = [0u32; MOST];
-        for (w, b, m) in &self.layers[1..] {
+        for (at, (w, b, m)) in self.layers.iter().enumerate().skip(1) {
             assert!(w.len() == have * m && b.len() == *m && have <= x.len() && *m <= y.len());
             if *m == 1 {
-                return b[0] + x[..have].iter().zip(w).map(|(x, w)| x * w).sum::<f32>();
+                return b[0] + x[..have].iter().zip(w).map(|(x, w)| x.max(0.) * w).sum::<f32>();
             }
             assert!(m % BLOCK == 0);
-            // Most inputs are zero after the clipping.
+            // Only positive inputs count, and most are not.
+            let skip = at > 1 && have == *m;
             let mut n = 0;
             for i in (0..have).step_by(8) {
                 let mut on = _mm256_movemask_ps(_mm256_cmp_ps::<_CMP_GT_OQ>(_mm256_loadu_ps(x.as_ptr().add(i)), zero));
@@ -107,7 +109,10 @@ impl Dense {
             for j in (0..*m).step_by(BLOCK) {
                 let mut s = [zero; 4];
                 for k in 0..4 {
-                    s[k] = _mm256_loadu_ps(b.as_ptr().add(j + 8 * k))
+                    s[k] = _mm256_loadu_ps(b.as_ptr().add(j + 8 * k));
+                    if skip {
+                        s[k] = _mm256_add_ps(s[k], _mm256_loadu_ps(x.as_ptr().add(j + 8 * k)))
+                    }
                 }
                 for &i in &some[..n] {
                     let v = _mm256_set1_ps(*x.as_ptr().add(i as usize));
@@ -117,7 +122,7 @@ impl Dense {
                     }
                 }
                 for k in 0..4 {
-                    _mm256_storeu_ps(y.as_mut_ptr().add(j + 8 * k), _mm256_max_ps(s[k], zero))
+                    _mm256_storeu_ps(y.as_mut_ptr().add(j + 8 * k), s[k])
                 }
             }
             std::mem::swap(x, y);
@@ -133,10 +138,12 @@ impl Dense {
             x[j] = (b[j] + on[..n].iter().map(|i| w[i * width + j]).sum::<f32>()).max(0.).min(1.)
         }
         let mut have = *width;
-        for (w, b, m) in &self.layers[1..] {
+        for (at, (w, b, m)) in self.layers.iter().enumerate().skip(1) {
             for j in 0..*m {
-                let v = b[j] + (0..have).map(|i| x[i] * w[i * m + j]).sum::<f32>();
-                y[j] = if *m == 1 { v } else { v.max(0.) }
+                y[j] = b[j] + (0..have).map(|i| x[i].max(0.) * w[i * m + j]).sum::<f32>();
+                if at > 1 && have == *m {
+                    y[j] += x[j]
+                }
             }
             std::mem::swap(x, y);
             have = *m
@@ -150,7 +157,7 @@ mod tests {
     #[test]
     fn matches_the_definition() {
         let path = std::env::temp_dir().join(format!("dense-{}.bin", std::process::id()));
-        let sizes = [super::BITS, 64, 32, 1];
+        let sizes = [super::BITS, 64, 32, 32, 32, 1];
         let mut r = 1u32;
         let mut noise = || {
             r = r.wrapping_mul(1664525).wrapping_add(1013904223);
@@ -158,7 +165,7 @@ mod tests {
         };
         let layers: Vec<(Vec<f32>, Vec<f32>)> = sizes.windows(2).map(|s| ((0..s[0] * s[1]).map(|_| noise()).collect(), (0..s[1]).map(|_| noise()).collect())).collect();
         let mut file = b"DENS".to_vec();
-        for x in [3].iter().chain(&sizes) {
+        for x in [5].iter().chain(&sizes) {
             file.extend((*x as u32).to_le_bytes())
         }
         file.extend(layers.iter().flat_map(|(w, b)| w.iter().chain(b)).flat_map(|x| x.to_le_bytes()));
@@ -171,10 +178,15 @@ mod tests {
         for i in [60 + 4, 71 + 9, 82, 93 + 10, 104 + 3, 111, 112, 115, 117] {
             x[i] = 1.
         }
+        let mut raw = vec![];
         for (k, (w, b)) in layers.iter().enumerate() {
             let m = b.len();
             let y: Vec<f32> = (0..m).map(|j| b[j] + x.iter().enumerate().map(|(i, x)| x * w[i * m + j]).sum::<f32>()).collect();
-            x = y.iter().map(|&v| if k == 0 { v.max(0.).min(1.) } else if k == 1 { v.max(0.) } else { v }).collect()
+            let old = std::mem::replace(&mut raw, y);
+            if k > 1 && old.len() == m {
+                raw.iter_mut().zip(old).for_each(|(y, x)| *y += x)
+            }
+            x = raw.iter().map(|&v| if k == 0 { v.max(0.).min(1.) } else if k < 4 { v.max(0.) } else { v }).collect()
         }
         let got = net.value(cap, hand, bag, &holes);
         assert!((got - x[0]).abs() < 1e-3 * x[0].abs().max(1.), "{got} {}", x[0]);
