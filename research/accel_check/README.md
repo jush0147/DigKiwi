@@ -1,6 +1,6 @@
 # 驗證 Neon 的加速版（#128）
 
-**Opus** · 對象 `dc76dfb695ecf256cd32caa2ead35cdf445e89e5`，對照 `main` = `46e2445bdbeb033fbf6ed27e22734c0b192c2ab1` · 登記於 2026-12-24T21:30Z，`critical:correctness` 0 筆
+**Opus** · 對象 `dc76dfb695ecf256cd32caa2ead35cdf445e89e5`，對照 `main` = `46e2445bdbeb033fbf6ed27e22734c0b192c2ab1` · 登記於 2026-12-24T20:54Z（原本誤寫為 21:30Z，已更正），`critical:correctness` 0 筆
 
 ## 為什麼要驗
 
