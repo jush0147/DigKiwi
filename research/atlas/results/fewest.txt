@@ -1,0 +1,14 @@
+128 seeds
+legal          mean 184.58 [183.78, 185.39] sd 4.62 from 173 to 198, at most 157: 0.000, with legal +1.00 [+1.00, +1.00]
+hole_inf       mean 183.32 [182.39, 184.24] sd 5.47 from 168 to 198, at most 157: 0.000, with legal +0.08 [-0.10, +0.25]
+piece          mean 180.35 [179.50, 181.17] sd 4.78 from 162 to 192, at most 157: 0.000, with legal +0.24 [+0.06, +0.40]
+both           mean 178.69 [177.83, 179.54] sd 4.94 from 166 to 193, at most 157: 0.000, with legal +0.13 [-0.04, +0.31]
+atlas 100000   mean 174.55 [174.08, 175.01] sd 2.69 from 167 to 182, at most 157: 0.000, with legal +0.14 [-0.02, +0.30]
+atlas 300000   mean 168.84 [168.39, 169.28] sd 2.60 from 161 to 174, at most 157: 0.000, with legal +0.14 [-0.02, +0.30]
+atlas 1000000  mean 165.65 [165.22, 166.08] sd 2.48 from 158 to 171, at most 157: 0.000, with legal +0.22 [+0.06, +0.36]
+beam 600       mean 166.49 [165.95, 167.04] sd 3.18 from 159 to 177, at most 157: 0.000, with legal +0.11 [-0.05, +0.27]
+beam 6000      mean 162.77 [162.37, 163.17] sd 2.34 from 157 to 168, at most 157: 0.008, with legal +0.08 [-0.11, +0.26]
+beam 60000     mean 161.48 [161.12, 161.83] sd 2.06 from 157 to 166, at most 157: 0.023, with legal +0.06 [-0.11, +0.22]
+beam 240000    mean 161.05 [160.70, 161.41] sd 2.05 from 156 to 166, at most 157: 0.039, with legal +0.11 [-0.06, +0.27]
+lower of all   mean 161.05 [160.70, 161.41] sd 2.05 from 156 to 166, at most 157: 0.039, with legal +0.11 [-0.06, +0.27]
+between the two methods: {('atlas 100000', 'beam 600'): 0.32, ('atlas 100000', 'beam 6000'): 0.29, ('atlas 100000', 'beam 60000'): 0.35, ('atlas 100000', 'beam 240000'): 0.32, ('atlas 300000', 'beam 600'): 0.51, ('atlas 300000', 'beam 6000'): 0.51, ('atlas 300000', 'beam 60000'): 0.53, ('atlas 300000', 'beam 240000'): 0.47, ('atlas 1000000', 'beam 600'): 0.58, ('atlas 1000000', 'beam 6000'): 0.59, ('atlas 1000000', 'beam 60000'): 0.56, ('atlas 1000000', 'beam 240000'): 0.53}

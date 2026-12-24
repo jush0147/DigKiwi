@@ -2,6 +2,7 @@
 //! limit CAPS atlas N THREADS LIMIT REPLAYS < seeds
 //!   The fewest locks of a game known in full, among those that stay on the first N boards of CAPS.
 //!   Exact, no beam. The first REPLAYS seeds are played again in the real game.
+//! limit NET crossed WIDTH FAN < lines of PIECES_SEED HOLES_SEED
 //! limit NET gauge JUDGE.. < seeds
 //! limit NET doubts LOCKS WIDTH CHANCE NET=JUDGE.. < seeds
 //! With WIDTH 0 the last judge plays.
@@ -107,6 +108,16 @@ fn main() {
     }
     let net = Net::open(&a[0]);
     let mut engine = Engine::new(Strategy::WideV2).unwrap();
+    if a[1] == "crossed" {
+        // Pieces of one seed, holes of another. Not a real game, so nothing to play again.
+        let k = Knobs { width: a[2].parse().unwrap(), fan: a[3].parse().unwrap(), fee: [0.; 2], trust: 1., ..judge("0:0:0:0:0") };
+        for l in std::io::stdin().lock().lines() {
+            let v: Vec<u64> = l.unwrap().split_whitespace().map(|x| x.parse().unwrap()).collect();
+            let t = Tape { pieces: tape(v[0]).pieces, holes: tape(v[1]).holes };
+            println!("{},{},{}", v[0], v[1], search(&net, &t, &k).map_or(999, |x| x.locks))
+        }
+        return;
+    }
     let seeds = std::io::stdin().lock().lines().map(|x| x.unwrap().trim().parse::<u64>().unwrap());
     if a[1] == "gauge" {
         let mut judges: Vec<Gauge> = a[2..].iter().map(|x| Gauge::new(judge(x))).collect();
