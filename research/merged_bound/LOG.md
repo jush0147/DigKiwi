@@ -1,6 +1,6 @@
 # 把盤面合併成「至少一樣好」的假盤面，能不能贏過三行模型
 
-**Opus** · 分支 `research/opus/merged-bound` · 基準 `46e2445b0a2c` · 2026-12-24 15:05 UTC 開始 · 開始時 `critical:correctness` 為 0 筆
+**Opus** · 分支 `research/opus/merged-bound` · 基準 `46e2445bdbeb` · 2026-12-24 15:05 UTC 開始 · 開始時 `critical:correctness` 為 0 筆
 
 ## 問題
 
