@@ -1,6 +1,6 @@
 # 多花的顆數，是哪一種方塊害的
 
-**Opus** · 分支 `research/opus/o-piece` · 基準 `46e2445b0a2c` · 2026-12-24 20:00 UTC 登記 · 開始時 `critical:correctness` 為 0 筆
+**Opus** · 分支 `research/opus/o-piece` · 基準 `46e2445bdbeb` · 2026-12-24 20:00 UTC 登記 · 開始時 `critical:correctness` 為 0 筆
 
 ## 問題
 
