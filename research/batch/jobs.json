@@ -1,20 +1,62 @@
 [
  {
-  "commit": "e0f392fcc3ded91d1408a54056cebd76edd96d99",
-  "data": "51248020200",
-  "pattern": "data-third-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "cp $PWD/../batch/research/batch/results/see-whole-cel4/net.bin cel4.bin; SEE=cel4 bash research/legal_limit/nn/mix.sh $PWD/cel4.bin 100 0.7",
-  "name": "mix-fit-cel4",
-  "more": "51514921381",
-  "more_pattern": "data-own-cel4-*"
+  "name": "holes-0",
+  "commit": "33b9a7b4daa3073073a266c8ebcfde297257674b",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; for i in $(seq 0 99); do echo \"$((950000 + 2 * i)) $((940000 + i))\"; echo \"$((950001 + 2 * i)) $((940000 + i))\"; done > todo; split -n r/4 todo todo.; export HOLES=1; for f in todo.??; do \"$BIN/limit\" small.bin+cel4.bin crossed 3000 25 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/holes.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/holes.csv\") = 200"
  },
  {
-  "commit": "e0f392fcc3ded91d1408a54056cebd76edd96d99",
-  "data": "51248020200",
-  "pattern": "data-third-*",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "cp $PWD/../batch/research/batch/results/see-whole-cel4/net.bin cel4.bin; SEE=cel4 bash research/legal_limit/nn/mix.sh $PWD/cel4.bin 100 0.7",
-  "name": "more-fit-cel4"
+  "name": "holes-1",
+  "commit": "33b9a7b4daa3073073a266c8ebcfde297257674b",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; for i in $(seq 100 199); do echo \"$((950000 + 2 * i)) $((940000 + i))\"; echo \"$((950001 + 2 * i)) $((940000 + i))\"; done > todo; split -n r/4 todo todo.; export HOLES=1; for f in todo.??; do \"$BIN/limit\" small.bin+cel4.bin crossed 3000 25 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/holes.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/holes.csv\") = 200"
+ },
+ {
+  "name": "holes-2",
+  "commit": "33b9a7b4daa3073073a266c8ebcfde297257674b",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; for i in $(seq 200 299); do echo \"$((950000 + 2 * i)) $((940000 + i))\"; echo \"$((950001 + 2 * i)) $((940000 + i))\"; done > todo; split -n r/4 todo todo.; export HOLES=1; for f in todo.??; do \"$BIN/limit\" small.bin+cel4.bin crossed 3000 25 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/holes.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/holes.csv\") = 200"
+ },
+ {
+  "name": "holes-3",
+  "commit": "33b9a7b4daa3073073a266c8ebcfde297257674b",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; for i in $(seq 300 399); do echo \"$((950000 + 2 * i)) $((940000 + i))\"; echo \"$((950001 + 2 * i)) $((940000 + i))\"; done > todo; split -n r/4 todo todo.; export HOLES=1; for f in todo.??; do \"$BIN/limit\" small.bin+cel4.bin crossed 3000 25 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/holes.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/holes.csv\") = 200"
+ },
+ {
+  "name": "holes-4",
+  "commit": "33b9a7b4daa3073073a266c8ebcfde297257674b",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; for i in $(seq 400 499); do echo \"$((950000 + 2 * i)) $((940000 + i))\"; echo \"$((950001 + 2 * i)) $((940000 + i))\"; done > todo; split -n r/4 todo todo.; export HOLES=1; for f in todo.??; do \"$BIN/limit\" small.bin+cel4.bin crossed 3000 25 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/holes.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/holes.csv\") = 200"
+ },
+ {
+  "name": "holes-5",
+  "commit": "33b9a7b4daa3073073a266c8ebcfde297257674b",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; for i in $(seq 500 599); do echo \"$((950000 + 2 * i)) $((940000 + i))\"; echo \"$((950001 + 2 * i)) $((940000 + i))\"; done > todo; split -n r/4 todo todo.; export HOLES=1; for f in todo.??; do \"$BIN/limit\" small.bin+cel4.bin crossed 3000 25 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/holes.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/holes.csv\") = 200"
+ },
+ {
+  "name": "holes-6",
+  "commit": "33b9a7b4daa3073073a266c8ebcfde297257674b",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; for i in $(seq 600 699); do echo \"$((950000 + 2 * i)) $((940000 + i))\"; echo \"$((950001 + 2 * i)) $((940000 + i))\"; done > todo; split -n r/4 todo todo.; export HOLES=1; for f in todo.??; do \"$BIN/limit\" small.bin+cel4.bin crossed 3000 25 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/holes.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/holes.csv\") = 200"
+ },
+ {
+  "name": "holes-7",
+  "commit": "33b9a7b4daa3073073a266c8ebcfde297257674b",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; for i in $(seq 700 799); do echo \"$((950000 + 2 * i)) $((940000 + i))\"; echo \"$((950001 + 2 * i)) $((940000 + i))\"; done > todo; split -n r/4 todo todo.; export HOLES=1; for f in todo.??; do \"$BIN/limit\" small.bin+cel4.bin crossed 3000 25 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/holes.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/holes.csv\") = 200"
+ },
+ {
+  "name": "holes-8",
+  "commit": "33b9a7b4daa3073073a266c8ebcfde297257674b",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; for i in $(seq 800 899); do echo \"$((950000 + 2 * i)) $((940000 + i))\"; echo \"$((950001 + 2 * i)) $((940000 + i))\"; done > todo; split -n r/4 todo todo.; export HOLES=1; for f in todo.??; do \"$BIN/limit\" small.bin+cel4.bin crossed 3000 25 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/holes.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/holes.csv\") = 200"
+ },
+ {
+  "name": "holes-9",
+  "commit": "33b9a7b4daa3073073a266c8ebcfde297257674b",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; for i in $(seq 900 999); do echo \"$((950000 + 2 * i)) $((940000 + i))\"; echo \"$((950001 + 2 * i)) $((940000 + i))\"; done > todo; split -n r/4 todo todo.; export HOLES=1; for f in todo.??; do \"$BIN/limit\" small.bin+cel4.bin crossed 3000 25 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/holes.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/holes.csv\") = 200"
  }
 ]
