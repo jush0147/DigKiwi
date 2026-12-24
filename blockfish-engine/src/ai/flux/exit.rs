@@ -4,6 +4,7 @@ use super::*;
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 
 mod dense;
+pub mod fall;
 pub mod limit;
 pub mod mix;
 

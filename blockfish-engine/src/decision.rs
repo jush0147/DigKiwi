@@ -378,6 +378,14 @@ impl Engine {
         self.pilot.as_ref().map_or(&[], |p| &p.ranked)
     }
 
+    /// What a beam `times` as wide finds in the same sampled worlds, and where the stock beam lost it.
+    #[cfg(feature = "exit-study")]
+    pub fn trace(&mut self, obs: &Observation, times: usize) -> Option<crate::ai::kite::trace::Trace> {
+        let ctx = GameContext { garbage_rows: Some(obs.garbage_rows), remaining_garbage: Some(obs.remaining), next_bag_mask: Some(obs.validate().ok()?) };
+        let s = obs.snapshot().ok()?;
+        self.pilot.as_mut()?.trace(&mut self.ai, &s, ctx, obs.locked as usize, times)
+    }
+
     /// Inputs for a first lock other than the preferred one. None when it cannot be reached.
     #[cfg(feature = "exit-study")]
     pub(crate) fn realize(&mut self, obs: &Observation, m: crate::ai::Move) -> Option<Decision> {

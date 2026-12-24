@@ -1,5 +1,7 @@
 //! Prefix sharing for a finite lock budget. The planner has no access to
 //! Stacker, the environment RNG, game IDs or the benchmark's draw stream.
+#[cfg(feature = "exit-study")]
+pub mod trace;
 #[cfg(feature = "convert-study")]
 mod convert;
 #[cfg(feature = "convert-study")]
@@ -250,6 +252,9 @@ pub struct Pilot {
     /// First locks of the last sampled vote, best first. Diagnostics only.
     #[cfg(feature = "exit-study")]
     pub(crate) ranked: Vec<Move>,
+    /// Every layer of the last search, when switched on. Diagnostics only.
+    #[cfg(feature = "exit-study")]
+    log: Option<Vec<trace::Step>>,
     flux: Search,
     fst: FastShapeTable,
     work: Scratch,
@@ -271,6 +276,8 @@ impl Pilot {
             knobs: Knobs::default(),
             #[cfg(feature = "exit-study")]
             ranked: vec![],
+            #[cfg(feature = "exit-study")]
+            log: None,
             flux: Search::new(&fst),
             fst,
             tilted,
@@ -517,6 +524,10 @@ impl Pilot {
                 depth == shared,
             );
             std::mem::swap(&mut prefix, &mut tmp);
+            #[cfg(feature = "exit-study")]
+            if let Some(log) = &mut self.log {
+                log.push(trace::Step { world: 0, depth, c: q[depth], holes, items: prefix.clone() })
+            }
             if prefix.first()?.cost == GOAL {
                 break;
             }
@@ -619,6 +630,10 @@ impl Pilot {
                         break;
                     }
                     std::mem::swap(&mut tmp, &mut layer);
+                    #[cfg(feature = "exit-study")]
+                    if let Some(log) = &mut self.log {
+                        log.push(trace::Step { world: i + 1, depth, c: q[depth], holes, items: layer.clone() })
+                    }
                     if layer[0].cost == GOAL {
                         break;
                     }

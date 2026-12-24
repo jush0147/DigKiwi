@@ -361,3 +361,7 @@ required-features = ["exit-study", "split-study"]
 [[example]]
 name = "limit"
 required-features = ["exit-study"]
+
+[[example]]
+name = "fall"
+required-features = ["exit-study", "convert-study"]
