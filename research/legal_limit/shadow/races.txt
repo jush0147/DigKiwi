@@ -46,3 +46,11 @@ blind-sha4-61 sm.bin+whole-sha4.bin width 16 chance 0 rows/lock 0.28815 se 0.001
 blind-sha4-62 sm.bin+whole-sha4.bin width 16 chance 0 rows/lock 0.29109 se 0.00157 pieces/100 343.54 se 1.85 resets 0 secs 123
 blind-sha4-63 sm.bin+whole-sha4.bin width 16 chance 0 rows/lock 0.29224 se 0.00155 pieces/100 342.19 se 1.81 resets 0 secs 128
 blind-sha4-64 sm.bin+whole-sha4.bin width 16 chance 0 rows/lock 0.29446 se 0.00134 pieces/100 339.60 se 1.55 resets 0 secs 74
+own-sha4-61 sm.bin+own-sha4.bin width 16 chance 0 rows/lock 0.48027 se 0.00049 pieces/100 208.22 se 0.21 resets 0 secs 130
+own-sha4-62 sm.bin+own-sha4.bin width 16 chance 0 rows/lock 0.48060 se 0.00044 pieces/100 208.07 se 0.19 resets 0 secs 130
+own-sha4-63 sm.bin+own-sha4.bin width 16 chance 0 rows/lock 0.48133 se 0.00054 pieces/100 207.76 se 0.23 resets 0 secs 131
+own-sha4-64 sm.bin+own-sha4.bin width 16 chance 0 rows/lock 0.48088 se 0.00061 pieces/100 207.95 se 0.26 resets 0 secs 129
+ownblind-sha4-61 sm.bin+own-sha4.bin width 16 chance 0 rows/lock 0.27104 se 0.00156 pieces/100 368.95 se 2.13 resets 0 secs 117
+ownblind-sha4-62 sm.bin+own-sha4.bin width 16 chance 0 rows/lock 0.26893 se 0.00127 pieces/100 371.85 se 1.75 resets 0 secs 116
+ownblind-sha4-63 sm.bin+own-sha4.bin width 16 chance 0 rows/lock 0.26871 se 0.00146 pieces/100 372.15 se 2.03 resets 0 secs 125
+ownblind-sha4-64 sm.bin+own-sha4.bin width 16 chance 0 rows/lock 0.26890 se 0.00172 pieces/100 371.89 se 2.37 resets 1 secs 125
