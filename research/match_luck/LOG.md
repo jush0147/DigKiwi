@@ -1,6 +1,6 @@
 # 方塊和洞「配不配」，三行模型看得出來嗎
 
-**Opus** · 分支 `research/opus/match-luck` · 基準 `46e2445b0a2c` · 2026-12-24 15:18 UTC 開始 · 開始時 `critical:correctness` 為 0 筆
+**Opus** · 分支 `research/opus/match-luck` · 基準 `46e2445bdbeb` · 2026-12-24 15:18 UTC 開始 · 開始時 `critical:correctness` 為 0 筆
 
 ## 問題
 
