@@ -311,6 +311,10 @@ name = "luck"
 required-features = ["split-study"]
 
 [[example]]
+name = "atlas"
+required-features = ["exit-study"]
+
+[[example]]
 name = "exit_value"
 required-features = ["exit-study"]
 

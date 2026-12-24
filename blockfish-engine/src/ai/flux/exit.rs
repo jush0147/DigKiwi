@@ -3,6 +3,7 @@
 use super::*;
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 
+pub mod atlas;
 mod dense;
 pub mod limit;
 pub mod mix;
@@ -53,6 +54,8 @@ pub struct Net {
     big: bool,
     mix: Option<mix::Mix>,
     dense: Option<dense::Dense>,
+    /// Solved values, for the boards that they cover, in place of what the second part says.
+    solved: Option<atlas::Solved>,
     /// No tables: searches rank by Flux alone and look at the second part at the end.
     plain: bool,
 }
@@ -91,6 +94,7 @@ impl Net {
                 _ => None,
             },
             dense: None,
+            solved: None,
             plain: false,
         }
     }
@@ -100,7 +104,8 @@ impl Net {
         std::fs::write(path, v).unwrap()
     }
     /// A net of the kind that the size of the file shows, or TABLES+DENSE, a small net and a dense
-    /// network on top of it. TABLES may be `none`.
+    /// network on top of it. TABLES may be `none`. TABLES+DENSE@SOLVED, where DENSE gives the whole
+    /// value, asks it only about boards that the solved atlas does not hold.
     pub fn open(path: &str) -> Self {
         if let Some((tables, dense)) = path.split_once('+') {
             let net = Self::sized(false, Kind::Small);
@@ -108,7 +113,10 @@ impl Net {
             if !plain {
                 net.load(tables)
             }
-            return Self { big: true, plain, dense: Some(dense::Dense::read(dense)), ..net };
+            let (dense, solved) = dense.split_once('@').map_or((dense, None), |(d, s)| (d, Some(s)));
+            let dense = dense::Dense::read(dense);
+            let solved = solved.map(|s| atlas::Solved::read(s, &dense));
+            return Self { big: true, plain, dense: Some(dense), solved, ..net };
         }
         let n = std::fs::metadata(path).unwrap().len() as usize / 4;
         let small = TABLES.iter().sum::<usize>();
@@ -271,6 +279,9 @@ impl Net {
     #[inline(always)]
     pub(super) fn extra(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
         let mut s = 0.;
+        if let Some(x) = self.solved.as_ref().and_then(|s| s.value(a, hand, h)) {
+            return x;
+        }
         if let Some(d) = &self.dense {
             return d.value(a, hand, bag, h);
         }

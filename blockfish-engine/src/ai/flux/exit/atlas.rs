@@ -1,0 +1,478 @@
+//! The endless game on a fixed set of boards, solved instead of learned. See research/atlas/LOG.md.
+//! A state is a board, Hold and the next two holes. With the next pieces fixed, one step backward
+//! finds the best lock for every state at once. Averaged over many sequences this is the value of
+//! seeing `m` pieces, playing them, then seeing the next `m`.
+use super::*;
+use std::convert::TryInto;
+
+/// Values of one board: Hold, next hole, the hole after it.
+const SIZE: usize = 700;
+/// Rows that a state without a lock inside the atlas is worse than the empty board.
+const STUCK: f32 = 8.;
+const THREADS: usize = 4;
+
+pub fn flip(a: u64) -> u64 {
+    let mut b = 0;
+    for x in 0..10 {
+        b |= (a >> x & COL) << (9 - x)
+    }
+    b
+}
+/// Boards by number: twice the place in the list, plus one for the mirror image. Both are kept because
+/// some kicks of S, Z, J and L have no mirrored counterpart, so their values differ a little.
+pub struct Atlas {
+    pub caps: Vec<u64>,
+    table: Vec<u32>,
+    bits: u32,
+}
+impl Atlas {
+    pub fn new(caps: Vec<u64>) -> Self {
+        let bits = (caps.len() * 2).next_power_of_two().trailing_zeros();
+        let mut a = Self { table: vec![u32::MAX; 1 << bits], bits, caps };
+        for i in 0..a.caps.len() {
+            let c = a.caps[i];
+            assert!(c <= flip(c));
+            let mut at = a.start(c);
+            while a.table[at] != u32::MAX {
+                assert_ne!(a.caps[a.table[at] as usize], c);
+                at = (at + 1) & (a.table.len() - 1)
+            }
+            a.table[at] = i as u32
+        }
+        a
+    }
+    fn start(&self, c: u64) -> usize {
+        (c.wrapping_mul(0x9e3779b97f4a7c15) >> (64 - self.bits)) as usize
+    }
+    pub fn len(&self) -> usize {
+        2 * self.caps.len()
+    }
+    pub fn cap(&self, id: usize) -> u64 {
+        let c = self.caps[id / 2];
+        if id & 1 == 0 { c } else { flip(c) }
+    }
+    pub fn find(&self, cap: u64) -> Option<u32> {
+        let m = flip(cap);
+        let c = cap.min(m);
+        let mut at = self.start(c);
+        loop {
+            let i = self.table[at];
+            if i == u32::MAX {
+                return None;
+            }
+            if self.caps[i as usize] == c {
+                return Some(2 * i + (c != cap) as u32);
+            }
+            at = (at + 1) & (self.table.len() - 1)
+        }
+    }
+}
+/// Chance of the hole after one in column `h`: the edge columns come half as often, repeats are drawn again.
+pub fn chances(h: usize) -> [f32; 10] {
+    let mut p: [f32; 10] = std::array::from_fn(|x| if x == h { 0. } else if x % 9 == 0 { 1. } else { 2. });
+    let s: f32 = p.iter().sum();
+    p.iter_mut().for_each(|x| *x /= s);
+    p
+}
+fn split<T: Send, F: Fn(usize, &mut [T]) + Sync>(v: &mut [T], unit: usize, f: F) {
+    let part = (v.len() / unit + THREADS - 1) / THREADS;
+    std::thread::scope(|s| {
+        for (k, x) in v.chunks_mut(part.max(1) * unit).enumerate() {
+            let f = &f;
+            s.spawn(move || f(k * part, x));
+        }
+    })
+}
+/// Where every piece can go from every board, inside the atlas.
+pub struct Moves {
+    /// Per board and piece: boards after a lock that stays above the garbage, whatever the next hole.
+    plain: (Vec<u32>, Vec<u32>),
+    /// Those that need the next hole at one place: board << 5 | dig << 4 | hole.
+    holed: (Vec<u32>, Vec<u32>),
+    /// Locks inside the atlas, all legal locks.
+    pub kept: [u64; 2],
+    /// Per board, piece and next hole: the best lock that leaves the atlas, in rows worse than the
+    /// empty board, as `net` judges it. Nothing without a net.
+    pub out: Vec<f32>,
+}
+/// What a net says about a board with this next hole, on average over Hold and the hole after it.
+fn guess(p: &Planner, net: &Net, cap: u64, h: usize) -> f32 {
+    // Four of the 63 cases, so that every hole after it comes up over the Holds.
+    (0..4).map(|k| {
+        let (hand, h2) = ((2 * k + h) % 7, (h + 1 + (3 * k + h) % 9) % 10);
+        p.value(net, cap, hand as u8, 127, &[1 << h, 1 << h2])
+    }).sum::<f32>() / 4.
+}
+impl Moves {
+    /// `fee` rows on top for leaving the atlas.
+    pub fn new(a: &Atlas, net: Option<(&Net, f32)>) -> Self {
+        let mut geom = Search::new(&FastShapeTable::jstris_180());
+        geom.enable_v2_landings();
+        let n = a.len();
+        let part = (n + THREADS - 1) / THREADS;
+        let parts: Vec<_> = std::thread::scope(|s| {
+            let hs: Vec<_> = (0..THREADS).map(|t| { let geom = &geom; s.spawn(move || {
+                let p = Planner::new(1, 0);
+                let empty = net.map_or(0., |n| (0..10).map(|h| guess(&p, n.0, 0, h)).sum::<f32>() / 10.);
+                let mut leave = vec![];
+                let (mut counts, mut plain, mut holed, mut kept) = (vec![], vec![], vec![], [0u64; 2]);
+                for i in (t * part).min(n)..((t + 1) * part).min(n) {
+                    let cap = a.cap(i);
+                    for shape in &geom.shapes {
+                        let mut all: [Vec<u32>; 10] = Default::default();
+                        let mut left: Vec<(u64, usize)> = vec![];
+                        for (h, list) in all.iter_mut().enumerate() {
+                            left.clear();
+                            for (form, &bits) in shape.forms.iter().zip(shape.landings(cap, 1 << h).iter()) {
+                                let mut spots = bits;
+                                while spots != 0 {
+                                    let i = spots.trailing_zeros();
+                                    spots &= spots - 1;
+                                    let dig = i < 10;
+                                    let placed = if dig { cap | (form.mask >> 10) << i } else { cap | form.mask << (i - 10) };
+                                    kept[1] += 1;
+                                    let next = sift(placed);
+                                    if let Some(id) = a.find(next) {
+                                        kept[0] += 1;
+                                        list.push(id << 1 | dig as u32)
+                                    } else {
+                                        left.push((next, dig as usize))
+                                    }
+                                }
+                            }
+                            list.sort_unstable();
+                            list.dedup();
+                            if let Some((net, fee)) = net {
+                                // After a dig any other column may be next.
+                                leave.push(left.iter().map(|&(c, dig)| {
+                                    let v = if dig == 0 { guess(&p, net, c, h) } else { (0..3).map(|k| guess(&p, net, c, (h + 2 + 3 * k) % 10)).sum::<f32>() / 3. - 1. };
+                                    v - empty + fee
+                                }).fold(STUCK, f32::min))
+                            }
+                        }
+                        let (p, q) = (plain.len(), holed.len());
+                        plain.extend(all[0].iter().filter(|x| *x & 1 == 0 && all[1..].iter().all(|l| l.binary_search(x).is_ok())).map(|x| x >> 1));
+                        for (h, list) in all.iter().enumerate() {
+                            holed.extend(list.iter().filter(|x| *x & 1 == 1 || plain[p..].binary_search(&(*x >> 1)).is_err()).map(|x| x << 4 | h as u32))
+                        }
+                        counts.push(((plain.len() - p) as u32, (holed.len() - q) as u32))
+                    }
+                }
+                (counts, plain, holed, kept, leave)
+            })}).collect();
+            hs.into_iter().map(|h| h.join().unwrap()).collect()
+        });
+        let mut m = Self { plain: (vec![0], vec![]), holed: (vec![0], vec![]), kept: [0; 2], out: vec![] };
+        for (counts, p, h, kept, leave) in parts {
+            m.out.extend(leave);
+            for (x, y) in counts {
+                m.plain.0.push(m.plain.0.last().unwrap() + x);
+                m.holed.0.push(m.holed.0.last().unwrap() + y)
+            }
+            m.plain.1.extend(p);
+            m.holed.1.extend(h);
+            m.kept[0] += kept[0];
+            m.kept[1] += kept[1]
+        }
+        m
+    }
+    fn of(list: &(Vec<u32>, Vec<u32>), board: usize, piece: usize) -> &[u32] {
+        let i = board * 7 + piece;
+        &list.1[list.0[i] as usize..list.0[i + 1] as usize]
+    }
+    pub fn len(&self) -> [usize; 2] {
+        [self.plain.1.len(), self.holed.1.len()]
+    }
+}
+#[inline(always)]
+fn low(a: &mut [f32], b: &[f32]) {
+    for (x, y) in a.iter_mut().zip(b) {
+        *x = if *y < *x { *y } else { *x }
+    }
+}
+/// A value for every state, in rows. Smaller is better.
+pub struct Values {
+    pub v: Vec<f32>,
+    /// Per board, Hold and next hole: the mean over the hole after it.
+    mean: Vec<f32>,
+}
+impl Values {
+    pub fn new(boards: usize) -> Self {
+        Self { v: vec![0.; boards * SIZE], mean: vec![0.; boards * 70] }
+    }
+    pub fn set(&mut self, each: impl Fn(usize, &mut [f32]) + Sync) {
+        split(&mut self.v, SIZE, |from, out| out.chunks_mut(SIZE).enumerate().for_each(|(j, x)| each(from + j, x)));
+        let p: [[f32; 10]; 10] = std::array::from_fn(chances);
+        let v = &self.v;
+        split(&mut self.mean, 70, |from, out| {
+            for (j, out) in out.chunks_mut(70).enumerate() {
+                let v = &v[(from + j) * SIZE..][..SIZE];
+                for (x, o) in out.iter_mut().enumerate() {
+                    *o = v[x * 10..x * 10 + 10].iter().zip(&p[x % 10]).map(|(a, b)| a * b).sum()
+                }
+            }
+        })
+    }
+    /// The empty board, over Hold and holes.
+    pub fn level(&self, a: &Atlas) -> f32 {
+        let i = a.find(0).unwrap() as usize;
+        let edge = chances(10);
+        let s: f32 = (0..70).map(|x| self.mean[i * 70 + x] * edge[x % 10]).sum();
+        s / 7.
+    }
+    /// One lock earlier, when `piece` is the current one.
+    pub fn back(&self, a: &Atlas, m: &Moves, piece: usize, out: &mut Values) {
+        let level = self.level(a);
+        out.set(|i, best| {
+            best.fill(level + STUCK);
+            for &id in Moves::of(&m.plain, i, piece) {
+                low(best, &self.v[id as usize * SIZE..][..SIZE])
+            }
+            for hold in 0..7 {
+                // Lock the current piece and keep Hold, or the other way round.
+                let best = &mut best[hold * 100..][..100];
+                for (lock, keep) in [(piece, hold), (hold, piece)] {
+                    if !m.out.is_empty() {
+                        for h in 0..10 {
+                            let x = level + m.out[(i * 7 + lock) * 10 + h];
+                            best[h * 10..][..10].iter_mut().for_each(|b| *b = b.min(x))
+                        }
+                    }
+                    if keep == piece && hold != piece {
+                        for &id in Moves::of(&m.plain, i, lock) {
+                            low(best, &self.v[id as usize * SIZE + keep * 100..][..100])
+                        }
+                    }
+                    for &x in Moves::of(&m.holed, i, lock) {
+                        let (id, dig, h) = ((x >> 5) as usize, x >> 4 & 1 != 0, (x & 15) as usize);
+                        let best = &mut best[h * 10..][..10];
+                        if dig {
+                            for (b, y) in best.iter_mut().zip(&self.mean[id * 70 + keep * 10..][..10]) {
+                                *b = b.min(y - 1.)
+                            }
+                        } else {
+                            low(best, &self.v[id * SIZE + keep * 100 + h * 10..][..10])
+                        }
+                    }
+                }
+            }
+        })
+    }
+}
+/// The boards that a player passes, one after every lock.
+pub fn walk(net: &Net, seed: u64, locks: usize, width: usize) -> Vec<u64> {
+    let mut race = Race::new(seed);
+    let mut p = Planner::new(width, 0);
+    (0..locks).map(|_| {
+        match race.plan(&mut p, net, 0.52) {
+            Some((_, r, _)) => race.lock(&r),
+            None => race.reset(),
+        }
+        race.cap
+    }).collect()
+}
+const FINE: f32 = 2048.;
+impl Values {
+    pub fn save(&self, a: &Atlas, path: &str) {
+        let mut out = std::io::BufWriter::new(std::fs::File::create(path).unwrap());
+        use std::io::Write;
+        out.write_all(&(a.caps.len() as u64).to_le_bytes()).unwrap();
+        a.caps.iter().for_each(|c| out.write_all(&c.to_le_bytes()).unwrap());
+        self.v.iter().for_each(|x| out.write_all(&((x * FINE).round() as i16).to_le_bytes()).unwrap())
+    }
+    /// Boards that the file does not hold start as stuck.
+    pub fn load(&mut self, a: &Atlas, path: &str) {
+        let (old, v) = read(path);
+        self.set(|i, x| match old.find(a.cap(i)) {
+            Some(j) => x.iter_mut().zip(&v[j as usize * SIZE..]).for_each(|(x, y)| *x = *y as f32 / FINE),
+            None => x.fill(STUCK),
+        })
+    }
+}
+pub fn read(path: &str) -> (Atlas, Vec<i16>) {
+    let v = std::fs::read(path).unwrap();
+    let n = u64::from_le_bytes(v[..8].try_into().unwrap()) as usize;
+    let caps = v[8..][..8 * n].chunks_exact(8).map(|b| u64::from_le_bytes(b.try_into().unwrap())).collect();
+    let v: Vec<i16> = v[8 + 8 * n..].chunks_exact(2).map(|b| i16::from_le_bytes([b[0], b[1]])).collect();
+    assert_eq!(v.len(), 2 * n * SIZE);
+    (Atlas::new(caps), v)
+}
+/// A solved atlas for a player.
+pub struct Solved {
+    atlas: Atlas,
+    v: Vec<i16>,
+    /// What the empty board is worth on the scale of the network that judges all other boards.
+    base: f32,
+}
+impl Solved {
+    pub(super) fn read(path: &str, other: &dense::Dense) -> Self {
+        assert!(other.whole);
+        let (atlas, v) = read(path);
+        // Over the most visited boards, both sides agree on average.
+        let (mut d, mut w) = (0., 0.);
+        for i in 0..atlas.caps.len().min(5000) {
+            for t in 0..8 {
+                let (k, h, g) = ((i + t) % 7, (i + 3 * t) % 10, (i / 10 + t) % 9);
+                let h2 = (h + 1 + g) % 10;
+                let c = 1. / (i + 20) as f32;
+                d += c * (other.value(atlas.caps[i], k as u8, 127, &[1 << h, 1 << h2]) - v[2 * i * SIZE + k * 100 + h * 10 + h2] as f32 / FINE);
+                w += c
+            }
+        }
+        Self { atlas, v, base: d / w }
+    }
+    #[inline]
+    pub(super) fn value(&self, cap: u64, hand: u8, h: &[u64]) -> Option<f32> {
+        if h.len() < 2 {
+            return None;
+        }
+        let i = self.atlas.find(cap)? as usize;
+        let at = hand as usize * 100 + h[0].trailing_zeros() as usize * 10 + h[1].trailing_zeros() as usize;
+        Some(self.base + self.v[i * SIZE + at] as f32 / FINE)
+    }
+}
+/// `m` pieces as a bag game deals them, from a random place in the bag.
+pub fn deal(rng: &mut u64, m: usize) -> Vec<usize> {
+    let mut roll = |n: usize| {
+        *rng = rng.wrapping_add(0x9e3779b97f4a7c15);
+        let mut x = *rng;
+        x = (x ^ (x >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+        x = (x ^ (x >> 27)).wrapping_mul(0x94d049bb133111eb);
+        (((x ^ (x >> 31)) >> 32) * n as u64 >> 32) as usize
+    };
+    let skip = roll(7);
+    let mut out = vec![];
+    while out.len() < skip + m {
+        let mut bag = [0, 1, 2, 3, 4, 5, 6];
+        for i in (1..7).rev() {
+            bag.swap(i, roll(i + 1))
+        }
+        out.extend(bag)
+    }
+    out[skip..skip + m].to_vec()
+}
+
+/// One application of "see these pieces, play them, then `v`", averaged over the sequences.
+pub struct Work {
+    now: Values,
+    next: Values,
+    sum: Vec<f32>,
+}
+impl Work {
+    pub fn new(boards: usize) -> Self {
+        Self { now: Values::new(boards), next: Values::new(boards), sum: vec![0.; boards * SIZE] }
+    }
+    /// Replaces `v`, with the empty board at zero. Returns the rows dug per lock and how far the
+    /// values moved: the root mean square over the boards that `weight` counts.
+    pub fn turn(&mut self, a: &Atlas, m: &Moves, v: &mut Values, plays: &[Vec<usize>], weight: &[f32]) -> (f64, f64) {
+        self.sum.fill(0.);
+        for q in plays {
+            self.now.set(|i, x| x.copy_from_slice(&v.v[i * SIZE..][..SIZE]));
+            for &piece in q.iter().rev() {
+                self.now.back(a, m, piece, &mut self.next);
+                std::mem::swap(&mut self.now, &mut self.next)
+            }
+            let now = &self.now.v;
+            split(&mut self.sum, SIZE, |from, x| x.iter_mut().zip(&now[from * SIZE..]).for_each(|(a, b)| *a += b))
+        }
+        let sum = &self.sum;
+        let k = 1. / plays.len() as f32;
+        self.next.set(|i, x| x.iter_mut().zip(&sum[i * SIZE..]).for_each(|(a, b)| *a = b * k));
+        let level = self.next.level(a);
+        let old = &v.v;
+        let (mut d, mut w) = (0., 0.);
+        for (i, &c) in weight.iter().enumerate() {
+            let (x, y) = (&self.next.v[i * SIZE..][..SIZE], &old[i * SIZE..][..SIZE]);
+            let mut s = 0f64;
+            for h in (0..SIZE).filter(|h| h / 10 % 10 != h % 10) {
+                s += ((x[h] - level - y[h]) as f64).powi(2)
+            }
+            d += s * c as f64 / (SIZE - 70) as f64;
+            w += c as f64
+        }
+        let next = &self.next.v;
+        v.set(|i, x| x.iter_mut().zip(&next[i * SIZE..]).for_each(|(a, b)| *a = b - level));
+        (-level as f64 / plays[0].len() as f64, (d / w).sqrt())
+    }
+}
+/// Share of states from which no lock stays inside, by visits.
+pub fn stuck(v: &Values, weight: &[f32]) -> f64 {
+    let (mut s, mut w) = (0., 0.);
+    for (i, &c) in weight.iter().enumerate() {
+        let n = (0..SIZE).filter(|h| h / 10 % 10 != h % 10 && v.v[i * SIZE + h] > STUCK * 0.6).count();
+        s += n as f64 / (SIZE - 70) as f64 * c as f64;
+        w += c as f64
+    }
+    s / w
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    /// A small atlas: everything one or two locks from the empty board.
+    fn small() -> Atlas {
+        let mut geom = Search::new(&FastShapeTable::jstris_180());
+        geom.enable_v2_landings();
+        let mut all = std::collections::BTreeSet::from([0u64]);
+        for _ in 0..2 {
+            for cap in all.clone() {
+                for shape in &geom.shapes {
+                    for h in 0..10 {
+                        for (form, &bits) in shape.forms.iter().zip(shape.landings(cap, 1 << h).iter()) {
+                            for i in (0..60).filter(|i| bits >> i & 1 != 0) {
+                                let a = sift(if i < 10 { cap | (form.mask >> 10) << i } else { cap | form.mask << (i - 10) });
+                                all.insert(a.min(flip(a)));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        Atlas::new(all.into_iter().collect())
+    }
+    /// One step back agrees with a plain search from single states, mirror images included.
+    #[test]
+    fn a_step_back_is_the_best_lock() {
+        let a = small();
+        let m = Moves::new(&a, None);
+        let mut rng = 1u64;
+        let n = a.len();
+        let noise: Vec<f32> = (0..n * SIZE).map(|_| deal(&mut rng, 3).iter().fold(0., |s, x| s / 7. + *x as f32)).collect();
+        let (mut v, mut out) = (Values::new(n), Values::new(n));
+        v.set(|i, x| x.copy_from_slice(&noise[i * SIZE..][..SIZE]));
+        let mut geom = Search::new(&FastShapeTable::jstris_180());
+        geom.enable_v2_landings();
+        let get = |cap: u64, k: usize, h1: usize, h2: usize| a.find(cap).map(|id| noise[id as usize * SIZE + k * 100 + h1 * 10 + h2]);
+        let top = v.level(&a) + STUCK;
+        for piece in 0..7 {
+            v.back(&a, &m, piece, &mut out);
+            for t in 0..4000 {
+                let s = deal(&mut rng, 7);
+                let i = (s[0] * 7 * 7 * 7 + s[1] * 49 + s[2] * 7 + s[3] + t * 13) % n;
+                let (hold, h1) = (s[4], (s[5] + t) % 10);
+                let h2 = (h1 + 1 + (s[6] + t / 10) % 9) % 10;
+                let cap = a.cap(i);
+                let mut best = top;
+                for (lock, keep) in [(piece, hold), (hold, piece)] {
+                    let shape = &geom.shapes[lock];
+                    for (form, &bits) in shape.forms.iter().zip(shape.landings(cap, 1 << h1).iter()) {
+                        for i in (0..60).filter(|i| bits >> i & 1 != 0) {
+                            if i < 10 {
+                                let c = sift(cap | (form.mask >> 10) << i);
+                                if a.find(c).is_some() {
+                                    let p = chances(h2);
+                                    best = best.min((0..10).map(|h3| p[h3] * get(c, keep, h2, h3).unwrap()).sum::<f32>() - 1.)
+                                }
+                            } else if let Some(x) = get(sift(cap | form.mask << (i - 10)), keep, h1, h2) {
+                                best = best.min(x)
+                            }
+                        }
+                    }
+                }
+                let id = a.find(cap).unwrap();
+                let got = out.v[id as usize * SIZE + hold * 100 + h1 * 10 + h2];
+                assert!((got - best).abs() < 1e-4, "piece {} cap {:x} hold {} holes {} {}: {} {}", piece, cap, hold, h1, h2, got, best);
+            }
+        }
+    }
+}
