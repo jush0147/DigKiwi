@@ -33,25 +33,26 @@ def keys(r):
     yield 'board, Hold, two holes', mix(mix(c, pick(hand, swap)), pick(hole[0] * U(16) + hole[1], other[0] * U(16) + other[1]))
 
 
-state, n = {}, 0
-with np.errstate(over='ignore'):
-    for f in sys.argv[1:]:
-        r = np.fromfile(f, R)
-        n += len(r)
-        cap = r['cap'].copy()
-        for k in (10, 20, 40):
-            cap |= cap >> U(k)
-        print(f'{n / 1e6:.1f}M positions of play, {np.mean(cap == r["cap"]):.4f} of the new ones cover no cell', flush=True)
-        for name, x in keys(r):
-            seen, cnt = state.get(name, (np.empty(0, 'u8'), np.empty(0, 'i8')))
-            u, k = np.unique(x, return_counts=True)
-            at = np.searchsorted(seen, u)
-            old = np.zeros(len(u), bool) if not len(seen) else seen[np.minimum(at, len(seen) - 1)] == u
-            fresh = k[~old].sum() / len(x)
-            cnt[at[old]] += k[old]
-            seen, cnt = np.concatenate([seen, u[~old]]), np.concatenate([cnt, k[~old]])
-            o = np.argsort(seen)
-            state[name] = seen, cnt = seen[o], cnt[o]
-            q = np.cumsum(np.sort(cnt)[::-1]) / n
-            print(f'  {name}: {len(seen) / 1e6:.2f}M different, {fresh:.4f} of the new stretch never seen before; half of play on '
-                  f'{np.searchsorted(q, .5) + 1}, 90% on {np.searchsorted(q, .9) + 1}, 99% on {np.searchsorted(q, .99) + 1}', flush=True)
+if __name__ == '__main__':
+    state, n = {}, 0
+    with np.errstate(over='ignore'):
+        for f in sys.argv[1:]:
+            r = np.fromfile(f, R)
+            n += len(r)
+            cap = r['cap'].copy()
+            for k in (10, 20, 40):
+                cap |= cap >> U(k)
+            print(f'{n / 1e6:.1f}M positions of play, {np.mean(cap == r["cap"]):.4f} of the new ones cover no cell', flush=True)
+            for name, x in keys(r):
+                seen, cnt = state.get(name, (np.empty(0, 'u8'), np.empty(0, 'i8')))
+                u, k = np.unique(x, return_counts=True)
+                at = np.searchsorted(seen, u)
+                old = np.zeros(len(u), bool) if not len(seen) else seen[np.minimum(at, len(seen) - 1)] == u
+                fresh = k[~old].sum() / len(x)
+                cnt[at[old]] += k[old]
+                seen, cnt = np.concatenate([seen, u[~old]]), np.concatenate([cnt, k[~old]])
+                o = np.argsort(seen)
+                state[name] = seen, cnt = seen[o], cnt[o]
+                q = np.cumsum(np.sort(cnt)[::-1]) / n
+                print(f'  {name}: {len(seen) / 1e6:.2f}M different, {fresh:.4f} of the new stretch never seen before; half of play on '
+                      f'{np.searchsorted(q, .5) + 1}, 90% on {np.searchsorted(q, .9) + 1}, 99% on {np.searchsorted(q, .99) + 1}', flush=True)
