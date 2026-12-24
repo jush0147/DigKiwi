@@ -355,6 +355,20 @@ impl Engine {
         }
     }
 
+    /// Offline theoretical study ONLY (non-deployable): injects oracle future pieces/holes
+    /// into sampled worlds while keeping shared prefix depth and beam widths identical.
+    #[cfg(feature = "info-horizon-study")]
+    pub fn set_oracle_for_offline_study(
+        &mut self,
+        pieces: Option<[u8; 16]>,
+        holes: Option<([u64; 20], usize)>,
+        collapse_worlds: bool,
+    ) {
+        if let Some(p) = &mut self.pilot {
+            p.set_oracle(pieces, holes, collapse_worlds);
+        }
+    }
+
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
     pub fn allocation(&self) -> [i32; 8] {

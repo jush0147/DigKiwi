@@ -223,6 +223,15 @@ pub struct Pilot {
     pub(crate) allocation: [i32; 8],
     #[cfg(feature = "pivotal-audit")]
     pub(crate) alternative: Option<Vec<Input>>,
+    #[cfg(feature = "info-horizon-study")]
+    oracle: Option<OracleFeed>,
+}
+#[cfg(feature = "info-horizon-study")]
+#[derive(Clone, Copy)]
+struct OracleFeed {
+    pieces: Option<[u8; 16]>,
+    holes: Option<([u64; 20], usize)>,
+    collapse_worlds: bool,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -237,10 +246,29 @@ impl Pilot {
             allocation: [0; 8],
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
+            #[cfg(feature = "info-horizon-study")]
+            oracle: None,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
         }
+    }
+    #[cfg(feature = "info-horizon-study")]
+    pub(crate) fn set_oracle(
+        &mut self,
+        pieces: Option<[u8; 16]>,
+        holes: Option<([u64; 20], usize)>,
+        collapse_worlds: bool,
+    ) {
+        self.oracle = if pieces.is_none() && holes.is_none() {
+            None
+        } else {
+            Some(OracleFeed {
+                pieces,
+                holes,
+                collapse_worlds,
+            })
+        };
     }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
@@ -472,8 +500,21 @@ impl Pilot {
         if available.count_ones() > 1 && prefix[0].cost != GOAL {
             // Deal every world before searching any, so that the order of the
             // dice does not depend on the number of threads.
-            let mut dealt = Vec::with_capacity(worlds);
-            for i in 0..worlds {
+            #[cfg(feature = "info-horizon-study")]
+            let (deal_count, vote_scale) = match self.oracle {
+                Some(o)
+                    if o.collapse_worlds
+                        && o.pieces.is_some()
+                        && o.holes.map_or(false, |(_, lim)| lim >= 20) =>
+                {
+                    (1usize, worlds as i64)
+                }
+                _ => (worlds, 1i64),
+            };
+            #[cfg(not(feature = "info-horizon-study"))]
+            let deal_count = worlds;
+            let mut dealt = Vec::with_capacity(deal_count);
+            for i in 0..deal_count {
                 let mut roll = || {
                     rng ^= rng << 13;
                     rng ^= rng >> 7;
@@ -497,8 +538,26 @@ impl Pilot {
                     q[j] = p.trailing_zeros() as u8;
                     m ^= 1 << q[j]
                 }
+                #[cfg(feature = "info-horizon-study")]
+                if let Some(tp) = self.oracle.and_then(|o| o.pieces) {
+                    for j in n..=horizon {
+                        q[j] = tp[j];
+                    }
+                }
+                #[allow(unused_mut)]
+                let mut hole_start = g;
+                #[cfg(feature = "info-horizon-study")]
+                if let Some((th, lim)) = self.oracle.and_then(|o| o.holes) {
+                    let reveal = lim.min(rem).min(20);
+                    if reveal > hole_start {
+                        for j in hole_start..reveal {
+                            holes[j] = th[j];
+                        }
+                        hole_start = reveal;
+                    }
+                }
                 // Jstris rounded ten-column weights, rejecting adjacent repeats.
-                for j in g..20 {
+                for j in hole_start..20 {
                     loop {
                         let x = (roll() % 18 + 1) / 2;
                         let col = 1u64 << x;
@@ -603,13 +662,18 @@ impl Pilot {
                     || (rem > 18 && matches!(self.study, Some(Strategy::Crest | Strategy::Surge)));
                 #[cfg(not(feature = "tail-study"))]
                 let tilted = self.tilted;
-                let weight = if tilted && anchor != GOAL {
+                #[allow(unused_mut)]
+                let mut weight = if tilted && anchor != GOAL {
                     (1000.0 * (-1.1 * (top - anchor) as f64 / 1000.0).exp())
                         .round()
                         .max(1.0) as i64
                 } else {
                     1000
                 };
+                #[cfg(feature = "info-horizon-study")]
+                {
+                    weight *= vote_scale;
+                }
                 // The beam may miss attainable finishes. If a world reaches
                 // the target in time, credit its earliest discovered completions.
                 // Otherwise accumulate truncated regret against that world's best.
@@ -625,7 +689,14 @@ impl Pilot {
                         fresh &= fresh - 1;
                         scores[idx] += weight * i64::from(credit);
                         if success {
-                            finishes[idx] += 1
+                            #[cfg(feature = "info-horizon-study")]
+                            {
+                                finishes[idx] += vote_scale;
+                            }
+                            #[cfg(not(feature = "info-horizon-study"))]
+                            {
+                                finishes[idx] += 1;
+                            }
                         }
                     }
                     seen |= roots;

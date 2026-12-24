@@ -967,3 +967,31 @@ impl Stacker {
         self.cheese.source = random::CheeseCols::after(holes, x as u16);
     }
 }
+
+/// Offline theoretical study helper: pre-generates the exact piece and garbage-hole
+/// streams of a `Config::jstris_100l(Some(seed))` game for information-horizon upper bounds.
+#[cfg(feature = "info-horizon-study")]
+pub fn offline_oracle_streams_jstris_100l(
+    seed: u64,
+    n_pieces: usize,
+    n_holes: usize,
+) -> (Vec<PieceType>, Vec<u16>) {
+    let rules = Ruleset::jstris_180();
+    let (rng_seed, prng) = random::prng(Some(seed));
+    let cheese_prng = random::prng_from_seed(rng_seed ^ 0x9E3779B97F4A7C15);
+    let mut next = Next::new_jstris(&rules, prng);
+    let mut pieces = Vec::with_capacity(n_pieces);
+    for _ in 0..n_pieces {
+        pieces.push(next.next().unwrap());
+    }
+    let mut cols = random::CheeseCols::with_kernel(
+        cheese_prng,
+        rules.cols as _,
+        random::HoleKernel::JstrisRounded,
+    );
+    let mut holes = Vec::with_capacity(n_holes);
+    for _ in 0..n_holes {
+        holes.push(cols.next_col());
+    }
+    (pieces, holes)
+}

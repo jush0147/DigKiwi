@@ -40,6 +40,11 @@ name = "digkiwi-play"
 path = "src/bin/play.rs"
 required-features = ["decision", "block-stacker"]
 
+[[bin]]
+name = "digkiwi-info-horizon"
+path = "src/bin/info_horizon.rs"
+required-features = ["info-horizon-study"]
+
 [features]
 # Portable policy API. Historical profiling and research runners are opt-in.
 decision = []
@@ -48,6 +53,7 @@ tail-study = ["slack-study"]
 tail-train = ["tail-study"]
 pivotal-study = ["tail-study"]
 convert-study = ["pivotal-study"]
+info-horizon-study = ["convert-study", "block-stacker/info-horizon-study"]
 pivotal-audit = ["pivotal-study"]
 research-tools = ["block-stacker"]
 flux = ["decision", "block-stacker", "zero-profile"]
