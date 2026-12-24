@@ -1,5 +1,5 @@
 import json,glob,numpy as np
-D='/tmp/claude-0/s/894924487635/scratchpad/audit/120/';S=open(D+'seeds.txt').read().split()
+D='WORK/audit/120/';S=open(D+'seeds.txt').read().split()
 def g(n):
     d={}
     for f in glob.glob(D+'research/batch/results/glimpse-%s-?/games.csv'%n):

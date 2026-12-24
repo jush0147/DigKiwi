@@ -1,7 +1,7 @@
 # 獨立重算：排列檢定、log-delta、studentized bootstrap、涵蓋率
 import csv,numpy as np
 from scipy import stats
-D='/tmp/claude-0/s/894924487635/scratchpad/audit/114/research/rare/tilt/'
+D='WORK/audit/114/research/rare/tilt/'
 q={k:np.array([[float(v) for v in r[5:]] for r in sorted(csv.reader(open(D+f'tail-{k}.csv')),key=lambda r:int(r[0]))]) for k in(0,1,2,4)}
 print(q[0].shape)
 g=np.random.default_rng(114);B=20000;C=[.95,1-.05/3]

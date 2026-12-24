@@ -1,5 +1,5 @@
 import csv,glob,os,numpy as np
-os.chdir('/tmp/claude-0/s/894924487635/scratchpad/audit/119/research')
+os.chdir('WORK/audit/119/research')
 g={}
 for r in csv.DictReader(open('atlas/results/holes.csv')): g.setdefault(r['holes'],[]).append(int(r['locks']))
 X=np.array([[int(c) for c in s] for s in g]);Y=np.array(list(g.values()),float);n=len(X)

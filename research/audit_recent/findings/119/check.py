@@ -1,6 +1,6 @@
 import csv,glob,gzip,os
 import numpy as np
-os.chdir('/tmp/claude-0/s/894924487635/scratchpad/audit/119')
+os.chdir('WORK/audit/119')
 rng=np.random.default_rng(119)
 A='research/atlas/results/'
 # ---------- own RNG (rand_pcg Mcg128Xsl64 + rand 0.7 gen_range) ----------

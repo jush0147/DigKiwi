@@ -1,6 +1,6 @@
 # #115 反駁紀錄
 
-重算：`nice -n 10 python3 /tmp/claude-0/s/894924487635/scratchpad/refute/115/check.py`（自寫，直接讀 `d30fa914` 與 `d358c7fc` 的逐局資料，128 局配對，t 區間）。
+重算：`nice -n 10 python3 WORK/refute/115/check.py`（自寫，直接讀 `d30fa914` 與 `d358c7fc` 的逐局資料，128 局配對，t 區間）。
 Issue 正文、標題與三則留言都讀過，截至 2026-12-24 14:37Z。
 
 ## 1.「近乎可加、否證超加性」：成立，但等級由動搖降為更正

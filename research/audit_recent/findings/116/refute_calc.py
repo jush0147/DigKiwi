@@ -1,6 +1,6 @@
 import glob, numpy as np
 from scipy import stats
-H='/tmp/claude-0/s/894924487635/scratchpad/audit/116/research/'
+H='WORK/audit/116/research/'
 g=np.random.default_rng(2026)
 L=lambda p:np.array([[float(v) for v in open(f).read().split(',')] for f in sorted(glob.glob(H+p))])
 C,N=L('rare/plain/C/*.txt'),L('batch/results/tilt-*/?????-0.txt')

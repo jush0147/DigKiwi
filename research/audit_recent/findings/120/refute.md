@@ -1,6 +1,6 @@
 # #120 反駁查核（可疑點 1、2、6）
 
-重算：`python3 /tmp/claude-0/s/894924487635/scratchpad/refute/120/check.py`，輸出在同目錄 `out.txt`。128 個種子配對，20,000 次 bootstrap。沒有重建引擎或重跑對局。
+重算：`python3 WORK/refute/120/check.py`，輸出在同目錄 `out.txt`。128 個種子配對，20,000 次 bootstrap。沒有重建引擎或重跑對局。
 
 ## 1. 「一半在多看約 3 塊」：部分成立，由更正降為小事
 
