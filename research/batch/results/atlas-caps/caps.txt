@@ -1,0 +1,11 @@
+the 1000 most visited of 2088686 boards hold 0.2378 of play, the last 9986 visits
+the 10000 most visited of 2088686 boards hold 0.5348 of play, the last 1502 visits
+the 50000 most visited of 2088686 boards hold 0.7660 of play, the last 259 visits
+the 100000 most visited of 2088686 boards hold 0.8482 of play, the last 106 visits
+the 200000 most visited of 2088686 boards hold 0.9115 of play, the last 38 visits
+the 300000 most visited of 2088686 boards hold 0.9394 of play, the last 20 visits
+the 400000 most visited of 2088686 boards hold 0.9552 of play, the last 12 visits
+the 600000 most visited of 2088686 boards hold 0.9724 of play, the last 6 visits
+the 800000 most visited of 2088686 boards hold 0.9816 of play, the last 3 visits
+the 1000000 most visited of 2088686 boards hold 0.9870 of play, the last 2 visits
+the 1500000 most visited of 2088686 boards hold 0.9941 of play, the last 1 visits
