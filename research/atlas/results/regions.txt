@@ -1,0 +1,14 @@
+boards 10400 seeds 400 never finished: {6: 0, 20: 0}
+walker sees  6: boards 5200, cost said 4.623, error mean -0.0042 [-0.0285, +0.0206] sd 0.862
+walker sees 20: boards 5200, cost said 4.256, error mean -0.0223 [-0.0471, +0.0017] sd 0.894
+main: sees 20 minus sees 6  -0.0182 [-0.0535, +0.0177]
+  cells           sees 6: 11.91  sees 20: 11.34
+  height          sees 6: 2.86  sees 20: 2.76
+  covered         sees 6: 0.24  sees 20: 0.19
+  bumps           sees 6: 6.23  sees 20: 6.07
+  on next hole    sees 6: 0.25  sees 20: 0.21
+  on second hole  sees 6: 0.69  sees 20: 0.63
+  distance 1      sees 6: 3.32  sees 20: 3.32
+  distance 2      sees 6: 3.31  sees 20: 3.30
+of the boards of the walker that sees 20, the other also met 14%; of its own even seeds it met 8% again on odd seeds
+second: lowest tenth by prediction, held out: 520 boards, error against all held out  -0.1578 [-0.2308, -0.0857]  explained of the error 0.0067

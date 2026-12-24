@@ -1,0 +1,33 @@
+cost paid per row said: 0.902, spread over seeds 0.008
+by what was said (tenths): 2.97:+0.12 3.54:+0.04 3.85:+0.09 4.10:+0.01 4.32:+0.02 4.53:+0.03 4.76:+0.04 5.01:-0.05 5.34:-0.08 5.98:-0.23
+registered, both halves            lowest tenth -0.1921 [-0.2415, -0.1417]   highest tenth +0.0504 [+0.0032, +0.0980]   explained 0.0045
+only what was said                 lowest tenth -0.2256 [-0.2725, -0.1767]   highest tenth +0.1188 [+0.0692, +0.1687]   explained 0.0091
+only the shape                     lowest tenth -0.0545 [-0.1086, -0.0037]   highest tenth +0.0378 [-0.0108, +0.0875]   explained -0.0021
+only Hold                          lowest tenth -0.0184 [-0.0534, +0.0171]   highest tenth +0.0509 [+0.0088, +0.0937]   explained 0.0003
+shape and Hold                     lowest tenth -0.0432 [-0.0947, +0.0081]   highest tenth +0.0353 [-0.0144, +0.0841]   explained -0.0021
+  cells           in the lowest tenth 8.82, everywhere 11.62
+  height          in the lowest tenth 2.29, everywhere 2.81
+  covered         in the lowest tenth 0.17, everywhere 0.22
+  bumps           in the lowest tenth 6.18, everywhere 6.15
+  on next hole    in the lowest tenth 0.27, everywhere 0.23
+  on second hole  in the lowest tenth 0.73, everywhere 0.66
+  distance 1      in the lowest tenth 3.71, everywhere 3.32
+  distance 2      in the lowest tenth 3.26, everywhere 3.30
+  Hold in the lowest tenth: I 18% (15%) O 15% (10%) T 5% (15%) S 16% (15%) Z 17% (15%) J 9% (15%) L 20% (15%)  said 5.67, everywhere 4.44
+  Hold I: -0.0169 [-0.0569, +0.0227]
+  Hold O: -0.0282 [-0.0845, +0.0260]
+  Hold T: +0.0509 [+0.0085, +0.0938]
+  Hold S: -0.0032 [-0.0433, +0.0367]
+  Hold Z: -0.0090 [-0.0461, +0.0302]
+  Hold J: +0.0130 [-0.0240, +0.0502]
+  Hold L: -0.0143 [-0.0525, +0.0253]
+  covered 0: 8851 boards -0.0081 [-0.0152, -0.0010]
+  covered 1: 1044 boards +0.0466 [-0.0012, +0.0947]
+  covered 2: 358 boards +0.0702 [-0.0194, +0.1566]
+  covered 3: 107 boards -0.0469 [-0.2077, +0.1197]
+  covered 4: 25 boards 
+  cells 0 to 5: 1303 boards -0.0587 [-0.1074, -0.0121]
+  cells 6 to 9: 2436 boards -0.0485 [-0.0819, -0.0163]
+  cells 10 to 13: 3080 boards +0.0079 [-0.0170, +0.0333]
+  cells 14 to 17: 2183 boards +0.0460 [+0.0128, +0.0788]
+  cells 18 to 39: 1398 boards +0.0501 [+0.0064, +0.0924]

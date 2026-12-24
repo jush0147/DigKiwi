@@ -410,19 +410,23 @@ pub struct Planner {
     /// The tables and the hand-made score see no more of a board than the second part of the net.
     /// BLIND=1 sets it.
     pub blind: bool,
+    /// Differences between boards count this many times what the net says. LEAN sets it.
+    lean: f32,
     ends: Vec<(Pos, u8)>,
     /// First locks of the last averaged search, cheapest first. Diagnostics only.
     ranked: Vec<(f32, Move)>,
     /// After an averaged search, the cost of its choice for every piece that may come next.
     told: [f32; 7],
 }
+/// Rows a usual board costs. Shrinking the scores around it leaves boards of finished games comparable.
+const USUAL: f32 = 4.4;
 type Plan = (f32, Root, Vec<Leaf>);
 impl Planner {
     pub fn new(width: usize, chance: usize) -> Self {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
         let near = std::env::var("NEAR").map_or(0, |x| x.parse().unwrap());
-        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, blind: std::env::var("BLIND").map_or(false, |x| x == "1"), ends: vec![], ranked: vec![], told: [0.; 7] }
+        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, blind: std::env::var("BLIND").map_or(false, |x| x == "1"), lean: std::env::var("LEAN").map_or(1., |x| x.parse().unwrap()), ends: vec![], ranked: vec![], told: [0.; 7] }
     }
     /// In rows: a board's cost under Flux plus the learned correction.
     fn value(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -437,12 +441,12 @@ impl Planner {
         let base = predict(a, hand, &pad, &self.geom.weights)
             + 50 * (a >> 30).count_ones() as i32
             + 5 * a.count_ones() as i32;
-        base as f32 / 1000. + net.residual(a, hand, bag, h)
+        self.lean * (base as f32 / 1000. + net.residual(a, hand, bag, h)) + (1. - self.lean) * USUAL
     }
     /// What the second part of a net changes about the value of a board.
     fn finish(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
-        let old = if net.dense.as_ref().map_or(false, |d| d.whole) { self.value(net, a, hand, bag, h) } else { 0. };
-        net.extra(a, hand, bag, h) - old
+        let x = self.lean * net.extra(a, hand, bag, h);
+        if net.dense.as_ref().map_or(false, |d| d.whole) { x + (1. - self.lean) * USUAL - self.value(net, a, hand, bag, h) } else { x }
     }
     /// `q` is Hold, Current, then every known piece. Returns cost-to-go in rows,
     /// the chosen first lock and the leaf it leads to. `pace` is rows per lock.
