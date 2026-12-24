@@ -252,6 +252,7 @@ struct Run {
             #pragma omp parallel
             {
                 std::vector<Node> mine;
+                size_t limit = 4000000;
                 Later& ask = later[omp_get_thread_num()];
                 #pragma omp for schedule(dynamic, 256) nowait
                 for (size_t i = 0; i < layer.size(); i++) {
@@ -268,9 +269,10 @@ struct Run {
                             mine.push_back(z);
                         });
                     }
-                    if (mine.size() > 4000000) {
+                    if (mine.size() > limit) {
                         std::sort(mine.begin(), mine.end(), less);
                         mine.erase(std::unique(mine.begin(), mine.end(), [](const Node& a, const Node& b) { return !less(a, b) && !less(b, a); }), mine.end());
+                        limit = std::max(limit, 2 * mine.size());
                     }
                 }
                 std::sort(mine.begin(), mine.end(), less);
