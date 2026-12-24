@@ -38,3 +38,11 @@ whole-cov4-61 sm.bin+whole-cov4.bin width 16 chance 0 rows/lock 0.50737 se 0.000
 whole-cov4-62 sm.bin+whole-cov4.bin width 16 chance 0 rows/lock 0.50683 se 0.00053 pieces/100 197.31 se 0.21 resets 0 secs 142
 whole-cov4-63 sm.bin+whole-cov4.bin width 16 chance 0 rows/lock 0.50788 se 0.00057 pieces/100 196.90 se 0.22 resets 0 secs 147
 whole-cov4-64 sm.bin+whole-cov4.bin width 16 chance 0 rows/lock 0.50665 se 0.00044 pieces/100 197.37 se 0.17 resets 0 secs 145
+blind-cov4-61 sm.bin+whole-cov4.bin width 16 chance 0 rows/lock 0.50605 se 0.00062 pieces/100 197.61 se 0.24 resets 0 secs 140
+blind-cov4-62 sm.bin+whole-cov4.bin width 16 chance 0 rows/lock 0.50668 se 0.00044 pieces/100 197.36 se 0.17 resets 0 secs 141
+blind-cov4-63 sm.bin+whole-cov4.bin width 16 chance 0 rows/lock 0.50556 se 0.00051 pieces/100 197.80 se 0.20 resets 0 secs 132
+blind-cov4-64 sm.bin+whole-cov4.bin width 16 chance 0 rows/lock 0.50607 se 0.00042 pieces/100 197.60 se 0.16 resets 0 secs 136
+blind-sha4-61 sm.bin+whole-sha4.bin width 16 chance 0 rows/lock 0.28815 se 0.00117 pieces/100 347.05 se 1.41 resets 0 secs 131
+blind-sha4-62 sm.bin+whole-sha4.bin width 16 chance 0 rows/lock 0.29109 se 0.00157 pieces/100 343.54 se 1.85 resets 0 secs 123
+blind-sha4-63 sm.bin+whole-sha4.bin width 16 chance 0 rows/lock 0.29224 se 0.00155 pieces/100 342.19 se 1.81 resets 0 secs 128
+blind-sha4-64 sm.bin+whole-sha4.bin width 16 chance 0 rows/lock 0.29446 se 0.00134 pieces/100 339.60 se 1.55 resets 0 secs 74
