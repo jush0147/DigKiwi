@@ -1,0 +1,8 @@
+commit 6141e48947aafe8e5b4ef562a2b062ce0d9f70e5
+build true
+run python3 -m venv v; v/bin/pip install -q numpy; ls "$DATA_IN"/part-*.log | wc -l; v/bin/python research/atlas/grow.py "$DATA_IN"/part-*.log | tee "$OUT/grow.txt"
+seconds 76
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      133%

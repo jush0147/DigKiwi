@@ -1,0 +1,150 @@
+4.0M positions of play, 0.9428 of the new ones cover no cell
+  board: 0.65M different, 1.0000 of the new stretch never seen before; half of play on 15629, 90% on 268261, 99% on 607605
+  board, mirrored alike: 0.47M different, 1.0000 of the new stretch never seen before; half of play on 7904, 90% on 150654, 99% on 431066
+  board and Hold: 1.05M different, 1.0000 of the new stretch never seen before; half of play on 49197, 90% on 648070, 99% on 1008070
+  board, Hold, next hole: 1.79M different, 1.0000 of the new stretch never seen before; half of play on 211960, 90% on 1391470, 99% on 1751470
+  board, Hold, two holes: 2.83M different, 1.0000 of the new stretch never seen before; half of play on 829843, 90% on 2429842, 99% on 2789842
+8.0M positions of play, 0.9429 of the new ones cover no cell
+  board: 0.94M different, 0.0893 of the new stretch never seen before; half of play on 15714, 90% on 299822, 99% on 858796
+  board, mirrored alike: 0.67M different, 0.0614 of the new stretch never seen before; half of play on 7919, 90% on 161042, 99% on 589321
+  board and Hold: 1.58M different, 0.1597 of the new stretch never seen before; half of play on 50274, 90% on 778642, 99% on 1498642
+  board, Hold, next hole: 2.86M different, 0.3112 of the new stretch never seen before; half of play on 230935, 90% on 2056034, 99% on 2776034
+  board, Hold, two holes: 4.90M different, 0.5768 of the new stretch never seen before; half of play on 1015771, 90% on 4101117, 99% on 4821117
+12.0M positions of play, 0.9430 of the new ones cover no cell
+  board: 1.16M different, 0.0612 of the new stretch never seen before; half of play on 15747, 90% on 313123, 99% on 1035613
+  board, mirrored alike: 0.81M different, 0.0412 of the new stretch never seen before; half of play on 7924, 90% on 165290, 99% on 694575
+  board and Hold: 1.98M different, 0.1130 of the new stretch never seen before; half of play on 50628, 90% on 834710, 99% on 1863141
+  board, Hold, next hole: 3.70M different, 0.2321 of the new stretch never seen before; half of play on 238519, 90% on 2499419, 99% on 3579418
+  board, Hold, two holes: 6.66M different, 0.4715 of the new stretch never seen before; half of play on 1188145, 90% on 5458308, 99% on 6538307
+16.0M positions of play, 0.9429 of the new ones cover no cell
+  board: 1.33M different, 0.0485 of the new stretch never seen before; half of play on 15748, 90% on 320497, 99% on 1173293
+  board, mirrored alike: 0.93M different, 0.0323 of the new stretch never seen before; half of play on 7921, 90% on 167458, 99% on 772771
+  board and Hold: 2.32M different, 0.0913 of the new stretch never seen before; half of play on 50760, 90% on 894602, 99% on 2159911
+  board, Hold, next hole: 4.42M different, 0.1931 of the new stretch never seen before; half of play on 242145, 90% on 2819084, 99% on 4259083
+  board, Hold, two holes: 8.22M different, 0.4116 of the new stretch never seen before; half of play on 1248999, 90% on 6619293, 99% on 8059292
+20.0M positions of play, 0.9431 of the new ones cover no cell
+  board: 1.49M different, 0.0410 of the new stretch never seen before; half of play on 15738, 90% on 325054, 99% on 1286455
+  board, mirrored alike: 1.03M different, 0.0272 of the new stretch never seen before; half of play on 7913, 90% on 168775, 99% on 834300
+  board and Hold: 2.61M different, 0.0780 of the new stretch never seen before; half of play on 50810, 90% on 922337, 99% on 2413082
+  board, Hold, next hole: 5.05M different, 0.1679 of the new stretch never seen before; half of play on 244471, 90% on 3054057, 99% on 4854056
+  board, Hold, two holes: 9.64M different, 0.3705 of the new stretch never seen before; half of play on 1318538, 90% on 7638482, 99% on 9438481
+24.0M positions of play, 0.9429 of the new ones cover no cell
+  board: 1.62M different, 0.0359 of the new stretch never seen before; half of play on 15752, 90% on 328791, 99% on 1382483
+  board, mirrored alike: 1.12M different, 0.0238 of the new stretch never seen before; half of play on 7918, 90% on 169743, 99% on 884062
+  board and Hold: 2.88M different, 0.0691 of the new stretch never seen before; half of play on 50894, 90% on 936944, 99% on 2635394
+  board, Hold, next hole: 5.63M different, 0.1512 of the new stretch never seen before; half of play on 246169, 90% on 3231250, 99% on 5391248
+  board, Hold, two holes: 10.96M different, 0.3414 of the new stretch never seen before; half of play on 1367070, 90% on 8555524, 99% on 10715522
+28.0M positions of play, 0.9431 of the new ones cover no cell
+  board: 1.75M different, 0.0322 of the new stretch never seen before; half of play on 15752, 90% on 331313, 99% on 1465454
+  board, mirrored alike: 1.21M different, 0.0213 of the new stretch never seen before; half of play on 7916, 90% on 170355, 99% on 925208
+  board and Hold: 3.11M different, 0.0622 of the new stretch never seen before; half of play on 50932, 90% on 961957, 99% on 2833562
+  board, Hold, next hole: 6.16M different, 0.1375 of the new stretch never seen before; half of play on 247364, 90% on 3359463, 99% on 5879461
+  board, Hold, two holes: 12.19M different, 0.3175 of the new stretch never seen before; half of play on 1386947, 90% on 9385928, 99% on 11905926
+32.0M positions of play, 0.9432 of the new ones cover no cell
+  board: 1.86M different, 0.0293 of the new stretch never seen before; half of play on 15749, 90% on 333244, 99% on 1537863
+  board, mirrored alike: 1.28M different, 0.0192 of the new stretch never seen before; half of play on 7914, 90% on 170822, 99% on 958985
+  board and Hold: 3.33M different, 0.0568 of the new stretch never seen before; half of play on 50953, 90% on 975332, 99% on 3012130
+  board, Hold, next hole: 6.65M different, 0.1271 of the new stretch never seen before; half of play on 248164, 90% on 3450528, 99% on 6330525
+  board, Hold, two holes: 13.35M different, 0.2980 of the new stretch never seen before; half of play on 1425863, 90% on 10145052, 99% on 13025049
+36.0M positions of play, 0.9429 of the new ones cover no cell
+  board: 1.96M different, 0.0271 of the new stretch never seen before; half of play on 15753, 90% on 334781, 99% on 1602612
+  board, mirrored alike: 1.35M different, 0.0178 of the new stretch never seen before; half of play on 7915, 90% on 171226, 99% on 987757
+  board and Hold: 3.54M different, 0.0529 of the new stretch never seen before; half of play on 50994, 90% on 979875, 99% on 3176698
+  board, Hold, next hole: 7.11M different, 0.1191 of the new stretch never seen before; half of play on 248947, 90% on 3512324, 99% on 6752321
+  board, Hold, two holes: 14.45M different, 0.2827 of the new stretch never seen before; half of play on 1444384, 90% on 10847305, 99% on 14087302
+40.0M positions of play, 0.9430 of the new ones cover no cell
+  board: 2.06M different, 0.0250 of the new stretch never seen before; half of play on 15750, 90% on 335779, 99% on 1659334
+  board, mirrored alike: 1.41M different, 0.0164 of the new stretch never seen before; half of play on 7913, 90% on 171435, 99% on 1011270
+  board and Hold: 3.73M different, 0.0490 of the new stretch never seen before; half of play on 51004, 90% on 994062, 99% on 3326700
+  board, Hold, next hole: 7.55M different, 0.1114 of the new stretch never seen before; half of play on 249469, 90% on 3545341, 99% on 7145338
+  board, Hold, two holes: 15.50M different, 0.2683 of the new stretch never seen before; half of play on 1461195, 90% on 11496145, 99% on 15096142
+44.0M positions of play, 0.9431 of the new ones cover no cell
+  board: 2.15M different, 0.0234 of the new stretch never seen before; half of play on 15752, 90% on 336653, 99% on 1710145
+  board, mirrored alike: 1.47M different, 0.0154 of the new stretch never seen before; half of play on 7913, 90% on 171636, 99% on 1031025
+  board and Hold: 3.91M different, 0.0461 of the new stretch never seen before; half of play on 51025, 90% on 1002360, 99% on 3465999
+  board, Hold, next hole: 7.96M different, 0.1053 of the new stretch never seen before; half of play on 249932, 90% on 3556023, 99% on 7516019
+  board, Hold, two holes: 16.50M different, 0.2566 of the new stretch never seen before; half of play on 1480643, 90% on 12101220, 99% on 16061216
+48.0M positions of play, 0.9430 of the new ones cover no cell
+  board: 2.24M different, 0.0223 of the new stretch never seen before; half of play on 15758, 90% on 337486, 99% on 1756921
+  board, mirrored alike: 1.53M different, 0.0146 of the new stretch never seen before; half of play on 7915, 90% on 171870, 99% on 1047760
+  board and Hold: 4.08M different, 0.0438 of the new stretch never seen before; half of play on 51059, 90% on 1005822, 99% on 3596755
+  board, Hold, next hole: 8.35M different, 0.1004 of the new stretch never seen before; half of play on 250447, 90% on 3649313, 99% on 7868420
+  board, Hold, two holes: 17.47M different, 0.2467 of the new stretch never seen before; half of play on 1488036, 90% on 12669270, 99% on 16989266
+52.0M positions of play, 0.9431 of the new ones cover no cell
+  board: 2.32M different, 0.0210 of the new stretch never seen before; half of play on 15760, 90% on 338215, 99% on 1798933
+  board, mirrored alike: 1.58M different, 0.0138 of the new stretch never seen before; half of play on 7916, 90% on 172081, 99% on 1061676
+  board and Hold: 4.24M different, 0.0417 of the new stretch never seen before; half of play on 51074, 90% on 1013143, 99% on 3719537
+  board, Hold, next hole: 8.72M different, 0.0957 of the new stretch never seen before; half of play on 250776, 90% on 3737664, 99% on 8202840
+  board, Hold, two holes: 18.40M different, 0.2372 of the new stretch never seen before; half of play on 1503872, 90% on 13200863, 99% on 17880858
+56.0M positions of play, 0.9431 of the new ones cover no cell
+  board: 2.40M different, 0.0200 of the new stretch never seen before; half of play on 15764, 90% on 338817, 99% on 1837137
+  board, mirrored alike: 1.63M different, 0.0131 of the new stretch never seen before; half of play on 7918, 90% on 172256, 99% on 1072983
+  board and Hold: 4.39M different, 0.0396 of the new stretch never seen before; half of play on 51095, 90% on 1019388, 99% on 3834406
+  board, Hold, next hole: 9.08M different, 0.0917 of the new stretch never seen before; half of play on 251151, 90% on 3815440, 99% on 8522123
+  board, Hold, two holes: 19.30M different, 0.2289 of the new stretch never seen before; half of play on 1514509, 90% on 13701068, 99% on 18741063
+60.0M positions of play, 0.9435 of the new ones cover no cell
+  board: 2.47M different, 0.0191 of the new stretch never seen before; half of play on 15759, 90% on 339268, 99% on 1871792
+  board, mirrored alike: 1.68M different, 0.0125 of the new stretch never seen before; half of play on 7915, 90% on 172346, 99% on 1081807
+  board and Hold: 4.54M different, 0.0379 of the new stretch never seen before; half of play on 51087, 90% on 1022151, 99% on 3942738
+  board, Hold, next hole: 9.43M different, 0.0878 of the new stretch never seen before; half of play on 251335, 90% on 3882053, 99% on 8826853
+  board, Hold, two holes: 20.17M different, 0.2207 of the new stretch never seen before; half of play on 1519629, 90% on 14169958, 99% on 19569953
+64.0M positions of play, 0.9430 of the new ones cover no cell
+  board: 2.54M different, 0.0183 of the new stretch never seen before; half of play on 15761, 90% on 339684, 99% on 1903580
+  board, mirrored alike: 1.73M different, 0.0120 of the new stretch never seen before; half of play on 7916, 90% on 172447, 99% on 1088896
+  board and Hold: 4.69M different, 0.0363 of the new stretch never seen before; half of play on 51099, 90% on 1025798, 99% on 4045255
+  board, Hold, next hole: 9.76M different, 0.0847 of the new stretch never seen before; half of play on 251536, 90% on 3940456, 99% on 9119549
+  board, Hold, two holes: 21.01M different, 0.2140 of the new stretch never seen before; half of play on 1531057, 90% on 14613353, 99% on 20373347
+68.0M positions of play, 0.9433 of the new ones cover no cell
+  board: 2.61M different, 0.0178 of the new stretch never seen before; half of play on 15763, 90% on 340103, 99% on 1933272
+  board, mirrored alike: 1.77M different, 0.0116 of the new stretch never seen before; half of play on 7917, 90% on 172554, 99% on 1094227
+  board and Hold: 4.82M different, 0.0350 of the new stretch never seen before; half of play on 51109, 90% on 1030722, 99% on 4142809
+  board, Hold, next hole: 10.08M different, 0.0819 of the new stretch never seen before; half of play on 251763, 90% on 3990294, 99% on 9401609
+  board, Hold, two holes: 21.83M different, 0.2081 of the new stretch never seen before; half of play on 1536581, 90% on 15033843, 99% on 21153837
+72.0M positions of play, 0.9432 of the new ones cover no cell
+  board: 2.68M different, 0.0170 of the new stretch never seen before; half of play on 15765, 90% on 340499, 99% on 1960117
+  board, mirrored alike: 1.82M different, 0.0111 of the new stretch never seen before; half of play on 7917, 90% on 172669, 99% on 1098009
+  board and Hold: 4.96M different, 0.0339 of the new stretch never seen before; half of play on 51120, 90% on 1033419, 99% on 4236223
+  board, Hold, next hole: 10.39M different, 0.0793 of the new stretch never seen before; half of play on 251977, 90% on 4033051, 99% on 9673617
+  board, Hold, two holes: 22.63M different, 0.2026 of the new stretch never seen before; half of play on 1542979, 90% on 15433275, 99% on 21913268
+76.0M positions of play, 0.9431 of the new ones cover no cell
+  board: 2.74M different, 0.0163 of the new stretch never seen before; half of play on 15765, 90% on 340797, 99% on 1984098
+  board, mirrored alike: 1.86M different, 0.0106 of the new stretch never seen before; half of play on 7918, 90% on 172740, 99% on 1099687
+  board and Hold: 5.08M different, 0.0325 of the new stretch never seen before; half of play on 51128, 90% on 1035153, 99% on 4323857
+  board, Hold, next hole: 10.70M different, 0.0766 of the new stretch never seen before; half of play on 252157, 90% on 4068515, 99% on 9935512
+  board, Hold, two holes: 23.41M different, 0.1969 of the new stretch never seen before; half of play on 1550195, 90% on 15810776, 99% on 22650769
+80.0M positions of play, 0.9430 of the new ones cover no cell
+  board: 2.81M different, 0.0159 of the new stretch never seen before; half of play on 15764, 90% on 341096, 99% on 2006504
+  board, mirrored alike: 1.90M different, 0.0103 of the new stretch never seen before; half of play on 7917, 90% on 172824, 99% on 1100297
+  board and Hold: 5.21M different, 0.0315 of the new stretch never seen before; half of play on 51126, 90% on 1039098, 99% on 4408081
+  board, Hold, next hole: 10.99M different, 0.0742 of the new stretch never seen before; half of play on 252268, 90% on 4097137, 99% on 10188074
+  board, Hold, two holes: 24.17M different, 0.1920 of the new stretch never seen before; half of play on 1552761, 90% on 16169346, 99% on 23369339
+84.0M positions of play, 0.9432 of the new ones cover no cell
+  board: 2.87M different, 0.0155 of the new stretch never seen before; half of play on 15769, 90% on 341406, 99% on 2027657
+  board, mirrored alike: 1.94M different, 0.0102 of the new stretch never seen before; half of play on 7919, 90% on 172923, 99% on 1110816
+  board and Hold: 5.33M different, 0.0309 of the new stretch never seen before; half of play on 51146, 90% on 1041573, 99% on 4489747
+  board, Hold, next hole: 11.27M different, 0.0726 of the new stretch never seen before; half of play on 252472, 90% on 4120684, 99% on 10434370
+  board, Hold, two holes: 24.91M different, 0.1880 of the new stretch never seen before; half of play on 1559819, 90% on 16512626, 99% on 24072618
+88.0M positions of play, 0.9429 of the new ones cover no cell
+  board: 2.93M different, 0.0150 of the new stretch never seen before; half of play on 15770, 90% on 341659, 99% on 2046696
+  board, mirrored alike: 1.98M different, 0.0098 of the new stretch never seen before; half of play on 7919, 90% on 173002, 99% on 1122216
+  board and Hold: 5.45M different, 0.0299 of the new stretch never seen before; half of play on 51153, 90% on 1042319, 99% on 4567692
+  board, Hold, next hole: 11.55M different, 0.0704 of the new stretch never seen before; half of play on 252600, 90% on 4137844, 99% on 10672407
+  board, Hold, two holes: 25.64M different, 0.1832 of the new stretch never seen before; half of play on 1564154, 90% on 16837212, 99% on 24757204
+92.0M positions of play, 0.9429 of the new ones cover no cell
+  board: 2.98M different, 0.0145 of the new stretch never seen before; half of play on 15772, 90% on 341907, 99% on 2063936
+  board, mirrored alike: 2.02M different, 0.0095 of the new stretch never seen before; half of play on 7920, 90% on 173072, 99% on 1132614
+  board and Hold: 5.56M different, 0.0289 of the new stretch never seen before; half of play on 51165, 90% on 1045619, 99% on 4641867
+  board, Hold, next hole: 11.82M different, 0.0686 of the new stretch never seen before; half of play on 252709, 90% on 4150127, 99% on 10903260
+  board, Hold, two holes: 26.35M different, 0.1795 of the new stretch never seen before; half of play on 1566744, 90% on 17147684, 99% on 25427675
+96.0M positions of play, 0.9431 of the new ones cover no cell
+  board: 3.04M different, 0.0140 of the new stretch never seen before; half of play on 15770, 90% on 342028, 99% on 2079078
+  board, mirrored alike: 2.05M different, 0.0091 of the new stretch never seen before; half of play on 7919, 90% on 173088, 99% on 1141823
+  board and Hold: 5.67M different, 0.0279 of the new stretch never seen before; half of play on 51162, 90% on 1047413, 99% on 4712048
+  board, Hold, next hole: 12.09M different, 0.0665 of the new stretch never seen before; half of play on 252780, 90% on 4156202, 99% on 11125983
+  board, Hold, two holes: 27.04M different, 0.1748 of the new stretch never seen before; half of play on 1571928, 90% on 17439660, 99% on 26079651
+100.0M positions of play, 0.9427 of the new ones cover no cell
+  board: 3.09M different, 0.0138 of the new stretch never seen before; half of play on 15771, 90% on 342263, 99% on 2093730
+  board, mirrored alike: 2.09M different, 0.0091 of the new stretch never seen before; half of play on 7920, 90% on 173155, 99% on 1150894
+  board and Hold: 5.78M different, 0.0275 of the new stretch never seen before; half of play on 51167, 90% on 1048366, 99% on 4780790
+  board, Hold, next hole: 12.34M different, 0.0655 of the new stretch never seen before; half of play on 252870, 90% on 4158783, 99% on 11344912
+  board, Hold, two holes: 27.72M different, 0.1718 of the new stretch never seen before; half of play on 1574442, 90% on 17720014, 99% on 26720005
