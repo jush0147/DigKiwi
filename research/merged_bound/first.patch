@@ -1,0 +1,14 @@
+diff --git a/blockfish-engine/examples/limit.rs b/blockfish-engine/examples/limit.rs
+index c53130a0..566b7a76 100644
+--- a/blockfish-engine/examples/limit.rs
++++ b/blockfish-engine/examples/limit.rs
+@@ -115,7 +115,8 @@ fn main() {
+         let k = Knobs { width: a[2].parse().unwrap(), fan: a[3].parse().unwrap(), fee: [0.; 2], trust: 1., ..judge("0:0:0:0:0") };
+         for l in std::io::stdin().lock().lines() {
+             let v: Vec<u64> = l.unwrap().split_whitespace().map(|x| x.parse().unwrap()).collect();
+-            let t = Tape { pieces: tape(v[0]).pieces, holes: tape(v[1]).holes };
++            let mut t = Tape { pieces: tape(v[0]).pieces, holes: tape(v[1]).holes };
++            if let Ok(n) = std::env::var("FIRST") { t.holes.truncate(n.parse().unwrap()) }
+             // HOLES=1 also prints the hole columns, first to last.
+             let holes = if std::env::var("HOLES").is_ok() { t.holes.iter().fold(",".to_string(), |s, h| s + &h.trailing_zeros().to_string()) } else { String::new() };
+             println!("{},{},{}{}", v[0], v[1], search(&net, &t, &k).map_or(999, |x| x.locks), holes)
