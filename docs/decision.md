@@ -22,6 +22,8 @@ Get-Content docs/opening.jsonl | .\target\release\digkiwi-decide.exe --strategy 
 
 `--samples TIMES` makes the strategies that vote over sampled futures use that many times more of them per lock. `--threads N` searches them on N threads. Threads change the time a decision takes, never the decision. Both default to 1. `--samples 4 --threads 4` with `wide_v2` saved 0.70 pieces per game over [4,000 paired games](https://github.com/jush0147/DigKiwi/issues/107) at about the usual time per lock.
 
+`--leaf` adds a learned correction to the board score of the same strategies. Tables score every board and a small neural network orders the best final boards of each future again. Both are built into the program, run on the processor alone and read only the board, the visible holes, the hand and the bag. With `--strategy wide_v2 --samples 4` it saved 1.09 pieces per game over [3,000 paired games](https://github.com/jush0147/DigKiwi/issues/113) for about three times the processor time.
+
 On Linux the equivalent command is
 
 ```sh

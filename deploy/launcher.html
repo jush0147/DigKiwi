@@ -687,6 +687,7 @@
                 <button type="button" data-s="pivot" aria-pressed="false">Pivot</button>
                 <button type="button" data-s="wide_v2" aria-pressed="false">V2 Wide</button>
                 <button type="button" data-s="wide_v2_48" aria-pressed="true">V2 Wide 48</button>
+                <button type="button" data-s="wide_v2_48_net" aria-pressed="false">V2 Wide 48 Net</button>
                 <button type="button" data-s="convert" aria-pressed="false">Convert</button>
               </div>
               <p class="hint" id="note">已實測 Bound，尚待實機完賽驗收。</p>
@@ -952,6 +953,7 @@
         pivot: 'Pivot',
         wide_v2: 'V2 Wide',
         wide_v2_48: 'V2 Wide 48',
+        wide_v2_48_net: 'V2 Wide 48 Net',
         convert: 'Convert',
       }
       for (const [id, name] of Object.entries(names)) $('scope').add(new Option(name, id))
@@ -1029,6 +1031,7 @@
           pivot: '已通過離線驗證，尚未連線驗收。',
           wide_v2: '已實測 Bound，尚待實機完賽驗收。',
           wide_v2_48: '每手抽 48 組未來，是 V2 Wide 的四倍，使用多核心。尚待實機完賽驗收。',
+          wide_v2_48_net: 'V2 Wide 48 再加上自我對弈學來的盤面估值。離線平均約少 1.1 顆，每手計算時間約 3 倍。尚待實機完賽驗收。',
           convert: '中盤決策較慢。已實測 Bound，尚待實機完賽驗收。',
         }
         $('note').textContent = notes[strategy] ?? '速度為上限。異常時會先核對可見盤面。'

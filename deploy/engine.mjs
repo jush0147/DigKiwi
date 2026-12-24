@@ -8,13 +8,17 @@ export const root = resolve(import.meta.dirname, '..')
 export const binary = (name) =>
   resolve(root, 'target/release/digkiwi-' + name + (process.platform === 'win32' ? '.exe' : ''))
 export const defaultStrategy = 'wide_v2_48'
-export const strategies = [defaultStrategy, 'wide_v2', 'convert', 'flux', 'kite', 'tilt', 'wide', 'pivot', 'bc4']
-// V2 Wide with four times as many sampled futures. Threads change the time, never a move.
+export const strategies = [defaultStrategy, 'wide_v2_48_net', 'wide_v2', 'convert', 'flux', 'kite', 'tilt', 'wide', 'pivot', 'bc4']
+// V2 Wide with four times as many sampled futures, and the same with the learned board score of
+// study #113 on top. Threads change the time, never a move.
 // Two are left for the browser and the console.
 const threads = Math.min(8, Math.max(1, availableParallelism() - 2))
 export const player = (strategy) =>
-  strategy === 'wide_v2_48'
-    ? ['--strategy', 'wide_v2', '--samples', '4', '--threads', String(threads)]
+  strategy.startsWith('wide_v2_48')
+    ? [
+        '--strategy', 'wide_v2', '--samples', '4', '--threads', String(threads),
+        ...(strategy === 'wide_v2_48_net' ? ['--leaf'] : []),
+      ]
     : ['--strategy', strategy]
 const piece = (v) => typeof v === 'string' && /^[IJLOSTZ]$/.test(v)
 const int = (v, max, min = 0) => Number.isInteger(v) && v >= min && v <= max

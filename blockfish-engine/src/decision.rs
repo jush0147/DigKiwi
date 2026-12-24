@@ -355,6 +355,14 @@ impl Engine {
         }
     }
 
+    /// Scores boards with the learned correction of study #113 on top. Only for
+    /// strategies that vote over sampled futures.
+    pub fn learn(&mut self) {
+        if let Some(p) = &mut self.pilot {
+            p.learn()
+        }
+    }
+
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
     pub fn allocation(&self) -> [i32; 8] {

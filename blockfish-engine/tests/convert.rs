@@ -82,3 +82,21 @@ fn threads_never_change_a_decision() {
     let stock = Engine::new(Strategy::WideV2).unwrap().decide(&o, None);
     assert_eq!(play(1, 1)[0], stock.unwrap());
 }
+
+#[test]
+fn learned_score_changes_moves_but_threads_do_not() {
+    let o = fork();
+    let late = Observation { locked: 126, remaining: 31, ..o.clone() };
+    let play = |leaf: bool, threads| {
+        let mut e = Engine::new(Strategy::WideV2).unwrap();
+        e.sample(4, threads);
+        if leaf {
+            e.learn()
+        }
+        [&o, &late, &o].map(|o| e.decide(o, None).unwrap())
+    };
+    let plus = play(true, 1);
+    assert_eq!(plus, play(true, 3));
+    assert_eq!(plus[0], plus[2]);
+    assert_ne!(plus, play(false, 1));
+}

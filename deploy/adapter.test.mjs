@@ -155,7 +155,7 @@ for (const name of strategies)
       h.session.close()
     }
   })
-for (const strategy of ['flux', 'wide_v2', 'wide_v2_48', 'convert'])
+for (const strategy of ['flux', 'wide_v2', 'wide_v2_48', 'wide_v2_48_net', 'convert'])
   test(strategy + ' real Bound and no auto-restart', async () => {
     const h = await ready(engine(strategy, 1), { bound: 1 })
     try {

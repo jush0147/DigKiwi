@@ -17,6 +17,9 @@ use crate::decision::Strategy;
 use crate::{ai::FastAI, Input};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+/// Final boards of every sampled future that the learned network orders again.
+const FINAL: usize = 64;
+
 #[derive(Clone, Copy, Default)]
 struct Item {
     roots: u128,
@@ -35,12 +38,15 @@ struct Scratch {
     layer: Vec<Item>,
     next: Vec<Item>,
     nodes: usize,
+    /// Pieces not seen yet after the queue being searched. Only the learned score reads it.
+    bag: u8,
+    /// Working space of the learned score.
+    room: super::net::Room,
 }
 /// One sampled future: the queue, the holes and what is left of its last bag.
 struct World {
     q: [u8; 16],
     holes: [u64; 20],
-    #[cfg_attr(not(feature = "tail-study"), allow(dead_code))]
     bag: u8,
 }
 /// Searches every world and keeps their order. The number of helpers changes
@@ -85,6 +91,8 @@ impl Scratch {
             layer: vec![],
             next: vec![],
             nodes: 0,
+            bag: 127,
+            room: Default::default(),
         }
     }
     fn layer(
@@ -138,7 +146,22 @@ impl Scratch {
                                 3 => 8,
                                 _ => 0,
                             };
-                            penalty - factor * dd as i32 - tail * cap.count_ones() as i32
+                            let cost = penalty - factor * dd as i32 - tail * cap.count_ones() as i32;
+                            match &geom.leaf {
+                                // Learned far from the end of a game, so it fades out there.
+                                Some(leaf) => {
+                                    let cost = cost + (factor - 1000) * dd as i32;
+                                    // The tables are slow and hardly ever take off a whole row.
+                                    // Skipping them this far behind is from study #110.
+                                    if cost > bound.saturating_add(1000) {
+                                        continue;
+                                    }
+                                    let fade = ((rem - dd) as f32 / 10.).min(1.);
+                                    let v = leaf.value(cap, hand, self.bag, &h[dd..dd + 4]);
+                                    cost + (1000. * fade * v) as i32
+                                }
+                                None => cost,
+                            }
                         };
                         if cost > bound {
                             continue;
@@ -246,6 +269,11 @@ impl Pilot {
         self.times = times.max(1);
         self.crew = (1..threads).map(|_| Scratch::new()).collect();
     }
+    /// Adds the learned correction of study #113: tables for every board, a network for final boards.
+    pub(crate) fn learn(&mut self) {
+        self.flux.leaf = Some(super::leaf::Leaf::new());
+        self.flux.net = Some(super::net::Net::new());
+    }
     #[cfg(feature = "slack-study")]
     pub(crate) fn study(strategy: Strategy) -> Self {
         let mut pilot = Self::new(false);
@@ -340,6 +368,7 @@ impl Pilot {
             n += 1;
             mask = 127
         }
+        self.work.bag = mask;
         // Commit only to this lock. All comparisons use the same sampled
         // suffix for a given world. The executable need not know any test key.
         let left = 161usize.saturating_sub(locks);
@@ -514,6 +543,7 @@ impl Pilot {
             #[cfg(feature = "tail-study")]
             let study = self.study;
             let search = |work: &mut Scratch, world: &World| {
+                work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
@@ -558,6 +588,20 @@ impl Pilot {
                             study == Some(Strategy::Mean),
                         );
                     }
+                }
+                if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
+                    // Too slow for every board, so it only orders the best ones. The rest get no vote.
+                    layer.truncate(FINAL);
+                    let boards: Vec<_> = layer
+                        .iter()
+                        .map(|x| (x.cap, x.hand, &world.holes[x.d as usize..x.d as usize + 4]))
+                        .collect();
+                    net.values(&mut work.room, &boards, work.bag, |i, v| {
+                        let x = &mut layer[i];
+                        let fade = ((rem - x.d as usize) as f32 / 10.).min(1.);
+                        x.cost += (1000. * fade * v) as i32
+                    });
+                    layer.sort_unstable_by_key(|x| x.cost)
                 }
                 let best = layer[0].cost;
                 let near = layer

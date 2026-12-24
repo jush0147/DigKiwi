@@ -16,6 +16,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut st = Stacker::new(Ruleset::jstris_180().into(), cfg);
     let mut engine = Engine::new(opt.strategy)?;
     engine.sample(opt.samples, opt.threads);
+    if opt.leaf {
+        engine.learn()
+    }
     let mut remaining = 100;
     let mut locked = 0;
     let status = loop {

@@ -18,6 +18,7 @@ export const examples = [
   ['wide_v2', '3674775034044664793', 184, 840, 85, 'e9ae2961534ea05f'],
   // From the simulator, not from the published table.
   ['wide_v2_48', pairedOpening, 183, 842, 87, 'c6b5d1c3a95671e9'],
+  ['wide_v2_48_net', pairedOpening, 183, 849, 87, '82884c946ace70ba'],
 ]
 
 // Same key encoding and per-turn newline as paired_eval_3p.rs.
