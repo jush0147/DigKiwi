@@ -3,7 +3,8 @@ python3 run.py LEAF_DIR [replays] [null draws]     LEAF_DIR holds seeds.txt and 
 import glob, itertools, sys
 import numpy as np
 D = sys.argv[1]; REPLAY = int(sys.argv[2]) if len(sys.argv) > 2 else 400; NULL = int(sys.argv[3]) if len(sys.argv) > 3 else 2000
-ALPHA, START, NAMES = .05, 50, ('plain', 'narrow', 'residual', 'more')
+ALPHA, START = .05, 50
+NAMES = tuple(sys.argv[4].split(',')) if len(sys.argv) > 4 else ('plain', 'narrow', 'residual', 'more')
 seeds = [l.strip() for l in open(D + '/seeds.txt')]; N = len(seeds)
 y, z = {}, {}
 for k in NAMES:
