@@ -1,0 +1,7 @@
+commit 33b9a7b4daa3073073a266c8ebcfde297257674b
+build cargo build --locked --release -p blockfish --features exit-study --example limit
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; for i in $(seq 800 899); do echo "$((950000 + 2 * i)) $((940000 + i))"; echo "$((950001 + 2 * i)) $((940000 + i))"; done > todo; split -n r/4 todo todo.; export HOLES=1; for f in todo.??; do "$BIN/limit" small.bin+cel4.bin crossed 3000 25 < $f > "$OUT/$f.csv" & done; wait; cat "$OUT"/todo.*.csv | sort > "$OUT/holes.csv"; rm "$OUT"/todo.*; test $(wc -l < "$OUT/holes.csv") = 200
+seconds 216
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
