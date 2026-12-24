@@ -538,6 +538,18 @@ impl Work {
         (-level as f64 / plays[0].0.len() as f64, (d / w).sqrt())
     }
 }
+impl Work {
+    /// How good the first `boards` boards are when these pieces and holes come next and `v` holds
+    /// after them, for some Holds and first holes. One row per board.
+    pub fn futures(&mut self, a: &Atlas, m: &Moves, v: &Values, pieces: &[usize], after: &[usize; 100], boards: usize, hands: &[usize]) -> Vec<f32> {
+        self.now.set(|i, x| x.copy_from_slice(&v.v[i * SIZE..][..SIZE]));
+        for &piece in pieces.iter().rev() {
+            self.now.back(a, m, piece, Some(after), &mut self.next);
+            std::mem::swap(&mut self.now, &mut self.next)
+        }
+        (0..boards).flat_map(|i| hands.iter().map(move |h| (i, *h))).map(|(i, h)| self.now.v[2 * i * SIZE + h]).collect()
+    }
+}
 const SWAP: [usize; 7] = [0, 1, 2, 4, 3, 6, 5]; // I O T S Z J L in a mirror
 impl Work {
     /// The value of a state when all later pieces are known and only two holes: one long dealt

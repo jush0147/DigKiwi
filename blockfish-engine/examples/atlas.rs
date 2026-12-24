@@ -3,6 +3,9 @@
 //! atlas film CAPS N OUT STEPS BURN KNOWN SEED [START]
 //!   The value when all later pieces are known, from one sequence of STEPS played backwards after BURN more.
 //!   With KNOWN steps the later holes are known too, dealt anew after so many steps. KNOWN 0 sees two holes.
+//! atlas futures CAPS N OUT PIECES PLAYS BOARDS SEED START
+//!   The first BOARDS boards against PLAYS dealt futures of PIECES pieces and all holes, START after them:
+//!   f32, future by future, board by board, eight Holds and holes each.
 //! atlas walk OUT NET WIDTH LOCKS_PER_THREAD SEED [BLOCK [HOLES]]   writes the board after every lock (u64).
 //!   With BLOCK the player sees that many pieces, plays them, then sees the next; it sees HOLES holes
 //! CAPS from research/atlas/caps.py, its first N boards. Each round looks PIECES ahead in PLAYS dealt sequences.
@@ -36,7 +39,7 @@ fn main() {
         println!("{:.5} rows/lock, {:.2} pieces/100 rows", rate, 100. / rate);
         return;
     }
-    assert!(a[0] == "solve" || a[0] == "film");
+    assert!(["solve", "film", "futures"].contains(&&a[0][..]));
     let start = Instant::now();
     let (list, count) = caps(&a[1], n(2));
     // Both images of a board that is its own mirror image share a number, the second place stays empty.
@@ -54,6 +57,20 @@ fn main() {
     let mut w = Work::new(at.len());
     let mut rng = n(7) as u64;
     let (pieces, plays) = (n(4), n(5));
+    if a[0] == "futures" {
+        let mut out = vec![];
+        for _ in 0..plays {
+            let q = deal(&mut rng, pieces);
+            let hands: Vec<usize> = (0..8).map(|_| loop {
+                let x = deal(&mut rng, 7).iter().take(4).fold(0, |s, p| s * 7 + p) * 37 % 700;
+                if x / 10 % 10 != x % 10 { break x }
+            }).collect();
+            let x = w.futures(&at, &m, &v, &q, &third(&mut rng), n(6), &hands);
+            out.extend(x.iter().flat_map(|x| x.to_le_bytes()))
+        }
+        std::fs::write(&a[3], out).unwrap();
+        return println!("{:.0}s", start.elapsed().as_secs_f64());
+    }
     if a[0] == "film" {
         let rates = {
             let q = deal(&mut rng, pieces + plays);
