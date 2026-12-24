@@ -1,0 +1,7 @@
+commit d70b3576c6871aaa96bde4d75b243aa1a05429a4
+build cargo build --locked --release -p blockfish --features exit-study --example limit
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; gunzip -c $R/atlas-caps/caps.bin.gz > caps.bin; sed -n '57,64p' research/atlas/seeds.txt > s.txt; set -e; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; "$BIN/limit" caps.bin atlas $n 4 230 $r < s.txt > "$OUT/fewest-$n.csv" 2> "$OUT/log-$n.txt"; tail -2 "$OUT/log-$n.txt"; done
+seconds 496
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
