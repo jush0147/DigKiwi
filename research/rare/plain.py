@@ -38,4 +38,11 @@ if len(fc) > 1:
             y, Q = load(fn, 161); c = Q(161); C = c[rng.integers(len(c), size=(10000, len(c)))].mean(1)
             print(f'  effective openings {y[:, 0].mean():.1f} each'); show('P(N <= 161)', c)
             print('R =', ci((c.mean() / a.mean(), C / A))); print('R / S =', ci((c.mean() / mix(a.mean(), b.mean()), C / mix(A, B))))
+fd = glob.glob(f'{D}/D/*.txt')
+if len(fd) > 1:
+    z, V = load(fd, 167); used += cpu('D')
+    print(f'D: {len(z)} groups of 48, {cpu("D"):.2f} CPU hours, effective openings {z[:, 0].mean():.1f} each')
+    d = {t: show(f'P(N <= {t})', V(t)) for t in (161, 162, 163, 164, 165, 166, 167)}
+    for t in (161, 163): m, e = show(f'  C at {t}:', load(fc, 163)[1](t)); print(f'    D differs from C by {(d[t][0] - m) / (d[t][1] ** 2 + e * e) ** .5:+.2f} combined standard errors')
+    print(f'  P(N <= 165) plus 3 standard errors {d[165][0] + 3 * d[165][1]:.3g}, B gave {load(fb, 175)[1](165).mean():.3g}')
 print(f'{used:.2f} CPU hours so far')
