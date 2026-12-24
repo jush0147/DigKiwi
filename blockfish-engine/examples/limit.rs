@@ -12,6 +12,7 @@
 //! A judge is EYE:DEEP:WORLDS:AHEAD:THIN[:SOFT_PLANS:SOFT_FIRST:CAP]. Gauge prints seed,locks and both kinds of luck per
 //! judge for a game of V2 Wide.
 //! seed,locks,fair,boards,cpu seconds. Offline only: it reads the future of the game.
+//! BOARDS=1 also prints the board above the garbage after every lock, on stderr.
 //! TRACE=1 also prints the rows charged up to each lock, on stderr.
 //! Every path is played again in the real game, input by input.
 use block_stacker::{Config, Ruleset, Stacker};
@@ -177,6 +178,9 @@ fn main() {
                 let cpu = t.elapsed().as_secs_f64();
                 replay(seed, &x, &mut engine);
                 println!("{},{},{:.3},{},{:.1}", seed, x.locks, x.fair, x.boards, cpu);
+                if std::env::var("BOARDS").is_ok() {
+                    eprintln!("{}", x.caps().iter().map(|x| x.to_string()).collect::<Vec<_>>().join(" "))
+                }
                 if std::env::var("TRACE").is_ok() {
                     eprintln!("{}", x.paid.iter().map(|x| format!("{:.3}", x)).collect::<Vec<_>>().join(","))
                 }

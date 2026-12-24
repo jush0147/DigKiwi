@@ -619,6 +619,17 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
 }
 
 impl Found {
+    /// The board above the garbage after every lock.
+    pub fn caps(&self) -> Vec<u64> {
+        let geom = Search::new(&FastShapeTable::jstris_180());
+        let mut cap = 0;
+        self.path.iter().map(|mv| {
+            let form = geom.shapes[mv.piece as usize].forms.iter().find(|f| f.rot == mv.rot).unwrap();
+            let i = mv.pos + 10;
+            cap = sift(if i < 10 { cap | (form.mask >> 10) << i } else { cap | form.mask << (i - 10) });
+            cap
+        }).collect()
+    }
     /// The inputs for lock `i` of the path, so that the real game can check it.
     pub fn inputs(&self, i: usize, engine: &mut crate::decision::Engine, o: &crate::decision::Observation) -> Option<crate::decision::Decision> {
         let mv = self.path[i];
