@@ -1,10 +1,106 @@
 [
  {
-  "name": "atlas-caps",
-  "commit": "40c79b02dc47f7c01541cb0fff534609c864f52b",
+  "name": "atlas-caps-all",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
   "data": "51248020200",
   "pattern": "data-third-*",
   "build": "true",
-  "run": "python3 -m venv v; v/bin/pip install -q numpy; v/bin/python research/atlas/caps.py \"$OUT/caps.bin\" 1000000 \"$DATA_IN\"/part-*.log | tee \"$OUT/caps.txt\"; gzip -9 \"$OUT/caps.bin\"; ls -l \"$OUT\""
+  "run": "python3 -m venv v; v/bin/pip install -q numpy; v/bin/python research/atlas/caps.py \"$OUT/caps.bin\" 2100000 \"$DATA_IN\"/part-*.log | tee \"$OUT/caps.txt\"; gzip -9 \"$OUT/caps.bin\"; ls -l \"$OUT\""
+ },
+ {
+  "name": "fewest-0",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '1,8p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-1",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '9,16p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-2",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '17,24p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-3",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '25,32p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-4",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '33,40p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-5",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '41,48p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-6",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '49,56p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-7",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '57,64p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-8",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '65,72p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-9",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '73,80p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-10",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '81,88p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-11",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '89,96p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-12",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '97,104p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-13",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '105,112p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-14",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '113,120p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
+ },
+ {
+  "name": "fewest-15",
+  "commit": "ec4f7480e7ff66128e7addd5a4ed3e69a3af3640",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "curl -sSfL https://raw.githubusercontent.com/jush0147/DigKiwi/0255f912774e710d025500673c58077c7457cbb7/research/batch/results/atlas-caps/caps.bin.gz | gunzip > caps.bin; sed -n '121,128p' research/atlas/seeds.txt > s.txt; for n in 100000 300000 1000000; do r=0; [ $n = 100000 ] && r=1; target/release/examples/limit caps.bin atlas $n 4 230 $r < s.txt > \"$OUT/fewest-$n.csv\" 2> \"$OUT/log-$n.txt\"; tail -2 \"$OUT/log-$n.txt\"; done"
  }
 ]
