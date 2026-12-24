@@ -1,10 +1,20 @@
 [
  {
-  "name": "own-fit-cel4",
-  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
-  "data": "51514921381",
-  "pattern": "data-own-cel4-*",
+  "commit": "e0f392fcc3ded91d1408a54056cebd76edd96d99",
+  "data": "51248020200",
+  "pattern": "data-third-*",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; SEE=cel4 TABLES=$PWD/small.bin bash research/legal_limit/nn/own.sh $PWD/cel4.bin 100 0.7"
+  "run": "cp $PWD/../batch/research/batch/results/see-whole-cel4/net.bin cel4.bin; SEE=cel4 bash research/legal_limit/nn/mix.sh $PWD/cel4.bin 100 0.7",
+  "name": "mix-fit-cel4",
+  "more": "51514921381",
+  "more_pattern": "data-own-cel4-*"
+ },
+ {
+  "commit": "e0f392fcc3ded91d1408a54056cebd76edd96d99",
+  "data": "51248020200",
+  "pattern": "data-third-*",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "cp $PWD/../batch/research/batch/results/see-whole-cel4/net.bin cel4.bin; SEE=cel4 bash research/legal_limit/nn/mix.sh $PWD/cel4.bin 100 0.7",
+  "name": "more-fit-cel4"
  }
 ]

@@ -50,6 +50,15 @@ jobs:
           merge-multiple: ${{ !matrix.job.apart }}
           run-id: ${{ matrix.job.data }}
           github-token: ${{ github.token }}
+      # A second set, from another run, in a folder of its own.
+      - uses: actions/download-artifact@v4
+        if: matrix.job.more
+        with:
+          pattern: ${{ matrix.job.more_pattern || 'data-*' }}
+          path: data-more
+          merge-multiple: true
+          run-id: ${{ matrix.job.more }}
+          github-token: ${{ github.token }}
       - name: Build and run
         env:
           NAME: ${{ matrix.job.name }}
@@ -59,7 +68,7 @@ jobs:
         run: |
           set -euo pipefail
           rustup toolchain install 1.97.0 --profile minimal --no-self-update
-          export RUSTUP_TOOLCHAIN=1.97.0 CARGO_TARGET_DIR="$PWD/target" OUT="$PWD/out/$NAME" DATA="$PWD/data" DATA_IN="$PWD/data-in" NET="$PWD/narrow.bin"
+          export RUSTUP_TOOLCHAIN=1.97.0 CARGO_TARGET_DIR="$PWD/target" OUT="$PWD/out/$NAME" DATA="$PWD/data" DATA_IN="$PWD/data-in" DATA_MORE="$PWD/data-more" NET="$PWD/narrow.bin"
           export BIN="$CARGO_TARGET_DIR/release/examples"
           gunzip -c batch/research/batch/narrow.bin.gz > "$NET"
           mkdir -p "$OUT" "$DATA"
