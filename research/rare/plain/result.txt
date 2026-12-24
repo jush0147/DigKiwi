@@ -19,6 +19,11 @@ C: 16 groups of 64, 3.85 CPU hours, effective openings 3.3 each and 53 in all, t
   P(N <= 163) 8.71e-06 ± 1.2e-06 (relative 14%, largest share of one group 14%)
 forecast from C: 10.5 CPU hours in all with 40 groups
 S = 1.81 [1.60, 2.07]
+narrow: 40 of 40 groups
+  effective openings 3.1 each
+  P(N <= 161) 4.24e-06 ± 1.8e-06 (relative 42%, largest share of one group 43%)
+R = 2.74 [1.17, 6.18]
+R / S = 1.52 [0.65, 3.38]
 D: 8 groups of 48, 1.49 CPU hours, effective openings 3.9 each
   P(N <= 161) 3.28e-06 ± 3.3e-06 (relative 100%, largest share of one group 100%)
   P(N <= 162) 7.77e-06 ± 3.6e-06 (relative 47%, largest share of one group 42%)
