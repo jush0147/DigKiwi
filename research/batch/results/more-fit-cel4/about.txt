@@ -1,0 +1,7 @@
+commit e0f392fcc3ded91d1408a54056cebd76edd96d99
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run cp $PWD/../batch/research/batch/results/see-whole-cel4/net.bin cel4.bin; SEE=cel4 bash research/legal_limit/nn/mix.sh $PWD/cel4.bin 100 0.7
+seconds 6849
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
