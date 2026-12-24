@@ -19,4 +19,17 @@ C: 16 groups of 64, 3.85 CPU hours, effective openings 3.3 each and 53 in all, t
   P(N <= 163) 8.71e-06 ± 1.2e-06 (relative 14%, largest share of one group 14%)
 forecast from C: 10.5 CPU hours in all with 40 groups
 S = 1.81 [1.60, 2.07]
-4.73 CPU hours so far
+D: 8 groups of 48, 1.49 CPU hours, effective openings 3.9 each
+  P(N <= 161) 3.28e-06 ± 3.3e-06 (relative 100%, largest share of one group 100%)
+  P(N <= 162) 7.77e-06 ± 3.6e-06 (relative 47%, largest share of one group 42%)
+  P(N <= 163) 1.44e-05 ± 6.3e-06 (relative 43%, largest share of one group 46%)
+  P(N <= 164) 2.35e-05 ± 9e-06 (relative 38%, largest share of one group 42%)
+  P(N <= 165) 5.87e-05 ± 2.4e-05 (relative 41%, largest share of one group 41%)
+  P(N <= 166) 0.000123 ± 4.2e-05 (relative 35%, largest share of one group 37%)
+  P(N <= 167) 0.000307 ± 7.7e-05 (relative 25%, largest share of one group 30%)
+    C at 161: 1.55e-06 ± 3.2e-07 (relative 20%, largest share of one group 20%)
+    D differs from C by +0.53 combined standard errors
+    C at 163: 8.71e-06 ± 1.2e-06 (relative 14%, largest share of one group 14%)
+    D differs from C by +0.89 combined standard errors
+  P(N <= 165) plus 3 standard errors 0.000131, B gave 0.000568
+6.22 CPU hours so far
