@@ -228,12 +228,15 @@ pub struct Knobs {
     pub every: bool,
     /// The net counts in full while at least this many rows remain below the final board.
     pub fade: usize,
+    /// Counts each sampled world by exp(-tilt * rows its best plan is behind the luckiest world).
+    /// Zero counts them alike. A player after a rare fast finish should prepare for lucky futures.
+    pub tilt: f64,
 }
 #[cfg(feature = "exit-study")]
 impl Default for Knobs {
     fn default() -> Self {
         let get = |name| std::env::var(name).ok().and_then(|x: String| x.parse::<usize>().ok());
-        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, every: false, fade: 10 }
+        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, every: false, fade: 10, tilt: std::env::var("TILT").map_or(0., |x| x.parse().unwrap()) }
     }
 }
 
@@ -696,6 +699,12 @@ impl Pilot {
                 // The beam may miss attainable finishes. If a world reaches
                 // the target in time, credit its earliest discovered completions.
                 // Otherwise accumulate truncated regret against that world's best.
+                #[cfg(feature = "exit-study")]
+                let weight = if self.knobs.tilt != 0. && anchor != GOAL {
+                    (1000. * (-self.knobs.tilt * (top - anchor) as f64 / 1000.).exp()).round().max(1.) as i64
+                } else {
+                    weight
+                };
                 #[cfg(feature = "exit-study")]
                 let weight = {
                     let kinds = if mask == 0 { 7 } else { mask.count_ones() as usize };
