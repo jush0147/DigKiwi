@@ -740,6 +740,91 @@ impl Found {
     }
 }
 
+/// A place in an endless race: rows above the garbage, Hold, rows dug and rows shown so far.
+#[derive(Clone, Copy)]
+struct Spot {
+    cap: u64,
+    hand: u8,
+    dug: usize,
+    shown: usize,
+}
+impl Tape {
+    /// Deals on at random until `pieces` pieces and `holes` holes are known, from full bags on.
+    fn deal(&mut self, r: &mut Race, pieces: usize, holes: usize) {
+        while self.pieces.len() < pieces {
+            let mut p = self.bag(self.pieces.len());
+            for _ in 0..r.roll(p.count_ones()) {
+                p &= p - 1
+            }
+            self.pieces.push(p.trailing_zeros() as u8)
+        }
+        while self.holes.len() < holes {
+            let x = 1 << ((r.roll(18) + 1) / 2);
+            if self.holes.last() != Some(&x) {
+                self.holes.push(x)
+            }
+        }
+    }
+}
+impl Spot {
+    /// Cost to go and the first lock, for a player that knows `ahead` pieces besides Hold.
+    fn judge(&self, eye: &mut Eye, net: &Net, k: &Knobs, tape: &Tape, t: usize, ahead: usize) -> Option<(f32, Root)> {
+        let mut q = vec![self.hand];
+        q.extend(&tape.pieces[t + 1..t + 1 + ahead]);
+        let bag = tape.bag(t + 1 + ahead);
+        let seen = if ahead > 6 { self.shown.max(self.dug + ahead + 3) } else { self.shown };
+        eye.look(net, k, 0, self.cap, &q, bag, &tape.holes[self.dug..seen], false);
+        eye.firsts(bag).first().copied().filter(|x| x.0 < 20.)
+    }
+    fn play(&mut self, r: &Root) {
+        self.cap = r.cap;
+        self.hand = r.hand;
+        self.dug += r.dig as usize;
+        if r.dig {
+            self.shown = self.shown.max(self.dug + 3)
+        } else if !r.lines {
+            self.shown = self.dug + 9
+        }
+    }
+}
+/// Does the net misjudge the boards that a player sees who knows more? Two players walk the same endless
+/// race, one knowing six pieces, one `ahead`. Every eighth lock everything not public is dealt anew, and
+/// the player that knows six goes on from there for `locks` locks. Prints who walked, the board, Hold and
+/// the next three holes, what it was said to cost, and what it did cost. Rows; the last board is priced by the same judge.
+pub fn regions(net: &Net, k: &Knobs, seed: u64, ahead: usize, boards: usize, locks: usize, mut emit: impl FnMut(usize, u64, [u32; 4], f32, f32)) {
+    let mut r = Race::new(seed);
+    let mut tape = Tape { pieces: vec![], holes: vec![] };
+    let length = 60 + 8 * boards;
+    tape.deal(&mut r, length + ahead + 20, length + ahead + 20);
+    let mut eye = Eye::new(k.eye);
+    for sight in [6, ahead] {
+        let mut x = Spot { cap: 0, hand: tape.pieces[0], dug: 0, shown: 9 };
+        for t in 0..length {
+            if t >= 60 && t % 8 == 4 {
+                let mut new = Tape { pieces: tape.pieces[..t + 7].to_vec(), holes: tape.holes[..x.shown].to_vec() };
+                new.deal(&mut Race::new(seed ^ (t as u64) << 32), t + locks + 20, x.shown + locks + 20);
+                if let Some((said, _)) = x.judge(&mut eye, net, k, &new, t, 6) {
+                    let mut y = x;
+                    let mut cost = f32::MAX;
+                    for i in 0..=locks {
+                        let Some((v, r)) = y.judge(&mut eye, net, k, &new, t + i, 6) else { break };
+                        if i == locks {
+                            cost = locks as f32 * k.pace - (y.dug - x.dug) as f32 + v
+                        }
+                        y.play(&r)
+                    }
+                    let h = |i: usize| tape.holes[x.dug + i].trailing_zeros();
+                    emit(sight, x.cap, [x.hand as u32, h(0), h(1), h(2)], said, if cost == f32::MAX { 99. } else { cost })
+                }
+            }
+            match x.judge(&mut eye, net, k, &tape, t, sight) {
+                Some((_, r)) => x.play(&r),
+                None => break,
+            }
+        }
+    }
+}
+
 /// Reads the luck of a game somebody else plays.
 pub struct Gauge {
     eye: Eye,

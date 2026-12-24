@@ -5,6 +5,8 @@
 //! limit NET crossed WIDTH FAN < lines of PIECES_SEED HOLES_SEED
 //! limit NET glimpse AHEAD DEEP JUDGE [NEST] < seeds
 //!   A player that knows its next AHEAD pieces and DEEP rows, and plans afresh at every lock. 6 and 0 are public.
+//! limit NET regions JUDGE AHEAD BOARDS LOCKS < seeds
+//!   Seed, pieces known to who walked there, board, cost said and cost paid after everything hidden is dealt anew.
 //! limit NET gauge JUDGE.. < seeds
 //! limit NET doubts LOCKS WIDTH CHANCE NET=JUDGE.. < seeds
 //! With WIDTH 0 the last judge plays.
@@ -21,7 +23,7 @@
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::exit::{
-        limit::{doubts, glimpse, noise, search, shift, Found, Gauge, Knobs, Tape},
+        limit::{doubts, glimpse, noise, regions, search, shift, Found, Gauge, Knobs, Tape},
         Net,
     },
     decision::{Decision, Engine, Observation, Strategy},
@@ -133,6 +135,13 @@ fn main() {
                 replay(seed, x, &mut engine)
             }
             println!("{},{},{:.1}", seed, x.map_or(999, |x| x.locks), clock.elapsed().as_secs_f64())
+        }
+        return;
+    }
+    if a[1] == "regions" {
+        let v: Vec<usize> = a[3..6].iter().map(|x| x.parse().unwrap()).collect();
+        for seed in seeds {
+            regions(&net, &judge(&a[2]), seed, v[0], v[1], v[2], |sight, cap, h, said, cost| println!("{seed},{sight},{cap},{},{},{},{},{said:.4},{cost:.4}", h[0], h[1], h[2], h[3]))
         }
         return;
     }
