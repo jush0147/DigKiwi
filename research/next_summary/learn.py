@@ -2,7 +2,7 @@
 KIND  cost: tell the cost from the summary.  next: also tell the next summary, four locks on. Both see the same boards."""
 import sys, time, json, numpy as np, torch
 from torch import nn
-kind,D,S,seed=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]); torch.manual_seed(seed); torch.set_num_threads(int(sys.argv[5]))
+kind,D,S,seed=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]); torch.manual_seed(seed); torch.set_num_threads(int(sys.argv[5])); torch.set_flush_denormal(True)
 R=np.dtype([('cap','<u8'),('d','<f4'),('hand','u1'),('bag','u1'),('holes','<u2')]); C=np.dtype([('act','<u4'),('v','<f4'),('r',R)])
 bits=lambda c:torch.from_numpy((c[...,None]>>np.arange(60,dtype='u8')&np.uint64(1)).astype('f4'))
 one=lambda x,n:nn.functional.one_hot(torch.from_numpy(np.minimum(x,n-1).astype('i8')),n).float()
@@ -28,6 +28,7 @@ if __name__=='__main__':
     while (t:=n/S)<1:
         for q in o.param_groups: q['lr']=2e-3*(.01+.99*(1+np.cos(np.pi*t))/2)
         now,near,far=losses(g.integers(cut,size=W)); l=now+far+.5*near; o.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(net.parameters(),1.); o.step(); n+=1
+        if n%500==0: print(kind,D,seed,n,round(time.time()-t0),round(now.item(),3),file=sys.stderr,flush=True)
     with torch.no_grad(): now,near,far=[float(x) for x in losses(np.arange(cut,len(bo)))]
     torch.save(dict(enc=enc.state_dict(),head=head.state_dict(),move=move.state_dict()),f'{kind}-{D}-{seed}.pt')
     print(json.dumps(dict(kind=kind,numbers=D,seed=seed,secs=round(time.time()-t0),steps=n,cost_off=round(now,4),next_off=round(near,4),cost_four_on_off=round(far,4))),flush=True)
