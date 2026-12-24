@@ -11,11 +11,11 @@ for i, s in enumerate(order):
         if x[0] == 'W': W.append((len(S) - 1, int(x[4]), int(x[5]), int(x[6]), [int(v) for v in x[7].split()]))
 b = np.array([w[0] for w in W]); gain = np.array([w[1] for w in W]); fall = np.array([w[2] for w in W]); hand = np.array([w[3] for w in W]); lost = gain > 0
 assert not (lost & (fall == 0)).any(), 'a better plan without a fall'
-per = np.bincount(b, lost, len(S)) / np.bincount(b, minlength=len(S)); seed = np.array([s['seed'] for s in S])
+bad, every = np.bincount(b, lost, len(S)), np.bincount(b, minlength=len(S)); per = bad / np.maximum(every, 1); seed = np.array([s['seed'] for s in S])
 groups = [np.where(seed == s)[0] for s in np.unique(seed)]
 def ci(f): return '%.4f [%.4f, %.4f]' % (f(np.arange(len(S))), *np.percentile([f(np.concatenate([g[rng.integers(len(g), size=len(g))] for g in groups])) for _ in range(10000)], [2.5, 97.5]))
-print(f'{len(S)} boards, {len(W)} worlds; share of worlds that lost a better plan', ci(lambda i: per[i].mean()), f'; worse when wider {(gain < 0).mean():.2%}')
-print(f'boards with any loss {(per > 0).mean():.1%}, median {np.median(per):.1%}; rows lost where lost: mean {gain[lost].mean() / 1000:.3f}, median {np.median(gain[lost]) / 1000:.3f}; per world {np.maximum(gain, 0).mean() / 1000:.4f}')
+print(f'{len(S)} boards, {len(W)} worlds; share of worlds that lost a better plan', ci(lambda i: bad[i].sum() / every[i].sum()), f'; worse when wider {(gain < 0).mean():.2%}')
+print(f'boards with a single lock left, so no worlds, {(every == 0).mean():.1%}; boards with any loss {(per > 0).mean():.1%}, median {np.median(per[every > 0]):.1%}; rows lost where lost: mean {gain[lost].mean() / 1000:.3f}, median {np.median(gain[lost]) / 1000:.3f}; per world {np.maximum(gain, 0).mean() / 1000:.4f}')
 won = np.array([(s['won'][0] + s['won'][2]) / 512 if s['won'] else 0. for s in S]); other = np.array([s['won'] is not None for s in S]); k = 184 / .54
 print(f'boards with another lock {other.mean():.1%}; rows won there {won[other].mean():+.4f}; the wider lock stands at place {collections.Counter(s["place"] for s in S if s["won"]).most_common(6)} of the stock order')
 print('pieces a game won by 8 times the width', ci(lambda i: k * won[i].mean()))
