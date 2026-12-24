@@ -58,3 +58,11 @@ own-cel4-61 sm.bin+own-cel4.bin width 16 chance 0 rows/lock 0.48726 se 0.00058 p
 own-cel4-62 sm.bin+own-cel4.bin width 16 chance 0 rows/lock 0.48572 se 0.00061 pieces/100 205.88 se 0.26 resets 0 secs 132
 own-cel4-63 sm.bin+own-cel4.bin width 16 chance 0 rows/lock 0.48745 se 0.00057 pieces/100 205.15 se 0.24 resets 0 secs 122
 own-cel4-64 sm.bin+own-cel4.bin width 16 chance 0 rows/lock 0.48716 se 0.00056 pieces/100 205.27 se 0.24 resets 0 secs 121
+mix-cel4-61 sm.bin+mix-cel4.bin width 16 chance 0 rows/lock 0.50743 se 0.00046 pieces/100 197.07 se 0.18 resets 0 secs 288
+mix-cel4-62 sm.bin+mix-cel4.bin width 16 chance 0 rows/lock 0.50722 se 0.00040 pieces/100 197.15 se 0.15 resets 0 secs 287
+mix-cel4-63 sm.bin+mix-cel4.bin width 16 chance 0 rows/lock 0.50815 se 0.00059 pieces/100 196.79 se 0.23 resets 0 secs 288
+mix-cel4-64 sm.bin+mix-cel4.bin width 16 chance 0 rows/lock 0.50798 se 0.00047 pieces/100 196.86 se 0.18 resets 0 secs 286
+more-cel4-61 sm.bin+more-cel4.bin width 16 chance 0 rows/lock 0.50820 se 0.00047 pieces/100 196.77 se 0.18 resets 0 secs 276
+more-cel4-62 sm.bin+more-cel4.bin width 16 chance 0 rows/lock 0.50788 se 0.00046 pieces/100 196.90 se 0.18 resets 0 secs 280
+more-cel4-63 sm.bin+more-cel4.bin width 16 chance 0 rows/lock 0.50842 se 0.00039 pieces/100 196.69 se 0.15 resets 0 secs 277
+more-cel4-64 sm.bin+more-cel4.bin width 16 chance 0 rows/lock 0.50656 se 0.00053 pieces/100 197.41 se 0.21 resets 0 secs 277
