@@ -30,6 +30,27 @@ jobs:
       - name: Build and test
         shell: pwsh
         run: ./deploy/build.ps1
+      # The same tracked files as deploy/package-windows.ps1, without a bundled Node.js.
+      - name: Package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force out/target/release, out/deploy/node_modules | Out-Null
+          foreach ($path in git ls-files -- deploy LICENSE.txt DigKiwi.cmd support/guideline.json docs/opening.jsonl research/neon_baseline/results/15818451016100473251.jsonl.gz) {
+            $dest = Join-Path out $path
+            New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
+            Copy-Item -LiteralPath $path -Destination $dest
+          }
+          foreach ($exe in 'play','decide','sample') { Copy-Item "target/release/digkiwi-$exe.exe" out/target/release }
+          foreach ($module in 'playwright-core','pngjs') { Copy-Item "deploy/node_modules/$module" "out/deploy/node_modules/$module" -Recurse }
+          "$env:GITHUB_SHA`n$(rustc --version)" | Set-Content out/BUILD.txt -Encoding utf8
+          Get-FileHash out/target/release/*.exe | Format-Table -AutoSize Hash, Path
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digkiwi-windows
+          path: out
+          if-no-files-found: error
+          retention-days: 7
       - name: Read a local page from the desktop
         shell: pwsh
         run: node deploy/sample-check.mjs
