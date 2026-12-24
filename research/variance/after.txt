@@ -1,0 +1,4 @@
+10 locks: true sd of the mean 0.167, of the variance 0.139, correlation -0.02; in log chance the mean weighs 0.230, the variance 0.131
+  perfect knowledge, log chance per near tie 0.014 [0.010, 0.018] ; times over a game 2.301 [1.837, 2.972]
+20 locks: true sd of the mean 0.169, of the variance 0.144, correlation -0.01; in log chance the mean weighs 0.233, the variance 0.136
+  perfect knowledge, log chance per near tie 0.015 [0.010, 0.020] ; times over a game 2.403 [1.849, 3.231]
