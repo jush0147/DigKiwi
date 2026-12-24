@@ -9,6 +9,6 @@ print(len(keys), 'games, failed', (Y >= 999).sum(0)); ok = (Y < 999).all(1); X, 
 rng = np.random.default_rng(1); B = np.array([np.linalg.lstsq(X[i], Y[i], rcond=None)[0] for i in rng.integers(0, len(X), (2000, len(X)))])
 b = np.linalg.lstsq(X, Y, rcond=None)[0]
 q = lambda v: '[%+.3f, %+.3f]' % tuple(np.percentile(v, [2.5, 97.5]))
-for m, n in enumerate(['real', 'uncover', 'placebo', 'unwall'][:Y.shape[1]]):
+for m, n in enumerate(['real', 'uncover', 'placebo', 'unwall', 'moved'][:Y.shape[1]]):
     print(f'{n:8} mean {Y[:, m].mean():.2f}', *(f'{t} {b[i, m]:+.3f} {q(B[:, i, m])}' for i, t in ((1, 'd=1'), (2, 'd=2'), (3, 'aba'))))
     if m: print(f'         real minus this: d=1 {b[1, 0] - b[1, m]:+.3f} {q(B[:, 1, 0] - B[:, 1, m])}, share removed {1 - b[1, m] / b[1, 0]:.0%} {tuple(np.round(np.percentile(1 - B[:, 1, m] / B[:, 1, 0], [2.5, 97.5]), 2))}; aba {b[3, 0] - b[3, m]:+.3f} {q(B[:, 3, 0] - B[:, 3, m])}')
