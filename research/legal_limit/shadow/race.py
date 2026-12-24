@@ -11,7 +11,7 @@ def read(n):
 def pace(r):
     m=sum(a for a,_ in r.values())/len(r); e=math.sqrt(sum(b*b for _,b in r.values()))/len(r)
     return 100/m, 100/m/m*e
-for base,ns in (('whole-cel4',['whole-sha4','whole-cel2','whole-sha2']),('leaky-DENS',['leaky-SHA4','leaky-CEL2','leaky-SHA2']),('whole-cel4',['whole-cov4']),('whole-cel2',['whole-cov2','whole-sha2']),('whole-cel4',['blind-cov4','blind-sha4']),('whole-cov4',['blind-cov4']),('whole-cel4',['own-sha4','ownblind-sha4']),('whole-sha4',['own-sha4'])):
+for base,ns in (('whole-cel4',['whole-sha4','whole-cel2','whole-sha2']),('leaky-DENS',['leaky-SHA4','leaky-CEL2','leaky-SHA2']),('whole-cel4',['whole-cov4']),('whole-cel2',['whole-cov2','whole-sha2']),('whole-cel4',['blind-cov4','blind-sha4']),('whole-cov4',['blind-cov4']),('whole-cel4',['own-sha4','ownblind-sha4']),('whole-sha4',['own-sha4']),('whole-cel4',['own-cel4'])):
     b=read(base)
     if not b: continue
     p,e=pace(b); print(f'{base:11} seeds {len(b)}  {p:.2f} ± {e:.2f}')

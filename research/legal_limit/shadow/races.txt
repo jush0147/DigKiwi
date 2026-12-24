@@ -54,3 +54,7 @@ ownblind-sha4-61 sm.bin+own-sha4.bin width 16 chance 0 rows/lock 0.27104 se 0.00
 ownblind-sha4-62 sm.bin+own-sha4.bin width 16 chance 0 rows/lock 0.26893 se 0.00127 pieces/100 371.85 se 1.75 resets 0 secs 116
 ownblind-sha4-63 sm.bin+own-sha4.bin width 16 chance 0 rows/lock 0.26871 se 0.00146 pieces/100 372.15 se 2.03 resets 0 secs 125
 ownblind-sha4-64 sm.bin+own-sha4.bin width 16 chance 0 rows/lock 0.26890 se 0.00172 pieces/100 371.89 se 2.37 resets 1 secs 125
+own-cel4-61 sm.bin+own-cel4.bin width 16 chance 0 rows/lock 0.48726 se 0.00058 pieces/100 205.23 se 0.25 resets 0 secs 135
+own-cel4-62 sm.bin+own-cel4.bin width 16 chance 0 rows/lock 0.48572 se 0.00061 pieces/100 205.88 se 0.26 resets 0 secs 132
+own-cel4-63 sm.bin+own-cel4.bin width 16 chance 0 rows/lock 0.48745 se 0.00057 pieces/100 205.15 se 0.24 resets 0 secs 122
+own-cel4-64 sm.bin+own-cel4.bin width 16 chance 0 rows/lock 0.48716 se 0.00056 pieces/100 205.27 se 0.24 resets 0 secs 121
