@@ -564,9 +564,9 @@ test('retained launcher supports changing strategy, fresh counters and explicit 
     assert.equal(commands.filter((c) => c === 'stop').length, 2)
     assert.deepEqual(
       commands.filter((c) => c.action === 'start').map((c) => c.args[c.args.indexOf('--strategy') + 1]),
-      ['wide_v2_48', 'convert'],
+      ['wide_v2_48_net', 'convert'],
     )
-    assert.deepEqual(commands[0].args, ['--one-confirmed-game', '--strategy', 'wide_v2_48', '--pps', '4'])
+    assert.deepEqual(commands[0].args, ['--one-confirmed-game', '--strategy', 'wide_v2_48_net', '--pps', '4'])
     assert.equal(readFileSync(join(dir, 'account.txt'), 'utf8'), 'offline')
   } finally {
     await app.ctx.close()

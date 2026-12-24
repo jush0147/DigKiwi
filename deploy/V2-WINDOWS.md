@@ -1,6 +1,6 @@
 # V2 Wide 與 Convert 的 Windows 驗證
 
-本版從 [658aef18](https://github.com/jush0147/DigKiwi/commit/658aef18) 的 Windows 控制台延伸，發布時預設 **V2 Wide、4 PPS、單局、Bound 關閉**。之後的原始碼改以 [V2 Wide 48](#v2-wide-48) 為預設。原版 Wide 仍用 `wide`，V2 Wide 使用 `wide_v2`，Convert 使用 `convert`。三者分開統計。操作方式見[控制台指南](README.md)。
+本版從 [658aef18](https://github.com/jush0147/DigKiwi/commit/658aef18) 的 Windows 控制台延伸，發布時預設 **V2 Wide、4 PPS、單局、Bound 關閉**。之後的原始碼先改以 [V2 Wide 48](#v2-wide-48) 為預設，現在是 [V2 Wide 48 Net](#v2-wide-48-net)。原版 Wide 仍用 `wide`，V2 Wide 使用 `wide_v2`，Convert 使用 `convert`。三者分開統計。操作方式見[控制台指南](README.md)。
 
 ## 研究依據
 
@@ -50,7 +50,7 @@ Windows x64、Core i5-1135G7、Rust 1.100.1 Release、Node 24.15.0。詳見[離�
 
 ## V2 Wide 48 Net
 
-控制台代號 `wide_v2_48_net`。在 V2 Wide 48 上加自我對弈學來的盤面估值，不是預設。
+控制台代號 `wide_v2_48_net`。在 V2 Wide 48 上加自我對弈學來的盤面估值，目前的預設。
 
 - **強度**：[3,000 組離線配對](https://github.com/jush0147/DigKiwi/issues/113)中，比 V2 Wide 48 平均少 1.09 顆，95% 區間 0.93 至 1.23。
 - **與研究程式一致**：控制台版為了速度改寫過網路和查表。重播其中 96 局，總顆數全部相同。
