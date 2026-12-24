@@ -59,12 +59,14 @@ pub struct Found {
     /// Pieces after taking the luck off.
     pub fair: f32,
     path: Vec<Move>,
+    /// Ordinary rows, Hold, rows dug and rows shown after each lock but the last.
+    pub states: Vec<(u64, u8, usize, usize)>,
     /// Rows charged up to each lock.
     pub paid: Vec<f32>,
     pub boards: u64,
 }
 /// Values of the locks that follow a public position, by the one piece not seen yet.
-struct Eye {
+pub struct Eye {
     p: Planner,
     roots: Vec<Root>,
     plans: Vec<[f32; 7]>,
@@ -77,7 +79,7 @@ struct Eye {
     cap: f32,
 }
 impl Eye {
-    fn new(width: usize) -> Self {
+    pub fn new(width: usize) -> Self {
         Self { p: Planner::new(width, 0), roots: vec![], plans: vec![], ends: vec![], tips: Default::default(), many: [0.; 7], soft: [0.; 2], cap: 0. }
     }
     /// `q` is Hold, Current, then the known pieces. `last` means no garbage is still hidden.
@@ -475,7 +477,7 @@ impl Planner {
             }
         }
         for &(v, a, hand, dig) in top.iter().filter(|x| x.0 < f32::MAX) {
-            let v = v + net.extra(a, hand, bag, &rest[dig..]);
+            let v = v + self.recall(net, a, hand, bag, &rest[dig..]);
             if v < best.0 {
                 best = (v, Leaf::new(a, hand, bag, &rest[dig..]))
             }
@@ -497,11 +499,14 @@ impl Tape {
 }
 /// The cheapest penalized game found.
 pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
+    search_with(net, tape, k, &mut Eye::new(k.eye.max(1)), None)
+}
+/// `eye` sets the prices. With `rank`, that one ranks the boards instead.
+pub fn search_with(net: &Net, tape: &Tape, k: &Knobs, eye: &mut Eye, mut rank: Option<&mut Eye>) -> Option<Found> {
     let total = tape.holes.len();
-    let mut eye = Eye::new(k.eye.max(1));
     let stay = Move { pos: 0, rot: 0, piece: 0, swap: false };
     let mut layer = vec![At { cap: 0, hand: tape.pieces[0], digs: 0, seen: total.min(9) as u8, paid: 0., score: 0., from: 0, mv: stay }];
-    let mut trail: Vec<Vec<(u32, Move, f32)>> = vec![];
+    let mut trail: Vec<Vec<(u32, Move, f32, (u64, u8, usize, usize))>> = vec![];
     let mut best: Option<(f32, usize, u32, Move)> = None;
     let mut boards = 0;
     let mut plans: Vec<Vec<(f32, Root)>> = vec![];
@@ -521,6 +526,7 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
                 // The first bag has no other last piece, so the opening shows no luck.
                 let mut six = vec![x.hand];
                 six.extend(&q[..5]);
+                let eye = match &mut rank { Some(r) => &mut **r, None => &mut *eye };
                 eye.look(net, k, 0, x.cap, &six, 1 << q[5], holes, last);
                 kids = eye.kids(q[5]);
             } else {
@@ -592,13 +598,17 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
             plans.clear();
             for y in &mut next {
                 let before = layer[y.from as usize].seen as usize;
-                let (luck, got) = eye.price(net, k, tape, t + 1, (y.cap, y.hand, y.digs as usize, y.seen as usize), before);
+                let at = (y.cap, y.hand, y.digs as usize, y.seen as usize);
+                let (luck, mut got) = eye.price(net, k, tape, t + 1, at, before);
                 y.paid += k.fee[0] * luck[0] + k.fee[1] * luck[1];
+                if let Some(r) = &mut rank {
+                    got = r.view(net, k, tape, t + 1, at)
+                }
                 y.score = (t + 1) as f32 * k.pace + y.paid - y.digs as f32 + k.trust * got;
-                plans.push(eye.kids(tape.pieces[t + 7]));
+                plans.push(match &rank { Some(r) => r.kids(tape.pieces[t + 7]), None => eye.kids(tape.pieces[t + 7]) });
             }
         }
-        trail.push(next.iter().map(|x| (x.from, x.mv, x.paid)).collect());
+        trail.push(next.iter().map(|x| (x.from, x.mv, x.paid, (x.cap, x.hand, x.digs as usize, x.seen as usize))).collect());
         layer = next;
         if layer.is_empty() {
             break;
@@ -607,15 +617,18 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
     let (cost, locks, mut at, mv) = best?;
     let mut path = vec![mv];
     let mut paid = vec![];
+    let mut states = vec![];
     for row in trail[..locks - 1].iter().rev() {
-        let (from, mv, sum) = row[at as usize];
+        let (from, mv, sum, state) = row[at as usize];
+        states.push(state);
         path.push(mv);
         paid.push(sum);
         at = from;
     }
     path.reverse();
     paid.reverse();
-    Some(Found { locks, fair: cost / k.pace, path, paid, boards })
+    states.reverse();
+    Some(Found { locks, fair: cost / k.pace, path, states, paid, boards })
 }
 
 impl Found {
@@ -945,4 +958,181 @@ pub fn noise(net: &Net, seed: u64, boards: usize, futures: usize, locks: usize, 
         race.lock(&roots[0])
     }
     out
+}
+
+/// Slots of the memory for the second part of a net, a power of two.
+const SLOTS: usize = 1 << 25;
+thread_local! {
+    static KEPT: std::cell::RefCell<Vec<[u64; 2]>> = std::cell::RefCell::new(vec![]);
+}
+impl Planner {
+    /// `Net::extra`, kept from earlier looks. One thread may only ever ask one net.
+    fn recall(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
+        let mut far = bag as u64;
+        for i in 0..4 {
+            far = far << 4 | h.get(i).filter(|x| **x != 0).map_or(10, |x| x.trailing_zeros() as u64)
+        }
+        let near = a << 3 | hand as u64;
+        let i = ((near ^ far.wrapping_mul(0x9fb21c651e98df25)).wrapping_mul(0xd1342543de82ef95) >> 24) as usize % SLOTS;
+        KEPT.with(|kept| {
+            let kept = &mut *kept.borrow_mut();
+            if kept.is_empty() {
+                // No board has sixty filled cells, so this key never occurs.
+                kept.resize(SLOTS, [u64::MAX; 2])
+            }
+            let [x, y] = kept[i];
+            if x == near && y >> 32 == far {
+                return f32::from_bits(y as u32);
+            }
+            let v = net.extra(a, hand, bag, h);
+            kept[i] = [near, far << 32 | v.to_bits() as u64];
+            v
+        })
+    }
+}
+/// The lookup values of `flux.txt`, in thousandths of a row.
+pub type Table = [i16; SIZE];
+pub const ENTRIES: usize = SIZE;
+impl Eye {
+    /// A judge that uses these lookup values.
+    pub fn with(width: usize, table: &Table) -> Self {
+        let mut eye = Self::new(width);
+        eye.set(table);
+        eye
+    }
+    pub fn set(&mut self, table: &Table) {
+        self.p.geom.weights = *table
+    }
+    pub fn table(&self) -> Table {
+        self.p.geom.weights
+    }
+    /// Cost to go of a public position whose last piece is out, without any price.
+    fn view(&mut self, net: &Net, k: &Knobs, tape: &Tape, t: usize, (cap, hand, d, now): (u64, u8, usize, usize)) -> f32 {
+        let mut six = vec![hand];
+        six.extend(&tape.pieces[t + 1..t + 6]);
+        let bag = tape.bag(t + 6);
+        self.look(net, k, (t as u64 + 1).wrapping_mul(0xd1342543de82ef95), cap, &six, bag, &tape.holes[d..now], now == tape.holes.len());
+        self.read(bag).0[tape.pieces[t + 6] as usize]
+    }
+    /// Pieces of a path under the prices of this judge.
+    pub fn fair(&mut self, net: &Net, k: &Knobs, tape: &Tape, x: &Found) -> f32 {
+        let mut before = tape.holes.len().min(9);
+        let mut paid = 0.;
+        for (t, &at) in x.states.iter().enumerate() {
+            let luck = self.price(net, k, tape, t + 1, at, before).0;
+            paid += k.fee[0] * luck[0] + k.fee[1] * luck[1];
+            before = at.3
+        }
+        x.locks as f32 + paid / k.pace
+    }
+    /// Values of the last look for every unseen piece and the leaf behind each.
+    fn leaves(&self, bag: u8) -> Vec<(f32, Option<Leaf>)> {
+        let mut out: Vec<(f32, Option<Leaf>)> = (0..7).filter(|p| bag >> p & 1 != 0).map(|p| {
+            let best = self.plans.iter().map(|x| x[p]).fold(20., f32::min);
+            let (v, leaf) = self.tips[p];
+            (best, if v <= best { Some(leaf) } else { None })
+        }).collect();
+        clip(self.cap, &mut out);
+        out
+    }
+    /// Pieces of a path as `fair` gives them, and their slope in every lookup value.
+    /// Only for a judge that averages one piece.
+    pub fn slope(&mut self, net: &Net, k: &Knobs, tape: &Tape, x: &Found, grad: &mut [f64]) -> f32 {
+        assert!(k.worlds == 0 && k.ahead <= 1 && k.soft == [0.; 2] && k.fee == [1.; 2]);
+        let total = tape.holes.len();
+        let mut before = total.min(9);
+        let mut paid = 0f64;
+        let mut put = |value: f32, leaf: &Option<Leaf>, w: f32| {
+            paid += (w * value) as f64;
+            if let Some(l) = leaf {
+                features(l.cap, l.hand, &l.holes, |i| grad[i] += (w / k.pace / 1000.) as f64);
+            }
+        };
+        for (t, &(cap, hand, d, now)) in x.states.iter().enumerate() {
+            let t = t + 1;
+            let mut six = vec![hand];
+            six.extend(&tape.pieces[t + 1..t + 6]);
+            let bag = tape.bag(t + 6);
+            let n = bag.count_ones() as f32;
+            for j in before..now {
+                if j - d >= k.deep {
+                    break;
+                }
+                let mut h = tape.holes[d..=j].to_vec();
+                let real = tape.holes[j].trailing_zeros() as usize;
+                let w = odds(tape.holes[j - 1]);
+                // Outcome by outcome: its mean, then what that mean is made of.
+                let mut all: Vec<(f32, Option<usize>)> = vec![];
+                let mut parts = vec![];
+                let cols: Vec<usize> = (0..10).filter(|&c| w[c] > 0.).collect();
+                for &c in &cols {
+                    h[j - d] = 1 << c;
+                    self.look(net, k, 0, cap, &six, bag, &h, j + 1 == total);
+                    let v = self.leaves(bag);
+                    all.push((v.iter().map(|x| x.0).sum::<f32>() / n, Some(all.len())));
+                    parts.push(v)
+                }
+                let raw: Vec<f32> = all.iter().map(|x| x.0).collect();
+                clip(k.cap, &mut all);
+                for (&c, (v, from)) in cols.iter().zip(&all) {
+                    let g = w[c] - (c == real) as u8 as f32;
+                    let from = from.unwrap();
+                    put(v - raw[from], &None, g);
+                    for (y, leaf) in &parts[from] {
+                        put(*y, leaf, g / n)
+                    }
+                }
+            }
+            self.look(net, k, 0, cap, &six, bag, &tape.holes[d..now], now == total);
+            let real = tape.pieces[t + 6] as usize;
+            for (p, (v, leaf)) in (0..7).filter(|p| bag >> p & 1 != 0).zip(self.leaves(bag)) {
+                put(v, &leaf, 1. / n - (p == real) as u8 as f32)
+            }
+            before = now
+        }
+        x.locks as f32 + paid as f32 / k.pace
+    }
+    /// The largest mean, over all outcomes with their chances, of the price of any one reveal
+    /// on the path. It must be zero up to rounding.
+    pub fn bias(&mut self, net: &Net, k: &Knobs, tape: &Tape, x: &Found) -> f32 {
+        let mut before = tape.holes.len().min(9);
+        let mut worst = 0f32;
+        for (t, &at) in x.states.iter().enumerate() {
+            let t = t + 1;
+            let bag = tape.bag(t + 6);
+            let mut other = Tape { pieces: tape.pieces.clone(), holes: tape.holes.clone() };
+            let mut sum = 0.;
+            for p in (0..7u8).filter(|p| bag >> p & 1 != 0) {
+                other.pieces[t + 6] = p;
+                sum += self.price(net, k, &other, t, at, before).0[0] / bag.count_ones() as f32
+            }
+            worst = worst.max(sum.abs());
+            // Only the last new row varies: the ones before it are public by then.
+            if at.3 > before {
+                other.pieces[t + 6] = tape.pieces[t + 6];
+                let w = odds(tape.holes[at.3 - 2]);
+                let mut sum = 0.;
+                for c in (0..10).filter(|&c| w[c] > 0.) {
+                    other.holes[at.3 - 1] = 1 << c;
+                    sum += w[c] * self.price(net, k, &other, t, at, at.3 - 1).0[1]
+                }
+                worst = worst.max(sum.abs())
+            }
+            before = at.3
+        }
+        worst
+    }
+}
+/// Keeps values within `cap` rows of their median. What a clipped one is made of is then the median's.
+fn clip<T: Clone>(cap: f32, v: &mut [(f32, T)]) {
+    if cap > 0. {
+        let mut o: Vec<usize> = (0..v.len()).collect();
+        o.sort_by(|&a, &b| v[a].0.total_cmp(&v[b].0));
+        let mid = v[o[(o.len() - 1) / 2]].clone();
+        for x in v {
+            if (x.0 - mid.0).abs() > cap {
+                *x = (mid.0 + cap * (x.0 - mid.0).signum(), mid.1.clone())
+            }
+        }
+    }
 }
