@@ -1,0 +1,4 @@
+<= 161: plain 1.55e-06, narrow 4.24e-06, largest share 20% and 43%, R 2.74 [1.17, 6.09], R/S 1.52 [0.65, 3.33]
+<= 160: plain 5.35e-07, narrow 1.03e-06, largest share 18% and 6%, R 1.92 [1.31, 3.10], R/S 0.77 [0.52, 1.21]
+<= 159: plain 1.87e-07, narrow 2.66e-07, largest share 22% and 11%, R 1.42 [0.78, 3.60], R/S 0.58 [0.35, 1.00]
+<= 161 without the largest narrow group: plain 1.55e-06, narrow 2.46e-06, largest share 20% and 6%, R 1.59 [1.06, 2.56], R/S 0.88 [0.60, 1.39]
