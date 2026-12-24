@@ -1,0 +1,21 @@
+--- -	2026-12-24 20:42:44.908213402 +0000
++++ orig/blockfish-engine/src/ai/flux/kite.rs	2026-12-24 20:11:37.203996555 +0000
+@@ -422,7 +422,7 @@
+         for x in &prefix {
+             available |= x.roots
+         }
+-        let mut rng = 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (rem as u64);
++        let mut rng = dice() ^ 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (rem as u64);
+         #[cfg(feature = "pivotal-study")]
+         if rem > 18
+             && !prefix.is_empty()
+@@ -778,3 +778,9 @@
+         101. - rem as f64 - cost as f64 / 1000. - 0.53 * (q.len() as f64 - 7.)
+     }
+ }
++
++/// Refutation study only: XORed into the sampling state, 0 when unset.
++fn dice() -> u64 {
++    static S: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
++    *S.get_or_init(|| std::env::var("SALT").map_or(0, |x| x.parse().unwrap()))
++}

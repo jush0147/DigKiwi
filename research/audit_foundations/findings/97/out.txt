@@ -1,0 +1,39 @@
+games 1600 top outs per dice [0 1 0 0 0]
+repeat 0 identical True 12 games
+repeat first identical True 12 games
+mean per dice (last is the original) [185.97 187.12 186.1  185.81 186.42] sd [5.75 8.3  5.92 5.84 5.53]
+  minus original [-0.46  0.69 -0.32 -0.62] se [0.43 0.53 0.38 0.38]
+same piece count across dice 0.089
+PRIMARY four new dice: 79 blocks, 4 dice
+  world total R                   23.3% [17.6%, 30.1%]
+  holes H                         11.6% [4.6%, 17.4%]
+  pieces P                         2.5% [-4.4%, 9.3%]
+  pairing M=R-H-P                  9.2% [0.8%, 20.7%]
+  R-5.06% published               18.2% [12.6%, 25.0%]
+  as published 1-H-P, same dice   82.4% [71.9%, 96.5%]
+  dice 1-R                        76.7% [69.9%, 82.4%]
+  double difference: pairing that repeats 11.3%, all pairing 88.5%
+with the original: 79 blocks, 5 dice
+  world total R                   23.4% [17.9%, 29.8%]
+  holes H                          8.7% [3.6%, 13.4%]
+  pieces P                         6.6% [-0.5%, 13.7%]
+  pairing M=R-H-P                  8.0% [0.9%, 17.0%]
+  R-5.06% published               18.3% [12.8%, 24.7%]
+  as published 1-H-P, same dice   80.7% [71.6%, 93.3%]
+  dice 1-R                        76.6% [70.2%, 82.1%]
+capped at 220, all blocks: 80 blocks, 4 dice
+  world total R                   25.4% [19.1%, 31.7%]
+  holes H                          9.7% [1.8%, 17.0%]
+  pieces P                         2.1% [-5.3%, 9.6%]
+  pairing M=R-H-P                 13.7% [3.9%, 24.6%]
+  R-5.06% published               20.4% [14.1%, 26.6%]
+  as published 1-H-P, same dice   84.2% [72.2%, 97.7%]
+  dice 1-R                        74.6% [68.3%, 80.9%]
+success is 185 or fewer: 80 blocks, 4 dice
+  world total R                   24.4% [18.6%, 30.1%]
+  holes H                          4.8% [-1.9%, 11.4%]
+  pieces P                         1.9% [-4.9%, 8.6%]
+  pairing M=R-H-P                 17.6% [7.7%, 28.2%]
+  R-5.06% published               19.3% [13.6%, 25.0%]
+  as published 1-H-P, same dice   89.5% [77.9%, 102.9%]
+  dice 1-R                        75.6% [69.9%, 81.4%]
