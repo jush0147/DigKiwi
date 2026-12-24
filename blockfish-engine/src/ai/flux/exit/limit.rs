@@ -75,12 +75,15 @@ struct Eye {
     many: [f32; 7],
     /// Rows of garbage still to come: imagined futures end there. Zero for an endless race.
     left: usize,
+    /// Whether sampled futures keep the first locks they crowd out, and how many those were.
+    fill: bool,
+    gone: [u64; 2],
     soft: [f32; 2],
     cap: f32,
 }
 impl Eye {
     fn new(width: usize) -> Self {
-        Self { p: Planner::new(width, 0), roots: vec![], plans: vec![], ends: vec![], tips: Default::default(), many: [0.; 7], soft: [0.; 2], cap: 0., left: 0 }
+        Self { p: Planner::new(width, 0), roots: vec![], plans: vec![], ends: vec![], tips: Default::default(), many: [0.; 7], soft: [0.; 2], cap: 0., left: 0, fill: false, gone: [0; 2] }
     }
     /// `q` is Hold, Current, then the known pieces. `last` means no garbage is still hidden.
     fn look(&mut self, net: &Net, k: &Knobs, dice: u64, cap: u64, q: &[u8], bag: u8, holes: &[u64], last: bool) {
@@ -192,6 +195,15 @@ impl Eye {
             return;
         }
         let known = self.plans.clone();
+        let mut base = vec![20f32; known.len()];
+        for x in &self.ends {
+            let mut r = x.roots;
+            while r != 0 {
+                let slot = &mut base[r.trailing_zeros() as usize];
+                r &= r - 1;
+                *slot = slot.min(x.cost)
+            }
+        }
         let mut sum = vec![[0f32; 7]; self.plans.len()];
         for w in 0..k.worlds {
             // Seven futures share a shuffle and rotate it, so each piece leads equally often.
@@ -267,6 +279,19 @@ impl Eye {
                 }
                 self.p.layer = line;
                 self.p.next = next;
+            }
+            if self.fill {
+                // A first lock whose boards were all crowded out of this future keeps what it was worth
+                // when the known pieces ran out. Otherwise having many good locks would look bad.
+                for (p, b) in plans.iter_mut().zip(&base).filter(|x| *x.1 < 20.) {
+                    for c in (0..7).filter(|c| bag >> c & 1 != 0) {
+                        self.gone[1] += 1;
+                        if p[c] >= 20. {
+                            self.gone[0] += 1;
+                            p[c] = *b
+                        }
+                    }
+                }
             }
             for (a, b) in sum.iter_mut().zip(&plans) {
                 for (a, b) in a.iter_mut().zip(b) {
@@ -641,6 +666,7 @@ pub fn glimpse(net: &Net, tape: &Tape, ahead: usize, deep: usize, k: &Knobs, nes
     let total = tape.holes.len();
     let forgets = std::env::var("NOBAG").is_ok();
     let mut eye = Eye::new(k.eye);
+    eye.fill = std::env::var("FILL").is_ok();
     let (mut cap, mut hand, mut dug, mut shown) = (0u64, tape.pieces[0], 0usize, total.min(9));
     let mut path: Vec<Move> = vec![];
     while dug < total && path.len() + ahead + 8 < tape.pieces.len() {
@@ -688,6 +714,9 @@ pub fn glimpse(net: &Net, tape: &Tape, ahead: usize, deep: usize, k: &Knobs, nes
         } else if !r.lines {
             shown = (dug + 9).min(total)
         }
+    }
+    if eye.fill {
+        eprintln!("crowded out: {} of {}", eye.gone[0], eye.gone[1])
     }
     (dug == total).then(|| Found { locks: path.len(), fair: path.len() as f32, path, paid: vec![], boards: 0 })
 }
