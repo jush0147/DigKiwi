@@ -355,6 +355,11 @@ impl Engine {
         }
     }
 
+    /// For study only: keep the credits of every future of the last decision.
+    pub fn log(&mut self) -> &mut Option<crate::ai::kite::Log> {
+        &mut self.pilot.as_mut().unwrap().log
+    }
+
     /// Scores boards with the learned correction of study #113 on top. Only for
     /// strategies that vote over sampled futures.
     pub fn learn(&mut self) {

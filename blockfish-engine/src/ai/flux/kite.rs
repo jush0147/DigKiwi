@@ -229,6 +229,15 @@ impl Scratch {
     }
 }
 
+/// One decision: the locks as (index, bonus), and the credits of each future as (index, credit).
+#[derive(Default)]
+pub struct Log {
+    pub locks: Vec<(u8, i64)>,
+    pub credits: Vec<Vec<(u8, i32)>>,
+    pub deadline: bool,
+    pub shared: std::time::Duration,
+    pub sampled: std::time::Duration,
+}
 /// The policy only sees a snapshot, a public context and the lock count.
 /// All state retained between calls is scratch space or read-only geometry.
 pub struct Pilot {
@@ -239,6 +248,8 @@ pub struct Pilot {
     crew: Vec<Scratch>,
     /// Times as many sampled futures as the strategy asks for.
     times: usize,
+    /// For study only: what every sampled future credits to every first lock, and the bonus of the lock.
+    pub(crate) log: Option<Log>,
     tilted: bool,
     #[cfg(feature = "slack-study")]
     study: Option<Strategy>,
@@ -263,6 +274,7 @@ impl Pilot {
             work: Scratch::new(),
             crew: vec![],
             times: 1,
+            log: None,
         }
     }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
@@ -341,6 +353,7 @@ impl Pilot {
         ctx: GameContext,
         locks: usize,
     ) -> Option<(FastPlace, Vec<Input>, i32, usize)> {
+        let clock = std::time::Instant::now();
         let g = ctx.garbage_rows? as usize;
         let rem = ctx.remaining_garbage? as usize;
         let b = FastBoard::from_basic_matrix(&s.matrix, g as u16);
@@ -493,6 +506,9 @@ impl Pilot {
                 &holes,
                 rng,
             );
+        }
+        if let Some(log) = &mut self.log {
+            *log = Log { shared: clock.elapsed(), ..Default::default() }
         }
         let mut samples = 0;
         let mut finishes = [0i64; 128];
@@ -661,6 +677,9 @@ impl Pilot {
                 let success = target && top == GOAL;
                 has_success |= success;
                 let mut seen = 0u128;
+                if let Some(log) = &mut self.log {
+                    log.credits.push(vec![])
+                }
                 for (cost, roots) in moves {
                     let credit = MARGIN - (cost - top);
                     let mut fresh = roots & !seen;
@@ -668,6 +687,9 @@ impl Pilot {
                         let idx = fresh.trailing_zeros() as usize;
                         fresh &= fresh - 1;
                         scores[idx] += weight * i64::from(credit);
+                        if let Some(log) = &mut self.log {
+                            log.credits.last_mut().unwrap().push((idx as u8, credit))
+                        }
                         if success {
                             finishes[idx] += 1
                         }
@@ -675,6 +697,10 @@ impl Pilot {
                     seen |= roots;
                 }
             }
+        }
+        if let Some(log) = &mut self.log {
+            log.deadline = has_success;
+            log.sampled = clock.elapsed() - log.shared;
         }
         let mut order = Vec::new();
         let mut seen = 0;
@@ -685,6 +711,9 @@ impl Pilot {
                 fresh &= fresh - 1;
                 let bonus = (i64::from(MARGIN) - (x.cost - prefix[0].cost) as i64).max(0);
                 // A deadline hit takes precedence over every tie-break.
+                if let Some(log) = &mut self.log {
+                    log.locks.push((idx as u8, bonus))
+                }
                 let score = scores[idx] * 100 + bonus * (1 + samples * PRIOR);
                 let wins = if has_success { finishes[idx] } else { 0 };
                 order.push(((wins, score), idx));
