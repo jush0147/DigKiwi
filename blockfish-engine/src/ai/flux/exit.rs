@@ -389,6 +389,9 @@ pub struct Planner {
     /// After every lock but the last, the second part of a net ranks this many times `width` boards
     /// again. Zero leaves the ranking to the tables. NEAR sets it.
     pub near: usize,
+    /// The tables and the hand-made score see no more of a board than the second part of the net.
+    /// BLIND=1 sets it.
+    pub blind: bool,
     ends: Vec<(Pos, u8)>,
     /// First locks of the last averaged search, cheapest first. Diagnostics only.
     ranked: Vec<(f32, Move)>,
@@ -401,7 +404,7 @@ impl Planner {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
         let near = std::env::var("NEAR").map_or(0, |x| x.parse().unwrap());
-        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, ends: vec![], ranked: vec![], told: [0.; 7] }
+        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, blind: std::env::var("BLIND").map_or(false, |x| x == "1"), ends: vec![], ranked: vec![], told: [0.; 7] }
     }
     /// In rows: a board's cost under Flux plus the learned correction.
     fn value(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -409,6 +412,10 @@ impl Planner {
         for (x, y) in pad.iter_mut().zip(h) {
             *x = *y
         }
+        let a = match &net.dense {
+            Some(d) if self.blind => d.face(a),
+            _ => a,
+        };
         let base = predict(a, hand, &pad, &self.geom.weights)
             + 50 * (a >> 30).count_ones() as i32
             + 5 * a.count_ones() as i32;

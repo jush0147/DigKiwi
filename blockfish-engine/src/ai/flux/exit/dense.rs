@@ -60,14 +60,9 @@ impl Dense {
             self.pass(x, y, a, hand, bag, h)
         })
     }
-    /// The inputs that are on.
+    /// The board as the net sees it. Boards that look alike to it give the same one.
     #[inline(always)]
-    fn read_bits(&self, a: u64, hand: u8, bag: u8, h: &[u64], on: &mut [usize; 80]) -> usize {
-        let mut n = 0;
-        let mut put = |i: usize| {
-            on[n] = i;
-            n += 1
-        };
+    pub(super) fn face(&self, a: u64) -> u64 {
         let mut left = a;
         if self.heights {
             for k in [10, 20, 40] {
@@ -81,6 +76,17 @@ impl Dense {
                 left &= !(under & 1023)
             }
         }
+        left
+    }
+    /// The inputs that are on.
+    #[inline(always)]
+    fn read_bits(&self, a: u64, hand: u8, bag: u8, h: &[u64], on: &mut [usize; 80]) -> usize {
+        let mut n = 0;
+        let mut put = |i: usize| {
+            on[n] = i;
+            n += 1
+        };
+        let mut left = self.face(a);
         while left != 0 {
             put(left.trailing_zeros() as usize);
             left &= left - 1
