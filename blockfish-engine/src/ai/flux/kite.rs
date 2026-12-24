@@ -51,11 +51,11 @@ struct World {
 }
 /// Searches every world and keeps their order. The number of helpers changes
 /// the time a decision takes, never the decision.
-fn spread<R: Send>(
+fn spread<T: Sync, R: Send>(
     work: &mut Scratch,
     crew: &mut [Scratch],
-    worlds: &[World],
-    search: impl Fn(&mut Scratch, &World) -> R + Sync,
+    worlds: &[T],
+    search: impl Fn(&mut Scratch, &T) -> R + Sync,
 ) -> Vec<R> {
     if crew.is_empty() {
         return worlds.iter().map(|x| search(work, x)).collect();
@@ -156,9 +156,8 @@ impl Scratch {
                                     if cost > bound.saturating_add(1000) {
                                         continue;
                                     }
-                                    let fade = ((rem - dd) as f32 / 10.).min(1.);
-                                    let v = leaf.value(cap, hand, self.bag, &h[dd..dd + 4]);
-                                    cost + (1000. * fade * v) as i32
+                                    let fade_milli = ((rem - dd).min(10) as i64) * 100;
+                                    cost + leaf.value_milli(cap, hand, self.bag, &h[dd..dd + 4], fade_milli)
                                 }
                                 None => cost,
                             }
@@ -188,7 +187,7 @@ impl Scratch {
                             cost,
                             roots,
                         });
-                        if self.buf.len() >= w * 4 && depth != 1 {
+                        if self.buf.len() >= w * 2 + w / 2 && depth != 1 {
                             self.buf.select_nth_unstable_by_key(w * 2, |x| x.cost);
                             bound = self.buf[w * 2].cost;
                             self.buf.truncate(w * 2);
@@ -197,6 +196,10 @@ impl Scratch {
                 }
             }
         }
+        self.dedup_into(dst, w);
+    }
+
+    fn dedup_into(&mut self, dst: &mut Vec<Item>, w: usize) {
         self.buf.sort_unstable_by_key(|x| x.cost);
         dst.clear();
         // Retain the union of first moves reaching the same position.
@@ -447,20 +450,64 @@ impl Pilot {
         let mut tmp = vec![];
         self.work.nodes = 0;
         for depth in 1..=shared {
-            self.work.layer(
-                &self.flux,
-                &prefix,
-                &mut tmp,
-                &holes,
-                q[depth],
-                rem,
-                depth,
-                w,
-                &mut first,
-                s.hold.is_some(),
-                depth == shared,
-            );
-            std::mem::swap(&mut prefix, &mut tmp);
+            if depth == 1 || prefix.len() < 128 {
+                self.work.layer(
+                    &self.flux,
+                    &prefix,
+                    &mut tmp,
+                    &holes,
+                    q[depth],
+                    rem,
+                    depth,
+                    w,
+                    &mut first,
+                    s.hold.is_some(),
+                    depth == shared,
+                );
+                std::mem::swap(&mut prefix, &mut tmp);
+            } else {
+                // Fixed 4-bucket round-robin parallel expansion (balances cost-sorted parents;
+                // 100% identical for threads = 1, 3, 4, 8).
+                let mut buckets: [Vec<Item>; 4] = Default::default();
+                let cap_b = (prefix.len() + 3) / 4;
+                for b in &mut buckets {
+                    b.reserve(cap_b);
+                }
+                for (idx, &item) in prefix.iter().enumerate() {
+                    buckets[idx & 3].push(item);
+                }
+                let flux = &self.flux;
+                let held = s.hold.is_some();
+                let final_layer = depth == shared;
+                let c = q[depth];
+                let parts = spread(&mut self.work, &mut self.crew, &buckets, |work, chunk| {
+                    work.bag = mask;
+                    let mut out = Vec::new();
+                    work.layer(
+                        flux,
+                        chunk,
+                        &mut out,
+                        &holes,
+                        c,
+                        rem,
+                        depth,
+                        w,
+                        &mut vec![],
+                        held,
+                        final_layer,
+                    );
+                    out
+                });
+                for other in &mut self.crew {
+                    self.work.nodes += std::mem::take(&mut other.nodes);
+                }
+                self.work.buf.clear();
+                for part in parts {
+                    self.work.buf.extend_from_slice(&part);
+                }
+                self.work.dedup_into(&mut tmp, w);
+                std::mem::swap(&mut prefix, &mut tmp);
+            }
             if prefix.first()?.cost == GOAL {
                 break;
             }
@@ -542,6 +589,11 @@ impl Pilot {
             let flux = &self.flux;
             #[cfg(feature = "tail-study")]
             let study = self.study;
+            #[cfg(feature = "tail-study")]
+            let tilted_world = self.tilted
+                || (rem > 18 && matches!(self.study, Some(Strategy::Crest | Strategy::Surge)));
+            #[cfg(not(feature = "tail-study"))]
+            let tilted_world = self.tilted;
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
@@ -592,16 +644,20 @@ impl Pilot {
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
                     layer.truncate(FINAL);
-                    let boards: Vec<_> = layer
-                        .iter()
-                        .map(|x| (x.cap, x.hand, &world.holes[x.d as usize..x.d as usize + 4]))
-                        .collect();
-                    net.values(&mut work.room, &boards, work.bag, |i, v| {
-                        let x = &mut layer[i];
-                        let fade = ((rem - x.d as usize) as f32 / 10.).min(1.);
-                        x.cost += (1000. * fade * v) as i32
-                    });
-                    layer.sort_unstable_by_key(|x| x.cost)
+                    let r0 = layer[0].roots;
+                    let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
+                    if !same_roots {
+                        let boards: Vec<_> = layer
+                            .iter()
+                            .map(|x| (x.cap, x.hand, &world.holes[x.d as usize..x.d as usize + 4]))
+                            .collect();
+                        net.values(&mut work.room, &boards, work.bag, |i, v| {
+                            let x = &mut layer[i];
+                            let fade = ((rem - x.d as usize) as f32 / 10.).min(1.);
+                            x.cost += (1000. * fade * v) as i32
+                        });
+                        layer.sort_unstable_by_key(|x| x.cost);
+                    }
                 }
                 let best = layer[0].cost;
                 let near = layer
