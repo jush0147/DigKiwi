@@ -639,6 +639,7 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
 /// lock has to be the same whatever comes later.
 pub fn glimpse(net: &Net, tape: &Tape, ahead: usize, deep: usize, k: &Knobs, nest: usize) -> Option<Found> {
     let total = tape.holes.len();
+    let forgets = std::env::var("NOBAG").is_ok();
     let mut eye = Eye::new(k.eye);
     let (mut cap, mut hand, mut dug, mut shown) = (0u64, tape.pieces[0], 0usize, total.min(9));
     let mut path: Vec<Move> = vec![];
@@ -647,7 +648,8 @@ pub fn glimpse(net: &Net, tape: &Tape, ahead: usize, deep: usize, k: &Knobs, nes
         let seen = shown.max(dug + deep).min(total);
         let mut q = vec![hand];
         q.extend(&tape.pieces[t + 1..t + 1 + ahead]);
-        let bag = tape.bag(t + 1 + ahead);
+        // NOBAG=1: a player that never heard of the seven-bag, for comparison.
+        let bag = if forgets { 127 } else { tape.bag(t + 1 + ahead) };
         eye.left = total - dug;
         let dice = (t as u64 + 1).wrapping_mul(0xd1342543de82ef95);
         eye.look(net, k, dice, cap, &q, bag, &tape.holes[dug..seen], seen == total);
