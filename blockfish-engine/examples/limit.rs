@@ -7,6 +7,8 @@
 //! them, BOARDS for each seed, one thread each. What the second part should say on top of BASE.)
 //! limit NET says LOG   (writes LOG.says, the value of every board)
 //! limit NET ask LOG QUESTIONS PIECES WIDTH   (writes LOG.PIECES: the best plan with that many pieces known, four threads)
+//! limit NET chain LOG   (writes LOG.chain: four likely locks from every board)
+//! limit NET bring LOG QUESTIONS PIECES   (writes LOG.bring: the pieces and nine holes of ask)
 //! limit NET noise BOARDS FUTURES LOCKS WIDTH CANDIDATES < seeds
 //! Error of the board value after looking 0, 2 and 4 pieces past the Next-5: two independent
 //! readings each, with later contradictions in full and at 0.7 per reveal.
@@ -18,7 +20,7 @@
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::exit::{
-        limit::{doubts, noise, search, ask, says, shift, teach, Found, Gauge, Knobs, Tape},
+        limit::{doubts, noise, search, ask, bring, chain, says, shift, teach, Found, Gauge, Knobs, Tape},
         Net, Rec,
     },
     decision::{Decision, Engine, Observation, Strategy},
@@ -116,12 +118,31 @@ fn main() {
         }
         return;
     }
-    if a[1] == "says" || a[1] == "ask" {
+    if ["says", "ask", "chain", "bring"].contains(&a[1].as_str()) {
         let v = std::fs::read(&a[2]).unwrap();
         let mut log: Vec<Rec> = Vec::with_capacity(v.len() / 16);
         unsafe {
             std::ptr::copy_nonoverlapping(v.as_ptr(), log.as_mut_ptr() as *mut u8, v.len() / 16 * 16);
             log.set_len(v.len() / 16)
+        }
+        if a[1] == "bring" {
+            std::fs::write(format!("{}.bring", a[2]), bring(&log, a[3].parse().unwrap(), a[4].parse().unwrap())).unwrap();
+            return;
+        }
+        if a[1] == "chain" {
+            let (size, net) = ((log.len() + 3) / 4, &net);
+            let all: Vec<_> = std::thread::scope(|s| {
+                let hs: Vec<_> = log.chunks(size).enumerate().map(|(k, x)| s.spawn(move || chain(net, x, k * size))).collect();
+                hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
+            });
+            let mut out = Vec::with_capacity(all.len() * 24);
+            for (act, v, r) in &all {
+                out.extend(act.to_le_bytes());
+                out.extend(v.to_le_bytes());
+                out.extend(unsafe { std::slice::from_raw_parts(r as *const Rec as *const u8, 16) });
+            }
+            std::fs::write(format!("{}.chain", a[2]), out).unwrap();
+            return;
         }
         if a[1] == "ask" {
             let n = |i: usize| a[i].parse::<usize>().unwrap();

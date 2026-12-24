@@ -1267,3 +1267,78 @@ pub fn ask(net: &Net, recs: &[Rec], from: usize, questions: usize, pieces: usize
         p.plan(net, l.cap, &q, bag, &x.holes, 0.525).map_or(20., |x| x.0)
     }).collect()
 }
+
+/// Four likely locks from every recorded board: what was placed where, and the board, the question and
+/// the value after each. The rank of a lock among all is drawn log-uniformly, so good ones prevail.
+pub fn chain(net: &Net, recs: &[Rec], from: usize) -> Vec<(u32, f32, Rec)> {
+    let p = Planner::new(1, 0);
+    let mut out = Vec::with_capacity(recs.len() * 4);
+    for (i, r) in recs.iter().enumerate() {
+        let l = r.leaf();
+        let mut x = Race::new((from + i) as u64 ^ 0xc4a1_0000_0000);
+        x.holes = l.holes[..l.seen].to_vec();
+        x.garbage(9);
+        let (mut cap, mut hand, mut bag, mut d) = (l.cap, l.hand, l.bag, 0);
+        for _ in 0..4 {
+            let could: Vec<u8> = (0..7).filter(|p| bag >> p & 1 != 0).collect();
+            let c = could[x.roll(could.len() as u32) as usize];
+            bag ^= 1 << c;
+            if bag == 0 {
+                bag = 127
+            }
+            let mut all: Vec<(f32, u64, u8, u32, usize)> = vec![];
+            for (piece, keep, swap) in [(hand, c, true), (c, hand, false)] {
+                if !swap && piece == keep {
+                    continue;
+                }
+                let shape = &p.geom.shapes[piece as usize];
+                for (form, &bits) in shape.forms.iter().zip(shape.landings(cap, x.holes[d]).iter()) {
+                    let mut spots = bits;
+                    while spots != 0 {
+                        let i = spots.trailing_zeros();
+                        spots &= spots - 1;
+                        let dig = i < 10;
+                        let a = sift(if dig { cap | (form.mask >> 10) << i } else { cap | form.mask << (i - 10) });
+                        let e = d + dig as usize;
+                        all.push((p.value(net, a, keep, bag, &x.holes[e..]) - dig as u32 as f32, a, keep, i | (form.rot as u32) << 8 | (piece as u32) << 16 | (dig as u32) << 24, e));
+                    }
+                }
+            }
+            all.sort_unstable_by(|x, y| x.0.total_cmp(&y.0));
+            let u = x.roll(1 << 20) as f32 / (1 << 20) as f32;
+            // A board without room stays as it is, marked by an impossible lock.
+            let act = if let Some(&(_, a, keep, act, e)) = all.get((all.len().max(1) as f32).powf(u) as usize - 1) {
+                (cap, hand, d) = (a, keep, e);
+                act
+            } else {
+                u32::MAX
+            };
+            let leaf = Leaf::new(cap, hand, bag, &x.holes[d..]);
+            let h = &leaf.holes[..leaf.seen];
+            out.push((act, p.value(net, leaf.cap, leaf.hand, leaf.bag, h) + net.extra(leaf.cap, leaf.hand, leaf.bag, h), Rec::new(&leaf, 0.)));
+        }
+    }
+    out
+}
+/// The pieces and the nine holes that `ask` brings with every question.
+pub fn bring(recs: &[Rec], questions: usize, pieces: usize) -> Vec<u8> {
+    recs.iter().enumerate().flat_map(|(i, r)| {
+        let l = r.leaf();
+        let mut x = Race::new((i % questions) as u64 ^ 0x5eed_0000);
+        x.holes = l.holes[..l.seen].to_vec();
+        x.garbage(9);
+        let mut bag = l.bag;
+        let mut q = vec![];
+        for _ in 0..pieces {
+            let could: Vec<u8> = (0..7).filter(|p| bag >> p & 1 != 0).collect();
+            let c = could[x.roll(could.len() as u32) as usize];
+            q.push(c);
+            bag ^= 1 << c;
+            if bag == 0 {
+                bag = 127
+            }
+        }
+        q.extend(x.holes[..9].iter().map(|h| h.trailing_zeros() as u8));
+        q
+    }).collect()
+}
