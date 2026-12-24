@@ -1,10 +1,62 @@
 [
  {
-  "name": "own-fit-sha4",
+  "name": "own-cel4-0",
   "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
-  "data": "51449416524",
-  "pattern": "data-own-sha4-*",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-sha4/net.bin sha4.bin; SEE=sha4 TABLES=$PWD/small.bin bash research/legal_limit/nn/own.sh $PWD/sha4.bin 100 0.7"
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-0.log\" small.bin+cel4.bin 16 1200000 7000 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "own-cel4-1",
+  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-1.log\" small.bin+cel4.bin 16 1200000 7001 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "own-cel4-2",
+  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-2.log\" small.bin+cel4.bin 16 1200000 7002 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "own-cel4-3",
+  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-3.log\" small.bin+cel4.bin 16 1200000 7003 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "own-cel4-4",
+  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-4.log\" small.bin+cel4.bin 16 1200000 7004 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "own-cel4-5",
+  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-5.log\" small.bin+cel4.bin 16 1200000 7005 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "own-cel4-6",
+  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-6.log\" small.bin+cel4.bin 16 1200000 7006 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "own-cel4-7",
+  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-7.log\" small.bin+cel4.bin 16 1200000 7007 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "own-cel4-8",
+  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-8.log\" small.bin+cel4.bin 16 1200000 7008 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "own-cel4-9",
+  "commit": "f22876cc1d9144ad50827f5840ff7235370b6fac",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-9.log\" small.bin+cel4.bin 16 1200000 7009 | tee \"$OUT/log.txt\""
  }
 ]
