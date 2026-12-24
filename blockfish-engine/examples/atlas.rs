@@ -7,6 +7,7 @@
 //!   With BLOCK the player sees that many pieces, plays them, then sees the next; it sees HOLES holes
 //! CAPS from research/atlas/caps.py, its first N boards. Each round looks PIECES ahead in PLAYS dealt sequences.
 //! NET=TABLES lets a lock leave the atlas for what that net says plus FEE rows, 0.5 unless set.
+//! KNOWN=1 lets the solver see all holes of a block as well.
 //! OUT, and START, hold N, the boards and their values in 1/2048 rows.
 use blockfish::ai::exit::atlas::*;
 use std::convert::TryInto;
@@ -62,11 +63,12 @@ fn main() {
         println!("{:.5} rows/lock, {:.2} pieces/100 rows, by quarter {:.1?}, {:.0}s", mean, 100. / mean, rates.iter().map(|x| 100. / x).collect::<Vec<_>>(), start.elapsed().as_secs_f64());
         return v.save(&at, &a[3]);
     }
+    let known = std::env::var("KNOWN").is_ok();
     for round in 0..n(6) {
         // Seeing one piece at a time needs no sampling.
-        let q: Vec<Vec<usize>> = if pieces == 1 { (0..7).map(|p| vec![p]).collect() } else { (0..plays).map(|_| deal(&mut rng, pieces)).collect() };
+        let q: Vec<_> = if pieces == 1 && !known { (0..7).map(|p| (vec![p], None)).collect() } else { (0..plays).map(|_| (deal(&mut rng, pieces), if known { Some(third(&mut rng)) } else { None })).collect() };
         // The dealt sequences differ from round to round, so later rounds only correct the average.
-        let step = if pieces == 1 { 1. } else { 2. / (round + 2) as f32 };
+        let step = if pieces == 1 && !known { 1. } else { 2. / (round + 2) as f32 };
         let (rate, moved) = w.turn(&at, &m, &mut v, &q, &weight, step);
         println!("round {round}: {rate:.5} rows/lock, {:.2} pieces/100 rows, values moved {moved:.4}, stuck {:.4}, {:.0}s", 100. / rate, stuck(&v, &weight), start.elapsed().as_secs_f64(), round = round, rate = rate, moved = moved)
     }

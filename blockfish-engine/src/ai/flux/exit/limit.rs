@@ -58,7 +58,7 @@ pub struct Found {
     pub locks: usize,
     /// Pieces after taking the luck off.
     pub fair: f32,
-    path: Vec<Move>,
+    pub(super) path: Vec<Move>,
     /// Rows charged up to each lock.
     pub paid: Vec<f32>,
     pub boards: u64,

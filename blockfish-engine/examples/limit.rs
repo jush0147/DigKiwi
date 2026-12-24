@@ -1,4 +1,7 @@
 //! limit NET search WIDTH FAN FEE_PIECE FEE_GARBAGE TRUST JUDGE < seeds
+//! limit CAPS atlas N THREADS LIMIT REPLAYS < seeds
+//!   The fewest locks of a game known in full, among those that stay on the first N boards of CAPS.
+//!   Exact, no beam. The first REPLAYS seeds are played again in the real game.
 //! limit NET gauge JUDGE.. < seeds
 //! limit NET doubts LOCKS WIDTH CHANCE NET=JUDGE.. < seeds
 //! With WIDTH 0 the last judge plays.
@@ -67,8 +70,40 @@ fn judge(x: &str) -> Knobs {
     let v: Vec<usize> = x.split(':').map(|x| x.parse().unwrap()).chain([0; 3]).collect();
     Knobs { width: 0, fan: 0, eye: v[0], deep: v[1], worlds: v[2], ahead: v[3], thin: v[4], fee: [1.; 2], trust: 1., pace: 0.535, end: 0., soft: [v[5] as f32 / 100., v[6] as f32 / 100.], cap: v[7] as f32 / 100. }
 }
+fn known(a: &[String]) {
+    use blockfish::ai::exit::atlas::{fewest, fewest_game, Atlas, Moves};
+    let n = |i: usize| a[i].parse::<usize>().unwrap();
+    let start = std::time::Instant::now();
+    let v = std::fs::read(&a[0]).unwrap();
+    let caps = (0..n(2).min(v.len() / 12)).map(|i| u64::from_le_bytes(v[8 * i..][..8].try_into().unwrap())).collect();
+    let at = Atlas::new(caps);
+    let m = Moves::new(&at, None);
+    eprintln!("{} boards, {:?} locks, {:.0}s", at.caps.len(), m.len(), start.elapsed().as_secs_f64());
+    let seeds: Vec<u64> = std::io::stdin().lock().lines().map(|x| x.unwrap().trim().parse().unwrap()).collect();
+    let mut engine = Engine::new(Strategy::WideV2).unwrap();
+    for &seed in &seeds[..n(5).min(seeds.len())] {
+        let x = fewest_game(&at, &m, &tape(seed), n(4)).unwrap();
+        replay(seed, &x, &mut engine);
+        eprintln!("{} replayed with {} locks, {:.0}s", seed, x.locks, start.elapsed().as_secs_f64())
+    }
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    println!("seed,locks");
+    std::thread::scope(|s| {
+        for _ in 0..n(3) {
+            s.spawn(|| loop {
+                let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                let Some(&seed) = seeds.get(i) else { break };
+                println!("{},{}", seed, fewest(&at, &m, &tape(seed), n(4)).unwrap_or(0))
+            });
+        }
+    });
+    eprintln!("{:.0}s", start.elapsed().as_secs_f64())
+}
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
+    if a[1] == "atlas" {
+        return known(&a);
+    }
     let net = Net::open(&a[0]);
     let mut engine = Engine::new(Strategy::WideV2).unwrap();
     let seeds = std::io::stdin().lock().lines().map(|x| x.unwrap().trim().parse::<u64>().unwrap());

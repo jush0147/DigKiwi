@@ -265,6 +265,115 @@ impl Values {
         })
     }
 }
+/// The fewest locks that finish a game whose pieces and holes are all known, among the games that
+/// never leave the atlas. No beam: every board of the atlas is kept with every Hold and every
+/// number of rows dug, one bit each. `path` keeps all steps and returns the locks themselves.
+pub(crate) fn fewest_path(a: &Atlas, m: &Moves, tape: &limit::Tape, limit: usize, path: bool) -> Option<(usize, Vec<Move>)> {
+    let goal = tape.holes.len();
+    assert!(goal < 128);
+    let mut at = [0u128; 10];
+    for (r, h) in tape.holes.iter().enumerate() {
+        at[h.trailing_zeros() as usize] |= 1 << r
+    }
+    let mut now = vec![0u128; a.len() * 7];
+    let mut next = now.clone();
+    now[a.find(0)? as usize * 7 + tape.pieces[0] as usize] = 1;
+    let mut trail = vec![];
+    for t in 0..limit {
+        // Nobody digs more than one row per lock.
+        let late = goal.saturating_sub(limit - t);
+        let piece = tape.pieces[t + 1] as usize;
+        next.iter_mut().for_each(|x| *x = 0);
+        for i in 0..a.len() {
+            let x: [u128; 7] = now[i * 7..][..7].try_into().unwrap();
+            let mut any = 0;
+            x.iter().for_each(|x| any |= x);
+            if any >> late == 0 {
+                continue;
+            }
+            for &id in Moves::of(&m.plain, i, piece) {
+                next[id as usize * 7..][..7].iter_mut().zip(&x).for_each(|(y, x)| *y |= x)
+            }
+            for &c in Moves::of(&m.holed, i, piece) {
+                let (id, dig, on) = ((c >> 5) as usize, c >> 4 & 1, at[(c & 15) as usize]);
+                next[id * 7..][..7].iter_mut().zip(&x).for_each(|(y, x)| *y |= (x & on) << dig)
+            }
+            for hold in (0..7).filter(|&k| k != piece && x[k] != 0) {
+                for &id in Moves::of(&m.plain, i, hold) {
+                    next[id as usize * 7 + piece] |= x[hold]
+                }
+                for &c in Moves::of(&m.holed, i, hold) {
+                    next[(c >> 5) as usize * 7 + piece] |= (x[hold] & at[(c & 15) as usize]) << (c >> 4 & 1)
+                }
+            }
+        }
+        if path {
+            trail.push(now.clone())
+        }
+        std::mem::swap(&mut now, &mut next);
+        if let Some(end) = now.iter().position(|x| x >> goal & 1 != 0) {
+            return Some((t + 1, if path { back_track(a, tape, &trail, end / 7, end % 7) } else { vec![] }));
+        }
+    }
+    None
+}
+/// Any locks that reach this board and Hold with every row dug.
+fn back_track(a: &Atlas, tape: &limit::Tape, trail: &[Vec<u128>], mut id: usize, mut hand: usize) -> Vec<Move> {
+    let mut geom = Search::new(&FastShapeTable::jstris_180());
+    geom.enable_v2_landings();
+    let mut r = tape.holes.len();
+    let mut path = vec![];
+    'step: for (t, had) in trail.iter().enumerate().rev() {
+        let current = tape.pieces[t + 1] as usize;
+        // Which boards could be before is not listed, so look at all that were reached.
+        for i in 0..a.len() {
+            for hold in 0..7 {
+                let x = had[i * 7 + hold];
+                if x >> r & 1 == 0 && (r == 0 || x >> (r - 1) & 1 == 0) {
+                    continue;
+                }
+                for (lock, keep, swap) in [(current, hold, false), (hold, current, true)] {
+                    if keep != hand {
+                        continue;
+                    }
+                    for dig in [false, true] {
+                        let before = r.wrapping_sub(dig as usize);
+                        if before >= tape.holes.len() || x >> before & 1 == 0 {
+                            continue;
+                        }
+                        let shape = &geom.shapes[lock];
+                        let cap = a.cap(i);
+                        for (form, &bits) in shape.forms.iter().zip(shape.landings(cap, tape.holes[before]).iter()) {
+                            for at in (0..60).filter(|at| bits >> at & 1 != 0 && (*at < 10) == dig) {
+                                let placed = if dig { cap | (form.mask >> 10) << at } else { cap | form.mask << (at - 10) };
+                                if sift(placed) == a.cap(id) {
+                                    path.push(Move { pos: at as i8 - 10, rot: form.rot, piece: lock as u8, swap });
+                                    id = i;
+                                    hand = hold;
+                                    r = before;
+                                    continue 'step;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        unreachable!()
+    }
+    assert!(r == 0 && a.cap(id) == 0);
+    path.reverse();
+    path
+}
+/// Only the number of locks.
+pub fn fewest(a: &Atlas, m: &Moves, tape: &limit::Tape, limit: usize) -> Option<usize> {
+    fewest_path(a, m, tape, limit, false).map(|x| x.0)
+}
+/// The locks as well, so that the real game can check them. Needs 112 bytes per board and lock.
+pub fn fewest_game(a: &Atlas, m: &Moves, tape: &limit::Tape, limit: usize) -> Option<limit::Found> {
+    let (locks, path) = fewest_path(a, m, tape, limit, true)?;
+    Some(limit::Found { locks, fair: locks as f32, path, paid: vec![], boards: 0 })
+}
 /// The boards that a player passes, one after every lock, and the rows it digs. With `block` pieces
 /// it sees so many, plays them, then sees the next ones, as the solver assumes. Zero is ordinary play.
 pub fn walk(net: &Net, seed: u64, locks: usize, width: usize, block: usize, holes: usize) -> (Vec<u64>, usize) {
@@ -353,6 +462,17 @@ impl Solved {
         Some(self.base + self.v[i * SIZE + at] as f32 / FINE)
     }
 }
+/// The third hole for every first two: where they are in a table of two holes after a dig.
+pub fn third(rng: &mut u64) -> [usize; 100] {
+    std::array::from_fn(|h| {
+        // An edge column comes half as often as any other, and never the same again.
+        let h2 = h % 10;
+        h2 * 10 + loop {
+            let x = (draw(rng, 18) + 1) / 2;
+            if x != h2 { break x }
+        }
+    })
+}
 fn draw(rng: &mut u64, n: usize) -> usize {
     *rng = rng.wrapping_add(0x9e3779b97f4a7c15);
     let mut x = *rng;
@@ -387,12 +507,12 @@ impl Work {
     }
     /// Moves `v` by `step` of the way to the result, with the empty board at zero. Returns the rows dug per lock and how far the
     /// values moved: the root mean square over the boards that `weight` counts.
-    pub fn turn(&mut self, a: &Atlas, m: &Moves, v: &mut Values, plays: &[Vec<usize>], weight: &[f32], step: f32) -> (f64, f64) {
+    pub fn turn(&mut self, a: &Atlas, m: &Moves, v: &mut Values, plays: &[(Vec<usize>, Option<[usize; 100]>)], weight: &[f32], step: f32) -> (f64, f64) {
         self.sum.fill(0.);
-        for q in plays {
+        for (q, after) in plays {
             self.now.set(|i, x| x.copy_from_slice(&v.v[i * SIZE..][..SIZE]));
             for &piece in q.iter().rev() {
-                self.now.back(a, m, piece, None, &mut self.next);
+                self.now.back(a, m, piece, after.as_ref(), &mut self.next);
                 std::mem::swap(&mut self.now, &mut self.next)
             }
             let now = &self.now.v;
@@ -415,7 +535,7 @@ impl Work {
         }
         let next = &self.next.v;
         v.set(|i, x| x.iter_mut().zip(&next[i * SIZE..]).for_each(|(a, b)| *a += step * (b - level - *a)));
-        (-level as f64 / plays[0].len() as f64, (d / w).sqrt())
+        (-level as f64 / plays[0].0.len() as f64, (d / w).sqrt())
     }
 }
 const SWAP: [usize; 7] = [0, 1, 2, 4, 3, 6, 5]; // I O T S Z J L in a mirror
@@ -433,14 +553,7 @@ impl Work {
         let mut rates = vec![0.; 4];
         for (t, &piece) in pieces.iter().rev().enumerate() {
             if known > 0 && t % known == 0 {
-                for h in 0..100 {
-                    // One in 17 or 16 draws of an edge column, two of any other, never the same again.
-                    let h2 = h % 10;
-                    after[h] = h2 * 10 + loop {
-                        let x = (draw(rng, 18) + 1) / 2;
-                        if x != h2 { break x }
-                    }
-                }
+                after = third(rng)
             }
             self.now.back(a, m, piece, if known > 0 { Some(&after) } else { None }, &mut self.next);
             let level = self.next.level(a);
