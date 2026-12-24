@@ -1,0 +1,7 @@
+commit af98471eef6ad6a60d050ca6832c2b19ea7be0ac
+build cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep
+run S=$PWD/research/dense_leaf/seeds.txt; R=$PWD/../batch/research/batch/results; mkdir n; gunzip -c $R/nets-self/small.bin.gz > n/small.bin; cp $R/nn-1024-64/net.bin n/judge.bin; cp "$NET" n/a2.bin; cp $R/gpu-1024-512-512-512-64/net.bin n/net.bin; cd n; sha256sum *.bin > "$OUT/nets.txt"; sed -n 2401,2550p "$S" | xargs -P 4 -I{} sh -c 'echo {} | "$BIN/deep" small.bin+judge.bin 4 none 0 > "$OUT/{}.one"'; cat "$OUT"/*.one > "$OUT/games.csv"; rm "$OUT"/*.one; test "$(wc -l < "$OUT/games.csv")" -eq 150
+seconds 1665
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
