@@ -1,0 +1,57 @@
+3000 pairs; stop counts over 400 shuffles; false alarms over 2000 draws with replacement
+
+narrow minus plain: gap -0.831, sd 4.48 (raw -0.856, sd 5.84; live -0.834, sd 4.48); fixed size for 90% power 305
+  batch t*=300  median   225  90% by   449  never  0.0%  within 300 66.8%, gap at stop -1.03, wrong way 0.0%
+  live  t*=300  median   221  90% by   446  never  0.0%  within 300 66.2%, gap at stop -1.04, wrong way 0.0%
+  batch t*=100  median   217  90% by   461  never  0.0%  within 300 67.5%, gap at stop -1.06, wrong way 0.0%
+  live  t*=100  median   222  90% by   467  never  0.0%  within 300 65.5%, gap at stop -1.05, wrong way 0.0%
+  batch t*=1000 median   263  90% by   468  never  0.0%  within 300 60.0%, gap at stop -0.96, wrong way 0.0%
+  live  t*=1000 median   266  90% by   468  never  0.0%  within 300 58.0%, gap at stop -0.96, wrong way 0.0%
+  false alarms: batch 3.6%, batch naive 35.0%, live 3.7%, live naive 35.4%
+
+residual minus plain: gap -0.439, sd 4.32 (raw -0.439, sd 5.70; live -0.441, sd 4.32); fixed size for 90% power 1018
+  batch t*=300  median   777  90% by  1480  never  0.0%  within 300 18.5%, gap at stop -0.59, wrong way 0.0%
+  live  t*=300  median   769  90% by  1459  never  0.0%  within 300 18.0%, gap at stop -0.59, wrong way 0.0%
+  batch t*=100  median   844  90% by  1531  never  0.0%  within 300 18.0%, gap at stop -0.61, wrong way 0.0%
+  live  t*=100  median   853  90% by  1552  never  0.0%  within 300 18.0%, gap at stop -0.61, wrong way 0.0%
+  batch t*=1000 median   775  90% by  1429  never  0.0%  within 300 12.8%, gap at stop -0.55, wrong way 0.0%
+  live  t*=1000 median   785  90% by  1427  never  0.0%  within 300 11.5%, gap at stop -0.55, wrong way 0.0%
+  false alarms: batch 3.2%, batch naive 33.6%, live 3.0%, live naive 33.3%
+
+more minus plain: gap -0.148, sd 3.95 (raw -0.235, sd 5.12; live -0.147, sd 3.95); fixed size for 90% power 7448
+  batch t*=300  median   inf  90% by   inf  never 91.2%  within 300  2.0%, gap at stop -0.64, wrong way 0.0%
+  live  t*=300  median   inf  90% by   inf  never 91.5%  within 300  2.0%, gap at stop -0.66, wrong way 0.0%
+  batch t*=100  median   inf  90% by   inf  never 94.0%  within 300  2.5%, gap at stop -0.83, wrong way 0.0%
+  live  t*=100  median   inf  90% by   inf  never 93.8%  within 300  2.8%, gap at stop -0.90, wrong way 0.0%
+  batch t*=1000 median   inf  90% by   inf  never 91.5%  within 300  1.0%, gap at stop -0.50, wrong way 0.0%
+  live  t*=1000 median   inf  90% by   inf  never 91.5%  within 300  1.2%, gap at stop -0.50, wrong way 0.0%
+  false alarms: batch 3.2%, batch naive 32.9%, live 3.2%, live naive 32.8%
+
+residual minus narrow: gap +0.392, sd 4.30 (raw +0.417, sd 5.65; live +0.392, sd 4.30); fixed size for 90% power 1263
+  batch t*=300  median   869  90% by  1651  never  0.0%  within 300 14.5%, gap at stop +0.54, wrong way 0.0%
+  live  t*=300  median   869  90% by  1670  never  0.0%  within 300 14.2%, gap at stop +0.55, wrong way 0.0%
+  batch t*=100  median   946  90% by  1748  never  0.0%  within 300 13.0%, gap at stop +0.55, wrong way 0.0%
+  live  t*=100  median   959  90% by  1766  never  0.0%  within 300 14.2%, gap at stop +0.56, wrong way 0.0%
+  batch t*=1000 median   865  90% by  1591  never  0.0%  within 300  9.8%, gap at stop +0.51, wrong way 0.0%
+  live  t*=1000 median   869  90% by  1596  never  0.0%  within 300  9.5%, gap at stop +0.51, wrong way 0.0%
+  false alarms: batch 4.4%, batch naive 35.0%, live 4.3%, live naive 35.5%
+
+more minus narrow: gap +0.683, sd 4.44 (raw +0.621, sd 5.74; live +0.680, sd 4.44); fixed size for 90% power 444
+  batch t*=300  median   321  90% by   631  never  0.0%  within 300 47.2%, gap at stop +0.87, wrong way 0.0%
+  live  t*=300  median   321  90% by   647  never  0.0%  within 300 47.0%, gap at stop +0.87, wrong way 0.2%
+  batch t*=100  median   325  90% by   664  never  0.0%  within 300 46.5%, gap at stop +0.89, wrong way 0.2%
+  live  t*=100  median   333  90% by   700  never  0.0%  within 300 45.8%, gap at stop +0.88, wrong way 0.2%
+  batch t*=1000 median   352  90% by   632  never  0.0%  within 300 38.8%, gap at stop +0.82, wrong way 0.0%
+  live  t*=1000 median   361  90% by   649  never  0.0%  within 300 39.0%, gap at stop +0.82, wrong way 0.0%
+  false alarms: batch 3.6%, batch naive 33.1%, live 3.4%, live naive 33.2%
+
+more minus residual: gap +0.290, sd 4.37 (raw +0.204, sd 5.72; live +0.290, sd 4.37); fixed size for 90% power 2375
+  batch t*=300  median  1790  90% by  2698  never  0.0%  within 300  6.2%, gap at stop +0.41, wrong way 0.0%
+  live  t*=300  median  1789  90% by  2705  never  0.0%  within 300  5.8%, gap at stop +0.40, wrong way 0.0%
+  batch t*=100  median  1867  90% by  2804  never  0.0%  within 300  6.0%, gap at stop +0.40, wrong way 0.2%
+  live  t*=100  median  1894  90% by  2816  never  0.0%  within 300  5.2%, gap at stop +0.40, wrong way 0.0%
+  batch t*=1000 median  1621  90% by  2574  never  0.0%  within 300  3.2%, gap at stop +0.39, wrong way 0.0%
+  live  t*=1000 median  1617  90% by  2602  never  0.0%  within 300  3.5%, gap at stop +0.39, wrong way 0.0%
+  false alarms: batch 4.2%, batch naive 34.6%, live 3.9%, live naive 34.5%
+
+worst false alarm rate 4.4%, limit 6%: pass

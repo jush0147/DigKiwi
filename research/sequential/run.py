@@ -44,7 +44,7 @@ def live(ya, yb, za, zb):
     m = s / T; return m, np.sqrt(np.maximum(q - T * m * m, 0) / np.maximum(T - 1, 1))
 def stop(m, sd, rad):
     hit = np.abs(m[START - 1:]) > (sd * rad)[START - 1:]; i = hit.argmax(); return (i + START, m[i + START - 1]) if hit.any() else (0, 0.)
-naive = np.where(T % 50 == 0, 1.959964 / np.sqrt(T), np.inf)
+naive = np.where(T % 50 == 0, 1.959964 / np.sqrt(T), 1e9)
 rng = np.random.default_rng(20261224)
 pairs = list(itertools.combinations(NAMES, 2)); worst = 0
 print(f'{N} pairs; stop counts over {REPLAY} shuffles; false alarms over {NULL} draws with replacement')

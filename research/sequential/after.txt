@@ -1,0 +1,7 @@
+pair                    gap/sd  median  90%  median*(gap/sd)^2 | piece luck only: gap median never | looks every 50: median | false alarms, piece only
+narrow - plain          0.186     227   471      7.9     16.3 | -0.845    246  0.0% |   300 | 3.0%
+residual - plain        0.102     718  1432      7.5     14.9 | -0.465    724  0.0% |   800 | 3.4%
+more - plain            0.037     inf   inf      inf      inf | -0.157    inf 87.5% |   inf | 3.7%
+residual - narrow       0.091     882  1708      7.3     14.2 | +0.380   1040  0.0% |  1000 | 3.2%
+more - narrow           0.153     325   683      7.6     16.0 | +0.682    339  0.0% |   400 | 2.2%
+more - residual         0.066    1734  2652      7.6     11.7 | +0.305   1718  0.0% |  1900 | 4.6%
