@@ -279,8 +279,8 @@ impl Net {
     #[inline(always)]
     pub(super) fn extra(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
         let mut s = 0.;
-        if let Some(x) = self.solved.as_ref().and_then(|s| s.value(a, hand, h)) {
-            return x;
+        if let Some((w, x)) = self.solved.as_ref().and_then(|s| Some((s.share, s.value(a, hand, h)?))) {
+            return if w == 1. { x } else { w * x + (1. - w) * self.dense.as_ref().unwrap().value(a, hand, bag, h) };
         }
         if let Some(d) = &self.dense {
             return d.value(a, hand, bag, h);

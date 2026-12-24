@@ -217,11 +217,12 @@ impl Values {
     pub fn level(&self, a: &Atlas) -> f32 {
         let i = a.find(0).unwrap() as usize;
         let edge = chances(10);
-        let s: f32 = (0..70).map(|x| self.mean[i * 70 + x] * edge[x % 10]).sum();
+        let s: f32 = (0..70).map(|x| self.mean[i * 70 + x] * edge[x % 10]).sum(); // `edge`: no hole before
         s / 7.
     }
     /// One lock earlier, when `piece` is the current one.
-    pub fn back(&self, a: &Atlas, m: &Moves, piece: usize, out: &mut Values) {
+    /// With `after`, the third hole is known from the first two; without it a dig reveals it.
+    pub fn back(&self, a: &Atlas, m: &Moves, piece: usize, after: Option<&[usize; 100]>, out: &mut Values) {
         let level = self.level(a);
         out.set(|i, best| {
             best.fill(level + STUCK);
@@ -246,7 +247,12 @@ impl Values {
                     for &x in Moves::of(&m.holed, i, lock) {
                         let (id, dig, h) = ((x >> 5) as usize, x >> 4 & 1 != 0, (x & 15) as usize);
                         let best = &mut best[h * 10..][..10];
-                        if dig {
+                        if let (true, Some(after)) = (dig, after) {
+                            let v = &self.v[id * SIZE + keep * 100..][..100];
+                            for (b, &j) in best.iter_mut().zip(&after[h * 10..h * 10 + 10]) {
+                                *b = b.min(v[j] - 1.)
+                            }
+                        } else if dig {
                             for (b, y) in best.iter_mut().zip(&self.mean[id * 70 + keep * 10..][..10]) {
                                 *b = b.min(y - 1.)
                             }
@@ -259,17 +265,31 @@ impl Values {
         })
     }
 }
-/// The boards that a player passes, one after every lock.
-pub fn walk(net: &Net, seed: u64, locks: usize, width: usize) -> Vec<u64> {
+/// The boards that a player passes, one after every lock, and the rows it digs. With `block` pieces
+/// it sees so many, plays them, then sees the next ones, as the solver assumes. Zero is ordinary play.
+pub fn walk(net: &Net, seed: u64, locks: usize, width: usize, block: usize, holes: usize) -> (Vec<u64>, usize) {
     let mut race = Race::new(seed);
     let mut p = Planner::new(width, 0);
-    (0..locks).map(|_| {
-        match race.plan(&mut p, net, 0.52) {
-            Some((_, r, _)) => race.lock(&r),
+    let mut digs = 0;
+    let all = (0..locks).map(|t| {
+        let plan = if block == 0 {
+            p.plan(net, race.cap, &race.q, race.bag, &race.holes[..holes.min(race.holes.len())], 0.52)
+        } else {
+            let see = 1 + block - t % block;
+            // The bag as it is for someone who has not seen the later queue.
+            let bag = race.q[see..].iter().rev().fold(race.bag, |b, p| if b == 127 { 1 << p } else { b | 1 << p });
+            p.plan(net, race.cap, &race.q[..see], bag, &race.holes[..holes.min(race.holes.len())], 0.52)
+        };
+        match plan {
+            Some((_, r, _)) => {
+                digs += r.dig as usize;
+                race.lock(&r)
+            }
             None => race.reset(),
         }
         race.cap
-    }).collect()
+    }).collect();
+    (all, digs)
 }
 const FINE: f32 = 2048.;
 impl Values {
@@ -303,6 +323,8 @@ pub struct Solved {
     v: Vec<i16>,
     /// What the empty board is worth on the scale of the network that judges all other boards.
     base: f32,
+    /// How much of the value comes from here, the rest from that network. SHARE, all of it unless set.
+    pub(super) share: f32,
 }
 impl Solved {
     pub(super) fn read(path: &str, other: &dense::Dense) -> Self {
@@ -319,7 +341,7 @@ impl Solved {
                 w += c
             }
         }
-        Self { atlas, v, base: d / w }
+        Self { atlas, v, base: d / w, share: std::env::var("SHARE").map_or(1., |x| x.parse().unwrap()) }
     }
     #[inline]
     pub(super) fn value(&self, cap: u64, hand: u8, h: &[u64]) -> Option<f32> {
@@ -331,15 +353,16 @@ impl Solved {
         Some(self.base + self.v[i * SIZE + at] as f32 / FINE)
     }
 }
+fn draw(rng: &mut u64, n: usize) -> usize {
+    *rng = rng.wrapping_add(0x9e3779b97f4a7c15);
+    let mut x = *rng;
+    x = (x ^ (x >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+    x = (x ^ (x >> 27)).wrapping_mul(0x94d049bb133111eb);
+    (((x ^ (x >> 31)) >> 32) * n as u64 >> 32) as usize
+}
 /// `m` pieces as a bag game deals them, from a random place in the bag.
 pub fn deal(rng: &mut u64, m: usize) -> Vec<usize> {
-    let mut roll = |n: usize| {
-        *rng = rng.wrapping_add(0x9e3779b97f4a7c15);
-        let mut x = *rng;
-        x = (x ^ (x >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
-        x = (x ^ (x >> 27)).wrapping_mul(0x94d049bb133111eb);
-        (((x ^ (x >> 31)) >> 32) * n as u64 >> 32) as usize
-    };
+    let mut roll = |n: usize| draw(rng, n);
     let skip = roll(7);
     let mut out = vec![];
     while out.len() < skip + m {
@@ -362,14 +385,14 @@ impl Work {
     pub fn new(boards: usize) -> Self {
         Self { now: Values::new(boards), next: Values::new(boards), sum: vec![0.; boards * SIZE] }
     }
-    /// Replaces `v`, with the empty board at zero. Returns the rows dug per lock and how far the
+    /// Moves `v` by `step` of the way to the result, with the empty board at zero. Returns the rows dug per lock and how far the
     /// values moved: the root mean square over the boards that `weight` counts.
-    pub fn turn(&mut self, a: &Atlas, m: &Moves, v: &mut Values, plays: &[Vec<usize>], weight: &[f32]) -> (f64, f64) {
+    pub fn turn(&mut self, a: &Atlas, m: &Moves, v: &mut Values, plays: &[Vec<usize>], weight: &[f32], step: f32) -> (f64, f64) {
         self.sum.fill(0.);
         for q in plays {
             self.now.set(|i, x| x.copy_from_slice(&v.v[i * SIZE..][..SIZE]));
             for &piece in q.iter().rev() {
-                self.now.back(a, m, piece, &mut self.next);
+                self.now.back(a, m, piece, None, &mut self.next);
                 std::mem::swap(&mut self.now, &mut self.next)
             }
             let now = &self.now.v;
@@ -391,8 +414,57 @@ impl Work {
             w += c as f64
         }
         let next = &self.next.v;
-        v.set(|i, x| x.iter_mut().zip(&next[i * SIZE..]).for_each(|(a, b)| *a = b - level));
+        v.set(|i, x| x.iter_mut().zip(&next[i * SIZE..]).for_each(|(a, b)| *a += step * (b - level - *a)));
         (-level as f64 / plays[0].len() as f64, (d / w).sqrt())
+    }
+}
+const SWAP: [usize; 7] = [0, 1, 2, 4, 3, 6, 5]; // I O T S Z J L in a mirror
+impl Work {
+    /// The value of a state when all later pieces are known and only two holes: one long dealt
+    /// sequence, played backwards from `v`. Every step after the first `burn` is one sample. `v`
+    /// becomes their mean, a board and its mirror image alike. Returns rows per lock, by quarter.
+    /// With `known` steps the later holes are known too: two holes fix the third, in a way that is
+    /// dealt anew after so many steps.
+    pub fn film(&mut self, a: &Atlas, m: &Moves, v: &mut Values, pieces: &[usize], burn: usize, known: usize, rng: &mut u64) -> Vec<f64> {
+        let mut after = [0; 100];
+        self.sum.fill(0.);
+        self.now.set(|i, x| x.copy_from_slice(&v.v[i * SIZE..][..SIZE]));
+        let kept = pieces.len() - burn;
+        let mut rates = vec![0.; 4];
+        for (t, &piece) in pieces.iter().rev().enumerate() {
+            if known > 0 && t % known == 0 {
+                for h in 0..100 {
+                    // One in 17 or 16 draws of an edge column, two of any other, never the same again.
+                    let h2 = h % 10;
+                    after[h] = h2 * 10 + loop {
+                        let x = (draw(rng, 18) + 1) / 2;
+                        if x != h2 { break x }
+                    }
+                }
+            }
+            self.now.back(a, m, piece, if known > 0 { Some(&after) } else { None }, &mut self.next);
+            let level = self.next.level(a);
+            let next = &self.next.v;
+            self.now.set(|i, x| x.iter_mut().zip(&next[i * SIZE..]).for_each(|(a, b)| *a = b - level));
+            if t >= burn {
+                rates[((t - burn) * 4 / kept).min(3)] -= level as f64 * 4. / kept as f64;
+                let now = &self.now.v;
+                split(&mut self.sum, SIZE, |from, x| x.iter_mut().zip(&now[from * SIZE..]).for_each(|(a, b)| *a += b))
+            }
+        }
+        let sum = &self.sum;
+        let k = 0.5 / kept as f32;
+        v.set(|i, x| {
+            // A board that is its own mirror image only has the first of the two places.
+            let j = if i & 1 == 0 && a.caps[i / 2] == flip(a.caps[i / 2]) { i } else { i ^ 1 };
+            let (p, q) = (&sum[i * SIZE..][..SIZE], &sum[j * SIZE..][..SIZE]);
+            for hold in 0..7 {
+                for h in 0..100 {
+                    x[hold * 100 + h] = k * (p[hold * 100 + h] + q[SWAP[hold] * 100 + 99 - h])
+                }
+            }
+        });
+        rates
     }
 }
 /// Share of states from which no lock stays inside, by visits.
@@ -445,7 +517,7 @@ mod tests {
         let get = |cap: u64, k: usize, h1: usize, h2: usize| a.find(cap).map(|id| noise[id as usize * SIZE + k * 100 + h1 * 10 + h2]);
         let top = v.level(&a) + STUCK;
         for piece in 0..7 {
-            v.back(&a, &m, piece, &mut out);
+            v.back(&a, &m, piece, None, &mut out);
             for t in 0..4000 {
                 let s = deal(&mut rng, 7);
                 let i = (s[0] * 7 * 7 * 7 + s[1] * 49 + s[2] * 7 + s[3] + t * 13) % n;

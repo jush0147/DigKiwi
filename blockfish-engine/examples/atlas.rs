@@ -1,6 +1,10 @@
 //! Solves the endless game on a list of boards. See research/atlas/LOG.md.
 //! atlas solve CAPS N OUT PIECES PLAYS ROUNDS SEED [START]
-//! atlas walk OUT NET WIDTH LOCKS_PER_THREAD SEED   writes the board after every lock (u64)
+//! atlas film CAPS N OUT STEPS BURN KNOWN SEED [START]
+//!   The value when all later pieces are known, from one sequence of STEPS played backwards after BURN more.
+//!   With KNOWN steps the later holes are known too, dealt anew after so many steps. KNOWN 0 sees two holes.
+//! atlas walk OUT NET WIDTH LOCKS_PER_THREAD SEED [BLOCK [HOLES]]   writes the board after every lock (u64).
+//!   With BLOCK the player sees that many pieces, plays them, then sees the next; it sees HOLES holes
 //! CAPS from research/atlas/caps.py, its first N boards. Each round looks PIECES ahead in PLAYS dealt sequences.
 //! NET=TABLES lets a lock leave the atlas for what that net says plus FEE rows, 0.5 unless set.
 //! OUT, and START, hold N, the boards and their values in 1/2048 rows.
@@ -21,14 +25,17 @@ fn main() {
     let n = |i: usize| a[i].parse::<usize>().unwrap();
     if a[0] == "walk" {
         let net = &blockfish::ai::exit::Net::open(&a[2]);
-        let all: Vec<Vec<u64>> = std::thread::scope(|s| {
-            let hs: Vec<_> = (0..4).map(|k| { let (l, w, sd) = (n(4), n(3), ((n(5) as u64) << 32 | k).wrapping_mul(0x9fb21c651e98df25)); s.spawn(move || walk(net, sd, l, w)) }).collect();
+        let (block, holes) = (a.get(6).map_or(0, |x| x.parse().unwrap()), a.get(7).map_or(9, |x| x.parse().unwrap()));
+        let all: Vec<(Vec<u64>, usize)> = std::thread::scope(|s| {
+            let hs: Vec<_> = (0..4).map(|k| { let (l, w, sd) = (n(4), n(3), ((n(5) as u64) << 32 | k).wrapping_mul(0x9fb21c651e98df25)); s.spawn(move || walk(net, sd, l, w, block, holes)) }).collect();
             hs.into_iter().map(|h| h.join().unwrap()).collect()
         });
-        std::fs::write(&a[1], all.concat().iter().flat_map(|x| x.to_le_bytes()).collect::<Vec<u8>>()).unwrap();
+        std::fs::write(&a[1], all.iter().flat_map(|x| x.0.iter().flat_map(|x| x.to_le_bytes())).collect::<Vec<u8>>()).unwrap();
+        let rate = all.iter().map(|x| x.1).sum::<usize>() as f64 / all.iter().map(|x| x.0.len()).sum::<usize>() as f64;
+        println!("{:.5} rows/lock, {:.2} pieces/100 rows", rate, 100. / rate);
         return;
     }
-    assert_eq!(a[0], "solve");
+    assert!(a[0] == "solve" || a[0] == "film");
     let start = Instant::now();
     let (list, count) = caps(&a[1], n(2));
     // Both images of a board that is its own mirror image share a number, the second place stays empty.
@@ -46,10 +53,21 @@ fn main() {
     let mut w = Work::new(at.len());
     let mut rng = n(7) as u64;
     let (pieces, plays) = (n(4), n(5));
+    if a[0] == "film" {
+        let rates = {
+            let q = deal(&mut rng, pieces + plays);
+            w.film(&at, &m, &mut v, &q, plays, a[6].parse().unwrap_or(0), &mut rng)
+        };
+        let mean = rates.iter().sum::<f64>() / 4.;
+        println!("{:.5} rows/lock, {:.2} pieces/100 rows, by quarter {:.1?}, {:.0}s", mean, 100. / mean, rates.iter().map(|x| 100. / x).collect::<Vec<_>>(), start.elapsed().as_secs_f64());
+        return v.save(&at, &a[3]);
+    }
     for round in 0..n(6) {
         // Seeing one piece at a time needs no sampling.
         let q: Vec<Vec<usize>> = if pieces == 1 { (0..7).map(|p| vec![p]).collect() } else { (0..plays).map(|_| deal(&mut rng, pieces)).collect() };
-        let (rate, moved) = w.turn(&at, &m, &mut v, &q, &weight);
+        // The dealt sequences differ from round to round, so later rounds only correct the average.
+        let step = if pieces == 1 { 1. } else { 2. / (round + 2) as f32 };
+        let (rate, moved) = w.turn(&at, &m, &mut v, &q, &weight, step);
         println!("round {round}: {rate:.5} rows/lock, {:.2} pieces/100 rows, values moved {moved:.4}, stuck {:.4}, {:.0}s", 100. / rate, stuck(&v, &weight), start.elapsed().as_secs_f64(), round = round, rate = rate, moved = moved)
     }
     v.save(&at, &a[3])
