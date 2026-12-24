@@ -1,0 +1,16 @@
+narrow  : 3000 games, 0 top outs, mean 183.70 ± 0.09, sd 4.79, best 167, <=165 0, <=170 7, <=175 138, player cpu 0.335 s per lock
+plain   : 3000 games, 0 top outs, mean 184.30 ± 0.09, sd 4.85, best 168, <=165 0, <=170 6, <=175 106, player cpu 0.135 s per lock
+dense   : 3000 games, 0 top outs, mean 183.21 ± 0.09, sd 4.75, best 167, <=165 0, <=170 11, <=175 163, player cpu 0.487 s per lock
+3000 complete seeds
+dense minus narrow
+  pieces         -0.493 [-0.690, -0.296] at 95%, sd 5.56
+  luck removed   -0.336 [-0.476, -0.197] at 95%, sd 3.89
+    a real gain
+dense minus plain
+  pieces         -1.086 [-1.306, -0.871] at 95%, sd 6.06
+  luck removed   -1.085 [-1.233, -0.932] at 95%, sd 4.24
+    a real gain
+without a verdict
+narrow minus plain
+  pieces         -0.593 [-0.809, -0.376] at 95%, sd 6.03
+  luck removed   -0.750 [-0.895, -0.597] at 95%, sd 4.14
