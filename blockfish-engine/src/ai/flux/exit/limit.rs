@@ -371,6 +371,13 @@ impl Eye {
         luck[0] = mean - got;
         (luck, got)
     }
+    /// First locks by their mean cost over the piece not known yet, best first.
+    fn firsts(&self, bag: u8) -> Vec<(f32, Root)> {
+        let mean = |v: &[f32; 7]| (0..7).filter(|c| bag >> c & 1 != 0).map(|c| v[c]).sum::<f32>() / bag.count_ones() as f32;
+        let mut v: Vec<_> = self.plans.iter().map(mean).zip(self.roots.iter().copied()).collect();
+        v.sort_by(|a, b| a.0.total_cmp(&b.0));
+        v
+    }
     /// First locks and their costs once the last piece is known.
     fn kids(&self, piece: u8) -> Vec<(f32, Root)> {
         self.plans.iter().map(|v| v[piece as usize]).zip(self.roots.iter().copied()).collect()
@@ -626,7 +633,11 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
 /// rows of garbage, but nothing later. Before every lock it searches all it knows afresh, `k.eye` boards
 /// a piece, and averages over the first piece it does not know, or over `k.worlds` imagined futures. Six pieces and no extra rows are what
 /// a player may see. Only the knowledge changes with `ahead` and `deep`.
-pub fn glimpse(net: &Net, tape: &Tape, ahead: usize, deep: usize, k: &Knobs) -> Option<Found> {
+///
+/// With `nest` above zero, that many of the best first locks are judged once more without foresight: for
+/// each piece that may appear after the lock, the whole search runs again from there, and the second
+/// lock has to be the same whatever comes later.
+pub fn glimpse(net: &Net, tape: &Tape, ahead: usize, deep: usize, k: &Knobs, nest: usize) -> Option<Found> {
     let total = tape.holes.len();
     let mut eye = Eye::new(k.eye);
     let (mut cap, mut hand, mut dug, mut shown) = (0u64, tape.pieces[0], 0usize, total.min(9));
@@ -640,9 +651,30 @@ pub fn glimpse(net: &Net, tape: &Tape, ahead: usize, deep: usize, k: &Knobs) -> 
         eye.left = total - dug;
         let dice = (t as u64 + 1).wrapping_mul(0xd1342543de82ef95);
         eye.look(net, k, dice, cap, &q, bag, &tape.holes[dug..seen], seen == total);
-        let cost = |v: &[f32; 7]| (0..7).filter(|c| bag >> c & 1 != 0).map(|c| v[c]).sum::<f32>();
-        let i = (0..eye.plans.len()).min_by(|&a, &b| cost(&eye.plans[a]).total_cmp(&cost(&eye.plans[b])))?;
-        let r = eye.roots[i];
+        let mut first = eye.firsts(bag);
+        if nest > 0 && first.len() > 1 {
+            first.truncate(nest);
+            for (v, r) in &mut first {
+                let d = dug + r.dig as usize;
+                *v = k.pace - r.dig as u8 as f32;
+                if d == total {
+                    *v += k.end;
+                    continue;
+                }
+                let left: Vec<u8> = (0..7).filter(|c| bag >> c & 1 != 0).collect();
+                for &c in &left {
+                    let mut q = vec![r.hand];
+                    q.extend(&tape.pieces[t + 2..t + 1 + ahead]);
+                    q.push(c);
+                    let rest = if bag == 1 << c { 127 } else { bag ^ 1 << c };
+                    eye.left = total - d;
+                    eye.look(net, k, dice, r.cap, &q, rest, &tape.holes[d..seen.max(d)], seen == total);
+                    *v += eye.firsts(rest).first().map_or(20., |x| x.0) / left.len() as f32
+                }
+            }
+            first.sort_by(|a, b| a.0.total_cmp(&b.0))
+        }
+        let r = first.first()?.1;
         path.push(r.mv);
         cap = r.cap;
         hand = r.hand;

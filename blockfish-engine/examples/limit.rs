@@ -3,7 +3,7 @@
 //!   The fewest locks of a game known in full, among those that stay on the first N boards of CAPS.
 //!   Exact, no beam. The first REPLAYS seeds are played again in the real game.
 //! limit NET crossed WIDTH FAN < lines of PIECES_SEED HOLES_SEED
-//! limit NET glimpse AHEAD DEEP JUDGE < seeds
+//! limit NET glimpse AHEAD DEEP JUDGE [NEST] < seeds
 //!   A player that knows its next AHEAD pieces and DEEP rows, and plans afresh at every lock. 6 and 0 are public.
 //! limit NET gauge JUDGE.. < seeds
 //! limit NET doubts LOCKS WIDTH CHANCE NET=JUDGE.. < seeds
@@ -128,7 +128,7 @@ fn main() {
         let k = judge(&a[4]);
         for seed in seeds {
             let clock = std::time::Instant::now();
-            let x = glimpse(&net, &tape(seed), v[0], v[1], &k);
+            let x = glimpse(&net, &tape(seed), v[0], v[1], &k, a.get(5).map_or(0, |x| x.parse().unwrap()));
             if let Some(x) = &x {
                 replay(seed, x, &mut engine)
             }
