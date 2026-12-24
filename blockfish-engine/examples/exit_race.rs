@@ -38,9 +38,7 @@ fn play(engine: &mut Engine, seed: u64) -> (u16, u16, f64) {
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let seeds: Vec<u64> = std::fs::read_to_string(&a[0]).unwrap().split_whitespace().map(|x| x.parse().unwrap()).collect();
-    let net = Net::new(false);
-    net.load(&a[1]);
-    let net = Arc::new(net);
+    let net = Arc::new(Net::open(&a[1]));
     let arms = &a[3..];
     let next = AtomicUsize::new(0);
     println!("arm,seed,rows,pieces,seconds");

@@ -7,6 +7,9 @@
 //!   A player that knows its next AHEAD pieces and DEEP rows, and plans afresh at every lock. 6 and 0 are public.
 //! limit NET regions JUDGE AHEAD BOARDS LOCKS < seeds
 //!   Seed, pieces known to who walked there, board, cost said and cost paid after everything hidden is dealt anew.
+//! limit NET slips WIDTH:CHANCE[:WIDTH:CHANCE of who walks] BOARDS BLOCKS:FUTURES:LOCKS FAN:GAP < seeds
+//!   What an endless player loses by its next lock, played on by itself. Seed, board, first lock, cost said
+//!   beyond its choice, then per block the rows gained after half of LOCKS and after all of them.
 //! limit NET gauge JUDGE.. < seeds
 //! limit NET doubts LOCKS WIDTH CHANCE NET=JUDGE.. < seeds
 //! With WIDTH 0 the last judge plays.
@@ -23,7 +26,7 @@
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::exit::{
-        limit::{doubts, glimpse, noise, regions, search, shift, Found, Gauge, Knobs, Tape},
+        limit::{doubts, glimpse, noise, regions, search, slips, shift, Found, Gauge, Knobs, Tape},
         Net,
     },
     decision::{Decision, Engine, Observation, Strategy},
@@ -142,6 +145,17 @@ fn main() {
         let v: Vec<usize> = a[3..6].iter().map(|x| x.parse().unwrap()).collect();
         for seed in seeds {
             regions(&net, &judge(&a[2]), seed, v[0], v[1], v[2], |sight, cap, h, said, cost| println!("{seed},{sight},{cap},{},{},{},{},{said:.4},{cost:.4}", h[0], h[1], h[2], h[3]))
+        }
+        return;
+    }
+    if a[1] == "slips" {
+        let f = |i: usize| -> Vec<f32> { a[i].split(':').map(|x| x.parse().unwrap()).collect() };
+        let (w, r, c) = (f(2), f(4), f(5));
+        for seed in seeds {
+            slips(&net, seed, (w[0] as usize, w[1] as usize), if w.len() > 2 { (w[2] as usize, w[3] as usize) } else { (0, 0) }, a[3].parse().unwrap(), (r[0] as usize, r[1] as usize, r[2] as usize), (c[0] as usize, c[1]), |board, i, said, got| {
+                let x: Vec<String> = got.iter().map(|x| format!("{:.4},{:.4}", x[0], x[1])).collect();
+                println!("{seed},{board},{i},{said:.4},{}", x.join(","))
+            })
         }
         return;
     }
