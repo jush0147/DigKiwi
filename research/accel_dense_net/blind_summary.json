@@ -1,0 +1,44 @@
+{
+  "n_seeds": 16,
+  "piece_exact_matches": 16,
+  "lock_by_lock_exact_games": 7,
+  "base_mean_pieces": 181.875,
+  "accel_mean_pieces": 181.875,
+  "piece_diff_mean": 0.0,
+  "base_latency": {
+    "locks": 2910,
+    "mean_ms": 122.51,
+    "pps": 8.163,
+    "p50_ms": 112.82,
+    "p95_ms": 270.44,
+    "p99_ms": 354.25,
+    "max_ms": 444.27,
+    "gt_250ms": 154,
+    "gt_250ms_pct": 5.29
+  },
+  "accel_latency": {
+    "locks": 2910,
+    "mean_ms": 93.79,
+    "pps": 10.662,
+    "p50_ms": 87.08,
+    "p95_ms": 205.88,
+    "p99_ms": 280.51,
+    "max_ms": 367.11,
+    "gt_250ms": 85,
+    "gt_250ms_pct": 2.92
+  },
+  "paired_ms_per_lock_diff": {
+    "mean": -28.77,
+    "ci95": [
+      -31.25,
+      -26.24
+    ]
+  },
+  "paired_pct_wall_diff": {
+    "mean": -23.42,
+    "ci95": [
+      -25.16,
+      -21.59
+    ]
+  }
+}
