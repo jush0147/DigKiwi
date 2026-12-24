@@ -1,0 +1,22 @@
+A 1015166120397892963 replayed 183 of #109 183 same
+A 11627027139960194491 replayed 180 of #109 180 same
+A 13113317902134565806 replayed 182 of #109 182 same
+A 15364256687591099757 replayed 193 of #109 193 same
+B: 8 groups of 24, 0.87 CPU hours, effective openings 4.4, top outs 0
+  P(N <= 175), #109 counts 97/3000 = 0.0323: 0.0315 ± 0.005 (relative 16%, largest share of one group 23%)
+    differs by -0.14 combined standard errors
+  P(N <= 170), #109 counts 5/3000 = 0.00167: 0.00355 ± 0.001 (relative 29%, largest share of one group 24%)
+    differs by +1.50 combined standard errors
+  P(N <= 165), #109 counts 0/3000 = 0: 0.000568 ± 0.00039 (relative 68%, largest share of one group 62%)
+    never seen in #109
+forecast from B: 0.270 CPU hours for a group of C, 5.2 in all with 16 groups, 11.7 with 40
+C: 16 groups of 64, 3.85 CPU hours, effective openings 3.3 each and 53 in all, top outs 0
+  P(N <= 157) 1.43e-08 ± 1.4e-08 (relative 100%, largest share of one group 100%)
+  P(N <= 159) 1.87e-07 ± 6.1e-08 (relative 32%, largest share of one group 22%)
+  P(N <= 160) 5.35e-07 ± 1.1e-07 (relative 20%, largest share of one group 18%)
+  P(N <= 161) 1.55e-06 ± 3.2e-07 (relative 20%, largest share of one group 20%)
+  P(N <= 162) 3.08e-06 ± 5.9e-07 (relative 19%, largest share of one group 18%)
+  P(N <= 163) 8.71e-06 ± 1.2e-06 (relative 14%, largest share of one group 14%)
+forecast from C: 10.5 CPU hours in all with 40 groups
+S = 1.81 [1.60, 2.07]
+4.73 CPU hours so far
