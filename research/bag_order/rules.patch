@@ -1,0 +1,299 @@
+diff --git a/blockfish-engine/examples/limit.rs b/blockfish-engine/examples/limit.rs
+index c53130a0..99226d9d 100644
+--- a/blockfish-engine/examples/limit.rs
++++ b/blockfish-engine/examples/limit.rs
+@@ -115,10 +115,30 @@ fn main() {
+         let k = Knobs { width: a[2].parse().unwrap(), fan: a[3].parse().unwrap(), fee: [0.; 2], trust: 1., ..judge("0:0:0:0:0") };
+         for l in std::io::stdin().lock().lines() {
+             let v: Vec<u64> = l.unwrap().split_whitespace().map(|x| x.parse().unwrap()).collect();
+-            let t = Tape { pieces: tape(v[0]).pieces, holes: tape(v[1]).holes };
++            let mut t = Tape { pieces: tape(v[0]).pieces, holes: tape(v[1]).holes };
++            if let Ok(n) = std::env::var("FIRST") { t.holes.truncate(n.parse().unwrap()) }
++            if std::env::var("DUMP").is_ok() {
++                println!("{}-{} {} {}", v[0], v[1], t.pieces.iter().map(|&p| b"IOTSZJL"[p as usize] as char).collect::<String>(), t.holes.iter().map(|h| h.trailing_zeros().to_string()).collect::<String>());
++                continue;
++            }
+             // HOLES=1 also prints the hole columns, first to last.
+             let holes = if std::env::var("HOLES").is_ok() { t.holes.iter().fold(",".to_string(), |s, h| s + &h.trailing_zeros().to_string()) } else { String::new() };
+-            println!("{},{},{}{}", v[0], v[1], search(&net, &t, &k).map_or(999, |x| x.locks), holes)
++            // SLOTS=H: H pieces may be set aside.
++            if let Ok(h) = std::env::var("SLOTS") {
++                let x = blockfish::ai::exit::limit::stash(&net, &t, &k, h.parse().unwrap()).unwrap();
++                println!("{},{},{},{}", v[0], v[1], x.0, x.1.concat().iter().map(|n| n.to_string()).collect::<Vec<_>>().join(","));
++                continue;
++            }
++            // ORDER=1: the player orders every bag. ORDER=2: any piece at any time.
++            if let Ok(o) = std::env::var("ORDER") {
++                let x = blockfish::ai::exit::limit::reorder(&net, &t.holes, &k, o == "2").unwrap();
++                println!("{},{},{},{}", v[0], v[1], x.0, x.1.concat().iter().map(|n| n.to_string()).collect::<Vec<_>>().join(","));
++                continue;
++            }
++            let x = search(&net, &t, &k);
++            // COUNT=1 also prints setups and digs by piece.
++            let more = if std::env::var("COUNT").is_ok() { x.as_ref().map_or(String::new(), |x| x.counts().concat().iter().map(|n| format!(",{n}")).collect()) } else { String::new() };
++            println!("{},{},{}{}{}", v[0], v[1], x.map_or(999, |x| x.locks), holes, more)
+         }
+         return;
+     }
+diff --git a/blockfish-engine/src/ai/flux.rs b/blockfish-engine/src/ai/flux.rs
+index cea0c229..09d6cdec 100644
+--- a/blockfish-engine/src/ai/flux.rs
++++ b/blockfish-engine/src/ai/flux.rs
+@@ -82,6 +82,10 @@ impl Node {
+             ^ (self.digs as u64).wrapping_mul(0x517cc1b727220a95)
+     }
+ }
++pub(super) fn loosen() -> u8 {
++    static LEVEL: std::sync::OnceLock<u8> = std::sync::OnceLock::new();
++    *LEVEL.get_or_init(|| std::env::var("LOOSEN").map_or(0, |x| x.parse().unwrap()))
++}
+ struct Piece {
+     v2: bool,
+     forms: Vec<Shape>,
+@@ -150,6 +154,12 @@ impl Piece {
+             drops[r] = rest[r] & !roof;
+             tucks |= rest[r] & roof;
+         }
++        // LOOSEN=1: any supported place, path or not. LOOSEN=2: any place without overlap.
++        match loosen() {
++            1 => return rest,
++            2.. => return valid,
++            _ => {}
++        }
+         if tucks == 0 {
+             return drops;
+         }
+diff --git a/blockfish-engine/src/ai/flux/exit/limit.rs b/blockfish-engine/src/ai/flux/exit/limit.rs
+index f5da47bb..050067d8 100644
+--- a/blockfish-engine/src/ai/flux/exit/limit.rs
++++ b/blockfish-engine/src/ai/flux/exit/limit.rs
+@@ -63,6 +63,16 @@ pub struct Found {
+     pub paid: Vec<f32>,
+     pub boards: u64,
+ }
++impl Found {
++    /// Setups, then digs, by piece (IOTSZJL).
++    pub fn counts(&self) -> [[u32; 7]; 2] {
++        let mut n = [[0; 7]; 2];
++        for m in &self.path {
++            n[(m.pos < 0) as usize][m.piece as usize] += 1
++        }
++        n
++    }
++}
+ /// Values of the locks that follow a public position, by the one piece not seen yet.
+ struct Eye {
+     p: Planner,
+@@ -509,6 +519,10 @@ impl Tape {
+ /// The cheapest penalized game found.
+ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
+     let total = tape.holes.len();
++    let rule: i32 = std::env::var("LEFTOVER").map_or(0, |x| x.parse().unwrap());
++    // JOKER: bit p lets setups of piece p (IOTSZJL) take any shape. DIGGER does the same for pieces that dig.
++    let joker: u32 = std::env::var("JOKER").map_or(0, |x| x.parse().unwrap());
++    let diggers: u32 = std::env::var("DIGGER").map_or(0, |x| x.parse().unwrap());
+     let mut eye = Eye::new(k.eye.max(1));
+     let stay = Move { pos: 0, rot: 0, piece: 0, swap: false };
+     let mut layer = vec![At { cap: 0, hand: tape.pieces[0], digs: 0, seen: total.min(9) as u8, paid: 0., score: 0., from: 0, mv: stay }];
+@@ -540,22 +554,52 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
+                     if !swap && piece == hand {
+                         continue;
+                     }
+-                    let shape = &eye.p.geom.shapes[piece as usize];
++                    // LOOSEN=3: a piece that does not dig may take any of the seven shapes.
++                    let set = crate::ai::flux::loosen() == 3 || joker >> piece & 1 == 1;
++                    let digger = diggers >> piece & 1 == 1;
++                    let any = set || digger;
++                    for shape in 0..if any { 7 } else { 1 } {
++                    let own = !any || shape == piece as usize;
++                    let shape = &eye.p.geom.shapes[if any { shape } else { piece as usize }];
+                     let land = shape.landings(x.cap, tape.holes[d]);
+                     for (form, &bits) in shape.forms.iter().zip(land.iter()) {
+-                        let mut spots = bits;
++                        let mut spots = if own { bits } else { bits & (if set { !1023 } else { 0 } | if digger { 1023 } else { 0 }) };
+                         while spots != 0 {
+                             let i = spots.trailing_zeros();
+                             spots &= spots - 1;
+                             let dig = i < 10;
+                             let placed = if dig { x.cap | (form.mask >> 10) << i } else { x.cap | form.mask << (i - 10) };
+-                            let a = sift(placed);
++                            // LEFTOVER=1..3 takes away cells the digging piece leaves: above the next hole, in the mirror column, above the hole dug.
++                            // 4 moves those above the next hole to the nearest gap of their row.
++                            let mut a = sift(placed);
++                            if dig && rule > 0 && d + 1 < total {
++                                let (h, g) = (tape.holes[d].trailing_zeros() as i32, tape.holes[d + 1].trailing_zeros() as i32);
++                                let c = match rule { 1 | 4 => g, 2 => 2 * h - g, _ => h };
++                                if (0..10).contains(&c) {
++                                    let mut kept = placed;
++                                    for y in 0..6 {
++                                        let row = kept >> (10 * y) & 1023;
++                                        if row != 1023 && (placed & !x.cap) >> (10 * y + c) & 1 == 1 {
++                                            kept &= !(1 << (10 * y + c));
++                                            if rule == 4 {
++                                                // The same row keeps its number of cells: the nearest gap takes this one.
++                                                let to = (1..10).flat_map(|k| [c - k, c + k]).find(|&z| (0..10).contains(&z) && row >> z & 1 == 0);
++                                                if let Some(z) = to {
++                                                    kept |= 1 << (10 * y + z)
++                                                }
++                                            }
++                                        }
++                                    }
++                                    a = sift(kept)
++                                }
++                            }
+                             let rest = &tape.holes[d + dig as usize..];
+                             let v = if rest.is_empty() { k.end } else { eye.p.value(net, a, hand, bag, rest) };
+                             let mv = Move { pos: i as i8 - 10, rot: form.rot, piece, swap };
+                             kids.push((v - dig as u8 as f32, Root { cap: a, hand, dig, lines: dig || a != placed, mv }))
+                         }
+                     }
++                    }
+                 }
+             }
+             if kids.len() > k.fan {
+@@ -629,6 +673,145 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
+     Some(Found { locks, fair: cost / k.pace, path, paid, boards })
+ }
+ 
++/// The fewest locks found when the player also chooses the order of the pieces within every seven-bag
++/// (`free` false), or any piece at any time (`free` true). One Hold, real moves, all holes known.
++pub fn reorder(net: &Net, holes: &[u64], k: &Knobs, free: bool) -> Option<(usize, [[u32; 7]; 2])> {
++    #[derive(Clone, Copy)]
++    struct S { cap: u64, hold: u8, left: u8, digs: u8, score: f32, n: [[u8; 7]; 2] }
++    let mut p = Planner::new(k.width.max(1), 0);
++    let start = |c: u8| S { cap: 0, hold: c, left: if free { 127 } else { 127 ^ 1 << c }, digs: 0, score: 0., n: [[0; 7]; 2] };
++    let mut layer: Vec<S> = (0..7).map(start).collect();
++    for t in 0..240 {
++        let mut found: HashMap<(u64, u8, u8, u8), S> = HashMap::new();
++        let mut done: Option<S> = None;
++        for x in &layer {
++            let d = x.digs as usize;
++            let mut kids: Vec<S> = vec![];
++            for next in (0..7u8).filter(|c| x.left >> c & 1 != 0) {
++                let left = if free || x.left == 1 << next { 127 } else { x.left ^ 1 << next };
++                for (piece, hold) in [(x.hold, next), (next, x.hold)] {
++                    if piece == next && hold == next { continue }
++                    let shape = &p.geom.shapes[piece as usize];
++                    let land = shape.landings(x.cap, holes[d]);
++                    let mut spots: Vec<(bool, u64)> = vec![];
++                    for (form, &bits) in shape.forms.iter().zip(land.iter()) {
++                        let mut b = bits;
++                        while b != 0 {
++                            let i = b.trailing_zeros();
++                            b &= b - 1;
++                            spots.push((i < 10, sift(if i < 10 { x.cap | (form.mask >> 10) << i } else { x.cap | form.mask << (i - 10) })))
++                        }
++                    }
++                    for (dig, cap) in spots {
++                        let mut n = x.n;
++                        n[dig as usize][piece as usize] += 1;
++                        let digs = x.digs + dig as u8;
++                        if digs as usize == holes.len() {
++                            done = Some(S { cap, hold, left, digs, score: 0., n });
++                            continue;
++                        }
++                        let v = p.value(net, cap, hold, left, &holes[digs as usize..]);
++                        kids.push(S { cap, hold, left, digs, score: v - digs as f32, n })
++                    }
++                }
++            }
++            if kids.len() > k.fan {
++                kids.select_nth_unstable_by(k.fan, |a, b| a.score.total_cmp(&b.score));
++                kids.truncate(k.fan)
++            }
++            for y in kids {
++                found.entry((y.cap, y.hold, y.left, y.digs)).or_insert(y);
++            }
++        }
++        if let Some(x) = done {
++            return Some((t + 1, x.n.map(|r| r.map(|c| c as u32))));
++        }
++        let mut next: Vec<S> = found.into_values().collect();
++        let order = |a: &S, b: &S| a.score.total_cmp(&b.score).then((a.cap, a.hold, a.left, a.digs).cmp(&(b.cap, b.hold, b.left, b.digs)));
++        if next.len() > k.width {
++            next.select_nth_unstable_by(k.width, order);
++            next.truncate(k.width)
++        }
++        next.sort_unstable_by(order);
++        layer = next;
++    }
++    None
++}
++/// The fewest locks found when `slots` pieces may be set aside instead of one. The order is that of the tape.
++pub fn stash(net: &Net, tape: &Tape, k: &Knobs, slots: usize) -> Option<(usize, [[u32; 7]; 2])> {
++    #[derive(Clone, Copy)]
++    struct S { cap: u64, hand: [u8; 6], digs: u8, score: f32, n: [[u8; 7]; 2] }
++    let holes = &tape.holes;
++    let mut p = Planner::new(k.width.max(1), 0);
++    let mut hand = [9u8; 6];
++    hand[..slots].copy_from_slice(&tape.pieces[..slots]);
++    hand.sort_unstable();
++    let mut layer = vec![S { cap: 0, hand, digs: 0, score: 0., n: [[0; 7]; 2] }];
++    for t in 0..240 {
++        let next = tape.pieces[t + slots];
++        let bag = tape.bag(t + slots + 1);
++        let bag = if bag == 0 { 127 } else { bag };
++        let mut found: HashMap<(u64, [u8; 6], u8), S> = HashMap::new();
++        let mut done: Option<S> = None;
++        for x in &layer {
++            let d = x.digs as usize;
++            let mut kids: Vec<S> = vec![];
++            for i in 0..=slots {
++                // Slot `slots` stands for the piece that has just come.
++                let piece = if i == slots { next } else { x.hand[i] };
++                if i < slots && (piece == next || i > 0 && x.hand[i - 1] == piece) { continue }
++                let mut hand = x.hand;
++                if i < slots { hand[i] = next }
++                hand.sort_unstable();
++                let shape = &p.geom.shapes[piece as usize];
++                let land = shape.landings(x.cap, holes[d]);
++                let mut spots: Vec<(bool, u64)> = vec![];
++                for (form, &bits) in shape.forms.iter().zip(land.iter()) {
++                    let mut b = bits;
++                    while b != 0 {
++                        let i = b.trailing_zeros();
++                        b &= b - 1;
++                        spots.push((i < 10, sift(if i < 10 { x.cap | (form.mask >> 10) << i } else { x.cap | form.mask << (i - 10) })))
++                    }
++                }
++                for (dig, cap) in spots {
++                    let mut n = x.n;
++                    n[dig as usize][piece as usize] += 1;
++                    let digs = x.digs + dig as u8;
++                    if digs as usize == holes.len() {
++                        done = Some(S { cap, hand, digs, score: 0., n });
++                        continue;
++                    }
++                    // The value knows one piece in Hold: take the best of those set aside, or the next one.
++                    let rest = &holes[digs as usize..];
++                    let v = if slots == 0 { p.value(net, cap, tape.pieces[t + 1], bag, rest) } else {
++                        (0..slots).filter(|&i| i == 0 || hand[i] != hand[i - 1]).map(|i| p.value(net, cap, hand[i], bag, rest)).fold(f32::MAX, f32::min)
++                    };
++                    kids.push(S { cap, hand, digs, score: v - digs as f32, n })
++                }
++            }
++            if kids.len() > k.fan {
++                kids.select_nth_unstable_by(k.fan, |a, b| a.score.total_cmp(&b.score));
++                kids.truncate(k.fan)
++            }
++            for y in kids {
++                found.entry((y.cap, y.hand, y.digs)).or_insert(y);
++            }
++        }
++        if let Some(x) = done {
++            return Some((t + 1, x.n.map(|r| r.map(|c| c as u32))));
++        }
++        let mut next: Vec<S> = found.into_values().collect();
++        let order = |a: &S, b: &S| a.score.total_cmp(&b.score).then((a.cap, a.hand, a.digs).cmp(&(b.cap, b.hand, b.digs)));
++        if next.len() > k.width {
++            next.select_nth_unstable_by(k.width, order);
++            next.truncate(k.width)
++        }
++        next.sort_unstable_by(order);
++        layer = next;
++    }
++    None
++}
+ /// Plays a whole game that knows its next `ahead` pieces besides Hold, and at least the next `deep`
+ /// rows of garbage, but nothing later. Before every lock it searches all it knows afresh, `k.eye` boards
+ /// a piece, and averages over the first piece it does not know, or over `k.worlds` imagined futures. Six pieces and no extra rows are what
