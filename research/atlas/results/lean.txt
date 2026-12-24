@@ -1,0 +1,16 @@
+0.8 601 width 16 chance 0 rows/lock 0.50205 se 0.00034 pieces/100 199.19 se 0.13 resets 0
+0.9 601 width 16 chance 0 rows/lock 0.50503 se 0.00053 pieces/100 198.01 se 0.21 resets 0
+1 601 width 16 chance 0 rows/lock 0.50756 se 0.00042 pieces/100 197.02 se 0.16 resets 0
+1.1 601 width 16 chance 0 rows/lock 0.50727 se 0.00047 pieces/100 197.13 se 0.18 resets 0
+0.7 601 width 16 chance 0 rows/lock 0.49678 se 0.00054 pieces/100 201.29 se 0.22 resets 0
+1.25 601 width 16 chance 0 rows/lock 0.50584 se 0.00045 pieces/100 197.69 se 0.18 resets 0
+0.6 601 width 16 chance 0 rows/lock 0.48766 se 0.00052 pieces/100 205.06 se 0.22 resets 0
+1.5 601 width 16 chance 0 rows/lock 0.50139 se 0.00047 pieces/100 199.45 se 0.19 resets 0
+0.8 602 width 16 chance 0 rows/lock 0.50199 se 0.00054 pieces/100 199.21 se 0.21 resets 0
+0.9 602 width 16 chance 0 rows/lock 0.50552 se 0.00052 pieces/100 197.82 se 0.20 resets 0
+1 602 width 16 chance 0 rows/lock 0.50743 se 0.00048 pieces/100 197.07 se 0.19 resets 0
+1.1 602 width 16 chance 0 rows/lock 0.50688 se 0.00052 pieces/100 197.29 se 0.20 resets 0
+0.7 602 width 16 chance 0 rows/lock 0.49789 se 0.00056 pieces/100 200.85 se 0.22 resets 0
+1.25 602 width 16 chance 0 rows/lock 0.50630 se 0.00049 pieces/100 197.51 se 0.19 resets 0
+0.6 602 width 16 chance 0 rows/lock 0.48831 se 0.00050 pieces/100 204.79 se 0.21 resets 0
+1.5 602 width 16 chance 0 rows/lock 0.50171 se 0.00033 pieces/100 199.32 se 0.13 resets 0
