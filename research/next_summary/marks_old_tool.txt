@@ -1,0 +1,1 @@
+{"kind": "board", "numbers": 60, "seed": 0, "secs": 480.0, "reader steps": 1232.0, "reader loss": 0.3752, "held out pairs": 0.6023, "exam": 0.6347, "exam as is": 0.625, "exam linear": 0.4296}
