@@ -114,7 +114,9 @@ fn main() {
         for l in std::io::stdin().lock().lines() {
             let v: Vec<u64> = l.unwrap().split_whitespace().map(|x| x.parse().unwrap()).collect();
             let t = Tape { pieces: tape(v[0]).pieces, holes: tape(v[1]).holes };
-            println!("{},{},{}", v[0], v[1], search(&net, &t, &k).map_or(999, |x| x.locks))
+            // HOLES=1 also prints the hole columns, first to last.
+            let holes = if std::env::var("HOLES").is_ok() { t.holes.iter().fold(",".to_string(), |s, h| s + &h.trailing_zeros().to_string()) } else { String::new() };
+            println!("{},{},{}{}", v[0], v[1], search(&net, &t, &k).map_or(999, |x| x.locks), holes)
         }
         return;
     }
