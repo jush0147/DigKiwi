@@ -1,0 +1,3 @@
+196 of 196
+mean 164.30, min 157
+variance: pieces 0.15 (2%), holes 1.93 (30%), the match and search noise 4.29 (67%)
