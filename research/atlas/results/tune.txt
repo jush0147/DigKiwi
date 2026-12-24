@@ -1,0 +1,11 @@
+plain            mean 184.30
+narrow           mean 183.62
+dense            mean 183.32
+dense-28x6-wide  mean 184.05  against V2 Wide 48 Net +0.73 ± 1.06  died 0  cpu 83 s a game
+cel4-49x10       mean 185.30  against V2 Wide 48 Net +1.98 ± 1.02  died 0  cpu 72 s a game
+dense-49x10      mean 185.36  against V2 Wide 48 Net +2.04 ± 1.05  died 0  cpu 56 s a game
+dense-28x6       mean 185.66  against V2 Wide 48 Net +2.34 ± 1.13  died 0  cpu 26 s a game
+cel4-28x6        mean 185.98  against V2 Wide 48 Net +2.66 ± 1.12  died 0  cpu 38 s a game
+dense-28x4       mean 186.33  against V2 Wide 48 Net +3.01 ± 1.05  died 0  cpu 29 s a game
+dense-1          mean 187.57  against V2 Wide 48 Net +4.25 ± 1.14  died 0  cpu 2 s a game
+cel4-1           mean 191.36  against V2 Wide 48 Net +8.04 ± 1.23  died 0  cpu 4 s a game
