@@ -1,0 +1,7 @@
+commit 4aaa7a978c7053c97c6d219abf5e618dde53fc89
+build cargo build --locked --release -p blockfish --features exit-study --example limit
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 2 == 1' research/atlas/seeds.txt > todo; split -n r/4 todo todo.; for f in todo.??; do "$BIN/limit" small.bin+dense.bin glimpse 20 23 256:0:28:6:32 < $f > "$OUT/$f.csv" & done; wait; cat "$OUT"/todo.*.csv | sort > "$OUT/games.csv"; rm "$OUT"/todo.*; test $(wc -l < "$OUT/games.csv") = $(wc -l < todo)
+seconds 1229
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
