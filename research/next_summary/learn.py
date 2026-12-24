@@ -2,7 +2,6 @@
 KIND  cost: tell the cost from the summary.  next: also tell the next summary, four locks on. Both see the same boards."""
 import sys, time, json, numpy as np, torch
 from torch import nn
-kind,D,S,seed=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]); torch.manual_seed(seed); torch.set_num_threads(int(sys.argv[5])); torch.set_flush_denormal(True)
 R=np.dtype([('cap','<u8'),('d','<f4'),('hand','u1'),('bag','u1'),('holes','<u2')]); C=np.dtype([('act','<u4'),('v','<f4'),('r',R)])
 bits=lambda c:torch.from_numpy((c[...,None]>>np.arange(60,dtype='u8')&np.uint64(1)).astype('f4'))
 one=lambda x,n:nn.functional.one_hot(torch.from_numpy(np.minimum(x,n-1).astype('i8')),n).float()
@@ -11,6 +10,7 @@ def act(a):
     bad=a==0xffffffff; a=np.where(bad,0,a); return torch.cat([one(a&63,60),one(a>>8&3,4),one(a>>16&7,7),torch.from_numpy(bad.astype('f4'))[:,None]],1)  # 72
 mlp=lambda *n:nn.Sequential(*[m for a,b in zip(n,n[1:]) for m in (nn.Linear(a,b),nn.ReLU())][:-1])
 if __name__=='__main__':
+    kind,D,S,seed=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]); torch.manual_seed(seed); torch.set_num_threads(int(sys.argv[5])); torch.set_flush_denormal(True)
     bo=np.fromfile('boards.log',R); v0=np.fromfile('boards.log.says','<f4'); ch=np.fromfile('boards.log.chain',C).reshape(-1,4)
     ex=np.unique(np.concatenate([np.fromfile(f,R)['cap'][::400] for f in ('exam.log','more.log')])); keep=~np.isin(bo['cap'],ex); bo,v0,ch=bo[keep],v0[keep],ch[keep]  # no board of the exam or of the reader
     m,s=np.minimum(v0,12).mean(),np.minimum(v0,12).std(); cut=len(bo)-10000; W=1024
