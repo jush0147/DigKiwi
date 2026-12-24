@@ -1,0 +1,15 @@
+legal in #115 184.58, fewest found with everything known 161.05
+K  6 D  0  mean 184.57 sd 4.50 best 171  <=170 0  <=165 0  died 0  against legal knowledge +0.00 [+0.00, +0.00]
+K  6 D  9  mean 183.00 sd 5.22 best 169  <=170 2  <=165 0  died 0  against legal knowledge -1.57 [-2.66, -0.46]  against the row above -1.57 [-2.66, -0.46]
+K  8 D 11  mean 177.05 sd 4.23 best 165  <=170 6  <=165 1  died 0  against legal knowledge -7.52 [-8.45, -6.57]  against the row above -5.95 [-6.95, -4.91]
+K 10 D 13  mean 173.84 sd 3.93 best 163  <=170 28  <=165 2  died 0  against legal knowledge -10.73 [-11.68, -9.72]  against the row above -3.21 [-4.08, -2.34]
+K 14 D 17  mean 171.34 sd 3.76 best 162  <=170 49  <=165 10  died 0  against legal knowledge -13.23 [-14.18, -12.31]  against the row above -2.50 [-3.34, -1.69]
+K 20 D 23  mean 168.56 sd 3.17 best 161  <=170 99  <=165 22  died 0  against legal knowledge -16.01 [-16.86, -15.10]  against the row above -2.77 [-3.48, -2.09]
+K 30 D 33  mean 167.07 sd 2.89 best 160  <=170 113  <=165 40  died 0  against legal knowledge -17.50 [-18.30, -16.70]  against the row above -1.49 [-2.08, -0.90]
+K 45 D 48  mean 166.62 sd 3.06 best 157  <=170 115  <=165 43  died 0  against legal knowledge -17.95 [-18.78, -17.10]  against the row above -0.45 [-0.87, -0.02]
+K 70 D 73  mean 166.84 sd 2.88 best 157  <=170 116  <=165 37  died 0  against legal knowledge -17.73 [-18.59, -16.85]  against the row above +0.23 [-0.22, +0.67]
+k20: width 1,024 mean 166.55, against 256 -2.01 [-2.57, -1.45]
+k70: width 1,024 mean 164.09, against 256 -2.76 [-3.20, -2.34]
+half of the way at K 8.8 [8.4, 9.2]
+share of the way: 6:0% 8:42% 10:61% 14:75% 20:90% 30:99% 45:101% 70:100%
+correlation with the legal games: 6:1.00 8:0.18 10:0.07 14:0.09 20:0.12 30:0.31 45:0.20 70:0.10  with the fewest found: 6:0.22 8:0.26 10:0.24 14:0.39 20:0.32 30:0.49 45:0.51 70:0.53
