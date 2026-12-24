@@ -48,6 +48,23 @@ Windows x64、Core i5-1135G7、Rust 1.100.1 Release、Node 24.15.0。詳見[離�
 
 完整測量見[研究紀錄](https://github.com/jush0147/DigKiwi/blob/1657e161da8133dc25d6d14198d4058714f11b76/research/parallel/README.md)。核心較少的電腦會較慢，可改選 V2 Wide。完整實機 100L 與官方 Replay 尚待驗證。
 
+## V2 Wide 48 Net
+
+控制台代號 `wide_v2_48_net`。在 V2 Wide 48 上加自我對弈學來的盤面估值，不是預設。
+
+- **強度**：[3,000 組離線配對](https://github.com/jush0147/DigKiwi/issues/113)中，比 V2 Wide 48 平均少 1.09 顆，95% 區間 0.93 至 1.23。
+- **與研究程式一致**：控制台版為了速度改寫過網路和查表。重播其中 96 局，總顆數全部相同。
+- **斷網 Chrome**：真實視窗，從桌面讀畫面，上限 4 PPS，共同開場各一局 183 顆，逐手比對觀測和決策。
+
+| 機器 | 策略 | 實際 PPS | 按鍵到畫面 P50 ms |
+|---|---|---:|---:|
+| 研究用 Linux，4 執行緒 | V2 Wide 48 | 3.88 | 13.1 |
+| 研究用 Linux，4 執行緒 | V2 Wide 48 Net | 3.27 | 13.7 |
+| GitHub Linux | V2 Wide 48 Net | 3.90 | 13.4 |
+| GitHub Windows | V2 Wide 48 Net | 2.59 | 33.5 |
+
+各只有一局，不同機器不能互比策略。i5-1135G7 上的速度、完整實機 100L 與官方 Replay 尚待驗證。
+
 ## 重跑
 
 先按照[建置說明](README.md)建立 Windows 執行檔，建置功能為 `convert-study,block-stacker`。以下驗證在儲存庫根目錄執行，全程離線。時間結果寫入 `target/v2-check/latency.json`。原有 `verify.mjs` 仍保留原六策略工作量。
@@ -59,6 +76,7 @@ node deploy/speed-check.mjs 4 wide --paired
 node deploy/speed-check.mjs 4 wide_v2 --paired
 node deploy/speed-check.mjs 4 convert --paired
 node deploy/speed-check.mjs 4 wide_v2_48 --paired
+node deploy/speed-check.mjs 4 wide_v2_48_net --paired --native
 node --test 'deploy/*.test.mjs'
 node deploy/audit.mjs
 ```

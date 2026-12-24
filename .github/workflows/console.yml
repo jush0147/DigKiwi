@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['research/opus/net-option']
-    paths: ['deploy/**', 'blockfish-engine/**', 'block-stacker/**', '.github/workflows/console.yml']
+    paths: ['deploy/**', '!deploy/**.md', 'blockfish-engine/**', 'block-stacker/**', '.github/workflows/console.yml']
 
 permissions:
   contents: read
