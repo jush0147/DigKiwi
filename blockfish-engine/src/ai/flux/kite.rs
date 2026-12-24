@@ -250,6 +250,11 @@ pub struct Pilot {
     times: usize,
     /// For study only: what every sampled future credits to every first lock, and the bonus of the lock.
     pub(crate) log: Option<Log>,
+    /// Study only: stop sampling once no rival can beat the leader by more than `.1` thousandths of a
+    /// row at `.0` standard errors, or after `.2` futures.
+    pub(crate) rule: Option<(f64, f64, usize)>,
+    /// Futures searched for the last decision.
+    pub(crate) used: usize,
     tilted: bool,
     #[cfg(feature = "slack-study")]
     study: Option<Strategy>,
@@ -275,6 +280,8 @@ impl Pilot {
             crew: vec![],
             times: 1,
             log: None,
+            rule: None,
+            used: 0,
         }
     }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
@@ -443,6 +450,11 @@ impl Pilot {
             _ => (),
         }
         worlds *= self.times;
+        // Study only: stop early, except near the end, where the settings differ.
+        let rule = self.rule.filter(|_| rem > 18);
+        if let Some((_, _, cap)) = rule {
+            worlds = cap
+        }
         let target = left <= horizon && rem <= left;
         if target {
             horizon = left
@@ -511,6 +523,7 @@ impl Pilot {
             *log = Log { shared: clock.elapsed(), ..Default::default() }
         }
         let mut samples = 0;
+        self.used = 0;
         let mut finishes = [0i64; 128];
         let mut has_success = false;
         let mut outcomes = Vec::with_capacity(worlds);
@@ -649,7 +662,56 @@ impl Pilot {
                     start = worlds
                 }
             }
-            outcomes.extend(spread(&mut self.work, &mut self.crew, &dealt[start..], search));
+            if let Some((c, free, _)) = rule {
+                // The same bonus as below.
+                let mut locks: Vec<(usize, f64)> = vec![];
+                let mut seen = 0u128;
+                for x in &prefix {
+                    let mut fresh = x.roots & !seen;
+                    seen |= x.roots;
+                    while fresh != 0 {
+                        locks.push((fresh.trailing_zeros() as usize, (MARGIN - (x.cost - prefix[0].cost)).max(0) as f64));
+                        fresh &= fresh - 1
+                    }
+                }
+                // What every future adds to the score of every lock.
+                let mut gain: Vec<Vec<f64>> = vec![];
+                while start < worlds {
+                    let end = if start == 0 { 8 } else { start + 4 }.min(worlds);
+                    let more = spread(&mut self.work, &mut self.crew, &dealt[start..end], search);
+                    for (top, moves) in &more {
+                        let mut row = [0f64; 128];
+                        let mut seen = 0u128;
+                        for (cost, roots) in moves {
+                            let mut fresh = roots & !seen;
+                            seen |= roots;
+                            while fresh != 0 {
+                                row[fresh.trailing_zeros() as usize] = 100. * (MARGIN - (cost - top)) as f64;
+                                fresh &= fresh - 1
+                            }
+                        }
+                        gain.push(locks.iter().map(|&(i, b)| row[i] + b * PRIOR as f64).collect())
+                    }
+                    outcomes.extend(more);
+                    start = end;
+                    let n = gain.len() as f64;
+                    let total = |k: usize| gain.iter().map(|g| g[k]).sum::<f64>() + locks[k].1 / 1000.;
+                    let lead = (1..locks.len()).fold(0, |a, k| if total(k) > total(a) { k } else { a });
+                    if (0..locks.len()).filter(|&k| k != lead).all(|k| {
+                        let mean = gain.iter().map(|g| g[lead] - g[k]).sum::<f64>() / n;
+                        let var = gain.iter().map(|g| (g[lead] - g[k] - mean).powi(2)).sum::<f64>() / (n - 1.);
+                        c * (var / n).sqrt() - mean <= 100. * free
+                    }) {
+                        break;
+                    }
+                }
+                start = worlds
+            }
+            self.used = outcomes.len();
+            if start < worlds {
+                outcomes.extend(spread(&mut self.work, &mut self.crew, &dealt[start..], search));
+                self.used = outcomes.len()
+            }
             for other in &mut self.crew {
                 self.work.nodes += std::mem::take(&mut other.nodes)
             }

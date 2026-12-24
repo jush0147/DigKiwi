@@ -360,6 +360,15 @@ impl Engine {
         &mut self.pilot.as_mut().unwrap().log
     }
 
+    /// For study only: stop sampling early by this rule, see `Kite::rule`.
+    pub fn stop_early(&mut self, rule: Option<(f64, f64, usize)>) {
+        self.pilot.as_mut().unwrap().rule = rule
+    }
+    /// Futures searched for the last decision.
+    pub fn used(&self) -> usize {
+        self.pilot.as_ref().unwrap().used
+    }
+
     /// Scores boards with the learned correction of study #113 on top. Only for
     /// strategies that vote over sampled futures.
     pub fn learn(&mut self) {

@@ -13,7 +13,7 @@ for f in sorted(glob.glob(sys.argv[1]+'/*.gz')):
             for y in x.split(): i,c=y.split(':'); X[j,ids[int(i)]]=c
         rows.append((seed,X,np.array([int(v) for _,v in b]),float(h[3]),float(h[4])))
 seeds=np.array([r[0] for r in rows]); games=np.unique(seeds); ask=[r for r in rows if r[1] is not None]; print(f'{len(games)} games, {len(rows)} locks, {len(ask)} with sampling')
-def value(S,B,n): return S*100+B*(1+n*15)      # what the engine ranks: sum of credits over n futures, and the bonus
+def value(S,B,n): return S*100+B*(.001+n*15)      # what the engine ranks: sum of credits over n futures, and the bonus
 def pick(S,B,n): return int(np.argmax(value(S,B,n)))  # locks are listed in the order of the prefix, as the engine breaks ties
 def fixed(X,B,n): return pick(X[:n].sum(0),B,n),n
 def adaptive(X,B,c,cap,free,first=8,step=4):

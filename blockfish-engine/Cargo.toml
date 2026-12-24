@@ -291,3 +291,7 @@ required-features = ["pivotal-study", "block-stacker", "zero-profile"]
 [[example]]
 name = "worlds"
 required-features = ["block-stacker", "convert-study"]
+
+[[example]]
+name = "early"
+required-features = ["block-stacker", "convert-study"]
