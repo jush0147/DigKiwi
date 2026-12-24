@@ -365,3 +365,7 @@ required-features = ["exit-study"]
 [[example]]
 name = "fall"
 required-features = ["exit-study", "convert-study"]
+
+[[example]]
+name = "fall_again"
+required-features = ["exit-study", "convert-study"]

@@ -1,0 +1,11 @@
+97 boards where the lock changes: rows won -0.089 +- 0.026 between boards; better 28%; plans promise 0.101 rows more there, 0.043 on all boards
+all boards: promised 0.0428 [0.0404, 0.0452] rows, won -0.0036 [-0.0058, -0.0016]
+halves of the futures agree on the changed boards: correlation 0.90
+  seed 0: 13 changed, -0.014
+  seed 1: 9 changed, +0.012
+  seed 2: 13 changed, -0.065
+  seed 3: 14 changed, -0.178
+  seed 4: 10 changed, +0.034
+  seed 5: 9 changed, -0.167
+  seed 6: 15 changed, -0.125
+  seed 7: 14 changed, -0.157
