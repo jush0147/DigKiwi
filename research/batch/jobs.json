@@ -1,104 +1,50 @@
 [
  {
-  "name": "glimpse-wide-onewide",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
+  "name": "regions-0",
+  "commit": "043a100dae47f313711f890b36ee38e8d6cb782f",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 1 == 0' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 256:0:0:1:16 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; seq 971000 971049 > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin regions 256:0:0:2:64 20 13 20 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/boards.csv\"; rm \"$OUT\"/todo.*; test $(cut -d, -f1 \"$OUT/boards.csv\" | sort -u | wc -l) = 50"
  },
  {
-  "name": "glimpse-wide-onehuge",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
+  "name": "regions-1",
+  "commit": "043a100dae47f313711f890b36ee38e8d6cb782f",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 1 == 0' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 1024:0:0:1:16 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; seq 971050 971099 > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin regions 256:0:0:2:64 20 13 20 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/boards.csv\"; rm \"$OUT\"/todo.*; test $(cut -d, -f1 \"$OUT/boards.csv\" | sort -u | wc -l) = 50"
  },
  {
-  "name": "glimpse-wide-two512",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
+  "name": "regions-2",
+  "commit": "043a100dae47f313711f890b36ee38e8d6cb782f",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 1 == 0' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 512:0:0:2:128 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; seq 971100 971149 > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin regions 256:0:0:2:64 20 13 20 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/boards.csv\"; rm \"$OUT\"/todo.*; test $(cut -d, -f1 \"$OUT/boards.csv\" | sort -u | wc -l) = 50"
  },
  {
-  "name": "glimpse-wide-sixfill",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
+  "name": "regions-3",
+  "commit": "043a100dae47f313711f890b36ee38e8d6cb782f",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "export FILL=1; R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 1 == 0' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 64:0:28:6:16 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; seq 971150 971199 > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin regions 256:0:0:2:64 20 13 20 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/boards.csv\"; rm \"$OUT\"/todo.*; test $(cut -d, -f1 \"$OUT/boards.csv\" | sort -u | wc -l) = 50"
  },
  {
-  "name": "glimpse-wide-two1024-0",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
+  "name": "regions-4",
+  "commit": "043a100dae47f313711f890b36ee38e8d6cb782f",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 2 == 0' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 1024:0:0:2:256 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; seq 971200 971249 > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin regions 256:0:0:2:64 20 13 20 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/boards.csv\"; rm \"$OUT\"/todo.*; test $(cut -d, -f1 \"$OUT/boards.csv\" | sort -u | wc -l) = 50"
  },
  {
-  "name": "glimpse-wide-two1024-1",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
+  "name": "regions-5",
+  "commit": "043a100dae47f313711f890b36ee38e8d6cb782f",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 2 == 1' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 1024:0:0:2:256 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; seq 971250 971299 > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin regions 256:0:0:2:64 20 13 20 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/boards.csv\"; rm \"$OUT\"/todo.*; test $(cut -d, -f1 \"$OUT/boards.csv\" | sort -u | wc -l) = 50"
  },
  {
-  "name": "glimpse-wide-three-0",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
+  "name": "regions-6",
+  "commit": "043a100dae47f313711f890b36ee38e8d6cb782f",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 2 == 0' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 256:0:0:3:64 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; seq 971300 971349 > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin regions 256:0:0:2:64 20 13 20 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/boards.csv\"; rm \"$OUT\"/todo.*; test $(cut -d, -f1 \"$OUT/boards.csv\" | sort -u | wc -l) = 50"
  },
  {
-  "name": "glimpse-wide-three-1",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
+  "name": "regions-7",
+  "commit": "043a100dae47f313711f890b36ee38e8d6cb782f",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 2 == 1' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 256:0:0:3:64 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
- },
- {
-  "name": "glimpse-wide-three512-0",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 4 == 0' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 512:0:0:3:128 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
- },
- {
-  "name": "glimpse-wide-three512-1",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 4 == 1' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 512:0:0:3:128 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
- },
- {
-  "name": "glimpse-wide-three512-2",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 4 == 2' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 512:0:0:3:128 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
- },
- {
-  "name": "glimpse-wide-three512-3",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 4 == 3' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 512:0:0:3:128 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
- },
- {
-  "name": "glimpse-wide-fairfill-0",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "export FILL=1; R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 15 == 0' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 64:0:28:6:16 6 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
- },
- {
-  "name": "glimpse-wide-fairfill-3",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "export FILL=1; R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 15 == 3' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 64:0:28:6:16 6 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
- },
- {
-  "name": "glimpse-wide-fairfill-6",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "export FILL=1; R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 15 == 6' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 64:0:28:6:16 6 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
- },
- {
-  "name": "glimpse-wide-fairfill-9",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "export FILL=1; R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 15 == 9' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 64:0:28:6:16 6 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
- },
- {
-  "name": "glimpse-wide-fairfill-12",
-  "commit": "406a8c696910b10d85f3de7265f308cf00315adb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
-  "run": "export FILL=1; R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/see-whole-cel4/net.bin cel4.bin; cp $R/nn-1024-256-64/net.bin dense.bin; awk 'NR % 15 == 12' research/atlas/seeds-nest.txt > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin glimpse 6 0 64:0:28:6:16 6 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/games.csv\"; rm \"$OUT\"/todo.*; test $(wc -l < \"$OUT/games.csv\") = $(wc -l < todo)"
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; seq 971350 971399 > todo; split -n r/4 todo todo.; for f in todo.??; do \"$BIN/limit\" small.bin+dense.bin regions 256:0:0:2:64 20 13 20 < $f > \"$OUT/$f.csv\" & done; wait; cat \"$OUT\"/todo.*.csv | sort > \"$OUT/boards.csv\"; rm \"$OUT\"/todo.*; test $(cut -d, -f1 \"$OUT/boards.csv\" | sort -u | wc -l) = 50"
  }
 ]
