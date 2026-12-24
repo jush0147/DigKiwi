@@ -3,6 +3,8 @@
 //!   The fewest locks of a game known in full, among those that stay on the first N boards of CAPS.
 //!   Exact, no beam. The first REPLAYS seeds are played again in the real game.
 //! limit NET crossed WIDTH FAN < lines of PIECES_SEED HOLES_SEED
+//! limit NET glimpse AHEAD DEEP JUDGE < seeds
+//!   A player that knows its next AHEAD pieces and DEEP rows, and plans afresh at every lock. 6 and 0 are public.
 //! limit NET gauge JUDGE.. < seeds
 //! limit NET doubts LOCKS WIDTH CHANCE NET=JUDGE.. < seeds
 //! With WIDTH 0 the last judge plays.
@@ -19,7 +21,7 @@
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::exit::{
-        limit::{doubts, noise, search, shift, Found, Gauge, Knobs, Tape},
+        limit::{doubts, glimpse, noise, search, shift, Found, Gauge, Knobs, Tape},
         Net,
     },
     decision::{Decision, Engine, Observation, Strategy},
@@ -121,6 +123,19 @@ fn main() {
         return;
     }
     let seeds = std::io::stdin().lock().lines().map(|x| x.unwrap().trim().parse::<u64>().unwrap());
+    if a[1] == "glimpse" {
+        let v: Vec<usize> = a[2..4].iter().map(|x| x.parse().unwrap()).collect();
+        let k = judge(&a[4]);
+        for seed in seeds {
+            let clock = std::time::Instant::now();
+            let x = glimpse(&net, &tape(seed), v[0], v[1], &k);
+            if let Some(x) = &x {
+                replay(seed, x, &mut engine)
+            }
+            println!("{},{},{:.1}", seed, x.map_or(999, |x| x.locks), clock.elapsed().as_secs_f64())
+        }
+        return;
+    }
     if a[1] == "gauge" {
         let mut judges: Vec<Gauge> = a[2..].iter().map(|x| Gauge::new(judge(x))).collect();
         for seed in seeds {

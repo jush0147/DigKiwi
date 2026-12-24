@@ -73,12 +73,14 @@ struct Eye {
     tips: [(f32, Leaf); 7],
     /// Sums of `exp(-cost / soft)` over the plans of the last look.
     many: [f32; 7],
+    /// Rows of garbage still to come: imagined futures end there. Zero for an endless race.
+    left: usize,
     soft: [f32; 2],
     cap: f32,
 }
 impl Eye {
     fn new(width: usize) -> Self {
-        Self { p: Planner::new(width, 0), roots: vec![], plans: vec![], ends: vec![], tips: Default::default(), many: [0.; 7], soft: [0.; 2], cap: 0. }
+        Self { p: Planner::new(width, 0), roots: vec![], plans: vec![], ends: vec![], tips: Default::default(), many: [0.; 7], soft: [0.; 2], cap: 0., left: 0 }
     }
     /// `q` is Hold, Current, then the known pieces. `last` means no garbage is still hidden.
     fn look(&mut self, net: &Net, k: &Knobs, dice: u64, cap: u64, q: &[u8], bag: u8, holes: &[u64], last: bool) {
@@ -204,12 +206,14 @@ impl Eye {
             }).collect();
             let mut r = Race::new(dice ^ (w as u64 + 1).wrapping_mul(0xe7037ed1a0b428db));
             let mut far = holes.to_vec();
-            while !last && far.len() < holes.len() + k.ahead {
+            let end = if self.left > 0 { self.left } else { usize::MAX };
+            while !last && far.len() < (holes.len() + k.ahead).min(end) {
                 let x = 1 << ((r.roll(18) + 1) / 2);
                 if far.last() != Some(&x) {
                     far.push(x)
                 }
             }
+            let last = last || far.len() == end;
             let mut plans = known.clone();
             for piece in (0..7u8).filter(|c| bag >> c & 1 != 0) {
                 let (mut rest, mut turn) = (bag, 0);
@@ -616,6 +620,42 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
     path.reverse();
     paid.reverse();
     Some(Found { locks, fair: cost / k.pace, path, paid, boards })
+}
+
+/// Plays a whole game that knows its next `ahead` pieces besides Hold, and at least the next `deep`
+/// rows of garbage, but nothing later. Before every lock it searches all it knows afresh, `k.eye` boards
+/// a piece, and averages over the first piece it does not know, or over `k.worlds` imagined futures. Six pieces and no extra rows are what
+/// a player may see. Only the knowledge changes with `ahead` and `deep`.
+pub fn glimpse(net: &Net, tape: &Tape, ahead: usize, deep: usize, k: &Knobs) -> Option<Found> {
+    let total = tape.holes.len();
+    let mut eye = Eye::new(k.eye);
+    let (mut cap, mut hand, mut dug, mut shown) = (0u64, tape.pieces[0], 0usize, total.min(9));
+    let mut path: Vec<Move> = vec![];
+    while dug < total && path.len() + ahead + 8 < tape.pieces.len() {
+        let t = path.len();
+        let seen = shown.max(dug + deep).min(total);
+        let mut q = vec![hand];
+        q.extend(&tape.pieces[t + 1..t + 1 + ahead]);
+        let bag = tape.bag(t + 1 + ahead);
+        eye.left = total - dug;
+        let dice = (t as u64 + 1).wrapping_mul(0xd1342543de82ef95);
+        eye.look(net, k, dice, cap, &q, bag, &tape.holes[dug..seen], seen == total);
+        let cost = |v: &[f32; 7]| (0..7).filter(|c| bag >> c & 1 != 0).map(|c| v[c]).sum::<f32>();
+        let i = (0..eye.plans.len()).min_by(|&a, &b| cost(&eye.plans[a]).total_cmp(&cost(&eye.plans[b])))?;
+        let r = eye.roots[i];
+        path.push(r.mv);
+        cap = r.cap;
+        hand = r.hand;
+        dug += r.dig as usize;
+        if r.dig {
+            if shown - dug < 3 && shown < total {
+                shown += 1
+            }
+        } else if !r.lines {
+            shown = (dug + 9).min(total)
+        }
+    }
+    (dug == total).then(|| Found { locks: path.len(), fair: path.len() as f32, path, paid: vec![], boards: 0 })
 }
 
 impl Found {
