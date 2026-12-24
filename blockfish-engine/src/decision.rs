@@ -361,11 +361,13 @@ impl Engine {
     pub fn set_oracle_for_offline_study(
         &mut self,
         pieces: Option<[u8; 16]>,
-        holes: Option<([u64; 20], usize)>,
+        holes: Option<([u64; 24], usize)>,
         collapse_worlds: bool,
+        extra_suffix: usize,
+        zero_prior: bool,
     ) {
         if let Some(p) = &mut self.pilot {
-            p.set_oracle(pieces, holes, collapse_worlds);
+            p.set_oracle(pieces, holes, collapse_worlds, extra_suffix, zero_prior);
         }
     }
 

@@ -38,8 +38,8 @@ struct Scratch {
 }
 /// One sampled future: the queue, the holes and what is left of its last bag.
 struct World {
-    q: [u8; 16],
-    holes: [u64; 20],
+    q: [u8; 20],
+    holes: [u64; 24],
     #[cfg_attr(not(feature = "tail-study"), allow(dead_code))]
     bag: u8,
 }
@@ -92,7 +92,7 @@ impl Scratch {
         geom: &Search,
         layer: &[Item],
         dst: &mut Vec<Item>,
-        h: &[u64; 20],
+        h: &[u64],
         c: u8,
         rem: usize,
         depth: usize,
@@ -230,8 +230,10 @@ pub struct Pilot {
 #[derive(Clone, Copy)]
 struct OracleFeed {
     pieces: Option<[u8; 16]>,
-    holes: Option<([u64; 20], usize)>,
+    holes: Option<([u64; 24], usize)>,
     collapse_worlds: bool,
+    extra_suffix: usize,
+    zero_prior: bool,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -257,8 +259,10 @@ impl Pilot {
     pub(crate) fn set_oracle(
         &mut self,
         pieces: Option<[u8; 16]>,
-        holes: Option<([u64; 20], usize)>,
+        holes: Option<([u64; 24], usize)>,
         collapse_worlds: bool,
+        extra_suffix: usize,
+        zero_prior: bool,
     ) {
         self.oracle = if pieces.is_none() && holes.is_none() {
             None
@@ -267,6 +271,8 @@ impl Pilot {
                 pieces,
                 holes,
                 collapse_worlds,
+                extra_suffix,
+                zero_prior,
             })
         };
     }
@@ -351,12 +357,12 @@ impl Pilot {
         for y in (g..b.rows as usize).rev() {
             cap = cap << 10 | (b.data[y] as u64 & ROW)
         }
-        let mut holes = [0u64; 20];
+        let mut holes = [0u64; 24];
         for d in 0..g {
             holes[d] = (!b.data[g - 1 - d]) as u64 & ROW
         }
         assert_eq!(s.queue.len(), 6);
-        let mut q = [0u8; 16];
+        let mut q = [0u8; 20];
         let mut n = 0;
         for &c in s.hold.iter().chain(s.queue.iter()) {
             q[n] = color_to_idx(c) as u8;
@@ -489,7 +495,7 @@ impl Pilot {
                 shared,
                 &q[..n],
                 mask,
-                &holes,
+                std::convert::TryInto::try_into(&holes[..20]).unwrap(),
                 rng,
             );
         }
@@ -501,9 +507,15 @@ impl Pilot {
             // Deal every world before searching any, so that the order of the
             // dice does not depend on the number of threads.
             #[cfg(feature = "info-horizon-study")]
+            let extra_suffix = self.oracle.map_or(0, |o| o.extra_suffix);
+            #[cfg(not(feature = "info-horizon-study"))]
+            let extra_suffix = 0usize;
+            let total_horizon = (horizon + extra_suffix).min(18);
+            #[cfg(feature = "info-horizon-study")]
             let (deal_count, vote_scale) = match self.oracle {
                 Some(o)
                     if o.collapse_worlds
+                        && o.extra_suffix == 0
                         && o.pieces.is_some()
                         && o.holes.map_or(false, |(_, lim)| lim >= 20) =>
                 {
@@ -522,12 +534,27 @@ impl Pilot {
                     (rng >> 32) as u32
                 };
                 let mut m = mask;
-                for j in n..=horizon {
+                #[cfg(feature = "info-horizon-study")]
+                let sample_start = if let Some(tp) = self.oracle.and_then(|o| o.pieces) {
+                    for j in n..=horizon {
+                        if m == 0 {
+                            m = 127;
+                        }
+                        q[j] = tp[j];
+                        m ^= 1 << q[j];
+                    }
+                    horizon + 1
+                } else {
+                    n
+                };
+                #[cfg(not(feature = "info-horizon-study"))]
+                let sample_start = n;
+                for j in sample_start..=total_horizon {
                     if m == 0 {
                         m = 127
                     }
                     let mut p = m;
-                    let idx = if j == n {
+                    let idx = if j == sample_start {
                         i as u32 % m.count_ones()
                     } else {
                         roll() % m.count_ones()
@@ -538,17 +565,11 @@ impl Pilot {
                     q[j] = p.trailing_zeros() as u8;
                     m ^= 1 << q[j]
                 }
-                #[cfg(feature = "info-horizon-study")]
-                if let Some(tp) = self.oracle.and_then(|o| o.pieces) {
-                    for j in n..=horizon {
-                        q[j] = tp[j];
-                    }
-                }
                 #[allow(unused_mut)]
                 let mut hole_start = g;
                 #[cfg(feature = "info-horizon-study")]
                 if let Some((th, lim)) = self.oracle.and_then(|o| o.holes) {
-                    let reveal = lim.min(rem).min(20);
+                    let reveal = lim.min(rem).min(24);
                     if reveal > hole_start {
                         for j in hole_start..reveal {
                             holes[j] = th[j];
@@ -557,7 +578,7 @@ impl Pilot {
                     }
                 }
                 // Jstris rounded ten-column weights, rejecting adjacent repeats.
-                for j in hole_start..20 {
+                for j in hole_start..24 {
                     loop {
                         let x = (roll() % 18 + 1) / 2;
                         let col = 1u64 << x;
@@ -569,6 +590,35 @@ impl Pilot {
                 }
                 dealt.push(World { q, holes, bag: m })
             }
+            let mut branch_layer = prefix[..prefix.len().min(width)].to_vec();
+            let mut branch_start = shared + 1;
+            #[cfg(feature = "info-horizon-study")]
+            if extra_suffix > 0 && !dealt.is_empty() && !branch_layer.is_empty() && branch_layer[0].cost != GOAL {
+                let mut tmp_b = Vec::new();
+                for depth in shared + 1..=horizon {
+                    self.work.layer(
+                        &self.flux,
+                        &branch_layer,
+                        &mut tmp_b,
+                        &dealt[0].holes,
+                        dealt[0].q[depth],
+                        rem,
+                        depth,
+                        width,
+                        &mut vec![],
+                        true,
+                        false,
+                    );
+                    if tmp_b.is_empty() {
+                        break;
+                    }
+                    std::mem::swap(&mut tmp_b, &mut branch_layer);
+                    if branch_layer[0].cost == GOAL {
+                        break;
+                    }
+                }
+                branch_start = horizon + 1;
+            }
             let flux = &self.flux;
             #[cfg(feature = "tail-study")]
             let study = self.study;
@@ -576,46 +626,51 @@ impl Pilot {
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
-                layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
-                for depth in shared + 1..=horizon {
-                    work.layer(
-                        flux,
-                        &layer,
-                        &mut tmp,
-                        &world.holes,
-                        world.q[depth],
-                        rem,
-                        depth,
-                        width,
-                        // Only the first lock adds moves, and it is always shared.
-                        &mut vec![],
-                        true,
-                        depth == horizon,
-                    );
-                    if tmp.is_empty() {
-                        break;
-                    }
-                    std::mem::swap(&mut tmp, &mut layer);
-                    if layer[0].cost == GOAL {
-                        break;
-                    }
-                    #[cfg(feature = "tail-study")]
-                    if depth == horizon
-                        && rem > 18
-                        && matches!(
-                            study,
-                            Some(
-                                Strategy::Mean | Strategy::Lift | Strategy::Crest | Strategy::Surge
-                            )
-                        )
-                    {
-                        tail::rerank(
+                layer.extend_from_slice(&branch_layer);
+                if !layer.is_empty() && layer[0].cost != GOAL {
+                    for depth in branch_start..=total_horizon {
+                        work.layer(
                             flux,
-                            &mut layer,
+                            &layer,
+                            &mut tmp,
                             &world.holes,
-                            world.bag,
-                            study == Some(Strategy::Mean),
+                            world.q[depth],
+                            rem,
+                            depth,
+                            width,
+                            // Only the first lock adds moves, and it is always shared.
+                            &mut vec![],
+                            true,
+                            depth == total_horizon,
                         );
+                        if tmp.is_empty() {
+                            break;
+                        }
+                        std::mem::swap(&mut tmp, &mut layer);
+                        if layer[0].cost == GOAL {
+                            break;
+                        }
+                        #[cfg(feature = "tail-study")]
+                        if depth == total_horizon
+                            && rem > 18
+                            && matches!(
+                                study,
+                                Some(
+                                    Strategy::Mean
+                                        | Strategy::Lift
+                                        | Strategy::Crest
+                                        | Strategy::Surge
+                                )
+                            )
+                        {
+                            tail::rerank(
+                                flux,
+                                &mut layer,
+                                &world.holes,
+                                world.bag,
+                                study == Some(Strategy::Mean),
+                            );
+                        }
                     }
                 }
                 let best = layer[0].cost;
@@ -711,8 +766,16 @@ impl Pilot {
                 let idx = fresh.trailing_zeros() as usize;
                 fresh &= fresh - 1;
                 let bonus = (i64::from(MARGIN) - (x.cost - prefix[0].cost) as i64).max(0);
+                #[cfg(feature = "info-horizon-study")]
+                let prior = if self.oracle.map_or(false, |o| o.zero_prior) {
+                    0
+                } else {
+                    PRIOR
+                };
+                #[cfg(not(feature = "info-horizon-study"))]
+                let prior = PRIOR;
                 // A deadline hit takes precedence over every tie-break.
-                let score = scores[idx] * 100 + bonus * (1 + samples * PRIOR);
+                let score = scores[idx] * 100 + bonus * (1 + samples * prior);
                 let wins = if has_success { finishes[idx] } else { 0 };
                 order.push(((wins, score), idx));
             }

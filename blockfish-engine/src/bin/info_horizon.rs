@@ -40,12 +40,20 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
     let seed = seed.ok_or("--seed is required")?;
-    let (use_oracle_pieces, oracle_hole_limit): (bool, Option<usize>) = match arm.as_str() {
-        "legal" => (false, None),
-        "hole9" => (false, Some(9)),
-        "hole_inf" => (false, Some(20)),
-        "piece" => (true, None),
-        "both" => (true, Some(20)),
+    let (use_oracle_pieces, oracle_hole_limit, extra_suffix, zero_prior): (
+        bool,
+        Option<usize>,
+        usize,
+        bool,
+    ) = match arm.as_str() {
+        "legal" => (false, None, 0, false),
+        "hole9" => (false, Some(9), 0, false),
+        "hole_inf" => (false, Some(20), 0, false),
+        "piece" => (true, None, 0, false),
+        "both" => (true, Some(20), 0, false),
+        "both_p0" => (true, Some(20), 0, true),
+        "both_s6" => (true, Some(24), 6, false),
+        "both_s6_p0" => (true, Some(24), 6, true),
         _ => return Err(format!("invalid --arm: {}", arm).into()),
     };
 
@@ -123,15 +131,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             None
         };
         let oh = oracle_hole_limit.map(|lim| {
-            let mut th = [0u64; 20];
-            for d in 0..20 {
+            let mut th = [0u64; 24];
+            for d in 0..24 {
                 if cleared + d < 100 {
                     th[d] = 1u64 << true_holes[cleared + d];
                 }
             }
             (th, lim)
         });
-        engine.set_oracle_for_offline_study(op, oh, !no_collapse);
+        engine.set_oracle_for_offline_study(op, oh, !no_collapse, extra_suffix, zero_prior);
 
         sum_g += g as u64;
         if g <= 4 {
