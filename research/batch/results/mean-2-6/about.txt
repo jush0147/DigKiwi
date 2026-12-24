@@ -1,0 +1,7 @@
+commit e07799c123f012a6bb508a1dcc42fb2c67765869
+build cargo build --locked --release -p blockfish --features exit-study,v2-eval-study --example deep
+run R=$PWD/../batch/research/batch/results; mkdir n; cd n; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp "$NET" a2.bin; cp $R/nn-1024-256-64/net.bin big.bin; cp $R/nn-1024-64/net.bin judge.bin; export TILT=2; seq 940901 941050 | xargs -P 4 -I{} sh -c 'echo {} | "$BIN/deep" small.bin+judge.bin 4 a2.bin 0 > "$OUT/{}.one"'; cat "$OUT"/*.one > "$OUT/games.csv"; rm "$OUT"/*.one; test "$(wc -l < "$OUT/games.csv")" -eq 150
+seconds 3357
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor

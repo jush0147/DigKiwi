@@ -1,0 +1,7 @@
+commit e07799c123f012a6bb508a1dcc42fb2c67765869
+build cargo build --locked --release -p blockfish --features exit-study,v2-eval-study,split-study --example rare
+run R=$PWD/../batch/research/batch/results; mkdir n; cd n; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp "$NET" a2.bin; cp $R/nn-1024-256-64/net.bin big.bin; cp $R/nn-1024-64/net.bin judge.bin; printf "0\n1\n2\n4\n" | xargs -P 4 -I{} sh -c 'echo 71031 | TILT={} "$BIN/rare" small.bin+big.bin a2.bin:4:0 -7.793,1.8533,1.235,0.648,0.4789 161 64 > "$OUT/71031-{}.txt"'; test "$(cat "$OUT"/71031-*.txt | wc -l)" -eq 4
+seconds 3252
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
