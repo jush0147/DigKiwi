@@ -1,10 +1,10 @@
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, lstatSync } from 'node:fs'
+import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, readdirSync, lstatSync } from 'node:fs'
 import { join } from 'node:path'
 import { fork, spawn } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { configuration, dataDir, logDir, replayUrl, sessionName, validAccount, origin } from './runtime.mjs'
 import { binary } from './engine.mjs'
-import { createHash } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { checkOnly, profileUrl } from './profile.mjs'
 import { policy } from './series.mjs'
 import { archive } from './stats.mjs'
@@ -253,6 +253,56 @@ const isSnapshot = (e) =>
   e.sample.hold.length === 16 &&
   Array.isArray(e.sample.next) &&
   e.sample.next.length === 60
+// Summaries of finished logs, so that opening the console reads each log once and not every
+// time. A summary holds for the exact sizes and times of the log and its two side files, and
+// for the code that made it. Anything else is read again. Deleting the file is always safe.
+const reader = createHash('sha256')
+  .update([summarize, isSnapshot, replayUrl, sessionName].join('\n'))
+  .update(readFileSync(new URL('./transition.mjs', import.meta.url)))
+  .digest('hex')
+function summaries(dir) {
+  const path = join(dir, 'summaries.json')
+  const files = new Set(
+    readdirSync(dir, { withFileTypes: true })
+      .filter((f) => f.isFile())
+      .map((f) => f.name),
+  )
+  let old = {}
+  try {
+    const saved = JSON.parse(readFileSync(path, 'utf8'))
+    if (saved.reader === reader) old = saved.logs
+  } catch {
+    // None yet, or damaged: read the logs.
+  }
+  const logs = {}
+  let read = 0
+  for (const name of files) {
+    const id = name.slice(0, -6)
+    if (!name.endsWith('.jsonl') || !sessionName.test(id)) continue
+    const stamp = ['', '.wait.json', '.review.json']
+      .map((x) => {
+        if (!files.has(name + x)) return '-'
+        const { size, mtimeMs } = lstatSync(join(dir, name + x))
+        return size + '@' + mtimeMs
+      })
+      .join(' ')
+    const row = old[id]?.row
+    if (old[id]?.stamp === stamp && (row === null || row?.id === id)) logs[id] = old[id]
+    else {
+      read++
+      logs[id] = { stamp, row: summarize(join(dir, name), id) }
+    }
+  }
+  if (read || Object.keys(old).length !== Object.keys(logs).length)
+    try {
+      const temp = path + '.' + randomUUID() + '.tmp'
+      writeFileSync(temp, JSON.stringify({ reader, logs }), { flag: 'wx' })
+      renameSync(temp, path)
+    } catch {
+      // The logs are the record. Without this file the next start is only slower.
+    }
+  return Object.values(logs).map((x) => x.row)
+}
 export function incidentFrames(file) {
   const frames = []
   let turn = 0
@@ -407,9 +457,7 @@ export class Desk {
     return this.#retiring
   }
   records() {
-    const rows = readdirSync(this.dir, { withFileTypes: true })
-      .filter((f) => f.isFile() && f.name.endsWith('.jsonl') && sessionName.test(f.name.slice(0, -6)))
-      .map((f) => summarize(join(this.dir, f.name), f.name.slice(0, -6)))
+    const rows = summaries(this.dir)
       .filter(Boolean)
       .sort((a, b) => String(b.at).localeCompare(String(a.at)))
     this.history = new Map(rows.map((r) => [r.id, r]))

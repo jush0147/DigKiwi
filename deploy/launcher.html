@@ -1074,8 +1074,18 @@
         for (const b of $('list').querySelectorAll('button')) b.disabled = v
         renderMode()
       }
+      // Thousands of rows take long to lay out. Draw the newest, and the rest on scrolling down.
+      let drawn = 0,
+        addRows = () => {}
+      const nearEnd = new IntersectionObserver(
+        (seen) => {
+          if (seen.some((x) => x.isIntersecting)) addRows()
+        },
+        { rootMargin: '600px' },
+      )
       function draw() {
         $('list').replaceChildren()
+        nearEnd.disconnect()
         const mode = $('filter').value
         const rows = historyList.filter(
           (s) =>
@@ -1093,53 +1103,63 @@
         $('empty').hidden = !!rows.length
         $('empty').textContent =
           mode === 'all' ? '尚無實戰紀錄。每局的逐手日誌會自動儲存在本機。' : '沒有符合的紀錄。'
-        for (const s of rows) {
-          const tr = document.createElement('tr')
-          const time = new Date(s.at)
-          const label = isNaN(time) ? '—' : time.toLocaleString('sv-SE', { hour12: false }).slice(0, 16)
-          for (const t of [
-            label,
-            names[s.strategy] || '—',
-            s.review ? '回放已核對' : s.combo ? 'Combo 停損' : statusText[s.status] || '未知',
-            (s.review ? 100 : s.cleared) + ' / 100',
-            s.review?.locked ?? s.locked,
-            (s.review?.pps ?? s.pps)?.toFixed?.(2) || '—',
-          ]) {
-            const td = document.createElement('td')
-            td.textContent = t
-            tr.append(td)
-          }
-          tr.title = [
-            s.reason,
-            '上限 ' + s.cap + ' PPS',
-            'Bound ' + (s.bound ?? '關閉'),
-            s.keys + ' 次輸入',
-          ]
-            .filter(Boolean)
-            .join(' · ')
-          const files = document.createElement('td')
-          const actions = ['details']
-          if (s.snapshots > 0) actions.push('snapshots')
-          if (s.replay) actions.push('replay')
-          for (const action of actions) {
-            const b = document.createElement('button')
-            b.textContent =
-              action === 'details' ? '逐手日誌' : action === 'snapshots' ? '異常畫面' : 'Replay ↗'
-            if (action === 'replay') b.className = 'play'
-            b.disabled = busy
-            b.onclick = () =>
-              call(action, s.id)
-                .then((result) => {
-                  if (action === 'replay') message('請先關閉回放視窗再啟動遊戲。')
-                  else if (action === 'snapshots') showFrames(result)
-                  else details(result)
-                })
-                .catch(error)
-            files.append(b)
-          }
-          tr.append(files)
-          $('list').append(tr)
+        addRows = (n = 200) => {
+          nearEnd.disconnect()
+          for (const s of rows.slice(drawn, drawn + n)) drawRow(s)
+          drawn += n
+          if (drawn < rows.length) nearEnd.observe($('list').lastElementChild)
         }
+        // A new record must not move the page of someone who has scrolled down.
+        const before = Math.max(200, drawn)
+        drawn = 0
+        addRows(before)
+      }
+      function drawRow(s) {
+        const tr = document.createElement('tr')
+        const time = new Date(s.at)
+        const label = isNaN(time) ? '—' : time.toLocaleString('sv-SE', { hour12: false }).slice(0, 16)
+        for (const t of [
+          label,
+          names[s.strategy] || '—',
+          s.review ? '回放已核對' : s.combo ? 'Combo 停損' : statusText[s.status] || '未知',
+          (s.review ? 100 : s.cleared) + ' / 100',
+          s.review?.locked ?? s.locked,
+          (s.review?.pps ?? s.pps)?.toFixed?.(2) || '—',
+        ]) {
+          const td = document.createElement('td')
+          td.textContent = t
+          tr.append(td)
+        }
+        tr.title = [
+          s.reason,
+          '上限 ' + s.cap + ' PPS',
+          'Bound ' + (s.bound ?? '關閉'),
+          s.keys + ' 次輸入',
+        ]
+          .filter(Boolean)
+          .join(' · ')
+        const files = document.createElement('td')
+        const actions = ['details']
+        if (s.snapshots > 0) actions.push('snapshots')
+        if (s.replay) actions.push('replay')
+        for (const action of actions) {
+          const b = document.createElement('button')
+          b.textContent =
+            action === 'details' ? '逐手日誌' : action === 'snapshots' ? '異常畫面' : 'Replay ↗'
+          if (action === 'replay') b.className = 'play'
+          b.disabled = busy
+          b.onclick = () =>
+            call(action, s.id)
+              .then((result) => {
+                if (action === 'replay') message('請先關閉回放視窗再啟動遊戲。')
+                else if (action === 'snapshots') showFrames(result)
+                else details(result)
+              })
+              .catch(error)
+          files.append(b)
+        }
+        tr.append(files)
+        $('list').append(tr)
       }
       function showFrames({ frames, reason }) {
         if (!frames.length) return message('這筆紀錄沒有可用的格心。', true)

@@ -3,7 +3,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { EventEmitter } from 'node:events'
-import { mkdtempSync, writeFileSync, readFileSync, appendFileSync } from 'node:fs'
+import { mkdtempSync, writeFileSync, readFileSync, appendFileSync, rmSync, utimesSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { randomUUID, createHash } from 'node:crypto'
@@ -194,6 +194,80 @@ test('a review is displayed only for the exact unchanged log and replay', () => 
   assert.equal(entry().locked, 20)
   appendFileSync(file, '\n')
   assert(!entry().review)
+})
+test('a finished log is read once, and again only when it, its side files or the reader change', () => {
+  const { services, id } = setup()
+  const file = join(services.dir, id + '.jsonl'),
+    saved = join(services.dir, 'summaries.json')
+  const rows = () => JSON.stringify(new Desk(services).records())
+  const first = rows()
+  // Mark the stored summary, so that a reused one can be told from a new reading.
+  const mark = (change = () => {}) => {
+    const x = JSON.parse(readFileSync(saved, 'utf8'))
+    x.logs[id].row.reason = 'stored'
+    change(x)
+    writeFileSync(saved, JSON.stringify(x))
+  }
+  const reused = () => new Desk(services).records().find((e) => e.id === id).reason === 'stored'
+  assert.equal(rows(), first)
+  mark()
+  assert(reused())
+  assert(reused())
+  for (const change of [
+    () => appendFileSync(file, '\n'),
+    () => utimesSync(file, 1, 1),
+    () => writeFileSync(file + '.wait.json', '{}'),
+    () => writeFileSync(file + '.review.json', '{}'),
+    () => mark((x) => (x.reader = 'older')),
+    () => mark((x) => (x.logs[id].row.id = randomUUID())),
+    () => writeFileSync(saved, '{"reader":'),
+    () => rmSync(saved),
+  ]) {
+    mark()
+    change()
+    assert(!reused())
+    assert.equal(rows(), first)
+  }
+  rmSync(file)
+  assert(!new Desk(services).records().some((e) => e.id === id))
+  assert(!readFileSync(saved, 'utf8').includes(id))
+})
+test('a long history opens with its newest records and draws the rest on scrolling', async () => {
+  const { services } = setup()
+  const ids = Array.from({ length: 450 }, (_, i) => {
+    const id = randomUUID(),
+      at = new Date(Date.UTC(2026, 1, 1, 0, i)).toISOString()
+    writeFileSync(
+      join(services.dir, id + '.jsonl'),
+      JSON.stringify({ event: 'session', id, at, offline: false, strategy: i % 2 ? 'wide' : 'flux', pps: 4 }) + '\n',
+    )
+    return id
+  }).reverse()
+  const app = await launcher({ headless: true, services })
+  try {
+    const { page } = app,
+      rows = page.locator('#list tr')
+    assert.equal(await page.innerText('#count'), '452 筆')
+    assert.equal(await rows.count(), 200)
+    for (const n of [400, 452]) {
+      await rows.last().scrollIntoViewIfNeeded()
+      await page.waitForFunction((n) => document.querySelectorAll('#list tr').length === n, n)
+    }
+    const top = await page.evaluate(() => scrollY)
+    await page.evaluate((record) => window.receive({ event: 'saved', record, stats }), {
+      ...app.desk.history.get(ids[0]),
+      id: randomUUID(),
+    })
+    assert.equal(await page.innerText('#count'), '453 筆')
+    assert((await rows.count()) >= 452)
+    assert(Math.abs((await page.evaluate(() => scrollY)) - top) < 200)
+    await page.selectOption('#scope', 'wide')
+    assert.equal(await page.innerText('#count'), '226 筆')
+    assert.equal(await rows.count(), 226)
+  } finally {
+    await app.ctx.close()
+    await app.desk.close()
+  }
 })
 test('offline Chrome launcher: configure, filter, open, live stats, emergency and disarm', async () => {
   const { services, opened, commands, launched } = setup()
