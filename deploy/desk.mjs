@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, lstatS
 import { join } from 'node:path'
 import { fork, spawn } from 'node:child_process'
 import assert from 'node:assert/strict'
-import { configuration, logDir, replayUrl, sessionName, validAccount, origin } from './runtime.mjs'
+import { configuration, dataDir, logDir, replayUrl, sessionName, validAccount, origin } from './runtime.mjs'
 import { binary } from './engine.mjs'
 import { createHash } from 'node:crypto'
 import { checkOnly, profileUrl } from './profile.mjs'
@@ -44,12 +44,13 @@ function run() {
   })
 }
 function openExternal(kind, value) {
+  const windows = process.platform === 'win32'
   let exe, args
   if (kind === 'log') {
-    exe = join(process.env.SystemRoot, 'System32', 'notepad.exe')
+    exe = windows ? join(process.env.SystemRoot, 'System32', 'notepad.exe') : 'xdg-open'
     args = [value]
   } else if (kind === 'folder') {
-    exe = join(process.env.SystemRoot, 'explorer.exe')
+    exe = windows ? join(process.env.SystemRoot, 'explorer.exe') : 'xdg-open'
     args = [value]
   } else {
     assert(
@@ -57,9 +58,11 @@ function openExternal(kind, value) {
         (kind === 'verify' && validAccount(value)) ||
         (kind === 'replay' && replayUrl(value)),
     )
-    exe = join(process.env.ProgramFiles, 'Google', 'Chrome', 'Application', 'chrome.exe')
+    exe = windows
+      ? join(process.env.ProgramFiles, 'Google', 'Chrome', 'Application', 'chrome.exe')
+      : '/opt/google/chrome/chrome'
     args = [
-      '--user-data-dir=' + join(process.env.LOCALAPPDATA, 'DigKiwi', 'Chrome'),
+      '--user-data-dir=' + join(dataDir(), 'Chrome'),
       '--no-first-run',
       '--no-default-browser-check',
       '--mute-audio',
@@ -484,8 +487,8 @@ export class Desk {
     assert(action === 'start', '不支援的操作。')
     const args = launchArgs(data)
     assert(readAccount(dir), '請先設定專用隱藏帳號。')
-    assert(existsSync(binary('decide')), '請先執行 build.ps1 或使用完整 Windows 版。')
-    assert(existsSync(binary('sample')), '缺少 Windows 畫面取樣器。請執行 build.ps1。')
+    assert(existsSync(binary('decide')), '請先執行 build.ps1（Linux 為 build.sh），或使用完整 Windows 版。')
+    assert(existsSync(binary('sample')), '缺少畫面取樣器。請執行 build.ps1（Linux 為 build.sh）。')
     if (!this.launch && !this.#worker) {
       const host = (this.#worker = this.workerFactory())
       const idleClosed = ({ event }) => {

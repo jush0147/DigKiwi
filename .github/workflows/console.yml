@@ -1,0 +1,60 @@
+# Builds the console and runs its offline tests on real Windows and Linux desktops.
+# No account, no secret, no game site: its address points nowhere on these machines.
+name: Console
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['research/opus/net-option']
+    paths: ['deploy/**', 'blockfish-engine/**', 'block-stacker/**', '.github/workflows/console.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: console-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Keep the game site out of reach
+        shell: pwsh
+        run: Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" "`n127.0.0.1 jstris.jezevec10.com"
+      - name: Build and test
+        shell: pwsh
+        run: ./deploy/build.ps1
+      - name: Read a local page from the desktop
+        shell: pwsh
+        run: node deploy/sample-check.mjs
+      - name: A whole offline game in a real window
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: node deploy/speed-check.mjs 4 wide_v2_48_net --paired --native
+
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SCREEN: -screen 0 1600x1000x24
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Keep the game site out of reach
+        run: echo '127.0.0.1 jstris.jezevec10.com' | sudo tee -a /etc/hosts
+      - run: sudo apt-get update && sudo apt-get install -y libx11-dev libxext-dev openbox xvfb
+      - name: Build and test
+        run: xvfb-run -a -s "$SCREEN" sh -c 'openbox & sleep 1; bash deploy/build.sh'
+      - name: Read a local page from the desktop
+        run: xvfb-run -a -s "$SCREEN" sh -c 'openbox & sleep 1; node deploy/sample-check.mjs'
+      - name: A whole offline game in a real window
+        if: ${{ !cancelled() }}
+        run: xvfb-run -a -s "$SCREEN" sh -c 'openbox & sleep 1; node deploy/speed-check.mjs 4 wide_v2_48_net --paired --native'

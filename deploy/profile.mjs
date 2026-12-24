@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { chromium } from 'playwright-core'
-import { origin, validAccount } from './runtime.mjs'
+import { dataDir, origin, validAccount } from './runtime.mjs'
 
 export function profileUrl(name) {
   assert(validAccount(name), '請先設定專用帳號。')
@@ -87,9 +87,8 @@ export async function checkProfile(page, name, signal, notify = () => {}, timeou
 export async function openProfile(name, signal, notify) {
   profileUrl(name)
   signal?.throwIfAborted()
-  assert(process.platform === 'win32' && process.env.LOCALAPPDATA)
   const context = await chromium
-    .launchPersistentContext(join(process.env.LOCALAPPDATA, 'DigKiwi', 'Chrome'), {
+    .launchPersistentContext(join(dataDir(), 'Chrome'), {
       channel: 'chrome',
       headless: false,
       chromiumSandbox: true,

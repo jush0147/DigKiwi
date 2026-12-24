@@ -1,8 +1,20 @@
 import { mkdirSync, openSync, closeSync } from 'node:fs'
-import { join } from 'node:path'
+import { homedir } from 'node:os'
+import { isAbsolute, join } from 'node:path'
 import assert from 'node:assert/strict'
 import { strategies } from './engine.mjs'
 import { Pace } from './safety.mjs'
+// The dedicated Chrome profile and the entry ledger, outside the checkout.
+export function dataDir() {
+  const { LOCALAPPDATA, XDG_DATA_HOME: xdg } = process.env
+  if (process.platform === 'win32') {
+    assert(LOCALAPPDATA)
+    return join(LOCALAPPDATA, 'DigKiwi')
+  }
+  assert(process.platform === 'linux', '只支援 Windows 與 Linux。')
+  // A relative path must be ignored, says the XDG base directory specification.
+  return join(xdg && isAbsolute(xdg) ? xdg : join(homedir(), '.local', 'share'), 'DigKiwi')
+}
 export const logDir = join(import.meta.dirname, 'local')
 export const sessionName = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/
 export function openLog(dir, id) {

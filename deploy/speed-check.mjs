@@ -1,4 +1,4 @@
-// Windows-only offline timing harness. A disposable local page advances a
+// Offline timing harness for Windows and Linux on X11. A disposable local page advances a
 // precomputed reference trace on the expected trusted keystrokes only.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
@@ -30,6 +30,8 @@ const strategy = process.argv[3] ?? 'flux'
 assert(strategies.includes(strategy))
 const prefix = process.argv.includes('--prefix')
 const paired = process.argv.includes('--paired')
+// A paired game in a real window, read from the desktop and not from the page.
+const native = process.argv.includes('--native')
 assert(!paired || !prefix, 'choose a prefix or a paired game')
 const turns = paired
   ? pairedTrace(strategy)
@@ -86,7 +88,7 @@ for (const [i, { observation: o, decision: d }] of turns.entries()) {
     )
   }
 }
-const headless = prefix || paired
+const headless = (prefix || paired) && !native
 const b = await chromium.launch({
   channel: 'chrome',
   headless,

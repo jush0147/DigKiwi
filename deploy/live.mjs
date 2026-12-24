@@ -14,7 +14,7 @@ import { reserve } from './safety.mjs'
 import { runSeries, policy } from './series.mjs'
 import { faultKind } from './recovery.mjs'
 import { reconcile } from './result.mjs'
-import { openLog, closeLog, configuration, logDir, replayUrl } from './runtime.mjs'
+import { openLog, closeLog, configuration, dataDir, logDir, replayUrl } from './runtime.mjs'
 
 export async function runBatch(
   args,
@@ -76,7 +76,7 @@ export async function runBatch(
   })
   const { attempts } = opts
   assert(!v.attempts || attempts !== 1, 'use --one-confirmed-game for single entry')
-  assert(existsSync(binary('sample')), '請先執行 deploy/build.ps1 建置 Windows 畫面取樣器。')
+  assert(existsSync(binary('sample')), '請先執行 deploy/build.ps1（Linux 為 build.sh）建置畫面取樣器。')
   const batch = randomUUID()
   let id, fd, started, index
   const signal = abort.signal
@@ -258,7 +258,7 @@ export async function runBatch(
         abort.signal.throwIfAborted()
         assert(inTime(), '挑戰時間已到，未再開局。')
         assert(!release, 'duplicate game reservation')
-        release = reserve(safetyDir ?? join(process.env.LOCALAPPDATA, 'DigKiwi', 'safety'), Date.now(), {
+        release = reserve(safetyDir ?? join(dataDir(), 'safety'), Date.now(), {
           engineering,
           strategy,
           pps,

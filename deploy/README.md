@@ -96,6 +96,25 @@ node deploy/demo.mjs --strategy bc4 --opening
 
 完整示範會先由離線模擬器產生同策略的對照紀錄，再經過另一個程序重做決策。BC-4 全局會很慢。每手引擎逾時為 10 秒，超過立即停止。設定 `--bound 161` 只在數學上已無法達標時停手，正常完賽測試請省略。Ctrl+C 可中止。進度列顯示已鎖定顆數、已挖行數與實際平均 PPS。
 
+### Linux（X11）
+
+需要 X11 桌面、Google Chrome、Rust、Node.js 22.16 以上，以及 X11 開發檔（Debian、Ubuntu 為 `libx11-dev`、`libxext-dev`）。Wayland 工作階段不能讀取桌面畫面，請改用 X11 登入。
+
+```sh
+deploy/build.sh      # 建置並執行全部離線測試
+deploy/Offline.sh    # 離線示範，可接策略名與 --opening 或 --bound 161
+deploy/DigKiwi.sh    # 控制台
+```
+
+畫面取樣改用 [sampler-x11.rs](sampler-x11.rs)，輸入、輸出與拒絕條件和 Windows 版相同。遊戲視窗不在最前面、被遮住、移動或縮放時立即停止。專用 Chrome 與進場紀錄放在 `~/.local/share/DigKiwi`。目前只做過離線測試，尚未連線驗收。
+
+沒有螢幕的機器可以用虛擬桌面測試：
+
+```sh
+xvfb-run -a -s '-screen 0 1600x1000x24' node deploy/sample-check.mjs
+xvfb-run -a -s '-screen 0 1600x1000x24' node deploy/speed-check.mjs 4 wide_v2_48 --paired --native
+```
+
 ## 實機測試
 
 1. 確認站方同意這個隱藏帳號、操作方式、局數、速度及單人 Replay，且不會進入一般排行榜。請勿使用個人帳號。只在本機將已獲准的帳號名以純文字存入 `deploy/local/account.txt`。該檔與所有私人紀錄由 Git 排除。空白或缺檔時不啟動。專用設定檔位於 `%LOCALAPPDATA%\DigKiwi\Chrome`。

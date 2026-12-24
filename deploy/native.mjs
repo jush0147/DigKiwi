@@ -128,7 +128,7 @@ function bindGrid(page, pid, layout) {
   child.stderr.on('data', (chunk) => {
     reason += chunk.toString().slice(0, 400)
   })
-  child.once('close', () => stop(Error('Windows canvas: ' + (reason.split('\n')[2] || 'unavailable'))))
+  child.once('close', () => stop(Error('Screen canvas: ' + (reason.split('\n')[2] || 'unavailable'))))
   child.stdout.on('data', (chunk) => {
     if (!pending || pending.count + chunk.length > 828) return stop(Error('unexpected canvas sample'))
     chunk.copy(pending.buf, pending.count)

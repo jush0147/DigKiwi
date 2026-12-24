@@ -22,7 +22,7 @@ test('classify explicit topout and operation faults only, identity/guard/timeout
     'game tab changed',
     'room or account changed',
     'missing keydown',
-    'Windows canvas: obscured canvas',
+    'Screen canvas: obscured canvas',
     'clock rollback',
     'decision timeout',
     'unexpected overlay: challenge',
