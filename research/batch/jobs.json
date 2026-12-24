@@ -1,10 +1,10 @@
 [
  {
-  "name": "atlas-grow",
-  "commit": "6141e48947aafe8e5b4ef562a2b062ce0d9f70e5",
+  "name": "atlas-caps",
+  "commit": "40c79b02dc47f7c01541cb0fff534609c864f52b",
   "data": "51248020200",
   "pattern": "data-third-*",
   "build": "true",
-  "run": "python3 -m venv v; v/bin/pip install -q numpy; ls \"$DATA_IN\"/part-*.log | wc -l; v/bin/python research/atlas/grow.py \"$DATA_IN\"/part-*.log | tee \"$OUT/grow.txt\""
+  "run": "python3 -m venv v; v/bin/pip install -q numpy; v/bin/python research/atlas/caps.py \"$OUT/caps.bin\" 1000000 \"$DATA_IN\"/part-*.log | tee \"$OUT/caps.txt\"; gzip -9 \"$OUT/caps.bin\"; ls -l \"$OUT\""
  }
 ]
