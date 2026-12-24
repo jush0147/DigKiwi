@@ -409,6 +409,20 @@ impl Values {
         a.caps.iter().for_each(|c| out.write_all(&c.to_le_bytes()).unwrap());
         self.v.iter().for_each(|x| out.write_all(&((x * FINE).round() as i16).to_le_bytes()).unwrap())
     }
+    /// What a net that gives the whole value says about every state, the bag full.
+    pub fn taught(&mut self, a: &Atlas, net: &Net) {
+        assert!(net.dense.as_ref().map_or(false, |d| d.whole));
+        self.set(|i, x| {
+            let cap = a.cap(i);
+            for (at, x) in x.iter_mut().enumerate() {
+                let (h1, h2) = (at / 10 % 10, at % 10);
+                *x = if h1 == h2 { 0. } else { net.extra(cap, (at / 100) as u8, 127, &[1 << h1, 1 << h2]) }
+            }
+        });
+        let level = self.level(a);
+        let old = self.v.clone();
+        self.set(|i, x| x.iter_mut().zip(&old[i * SIZE..]).for_each(|(x, y)| *x = y - level))
+    }
     /// Boards that the file does not hold start as stuck.
     pub fn load(&mut self, a: &Atlas, path: &str) {
         let (old, v) = read(path);
@@ -434,6 +448,8 @@ pub struct Solved {
     base: f32,
     /// How much of the value comes from here, the rest from that network. SHARE, all of it unless set.
     pub(super) share: f32,
+    /// Add what that network makes of the bag and of holes past the second. MORE=1.
+    pub(super) more: bool,
 }
 impl Solved {
     pub(super) fn read(path: &str, other: &dense::Dense) -> Self {
@@ -450,7 +466,7 @@ impl Solved {
                 w += c
             }
         }
-        Self { atlas, v, base: d / w, share: std::env::var("SHARE").map_or(1., |x| x.parse().unwrap()) }
+        Self { atlas, v, base: d / w, share: std::env::var("SHARE").map_or(1., |x| x.parse().unwrap()), more: std::env::var("MORE").is_ok() }
     }
     #[inline]
     pub(super) fn value(&self, cap: u64, hand: u8, h: &[u64]) -> Option<f32> {

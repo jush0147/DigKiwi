@@ -280,6 +280,13 @@ impl Net {
     pub(super) fn extra(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
         let mut s = 0.;
         if let Some((w, x)) = self.solved.as_ref().and_then(|s| Some((s.share, s.value(a, hand, h)?))) {
+            // The atlas knows neither the bag nor later holes. What the network makes of those comes on top.
+            let x = if self.solved.as_ref().unwrap().more {
+                let d = self.dense.as_ref().unwrap();
+                x + d.value(a, hand, bag, h) - d.value(a, hand, 127, &h[..2])
+            } else {
+                x
+            };
             return if w == 1. { x } else { w * x + (1. - w) * self.dense.as_ref().unwrap().value(a, hand, bag, h) };
         }
         if let Some(d) = &self.dense {

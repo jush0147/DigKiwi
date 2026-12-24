@@ -6,6 +6,7 @@
 //! atlas futures CAPS N OUT PIECES PLAYS BOARDS SEED START
 //!   The first BOARDS boards against PLAYS dealt futures of PIECES pieces and all holes, START after them:
 //!   f32, future by future, board by board, eight Holds and holes each.
+//! atlas teach CAPS N OUT NET   writes what a net that gives the whole value says, in the same form
 //! atlas walk OUT NET WIDTH LOCKS_PER_THREAD SEED [BLOCK [HOLES]]   writes the board after every lock (u64).
 //!   With BLOCK the player sees that many pieces, plays them, then sees the next; it sees HOLES holes
 //! CAPS from research/atlas/caps.py, its first N boards. Each round looks PIECES ahead in PLAYS dealt sequences.
@@ -38,6 +39,12 @@ fn main() {
         let rate = all.iter().map(|x| x.1).sum::<usize>() as f64 / all.iter().map(|x| x.0.len()).sum::<usize>() as f64;
         println!("{:.5} rows/lock, {:.2} pieces/100 rows", rate, 100. / rate);
         return;
+    }
+    if a[0] == "teach" {
+        let at = Atlas::new(caps(&a[1], n(2)).0);
+        let mut v = Values::new(at.len());
+        v.taught(&at, &blockfish::ai::exit::Net::open(&a[4]));
+        return v.save(&at, &a[3]);
     }
     assert!(["solve", "film", "futures"].contains(&&a[0][..]));
     let start = Instant::now();
