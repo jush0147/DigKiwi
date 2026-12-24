@@ -1,0 +1,24 @@
+games 2000, mean 163.78, sd 2.53, best 156; at most 157: 14, 160: 212, 165: 1504
+share of the holes: 0.270 [0.212 0.327]
+held out: explained of a game 0.095 [0.024 0.161]  of the holes' share (that of all 1,000) 0.35  correlation with the mean of two games 0.390
+pieces per one more of each, all 1,000:
+  distance 1      +0.149   mean count 21.8   alone +0.179
+  distance 2      -0.022   mean count 19.2   alone -0.045
+  distance 3      -0.040   mean count 16.2   alone -0.063
+  distance 4      -0.037   mean count 13.8   alone -0.048
+  distance 5      -0.040   mean count 10.9   alone -0.033
+  distance 6      -0.022   mean count 8.1   alone -0.012
+  distance 7      -0.055   mean count 5.4   alone -0.033
+  distance 8      -0.065   mean count 2.8   alone -0.040
+  distance 9      -0.126   mean count 0.7   alone -0.123
+  column 0        +0.081   mean count 6.0   alone -0.000
+  column 1        +0.022   mean count 10.9   alone +0.010
+  column 2        +0.012   mean count 11.0   alone +0.035
+  column 3        -0.035   mean count 11.1   alone -0.022
+  column 4        -0.034   mean count 11.1   alone +0.001
+  column 5        -0.013   mean count 10.9   alone +0.014
+  column 6        -0.015   mean count 11.0   alone -0.008
+  column 7        -0.028   mean count 10.9   alone -0.021
+  column 8        +0.005   mean count 11.1   alone +0.004
+  column 9        +0.048   mean count 5.9   alone -0.019
+  back after two  +0.143   mean count 11.5   alone +0.149

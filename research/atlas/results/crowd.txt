@@ -1,0 +1,13 @@
+crowding of the 128 seeds: mean 34.1, sd 5.1
+beam_240000                         128 seeds  slope +0.134 [+0.063, +0.207]  correlation +0.336 [+0.161, +0.498]  explains 11.3%
+beam_6000                           128 seeds  slope +0.151 [+0.070, +0.231]  correlation +0.331 [+0.155, +0.486]  explains 10.9%
+atlas_1000000                       128 seeds  slope +0.177 [+0.094, +0.250]  correlation +0.365 [+0.193, +0.508]  explains 13.3%
+legal_neon115                       128 seeds  slope +0.156 [+0.002, +0.300]  correlation +0.173 [+0.003, +0.340]  explains 3.0%
+legal dense                        3000 seeds  slope +0.111 [+0.081, +0.142]  correlation +0.125 [+0.091, +0.159]  explains 1.6%
+legal narrow                       3000 seeds  slope +0.109 [+0.075, +0.140]  correlation +0.121 [+0.084, +0.156]  explains 1.5%
+legal plain                        3000 seeds  slope +0.112 [+0.080, +0.144]  correlation +0.122 [+0.088, +0.158]  explains 1.5%
+legal, mean of the three           3000 seeds  slope +0.110 [+0.089, +0.132]  correlation +0.174 [+0.140, +0.207]  explains 3.0%
+legal, seeds  0% to  10% by crowding (18 to 27): mean 182.84, at most 175 in 6.2%, at most 170 in 5 of 900 games
+legal, seeds 10% to  50% by crowding (27 to 33): mean 183.45, at most 175 in 5.7%, at most 170 in 11 of 3600 games
+legal, seeds 50% to  90% by crowding (33 to 40): mean 183.97, at most 175 in 3.4%, at most 170 in 8 of 3600 games
+legal, seeds 90% to 100% by crowding (40 to 55): mean 184.87, at most 175 in 2.7%, at most 170 in 0 of 900 games
