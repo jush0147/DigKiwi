@@ -3,6 +3,7 @@
 use super::*;
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 
+pub mod spread;
 mod dense;
 pub mod limit;
 pub mod mix;
