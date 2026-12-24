@@ -1,0 +1,7 @@
+commit 043a100dae47f313711f890b36ee38e8d6cb782f
+build cargo build --locked --release -p blockfish --features exit-study --example limit
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; seq 971050 971099 > todo; split -n r/4 todo todo.; for f in todo.??; do "$BIN/limit" small.bin+dense.bin regions 256:0:0:2:64 20 13 20 < $f > "$OUT/$f.csv" & done; wait; cat "$OUT"/todo.*.csv | sort > "$OUT/boards.csv"; rm "$OUT"/todo.*; test $(cut -d, -f1 "$OUT/boards.csv" | sort -u | wc -l) = 50
+seconds 758
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
