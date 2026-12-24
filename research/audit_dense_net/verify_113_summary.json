@@ -1,0 +1,83 @@
+{
+  "commit": "58e545d017ec65533239d9bc12132cfe8214eff7",
+  "n_seeds": 3000,
+  "arms": {
+    "plain": {
+      "games": 3000,
+      "topouts": 0,
+      "mean": 184.2977,
+      "sd": 4.851,
+      "best": 168,
+      "le_165": 0,
+      "le_170": 6,
+      "le_175": 106,
+      "cpu_per_lock_s": 0.1353
+    },
+    "narrow": {
+      "games": 3000,
+      "topouts": 0,
+      "mean": 183.7047,
+      "sd": 4.7898,
+      "best": 167,
+      "le_165": 0,
+      "le_170": 7,
+      "le_175": 138,
+      "cpu_per_lock_s": 0.3348
+    },
+    "dense": {
+      "games": 3000,
+      "topouts": 0,
+      "mean": 183.2117,
+      "sd": 4.7521,
+      "best": 167,
+      "le_165": 0,
+      "le_170": 11,
+      "le_175": 163,
+      "cpu_per_lock_s": 0.4874
+    }
+  },
+  "comparisons": {
+    "dense_minus_narrow": {
+      "raw_mean": -0.493,
+      "raw_sd": 5.5563,
+      "raw_ci95": [
+        -0.6867,
+        -0.294
+      ],
+      "luck_removed_mean": -0.3355,
+      "luck_removed_sd": 3.8873,
+      "luck_removed_ci95": [
+        -0.4736,
+        -0.1977
+      ]
+    },
+    "dense_minus_plain": {
+      "raw_mean": -1.086,
+      "raw_sd": 6.056,
+      "raw_ci95": [
+        -1.2983,
+        -0.8697
+      ],
+      "luck_removed_mean": -1.0851,
+      "luck_removed_sd": 4.2357,
+      "luck_removed_ci95": [
+        -1.2348,
+        -0.9325
+      ]
+    },
+    "narrow_minus_plain": {
+      "raw_mean": -0.593,
+      "raw_sd": 6.0298,
+      "raw_ci95": [
+        -0.8107,
+        -0.3737
+      ],
+      "luck_removed_mean": -0.7496,
+      "luck_removed_sd": 4.1356,
+      "luck_removed_ci95": [
+        -0.8971,
+        -0.6035
+      ]
+    }
+  }
+}

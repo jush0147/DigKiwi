@@ -1,0 +1,142 @@
+{
+  "binary": "/tmp/audit_net_option/target/release/digkiwi-play",
+  "exact_binary": null,
+  "csv_reproduction": [],
+  "determinism_1v4": [],
+  "skip_lookup_parity": [],
+  "fresh_blind": {
+    "seeds": [
+      "476428407262420423",
+      "18097455377348049434",
+      "6172988096506858127",
+      "5684596083866902781",
+      "13325928014370404379",
+      "14202170447879613742",
+      "8729183316723096271",
+      "6821916250058229126",
+      "2573053606488241359",
+      "4678938134521925156"
+    ],
+    "games": [
+      {
+        "seed": "476428407262420423",
+        "dense_pieces": 188,
+        "plain_pieces": 192,
+        "diff": -4,
+        "dense_wall_s": 28.87,
+        "plain_wall_s": 11.68
+      },
+      {
+        "seed": "18097455377348049434",
+        "dense_pieces": 180,
+        "plain_pieces": 184,
+        "diff": -4,
+        "dense_wall_s": 25.71,
+        "plain_wall_s": 10.73
+      },
+      {
+        "seed": "6172988096506858127",
+        "dense_pieces": 185,
+        "plain_pieces": 182,
+        "diff": 3,
+        "dense_wall_s": 26.71,
+        "plain_wall_s": 10.36
+      },
+      {
+        "seed": "5684596083866902781",
+        "dense_pieces": 192,
+        "plain_pieces": 178,
+        "diff": 14,
+        "dense_wall_s": 28.16,
+        "plain_wall_s": 10.1
+      },
+      {
+        "seed": "13325928014370404379",
+        "dense_pieces": 193,
+        "plain_pieces": 192,
+        "diff": 1,
+        "dense_wall_s": 26.47,
+        "plain_wall_s": 11.08
+      },
+      {
+        "seed": "14202170447879613742",
+        "dense_pieces": 188,
+        "plain_pieces": 199,
+        "diff": -11,
+        "dense_wall_s": 27.98,
+        "plain_wall_s": 11.28
+      },
+      {
+        "seed": "8729183316723096271",
+        "dense_pieces": 191,
+        "plain_pieces": 189,
+        "diff": 2,
+        "dense_wall_s": 28.03,
+        "plain_wall_s": 11.25
+      },
+      {
+        "seed": "6821916250058229126",
+        "dense_pieces": 189,
+        "plain_pieces": 185,
+        "diff": 4,
+        "dense_wall_s": 24.99,
+        "plain_wall_s": 10.26
+      },
+      {
+        "seed": "2573053606488241359",
+        "dense_pieces": 179,
+        "plain_pieces": 192,
+        "diff": -13,
+        "dense_wall_s": 23.07,
+        "plain_wall_s": 10.33
+      },
+      {
+        "seed": "4678938134521925156",
+        "dense_pieces": 181,
+        "plain_pieces": 186,
+        "diff": -5,
+        "dense_wall_s": 25.03,
+        "plain_wall_s": 10.08
+      }
+    ],
+    "summary": {
+      "n": 10,
+      "dense_mean": 186.6,
+      "plain_mean": 187.9,
+      "diff_mean": -1.3,
+      "diff_se": 2.486,
+      "dense_wins": 5,
+      "ties": 0,
+      "plain_wins": 5,
+      "dense_latency_4t": {
+        "locks": 1866,
+        "mean_ms": 141.73,
+        "pps": 7.055,
+        "p50_ms": 131.02,
+        "p95_ms": 313.28,
+        "p99_ms": 388.77,
+        "max_ms": 508.17,
+        "gt_250ms": 109,
+        "gt_250ms_pct": 5.84
+      },
+      "plain_latency_4t": {
+        "locks": 1879,
+        "mean_ms": 56.88,
+        "pps": 17.582,
+        "p50_ms": 50.81,
+        "p95_ms": 138.84,
+        "p99_ms": 173.49,
+        "max_ms": 232.09,
+        "gt_250ms": 0,
+        "gt_250ms_pct": 0.0
+      }
+    }
+  },
+  "csv_summary": {
+    "n": 0,
+    "dense_exact_match": 0,
+    "plain_exact_match": 0,
+    "dense_latency_4t": {},
+    "plain_latency_4t": {}
+  }
+}
