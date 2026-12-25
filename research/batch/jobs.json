@@ -1,242 +1,122 @@
 [
  {
-  "name": "tail-0",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 1000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 1000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 1000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-0",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 0 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-1",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 2000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 2000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 2000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-1",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 150 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-2",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 3000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 3000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 3000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-2",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 300 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-3",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 4000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 4000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 4000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-3",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 450 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-4",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 5000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 5000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 5000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-4",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 600 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-5",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 6000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 6000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 6000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-5",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 750 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-6",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 7000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 7000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 7000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-6",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 900 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-7",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 8000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 8000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 8000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-7",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 1050 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-8",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 9000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 9000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 9000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-8",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 1200 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-9",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 10000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 10000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 10000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-9",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 1350 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-10",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 11000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 11000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 11000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-10",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 1500 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-11",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 12000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 12000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 12000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-11",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 1650 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-12",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 13000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 13000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 13000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-12",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 1800 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-13",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 14000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 14000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 14000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-13",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 1950 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-14",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 15000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 15000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 15000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-14",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 2100 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-15",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 16000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 16000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 16000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-15",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 2250 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-16",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 17000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 17000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 17000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-16",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 2400 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-17",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 18000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 18000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 18000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-17",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 2550 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-18",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 19000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 19000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 19000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+  "name": "giveup-18",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 2700 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  },
  {
-  "name": "tail-19",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 20000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 20000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 20000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
- },
- {
-  "name": "plainlucky-0",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7000 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 500 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-1",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7001 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 501 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-2",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7002 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 502 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-3",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7003 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 503 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-4",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7004 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 504 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-5",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7005 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 505 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-6",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7006 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 506 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-7",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7007 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 507 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-8",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7008 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 508 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-9",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7009 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 509 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-10",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7010 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 510 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-11",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7011 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 511 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-12",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7012 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 512 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-13",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7013 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 513 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-14",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7014 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 514 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-15",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7015 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 515 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-16",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7016 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 516 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-17",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7017 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 517 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-18",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7018 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 518 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
- },
- {
-  "name": "plainlucky-19",
-  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7019 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 519 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+  "name": "giveup-19",
+  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
+  "run": "\"$BIN/give_up\" 2850 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  }
 ]
