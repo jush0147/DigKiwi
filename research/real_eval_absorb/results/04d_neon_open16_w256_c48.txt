@@ -1,0 +1,4 @@
+>>> neon_open16 w=256 c=48 locks=2000 seed=20261226
+rule:neon_open16 width 256 chance 48 rows/lock 0.52925 se 0.00187 pieces/100 188.95 se 0.67 resets 0 secs 396
+>>> neon_open16 w=256 c=48 locks=2000 seed=20261227
+rule:neon_open16 width 256 chance 48 rows/lock 0.52662 se 0.00241 pieces/100 189.89 se 0.87 resets 0 secs 404

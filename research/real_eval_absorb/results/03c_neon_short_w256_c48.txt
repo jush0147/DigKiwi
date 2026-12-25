@@ -1,0 +1,2 @@
+>>> neon_short w=256 c=48 locks=5000
+rule:neon_short width 256 chance 48 rows/lock 0.52230 se 0.00154 pieces/100 191.46 se 0.57 resets 0 secs 374

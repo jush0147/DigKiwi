@@ -1,0 +1,8 @@
+>>> ref_net w=16 c=0 locks=20000
+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/small.bin+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/dense.bin width 16 chance 0 rows/lock 0.50710 se 0.00091 pieces/100 197.20 se 0.35 resets 0 secs 19
+>>> ref_net w=64 c=0 locks=20000
+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/small.bin+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/dense.bin width 64 chance 0 rows/lock 0.51817 se 0.00101 pieces/100 192.98 se 0.38 resets 0 secs 48
+>>> ref_net w=256 c=0 locks=10000
+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/small.bin+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/dense.bin width 256 chance 0 rows/lock 0.52145 se 0.00091 pieces/100 191.77 se 0.33 resets 0 secs 73
+>>> ref_net w=256 c=48 locks=10000
+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/small.bin+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/dense.bin width 256 chance 48 rows/lock 0.53160 se 0.00088 pieces/100 188.11 se 0.31 resets 0 secs 207

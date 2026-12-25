@@ -1,0 +1,2 @@
+>>> neon_open16 w=256 c=0 locks=1500
+rule:neon_open16 width 256 chance 0 rows/lock 0.51550 se 0.00306 pieces/100 193.99 se 1.15 resets 0 secs 251

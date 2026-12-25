@@ -1,0 +1,16 @@
+>>> small_bin w=16 c=0 locks=20000
+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/small.bin width 16 chance 0 rows/lock 0.50242 se 0.00080 pieces/100 199.03 se 0.32 resets 0 secs 12
+>>> small_bin w=64 c=0 locks=20000
+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/small.bin width 64 chance 0 rows/lock 0.51161 se 0.00083 pieces/100 195.46 se 0.32 resets 0 secs 43
+>>> small_bin w=256 c=0 locks=10000
+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/small.bin width 256 chance 0 rows/lock 0.51147 se 0.00108 pieces/100 195.51 se 0.41 resets 0 secs 69
+>>> small_bin w=256 c=48 locks=10000
+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/small.bin width 256 chance 48 rows/lock 0.52863 se 0.00101 pieces/100 189.17 se 0.36 resets 0 secs 86
+>>> flux w=16 c=0 locks=20000
+flux width 16 chance 0 rows/lock 0.48607 se 0.00067 pieces/100 205.73 se 0.28 resets 0 secs 10
+>>> flux w=64 c=0 locks=20000
+flux width 64 chance 0 rows/lock 0.49460 se 0.00085 pieces/100 202.18 se 0.35 resets 0 secs 37
+>>> flux w=256 c=0 locks=10000
+flux width 256 chance 0 rows/lock 0.49960 se 0.00127 pieces/100 200.16 se 0.51 resets 0 secs 64
+>>> flux w=256 c=48 locks=10000
+flux width 256 chance 48 rows/lock 0.51695 se 0.00102 pieces/100 193.44 se 0.38 resets 0 secs 77

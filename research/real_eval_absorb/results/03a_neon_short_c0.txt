@@ -1,0 +1,5 @@
+>>> neon_short w=16 c=0 locks=20000
+rule:neon_short width 16 chance 0 rows/lock 0.49039 se 0.00088 pieces/100 203.92 se 0.37 resets 0 secs 83
+>>> neon_short w=64 c=0 locks=20000
+rule:neon_short width 64 chance 0 rows/lock 0.50365 se 0.00079 pieces/100 198.55 se 0.31 resets 0 secs 306
+>>> neon_short w=256 c=0 locks=10000
