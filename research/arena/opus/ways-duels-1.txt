@@ -1,0 +1,10 @@
+21501 duels; ends of its own: first 7.8 second 6.9
+gap                                          explains 0.234 of what is there; changes 0.029; wins +0.0010 [+0.0001, +0.0018]; weights [-0.73  0.01]
+gap, rows dug                                explains 0.235 of what is there; changes 0.036; wins +0.0018 [+0.0008, +0.0028]; weights [-0.74 -0.02  0.01]
+gap, how many ways at 0.05                   explains 0.243 of what is there; changes 0.052; wins +0.0024 [+0.0013, +0.0035]; weights [-0.72 -1.67  0.01]
+gap, how many ways at 0.1                    explains 0.251 of what is there; changes 0.063; wins +0.0038 [+0.0026, +0.0051]; weights [-0.72 -0.99  0.  ]
+gap, how many ways at 0.2                    explains 0.259 of what is there; changes 0.071; wins +0.0044 [+0.0030, +0.0058]; weights [-0.71 -0.53  0.  ]
+gap, how many ways at 0.3                    explains 0.261 of what is there; changes 0.071; wins +0.0046 [+0.0032, +0.0059]; weights [-0.71 -0.37  0.  ]
+gap, how many ways at 0.5                    explains 0.262 of what is there; changes 0.067; wins +0.0049 [+0.0036, +0.0062]; weights [-0.69 -0.23  0.  ]
+gap, how many ways at 1                      explains 0.261 of what is there; changes 0.055; wins +0.0038 [+0.0025, +0.0050]; weights [-0.68 -0.13  0.  ]
+gap, second best end of each                 explains 0.246 of what is there; changes 0.040; wins +0.0024 [+0.0013, +0.0034]; weights [-0.72 -0.09  0.12 -0.  ]
