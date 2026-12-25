@@ -1,0 +1,2 @@
+Replayed outside the cloud on 2026-12-25: the runner of job tail-13 (run 51755030241) was lost before it could store anything.
+Same commit, same arguments, same seeds: exit_tail small.bin+dense.bin with 16:0 180 64 14000000 16000 4, 64:0 176 64 14000000 7000 4 and 256:48 172 64 14000000 4000 4.
