@@ -8,6 +8,7 @@
 //! With NAME PLAYER at its end, the formula PLAYER plays instead and the boards that its plans end on are added.
 //! Constants written as 0 stay 0, so that parts can be left out.
 //! arena errors NET SEED BOARDS FUTURES LOCKS NAME..   How wrong the network and formulas are, four threads. See `arena::errors`.
+//! arena swaps NET SEED SWAPS FUTURES LOCKS   With MEND=FILE. See `arena::swaps`.
 //! arena at NAME C0,C1,.. [LOCKS] [SEED]      Score a formula with these constants.
 //! An endless game with public information only, the same search of width 16 for everyone. LOCKS is per thread, four threads.
 //! 20,000 locks tell formulas apart that differ by 1. The table in research/arena/README.md uses 240,000.
@@ -125,6 +126,17 @@ fn main() {
             s.spawn(move || arena::errors(net, rules, (seed << 8 | k).wrapping_mul(0xd1342543de82ef95), boards, futures, locks, |b, said, paid| {
                 let said = said.iter().map(|x| format!("{x:.4}")).collect::<Vec<_>>().join(",");
                 if futures == 0 { println!("{k},{b},{said}") } else { println!("{k},{b},{said},{:.4},{:.4}", paid[0], paid[1]) }
+            }));
+        });
+        return;
+    }
+    if a[0] == "swaps" {
+        let net = &Net::open(&a[1]);
+        let n = |i: usize| a[i].parse::<usize>().unwrap();
+        let (seed, swaps, futures, locks) = (n(2) as u64, n(3), n(4), n(5));
+        std::thread::scope(|s| for k in 0..4 {
+            s.spawn(move || arena::swaps(net, (seed << 8 | k).wrapping_mul(0xd1342543de82ef95), swaps, futures, locks, |t, d, more| {
+                println!("{k},{t},{},{},{:.4},{:.4}", d[0] as u8, d[1] as u8, more[0], more[1])
             }));
         });
         return;

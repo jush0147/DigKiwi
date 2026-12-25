@@ -257,6 +257,51 @@ pub fn counted(cap: u64, hold: u8, holes: [u64; 4]) -> [f32; COUNTED] {
     f
 }
 
+/// Is the correction in MEND right where it changes a move? The plain player walks. Wherever the two would lock differently,
+/// both locks are played on by the plain player through the same `futures`. Emits the locks walked so far, whether each lock
+/// digs, and how many rows more the correction's lock gained in each half of the futures.
+pub fn swaps(net: &Net, seed: u64, swaps: usize, futures: usize, locks: usize, mut emit: impl FnMut(usize, [bool; 2], [f64; 2])) {
+    const PACE: f32 = 0.53;
+    let (mut race, mut p, mut done, mut t) = (Race::new(seed), Planner::new(16, 0), 0, 0);
+    while done < swaps {
+        t += 1;
+        p.plain = false;
+        let other = race.plan(&mut p, net, PACE);
+        p.plain = true;
+        let (Some((_, a, _)), Some((_, b, _))) = (race.plan(&mut p, net, PACE), other) else {
+            race.reset();
+            continue;
+        };
+        if (a.cap, a.hand, a.dig) != (b.cap, b.hand, b.dig) {
+            let mut more = [0.; 2];
+            for f in 0..futures {
+                let s = (seed ^ (done as u64) << 24 ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
+                for (first, sign) in [(&a, -1.), (&b, 1.)] {
+                    let mut sim = Race { rng: s, hole_rng: Some(!s), ..race.clone() };
+                    let mut got = first.dig as u8 as f64;
+                    sim.lock(first);
+                    for i in 0..=locks {
+                        let Some((cost, r, _)) = sim.plan(&mut p, net, PACE) else {
+                            got -= 20.;
+                            break;
+                        };
+                        if i == locks {
+                            got -= cost as f64
+                        } else {
+                            got += r.dig as u8 as f64;
+                            sim.lock(&r)
+                        }
+                    }
+                    more[f % 2] += sign * got / (futures / 2) as f64
+                }
+            }
+            emit(t, [a.dig, b.dig], more);
+            done += 1
+        }
+        race.lock(&a)
+    }
+}
+
 /// How wrong is a value? Wherever the player with `net` goes, four of the boards that its search chooses from in the end,
 /// all with the same rows dug. Each is played on by the same player through the same `futures`, `locks` more locks. Emits per board:
 /// the number of the decision, what `net` and each of `rules` say of it in rows, and the cost paid on average in each half of the futures.

@@ -1,0 +1,3 @@
+noise at the end 0.3: network            201.25 +- 0.76 pieces per 100 rows, boxed in 0 times, 1.37 ms a lock
+noise at the end 0.15: network            198.18 +- 0.38 pieces per 100 rows, boxed in 0 times, 0.98 ms a lock
+noise at the end 0.45: network            204.08 +- 0.51 pieces per 100 rows, boxed in 0 times, 0.99 ms a lock

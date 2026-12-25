@@ -435,6 +435,8 @@ pub struct Planner {
     /// The tables and the hand-made score see no more of a board than the second part of the net.
     /// BLIND=1 sets it.
     pub blind: bool,
+    /// Leaves the correction in MEND out.
+    plain: bool,
     /// Differences between boards count this many times what the net says. LEAN sets it.
     lean: f32,
     ends: Vec<(Pos, u8)>,
@@ -451,7 +453,7 @@ impl Planner {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
         let near = std::env::var("NEAR").map_or(0, |x| x.parse().unwrap());
-        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, blind: std::env::var("BLIND").map_or(false, |x| x == "1"), lean: std::env::var("LEAN").map_or(1., |x| x.parse().unwrap()), ends: vec![], ranked: vec![], told: [0.; 7] }
+        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, plain: false, blind: std::env::var("BLIND").map_or(false, |x| x == "1"), lean: std::env::var("LEAN").map_or(1., |x| x.parse().unwrap()), ends: vec![], ranked: vec![], told: [0.; 7] }
     }
     /// In rows: a board's cost under Flux plus the learned correction.
     fn value(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -479,7 +481,7 @@ impl Planner {
         let x = self.lean * net.extra(a, hand, bag, h);
         let x = if net.dense.as_ref().map_or(false, |d| d.whole) { x + (1. - self.lean) * USUAL - self.value(net, a, hand, bag, h) } else { x };
         let x = x + noise(a, hand, h, true);
-        match arena::mended() {
+        match arena::mended().filter(|_| !self.plain) {
             Some(m) => {
                 let mut pad = [0u64; 4];
                 pad.iter_mut().zip(h).for_each(|(x, y)| *x = *y);
