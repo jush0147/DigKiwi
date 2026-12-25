@@ -11,6 +11,9 @@
 //! limit NET slips WIDTH:CHANCE[:WIDTH:CHANCE of who walks, or :0:PIECES it knows] BOARDS BLOCKS:FUTURES:LOCKS FAN:GAP < seeds
 //!   What an endless player loses by its next lock, played on by itself. Seed, board, first lock, cost said
 //!   beyond its choice, then per block the rows gained after half of LOCKS and after all of them.
+//! limit NET trial WIDTH:CHANCE FUTURES:LOCKS FAN:GAP COUNT < seeds
+//!   An endless player that tries its best first locks out by playing them on before every lock. Prints the
+//!   settings, seed, locks, rows, times boxed in, futures dealt, locks changed and CPU seconds.
 //! limit NET gauge JUDGE.. < seeds
 //! limit NET doubts LOCKS WIDTH CHANCE NET=JUDGE.. < seeds
 //! With WIDTH 0 the last judge plays.
@@ -27,7 +30,7 @@
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::exit::{
-        limit::{doubts, glimpse, lucky, noise, regions, search, slips, shift, Found, Gauge, Knobs, Tape},
+        limit::{doubts, glimpse, lucky, noise, regions, search, slips, shift, trial, Found, Gauge, Knobs, Tape},
         Net,
     },
     decision::{Decision, Engine, Observation, Strategy},
@@ -166,6 +169,16 @@ fn main() {
                 let x: Vec<String> = got.iter().map(|x| format!("{:.4},{:.4}", x[0], x[1])).collect();
                 println!("{seed},{board},{i},{said:.4},{}", x.join(","))
             })
+        }
+        return;
+    }
+    if a[1] == "trial" {
+        let f = |i: usize| -> Vec<f32> { a[i].split(':').map(|x| x.parse().unwrap()).collect() };
+        let (w, r, c) = (f(2), f(3), f(4));
+        for seed in seeds {
+            let clock = std::time::Instant::now();
+            let x = trial(&net, seed, (w[0] as usize, w[1] as usize), (r[0] as usize, r[1] as usize), (c[0] as usize, c[1]), a[5].parse().unwrap());
+            println!("{},{},{},{seed},{},{},{},{},{},{:.0}", a[2], a[3], a[4], x[0], x[1], x[2], x[3], x[4], clock.elapsed().as_secs_f64())
         }
         return;
     }

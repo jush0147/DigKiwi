@@ -1255,64 +1255,16 @@ pub fn slips(net: &Net, seed: u64, (width, chance): (usize, usize), walker: (usi
         };
         t += 1;
         if t >= 60 && t % 8 == 0 {
-            let same = |a: &Root, b: &Root| (a.cap, a.hand, a.dig) == (b.cap, b.hand, b.dig);
-            let mut all: Vec<Root> = vec![own];
-            for r in p.roots.clone() {
-                if !all.iter().any(|x| same(x, &r)) {
-                    all.push(r)
-                }
-            }
-            let mut said: Vec<(f32, Root)> = all.iter().map(|r| (race.past(r).plan(&mut p, net, PACE).map_or(99., |x| x.0) - r.dig as u8 as f32, *r)).collect();
+            let said = race.weighed(own, &mut p, net, fan, gap);
             let base = said[0].0;
-            said[1..].sort_by(|x, y| x.0.total_cmp(&y.0));
-            said.truncate(fan);
-            said = said.iter().enumerate().filter(|x| x.1 .0 <= base + gap || x.0 == 0).map(|x| *x.1).collect();
             let mut out = vec![vec![[0f64; 2]; blocks]; said.len()];
             // With nothing to compare there is nothing to lose.
             for f in 0..if said.len() > 1 { blocks * futures } else { 0 } {
                 let s = seed.wrapping_mul(0xd1342543de82ef95) ^ (t << 24 | f as u64).wrapping_mul(0x9fb21c651e98df25);
-                // Once two first locks have led to the same board, the rest is the same.
-                let mut paths: Vec<(Vec<((u64, u8, i32, usize), f64)>, [f64; 2])> = vec![];
-                for (_, r) in &said {
-                    let mut sim = Race { rng: s, hole_rng: Some(!s), ..race.clone() };
-                    let (mut got, mut end, mut path) = (0f64, [f64::NAN; 2], vec![]);
-                    let mut next = Some(*r);
-                    for i in 0..=locks {
-                        let r = next.unwrap();
-                        got += r.dig as u8 as f64;
-                        sim.lock(&r);
-                        let here = (sim.cap, sim.q[0], got as i32, sim.holes.len());
-                        if let Some((old, e)) = paths.iter().find(|x| x.0.get(i).map_or(false, |x| x.0 == here)) {
-                            path.extend_from_slice(&old[i..]);
-                            for k in 0..2 {
-                                if end[k].is_nan() {
-                                    end[k] = e[k]
-                                }
-                            }
-                            break;
-                        }
-                        path.push((here, got));
-                        let Some((cost, r, _)) = sim.plan(&mut p, net, PACE) else {
-                            for x in &mut end {
-                                if x.is_nan() {
-                                    *x = got - 20.
-                                }
-                            }
-                            break;
-                        };
-                        if i == locks / 2 {
-                            end[0] = got - cost as f64
-                        }
-                        if i == locks {
-                            end[1] = got - cost as f64
-                        }
-                        next = Some(r)
-                    }
-                    paths.push((path, end))
-                }
-                for (x, y) in out.iter_mut().zip(&paths) {
+                let paid = race.tried(&said.iter().map(|x| x.1).collect::<Vec<_>>(), &mut p, net, locks, s);
+                for (x, y) in out.iter_mut().zip(&paid) {
                     for k in 0..2 {
-                        x[f / futures][k] += y.1[k] / futures as f64
+                        x[f / futures][k] += y[k] / futures as f64
                     }
                 }
             }
@@ -1330,6 +1282,120 @@ pub fn slips(net: &Net, seed: u64, (width, chance): (usize, usize), walker: (usi
             _ => race.lock(&own),
         }
     }
+}
+impl Race {
+    /// The player's own lock, then the others that look best to it within `gap` rows, `fan` in all.
+    fn weighed(&self, own: Root, p: &mut Planner, net: &Net, fan: usize, gap: f32) -> Vec<(f32, Root)> {
+        let same = |a: &Root, b: &Root| (a.cap, a.hand, a.dig) == (b.cap, b.hand, b.dig);
+        let mut all: Vec<Root> = vec![own];
+        for r in p.roots.clone() {
+            if !all.iter().any(|x| same(x, &r)) {
+                all.push(r)
+            }
+        }
+        let mut said: Vec<(f32, Root)> = all.iter().map(|r| (self.past(r).plan(p, net, 0.535).map_or(99., |x| x.0) - r.dig as u8 as f32, *r)).collect();
+        let base = said[0].0;
+        said[1..].sort_by(|x, y| x.0.total_cmp(&y.0));
+        said.truncate(fan);
+        said.iter().enumerate().filter(|x| x.1 .0 <= base + gap || x.0 == 0).map(|x| *x.1).collect()
+    }
+    /// One dealt future for several first locks, each played on by the player itself. Rows gained after
+    /// a half and after all of `locks` more locks, less what the last board costs.
+    fn tried(&self, roots: &[Root], p: &mut Planner, net: &Net, locks: usize, s: u64) -> Vec<[f64; 2]> {
+        // Once two first locks have led to the same board, the rest is the same.
+        let mut paths: Vec<(Vec<((u64, u8, i32, usize), f64)>, [f64; 2])> = vec![];
+        for r in roots {
+            let mut sim = Race { rng: s, hole_rng: Some(!s), ..self.clone() };
+            let (mut got, mut end, mut path) = (0f64, [f64::NAN; 2], vec![]);
+            let mut next = Some(*r);
+            for i in 0..=locks {
+                let r = next.unwrap();
+                got += r.dig as u8 as f64;
+                sim.lock(&r);
+                let here = (sim.cap, sim.q[0], got as i32, sim.holes.len());
+                if let Some((old, e)) = paths.iter().find(|x| x.0.get(i).map_or(false, |x| x.0 == here)) {
+                    path.extend_from_slice(&old[i..]);
+                    for k in 0..2 {
+                        if end[k].is_nan() {
+                            end[k] = e[k]
+                        }
+                    }
+                    break;
+                }
+                path.push((here, got));
+                let Some((cost, r, _)) = sim.plan(p, net, 0.535) else {
+                    for x in &mut end {
+                        if x.is_nan() {
+                            *x = got - 20.
+                        }
+                    }
+                    break;
+                };
+                if i == locks / 2 {
+                    end[0] = got - cost as f64
+                }
+                if i == locks {
+                    end[1] = got - cost as f64
+                }
+                next = Some(r)
+            }
+            paths.push((path, end))
+        }
+        paths.into_iter().map(|x| x.1).collect()
+    }
+}
+/// An endless player that tries its best first locks out before every lock: each is played on by the
+/// plain player (`width`, `chance`) for `locks` locks in the same dealt futures, 16 at a time and `most` at
+/// most. From 32 on, a lock that trails the leader by three standard errors is dropped. With `most` 0 the plain player plays. Only what a
+/// player may see goes in. The first 40 locks, from an empty board on, are not counted. Returns locks, rows, times boxed in, futures dealt and locks that differ from the plain player's.
+pub fn trial(net: &Net, seed: u64, (width, chance): (usize, usize), (most, locks): (usize, usize), (fan, gap): (usize, f32), count: usize) -> [u64; 5] {
+    let mut p = Planner::new(width, chance);
+    let mut race = Race::new(seed);
+    let mut out = [0u64; 5];
+    for t in 0..40 + count as u64 {
+        if t == 40 {
+            out = [0; 5]
+        }
+        out[0] += 1;
+        let Some((_, own, _)) = race.plan(&mut p, net, 0.535) else {
+            out[2] += 1;
+            race.reset();
+            continue;
+        };
+        let mut left: Vec<Root> = if most == 0 { vec![own] } else { race.weighed(own, &mut p, net, fan, gap).into_iter().map(|x| x.1).collect() };
+        let mut got: Vec<Vec<f64>> = vec![vec![]; left.len()];
+        let mut f = 0;
+        while left.len() > 1 && f < most {
+            for _ in 0..16 {
+                let s = seed.wrapping_mul(0xd1342543de82ef95) ^ (t << 24 | f as u64).wrapping_mul(0x9fb21c651e98df25);
+                for (x, y) in got.iter_mut().zip(race.tried(&left, &mut p, net, locks, s)) {
+                    x.push(y[1])
+                }
+                f += 1
+            }
+            let sum = |x: &Vec<f64>| x.iter().sum::<f64>();
+            let lead = (0..left.len()).max_by(|&i, &j| sum(&got[i]).total_cmp(&sum(&got[j])).then(j.cmp(&i))).unwrap();
+            let keep: Vec<bool> = got.iter().enumerate().map(|(i, x)| {
+                let d: Vec<f64> = got[lead].iter().zip(x).map(|(a, b)| a - b).collect();
+                let m = d.iter().sum::<f64>() / f as f64;
+                let v = d.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (f - 1) as f64;
+                // Two locks that always end alike are the same; the earlier one stays.
+                i == lead || f < 32 || m == 0. && i < lead || m > 0. && m < 3. * (v / f as f64).sqrt()
+            }).collect();
+            let mut k = keep.iter();
+            left.retain(|_| *k.next().unwrap());
+            let mut k = keep.iter();
+            got.retain(|_| *k.next().unwrap());
+        }
+        out[3] += f as u64;
+        let sum = |x: &Vec<f64>| x.iter().sum::<f64>();
+        let lead = (0..left.len()).max_by(|&i, &j| sum(&got[i]).total_cmp(&sum(&got[j])).then(j.cmp(&i))).unwrap();
+        let r = left[lead];
+        out[4] += ((r.cap, r.hand, r.dig) != (own.cap, own.hand, own.dig)) as u64;
+        out[1] += r.dig as u64;
+        race.lock(&r)
+    }
+    out
 }
 /// How noisy are paired rollouts of the first locks V2 Wide likes best? One row per board and
 /// other lock: for every way to take luck off, the mean gain over V2 Wide's lock and its variance
