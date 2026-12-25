@@ -1,8 +1,62 @@
 [
  {
-  "name": "ways-far",
-  "commit": "52acf0328a3a2fcbc38919e4bf7a9f2ff2aa66dd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for z in 0 0.15 0.08 0.3; do echo \"soft $z: $(SOFT=$z \"$BIN/exit_value\" measure small.bin+dense.bin 256 48 40000 558 | tail -1)\" | tee -a \"$OUT/ways-far.txt\"; done"
+  "name": "ways-game-0",
+  "commit": "8356c3cda3202ef0c7a56e2208df3f183f59163e",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
+  "run": "SOFT=0.15 \"$BIN/ways\" 0 150 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+ },
+ {
+  "name": "ways-game-1",
+  "commit": "8356c3cda3202ef0c7a56e2208df3f183f59163e",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
+  "run": "SOFT=0.15 \"$BIN/ways\" 150 150 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+ },
+ {
+  "name": "ways-game-2",
+  "commit": "8356c3cda3202ef0c7a56e2208df3f183f59163e",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
+  "run": "SOFT=0.15 \"$BIN/ways\" 300 150 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+ },
+ {
+  "name": "ways-game-3",
+  "commit": "8356c3cda3202ef0c7a56e2208df3f183f59163e",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
+  "run": "SOFT=0.15 \"$BIN/ways\" 450 150 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+ },
+ {
+  "name": "ways-game-4",
+  "commit": "8356c3cda3202ef0c7a56e2208df3f183f59163e",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
+  "run": "SOFT=0.15 \"$BIN/ways\" 600 150 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+ },
+ {
+  "name": "ways-game-5",
+  "commit": "8356c3cda3202ef0c7a56e2208df3f183f59163e",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
+  "run": "SOFT=0.15 \"$BIN/ways\" 750 150 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+ },
+ {
+  "name": "ways-game-6",
+  "commit": "8356c3cda3202ef0c7a56e2208df3f183f59163e",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
+  "run": "SOFT=0.15 \"$BIN/ways\" 900 150 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+ },
+ {
+  "name": "ways-game-7",
+  "commit": "8356c3cda3202ef0c7a56e2208df3f183f59163e",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
+  "run": "SOFT=0.15 \"$BIN/ways\" 1050 150 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+ },
+ {
+  "name": "ways-game-8",
+  "commit": "8356c3cda3202ef0c7a56e2208df3f183f59163e",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
+  "run": "SOFT=0.15 \"$BIN/ways\" 1200 150 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+ },
+ {
+  "name": "ways-game-9",
+  "commit": "8356c3cda3202ef0c7a56e2208df3f183f59163e",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
+  "run": "SOFT=0.15 \"$BIN/ways\" 1350 150 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
  }
 ]
