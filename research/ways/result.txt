@@ -1,0 +1,8 @@
+1500 new games, 1500 with a partner; not finished 0 new 0 old
+mean 183.22 against 183.11, difference +0.12 [-0.12, +0.35], per game 4.7; best 165 against 165
+   <=165: 1 against 1
+   <=167: 1 against 1
+   <=170: 3 against 4
+   <=172: 14 against 16
+   <=175: 82 against 86
+   <=178: 266 against 274
