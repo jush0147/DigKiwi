@@ -1,3 +1,5 @@
 first run, narrow width 16: -0.089 [-0.141, -0.040] rows, +1.23 [+0.55, +1.94] pieces a game
 narrow width 64: 97 boards -0.039 [-0.088, +0.005] rows, +0.54 [-0.07, +1.21] pieces a game ; correlation with the first run 0.60
 the stock player: 97 boards +0.054 [-0.025, +0.135] rows, -0.75 [-1.86, +0.34] pieces a game ; correlation with the first run 0.05
+the stock player, 24 new futures (judged): +0.025 [-0.029, +0.078] rows, -0.34 [-1.08, +0.40] pieces a game ; correlation with its first 8 futures 0.29, with the first run 0.32
+the stock player, all 32 (listed): +0.032 [-0.016, +0.081] rows, -0.44 [-1.11, +0.22] pieces a game

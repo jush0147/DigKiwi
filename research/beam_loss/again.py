@@ -14,3 +14,8 @@ def ci(v): m = v[rng.integers(0, len(v), (10000, len(v)))].mean(1); return '%+.3
 print('first run, narrow width 16:', ci(a))
 for who, name in ((0, 'narrow width 64'), (1, 'the stock player')):
     v = np.array([new[who][k] for k in ks]); print(f'{name}: {len(v)} boards', ci(v), f'; correlation with the first run {np.corrcoef(a, v)[0, 1]:.2f}')
+if glob.glob(D + '/more/*.csv'):
+    more = {tuple(x[:2]): float(x[4]) for f in glob.glob(D + '/more/*.csv') for l in open(f) for x in [l.strip().split(',')] if x[0] != 'E'}
+    m, v = np.array([more[k] for k in ks]), np.array([new[1][k] for k in ks])
+    print('the stock player, 24 new futures (judged):', ci(m), f'; correlation with its first 8 futures {np.corrcoef(m, v)[0, 1]:.2f}, with the first run {np.corrcoef(a, m)[0, 1]:.2f}')
+    print('the stock player, all 32 (listed):', ci((8 * v + 24 * m) / 32))
