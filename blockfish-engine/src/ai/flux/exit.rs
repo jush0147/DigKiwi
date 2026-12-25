@@ -441,6 +441,7 @@ pub struct Planner {
     lean: f32,
     ends: Vec<(Pos, u8)>,
     /// Above 0, a first lock counts all of its last boards and not only the best: -SOFT ln(sum of exp(-cost / SOFT)).
+    /// A player that averages over the next piece does so for each piece.
     soft: f32,
     /// First locks of the last averaged search, cheapest first. Diagnostics only.
     ranked: Vec<(f32, Move)>,
@@ -640,6 +641,8 @@ impl Planner {
         let mut ends = std::mem::take(&mut self.ends);
         let mut layer = std::mem::take(&mut self.layer);
         let mut plans: Vec<[(f32, Leaf); 7]> = vec![[(20., Leaf::default()); 7]; self.roots.len()];
+        // The same with SOFT: per first lock and next piece, the sum over all boards that can still be reached.
+        let mut sums = vec![[0f64; 7]; if self.soft > 0. { self.roots.len() } else { 0 }];
         let mut seen = 0u128;
         for known in [false, true] {
             // Leaves that spent the queue, then those that ran out of visible rows.
@@ -663,8 +666,12 @@ impl Planner {
                         let v = v + pace * (depth + 1) as f32;
                         let mut roots = x.roots;
                         while roots != 0 {
-                            let slot = &mut plans[roots.trailing_zeros() as usize][piece as usize];
+                            let r = roots.trailing_zeros() as usize;
+                            let slot = &mut plans[r][piece as usize];
                             roots &= roots - 1;
+                            if self.soft > 0. {
+                                sums[r][piece as usize] += (-(v / self.soft) as f64).exp()
+                            }
                             if v < slot.0 {
                                 *slot = (v, leaf)
                             }
@@ -688,7 +695,17 @@ impl Planner {
             }
         }
         self.ranked.sort_by(|x, y| x.0.total_cmp(&y.0));
-        let (v, i) = top?;
+        let (mut v, mut i) = top?;
+        if self.soft > 0. {
+            let mut low = f64::MAX;
+            for r in (0..plans.len()).filter(|r| seen >> r & 1 != 0) {
+                let f = (0..7).filter(set).map(|p| if sums[r][p] > 0. { -(self.soft as f64) * sums[r][p].ln() } else { 20. }).sum::<f64>();
+                if f < low {
+                    (low, i) = (f, r)
+                }
+            }
+            v = (0..7).filter(set).map(|p| plans[i][p].0).sum::<f32>() / n
+        }
         self.told = std::array::from_fn(|p| plans[i][p].0);
         let leaves = (0..7).filter(set).map(|p| plans[i][p]).filter(|x| x.0 < 20.).map(|x| x.1).collect();
         Some((v, self.roots[i], leaves))

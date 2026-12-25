@@ -1,0 +1,6 @@
+soft 0 seed 556: network            196.99 +- 0.30 pieces per 100 rows, boxed in 0 times, 2.07 ms a lock
+soft 0.2 seed 556: network            195.78 +- 0.32 pieces per 100 rows, boxed in 0 times, 1.71 ms a lock
+soft 0 seed 557: network            197.18 +- 0.39 pieces per 100 rows, boxed in 0 times, 2.55 ms a lock
+soft 0.1 seed 557: network            195.48 +- 0.36 pieces per 100 rows, boxed in 0 times, 2.67 ms a lock
+soft 0.4 seed 557: network            198.17 +- 0.31 pieces per 100 rows, boxed in 0 times, 2.05 ms a lock
+soft 0.8 seed 557: network            201.83 +- 0.30 pieces per 100 rows, boxed in 0 times, 1.79 ms a lock
