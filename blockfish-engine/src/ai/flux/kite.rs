@@ -19,6 +19,32 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// Final boards of every sampled future that the learned network orders again.
 const FINAL: usize = 64;
+/// Study only. Above 0, a first lock counts in a world for all the good ways it leaves there, not only for its best one. In rows.
+fn soft() -> f64 {
+    static T: std::sync::OnceLock<f64> = std::sync::OnceLock::new();
+    *T.get_or_init(|| std::env::var("SOFT").map_or(0., |x| x.parse().unwrap()))
+}
+/// Every first lock with -T ln(sum of exp(-cost / T)) over the last boards it leads to, the best one set to the lowest cost.
+fn ways(layer: &[Item], soft: f64, margin: i32) -> Vec<(i32, u128)> {
+    let best = layer[0].cost;
+    let mut sum = [0f64; 128];
+    for x in layer {
+        let w = (-((x.cost - best) as f64) / (1000. * soft)).exp();
+        let mut roots = x.roots;
+        while roots != 0 {
+            sum[roots.trailing_zeros() as usize] += w;
+            roots &= roots - 1
+        }
+    }
+    let top = sum.iter().fold(0f64, |a, &b| a.max(b));
+    let mut near: Vec<_> = (0..128)
+        .filter(|&r| sum[r] > 0.)
+        .map(|r| (best + (1000. * soft * (top / sum[r]).ln()) as i32, 1u128 << r))
+        .filter(|x| x.0 < best + margin)
+        .collect();
+    near.sort_unstable();
+    near
+}
 
 #[derive(Clone, Copy, Default)]
 struct Item {
@@ -660,11 +686,16 @@ impl Pilot {
                     }
                 }
                 let best = layer[0].cost;
-                let near = layer
-                    .iter()
-                    .take_while(|x| x.cost < best + MARGIN)
-                    .map(|x| (x.cost, x.roots))
-                    .collect::<Vec<_>>();
+                let soft = soft();
+                let near = if soft > 0. && best != GOAL {
+                    ways(&layer, soft, MARGIN)
+                } else {
+                    layer
+                        .iter()
+                        .take_while(|x| x.cost < best + MARGIN)
+                        .map(|x| (x.cost, x.roots))
+                        .collect::<Vec<_>>()
+                };
                 work.layer = layer;
                 work.next = tmp;
                 (best, near)
