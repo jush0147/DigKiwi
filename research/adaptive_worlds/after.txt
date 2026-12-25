@@ -1,0 +1,12 @@
+Computed after the results: even games and the repeat together, none of them used to choose the rule
+258 games, 6517 locks, 6479 with sampling
+rows per lock against fixed 48, 95% interval by game | futures: mean, 90th percentile | other lock than fixed 48
+fixed 12                          -2.691 [-3.264, -2.157] thousandths |   11.9    12 | 5.0%
+fixed 16                          -1.832 [-2.322, -1.377] thousandths |   15.9    16 | 3.9%
+fixed 24                          -1.006 [-1.348, -0.689] thousandths |   23.9    24 | 2.7%
+fixed 48                          +0.000 [+0.000, +0.000] thousandths |   47.7    48 | 0.0%
+fixed 96                          +0.281 [+0.114, +0.453] thousandths |   95.4    96 | 1.9%
+adaptive c=2 free=30 cap=192      -0.172 [-0.405, +0.058] thousandths |   16.5    24 | 3.3%
+time: 12.1 ms before the futures, 6.05 ms per future
+early stopping minus fixed 16 1.661 [1.221 2.118]
+early stopping minus fixed 24 0.835 [0.52  1.161]

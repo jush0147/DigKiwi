@@ -1,0 +1,8 @@
+157 games, 3958 locks, 3936 with sampling
+rows per lock against fixed 48, 95% interval by game | futures: mean, 90th percentile | other lock than fixed 48
+fixed 12                          -2.558 [-3.277, -1.876] thousandths |   11.9    12 | 4.6%
+fixed 24                          -0.990 [-1.418, -0.582] thousandths |   23.9    24 | 2.7%
+fixed 48                          +0.000 [+0.000, +0.000] thousandths |   47.7    48 | 0.0%
+fixed 96                          +0.295 [+0.062, +0.536] thousandths |   95.5    96 | 2.0%
+adaptive c=2 free=30 cap=192      -0.216 [-0.511, +0.076] thousandths |   16.7    24 | 3.2%
+time: 12.4 ms before the futures, 6.20 ms per future
