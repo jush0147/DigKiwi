@@ -7,10 +7,20 @@
 //! exit_value aim START lambda NET=LOG..   (writes LOG.aim: what a second part on top of the tables of START should say)
 //! exit_value miss lambda NET=LOG.. (error of the NET that made the LOG, then of NET2, on the last twentieth, NET2 from OTHER)
 //! exit_value measure NET|flux width chance locks_per_thread seed
-use blockfish::ai::exit::{limit, log, measure, targets, train, Kind, Net, Rec, Tally};
+use blockfish::ai::exit::{arena, eval_audit, limit, log, measure, targets, train, Kind, Net, Rec, Tally};
 use std::{sync::atomic::{AtomicU32, Ordering::Relaxed}, time::Instant};
 
 const THREADS: u64 = 4;
+fn open_eval(spec: &str) -> Net {
+    if spec == "flux" {
+        Net::new(false)
+    } else if let Some(name) = spec.strip_prefix("rule:") {
+        let rule = arena::ALL.iter().find(|x| x.0 == name).unwrap_or_else(|| panic!("unknown rule: {}", name)).1;
+        Net::ruled(rule)
+    } else {
+        Net::open(spec)
+    }
+}
 fn report(name: &str, ts: &[Tally], start: Instant) {
     let r: Vec<f64> = ts.iter().map(|t| t.digs as f64 / t.locks as f64).collect();
     let m = r.iter().sum::<f64>() / r.len() as f64;
@@ -21,6 +31,12 @@ fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let n = |i: usize| a[i].parse::<f64>().unwrap();
     let start = Instant::now();
+    if a[0] == "eval-audit" {
+        let ref_net = open_eval(&a[1]);
+        let eval_net = open_eval(&a[2]);
+        eval_audit(&ref_net, &eval_net, n(3) as u64, n(4) as usize);
+        return;
+    }
     let kind = match std::env::var("KIND").as_deref() {
         Ok("big") => Kind::Big,
         Ok("mix") => Kind::Mix,
@@ -117,7 +133,7 @@ fn main() {
         return;
     }
     let training = a[0] == "train";
-    let net = &if training { Net::sized(true, kind) } else if a[1] == "flux" { Net::new(false) } else { Net::open(&a[1]) };
+    let net = &if training { Net::sized(true, kind) } else { open_eval(&a[1]) };
     if training {
         if let Some(x) = a.get(9) { net.load(x) }
         let pace = &AtomicU32::new(0.53f32.to_bits());

@@ -7,6 +7,8 @@ use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 pub type Rule = fn(&View) -> f32;
 
 mod mahjong;
+mod neon_open16;
+mod neon_short;
 mod opus_a;
 mod opus_b;
 mod opus_c;
@@ -17,7 +19,7 @@ mod opus_ten;
 mod opus_words;
 mod plain;
 /// Every formula by name. Add a file to `arena/` and a line here.
-pub const ALL: &[(&str, Rule)] = &[("zero", plain::zero), ("plain", plain::plain), ("mahjong", mahjong::mahjong), ("opus_a", opus_a::opus_a), ("opus_b", opus_b::opus_b), ("opus_c", opus_c::opus_c), ("opus_d", opus_d::opus_d), ("opus_e", opus_e::opus_e), ("opus_mix", opus_mix::opus_mix), ("opus_ten", opus_ten::opus_ten), ("opus_words", opus_words::opus_words), ("opus_short", opus_words::opus_short)];
+pub const ALL: &[(&str, Rule)] = &[("zero", plain::zero), ("plain", plain::plain), ("mahjong", mahjong::mahjong), ("neon_short", neon_short::neon_short), ("neon_open16", neon_open16::neon_open16), ("opus_a", opus_a::opus_a), ("opus_b", opus_b::opus_b), ("opus_c", opus_c::opus_c), ("opus_d", opus_d::opus_d), ("opus_e", opus_e::opus_e), ("opus_mix", opus_mix::opus_mix), ("opus_ten", opus_ten::opus_ten), ("opus_words", opus_words::opus_words), ("opus_short", opus_words::opus_short)];
 
 /// Constants under trial, NaN for those that a formula takes as written.
 pub static TRIAL: [AtomicU32; 1024] = [const { AtomicU32::new(u32::MAX) }; 1024];
@@ -317,7 +319,7 @@ pub fn duels(net: &Net, seed: u64, futures: usize, locks: usize, mut emit: impl 
 }
 impl Race {
     /// The bag after every piece that `plan` counts as known: the last piece of a bag is no guess.
-    fn left(&self) -> u8 {
+    pub(super) fn left(&self) -> u8 {
         if self.bag.count_ones() == 1 { 127 } else { self.bag }
     }
     /// Rows gained by this first lock and `locks` more of the player through one future, less what the board then costs.
