@@ -1,0 +1,7 @@
+commit af0cfc30dba7fd1230f2433e98287a615a941f79
+build cargo build --locked --release -p blockfish --features exit-study --example arena
+run "$BIN/arena" tune neon_short 0.0989,0.3861,0.0926,0.1552,0.0431,0.0419,0.4097,0.4561,0.4546,0.2666 160 4000 | tee "$OUT/tune.txt"
+seconds 9728
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor

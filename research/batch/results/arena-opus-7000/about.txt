@@ -1,0 +1,7 @@
+commit 5400c82b3b373bafaf0b3b0a2a0be18377613711
+build cargo build --locked --release -p blockfish --features exit-study --example arena
+run "$BIN/arena" tune opus_mix 0.0000,0.3747,0.0000,0.2747,0.1283,0.0563,0.0410,0.0000,0.0000,0.0000,0.1322,0.0000,0.0000,0.0000,0.4669,0.5232,0.2756,0.2402 160 7000 | tee "$OUT/tune.txt"
+seconds 9905
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
