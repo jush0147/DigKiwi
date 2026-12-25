@@ -1,0 +1,4 @@
+width 256 chance 0 soft 0 seed 559: small.bin+dense.bin width 256 chance 0 rows/lock 0.52174 se 0.00067 pieces/100 191.67 se 0.25 resets 0 secs 222
+width 256 chance 0 soft 0.15 seed 559: small.bin+dense.bin width 256 chance 0 rows/lock 0.52969 se 0.00059 pieces/100 188.79 se 0.21 resets 0 secs 264
+width 256 chance 48 soft 0 seed 559: small.bin+dense.bin width 256 chance 48 rows/lock 0.53177 se 0.00065 pieces/100 188.05 se 0.23 resets 0 secs 390
+width 256 chance 48 soft 0.15 seed 559: small.bin+dense.bin width 256 chance 48 rows/lock 0.53473 se 0.00059 pieces/100 187.01 se 0.21 resets 0 secs 316
