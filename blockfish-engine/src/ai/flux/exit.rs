@@ -11,10 +11,11 @@ pub mod mix;
 
 const NONE: usize = 10;
 /// An error of the size NOISE, in rows, that belongs to a board: the same board always gets the same one.
+/// NOISE counts at every step of a search, NOISE_END only when the big net looks at the last boards.
 #[inline]
-fn noise(a: u64, hand: u8, h: &[u64]) -> f32 {
-    static SIZE: std::sync::OnceLock<f32> = std::sync::OnceLock::new();
-    let size = *SIZE.get_or_init(|| std::env::var("NOISE").map_or(0., |x| x.parse().unwrap()));
+fn noise(a: u64, hand: u8, h: &[u64], end: bool) -> f32 {
+    static SIZE: std::sync::OnceLock<[f32; 2]> = std::sync::OnceLock::new();
+    let size = SIZE.get_or_init(|| ["NOISE", "NOISE_END"].map(|n| std::env::var(n).map_or(0., |x| x.parse().unwrap())))[end as usize];
     if size == 0. {
         return 0.;
     }
@@ -468,7 +469,7 @@ impl Planner {
         let base = predict(a, hand, &pad, &self.geom.weights)
             + 50 * (a >> 30).count_ones() as i32
             + 5 * a.count_ones() as i32;
-        self.lean * (base as f32 / 1000. + net.residual(a, hand, bag, h)) + (1. - self.lean) * USUAL + noise(a, hand, h)
+        self.lean * (base as f32 / 1000. + net.residual(a, hand, bag, h)) + (1. - self.lean) * USUAL + noise(a, hand, h, false)
     }
     /// What the second part of a net changes about the value of a board.
     fn finish(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -477,6 +478,7 @@ impl Planner {
         }
         let x = self.lean * net.extra(a, hand, bag, h);
         let x = if net.dense.as_ref().map_or(false, |d| d.whole) { x + (1. - self.lean) * USUAL - self.value(net, a, hand, bag, h) } else { x };
+        let x = x + noise(a, hand, h, true);
         match arena::mended() {
             Some(m) => {
                 let mut pad = [0u64; 4];
