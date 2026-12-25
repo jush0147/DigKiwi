@@ -1,0 +1,6 @@
+plain              220.84 +- 0.63 pieces per 100 rows, boxed in 0 times, 0.43 ms a lock
+network            196.88 +- 0.30 pieces per 100 rows, boxed in 0 times, 1.58 ms a lock
+opus_a             214.46 +- 0.28 pieces per 100 rows, boxed in 0 times, 11.03 ms a lock
+mahjong            223.94 +- 0.56 pieces per 100 rows, boxed in 0 times, 15.12 ms a lock
+zero               432.79 +- 6.36 pieces per 100 rows, boxed in 1338 times, 0.09 ms a lock
+opus_b             201.34 +- 0.31 pieces per 100 rows, boxed in 0 times, 5.82 ms a lock

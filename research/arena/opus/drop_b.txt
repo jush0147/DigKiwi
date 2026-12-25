@@ -1,0 +1,26 @@
+all 90.04
+hold                       7 numbers: without it 90.02
+comes+digs                 7 numbers: without it 90.05
+chance                    18 numbers: without it 89.81
+hold digs                  7 numbers: without it 90.03
+digs                       7 numbers: without it 90.05
+cells above holes        128 numbers: without it 89.50
+heights above holes      100 numbers: without it 88.56
+covered x over            30 numbers: without it 89.70
+covered rows              16 numbers: without it 89.87
+covered columns           10 numbers: without it 90.00
+gaps                      24 numbers: without it 89.92
+row cells                 40 numbers: without it 89.88
+tallest                    7 numbers: without it 89.63
+cells                     40 numbers: without it 90.07
+steps                     11 numbers: without it 90.04
+apart                     44 numbers: without it 89.52
+3x2                      256 numbers: without it 88.36
+5x2 hole0               1024 numbers: without it 89.96
+5x2 hole1               1024 numbers: without it 89.87
+5x2 hole2               1024 numbers: without it 89.92
+hold x 3x2               896 numbers: without it 88.85
+3x3 hole0                512 numbers: without it 89.66
+3x3 hole1                512 numbers: without it 89.70
+distance                 330 numbers: without it 89.84
+only the small ones, 496 numbers: 84.48
