@@ -1,122 +1,122 @@
 [
  {
-  "name": "giveup-0",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 0 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-0",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100000 8100003 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-1",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 150 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-1",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100004 8100007 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-2",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 300 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-2",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100008 8100011 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-3",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 450 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-3",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100012 8100015 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-4",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 600 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-4",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100016 8100019 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-5",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 750 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-5",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100020 8100023 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-6",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 900 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-6",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100024 8100027 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-7",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 1050 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-7",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100028 8100031 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-8",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 1200 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-8",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100032 8100035 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-9",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 1350 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-9",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100036 8100039 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-10",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 1500 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-10",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100040 8100043 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-11",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 1650 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-11",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100044 8100047 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-12",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 1800 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-12",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100048 8100051 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-13",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 1950 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-13",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100052 8100055 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-14",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 2100 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-14",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100056 8100059 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-15",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 2250 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-15",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100060 8100063 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-16",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 2400 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-16",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100064 8100067 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-17",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 2550 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-17",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100068 8100071 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-18",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 2700 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-18",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100072 8100075 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "giveup-19",
-  "commit": "6ab34f14bde9c628bee70de74acb7c707fe79f9d",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up",
-  "run": "\"$BIN/give_up\" 2850 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "missed-19",
+  "commit": "794c71c75c711a8dabfdf94ff8352545ae2d0eb0",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | \"$BIN/limit\" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100076 8100079 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > \"$OUT/far.csv\"; cat all8* > \"$OUT/all.csv\"; wc -l \"$OUT\"/*.csv"
  }
 ]
