@@ -257,6 +257,65 @@ pub fn counted(cap: u64, hold: u8, holes: [u64; 4]) -> [f32; COUNTED] {
     f
 }
 
+/// The first and the second choice of the plain player, wherever they are less than a row apart, every third lock. Both first
+/// locks are played on through the same `futures`. Emits the locks walked so far, then second less first: the cost said, rows dug
+/// by the plan and `counted` of the boards that the plans lead to, and how many rows more the second gained in each half of the futures.
+pub fn duels(net: &Net, seed: u64, futures: usize, locks: usize, mut emit: impl FnMut(usize, &[f32], [f64; 2])) {
+    const PACE: f32 = 0.53;
+    let (mut race, mut p, mut t) = (Race::new(seed), Planner::new(16, 0), 0);
+    p.plain = true;
+    loop {
+        t += 1;
+        let Some((_, a, _)) = race.plan(&mut p, net, PACE) else {
+            race.reset();
+            continue;
+        };
+        if t > 60 && t % 3 == 0 {
+            let far = |x: &super::Pos| {
+                let holes = &race.holes[x.digs as usize..];
+                let mut four = [0; 4];
+                four.iter_mut().zip(holes).for_each(|(a, b)| *a = *b);
+                (x.cost + p.finish(net, x.cap, x.hand, race.bag, holes), x.digs as f32, counted(x.cap, x.hand, four), x.roots)
+            };
+            let all: Vec<_> = p.ends.iter().map(|x| far(&x.0)).collect();
+            let best = all.iter().min_by(|x, y| x.0.total_cmp(&y.0)).unwrap();
+            let i = best.3.trailing_zeros();
+            let next = all.iter().filter(|x| x.3 >> i & 1 == 0).min_by(|x, y| x.0.total_cmp(&y.0));
+            if let Some(y) = next.filter(|y| y.0 - best.0 < 1.) {
+                let b = p.roots[y.3.trailing_zeros() as usize];
+                assert_eq!((a.cap, a.hand), (p.roots[i as usize].cap, p.roots[i as usize].hand));
+                let mut d = vec![y.0 - best.0, y.1 - best.1];
+                d.extend(y.2.iter().zip(&best.2).map(|(x, y)| x - y));
+                let mut more = [0.; 2];
+                for f in 0..futures {
+                    let s = (seed ^ (t as u64) << 24 ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
+                    more[f % 2] += (race.gains(&b, &mut p, net, s, locks) - race.gains(&a, &mut p, net, s, locks)) / (futures / 2) as f64
+                }
+                emit(t, &d, more)
+            }
+        }
+        race.lock(&a)
+    }
+}
+impl Race {
+    /// Rows gained by this first lock and `locks` more of the player through one future, less what the board then costs.
+    fn gains(&self, first: &super::Root, p: &mut Planner, net: &Net, s: u64, locks: usize) -> f64 {
+        const PACE: f32 = 0.53;
+        let mut sim = Race { rng: s, hole_rng: Some(!s), ..self.clone() };
+        let mut got = first.dig as u8 as f64;
+        sim.lock(first);
+        for i in 0..=locks {
+            let Some((cost, r, _)) = sim.plan(p, net, PACE) else { return got - 20. };
+            if i == locks {
+                return got - cost as f64;
+            }
+            got += r.dig as u8 as f64;
+            sim.lock(&r)
+        }
+        got
+    }
+}
+
 /// Is the correction in MEND right where it changes a move? The plain player walks. Wherever the two would lock differently,
 /// both locks are played on by the plain player through the same `futures`. Emits the locks walked so far, whether each lock
 /// digs, and how many rows more the correction's lock gained in each half of the futures.
@@ -276,24 +335,7 @@ pub fn swaps(net: &Net, seed: u64, swaps: usize, futures: usize, locks: usize, m
             let mut more = [0.; 2];
             for f in 0..futures {
                 let s = (seed ^ (done as u64) << 24 ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
-                for (first, sign) in [(&a, -1.), (&b, 1.)] {
-                    let mut sim = Race { rng: s, hole_rng: Some(!s), ..race.clone() };
-                    let mut got = first.dig as u8 as f64;
-                    sim.lock(first);
-                    for i in 0..=locks {
-                        let Some((cost, r, _)) = sim.plan(&mut p, net, PACE) else {
-                            got -= 20.;
-                            break;
-                        };
-                        if i == locks {
-                            got -= cost as f64
-                        } else {
-                            got += r.dig as u8 as f64;
-                            sim.lock(&r)
-                        }
-                    }
-                    more[f % 2] += sign * got / (futures / 2) as f64
-                }
+                more[f % 2] += (race.gains(&b, &mut p, net, s, locks) - race.gains(&a, &mut p, net, s, locks)) / (futures / 2) as f64
             }
             emit(t, [a.dig, b.dig], more);
             done += 1
