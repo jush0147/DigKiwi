@@ -1,0 +1,24 @@
+games 3000 not finished: []
+mean pieces: main 183.212, faster 183.208, difference -0.004 [-0.015, +0.008]
+same number of pieces 99.2%, sd of the difference 0.32, from -7 to 8; at most 165 pieces: main 0, faster 0
+Intel(R) Xeon(R) 6975P-C                      mean 77.5 -> 67.2 ms (0.867)  95% 145 -> 135  99% 222 -> 200  over 250 ms 0.4% -> 0.1%
+AMD EPYC 9V74 80-Core Processor               mean 85.5 -> 72.5 ms (0.848)  95% 174 -> 151  99% 243 -> 215  over 250 ms 0.4% -> 0.3%
+AMD EPYC 9V74 80-Core Processor               mean 84.0 -> 71.0 ms (0.845)  95% 164 -> 141  99% 243 -> 215  over 250 ms 0.8% -> 0.3%
+AMD EPYC 9V74 80-Core Processor               mean 86.4 -> 73.6 ms (0.851)  95% 201 -> 172  99% 242 -> 217  over 250 ms 0.7% -> 0.5%
+Intel(R) Xeon(R) 6975P-C                      mean 77.8 -> 67.4 ms (0.866)  95% 177 -> 155  99% 219 -> 200  over 250 ms 0.4% -> 0.1%
+AMD EPYC 9V74 80-Core Processor               mean 109.0 -> 92.6 ms (0.850)  95% 254 -> 207  99% 307 -> 276  over 250 ms 5.2% -> 2.4%
+AMD EPYC 9V74 80-Core Processor               mean 84.6 -> 71.9 ms (0.850)  95% 195 -> 167  99% 239 -> 212  over 250 ms 0.6% -> 0.1%
+AMD EPYC 9V45 96-Core Processor               mean 60.7 -> 51.2 ms (0.843)  95% 138 -> 118  99% 172 -> 151  over 250 ms 0.0% -> 0.0%
+AMD EPYC 9V45 96-Core Processor               mean 61.6 -> 52.4 ms (0.851)  95% 137 -> 116  99% 173 -> 149  over 250 ms 0.0% -> 0.0%
+Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz mean 120.5 -> 100.9 ms (0.837)  95% 284 -> 238  99% 343 -> 292  over 250 ms 5.6% -> 4.3%
+AMD EPYC 9V74 80-Core Processor               mean 83.6 -> 70.8 ms (0.847)  95% 150 -> 137  99% 236 -> 208  over 250 ms 0.2% -> 0.1%
+AMD EPYC 7763 64-Core Processor               mean 105.2 -> 90.0 ms (0.856)  95% 210 -> 189  99% 293 -> 268  over 250 ms 4.3% -> 2.4%
+AMD EPYC 7763 64-Core Processor               mean 106.7 -> 91.2 ms (0.855)  95% 218 -> 194  99% 311 -> 269  over 250 ms 4.0% -> 2.3%
+Intel(R) Xeon(R) 6975P-C                      mean 75.3 -> 65.4 ms (0.868)  95% 107 -> 106  99% 215 -> 191  over 250 ms 0.0% -> 0.0%
+Intel(R) Xeon(R) 6975P-C                      mean 77.5 -> 67.6 ms (0.872)  95% 135 -> 126  99% 221 -> 202  over 250 ms 0.5% -> 0.1%
+AMD EPYC 9V45 96-Core Processor               mean 56.9 -> 48.2 ms (0.848)  95% 118 -> 99  99% 162 -> 144  over 250 ms 0.0% -> 0.0%
+AMD EPYC 7763 64-Core Processor               mean 102.9 -> 88.4 ms (0.859)  95% 199 -> 175  99% 291 -> 261  over 250 ms 3.9% -> 2.2%
+AMD EPYC 9V45 96-Core Processor               mean 68.4 -> 57.0 ms (0.833)  95% 159 -> 136  99% 187 -> 161  over 250 ms 0.0% -> 0.0%
+AMD EPYC 9V45 96-Core Processor               mean 65.2 -> 53.5 ms (0.821)  95% 150 -> 119  99% 193 -> 172  over 250 ms 0.2% -> 0.0%
+AMD EPYC 9V74 80-Core Processor               mean 84.1 -> 71.0 ms (0.845)  95% 163 -> 143  99% 237 -> 208  over 250 ms 0.6% -> 0.0%
+time per lock, faster / main: 0.851 [0.845, 0.856] over 20 machines
