@@ -1,110 +1,176 @@
 [
  {
-  "name": "teach-one-16-1",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n16-1.bin 16 0 80000 571; m n16-1.bin 256 48 250000 570"
+  "name": "trial-plain",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8320000 8321999 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 0:24 6:0.8 500 < $x > \"$OUT/p16-$x.csv\" & done; wait; seq 8322000 8323999 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 64:0 0:24 6:0.8 500 < $x > \"$OUT/p64-$x.csv\" & done; wait; seq 8324000 8325199 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 256:48 0:24 6:0.8 500 < $x > \"$OUT/p256-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-one-16-2",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n16-2.bin 16 0 80000 571; m n16-2.bin 256 48 250000 570"
+  "name": "trial-a0",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300000 8300011 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-one-16-3",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n16-3.bin 16 0 80000 571; m n16-3.bin 256 48 250000 570"
+  "name": "trial-a1",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300012 8300023 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-one-64-1",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n64-1.bin 16 0 80000 571; m n64-1.bin 256 48 250000 570"
+  "name": "trial-a2",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300024 8300035 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-one-64-2",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n64-2.bin 16 0 80000 571; m n64-2.bin 256 48 250000 570"
+  "name": "trial-a3",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300036 8300047 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-one-64-3",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n64-3.bin 16 0 80000 571; m n64-3.bin 256 48 250000 570"
+  "name": "trial-a4",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300048 8300059 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-three-16-0",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n16-1.bin,n16-2.bin,n16-3.bin 256 48 84000 572"
+  "name": "trial-a5",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300060 8300071 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-three-16-1",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n16-1.bin,n16-2.bin,n16-3.bin 256 48 84000 573"
+  "name": "trial-a6",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300072 8300083 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-three-16-2",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n16-1.bin,n16-2.bin,n16-3.bin 256 48 84000 574"
+  "name": "trial-a7",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300084 8300095 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-three-64-0",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n64-1.bin,n64-2.bin,n64-3.bin 256 48 84000 572"
+  "name": "trial-a8",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300096 8300107 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-three-64-1",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n64-1.bin,n64-2.bin,n64-3.bin 256 48 84000 573"
+  "name": "trial-a9",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300108 8300119 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-three-64-2",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n64-1.bin,n64-2.bin,n64-3.bin 256 48 84000 574"
+  "name": "trial-a10",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300120 8300131 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-six-0",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin 256 48 38000 576"
+  "name": "trial-a11",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300132 8300143 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-six-1",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin 256 48 38000 577"
+  "name": "trial-a12",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300144 8300155 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-six-2",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin 256 48 38000 578"
+  "name": "trial-a13",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300156 8300167 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-six-3",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin 256 48 38000 579"
+  "name": "trial-a14",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300168 8300179 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-narrow",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m n16-1.bin,n16-2.bin,n16-3.bin 16 0 80000 581; m n64-1.bin,n64-2.bin,n64-3.bin 16 0 80000 581; m n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin 16 0 80000 581; m n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin,~n16-1.bin,~n16-2.bin,~n16-3.bin,~n64-1.bin,~n64-2.bin,~n64-3.bin 16 0 80000 581; m n16-1.bin,n16-2.bin,n16-3.bin 16 0 80000 582; m n64-1.bin,n64-2.bin,n64-3.bin 16 0 80000 582; m n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin 16 0 80000 582; m n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin,~n16-1.bin,~n16-2.bin,~n16-3.bin,~n64-1.bin,~n64-2.bin,~n64-3.bin 16 0 80000 582; m n16-1.bin,n16-2.bin,n16-3.bin 16 0 80000 583; m n64-1.bin,n64-2.bin,n64-3.bin 16 0 80000 583; m n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin 16 0 80000 583; m n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin,~n16-1.bin,~n16-2.bin,~n16-3.bin,~n64-1.bin,~n64-2.bin,~n64-3.bin 16 0 80000 583; m n16-1.bin,n16-2.bin,n16-3.bin 16 0 80000 584; m n64-1.bin,n64-2.bin,n64-3.bin 16 0 80000 584; m n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin 16 0 80000 584; m n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin,~n16-1.bin,~n16-2.bin,~n16-3.bin,~n64-1.bin,~n64-2.bin,~n64-3.bin 16 0 80000 584"
+  "name": "trial-a15",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300180 8300191 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
  },
  {
-  "name": "teach-old",
-  "commit": "608b3e736fe7e003e527f4d410db7317789ce150",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { \"$BIN/exit_value\" measure \"small.bin+$1\" $2 $3 $4 $5 | tail -1 | tee -a \"$OUT/rates.txt\"; }; m dense.bin 16 0 80000 571; m dense.bin 256 48 250000 570"
+  "name": "trial-a16",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300192 8300203 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
+ },
+ {
+  "name": "trial-a17",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300204 8300215 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
+ },
+ {
+  "name": "trial-a18",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300216 8300227 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
+ },
+ {
+  "name": "trial-a19",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8300228 8300239 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 16:0 256:24 6:0.8 500 < $x > \"$OUT/t16-$x.csv\" & done; wait; "
+ },
+ {
+  "name": "trial-c0",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8310000 8310007 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 64:0 256:12 6:0.8 500 < $x > \"$OUT/t64-$x.csv\" & done; wait; "
+ },
+ {
+  "name": "trial-c1",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8310008 8310015 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 64:0 256:12 6:0.8 500 < $x > \"$OUT/t64-$x.csv\" & done; wait; "
+ },
+ {
+  "name": "trial-c2",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8310016 8310023 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 64:0 256:12 6:0.8 500 < $x > \"$OUT/t64-$x.csv\" & done; wait; "
+ },
+ {
+  "name": "trial-c3",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8310024 8310031 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 64:0 256:12 6:0.8 500 < $x > \"$OUT/t64-$x.csv\" & done; wait; "
+ },
+ {
+  "name": "trial-c4",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8310032 8310039 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 64:0 256:12 6:0.8 500 < $x > \"$OUT/t64-$x.csv\" & done; wait; "
+ },
+ {
+  "name": "trial-c5",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8310040 8310047 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 64:0 256:12 6:0.8 500 < $x > \"$OUT/t64-$x.csv\" & done; wait; "
+ },
+ {
+  "name": "trial-c6",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8310048 8310055 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 64:0 256:12 6:0.8 500 < $x > \"$OUT/t64-$x.csv\" & done; wait; "
+ },
+ {
+  "name": "trial-c7",
+  "commit": "402c3773a945e31306539021caa0c53d9c399b55",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8310056 8310063 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 \"$BIN/limit\" $N trial 64:0 256:12 6:0.8 500 < $x > \"$OUT/t64-$x.csv\" & done; wait; "
  }
 ]
