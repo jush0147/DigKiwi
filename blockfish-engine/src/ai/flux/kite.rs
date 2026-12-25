@@ -249,6 +249,7 @@ pub struct Pilot {
     pub(crate) allocation: [i32; 8],
     #[cfg(feature = "pivotal-audit")]
     pub(crate) alternative: Option<Vec<Input>>,
+    prefix_net: bool,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -263,6 +264,7 @@ impl Pilot {
             allocation: [0; 8],
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
+            prefix_net: false,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -276,6 +278,9 @@ impl Pilot {
     pub(crate) fn learn(&mut self) {
         self.flux.leaf = Some(super::leaf::Leaf::new());
         self.flux.net = Some(super::net::Net::new());
+    }
+    pub(crate) fn prefix_net(&mut self) {
+        self.prefix_net = true;
     }
     #[cfg(feature = "slack-study")]
     pub(crate) fn study(strategy: Strategy) -> Self {
@@ -510,6 +515,33 @@ impl Pilot {
             }
             if prefix.first()?.cost == GOAL {
                 break;
+            }
+        }
+        if self.prefix_net && prefix.len() > 1 && prefix[0].cost != GOAL {
+            if let Some(net) = &self.flux.net {
+                let chunk_len = (prefix.len() + 3) / 4;
+                let chunks: Vec<&[Item]> = prefix.chunks(chunk_len).collect();
+                let bag = if mask == 0 { 127 } else { mask };
+                let deltas = spread(&mut self.work, &mut self.crew, &chunks, |work, chunk| {
+                    let boards: Vec<_> = chunk
+                        .iter()
+                        .map(|x| (x.cap, x.hand, &holes[x.d as usize..x.d as usize + 4]))
+                        .collect();
+                    let mut out = vec![0i32; chunk.len()];
+                    net.values(&mut work.room, &boards, bag, |i, v| {
+                        let fade = ((rem - chunk[i].d as usize) as f32 / 10.).min(1.);
+                        out[i] = (1000. * fade * v) as i32;
+                    });
+                    out
+                });
+                let mut pos = 0usize;
+                for part in deltas {
+                    for dv in part {
+                        prefix[pos].cost += dv;
+                        pos += 1;
+                    }
+                }
+                prefix.sort_unstable_by_key(|x| x.cost);
             }
         }
         let mut scores = [0i64; 128];

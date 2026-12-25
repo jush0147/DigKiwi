@@ -363,6 +363,14 @@ impl Engine {
         }
     }
 
+    /// Reranks the shared prefix beam (`<= 768` boards at `depth == shared`) with `net.bin`
+    /// once per lock before truncating to `width = 256` for sampled worlds.
+    pub fn prefix_net(&mut self) {
+        if let Some(p) = &mut self.pilot {
+            p.prefix_net()
+        }
+    }
+
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
     pub fn allocation(&self) -> [i32; 8] {

@@ -19,6 +19,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if opt.leaf {
         engine.learn()
     }
+    if opt.prefix_net {
+        engine.prefix_net()
+    }
     let mut remaining = 100;
     let mut locked = 0;
     let status = loop {

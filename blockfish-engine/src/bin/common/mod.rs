@@ -8,6 +8,8 @@ pub struct Options {
     pub threads: usize,
     /// Score boards with the learned correction.
     pub leaf: bool,
+    /// Rerank shared prefix beam with dense net once per lock before 768->256 cut.
+    pub prefix_net: bool,
     pub bound: Option<Bound>,
     pub seed: Option<u64>,
     pub uniform: bool,
@@ -22,6 +24,7 @@ impl Default for Options {
             samples: 1,
             threads: 1,
             leaf: false,
+            prefix_net: false,
             bound: None,
             seed: None,
             uniform: false,
@@ -51,6 +54,7 @@ impl Options {
                     }
                 }
                 "--leaf" => opt.leaf = true,
+                "--prefix-net" => opt.prefix_net = true,
                 "--bound" => {
                     let target = args
                         .next()
