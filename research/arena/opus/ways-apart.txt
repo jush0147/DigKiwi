@@ -1,0 +1,7 @@
+apart 3 soft 0.15 seed 560: pieces/100 190.10 se 0.31 resets 0 secs 30
+apart 5 soft 0.15 seed 560: pieces/100 190.54 se 0.20 resets 0 secs 22
+apart 9 soft 0.15 seed 560: pieces/100 191.06 se 0.29 resets 0 secs 23
+apart 13 soft 0.15 seed 560: pieces/100 192.96 se 0.29 resets 0 secs 24
+apart 5 soft 0.25 seed 560: pieces/100 190.95 se 0.29 resets 0 secs 41
+apart 9 soft 0.25 seed 560: pieces/100 191.01 se 0.24 resets 0 secs 23
+apart 13 soft 0.25 seed 560: pieces/100 192.33 se 0.26 resets 0 secs 23

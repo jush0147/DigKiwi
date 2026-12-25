@@ -1,0 +1,3 @@
+seed 777 neon_open16        199.67 +- 0.46 pieces per 100 rows, boxed in 0 times, 7.21 ms a lock
+seed 777 opus_d             199.97 +- 0.34 pieces per 100 rows, boxed in 0 times, 7.94 ms a lock
+seed 777 opus_e             200.58 +- 0.21 pieces per 100 rows, boxed in 0 times, 5.02 ms a lock

@@ -1,0 +1,13 @@
+seed 9 opus_d             200.09 +- 0.26 pieces per 100 rows, boxed in 0 times, 11.13 ms a lock
+seed 4242 neon_short         205.28 +- 0.39 pieces per 100 rows, boxed in 0 times, 3.73 ms a lock
+seed 4242 neon_open4         202.58 +- 0.39 pieces per 100 rows, boxed in 0 times, 2.95 ms a lock
+seed 4242 neon_read          203.04 +- 0.34 pieces per 100 rows, boxed in 0 times, 7.35 ms a lock
+seed 4242 neon_open16        200.72 +- 0.47 pieces per 100 rows, boxed in 0 times, 10.90 ms a lock
+seed 4242 network            197.08 +- 0.18 pieces per 100 rows, boxed in 0 times, 1.40 ms a lock
+seed 4242 opus_d             200.01 +- 0.27 pieces per 100 rows, boxed in 0 times, 18.52 ms a lock
+seed 4242 opus_c             201.19 +- 0.38 pieces per 100 rows, boxed in 0 times, 10.66 ms a lock
+seed 4242 opus_words         205.15 +- 0.11 pieces per 100 rows, boxed in 0 times, 8.60 ms a lock
+seed 9 opus_words         205.81 +- 0.41 pieces per 100 rows, boxed in 1 times, 6.04 ms a lock
+seed 9 opus_c             201.10 +- 0.23 pieces per 100 rows, boxed in 0 times, 7.02 ms a lock
+seed 9 opus_e             200.22 +- 0.23 pieces per 100 rows, boxed in 0 times, 10.13 ms a lock
+seed 4242 opus_e             199.11 +- 0.24 pieces per 100 rows, boxed in 0 times, 7.78 ms a lock

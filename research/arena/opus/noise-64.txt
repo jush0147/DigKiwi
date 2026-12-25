@@ -1,0 +1,4 @@
+noise 0: small.bin+dense.bin width 64 chance 0 rows/lock 0.51950 se 0.00096 pieces/100 192.49 se 0.36 resets 0 secs 85
+noise 0.3: small.bin+dense.bin width 64 chance 0 rows/lock 0.50346 se 0.00056 pieces/100 198.62 se 0.22 resets 0 secs 110
+noise 0.15: small.bin+dense.bin width 64 chance 0 rows/lock 0.51336 se 0.00074 pieces/100 194.79 se 0.28 resets 0 secs 158
+noise 0.45: small.bin+dense.bin width 64 chance 0 rows/lock 0.48841 se 0.00078 pieces/100 204.74 se 0.33 resets 0 secs 166

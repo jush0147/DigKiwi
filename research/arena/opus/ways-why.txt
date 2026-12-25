@@ -1,0 +1,9 @@
+noise 0 soft 0 seed 561: pieces/100 192.65 se 0.36 resets 0 secs 22
+noise 0 soft 0.15 seed 561: pieces/100 190.06 se 0.20 resets 0 secs 24
+noise 0 soft 0.25 seed 561: pieces/100 190.65 se 0.27 resets 0 secs 22
+noise 0.15 soft 0 seed 561: pieces/100 194.55 se 0.24 resets 0 secs 34
+noise 0.15 soft 0.15 seed 561: pieces/100 191.38 se 0.28 resets 0 secs 33
+noise 0.15 soft 0.25 seed 561: pieces/100 191.05 se 0.32 resets 0 secs 32
+noise 0.3 soft 0 seed 561: pieces/100 198.96 se 0.30 resets 0 secs 32
+noise 0.3 soft 0.15 seed 561: pieces/100 195.16 se 0.28 resets 0 secs 48
+noise 0.3 soft 0.25 seed 561: pieces/100 194.68 se 0.30 resets 0 secs 40

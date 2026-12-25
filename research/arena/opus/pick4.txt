@@ -1,0 +1,15 @@
+6413 all 92.6
+ 37 s + apart x heights           100, bytes about 1224: 87.7
+ 65 s + work                      128, bytes about 1442: 88.1
+ 99 s + covered x over             30, bytes about 1562: 88.5
+136 s + gains together             64, bytes about 1716: 89.0
+175 s + holes apart                44, bytes about 1850: 89.3
+209 s + load                       16, bytes about 1956: 89.5
+243 s + gain by piece             112, bytes about 2158: 89.7
+278 s + heights above holes       100, bytes about 2348: 89.9
+313 s + 3x3 hole0                 512, bytes about 2950: 90.4
+337 s + row cells x gaps          180, bytes about 3220: 90.6
+383 s + hold digs                   7, bytes about 3317: 90.7
+406 s + work pairs                 96, bytes about 3503: 90.8
+429 s + covered by row             16, bytes about 3609: 90.9
+457 s + 3x3 hole1                 512, bytes about 4211: 91.3

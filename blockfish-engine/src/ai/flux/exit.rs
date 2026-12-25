@@ -3,17 +3,41 @@
 use super::*;
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 
+pub mod arena;
 pub mod atlas;
 mod dense;
 pub mod limit;
 pub mod mix;
 
 const NONE: usize = 10;
+/// An error of the size NOISE, in rows, that belongs to a board: the same board always gets the same one.
+/// NOISE counts at every step of a search, NOISE_END only when the big net looks at the last boards.
+#[inline]
+fn noise(a: u64, hand: u8, h: &[u64], end: bool) -> f32 {
+    static SIZE: std::sync::OnceLock<[f32; 2]> = std::sync::OnceLock::new();
+    let size = SIZE.get_or_init(|| ["NOISE", "NOISE_END"].map(|n| std::env::var(n).map_or(0., |x| x.parse().unwrap())))[end as usize];
+    if size == 0. {
+        return 0.;
+    }
+    let mix = |z: u64| {
+        let z = (z ^ z >> 30).wrapping_mul(0xbf58476d1ce4e5b9);
+        let z = (z ^ z >> 27).wrapping_mul(0x94d049bb133111eb);
+        z ^ z >> 31
+    };
+    let x = h.iter().take(4).fold(mix(a.wrapping_add(0x9e3779b97f4a7c15) ^ (hand as u64) << 61), |s, y| mix(s.wrapping_add(0x9e3779b97f4a7c15) ^ y));
+    let u = |x: u64| (x as f64 + 0.5) / 4294967296.;
+    size * ((-2. * u(x >> 32).ln()).sqrt() * (std::f64::consts::TAU * u(x & 0xffff_ffff)).cos()) as f32
+}
 /// Final boards that a big net looks at again.
 /// Last boards that the second part of a net scores, FINAL sets it. Twelve plays about as well as 48.
 fn last_boards() -> usize {
     static N: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
     *N.get_or_init(|| std::env::var("FINAL").map_or(48, |x| x.parse().unwrap()))
+}
+/// With SOFT: two ends that differ in fewer cells than this count once. 0 counts all.
+fn apart() -> u32 {
+    static N: std::sync::OnceLock<u32> = std::sync::OnceLock::new();
+    *N.get_or_init(|| std::env::var("APART").map_or(0, |x| x.parse().unwrap()))
 }
 const WIN: usize = 1 << 15;
 /// Table sizes, in the order `Net::index` emits them.
@@ -58,6 +82,8 @@ pub struct Net {
     solved: Option<atlas::Solved>,
     /// No tables: searches rank by Flux alone and look at the second part at the end.
     plain: bool,
+    /// A formula of the arena instead of everything above.
+    rule: Option<arena::Rule>,
 }
 /// What a net adds to the pattern tables of the small one.
 #[derive(Clone, Copy, PartialEq)]
@@ -96,6 +122,7 @@ impl Net {
             dense: None,
             solved: None,
             plain: false,
+            rule: None,
         }
     }
     pub fn save(&self, path: &str) {
@@ -106,6 +133,9 @@ impl Net {
     /// A net of the kind that the size of the file shows, or TABLES+DENSE, a small net and a dense
     /// network on top of it, or the mean of several with commas between them. TABLES may be `none`. TABLES+DENSE@SOLVED, where DENSE gives the whole
     /// value, asks it only about boards that the solved atlas does not hold.
+    pub fn ruled(rule: arena::Rule) -> Self {
+        Self { rule: Some(rule), ..Self::new(false) }
+    }
     pub fn open(path: &str) -> Self {
         if let Some((tables, dense)) = path.split_once('+') {
             let net = Self::sized(false, Kind::Small);
@@ -410,9 +440,14 @@ pub struct Planner {
     /// The tables and the hand-made score see no more of a board than the second part of the net.
     /// BLIND=1 sets it.
     pub blind: bool,
+    /// Leaves the correction in MEND out.
+    plain: bool,
     /// Differences between boards count this many times what the net says. LEAN sets it.
     lean: f32,
     ends: Vec<(Pos, u8)>,
+    /// Above 0, a first lock counts all of its last boards and not only the best: -SOFT ln(sum of exp(-cost / SOFT)).
+    /// A player that averages over the next piece does so for each piece.
+    soft: f32,
     /// First locks of the last averaged search, cheapest first. Diagnostics only.
     ranked: Vec<(f32, Move)>,
     /// After an averaged search, the cost of its choice for every piece that may come next.
@@ -426,10 +461,13 @@ impl Planner {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
         let near = std::env::var("NEAR").map_or(0, |x| x.parse().unwrap());
-        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, blind: std::env::var("BLIND").map_or(false, |x| x == "1"), lean: std::env::var("LEAN").map_or(1., |x| x.parse().unwrap()), ends: vec![], ranked: vec![], told: [0.; 7] }
+        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, soft: std::env::var("SOFT").map_or(0., |x| x.parse().unwrap()), plain: false, blind: std::env::var("BLIND").map_or(false, |x| x == "1"), lean: std::env::var("LEAN").map_or(1., |x| x.parse().unwrap()), ends: vec![], ranked: vec![], told: [0.; 7] }
     }
     /// In rows: a board's cost under Flux plus the learned correction.
     fn value(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
+        if let Some(rule) = net.rule {
+            return rule(&arena::View::new(&self.geom, a, hand, bag, h));
+        }
         let mut pad = [0u64; 4];
         for (x, y) in pad.iter_mut().zip(h) {
             *x = *y
@@ -441,12 +479,24 @@ impl Planner {
         let base = predict(a, hand, &pad, &self.geom.weights)
             + 50 * (a >> 30).count_ones() as i32
             + 5 * a.count_ones() as i32;
-        self.lean * (base as f32 / 1000. + net.residual(a, hand, bag, h)) + (1. - self.lean) * USUAL
+        self.lean * (base as f32 / 1000. + net.residual(a, hand, bag, h)) + (1. - self.lean) * USUAL + noise(a, hand, h, false)
     }
     /// What the second part of a net changes about the value of a board.
     fn finish(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
+        if net.rule.is_some() {
+            return 0.;
+        }
         let x = self.lean * net.extra(a, hand, bag, h);
-        if net.dense.as_ref().map_or(false, |d| d.whole) { x + (1. - self.lean) * USUAL - self.value(net, a, hand, bag, h) } else { x }
+        let x = if net.dense.as_ref().map_or(false, |d| d.whole) { x + (1. - self.lean) * USUAL - self.value(net, a, hand, bag, h) } else { x };
+        let x = x + noise(a, hand, h, true);
+        match arena::mended().filter(|_| !self.plain) {
+            Some(m) => {
+                let mut pad = [0u64; 4];
+                pad.iter_mut().zip(h).for_each(|(x, y)| *x = *y);
+                x + m[0] * (self.value(net, a, hand, bag, h) + x) + arena::mend(m, a, hand, pad)
+            }
+            None => x,
+        }
     }
     /// `q` is Hold, Current, then every known piece. Returns cost-to-go in rows,
     /// the chosen first lock and the leaf it leads to. `pace` is rows per lock.
@@ -554,6 +604,7 @@ impl Planner {
                 self.layer = layer
             }
         }
+        let mut costs = vec![];
         if net.big {
             if self.ends.len() > most && self.chance == 0 {
                 self.ends.select_nth_unstable_by(most, |x, y| x.0.cost.total_cmp(&y.0.cost));
@@ -562,10 +613,40 @@ impl Planner {
             for (x, _) in &self.ends {
                 let dd = x.digs as usize;
                 let cost = x.cost + self.finish(net, x.cap, x.hand, bag, &holes[dd..]);
+                if self.soft > 0. && self.chance == 0 {
+                    costs.push((cost, *x, dd))
+                }
                 if best.map_or(true, |b| cost < b.0) {
                     best = Some((cost, *x, dd))
                 }
             }
+        }
+        if !costs.is_empty() {
+            let low = best.unwrap().0;
+            let mut sum = [0f32; 128];
+            let apart = apart();
+            if apart > 0 {
+                costs.sort_by(|x, y| x.0.total_cmp(&y.0))
+            }
+            for (i, (cost, x, _)) in costs.iter().enumerate() {
+                let w = (-(cost - low) / self.soft).exp();
+                let mut roots = x.roots;
+                if apart > 0 {
+                    // An end counts only for first locks that have no better end much like it.
+                    for (_, y, _) in &costs[..i] {
+                        if (x.cap ^ y.cap).count_ones() < apart {
+                            roots &= !y.roots
+                        }
+                    }
+                }
+                while roots != 0 {
+                    sum[roots.trailing_zeros() as usize] += w;
+                    roots &= roots - 1
+                }
+            }
+            let root = (0..128).fold(0, |a, b| if sum[b] > sum[a] { b } else { a });
+            let own = costs.iter().filter(|x| x.1.roots >> root & 1 != 0).min_by(|x, y| x.0.total_cmp(&y.0)).unwrap();
+            best = Some((own.0, Pos { roots: 1 << root, ..own.1 }, own.2))
         }
         let (cost, node, dd) = best?;
         if self.chance == 0 {
@@ -577,6 +658,8 @@ impl Planner {
         let mut ends = std::mem::take(&mut self.ends);
         let mut layer = std::mem::take(&mut self.layer);
         let mut plans: Vec<[(f32, Leaf); 7]> = vec![[(20., Leaf::default()); 7]; self.roots.len()];
+        // The same with SOFT: per first lock and next piece, the sum over all boards that can still be reached.
+        let mut sums = vec![[0f64; 7]; if self.soft > 0. { self.roots.len() } else { 0 }];
         let mut seen = 0u128;
         for known in [false, true] {
             // Leaves that spent the queue, then those that ran out of visible rows.
@@ -600,8 +683,12 @@ impl Planner {
                         let v = v + pace * (depth + 1) as f32;
                         let mut roots = x.roots;
                         while roots != 0 {
-                            let slot = &mut plans[roots.trailing_zeros() as usize][piece as usize];
+                            let r = roots.trailing_zeros() as usize;
+                            let slot = &mut plans[r][piece as usize];
                             roots &= roots - 1;
+                            if self.soft > 0. {
+                                sums[r][piece as usize] += (-(v / self.soft) as f64).exp()
+                            }
                             if v < slot.0 {
                                 *slot = (v, leaf)
                             }
@@ -625,7 +712,17 @@ impl Planner {
             }
         }
         self.ranked.sort_by(|x, y| x.0.total_cmp(&y.0));
-        let (v, i) = top?;
+        let (mut v, mut i) = top?;
+        if self.soft > 0. {
+            let mut low = f64::MAX;
+            for r in (0..plans.len()).filter(|r| seen >> r & 1 != 0) {
+                let f = (0..7).filter(set).map(|p| if sums[r][p] > 0. { -(self.soft as f64) * sums[r][p].ln() } else { 20. }).sum::<f64>();
+                if f < low {
+                    (low, i) = (f, r)
+                }
+            }
+            v = (0..7).filter(set).map(|p| plans[i][p].0).sum::<f32>() / n
+        }
         self.told = std::array::from_fn(|p| plans[i][p].0);
         let leaves = (0..7).filter(set).map(|p| plans[i][p]).filter(|x| x.0 < 20.).map(|x| x.1).collect();
         Some((v, self.roots[i], leaves))
