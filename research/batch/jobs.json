@@ -1,26 +1,8 @@
 [
  {
-  "name": "arena-opus-4000",
-  "commit": "5400c82b3b373bafaf0b3b0a2a0be18377613711",
+  "name": "errors-0",
+  "commit": "d162493469900248355285abb2d24866ee5dc5e5",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example arena",
-  "run": "\"$BIN/arena\" tune opus_mix 0.0000,0.3747,0.0000,0.2747,0.1283,0.0563,0.0410,0.0000,0.0000,0.0000,0.1322,0.0000,0.0000,0.0000,0.4669,0.5232,0.2756,0.2402 160 4000 | tee \"$OUT/tune.txt\""
- },
- {
-  "name": "arena-neon-4000",
-  "commit": "af0cfc30dba7fd1230f2433e98287a615a941f79",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example arena",
-  "run": "\"$BIN/arena\" tune neon_short 0.0989,0.3861,0.0926,0.1552,0.0431,0.0419,0.4097,0.4561,0.4546,0.2666 160 4000 | tee \"$OUT/tune.txt\""
- },
- {
-  "name": "arena-opus-7000",
-  "commit": "5400c82b3b373bafaf0b3b0a2a0be18377613711",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example arena",
-  "run": "\"$BIN/arena\" tune opus_mix 0.0000,0.3747,0.0000,0.2747,0.1283,0.0563,0.0410,0.0000,0.0000,0.0000,0.1322,0.0000,0.0000,0.0000,0.4669,0.5232,0.2756,0.2402 160 7000 | tee \"$OUT/tune.txt\""
- },
- {
-  "name": "arena-neon-7000",
-  "commit": "af0cfc30dba7fd1230f2433e98287a615a941f79",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example arena",
-  "run": "\"$BIN/arena\" tune neon_short 0.0989,0.3861,0.0926,0.1552,0.0431,0.0419,0.4097,0.4561,0.4546,0.2666 160 7000 | tee \"$OUT/tune.txt\""
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/arena\" errors small.bin+dense.bin 11 1500 64 24 opus_d opus_e opus_words plain > \"$OUT/errors.csv\" || true; wc -l \"$OUT/errors.csv\""
  }
 ]
