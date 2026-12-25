@@ -455,6 +455,9 @@ impl Planner {
     }
     /// What the second part of a net changes about the value of a board.
     fn finish(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
+        if net.rule.is_some() {
+            return 0.;
+        }
         let x = self.lean * net.extra(a, hand, bag, h);
         if net.dense.as_ref().map_or(false, |d| d.whole) { x + (1. - self.lean) * USUAL - self.value(net, a, hand, bag, h) } else { x }
     }

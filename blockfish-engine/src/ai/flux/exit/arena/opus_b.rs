@@ -8,7 +8,7 @@ const TABLE: &[u8] = include_bytes!("opus_b.txt");
 /// Rows for one step of a character. 'O' is zero.
 const STEP: f32 = 0.02;
 
-pub fn index(v: &View, each: &mut impl FnMut(usize)) {
+pub fn index(v: &View, each: &mut dyn FnMut(usize)) {
     let (mut group, mut base) = (0, 0);
     let mut next = |used: &mut dyn FnMut(&mut dyn FnMut(usize))| {
         used(&mut |i| { debug_assert!(i < SIZES[group]); each(base + i) });

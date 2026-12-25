@@ -7,7 +7,7 @@ def fit(keep):
     k=torch.ones(K); k[N]=0
     for g in range(24):
         if g not in keep: k[sum(S[:g]):sum(S[:g+1])]=0
-    back=lambda r:torch.zeros(K).index_add_(0,X.flatten(),r[:,None].expand(-1,120).flatten())*k
+    back=lambda r:torch.zeros(K).index_add_(0,X.flatten(),r[:,None].expand(-1,X.shape[1]).flatten())*k
     M=k/(back(w)+20); r=back(w*(Y[:,0]-c)); b=torch.zeros(K); z=M*r; d=z.clone(); rz=r@z
     for _ in range(14):
         q=back(w*go(d,X))+20*d; a=rz/(d@q); b+=a*d; r-=a*q; z=M*r; n=r@z; d=z+n/rz*d; rz=n

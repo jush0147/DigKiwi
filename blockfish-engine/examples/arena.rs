@@ -4,7 +4,8 @@
 //! arena tune NAME C0,C1,.. MINUTES [LOCKS]   Look for better constants, starting from these. Prints the best found so far.
 //! arena fit NAME C0,C1,.. NET [LOCKS]       Constants that agree best with the network on good boards. Seconds, not minutes.
 //! arena boards NET LOCKS SEED FILE            Boards and what the network says of them, to study elsewhere.
-//! arena tables NET LOCKS SEED FILE            The same for the tables of opus_b.
+//! arena tables NET LOCKS SEED FILE NAME       The same for the tables of opus_b or opus_c.
+//! With NAME PLAYER at its end, the formula PLAYER plays instead and the boards that its plans end on are added.
 //! arena at NAME C0,C1,.. [LOCKS] [SEED]      Score a formula with these constants.
 //! An endless game with public information only, the same search of width 16 for everyone. LOCKS is per thread, four threads.
 //! 20,000 locks tell formulas apart that differ by 1. The table in research/arena/README.md uses 240,000.
@@ -105,8 +106,12 @@ fn main() {
         return fit(&a[1], list(&a[2]), &Net::open(a[3].strip_prefix("net:").unwrap_or(&a[3])), n(4, 3000) as usize, &set);
     }
     if a[0] == "boards" || a[0] == "tables" {
-        let l = arena::Lessons::new(&Net::open(&a[1]), n(3, 1), n(2, 1000) as usize);
-        return l.print(&mut std::io::BufWriter::new(std::fs::File::create(&a[4]).unwrap()), a[0] == "tables").unwrap();
+        let net = &Net::open(&a[1]);
+        let l = match a.get(6) {
+            Some(x) => arena::Lessons::own(net, arena::ALL.iter().find(|y| y.0 == x).expect("no such formula").1, n(3, 1), n(2, 1000) as usize),
+            None => arena::Lessons::new(net, n(3, 1), n(2, 1000) as usize),
+        };
+        return l.print(&mut std::io::BufWriter::new(std::fs::File::create(&a[4]).unwrap()), a.get(5).map_or("", |x| x)).unwrap();
     }
     if a[0] == "tune" {
         return tune(&a[1], list(&a[2]), a[3].parse().unwrap(), n(4, 4000), &set);

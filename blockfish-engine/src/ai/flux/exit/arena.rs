@@ -9,9 +9,10 @@ pub type Rule = fn(&View) -> f32;
 mod mahjong;
 mod opus_a;
 mod opus_b;
+mod opus_c;
 mod plain;
 /// Every formula by name. Add a file to `arena/` and a line here.
-pub const ALL: &[(&str, Rule)] = &[("zero", plain::zero), ("plain", plain::plain), ("mahjong", mahjong::mahjong), ("opus_a", opus_a::opus_a), ("opus_b", opus_b::opus_b)];
+pub const ALL: &[(&str, Rule)] = &[("zero", plain::zero), ("plain", plain::plain), ("mahjong", mahjong::mahjong), ("opus_a", opus_a::opus_a), ("opus_b", opus_b::opus_b), ("opus_c", opus_c::opus_c)];
 
 /// Constants under trial, NaN for those that a formula takes as written.
 pub static TRIAL: [AtomicU32; 1024] = [const { AtomicU32::new(u32::MAX) }; 1024];
@@ -112,49 +113,72 @@ pub struct Lessons {
     pub said: Vec<[f64; 2]>,
 }
 impl Lessons {
+    /// The same, but the formula plays, and the boards at the end of its plans that it likes best come first: a search
+    /// goes where a formula is too kind, so that is where it has most to learn.
+    pub fn own(net: &Net, rule: Rule, seed: u64, locks: usize) -> Self {
+        Self::play(net, &Net { big: true, ..Net::ruled(rule) }, seed, locks)
+    }
     pub fn new(net: &Net, seed: u64, locks: usize) -> Self {
+        Self::play(net, net, seed, locks)
+    }
+    fn play(net: &Net, who: &Net, seed: u64, locks: usize) -> Self {
         let mut l = Self { p: Planner::new(16, 0), boards: vec![], said: vec![] };
         let mut race = Race::new(seed);
         for t in 0..locks {
-            let Some((_, root, _)) = race.plan(&mut l.p, net, 0.53) else {
+            let Some((_, root, _)) = race.plan(&mut l.p, who, 0.53) else {
                 race.reset();
                 continue;
             };
             if t >= 60 {
                 let mut now = vec![];
                 let v = View::new(&l.p.geom, race.cap, race.q[0], race.bag, &race.holes);
-                v.places(race.q[1] as usize, |dig, w| now.push((dig, w.cap, w.holes)));
+                v.places(race.q[1] as usize, |dig, w| now.push((dig as u8, w.cap, w.holes, race.q[0])));
                 now.sort_unstable();
                 now.dedup();
-                let q = race.q[0];
-                let said: Vec<f64> = now.iter().map(|&(_, a, h)| {
-                    let n = h.iter().filter(|x| **x != 0).count();
-                    (l.p.value(net, a, q, race.bag, &h[..n]) + l.p.finish(net, a, q, race.bag, &h[..n])) as f64
-                }).collect();
-                let best = said.iter().zip(&now).map(|(x, y)| x - y.0 as u8 as f64).fold(99., f64::min);
-                for (x, y) in said.iter().zip(&now) {
-                    l.boards.push((y.1, q, race.bag, y.2));
-                    l.said.push([*x, (best - (x - y.0 as u8 as f64)).exp()])
+                l.add(net, race.bag, &now);
+                if who.rule.is_some() {
+                    let now: Vec<_> = l.p.ends.iter().map(|(x, _)| {
+                        let mut h = [0; 4];
+                        h.iter_mut().zip(&race.holes[x.digs as usize..]).for_each(|(h, y)| *h = *y);
+                        (x.digs, x.cap, h, x.hand)
+                    }).collect();
+                    l.add(net, race.bag, &now)
                 }
             }
             race.lock(&root)
         }
         l
     }
+    /// Boards of one decision, and what the net says. `digs` rows are dug on the way.
+    fn add(&mut self, net: &Net, bag: u8, now: &[(u8, u64, [u64; 4], u8)]) {
+        let said: Vec<f64> = now.iter().map(|&(_, a, h, q)| {
+            let n = h.iter().filter(|x| **x != 0).count();
+            (self.p.value(net, a, q, bag, &h[..n]) + self.p.finish(net, a, q, bag, &h[..n])) as f64
+        }).collect();
+        let best = said.iter().zip(now).map(|(x, y)| x - y.0 as f64).fold(99., f64::min);
+        for (x, y) in said.iter().zip(now) {
+            self.boards.push((y.1, y.3, bag, y.2));
+            self.said.push([*x, (best - (x - y.0 as f64)).exp()])
+        }
+    }
     /// One line a board: cells, Hold, bag, columns of the holes shown (10 for none), pieces that dig now as bits, what the net says, weight.
-    /// Or for the tables of `opus_b`: 120 places of the numbers
+    /// Or for the tables of an entry: 160 places of the numbers
     /// that it adds up, filled up with the number of places.
     /// The last one is the bag, which is the same for all boards that a search compares. Little-endian, 32 and 16 bits.
-    pub fn print(&self, out: &mut dyn std::io::Write, tables: bool) -> std::io::Result<()> {
+    pub fn print(&self, out: &mut dyn std::io::Write, tables: &str) -> std::io::Result<()> {
         for (&(cap, q, bag, holes), said) in self.boards.iter().zip(&self.said) {
             let v = View { geom: &self.p.geom, cap, holes, hold: q as usize, bag };
             let c = |i: usize| v.hole(i).unwrap_or(10);
             let digs = (0..7).filter(|&p| v.digs(p)).fold(0, |b, p| b | 1 << p);
-            if tables {
-                let mut line = [opus_b::N as u16; 120];
+            if let Some((index, n0)) = match tables {
+                "opus_b" => Some((opus_b::index as fn(&View, &mut dyn FnMut(usize)), opus_b::N)),
+                "opus_c" => Some((opus_c::index as fn(&View, &mut dyn FnMut(usize)), opus_c::N)),
+                _ => None,
+            } {
+                let mut line = [n0 as u16; 160];
                 let mut n = 0;
-                opus_b::index(&v, &mut |i| { line[n] = i as u16; n += 1 });
-                line[119] = (opus_b::N + 1 + bag as usize) as u16;
+                index(&v, &mut |i| { line[n] = i as u16; n += 1 });
+                line[159] = (n0 + 1 + bag as usize) as u16;
                 out.write_all(&(said[0] as f32).to_le_bytes())?;
                 out.write_all(&(said[1] as f32).to_le_bytes())?;
                 line.iter().try_for_each(|x| out.write_all(&x.to_le_bytes()))?;
