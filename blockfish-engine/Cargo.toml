@@ -319,6 +319,10 @@ name = "exit_value"
 required-features = ["exit-study"]
 
 [[example]]
+name = "exit_tail"
+required-features = ["exit-study"]
+
+[[example]]
 name = "exit_race"
 required-features = ["exit-study"]
 

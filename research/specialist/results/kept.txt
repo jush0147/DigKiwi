@@ -1,0 +1,42 @@
+a width 16                               plain rate 0.50711 (20 runs), 197.19 pieces per 100 rows
+    theta 1.0: growth 0.53429 +- 0.00022, rows per lock on the surviving line 0.5635, useful copies 0.89, boxed in 0, 20 seeds
+    theta 1.5: growth 0.82465 +- 0.00038, rows per lock on the surviving line 0.5946, useful copies 0.77, boxed in 0, 20 seeds
+    theta 2.0: growth 1.12981 +- 0.00060, rows per lock on the surviving line 0.6265, useful copies 0.62, boxed in 0, 20 seeds
+    theta 2.5: growth 1.45237 +- 0.00079, rows per lock on the surviving line 0.6625, useful copies 0.49, boxed in 0, 20 seeds
+c width 64                               plain rate 0.51894 (20 runs), 192.70 pieces per 100 rows
+    theta 1.0: growth 0.54313 +- 0.00015, rows per lock on the surviving line 0.5695, useful copies 0.90, boxed in 0, 20 seeds
+    theta 1.5: growth 0.83494 +- 0.00033, rows per lock on the surviving line 0.5975, useful copies 0.78, boxed in 0, 20 seeds
+    theta 2.0: growth 1.14178 +- 0.00042, rows per lock on the surviving line 0.6276, useful copies 0.64, boxed in 0, 20 seeds
+    theta 2.5: growth 1.46441 +- 0.00065, rows per lock on the surviving line 0.6618, useful copies 0.50, boxed in 0, 20 seeds
+d width 256                              plain rate 0.52238 (20 runs), 191.43 pieces per 100 rows
+    theta 1.0: growth 0.54547 +- 0.00016, rows per lock on the surviving line 0.5709, useful copies 0.90, boxed in 0, 20 seeds
+    theta 1.5: growth 0.83758 +- 0.00029, rows per lock on the surviving line 0.5979, useful copies 0.78, boxed in 0, 20 seeds
+    theta 2.0: growth 1.14436 +- 0.00041, rows per lock on the surviving line 0.6295, useful copies 0.64, boxed in 0, 20 seeds
+    theta 2.5: growth 1.46589 +- 0.00072, rows per lock on the surviving line 0.6564, useful copies 0.50, boxed in 0, 20 seeds
+e width 64, next averaged                plain rate 0.52795 (20 runs), 189.41 pieces per 100 rows
+    theta 1.0: growth 0.54982 +- 0.00018, rows per lock on the surviving line 0.5728, useful copies 0.91, boxed in 0, 20 seeds
+    theta 1.5: growth 0.84222 +- 0.00020, rows per lock on the surviving line 0.5971, useful copies 0.80, boxed in 0, 20 seeds
+    theta 2.0: growth 1.14834 +- 0.00056, rows per lock on the surviving line 0.6239, useful copies 0.66, boxed in 0, 20 seeds
+    theta 2.5: growth 1.47022 +- 0.00075, rows per lock on the surviving line 0.6587, useful copies 0.52, boxed in 0, 20 seeds
+g width 256, next averaged, small value  plain rate 0.52716 (20 runs), 189.70 pieces per 100 rows
+    theta 1.0: growth 0.54944 +- 0.00022, rows per lock on the surviving line 0.5731, useful copies 0.90, boxed in 0, 20 seeds
+    theta 1.5: growth 0.84204 +- 0.00028, rows per lock on the surviving line 0.5974, useful copies 0.79, boxed in 0, 20 seeds
+    theta 2.0: growth 1.14828 +- 0.00040, rows per lock on the surviving line 0.6260, useful copies 0.65, boxed in 0, 20 seeds
+    theta 2.5: growth 1.46892 +- 0.00088, rows per lock on the surviving line 0.6595, useful copies 0.51, boxed in 0, 20 seeds
+f width 256, next averaged               plain rate 0.53202 (20 runs), 187.96 pieces per 100 rows
+    theta 1.0: growth 0.55273 +- 0.00016, rows per lock on the surviving line 0.5746, useful copies 0.91, boxed in 0, 20 seeds
+    theta 1.5: growth 0.84606 +- 0.00030, rows per lock on the surviving line 0.6011, useful copies 0.80, boxed in 0, 20 seeds
+    theta 2.0: growth 1.15344 +- 0.00051, rows per lock on the surviving line 0.6282, useful copies 0.67, boxed in 0, 20 seeds
+    theta 2.5: growth 1.47319 +- 0.00062, rows per lock on the surviving line 0.6579, useful copies 0.53, boxed in 0, 20 seeds
+record speed 0.6410: theta* 2.270, one piece is worth 1.324 in log odds (#139: 1.07 [0.98, 1.16]), exponent per lock 0.1307
+a width 16                               slower on average by 4.68%  kept by theta: 1.0: 0.71 [0.69, 0.74]  1.5: 0.54 [0.52, 0.57]  2.0: 0.44 [0.41, 0.47]  2.5: 0.30 [0.27, 0.33]
+    kept at theta* 0.36 [0.34, 0.39]: f is ahead x33.9 in record odds, a plain shift says x15859.7
+c width 64                               slower on average by 2.46%  kept by theta: 1.0: 0.71 [0.67, 0.75]  1.5: 0.53 [0.49, 0.58]  2.0: 0.41 [0.36, 0.46]  2.5: 0.24 [0.20, 0.29]
+    kept at theta* 0.32 [0.29, 0.35]: f is ahead x5.1 in record odds, a plain shift says x161.0
+d width 256                              slower on average by 1.81%  kept by theta: 1.0: 0.72 [0.67, 0.79]  1.5: 0.55 [0.50, 0.62]  2.0: 0.43 [0.37, 0.50]  2.5: 0.27 [0.20, 0.34]
+    kept at theta* 0.35 [0.30, 0.40]: f is ahead x3.7 in record odds, a plain shift says x42.2
+e width 64, next averaged                slower on average by 0.76%  kept by theta: 1.0: 0.69 [0.56, 0.84]  1.5: 0.59 [0.47, 0.73]  2.0: 0.58 [0.41, 0.77]  2.5: 0.26 [0.10, 0.44]
+    kept at theta* 0.41 [0.29, 0.54]: f is ahead x1.9 in record odds, a plain shift says x4.9
+g width 256, next averaged, small value  slower on average by 0.91%  kept by theta: 1.0: 0.65 [0.52, 0.81]  1.5: 0.52 [0.41, 0.66]  2.0: 0.49 [0.37, 0.64]  2.5: 0.32 [0.16, 0.48]
+    kept at theta* 0.40 [0.29, 0.51]: f is ahead x2.1 in record odds, a plain shift says x6.6
+below 0.7: 5 of 5, above 0.85: 0 of 5 -> the shift does not hold
