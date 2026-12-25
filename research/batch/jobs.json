@@ -1,122 +1,242 @@
 [
  {
-  "name": "adaptive-0",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 0\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-0",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 1000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 1000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 1000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-1",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 1\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-1",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 2000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 2000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 2000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-2",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 2\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-2",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 3000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 3000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 3000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-3",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 3\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-3",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 4000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 4000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 4000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-4",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 4\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-4",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 5000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 5000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 5000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-5",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 5\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-5",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 6000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 6000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 6000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-6",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 6\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-6",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 7000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 7000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 7000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-7",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 7\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-7",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 8000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 8000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 8000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-8",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 8\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-8",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 9000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 9000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 9000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-9",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 9\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-9",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 10000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 10000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 10000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-10",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 10\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-10",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 11000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 11000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 11000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-11",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 11\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-11",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 12000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 12000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 12000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-12",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 12\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-12",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 13000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 13000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 13000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-13",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 13\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-13",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 14000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 14000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 14000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-14",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 14\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-14",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 15000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 15000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 15000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-15",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 15\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-15",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 16000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 16000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 16000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-16",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 16\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-16",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 17000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 17000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 17000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-17",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 17\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-17",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 18000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 18000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 18000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-18",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 18\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-18",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 19000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 19000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 19000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
  },
  {
-  "name": "adaptive-19",
-  "commit": "206e02aa95e3668557c8990978d215011dd0ae05",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../adapt; git fetch -q --depth 1 origin 6e063dc6666e70b3d832d9a09db8944c9f7381cf; git worktree add -q --detach ../main 6e063dc6666e70b3d832d9a09db8944c9f7381cf; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp \"$CARGO_TARGET_DIR/release/digkiwi-play\" ../base; ! cmp -s ../adapt ../base",
-  "run": "awk \"NR % 20 == 19\" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o=\"adapt main\"; else o=\"main adapt\"; fi; for a in $o; do if [ $a = main ]; then b=../base; x=; else b=../adapt; x=\"--adaptive 48 --z 2500 --tol 15\"; fi; $b --strategy wide_v2 --samples 4 --leaf $x --threads 4 --trace --seed $s | python3 -c \"import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],json.loads(l).get('worlds',''),sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]\" $a $s >> \"$OUT/time.csv\"; done; done; one() { ../adapt --strategy wide_v2 --samples 4 --leaf --adaptive 48 --z 2500 --tol 15 --threads 1 --seed $1 | tail -n 1 | python3 -c \"import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')\"; }; export -f one; for s in $(sed -n 1,8p seeds); do echo \"$s,$(../adapt --strategy wide_v2 --samples 4 --leaf --threads 4 --seed $s | tail -n 1 | python3 -c \"import json,sys; print(json.load(sys.stdin)['pieces'])\")\" >> \"$OUT/off.csv\"; done; xargs -P 4 -I{} bash -c \"one {}\" < seeds > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 150"
+  "name": "tail-19",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; \"$BIN/exit_tail\" $N 16:0 180 64 20000000 16000 4 > \"$OUT/a.csv\"; \"$BIN/exit_tail\" $N 64:0 176 64 20000000 7000 4 > \"$OUT/c.csv\"; \"$BIN/exit_tail\" $N 256:48 172 64 20000000 4000 4 > \"$OUT/f.csv\"; wc -l \"$OUT\"/*.csv"
+ },
+ {
+  "name": "plainlucky-0",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7000 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 500 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-1",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7001 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 501 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-2",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7002 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 502 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-3",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7003 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 503 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-4",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7004 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 504 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-5",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7005 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 505 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-6",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7006 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 506 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-7",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7007 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 507 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-8",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7008 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 508 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-9",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7009 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 509 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-10",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7010 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 510 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-11",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7011 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 511 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-12",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7012 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 512 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-13",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7013 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 513 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-14",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7014 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 514 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-15",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7015 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 515 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-16",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7016 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 516 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-17",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7017 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 517 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-18",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7018 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 518 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
+ },
+ {
+  "name": "plainlucky-19",
+  "commit": "f4dd8a04eab46e910628d764a6ccdfa35a9774b6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; \"$BIN/exit_value\" measure zero.bin 256 48 10000 7019 | tail -1 > \"$OUT/rate-p.txt\"; for t in 1 1.5 2 2.5; do (echo \"p $(echo 519 | \"$BIN/limit\" zero.bin lucky 256:48 $t 256:2:70 60:400)\" >> \"$OUT/lucky.txt\") & done; wait; test $(wc -l < \"$OUT/lucky.txt\") = 4"
  }
 ]
