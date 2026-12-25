@@ -8,9 +8,10 @@ pub type Rule = fn(&View) -> f32;
 
 mod mahjong;
 mod opus_a;
+mod opus_b;
 mod plain;
 /// Every formula by name. Add a file to `arena/` and a line here.
-pub const ALL: &[(&str, Rule)] = &[("zero", plain::zero), ("plain", plain::plain), ("mahjong", mahjong::mahjong), ("opus_a", opus_a::opus_a)];
+pub const ALL: &[(&str, Rule)] = &[("zero", plain::zero), ("plain", plain::plain), ("mahjong", mahjong::mahjong), ("opus_a", opus_a::opus_a), ("opus_b", opus_b::opus_b)];
 
 /// Constants under trial, NaN for those that a formula takes as written.
 pub static TRIAL: [AtomicU32; 1024] = [const { AtomicU32::new(u32::MAX) }; 1024];
@@ -139,6 +140,29 @@ impl Lessons {
             race.lock(&root)
         }
         l
+    }
+    /// One line a board: cells, Hold, bag, columns of the holes shown (10 for none), pieces that dig now as bits, what the net says, weight.
+    /// Or for the tables of `opus_b`: 120 places of the numbers
+    /// that it adds up, filled up with the number of places.
+    /// The last one is the bag, which is the same for all boards that a search compares. Little-endian, 32 and 16 bits.
+    pub fn print(&self, out: &mut dyn std::io::Write, tables: bool) -> std::io::Result<()> {
+        for (&(cap, q, bag, holes), said) in self.boards.iter().zip(&self.said) {
+            let v = View { geom: &self.p.geom, cap, holes, hold: q as usize, bag };
+            let c = |i: usize| v.hole(i).unwrap_or(10);
+            let digs = (0..7).filter(|&p| v.digs(p)).fold(0, |b, p| b | 1 << p);
+            if tables {
+                let mut line = [opus_b::N as u16; 120];
+                let mut n = 0;
+                opus_b::index(&v, &mut |i| { line[n] = i as u16; n += 1 });
+                line[119] = (opus_b::N + 1 + bag as usize) as u16;
+                out.write_all(&(said[0] as f32).to_le_bytes())?;
+                out.write_all(&(said[1] as f32).to_le_bytes())?;
+                line.iter().try_for_each(|x| out.write_all(&x.to_le_bytes()))?;
+                continue;
+            }
+            writeln!(out, "{cap} {q} {bag} {} {} {} {} {digs} {:.4} {:.4}", c(0), c(1), c(2), c(3), said[0], said[1])?
+        }
+        Ok(())
     }
     pub fn ask(&self, rule: Rule) -> Vec<f64> {
         self.boards.iter().map(|&(a, q, bag, h)| rule(&View { geom: &self.p.geom, cap: a, holes: h, hold: q as usize, bag }) as f64).collect()

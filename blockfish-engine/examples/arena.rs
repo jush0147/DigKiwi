@@ -3,6 +3,8 @@
 //! arena net:SMALL+DENSE ..    The network, for comparison.
 //! arena tune NAME C0,C1,.. MINUTES [LOCKS]   Look for better constants, starting from these. Prints the best found so far.
 //! arena fit NAME C0,C1,.. NET [LOCKS]       Constants that agree best with the network on good boards. Seconds, not minutes.
+//! arena boards NET LOCKS SEED FILE            Boards and what the network says of them, to study elsewhere.
+//! arena tables NET LOCKS SEED FILE            The same for the tables of opus_b.
 //! arena at NAME C0,C1,.. [LOCKS] [SEED]      Score a formula with these constants.
 //! An endless game with public information only, the same search of width 16 for everyone. LOCKS is per thread, four threads.
 //! 20,000 locks tell formulas apart that differ by 1. The table in research/arena/README.md uses 240,000.
@@ -101,6 +103,10 @@ fn main() {
     let set = |x: &[f32]| (0..arena::TRIAL.len()).for_each(|i| arena::TRIAL[i].store(x.get(i).map_or(u32::MAX, |x| x.to_bits()), std::sync::atomic::Ordering::Relaxed));
     if a[0] == "fit" {
         return fit(&a[1], list(&a[2]), &Net::open(a[3].strip_prefix("net:").unwrap_or(&a[3])), n(4, 3000) as usize, &set);
+    }
+    if a[0] == "boards" || a[0] == "tables" {
+        let l = arena::Lessons::new(&Net::open(&a[1]), n(3, 1), n(2, 1000) as usize);
+        return l.print(&mut std::io::BufWriter::new(std::fs::File::create(&a[4]).unwrap()), a[0] == "tables").unwrap();
     }
     if a[0] == "tune" {
         return tune(&a[1], list(&a[2]), a[3].parse().unwrap(), n(4, 4000), &set);
