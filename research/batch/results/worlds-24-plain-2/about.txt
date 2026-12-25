@@ -1,0 +1,7 @@
+commit acb0cad1480b58fdc4617865de9aeddbcf5914cd
+build cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways
+run TIMES=2 SOFT=0 "$BIN/ways" 600 300 4 < research/ways/seeds.txt > "$OUT/games.csv"; test $(wc -l < "$OUT/games.csv") = 300
+seconds 2759
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
