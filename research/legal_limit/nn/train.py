@@ -16,7 +16,7 @@ import numpy as np
 import torch
 from torch import nn
 
-torch.manual_seed(0)
+torch.manual_seed(int(os.environ.get('SEED', 0)))
 out, arch, minutes, logs = sys.argv[1], [int(x) for x in sys.argv[2].split(',')], sys.argv[3], sys.argv[4:]
 passes = float(minutes[:-1]) if minutes.endswith('x') else 0.
 minutes = 0. if passes else float(minutes)
