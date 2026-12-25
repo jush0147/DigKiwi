@@ -1,0 +1,17 @@
+the player digs 0.53202 rows a lock (20 runs)
+only locks rated more than 0.8 rows worse: 480 boards from 80 starts, 46.0 first locks a board, 42.6 of them tried
+  24 locks: loss 0.00% [0.00, 0.00], chosen and paid on the same half 0.00, on the other half 0.00 [0.00, 0.00]
+    -> overlooked locks do not explain the gap
+  12 locks: loss 0.00% [0.00, 0.00], chosen and paid on the same half 0.00, on the other half 0.00 [0.00, 0.00]
+    first test -99.0 to -0.6: 7 locks, on fresh futures -0.743 rows, better than the choice 0%
+    first test -0.6 to -0.3: 10 locks, on fresh futures -0.491 rows, better than the choice 0%
+    first test -0.3 to +0.0: 8 locks, on fresh futures -0.481 rows, better than the choice 0%
+    first test +0.0 to +99.0: 2 locks, on fresh futures -0.455 rows, better than the choice 0%
+every lock (control): 240 boards from 80 starts, 46.0 first locks a board, 45.0 of them tried
+  24 locks: loss 3.35% [1.90, 5.02], chosen and paid on the same half 4.17, on the other half 2.52 [1.05, 4.26]
+    -> the control finds what #135 found
+  12 locks: loss 3.17% [1.71, 4.85], chosen and paid on the same half 3.48, on the other half 2.86 [1.41, 4.55]
+    first test -99.0 to -0.6: 11 locks, on fresh futures -0.526 rows, better than the choice 0%
+    first test -0.6 to -0.3: 37 locks, on fresh futures -0.302 rows, better than the choice 5%
+    first test -0.3 to +0.0: 75 locks, on fresh futures -0.134 rows, better than the choice 27%
+    first test +0.0 to +99.0: 60 locks, on fresh futures +0.018 rows, better than the choice 53%
