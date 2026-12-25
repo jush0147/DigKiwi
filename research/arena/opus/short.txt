@@ -1,0 +1,4 @@
+arena-opus-4000 seed 777: opus_mix           203.89 +- 0.35 pieces per 100 rows, boxed in 0 times, 4.13 ms a lock
+arena-opus-7000 seed 777: opus_mix           204.28 +- 0.23 pieces per 100 rows, boxed in 0 times, 4.26 ms a lock
+arena-neon-4000 seed 777: neon_short         203.04 +- 0.34 pieces per 100 rows, boxed in 0 times, 3.02 ms a lock
+arena-neon-7000 seed 777: neon_short         203.28 +- 0.31 pieces per 100 rows, boxed in 0 times, 1.91 ms a lock
