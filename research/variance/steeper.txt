@@ -1,0 +1,19 @@
+500 boards kept of 1541, so about 60 near ties a game
+10 locks: variance 0.545, futures that end alike 29%
+  halves of the variance difference correlate 0.841 [0.789, 0.880]
+  halves of the mean difference correlate 0.907 [0.889, 0.923]
+  true sd of the variance difference 0.139 [0.118, 0.160]
+  the wilder lock of half one, on half two: variance 0.072 [0.060, 0.084] mean 0.000 [-0.015, 0.016]
+  log chance won per near tie by weighing variance too: 0.022 [0.011, 0.034], changes 21%
+  summed over a game, if choices never interfere: times 3.678 [1.887, 7.531]
+20 locks: variance 1.069, futures that end alike 29%
+  halves of the variance difference correlate 0.606 [0.504, 0.692]
+  halves of the mean difference correlate 0.840 [0.807, 0.868]
+  true sd of the variance difference 0.144 [0.119, 0.170]
+  the wilder lock of half one, on half two: variance 0.068 [0.053, 0.083] mean -0.002 [-0.018, 0.014]
+  log chance won per near tie by weighing variance too: 0.005 [-0.010, 0.020], changes 24%
+  summed over a game, if choices never interfere: times 1.345 [0.577, 3.210]
+10 locks: true sd of the mean 0.167, of the variance 0.139, correlation -0.02; in log chance the mean weighs 0.330, the variance 0.269
+  perfect knowledge, log chance per near tie 0.039 [0.029, 0.050] ; times over a game 10.172 [5.549, 19.888]
+20 locks: true sd of the mean 0.169, of the variance 0.144, correlation -0.01; in log chance the mean weighs 0.334, the variance 0.279
+  perfect knowledge, log chance per near tie 0.041 [0.029, 0.054] ; times over a game 11.359 [5.631, 24.505]

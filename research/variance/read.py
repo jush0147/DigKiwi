@@ -1,6 +1,6 @@
 """Reads the runs of PLAN.md. Usage: read.py research/variance/results"""
 import glob, sys, numpy as np
-rng = np.random.default_rng(0); T, R = np.log(2.1), .54; W = (T / R, T * T / 2 / R / R)
+rng = np.random.default_rng(0); T, R = np.log(float(sys.argv[2]) if len(sys.argv) > 2 else 2.1), .54; W = (T / R, T * T / 2 / R / R)
 B, tried = {}, 0
 for f in sorted(glob.glob(sys.argv[1] + '/*.csv')):
     for l in open(f):

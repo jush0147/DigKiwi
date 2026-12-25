@@ -1,5 +1,5 @@
 """Not registered. What would perfect knowledge of the spread be worth at a near tie? Usage: after.py research/variance/results"""
-import sys; sys.argv = sys.argv[:2]
+import sys; sys.argv = sys.argv[:3]
 import io, contextlib, numpy as np
 with contextlib.redirect_stdout(io.StringIO()): exec(open('research/variance/read.py').read())
 n = X.shape[1] // 2; g = 184 * len(X) / tried
