@@ -1,0 +1,15 @@
+21501 duels in 170865 locks, 0.38 a lock; noise of a half 0.36 rows
+   said 0.05 worse:  3309 duels, paid 0.02 +- 0.01 worse, true spread 0.32
+   said 0.15 worse:  2855 duels, paid 0.10 +- 0.01 worse, true spread 0.34
+   said 0.25 worse:  2702 duels, paid 0.18 +- 0.01 worse, true spread 0.33
+   said 0.40 worse:  4603 duels, paid 0.28 +- 0.01 worse, true spread 0.37
+   said 0.60 worse:  3847 duels, paid 0.44 +- 0.01 worse, true spread 0.38
+   said 0.84 worse:  4185 duels, paid 0.59 +- 0.01 worse, true spread 0.43
+won by looking at half of the futures              +0.0228 [+0.0204, +0.0256] rows a duel, -3.29 [-3.69, -2.96] pieces per 100 rows
+won by knowing the truth (if it is bell-shaped)    +0.0564 [+0.0559, +0.0569] rows a duel, -7.95 [-8.01, -7.88] pieces per 100 rows
+gap and rows dug: explains 0.171 of the paid differences, 0.726 is there; changes 0.032 of the duels
+   won by it                                       +0.0016 [+0.0006, +0.0024] rows a duel, -0.23 [-0.35, -0.09] pieces per 100 rows
+and things to count: explains 0.170 of the paid differences, 0.726 is there; changes 0.042 of the duels
+   won by it                                       +0.0006 [-0.0005, +0.0017] rows a duel, -0.09 [-0.25, +0.08] pieces per 100 rows
+and their sizes and products: explains 0.163 of the paid differences, 0.726 is there; changes 0.035 of the duels
+   won by it                                       -0.0002 [-0.0012, +0.0010] rows a duel, +0.02 [-0.15, +0.18] pieces per 100 rows
