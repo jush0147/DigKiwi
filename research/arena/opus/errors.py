@@ -6,11 +6,16 @@ which is what NOISE adds. The price of an error comes from noise.txt: pieces = 7
 import sys, itertools, numpy as np
 NAMES = ['network', 'opus_d', 'opus_e', 'opus_words', 'plain']; PRICE = 73.
 a = sys.argv[1:]; fake = float(a.pop(a.index('--fake') + 1)) if '--fake' in a else None; a = [x for x in a if x != '--fake']
+bags = a.pop(a.index('--boards') + 1) if '--boards' in a else None; a = [x for x in a if x != '--boards']
 G = {}
 for f in a:
     for l in open(f):
         v = l.split(',')
         if len(v) == 2 + len(NAMES) + 2: G.setdefault((f, v[0], v[1]), []).append([float(x) for x in v[2:]])
+if bags:
+    # Before the bag was fixed, one decision in seven (one piece left in the bag) was asked with a bag that a search never sees. Those go.
+    one = {(l.split(',')[0], l.split(',')[1]) for l in open(bags) if bin(int(float(l.split(',')[5]))).count('1') == 1}
+    before = len(G); G = {k: g for k, g in G.items() if k[1:] not in one}; print(before - len(G), 'decisions with one piece left in the bag taken out')
 G = np.array([g for g in G.values() if len(g) == 4]); n = len(G); rng = np.random.default_rng(3)
 if fake is not None:
     # The truth is the network, the futures are as noisy as the real ones, and the network's saying gets an error of a known size.

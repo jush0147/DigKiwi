@@ -146,7 +146,7 @@ impl Lessons {
                         h.iter_mut().zip(&race.holes[x.digs as usize..]).for_each(|(h, y)| *h = *y);
                         (x.digs, x.cap, h, x.hand)
                     }).collect();
-                    l.add(net, race.bag, &now)
+                    l.add(net, race.left(), &now)
                 }
             }
             race.lock(&root)
@@ -275,7 +275,7 @@ pub fn duels(net: &Net, seed: u64, futures: usize, locks: usize, mut emit: impl 
                 let holes = &race.holes[x.digs as usize..];
                 let mut four = [0; 4];
                 four.iter_mut().zip(holes).for_each(|(a, b)| *a = *b);
-                (x.cost + p.finish(net, x.cap, x.hand, race.bag, holes), x.digs as f32, counted(x.cap, x.hand, four), x.roots)
+                (x.cost + p.finish(net, x.cap, x.hand, race.left(), holes), x.digs as f32, counted(x.cap, x.hand, four), x.roots)
             };
             let all: Vec<_> = p.ends.iter().map(|x| far(&x.0)).collect();
             let best = all.iter().min_by(|x, y| x.0.total_cmp(&y.0)).unwrap();
@@ -298,6 +298,10 @@ pub fn duels(net: &Net, seed: u64, futures: usize, locks: usize, mut emit: impl 
     }
 }
 impl Race {
+    /// The bag after every piece that `plan` counts as known: the last piece of a bag is no guess.
+    fn left(&self) -> u8 {
+        if self.bag.count_ones() == 1 { 127 } else { self.bag }
+    }
     /// Rows gained by this first lock and `locks` more of the player through one future, less what the board then costs.
     fn gains(&self, first: &super::Root, p: &mut Planner, net: &Net, s: u64, locks: usize) -> f64 {
         const PACE: f32 = 0.53;
@@ -370,13 +374,13 @@ pub fn errors(net: &Net, rules: &[Rule], seed: u64, boards: usize, futures: usiz
                 }
                 for x in &some[..4] {
                     let holes = &race.holes[most as usize..];
-                    let mut said = vec![(p.value(net, x.cap, x.hand, race.bag, holes) + p.finish(net, x.cap, x.hand, race.bag, holes)) as f64];
+                    let mut said = vec![(p.value(net, x.cap, x.hand, race.left(), holes) + p.finish(net, x.cap, x.hand, race.left(), holes)) as f64];
                     let mut four = [0; 4];
                     four.iter_mut().zip(holes).for_each(|(a, b)| *a = *b);
-                    said.extend(rules.iter().map(|r| r(&View { geom: &p.geom, cap: x.cap, holes: four, hold: x.hand as usize, bag: race.bag }) as f64));
+                    said.extend(rules.iter().map(|r| r(&View { geom: &p.geom, cap: x.cap, holes: four, hold: x.hand as usize, bag: race.left() }) as f64));
                     if futures == 0 {
                         let c = |i: usize| four[i].trailing_zeros().min(10) as f64;
-                        let mut all = vec![(x.cap & 0x3fff_ffff) as f64, (x.cap >> 30) as f64, x.hand as f64, race.bag as f64, c(0), c(1), c(2), c(3), 0., 0.];
+                        let mut all = vec![(x.cap & 0x3fff_ffff) as f64, (x.cap >> 30) as f64, x.hand as f64, race.left() as f64, c(0), c(1), c(2), c(3), 0., 0.];
                         all.extend(counted(x.cap, x.hand, four).iter().map(|&x| x as f64));
                         emit(out, &all, [0.; 2]);
                         continue;
@@ -384,7 +388,7 @@ pub fn errors(net: &Net, rules: &[Rule], seed: u64, boards: usize, futures: usiz
                     let mut paid = [0.; 2];
                     for f in 0..futures {
                         let s = (seed ^ (out as u64) << 24 ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
-                        let mut sim = Race { rng: s, hole_rng: Some(!s), locks: 0, cap: x.cap, q: vec![x.hand], bag: race.bag, holes: holes.to_vec() };
+                        let mut sim = Race { rng: s, hole_rng: Some(!s), locks: 0, cap: x.cap, q: vec![x.hand], bag: race.left(), holes: holes.to_vec() };
                         sim.garbage(9);
                         sim.pieces();
                         let mut cost = 0f64;

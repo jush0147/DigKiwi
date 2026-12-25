@@ -18,16 +18,17 @@ def words(b):
     w['two lids'] = float(over[0] > 0 and over[1] > 0); w['no lids'] = float(over[0] == 0 and over[1] == 0); w['work01'] = work[0] * work[1] / 10; w['wide'] = float(n(r[0]) <= 3)
     return w
 def read(f, g):
-    B = {}
+    B, one = {}, set()  # one: one piece left in the bag, see errors.py
     for l in open(g):
         v = l.split(','); w = words(v[2:10])
+        if bin(int(float(v[5]))).count('1') == 1: one.add((v[0], v[1]))
         if len(v) > 12: assert np.allclose(list(w.values()), [float(x) for x in v[12:]]), (l, w)  # what the player counts
         B.setdefault((v[0], v[1]), []).append(w)
     G = {}
     for l in open(f):
         v = l.split(',')
         if len(v) == 9: G.setdefault((v[0], v[1]), []).append([float(x) for x in v[2:]])
-    k = [x for x in G if len(G[x]) == 4]; names = list(B[k[0]][0]); return np.array([G[x] for x in k]), np.array([[[w[n] for n in names] for w in B[x]] for x in k], float), names
+    k = [x for x in G if len(G[x]) == 4 and x not in one]; names = list(B[k[0]][0]); return np.array([G[x] for x in k]), np.array([[[w[n] for n in names] for w in B[x]] for x in k], float), names
 P = list(itertools.combinations(range(4), 2)); pair = lambda A: np.stack([A[:, i] - A[:, j] for i, j in P], 1)
 Y, W, names = read(*sys.argv[1:3]); names = NAMES + names; X = np.concatenate([Y[:, :, :5], W], 2)
 def learn(X, Y, use, l2=30.):
