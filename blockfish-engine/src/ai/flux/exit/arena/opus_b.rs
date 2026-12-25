@@ -6,7 +6,7 @@ const SIZES: [usize; 24] = [7, 7, 18, 7, 7, 128, 100, 30, 16, 10, 24, 40, 7, 40,
 pub const N: usize = { let (mut n, mut i) = (0, 0); while i < SIZES.len() { n += SIZES[i]; i += 1 } n };
 const TABLE: &[u8] = include_bytes!("opus_b.txt");
 /// Rows for one step of a character. 'O' is zero.
-const STEP: f32 = 0.025;
+const STEP: f32 = 0.02;
 
 pub fn index(v: &View, each: &mut impl FnMut(usize)) {
     let (mut group, mut base) = (0, 0);
