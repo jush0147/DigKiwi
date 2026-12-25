@@ -1,0 +1,54 @@
+== 12: rule against plain
+1500 new games, 1500 with a partner; not finished 0 new 0 old
+mean 183.50 against 183.63, difference -0.13 [-0.39, +0.12], per game 5.0; best 167 against 167
+   <=165: 0 against 0
+   <=167: 1 against 1
+   <=170: 4 against 4
+   <=172: 10 against 14
+   <=175: 68 against 72
+   <=178: 216 against 211
+== 12 rule against 48 plain
+1500 new games, 1500 with a partner; not finished 0 new 0 old
+mean 183.50 against 183.11, difference +0.39 [+0.09, +0.67], per game 5.7; best 167 against 165
+   <=165: 0 against 1
+   <=167: 1 against 1
+   <=170: 4 against 4
+   <=172: 10 against 16
+   <=175: 68 against 86
+   <=178: 216 against 274
+== 12 plain against 48 plain
+1500 new games, 1500 with a partner; not finished 0 new 0 old
+mean 183.63 against 183.11, difference +0.52 [+0.22, +0.81], per game 5.7; best 167 against 165
+   <=165: 0 against 1
+   <=167: 1 against 1
+   <=170: 4 against 4
+   <=172: 14 against 16
+   <=175: 72 against 86
+   <=178: 211 against 274
+== 24: rule against plain
+1500 new games, 1500 with a partner; not finished 0 new 0 old
+mean 183.17 against 183.30, difference -0.13 [-0.37, +0.10], per game 4.7; best 165 against 165
+   <=165: 1 against 1
+   <=167: 1 against 1
+   <=170: 7 against 4
+   <=172: 19 against 18
+   <=175: 83 against 86
+   <=178: 241 against 237
+== 24 rule against 48 plain
+1500 new games, 1500 with a partner; not finished 0 new 0 old
+mean 183.17 against 183.11, difference +0.07 [-0.21, +0.33], per game 5.4; best 165 against 165
+   <=165: 1 against 1
+   <=167: 1 against 1
+   <=170: 7 against 4
+   <=172: 19 against 16
+   <=175: 83 against 86
+   <=178: 241 against 274
+== 24 plain against 48 plain
+1500 new games, 1500 with a partner; not finished 0 new 0 old
+mean 183.30 against 183.11, difference +0.20 [-0.08, +0.47], per game 5.4; best 165 against 165
+   <=165: 1 against 1
+   <=167: 1 against 1
+   <=170: 4 against 4
+   <=172: 18 against 16
+   <=175: 86 against 86
+   <=178: 237 against 274
