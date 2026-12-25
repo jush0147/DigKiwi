@@ -3,7 +3,7 @@ FILEs come from `arena tables NET LOCKS SEED FILE NAME`. Weighted ridge regressi
 import os, sys, time, numpy as np, torch
 STEP = 0.02
 def load(f):
-    a = np.fromfile(f, np.uint8).reshape(-1, 328)
+    a = np.fromfile(f, np.uint8).reshape(-1, 376)
     return torch.tensor(a[:, :8].copy().view('<f4')), torch.tensor(a[:, 8:].copy().view('<u2').astype(np.int32))
 def share(y, w, p):
     m = lambda x: (w * x).sum() / w.sum()

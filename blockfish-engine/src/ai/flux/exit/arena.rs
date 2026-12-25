@@ -10,9 +10,11 @@ mod mahjong;
 mod opus_a;
 mod opus_b;
 mod opus_c;
+mod opus_d;
+mod opus_words;
 mod plain;
 /// Every formula by name. Add a file to `arena/` and a line here.
-pub const ALL: &[(&str, Rule)] = &[("zero", plain::zero), ("plain", plain::plain), ("mahjong", mahjong::mahjong), ("opus_a", opus_a::opus_a), ("opus_b", opus_b::opus_b), ("opus_c", opus_c::opus_c)];
+pub const ALL: &[(&str, Rule)] = &[("zero", plain::zero), ("plain", plain::plain), ("mahjong", mahjong::mahjong), ("opus_a", opus_a::opus_a), ("opus_b", opus_b::opus_b), ("opus_c", opus_c::opus_c), ("opus_d", opus_d::opus_d), ("opus_words", opus_words::opus_words), ("opus_short", opus_words::opus_short)];
 
 /// Constants under trial, NaN for those that a formula takes as written.
 pub static TRIAL: [AtomicU32; 1024] = [const { AtomicU32::new(u32::MAX) }; 1024];
@@ -162,7 +164,7 @@ impl Lessons {
         }
     }
     /// One line a board: cells, Hold, bag, columns of the holes shown (10 for none), pieces that dig now as bits, what the net says, weight.
-    /// Or for the tables of an entry: 160 places of the numbers
+    /// Or for the tables of an entry: 184 places of the numbers
     /// that it adds up, filled up with the number of places.
     /// The last one is the bag, which is the same for all boards that a search compares. Little-endian, 32 and 16 bits.
     pub fn print(&self, out: &mut dyn std::io::Write, tables: &str) -> std::io::Result<()> {
@@ -173,12 +175,13 @@ impl Lessons {
             if let Some((index, n0)) = match tables {
                 "opus_b" => Some((opus_b::index as fn(&View, &mut dyn FnMut(usize)), opus_b::N)),
                 "opus_c" => Some((opus_c::index as fn(&View, &mut dyn FnMut(usize)), opus_c::N)),
+                "opus_d" => Some((opus_d::index as fn(&View, &mut dyn FnMut(usize)), opus_d::N)),
                 _ => None,
             } {
-                let mut line = [n0 as u16; 160];
+                let mut line = [n0 as u16; 184];
                 let mut n = 0;
                 index(&v, &mut |i| { line[n] = i as u16; n += 1 });
-                line[159] = (n0 + 1 + bag as usize) as u16;
+                line[183] = (n0 + 1 + bag as usize) as u16;
                 out.write_all(&(said[0] as f32).to_le_bytes())?;
                 out.write_all(&(said[1] as f32).to_le_bytes())?;
                 line.iter().try_for_each(|x| out.write_all(&x.to_le_bytes()))?;
