@@ -806,6 +806,44 @@ pub fn measure(net: &Net, seed: u64, locks: u64, width: usize, chance: usize, pa
     }
     t
 }
+/// How far networks disagree about the last boards a search picks from. `net` plays with `width`; at every
+/// eighth lock each of `nets` says what it adds to every last board. A shift that all boards of one decision
+/// share changes no choice, so it is taken off first. Gives, for all last boards and for the eight best,
+/// the number of boards and the sums, over pairs of networks, of half the squared difference.
+pub fn disagree(net: &Net, nets: &[Net], seed: u64, locks: u64, width: usize) -> [(u64, Vec<f64>); 2] {
+    let mut race = Race::new(seed);
+    let mut p = Planner::new(width, 0);
+    let n = nets.len();
+    let mut out = [(0, vec![0.; n * n]), (0, vec![0.; n * n])];
+    for t in 0..locks {
+        let Some((_, root, _)) = race.plan(&mut p, net, 0.525) else {
+            race.reset();
+            continue;
+        };
+        if t >= 40 && t % 8 == 0 {
+            let bag = if race.bag.count_ones() == 1 { 127 } else { race.bag };
+            let mut ends: Vec<Pos> = p.ends.iter().map(|x| x.0).collect();
+            ends.sort_by(|x, y| x.cost.total_cmp(&y.cost));
+            let says: Vec<Vec<f64>> = nets.iter().map(|q| ends.iter().map(|x| p.finish(q, x.cap, x.hand, bag, &race.holes[x.digs as usize..]) as f64).collect()).collect();
+            for (few, (count, sums)) in [usize::MAX, 8].into_iter().zip(&mut out) {
+                let k = ends.len().min(*few);
+                if k < 2 {
+                    continue;
+                }
+                *count += k as u64 - 1;
+                for i in 0..n {
+                    for j in 0..n {
+                        let d: Vec<f64> = (0..k).map(|b| says[i][b] - says[j][b]).collect();
+                        let m = d.iter().sum::<f64>() / k as f64;
+                        sums[i * n + j] += d.iter().map(|x| (x - m).powi(2)).sum::<f64>() / 2.
+                    }
+                }
+            }
+        }
+        race.lock(&root)
+    }
+    out
+}
 /// TDLeaf(lambda) on the leaves the player actually steered toward.
 pub fn train(net: &Net, pace: &AtomicU32, seed: u64, locks: u64, width: usize, chance: usize, rate: f32, lambda: f32) -> Tally {
     const SPAN: usize = 12;

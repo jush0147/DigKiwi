@@ -7,7 +7,8 @@
 //! exit_value aim START lambda NET=LOG..   (writes LOG.aim: what a second part on top of the tables of START should say)
 //! exit_value miss lambda NET=LOG.. (error of the NET that made the LOG, then of NET2, on the last twentieth, NET2 from OTHER)
 //! exit_value measure NET|flux width chance locks_per_thread seed
-use blockfish::ai::exit::{limit, log, measure, targets, train, Kind, Net, Rec, Tally};
+//! exit_value disagree NET width locks_per_thread seed NET NET..   (squared disagreement on the last boards of a search)
+use blockfish::ai::exit::{disagree, limit, log, measure, targets, train, Kind, Net, Rec, Tally};
 use std::{sync::atomic::{AtomicU32, Ordering::Relaxed}, time::Instant};
 
 const THREADS: u64 = 4;
@@ -28,6 +29,21 @@ fn main() {
         _ => Kind::Small,
     };
     let clean = std::env::var("CLEAN").is_ok();
+    if a[0] == "disagree" {
+        let (net, nets) = (&Net::open(&a[1]), &a[5..].iter().map(|x| Net::open(x)).collect::<Vec<_>>());
+        let ts: Vec<_> = std::thread::scope(|s| {
+            let hs: Vec<_> = (0..THREADS).map(|k| s.spawn({ let (w, m, sd) = (n(2) as usize, n(3) as u64, n(4) as u64); move || disagree(net, nets, (sd << 32 | k).wrapping_mul(0x9fb21c651e98df25), m, w) })).collect();
+            hs.into_iter().map(|h| h.join().unwrap()).collect()
+        });
+        for (g, name) in ["all last boards", "eight best"].into_iter().enumerate() {
+            let boards: u64 = ts.iter().map(|t| t[g].0).sum();
+            println!("{name}: {boards} boards");
+            for i in 0..nets.len() {
+                println!("{}", (0..nets.len()).map(|j| format!("{:.5}", ts.iter().map(|t| t[g].1[i * nets.len() + j]).sum::<f64>() / boards as f64)).collect::<Vec<_>>().join(" "))
+            }
+        }
+        return;
+    }
     if a[0] == "log" {
         let net = &Net::open(&a[2]);
         let recs: Vec<Vec<Rec>> = std::thread::scope(|s| {
