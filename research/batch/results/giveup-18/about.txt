@@ -1,0 +1,7 @@
+commit 6ab34f14bde9c628bee70de74acb7c707fe79f9d
+build cargo build --locked --release -p blockfish --features convert-study,block-stacker --example give_up
+run "$BIN/give_up" 2700 150 4 159 161 167 170 172 175 < research/give_up/test-seeds.txt > "$OUT/games.csv"; test $(wc -l < "$OUT/games.csv") = 150
+seconds 1486
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
