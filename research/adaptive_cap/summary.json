@@ -1,0 +1,135 @@
+{
+  "latency_16": {
+    "arms": {
+      "fixed_48": {
+        "locks": 2932,
+        "mean_worlds": 51.31,
+        "mean_ms": 106.19,
+        "pps": 9.417,
+        "p50_ms": 97.94,
+        "p95_ms": 224.79,
+        "p99_ms": 316.75,
+        "max_ms": 433.82,
+        "gt_250ms": 123,
+        "gt_250ms_pct": 4.2
+      },
+      "adapt_48": {
+        "locks": 2929,
+        "mean_worlds": 26.24,
+        "mean_ms": 61.33,
+        "pps": 16.304,
+        "p50_ms": 35.99,
+        "p95_ms": 222.89,
+        "p99_ms": 294.94,
+        "max_ms": 480.45,
+        "gt_250ms": 104,
+        "gt_250ms_pct": 3.55
+      },
+      "adapt_96": {
+        "locks": 2942,
+        "mean_worlds": 30.55,
+        "mean_ms": 71.46,
+        "pps": 13.993,
+        "p50_ms": 36.53,
+        "p95_ms": 249.71,
+        "p99_ms": 311.05,
+        "max_ms": 433.78,
+        "gt_250ms": 146,
+        "gt_250ms_pct": 4.96
+      }
+    },
+    "comparisons": {
+      "adapt_48_vs_fixed_48": {
+        "ms_diff_mean": -44.87,
+        "ms_diff_ci95": [
+          -47.83,
+          -42.27
+        ],
+        "pct_diff_mean": -42.14,
+        "pct_diff_ci95": [
+          -44.14,
+          -40.27
+        ]
+      },
+      "adapt_96_vs_fixed_48": {
+        "ms_diff_mean": -34.82,
+        "ms_diff_ci95": [
+          -37.74,
+          -31.48
+        ],
+        "pct_diff_mean": -32.71,
+        "pct_diff_ci95": [
+          -35.14,
+          -29.79
+        ]
+      }
+    }
+  },
+  "strength_64": {
+    "n_seeds": 64,
+    "arms": {
+      "fixed_48": {
+        "games": 64,
+        "topouts": 0,
+        "mean": 183.1094,
+        "sd": 5.1674,
+        "min": 173,
+        "le_175": 5
+      },
+      "adapt_48": {
+        "games": 64,
+        "topouts": 0,
+        "mean": 182.9375,
+        "sd": 5.3449,
+        "min": 173,
+        "le_175": 6
+      },
+      "adapt_96": {
+        "games": 64,
+        "topouts": 0,
+        "mean": 182.9219,
+        "sd": 4.5086,
+        "min": 173,
+        "le_175": 3
+      }
+    },
+    "contrasts": {
+      "adapt_48 - fixed_48": {
+        "mean": -0.1719,
+        "sd": 2.2994,
+        "se": 0.2874,
+        "ci95": [
+          -0.7188,
+          0.4062
+        ],
+        "neg_wins": 10,
+        "ties": 47,
+        "pos_losses": 7
+      },
+      "adapt_96 - fixed_48": {
+        "mean": -0.1875,
+        "sd": 5.2459,
+        "se": 0.6557,
+        "ci95": [
+          -1.4844,
+          1.0938
+        ],
+        "neg_wins": 25,
+        "ties": 15,
+        "pos_losses": 24
+      },
+      "adapt_96 - adapt_48": {
+        "mean": -0.0156,
+        "sd": 5.0912,
+        "se": 0.6364,
+        "ci95": [
+          -1.2656,
+          1.2031
+        ],
+        "neg_wins": 22,
+        "ties": 17,
+        "pos_losses": 25
+      }
+    }
+  }
+}
