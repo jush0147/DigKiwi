@@ -19,6 +19,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if opt.leaf {
         engine.learn()
     }
+    if let Some(cap) = opt.adaptive_cap {
+        engine.adaptive(cap, opt.adaptive_z, opt.adaptive_tol);
+    }
     let mut remaining = 100;
     let mut locked = 0;
     let status = loop {
@@ -52,6 +55,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "{}",
                 json!({
                     "observation": obs, "decision": decision, "wall_us": elapsed,
+                    "worlds": engine.last_worlds(),
                     "deadline": st.deadline(), "spawned": st.garbage_spawned(),
                     "mask": obs.bag_mask()?, "upper_161": (Bound { target: 161 }).supply_upper(&obs)?
                 })

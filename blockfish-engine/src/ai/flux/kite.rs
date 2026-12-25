@@ -249,6 +249,8 @@ pub struct Pilot {
     pub(crate) allocation: [i32; 8],
     #[cfg(feature = "pivotal-audit")]
     pub(crate) alternative: Option<Vec<Input>>,
+    adaptive: Option<(usize, i32, i32)>,
+    pub(crate) last_worlds: usize,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -263,6 +265,8 @@ impl Pilot {
             allocation: [0; 8],
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
+            adaptive: None,
+            last_worlds: 0,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -271,6 +275,9 @@ impl Pilot {
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
         self.crew = (1..threads).map(|_| Scratch::new()).collect();
+    }
+    pub(crate) fn adaptive(&mut self, cap: usize, z_milli: i32, tol_milli: i32) {
+        self.adaptive = Some((cap, z_milli, tol_milli));
     }
     /// Adds the learned correction of study #113: tables for every board, a network for final boards.
     pub(crate) fn learn(&mut self) {
@@ -437,6 +444,12 @@ impl Pilot {
         if target {
             horizon = left
         }
+        if let Some((cap, _, _)) = self.adaptive {
+            if rem > 12 && !target {
+                worlds = cap.max(12);
+            }
+        }
+        self.last_worlds = 0;
 
         // Every prefix placement can be made without knowing another
         // piece or a hidden hole. The residual hand stays available.
@@ -689,7 +702,39 @@ impl Pilot {
                     start = worlds
                 }
             }
-            outcomes.extend(spread(&mut self.work, &mut self.crew, &dealt[start..], search));
+            if let Some((_cap, z_milli, tol_milli)) = self.adaptive {
+                if rem > 12 && !target && !tilted_world {
+                    const STEP: usize = 12;
+                    while start < dealt.len() {
+                        let end = (start + STEP).min(dealt.len());
+                        outcomes.extend(spread(
+                            &mut self.work,
+                            &mut self.crew,
+                            &dealt[start..end],
+                            search,
+                        ));
+                        start = end;
+                        if start < dealt.len()
+                            && adaptive_can_stop(
+                                &outcomes,
+                                &prefix,
+                                available,
+                                MARGIN,
+                                PRIOR,
+                                z_milli,
+                                tol_milli,
+                            )
+                        {
+                            break;
+                        }
+                    }
+                } else {
+                    outcomes.extend(spread(&mut self.work, &mut self.crew, &dealt[start..], search));
+                }
+            } else {
+                outcomes.extend(spread(&mut self.work, &mut self.crew, &dealt[start..], search));
+            }
+            self.last_worlds = outcomes.len();
             for other in &mut self.crew {
                 self.work.nodes += std::mem::take(&mut other.nodes)
             }
@@ -907,4 +952,110 @@ impl Pilot {
         }
         101. - rem as f64 - cost as f64 / 1000. - 0.53 * (q.len() as f64 - 7.)
     }
+}
+
+/// Deterministic paired-SE early-stopping test over `outcomes[0..k]`.
+/// Returns true iff every active challenger is separated from the current leader by
+/// `mean_diff + tol > z * SE_paired` (all in milli-rows).
+fn adaptive_can_stop(
+    outcomes: &[(i32, Vec<(i32, u128)>)],
+    prefix: &[Item],
+    available: u128,
+    margin: i32,
+    prior: i64,
+    z_milli: i32,
+    tol_milli: i32,
+) -> bool {
+    let k = outcomes.len();
+    if k < 4 {
+        return false;
+    }
+    let mut active = Vec::with_capacity(available.count_ones() as usize);
+    let mut rem_bits = available;
+    while rem_bits != 0 {
+        let idx = rem_bits.trailing_zeros() as usize;
+        rem_bits &= rem_bits - 1;
+        active.push(idx);
+    }
+    let m = active.len();
+    if m <= 1 {
+        return true;
+    }
+    let mut pos = [usize::MAX; 128];
+    for (a, &idx) in active.iter().enumerate() {
+        pos[idx] = a;
+    }
+    // Precompute exact prefix prior term (milli-rows per world: prior/100 * bonus).
+    let mut prior_term = vec![0.0f64; m];
+    let mut seen_p = 0u128;
+    let p0 = prefix[0].cost;
+    for x in prefix {
+        let mut fresh = x.roots & !seen_p;
+        while fresh != 0 {
+            let idx = fresh.trailing_zeros() as usize;
+            fresh &= fresh - 1;
+            let a = pos[idx];
+            if a < m {
+                let bonus = (margin - (x.cost - p0)).max(0) as f64;
+                prior_term[a] = (prior as f64 / 100.0) * bonus;
+            }
+        }
+        seen_p |= x.roots;
+    }
+
+    // Build per-world credit matrix [w * m + a] in 0..=MARGIN.
+    let mut credits = vec![0i32; k * m];
+    let mut sums = vec![0i64; m];
+    for (w, (top, moves)) in outcomes.iter().enumerate() {
+        let row = &mut credits[w * m..(w + 1) * m];
+        let mut seen = 0u128;
+        for &(cost, roots) in moves {
+            let credit = margin - (cost - *top);
+            let mut fresh = roots & !seen;
+            while fresh != 0 {
+                let idx = fresh.trailing_zeros() as usize;
+                fresh &= fresh - 1;
+                let a = pos[idx];
+                if a < m {
+                    row[a] = credit;
+                    sums[a] += credit as i64;
+                }
+            }
+            seen |= roots;
+        }
+    }
+
+    let kf = k as f64;
+    let mut best_a = 0usize;
+    let mut best_mean = f64::NEG_INFINITY;
+    let mut means = vec![0.0f64; m];
+    for a in 0..m {
+        let mean = sums[a] as f64 / kf + prior_term[a];
+        means[a] = mean;
+        if mean > best_mean {
+            best_mean = mean;
+            best_a = a;
+        }
+    }
+
+    let z = z_milli as f64 / 1000.0;
+    let tol = tol_milli as f64;
+    let inv_k_km1 = 1.0 / (kf * (kf - 1.0));
+    for a in 0..m {
+        if a == best_a {
+            continue;
+        }
+        let diff_mean = best_mean - means[a];
+        let bar_d = (sums[best_a] - sums[a]) as f64 / kf;
+        let mut ss = 0.0f64;
+        for w in 0..k {
+            let d = (credits[w * m + best_a] - credits[w * m + a]) as f64 - bar_d;
+            ss += d * d;
+        }
+        let se = (ss * inv_k_km1).sqrt();
+        if diff_mean + tol <= z * se {
+            return false;
+        }
+    }
+    true
 }

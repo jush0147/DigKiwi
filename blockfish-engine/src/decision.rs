@@ -363,6 +363,20 @@ impl Engine {
         }
     }
 
+    /// Enables paired-SE adaptive early-stopping of sampled futures in midgame (`rem > 12`).
+    /// Searches in batches of 12 worlds up to `cap`, stopping once every challenger is separated
+    /// from the leader by more than `z_milli / 1000 * SE - tol_milli` milli-rows.
+    pub fn adaptive(&mut self, cap: usize, z_milli: i32, tol_milli: i32) {
+        if let Some(p) = &mut self.pilot {
+            p.adaptive(cap, z_milli, tol_milli)
+        }
+    }
+
+    /// Number of sampled futures evaluated on the most recent lock (diagnostics only).
+    pub fn last_worlds(&self) -> usize {
+        self.pilot.as_ref().map_or(0, |p| p.last_worlds)
+    }
+
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
     pub fn allocation(&self) -> [i32; 8] {

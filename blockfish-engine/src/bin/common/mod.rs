@@ -8,6 +8,10 @@ pub struct Options {
     pub threads: usize,
     /// Score boards with the learned correction.
     pub leaf: bool,
+    /// Optional paired-SE adaptive world cap (batches of 12, midgame rem > 12).
+    pub adaptive_cap: Option<usize>,
+    pub adaptive_z: i32,
+    pub adaptive_tol: i32,
     pub bound: Option<Bound>,
     pub seed: Option<u64>,
     pub uniform: bool,
@@ -22,6 +26,9 @@ impl Default for Options {
             samples: 1,
             threads: 1,
             leaf: false,
+            adaptive_cap: None,
+            adaptive_z: 2000,
+            adaptive_tol: 30,
             bound: None,
             seed: None,
             uniform: false,
@@ -51,6 +58,31 @@ impl Options {
                     }
                 }
                 "--leaf" => opt.leaf = true,
+                "--adaptive" => {
+                    let cap: usize = args
+                        .next()
+                        .ok_or("missing adaptive cap")?
+                        .parse()
+                        .map_err(|_| "invalid adaptive cap")?;
+                    if cap < 12 {
+                        return Err("adaptive cap must be >= 12");
+                    }
+                    opt.adaptive_cap = Some(cap);
+                }
+                "--z" => {
+                    opt.adaptive_z = args
+                        .next()
+                        .ok_or("missing z")?
+                        .parse()
+                        .map_err(|_| "invalid z")?;
+                }
+                "--tol" => {
+                    opt.adaptive_tol = args
+                        .next()
+                        .ok_or("missing tol")?
+                        .parse()
+                        .map_err(|_| "invalid tol")?;
+                }
                 "--bound" => {
                     let target = args
                         .next()
