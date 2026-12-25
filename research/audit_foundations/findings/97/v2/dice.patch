@@ -1,0 +1,83 @@
+diff --git a/blockfish-engine/Cargo.toml b/blockfish-engine/Cargo.toml
+index c3348050..8f3ffef8 100644
+--- a/blockfish-engine/Cargo.toml
++++ b/blockfish-engine/Cargo.toml
+@@ -287,3 +287,7 @@ required-features = ["pivotal-audit"]
+ [[example]]
+ name = "paired_eval_4p"
+ required-features = ["pivotal-study", "block-stacker", "zero-profile"]
++
++[[example]]
++name = "dice"
++required-features = ["block-stacker", "convert-study"]
+diff --git a/blockfish-engine/examples/dice.rs b/blockfish-engine/examples/dice.rs
+new file mode 100644
+index 00000000..f8d5b08b
+--- /dev/null
++++ b/blockfish-engine/examples/dice.rs
+@@ -0,0 +1,42 @@
++//! dice < seeds   100L games of V2 Wide 48 Net, one thread. Prints seed,locks. SALT changes the player's dice.
++use block_stacker::{Config, Ruleset, Stacker};
++use blockfish::{
++    decision::{Decision, Engine, Observation, Strategy},
++    Input, StackerExt,
++};
++use std::{convert::TryInto, io::BufRead, rc::Rc};
++
++fn observe(st: &Stacker, dug: u16, locked: usize) -> Observation {
++    let mut rows = [0u16; 20];
++    for ((i, j), _) in st.matrix() {
++        rows[i as usize] |= 1 << j;
++    }
++    Observation {
++        current: st.current_piece_type().unwrap(),
++        next: st.next().try_into().unwrap(),
++        hold: st.held(),
++        garbage_rows: st.garbage_rows() as u16,
++        remaining: 100 - dug,
++        locked: locked as u16,
++        rows,
++    }
++}
++fn main() {
++    let mut e = Engine::new(Strategy::WideV2).unwrap();
++    e.learn();
++    e.sample(4, 1);
++    for seed in std::io::stdin().lock().lines() {
++        let seed: u64 = seed.unwrap().trim().parse().unwrap();
++        let mut st = Stacker::new(Rc::new(Ruleset::jstris_180()), Config::jstris_100l(Some(seed)));
++        let (mut dug, mut locks) = (0, 0);
++        while dug < 100 && !st.is_top_out() {
++            let Decision::Play { inputs, .. } = e.decide(&observe(&st, dug, locks), None).unwrap() else { break };
++            let mut keys = inputs;
++            assert_eq!(keys.pop(), Some(Input::HD));
++            st.run(keys);
++            dug += st.hard_drop().1 as u16;
++            locks += 1;
++        }
++        println!("{seed},{}", if dug >= 100 { locks } else { 999 });
++    }
++}
+diff --git a/blockfish-engine/src/ai/flux/kite.rs b/blockfish-engine/src/ai/flux/kite.rs
+index 3b233292..d9843f8a 100644
+--- a/blockfish-engine/src/ai/flux/kite.rs
++++ b/blockfish-engine/src/ai/flux/kite.rs
+@@ -470,7 +470,7 @@ impl Pilot {
+         for x in &prefix {
+             available |= x.roots
+         }
+-        let mut rng = 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (rem as u64);
++        let mut rng = dice() ^ 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (rem as u64);
+         #[cfg(feature = "pivotal-study")]
+         if rem > 18
+             && !prefix.is_empty()
+@@ -852,3 +852,9 @@ impl Pilot {
+         101. - rem as f64 - cost as f64 / 1000. - 0.53 * (q.len() as f64 - 7.)
+     }
+ }
++
++/// Dice study only: XORed into the sampling state, 0 when unset.
++fn dice() -> u64 {
++    static S: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
++    *S.get_or_init(|| std::env::var("SALT").map_or(0, |x| x.parse().unwrap()))
++}

@@ -1,0 +1,4 @@
+100 openings; mean [183.34 183.62 182.72] sd [4.84 4.92 4.57]
+pairs [0.324 0.387 0.289]
+variance that repeats 0.332 [0.178 0.465]
+same count 0.083
