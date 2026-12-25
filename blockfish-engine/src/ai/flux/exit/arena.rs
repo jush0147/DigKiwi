@@ -7,10 +7,23 @@ use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 pub type Rule = fn(&View) -> f32;
 
 mod mahjong;
+mod neon_open16;
+mod neon_open4;
+mod neon_read;
+mod neon_short;
 mod opus_a;
 mod plain;
 /// Every formula by name. Add a file to `arena/` and a line here.
-pub const ALL: &[(&str, Rule)] = &[("zero", plain::zero), ("plain", plain::plain), ("mahjong", mahjong::mahjong), ("opus_a", opus_a::opus_a)];
+pub const ALL: &[(&str, Rule)] = &[
+    ("zero", plain::zero),
+    ("plain", plain::plain),
+    ("mahjong", mahjong::mahjong),
+    ("opus_a", opus_a::opus_a),
+    ("neon_short", neon_short::neon_short),
+    ("neon_read", neon_read::neon_read),
+    ("neon_open4", neon_open4::neon_open4),
+    ("neon_open16", neon_open16::neon_open16),
+];
 
 /// Constants under trial, NaN for those that a formula takes as written.
 pub static TRIAL: [AtomicU32; 1024] = [const { AtomicU32::new(u32::MAX) }; 1024];

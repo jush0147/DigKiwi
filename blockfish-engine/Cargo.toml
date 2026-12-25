@@ -323,6 +323,10 @@ name = "arena"
 required-features = ["exit-study"]
 
 [[example]]
+name = "train_open"
+required-features = ["exit-study"]
+
+[[example]]
 name = "exit_tail"
 required-features = ["exit-study"]
 
