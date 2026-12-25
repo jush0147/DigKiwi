@@ -353,6 +353,31 @@ test('invalid actions and uncertified stops never send a key', async () => {
     assert(!io.events.some((e) => e.type === 'input'))
   }
 })
+test('giving up keeps a real 159-lock game, leaves a real 195-lock game early and needs the option', async () => {
+  const log = readFileSync(new URL('./evidence/field-100l.jsonl', import.meta.url), 'utf8')
+    .trim().split('\n').map(JSON.parse)
+  const slow = log.filter((e) => e.event === 'request').map((e) => ({ observation: e.observation }))
+  const moves = log.filter((e) => e.event === 'decision').map((e) => e.decision)
+  const run = async (trace, decisions, opts) => {
+    const asked = [], io = fixture('', trace)
+    const bot = { decide: async (o) => (asked.push(o.locked), decisions[o.locked]), stop() {} }
+    return { io, asked, result: await race(io, bot, draw(trace[0].observation), { pps: 4, ...opts }) }
+  }
+  const fast = await run(turns, turns.map((t) => t.decision), { bound: 161, giveUp: true })
+  assert.equal(fast.asked.length, 159)
+  assert.notEqual(fast.result.status, 'bound')
+  const { io, asked, result } = await run(slow, moves, { bound: 161, giveUp: true })
+  assert.equal(result.status, 'bound')
+  assert.equal(result.locked % 7, 0)
+  assert(result.locked >= 28 && result.locked < 70 && 100 - result.remaining < result.slow)
+  assert.equal(result.upper, undefined)
+  // The player is not asked again, and no key follows the last confirmed lock.
+  assert.equal(asked.length, result.locked)
+  assert.equal(io.events.findLast((e) => e.type === 'decision').decision.slow, result.slow)
+  assert(io.events.findLastIndex((e) => e.type === 'input') < io.events.findLastIndex((e) => e.type === 'request'))
+  const off = await run(slow.slice(0, result.locked + 2), moves, { bound: 161 }).catch((e) => e)
+  assert(off instanceof Error, 'without the option the game goes on past that lock')
+})
 test('Bound via native process, no restart', async () => {
   const bot = engine('flux', 1),
     io = fixture()

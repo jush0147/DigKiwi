@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { runSeries, shouldRestart } from './series.mjs'
+import { givesUp, runSeries, shouldRestart, tooSlow } from './series.mjs'
 import { launchArgs } from './desk.mjs'
 import { sameFootprintRotation } from './keyboard.mjs'
 import { RestartTransition } from './transition.mjs'
@@ -92,6 +92,45 @@ test('a Combo restart must match the attempt target and its remaining budget', (
   for (const bound of [null, 158, 166]) assert(!shouldRestart({ ...opts, bound }))
   for (const change of [{ locked: 120 }, { upper: 40 }, { upper: 38 }, { combo: {} }])
     assert(!shouldRestart({ ...opts, result: { ...result, ...change } }))
+})
+
+test('giving up early needs its own option, a series, the fitted player and a covered target', () => {
+  const net = { ...settings, strategy: 'wide_v2_48_net', attempts: 'goal', bound: 161 }
+  assert(!launchArgs(net).includes('--give-up'))
+  assert(launchArgs({ ...net, giveUp: true }).includes('--give-up'))
+  for (const change of [
+    { attempts: 1 }, { bound: null }, { bound: 155 }, { bound: 181 }, { strategy: 'wide_v2' }, { giveUp: 1 },
+  ])
+    assert.throws(() => launchArgs({ ...net, giveUp: true, ...change }))
+  assert(givesUp('wide_v2_48_net', 156) && givesUp('wide_v2_48_net', 180) && !givesUp('flux', 161))
+})
+test('the pace table grows with the lock, falls with the target and only speaks at its own locks', () => {
+  const need = (target, locked) => tooSlow(target, { locked, remaining: 100 })
+  for (let target = 156; target <= 180; target++) {
+    for (let locked = 0; locked <= 160; locked++) {
+      const rows = need(target, locked)
+      assert.equal(rows !== null, locked >= 28 && locked <= 154 && locked % 7 === 0, target + ' ' + locked)
+      if (rows === null) continue
+      assert(Number.isInteger(rows) && rows > 0 && rows < locked && rows < 100)
+      if (locked > 28) assert(rows > need(target, locked - 7))
+      if (target > 156) assert(rows <= need(target - 1, locked))
+      assert.equal(tooSlow(target, { locked, remaining: 100 - rows }), null)
+      assert.equal(tooSlow(target, { locked, remaining: 101 - rows }), rows)
+    }
+  }
+})
+test('a slow game restarts only with the option on and the very row count of the table', () => {
+  const slow = tooSlow(161, { locked: 70, remaining: 90 })
+  const opts = {
+    attempts: 3, index: 1, bound: 161, giveUp: true, result: { status: 'bound', locked: 70, remaining: 90, slow },
+  }
+  assert(shouldRestart(opts))
+  assert(!shouldRestart({ ...opts, giveUp: false }))
+  assert(!shouldRestart({ ...opts, index: 3 }))
+  for (const change of [{ slow: slow + 1 }, { slow: null }, { locked: 71 }, { remaining: 100 - slow }])
+    assert(!shouldRestart({ ...opts, result: { ...opts.result, ...change } }))
+  // The proof still works next to it.
+  assert(shouldRestart({ ...opts, result: { ...loss, locked: 140 } }))
 })
 
 test('early Bound, topout, ordinary finish and recoverable failures continue, target stops', () => {

@@ -6,7 +6,7 @@ import { configuration, dataDir, logDir, replayUrl, sessionName, validAccount, o
 import { binary } from './engine.mjs'
 import { createHash, randomUUID } from 'node:crypto'
 import { checkOnly, profileUrl } from './profile.mjs'
-import { policy } from './series.mjs'
+import { givesUp, policy } from './series.mjs'
 import { archive } from './stats.mjs'
 import { resultTime } from './transition.mjs'
 import { defaults, preferences } from './preferences.mjs'
@@ -14,7 +14,8 @@ import { defaults, preferences } from './preferences.mjs'
 export function launchArgs(input) {
   assert(input?.confirmed === true, '請由控制台啟動挑戰。')
   const { strategy, pps, bound } = configuration(input)
-  const { attempts, minutes, target, rate, finishRate, reloadOnce } = policy(input)
+  const { attempts, minutes, target, rate, finishRate, reloadOnce, giveUp } = policy(input)
+  assert(!giveUp || givesUp(strategy, bound), '提早放棄目前只支援 V2 Wide 48 Net。')
   return [
     ...(attempts === 1 ? ['--one-confirmed-game'] : ['--attempts', String(attempts)]),
     '--strategy',
@@ -27,6 +28,7 @@ export function launchArgs(input) {
     ...(rate === 6 ? [] : ['--rate', String(rate)]),
     ...(finishRate === 6 ? [] : ['--finish-rate', String(finishRate)]),
     ...(reloadOnce ? ['--reload-once'] : []),
+    ...(giveUp ? ['--give-up'] : []),
   ]
 }
 function readAccount(dir) {
@@ -162,6 +164,7 @@ export function summarize(file, id) {
           ? e.status
           : 'interrupted'
         if (s.status === 'bound' && e.combo) s.combo = true
+        if (s.status === 'bound' && e.slow !== undefined) s.slow = true
         if (e.reason) s.reason = String(e.reason).slice(0, 160)
         if (e.elapsed_ms > 0) s.playMs = e.elapsed_ms
         if (
@@ -384,7 +387,7 @@ export function turnDetails(file) {
         break
       case 'game':
         if (row.status === 'finish') t.outcome = '完賽'
-        else if (row.status === 'bound') t.outcome = row.combo ? 'Combo 停損' : '非 O 供應不足'
+        else if (row.status === 'bound') t.outcome = row.slow !== undefined ? '進度太慢，提早放棄' : row.combo ? 'Combo 停損' : '非 O 供應不足'
         else t.outcome = row.status
         if (row.reason) t.reason = row.reason
         break

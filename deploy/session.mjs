@@ -4,7 +4,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { History, exact, rules, startObservation, publicBoard, tbpMove } from './protocol.mjs'
 import { afterHold, plan, predict } from './physics.mjs'
 import { Pace } from './safety.mjs'
-import { validBoundStop } from './series.mjs'
+import { tooSlow, validBoundStop } from './series.mjs'
 
 // One session per process. No input may be queued behind an outstanding decision.
 // This is the consumer of a proposed host interface, not a Jstris network client.
@@ -24,11 +24,12 @@ export class Session {
   }
   constructor(
     bot,
-    { pps = 2, bound = null, log = () => {}, clock = performance, wait = sleep, canvas = false } = {},
+    { pps = 2, bound = null, giveUp = false, log = () => {}, clock = performance, wait = sleep, canvas = false } = {},
   ) {
     this.#rules = canvas ? { ...rules, account: 'verified-hidden-profile' } : rules
     this.bot = bot
     this.bound = bound
+    this.giveUp = giveUp
     this.log = log
     this.clock = clock
     this.wait = wait
@@ -101,6 +102,12 @@ export class Session {
         assert(m.turn === o.locked, 'stale request')
         const t = this.clock.now()
         this.log('request', { observation: o })
+        const slow = this.giveUp ? tooSlow(this.bound, o) : null
+        if (slow !== null) {
+          this.log('decision', { turn: m.turn, decision_ms: 0, decision: { action: 'stop', slow } })
+          this.close('bound')
+          return { type: 'suggestion', turn: m.turn, moves: [], reason: 'bound', slow }
+        }
         const d = await this.bot.decide(o, 10000)
         this.#abort.signal.throwIfAborted()
         const decision_ms = this.clock.now() - t

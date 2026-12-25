@@ -56,7 +56,7 @@ test('thresholds are inclusive, strategy histories independent, unconfirmed game
     runMs: 60000,
   }))
   for (const status of ['topout', 'bound', 'operation', 'awaiting_replay', 'stop'])
-    rows.push({ ...rows[0], locked: 100, cleared: 57, status })
+    rows.push({ ...rows[0], locked: 100, cleared: 57, status, slow: status === 'bound' })
   rows.push({ ...rows[0], status: 'preflight', entered: false })
   const { all, wide, pivot } = statistics(rows)
   assert.deepEqual(Object.values(all.hits), [1, 2, 3, 4])

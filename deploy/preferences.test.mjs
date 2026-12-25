@@ -16,6 +16,10 @@ test('settings reject invalid values and never persist launch authority or accou
     { attempts: 1 }, { restartRate: 13 }, { finishRate: 0 }, { minutes: -1 }]) {
     assert.throws(() => preferences(dir, { ...defaults, ...change }))
   }
+  // Settings from before the give-up option are kept, with the option off.
+  const { giveUp, ...old } = { ...defaults, pps: 3.5, limit: 159 }
+  writeFileSync(file, JSON.stringify(old))
+  assert.deepEqual(preferences(dir), { ...old, giveUp: false })
   preferences(dir, { ...defaults, confirmed: true, account: 'offline' })
   assert.deepEqual(JSON.parse(readFileSync(file)), defaults)
 })
@@ -24,7 +28,7 @@ test('launcher remembers edits across restarts without starting a game and persi
   const dir = temp()
   writeFileSync(join(dir, 'account.txt'), 'offline')
   const open = () => launcher({ headless: true, services: { dir, launch: () => assert.fail('game') } })
-  const custom = { strategy: 'convert', pps: 3.65, bound: true, limit: 166, mode: 'time',
+  const custom = { strategy: 'convert', pps: 3.65, bound: true, limit: 166, giveUp: false, mode: 'time',
     attempts: 17, minutes: 42, stopGoal: true, target: 165, reloadOnce: false,
     restartRate: 5, finishRate: 3, frequency: true, scope: 'wide_v2', filter: 'snapshots' }
   for (let i = 0; i < 3; i++) {

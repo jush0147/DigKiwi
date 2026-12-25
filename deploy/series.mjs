@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { setTimeout as sleep } from 'node:timers/promises'
 
 export function seriesOptions(attempts = 1, bound = null) {
@@ -17,9 +18,14 @@ export function policy(input) {
     rate = 6,
     finishRate = 6,
     reloadOnce = false,
+    giveUp = false,
   } = input
   const attempts = seriesOptions(input.attempts, bound)
   assert(typeof reloadOnce === 'boolean' && (!reloadOnce || attempts !== 1), '單局不允許重整。')
+  assert(
+    typeof giveUp === 'boolean' && (!giveUp || (attempts !== 1 && Object.hasOwn(pace.rows, String(bound)))),
+    '提早放棄只用於連跑，Bound 需在 156 至 180 顆。',
+  )
   assert(
     attempts === 'time'
       ? Number.isFinite(minutes) && minutes > 0 && Number.isSafeInteger(Math.ceil(minutes * 60000))
@@ -35,7 +41,15 @@ export function policy(input) {
     Number.isInteger(finishRate) && finishRate >= 1 && finishRate <= 12,
     '完賽頻率應為每小時 1 至 12 局。',
   )
-  return { attempts, bound, minutes, target, rate, finishRate, reloadOnce }
+  return { attempts, bound, minutes, target, rate, finishRate, reloadOnce, giveUp }
+}
+// Optional, off by default: fewest rows to have dug after 28, 35, .. locks for a restart not to pay more.
+// Fitted for one strategy (research/give_up). Unlike Bound, this gives up some games that would have made it.
+const pace = JSON.parse(readFileSync(new URL('give-up.json', import.meta.url), 'utf8'))
+export const givesUp = (strategy, bound) => strategy === pace.strategy && Object.hasOwn(pace.rows, String(bound))
+export function tooSlow(bound, { locked, remaining }) {
+  const rows = pace.rows[bound]?.[(locked - pace.first) / pace.every]
+  return rows !== undefined && 100 - remaining < rows ? rows : null
 }
 // Both stop paths must certify upper < remaining. For Combo the original
 // supply upper is separate, and must agree with the target and the slack gate.
@@ -55,7 +69,7 @@ export function validBoundStop(bound, { locked, remaining }, { upper, combo }) {
 }
 
 export function shouldRestart(input) {
-  const { attempts, bound, target } = policy(input)
+  const { attempts, bound, target, giveUp } = policy(input)
   const { index, result } = input
   assert(Number.isSafeInteger(index) && index > 0)
   if (typeof attempts === 'number' && index >= attempts) return false
@@ -68,6 +82,7 @@ export function shouldRestart(input) {
     )
   if (result?.status === 'topout' || result?.status === 'operation') return true
   if (result?.status !== 'bound' || bound === null) return false
+  if (result.slow !== undefined) return giveUp && tooSlow(bound, result) === result.slow
   return validBoundStop(bound, result, result)
 }
 

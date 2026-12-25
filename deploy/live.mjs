@@ -11,7 +11,7 @@ import { focusGame } from './native.mjs'
 import { race } from './controller.mjs'
 import { binary, defaultStrategy, engine } from './engine.mjs'
 import { reserve } from './safety.mjs'
-import { runSeries, policy } from './series.mjs'
+import { runSeries, policy, givesUp } from './series.mjs'
 import { faultKind } from './recovery.mjs'
 import { reconcile } from './result.mjs'
 import { openLog, closeLog, configuration, dataDir, logDir, replayUrl } from './runtime.mjs'
@@ -44,6 +44,7 @@ export async function runBatch(
       rate: { type: 'string' },
       'finish-rate': { type: 'string' },
       'reload-once': { type: 'boolean' },
+      'give-up': { type: 'boolean' },
       strategy: { type: 'string' },
       pps: { type: 'string', default: '2' },
       bound: { type: 'string' },
@@ -73,7 +74,9 @@ export async function runBatch(
     rate: Number(v.rate ?? 6),
     finishRate: Number(v['finish-rate'] ?? 6),
     reloadOnce: v['reload-once'] ?? false,
+    giveUp: v['give-up'] ?? false,
   })
+  assert(!opts.giveUp || givesUp(strategy, bound), '提早放棄目前只支援 V2 Wide 48 Net。')
   const { attempts } = opts
   assert(!v.attempts || attempts !== 1, 'use --one-confirmed-game for single entry')
   assert(existsSync(binary('sample')), '請先執行 deploy/build.ps1（Linux 為 build.sh）建置畫面取樣器。')
@@ -120,6 +123,7 @@ export async function runBatch(
         reason,
         decision_ms,
         ...(event === 'game' && data.combo ? { combo: true } : {}),
+        ...(event === 'game' && data.slow !== undefined ? { slow: true } : {}),
         replay,
         index,
         attempts,
@@ -298,7 +302,7 @@ export async function runBatch(
       window.replays.remember(await visibleLinks(page))
       log('opening', { remaining: first.remaining, garbage_rows: first.garbage_rows })
       signal.throwIfAborted()
-      let result = await runRace(io, bot, first, { pps, bound })
+      let result = await runRace(io, bot, first, { pps, bound, giveUp: opts.giveUp })
       finished = ['finish', 'awaiting_replay'].includes(result.status)
       if (finished) {
         // Cancel collection without erasing an already verified finish.

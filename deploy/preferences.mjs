@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { defaultStrategy, strategies } from './engine.mjs'
 
 export const defaults = Object.freeze({
-  strategy: defaultStrategy, pps: 4, bound: false, limit: 161,
+  strategy: defaultStrategy, pps: 4, bound: false, limit: 161, giveUp: false,
   mode: 'single', attempts: 5, minutes: 30, stopGoal: false, target: 170,
   reloadOnce: true, restartRate: 6, finishRate: 6, frequency: false,
   scope: 'all', filter: 'all',
@@ -29,7 +29,8 @@ const validators = {
 function checked(data) {
   const clean = {}
   for (const key of Object.keys(defaults)) {
-    const value = data?.[key]
+    // Settings saved before this option existed stay valid.
+    const value = key === 'giveUp' && data && !Object.hasOwn(data, key) ? false : data?.[key]
     if (!(validators[key]?.(value) ?? (typeof value === 'boolean'))) throw Error('無效的控制台設定')
     clean[key] = value
   }
