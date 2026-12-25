@@ -6,124 +6,16 @@
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-00.log\" small.bin+dense.bin 64 375000 7100 | tee \"$OUT/log.txt\""
  },
  {
-  "name": "teacher64-1",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-01.log\" small.bin+dense.bin 64 375000 7101 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-2",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-02.log\" small.bin+dense.bin 64 375000 7102 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-3",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-03.log\" small.bin+dense.bin 64 375000 7103 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-4",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-04.log\" small.bin+dense.bin 64 375000 7104 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-5",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-05.log\" small.bin+dense.bin 64 375000 7105 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-6",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-06.log\" small.bin+dense.bin 64 375000 7106 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-7",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-07.log\" small.bin+dense.bin 64 375000 7107 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-8",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-08.log\" small.bin+dense.bin 64 375000 7108 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-9",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-09.log\" small.bin+dense.bin 64 375000 7109 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-10",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-10.log\" small.bin+dense.bin 64 375000 7110 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-11",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-11.log\" small.bin+dense.bin 64 375000 7111 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-12",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-12.log\" small.bin+dense.bin 64 375000 7112 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-13",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-13.log\" small.bin+dense.bin 64 375000 7113 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-14",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-14.log\" small.bin+dense.bin 64 375000 7114 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-15",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-15.log\" small.bin+dense.bin 64 375000 7115 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-16",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-16.log\" small.bin+dense.bin 64 375000 7116 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-17",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-17.log\" small.bin+dense.bin 64 375000 7117 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-18",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-18.log\" small.bin+dense.bin 64 375000 7118 | tee \"$OUT/log.txt\""
- },
- {
-  "name": "teacher64-19",
-  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-19.log\" small.bin+dense.bin 64 375000 7119 | tee \"$OUT/log.txt\""
- },
- {
   "name": "teacher16-0",
   "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-00.log\" small.bin+dense.bin 16 375000 7000 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "teacher64-1",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-01.log\" small.bin+dense.bin 64 375000 7101 | tee \"$OUT/log.txt\""
  },
  {
   "name": "teacher16-1",
@@ -132,10 +24,22 @@
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-01.log\" small.bin+dense.bin 16 375000 7001 | tee \"$OUT/log.txt\""
  },
  {
+  "name": "teacher64-2",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-02.log\" small.bin+dense.bin 64 375000 7102 | tee \"$OUT/log.txt\""
+ },
+ {
   "name": "teacher16-2",
   "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-02.log\" small.bin+dense.bin 16 375000 7002 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "teacher64-3",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-03.log\" small.bin+dense.bin 64 375000 7103 | tee \"$OUT/log.txt\""
  },
  {
   "name": "teacher16-3",
@@ -144,10 +48,22 @@
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-03.log\" small.bin+dense.bin 16 375000 7003 | tee \"$OUT/log.txt\""
  },
  {
+  "name": "teacher64-4",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-04.log\" small.bin+dense.bin 64 375000 7104 | tee \"$OUT/log.txt\""
+ },
+ {
   "name": "teacher16-4",
   "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-04.log\" small.bin+dense.bin 16 375000 7004 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "teacher64-5",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-05.log\" small.bin+dense.bin 64 375000 7105 | tee \"$OUT/log.txt\""
  },
  {
   "name": "teacher16-5",
@@ -156,10 +72,22 @@
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-05.log\" small.bin+dense.bin 16 375000 7005 | tee \"$OUT/log.txt\""
  },
  {
+  "name": "teacher64-6",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-06.log\" small.bin+dense.bin 64 375000 7106 | tee \"$OUT/log.txt\""
+ },
+ {
   "name": "teacher16-6",
   "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-06.log\" small.bin+dense.bin 16 375000 7006 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "teacher64-7",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-07.log\" small.bin+dense.bin 64 375000 7107 | tee \"$OUT/log.txt\""
  },
  {
   "name": "teacher16-7",
@@ -168,10 +96,22 @@
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-07.log\" small.bin+dense.bin 16 375000 7007 | tee \"$OUT/log.txt\""
  },
  {
+  "name": "teacher64-8",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-08.log\" small.bin+dense.bin 64 375000 7108 | tee \"$OUT/log.txt\""
+ },
+ {
   "name": "teacher16-8",
   "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-08.log\" small.bin+dense.bin 16 375000 7008 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "teacher64-9",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-09.log\" small.bin+dense.bin 64 375000 7109 | tee \"$OUT/log.txt\""
  },
  {
   "name": "teacher16-9",
@@ -180,10 +120,22 @@
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-09.log\" small.bin+dense.bin 16 375000 7009 | tee \"$OUT/log.txt\""
  },
  {
+  "name": "teacher64-10",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-10.log\" small.bin+dense.bin 64 375000 7110 | tee \"$OUT/log.txt\""
+ },
+ {
   "name": "teacher16-10",
   "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-10.log\" small.bin+dense.bin 16 375000 7010 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "teacher64-11",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-11.log\" small.bin+dense.bin 64 375000 7111 | tee \"$OUT/log.txt\""
  },
  {
   "name": "teacher16-11",
@@ -192,10 +144,22 @@
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-11.log\" small.bin+dense.bin 16 375000 7011 | tee \"$OUT/log.txt\""
  },
  {
+  "name": "teacher64-12",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-12.log\" small.bin+dense.bin 64 375000 7112 | tee \"$OUT/log.txt\""
+ },
+ {
   "name": "teacher16-12",
   "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-12.log\" small.bin+dense.bin 16 375000 7012 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "teacher64-13",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-13.log\" small.bin+dense.bin 64 375000 7113 | tee \"$OUT/log.txt\""
  },
  {
   "name": "teacher16-13",
@@ -204,10 +168,22 @@
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-13.log\" small.bin+dense.bin 16 375000 7013 | tee \"$OUT/log.txt\""
  },
  {
+  "name": "teacher64-14",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-14.log\" small.bin+dense.bin 64 375000 7114 | tee \"$OUT/log.txt\""
+ },
+ {
   "name": "teacher16-14",
   "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-14.log\" small.bin+dense.bin 16 375000 7014 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "teacher64-15",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-15.log\" small.bin+dense.bin 64 375000 7115 | tee \"$OUT/log.txt\""
  },
  {
   "name": "teacher16-15",
@@ -216,10 +192,22 @@
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-15.log\" small.bin+dense.bin 16 375000 7015 | tee \"$OUT/log.txt\""
  },
  {
+  "name": "teacher64-16",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-16.log\" small.bin+dense.bin 64 375000 7116 | tee \"$OUT/log.txt\""
+ },
+ {
   "name": "teacher16-16",
   "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-16.log\" small.bin+dense.bin 16 375000 7016 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "teacher64-17",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-17.log\" small.bin+dense.bin 64 375000 7117 | tee \"$OUT/log.txt\""
  },
  {
   "name": "teacher16-17",
@@ -228,10 +216,22 @@
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-17.log\" small.bin+dense.bin 16 375000 7017 | tee \"$OUT/log.txt\""
  },
  {
+  "name": "teacher64-18",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-18.log\" small.bin+dense.bin 64 375000 7118 | tee \"$OUT/log.txt\""
+ },
+ {
   "name": "teacher16-18",
   "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-18.log\" small.bin+dense.bin 16 375000 7018 | tee \"$OUT/log.txt\""
+ },
+ {
+  "name": "teacher64-19",
+  "commit": "589988b9bb9339d6ce5020910f8ef502590a1a41",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 \"$BIN/exit_value\" log \"$DATA/part-19.log\" small.bin+dense.bin 64 375000 7119 | tee \"$OUT/log.txt\""
  },
  {
   "name": "teacher16-19",

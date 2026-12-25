@@ -26,7 +26,8 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 20
+      # Six places stay free, so that a small job such as `collect` of another run never waits for hours.
+      max-parallel: 14
       matrix:
         job: ${{ fromJson(needs.list.outputs.jobs) }}
     name: ${{ matrix.job.name }}

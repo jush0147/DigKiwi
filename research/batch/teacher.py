@@ -4,4 +4,4 @@ R = 'R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz
 def job(w, k):
     return dict(name=f'teacher{w}-{k}', commit=sys.argv[1], build='cargo build --locked --release -p blockfish --features exit-study --example exit_value',
                 run=R + f'CLEAN=1 "$BIN/exit_value" log "$DATA/part-{k:02}.log" small.bin+dense.bin {w} 375000 {(7000 if w == 16 else 7100) + k} | tee "$OUT/log.txt"')
-print(json.dumps([job(w, k) for w in (64, 16) for k in range(20)], indent=1))
+print(json.dumps([job(w, k) for k in range(20) for w in (64, 16)], indent=1))
