@@ -11,11 +11,12 @@ mod opus_a;
 mod opus_b;
 mod opus_c;
 mod opus_d;
+mod opus_e;
 mod opus_mix;
 mod opus_words;
 mod plain;
 /// Every formula by name. Add a file to `arena/` and a line here.
-pub const ALL: &[(&str, Rule)] = &[("zero", plain::zero), ("plain", plain::plain), ("mahjong", mahjong::mahjong), ("opus_a", opus_a::opus_a), ("opus_b", opus_b::opus_b), ("opus_c", opus_c::opus_c), ("opus_d", opus_d::opus_d), ("opus_mix", opus_mix::opus_mix), ("opus_words", opus_words::opus_words), ("opus_short", opus_words::opus_short)];
+pub const ALL: &[(&str, Rule)] = &[("zero", plain::zero), ("plain", plain::plain), ("mahjong", mahjong::mahjong), ("opus_a", opus_a::opus_a), ("opus_b", opus_b::opus_b), ("opus_c", opus_c::opus_c), ("opus_d", opus_d::opus_d), ("opus_e", opus_e::opus_e), ("opus_mix", opus_mix::opus_mix), ("opus_words", opus_words::opus_words), ("opus_short", opus_words::opus_short)];
 
 /// Constants under trial, NaN for those that a formula takes as written.
 pub static TRIAL: [AtomicU32; 1024] = [const { AtomicU32::new(u32::MAX) }; 1024];
@@ -177,6 +178,7 @@ impl Lessons {
                 "opus_b" => Some((opus_b::index as fn(&View, &mut dyn FnMut(usize)), opus_b::N)),
                 "opus_c" => Some((opus_c::index as fn(&View, &mut dyn FnMut(usize)), opus_c::N)),
                 "opus_d" => Some((opus_d::index as fn(&View, &mut dyn FnMut(usize)), opus_d::N)),
+                "opus_e" => Some((opus_e::index as fn(&View, &mut dyn FnMut(usize)), opus_e::N)),
                 _ => None,
             } {
                 let mut line = [n0 as u16; 184];
