@@ -1,0 +1,16 @@
+856 decisions with one piece left in the bag taken out
+5144 decisions, spread of the paid differences between halves 0.423 rows
+all pairs 30864
+   true differences between boards: 0.946 rows
+   network    squared error 0.2262 [0.2182, 0.2353], 0.476 rows, worth 16.5 [15.9, 17.2] pieces per 100 rows; a said row is 1.33 paid; away from the network 0.000
+   opus_d     squared error 0.2590 [0.2506, 0.2684], 0.509 rows, worth 18.9 [18.3, 19.6] pieces per 100 rows; a said row is 1.18 paid; away from the network 0.201
+   opus_e     squared error 0.2627 [0.2542, 0.2720], 0.513 rows, worth 19.2 [18.6, 19.9] pieces per 100 rows; a said row is 1.15 paid; away from the network 0.221
+   opus_words squared error 0.3021 [0.2934, 0.3123], 0.550 rows, worth 22.1 [21.4, 22.8] pieces per 100 rows; a said row is 0.98 paid; away from the network 0.289
+   plain      squared error 0.6229 [0.6020, 0.6447], 0.789 rows, worth 45.5 [43.9, 47.1] pieces per 100 rows; a said row is 0.35 paid; away from the network 0.699
+pairs that the network finds close to its best 27459
+   true differences between boards: 0.924 rows
+   network    squared error 0.2174 [0.2093, 0.2265], 0.466 rows, worth 15.9 [15.3, 16.5] pieces per 100 rows; a said row is 1.33 paid; away from the network 0.000
+   opus_d     squared error 0.2489 [0.2409, 0.2583], 0.499 rows, worth 18.2 [17.6, 18.9] pieces per 100 rows; a said row is 1.16 paid; away from the network 0.199
+   opus_e     squared error 0.2521 [0.2437, 0.2616], 0.502 rows, worth 18.4 [17.8, 19.1] pieces per 100 rows; a said row is 1.13 paid; away from the network 0.218
+   opus_words squared error 0.2908 [0.2821, 0.3012], 0.539 rows, worth 21.2 [20.6, 22.0] pieces per 100 rows; a said row is 0.95 paid; away from the network 0.286
+   plain      squared error 0.6001 [0.5793, 0.6213], 0.775 rows, worth 43.8 [42.3, 45.4] pieces per 100 rows; a said row is 0.35 paid; away from the network 0.692
