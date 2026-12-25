@@ -1,0 +1,15 @@
+3000 games, not finished 0, mean 183.11, at most 159: 0, 161: 0, 167: 3, 170: 8, 172: 30, 175: 151
+target 159: 0 hits, too few; time 31.4 -> 10.5 s
+target 161: 0 hits, too few; time 32.2 -> 10.6 s
+target 167: 3 hits, too few; time 36.1 -> 12.5 s
+target 170, 2 s to start: 8 hits, keeps 6 (75%), a game takes 38.5 -> 12.8 s, left at lock 28; hits per hour x2.25 [1.13, 3.03]
+target 170, 1.5 s to start: 8 hits, keeps 6 (75%), a game takes 38.0 -> 12.6 s, left at lock 28; hits per hour x2.26 [1.14, 3.04]
+target 170, 3 s to start: 8 hits, keeps 6 (75%), a game takes 39.5 -> 13.3 s, left at lock 28; hits per hour x2.23 [1.20, 3.01]
+target 172, 2 s to start: 30 hits, keeps 17 (57%), a game takes 40.0 -> 13.3 s, left at lock 28; hits per hour x1.70 [1.17, 2.20]  -> undecided
+target 172, 1.5 s to start: 30 hits, keeps 17 (57%), a game takes 39.5 -> 13.1 s, left at lock 28; hits per hour x1.70 [1.16, 2.25]
+target 172, 3 s to start: 30 hits, keeps 17 (57%), a game takes 41.0 -> 13.8 s, left at lock 28; hits per hour x1.69 [1.18, 2.20]
+target 175, 2 s to start: 151 hits, keeps 78 (52%), a game takes 41.6 -> 15.1 s, left at lock 28; hits per hour x1.42 [1.21, 1.63]
+target 175, 1.5 s to start: 151 hits, keeps 78 (52%), a game takes 41.1 -> 14.9 s, left at lock 28; hits per hour x1.42 [1.21, 1.63]
+target 175, 3 s to start: 151 hits, keeps 78 (52%), a game takes 42.6 -> 15.6 s, left at lock 28; hits per hour x1.41 [1.20, 1.62]
+record games of the older player within 159: the table keeps 81%
+record games of the older player within 161: the table keeps 68%
