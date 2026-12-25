@@ -1,0 +1,7 @@
+commit e199afe9485b16db3ce3efa64064d1002241d276
+build cargo build --locked --release -p blockfish --features exit-study --example arena
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9000 "$BIN/arena" duels small.bin+dense.bin 22 32 24 > duels.csv || true; wc -l duels.csv; gzip -9nc duels.csv > "$OUT/duels.csv.gz"
+seconds 9001
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
