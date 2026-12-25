@@ -9,6 +9,7 @@
 //!   Seed, pieces known to who walked there, board, cost said and cost paid after everything hidden is dealt anew.
 //! limit NET lucky WIDTH:CHANCE THETA COPIES:EVERY:TRUST_PERCENT SKIP:LOCKS < seeds
 //! limit NET slips WIDTH:CHANCE[:WIDTH:CHANCE of who walks] BOARDS BLOCKS:FUTURES:LOCKS FAN:GAP < seeds
+//! limit NET missed WIDTH:CHANCE BOARDS GAP TRIES:KEEP[:TRIES:KEEP].. GATE:FUTURES:LOCKS < seeds
 //!   What an endless player loses by its next lock, played on by itself. Seed, board, first lock, cost said
 //!   beyond its choice, then per block the rows gained after half of LOCKS and after all of them.
 //! limit NET gauge JUDGE.. < seeds
@@ -27,7 +28,7 @@
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::exit::{
-        limit::{doubts, glimpse, lucky, noise, regions, search, slips, shift, Found, Gauge, Knobs, Tape},
+        limit::{doubts, glimpse, lucky, missed, noise, regions, search, slips, shift, Found, Gauge, Knobs, Tape},
         Net,
     },
     decision::{Decision, Engine, Observation, Strategy},
@@ -155,6 +156,20 @@ fn main() {
         for seed in seeds {
             let x = lucky(&net, seed, (w[0], w[1]), a[3].parse().unwrap(), (n[0], n[1], n[2] as f64 / 100.), (t[0], t[1]));
             println!("{},{},{},{seed},{:.6},{:.6},{:.4},{}", a[2], a[3], a[4], x[0], x[1], x[2], x[3])
+        }
+        return;
+    }
+    if a[1] == "missed" {
+        let f = |i: usize| -> Vec<usize> { a[i].split(':').map(|x| x.parse().unwrap()).collect() };
+        let (w, n, last) = (f(2), f(5), f(6));
+        let rounds: Vec<(usize, usize)> = n.chunks(2).map(|x| (x[0], x[1])).collect();
+        for seed in seeds {
+            missed(&net, seed, (w[0], w[1]), a[3].parse().unwrap(), a[4].parse().unwrap(), &rounds, (last[0], last[1], last[2]), |board, all, far, rows| {
+                for (i, (said, first, x)) in rows.iter().enumerate() {
+                    let part = |k: usize| x.iter().map(|x| format!("{:.3}", x[k])).collect::<Vec<_>>().join(" ");
+                    println!("{seed},{board},{all},{far},{i},{said:.4},{first:.4},{},{}", part(0), part(1))
+                }
+            })
         }
         return;
     }

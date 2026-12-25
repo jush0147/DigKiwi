@@ -1,0 +1,12 @@
+far: a hidden lock ahead by 0 rows on 0% of the boards: measured 0.03%, true 0.02%
+far: a hidden lock ahead by 0.1 rows on 5% of the boards: measured 0.79%, true 0.92%
+far: a hidden lock ahead by 0.3 rows on 5% of the boards: measured 2.49%, true 2.54%
+far: a hidden lock ahead by 0.1 rows on 10% of the boards: measured 1.51%, true 1.86%
+far: a hidden lock ahead by 0.3 rows on 10% of the boards: measured 5.97%, true 6.08%
+far: a hidden lock ahead by 0.3 rows on 20% of the boards: measured 10.54%, true 10.59%
+all: a hidden lock ahead by 0 rows on 0% of the boards: measured 19.80%, true 19.97%
+all: a hidden lock ahead by 0.1 rows on 5% of the boards: measured 20.42%, true 20.74%
+all: a hidden lock ahead by 0.3 rows on 5% of the boards: measured 21.85%, true 22.25%
+all: a hidden lock ahead by 0.1 rows on 10% of the boards: measured 20.73%, true 21.15%
+all: a hidden lock ahead by 0.3 rows on 10% of the boards: measured 22.99%, true 23.11%
+all: a hidden lock ahead by 0.3 rows on 20% of the boards: measured 28.42%, true 28.59%

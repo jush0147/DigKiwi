@@ -1115,6 +1115,51 @@ impl Race {
     }
 }
 impl Race {
+    /// Rows gained through one future by each of these first locks if the player goes on by itself: after a half and
+    /// after all of `locks` more locks, less what the board then costs.
+    fn play_on(&self, firsts: &[Root], p: &mut Planner, net: &Net, s: u64, locks: usize) -> Vec<[f64; 2]> {
+        const PACE: f32 = 0.535;
+        // Once two first locks have led to the same board, the rest is the same.
+        let mut paths: Vec<(Vec<((u64, u8, i32, usize), f64)>, [f64; 2])> = vec![];
+        for r in firsts {
+            let mut sim = Race { rng: s, hole_rng: Some(!s), ..self.clone() };
+            let (mut got, mut end, mut path) = (0f64, [f64::NAN; 2], vec![]);
+            let mut next = Some(*r);
+            for i in 0..=locks {
+                let r = next.unwrap();
+                got += r.dig as u8 as f64;
+                sim.lock(&r);
+                let here = (sim.cap, sim.q[0], got as i32, sim.holes.len());
+                if let Some((old, e)) = paths.iter().find(|x| x.0.get(i).map_or(false, |x| x.0 == here)) {
+                    path.extend_from_slice(&old[i..]);
+                    for k in 0..2 {
+                        if end[k].is_nan() {
+                            end[k] = e[k]
+                        }
+                    }
+                    break;
+                }
+                path.push((here, got));
+                let Some((cost, r, _)) = sim.plan(p, net, PACE) else {
+                    for x in &mut end {
+                        if x.is_nan() {
+                            *x = got - 20.
+                        }
+                    }
+                    break;
+                };
+                if i == locks / 2 {
+                    end[0] = got - cost as f64
+                }
+                if i == locks {
+                    end[1] = got - cost as f64
+                }
+                next = Some(r)
+            }
+            paths.push((path, end))
+        }
+        paths.into_iter().map(|x| x.1).collect()
+    }
     /// The same race after a first lock, before anything new is shown.
     fn past(&self, r: &Root) -> Self {
         let mut x = self.clone();
@@ -1219,48 +1264,10 @@ pub fn slips(net: &Net, seed: u64, (width, chance): (usize, usize), walker: (usi
             // With nothing to compare there is nothing to lose.
             for f in 0..if said.len() > 1 { blocks * futures } else { 0 } {
                 let s = seed.wrapping_mul(0xd1342543de82ef95) ^ (t << 24 | f as u64).wrapping_mul(0x9fb21c651e98df25);
-                // Once two first locks have led to the same board, the rest is the same.
-                let mut paths: Vec<(Vec<((u64, u8, i32, usize), f64)>, [f64; 2])> = vec![];
-                for (_, r) in &said {
-                    let mut sim = Race { rng: s, hole_rng: Some(!s), ..race.clone() };
-                    let (mut got, mut end, mut path) = (0f64, [f64::NAN; 2], vec![]);
-                    let mut next = Some(*r);
-                    for i in 0..=locks {
-                        let r = next.unwrap();
-                        got += r.dig as u8 as f64;
-                        sim.lock(&r);
-                        let here = (sim.cap, sim.q[0], got as i32, sim.holes.len());
-                        if let Some((old, e)) = paths.iter().find(|x| x.0.get(i).map_or(false, |x| x.0 == here)) {
-                            path.extend_from_slice(&old[i..]);
-                            for k in 0..2 {
-                                if end[k].is_nan() {
-                                    end[k] = e[k]
-                                }
-                            }
-                            break;
-                        }
-                        path.push((here, got));
-                        let Some((cost, r, _)) = sim.plan(&mut p, net, PACE) else {
-                            for x in &mut end {
-                                if x.is_nan() {
-                                    *x = got - 20.
-                                }
-                            }
-                            break;
-                        };
-                        if i == locks / 2 {
-                            end[0] = got - cost as f64
-                        }
-                        if i == locks {
-                            end[1] = got - cost as f64
-                        }
-                        next = Some(r)
-                    }
-                    paths.push((path, end))
-                }
-                for (x, y) in out.iter_mut().zip(&paths) {
+                let ends = race.play_on(&said.iter().map(|x| x.1).collect::<Vec<_>>(), &mut p, net, s, locks);
+                for (x, y) in out.iter_mut().zip(&ends) {
                     for k in 0..2 {
-                        x[f / futures][k] += y.1[k] / futures as f64
+                        x[f / futures][k] += y[k] / futures as f64
                     }
                 }
             }
@@ -1273,6 +1280,67 @@ pub fn slips(net: &Net, seed: u64, (width, chance): (usize, usize), walker: (usi
             Some((_, r, _)) if walker.0 > 0 => race.lock(&r),
             _ => race.lock(&own),
         }
+    }
+}
+/// Good first locks that the player rates badly. As in `slips`, but of the first locks said to be more than `gap` rows worse than the choice:
+/// all of them are played on, in every round of `rounds` through that many more futures of `locks` locks, after which only that many go on.
+/// Then the choice and those left are played on twice as long, through `gate` fresh futures, and what is then less than 0.3 rows behind through `futures` fresh ones.
+/// `emit` gets the board, how many there are, how many were tried, and per lock (the choice first) the cost it is said to have beyond the choice,
+/// the mean gain over the choice in the rounds, and per fresh future the rows gained after `locks` locks and after twice as many.
+pub fn missed(net: &Net, seed: u64, (width, chance): (usize, usize), boards: usize, gap: f32, rounds: &[(usize, usize)], (gate, futures, locks): (usize, usize, usize), mut emit: impl FnMut(usize, usize, usize, &[(f32, f64, Vec<[f64; 2]>)])) {
+    const PACE: f32 = 0.535;
+    let mut p = Planner::new(width, chance);
+    let mut race = Race::new(seed);
+    let (mut board, mut t) = (0, 0u64);
+    while board < boards {
+        let Some((_, own, _)) = race.plan(&mut p, net, PACE) else {
+            race.reset();
+            continue;
+        };
+        t += 1;
+        if t >= 60 && t % 8 == 0 {
+            let mut all: Vec<Root> = vec![own];
+            for r in p.roots.clone() {
+                if !all.iter().any(|x| (x.cap, x.hand, x.dig) == (r.cap, r.hand, r.dig)) {
+                    all.push(r)
+                }
+            }
+            let said: Vec<f32> = all.iter().map(|r| race.past(r).plan(&mut p, net, PACE).map_or(99., |x| x.0) - r.dig as u8 as f32).collect();
+            let far: Vec<(f32, Root)> = said.iter().zip(&all).enumerate().filter(|(i, x)| *i == 0 || *x.0 > said[0] + gap).map(|(_, x)| (x.0 - said[0], *x.1)).collect();
+            let mut run = |which: &[(f32, Root)], part: u64, n: usize, locks: usize| -> Vec<Vec<[f64; 2]>> {
+                let firsts: Vec<Root> = which.iter().map(|x| x.1).collect();
+                let mut out = vec![vec![]; which.len()];
+                for f in 0..n as u64 {
+                    let s = seed.wrapping_mul(0xd1342543de82ef95) ^ (t << 24 | part << 20 | f).wrapping_mul(0x9fb21c651e98df25);
+                    for (x, y) in out.iter_mut().zip(race.play_on(&firsts, &mut p, net, s, locks)) {
+                        x.push(y)
+                    }
+                }
+                out
+            };
+            let mut left: Vec<(usize, f64)> = (0..far.len()).map(|i| (i, 0.)).collect();
+            let mut played = 0;
+            for (part, &(n, keep)) in rounds.iter().enumerate() {
+                let which: Vec<(f32, Root)> = left.iter().map(|x| far[x.0]).collect();
+                for (x, y) in left.iter_mut().zip(run(&which, part as u64, n, locks)) {
+                    x.1 += y.iter().map(|y| y[1]).sum::<f64>()
+                }
+                left[1..].sort_by(|x, y| y.1.total_cmp(&x.1));
+                left.truncate(keep + 1);
+                played += n
+            }
+            let which: Vec<(f32, Root)> = left.iter().map(|x| far[x.0]).collect();
+            let mean = |x: &Vec<[f64; 2]>| x.iter().map(|y| y[1]).sum::<f64>() / x.len() as f64;
+            let x = run(&which, 14, gate, 2 * locks);
+            left = left.iter().zip(&x).filter(|y| mean(y.1) > mean(&x[0]) - 0.3).map(|y| *y.0).collect();
+            let which: Vec<(f32, Root)> = left.iter().map(|x| far[x.0]).collect();
+            // With nothing to compare there is nothing to lose.
+            let last = if left.len() > 1 { run(&which, 15, futures, 2 * locks) } else { vec![vec![]] };
+            let rows: Vec<_> = left.iter().zip(last).map(|(x, y)| (far[x.0].0, (x.1 - left[0].1) / played as f64, y)).collect();
+            emit(board, all.len(), far.len() - 1, &rows);
+            board += 1
+        }
+        race.lock(&own)
     }
 }
 /// How noisy are paired rollouts of the first locks V2 Wide likes best? One row per board and
