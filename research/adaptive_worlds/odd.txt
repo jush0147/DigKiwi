@@ -1,0 +1,42 @@
+101 games, 2551 locks, 2538 with sampling
+rows per lock against fixed 48, 95% interval by game | futures: mean, 90th percentile | other lock than fixed 48
+fixed 12                          -2.489 [-3.182, -1.846] thousandths |   11.9    12 | 4.6%
+fixed 16                          -1.891 [-2.578, -1.268] thousandths |   15.9    16 | 4.0%
+fixed 24                          -0.938 [-1.484, -0.446] thousandths |   23.9    24 | 2.7%
+fixed 36                          -0.140 [-0.443, +0.161] thousandths |   35.8    36 | 1.3%
+fixed 48                          +0.000 [+0.000, +0.000] thousandths |   47.8    48 | 0.0%
+fixed 64                          +0.143 [-0.071, +0.394] thousandths |   63.7    64 | 1.2%
+fixed 96                          +0.454 [+0.158, +0.772] thousandths |   95.5    96 | 1.9%
+fixed 144                         +0.588 [+0.319, +0.887] thousandths |  143.3   144 | 2.4%
+fixed 192                         +0.690 [+0.406, +0.997] thousandths |  191.0   192 | 2.6%
+adaptive c=1 free=0 cap=96        -0.551 [-0.918, -0.186] thousandths |   10.8    12 | 3.2%
+adaptive c=1.5 free=0 cap=96      -0.125 [-0.438, +0.192] thousandths |   15.0    28 | 2.9%
+adaptive c=2 free=0 cap=96        +0.042 [-0.272, +0.366] thousandths |   18.7    52 | 2.8%
+adaptive c=2.5 free=0 cap=96      +0.159 [-0.127, +0.465] thousandths |   22.5    88 | 2.6%
+adaptive c=3 free=0 cap=96        +0.286 [-0.028, +0.617] thousandths |   26.4    96 | 2.6%
+adaptive c=1 free=10 cap=96       -0.698 [-1.080, -0.325] thousandths |   10.2    12 | 3.5%
+adaptive c=1.5 free=10 cap=96     -0.169 [-0.479, +0.148] thousandths |   13.0    20 | 2.9%
+adaptive c=2 free=10 cap=96       +0.008 [-0.308, +0.336] thousandths |   16.3    32 | 2.9%
+adaptive c=2.5 free=10 cap=96     +0.168 [-0.118, +0.475] thousandths |   19.7    52 | 2.7%
+adaptive c=3 free=10 cap=96       +0.266 [-0.052, +0.603] thousandths |   23.7    84 | 2.6%
+adaptive c=1 free=30 cap=96       -1.487 [-2.033, -0.980] thousandths |    9.3     8 | 4.0%
+adaptive c=1.5 free=30 cap=96     -0.366 [-0.657, -0.090] thousandths |   11.5    16 | 3.1%
+adaptive c=2 free=30 cap=96       -0.115 [-0.424, +0.199] thousandths |   14.3    24 | 2.9%
+adaptive c=2.5 free=30 cap=96     +0.097 [-0.230, +0.432] thousandths |   17.2    36 | 2.8%
+adaptive c=3 free=30 cap=96       +0.262 [-0.053, +0.599] thousandths |   20.4    56 | 2.8%
+adaptive c=1 free=0 cap=192       -0.432 [-0.813, -0.053] thousandths |   11.7    12 | 3.5%
+adaptive c=1.5 free=0 cap=192     +0.036 [-0.279, +0.357] thousandths |   17.8    28 | 3.3%
+adaptive c=2 free=0 cap=192       +0.245 [-0.042, +0.544] thousandths |   23.9    52 | 3.3%
+adaptive c=2.5 free=0 cap=192     +0.391 [+0.113, +0.684] thousandths |   29.5    88 | 3.2%
+adaptive c=3 free=0 cap=192       +0.517 [+0.211, +0.841] thousandths |   35.7   128 | 3.2%
+adaptive c=1 free=10 cap=192      -0.654 [-1.041, -0.275] thousandths |   10.6    12 | 3.6%
+adaptive c=1.5 free=10 cap=192    -0.036 [-0.345, +0.290] thousandths |   14.8    20 | 3.2%
+adaptive c=2 free=10 cap=192      +0.197 [-0.087, +0.497] thousandths |   19.9    32 | 3.3%
+adaptive c=2.5 free=10 cap=192    +0.387 [+0.107, +0.680] thousandths |   24.9    52 | 3.3%
+adaptive c=3 free=10 cap=192      +0.498 [+0.189, +0.825] thousandths |   30.6    84 | 3.2%
+adaptive c=1 free=30 cap=192      -1.484 [-2.030, -0.977] thousandths |    9.4     8 | 4.1%
+adaptive c=1.5 free=30 cap=192    -0.242 [-0.541, +0.047] thousandths |   12.2    16 | 3.3%
+adaptive c=2 free=30 cap=192      +0.077 [-0.203, +0.373] thousandths |   16.2    24 | 3.1%
+adaptive c=2.5 free=30 cap=192    +0.285 [-0.010, +0.592] thousandths |   20.9    36 | 3.3%
+adaptive c=3 free=30 cap=192      +0.477 [+0.165, +0.806] thousandths |   25.5    56 | 3.3%
+time: 11.5 ms before the futures, 5.82 ms per future
