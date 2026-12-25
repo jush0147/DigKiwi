@@ -1,0 +1,7 @@
+commit 8356c3cda3202ef0c7a56e2208df3f183f59163e
+build cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways
+run SOFT=0.15 "$BIN/ways" 900 150 4 < research/ways/seeds.txt > "$OUT/games.csv"; test $(wc -l < "$OUT/games.csv") = 150
+seconds 1695
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
