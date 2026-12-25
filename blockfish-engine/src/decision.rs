@@ -363,6 +363,13 @@ impl Engine {
         }
     }
 
+    /// Overrides midgame voting hyperparameters (prior, margin, horizon) for offline audit.
+    pub fn tune_vote(&mut self, prior: Option<i64>, margin: Option<i32>, horizon: Option<usize>) {
+        if let Some(p) = &mut self.pilot {
+            p.tune_vote(prior, margin, horizon)
+        }
+    }
+
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
     pub fn allocation(&self) -> [i32; 8] {

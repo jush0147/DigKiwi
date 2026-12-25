@@ -8,6 +8,9 @@ pub struct Options {
     pub threads: usize,
     /// Score boards with the learned correction.
     pub leaf: bool,
+    pub prior: Option<i64>,
+    pub margin: Option<i32>,
+    pub horizon: Option<usize>,
     pub bound: Option<Bound>,
     pub seed: Option<u64>,
     pub uniform: bool,
@@ -22,6 +25,9 @@ impl Default for Options {
             samples: 1,
             threads: 1,
             leaf: false,
+            prior: None,
+            margin: None,
+            horizon: None,
             bound: None,
             seed: None,
             uniform: false,
@@ -51,6 +57,19 @@ impl Options {
                     }
                 }
                 "--leaf" => opt.leaf = true,
+                "--prior" => {
+                    opt.prior = Some(args.next().ok_or("missing prior")?.parse().map_err(|_| "invalid prior")?);
+                }
+                "--margin" => {
+                    opt.margin = Some(args.next().ok_or("missing margin")?.parse().map_err(|_| "invalid margin")?);
+                }
+                "--horizon" => {
+                    let h: usize = args.next().ok_or("missing horizon")?.parse().map_err(|_| "invalid horizon")?;
+                    if !(8..=14).contains(&h) {
+                        return Err("horizon must be 8..=14");
+                    }
+                    opt.horizon = Some(h);
+                }
                 "--bound" => {
                     let target = args
                         .next()

@@ -249,6 +249,9 @@ pub struct Pilot {
     pub(crate) allocation: [i32; 8],
     #[cfg(feature = "pivotal-audit")]
     pub(crate) alternative: Option<Vec<Input>>,
+    custom_prior: Option<i64>,
+    custom_margin: Option<i32>,
+    custom_horizon: Option<usize>,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -263,6 +266,9 @@ impl Pilot {
             allocation: [0; 8],
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
+            custom_prior: None,
+            custom_margin: None,
+            custom_horizon: None,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -271,6 +277,16 @@ impl Pilot {
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
         self.crew = (1..threads).map(|_| Scratch::new()).collect();
+    }
+    pub(crate) fn tune_vote(
+        &mut self,
+        prior: Option<i64>,
+        margin: Option<i32>,
+        horizon: Option<usize>,
+    ) {
+        self.custom_prior = prior;
+        self.custom_margin = margin;
+        self.custom_horizon = horizon;
     }
     /// Adds the learned correction of study #113: tables for every board, a network for final boards.
     pub(crate) fn learn(&mut self) {
@@ -378,14 +394,16 @@ impl Pilot {
         let mut w = 256;
         let mut worlds = 12;
         let mut width = 88;
-        let mut horizon = 10;
-        const MARGIN: i32 = 1100;
-        const PRIOR: i64 = 15;
+        let mut horizon = self.custom_horizon.unwrap_or(10);
+        #[allow(non_snake_case)]
+        let MARGIN: i32 = self.custom_margin.unwrap_or(1100);
+        #[allow(non_snake_case)]
+        let PRIOR: i64 = self.custom_prior.unwrap_or(15);
         if rem <= 12 {
             w = w.max(1152);
             worlds = worlds.max(28);
             width = width.max(192);
-            horizon = 12;
+            horizon = horizon.max(12);
         }
         #[cfg(feature = "slack-study")]
         match self.study.map(|strategy| {
