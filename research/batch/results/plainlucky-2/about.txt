@@ -1,0 +1,7 @@
+commit f4dd8a04eab46e910628d764a6ccdfa35a9774b6
+build cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; head -c $(stat -c %s small.bin) /dev/zero > zero.bin; "$BIN/exit_value" measure zero.bin 256 48 10000 7002 | tail -1 > "$OUT/rate-p.txt"; for t in 1 1.5 2 2.5; do (echo "p $(echo 502 | "$BIN/limit" zero.bin lucky 256:48 $t 256:2:70 60:400)" >> "$OUT/lucky.txt") & done; wait; test $(wc -l < "$OUT/lucky.txt") = 4
+seconds 1233
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor

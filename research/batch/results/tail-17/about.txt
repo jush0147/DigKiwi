@@ -1,0 +1,7 @@
+commit f4dd8a04eab46e910628d764a6ccdfa35a9774b6
+build cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; "$BIN/exit_tail" $N 16:0 180 64 18000000 16000 4 > "$OUT/a.csv"; "$BIN/exit_tail" $N 64:0 176 64 18000000 7000 4 > "$OUT/c.csv"; "$BIN/exit_tail" $N 256:48 172 64 18000000 4000 4 > "$OUT/f.csv"; wc -l "$OUT"/*.csv
+seconds 6499
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor

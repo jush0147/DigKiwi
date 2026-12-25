@@ -1,0 +1,1 @@
+zero.bin width 256 chance 48 rows/lock 0.51877 se 0.00157 pieces/100 192.76 se 0.58 resets 0 secs 75
