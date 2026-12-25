@@ -82,6 +82,10 @@ optional = true
 [build-dependencies]
 protoc-rust = { version = "2.20", optional = true }
 [[example]]
+name = "give_up"
+required-features = ["block-stacker"]
+
+[[example]]
 name = "zero_local"
 required-features = ["block-stacker", "zero-profile"]
 
