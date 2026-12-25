@@ -202,6 +202,7 @@ impl Lessons {
 /// How wrong is a value? Wherever the player with `net` goes, four of the boards that its search chooses from in the end,
 /// all with the same rows dug. Each is played on by the same player through the same `futures`, `locks` more locks. Emits per board:
 /// the number of the decision, what `net` and each of `rules` say of it in rows, and the cost paid on average in each half of the futures.
+/// Without futures it only names the boards, the same ones and in the same order: cells, Hold, bag, columns of the holes shown.
 pub fn errors(net: &Net, rules: &[Rule], seed: u64, boards: usize, futures: usize, locks: usize, mut emit: impl FnMut(usize, &[f64], [f64; 2])) {
     const PACE: f32 = 0.53;
     let (mut race, mut p, mut dice, mut out) = (Race::new(seed), Planner::new(16, 0), Race::new(seed ^ 0x5851f42d4c957f2d), 0);
@@ -228,6 +229,11 @@ pub fn errors(net: &Net, rules: &[Rule], seed: u64, boards: usize, futures: usiz
                     let mut four = [0; 4];
                     four.iter_mut().zip(holes).for_each(|(a, b)| *a = *b);
                     said.extend(rules.iter().map(|r| r(&View { geom: &p.geom, cap: x.cap, holes: four, hold: x.hand as usize, bag: race.bag }) as f64));
+                    if futures == 0 {
+                        let c = |i: usize| four[i].trailing_zeros().min(10) as f64;
+                        emit(out, &[(x.cap & 0x3fff_ffff) as f64, (x.cap >> 30) as f64, x.hand as f64, race.bag as f64, c(0), c(1), c(2), c(3)], [0.; 2]);
+                        continue;
+                    }
                     let mut paid = [0.; 2];
                     for f in 0..futures {
                         let s = (seed ^ (out as u64) << 24 ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
