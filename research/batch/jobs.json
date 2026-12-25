@@ -1,8 +1,8 @@
 [
  {
-  "name": "duels-1",
-  "commit": "e199afe9485b16db3ce3efa64064d1002241d276",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example arena",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9000 \"$BIN/arena\" duels small.bin+dense.bin 22 32 24 > duels.csv || true; wc -l duels.csv; gzip -9nc duels.csv > \"$OUT/duels.csv.gz\""
+  "name": "ways-far",
+  "commit": "52acf0328a3a2fcbc38919e4bf7a9f2ff2aa66dd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for z in 0 0.15 0.08 0.3; do echo \"soft $z: $(SOFT=$z \"$BIN/exit_value\" measure small.bin+dense.bin 256 48 40000 558 | tail -1)\" | tee -a \"$OUT/ways-far.txt\"; done"
  }
 ]
