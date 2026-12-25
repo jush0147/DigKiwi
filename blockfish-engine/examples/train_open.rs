@@ -1,13 +1,15 @@
-//! Distill small.bin+dense.bin into compact printable-ASCII int8 MLPs for Open League (<4KB / <16KB).
-//! V2: adds hole-centered 5x3 patches around hole(0) & hole(1), exact plug-gated v.digs(p),
-//! split binary/continuous W1 scales, and Straight-Through Estimator Quantization-Aware Training (QAT).
+//! Distill small.bin+dense.bin into a compact <16 KB residual MLP:
+//!   V(v) = base_bellman(v) + MLP(180 -> H1 -> H2 -> 1)
+//! where base_bellman(v) is neon_short's 1-ply Clean-Dig Bellman estimate (~80% R2),
+//! and the 180-dim input combines L/R-canonical board cells, hole(0..1) 5x3 patches,
+//! plug-gated 1-ply clean-dig gains for hold & unseen bag, and 16 global physics features.
 //! Usage: cargo run --release -p blockfish --features exit-study --example train_open -- NET H1 H2 OUT_PATH [EPOCHS] [LOCKS_PER_THREAD]
-use blockfish::ai::exit::{arena::{Lessons, View}, Net};
+use blockfish::ai::exit::{arena::{Lessons, View, I, O, S, Z}, Net};
 use std::cell::RefCell;
 use std::time::Instant;
 
-const D_BIN: usize = 160;
-const D: usize = 176;
+const D_BIN: usize = 152;
+const D: usize = 180;
 
 #[inline]
 fn rev10(x: u16) -> u16 {
@@ -19,8 +21,30 @@ fn mirror_piece(p: usize) -> usize {
     match p { 3 => 4, 4 => 3, 5 => 6, 6 => 5, x => x }
 }
 
-/// Extract 176-dim canonical (L/R mirrored so hole(0) <= 4) feature vector from official `View`.
-pub fn extract_view(v: &View) -> [f32; D] {
+/// Fast static core from neon_short (used for 1-ply Clean-Dig Bellman).
+#[inline]
+fn short_core(v: &View) -> f32 {
+    let r = v.rows();
+    let mut above = [0u16; 7];
+    for y in (0..6).rev() { above[y] = above[y + 1] | r[y]; }
+    let (mut cr, mut cb, mut bk, mut rt, mut pn) = (0u32, 0u16, 0u32, 0u32, 0u32);
+    for y in 0..6 {
+        let c = !r[y] & 1023 & above[y + 1];
+        cr += (c != 0) as u32;
+        bk += (r[y] & cb).count_ones();
+        cb |= c;
+        let w = (r[y] << 1) | 2049;
+        rt += ((w ^ (w >> 1)) & 2047).count_ones();
+        if y < 3 { pn += (!r[y] & 1023 & ((r[y] << 1) | 1) & ((r[y] >> 1) | 512)).count_ones(); }
+    }
+    let wk = |i: usize| v.hole(i).map_or(0., |c| (0..6).filter(|&y| v.at(c, y)).map(|y| 10 - r[y].count_ones()).sum::<u32>() as f32);
+    let p0 = v.hole(0).map_or(true, |c| v.at(c, 0)) as u8 as f32;
+    0.0989 * bk as f32 + 0.3861 * cr as f32 + 0.0926 * rt as f32 + 0.1552 * pn as f32
+        + 0.0431 * wk(0) + 0.0419 * wk(1) + 0.4097 * p0
+}
+
+/// Extract (base_bellman, 180-dim canonical feature vector) from official `View`.
+pub fn extract_view(v: &View) -> (f32, [f32; D]) {
     let mut hcol = [10usize; 4];
     for i in 0..4 {
         if let Some(c) = v.hole(i) { hcol[i] = c; }
@@ -32,10 +56,40 @@ pub fn extract_view(v: &View) -> [f32; D] {
         r[y] = if flip { rev10(raw_r[y]) } else { raw_r[y] };
     }
     let raw_plug0 = hcol[0] >= 10 || (raw_r[0] >> hcol[0] & 1 != 0);
-    let mut raw_digs = [false; 7];
+
+    // 1-ply Clean-Dig Bellman ONLY for hold and unseen bag pieces (saves ~36% landings calls!)
+    let s0 = short_core(v);
+    let (mut hold_best, mut bag_best) = (s0, s0);
+    let mut raw_dig = [false; 7];
+    let mut raw_gain = [0.0f32; 7];
+    let (mut bn, mut bd, mut best_gain) = (0u32, 0u32, 0.0f32);
     if !raw_plug0 {
-        for p in 0..7 { raw_digs[p] = v.digs(p); }
+        let mut bsum = 0.0f32;
+        for p in 0..7 {
+            let (is_h, in_b) = (p == v.hold, v.may_come(p));
+            if !is_h && !in_b { continue; }
+            let mut best = f32::INFINITY;
+            v.digging(p, |w| best = best.min(short_core(&w) - 1.0));
+            if best.is_finite() {
+                raw_dig[p] = true;
+                let g = (s0 - best).clamp(-3.0, 4.0);
+                raw_gain[p] = g;
+                best_gain = best_gain.max(g);
+                if is_h { hold_best = hold_best.min(best); }
+            }
+            if in_b {
+                bn += 1;
+                if best.is_finite() { bd += 1; bsum += best.min(s0); } else { bsum += s0; }
+            }
+        }
+        bag_best = bsum / bn.max(1) as f32;
+    } else {
+        for p in 0..7 { if v.may_come(p) { bn += 1; } }
     }
+    let piece_pen = (v.hold == O || v.hold == S || v.hold == Z) as i32
+        + v.may_come(O) as i32 - v.may_come(I) as i32;
+    let base = 0.4561 * hold_best + 0.4546 * bag_best + 0.2666 * piece_pen as f32;
+
     if flip {
         for c in &mut hcol {
             if *c < 10 { *c = 9 - *c; }
@@ -44,10 +98,12 @@ pub fn extract_view(v: &View) -> [f32; D] {
     let hold = if flip { mirror_piece(v.hold) } else { v.hold };
     let mut fbag = 0u8;
     let mut digs = [false; 7];
+    let mut gains = [0.0f32; 7];
     for p in 0..7 {
         let mp = if flip { mirror_piece(p) } else { p };
         if v.may_come(p) { fbag |= 1 << mp; }
-        digs[mp] = raw_digs[p];
+        digs[mp] = raw_dig[p];
+        gains[mp] = raw_gain[p];
     }
 
     let mut x = [0.0f32; D];
@@ -60,16 +116,14 @@ pub fn extract_view(v: &View) -> [f32; D] {
             x[y * 10 + c] = 1.0;
         }
     }
-    // 60..75: 5x3 patch around hole(0) (walls = 1)
-    // 75..90: 5x3 patch around hole(1) (walls = 1)
-    for (hi, base) in [(0usize, 60usize), (1usize, 75usize)] {
+    // 60..75: 5x3 patch around hole(0); 75..90: 5x3 patch around hole(1)
+    for (hi, bs) in [(0usize, 60usize), (1usize, 75usize)] {
         if hcol[hi] < 10 {
             let c = hcol[hi];
             for y in 0..3 {
-                let w = ((r[y] as u32) << 2) | 0x7003;
-                let patch = (w >> c) & 31;
+                let pt = (((r[y] as u32) << 2) | 0x7003) >> c & 31;
                 for dx in 0..5 {
-                    if patch >> dx & 1 != 0 { x[base + y * 5 + dx] = 1.0; }
+                    if pt >> dx & 1 != 0 { x[bs + y * 5 + dx] = 1.0; }
                 }
             }
         }
@@ -77,97 +131,77 @@ pub fn extract_view(v: &View) -> [f32; D] {
     // 90..96: hole(0) (0..=4 or 5=unseen)
     x[90 + hcol[0].min(5)] = 1.0;
     // 96..129: hole(1..3) (11 each)
-    for i in 1..4 {
-        x[96 + (i - 1) * 11 + hcol[i]] = 1.0;
-    }
+    for i in 1..4 { x[96 + (i - 1) * 11 + hcol[i]] = 1.0; }
     // 129..136: hold
     x[129 + hold] = 1.0;
-    // 136..143: bag
-    let mut bn = 0u32;
-    let mut bd = 0u32;
+    // 136..143: bag; 143..150: digs(p) for p in hold|bag
     for p in 0..7 {
-        let in_b = fbag >> p & 1 != 0;
-        if in_b { x[136 + p] = 1.0; bn += 1; }
+        if fbag >> p & 1 != 0 { x[136 + p] = 1.0; }
         if digs[p] { x[143 + p] = 1.0; }
-        if digs[p] && in_b { x[150 + p] = 1.0; bd += 1; }
     }
-    if digs[hold] { x[157] = 1.0; }
-    if hcol[0] < 10 && hcol[1] < 10 {
-        let dist = hcol[0].abs_diff(hcol[1]);
-        if dist == 1 { x[158] = 1.0; }
-        if dist == 2 { x[159] = 1.0; }
-    }
+    if digs[hold] { x[150] = 1.0; }
+    if hcol[0] < 10 && hcol[1] < 10 && hcol[0].abs_diff(hcol[1]) == 1 { x[151] = 1.0; }
 
-    // 160..176: 16 continuous physics features
+    // 152..180: 28 continuous features (16 physics + 12 1-ply clean-dig Bellman features!)
     let mut above = [0u16; 7];
     for y in (0..6).rev() { above[y] = above[y + 1] | r[y]; }
-    let (mut cav_rows, mut cav_total, mut cav_below, mut cover_blocks, mut cav_work, mut row_trans) = (0u32, 0u32, 0u16, 0u32, 0u32, 0u32);
+    let (mut cr, mut ct, mut cb, mut bk, mut cw, mut rt, mut pn) = (0u32, 0u32, 0u16, 0u32, 0u32, 0u32, 0u32);
     for y in 0..6 {
-        let cav = !r[y] & 1023 & above[y + 1];
-        if cav != 0 { cav_rows += 1; cav_total += cav.count_ones(); }
-        let blk = r[y] & cav_below;
-        if blk != 0 { cover_blocks += blk.count_ones(); cav_work += 10 - r[y].count_ones(); }
-        cav_below |= cav;
+        let c = !r[y] & 1023 & above[y + 1];
+        if c != 0 { cr += 1; ct += c.count_ones(); }
+        let b = r[y] & cb;
+        if b != 0 { bk += b.count_ones(); cw += 10 - r[y].count_ones(); }
+        cb |= c;
         let w = (r[y] << 1) | 2049;
-        row_trans += ((w ^ (w >> 1)) & 2047).count_ones();
+        rt += ((w ^ (w >> 1)) & 2047).count_ones();
+        if y < 3 { pn += (!r[y] & 1023 & ((r[y] << 1) | 1) & ((r[y] >> 1) | 512)).count_ones(); }
     }
-    let pinholes: u32 = (0..3).map(|y| (!r[y] & 1023 & ((r[y] << 1) | 1) & ((r[y] >> 1) | 512)).count_ones()).sum();
     let mut h = [0usize; 10];
-    for c in 0..10 {
-        for y in (0..6).rev() {
-            if r[y] >> c & 1 != 0 { h[c] = y + 1; break; }
-        }
-    }
-    let max_h = *h.iter().max().unwrap();
-    let wells_3 = (0..10).filter(|&c| {
-        let l = if c > 0 { h[c - 1] } else { 6 };
-        let ri = if c < 9 { h[c + 1] } else { 6 };
-        l.min(ri).saturating_sub(h[c]) >= 3
-    }).count();
-    let work = |i: usize| -> f32 {
-        let c = hcol[i];
-        if c >= 10 { return 0.; }
-        (0..6).filter(|&y| r[y] >> c & 1 != 0).map(|y| 10 - r[y].count_ones()).sum::<u32>() as f32
-    };
-    let dep0 = if hcol[0] < 10 {
-        let c = hcol[0];
-        (0..6).filter(|&y| r[y] >> c & 1 != 0).map(|y| (!r[y] & 1023 & above[y + 1]).count_ones()).sum::<u32>() as f32
-    } else { 0. };
-    let plug0 = raw_plug0 as u8 as f32;
-    let plug1 = (hcol[1] >= 10 || (r[0] >> hcol[1] & 1 != 0)) as u8 as f32;
+    for c in 0..10 { for y in (0..6).rev() { if r[y] >> c & 1 != 0 { h[c] = y + 1; break; } } }
+    let w3 = (0..10).filter(|&c| (if c > 0 { h[c - 1] } else { 6 }).min(if c < 9 { h[c + 1] } else { 6 }).saturating_sub(h[c]) >= 3).count();
+    let wk = |i: usize| if hcol[i] >= 10 { 0. } else { (0..6).filter(|&y| r[y] >> hcol[i] & 1 != 0).map(|y| 10 - r[y].count_ones()).sum::<u32>() as f32 };
+    let dep0 = if hcol[0] < 10 { (0..6).filter(|&y| r[y] >> hcol[0] & 1 != 0).map(|y| (!r[y] & 1023 & above[y + 1]).count_ones()).sum::<u32>() as f32 } else { 0. };
 
-    x[160] = v.cells() as f32 / 30.0;
-    x[161] = cav_total as f32 / 10.0;
-    x[162] = cover_blocks as f32 / 10.0;
-    x[163] = cav_rows as f32 / 6.0;
-    x[164] = cav_work as f32 / 30.0;
-    x[165] = row_trans as f32 / 30.0;
-    x[166] = pinholes as f32 / 6.0;
-    x[167] = work(0) / 20.0;
-    x[168] = work(1) / 20.0;
-    x[169] = work(2) / 20.0;
-    x[170] = plug0;
-    x[171] = plug1;
-    x[172] = max_h as f32 / 6.0;
-    x[173] = wells_3 as f32 / 3.0;
-    x[174] = dep0 / 5.0;
-    x[175] = bd as f32 / bn.max(1) as f32;
-    x
+    x[152] = v.cells() as f32 / 30.0;
+    x[153] = ct as f32 / 10.0;
+    x[154] = bk as f32 / 10.0;
+    x[155] = cr as f32 / 6.0;
+    x[156] = cw as f32 / 30.0;
+    x[157] = rt as f32 / 30.0;
+    x[158] = pn as f32 / 6.0;
+    x[159] = wk(0) / 20.0;
+    x[160] = wk(1) / 20.0;
+    x[161] = wk(2) / 20.0;
+    x[162] = raw_plug0 as u8 as f32;
+    x[163] = (hcol[1] >= 10 || (r[0] >> hcol[1] & 1 != 0)) as u8 as f32;
+    x[164] = *h.iter().max().unwrap() as f32 / 6.0;
+    x[165] = w3 as f32 / 3.0;
+    x[166] = dep0 / 5.0;
+    x[167] = bd as f32 / bn.max(1) as f32;
+    // 1-ply Clean-Dig Bellman values & per-piece dig gains!
+    x[168] = s0 / 5.0;
+    x[169] = hold_best / 5.0;
+    x[170] = bag_best / 5.0;
+    x[171] = (s0 - hold_best) / 3.0;
+    x[172] = best_gain / 3.0;
+    for p in 0..7 { x[173 + p] = gains[p] / 3.0; }
+    (base, x)
 }
 
 thread_local! {
-    static BUF: RefCell<Vec<[f32; D]>> = const { RefCell::new(Vec::new()) };
+    static BUF: RefCell<Vec<(f32, [f32; D])>> = const { RefCell::new(Vec::new()) };
 }
 
 fn collect_cb(v: &View) -> f32 {
-    let x = extract_view(v);
-    BUF.with(|b| b.borrow_mut().push(x));
+    let bx = extract_view(v);
+    BUF.with(|b| b.borrow_mut().push(bx));
     0.0
 }
 
 struct Sample {
     x: [f32; D],
-    y: f32,
+    base: f32,
+    y: f32, // full teacher target
     w: f32,
 }
 
@@ -176,7 +210,7 @@ fn collect(net: &Net, seed: u64, locks: usize) -> Vec<Sample> {
     BUF.with(|b| b.borrow_mut().clear());
     let _ = l.ask(collect_cb);
     let xs = BUF.with(|b| std::mem::take(&mut *b.borrow_mut()));
-    xs.into_iter().zip(&l.said).filter(|(_, s)| s[1] >= 1e-3).map(|(x, s)| Sample { x, y: s[0] as f32, w: s[1] as f32 }).collect()
+    xs.into_iter().zip(&l.said).filter(|(_, s)| s[1] >= 1e-3).map(|((base, x), s)| Sample { x, base, y: s[0] as f32, w: s[1] as f32 }).collect()
 }
 
 fn q_to_byte(q: i32) -> u8 {
@@ -200,31 +234,6 @@ fn quantize_slice(w: &[f32]) -> (f32, Vec<u8>, Vec<f32>) {
         let b = q_to_byte(q);
         bytes.push(b);
         dq.push(byte_to_q(b) * scale);
-    }
-    (scale, bytes, dq)
-}
-
-/// Pack 3 weights in -9..=+9 (19^3 = 6859 < 91^2 = 8281) into 2 printable ASCII bytes (35..=126 skipping '\\'=92).
-fn idx_to_ascii(idx: u32) -> u8 {
-    let b = 35 + idx as u8;
-    if b >= 92 { b + 1 } else { b }
-}
-
-fn quantize_19_3in2(w: &[f32]) -> (f32, Vec<u8>, Vec<f32>) {
-    let rms = (w.iter().map(|x| x * x).sum::<f32>() / w.len().max(1) as f32).sqrt().max(1e-6);
-    let scale = (3.5 * rms) / 9.0;
-    let n_triples = (w.len() + 2) / 3;
-    let mut bytes = Vec::with_capacity(n_triples * 2);
-    let mut dq = Vec::with_capacity(w.len());
-    for chunk in w.chunks(3) {
-        let mut q = [0i32; 3];
-        for i in 0..chunk.len() {
-            q[i] = (chunk[i] / scale).round().clamp(-9., 9.) as i32;
-            dq.push(q[i] as f32 * scale);
-        }
-        let code = ((q[0] + 9) * 361 + (q[1] + 9) * 19 + (q[2] + 9)) as u32;
-        bytes.push(idx_to_ascii(code / 91));
-        bytes.push(idx_to_ascii(code % 91));
     }
     (scale, bytes, dq)
 }
@@ -262,14 +271,14 @@ impl Mlp {
                 w2: (0..h1 * h2).map(|_| randn() * s2).collect(),
                 b2: vec![0.0; h2],
                 w3: (0..h2).map(|_| randn() * s3).collect(),
-                b3: 4.4,
+                b3: 0.0,
             }
         } else {
             let s2 = (1.0 / h1 as f32).sqrt();
             Self {
                 h1, h2: 0, w1, b1,
                 w2: (0..h1).map(|_| randn() * s2).collect(),
-                b2: vec![4.4],
+                b2: vec![0.0],
                 w3: vec![],
                 b3: 0.0,
             }
@@ -277,11 +286,11 @@ impl Mlp {
     }
 
     fn quantized_copy(&self) -> (Self, [f32; 7], Vec<u8>) {
-        let (sw1a, bw1a, mut qw1) = quantize_19_3in2(&self.w1[..D_BIN * self.h1]);
-        let (sw1b, bw1b, qw1b) = quantize_19_3in2(&self.w1[D_BIN * self.h1..]);
+        let (sw1a, bw1a, mut qw1) = quantize_slice(&self.w1[..D_BIN * self.h1]);
+        let (sw1b, bw1b, qw1b) = quantize_slice(&self.w1[D_BIN * self.h1..]);
         qw1.extend(qw1b);
         let (sb1, bb1, qb1) = quantize_slice(&self.b1);
-        let (sw2, bw2, qw2) = if self.h2 > 0 { quantize_19_3in2(&self.w2) } else { quantize_slice(&self.w2) };
+        let (sw2, bw2, qw2) = quantize_slice(&self.w2);
         let (sb2, bb2, qb2) = quantize_slice(&self.b2);
         let (sw3, bw3, qw3) = if self.h2 > 0 { quantize_slice(&self.w3) } else { (1.0, vec![], vec![]) };
         let mut all = Vec::new();
@@ -317,20 +326,21 @@ impl Mlp {
         }
     }
 
-    fn eval_r2(&self, data: &[Sample]) -> f64 {
+    /// Evaluate full prediction `base + forward(x)` against teacher `y`. Returns (R2, weighted RMSE).
+    fn eval(&self, data: &[Sample]) -> (f64, f64) {
         let mut a1 = vec![0.0f32; self.h1];
         let mut a2 = vec![0.0f32; self.h2.max(1)];
         let wsum: f64 = data.iter().map(|s| s.w as f64).sum();
         let mean_y: f64 = data.iter().map(|s| s.w as f64 * s.y as f64).sum::<f64>() / wsum;
         let (mut num, mut den) = (0.0f64, 0.0f64);
         for s in data {
-            let p = self.forward(&s.x, &mut a1, &mut a2) as f64;
+            let p = (s.base + self.forward(&s.x, &mut a1, &mut a2)) as f64;
             let e = s.y as f64 - p;
             num += s.w as f64 * e * e;
             let d = s.y as f64 - mean_y;
             den += s.w as f64 * d * d;
         }
-        1.0 - num / den
+        (1.0 - num / den, (num / wsum).sqrt())
     }
 }
 
@@ -340,12 +350,12 @@ fn main() {
     let h1: usize = args[1].parse().unwrap();
     let h2: usize = args[2].parse().unwrap();
     let out_path = &args[3];
-    let epochs: usize = args.get(4).map_or(45, |s| s.parse().unwrap());
+    let epochs: usize = args.get(4).map_or(38, |s| s.parse().unwrap());
     let locks_per_thread: usize = args.get(5).map_or(6000, |s| s.parse().unwrap());
 
     let t0 = Instant::now();
     let net = &Net::open(net_path);
-    println!("Collecting V2 data ({} locks x 4 train threads + 1500 val)...", locks_per_thread);
+    println!("Collecting V3 Bellman-residual data ({} locks x 4 train threads + 1500 val)...", locks_per_thread);
     let (train, val): (Vec<Sample>, Vec<Sample>) = std::thread::scope(|s| {
         let ths: Vec<_> = (0..4u64).map(|k| s.spawn(move || collect(net, 101 + k, locks_per_thread))).collect();
         let vh = s.spawn(move || collect(net, 201, 1500));
@@ -357,7 +367,7 @@ fn main() {
 
     let mut m = Mlp::new(h1, h2, 42);
     let n_params = m.w1.len() + m.b1.len() + m.w2.len() + m.b2.len() + m.w3.len() + if h2 > 0 { 1 } else { 0 };
-    println!("Model: {} -> {} -> {} -> 1 ({} params)", D, h1, h2, n_params);
+    println!("Residual Model: base + ({} -> {} -> {} -> 1) ({} params)", D, h1, h2, n_params);
 
     let mut m1_w1 = vec![0.0f32; m.w1.len()]; let mut v1_w1 = vec![0.0f32; m.w1.len()];
     let mut m1_b1 = vec![0.0f32; m.b1.len()]; let mut v1_b1 = vec![0.0f32; m.b1.len()];
@@ -370,9 +380,10 @@ fn main() {
     let mut rng = 0x123456789abcdefu64;
     let bs = 512usize;
     let mut step = 0usize;
-    let qat_start = epochs.saturating_sub(10);
+    let qat_start = epochs.saturating_sub(6);
 
     let mut best_q_r2 = -1e9f64;
+    let mut best_q_rmse = 99.0f64;
     let mut best_scales = [0.0f32; 7];
     let mut best_bytes: Vec<u8> = vec![];
 
@@ -384,7 +395,7 @@ fn main() {
         }
         let is_qat = ep >= qat_start;
         let lr = if is_qat {
-            0.0003 * (1.0 - (ep - qat_start) as f32 / 10.0) + 0.00003
+            0.0003 * (1.0 - (ep - qat_start) as f32 / 6.0) + 0.00003
         } else {
             0.004 * 0.5 * (1.0 + (std::f32::consts::PI * ep as f32 / qat_start.max(1) as f32).cos()) + 0.00015
         };
@@ -408,7 +419,7 @@ fn main() {
                     for &id in part {
                         let s = &tr_ref[id];
                         wtot += s.w;
-                        let pred = m_ref.forward(&s.x, &mut a1, &mut a2);
+                        let pred = s.base + m_ref.forward(&s.x, &mut a1, &mut a2);
                         let d_out = 2.0 * s.w * (pred - s.y);
                         if h2 > 0 {
                             gb3 += d_out;
@@ -493,21 +504,22 @@ fn main() {
         }
         if is_qat || (ep + 1) % 5 == 0 || ep + 1 == epochs {
             let (qm, sc, bs_bytes) = m.quantized_copy();
-            let r2_q = qm.eval_r2(&val);
+            let (r2_q, rmse_q) = qm.eval(&val);
             if r2_q > best_q_r2 {
                 best_q_r2 = r2_q;
+                best_q_rmse = rmse_q;
                 best_scales = sc;
                 best_bytes = bs_bytes;
             }
             if (ep + 1) % 5 == 0 || ep + 1 == epochs || ep == qat_start || r2_q == best_q_r2 {
-                let r2_va = m.eval_r2(&val);
-                println!("ep {:2}/{}{}: val R2={:.2}% quant R2={:.2}% best={:.2}% ({:.1}s)",
-                    ep + 1, epochs, if is_qat { " [QAT]" } else { "" }, 100. * r2_va, 100. * r2_q, 100. * best_q_r2, t0.elapsed().as_secs_f64());
+                let (r2_va, rmse_va) = m.eval(&val);
+                println!("ep {:2}/{}{}: val R2={:.2}% (rmse={:.3}) quant R2={:.2}% (rmse={:.3}) best={:.2}% ({:.1}s)",
+                    ep + 1, epochs, if is_qat { " [QAT]" } else { "" }, 100. * r2_va, rmse_va, 100. * r2_q, rmse_q, 100. * best_q_r2, t0.elapsed().as_secs_f64());
             }
         }
     }
 
-    println!("FINAL BEST Quantized val R2 = {:.2}% (total weight bytes = {})", 100. * best_q_r2, best_bytes.len());
+    println!("FINAL BEST Quantized val R2 = {:.2}% (rmse = {:.4}, weight bytes = {})", 100. * best_q_r2, best_q_rmse, best_bytes.len());
     let s = String::from_utf8(best_bytes).unwrap();
     let meta = format!("SCALES=[{:.7},{:.7},{:.7},{:.7},{:.7},{:.7},{:.7}]\nBYTES={}\n",
         best_scales[0], best_scales[1], best_scales[2], best_scales[3], best_scales[4], best_scales[5], best_scales[6], s);
