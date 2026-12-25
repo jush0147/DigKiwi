@@ -1185,8 +1185,49 @@ pub fn lucky(net: &Net, seed: u64, (width, chance): (usize, usize), theta: f64, 
     }
     [growth / locks as f64, all.iter().map(|x| x.2).sum::<f64>() / n as f64 / locks as f64, useful / draws, boxed]
 }
+/// Walks an endless race that it knows `ahead` pieces of, and the garbage as deep as those can reach.
+struct Far {
+    tape: Tape,
+    spot: Spot,
+    eye: Eye,
+    ahead: usize,
+    /// Locks so far, and the most there are pieces for.
+    t: usize,
+    length: usize,
+}
+impl Far {
+    fn new(seed: u64, ahead: usize, length: usize) -> Self {
+        let mut tape = Tape { pieces: vec![], holes: vec![] };
+        tape.deal(&mut Race::new(seed), length + ahead + 20, length + ahead + 20);
+        let spot = Spot { cap: 0, hand: tape.pieces[0], dug: 0, shown: 9 };
+        Self { tape, spot, eye: Eye::new(64), ahead, t: 0, length }
+    }
+    /// What a player may see here. Everything later is dealt anew by whoever plays on.
+    fn public(&self, seed: u64) -> Option<Race> {
+        let (x, t) = (&self.spot, self.t);
+        let mut q = vec![x.hand];
+        q.extend(&self.tape.pieces[t + 1..t + 7]);
+        (t < self.length).then(|| Race { rng: seed ^ (t as u64) << 32, hole_rng: None, locks: t as u64, cap: x.cap, q, bag: self.tape.bag(t + 7), holes: self.tape.holes[x.dug..x.shown].to_vec() })
+    }
+    fn step(&mut self, net: &Net) {
+        let k = Knobs { width: 0, fan: 0, eye: 64, deep: 0, worlds: 0, ahead: 0, thin: 0, fee: [1.; 2], trust: 1., pace: 0.535, end: 0., soft: [0.; 2], cap: 0. };
+        match self.spot.judge(&mut self.eye, net, &k, &self.tape, self.t, self.ahead) {
+            Some((_, r)) => self.spot.play(&r),
+            // Boxed in: the piece is lost and the board starts over.
+            None => {
+                self.spot.cap = 0;
+                self.spot.shown = self.spot.dug + 9;
+                self.spot.hand = self.tape.pieces[self.t + 1]
+            }
+        }
+        self.t += 1;
+        if self.t % 100 == 0 {
+            eprintln!("{} locks, {} rows", self.t, self.spot.dug)
+        }
+    }
+}
 /// What does a player lose by its own next lock, if it plays every later lock itself? The endless player
-/// (`width`, `chance`) walks, or `walker` if its width is not zero. Every eighth lock its choice and the `fan` - 1 other first locks that look
+/// (`width`, `chance`) walks, or `walker` if its width is not zero, or with width 0 one that knows the next `walker.1` pieces. Every eighth lock its choice and the `fan` - 1 other first locks that look
 /// best to it, within `gap` rows, are played on by itself through the same futures.
 /// `emit` gets the board, its number among them, the cost it is said to have beyond the choice, and per
 /// block of futures the mean rows gained after a half and after all of `locks` locks, less what the last board costs.
@@ -1196,9 +1237,20 @@ pub fn slips(net: &Net, seed: u64, (width, chance): (usize, usize), walker: (usi
     let mut guide = Planner::new(walker.0.max(1), walker.1);
     let mut race = Race::new(seed);
     let (mut board, mut t) = (0, 0u64);
+    // A walker that knows more pieces than a player may see: only the way to the board is lucky.
+    let mut far = (walker.0 == 0 && walker.1 > 6).then(|| Far::new(seed, walker.1, 80 + 8 * boards));
     while board < boards {
+        if let Some(x) = &far {
+            match x.public(seed) {
+                Some(r) => race = r,
+                None => break,
+            }
+        }
         let Some((_, own, _)) = race.plan(&mut p, net, PACE) else {
-            race.reset();
+            match &mut far {
+                Some(x) => x.step(net),
+                None => race.reset(),
+            }
             continue;
         };
         t += 1;
@@ -1268,6 +1320,10 @@ pub fn slips(net: &Net, seed: u64, (width, chance): (usize, usize), walker: (usi
                 emit(board, i, said[i].0 - base, x)
             }
             board += 1
+        }
+        if let Some(x) = &mut far {
+            x.step(net);
+            continue;
         }
         match race.plan(&mut guide, net, PACE) {
             Some((_, r, _)) if walker.0 > 0 => race.lock(&r),

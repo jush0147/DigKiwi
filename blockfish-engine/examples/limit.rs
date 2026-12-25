@@ -8,7 +8,7 @@
 //! limit NET regions JUDGE AHEAD BOARDS LOCKS < seeds
 //!   Seed, pieces known to who walked there, board, cost said and cost paid after everything hidden is dealt anew.
 //! limit NET lucky WIDTH:CHANCE THETA COPIES:EVERY:TRUST_PERCENT SKIP:LOCKS < seeds
-//! limit NET slips WIDTH:CHANCE[:WIDTH:CHANCE of who walks] BOARDS BLOCKS:FUTURES:LOCKS FAN:GAP < seeds
+//! limit NET slips WIDTH:CHANCE[:WIDTH:CHANCE of who walks, or :0:PIECES it knows] BOARDS BLOCKS:FUTURES:LOCKS FAN:GAP < seeds
 //!   What an endless player loses by its next lock, played on by itself. Seed, board, first lock, cost said
 //!   beyond its choice, then per block the rows gained after half of LOCKS and after all of them.
 //! limit NET gauge JUDGE.. < seeds
