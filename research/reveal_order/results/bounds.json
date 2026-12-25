@@ -1,0 +1,48 @@
+{
+  "counts": {
+    "positive": 172,
+    "multiple_positive_roots": 79,
+    "certified_moves": 218,
+    "closed_value": 161,
+    "direct_vs_outer_certificate": 121,
+    "F_no_optimum": 0,
+    "F_bad_tie": 2,
+    "R_no_optimum": 0,
+    "R_bad_tie": 2,
+    "second_live": 718,
+    "second_multiple": 334,
+    "zero": 278,
+    "second_need_exact": 1
+  },
+  "resolve_by_conditioning": [
+    {
+      "key": [
+        26,
+        59
+      ],
+      "root": "6,2,2,-1",
+      "first_reveal": "S",
+      "fixed": {
+        "5,1,5,-1": 4,
+        "5,2,3,-1": 1,
+        "5,3,8,0": 3,
+        "0,1,5,-1": 2,
+        "0,1,2,0": 1
+      },
+      "optimistic": {
+        "5,1,5,-1": 4,
+        "5,2,3,-1": 1,
+        "5,3,8,0": 6,
+        "0,1,5,-1": 2,
+        "0,1,2,0": 1
+      },
+      "strict": {
+        "5,1,5,-1": 4,
+        "5,2,3,-1": 1,
+        "5,3,8,0": 6,
+        "0,1,5,-1": 2,
+        "0,1,2,0": 1
+      }
+    }
+  ]
+}
