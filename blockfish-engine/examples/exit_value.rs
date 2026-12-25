@@ -4,6 +4,7 @@
 //! CLEAN=1 takes the luck of every reveal out of the training targets.
 //! exit_value log OUT NET width locks_per_thread seed   (CLEAN=1 takes the luck off)
 //! exit_value rejected OUT NET width locks_per_thread seed reveals [own]   (boards that a search turns down too; `aim` with MEAN=0)
+//! exit_value backup NET width seed chains reveals < BOARDS   (what `rejected` would teach about the boards of `arena errors`, four a decision)
 //! KIND=.. exit_value fit OUT START lambda rate epochs NET=LOG..   (NET made the LOG; its last twentieth is held out)
 //! exit_value aim START lambda NET=LOG..   (writes LOG.aim: what a second part on top of the tables of START should say)
 //! exit_value miss lambda NET=LOG.. (error of the NET that made the LOG, then of NET2, on the last twentieth, NET2 from OTHER)
@@ -68,6 +69,25 @@ fn main() {
         let bytes = unsafe { std::slice::from_raw_parts(recs.as_ptr() as *const u8, std::mem::size_of_val(&recs[..])) };
         std::fs::write(&a[1], bytes).unwrap();
         println!("{} boards in {:.0}s", recs.len(), start.elapsed().as_secs_f64());
+        return;
+    }
+    if a[0] == "backup" {
+        let net = &Net::open(&a[1]);
+        let pace = std::env::var("PACE").map_or(0.5076, |x| x.parse().unwrap());
+        let boards: Vec<(u64, u8, u8, [u8; 4])> = std::io::stdin().lines().map(|l| {
+            let v: Vec<u64> = l.unwrap().split(',').take(10).map(|x| x.parse::<f64>().unwrap() as u64).collect();
+            (v[2] | v[3] << 30, v[4] as u8, v[5] as u8, std::array::from_fn(|i| v[6 + i] as u8))
+        }).collect();
+        let part = (boards.len() / 4 + THREADS as usize - 1) / THREADS as usize * 4;
+        let all: Vec<_> = std::thread::scope(|s| {
+            let hs: Vec<_> = boards.chunks(part).enumerate().map(|(i, some)| s.spawn({ let (w, sd, c, r) = (n(2) as usize, n(3) as u64, n(4) as usize, n(5) as usize); move || {
+                some.chunks(4).enumerate().flat_map(|(j, four)| limit::backup(net, four, (sd << 48) ^ ((i * part + 4 * j) as u64) << 20, c, w, pace, r)).collect::<Vec<_>>()
+            } })).collect();
+            hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
+        });
+        for x in all {
+            println!("{}", x.iter().flatten().map(|v| format!("{v:.5}")).collect::<Vec<_>>().join(","))
+        }
         return;
     }
     let read = |f: &str| {

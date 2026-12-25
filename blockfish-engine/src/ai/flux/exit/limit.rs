@@ -965,6 +965,59 @@ pub fn clean_log(net: &Net, seed: u64, locks: usize, width: usize, pace: f32) ->
     }
     out
 }
+impl Eye {
+    /// From the board `leaf`, which `x` stands at with nothing in its queue, the pieces come one by one. Tells the board steered
+    /// toward before each and what the piece, whichever it is, should change about its value.
+    fn reveal(&mut self, net: &Net, k: &Knobs, x: &mut Race, mut leaf: Leaf, reveals: usize, mut tell: impl FnMut(Leaf, f32)) {
+        let mut old = self.p.value(net, x.cap, leaf.hand, leaf.bag, &x.holes) + self.p.finish(net, x.cap, leaf.hand, leaf.bag, &x.holes);
+        for _ in 0..reveals {
+            self.look(net, k, 0, x.cap, &x.q, x.bag, &x.holes, false);
+            let could: Vec<usize> = (0..7).filter(|p| x.bag >> p & 1 != 0).collect();
+            let mean = could.iter().map(|&p| self.tips[p].0).sum::<f32>() / could.len() as f32;
+            tell(leaf, mean - old);
+            let c = could[x.roll(could.len() as u32) as usize];
+            (old, leaf) = self.tips[c];
+            if old >= 20. {
+                break;
+            }
+            x.q.push(c as u8);
+            x.bag ^= 1 << c;
+            if x.bag == 0 {
+                x.bag = 127
+            }
+        }
+    }
+}
+/// What `rejected` would teach about given boards (cells, Hold, bag, columns of the next holes, ten for none): the sums of the
+/// surprises after each reveal, on average over the even and over the odd ones of `chains` runs. The same runs for all `boards`.
+pub fn backup(net: &Net, boards: &[(u64, u8, u8, [u8; 4])], seed: u64, chains: usize, width: usize, pace: f32, reveals: usize) -> Vec<[Vec<f64>; 2]> {
+    let k = Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace, end: 0., soft: [0.; 2], cap: 0. };
+    let mut eye = Eye::new(width);
+    boards.iter().map(|&(cap, hand, bag, cols)| {
+        let holes: Vec<u64> = cols.iter().filter(|&&c| c < 10).map(|&c| 1 << c).collect();
+        let leaf = Leaf::new(cap, hand, bag, &holes);
+        let mut out = [vec![0f64; reveals], vec![0f64; reveals]];
+        for c in 0..chains {
+            let s = (seed ^ c as u64).wrapping_mul(0x9fb21c651e98df25);
+            let mut x = Race { rng: s, hole_rng: Some(!s), locks: 0, cap, q: vec![hand], bag, holes: holes.clone() };
+            x.garbage(9);
+            let (mut at, mut sum) = (0, 0.);
+            let mine = &mut out[c % 2];
+            eye.reveal(net, &k, &mut x, leaf, reveals, |_, d| {
+                sum += d as f64;
+                mine[at] += sum;
+                at += 1
+            });
+            for y in &mut mine[at..] {
+                *y += sum
+            }
+        }
+        for y in out.iter_mut().flatten() {
+            *y /= (chains / 2) as f64
+        }
+        out
+    }).collect()
+}
 /// Boards that a search compares, also those that it turns down. The player `net` walks along. At every second lock one of
 /// the last boards of its search is picked: the chosen one, one of the eight best or any of them. From there the pieces come
 /// one by one, `reveals` of them, with the luck of each taken off. Every start and every board steered toward after it is
@@ -997,23 +1050,10 @@ pub fn rejected(net: &Net, seed: u64, locks: usize, width: usize, pace: f32, rev
             let mut leaf = Leaf::new(start.cap, start.hand, bag, &race.holes[start.digs as usize..]);
             let mut x = Race { rng: (dice.roll(1 << 31) as u64) << 32 | dice.roll(1 << 31) as u64, hole_rng: None, locks: 0, cap: leaf.cap, q: vec![leaf.hand], bag, holes: leaf.holes[..leaf.seen].to_vec() };
             x.garbage(9);
-            let mut old = p.value(net, x.cap, leaf.hand, bag, &x.holes) + p.finish(net, x.cap, leaf.hand, bag, &x.holes);
-            for _ in 0..reveals {
-                eye.look(net, &k, 0, x.cap, &x.q, x.bag, &x.holes, false);
-                let could: Vec<usize> = (0..7).filter(|p| x.bag >> p & 1 != 0).collect();
-                let mean = could.iter().map(|&p| eye.tips[p].0).sum::<f32>() / could.len() as f32;
-                out.push(Rec::new(&leaf, (mean - old).max(-4.).min(4.)));
-                let c = could[x.roll(could.len() as u32) as usize];
-                (old, leaf) = eye.tips[c];
-                if old >= 20. {
-                    break;
-                }
-                x.q.push(c as u8);
-                x.bag ^= 1 << c;
-                if x.bag == 0 {
-                    x.bag = 127
-                }
-            }
+            eye.reveal(net, &k, &mut x, leaf, reveals, |l, d| {
+                leaf = l;
+                out.push(Rec::new(&l, d.max(-4.).min(4.)))
+            });
             out.push(Rec::new(&leaf, f32::NAN))
         }
         race.lock(&r)
