@@ -1,0 +1,12 @@
+a width 16                   games 320000, not finished 0, mean 193.556, fewest extra locks in the last rows 1 (must stay above 3), <=167: 0 <=169: 3 <=171: 33 <=173: 131 <=175: 465 <=177: 1285 <=179: 3237
+c width 64                   games 140000, not finished 0, mean 189.576, fewest extra locks in the last rows 2 (must stay above 3), <=163: 0 <=165: 1 <=167: 4 <=169: 14 <=171: 74 <=173: 276 <=175: 822
+f width 256, next averaged   games 80000, not finished 0, mean 185.313, fewest extra locks in the last rows 3 (must stay above 3), <=159: 0 <=161: 0 <=163: 1 <=165: 3 <=167: 15 <=169: 64 <=171: 228
+one game in 1000: f needs 169.81 pieces, one piece fewer is 1.93 times rarer (theta 1.18)
+   a: behind by 8.24 pieces on average, 5.16 here; kept 0.63 [0.59, 0.66]; endless games say 0.55 -> discount in real games
+   c: behind by 4.26 pieces on average, 2.72 here; kept 0.64 [0.56, 0.72]; endless games say 0.56
+one game in 3333: f needs 168.07 pieces, one piece fewer is 2.01 times rarer (theta 1.25)
+   a: behind by 8.24 pieces on average, 4.97 here; kept 0.60 [0.54, 0.67]; endless games say 0.53
+   c: behind by 4.26 pieces on average, 2.72 here; kept 0.64 [0.52, 0.76]; endless games say 0.54
+one game in 10000: f needs 166.39 pieces, one piece fewer is 2.14 times rarer (theta 1.36)
+   a: behind by 8.24 pieces on average, 5.07 here; kept 0.62 [0.48, 0.71]; endless games say 0.50
+   c: behind by 4.26 pieces on average, 3.11 here; kept 0.73 [0.38, 0.93]; endless games say 0.51

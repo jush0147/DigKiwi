@@ -1,0 +1,5 @@
+p width 256, next averaged, no learned value: plain rate 0.51889 (20 runs); g is faster by 1.57%
+   theta 1.0: growth 0.54254 +- 0.00017, kept 0.80 [0.71, 0.91]
+   theta 1.5: growth 0.83343 +- 0.00038, kept 0.65 [0.56, 0.75]
+   theta 2.0: growth 1.13878 +- 0.00044, kept 0.53 [0.45, 0.62]
+   theta 2.5: growth 1.45795 +- 0.00082, kept 0.48 [0.37, 0.59]
