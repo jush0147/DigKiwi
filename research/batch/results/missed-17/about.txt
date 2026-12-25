@@ -1,0 +1,8 @@
+commit 794c71c75c711a8dabfdf94ff8352545ae2d0eb0
+build cargo build --locked --release -p blockfish --features exit-study --example limit
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; one() { echo $1 | "$BIN/limit" small.bin+dense.bin missed 256:48 6 0.8 4:12:12:3 24:240:12 > far$1; echo $1 | "$BIN/limit" small.bin+dense.bin missed 256:48 3 -99 4:12:12:3 24:240:12 > all$1; }; export -f one; export BIN; seq 8100068 8100071 | timeout 10000 xargs -P 4 -I X bash -c 'one X'; cat far8* > "$OUT/far.csv"; cat all8* > "$OUT/all.csv"; wc -l "$OUT"/*.csv
+seconds 1848
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      131%
