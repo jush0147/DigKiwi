@@ -365,3 +365,7 @@ required-features = ["exit-study"]
 [[example]]
 name = "spread"
 required-features = ["exit-study"]
+
+[[example]]
+name = "spread_replay"
+required-features = ["exit-study"]

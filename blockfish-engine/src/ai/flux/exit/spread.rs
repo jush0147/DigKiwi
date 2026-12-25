@@ -64,3 +64,26 @@ pub fn spread(net: &Net, seed: u64, boards: u64, near: f64, blocks: usize, width
     }
     [tried, kept]
 }
+/// Plays on from both locks of a stored board with the given engine itself. The cap says which locks they were.
+pub fn replay(engine: &mut crate::decision::Engine, net: &Net, cap: u64, q: Vec<u8>, bag: u8, holes: &[u8], after: [(u64, u8, bool); 2], dice: impl Fn(usize) -> u64, futures: std::ops::Range<usize>) -> [[f64; 6]; 2] {
+    let (p, mut judge) = (Planner::new(16, 8), Planner::new(32, 32));
+    // Seven pieces were dealt before the first lock, so the bag tells the count of locks modulo seven.
+    let race = Race { rng: 0, hole_rng: None, locks: (7 - bag.count_ones() as u64) % 7, cap, q, bag, holes: holes.iter().map(|h| 1 << h).collect() };
+    engine.decide(&race.observe(), None).expect("a stored board that cannot be played");
+    let all: Vec<Root> = engine.ranked().iter().map(|&m| race.result(&p.geom, m)).collect();
+    let roots = after.map(|x| all.iter().find(|r| (r.cap, r.hand, r.dig) == x).expect("a stored lock that cannot be played"));
+    let mut next = |x: &Race| match engine.decide(&x.observe(), None) {
+        Ok(_) => engine.ranked().first().map(|&m| x.result(&p.geom, m)),
+        Err(_) => None,
+    };
+    let mut sums = [[0.; 6]; 2];
+    for f in futures {
+        let [a, b] = roots.map(|r| race.played(r, dice(f), &mut judge, net, 20, &mut next));
+        for k in 0..2 {
+            for (x, y) in sums[k].iter_mut().zip([a[k], b[k], a[k] * a[k], b[k] * b[k], a[k] * b[k], (a[k] == b[k]) as u8 as f64]) {
+                *x += y
+            }
+        }
+    }
+    sums
+}
