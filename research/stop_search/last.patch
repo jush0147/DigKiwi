@@ -1,0 +1,106 @@
+--- prove.cpp
++++ last.cpp
+@@ -20,6 +20,21 @@
+ string token(Move m) {
+     return to_string(m.p)+","+to_string(m.r)+","+to_string(m.x)+","+to_string(m.y);
+ }
++// At the last optional prep, remove a bottom-three row or leave every
++// old blocking cell in place. Each allowed clear is indexed by piece,
++// cleared row and current 10-bit occupancy. Iterate in original order.
++U clears[7][3][1024][2]{};
++void initClears(){
++    for(int p=0;p<7;p++){
++        int id=0;
++        for(auto f:shapes[p])for(int y=0;y<3;y++,id++){
++            assert(id<128);
++            U a=f.m;
++            for(int j=y;j<3 && a;j++,a>>=10)
++                clears[p][j][row^(a&row)][id/64]|=U(1)<<(id%64);
++        }
++    }
++}
+ struct Engine:Solver {
+     Counters work;
+     Move path[10]{};
+@@ -59,7 +74,7 @@
+     // Once only one preparation is left, every blocked bottom row
+     // must be completed by this placement, including its lowest row.
+     template<class F>
+-    bool each(const Pos& s,int now,int g,F action) {
++    bool each(const Pos& s,int now,int g,F action,unsigned onlyClear=0) {
+         int h=hole[s.d],budget=spare(s);
+         U top=s.c.window(0);
+         for(int p:{now,s.h}){
+@@ -84,7 +99,19 @@
+                 return action(m,next,ng);
+             };
+             for(auto f:digs[p][h])if(!(top&(f.m>>10)) && offer(f,-1,f.m>>10))return true;
+-            if(budget>0){
++            if(onlyClear>>p&1){
++                for(int k=0;k<2;k++){
++                    U ids=0;
++                    for(int j=0;j<3;j++)ids|=clears[p][j][s.c.b[j]][k];
++                    for(;ids;ids&=ids-1){
++                        int id=64*k+countr_zero(ids), y=id%3;
++                        Form f=shapes[p][id/3];
++                        if(s.c.window(y)&f.m)continue;
++                        U below=y?s.c.window(y-1):((top<<10)|(row^(U(1)<<h)));
++                        if((below&f.m) && offer(f,y,f.m))return true;
++                    }
++                }
++            }else if(budget>0){
+                 if(budget==1 && (top>>h&1)){
+                     U need=row^(top&row);
+                     for(auto f:shapes[p])if((f.m&row)==need && !(top&f.m) && offer(f,0,f.m))return true;
+@@ -115,9 +142,34 @@
+         if(dead(s))return {};
+         work.states++;
+         Range out;
++        Bits possible[7]{};
++        const bool last=s.d==6 && s.t==8;
++        // For a non-dig, a final piece must come from the new Hold or
++        // the last source letter of this word. Ignore access for this test.
++        if(last){
++            bool good[7]{};
++            for(int p=0;p<7;p++)for(auto f:digs[p][hole[6]])if(!(s.c.window(0)&(f.m>>10)))good[p]=true;
++            Bits next=0;
++            for(int p:bag)if(good[p])next|=prob[3][p];
++            for(int p=0;p<7;p++)possible[p]=good[p]?ALL:next;
++        }
+         auto accept=[&](int cur,Bits mask){
++            unsigned onlyClear=0;
++            if(last){
++                for(int p:{cur,s.h})if(!(possible[p==cur?s.h:cur]&mask)){
++                    onlyClear|=1<<p;
++                }
++            }
+             each(s,cur,g,[&](Move m,const Pos& n,int ng){
+                 Bits pending=mask&~out.lo;
++                // A clear might replace a blocker in the same cell.
++                // Also handles different final letters within one mask.
++                if(last&&n.d==6){
++                    bool removed=false;
++                    for(int j=0;j<min(s.c.n,3);j++)if((s.c.b[j]&n.c.b[j])!=s.c.b[j])removed=true;
++                    if(!removed)pending&=possible[n.h];
++                    if(!pending)return false;
++                }
+                 Range hits=solve(n,ng,pending);
+                 if(!(hits.hi&~out.hi) && !hits.lo)return false;
+                 int level=reachable(s,g,cur,m);
+@@ -131,7 +183,7 @@
+                     out.lo|=hits.lo;
+                 }
+                 return (out.lo&mask)==mask;
+-            });
++            },onlyClear);
+         };
+         if(s.t<6)accept(q[s.t],needed);
+         else for(int p:bag){
+@@ -245,6 +297,7 @@
+     cin.tie(nullptr);
+     assert(argc>=2);
+     readRules();
++    initClears();
+     string mode=argv[1];
+     int id=0;
+     assert(mode=="forward"||mode=="reverse"||mode=="full"||mode=="cap"||mode=="defer");
