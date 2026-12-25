@@ -1127,6 +1127,64 @@ impl Race {
         x
     }
 }
+/// How fast does E[e^(theta * rows)] grow per lock for an endless player? `n` copies play side by side, and every
+/// `every` locks the lucky ones are copied and the others dropped. The search's own cost, times `trust`, steadies the weights and cancels in the long run.
+/// Returns that growth, the rows per lock along the surviving line, the mean share of useful copies and the number boxed in, after `skip` locks.
+pub fn lucky(net: &Net, seed: u64, (width, chance): (usize, usize), theta: f64, (n, every, trust): (usize, usize, f64), (skip, locks): (usize, usize)) -> [f64; 4] {
+    const PACE: f32 = 0.535;
+    let mut p = Planner::new(width, chance);
+    let mut dice = Race::new(seed ^ 0x5851f42d4c957f2d);
+    let mut fresh = move || (dice.roll(1 << 31) as u64) << 32 | dice.roll(1 << 31) as u64;
+    // A race, its rows since the last draw and after `skip`, and what its last board was said to cost.
+    let mut all: Vec<(Race, f64, f64, f64)> = (0..n).map(|_| (Race::new(fresh()), 0., 0., 0.)).collect();
+    let (mut growth, mut useful, mut draws, mut boxed) = (0., 0., 0., 0.);
+    for t in 0..=skip + locks {
+        let plans: Vec<Option<(f64, Root)>> = all.iter().map(|x| x.0.plan(&mut p, net, PACE).map(|x| (x.0 as f64, x.1))).collect();
+        let mut from: Vec<usize> = (0..n).collect();
+        if t % every == 0 {
+            // A copy that is boxed in never dug again.
+            let w: Vec<f64> = all.iter().zip(&plans).map(|(x, p)| p.as_ref().map_or(0., |p| (theta * (x.1 - trust * (p.0 - x.3))).exp())).collect();
+            let sum: f64 = w.iter().sum();
+            if t > skip {
+                growth += (sum / n as f64).ln();
+                useful += sum * sum / w.iter().map(|x| x * x).sum::<f64>() / n as f64;
+                draws += 1.;
+                boxed += plans.iter().filter(|x| x.is_none()).count() as f64
+            }
+            let (mut at, mut left) = (0, fresh() as f64 / 2f64.powi(63) * sum / n as f64);
+            for x in from.iter_mut() {
+                while left >= w[at] && at + 1 < n {
+                    left -= w[at];
+                    at += 1
+                }
+                *x = at;
+                left += sum / n as f64
+            }
+        }
+        all = from.iter().map(|&i| {
+            let (mut race, mut since, mut rows, mut cost) = all[i].clone();
+            race.rng = fresh();
+            if t % every == 0 {
+                since = 0.;
+                cost = plans[i].as_ref().map_or(0., |x| x.0);
+                if t == skip {
+                    rows = 0.
+                }
+            }
+            match &plans[i] {
+                Some((_, r)) if t < skip + locks => {
+                    since += r.dig as u8 as f64;
+                    rows += r.dig as u8 as f64;
+                    race.lock(r)
+                }
+                Some(_) => {}
+                None => race.reset(),
+            }
+            (race, since, rows, cost)
+        }).collect()
+    }
+    [growth / locks as f64, all.iter().map(|x| x.2).sum::<f64>() / n as f64 / locks as f64, useful / draws, boxed]
+}
 /// What does a player lose by its own next lock, if it plays every later lock itself? The endless player
 /// (`width`, `chance`) walks, or `walker` if its width is not zero. Every eighth lock its choice and the `fan` - 1 other first locks that look
 /// best to it, within `gap` rows, are played on by itself through the same futures.

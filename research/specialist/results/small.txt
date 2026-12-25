@@ -1,0 +1,63 @@
+VOJL
+  theta 1: exponent per lock 0.035, lucky rate 0.573 against 0.504, one piece is worth x1.71
+     mean                     specialist x    1.05 =  0.10 pieces | log gap  0.053, slip on own lucky boards  0.048 (0.90), on the specialist's  0.065 (1.22)
+     mean_value_lucky_choice  specialist x    1.05 =  0.09 pieces | log gap  0.049, slip on own lucky boards  0.049 (1.00), on the specialist's  0.054 (1.10)
+     rough                    specialist x    5.83 =  3.27 pieces | log gap  1.763, slip on own lucky boards  2.042 (1.16), on the specialist's  2.500 (1.42)
+     mean rows per lock given up by the specialist 0.07%
+  theta 1.5: exponent per lock 0.070, lucky rate 0.602 against 0.504, one piece is worth x2.30
+     mean                     specialist x    1.14 =  0.16 pieces | log gap  0.133, slip on own lucky boards  0.113 (0.85), on the specialist's  0.180 (1.36)
+     mean_value_lucky_choice  specialist x    1.12 =  0.13 pieces | log gap  0.110, slip on own lucky boards  0.104 (0.95), on the specialist's  0.134 (1.23)
+     rough                    specialist x    8.14 =  2.52 pieces | log gap  2.097, slip on own lucky boards  2.193 (1.05), on the specialist's  3.215 (1.53)
+     mean rows per lock given up by the specialist 0.48%
+  theta 2: exponent per lock 0.096, lucky rate 0.617 against 0.504, one piece is worth x3.12
+     mean                     specialist x    1.23 =  0.18 pieces | log gap  0.208, slip on own lucky boards  0.165 (0.79), on the specialist's  0.326 (1.57)
+     mean_value_lucky_choice  specialist x    1.21 =  0.17 pieces | log gap  0.190, slip on own lucky boards  0.162 (0.85), on the specialist's  0.259 (1.36)
+     rough                    specialist x    9.55 =  1.98 pieces | log gap  2.257, slip on own lucky boards  2.161 (0.96), on the specialist's  3.785 (1.68)
+     mean rows per lock given up by the specialist 0.74%
+  theta 2.5: exponent per lock 0.109, lucky rate 0.623 against 0.504, one piece is worth x4.25
+     mean                     specialist x    1.28 =  0.17 pieces | log gap  0.250, slip on own lucky boards  0.175 (0.70), on the specialist's  0.496 (1.98)
+     mean_value_lucky_choice  specialist x    1.35 =  0.21 pieces | log gap  0.300, slip on own lucky boards  0.250 (0.83), on the specialist's  0.470 (1.56)
+     rough                    specialist x   10.21 =  1.60 pieces | log gap  2.323, slip on own lucky boards  2.103 (0.90), on the specialist's  4.241 (1.83)
+     mean rows per lock given up by the specialist 1.24%
+IVTO
+  theta 1: exponent per lock 0.031, lucky rate 0.624 against 0.561, one piece is worth x1.81
+     mean                     specialist x    1.14 =  0.22 pieces | log gap  0.133, slip on own lucky boards  0.122 (0.92), on the specialist's  0.149 (1.12)
+     mean_value_lucky_choice  specialist x    1.09 =  0.15 pieces | log gap  0.089, slip on own lucky boards  0.087 (0.98), on the specialist's  0.099 (1.11)
+     rough                    specialist x    3.80 =  2.25 pieces | log gap  1.335, slip on own lucky boards  1.369 (1.03), on the specialist's  1.794 (1.34)
+     mean rows per lock given up by the specialist 0.20%
+  theta 1.5: exponent per lock 0.067, lucky rate 0.653 against 0.561, one piece is worth x2.49
+     mean                     specialist x    1.42 =  0.38 pieces | log gap  0.350, slip on own lucky boards  0.306 (0.87), on the specialist's  0.426 (1.22)
+     mean_value_lucky_choice  specialist x    1.26 =  0.25 pieces | log gap  0.228, slip on own lucky boards  0.214 (0.94), on the specialist's  0.265 (1.17)
+     rough                    specialist x    4.94 =  1.75 pieces | log gap  1.597, slip on own lucky boards  1.479 (0.93), on the specialist's  2.264 (1.42)
+     mean rows per lock given up by the specialist 0.54%
+  theta 2: exponent per lock 0.112, lucky rate 0.679 against 0.561, one piece is worth x3.47
+     mean                     specialist x    1.90 =  0.52 pieces | log gap  0.642, slip on own lucky boards  0.514 (0.80), on the specialist's  0.842 (1.31)
+     mean_value_lucky_choice  specialist x    1.56 =  0.36 pieces | log gap  0.443, slip on own lucky boards  0.393 (0.89), on the specialist's  0.558 (1.26)
+     rough                    specialist x    5.82 =  1.41 pieces | log gap  1.762, slip on own lucky boards  1.494 (0.85), on the specialist's  2.607 (1.48)
+     mean rows per lock given up by the specialist 0.83%
+  theta 2.5: exponent per lock 0.160, lucky rate 0.700 against 0.561, one piece is worth x4.91
+     mean                     specialist x    2.59 =  0.60 pieces | log gap  0.950, slip on own lucky boards  0.709 (0.75), on the specialist's  1.355 (1.43)
+     mean_value_lucky_choice  specialist x    1.99 =  0.43 pieces | log gap  0.688, slip on own lucky boards  0.583 (0.85), on the specialist's  0.929 (1.35)
+     rough                    specialist x    6.52 =  1.18 pieces | log gap  1.875, slip on own lucky boards  1.460 (0.78), on the specialist's  2.961 (1.58)
+     mean rows per lock given up by the specialist 1.22%
+iIVO
+  theta 1: exponent per lock 0.028, lucky rate 0.640 against 0.585, one piece is worth x1.84
+     mean                     specialist x    1.09 =  0.13 pieces | log gap  0.082, slip on own lucky boards  0.078 (0.95), on the specialist's  0.088 (1.07)
+     mean_value_lucky_choice  specialist x    1.08 =  0.13 pieces | log gap  0.080, slip on own lucky boards  0.082 (1.03), on the specialist's  0.088 (1.09)
+     rough                    specialist x    3.02 =  1.81 pieces | log gap  1.106, slip on own lucky boards  1.131 (1.02), on the specialist's  1.361 (1.23)
+     mean rows per lock given up by the specialist 0.16%
+  theta 1.5: exponent per lock 0.060, lucky rate 0.666 against 0.585, one piece is worth x2.56
+     mean                     specialist x    1.26 =  0.25 pieces | log gap  0.233, slip on own lucky boards  0.215 (0.92), on the specialist's  0.264 (1.13)
+     mean_value_lucky_choice  specialist x    1.26 =  0.25 pieces | log gap  0.232, slip on own lucky boards  0.233 (1.00), on the specialist's  0.263 (1.13)
+     rough                    specialist x    4.08 =  1.50 pieces | log gap  1.406, slip on own lucky boards  1.363 (0.97), on the specialist's  1.777 (1.26)
+     mean rows per lock given up by the specialist 0.27%
+  theta 2: exponent per lock 0.101, lucky rate 0.689 against 0.585, one piece is worth x3.59
+     mean                     specialist x    1.55 =  0.34 pieces | log gap  0.437, slip on own lucky boards  0.390 (0.89), on the specialist's  0.517 (1.18)
+     mean_value_lucky_choice  specialist x    1.64 =  0.39 pieces | log gap  0.492, slip on own lucky boards  0.481 (0.98), on the specialist's  0.576 (1.17)
+     rough                    specialist x    4.96 =  1.25 pieces | log gap  1.602, slip on own lucky boards  1.489 (0.93), on the specialist's  2.094 (1.31)
+     mean rows per lock given up by the specialist 0.43%
+  theta 2.5: exponent per lock 0.143, lucky rate 0.708 against 0.585, one piece is worth x5.09
+     mean                     specialist x    1.94 =  0.41 pieces | log gap  0.661, slip on own lucky boards  0.555 (0.84), on the specialist's  0.852 (1.29)
+     mean_value_lucky_choice  specialist x    2.08 =  0.45 pieces | log gap  0.733, slip on own lucky boards  0.685 (0.94), on the specialist's  0.890 (1.21)
+     rough                    specialist x    5.66 =  1.07 pieces | log gap  1.733, slip on own lucky boards  1.557 (0.90), on the specialist's  2.346 (1.35)
+     mean rows per lock given up by the specialist 0.61%
