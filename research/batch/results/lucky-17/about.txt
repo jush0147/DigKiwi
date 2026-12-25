@@ -1,0 +1,7 @@
+commit 2cf18ba9cda50a71f815b49a71409481ba97c71e
+build cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); "$BIN/exit_value" measure small.bin 256 48 10000 7017 | tail -1 > "$OUT/rate-g.txt"; (echo "f 256:48 1 $N"; echo "f 256:48 1.5 $N"; echo "f 256:48 2 $N"; echo "f 256:48 2.5 $N"; echo "g 256:48 1 small.bin"; echo "g 256:48 1.5 small.bin"; echo "g 256:48 2 small.bin"; echo "g 256:48 2.5 small.bin"; echo "e 64:32 1 $N"; echo "e 64:32 1.5 $N"; echo "e 64:32 2 $N"; echo "e 64:32 2.5 $N"; echo "d 256:0 1 $N"; echo "d 256:0 1.5 $N"; echo "d 256:0 2 $N"; echo "d 256:0 2.5 $N"; echo "c 64:0 1 $N"; echo "c 64:0 1.5 $N"; echo "c 64:0 2 $N"; echo "c 64:0 2.5 $N"; echo "a 16:0 1 $N"; echo "a 16:0 1.5 $N"; echo "a 16:0 2 $N"; echo "a 16:0 2.5 $N";) > todo; one() { local x; x=$(echo 517 | timeout $(( T0 + 9600 - $(date +%s) )) "$BIN/limit" $4 lucky $2 $3 256:2:70 60:400) && echo "$1 $x" >> "$OUT/lucky.txt"; echo "$1 $3 $(( $(date +%s) - T0 ))" >> "$OUT/clock.txt"; }; export -f one; export BIN OUT N T0; xargs -a todo -P 4 -L 1 bash -c 'one "$@"' _; wc -l "$OUT/lucky.txt"
+seconds 7022
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor

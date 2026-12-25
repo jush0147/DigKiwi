@@ -1,0 +1,1 @@
+small.bin width 256 chance 48 rows/lock 0.52775 se 0.00087 pieces/100 189.48 se 0.31 resets 0 secs 87
