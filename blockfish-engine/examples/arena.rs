@@ -7,6 +7,7 @@
 //! arena tables NET LOCKS SEED FILE NAME       The same for the tables of opus_b or opus_c.
 //! With NAME PLAYER at its end, the formula PLAYER plays instead and the boards that its plans end on are added.
 //! Constants written as 0 stay 0, so that parts can be left out.
+//! arena errors NET SEED BOARDS FUTURES LOCKS NAME..   How wrong the network and formulas are, four threads. See `arena::errors`.
 //! arena at NAME C0,C1,.. [LOCKS] [SEED]      Score a formula with these constants.
 //! An endless game with public information only, the same search of width 16 for everyone. LOCKS is per thread, four threads.
 //! 20,000 locks tell formulas apart that differ by 1. The table in research/arena/README.md uses 240,000.
@@ -114,6 +115,18 @@ fn main() {
             None => arena::Lessons::new(net, n(3, 1), n(2, 1000) as usize),
         };
         return l.print(&mut std::io::BufWriter::new(std::fs::File::create(&a[4]).unwrap()), a.get(5).map_or("", |x| x)).unwrap();
+    }
+    if a[0] == "errors" {
+        let net = &Net::open(&a[1]);
+        let rules: &Vec<_> = &a[6..].iter().map(|x| arena::ALL.iter().find(|y| y.0 == x).expect("no such formula").1).collect();
+        let n = |i: usize| a[i].parse::<usize>().unwrap();
+        let (seed, boards, futures, locks) = (n(2) as u64, n(3), n(4), n(5));
+        std::thread::scope(|s| for k in 0..4 {
+            s.spawn(move || arena::errors(net, rules, (seed << 8 | k).wrapping_mul(0xd1342543de82ef95), boards, futures, locks, |b, said, paid| {
+                println!("{k},{b},{},{:.4},{:.4}", said.iter().map(|x| format!("{x:.4}")).collect::<Vec<_>>().join(","), paid[0], paid[1])
+            }));
+        });
+        return;
     }
     if a[0] == "tune" {
         return tune(&a[1], list(&a[2]), a[3].parse().unwrap(), n(4, 4000), &set);

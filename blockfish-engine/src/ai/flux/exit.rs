@@ -10,6 +10,23 @@ pub mod limit;
 pub mod mix;
 
 const NONE: usize = 10;
+/// An error of the size NOISE, in rows, that belongs to a board: the same board always gets the same one.
+#[inline]
+fn noise(a: u64, hand: u8, h: &[u64]) -> f32 {
+    static SIZE: std::sync::OnceLock<f32> = std::sync::OnceLock::new();
+    let size = *SIZE.get_or_init(|| std::env::var("NOISE").map_or(0., |x| x.parse().unwrap()));
+    if size == 0. {
+        return 0.;
+    }
+    let mix = |z: u64| {
+        let z = (z ^ z >> 30).wrapping_mul(0xbf58476d1ce4e5b9);
+        let z = (z ^ z >> 27).wrapping_mul(0x94d049bb133111eb);
+        z ^ z >> 31
+    };
+    let x = h.iter().take(4).fold(mix(a.wrapping_add(0x9e3779b97f4a7c15) ^ (hand as u64) << 61), |s, y| mix(s.wrapping_add(0x9e3779b97f4a7c15) ^ y));
+    let u = |x: u64| (x as f64 + 0.5) / 4294967296.;
+    size * ((-2. * u(x >> 32).ln()).sqrt() * (std::f64::consts::TAU * u(x & 0xffff_ffff)).cos()) as f32
+}
 /// Final boards that a big net looks at again.
 /// Last boards that the second part of a net scores, FINAL sets it. Twelve plays about as well as 48.
 fn last_boards() -> usize {
@@ -451,7 +468,7 @@ impl Planner {
         let base = predict(a, hand, &pad, &self.geom.weights)
             + 50 * (a >> 30).count_ones() as i32
             + 5 * a.count_ones() as i32;
-        self.lean * (base as f32 / 1000. + net.residual(a, hand, bag, h)) + (1. - self.lean) * USUAL
+        self.lean * (base as f32 / 1000. + net.residual(a, hand, bag, h)) + (1. - self.lean) * USUAL + noise(a, hand, h)
     }
     /// What the second part of a net changes about the value of a board.
     fn finish(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {

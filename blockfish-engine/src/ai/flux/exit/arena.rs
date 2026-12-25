@@ -199,6 +199,65 @@ impl Lessons {
     }
 }
 
+/// How wrong is a value? Wherever the player with `net` goes, four of the boards that its search chooses from in the end,
+/// all with the same rows dug. Each is played on by the same player through the same `futures`, `locks` more locks. Emits per board:
+/// the number of the decision, what `net` and each of `rules` say of it in rows, and the cost paid on average in each half of the futures.
+pub fn errors(net: &Net, rules: &[Rule], seed: u64, boards: usize, futures: usize, locks: usize, mut emit: impl FnMut(usize, &[f64], [f64; 2])) {
+    const PACE: f32 = 0.53;
+    let (mut race, mut p, mut dice, mut out) = (Race::new(seed), Planner::new(16, 0), Race::new(seed ^ 0x5851f42d4c957f2d), 0);
+    let mut t = 0;
+    while out < boards {
+        t += 1;
+        let Some((_, root, _)) = race.plan(&mut p, net, PACE) else {
+            race.reset();
+            continue;
+        };
+        if t > 60 && t % 8 == 0 {
+            let last = p.ends.iter().map(|x| x.1).max().unwrap();
+            let ends: Vec<_> = p.ends.iter().filter(|x| x.1 == last).map(|x| x.0).collect();
+            let most = (0..10).max_by_key(|&d| ends.iter().filter(|x| x.digs == d).count()).unwrap();
+            let mut some: Vec<_> = ends.into_iter().filter(|x| x.digs == most).collect();
+            if some.len() >= 4 {
+                for i in 0..4 {
+                    let j = i + dice.roll((some.len() - i) as u32) as usize;
+                    some.swap(i, j)
+                }
+                for x in &some[..4] {
+                    let holes = &race.holes[most as usize..];
+                    let mut said = vec![(p.value(net, x.cap, x.hand, race.bag, holes) + p.finish(net, x.cap, x.hand, race.bag, holes)) as f64];
+                    let mut four = [0; 4];
+                    four.iter_mut().zip(holes).for_each(|(a, b)| *a = *b);
+                    said.extend(rules.iter().map(|r| r(&View { geom: &p.geom, cap: x.cap, holes: four, hold: x.hand as usize, bag: race.bag }) as f64));
+                    let mut paid = [0.; 2];
+                    for f in 0..futures {
+                        let s = (seed ^ (out as u64) << 24 ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
+                        let mut sim = Race { rng: s, hole_rng: Some(!s), locks: 0, cap: x.cap, q: vec![x.hand], bag: race.bag, holes: holes.to_vec() };
+                        sim.garbage(9);
+                        sim.pieces();
+                        let mut cost = 0f64;
+                        for i in 0..=locks {
+                            let Some((c, r, _)) = sim.plan(&mut p, net, PACE) else {
+                                cost += 20.;
+                                break;
+                            };
+                            if i == locks {
+                                cost += c as f64
+                            } else {
+                                cost += PACE as f64 - r.dig as u8 as f64;
+                                sim.lock(&r)
+                            }
+                        }
+                        paid[f % 2] += cost / (futures / 2) as f64
+                    }
+                    emit(out, &said, paid)
+                }
+                out += 1
+            }
+        }
+        race.lock(&root)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
