@@ -6,6 +6,7 @@
 //! arena boards NET LOCKS SEED FILE            Boards and what the network says of them, to study elsewhere.
 //! arena tables NET LOCKS SEED FILE NAME       The same for the tables of opus_b or opus_c.
 //! With NAME PLAYER at its end, the formula PLAYER plays instead and the boards that its plans end on are added.
+//! Constants written as 0 stay 0, so that parts can be left out.
 //! arena at NAME C0,C1,.. [LOCKS] [SEED]      Score a formula with these constants.
 //! An endless game with public information only, the same search of width 16 for everyone. LOCKS is per thread, four threads.
 //! 20,000 locks tell formulas apart that differ by 1. The table in research/arena/README.md uses 240,000.
@@ -35,7 +36,7 @@ fn tune(name: &str, mut center: Vec<f32>, minutes: f64, locks: u64, set: &dyn Fn
         // Mirrored pairs on the same game.
         let mut tries: Vec<(f64, Vec<f32>)> = vec![];
         for _ in 0..5 {
-            let d: Vec<f32> = center.iter().map(|c| step * (c.abs() + 0.02) * roll()).collect();
+            let d: Vec<f32> = center.iter().map(|c| { let x = roll(); if *c == 0. { 0. } else { step * (c.abs() + 0.02) * x } }).collect();
             for side in [1., -1.] {
                 let x: Vec<f32> = center.iter().zip(&d).map(|(c, d)| c + side * d).collect();
                 tries.push((score(&x, 1000 + round), x))
@@ -51,7 +52,7 @@ fn tune(name: &str, mut center: Vec<f32>, minutes: f64, locks: u64, set: &dyn Fn
 /// Weighted least squares by Gauss and Newton, so that a formula need not be linear in its constants.
 fn fit(name: &str, mut c: Vec<f32>, net: &Net, locks: usize, set: &dyn Fn(&[f32])) {
     let rule = arena::ALL.iter().find(|x| x.0 == name).expect("no such formula").1;
-    let (learn, test) = (arena::Lessons::new(net, 77, locks), arena::Lessons::new(net, 78, locks / 2));
+    let (learn, test) = (arena::Lessons::new(net, 77, locks), arena::Lessons::new(net, 78, locks));
     // The share of the network's spread that the formula explains, a constant aside.
     let share = |l: &arena::Lessons, f: &[f64]| {
         let w: f64 = l.said.iter().map(|x| x[1]).sum();
@@ -63,9 +64,10 @@ fn fit(name: &str, mut c: Vec<f32>, net: &Net, locks: usize, set: &dyn Fn(&[f32]
         set(&c);
         let f = learn.ask(rule);
         println!("round {round}: explains {:.1}% of what the network says, {:.1}% on other boards, constants {}", 100. * share(&learn, &f), 100. * share(&test, &test.ask(rule)), c.iter().map(|x| format!("{x:.4}")).collect::<Vec<_>>().join(","));
-        let n = c.len() + 1;
+        let used: Vec<usize> = (0..c.len()).filter(|&i| c[i] != 0.).collect();
+        let n = used.len() + 1;
         let mut cols = vec![vec![1.; f.len()]];
-        for i in 0..c.len() {
+        for &i in &used {
             let h = 0.01 * c[i].abs() + 1e-3;
             let mut x = c.clone();
             x[i] += h;
@@ -93,7 +95,7 @@ fn fit(name: &str, mut c: Vec<f32>, net: &Net, locks: usize, set: &dyn Fn(&[f32]
             }
         }
         for i in 1..n {
-            c[i - 1] += (m[i][n] / m[i][i]) as f32
+            c[used[i - 1]] += (m[i][n] / m[i][i]) as f32
         }
     }
 }
