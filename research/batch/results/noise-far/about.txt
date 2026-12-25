@@ -1,0 +1,8 @@
+commit 8d22e810b4089b4b9d29afe6d8c84be4c1257cb6
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for z in 0 0.3 0.15 0.45; do echo "noise $z: $(NOISE=$z "$BIN/exit_value" measure small.bin+dense.bin 256 48 40000 77 | tail -1)" | tee -a "$OUT/noise-far.txt"; done
+seconds 4779
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+CPU(s) scaling MHz:                      124%
