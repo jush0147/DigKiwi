@@ -1,0 +1,37 @@
+plain: 24 groups read, 24 finished
+narrow: 13 groups read, 13 finished
+new groups only
+  <=155: plain 0.00e+00 (nan%, 0 groups) narrow 0.00e+00 (nan%, 0 groups)  not judged
+  <=156: plain 0.00e+00 (nan%, 0 groups) narrow 0.00e+00 (nan%, 0 groups)  not judged
+  <=157: plain 7.31e-09 (51%, 4 groups) narrow 2.87e-08 (43%, 5 groups)  not judged
+  <=158: plain 6.13e-08 (20%, 16 groups) narrow 1.40e-07 (28%, 9 groups)
+  <=159: plain 1.64e-07 (15%, 21 groups) narrow 3.77e-07 (25%, 12 groups)
+  <=160: plain 5.81e-07 (13%, 24 groups) narrow 9.19e-07 (18%, 13 groups)
+  <=161: plain 1.27e-06 (16%, 24 groups) narrow 2.42e-06 (24%, 13 groups)
+  R157: 3.93 [0.96, 26.02]
+  R158: 2.28 [1.07, 4.28]
+  R159: 2.30 [1.22, 3.86]
+  R160: 1.58 [0.99, 2.39]
+  R161: 1.90 [1.07, 3.23]
+  T = ln R159 - ln R160: 0.37 [-0.01, 0.74]
+  S160, a shift of 0.86 pieces: 1.96 [1.67, 2.26]
+  R160 / S160: 0.81 [0.50, 1.26]
+16 older groups from research/rare/plain/C/*.txt
+40 older groups from research/opus/batch: research/batch/results/tilt-*/7*-0.txt
+new and old together, not judged
+  <=155: plain 0.00e+00 (nan%, 0 groups) narrow 3.71e-09 (82%, 2 groups)  not judged
+  <=156: plain 5.72e-09 (100%, 1 groups) narrow 5.46e-09 (64%, 3 groups)  not judged
+  <=157: plain 1.01e-08 (60%, 5 groups) narrow 3.40e-08 (21%, 19 groups)  not judged
+  <=158: plain 6.79e-08 (26%, 20 groups) narrow 1.33e-07 (15%, 38 groups)
+  <=159: plain 1.73e-07 (16%, 28 groups) narrow 2.94e-07 (13%, 47 groups)
+  <=160: plain 5.63e-07 (11%, 37 groups) narrow 1.00e-06 (9%, 53 groups)
+  <=161: plain 1.38e-06 (13%, 39 groups) narrow 3.79e-06 (36%, 53 groups)
+  R156: 0.95 [0.00, nan]
+  R157: 3.36 [1.25, 25.22]
+  R158: 1.96 [1.14, 3.69]
+  R159: 1.69 [1.13, 2.58]
+  R160: 1.78 [1.36, 2.34]
+  R161: 2.74 [1.42, 5.25]
+  T = ln R159 - ln R160: -0.05 [-0.34, 0.28]
+  S160, a shift of 0.86 pieces: 2.17 [1.83, 2.59]
+  R160 / S160: 0.82 [0.62, 1.10]
