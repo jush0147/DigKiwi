@@ -1,0 +1,44 @@
+diff --git a/blockfish-engine/examples/limit.rs b/blockfish-engine/examples/limit.rs
+index 3853aaba..730f9bbf 100644
+--- a/blockfish-engine/examples/limit.rs
++++ b/blockfish-engine/examples/limit.rs
+@@ -121,6 +121,24 @@ fn main() {
+         for l in std::io::stdin().lock().lines() {
+             let v: Vec<u64> = l.unwrap().split_whitespace().map(|x| x.parse().unwrap()).collect();
+             let mut t = Tape { pieces: tape(v[0]).pieces, holes: tape(v[1]).holes };
++            // MIX=w0,..,w6: pieces drawn one by one with these weights instead of from bags.
++            if let Ok(m) = std::env::var("MIX") {
++                let w: Vec<f64> = m.split(',').map(|x| x.parse().unwrap()).collect();
++                let s: f64 = w.iter().sum();
++                let mut z = v[0].wrapping_mul(0x9e3779b97f4a7c15);
++                for q in t.pieces.iter_mut() {
++                    z = z.wrapping_add(0x9e3779b97f4a7c15);
++                    let mut y = z; y = (y ^ y >> 30).wrapping_mul(0xbf58476d1ce4e5b9); y = (y ^ y >> 27).wrapping_mul(0x94d049bb133111eb); y ^= y >> 31;
++                    let mut u = (y >> 11) as f64 / (1u64 << 53) as f64 * s;
++                    let mut c = 0; while c < 6 && u >= w[c] { u -= w[c]; c += 1 }
++                    *q = c as u8;
++                }
++            }
++            // SWAP=xxxxxxx,yyyyyyy: piece i of IOTSZJL becomes x[i] in even bags, y[i] in odd bags. Order untouched.
++            if let Ok(m) = std::env::var("SWAP") {
++                let w: Vec<Vec<u8>> = m.split(',').map(|x| x.chars().map(|c| "IOTSZJL".find(c).unwrap() as u8).collect()).collect();
++                for (i, q) in t.pieces.iter_mut().enumerate() { *q = w[i / 7 % 2][*q as usize] }
++            }
+             if let Ok(n) = std::env::var("FIRST") { t.holes.truncate(n.parse().unwrap()) }
+             if std::env::var("DUMP").is_ok() {
+                 println!("{}-{} {} {}", v[0], v[1], t.pieces.iter().map(|&p| b"IOTSZJL"[p as usize] as char).collect::<String>(), t.holes.iter().map(|h| h.trailing_zeros().to_string()).collect::<String>());
+diff --git a/blockfish-engine/src/ai/flux/exit/limit.rs b/blockfish-engine/src/ai/flux/exit/limit.rs
+index b6d6f17a..f9735640 100644
+--- a/blockfish-engine/src/ai/flux/exit/limit.rs
++++ b/blockfish-engine/src/ai/flux/exit/limit.rs
+@@ -714,8 +714,8 @@ pub fn reorder(net: &Net, holes: &[u64], k: &Knobs, free: bool) -> Option<(usize
+             let mut kids: Vec<S> = vec![];
+             for next in (0..7u8).filter(|c| x.left >> c & 1 != 0) {
+                 let left = if free || x.left == 1 << next { 127 } else { x.left ^ 1 << next };
+-                for (piece, hold) in [(x.hold, next), (next, x.hold)] {
+-                    if piece == next && hold == next { continue }
++                for (way, &(piece, hold)) in [(x.hold, next), (next, x.hold)].iter().enumerate() {
++                    if way == 1 && x.hold == next { continue }
+                     let shape = &p.geom.shapes[piece as usize];
+                     let land = shape.landings(x.cap, holes[d]);
+                     let mut spots: Vec<(bool, u64)> = vec![];

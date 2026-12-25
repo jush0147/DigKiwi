@@ -1,0 +1,1 @@
+for r in 5:1:250 0:1:60 6:1:170 5:251:300; do IFS=: read m a b <<<$r; seq $a $b | awk '{print 971000+$1,972000+$1}' | LEFTOVER=$m /home/user/wt/target_v124/release/examples/limit /tmp/claude-0/s/894924487635/scratchpad/audit/118/d/small.bin+/tmp/claude-0/s/894924487635/scratchpad/audit/118/d/cel4.bin crossed 600 100 >> r$m.csv; done; date > done

@@ -1,0 +1,89 @@
+diff --git a/blockfish-engine/examples/limit.rs b/blockfish-engine/examples/limit.rs
+index c53130a0..5f1aec47 100644
+--- a/blockfish-engine/examples/limit.rs
++++ b/blockfish-engine/examples/limit.rs
+@@ -118,7 +118,7 @@ fn main() {
+             let t = Tape { pieces: tape(v[0]).pieces, holes: tape(v[1]).holes };
+             // HOLES=1 also prints the hole columns, first to last.
+             let holes = if std::env::var("HOLES").is_ok() { t.holes.iter().fold(",".to_string(), |s, h| s + &h.trailing_zeros().to_string()) } else { String::new() };
+-            println!("{},{},{}{}", v[0], v[1], search(&net, &t, &k).map_or(999, |x| x.locks), holes)
++            let x = search(&net, &t, &k).unwrap(); println!("{},{},{}{},{:?}", v[0], v[1], x.locks, holes, x.covers(&t))
+         }
+         return;
+     }
+diff --git a/blockfish-engine/src/ai/flux/exit/limit.rs b/blockfish-engine/src/ai/flux/exit/limit.rs
+index f5da47bb..6c03ce15 100644
+--- a/blockfish-engine/src/ai/flux/exit/limit.rs
++++ b/blockfish-engine/src/ai/flux/exit/limit.rs
+@@ -509,6 +509,7 @@ impl Tape {
+ /// The cheapest penalized game found.
+ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
+     let total = tape.holes.len();
++    let rule: i32 = std::env::var("LEFTOVER").map_or(0, |x| x.parse().unwrap());
+     let mut eye = Eye::new(k.eye.max(1));
+     let stay = Move { pos: 0, rot: 0, piece: 0, swap: false };
+     let mut layer = vec![At { cap: 0, hand: tape.pieces[0], digs: 0, seen: total.min(9) as u8, paid: 0., score: 0., from: 0, mv: stay }];
+@@ -549,7 +550,30 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
+                             spots &= spots - 1;
+                             let dig = i < 10;
+                             let placed = if dig { x.cap | (form.mask >> 10) << i } else { x.cap | form.mask << (i - 10) };
+-                            let a = sift(placed);
++                            // LEFTOVER=1..3 takes away cells the digging piece leaves: above the next hole, in the mirror column, above the hole dug.
++                            // 4 moves those above the next hole to the nearest gap of their row.
++                            let mut a = sift(placed);
++                            if dig && rule > 0 && d + 1 < total {
++                                let (h, g) = (tape.holes[d].trailing_zeros() as i32, tape.holes[d + 1].trailing_zeros() as i32);
++                                let c = match rule { 1 | 4 | 6 => g, 2 | 5 => 2 * h - g, 7 => h + (g - h).signum(), _ => h };
++                                if (0..10).contains(&c) {
++                                    let mut kept = placed;
++                                    for y in 0..6 {
++                                        let row = kept >> (10 * y) & 1023;
++                                        if row != 1023 && (placed & !x.cap) >> (10 * y + c) & 1 == 1 {
++                                            kept &= !(1 << (10 * y + c));
++                                            if rule >= 4 {
++                                                // The same row keeps its number of cells: the nearest gap takes this one.
++                                                let to = (1..10).map(|k| if rule == 6 { 10 - k } else { k }).flat_map(|k| [c - k, c + k]).find(|&z| (0..10).contains(&z) && row >> z & 1 == 0);
++                                                if let Some(z) = to {
++                                                    kept |= 1 << (10 * y + z)
++                                                }
++                                            }
++                                        }
++                                    }
++                                    a = sift(kept)
++                                }
++                            }
+                             let rest = &tape.holes[d + dig as usize..];
+                             let v = if rest.is_empty() { k.end } else { eye.p.value(net, a, hand, bag, rest) };
+                             let mv = Move { pos: i as i8 - 10, rot: form.rot, piece, swap };
+@@ -693,6 +717,31 @@ pub fn glimpse(net: &Net, tape: &Tape, ahead: usize, deep: usize, k: &Knobs, nes
+ }
+ 
+ impl Found {
++    /// Digs whose next hole is k columns away (k=0..3), how many leave a cell over it, and over the mirror column.
++    pub fn covers(&self, tape: &Tape) -> [[usize; 3]; 4] {
++        let geom = Search::new(&FastShapeTable::jstris_180());
++        let (mut cap, mut d, mut n) = (0u64, 0usize, [[0; 3]; 4]);
++        for mv in &self.path {
++            let form = geom.shapes[mv.piece as usize].forms.iter().find(|f| f.rot == mv.rot).unwrap();
++            let i = mv.pos + 10;
++            let placed = if i < 10 { cap | (form.mask >> 10) << i } else { cap | form.mask << (i - 10) };
++            if i < 10 {
++                if d + 1 < tape.holes.len() {
++                    let (h, g) = (tape.holes[d].trailing_zeros() as i32, tape.holes[d + 1].trailing_zeros() as i32);
++                    let k = (h - g).abs();
++                    if k < 4 {
++                        let on = |c: i32| (0..10).contains(&c) && (0..6).any(|y| placed >> (10 * y) & 1023 != 1023 && (placed & !cap) >> (10 * y + c) & 1 == 1);
++                        n[k as usize][0] += 1;
++                        n[k as usize][1] += on(g) as usize;
++                        n[k as usize][2] += on(2 * h - g) as usize;
++                    }
++                }
++                d += 1
++            }
++            cap = sift(placed)
++        }
++        n
++    }
+     /// The board above the garbage after every lock.
+     pub fn caps(&self) -> Vec<u64> {
+         let geom = Search::new(&FastShapeTable::jstris_180());

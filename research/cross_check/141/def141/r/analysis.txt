@@ -1,0 +1,18 @@
+holes 6 ran 100 finished 100 mean fewest 8.7
+  width 60 optimal 76.0% missed 0.280 [0.180,0.390] max 2
+  width 600 optimal 93.0% missed 0.080 [0.030,0.150] max 2
+  width 3000 optimal 97.0% missed 0.030 [0.000,0.070] max 1
+holes 8 ran 100 finished 99 mean fewest 11.95959595959596
+  width 60 optimal 60.6% missed 0.576 [0.424,0.747] max 3
+  width 600 optimal 80.8% missed 0.222 [0.131,0.323] max 2
+  width 3000 optimal 92.9% missed 0.081 [0.030,0.141] max 2
+holes 10 ran 100 finished 85 mean fewest 14.988235294117647
+  width 60 optimal 40.0% missed 0.918 [0.718,1.129] max 4
+  width 600 optimal 70.6% missed 0.388 [0.259,0.529] max 2
+  width 3000 optimal 82.4% missed 0.212 [0.118,0.318] max 2
+  width 30000 optimal 95.3% missed 0.059 [0.012,0.129] max 2
+holes 12 ran 22 finished 12 mean fewest 17.916666666666668
+  width 60 optimal 33.3% missed 1.333 [0.667,2.083] max 4
+  width 600 optimal 50.0% missed 0.750 [0.250,1.333] max 3
+  width 3000 optimal 91.7% missed 0.250 [0.000,0.750] max 3
+  width 30000 optimal 100.0% missed 0.000 [0.000,0.000] max 0
