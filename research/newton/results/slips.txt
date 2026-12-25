@@ -1,0 +1,30 @@
+rate a width 16                   0.50711 +- 0.00017 rows per lock, 197.19 pieces per 100 rows, 20 runs
+rate c width 64                   0.51894 +- 0.00013 rows per lock, 192.70 pieces per 100 rows, 20 runs
+rate d width 256                  0.52238 +- 0.00021 rows per lock, 191.43 pieces per 100 rows, 20 runs
+rate e width 64, next averaged    0.52795 +- 0.00017 rows per lock, 189.41 pieces per 100 rows, 20 runs
+rate f width 256, next averaged   0.53202 +- 0.00021 rows per lock, 187.96 pieces per 100 rows, 20 runs
+a width 16                   all locks      boards 4000: slip 10.67% [9.72, 11.63]  extrapolated 10.48 [9.54, 11.44]  chosen on all 11.89  chosen on the other half 8.04 [7.03, 9.05]  first locks 3.3
+    best rate at most 0.56123 [0.55641, 0.56608], 178.18 pieces per 100 rows
+a width 16                   half the locks boards 4000: slip 10.58% [9.66, 11.51]  extrapolated 10.59 [9.67, 11.51]  chosen on all 11.30  chosen on the other half 9.14 [8.21, 10.08]  first locks 3.3
+b width 16, walked by f      all locks      boards 4000: slip 10.82% [9.73, 11.96]  extrapolated 10.73 [9.66, 11.89]  chosen on all 11.95  chosen on the other half 8.47 [7.38, 9.63]  first locks 3.0
+    best rate at most 0.56198 [0.55646, 0.56779], 177.94 pieces per 100 rows
+b width 16, walked by f      half the locks boards 4000: slip 10.66% [9.64, 11.78]  extrapolated 10.56 [9.52, 11.66]  chosen on all 11.23  chosen on the other half 9.41 [8.37, 10.55]  first locks 3.0
+c width 64                   all locks      boards 6000: slip 6.27% [5.76, 6.82]  extrapolated 6.27 [5.76, 6.81]  chosen on all 6.78  chosen on the other half 5.24 [4.71, 5.80]  first locks 3.1
+    best rate at most 0.55146 [0.54883, 0.55431], 181.34 pieces per 100 rows
+c width 64                   half the locks boards 6000: slip 6.00% [5.51, 6.51]  extrapolated 5.99 [5.50, 6.50]  chosen on all 6.28  chosen on the other half 5.42 [4.93, 5.95]  first locks 3.1
+d width 256                  all locks      boards 6000: slip 4.85% [4.39, 5.31]  extrapolated 4.81 [4.34, 5.28]  chosen on all 5.32  chosen on the other half 3.87 [3.39, 4.33]  first locks 3.0
+    best rate at most 0.54773 [0.54530, 0.55010], 182.57 pieces per 100 rows
+d width 256                  half the locks boards 6000: slip 4.80% [4.36, 5.23]  extrapolated 4.80 [4.36, 5.23]  chosen on all 5.06  chosen on the other half 4.27 [3.83, 4.72]  first locks 3.0
+e width 64, next averaged    all locks      boards 5698: slip 4.07% [3.61, 4.57]  extrapolated 4.04 [3.57, 4.53]  chosen on all 4.57  chosen on the other half 3.05 [2.58, 3.56]  first locks 3.1
+    best rate at most 0.54944 [0.54699, 0.55206], 182.00 pieces per 100 rows
+e width 64, next averaged    half the locks boards 5698: slip 4.16% [3.69, 4.66]  extrapolated 4.17 [3.71, 4.67]  chosen on all 4.43  chosen on the other half 3.63 [3.15, 4.14]  first locks 3.1
+f width 256, next averaged   all locks      boards 905: slip 2.46% [1.75, 3.19]  extrapolated 2.44 [1.76, 3.14]  chosen on all 2.87  chosen on the other half 1.63 [0.95, 2.35]  first locks 3.0
+    best rate at most 0.54511 [0.54132, 0.54900], 183.45 pieces per 100 rows
+f width 256, next averaged   half the locks boards 905: slip 2.68% [1.91, 3.50]  extrapolated 2.73 [1.96, 3.53]  chosen on all 2.90  chosen on the other half 2.29 [1.50, 3.13]  first locks 3.0
+100L solo:64:0        games 384 mean 189.21  more than V2 Wide 48 Net +5.55 [+4.85, +6.22]
+100L solo:256:0       games 384 mean 188.59  more than V2 Wide 48 Net +4.93 [+4.22, +5.64]
+100L solo:16:0        games 384 mean 193.66  more than V2 Wide 48 Net +10.01 [+9.35, +10.69]
+100L solo:64:32       games 384 mean 186.52  more than V2 Wide 48 Net +2.87 [+2.24, +3.50]
+100L solo:256:48      games 384 mean 185.36  more than V2 Wide 48 Net +1.70 [+1.05, +2.35]
+100L V2 Wide 48 Net   games 3000 mean 183.21
+100L of f 185.36: the best player needs at least about 180.90 [179.63, 182.17]

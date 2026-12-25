@@ -1,0 +1,6 @@
+first     all locks      seeds 57 boards 905: slip 2.46% [1.75, 3.20]  100L limit at least about 180.91 [179.61, 182.17]
+first     half the locks seeds 57 boards 905: slip 2.68% [1.93, 3.51]
+repeat    all locks      seeds 960 boards 4800: slip 2.67% [2.34, 3.01]  100L limit at least about 180.55 [179.95, 181.13]
+repeat    half the locks seeds 960 boards 4800: slip 2.77% [2.44, 3.10]
+together  all locks      seeds 1017 boards 5705: slip 2.63% [2.35, 2.94]  100L limit at least about 180.60 [180.06, 181.11]
+together  half the locks seeds 1017 boards 5705: slip 2.75% [2.47, 3.06]
