@@ -5,6 +5,8 @@
 //! `COV` is `SHA` that also learns which columns cover an empty cell: their lowest cell reads as empty.
 //! In small letters, `sha2` and so on, the network gives the whole value of a board instead of what to
 //! add, so nothing it may not see can slip in through the hand-made score.
+//! Several files with commas between them give the mean of what they say. One with `~` before its name
+//! reads the board in a mirror.
 //! Past the first layer, a layer as wide as the one before adds to it instead of replacing it.
 const BITS: usize = 60 + 44 + 7 + 7;
 
@@ -19,6 +21,18 @@ pub struct Dense {
     seen: usize,
     /// Gives the whole value of a board, not what to add to it.
     pub(super) whole: bool,
+    mirrored: bool,
+    /// Networks to average with.
+    others: Vec<Dense>,
+}
+/// The same place seen in a mirror: board, Hold, unseen bag and holes.
+fn mirror(a: u64, hand: u8, bag: u8, h: &[u64], out: &mut [u64; 4]) -> (u64, u8, u8) {
+    let turned = a.reverse_bits() >> 4;
+    for (x, y) in out.iter_mut().zip(h) {
+        *x = y.reverse_bits() >> 54
+    }
+    let swap = [0, 1, 2, 4, 3, 6, 5];
+    ((0..6).fold(0, |m, r| m | (turned >> 10 * r & 1023) << 10 * (5 - r)), swap[hand as usize], (0..7).fold(0, |m, p| m | (bag >> p & 1) << swap[p]))
 }
 /// Room for the widest layer.
 const MOST: usize = 4096;
@@ -28,7 +42,14 @@ thread_local! {
     static ROOM: std::cell::RefCell<(Vec<f32>, Vec<f32>)> = std::cell::RefCell::new((vec![0.; MOST], vec![0.; MOST]));
 }
 impl Dense {
-    pub fn read(path: &str) -> Self {
+    pub fn read(paths: &str) -> Self {
+        let mut all = paths.split(',').map(Self::one);
+        let first = all.next().unwrap();
+        Self { others: all.collect(), ..first }
+    }
+    fn one(path: &str) -> Self {
+        let mirrored = path.starts_with('~');
+        let path = path.trim_start_matches('~');
         let v = std::fs::read(path).unwrap();
         let whole = v[..3].iter().all(|x| x.is_ascii_lowercase());
         let (heights, seen) = match (&v[..3].to_ascii_uppercase()[..], v[3]) {
@@ -47,10 +68,25 @@ impl Dense {
             (take(s[0] * s[1]), take(s[1]), s[1])
         }).collect();
         assert!(words.next().is_none());
-        Self { layers, heights, covers: v[..3].eq_ignore_ascii_case(b"COV"), seen, whole }
+        Self { layers, heights, covers: v[..3].eq_ignore_ascii_case(b"COV"), seen, whole, mirrored, others: vec![] }
     }
     /// Rows to add to the value of a board.
     pub fn value(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
+        if self.others.is_empty() {
+            return self.alone(a, hand, bag, h);
+        }
+        (self.alone(a, hand, bag, h) + self.others.iter().map(|x| x.alone(a, hand, bag, h)).sum::<f32>()) / (1 + self.others.len()) as f32
+    }
+    fn alone(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
+        if self.mirrored {
+            let mut turned = [0; 4];
+            let n = h.len().min(4);
+            let (a, hand, bag) = mirror(a, hand, bag, h, &mut turned);
+            return self.say(a, hand, bag, &turned[..n]);
+        }
+        self.say(a, hand, bag, h)
+    }
+    fn say(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
         ROOM.with(|room| {
             let (x, y) = &mut *room.borrow_mut();
             #[cfg(target_arch = "x86_64")]
@@ -207,9 +243,9 @@ mod tests {
             file.extend((*x as u32).to_le_bytes())
         }
         file.extend(layers.iter().flat_map(|(w, b)| w.iter().chain(b)).flat_map(|x| x.to_le_bytes()));
-        std::fs::write(&path, file).unwrap();
+        std::fs::write(&path, &file).unwrap();
         let net = super::Dense::read(path.to_str().unwrap());
-        std::fs::remove_file(path).unwrap();
+        std::fs::remove_file(&path).unwrap();
         let (cap, hand, bag, holes) = (0x3f0_1234_5678u64, 3u8, 0b1010011u8, [1u64 << 4, 1 << 9, 1]);
         let mut x = vec![0f32; super::BITS];
         (0..60).filter(|i| cap >> i & 1 != 0).for_each(|i| x[i] = 1.);
@@ -228,6 +264,18 @@ mod tests {
         }
         let got = net.value(cap, hand, bag, &holes);
         assert!((got - x[0]).abs() < 1e-3 * x[0].abs().max(1.), "{got} {}", x[0]);
+        // In a mirror, and twice averaged.
+        std::fs::write(&path, &file).unwrap();
+        let name = path.to_str().unwrap();
+        let turned = super::Dense::read(&format!("~{name}"));
+        let both = super::Dense::read(&format!("{name},~{name}"));
+        std::fs::remove_file(&path).unwrap();
+        let flip = |x: u64| (0..60).filter(|i| x >> i & 1 != 0).fold(0, |m, i| m | 1 << (i / 10 * 10 + 9 - i % 10));
+        let bag_turned = [0usize, 1, 2, 4, 3, 6, 5].iter().enumerate().fold(0u8, |m, (p, &q)| m | (bag >> p & 1) << q);
+        let back = turned.value(flip(cap), 4, bag_turned, &holes.map(flip));
+        assert_eq!(back, got);
+        let want = (got + turned.value(cap, hand, bag, &holes)) / 2.;
+        assert!((both.value(cap, hand, bag, &holes) - want).abs() < 1e-5);
         let slow = net.pass(&mut vec![0.; 64], &mut vec![0.; 64], cap, hand, bag, &holes);
         assert!((slow - x[0]).abs() < 1e-3 * x[0].abs().max(1.), "{slow} {}", x[0]);
     }

@@ -104,7 +104,7 @@ impl Net {
         std::fs::write(path, v).unwrap()
     }
     /// A net of the kind that the size of the file shows, or TABLES+DENSE, a small net and a dense
-    /// network on top of it. TABLES may be `none`. TABLES+DENSE@SOLVED, where DENSE gives the whole
+    /// network on top of it, or the mean of several with commas between them. TABLES may be `none`. TABLES+DENSE@SOLVED, where DENSE gives the whole
     /// value, asks it only about boards that the solved atlas does not hold.
     pub fn open(path: &str) -> Self {
         if let Some((tables, dense)) = path.split_once('+') {
