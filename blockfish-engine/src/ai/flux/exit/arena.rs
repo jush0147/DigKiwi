@@ -13,8 +13,8 @@ mod plain;
 pub const ALL: &[(&str, Rule)] = &[("zero", plain::zero), ("plain", plain::plain), ("mahjong", mahjong::mahjong), ("opus_a", opus_a::opus_a)];
 
 /// Constants under trial, NaN for those that a formula takes as written.
-pub static TRIAL: [AtomicU32; 40] = [const { AtomicU32::new(u32::MAX) }; 40];
-/// Constant number `i` of a formula. `arena tune` tries other values for it; an entry has at most forty.
+pub static TRIAL: [AtomicU32; 1024] = [const { AtomicU32::new(u32::MAX) }; 1024];
+/// Constant number `i` of a formula. `arena tune` tries other values for it; the first 1,024 can be tried.
 pub fn k(i: usize, written: f32) -> f32 {
     let x = f32::from_bits(TRIAL[i].load(Relaxed));
     if x.is_nan() { written } else { x }

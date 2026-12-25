@@ -98,7 +98,7 @@ fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let n = |i: usize, d: u64| a.get(i).map_or(d, |x| x.parse().unwrap());
     let list = |x: &str| -> Vec<f32> { x.split(',').map(|x| x.parse().unwrap()).collect() };
-    let set = |x: &[f32]| (0..40).for_each(|i| arena::TRIAL[i].store(x.get(i).map_or(u32::MAX, |x| x.to_bits()), std::sync::atomic::Ordering::Relaxed));
+    let set = |x: &[f32]| (0..arena::TRIAL.len()).for_each(|i| arena::TRIAL[i].store(x.get(i).map_or(u32::MAX, |x| x.to_bits()), std::sync::atomic::Ordering::Relaxed));
     if a[0] == "fit" {
         return fit(&a[1], list(&a[2]), &Net::open(a[3].strip_prefix("net:").unwrap_or(&a[3])), n(4, 3000) as usize, &set);
     }
