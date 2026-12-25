@@ -1,0 +1,34 @@
+{
+  "strength_s1_128": {
+    "n_seeds": 128,
+    "base": {
+      "games": 128,
+      "topouts": 0,
+      "mean": 183.9297,
+      "sd": 4.5197,
+      "min": 172,
+      "le_175": 5
+    },
+    "prefix_net": {
+      "games": 128,
+      "topouts": 0,
+      "mean": 183.9141,
+      "sd": 4.7671,
+      "min": 173,
+      "le_175": 5
+    },
+    "prefix_net_minus_base": {
+      "mean": -0.0156,
+      "sd": 5.2496,
+      "se": 0.464,
+      "ci95": [
+        -0.9062,
+        0.8672
+      ],
+      "neg_wins": 51,
+      "ties": 29,
+      "pos_losses": 48
+    }
+  },
+  "latency_s4_8": {}
+}
