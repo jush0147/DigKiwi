@@ -1,0 +1,20 @@
+{"name": "svd-160", "linear held": 0.6921, "linear exam": 0.7553, "held": 0.7241, "exam": 0.7797}
+{"name": "cost-160-0", "linear held": 0.6218, "linear exam": 0.6898, "held": 0.7281, "exam": 0.7885}
+{"name": "next-160-0", "linear held": 0.598, "linear exam": 0.6732, "held": 0.7419, "exam": 0.7953}
+{"name": "board-0", "held": 0.7644, "exam": 0.8108}
+{"name": "answer-160-0", "held": 0.757, "exam": 0.8041}
+{"name": "cost-160-1", "linear held": 0.6264, "linear exam": 0.6959, "held": 0.7297, "exam": 0.7917}
+{"name": "next-160-1", "linear held": 0.6144, "linear exam": 0.6803, "held": 0.742, "exam": 0.8008}
+{"name": "board-1", "held": 0.7644, "exam": 0.8125}
+{"name": "answer-160-1", "held": 0.758, "exam": 0.804}
+{"name": "svd-20", "linear held": 0.6786, "linear exam": 0.7434, "held": 0.706, "exam": 0.7668}
+{"name": "svd-80", "linear held": 0.6749, "linear exam": 0.7419, "held": 0.725, "exam": 0.785}
+{"name": "cost-80-0", "linear held": 0.6092, "linear exam": 0.6722, "held": 0.7243, "exam": 0.781}
+{"name": "next-80-0", "linear held": 0.6056, "linear exam": 0.6711, "held": 0.7392, "exam": 0.7929}
+{"name": "answer-80-0", "held": 0.7479, "exam": 0.7971}
+{"name": "cost-40-0", "linear held": 0.5925, "linear exam": 0.6626, "held": 0.7186, "exam": 0.7784}
+{"name": "next-40-0", "linear held": 0.5843, "linear exam": 0.6522, "held": 0.7326, "exam": 0.7884}
+{"name": "answer-40-0", "held": 0.7468, "exam": 0.7982}
+{"name": "cost-20-0", "linear held": 0.6548, "linear exam": 0.7242, "held": 0.7117, "exam": 0.7759}
+{"name": "next-20-0", "linear held": 0.5833, "linear exam": 0.6557, "held": 0.6435, "exam": 0.7122}
+{"name": "answer-20-0", "held": 0.7371, "exam": 0.7896}

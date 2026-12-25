@@ -1,0 +1,10 @@
+{"kind": "cost", "numbers": 160, "seed": 0, "secs": 544, "steps": 5000, "cost_off": 0.1867, "next_off": 0.0, "cost_four_on_off": 0.0}
+{"kind": "next", "numbers": 160, "seed": 0, "secs": 1156, "steps": 5000, "cost_off": 0.2221, "next_off": 0.1244, "cost_four_on_off": 0.4074}
+{"kind": "cost", "numbers": 160, "seed": 1, "secs": 672, "steps": 5000, "cost_off": 0.1922, "next_off": 0.0, "cost_four_on_off": 0.0}
+{"kind": "next", "numbers": 160, "seed": 1, "secs": 1679, "steps": 5000, "cost_off": 0.2165, "next_off": 0.1275, "cost_four_on_off": 0.4014}
+{"kind": "cost", "numbers": 40, "seed": 0, "secs": 751, "steps": 5000, "cost_off": 0.219, "next_off": 0.0, "cost_four_on_off": 0.0}
+{"kind": "next", "numbers": 40, "seed": 0, "secs": 1378, "steps": 5000, "cost_off": 0.2625, "next_off": 0.0901, "cost_four_on_off": 0.4581}
+{"kind": "cost", "numbers": 80, "seed": 0, "secs": 759, "steps": 5000, "cost_off": 0.2148, "next_off": 0.0, "cost_four_on_off": 0.0}
+{"kind": "next", "numbers": 80, "seed": 0, "secs": 1503, "steps": 5000, "cost_off": 0.2361, "next_off": 0.1053, "cost_four_on_off": 0.4172}
+{"kind": "cost", "numbers": 20, "seed": 0, "secs": 748, "steps": 5000, "cost_off": 0.2423, "next_off": 0.0, "cost_four_on_off": 0.0}
+{"kind": "next", "numbers": 20, "seed": 0, "secs": 1428, "steps": 5000, "cost_off": 0.3802, "next_off": 0.1001, "cost_four_on_off": 0.611}
