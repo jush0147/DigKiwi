@@ -1,0 +1,7 @@
+commit 589988b9bb9339d6ce5020910f8ef502590a1a41
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; CLEAN=1 "$BIN/exit_value" log "$DATA/part-09.log" small.bin+dense.bin 64 375000 7109 | tee "$OUT/log.txt"
+seconds 8431
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
