@@ -3,6 +3,7 @@
 use super::*;
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 
+pub mod arena;
 pub mod atlas;
 mod dense;
 pub mod limit;
@@ -58,6 +59,8 @@ pub struct Net {
     solved: Option<atlas::Solved>,
     /// No tables: searches rank by Flux alone and look at the second part at the end.
     plain: bool,
+    /// A formula of the arena instead of everything above.
+    rule: Option<arena::Rule>,
 }
 /// What a net adds to the pattern tables of the small one.
 #[derive(Clone, Copy, PartialEq)]
@@ -96,6 +99,7 @@ impl Net {
             dense: None,
             solved: None,
             plain: false,
+            rule: None,
         }
     }
     pub fn save(&self, path: &str) {
@@ -106,6 +110,9 @@ impl Net {
     /// A net of the kind that the size of the file shows, or TABLES+DENSE, a small net and a dense
     /// network on top of it. TABLES may be `none`. TABLES+DENSE@SOLVED, where DENSE gives the whole
     /// value, asks it only about boards that the solved atlas does not hold.
+    pub fn ruled(rule: arena::Rule) -> Self {
+        Self { rule: Some(rule), ..Self::new(false) }
+    }
     pub fn open(path: &str) -> Self {
         if let Some((tables, dense)) = path.split_once('+') {
             let net = Self::sized(false, Kind::Small);
@@ -430,6 +437,9 @@ impl Planner {
     }
     /// In rows: a board's cost under Flux plus the learned correction.
     fn value(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
+        if let Some(rule) = net.rule {
+            return rule(&arena::View::new(&self.geom, a, hand, bag, h));
+        }
         let mut pad = [0u64; 4];
         for (x, y) in pad.iter_mut().zip(h) {
             *x = *y
