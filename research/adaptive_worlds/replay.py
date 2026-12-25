@@ -1,10 +1,11 @@
 """Replay stopping rules on recorded futures.  replay.py FOLDER [final]
-Odd seeds choose the rule. Even seeds are only read with `final`, once."""
+Odd seeds choose the rule. Even seeds are only read with `final`, once.
+With `all`, every seed and only the fixed rule of the registered repeat."""
 import gzip, glob, sys, os, numpy as np
-FINAL=len(sys.argv)>2; USE,ALL=192,480; rows=[]
+FINAL=len(sys.argv)>2; WHOLE=FINAL and sys.argv[2]=='all'; USE,ALL=192,480; rows=[]
 for f in sorted(glob.glob(sys.argv[1]+'/*.gz')):
     seed=int(os.path.basename(f)[:-3])
-    if seed%2==(1 if FINAL else 0) or seed==880001: continue
+    if not WHOLE and seed%2==(1 if FINAL else 0) or seed==880001: continue
     for l in gzip.open(f,'rt'):
         head,locks,*w=l.rstrip('\n').split('|'); h=head.split(','); b=[x.split(':') for x in locks.split()]
         if len(w)<ALL: rows.append((seed,None,None,float(h[3]),float(h[4]))); continue  # one lock only, or already finished: nothing is sampled
@@ -26,6 +27,7 @@ def adaptive(X,B,c,cap,free,first=8,step=4):
     return k,n
 rules={f'fixed {n}':(lambda X,B,n=n:fixed(X,B,n)) for n in (12,16,24,36,48,64,96,144,192)}
 rules.update({f'adaptive c={c} free={free} cap={cap}':(lambda X,B,c=c,cap=cap,free=free:adaptive(X,B,c,cap,free)) for cap in (96,192) for free in (0,10,30) for c in (1,1.5,2,2.5,3)})
+if WHOLE: rules={k:v for k,v in rules.items() if k in ('fixed 12','fixed 24','fixed 48','fixed 96','adaptive c=2 free=30 cap=192')}
 out={}
 for k,f in rules.items():
     g,n=np.zeros(len(rows)),np.zeros(len(rows)); j=0
