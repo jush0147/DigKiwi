@@ -1,4 +1,5 @@
 //! Whole games of the default player. ways FIRST COUNT THREADS < seeds, prints seed,dug,locks. SOFT=T counts the good ways that a move leaves.
+//! TIMES=n imagines n x 12 futures at every lock, 48 without it.
 //! Offline simulation. The player sees public information only.
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{decision::{Decision, Engine, Observation, Strategy}, Input, StackerExt};
@@ -7,12 +8,13 @@ use std::{convert::TryInto, io::BufRead, sync::atomic::{AtomicUsize, Ordering::R
 fn main() {
     let a: Vec<usize> = std::env::args().skip(1).map(|x| x.parse().unwrap()).collect();
     let seeds: Vec<u64> = std::io::stdin().lock().lines().skip(a[0]).take(a[1]).map(|x| x.unwrap().trim().parse().unwrap()).collect();
+    let times = std::env::var("TIMES").map_or(4, |x| x.parse().unwrap());
     let next = AtomicUsize::new(0);
     std::thread::scope(|s| {
         for _ in 0..a[2] {
             s.spawn(|| {
                 let mut engine = Engine::new(Strategy::WideV2).unwrap();
-                engine.sample(4, 1);
+                engine.sample(times, 1);
                 engine.learn();
                 while let Some(&seed) = seeds.get(next.fetch_add(1, Relaxed)) {
                     let mut st = Stacker::new(std::rc::Rc::new(Ruleset::jstris_180()), Config::jstris_100l(Some(seed)));
