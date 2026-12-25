@@ -1,0 +1,7 @@
+commit c2531735cd3261808b45f80bf99dc35faa2f0b24
+build cargo build --locked --release -p blockfish --features exit-study --example arena
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9000 "$BIN/arena" duels small.bin+dense.bin 21 32 24 > duels.csv || true; wc -l duels.csv; gzip -9nc duels.csv > "$OUT/duels.csv.gz"
+seconds 167
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
