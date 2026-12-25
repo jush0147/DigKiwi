@@ -1,0 +1,7 @@
+commit b22c869c8531180fa5e51a2352a5d24cebefc785
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > "$DATA_IN/small.bin"; cp $R/nn-1024-256-64/net.bin "$DATA_IN/dense.bin"; test $(ls "$DATA_IN"/part-*.log | wc -l) = 20; SEED=1 bash research/teacher/fit.sh 16x
+seconds 4370
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
