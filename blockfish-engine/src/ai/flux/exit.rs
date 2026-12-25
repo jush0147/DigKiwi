@@ -476,7 +476,15 @@ impl Planner {
             return 0.;
         }
         let x = self.lean * net.extra(a, hand, bag, h);
-        if net.dense.as_ref().map_or(false, |d| d.whole) { x + (1. - self.lean) * USUAL - self.value(net, a, hand, bag, h) } else { x }
+        let x = if net.dense.as_ref().map_or(false, |d| d.whole) { x + (1. - self.lean) * USUAL - self.value(net, a, hand, bag, h) } else { x };
+        match arena::mended() {
+            Some(m) => {
+                let mut pad = [0u64; 4];
+                pad.iter_mut().zip(h).for_each(|(x, y)| *x = *y);
+                x + m[0] * (self.value(net, a, hand, bag, h) + x) + arena::mend(m, a, hand, pad)
+            }
+            None => x,
+        }
     }
     /// `q` is Hold, Current, then every known piece. Returns cost-to-go in rows,
     /// the chosen first lock and the leaf it leads to. `pace` is rows per lock.

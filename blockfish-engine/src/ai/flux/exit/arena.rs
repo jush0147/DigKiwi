@@ -199,10 +199,68 @@ impl Lessons {
     }
 }
 
+/// The correction in the file MEND, if there is one: how much to stretch the network, then a weight for each of `counted`.
+pub(super) fn mended() -> Option<&'static [f32]> {
+    static M: std::sync::OnceLock<Option<Vec<f32>>> = std::sync::OnceLock::new();
+    M.get_or_init(|| std::env::var("MEND").ok().map(|f| {
+        let m: Vec<f32> = std::fs::read_to_string(f).unwrap().split_whitespace().map(|x| x.parse().unwrap()).collect();
+        assert_eq!(m.len(), 1 + COUNTED);
+        m
+    })).as_deref()
+}
+pub const COUNTED: usize = 46;
+pub(super) fn mend(m: &[f32], cap: u64, hand: u8, holes: [u64; 4]) -> f32 {
+    counted(cap, hand, holes).iter().zip(&m[1..]).map(|(x, w)| x * w).sum()
+}
+/// What `research/arena/opus/mistakes.py` counts on a board, in the same order.
+pub fn counted(cap: u64, hold: u8, holes: [u64; 4]) -> [f32; COUNTED] {
+    const FULL: u64 = 1023;
+    let r: [u64; 6] = std::array::from_fn(|y| cap >> 10 * y & FULL);
+    let n = |x: u64| x.count_ones() as f32;
+    let h: [i32; 10] = std::array::from_fn(|x| (0..6).rev().find(|&y| r[y] >> x & 1 != 0).map_or(0, |y| y as i32 + 1));
+    let (mut cave, mut roof) = ([0u64; 6], 0);
+    for y in (0..6).rev() {
+        cave[y] = !r[y] & FULL & roof;
+        roof |= r[y];
+    }
+    let sides = |y: usize| ((r[y] << 1 | 1) & FULL, r[y] >> 1 | 512);
+    let c: [usize; 4] = std::array::from_fn(|i| holes[i].trailing_zeros().min(10) as usize);
+    let work = c.map(|x| if x < 10 { (0..6).filter(|&y| r[y] >> x & 1 != 0).map(|y| 10. - n(r[y])).sum() } else { 0. });
+    let over = c.map(|x| if x < 10 { h[x] as f32 } else { 0. });
+    let mut load = 0.;
+    for y in 0..6 {
+        let under = cave[..y].iter().fold(0, |a, b| a | b);
+        load += n(r[y] & under)
+    }
+    let top = *h.iter().max().unwrap() as f32;
+    let mut f = [0f32; COUNTED];
+    let head = [
+        n(cap), cave.iter().map(|&x| n(x)).sum(), cave.iter().filter(|x| **x != 0).count() as f32, load,
+        (0..6).map(|y| n(!r[y] & sides(y).0 & sides(y).1 & FULL)).sum(),
+        (0..4).map(|y| n(!r[y] & (sides(y).0 ^ sides(y).1) & FULL)).sum::<f32>() / 2.,
+        top, (top - 3.).max(0.), h.windows(2).map(|x| (x[0] - x[1]).abs() as f32).sum(), over[0].max(over[1]),
+    ];
+    f[..10].copy_from_slice(&head);
+    for i in 0..4 {
+        f[10 + 3 * i..13 + 3 * i].copy_from_slice(&[work[i], over[i], (over[i] > 0.) as u8 as f32])
+    }
+    for y in 0..3 {
+        f[22 + 2 * y] = n(r[y]);
+        f[23 + 2 * y] = (n(r[y]) >= 8.) as u8 as f32
+    }
+    f[28 + 2 * hold as usize] = 1.;
+    f[29 + 2 * hold as usize] = (over[0] > 0.) as u8 as f32;
+    let tail = [over[0] > 0. && over[1] > 0., over[0] == 0. && over[1] == 0.].map(|x| x as u8 as f32);
+    f[42..44].copy_from_slice(&tail);
+    f[44] = work[0] * work[1] / 10.;
+    f[45] = (n(r[0]) <= 3.) as u8 as f32;
+    f
+}
+
 /// How wrong is a value? Wherever the player with `net` goes, four of the boards that its search chooses from in the end,
 /// all with the same rows dug. Each is played on by the same player through the same `futures`, `locks` more locks. Emits per board:
 /// the number of the decision, what `net` and each of `rules` say of it in rows, and the cost paid on average in each half of the futures.
-/// Without futures it only names the boards, the same ones and in the same order: cells, Hold, bag, columns of the holes shown.
+/// Without futures it only names the boards, the same ones and in the same order: cells, Hold, bag, columns of the holes shown, two zeros, then `counted`.
 pub fn errors(net: &Net, rules: &[Rule], seed: u64, boards: usize, futures: usize, locks: usize, mut emit: impl FnMut(usize, &[f64], [f64; 2])) {
     const PACE: f32 = 0.53;
     let (mut race, mut p, mut dice, mut out) = (Race::new(seed), Planner::new(16, 0), Race::new(seed ^ 0x5851f42d4c957f2d), 0);
@@ -231,7 +289,9 @@ pub fn errors(net: &Net, rules: &[Rule], seed: u64, boards: usize, futures: usiz
                     said.extend(rules.iter().map(|r| r(&View { geom: &p.geom, cap: x.cap, holes: four, hold: x.hand as usize, bag: race.bag }) as f64));
                     if futures == 0 {
                         let c = |i: usize| four[i].trailing_zeros().min(10) as f64;
-                        emit(out, &[(x.cap & 0x3fff_ffff) as f64, (x.cap >> 30) as f64, x.hand as f64, race.bag as f64, c(0), c(1), c(2), c(3)], [0.; 2]);
+                        let mut all = vec![(x.cap & 0x3fff_ffff) as f64, (x.cap >> 30) as f64, x.hand as f64, race.bag as f64, c(0), c(1), c(2), c(3), 0., 0.];
+                        all.extend(counted(x.cap, x.hand, four).iter().map(|&x| x as f64));
+                        emit(out, &all, [0.; 2]);
                         continue;
                     }
                     let mut paid = [0.; 2];

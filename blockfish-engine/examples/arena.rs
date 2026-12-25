@@ -123,7 +123,8 @@ fn main() {
         let (seed, boards, futures, locks) = (n(2) as u64, n(3), n(4), n(5));
         std::thread::scope(|s| for k in 0..4 {
             s.spawn(move || arena::errors(net, rules, (seed << 8 | k).wrapping_mul(0xd1342543de82ef95), boards, futures, locks, |b, said, paid| {
-                println!("{k},{b},{},{:.4},{:.4}", said.iter().map(|x| format!("{x:.4}")).collect::<Vec<_>>().join(","), paid[0], paid[1])
+                let said = said.iter().map(|x| format!("{x:.4}")).collect::<Vec<_>>().join(",");
+                if futures == 0 { println!("{k},{b},{said}") } else { println!("{k},{b},{said},{:.4},{:.4}", paid[0], paid[1]) }
             }));
         });
         return;
