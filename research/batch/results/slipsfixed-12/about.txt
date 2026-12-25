@@ -1,0 +1,7 @@
+commit 9af3f09af552770620bc62ecaaccb894c0670d2d
+build cargo build --locked --release -p blockfish --features exit-study --example limit
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 7001200 7001247 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 "$BIN/limit" $N slips 256:48 5 8:16:12 6:0.8 < $x > "$OUT/$x" & done; wait; wc -l "$OUT"/f.??; cat "$OUT"/f.?? > "$OUT/f.csv"; rm "$OUT"/f.??; echo f $(( $(date +%s) - T0 )) > "$OUT/clock.txt"
+seconds 7812
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
