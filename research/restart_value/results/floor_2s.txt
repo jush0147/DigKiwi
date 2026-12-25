@@ -1,0 +1,27 @@
+### main2: 4 locks/s, at least 10 s per entry, 2 s to start
+<=159: probability 1.40e-07 +- 4.0e-08, 20 separate ancestors
+  main2 full  41.8 s, proof  30.8 s at lock 115.3, 0.02 hits per 1000 h
+        score:  10.6 s, median stop 28, keeps  85.2% of records, x2.48 [1.87, 2.88]
+        rows:  10.6 s, median stop 28, keeps  81.0% of records, x2.35 [1.80, 2.77]
+<=161: probability 1.16e-06 +- 1.9e-07, 32 separate ancestors
+  main2 full  42.2 s, proof  31.6 s at lock 118.5, 0.13 hits per 1000 h
+        score:  10.7 s, median stop 28, keeps  77.7% of records, x2.29 [1.63, 2.75]
+        rows:  10.6 s, median stop 28, keeps  68.4% of records, x2.04 [1.30, 2.59]
+### five2: 4 locks/s, at least 5 s per entry, 2 s to start
+<=159: probability 1.40e-07 +- 4.0e-08, 20 separate ancestors
+  five2 full  41.8 s, proof  30.8 s at lock 115.3, 0.02 hits per 1000 h
+        score:   5.8 s, median stop 7, keeps  81.0% of records, x4.31 [3.28, 5.10]
+        rows:   5.6 s, median stop 7, keeps  59.8% of records, x3.27 [2.05, 4.23]
+<=161: probability 1.16e-06 +- 1.9e-07, 32 separate ancestors
+  five2 full  42.2 s, proof  31.6 s at lock 118.5, 0.13 hits per 1000 h
+        score:   5.9 s, median stop 7, keeps  68.4% of records, x3.68 [2.42, 4.69]
+        rows:   5.6 s, median stop 7, keeps  33.1% of records, x1.85 [0.74, 3.20]
+### none2: 4 locks/s, at least 0 s per entry, 2 s to start
+<=159: probability 1.40e-07 +- 4.0e-08, 20 separate ancestors
+  none2 full  41.8 s, proof  30.8 s at lock 115.3, 0.02 hits per 1000 h
+        score:   4.5 s, median stop 7, keeps  79.8% of records, x5.47 [4.13, 6.49]
+        rows:   4.7 s, median stop 7, keeps  59.8% of records, x3.91 [2.45, 5.08]
+<=161: probability 1.16e-06 +- 1.9e-07, 32 separate ancestors
+  none2 full  42.2 s, proof  31.6 s at lock 118.5, 0.13 hits per 1000 h
+        score:   4.6 s, median stop 7, keeps  68.4% of records, x4.67 [3.06, 5.97]
+        rows:   4.7 s, median stop 7, keeps  33.1% of records, x2.21 [0.88, 3.81]
