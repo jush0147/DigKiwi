@@ -1,0 +1,9 @@
+14 24 16 groups
+ln steps 157..163 [0.18 2.13 0.98 1.26 0.78 0.88 1.04]
+156 to 161, a piece 1.07 [0.98, 1.16]
+one hit a month needs 5.34e-06 a game, shift 6.53 [6.24, 6.82]
+a year needs 4.45e-07 a game, shift 3.79 [3.62, 4.02]
+ten years needs 4.45e-08 a game, shift 1.85 [1.67, 2.10]
+shift 2: chance times 10.1 [5.97, 16.64] years a hit 7.3
+shift 3: chance times 26.9 [17.61, 42.43] years a hit 2.7
+steps over three pieces, 153..156 1.03 [0.85, 1.32] ; 160..163 0.93 [0.80, 1.09] ; difference [-0.15, 0.42]
