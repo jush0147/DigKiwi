@@ -3,7 +3,7 @@
 //! combined with Hold & unseen-bag dig expectations and piece-quality balance.
 use super::{k, View, I, O, S, Z};
 
-const C: [f32; 10] = [0.0989, 0.3861, 0.0926, 0.1552, 0.0431, 0.0419, 0.4097, 0.4561, 0.4546, 0.2666];
+const C: [f32; 10] = [0.1260, 0.4920, 0.1288, 0.1715, 0.0594, 0.0568, 0.4109, 0.4757, 0.5125, 0.2182];
 
 fn core(v: &View) -> f32 {
     let r = v.rows();

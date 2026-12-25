@@ -1,10 +1,13 @@
 //! Distill small.bin+dense.bin into compact printable-ASCII int8 MLPs for Open League (<4KB / <16KB).
+//! V2: adds hole-centered 5x3 patches around hole(0) & hole(1), exact plug-gated v.digs(p),
+//! split binary/continuous W1 scales, and Straight-Through Estimator Quantization-Aware Training (QAT).
 //! Usage: cargo run --release -p blockfish --features exit-study --example train_open -- NET H1 H2 OUT_PATH [EPOCHS] [LOCKS_PER_THREAD]
 use blockfish::ai::exit::{arena::{Lessons, View}, Net};
 use std::cell::RefCell;
 use std::time::Instant;
 
-const D: usize = 128;
+const D_BIN: usize = 160;
+const D: usize = 176;
 
 #[inline]
 fn rev10(x: u16) -> u16 {
@@ -16,7 +19,7 @@ fn mirror_piece(p: usize) -> usize {
     match p { 3 => 4, 4 => 3, 5 => 6, 6 => 5, x => x }
 }
 
-/// Extract 128-dim canonical (L/R mirrored so hole(0) <= 4) feature vector from official `View`.
+/// Extract 176-dim canonical (L/R mirrored so hole(0) <= 4) feature vector from official `View`.
 pub fn extract_view(v: &View) -> [f32; D] {
     let mut hcol = [10usize; 4];
     for i in 0..4 {
@@ -28,6 +31,11 @@ pub fn extract_view(v: &View) -> [f32; D] {
     for y in 0..6 {
         r[y] = if flip { rev10(raw_r[y]) } else { raw_r[y] };
     }
+    let raw_plug0 = hcol[0] >= 10 || (raw_r[0] >> hcol[0] & 1 != 0);
+    let mut raw_digs = [false; 7];
+    if !raw_plug0 {
+        for p in 0..7 { raw_digs[p] = v.digs(p); }
+    }
     if flip {
         for c in &mut hcol {
             if *c < 10 { *c = 9 - *c; }
@@ -35,13 +43,15 @@ pub fn extract_view(v: &View) -> [f32; D] {
     }
     let hold = if flip { mirror_piece(v.hold) } else { v.hold };
     let mut fbag = 0u8;
+    let mut digs = [false; 7];
     for p in 0..7 {
-        if v.may_come(p) {
-            fbag |= 1 << (if flip { mirror_piece(p) } else { p });
-        }
+        let mp = if flip { mirror_piece(p) } else { p };
+        if v.may_come(p) { fbag |= 1 << mp; }
+        digs[mp] = raw_digs[p];
     }
 
     let mut x = [0.0f32; D];
+    // 0..60: canonical board cells
     for y in 0..6 {
         let mut bits = r[y];
         while bits != 0 {
@@ -50,16 +60,45 @@ pub fn extract_view(v: &View) -> [f32; D] {
             x[y * 10 + c] = 1.0;
         }
     }
-    x[60 + if hcol[0] < 5 { hcol[0] } else { 5 }] = 1.0;
-    for i in 1..4 {
-        x[66 + (i - 1) * 11 + hcol[i]] = 1.0;
+    // 60..75: 5x3 patch around hole(0) (walls = 1)
+    // 75..90: 5x3 patch around hole(1) (walls = 1)
+    for (hi, base) in [(0usize, 60usize), (1usize, 75usize)] {
+        if hcol[hi] < 10 {
+            let c = hcol[hi];
+            for y in 0..3 {
+                let w = ((r[y] as u32) << 2) | 0x7003;
+                let patch = (w >> c) & 31;
+                for dx in 0..5 {
+                    if patch >> dx & 1 != 0 { x[base + y * 5 + dx] = 1.0; }
+                }
+            }
+        }
     }
-    x[99 + hold] = 1.0;
+    // 90..96: hole(0) (0..=4 or 5=unseen)
+    x[90 + hcol[0].min(5)] = 1.0;
+    // 96..129: hole(1..3) (11 each)
+    for i in 1..4 {
+        x[96 + (i - 1) * 11 + hcol[i]] = 1.0;
+    }
+    // 129..136: hold
+    x[129 + hold] = 1.0;
+    // 136..143: bag
+    let mut bn = 0u32;
+    let mut bd = 0u32;
     for p in 0..7 {
-        if fbag >> p & 1 != 0 { x[106 + p] = 1.0; }
+        let in_b = fbag >> p & 1 != 0;
+        if in_b { x[136 + p] = 1.0; bn += 1; }
+        if digs[p] { x[143 + p] = 1.0; }
+        if digs[p] && in_b { x[150 + p] = 1.0; bd += 1; }
+    }
+    if digs[hold] { x[157] = 1.0; }
+    if hcol[0] < 10 && hcol[1] < 10 {
+        let dist = hcol[0].abs_diff(hcol[1]);
+        if dist == 1 { x[158] = 1.0; }
+        if dist == 2 { x[159] = 1.0; }
     }
 
-    // 15 continuous physics features at 113..128
+    // 160..176: 16 continuous physics features
     let mut above = [0u16; 7];
     for y in (0..6).rev() { above[y] = above[y + 1] | r[y]; }
     let (mut cav_rows, mut cav_total, mut cav_below, mut cover_blocks, mut cav_work, mut row_trans) = (0u32, 0u32, 0u16, 0u32, 0u32, 0u32);
@@ -69,8 +108,8 @@ pub fn extract_view(v: &View) -> [f32; D] {
         let blk = r[y] & cav_below;
         if blk != 0 { cover_blocks += blk.count_ones(); cav_work += 10 - r[y].count_ones(); }
         cav_below |= cav;
-        let w = (r[y] << 1) | 1 | (1 << 11);
-        row_trans += ((w ^ (w >> 1)) & 0x7ff).count_ones();
+        let w = (r[y] << 1) | 2049;
+        row_trans += ((w ^ (w >> 1)) & 2047).count_ones();
     }
     let pinholes: u32 = (0..3).map(|y| (!r[y] & 1023 & ((r[y] << 1) | 1) & ((r[y] >> 1) | 512)).count_ones()).sum();
     let mut h = [0usize; 10];
@@ -94,24 +133,25 @@ pub fn extract_view(v: &View) -> [f32; D] {
         let c = hcol[0];
         (0..6).filter(|&y| r[y] >> c & 1 != 0).map(|y| (!r[y] & 1023 & above[y + 1]).count_ones()).sum::<u32>() as f32
     } else { 0. };
-    let plug0 = (hcol[0] >= 10 || (r[0] >> hcol[0] & 1 != 0)) as u8 as f32;
+    let plug0 = raw_plug0 as u8 as f32;
     let plug1 = (hcol[1] >= 10 || (r[0] >> hcol[1] & 1 != 0)) as u8 as f32;
 
-    x[113] = v.cells() as f32 / 30.0;
-    x[114] = cav_total as f32 / 10.0;
-    x[115] = cover_blocks as f32 / 10.0;
-    x[116] = cav_rows as f32 / 6.0;
-    x[117] = cav_work as f32 / 30.0;
-    x[118] = row_trans as f32 / 30.0;
-    x[119] = pinholes as f32 / 6.0;
-    x[120] = work(0) / 20.0;
-    x[121] = work(1) / 20.0;
-    x[122] = work(2) / 20.0;
-    x[123] = plug0;
-    x[124] = plug1;
-    x[125] = max_h as f32 / 6.0;
-    x[126] = wells_3 as f32 / 3.0;
-    x[127] = dep0 / 5.0;
+    x[160] = v.cells() as f32 / 30.0;
+    x[161] = cav_total as f32 / 10.0;
+    x[162] = cover_blocks as f32 / 10.0;
+    x[163] = cav_rows as f32 / 6.0;
+    x[164] = cav_work as f32 / 30.0;
+    x[165] = row_trans as f32 / 30.0;
+    x[166] = pinholes as f32 / 6.0;
+    x[167] = work(0) / 20.0;
+    x[168] = work(1) / 20.0;
+    x[169] = work(2) / 20.0;
+    x[170] = plug0;
+    x[171] = plug1;
+    x[172] = max_h as f32 / 6.0;
+    x[173] = wells_3 as f32 / 3.0;
+    x[174] = dep0 / 5.0;
+    x[175] = bd as f32 / bn.max(1) as f32;
     x
 }
 
@@ -139,7 +179,6 @@ fn collect(net: &Net, seed: u64, locks: usize) -> Vec<Sample> {
     xs.into_iter().zip(&l.said).filter(|(_, s)| s[1] >= 1e-3).map(|(x, s)| Sample { x, y: s[0] as f32, w: s[1] as f32 }).collect()
 }
 
-/// Printable ASCII alphabet of 91 chars: 35..=126 excluding '\\' (92).
 fn q_to_byte(q: i32) -> u8 {
     let idx = (q.clamp(-45, 45) + 45) as u8;
     let b = 35 + idx;
@@ -212,6 +251,20 @@ impl Mlp {
         }
     }
 
+    fn quantized_copy(&self) -> (Self, [f32; 7], Vec<u8>) {
+        let (sw1a, bw1a, mut qw1) = quantize_slice(&self.w1[..D_BIN * self.h1]);
+        let (sw1b, bw1b, qw1b) = quantize_slice(&self.w1[D_BIN * self.h1..]);
+        qw1.extend(qw1b);
+        let (sb1, bb1, qb1) = quantize_slice(&self.b1);
+        let (sw2, bw2, qw2) = quantize_slice(&self.w2);
+        let (sb2, bb2, qb2) = quantize_slice(&self.b2);
+        let (sw3, bw3, qw3) = if self.h2 > 0 { quantize_slice(&self.w3) } else { (1.0, vec![], vec![]) };
+        let mut all = Vec::new();
+        all.extend(&bw1a); all.extend(&bw1b); all.extend(&bb1); all.extend(&bw2); all.extend(&bb2); all.extend(&bw3);
+        let qm = Mlp { h1: self.h1, h2: self.h2, w1: qw1, b1: qb1, w2: qw2, b2: qb2, w3: qw3, b3: self.b3 };
+        (qm, [sw1a, sw1b, sb1, sw2, sb2, sw3, self.b3], all)
+    }
+
     fn forward(&self, x: &[f32; D], a1: &mut [f32], a2: &mut [f32]) -> f32 {
         for j in 0..self.h1 {
             let mut sum = self.b1[j];
@@ -262,12 +315,12 @@ fn main() {
     let h1: usize = args[1].parse().unwrap();
     let h2: usize = args[2].parse().unwrap();
     let out_path = &args[3];
-    let epochs: usize = args.get(4).map_or(30, |s| s.parse().unwrap());
-    let locks_per_thread: usize = args.get(5).map_or(3000, |s| s.parse().unwrap());
+    let epochs: usize = args.get(4).map_or(45, |s| s.parse().unwrap());
+    let locks_per_thread: usize = args.get(5).map_or(6000, |s| s.parse().unwrap());
 
     let t0 = Instant::now();
     let net = &Net::open(net_path);
-    println!("Collecting data ({} locks x 4 train threads + 1500 val)...", locks_per_thread);
+    println!("Collecting V2 data ({} locks x 4 train threads + 1500 val)...", locks_per_thread);
     let (train, val): (Vec<Sample>, Vec<Sample>) = std::thread::scope(|s| {
         let ths: Vec<_> = (0..4u64).map(|k| s.spawn(move || collect(net, 101 + k, locks_per_thread))).collect();
         let vh = s.spawn(move || collect(net, 201, 1500));
@@ -275,13 +328,7 @@ fn main() {
         for h in ths { tr.extend(h.join().unwrap()); }
         (tr, vh.join().unwrap())
     });
-    let use_d: usize = args.get(6).map_or(D, |s| s.parse().unwrap());
-    let mut train = train;
-    let mut val = val;
-    if use_d < D {
-        for s in &mut train { for i in use_d..D { s.x[i] = 0.0; } }
-        for s in &mut val { for i in use_d..D { s.x[i] = 0.0; } }
-    }
+    println!("Collected {} train, {} val samples in {:.1}s", train.len(), val.len(), t0.elapsed().as_secs_f64());
 
     let mut m = Mlp::new(h1, h2, 42);
     let n_params = m.w1.len() + m.b1.len() + m.w2.len() + m.b2.len() + m.w3.len() + if h2 > 0 { 1 } else { 0 };
@@ -298,6 +345,7 @@ fn main() {
     let mut rng = 0x123456789abcdefu64;
     let bs = 512usize;
     let mut step = 0usize;
+    let qat_start = epochs.saturating_sub(6);
 
     for ep in 0..epochs {
         for i in (1..idx.len()).rev() {
@@ -305,12 +353,18 @@ fn main() {
             let j = (rng as usize) % (i + 1);
             idx.swap(i, j);
         }
-        let lr = 0.004 * 0.5 * (1.0 + (std::f32::consts::PI * ep as f32 / epochs as f32).cos()) + 0.00015;
+        let is_qat = ep >= qat_start;
+        let lr = if is_qat {
+            0.0004 * (1.0 - (ep - qat_start) as f32 / 6.0) + 0.00005
+        } else {
+            0.004 * 0.5 * (1.0 + (std::f32::consts::PI * ep as f32 / qat_start.max(1) as f32).cos()) + 0.00015
+        };
         for chunk in idx.chunks(bs) {
             step += 1;
+            let fwd_model = if is_qat { Some(m.quantized_copy().0) } else { None };
+            let m_ref = fwd_model.as_ref().unwrap_or(&m);
             let sub = (chunk.len() + 3) / 4;
             let partials: Vec<(Vec<f32>, Vec<f32>, Vec<f32>, Vec<f32>, Vec<f32>, f32, f32)> = std::thread::scope(|sc| {
-                let m_ref = &m;
                 let tr_ref = &train;
                 let hs: Vec<_> = chunk.chunks(sub.max(1)).map(|part| sc.spawn(move || {
                     let mut a1 = vec![0.0f32; h1];
@@ -408,31 +462,22 @@ fn main() {
                 m.b3 -= lr * (m1_b3 / b1c) / ((v1_b3 / b2c).sqrt() + 1e-8);
             }
         }
-        if (ep + 1) % 5 == 0 || ep + 1 == epochs {
+        if (ep + 1) % 5 == 0 || ep + 1 == epochs || ep == qat_start {
             let r2_tr = m.eval_r2(&train[..train.len().min(30000)]);
             let r2_va = m.eval_r2(&val);
-            println!("ep {:2}/{}: train R2={:.2}% val R2={:.2}% ({:.1}s)", ep + 1, epochs, 100. * r2_tr, 100. * r2_va, t0.elapsed().as_secs_f64());
+            let (qm, _, _) = m.quantized_copy();
+            let r2_q = qm.eval_r2(&val);
+            println!("ep {:2}/{}{}: train R2={:.2}% val R2={:.2}% quant R2={:.2}% ({:.1}s)",
+                ep + 1, epochs, if is_qat { " [QAT]" } else { "" }, 100. * r2_tr, 100. * r2_va, 100. * r2_q, t0.elapsed().as_secs_f64());
         }
     }
 
-    let (sw1, bw1, mut qw1) = quantize_slice(&m.w1[..use_d * h1]);
-    qw1.resize(D * h1, 0.0);
-    let (sb1, bb1, qb1) = quantize_slice(&m.b1);
-    let (sw2, bw2, qw2) = quantize_slice(&m.w2);
-    let (sb2, bb2, qb2) = quantize_slice(&m.b2);
-    let (sw3, bw3, qw3) = if h2 > 0 { quantize_slice(&m.w3) } else { (1.0, vec![], vec![]) };
-    let qm = Mlp { h1, h2, w1: qw1, b1: qb1, w2: qw2, b2: qb2, w3: qw3, b3: m.b3 };
+    let (qm, scales, all_bytes) = m.quantized_copy();
     let r2_q = qm.eval_r2(&val);
-    println!("Quantized val R2 = {:.2}% (total weight bytes = {})", 100. * r2_q, bw1.len() + bb1.len() + bw2.len() + bb2.len() + bw3.len());
-
-    let mut all_bytes = Vec::new();
-    all_bytes.extend(&bw1);
-    all_bytes.extend(&bb1);
-    all_bytes.extend(&bw2);
-    all_bytes.extend(&bb2);
-    all_bytes.extend(&bw3);
+    println!("FINAL Quantized val R2 = {:.2}% (total weight bytes = {})", 100. * r2_q, all_bytes.len());
     let s = String::from_utf8(all_bytes).unwrap();
-    let meta = format!("SCALES=[{:.7},{:.7},{:.7},{:.7},{:.7},{:.7}]\nBYTES={}\n", sw1, sb1, sw2, sb2, sw3, m.b3, s);
+    let meta = format!("SCALES=[{:.7},{:.7},{:.7},{:.7},{:.7},{:.7},{:.7}]\nBYTES={}\n",
+        scales[0], scales[1], scales[2], scales[3], scales[4], scales[5], scales[6], s);
     std::fs::write(out_path, meta).unwrap();
     println!("Wrote quantized weights to {}", out_path);
 }
