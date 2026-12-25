@@ -204,6 +204,31 @@ fn quantize_slice(w: &[f32]) -> (f32, Vec<u8>, Vec<f32>) {
     (scale, bytes, dq)
 }
 
+/// Pack 3 weights in -9..=+9 (19^3 = 6859 < 91^2 = 8281) into 2 printable ASCII bytes (35..=126 skipping '\\'=92).
+fn idx_to_ascii(idx: u32) -> u8 {
+    let b = 35 + idx as u8;
+    if b >= 92 { b + 1 } else { b }
+}
+
+fn quantize_19_3in2(w: &[f32]) -> (f32, Vec<u8>, Vec<f32>) {
+    let rms = (w.iter().map(|x| x * x).sum::<f32>() / w.len().max(1) as f32).sqrt().max(1e-6);
+    let scale = (3.5 * rms) / 9.0;
+    let n_triples = (w.len() + 2) / 3;
+    let mut bytes = Vec::with_capacity(n_triples * 2);
+    let mut dq = Vec::with_capacity(w.len());
+    for chunk in w.chunks(3) {
+        let mut q = [0i32; 3];
+        for i in 0..chunk.len() {
+            q[i] = (chunk[i] / scale).round().clamp(-9., 9.) as i32;
+            dq.push(q[i] as f32 * scale);
+        }
+        let code = ((q[0] + 9) * 361 + (q[1] + 9) * 19 + (q[2] + 9)) as u32;
+        bytes.push(idx_to_ascii(code / 91));
+        bytes.push(idx_to_ascii(code % 91));
+    }
+    (scale, bytes, dq)
+}
+
 struct Mlp {
     h1: usize,
     h2: usize,
@@ -252,11 +277,11 @@ impl Mlp {
     }
 
     fn quantized_copy(&self) -> (Self, [f32; 7], Vec<u8>) {
-        let (sw1a, bw1a, mut qw1) = quantize_slice(&self.w1[..D_BIN * self.h1]);
-        let (sw1b, bw1b, qw1b) = quantize_slice(&self.w1[D_BIN * self.h1..]);
+        let (sw1a, bw1a, mut qw1) = quantize_19_3in2(&self.w1[..D_BIN * self.h1]);
+        let (sw1b, bw1b, qw1b) = quantize_19_3in2(&self.w1[D_BIN * self.h1..]);
         qw1.extend(qw1b);
         let (sb1, bb1, qb1) = quantize_slice(&self.b1);
-        let (sw2, bw2, qw2) = quantize_slice(&self.w2);
+        let (sw2, bw2, qw2) = if self.h2 > 0 { quantize_19_3in2(&self.w2) } else { quantize_slice(&self.w2) };
         let (sb2, bb2, qb2) = quantize_slice(&self.b2);
         let (sw3, bw3, qw3) = if self.h2 > 0 { quantize_slice(&self.w3) } else { (1.0, vec![], vec![]) };
         let mut all = Vec::new();
@@ -345,7 +370,11 @@ fn main() {
     let mut rng = 0x123456789abcdefu64;
     let bs = 512usize;
     let mut step = 0usize;
-    let qat_start = epochs.saturating_sub(6);
+    let qat_start = epochs.saturating_sub(10);
+
+    let mut best_q_r2 = -1e9f64;
+    let mut best_scales = [0.0f32; 7];
+    let mut best_bytes: Vec<u8> = vec![];
 
     for ep in 0..epochs {
         for i in (1..idx.len()).rev() {
@@ -355,7 +384,7 @@ fn main() {
         }
         let is_qat = ep >= qat_start;
         let lr = if is_qat {
-            0.0004 * (1.0 - (ep - qat_start) as f32 / 6.0) + 0.00005
+            0.0003 * (1.0 - (ep - qat_start) as f32 / 10.0) + 0.00003
         } else {
             0.004 * 0.5 * (1.0 + (std::f32::consts::PI * ep as f32 / qat_start.max(1) as f32).cos()) + 0.00015
         };
@@ -462,22 +491,26 @@ fn main() {
                 m.b3 -= lr * (m1_b3 / b1c) / ((v1_b3 / b2c).sqrt() + 1e-8);
             }
         }
-        if (ep + 1) % 5 == 0 || ep + 1 == epochs || ep == qat_start {
-            let r2_tr = m.eval_r2(&train[..train.len().min(30000)]);
-            let r2_va = m.eval_r2(&val);
-            let (qm, _, _) = m.quantized_copy();
+        if is_qat || (ep + 1) % 5 == 0 || ep + 1 == epochs {
+            let (qm, sc, bs_bytes) = m.quantized_copy();
             let r2_q = qm.eval_r2(&val);
-            println!("ep {:2}/{}{}: train R2={:.2}% val R2={:.2}% quant R2={:.2}% ({:.1}s)",
-                ep + 1, epochs, if is_qat { " [QAT]" } else { "" }, 100. * r2_tr, 100. * r2_va, 100. * r2_q, t0.elapsed().as_secs_f64());
+            if r2_q > best_q_r2 {
+                best_q_r2 = r2_q;
+                best_scales = sc;
+                best_bytes = bs_bytes;
+            }
+            if (ep + 1) % 5 == 0 || ep + 1 == epochs || ep == qat_start || r2_q == best_q_r2 {
+                let r2_va = m.eval_r2(&val);
+                println!("ep {:2}/{}{}: val R2={:.2}% quant R2={:.2}% best={:.2}% ({:.1}s)",
+                    ep + 1, epochs, if is_qat { " [QAT]" } else { "" }, 100. * r2_va, 100. * r2_q, 100. * best_q_r2, t0.elapsed().as_secs_f64());
+            }
         }
     }
 
-    let (qm, scales, all_bytes) = m.quantized_copy();
-    let r2_q = qm.eval_r2(&val);
-    println!("FINAL Quantized val R2 = {:.2}% (total weight bytes = {})", 100. * r2_q, all_bytes.len());
-    let s = String::from_utf8(all_bytes).unwrap();
+    println!("FINAL BEST Quantized val R2 = {:.2}% (total weight bytes = {})", 100. * best_q_r2, best_bytes.len());
+    let s = String::from_utf8(best_bytes).unwrap();
     let meta = format!("SCALES=[{:.7},{:.7},{:.7},{:.7},{:.7},{:.7},{:.7}]\nBYTES={}\n",
-        scales[0], scales[1], scales[2], scales[3], scales[4], scales[5], scales[6], s);
+        best_scales[0], best_scales[1], best_scales[2], best_scales[3], best_scales[4], best_scales[5], best_scales[6], s);
     std::fs::write(out_path, meta).unwrap();
     println!("Wrote quantized weights to {}", out_path);
 }
