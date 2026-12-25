@@ -965,6 +965,61 @@ pub fn clean_log(net: &Net, seed: u64, locks: usize, width: usize, pace: f32) ->
     }
     out
 }
+/// Boards that a search compares, also those that it turns down. The player `net` walks along. At every second lock one of
+/// the last boards of its search is picked: the chosen one, one of the eight best or any of them. From there the pieces come
+/// one by one, `reveals` of them, with the luck of each taken off. Every start and every board steered toward after it is
+/// written down with its surprise, and an unknown one ends each chain. `pace` must be what the player really digs a lock.
+/// With `own` the start is always the chosen board.
+pub fn rejected(net: &Net, seed: u64, locks: usize, width: usize, pace: f32, reveals: usize, own: bool) -> Vec<Rec> {
+    let k = Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace, end: 0., soft: [0.; 2], cap: 0. };
+    let mut race = Race::new(seed);
+    let mut dice = Race::new(!seed);
+    let mut p = Planner::new(width, 0);
+    let mut eye = Eye::new(width);
+    let mut out: Vec<Rec> = vec![];
+    for t in 0..locks {
+        let Some((_, r, _)) = race.plan(&mut p, net, pace) else {
+            race.reset();
+            continue;
+        };
+        if t >= 40 && t % 2 == 0 {
+            let bag = if race.bag.count_ones() == 1 { 127 } else { race.bag };
+            let last = p.ends.iter().map(|x| x.1).max().unwrap();
+            let mut ends: Vec<(f32, Pos)> = p.ends.iter().filter(|x| x.1 == last).map(|x| (x.0.cost + p.finish(net, x.0.cap, x.0.hand, bag, &race.holes[x.0.digs as usize..]), x.0)).collect();
+            ends.sort_by(|x, y| x.0.total_cmp(&y.0));
+            let few = match dice.roll(8) {
+                _ if own => 1,
+                0 | 1 => 1,
+                2..=4 => ends.len().min(8),
+                _ => ends.len(),
+            };
+            let start = ends[dice.roll(few as u32) as usize].1;
+            let mut leaf = Leaf::new(start.cap, start.hand, bag, &race.holes[start.digs as usize..]);
+            let mut x = Race { rng: (dice.roll(1 << 31) as u64) << 32 | dice.roll(1 << 31) as u64, hole_rng: None, locks: 0, cap: leaf.cap, q: vec![leaf.hand], bag, holes: leaf.holes[..leaf.seen].to_vec() };
+            x.garbage(9);
+            let mut old = p.value(net, x.cap, leaf.hand, bag, &x.holes) + p.finish(net, x.cap, leaf.hand, bag, &x.holes);
+            for _ in 0..reveals {
+                eye.look(net, &k, 0, x.cap, &x.q, x.bag, &x.holes, false);
+                let could: Vec<usize> = (0..7).filter(|p| x.bag >> p & 1 != 0).collect();
+                let mean = could.iter().map(|&p| eye.tips[p].0).sum::<f32>() / could.len() as f32;
+                out.push(Rec::new(&leaf, (mean - old).max(-4.).min(4.)));
+                let c = could[x.roll(could.len() as u32) as usize];
+                (old, leaf) = eye.tips[c];
+                if old >= 20. {
+                    break;
+                }
+                x.q.push(c as u8);
+                x.bag ^= 1 << c;
+                if x.bag == 0 {
+                    x.bag = 127
+                }
+            }
+            out.push(Rec::new(&leaf, f32::NAN))
+        }
+        race.lock(&r)
+    }
+    out
+}
 /// Learns from `clean` play while it plays. Same rule as `train`, without the luck in its targets.
 pub fn clean_train(net: &Net, pace: &AtomicU32, seed: u64, locks: usize, width: usize, rate: f32, lambda: f32) -> Tally {
     const SPAN: usize = 12;

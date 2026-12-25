@@ -966,7 +966,8 @@ impl Rec {
 pub fn targets(recs: &[Rec], lambda: f32) -> Vec<f32> {
     let mut out = vec![0f32; recs.len()];
     let known = || recs.iter().map(|r| r.delta as f64).filter(|x| !x.is_nan());
-    let mean = (known().sum::<f64>() / known().count().max(1) as f64) as f32;
+    // Of boards picked on purpose the mean is something to learn, and the pace of their log is right.
+    let mean = if std::env::var("MEAN").map_or(false, |x| x == "0") { 0. } else { (known().sum::<f64>() / known().count().max(1) as f64) as f32 };
     let mut sum = f32::NAN;
     for (o, r) in out.iter_mut().zip(recs).rev() {
         sum = if r.delta.is_nan() { f32::NAN } else { r.delta - mean + if sum.is_nan() { 0. } else { lambda * sum } };

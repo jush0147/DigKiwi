@@ -3,6 +3,7 @@
 //! KIND=big, KIND=mix or KIND=cells trains a larger second part. IN may be a small net.
 //! CLEAN=1 takes the luck of every reveal out of the training targets.
 //! exit_value log OUT NET width locks_per_thread seed   (CLEAN=1 takes the luck off)
+//! exit_value rejected OUT NET width locks_per_thread seed reveals [own]   (boards that a search turns down too; `aim` with MEAN=0)
 //! KIND=.. exit_value fit OUT START lambda rate epochs NET=LOG..   (NET made the LOG; its last twentieth is held out)
 //! exit_value aim START lambda NET=LOG..   (writes LOG.aim: what a second part on top of the tables of START should say)
 //! exit_value miss lambda NET=LOG.. (error of the NET that made the LOG, then of NET2, on the last twentieth, NET2 from OTHER)
@@ -48,6 +49,19 @@ fn main() {
         let net = &Net::open(&a[2]);
         let recs: Vec<Vec<Rec>> = std::thread::scope(|s| {
             let hs: Vec<_> = (0..THREADS).map(|k| s.spawn({ let (w, m, sd) = (n(3) as usize, n(4) as u64, n(5) as u64); move || { let sd = (sd << 32 | k).wrapping_mul(0x9fb21c651e98df25); if clean { limit::clean_log(net, sd, m as usize, w, 0.525) } else { log(net, sd, m, w, 0, 0.525, false) } } })).collect();
+            hs.into_iter().map(|h| h.join().unwrap()).collect()
+        });
+        let recs = recs.concat();
+        let bytes = unsafe { std::slice::from_raw_parts(recs.as_ptr() as *const u8, std::mem::size_of_val(&recs[..])) };
+        std::fs::write(&a[1], bytes).unwrap();
+        println!("{} boards in {:.0}s", recs.len(), start.elapsed().as_secs_f64());
+        return;
+    }
+    if a[0] == "rejected" {
+        let net = &Net::open(&a[2]);
+        let pace = std::env::var("PACE").map_or(0.5076, |x| x.parse().unwrap());
+        let recs: Vec<Vec<Rec>> = std::thread::scope(|s| {
+            let hs: Vec<_> = (0..THREADS).map(|k| s.spawn({ let (w, m, sd, r, own) = (n(3) as usize, n(4) as usize, n(5) as u64, n(6) as usize, a.len() > 7); move || limit::rejected(net, (sd << 32 | k).wrapping_mul(0x9fb21c651e98df25), m, w, pace, r, own) })).collect();
             hs.into_iter().map(|h| h.join().unwrap()).collect()
         });
         let recs = recs.concat();
