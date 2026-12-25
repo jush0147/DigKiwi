@@ -260,7 +260,10 @@ pub fn counted(cap: u64, hold: u8, holes: [u64; 4]) -> [f32; COUNTED] {
 /// The first and the second choice of the plain player, wherever they are less than a row apart, every third lock. Both first
 /// locks are played on through the same `futures`. Emits the locks walked so far, then second less first: the cost said, rows dug
 /// by the plan and `counted` of the boards that the plans lead to, and how many rows more the second gained in each half of the futures.
-pub fn duels(net: &Net, seed: u64, futures: usize, locks: usize, mut emit: impl FnMut(usize, &[f32], [f64; 2])) {
+/// Without futures it only names the same duels: what bag is left, then for the second and for the first cells in two halves, Hold and
+/// columns of the holes of the board that the plan leads to. Last, for the second and for the first, how far the eight best
+/// ends of its own are behind the best of all, 9 where there are fewer.
+pub fn duels(net: &Net, seed: u64, futures: usize, locks: usize, mut emit: impl FnMut(usize, &[f64], [f64; 2])) {
     const PACE: f32 = 0.53;
     let (mut race, mut p, mut t) = (Race::new(seed), Planner::new(16, 0), 0);
     p.plain = true;
@@ -275,7 +278,7 @@ pub fn duels(net: &Net, seed: u64, futures: usize, locks: usize, mut emit: impl 
                 let holes = &race.holes[x.digs as usize..];
                 let mut four = [0; 4];
                 four.iter_mut().zip(holes).for_each(|(a, b)| *a = *b);
-                (x.cost + p.finish(net, x.cap, x.hand, race.left(), holes), x.digs as f32, counted(x.cap, x.hand, four), x.roots)
+                (x.cost + p.finish(net, x.cap, x.hand, race.left(), holes), x.digs as f32, counted(x.cap, x.hand, four), x.roots, (x.cap, x.hand, four))
             };
             let all: Vec<_> = p.ends.iter().map(|x| far(&x.0)).collect();
             let best = all.iter().min_by(|x, y| x.0.total_cmp(&y.0)).unwrap();
@@ -284,8 +287,22 @@ pub fn duels(net: &Net, seed: u64, futures: usize, locks: usize, mut emit: impl 
             if let Some(y) = next.filter(|y| y.0 - best.0 < 1.) {
                 let b = p.roots[y.3.trailing_zeros() as usize];
                 assert_eq!((a.cap, a.hand), (p.roots[i as usize].cap, p.roots[i as usize].hand));
-                let mut d = vec![y.0 - best.0, y.1 - best.1];
-                d.extend(y.2.iter().zip(&best.2).map(|(x, y)| x - y));
+                let mut d = vec![(y.0 - best.0) as f64, (y.1 - best.1) as f64];
+                if futures == 0 {
+                    d.push(race.left() as f64);
+                    for (cap, hand, holes) in [y.4, best.4] {
+                        d.extend([(cap & 0x3fff_ffff) as f64, (cap >> 30) as f64, hand as f64]);
+                        d.extend(holes.map(|h| h.trailing_zeros().min(10) as f64))
+                    }
+                    for r in [y.3.trailing_zeros(), i] {
+                        let mut ways: Vec<f64> = all.iter().filter(|x| x.3 >> r & 1 != 0).map(|x| (x.0 - best.0) as f64).collect();
+                        ways.sort_unstable_by(f64::total_cmp);
+                        ways.resize(8, 9.);
+                        d.extend(ways)
+                    }
+                } else {
+                    d.extend(y.2.iter().zip(&best.2).map(|(x, y)| (x - y) as f64));
+                }
                 let mut more = [0.; 2];
                 for f in 0..futures {
                     let s = (seed ^ (t as u64) << 24 ^ f as u64).wrapping_mul(0x9fb21c651e98df25);

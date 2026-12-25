@@ -440,6 +440,8 @@ pub struct Planner {
     /// Differences between boards count this many times what the net says. LEAN sets it.
     lean: f32,
     ends: Vec<(Pos, u8)>,
+    /// Above 0, a first lock counts all of its last boards and not only the best: -SOFT ln(sum of exp(-cost / SOFT)).
+    soft: f32,
     /// First locks of the last averaged search, cheapest first. Diagnostics only.
     ranked: Vec<(f32, Move)>,
     /// After an averaged search, the cost of its choice for every piece that may come next.
@@ -453,7 +455,7 @@ impl Planner {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
         let near = std::env::var("NEAR").map_or(0, |x| x.parse().unwrap());
-        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, plain: false, blind: std::env::var("BLIND").map_or(false, |x| x == "1"), lean: std::env::var("LEAN").map_or(1., |x| x.parse().unwrap()), ends: vec![], ranked: vec![], told: [0.; 7] }
+        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, soft: std::env::var("SOFT").map_or(0., |x| x.parse().unwrap()), plain: false, blind: std::env::var("BLIND").map_or(false, |x| x == "1"), lean: std::env::var("LEAN").map_or(1., |x| x.parse().unwrap()), ends: vec![], ranked: vec![], told: [0.; 7] }
     }
     /// In rows: a board's cost under Flux plus the learned correction.
     fn value(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -596,6 +598,7 @@ impl Planner {
                 self.layer = layer
             }
         }
+        let mut costs = vec![];
         if net.big {
             if self.ends.len() > most && self.chance == 0 {
                 self.ends.select_nth_unstable_by(most, |x, y| x.0.cost.total_cmp(&y.0.cost));
@@ -604,10 +607,28 @@ impl Planner {
             for (x, _) in &self.ends {
                 let dd = x.digs as usize;
                 let cost = x.cost + self.finish(net, x.cap, x.hand, bag, &holes[dd..]);
+                if self.soft > 0. && self.chance == 0 {
+                    costs.push((cost, *x, dd))
+                }
                 if best.map_or(true, |b| cost < b.0) {
                     best = Some((cost, *x, dd))
                 }
             }
+        }
+        if !costs.is_empty() {
+            let low = best.unwrap().0;
+            let mut sum = [0f32; 128];
+            for (cost, x, _) in &costs {
+                let w = (-(cost - low) / self.soft).exp();
+                let mut roots = x.roots;
+                while roots != 0 {
+                    sum[roots.trailing_zeros() as usize] += w;
+                    roots &= roots - 1
+                }
+            }
+            let root = (0..128).fold(0, |a, b| if sum[b] > sum[a] { b } else { a });
+            let own = costs.iter().filter(|x| x.1.roots >> root & 1 != 0).min_by(|x, y| x.0.total_cmp(&y.0)).unwrap();
+            best = Some((own.0, Pos { roots: 1 << root, ..own.1 }, own.2))
         }
         let (cost, node, dd) = best?;
         if self.chance == 0 {
