@@ -1,0 +1,7 @@
+commit dc76dfb695ecf256cd32caa2ead35cdf445e89e5
+build cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play; cp "$CARGO_TARGET_DIR/release/digkiwi-play" ../faster; git fetch -q --depth 1 origin 46e2445bdbeb033fbf6ed27e22734c0b192c2ab1; git worktree add -q --detach ../main 46e2445bdbeb033fbf6ed27e22734c0b192c2ab1; (cd ../main; cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play); cp "$CARGO_TARGET_DIR/release/digkiwi-play" ../base; ! cmp -s ../faster ../base
+run awk "NR % 20 == 1" ../batch/research/batch/seeds-113.txt > seeds; n=0; for s in $(sed -n 1,6p seeds); do n=$((n+1)); if [ $((n % 2)) = 0 ]; then o="faster main"; else o="main faster"; fi; for a in $o; do b=../$a; [ $a = main ] && b=../base; $b --strategy wide_v2 --samples 4 --leaf --threads 4 --trace --seed $s | python3 -c "import json,sys; [print(sys.argv[1],sys.argv[2],i,json.loads(l)['wall_us'],sep=',') for i,l in enumerate(sys.stdin) if 'wall_us' in l]" $a $s >> "$OUT/time.csv"; done; done; one() { ../faster --strategy wide_v2 --samples 4 --leaf --threads 1 --seed $1 | tail -n 1 | python3 -c "import json,sys; x=json.load(sys.stdin); print(x['seed'],x['status'],x['cleared'],x['pieces'],sep=',')"; }; export -f one; xargs -P 4 -I{} bash -c "one {}" < seeds > "$OUT/games.csv"; test $(wc -l < "$OUT/games.csv") = 150
+seconds 2286
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
