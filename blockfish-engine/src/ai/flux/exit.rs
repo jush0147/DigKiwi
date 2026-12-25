@@ -34,6 +34,11 @@ fn last_boards() -> usize {
     static N: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
     *N.get_or_init(|| std::env::var("FINAL").map_or(48, |x| x.parse().unwrap()))
 }
+/// With SOFT: two ends that differ in fewer cells than this count once. 0 counts all.
+fn apart() -> u32 {
+    static N: std::sync::OnceLock<u32> = std::sync::OnceLock::new();
+    *N.get_or_init(|| std::env::var("APART").map_or(0, |x| x.parse().unwrap()))
+}
 const WIN: usize = 1 << 15;
 /// Table sizes, in the order `Net::index` emits them.
 const TABLES: [usize; 24] = [
@@ -619,9 +624,21 @@ impl Planner {
         if !costs.is_empty() {
             let low = best.unwrap().0;
             let mut sum = [0f32; 128];
-            for (cost, x, _) in &costs {
+            let apart = apart();
+            if apart > 0 {
+                costs.sort_by(|x, y| x.0.total_cmp(&y.0))
+            }
+            for (i, (cost, x, _)) in costs.iter().enumerate() {
                 let w = (-(cost - low) / self.soft).exp();
                 let mut roots = x.roots;
+                if apart > 0 {
+                    // An end counts only for first locks that have no better end much like it.
+                    for (_, y, _) in &costs[..i] {
+                        if (x.cap ^ y.cap).count_ones() < apart {
+                            roots &= !y.roots
+                        }
+                    }
+                }
                 while roots != 0 {
                     sum[roots.trailing_zeros() as usize] += w;
                     roots &= roots - 1

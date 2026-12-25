@@ -1,0 +1,10 @@
+final 48 soft 0 seed 560: small.bin+dense.bin width 64 chance 0 rows/lock 0.51875 se 0.00085 pieces/100 192.77 se 0.31 resets 0 secs 22
+final 48 soft 0.1 seed 560: small.bin+dense.bin width 64 chance 0 rows/lock 0.52511 se 0.00079 pieces/100 190.44 se 0.29 resets 0 secs 22
+final 48 soft 0.15 seed 560: small.bin+dense.bin width 64 chance 0 rows/lock 0.52521 se 0.00090 pieces/100 190.40 se 0.33 resets 0 secs 22
+final 48 soft 0.2 seed 560: small.bin+dense.bin width 64 chance 0 rows/lock 0.52509 se 0.00081 pieces/100 190.44 se 0.30 resets 0 secs 41
+final 48 soft 0.3 seed 560: small.bin+dense.bin width 64 chance 0 rows/lock 0.52084 se 0.00044 pieces/100 192.00 se 0.16 resets 0 secs 23
+final 16 soft 0.15 seed 560: small.bin+dense.bin width 64 chance 0 rows/lock 0.52520 se 0.00072 pieces/100 190.40 se 0.26 resets 0 secs 36
+final 128 soft 0.15 seed 560: small.bin+dense.bin width 64 chance 0 rows/lock 0.52615 se 0.00061 pieces/100 190.06 se 0.22 resets 0 secs 33
+final 256 soft 0.15 seed 560: small.bin+dense.bin width 64 chance 0 rows/lock 0.52569 se 0.00081 pieces/100 190.23 se 0.29 resets 0 secs 54
+final 128 soft 0.1 seed 560: small.bin+dense.bin width 64 chance 0 rows/lock 0.52425 se 0.00060 pieces/100 190.75 se 0.22 resets 0 secs 29
+final 128 soft 0 seed 560: small.bin+dense.bin width 64 chance 0 rows/lock 0.51982 se 0.00074 pieces/100 192.37 se 0.27 resets 0 secs 30
