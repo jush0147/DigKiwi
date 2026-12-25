@@ -1,8 +1,14 @@
 [
  {
-  "name": "errors-0",
-  "commit": "d162493469900248355285abb2d24866ee5dc5e5",
+  "name": "noise-far",
+  "commit": "8d22e810b4089b4b9d29afe6d8c84be4c1257cb6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for z in 0 0.3 0.15 0.45; do echo \"noise $z: $(NOISE=$z \"$BIN/exit_value\" measure small.bin+dense.bin 256 48 40000 77 | tail -1)\" | tee -a \"$OUT/noise-far.txt\"; done"
+ },
+ {
+  "name": "neon-round-2",
+  "commit": "9d5cb6527c11dc64ebc1b45dfec752fdff94d380",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example arena",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/arena\" errors small.bin+dense.bin 11 1500 64 24 opus_d opus_e opus_words plain > \"$OUT/errors.csv\" || true; wc -l \"$OUT/errors.csv\""
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for x in net:small.bin+dense.bin neon_short neon_open16; do \"$BIN/arena\" $x 20000 4242 | tee -a \"$OUT/scores.txt\"; done"
  }
 ]
