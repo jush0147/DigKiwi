@@ -7,7 +7,7 @@
 //! exit_value aim START lambda NET=LOG..   (writes LOG.aim: what a second part on top of the tables of START should say)
 //! exit_value miss lambda NET=LOG.. (error of the NET that made the LOG, then of NET2, on the last twentieth, NET2 from OTHER)
 //! exit_value measure NET|flux width chance locks_per_thread seed
-use blockfish::ai::exit::{limit, log, measure, targets, train, Kind, Net, Rec, Tally};
+use blockfish::ai::exit::{limit, log, measure, noise_audit, noise_calibrate, targets, train, Kind, Net, Rec, Tally};
 use std::{sync::atomic::{AtomicU32, Ordering::Relaxed}, time::Instant};
 
 const THREADS: u64 = 4;
@@ -21,6 +21,16 @@ fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let n = |i: usize| a[i].parse::<f64>().unwrap();
     let start = Instant::now();
+    if a[0] == "noise-cal" {
+        let net = Net::open(&a[1]);
+        noise_calibrate(&net, n(2) as u64, n(3) as usize);
+        return;
+    }
+    if a[0] == "noise-audit" {
+        let net = Net::open(&a[1]);
+        noise_audit(&net, n(2) as u64, n(3) as usize);
+        return;
+    }
     let kind = match std::env::var("KIND").as_deref() {
         Ok("big") => Kind::Big,
         Ok("mix") => Kind::Mix,

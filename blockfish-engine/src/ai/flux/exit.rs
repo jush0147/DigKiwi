@@ -10,23 +10,169 @@ pub mod limit;
 pub mod mix;
 
 const NONE: usize = 10;
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum NoiseMode {
+    Indep,
+    CorrLocal,
+    CorrFeat,
+}
+struct NoiseCfg {
+    size: [f32; 2],
+    mode: NoiseMode,
+    seed: u64,
+    seed_mix: u64,
+    feat_w: [f32; 6],
+    feat_b: f32,
+}
+/// Empirical mean and Cholesky inverse (L^-1) of noise_features() on 93,120 calibration boards (seed 77, locks 2000).
+const FEAT_MEAN: [f64; 6] = [14.15454253, 0.36628007, 7.76292955, 0.36795533, 0.89259021, 3.26822380];
+const FEAT_INV_L: [[f64; 6]; 6] = [
+    [0.19895900, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000],
+    [-0.00518216, 1.44236030, 0.00000000, 0.00000000, 0.00000000, 0.00000000],
+    [-0.07561806, -0.07323994, 0.41644688, 0.00000000, 0.00000000, 0.00000000],
+    [-0.07450354, -0.08804923, 0.09885919, 1.66975478, 0.00000000, 0.00000000],
+    [-0.12478726, 0.02992622, 0.08503514, -0.18755229, 1.29309198, 0.00000000],
+    [-0.15751112, 0.13663341, -0.20955068, 0.13856664, 0.18498855, 1.57178042],
+];
+#[inline(always)]
+fn splitmix64(z: u64) -> u64 {
+    let z = (z ^ z >> 30).wrapping_mul(0xbf58476d1ce4e5b9);
+    let z = (z ^ z >> 27).wrapping_mul(0x94d049bb133111eb);
+    z ^ z >> 31
+}
+#[inline(always)]
+fn box_muller(x: u64) -> f32 {
+    let u = |v: u64| (v as f64 + 0.5) / 4294967296.;
+    ((-2. * u(x >> 32).ln()).sqrt() * (std::f64::consts::TAU * u(x & 0xffff_ffff)).cos()) as f32
+}
+#[inline(always)]
+fn noise_features(a: u64, h: &[u64]) -> [f32; 6] {
+    let col = |i: usize| match h.get(i) {
+        Some(&x) if x != 0 => x.trailing_zeros() as usize,
+        _ => NONE,
+    };
+    let cells = a.count_ones() as f32;
+    let p = a | a >> 10;
+    let p = p | p >> 20;
+    let p = p | p >> 20;
+    let gaps = (p ^ a).count_ones() as f32;
+    let turns = ((a ^ a >> 1) & (COL * 511)).count_ones() as f32;
+    let c0 = col(0);
+    let c1 = col(1);
+    let cover0 = if c0 < NONE { (a & (COL << c0)).count_ones() as f32 } else { 0. };
+    let cover1 = if c1 < NONE { (a & (COL << c1)).count_ones() as f32 } else { 0. };
+    let max_h = if a == 0 { 0. } else { ((63 - a.leading_zeros()) / 10 + 1) as f32 };
+    [cells, gaps, turns, cover0, cover1, max_h]
+}
+#[inline]
+fn noise_cfg() -> &'static NoiseCfg {
+    static CFG: std::sync::OnceLock<NoiseCfg> = std::sync::OnceLock::new();
+    CFG.get_or_init(|| {
+        let size = ["NOISE", "NOISE_END"].map(|n| std::env::var(n).map_or(0., |x| x.parse().unwrap()));
+        let mode = match std::env::var("NOISE_MODE").as_deref() {
+            Ok("corr_local") => NoiseMode::CorrLocal,
+            Ok("corr_feat") => NoiseMode::CorrFeat,
+            Ok("indep") | Err(_) => NoiseMode::Indep,
+            Ok(other) => panic!("unknown NOISE_MODE: {}", other),
+        };
+        let seed: u64 = std::env::var("NOISE_SEED").map_or(0, |x| x.parse().unwrap());
+        let seed_mix = splitmix64(seed.wrapping_add(0x9e3779b97f4a7c15));
+        // Random unit vector on S^5 for corr_feat, pre-multiplied by FEAT_INV_L.
+        let mut g = [0f64; 6];
+        for i in 0..6 {
+            let x = splitmix64(seed_mix ^ ((i as u64 + 1).wrapping_mul(0x517cc1b727220a95)));
+            g[i] = box_muller(x) as f64;
+        }
+        let norm = g.iter().map(|v| v * v).sum::<f64>().sqrt().max(1e-12);
+        let u: [f64; 6] = std::array::from_fn(|i| g[i] / norm);
+        let mut w = [0f64; 6];
+        for i in 0..6 {
+            for j in 0..6 {
+                w[j] += u[i] * FEAT_INV_L[i][j];
+            }
+        }
+        let b: f64 = -w.iter().zip(FEAT_MEAN.iter()).map(|(wi, mi)| wi * mi).sum::<f64>();
+        NoiseCfg {
+            size,
+            mode,
+            seed,
+            seed_mix,
+            feat_w: std::array::from_fn(|i| w[i] as f32),
+            feat_b: b as f32,
+        }
+    })
+}
+#[inline]
+fn noise_unit(cfg: &NoiseCfg, a: u64, hand: u8, h: &[u64]) -> f32 {
+    match cfg.mode {
+        NoiseMode::Indep => {
+            let base = a.wrapping_add(0x9e3779b97f4a7c15) ^ (hand as u64) << 61;
+            let init = if cfg.seed == 0 { splitmix64(base) } else { splitmix64(base ^ cfg.seed_mix) };
+            let x = h.iter().take(4).fold(init, |s, y| splitmix64(s.wrapping_add(0x9e3779b97f4a7c15) ^ y));
+            box_muller(x)
+        }
+        NoiseMode::CorrLocal => {
+            let col = |i: usize| match h.get(i) {
+                Some(&x) if x != 0 => x.trailing_zeros() as usize,
+                _ => NONE,
+            };
+            let c0 = col(0);
+            let c1 = col(1);
+            let r0 = (a & ROW) as usize;
+            let r1 = ((a >> 10) & ROW) as usize;
+            let r2 = ((a >> 20) & ROW) as usize;
+            let wall = |r: usize| r << 2 | 0x7003;
+            let (w0, w1, w2) = (wall(r0), wall(r1), wall(r2));
+            let five = |c: usize| -> u64 {
+                if c == NONE {
+                    return 0;
+                }
+                ((w0 >> c & 31) | (w1 >> c & 31) << 5 | (w2 >> c & 31) << 10) as u64
+            };
+            let any = r0 | r1 | r2 | ((a >> 30) & ROW) as usize | ((a >> 40) & ROW) as usize | ((a >> 50) & ROW) as usize;
+            let mut covered = 0u64;
+            for i in 0..4 {
+                let ci = col(i);
+                if ci < NONE && any >> ci & 1 != 0 {
+                    covered |= 1 << i;
+                }
+            }
+            let k0 = (five(c0) << 4) | (c0 as u64);
+            let k1 = (five(c1) << 4) | (c1 as u64);
+            let k2 = ((hand as u64) << 8) | ((c0 as u64) << 4) | covered;
+            let k3 = ((r0 as u64) << 4) | (c0 as u64);
+            let g = |tag: u64, key: u64| -> f32 {
+                box_muller(splitmix64(cfg.seed_mix ^ tag ^ splitmix64(key.wrapping_add(0x9e3779b97f4a7c15))))
+            };
+            0.5 * (g(0x1111_2222_3333_4444, k0)
+                + g(0x5555_6666_7777_8888, k1)
+                + g(0x9999_aaaa_bbbb_cccc, k2)
+                + g(0xdddd_eeee_ffff_0001, k3))
+        }
+        NoiseMode::CorrFeat => {
+            let f = noise_features(a, h);
+            cfg.feat_b
+                + cfg.feat_w[0] * f[0]
+                + cfg.feat_w[1] * f[1]
+                + cfg.feat_w[2] * f[2]
+                + cfg.feat_w[3] * f[3]
+                + cfg.feat_w[4] * f[4]
+                + cfg.feat_w[5] * f[5]
+        }
+    }
+}
 /// An error of the size NOISE, in rows, that belongs to a board: the same board always gets the same one.
 /// NOISE counts at every step of a search, NOISE_END only when the big net looks at the last boards.
+/// NOISE_MODE selects the correlation structure: indep (default), corr_local, or corr_feat.
+/// NOISE_SEED (u64, default 0) selects the realization / random direction.
 #[inline]
 fn noise(a: u64, hand: u8, h: &[u64], end: bool) -> f32 {
-    static SIZE: std::sync::OnceLock<[f32; 2]> = std::sync::OnceLock::new();
-    let size = SIZE.get_or_init(|| ["NOISE", "NOISE_END"].map(|n| std::env::var(n).map_or(0., |x| x.parse().unwrap())))[end as usize];
+    let cfg = noise_cfg();
+    let size = cfg.size[end as usize];
     if size == 0. {
         return 0.;
     }
-    let mix = |z: u64| {
-        let z = (z ^ z >> 30).wrapping_mul(0xbf58476d1ce4e5b9);
-        let z = (z ^ z >> 27).wrapping_mul(0x94d049bb133111eb);
-        z ^ z >> 31
-    };
-    let x = h.iter().take(4).fold(mix(a.wrapping_add(0x9e3779b97f4a7c15) ^ (hand as u64) << 61), |s, y| mix(s.wrapping_add(0x9e3779b97f4a7c15) ^ y));
-    let u = |x: u64| (x as f64 + 0.5) / 4294967296.;
-    size * ((-2. * u(x >> 32).ln()).sqrt() * (std::f64::consts::TAU * u(x & 0xffff_ffff)).cos()) as f32
+    size * noise_unit(cfg, a, hand, h)
 }
 /// Final boards that a big net looks at again.
 /// Last boards that the second part of a net scores, FINAL sets it. Twelve plays about as well as 48.
@@ -1686,6 +1832,153 @@ impl Race {
         }
         out
     }
+}
+
+/// Calibrates mean and Cholesky inverse (L^-1) of noise_features() on real search final boards.
+pub fn noise_calibrate(net: &Net, seed: u64, locks: usize) {
+    let mut p = Planner::new(16, 0);
+    let mut race = Race::new(seed);
+    let mut rows: Vec<[f64; 6]> = vec![];
+    for t in 0..locks {
+        let Some((_, root, _)) = race.plan(&mut p, net, 0.525) else {
+            race.reset();
+            continue;
+        };
+        if t >= 60 {
+            for (pos, _) in &p.ends {
+                let mut h = [0u64; 4];
+                h.iter_mut().zip(&race.holes[pos.digs as usize..]).for_each(|(dst, src)| *dst = *src);
+                let n = h.iter().filter(|&&x| x != 0).count();
+                let f = noise_features(pos.cap, &h[..n]);
+                rows.push(std::array::from_fn(|i| f[i] as f64));
+            }
+        }
+        race.lock(&root);
+    }
+    let n = rows.len() as f64;
+    let mut mean = [0f64; 6];
+    for r in &rows {
+        for i in 0..6 {
+            mean[i] += r[i];
+        }
+    }
+    for m in &mut mean {
+        *m /= n;
+    }
+    let mut cov = [[0f64; 6]; 6];
+    for r in &rows {
+        for i in 0..6 {
+            let di = r[i] - mean[i];
+            for j in 0..=i {
+                cov[i][j] += di * (r[j] - mean[j]);
+            }
+        }
+    }
+    for i in 0..6 {
+        for j in 0..=i {
+            cov[i][j] /= n;
+            cov[j][i] = cov[i][j];
+        }
+    }
+    // Lower-triangular Cholesky decomposition: cov = L * L^T
+    let mut l = [[0f64; 6]; 6];
+    for i in 0..6 {
+        for j in 0..=i {
+            let mut s = cov[i][j];
+            for k in 0..j {
+                s -= l[i][k] * l[j][k];
+            }
+            l[i][j] = if i == j { s.max(1e-12).sqrt() } else { s / l[j][j] };
+        }
+    }
+    // Invert lower-triangular L -> inv_l
+    let mut inv_l = [[0f64; 6]; 6];
+    for i in 0..6 {
+        inv_l[i][i] = 1. / l[i][i];
+        for j in 0..i {
+            let mut s = 0.;
+            for k in j..i {
+                s += l[i][k] * inv_l[k][j];
+            }
+            inv_l[i][j] = -s / l[i][i];
+        }
+    }
+    println!("calibrated on {} boards (seed {}, locks {})", rows.len(), seed, locks);
+    print!("const FEAT_MEAN: [f64; 6] = [");
+    for i in 0..6 {
+        print!("{:.8}{}", mean[i], if i < 5 { ", " } else { "" });
+    }
+    println!("];");
+    println!("const FEAT_INV_L: [[f64; 6]; 6] = [");
+    for i in 0..6 {
+        print!("    [");
+        for j in 0..6 {
+            print!("{:.8}{}", inv_l[i][j], if j < 5 { ", " } else { "" });
+        }
+        println!("],");
+    }
+    println!("];");
+}
+
+/// Audits empirical marginal mean, marginal SD, and within-decision sibling correlation of the active NOISE_MODE.
+/// Uses NOISE=1.0 (or whatever NOISE is set to) on boards generated by a clean search (noise temporarily bypassed for trajectory?
+/// Note: reads `noise(a, hand, h, false)` directly; set NOISE=1.0 to audit).
+pub fn noise_audit(net: &Net, seed: u64, locks: usize) {
+    let mut p = Planner::new(16, 0);
+    let mut race = Race::new(seed);
+    let mut all_e: Vec<f64> = vec![];
+    let mut pair_sq_all = 0f64;
+    let mut pair_n_all = 0u64;
+    let mut pair_sq_dig = 0f64;
+    let mut pair_n_dig = 0u64;
+    for t in 0..locks {
+        let Some((_, root, _)) = race.plan(&mut p, net, 0.525) else {
+            race.reset();
+            continue;
+        };
+        if t >= 60 {
+            let cfg = noise_cfg();
+            let mut group: Vec<(u8, f64)> = Vec::with_capacity(p.ends.len());
+            for (pos, _) in &p.ends {
+                let mut h = [0u64; 4];
+                h.iter_mut().zip(&race.holes[pos.digs as usize..]).for_each(|(dst, src)| *dst = *src);
+                let n = h.iter().filter(|&&x| x != 0).count();
+                let e = noise_unit(cfg, pos.cap, pos.hand, &h[..n]) as f64;
+                all_e.push(e);
+                group.push((pos.digs, e));
+            }
+            for i in 0..group.len() {
+                for j in (i + 1)..group.len() {
+                    let d2 = (group[i].1 - group[j].1).powi(2);
+                    pair_sq_all += d2;
+                    pair_n_all += 1;
+                    if group[i].0 == group[j].0 {
+                        pair_sq_dig += d2;
+                        pair_n_dig += 1;
+                    }
+                }
+            }
+        }
+        race.lock(&root);
+    }
+    let n = all_e.len() as f64;
+    let mean = all_e.iter().sum::<f64>() / n;
+    let var = all_e.iter().map(|x| (x - mean).powi(2)).sum::<f64>() / n;
+    let sd = var.sqrt();
+    let var_within_all = 0.5 * pair_sq_all / pair_n_all.max(1) as f64;
+    let rho_all = 1. - var_within_all / var.max(1e-12);
+    let var_within_dig = 0.5 * pair_sq_dig / pair_n_dig.max(1) as f64;
+    let rho_dig = 1. - var_within_dig / var.max(1e-12);
+    println!(
+        "boards={} mean={:+.4} sd={:.4} within_sd_all={:.4} rho_all={:+.4} within_sd_same_dig={:.4} rho_same_dig={:+.4}",
+        all_e.len(),
+        mean,
+        sd,
+        var_within_all.sqrt(),
+        rho_all,
+        var_within_dig.sqrt(),
+        rho_dig
+    );
 }
 
 #[cfg(test)]
