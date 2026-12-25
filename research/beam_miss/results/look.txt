@@ -1,0 +1,15 @@
+look 750 - plain 3000: n=200 164.47 vs 163.69 diff +0.78 [+0.49,+1.07] better 28 worse 80
+look 750 - plain 750: n=60 164.23 vs 166.43 diff -2.20 [-2.82,-1.62] better 44 worse 3
+look 3000 - plain 12000: n=60 162.60 vs 162.32 diff +0.28 [-0.07,+0.65] better 8 worse 15
+plain 12000 - plain 3000: n=60 162.32 vs 163.80 diff -1.48 [-1.92,-1.05] better 32 worse 1
+one noisy - plain 3000: n=60 164.23 vs 163.80 diff +0.43 [+0.02,+0.83] better 7 worse 20
+best of 4 noisy - plain 12000: n=60 163.27 vs 162.32 diff +0.95 [+0.60,+1.32] better 2 worse 28
+look4-750 seconds 4.7 200
+plain-3000 seconds 7.3 200
+plain-750 seconds 1.6 60
+look4-3000 seconds 18.9 60
+plain-12000 seconds 30.9 60
+noise2-3000 seconds 8.1 60
+noise3-3000 seconds 8.5 60
+noise1-3000 seconds 8.5 60
+noise4-3000 seconds 8.4 60
