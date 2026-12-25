@@ -56,8 +56,8 @@ pub fn falls(engine: &mut crate::decision::Engine, net: &Net, seed: u64, boards:
     }
 }
 /// Walks the same race again and, only at the boards of `picked`, plays on from both locks with new futures:
-/// `futures[0]` with a wider narrow player, `futures[1]` with the stock player itself. Rows won by the wider beam's lock.
-pub fn again(engine: &mut crate::decision::Engine, net: &Net, seed: u64, picked: &[u64], times: usize, futures: [usize; 2], mut emit: impl FnMut(u64, u64, usize, f64)) {
+/// `futures[0]` of them, counted on from `from`, with a wider narrow player, `futures[1]` with the stock player itself. Rows won by the wider beam's lock.
+pub fn again(engine: &mut crate::decision::Engine, net: &Net, seed: u64, picked: &[u64], times: usize, futures: [usize; 2], from: usize, mut emit: impl FnMut(u64, u64, usize, f64)) {
     let (p, mut strong, mut judge) = (Planner::new(16, 8), Planner::new(64, 32), Planner::new(32, 32));
     let mut race = Race::new(seed);
     let (mut wait, mut board) = (60, 0u64);
@@ -74,7 +74,7 @@ pub fn again(engine: &mut crate::decision::Engine, net: &Net, seed: u64, picked:
                 if here {
                     for (who, &n) in futures.iter().enumerate() {
                         let mut sum = 0.;
-                        for f in 0..n {
+                        for f in from..from + n {
                             let s = seed.wrapping_mul(0xd1342543de82ef95) ^ ((6 + who as u64) << 56 | board << 20 | f as u64).wrapping_mul(0x9fb21c651e98df25);
                             let [a, b] = [0, 1].map(|i| {
                                 let mut next = |x: &Race| if who == 0 { x.plan(&mut strong, net, 0.525).map(|x| x.1) } else {
