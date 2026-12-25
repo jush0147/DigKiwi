@@ -1,0 +1,4 @@
+seed 9 opus_ten           203.46 +- 0.47 pieces per 100 rows, boxed in 0 times, 3.55 ms a lock
+seed 9 neon tuned longer: neon_short         203.81 +- 0.20 pieces per 100 rows, boxed in 0 times, 2.15 ms a lock
+seed 4242 opus_ten           203.41 +- 0.33 pieces per 100 rows, boxed in 0 times, 3.62 ms a lock
+seed 4242 neon tuned longer: neon_short         203.21 +- 0.44 pieces per 100 rows, boxed in 0 times, 2.41 ms a lock
