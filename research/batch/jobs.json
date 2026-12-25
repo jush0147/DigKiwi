@@ -1,98 +1,50 @@
 [
  {
-  "name": "worlds-12-plain-0",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=1 SOFT=0 \"$BIN/ways\" 0 500 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 500"
+  "name": "teach-fit-16-1",
+  "commit": "b22c869c8531180fa5e51a2352a5d24cebefc785",
+  "data": "51788285502",
+  "pattern": "data-teacher16-*",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > \"$DATA_IN/small.bin\"; cp $R/nn-1024-256-64/net.bin \"$DATA_IN/dense.bin\"; test $(ls \"$DATA_IN\"/part-*.log | wc -l) = 20; SEED=1 bash research/teacher/fit.sh 16x"
  },
  {
-  "name": "worlds-12-plain-1",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=1 SOFT=0 \"$BIN/ways\" 500 500 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 500"
+  "name": "teach-fit-64-1",
+  "commit": "b22c869c8531180fa5e51a2352a5d24cebefc785",
+  "data": "51788285502",
+  "pattern": "data-teacher64-*",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > \"$DATA_IN/small.bin\"; cp $R/nn-1024-256-64/net.bin \"$DATA_IN/dense.bin\"; test $(ls \"$DATA_IN\"/part-*.log | wc -l) = 20; SEED=1 bash research/teacher/fit.sh 16x"
  },
  {
-  "name": "worlds-12-plain-2",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=1 SOFT=0 \"$BIN/ways\" 1000 500 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 500"
+  "name": "teach-fit-16-2",
+  "commit": "b22c869c8531180fa5e51a2352a5d24cebefc785",
+  "data": "51788285502",
+  "pattern": "data-teacher16-*",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > \"$DATA_IN/small.bin\"; cp $R/nn-1024-256-64/net.bin \"$DATA_IN/dense.bin\"; test $(ls \"$DATA_IN\"/part-*.log | wc -l) = 20; SEED=2 bash research/teacher/fit.sh 16x"
  },
  {
-  "name": "worlds-12-rule-0",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=1 SOFT=0.15 \"$BIN/ways\" 0 500 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 500"
+  "name": "teach-fit-64-2",
+  "commit": "b22c869c8531180fa5e51a2352a5d24cebefc785",
+  "data": "51788285502",
+  "pattern": "data-teacher64-*",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > \"$DATA_IN/small.bin\"; cp $R/nn-1024-256-64/net.bin \"$DATA_IN/dense.bin\"; test $(ls \"$DATA_IN\"/part-*.log | wc -l) = 20; SEED=2 bash research/teacher/fit.sh 16x"
  },
  {
-  "name": "worlds-12-rule-1",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=1 SOFT=0.15 \"$BIN/ways\" 500 500 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 500"
+  "name": "teach-fit-16-3",
+  "commit": "b22c869c8531180fa5e51a2352a5d24cebefc785",
+  "data": "51788285502",
+  "pattern": "data-teacher16-*",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > \"$DATA_IN/small.bin\"; cp $R/nn-1024-256-64/net.bin \"$DATA_IN/dense.bin\"; test $(ls \"$DATA_IN\"/part-*.log | wc -l) = 20; SEED=3 bash research/teacher/fit.sh 16x"
  },
  {
-  "name": "worlds-12-rule-2",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=1 SOFT=0.15 \"$BIN/ways\" 1000 500 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 500"
- },
- {
-  "name": "worlds-24-plain-0",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=2 SOFT=0 \"$BIN/ways\" 0 300 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 300"
- },
- {
-  "name": "worlds-24-plain-1",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=2 SOFT=0 \"$BIN/ways\" 300 300 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 300"
- },
- {
-  "name": "worlds-24-plain-2",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=2 SOFT=0 \"$BIN/ways\" 600 300 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 300"
- },
- {
-  "name": "worlds-24-plain-3",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=2 SOFT=0 \"$BIN/ways\" 900 300 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 300"
- },
- {
-  "name": "worlds-24-plain-4",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=2 SOFT=0 \"$BIN/ways\" 1200 300 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 300"
- },
- {
-  "name": "worlds-24-rule-0",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=2 SOFT=0.15 \"$BIN/ways\" 0 300 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 300"
- },
- {
-  "name": "worlds-24-rule-1",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=2 SOFT=0.15 \"$BIN/ways\" 300 300 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 300"
- },
- {
-  "name": "worlds-24-rule-2",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=2 SOFT=0.15 \"$BIN/ways\" 600 300 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 300"
- },
- {
-  "name": "worlds-24-rule-3",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=2 SOFT=0.15 \"$BIN/ways\" 900 300 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 300"
- },
- {
-  "name": "worlds-24-rule-4",
-  "commit": "acb0cad1480b58fdc4617865de9aeddbcf5914cd",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --example ways",
-  "run": "TIMES=2 SOFT=0.15 \"$BIN/ways\" 1200 300 4 < research/ways/seeds.txt > \"$OUT/games.csv\"; test $(wc -l < \"$OUT/games.csv\") = 300"
+  "name": "teach-fit-64-3",
+  "commit": "b22c869c8531180fa5e51a2352a5d24cebefc785",
+  "data": "51788285502",
+  "pattern": "data-teacher64-*",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > \"$DATA_IN/small.bin\"; cp $R/nn-1024-256-64/net.bin \"$DATA_IN/dense.bin\"; test $(ls \"$DATA_IN\"/part-*.log | wc -l) = 20; SEED=3 bash research/teacher/fit.sh 16x"
  }
 ]
