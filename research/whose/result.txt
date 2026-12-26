@@ -1,0 +1,5 @@
+width 16                   on V2 Wide's boards +11.56 [+10.44, +12.76] (4000 boards, 160 seeds), own +10.67 [+9.72, +11.65], difference +0.89 [-0.59, +2.41], ratio +1.08 [+0.95, +1.24], must be at least 6.46
+width 64                   on V2 Wide's boards +7.27 [+6.63, +7.93] (6000 boards, 240 seeds), own +6.27 [+5.75, +6.80], difference +1.00 [+0.17, +1.85], ratio +1.16 [+1.03, +1.31], must be at least 4.04
+width 256, next averaged   on V2 Wide's boards +2.78 [+2.35, +3.22] (3200 boards, 640 seeds), own +2.67 [+2.35, +3.01], difference +0.11 [-0.42, +0.66], ratio +1.04 [+0.85, +1.27], must be at least 1.48
+  100L average at least about 180.3 [179.6, 181.1] by these boards
+the walker: 1040 seeds, 163840 locks, 185.44 pieces per 100 rows
