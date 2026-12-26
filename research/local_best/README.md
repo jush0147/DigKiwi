@@ -45,6 +45,18 @@
 
 原因很自然。十手挖七行是每手 0.70 行，長期平均是每手 0.53 行。這個目標是衝刺，衝完留下什麼盤面它不管。
 
+## 4. 順便核對 Astra 2 的 #161 與 #162
+
+題目是「補進新洞後，七手內挖完舊五洞與新洞，最多一手不挖」，問事前要保留幾個準備時點。[slots.cpp](slots.cpp) 另寫一個求解器，把三個局面每一種時點集合的最佳值全部重算，和 `3bd23b1de5a40590b47fc6ae81500ec8f0307915` 的表逐一相同，見 [slots.txt](slots.txt)。
+
+| 局面 | 時點集合 | 不同的 |
+|---|---:|---:|
+| 根 A 24679 | 64 | 0 |
+| 根 B 48275 | 64 | 0 |
+| #100 第 7 局第 123 手 | 32 | 0 |
+
+照 #163 的主意改成先看幾何再查移動，前後答案相同。
+
 ## 對實戰的意思
 
 - 64 個新局裡這種分歧只有 15 次，平均每局 0.23 次。改成局部最優，每局大約多花 0.15 顆。
@@ -71,4 +83,5 @@ python3 cases.py ../../../astra > cases.txt 2> cases.log
 cargo build --locked --release -p blockfish --features exit-study --example settle
 settle small.bin+dense.bin 64:32 16 0 64 < cases.txt > settle.csv
 python3 settle.py settle.csv cases.log                 # settle.txt
+g++ -O3 -march=native -std=c++20 slots.cpp -o slots && ./slots shapes.txt < slots.in   # slots.txt
 ```
