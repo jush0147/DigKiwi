@@ -1,0 +1,19 @@
+288 boards 50 games games x boards 1 11
+T=16 noise 1.131, signal 0.703
+  bias2 c_flux +0.5569 [+0.4786, +0.6447]
+  bias2 c_leaf +0.2641 [+0.2177, +0.3152]
+  bias2 c_net +0.1148 [+0.0884, +0.1448]
+  holes 5-9: variances +0.0550 [+0.0095, +0.1022]  paired +0.0411 [+0.0258, +0.0589] mean diff -0.033 sd of a pair 1.25
+  weight of the network 1.342 held-out gain +0.0095 [+0.0021, +0.0166]
+T=24 noise 1.495, signal 0.689
+  bias2 c_flux +0.5341 [+0.4623, +0.6137]
+  bias2 c_leaf +0.2470 [+0.2043, +0.2951]
+  bias2 c_net +0.1052 [+0.0806, +0.1343]
+  holes 5-9: variances +0.0380 [-0.0193, +0.1020]  paired +0.0219 [+0.0088, +0.0352] mean diff -0.035 sd of a pair 1.5
+  weight of the network 1.301 held-out gain +0.0073 [+0.0005, +0.0138]
+T=32 noise 1.843, signal 0.696
+  bias2 c_flux +0.5467 [+0.4646, +0.6359]
+  bias2 c_leaf +0.2533 [+0.2060, +0.3055]
+  bias2 c_net +0.1089 [+0.0783, +0.1442]
+  holes 5-9: variances +0.0080 [-0.0667, +0.0862]  paired +0.0245 [+0.0011, +0.0498] mean diff -0.05 sd of a pair 1.73
+  weight of the network 1.314 held-out gain +0.0081 [+0.0013, +0.0146]
