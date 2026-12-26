@@ -1751,6 +1751,13 @@ impl Elder {
         };
         Self { x: *x, root: make(x.worlds), hand: make(x.lean), p: Planner::new(x.value.0, x.value.1), calm: Calm::new(16, Self::PACE), count: [0; 3] }
     }
+    /// The ends that `follow` prices with the same `salt`: ordinary board, Hold, rows dug on the way, the bag and the garbage from the lowest row up,
+    /// each row by its hole column.
+    pub fn ends(&mut self, o: &crate::decision::Observation, tried: &[(u64, u8, bool)], worlds: usize, salt: u64) -> Vec<Vec<Option<(u64, u8, u8, u8, Vec<u32>)>>> {
+        let race = Race::read(o).unwrap();
+        let ends = self.root.pilot().unwrap().apart(race.cap, &race.q, race.bag, &race.holes, tried, worlds, salt);
+        ends.into_iter().map(|row| row.into_iter().map(|e| e.map(|e| (e.cap, e.hand, e.digs, e.bag, e.holes.iter().map(|h| h.trailing_zeros()).collect()))).collect()).collect()
+    }
     /// Every one of `tried` followed to the end of V2 Wide's best plan, ten locks on, in `worlds` imagined futures, and that end priced in three ways, in rows:
     /// by the net, as the vote does; by a look of `value` with a fresh queue, the mean of `draws` queues; and by V2 Wide playing on for `locks` more
     /// locks with fresh pieces, as a player who does not see ahead. The rows dug on the way count the same in all three.
