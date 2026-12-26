@@ -1,98 +1,122 @@
 [
  {
-  "name": "wise-8-2-0",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3001 3050 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:2:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f0",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600000 8600039 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-8-2-1",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3051 3100 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:2:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f1",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600040 8600079 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-8-2-2",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3101 3150 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:2:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f2",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600080 8600119 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-8-2-3",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3151 3200 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:2:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f3",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600120 8600159 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-24-2-0",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3001 3028 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:24:2:6:1:12 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f4",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600160 8600199 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-24-2-1",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3029 3057 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:24:2:6:1:12 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f5",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600200 8600239 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-24-2-2",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3058 3085 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:24:2:6:1:12 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f6",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600240 8600279 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-24-2-3",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3086 3114 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:24:2:6:1:12 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f7",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600280 8600319 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-24-2-4",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3115 3142 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:24:2:6:1:12 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f8",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600320 8600359 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-24-2-5",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3143 3171 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:24:2:6:1:12 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f9",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600360 8600399 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-24-2-6",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3172 3200 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:24:2:6:1:12 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f10",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600400 8600439 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-8-4-0",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3001 3040 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f11",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600440 8600479 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-8-4-1",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3041 3080 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f12",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600480 8600519 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-8-4-2",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3081 3120 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f13",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600520 8600559 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-8-4-3",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3121 3160 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f14",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600560 8600599 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  },
  {
-  "name": "wise-8-4-4",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3161 3200 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "whose-f15",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8600600 8600639 > todo; split -n r/4 todo f.; for x in f.??; do timeout 9800 \"$BIN/limit\" $N slips 256:48:wide 5 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/f.?? > \"$OUT/f.csv\"; rm \"$OUT\"/f.??; cat walk.f.?? > \"$OUT/walk.txt\"; echo f $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
+ },
+ {
+  "name": "whose-c0",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8500000 8500059 > todo; split -n r/4 todo c.; for x in c.??; do timeout 9800 \"$BIN/limit\" $N slips 64:0:wide 25 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/c.?? > \"$OUT/c.csv\"; rm \"$OUT\"/c.??; cat walk.c.?? > \"$OUT/walk.txt\"; echo c $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
+ },
+ {
+  "name": "whose-c1",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8500060 8500119 > todo; split -n r/4 todo c.; for x in c.??; do timeout 9800 \"$BIN/limit\" $N slips 64:0:wide 25 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/c.?? > \"$OUT/c.csv\"; rm \"$OUT\"/c.??; cat walk.c.?? > \"$OUT/walk.txt\"; echo c $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
+ },
+ {
+  "name": "whose-c2",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8500120 8500179 > todo; split -n r/4 todo c.; for x in c.??; do timeout 9800 \"$BIN/limit\" $N slips 64:0:wide 25 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/c.?? > \"$OUT/c.csv\"; rm \"$OUT\"/c.??; cat walk.c.?? > \"$OUT/walk.txt\"; echo c $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
+ },
+ {
+  "name": "whose-c3",
+  "commit": "9f7e319d9662469903a65d29a264be2009df0923",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example limit",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8500180 8500239 > todo; split -n r/4 todo c.; for x in c.??; do timeout 9800 \"$BIN/limit\" $N slips 64:0:wide 25 8:16:12 6:0.8 < $x > \"$OUT/$x\" 2> \"walk.$x\" & done; wait; cat \"$OUT\"/c.?? > \"$OUT/c.csv\"; rm \"$OUT\"/c.??; cat walk.c.?? > \"$OUT/walk.txt\"; echo c $(( $(date +%s) - T0 )) > \"$OUT/clock.txt\""
  }
 ]
