@@ -1,0 +1,12 @@
+{
+  "paths": 3474,
+  "locks": 50445,
+  "keys": 231293,
+  "shifts": [],
+  "repeated": 8607,
+  "second_locks": 50445,
+  "status": {
+    "limit": 3474
+  },
+  "games": 34
+}
