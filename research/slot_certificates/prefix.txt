@@ -1,0 +1,2 @@
+24679JTISZ 98 locks, dug 51, remaining 49, holes [2, 4, 6, 7, 9], ordinary [8], hold L, current O, preview ['J', 'T', 'I', 'S', 'Z']
+48275ITZJS 98 locks, dug 51, remaining 49, holes [4, 8, 2, 7, 5], ordinary [8], hold L, current O, preview ['I', 'T', 'Z', 'J', 'S']

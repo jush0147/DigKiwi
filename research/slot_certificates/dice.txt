@@ -1,0 +1,31 @@
+blocks 80 failed cells 1
+complete 79 mean 186.2492 var 43.0162 same 22.9273%
+  fixed 87.9654% cross 11.2373% difference 76.7281%
+  cross numerator 3055/8 denominator 68726839/20224
+  omit 2657042383574256725 relative to full variance 7.2340%
+  omit 8795047901523564954 relative to full variance 6.9202%
+  omit 8976466824328073471 relative to full variance 17.4475%
+  omit 9070660615722241751 relative to full variance 13.3474%
+cap220 80 mean 186.2109 var 37.8368 same 25.0646%
+  fixed 90.4420% cross 16.3284% difference 74.1136%
+  cross numerator 1977/4 denominator 3099587/1024
+  omit 2657042383574256725 relative to full variance 13.2532%
+  omit 8795047901523564954 relative to full variance 12.1437%
+  omit 8976466824328073471 relative to full variance 21.2921%
+  omit 9070660615722241751 relative to full variance 18.6244%
+cap999 80 mean 186.8719 var 558.4867 same 1.6565%
+  fixed 99.4683% cross 4.1754% difference 95.2929%
+  cross numerator 44773/24 denominator 57189039/1280
+  omit 2657042383574256725 relative to full variance 5.3004%
+  omit 8795047901523564954 relative to full variance 4.3510%
+  omit 8976466824328073471 relative to full variance 1.4401%
+  omit 9070660615722241751 relative to full variance 5.6102%
+atmost185 80 mean 0.4875 var 0.2498 same 24.3277%
+  fixed 93.1832% cross 20.8464% difference 72.3369%
+  cross numerator 25/6 denominator 1599/80
+  omit 2657042383574256725 relative to full variance 19.5956%
+  omit 8795047901523564954 relative to full variance 17.9279%
+  omit 8976466824328073471 relative to full variance 23.3479%
+  omit 9070660615722241751 relative to full variance 22.5141%
+#129 U-statistics R H P M 23.30627% 11.60671% 2.47170% 9.22785%
+#129 within-die denominator: fixed 88.50481% cross 11.30620%

@@ -1,0 +1,18 @@
+fresh.7.123 den 48 menus [1, 5, 9, 13]
+ global [31, 31, 31, 34]
+  Hlll! [25, 31, 28, 34]
+  rrrr! [31, 31, 31, 31]
+ add one to {0} [31, 31, 31, 31]
+ values by bitmask [12, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 34, 34, 34, 34, 26, 31, 31, 31, 34, 34, 34, 34, 31, 31, 31, 31, 34, 34, 34, 34]
+48275ITZJS den 672 menus [9, 13, 41, 45]
+ global [506, 510, 514, 520]
+  llll! [506, 510, 514, 520]
+ cell 3 S w 2 legal [4, 4, 4, 5] oracle [4, 4, 5, 5]
+   Hlll2! ['IJ', 'IJ', 'IJ', 'IJ']
+   Hlll<! ['IJ', 'IJ', 'IJ', 'IJ']
+   Hlll>l! ['IJ', 'IJ', 'IJ', 'IJ']
+   Hr2! ['I', 'IJLT', 'IJTZ', 'IJLTZ']
+   rrr>r! ['IJLT', 'IJLT', 'IJLT', 'IJLT']
+ legal [506, 510, 514, 520] cross 2 oracle [510, 514, 518, 522] cross 0
+dev positive 262 global violation 0 any fixed trigger violation 0
+trial positive 207 global violation 4 any fixed trigger violation 0

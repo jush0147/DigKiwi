@@ -1,0 +1,26 @@
+{'id': '48275ITZJS', 'holes': '48275', 'pile': [8, 0, 0, 0, 0], 'tape': 'LOITZJS', 'q': 'IJLOSTZ', 'remaining': 49, 'actual': [11, 3, 0, 0, 0, 0, 0, 0, 0], 'carry': 'L'}
+triggers 41 positive 8 witnesses 6284 den 672 opt 561 optimal ['llll!']
+top full values [(561, 'llll!'), (408, 'll!'), (363, 'Hl<!'), (328, 'l!'), (277, 'Hll>!')]
+0 252 ['-']
+1 507 ['1']
+2 533 ['14']
+3 549 ['014']
+4 559 ['0134']
+5 561 ['01234']
+6 561 ['012345']
+without 0 549 lost 12
+without 1 538 lost 23
+without 2 559 lost 2
+without 3 558 lost 3
+without 4 555 lost 6
+without 5 561 lost 0
+trigger llll! if reply sees r 563
+minimal supports after fixing trigger; unrestricted reply across r
+0 7 example 7 O L [(0, 'llll!lll<l!>!rrrr>!ll>!rr>!Hr<!rrr<!')]
+1 13 example 0 I J [(1, 'llll!H<!rr<!rrrr>!Hll<!Hrrr>!>!lll>l!')]
+2 2 example 9 Z J [(2, 'llll!Hr2!rrrr2!lll<!ll>!Hrr>!r>!Hrrrr>!')]
+3 3 example 0 J L [(3, 'llll!Hr2!rrrr2!Hll<!rrrr<r!rr>!2!Hlll<!')]
+4 4 example 0 L O [(4, 'llll!H<!rrrr>!Hll<!rr2!rrrr>!rr2!Hlll<!')]
+all values, index is slot bitmask with slot 0 least significant
+252 475 507 531 474 496 524 542 402 506 525 543 490 510 527 545 378 506 533 549 510 524 546 558 444 532 547 559 524 538 549 561 380 488 527 543 492 506 540 552 426 514 541 553 506 520 543 555 408 506 533 549 510 524 546 558 444 532 547 559 524 538 549 561
+minimum 5

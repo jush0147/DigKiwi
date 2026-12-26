@@ -1,0 +1,5 @@
+target/both {'positive': 469, 'low_tight': 319, 'high_tight': 374, 'certified': 248}
+24679JTISZ ('llll!', 714, [36, 0, 328, 60, 42, 18, 12], [0, 0, 12, 12, 10, 12], 4, 5, 5)
+48275ITZJS ('llll!', 672, [234, 22, 252, 28, 7, 18, 0], [12, 23, 2, 3, 6, 0], 5, 5, 5)
+fresh.7.123 ('Hlll!', 48, [12, 0, 13, 6, 3, 0], [0, 0, 3, 0, 0], 1, 2, 3)
+target/roots3 {'positive': 3, 'low_tight': 1, 'high_tight': 2, 'certified': 1}

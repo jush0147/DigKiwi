@@ -1,0 +1,1 @@
+roots 3 witnesses 9574 prep_checks 9520 dig_queries 363 inner_returns 3340 voluntary 2993 height_pairs 4614 same 4614

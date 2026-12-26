@@ -1,0 +1,60 @@
+dev
+  N 1058
+  triggers 41229
+  plans 219897
+  direct 1453
+  exact 2081
+  free 2830
+  low_pos 237
+  positive 262
+  high_pos 282
+  tight 919
+  tight_pos 143
+  equal_low 988
+  equal_high 962
+  no_closure 831
+  geometric 4767303
+  validated 17056
+  eager 4322382
+  pruned 98.71303% direct 51.34276% of surviving upper candidates
+  validation ratio 0.394597%
+all
+  N 1842
+  triggers 71965
+  plans 381358
+  direct 2776
+  exact 3899
+  free 5275
+  low_pos 421
+  positive 469
+  high_pos 501
+  tight 1597
+  tight_pos 256
+  equal_low 1715
+  equal_high 1671
+  no_closure 1431
+  geometric 8609874
+  validated 34773
+  eager 7812768
+  pruned 98.61679% direct 52.62559% of surviving upper candidates
+  validation ratio 0.445079%
+trial
+  N 784
+  triggers 30736
+  plans 161461
+  direct 1323
+  exact 1818
+  free 2445
+  low_pos 184
+  positive 207
+  high_pos 219
+  tight 678
+  tight_pos 113
+  equal_low 727
+  equal_high 709
+  no_closure 600
+  geometric 3842571
+  validated 17717
+  eager 3490386
+  pruned 98.48570% direct 54.11043% of surviving upper candidates
+  validation ratio 0.507594%
