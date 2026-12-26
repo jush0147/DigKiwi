@@ -1,0 +1,7 @@
+commit 24558a92e3007968eed5fb57f7927b30f71639f2
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 "$BIN/exit_value" pilot small.bin+dense.bin 64:32 0:24:6 8:1:2.5 500 157754307-157754331 > "$OUT/races.csv" || true; wc -l "$OUT/races.csv"
+seconds 9900
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
