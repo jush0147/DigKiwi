@@ -1,134 +1,50 @@
 [
  {
-  "name": "formal-wide-0",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732409 1939732708 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 0 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "versus-e-0",
+  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700000 8700001 8700002 8700003; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 64:32 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  },
  {
-  "name": "formal-wide-1",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732709 1939733008 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 0 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "versus-e-1",
+  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700004 8700005 8700006 8700007; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 64:32 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  },
  {
-  "name": "formal-wise-0",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732409 1939732438 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "versus-e-2",
+  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700008 8700009 8700010 8700011; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 64:32 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  },
  {
-  "name": "formal-wise-1",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732439 1939732468 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "versus-e-3",
+  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700012 8700013 8700014 8700015; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 64:32 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  },
  {
-  "name": "formal-wise-2",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732469 1939732498 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "versus-f-0",
+  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700100 8700101 8700102 8700103; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 256:48 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  },
  {
-  "name": "formal-wise-3",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732499 1939732528 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "versus-f-1",
+  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700104 8700105 8700106 8700107; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 256:48 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  },
  {
-  "name": "formal-wise-4",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732529 1939732558 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "versus-f-2",
+  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700108 8700109 8700110 8700111; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 256:48 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  },
  {
-  "name": "formal-wise-5",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732559 1939732588 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
- },
- {
-  "name": "formal-wise-6",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732589 1939732618 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
- },
- {
-  "name": "formal-wise-7",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732619 1939732648 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
- },
- {
-  "name": "formal-wise-8",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732649 1939732678 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
- },
- {
-  "name": "formal-wise-9",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732679 1939732708 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
- },
- {
-  "name": "formal-wise-10",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732709 1939732738 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
- },
- {
-  "name": "formal-wise-11",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732739 1939732768 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
- },
- {
-  "name": "formal-wise-12",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732769 1939732798 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
- },
- {
-  "name": "formal-wise-13",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732799 1939732828 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
- },
- {
-  "name": "formal-wise-14",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732829 1939732858 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
- },
- {
-  "name": "formal-wise-15",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732859 1939732888 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
- },
- {
-  "name": "formal-wise-16",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732889 1939732918 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
- },
- {
-  "name": "formal-wise-17",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732919 1939732948 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
- },
- {
-  "name": "formal-wise-18",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732949 1939732978 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
- },
- {
-  "name": "formal-wise-19",
-  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732979 1939733008 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "name": "versus-f-3",
+  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700112 8700113 8700114 8700115; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 256:48 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  }
 ]
