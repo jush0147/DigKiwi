@@ -1648,6 +1648,33 @@ impl Elder {
         }
         unreachable!()
     }
+    /// Another player's lock in a real game, known by the ordinary board it left and whether it dug, against V2 Wide's own. None when the
+    /// board cannot be read. Otherwise whether they agree, how much worse V2 Wide says the other is beforehand (NAN if it never scored it),
+    /// and, where they differ, how many rows more it really costs when V2 Wide plays on in `most` fresh futures, with the error of that mean.
+    /// The futures come from `salt`, never from the game.
+    pub fn versus(&mut self, net: &Net, o: &crate::decision::Observation, cap: u64, dig: bool, salt: u64) -> Option<[f64; 4]> {
+        let race = Race::read(o)?;
+        self.root.decide(o, None).ok()?;
+        let all: Vec<(Root, f64)> = self.root.ranked().iter().zip(self.root.said()).map(|(m, v)| (race.result(&self.p.geom, *m), *v)).collect();
+        let own = *all.first()?;
+        let is = |r: &Root| (r.cap, r.dig) == (cap, dig);
+        if is(&own.0) {
+            return Some([1., 0., 0., 0.]);
+        }
+        let said = all.iter().filter(|x| is(&x.0)).map(|x| x.1 - own.1).fold(f64::NAN, f64::min);
+        // The lock itself, from every one the geometry allows: V2 Wide drops some before it scores them.
+        let other = all.iter().map(|x| x.0).find(|r| is(r)).or_else(|| {
+            race.plan(&mut self.p, net, Self::PACE)?;
+            self.p.roots.iter().copied().find(|r| is(r))
+        })?;
+        let d: Vec<f64> = (0..self.x.most as u64).map(|f| {
+            let s = !(salt ^ f).wrapping_mul(0x9fb21c651e98df25);
+            self.play(&race, &other, net, s) - self.play(&race, &own.0, net, s)
+        }).collect();
+        let n = d.len() as f64;
+        let m = d.iter().sum::<f64>() / n;
+        Some([0., said, m, (d.iter().map(|x| (x - m).powi(2)).sum::<f64>() / n / (n - 1.)).sqrt()])
+    }
     /// The first lock in a real game, from what a player may see: the futures are numbered by the board and the queue. None leaves the
     /// lock to V2 Wide, as when the board does not fit six rows.
     pub fn first(&mut self, net: &Net, o: &crate::decision::Observation) -> Option<crate::decision::Decision> {
