@@ -1,0 +1,31 @@
+92 5 8 O lazy out of 6 X,Y,Y|X,X|Y,immediate,max_sum 6 4 0 4 4 8
+92 5 8 O drop out of 6 X,Y,Y|X,X|Y,immediate,max_sum 6 4 0 4 4 8
+92 5 8 O free out of 6 X,Y,Y|X,X|Y,immediate,max_sum 6 4 0 4 4 8
+92 5 8 O force out of 6 X,Y,Y|X,X|Y,immediate,max_sum 6 4 0 4 4 8
+73 7 4 O lazy out of 12 X,Y,Y|X,X|Y,immediate,max_sum 12 6 0 6 6 12
+73 7 4 O drop out of 12 X,Y,Y|X,X|Y,immediate,max_sum 12 6 0 6 6 12
+73 7 4 O free out of 12 X,Y,Y|X,X|Y,immediate,max_sum 12 6 0 6 6 12
+73 7 4 O force out of 12 X,Y,Y|X,X|Y,immediate,max_sum 12 6 0 6 6 12
+3 1 3 L lazy out of 24 X,Y,Y|X,X|Y,immediate,max_sum 24 20 0 20 20 40
+3 1 3 L drop out of 24 X,Y,Y|X,X|Y,immediate,max_sum 20 0 0 20 0 20
+3 1 3 L free out of 24 X,Y,Y|X,X|Y,immediate,max_sum 24 20 0 20 20 40
+3 1 3 L force out of 24 X,Y,Y|X,X|Y,immediate,max_sum 24 20 0 20 20 40
+30 7 1 I lazy out of 120 X,Y,Y|X,X|Y,immediate,max_sum 120 92 0 104 92 196
+30 7 1 I drop out of 120 X,Y,Y|X,X|Y,immediate,max_sum 104 92 92 104 92 196
+30 7 1 I free out of 120 X,Y,Y|X,X|Y,immediate,max_sum 120 92 0 104 92 196
+30 7 1 I force out of 120 X,Y,Y|X,X|Y,immediate,max_sum 120 92 0 104 92 196
+1536 5 1 O lazy out of 210 X,Y,Y|X,X|Y,immediate,max_sum 210 200 0 205 200 405
+1536 5 1 O drop out of 210 X,Y,Y|X,X|Y,immediate,max_sum 210 200 0 205 200 405
+1536 5 1 O free out of 210 X,Y,Y|X,X|Y,immediate,max_sum 210 200 87 205 200 405
+1536 5 1 O force out of 210 X,Y,Y|X,X|Y,immediate,max_sum 210 200 0 205 200 405
+X OJT J:Hrrr! O:Hrrr! Z:Hrr! S:lll<! T:Hll<! L:<v<! I:Hlll<l! J:<v<!
+X OJZ J:Hrrr! O:Hrrr! Z:Hrr! S:lll<! T:Hll<! L:<v<! I:Hlll<l! J:<v<!
+X OTJ J:Hrrr! O:Hrrr! Z:Hrr! S:lll<! T:Hll<! L:<v<! I:Hlll<l! T:lvrvr2!
+X OTZ J:Hrrr! O:Hrrr! Z:Hrr! S:lll<! T:Hll<! L:<v<! I:Hlll<l! T:lvrvr2!
+X OZJ J:Hrrr! O:Hrrr! Z:Hrrr! S:lll<! T:Hll<! L:2! I:Hlll<l! Z:vr>!
+X OZT J:Hrrr! O:Hrrr! Z:Hrrr! S:lll<! T:Hll<! L:2! I:Hlll<l! Z:vr>!
+Y OJT J:Hrrr! Z:rrr! O:Hrr! S:lll<! T:Hll<! L:2! I:Hlll<l! J:2! T:rrrr>!
+Y OJZ J:Hrrr! Z:rrr! O:Hrr! S:lll<! T:Hll<! L:2! I:Hlll<l! J:2! Z:rrrr>!
+Y OTJ J:Hrrr! Z:rrr! O:Hrr! S:lll<! T:Hll<! L:2! I:Hlll<l! T:r<! J:rrrr>!
+Y OTZ J:Hrrr! Z:rrr! O:Hrr! S:lll<! T:Hll<! L:2! I:Hlll<l! T:r<! Z:rrrr>!
+711 paths 6693 locks

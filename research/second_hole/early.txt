@@ -1,0 +1,11 @@
+trigger count 25
+index 92 best lower bounds 109344 66436 #potential X winners 1 their best Y upper 73918
+index 208 best lower bounds 51680 18564 #potential X winners 2 their best Y upper 18836
+index 415 best lower bounds 6528 2484 #potential X winners 1 their best Y upper 2684
+index 480 best lower bounds 28560 13532 #potential X winners 1 their best Y upper 9830
+index 507 best lower bounds 16320 4080 #potential X winners 7 their best Y upper 7774
+index 1087 best lower bounds 21216 12584 #potential X winners 6 their best Y upper 16280
+rrrr! X Y den 26112 13532 52224
+432 paths 3239 locks
+Hlll<! X Y den 30192 8374 52224
+540 paths 3925 locks

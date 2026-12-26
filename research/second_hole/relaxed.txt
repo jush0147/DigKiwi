@@ -1,0 +1,6 @@
+r+s ['JT', 'JZ', 'TJ', 'TZ', 'ZJ', 'ZT']
+b ((1020, 576, 64, 192, 128), 'O', 0, 1) depths (1, 1, 1, 1, 0, 0) upper X Y 4 0
+b ((1020, 960, 192), 'O', 0, 1) depths (2, 2, 2, 2, 0, 0) upper X Y 4 4
+b ((1020, 576, 768, 768), 'Z', 0, 1) depths (1, 1, 1, 1, 0, 0) upper X Y 4 0
+b ((1020, 960, 384), 'Z', 0, 1) depths (1, 1, 1, 1, 1, 1) upper X Y 6 0
+total b 26 nonempty 4
