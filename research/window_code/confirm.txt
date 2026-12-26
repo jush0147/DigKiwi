@@ -1,0 +1,2 @@
+separations 4005 cases 54
+3089 paths 24697 locks
