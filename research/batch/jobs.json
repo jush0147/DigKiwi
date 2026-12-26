@@ -1,49 +1,49 @@
 [
  {
-  "name": "versus-e-0",
-  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "name": "versus2-e-0",
+  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700000 8700001 8700002 8700003; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 64:32 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  },
  {
-  "name": "versus-e-1",
-  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "name": "versus2-e-1",
+  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700004 8700005 8700006 8700007; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 64:32 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  },
  {
-  "name": "versus-e-2",
-  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "name": "versus2-e-2",
+  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700008 8700009 8700010 8700011; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 64:32 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  },
  {
-  "name": "versus-e-3",
-  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "name": "versus2-e-3",
+  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700012 8700013 8700014 8700015; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 64:32 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  },
  {
-  "name": "versus-f-0",
-  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "name": "versus2-f-0",
+  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700100 8700101 8700102 8700103; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 256:48 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  },
  {
-  "name": "versus-f-1",
-  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "name": "versus2-f-1",
+  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700104 8700105 8700106 8700107; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 256:48 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  },
  {
-  "name": "versus-f-2",
-  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "name": "versus2-f-2",
+  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700108 8700109 8700110 8700111; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 256:48 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  },
  {
-  "name": "versus-f-3",
-  "commit": "be7fed26eac4e7e6ceed6d7a2c89c3c1b63bf56d",
+  "name": "versus2-f-3",
+  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
   "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
   "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700112 8700113 8700114 8700115; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 256:48 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
  }
