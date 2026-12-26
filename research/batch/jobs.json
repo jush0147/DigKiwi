@@ -1,74 +1,86 @@
 [
  {
-  "name": "headroom-check-0",
-  "commit": "266b868cb10c8ac904fea2f654ea92eee5778610",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_check",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 519695962481 548415516703 864250872109 1051853153189; do timeout 9900 $BIN/headroom_check small.bin+dense.bin 1 $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/check.csv\"; wc -l \"$OUT/check.csv\""
+  "name": "words-0",
+  "commit": "f0bec39934db4e0cbc2bd48b51fb4bb55aaab039",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_words",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do awk -v k=$((0 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_words small.bin+dense.bin > one-$k.tsv & done; wait; cat one-*.tsv > \"$OUT/words.tsv\"; wc -l \"$OUT/words.tsv\""
  },
  {
-  "name": "headroom-check-1",
-  "commit": "266b868cb10c8ac904fea2f654ea92eee5778610",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_check",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 890115835425 1013704310065 571418220310 43785261695; do timeout 9900 $BIN/headroom_check small.bin+dense.bin 1 $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/check.csv\"; wc -l \"$OUT/check.csv\""
+  "name": "words-1",
+  "commit": "f0bec39934db4e0cbc2bd48b51fb4bb55aaab039",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_words",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do awk -v k=$((4 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_words small.bin+dense.bin > one-$k.tsv & done; wait; cat one-*.tsv > \"$OUT/words.tsv\"; wc -l \"$OUT/words.tsv\""
  },
  {
-  "name": "headroom-check-2",
-  "commit": "266b868cb10c8ac904fea2f654ea92eee5778610",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_check",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 661377067895 314044108085 176245419144 345735502468; do timeout 9900 $BIN/headroom_check small.bin+dense.bin 1 $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/check.csv\"; wc -l \"$OUT/check.csv\""
+  "name": "words-2",
+  "commit": "f0bec39934db4e0cbc2bd48b51fb4bb55aaab039",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_words",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do awk -v k=$((8 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_words small.bin+dense.bin > one-$k.tsv & done; wait; cat one-*.tsv > \"$OUT/words.tsv\"; wc -l \"$OUT/words.tsv\""
  },
  {
-  "name": "headroom-check-3",
-  "commit": "266b868cb10c8ac904fea2f654ea92eee5778610",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_check",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 144166242738 318761557803 927248404753 381216629864; do timeout 9900 $BIN/headroom_check small.bin+dense.bin 1 $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/check.csv\"; wc -l \"$OUT/check.csv\""
+  "name": "words-3",
+  "commit": "f0bec39934db4e0cbc2bd48b51fb4bb55aaab039",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_words",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do awk -v k=$((12 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_words small.bin+dense.bin > one-$k.tsv & done; wait; cat one-*.tsv > \"$OUT/words.tsv\"; wc -l \"$OUT/words.tsv\""
  },
  {
-  "name": "headroom-check-4",
-  "commit": "266b868cb10c8ac904fea2f654ea92eee5778610",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_check",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 142943320979 487245771806 251869583768 687954805593; do timeout 9900 $BIN/headroom_check small.bin+dense.bin 1 $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/check.csv\"; wc -l \"$OUT/check.csv\""
+  "name": "words-4",
+  "commit": "f0bec39934db4e0cbc2bd48b51fb4bb55aaab039",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_words",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do awk -v k=$((16 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_words small.bin+dense.bin > one-$k.tsv & done; wait; cat one-*.tsv > \"$OUT/words.tsv\"; wc -l \"$OUT/words.tsv\""
  },
  {
-  "name": "headroom-check-5",
-  "commit": "266b868cb10c8ac904fea2f654ea92eee5778610",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_check",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 468937731749 37703057844 755108305548 2956803491; do timeout 9900 $BIN/headroom_check small.bin+dense.bin 1 $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/check.csv\"; wc -l \"$OUT/check.csv\""
+  "name": "words-5",
+  "commit": "f0bec39934db4e0cbc2bd48b51fb4bb55aaab039",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_words",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do awk -v k=$((20 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_words small.bin+dense.bin > one-$k.tsv & done; wait; cat one-*.tsv > \"$OUT/words.tsv\"; wc -l \"$OUT/words.tsv\""
  },
  {
-  "name": "headroom-check-6",
-  "commit": "266b868cb10c8ac904fea2f654ea92eee5778610",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_check",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 1057499054206 147451711768 263248388408 587286431285; do timeout 9900 $BIN/headroom_check small.bin+dense.bin 1 $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/check.csv\"; wc -l \"$OUT/check.csv\""
+  "name": "words-6",
+  "commit": "f0bec39934db4e0cbc2bd48b51fb4bb55aaab039",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_words",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do awk -v k=$((24 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_words small.bin+dense.bin > one-$k.tsv & done; wait; cat one-*.tsv > \"$OUT/words.tsv\"; wc -l \"$OUT/words.tsv\""
  },
  {
-  "name": "headroom-check-7",
-  "commit": "266b868cb10c8ac904fea2f654ea92eee5778610",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_check",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 646185454782 828834709834 787474083079 24066100694; do timeout 9900 $BIN/headroom_check small.bin+dense.bin 1 $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/check.csv\"; wc -l \"$OUT/check.csv\""
+  "name": "words-7",
+  "commit": "f0bec39934db4e0cbc2bd48b51fb4bb55aaab039",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_words",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do awk -v k=$((28 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_words small.bin+dense.bin > one-$k.tsv & done; wait; cat one-*.tsv > \"$OUT/words.tsv\"; wc -l \"$OUT/words.tsv\""
  },
  {
-  "name": "headroom-check-8",
-  "commit": "266b868cb10c8ac904fea2f654ea92eee5778610",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_check",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 840531951861 910405806949 217864642665 751028412673; do timeout 9900 $BIN/headroom_check small.bin+dense.bin 1 $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/check.csv\"; wc -l \"$OUT/check.csv\""
+  "name": "words-8",
+  "commit": "f0bec39934db4e0cbc2bd48b51fb4bb55aaab039",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_words",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do awk -v k=$((32 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_words small.bin+dense.bin > one-$k.tsv & done; wait; cat one-*.tsv > \"$OUT/words.tsv\"; wc -l \"$OUT/words.tsv\""
  },
  {
-  "name": "headroom-check-9",
-  "commit": "266b868cb10c8ac904fea2f654ea92eee5778610",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_check",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 792654132302 62432091337 217736417740 929407226300; do timeout 9900 $BIN/headroom_check small.bin+dense.bin 1 $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/check.csv\"; wc -l \"$OUT/check.csv\""
+  "name": "words-9",
+  "commit": "f0bec39934db4e0cbc2bd48b51fb4bb55aaab039",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_words",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do awk -v k=$((36 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_words small.bin+dense.bin > one-$k.tsv & done; wait; cat one-*.tsv > \"$OUT/words.tsv\"; wc -l \"$OUT/words.tsv\""
  },
  {
-  "name": "headroom-check-10",
-  "commit": "266b868cb10c8ac904fea2f654ea92eee5778610",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_check",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 1087329723923 666713283459 219221987138 87915152388; do timeout 9900 $BIN/headroom_check small.bin+dense.bin 1 $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/check.csv\"; wc -l \"$OUT/check.csv\""
+  "name": "words-10",
+  "commit": "f0bec39934db4e0cbc2bd48b51fb4bb55aaab039",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_words",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do awk -v k=$((40 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_words small.bin+dense.bin > one-$k.tsv & done; wait; cat one-*.tsv > \"$OUT/words.tsv\"; wc -l \"$OUT/words.tsv\""
  },
  {
-  "name": "headroom-check-11",
-  "commit": "266b868cb10c8ac904fea2f654ea92eee5778610",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_check",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 627125266100 901556725827 120473718703 169600222929; do timeout 9900 $BIN/headroom_check small.bin+dense.bin 1 $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/check.csv\"; wc -l \"$OUT/check.csv\""
+  "name": "words-11",
+  "commit": "f0bec39934db4e0cbc2bd48b51fb4bb55aaab039",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_words",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do awk -v k=$((44 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_words small.bin+dense.bin > one-$k.tsv & done; wait; cat one-*.tsv > \"$OUT/words.tsv\"; wc -l \"$OUT/words.tsv\""
+ },
+ {
+  "name": "words-12",
+  "commit": "f0bec39934db4e0cbc2bd48b51fb4bb55aaab039",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_words",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do awk -v k=$((48 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_words small.bin+dense.bin > one-$k.tsv & done; wait; cat one-*.tsv > \"$OUT/words.tsv\"; wc -l \"$OUT/words.tsv\""
+ },
+ {
+  "name": "words-13",
+  "commit": "f0bec39934db4e0cbc2bd48b51fb4bb55aaab039",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_words",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do awk -v k=$((52 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_words small.bin+dense.bin > one-$k.tsv & done; wait; cat one-*.tsv > \"$OUT/words.tsv\"; wc -l \"$OUT/words.tsv\""
  }
 ]
