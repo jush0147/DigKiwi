@@ -1021,5 +1021,7 @@ mod tests {
 
 #[cfg(feature = "decision")]
 pub mod kite;
+#[cfg(feature = "convert-study")]
+pub mod fusion_audit;
 mod leaf;
 mod net;

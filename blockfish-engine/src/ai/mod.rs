@@ -13,6 +13,8 @@ mod eval;
 pub mod fast;
 #[cfg(feature = "decision")]
 mod flux;
+#[cfg(feature = "convert-study")]
+pub use flux::fusion_audit;
 #[cfg(feature = "decision")]
 pub use flux::kite;
 pub use fast::landing::LandingCache;
