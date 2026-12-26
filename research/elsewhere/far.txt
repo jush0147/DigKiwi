@@ -1,0 +1,4 @@
+width 16                   far +5.67 [+4.96, +6.41] on 4000 boards of 160 seeds, own +10.67 [+9.72, +11.65] on 4000 of 160, difference -5.00 [-6.21, -3.80]
+width 64                   far +3.98 [+3.57, +4.40] on 6000 boards of 240 seeds, own +6.27 [+5.75, +6.80] on 6000 of 240, difference -2.29 [-2.98, -1.59]
+width 256, next averaged   far +1.87 [+1.60, +2.14] on 4800 boards of 960 seeds, own +2.67 [+2.35, +3.00] on 4800 of 960, difference -0.80 [-1.22, -0.39]
+  100L average at least about 182.0 [181.5, 182.4] by the far boards
