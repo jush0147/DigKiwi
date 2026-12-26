@@ -1,0 +1,198 @@
+[
+  {
+    "n": 1,
+    "inside": true,
+    "permutations": 1,
+    "words": 2,
+    "incidences": 2,
+    "by_length": [
+      1,
+      1
+    ]
+  },
+  {
+    "n": 1,
+    "inside": false,
+    "permutations": 1,
+    "words": 3,
+    "incidences": 3,
+    "by_length": [
+      1,
+      2
+    ]
+  },
+  {
+    "n": 2,
+    "inside": true,
+    "permutations": 2,
+    "words": 6,
+    "incidences": 10,
+    "by_length": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "n": 2,
+    "inside": false,
+    "permutations": 2,
+    "words": 10,
+    "incidences": 14,
+    "by_length": [
+      1,
+      3,
+      6
+    ]
+  },
+  {
+    "n": 3,
+    "inside": true,
+    "permutations": 6,
+    "words": 23,
+    "incidences": 68,
+    "by_length": [
+      1,
+      3,
+      7,
+      12
+    ]
+  },
+  {
+    "n": 3,
+    "inside": false,
+    "permutations": 6,
+    "words": 41,
+    "incidences": 90,
+    "by_length": [
+      1,
+      4,
+      12,
+      24
+    ]
+  },
+  {
+    "n": 4,
+    "inside": true,
+    "permutations": 24,
+    "words": 111,
+    "incidences": 588,
+    "by_length": [
+      1,
+      4,
+      13,
+      33,
+      60
+    ]
+  },
+  {
+    "n": 4,
+    "inside": false,
+    "permutations": 24,
+    "words": 206,
+    "incidences": 744,
+    "by_length": [
+      1,
+      5,
+      20,
+      60,
+      120
+    ]
+  },
+  {
+    "n": 5,
+    "inside": true,
+    "permutations": 120,
+    "words": 651,
+    "incidences": 6192,
+    "by_length": [
+      1,
+      5,
+      21,
+      72,
+      192,
+      360
+    ]
+  },
+  {
+    "n": 5,
+    "inside": false,
+    "permutations": 120,
+    "words": 1237,
+    "incidences": 7560,
+    "by_length": [
+      1,
+      6,
+      30,
+      120,
+      360,
+      720
+    ]
+  },
+  {
+    "n": 6,
+    "inside": true,
+    "permutations": 720,
+    "words": 4493,
+    "incidences": 77040,
+    "by_length": [
+      1,
+      6,
+      31,
+      135,
+      480,
+      1320,
+      2520
+    ]
+  },
+  {
+    "n": 6,
+    "inside": false,
+    "permutations": 720,
+    "words": 8660,
+    "incidences": 91440,
+    "by_length": [
+      1,
+      7,
+      42,
+      210,
+      840,
+      2520,
+      5040
+    ]
+  },
+  {
+    "n": 7,
+    "inside": true,
+    "permutations": 5040,
+    "words": 35619,
+    "incidences": 1107360,
+    "by_length": [
+      1,
+      7,
+      43,
+      228,
+      1020,
+      3720,
+      10440,
+      20160
+    ]
+  },
+  {
+    "n": 7,
+    "inside": false,
+    "permutations": 5040,
+    "words": 69281,
+    "incidences": 1285200,
+    "by_length": [
+      1,
+      8,
+      56,
+      336,
+      1680,
+      6720,
+      20160,
+      40320
+    ]
+  }
+]
