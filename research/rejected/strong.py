@@ -9,7 +9,7 @@ for a, f in enumerate(sys.argv[3:]):
         if len(v) != 2 + 1 + m + 8 + 18 + 2: continue
         X.append([float(x) for x in v[2:]]); B.append((a, v[0], int(v[1]) // 90)); last[v[0]] = int(v[1])
     locks += sum(x - 60 for x in last.values())
-X = np.array(X); n = len(X); often = n / locks * 3; print(f'{n} duels in {locks} locks, one in {1 / often:.2f} locks asked')
+X = np.array(X); n = len(X); often = n / locks * 3; print(f'{n} duels in {locks} locks, {often:.2f} a lock asked')
 gap, judge, short, long, raw = X[:, 0], X[:, 1:1 + m], X[:, 1 + m:9 + m].reshape(n, 2, 4), X[:, 9 + m:27 + m].reshape(n, 2, 9), X[:, 27 + m:]
 h = -long[:, :, 8]; g = h.mean(1); c = np.mean(h[:, 0] * h[:, 1])  # rows the second wins
 ids = {b: i for i, b in enumerate(dict.fromkeys(B))}; b = np.array([ids[x] for x in B]); w = np.random.default_rng(3).multinomial(len(ids), np.ones(len(ids)) / len(ids), 2000).astype(float); size = np.bincount(b, minlength=len(ids))
@@ -23,7 +23,7 @@ def show(name, d1, h1, d2=None, h2=None):
     if h1 is g: left = np.mean((-k * d1 - h[:, 0]) * (-k * d1 - h[:, 1]))
     else: left = (np.mean((-k * d1 - h1)**2) + np.mean((-k * d2 - h2)**2)) / 2 - ((h[:, 0] - h[:, 1])**2).mean() / 2
     win = (np.where(d1 < 0, h1, 0) + np.where(d2 < 0, h2, 0)) / 2; lo, hi = ci(win)
-    print(f'  {name:34} explains {1 - left / c:.3f}, a said row pays {k:.2f}, other choice {(np.mean(d1 < 0) + np.mean(d2 < 0)) / 2:.3f}, wins {win.mean():+.4f} [{lo:+.4f}, {hi:+.4f}] rows a duel = {win.mean() * often / 3 * 189.41 / .528:+.2f} pieces')
+    print(f'  {name:34} explains {1 - left / c:.3f}, a said row pays {k:.2f}, other choice {(np.mean(d1 < 0) + np.mean(d2 < 0)) / 2:.3f}, wins {win.mean():+.4f} [{lo:+.4f}, {hi:+.4f}] rows a duel = {win.mean() * often * 189.41 / .528:+.2f} pieces')
     return win
 own = show('its own word', gap, g)
 for i, x in enumerate(names): show(x, judge[:, i], g) if not np.isnan(judge[:, i]).any() else show(x + ' (blind where it lost one)', np.where(np.isnan(judge[:, i]), gap, judge[:, i]), g)
