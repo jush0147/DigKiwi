@@ -1,6 +1,6 @@
 """games.py A.csv B.csv   Whole 100L games of two players on the same starts (`game`): B minus A, plain and with the luck of the reveals taken off."""
 import sys, numpy as np
-def load(f): return {int(v[0]): [float(x) for x in v[1:]] for v in (l.strip().split(',') for l in open(f)) if len(v) == 17}
+def load(f): return {int(v[0]): [float(x) for x in v[1:17]] for v in (l.strip().split(',') for l in open(f)) if len(v) in (17, 19)}
 a, b = load(sys.argv[1]), load(sys.argv[2]); k = sorted(set(a) & set(b)); A, B = np.array([a[x] for x in k]), np.array([b[x] for x in k]); n = len(k)
 print(n, 'starts;', len(a) + len(b) - 2 * n, 'games without a partner; topped out', (A[:, 0] == 999).sum(), (B[:, 0] == 999).sum()); ok = (A[:, 0] < 999) & (B[:, 0] < 999); A, B = A[ok], B[ok]; n = len(A)
 rng = np.random.default_rng(1); I = rng.integers(0, n, (20000, n))

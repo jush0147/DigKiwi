@@ -1591,3 +1591,100 @@ pub fn noise(net: &Net, seed: u64, boards: usize, futures: usize, locks: usize, 
     }
     out
 }
+
+/// How V2 Wide tries its own first locks: it searches with 12 x `worlds` futures, then plays at most `fan` of its first locks, at most
+/// `gap` rows behind the best, on by itself with 12 x `lean` futures for `locks` more locks in up to `most` shared dealt futures, the
+/// luck taken off. A search of `value` = (width, chance) prices the last board. V2 Wide's own word counts as `trust` futures.
+#[derive(Clone, Copy)]
+pub struct Trial2 {
+    pub worlds: usize,
+    pub lean: usize,
+    pub value: (usize, usize),
+    pub most: usize,
+    pub locks: usize,
+    pub fan: usize,
+    pub gap: f64,
+    pub trust: f64,
+    pub sure: f64,
+}
+/// The player: see `Trial2`.
+pub struct Elder {
+    x: Trial2,
+    root: crate::decision::Engine,
+    hand: crate::decision::Engine,
+    p: Planner,
+    calm: Calm,
+    /// Playouts, first locks other than V2 Wide's own, and decisions so far.
+    pub count: [u64; 3],
+}
+impl Elder {
+    const PACE: f32 = 0.535;
+    pub fn new(net: &std::sync::Arc<Net>, x: &Trial2) -> Self {
+        let make = |w| {
+            let mut e = crate::decision::Engine::new(crate::decision::Strategy::WideV2).unwrap();
+            e.set_exit(net.clone(), None);
+            e.set_knobs(crate::ai::kite::Knobs { worlds: w, refine: 999, ..Default::default() });
+            e
+        };
+        Self { x: *x, root: make(x.worlds), hand: make(x.lean), p: Planner::new(x.value.0, x.value.1), calm: Calm::new(16, Self::PACE), count: [0; 3] }
+    }
+    /// What the first lock `r` costs in the future `s` when V2 Wide plays on.
+    fn play(&mut self, race: &Race, r: &Root, net: &Net, s: u64) -> f64 {
+        let mut sim = Race { rng: s, hole_rng: Some(!s), ..race.clone() };
+        let mut dice = Race::new(s ^ 0x5851f42d4c957f2d);
+        let (mut r, mut paid) = (*r, 0.);
+        for i in 0..=self.x.locks {
+            paid += Self::PACE as f64 - r.dig as u8 as f64;
+            let known = sim.holes.len() - r.dig as usize;
+            sim.lock(&r);
+            paid += self.calm.luck(&sim, known, net, &mut dice);
+            if i == self.x.locks {
+                return paid + sim.plan(&mut self.p, net, Self::PACE).map_or(20., |x| x.0 as f64);
+            }
+            if sim.cap >> 60 != 0 || self.hand.decide(&sim.observe(), None).is_err() || self.hand.ranked().is_empty() {
+                return paid + 20.;
+            }
+            r = sim.result(&self.p.geom, self.hand.ranked()[0])
+        }
+        unreachable!()
+    }
+    /// The first lock in a real game, from what a player may see: the futures are numbered by the board and the queue. None leaves the
+    /// lock to V2 Wide, as when the board does not fit six rows.
+    pub fn first(&mut self, net: &Net, o: &crate::decision::Observation) -> Option<crate::decision::Decision> {
+        let mut race = Race::read(o)?;
+        race.locks = o.locked as u64;
+        self.root.decide(o, None).ok()?;
+        let said: Vec<(crate::ai::Move, f64)> = self.root.ranked().iter().copied().zip(self.root.said().iter().copied()).collect();
+        let best = said.first()?.1;
+        let mut left: Vec<(Root, f64)> = vec![];
+        for (m, v) in said.into_iter().filter(|x| x.1 <= best + self.x.gap) {
+            let r = race.result(&self.p.geom, m);
+            // Two ways to the same board are one lock.
+            if left.len() < self.x.fan && r.cap >> 60 == 0 && !left.iter().any(|y| (y.0.cap, y.0.hand, y.0.dig) == (r.cap, r.hand, r.dig)) {
+                left.push((r, v * self.x.trust))
+            }
+        }
+        let own = left.first()?.0;
+        let q = race.q.iter().fold(o.remaining as u64, |x, &p| x * 7 + p as u64);
+        let salt = race.cap.wrapping_mul(0x9e3779b97f4a7c15) ^ q.wrapping_mul(0xd1342543de82ef95);
+        let mut f = 0;
+        while left.len() > 1 && f < self.x.most {
+            let s = !(salt ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
+            for y in &mut left {
+                y.1 += self.play(&race, &y.0, net, s)
+            }
+            self.count[0] += left.len() as u64;
+            f += 1;
+            if f % 2 == 0 {
+                // The difference of two locks in one future is off by 0.4 rows.
+                let far = self.x.sure * 0.4 * (f as f64).sqrt();
+                let low = left.iter().map(|y| y.1).fold(f64::MAX, f64::min);
+                left.retain(|y| y.1 <= low + far)
+            }
+        }
+        let r = left.iter().min_by(|a, b| a.1.total_cmp(&b.1))?.0;
+        self.count[1] += (r.mv != own.mv) as u64;
+        self.count[2] += 1;
+        self.root.realize(o, r.mv)
+    }
+}
