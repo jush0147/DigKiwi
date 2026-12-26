@@ -1021,5 +1021,7 @@ mod tests {
 
 #[cfg(feature = "decision")]
 pub mod kite;
+#[cfg(feature = "convert-study")]
+pub mod sibling_decomp;
 mod leaf;
 mod net;
