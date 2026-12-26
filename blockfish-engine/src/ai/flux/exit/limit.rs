@@ -1656,7 +1656,12 @@ impl Elder {
             if i == self.x.locks {
                 return paid + sim.plan(&mut self.p, net, Self::PACE).map_or(20., |x| x.0 as f64);
             }
-            if sim.cap >> 60 != 0 || self.hand.decide(&sim.observe(), None).is_err() || self.hand.ranked().is_empty() {
+            if sim.cap >> 60 != 0 {
+                return paid + 20.;
+            }
+            // A refusal is a mistake in the caller, not a lost game.
+            self.hand.decide(&sim.observe(), None).unwrap();
+            if self.hand.ranked().is_empty() {
                 return paid + 20.;
             }
             r = sim.result(&self.p.geom, self.hand.ranked()[0])
@@ -1669,7 +1674,9 @@ impl Elder {
     /// and the means of the two halves of the futures.
     /// The futures come from `salt`, never from the game.
     pub fn versus(&mut self, net: &Net, o: &crate::decision::Observation, cap: u64, dig: bool, salt: u64) -> Option<[f64; 6]> {
-        let race = Race::read(o)?;
+        let mut race = Race::read(o)?;
+        // The bag follows from the number of locks; without it V2 Wide refuses every later board.
+        race.locks = o.locked as u64;
         self.root.decide(o, None).ok()?;
         let all: Vec<(Root, f64)> = self.root.ranked().iter().zip(self.root.said()).map(|(m, v)| (race.result(&self.p.geom, *m), *v)).collect();
         let own = *all.first()?;
