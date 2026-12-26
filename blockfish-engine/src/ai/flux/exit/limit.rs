@@ -1670,6 +1670,34 @@ pub fn headroom_boards(net: &std::sync::Arc<Net>, x: &Trial2, seed: u64, every: 
         race.lock(&own)
     }
 }
+/// V2 Wide's word under other settings about the first locks `tried` (ordinary board, Hold, dig) of a measured board, NAN for a lock it dropped.
+pub struct Words {
+    engines: Vec<crate::decision::Engine>,
+    geom: Planner,
+}
+impl Words {
+    pub fn new(net: &std::sync::Arc<Net>, settings: &[crate::ai::kite::Knobs]) -> Self {
+        let make = |k: &crate::ai::kite::Knobs| {
+            let mut e = crate::decision::Engine::new(crate::decision::Strategy::WideV2).unwrap();
+            e.set_exit(net.clone(), None);
+            e.set_knobs(*k);
+            e
+        };
+        Self { engines: settings.iter().map(make).collect(), geom: Planner::new(16, 0) }
+    }
+    pub fn ask(&mut self, i: usize, o: &crate::decision::Observation, tried: &[(u64, u8, bool)]) -> Vec<f64> {
+        let (race, e, geom) = (Race::read(o).unwrap(), &mut self.engines[i], &self.geom.geom);
+        e.decide(o, None).unwrap();
+        let all: Vec<(Root, f64)> = e.ranked().iter().zip(e.said()).map(|(m, v)| (race.result(geom, *m), *v)).collect();
+        tried.iter().map(|t| all.iter().find(|x| (x.0.cap, x.0.hand, x.0.dig) == *t).map_or(f64::NAN, |x| x.1)).collect()
+    }
+    /// Each lock planned by itself in `worlds` futures, nothing cut: its cost in rows in every one of them.
+    pub fn apart(&mut self, i: usize, o: &crate::decision::Observation, tried: &[(u64, u8, bool)], worlds: usize, salt: u64) -> Vec<Vec<f64>> {
+        let race = Race::read(o).unwrap();
+        let ends = self.engines[i].pilot().unwrap().apart(race.cap, &race.q, race.bag, &race.holes, tried, worlds, salt);
+        ends.iter().map(|v| v.iter().map(|x| x.as_ref().map_or(20., |x| x.cost as f64 / 1000.)).collect()).collect()
+    }
+}
 /// A check of `headroom` with room that is there for sure: the walk and the word are those of a weaker player, V2 Wide of `worlds` times twelve
 /// futures without a net, and everything after the first lock is unchanged. Emits also the lock V2 Wide with the net would take, which the weaker
 /// player's list may lack: its place in the list (one past the end if absent) and its cost in all futures, empty if it is the walker's own.

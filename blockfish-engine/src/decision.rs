@@ -384,6 +384,11 @@ impl Engine {
         self.pilot.as_ref().map_or(&[], |p| &p.said)
     }
 
+    #[cfg(feature = "exit-study")]
+    pub(crate) fn pilot(&mut self) -> Option<&mut crate::ai::kite::Pilot> {
+        self.pilot.as_mut()
+    }
+
     /// Inputs for a first lock other than the preferred one. None when it cannot be reached.
     #[cfg(feature = "exit-study")]
     pub(crate) fn realize(&mut self, obs: &Observation, m: crate::ai::Move) -> Option<Decision> {

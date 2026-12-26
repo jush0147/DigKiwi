@@ -379,6 +379,10 @@ name = "headroom_boards"
 required-features = ["exit-study"]
 
 [[example]]
+name = "headroom_words"
+required-features = ["exit-study"]
+
+[[example]]
 name = "versus"
 required-features = ["exit-study"]
 

@@ -217,6 +217,19 @@ impl Default for Knobs {
     }
 }
 
+/// Where the best plan of one imagined future ends: see `Pilot::apart`.
+#[cfg(feature = "exit-study")]
+#[derive(Clone, Debug)]
+pub(crate) struct End {
+    pub cost: i32,
+    pub cap: u64,
+    pub hand: u8,
+    pub digs: u8,
+    pub bag: u8,
+    /// The garbage left in that future, from the lowest row up to the twentieth.
+    pub holes: Vec<u64>,
+}
+
 /// The policy only sees a snapshot, a public context and the lock count.
 /// All state retained between calls is scratch space or read-only geometry.
 pub struct Pilot {
@@ -830,6 +843,95 @@ impl Pilot {
             return Some(choice);
         }
         None
+    }
+    /// Offline study only: every one of `roots` (ordinary board, Hold, dig) planned by itself in `worlds` imagined futures, far from the end, by the
+    /// search and the scoring of the vote. The vote cuts a lock's loss at `margin` and drops one whose boards leave the beam; here nothing is cut.
+    /// `q` starts with Hold. For each root and future: the best plan's cost in thousandths of a row and the board where it ends.
+    #[cfg(feature = "exit-study")]
+    pub(crate) fn apart(&mut self, cap: u64, queue: &[u8], mut mask: u8, seen: &[u64], roots: &[(u64, u8, bool)], worlds: usize, salt: u64) -> Vec<Vec<Option<End>>> {
+        const REM: usize = 60;
+        const DEEP: usize = 10;
+        let (mut q, mut n, g) = ([0u8; 16], queue.len(), seen.len());
+        q[..n].copy_from_slice(queue);
+        if mask.count_ones() == 1 {
+            q[n] = mask.trailing_zeros() as u8;
+            n += 1;
+            mask = 127
+        }
+        let mut holes = [0u64; 20];
+        holes[..g].copy_from_slice(seen);
+        let shared = (n - 1).min(g).min(DEEP);
+        if let Some(x) = &mut self.flux.exit {
+            x.1 = mask
+        }
+        let (mut first, mut tmp) = (vec![], vec![]);
+        let start = [Item { cap, hand: q[0], ..Default::default() }];
+        self.work.layer(&self.flux, &start, &mut tmp, &holes, q[1], REM, 1, 768, &mut first, true, shared == 1);
+        let starts: Vec<Vec<Item>> = roots.iter().map(|r| {
+            let mut layer: Vec<Item> = tmp.iter().filter(|x| (x.cap, x.hand, x.d) == (r.0, r.1, r.2 as u8)).copied().collect();
+            let mut next = vec![];
+            for depth in 2..=shared {
+                self.work.layer(&self.flux, &layer, &mut next, &holes, q[depth], REM, depth, 768, &mut first, true, depth == shared);
+                std::mem::swap(&mut layer, &mut next)
+            }
+            layer.truncate(256);
+            layer
+        }).collect();
+        let mut rng = 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ REM as u64 ^ salt;
+        let mut out = vec![vec![]; roots.len()];
+        for i in 0..worlds {
+            let mut roll = || {
+                rng ^= rng << 13;
+                rng ^= rng >> 7;
+                rng ^= rng << 17;
+                (rng >> 32) as u32
+            };
+            let mut m = mask;
+            for j in n..=DEEP {
+                if m == 0 {
+                    m = 127
+                }
+                let mut p = m;
+                let idx = if j == n { i as u32 % m.count_ones() } else { roll() % m.count_ones() };
+                for _ in 0..idx {
+                    p &= p - 1
+                }
+                q[j] = p.trailing_zeros() as u8;
+                m ^= 1 << q[j]
+            }
+            for j in g..20 {
+                loop {
+                    let col = 1u64 << ((roll() % 18 + 1) / 2);
+                    if holes[j - 1] != col {
+                        holes[j] = col;
+                        break;
+                    }
+                }
+            }
+            let bag = if m == 0 { 127 } else { m };
+            if let Some(x) = &mut self.flux.exit {
+                x.1 = bag
+            }
+            for (start, out) in starts.iter().zip(&mut out) {
+                let mut layer = start.clone();
+                for depth in shared + 1..=DEEP {
+                    self.work.layer(&self.flux, &layer, &mut tmp, &holes, q[depth], REM, depth, 256, &mut first, true, depth == DEEP);
+                    std::mem::swap(&mut tmp, &mut layer)
+                }
+                if let (Some((net, _)), true) = (&self.flux.exit, self.knobs.refine > 0) {
+                    layer.truncate(self.knobs.refine);
+                    for x in &mut layer {
+                        let d = x.d as usize;
+                        x.cost += (1000. * net.extra(x.cap, x.hand, bag, &holes[d..d + 4])) as i32
+                    }
+                }
+                out.push(layer.iter().min_by_key(|x| x.cost).map(|x| {
+                    let d = x.d as usize;
+                    End { cost: x.cost, cap: x.cap, hand: x.hand, digs: x.d, bag, holes: holes[d..].to_vec() }
+                }))
+            }
+        }
+        out
     }
     pub(crate) fn placement(&self, m: Move, g: usize) -> FastPlace {
         let o = &self.fst.shapes[m.piece as usize].orients[m.rot as usize];
