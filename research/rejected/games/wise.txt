@@ -1,0 +1,21 @@
+== wise-8-2
+200 starts; 0 games without a partner; topped out 0 0
+A mean 183.57, sd 4.80, best 170, at most 170: 1, at most 175: 9, 61 s a game, 0.33 s a lock, chosen by trying 0
+B mean 182.88, sd 4.68, best 173, at most 170: 0, at most 175: 14, 602 s a game, 3.29 s a lock, chosen by trying 155
+luck off 0: B minus A -0.70 [-1.49, +0.09], sd 5.79
+luck off 0.7: B minus A -0.05 [-0.63, +0.52], sd 4.18
+luck off 1: B minus A +0.23 [-0.49, +0.95], sd 5.25
+== wise-24-2
+200 starts; 0 games without a partner; topped out 0 0
+A mean 183.57, sd 4.80, best 170, at most 170: 1, at most 175: 9, 61 s a game, 0.33 s a lock, chosen by trying 0
+B mean 183.12, sd 4.50, best 171, at most 170: 0, at most 175: 7, 764 s a game, 4.17 s a lock, chosen by trying 155
+luck off 0: B minus A -0.46 [-1.16, +0.24], sd 5.13
+luck off 0.7: B minus A -0.23 [-0.69, +0.24], sd 3.40
+luck off 1: B minus A -0.13 [-0.73, +0.48], sd 4.41
+== wise-8-4
+185 starts; 15 games without a partner; topped out 0 0
+A mean 183.54, sd 4.83, best 170, at most 170: 1, at most 175: 9, 60 s a game, 0.33 s a lock, chosen by trying 0
+B mean 182.95, sd 5.20, best 163, at most 170: 2, at most 175: 17, 851 s a game, 4.65 s a lock, chosen by trying 155
+luck off 0: B minus A -0.58 [-1.51, +0.34], sd 6.42
+luck off 0.7: B minus A -0.56 [-1.19, +0.05], sd 4.28
+luck off 1: B minus A -0.56 [-1.34, +0.22], sd 5.39
