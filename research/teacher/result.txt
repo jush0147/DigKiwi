@@ -1,0 +1,32 @@
+16 dense 197.01 +- 0.19 1 runs, boxed 0
+16 n16-1 196.70 +- 0.13 1 runs, boxed 0
+16 n16-2 197.14 +- 0.16 1 runs, boxed 0
+16 n16-3 196.91 +- 0.17 1 runs, boxed 0
+16 n64-1 197.27 +- 0.18 1 runs, boxed 0
+16 n64-2 196.99 +- 0.14 1 runs, boxed 0
+16 n64-3 197.31 +- 0.13 1 runs, boxed 0
+16 n16-1,n16-2,n16-3 196.90 +- 0.09 4 runs, boxed 0
+16 n64-1,n64-2,n64-3 196.83 +- 0.08 4 runs, boxed 0
+16 n16-1,n16-2,n16-3,n64-1,n64-2,n64-3 196.84 +- 0.07 4 runs, boxed 0
+16 n16-1,n16-2,n16-3,n64-1,n64-2,n64-3,~n16-1,~n16-2,~n16-3,~n64-1,~n64-2,~n64-3 196.89 +- 0.08 4 runs, boxed 0
+256 dense 187.86 +- 0.07 1 runs, boxed 0
+256 n16-1 187.76 +- 0.07 1 runs, boxed 0
+256 n16-2 187.63 +- 0.09 1 runs, boxed 0
+256 n16-3 187.91 +- 0.09 1 runs, boxed 0
+256 n64-1 187.82 +- 0.06 1 runs, boxed 0
+256 n64-2 187.73 +- 0.08 1 runs, boxed 0
+256 n64-3 187.87 +- 0.05 1 runs, boxed 0
+256 n16-1,n16-2,n16-3 187.72 +- 0.06 3 runs, boxed 0
+256 n64-1,n64-2,n64-3 187.59 +- 0.06 3 runs, boxed 0
+256 n16-1,n16-2,n16-3,n64-1,n64-2,n64-3 187.74 +- 0.09 4 runs, boxed 0
+width 256: teacher 64 minus teacher 16 +0.04 [-0.25, +0.33] by the starts; error of the games alone 0.06
+   three of teacher 16 on average minus the three alone -0.04 +- 0.08
+   three of teacher 64 on average minus the three alone -0.22 +- 0.07
+   both together -0.13 [-0.24, -0.03]
+   six minus the six alone -0.04 [-0.23, +0.14]
+width 16: teacher 64 minus teacher 16 +0.27 [-0.18, +0.73] by the starts; error of the games alone 0.12
+   three of teacher 16 on average minus the three alone -0.01 +- 0.13
+   three of teacher 64 on average minus the three alone -0.36 +- 0.12
+   both together -0.19 [-0.36, -0.02]
+   six minus the six alone -0.22 [-0.41, -0.03]
+   six and their mirrors minus the six alone -0.16 [-0.36, +0.04]
