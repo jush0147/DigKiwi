@@ -1,0 +1,14 @@
+1 a checked so far 1 wrong 0
+1 x checked so far 3 wrong 0
+2 a checked so far 9 wrong 0
+2 x checked so far 21 wrong 0
+3 a checked so far 60 wrong 0
+3 x checked so far 144 wrong 0
+4 a checked so far 484 wrong 0
+4 x checked so far 1264 wrong 0
+5 a checked so far 5169 wrong 0
+5 x checked so far 14499 wrong 0
+6 a checked so far 70485 wrong 0
+6 x checked so far 207741 wrong 0
+7 a checked so far 1168540 wrong 0
+7 x checked so far 3565284 wrong 0

@@ -1,0 +1,12 @@
+said12.csv 54 swaps; own lock is its best now 54 ; swapped lock not among those it scored 6 ; swapped lock better by its own word 0
+  regret of its own lock 0.17, of the swapped 1.01 (at the cut, 1.2 or more: 25)
+  not scored                     6 said nan, really lost 3.33 [2.50, 4.17] rows in 12 locks, +7.33 pieces
+  worse by 0.7 rows or more     33 said 1.07, really lost 1.88 [1.45, 2.30] rows in 12 locks, +3.24 pieces
+  0.3 to 0.7                     9 said 0.48, really lost 0.33 [0.00, 0.78] rows in 12 locks, +1.67 pieces
+  less than 0.3                  6 said 0.13, really lost 0.67 [0.33, 1.00] rows in 12 locks, +5.00 pieces
+said48.csv 54 swaps; own lock is its best now 29 ; swapped lock not among those it scored 9 ; swapped lock better by its own word 2
+  regret of its own lock 0.20, of the swapped 0.99 (at the cut, 1.2 or more: 24)
+  not scored                     9 said nan, really lost 2.44 [1.44, 3.44] rows in 12 locks, +3.78 pieces
+  worse by 0.7 rows or more     28 said 1.04, really lost 2.11 [1.68, 2.54] rows in 12 locks, +4.46 pieces
+  0.3 to 0.7                    11 said 0.53, really lost 0.36 [0.00, 0.82] rows in 12 locks, +2.00 pieces
+  less than 0.3                  6 said 0.04, really lost 0.67 [0.33, 1.00] rows in 12 locks, +2.50 pieces

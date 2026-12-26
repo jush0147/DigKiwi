@@ -1170,6 +1170,15 @@ impl Race {
         Root { cap, hand, dig, lines: dig || cap != placed, mv }
     }
 }
+/// What V2 Wide says about first locks that lead to the ordinary boards `caps` without a dig: how much each loses, in rows, against the
+/// best plan of the imagined futures. The last number is its own best. Only what a player may see goes in.
+pub fn said_of(engine: &mut crate::decision::Engine, p: &Planner, o: &crate::decision::Observation, caps: &[u64]) -> Option<Vec<f64>> {
+    let race = Race::read(o)?;
+    engine.decide(o, None).ok()?;
+    let all: Vec<(Root, f64)> = engine.ranked().iter().zip(engine.said()).map(|(m, v)| (race.result(&p.geom, *m), *v)).collect();
+    let of = |c: u64| all.iter().filter(|x| x.0.cap == c && !x.0.dig).map(|x| x.1).fold(f64::NAN, f64::min);
+    Some(caps.iter().map(|&c| of(c)).chain([all.iter().map(|x| x.1).fold(f64::NAN, f64::min)]).collect())
+}
 /// How much better another first lock would have been, on boards V2 Wide reaches.
 /// One row per board and candidate: means of both halves of the paired futures.
 pub struct Trial {

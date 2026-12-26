@@ -359,5 +359,9 @@ name = "limit"
 required-features = ["exit-study"]
 
 [[example]]
+name = "clean"
+required-features = ["exit-study"]
+
+[[example]]
 name = "game"
 required-features = ["exit-study"]
