@@ -1,50 +1,122 @@
 [
  {
-  "name": "versus2-e-0",
-  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700000 8700001 8700002 8700003; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 64:32 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
+  "name": "headroom-0",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 273725374946 430453795607 343787590792 463406413253; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
  },
  {
-  "name": "versus2-e-1",
-  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700004 8700005 8700006 8700007; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 64:32 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
+  "name": "headroom-1",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 500208834703 379965300718 452589535753 1032231855089; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
  },
  {
-  "name": "versus2-e-2",
-  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700008 8700009 8700010 8700011; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 64:32 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
+  "name": "headroom-2",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 1072539635138 573622996723 238133757818 628962059811; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
  },
  {
-  "name": "versus2-e-3",
-  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700012 8700013 8700014 8700015; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 64:32 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
+  "name": "headroom-3",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 1014736924213 19576844924 576174820330 26564137844; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
  },
  {
-  "name": "versus2-f-0",
-  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700100 8700101 8700102 8700103; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 256:48 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
+  "name": "headroom-4",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 1085462576824 376777295111 341234496436 356938917490; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
  },
  {
-  "name": "versus2-f-1",
-  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700104 8700105 8700106 8700107; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 256:48 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
+  "name": "headroom-5",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 1092505333489 86730574336 1000008358282 643725565028; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
  },
  {
-  "name": "versus2-f-2",
-  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700108 8700109 8700110 8700111; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 256:48 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
+  "name": "headroom-6",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 968405686537 797155393239 1010720300 869105902446; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
  },
  {
-  "name": "versus2-f-3",
-  "commit": "48ed0a437f948857bad49b10b9af5678eda192eb",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example versus",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700112 8700113 8700114 8700115; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 256:48 $s 290 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/versus.csv\"; wc -l \"$OUT/versus.csv\""
+  "name": "headroom-7",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 426433167799 583971199624 31715118252 612562455713; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
+ },
+ {
+  "name": "headroom-8",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 509151303426 418241323210 108406385043 374378669564; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
+ },
+ {
+  "name": "headroom-9",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 881752031726 870409487333 149403932005 393353918608; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
+ },
+ {
+  "name": "headroom-10",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 60569050084 713369288943 182845330932 1076579708297; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
+ },
+ {
+  "name": "headroom-11",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 346262097798 162192174382 880806283845 76523064866; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
+ },
+ {
+  "name": "headroom-12",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 35747817228 450898924060 136611661044 332608752386; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
+ },
+ {
+  "name": "headroom-13",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 83623283757 176687492517 98689945859 556546047039; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
+ },
+ {
+  "name": "headroom-14",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 1039299942742 142854122866 726529014628 591302770665; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
+ },
+ {
+  "name": "headroom-15",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 302763995904 989342698978 638381313553 1094882460578; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
+ },
+ {
+  "name": "headroom-16",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 539922271924 482101446098 990372988473 79158889743; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
+ },
+ {
+  "name": "headroom-17",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 5902921737 520974685147 824751688052 552754007503; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
+ },
+ {
+  "name": "headroom-18",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 269284994613 200997127610 362440572955 891313864016; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
+ },
+ {
+  "name": "headroom-19",
+  "commit": "9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for s in 198910019450 203462441724 779647187571 198516664610; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > \"$OUT/headroom.csv\"; wc -l \"$OUT/headroom.csv\""
  }
 ]
