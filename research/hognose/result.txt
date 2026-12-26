@@ -16,3 +16,9 @@ record: 607 locks, 7 unreadable, 12 groups; same lock 0.897; never scored by V2 
   where they differ: 62 locks, mean +0.029 rows, spread 0.20, V2 Wide said 0.06
   the other half of the futures where the first half says better by .3: 2 locks, -0.482 [-0.619, -0.345], V2 Wide said 0.00
   the other half of the futures where the first half says worse by .3: 9 locks, +0.264 [+0.063, +0.489], V2 Wide said 0.24
+24-locks: 3628 locks, 29 unreadable, 27 groups; same lock 0.899; never scored by V2 Wide 2
+  rows lost a lock against V2 Wide 0.0053 [0.0026, 0.0082]
+  pieces per 100 rows more than V2 Wide 48 Net: +1.85 [+0.89, +2.84]
+  where they differ: 362 locks, mean +0.053 rows, spread 0.30, V2 Wide said 0.09
+  the other half of the futures where the first half says better by .3: 47 locks, +0.048 [-0.074, +0.165], V2 Wide said 0.14
+  the other half of the futures where the first half says worse by .3: 67 locks, +0.176 [+0.047, +0.312], V2 Wide said 0.19
