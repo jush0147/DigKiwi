@@ -1,0 +1,37 @@
+{
+  "four": {
+    "count": 117,
+    "width": {
+      "1": 31,
+      "2": 66,
+      "3": 20
+    },
+    "projections": [
+      31,
+      111,
+      117
+    ],
+    "largest_box": 17
+  },
+  "five": {
+    "count": 118,
+    "width": {
+      "1": 32,
+      "2": 66,
+      "3": 20
+    },
+    "projections": [
+      32,
+      112,
+      118
+    ],
+    "largest_box": 17
+  },
+  "tree_depths": {
+    "7": 99,
+    "8": 6,
+    "6": 13
+  },
+  "root": 13,
+  "subproblems": 5882
+}

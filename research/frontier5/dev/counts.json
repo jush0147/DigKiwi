@@ -1,0 +1,51 @@
+{
+  "old": {
+    "n": 108,
+    "exact": 107,
+    "witnesses": 133,
+    "locks": 526,
+    "distinct": 46,
+    "conflict": 26,
+    "triple": 0,
+    "exact_width": {
+      "1": 82,
+      "2": 24,
+      "3": 1
+    },
+    "wide_loses": [],
+    "sub_loses": [
+      26,
+      63
+    ]
+  },
+  "four": {
+    "n": 6511,
+    "exact": 6509,
+    "witnesses": 8056,
+    "locks": 33227,
+    "distinct": 117,
+    "conflict": 1469,
+    "triple": 23,
+    "exact_width": {
+      "1": 5042,
+      "2": 1390,
+      "3": 77
+    },
+    "actual_maximal": 1853
+  },
+  "five": {
+    "n": 6308,
+    "exact": 6306,
+    "witnesses": 7797,
+    "locks": 32703,
+    "distinct": 118,
+    "conflict": 1415,
+    "triple": 23,
+    "exact_width": {
+      "1": 4893,
+      "2": 1338,
+      "3": 75
+    },
+    "actual_maximal": 1681
+  }
+}
