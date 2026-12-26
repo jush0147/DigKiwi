@@ -367,6 +367,10 @@ name = "deal"
 required-features = ["exit-study"]
 
 [[example]]
+name = "headroom"
+required-features = ["exit-study"]
+
+[[example]]
 name = "versus"
 required-features = ["exit-study"]
 

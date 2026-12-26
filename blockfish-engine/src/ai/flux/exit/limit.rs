@@ -1632,6 +1632,25 @@ pub fn versus_walk(net: &std::sync::Arc<Net>, x: &Trial2, base: (usize, usize), 
         race.lock(&a)
     }
 }
+/// How much V2 Wide could win by a better next lock alone, on its own boards in endless garbage: every `every`-th lock of its own walk, `boards` times.
+/// The dealt futures never touch the walk. Emits the board's number and, for each first lock, V2 Wide's own lock first, its word and its costs.
+pub fn headroom(net: &std::sync::Arc<Net>, x: &Trial2, seed: u64, every: u64, boards: u64, mut emit: impl FnMut(u64, Vec<(f64, Vec<f64>)>)) {
+    let (mut race, mut e) = (Race::new(seed), Elder::new(net, x));
+    let (mut t, mut n) = (0, 0);
+    while n < boards {
+        t += 1;
+        if e.root.decide(&race.observe(), None).is_err() || e.root.ranked().is_empty() {
+            race.reset();
+            continue;
+        }
+        let own = race.result(&e.p.geom, e.root.ranked()[0]);
+        if t > 60 && t % every == 0 {
+            emit(t, e.tried(net, &race, (seed ^ t << 40).wrapping_mul(0xd1342543de82ef95)).into_iter().map(|x| (x.1, x.2)).collect());
+            n += 1
+        }
+        race.lock(&own)
+    }
+}
 impl Elder {
     const PACE: f32 = 0.535;
     pub fn new(net: &std::sync::Arc<Net>, x: &Trial2) -> Self {
@@ -1699,6 +1718,36 @@ impl Elder {
         let half = |x: &[f64]| x.iter().sum::<f64>() / x.len() as f64;
         let (a, b) = d.split_at(d.len() / 2);
         Some([0., said, m, (d.iter().map(|x| (x - m).powi(2)).sum::<f64>() / n / (n - 1.)).sqrt(), half(a), half(b)])
+    }
+    /// What each of the first locks V2 Wide likes best costs when V2 Wide plays on: its own word and the cost in every one of `most` shared futures.
+    fn tried(&mut self, net: &Net, race: &Race, salt: u64) -> Vec<(Root, f64, Vec<f64>)> {
+        let said: Vec<(crate::ai::Move, f64)> = self.root.ranked().iter().copied().zip(self.root.said().iter().copied()).collect();
+        let mut left: Vec<(Root, f64, Vec<f64>)> = vec![];
+        for (m, v) in said.iter().filter(|x| x.1 <= said[0].1 + self.x.gap) {
+            let r = race.result(&self.p.geom, *m);
+            if left.len() < self.x.fan && r.cap >> 60 == 0 && !left.iter().any(|y| (y.0.cap, y.0.hand, y.0.dig) == (r.cap, r.hand, r.dig)) {
+                left.push((r, v - said[0].1, vec![]))
+            }
+        }
+        if left.len() > 1 {
+            for f in 0..self.x.most as u64 {
+                let s = !(salt ^ f).wrapping_mul(0x9fb21c651e98df25);
+                for i in 0..left.len() {
+                    // A hopeless lock gets twelve futures only: 0.35 rows and three errors behind V2 Wide's own.
+                    if f >= 12 && i > 0 {
+                        let d: Vec<f64> = left[i].2.iter().zip(&left[0].2).take(12).map(|(a, b)| a - b).collect();
+                        let m = d.iter().sum::<f64>() / 12.;
+                        let e = (d.iter().map(|x| (x - m).powi(2)).sum::<f64>() / 11. / 12.).sqrt();
+                        if m > 0.35 && m > 3. * e {
+                            continue;
+                        }
+                    }
+                    let c = self.play(race, &left[i].0, net, s);
+                    left[i].2.push(c)
+                }
+            }
+        }
+        left
     }
     /// The first lock in a real game, from what a player may see: the futures are numbered by the board and the queue. None leaves the
     /// lock to V2 Wide, as when the board does not fit six rows.
