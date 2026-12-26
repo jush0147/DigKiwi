@@ -1,0 +1,4 @@
+one-column tests 1944
+two-column robust pairs and those with score unknown 45387 25215
+more than two rows, except last key {'all_mappings_unknown_score': 6954, 'groups': 9592, 'menus': 5537, 'mapped': 4373, 'value_equal': 3071, 'mapping_unknown_score': 1302}
+example [229,34,120,144,["1680000000100401004038fe3","3680000000000000000439fe7"],{"1680000000004010040138fe3":[[0,0,0,0,0,0,0,0,2,0],[0,0,0,0,0,0,0,0,3,0]],"1680000000100401004038fe3":[[0,3,7,4,0,0,0,0,0,0],[0,6,13,8,0,0,0,1,0,0]],"3680000000000000000439fe7":[[0,13,0,0,0,7,12,17,0,0],[0,13,0,0,0,9,12,17,0,0]]}]

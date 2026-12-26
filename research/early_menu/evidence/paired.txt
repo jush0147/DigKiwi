@@ -1,0 +1,4 @@
+target/full.1 wall 60.0089 user 59.021 system 0.8671
+target/prune.1 wall 81.1136 user 78.6277 system 0.7647
+target/prune.2 wall 99.7287 user 87.0178 system 0.8839
+target/full.2 wall 59.5706 user 58.7571 system 0.6598

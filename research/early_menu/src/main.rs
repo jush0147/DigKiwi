@@ -688,6 +688,7 @@ impl Scan<'_> {
         self.back.finish()
     }
 }
+mod pick;
 fn main() {
     let mode = std::env::args().nth(1).unwrap();
     let r = Ruleset::jstris_180();
@@ -714,6 +715,16 @@ fn main() {
                 .collect(),
         };
         let first = z.first(&u);
+        if mode == "act" || mode == "prune" || mode == "full" {
+            let result = pick::solve(&mut z, &first, mode != "full", mode == "act");
+            z.stats.queries = z.reach.cache.len();
+            println!(
+                "{}",
+                json!([now.elapsed().as_micros() as u64, z.stats, result])
+            );
+            continue;
+        }
+        assert!(mode == "exact" || mode == "bound");
         let mut all = vec![];
         for (&b, &node) in &first {
             let scores = if mode == "exact" {

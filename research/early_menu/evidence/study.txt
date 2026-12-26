@@ -1,0 +1,11 @@
+roots, groups, positive, roots requesting exact follow-up 1842 68382 21489 852
+group, row and query totals {'baseline': 85695, 'kept': 79539, 'live': 425071, 'mapped': 15649, 'menus': 19158, 'positive_upper': 23213, 'requests': 126962, 'rescans': 4099, 'uncertain': 245529, 'value_equal': 8695, 'full_ends': 471676629, 'full_nodes': 306038854, 'full_queries': 1866901, 'full_rows': 85695, 'full_steps': 287224976, 'full_tests': 60638983, 'prune_ends': 872058343, 'prune_nodes': 497535976, 'prune_queries': 937086, 'prune_rows': 89794, 'prune_steps': 472245064, 'prune_tests': 38604287, 'stage_ends': 622190709, 'stage_nodes': 364102568, 'stage_queries': 0, 'stage_rows': 85695, 'stage_steps': 345288690, 'stage_tests': 0, 'act_ends': 766305088, 'act_nodes': 440406437, 'act_queries': 658086, 'act_rows': 89442, 'act_steps': 418424166, 'act_tests': 31570269, 'act_rescans': 3747, 'act_requests': 101565}
+floor 11.82500625 -
+low 13.32746259 loss in 784 groups, 132 roots
+high 13.28313320 loss in 1013 groups, 165 roots
+blind 13.02694380 -
+true 13.43012776 -
+all 13.45225792 -
+ceiling 15.11086599 -
+low / high menu loss (chosen rows evaluated exactly, in percentage points) 0.10266517239919536 0.1469945591344892
+small counterexample [74,3,"J",[[0,2,0],[2,0,0]],[["14c00000000000200c0100f43","14c0000000000040180200f43"],["14c00000000000200c0100f43","14c0000000000040180200f43"]],2,{"14c00000000000200c0100f43":[[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0]],"14c0000000000040180200f43":[[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0]],"1680000000000000004030fc3":[[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0]]}]
