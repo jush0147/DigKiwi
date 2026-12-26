@@ -1,0 +1,11 @@
+[package]
+name = "old-deadline"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+block-stacker = { path = "../../block-stacker" }
+serde_json = "1.0"
+serde = {version="1.0", features=["derive"]}

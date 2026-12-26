@@ -1,0 +1,31 @@
+base {'all': 1842, 'low_refill': 170, 'already': 26, 'late': 243}
+model 11 roots {'active': 1573, 'available': 215, 'available_Y': 198, 'conflicts': 171, 'defer': 161, 'displaced': 83, 'full_loss': 136, 'immediate': 60, 'late_all': 157, 'no_waste': 166, 'oracle_resolves': 18, 'paid_waste': 112, 'partial': 154, 'split': 32, 'three_steps': 16, 'unavoidable_both_miss': 101, 'wait_then_full': 105, 'zero_joint': 167}
+conditions {'active': 528039, 'available': 67797, 'available_Y': 36903, 'conflicts': 17113, 'defer': 14400, 'displaced': 1778, 'full_loss': 5823, 'immediate': 2134, 'late_all': 11147, 'no_waste': 11801, 'oracle_resolves': 54, 'paid_waste': 5312, 'partial': 11290, 'split': 579, 'three_steps': 63, 'unavoidable_both_miss': 4395, 'wait_then_full': 3110, 'zero_joint': 11492}
+root means % [('available', 10.92575358), ('Y', 13.45225792), ('loss', 1.23858837), ('first', 0.22845402), ('second', 0.08883726), ('third', 0.06059795), ('final', 0.86069913), ('missed', 1.50296221), ('jointLostMin', 0.05143609), ('bothMissMin', 0.21293775)]
+guard % 12.213669554845048 loss shares % [18.44471, 7.17246, 4.8925, 69.49033]
+model 1 roots {'active': 1816, 'available': 478, 'available_Y': 444, 'conflicts': 364, 'defer': 355, 'displaced': 184, 'full_loss': 273, 'immediate': 112, 'late_all': 349, 'no_waste': 357, 'oracle_resolves': 38, 'paid_waste': 222, 'partial': 344, 'split': 75, 'three_steps': 24, 'unavoidable_both_miss': 186, 'wait_then_full': 219, 'zero_joint': 356}
+conditions {'active': 607338, 'available': 148554, 'available_Y': 77665, 'conflicts': 32214, 'defer': 28026, 'displaced': 3244, 'full_loss': 9032, 'immediate': 3167, 'late_all': 22513, 'no_waste': 22937, 'oracle_resolves': 111, 'paid_waste': 9277, 'partial': 23182, 'split': 1021, 'three_steps': 106, 'unavoidable_both_miss': 7487, 'wait_then_full': 4844, 'zero_joint': 20920}
+root means % [('available', 24.38201231), ('Y', 13.45225792), ('loss', 2.24080802), ('first', 0.29392256), ('second', 0.17208348), ('third', 0.09547258), ('final', 1.6793294), ('missed', 2.72892535), ('jointLostMin', 0.11728896), ('bothMissMin', 0.37082836)]
+guard % 11.211449895991162 loss shares % [13.11681, 7.67953, 4.26063, 74.94303]
+model 0 roots {'active': 1816, 'available': 125, 'available_Y': 112, 'conflicts': 92, 'defer': 77, 'displaced': 44, 'full_loss': 87, 'immediate': 45, 'late_all': 74, 'no_waste': 89, 'oracle_resolves': 1, 'paid_waste': 60, 'partial': 69, 'split': 22, 'three_steps': 5, 'unavoidable_both_miss': 50, 'wait_then_full': 68, 'zero_joint': 91}
+conditions {'active': 607338, 'available': 37746, 'available_Y': 20908, 'conflicts': 9468, 'defer': 6990, 'displaced': 636, 'full_loss': 5387, 'immediate': 2069, 'late_all': 6080, 'no_waste': 7396, 'oracle_resolves': 1, 'paid_waste': 2072, 'partial': 4081, 'split': 409, 'three_steps': 12, 'unavoidable_both_miss': 1755, 'wait_then_full': 2909, 'zero_joint': 7208}
+root means % [('available', 6.78610206), ('Y', 13.45225792), ('loss', 1.17972099), ('first', 0.32888685), ('second', 0.05324263), ('third', 0.01439739), ('final', 0.78319413), ('missed', 1.32169437), ('jointLostMin', 0.03992737), ('bothMissMin', 0.10204601)]
+guard % 12.272536926307694 loss shares % [27.87836, 4.51315, 1.22041, 66.38808]
+clock conflicts [((3, 0, 'defer'), 865), ((3, 0, 'immediate'), 679), ((3, 0, 'split'), 22), ((3, 1, 'defer'), 1223), ((3, 1, 'immediate'), 123), ((3, 1, 'split'), 12), ((4, 0, 'defer'), 1404), ((4, 0, 'immediate'), 292), ((4, 0, 'split'), 94), ((4, 1, 'defer'), 2042), ((4, 1, 'immediate'), 434), ((4, 1, 'split'), 109), ((5, 0, 'defer'), 1172), ((5, 0, 'immediate'), 33), ((5, 0, 'split'), 66), ((5, 1, 'defer'), 7694), ((5, 1, 'immediate'), 573), ((5, 1, 'split'), 276)]
+conflicts (1, 202, 0, 2, 'L', 0, [1, 1, 0, 1, 0, 0, 1, 0])
+defer (1, 202, 0, 2, 'L', 0, [1, 1, 0, 1, 0, 0, 1, 0])
+displaced (2, 1078, 3, 2, 'J', 0, [2, 2, 1, 2, 0, 0, 2, 1])
+full_loss (1, 202, 0, 2, 'L', 0, [1, 1, 0, 1, 0, 0, 1, 0])
+immediate (1, 731, 0, 1, 'I', 1, [1, 0, 0, 1, 0, 0, 1, 0])
+late_all (1, 202, 0, 2, 'L', 0, [1, 1, 0, 1, 0, 0, 1, 0])
+no_waste (1, 202, 0, 2, 'L', 0, [1, 1, 0, 1, 0, 0, 1, 0])
+oracle_resolves (6, 1297, 4, 2, 'O', 0, [6, 6, 5, 1, 5, 5, 6, 6])
+paid_waste (2, 507, 3, 0, 'O', 0, [1, 0, 0, 2, 0, 0, 1, 0])
+partial (2, 188, 1, 4, 'L', 1, [2, 2, 2, 1, 1, 1, 1, 2, 1])
+price (Fraction(120, 1), 120, 835, 1, 5, 'S', 1, [40, 39, 39, 39, 39, 120, 0, 0, 79, 39])
+savings (Fraction(209, 210), 210, 1536, 8, 4, 'O', 1, [195, 195, 195, 195, 194, 1, 194, 194, 195, 194])
+split (3, 1582, 1, 7, 'O', 0, [3, 2, 0, 3, 0, 0, 3, 0])
+three_steps (6, 582, 7, 8, 'Z', 1, [6, 6, 5, 4, 0, 6, 0, 0, 6, 0])
+unavoidable_both_miss (2, 507, 3, 0, 'O', 0, [1, 0, 0, 2, 0, 0, 1, 0])
+wait_then_full (1, 202, 0, 2, 'L', 0, [1, 1, 0, 1, 0, 0, 1, 0])
+zero_joint (1, 202, 0, 2, 'L', 0, [1, 1, 0, 1, 0, 0, 1, 0])

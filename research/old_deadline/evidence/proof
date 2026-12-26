@@ -1,0 +1,32 @@
+case 59574 3 4 geometric first outcomes 68
+states 25995 nonempty 2
+((911, 415, 5, 1), 'L', 0, 1) 1 [('old', 1)]
+((927, 415, 1, 1), 'L', 0, 1) 1 [('JLI', 2)]
+history 59574-34 length 133 last five ['Hrr2!', 'Hrr2!', '>rrr!', 'Hll<!', 'Hllvl>!']
+case 59574 3 5 geometric first outcomes 68
+states 26006 nonempty 1
+((911, 415, 5, 1), 'L', 0, 1) 2 [('ILJ', 2), ('old', 1)]
+history 59574-35 length 133 last five ['Hrr2!', 'Hrr2!', '>rrr!', 'Hll<!', 'Hllvl>!']
+case 54573 1 3 geometric first outcomes 68
+states 39476 nonempty 2
+((911, 399, 5, 5), 'J', 0, 1) 2 [('ZIJ', 2), ('ZIL', 2)]
+((911, 899, 513, 769), 'J', 0, 1) 1 [('old', 1)]
+history 54573-13 length 133 last five ['Hrr2!', 'Hrr2!', '>rrr!', 'Hll<!', 'Hllvl>!']
+case 54573 1 2 geometric first outcomes 68
+states 39496 nonempty 1
+((911, 899, 513, 769), 'J', 0, 1) 3 [('LIJ', 2), ('ZIJ', 2), ('old', 1)]
+history 54573-12 length 133 last five ['Hrr2!', 'Hrr2!', '>rrr!', 'Hll<!', 'Hllvl>!']
+59574-34-old IJL C J Hl! T r>v>! L Hrrrr<r! Z Hr>! I Hrr>! S <!
+59574-34-far JLI Y J Hl2! T lll>! Z r>! L Hrrrr<r! I H>! S rr>! J <v<! L l<! I <!
+59574-35-old IJL C J Hl! T r>v>! L Hrrrr<r! Z Hr>! I Hrr>! S <!
+59574-35-far IJL C J Hl! T r>v>! L Hrrrr<r! Z Hr>! I Hrr>! S <!
+59574-35-far ILJ Y J Hl! T r>v>! L Hrrrr<r! Z Hr>! O rrrr! I Hrr>! I <! L l<! J r>!
+54573-13-old IJL C L rrrr<r! T r2! J Hl2! Z Hr>! I Hrr>! S l<!
+54573-13-far ZIJ Y L ll>! T rrrr<r! Z r>! J H>! I H>! S rr>! Z <! I lll<! J l>!
+54573-13-far ZIL Y L ll>! T rrrr<r! Z r>! J H>! I H>! S rr>! Z <! I lll<! L l<!
+54573-12-old IJL C L rrrr<r! T r2! J Hl2! Z Hr>! I Hrr>! S l<!
+54573-12-far IJL C L rrrr<r! T r2! J Hl2! Z Hr>! I Hrr>! S l<!
+54573-12-far LIJ Y L rrrr<r! T r2! J Hl2! Z Hr>! O rrrr! I Hrr>! L 2! I lll<! J ll>!
+54573-12-far ZIJ Y L rrrr<r! T r2! J Hl2! Z Hr>! O r! I Hrr>! Z <! I lll<! J ll>!
+paths 1680 prefix locks 223440 response locks 8847
+outcomes [(('54573-12-far', 'C'), 208), (('54573-12-far', 'Y'), 2), (('54573-12-old', 'C'), 210), (('54573-13-far', 'Y'), 2), (('54573-13-far', 'stop'), 208), (('54573-13-old', 'C'), 210), (('59574-34-far', 'Y'), 1), (('59574-34-far', 'stop'), 209), (('59574-34-old', 'C'), 210), (('59574-35-far', 'C'), 209), (('59574-35-far', 'Y'), 1), (('59574-35-old', 'C'), 210)]

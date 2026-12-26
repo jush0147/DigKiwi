@@ -1,0 +1,6 @@
+checks {'checked': 36903, 'conflict': 17113, 'more_than_two': 13302, 'strictly_better': 2735, 'local_above_one': 66, 'unit_price': 13952, 'all_units': 11801, 'all_collinear': 14117}
+prices 169 min 1/120 max 1
+most common [(Fraction(1, 1), 13952), (Fraction(1, 2), 346), (Fraction(1, 3), 241), (Fraction(3, 4), 229), (Fraction(1, 4), 187), (Fraction(2, 3), 169), (Fraction(2, 5), 147), (Fraction(1, 5), 143), (Fraction(1, 6), 138), (Fraction(5, 6), 105)]
+longest 125 1241 4 6 L 210 [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4)] [(123, 123), (124, 124)]
+better True 3 1 9 J 24 [(0, 2), (1, 3), (2, 4), (3, 5), (4, 6)] [(7, 7), (8, 8)]
+local_above_one True 95 1 8 Z 30 [(0, 0), (5, 4), (30, 30)] [(5, 4), (30, 30)]

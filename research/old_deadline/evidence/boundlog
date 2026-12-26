@@ -1,0 +1,11 @@
+attainable curves [1] 3
+all single modes [1] 4
+attainable curves [2, 1] 10
+all single modes [2, 1] 18
+attainable curves [6, 3, 1] 210
+all single modes [6, 3, 1] 2642
+attainable curves [6, 6, 1] 210
+all single modes [6, 6, 1] 2201
+attainable curves [8, 4, 2, 1] 1287
+all single modes [8, 4, 2, 1] 65122
+attainable curves [12, 4, 2, 1] 6188
