@@ -1808,6 +1808,100 @@ impl Race {
     }
 }
 
+/// Independent paired-future 1-step mistake auditor (verifying #178).
+/// Walks endless garbage with `walker`, samples `samples` boards (every 8 locks after 60-lock burn-in),
+/// compares `player`'s move vs legal `ref_player` (`256:48 + REPLAN=3 M=0.25 sub=128:32`), and rolls out
+/// disagreements for `horizon` locks under `futures` paired random futures using `player`.
+/// Prints per-board CSV lines to stdout if `dump` is true, plus summary stats.
+pub fn mistake_audit(
+    net: &Net,
+    walker: (usize, usize, bool),
+    player: (usize, usize),
+    seed: u64,
+    samples: usize,
+    futures: usize,
+    horizon: usize,
+) -> Vec<(f64, bool, f64, f64, f64)> {
+    let mut race = Race::new(seed);
+    let mut wp = Planner::new(walker.0, walker.1);
+    let mut wsub = Planner::new(128, 32);
+    let wcfg = ReplanCfg { top_k: 3, margin: 0.25, width: 128, chance: 32 };
+    let mut wstats = ReplanStats::default();
+
+    let mut pp = Planner::new(player.0, player.1);
+    let mut rp = Planner::new(256, 48);
+    let mut rsub = Planner::new(128, 32);
+    let mut rstats = ReplanStats::default();
+
+    let mut out = Vec::with_capacity(samples);
+    let pace = 0.525f32;
+    let mut step = 0usize;
+    while out.len() < samples {
+        let wres = if walker.2 {
+            race.plan_replan(&mut wp, &mut wsub, net, pace, &wcfg, &mut wstats)
+        } else {
+            race.plan(&mut wp, net, pace)
+        };
+        let Some((_, w_root, _)) = wres else {
+            race.reset();
+            continue;
+        };
+        step += 1;
+        if step > 60 && step % 8 == 0 {
+            let cells = race.cap.count_ones() as f64;
+            let p = race.cap | race.cap >> 10;
+            let p = p | p >> 20;
+            let p = p | p >> 20;
+            let gaps = (p ^ race.cap).count_ones() as f64;
+            let max_h = if race.cap == 0 {
+                0.0
+            } else {
+                ((63 - race.cap.leading_zeros()) / 10 + 1) as f64
+            };
+            let pres = race.plan(&mut pp, net, pace);
+            let rres = if walker.2 && walker.0 == 256 && walker.1 == 48 {
+                Some((0.0, w_root, vec![]))
+            } else {
+                race.plan_replan(&mut rp, &mut rsub, net, pace, &wcfg, &mut rstats)
+            };
+            if let (Some((_, r_play, _)), Some((_, r_ref, _))) = (pres, rres) {
+                if r_play.mv == r_ref.mv {
+                    out.push((0.0, false, cells, gaps, max_h));
+                } else {
+                    let mut sum_diff = 0.0f64;
+                    let mut roll_p = Planner::new(player.0, player.1);
+                    for f in 0..futures {
+                        let fseed = (seed ^ ((out.len() as u64).wrapping_mul(0x9e3779b97f4a7c15)) ^ ((f as u64 + 1).wrapping_mul(0xbf58476d1ce4e5b9)))
+                            .wrapping_mul(0x94d049bb133111eb);
+                        let mut eval_root = |root: &Root| -> f64 {
+                            let mut sim = Race { rng: fseed, hole_rng: Some(!fseed), ..race.clone() };
+                            let mut digs = root.dig as u8 as f64;
+                            sim.lock(root);
+                            for _ in 0..horizon {
+                                match sim.plan(&mut roll_p, net, pace) {
+                                    Some((_, nr, _)) => {
+                                        digs += nr.dig as u8 as f64;
+                                        sim.lock(&nr);
+                                    }
+                                    None => return digs - 20.0,
+                                }
+                            }
+                            let term = sim.plan(&mut roll_p, net, pace).map_or(20.0, |x| x.0 as f64);
+                            digs - term
+                        };
+                        let v_play = eval_root(&r_play);
+                        let v_ref = eval_root(&r_ref);
+                        sum_diff += v_ref - v_play;
+                    }
+                    out.push((sum_diff / futures as f64, true, cells, gaps, max_h));
+                }
+            }
+        }
+        race.lock(&w_root);
+    }
+    out
+}
+
 #[cfg(test)]
 mod price_tests {
     use super::*;

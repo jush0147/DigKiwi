@@ -7,7 +7,7 @@
 //! exit_value aim START lambda NET=LOG..   (writes LOG.aim: what a second part on top of the tables of START should say)
 //! exit_value miss lambda NET=LOG.. (error of the NET that made the LOG, then of NET2, on the last twentieth, NET2 from OTHER)
 //! exit_value measure NET|flux width chance locks_per_thread seed
-use blockfish::ai::exit::{limit, log, measure, targets, train, Kind, Net, Rec, Tally};
+use blockfish::ai::exit::{limit, log, measure, mistake_audit, targets, train, Kind, Net, Rec, Tally};
 use std::{sync::atomic::{AtomicU32, Ordering::Relaxed}, time::Instant};
 
 const THREADS: u64 = 4;
@@ -21,6 +21,41 @@ fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let n = |i: usize| a[i].parse::<f64>().unwrap();
     let start = Instant::now();
+    if a[0] == "mistake-audit" {
+        // exit_value mistake-audit NET walker_w walker_c walker_replan(0|1) player_w player_c samples_per_thread futures horizon seed
+        let net = &Net::open(&a[1]);
+        let walker = (n(2) as usize, n(3) as usize, n(4) as usize != 0);
+        let player = (n(5) as usize, n(6) as usize);
+        let samples = n(7) as usize;
+        let futures = n(8) as usize;
+        let horizon = n(9) as usize;
+        let seed = n(10) as u64;
+        let all: Vec<(f64, bool, f64, f64, f64)> = std::thread::scope(|s| {
+            let hs: Vec<_> = (0..THREADS)
+                .map(|k| {
+                    s.spawn(move || {
+                        let sd = (seed << 32 | k).wrapping_mul(0x9fb21c651e98df25);
+                        mistake_audit(net, walker, player, sd, samples, futures, horizon)
+                    })
+                })
+                .collect();
+            hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
+        });
+        let total = all.len() as f64;
+        let mean_m = all.iter().map(|x| x.0).sum::<f64>() / total;
+        let se_m = (all.iter().map(|x| (x.0 - mean_m).powi(2)).sum::<f64>() / (total * (total - 1.0))).sqrt();
+        let dis = all.iter().filter(|x| x.1).count();
+        let dis_rate = dis as f64 / total;
+        let cond_m = if dis > 0 { all.iter().filter(|x| x.1).map(|x| x.0).sum::<f64>() / dis as f64 } else { 0.0 };
+        let mean_cells = all.iter().map(|x| x.2).sum::<f64>() / total;
+        let mean_gaps = all.iter().map(|x| x.3).sum::<f64>() / total;
+        let mean_h = all.iter().map(|x| x.4).sum::<f64>() / total;
+        println!(
+            "walker={}:{}:{} player={}:{} N={} mistake={:+.5} se={:.5} disagree={:.3} cond_mistake={:+.5} cells={:.2} gaps={:.3} max_h={:.2} secs={:.0}",
+            walker.0, walker.1, walker.2 as u8, player.0, player.1, all.len(), mean_m, se_m, dis_rate, cond_m, mean_cells, mean_gaps, mean_h, start.elapsed().as_secs_f64()
+        );
+        return;
+    }
     let kind = match std::env::var("KIND").as_deref() {
         Ok("big") => Kind::Big,
         Ok("mix") => Kind::Mix,
