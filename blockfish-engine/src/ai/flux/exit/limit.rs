@@ -1016,6 +1016,24 @@ impl Calm {
         }
         won
     }
+    /// The same as `run` with the planner `p` playing on, read once after `locks` more locks.
+    fn own(&mut self, race: &Race, r: &Root, p: &mut Planner, net: &Net, s: u64, locks: usize) -> f64 {
+        let mut sim = Race { rng: s, hole_rng: Some(!s), ..race.clone() };
+        let mut dice = Race::new(s ^ 0x5851f42d4c957f2d);
+        let (mut r, mut paid) = (*r, 0.);
+        for i in 0..=locks {
+            paid += self.k.pace as f64 - r.dig as u8 as f64;
+            let known = sim.holes.len() - r.dig as usize;
+            sim.lock(&r);
+            paid += self.luck(&sim, known, net, &mut dice);
+            match sim.plan(p, net, self.k.pace) {
+                Some((cost, _, _)) if i == locks => paid += cost as f64,
+                Some((_, a, _)) => r = a,
+                None => return paid + 20.,
+            }
+        }
+        paid
+    }
     /// What the first lock `r` costs in the future `s`, read after the first reveal and after every lock that follows, so that
     /// `out[i]` has followed `i` more locks. Locks that share `s` share their pieces and garbage.
     pub(super) fn run(&mut self, race: &Race, r: &Root, net: &Net, s: u64, out: &mut [f64]) {
@@ -1058,6 +1076,7 @@ impl Calm {
 #[derive(Clone, Copy)]
 pub struct Pilot {
     pub base: (usize, usize),
+    /// 0 plays on with the base itself.
     pub eye: usize,
     pub most: usize,
     pub locks: usize,
@@ -1070,7 +1089,7 @@ pub struct Pilot {
 pub fn pilot(net: &Net, seed: u64, x: &Pilot, count: usize) -> ([u64; 5], f64) {
     const PACE: f32 = 0.535;
     let mut p = Planner::new(x.base.0, x.base.1);
-    let mut calm = Calm::new(x.eye, PACE);
+    let mut calm = Calm::new(if x.eye > 0 { x.eye } else { 16 }, PACE);
     let mut race = Race::new(seed);
     let mut out = [0u64; 5];
     let mut read = vec![0.; x.locks + 1];
@@ -1105,8 +1124,12 @@ pub fn pilot(net: &Net, seed: u64, x: &Pilot, count: usize) -> ([u64; 5], f64) {
         while left.len() > 1 && f < x.most {
             let s = seed.wrapping_mul(0xd1342543de82ef95) ^ (t << 24 | f as u64).wrapping_mul(0x9fb21c651e98df25);
             for y in &mut left {
-                calm.run(&race, &y.0, net, !s, &mut read);
-                y.1 += read[x.locks];
+                if x.eye > 0 {
+                    calm.run(&race, &y.0, net, !s, &mut read);
+                    y.1 += read[x.locks]
+                } else {
+                    y.1 += calm.own(&race, &y.0, &mut p, net, !s, x.locks)
+                }
                 out[3] += 1
             }
             f += 1;
