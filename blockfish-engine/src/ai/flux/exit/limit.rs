@@ -1651,6 +1651,25 @@ pub fn headroom(net: &std::sync::Arc<Net>, x: &Trial2, seed: u64, every: u64, bo
         race.lock(&own)
     }
 }
+/// The boards of `headroom` again, without playing anything out: what the player sees, and the first locks that were tried, in the same order, as the
+/// ordinary board, the piece left in Hold and whether it digs, with V2 Wide's word.
+pub fn headroom_boards(net: &std::sync::Arc<Net>, x: &Trial2, seed: u64, every: u64, boards: u64, mut emit: impl FnMut(u64, crate::decision::Observation, Vec<(u64, u8, bool, f64)>)) {
+    let (mut race, mut e) = (Race::new(seed), Elder::new(net, &Trial2 { most: 0, ..*x }));
+    let (mut t, mut n) = (0, 0);
+    while n < boards {
+        t += 1;
+        if e.root.decide(&race.observe(), None).is_err() || e.root.ranked().is_empty() {
+            race.reset();
+            continue;
+        }
+        let own = race.result(&e.p.geom, e.root.ranked()[0]);
+        if t > 60 && t % every == 0 {
+            emit(t, race.observe(), e.tried(net, &race, 0).into_iter().map(|x| (x.0.cap, x.0.hand as u8, x.0.dig, x.1)).collect());
+            n += 1
+        }
+        race.lock(&own)
+    }
+}
 /// A check of `headroom` with room that is there for sure: the walk and the word are those of a weaker player, V2 Wide of `worlds` times twelve
 /// futures without a net, and everything after the first lock is unchanged. Emits also the lock V2 Wide with the net would take, which the weaker
 /// player's list may lack: its place in the list (one past the end if absent) and its cost in all futures, empty if it is the walker's own.
