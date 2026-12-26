@@ -315,6 +315,76 @@ pub fn duels(net: &Net, seed: u64, futures: usize, locks: usize, mut emit: impl 
         race.lock(&a)
     }
 }
+/// What other searches (network, width, chance) say about the same duels as `duels`: the lock, the plain gap, then for every search how much
+/// more the second choice costs than the first, NaN where a search has lost sight of one of them.
+pub fn duel_judges(net: &Net, judges: &[(&Net, usize, usize)], seed: u64, most: usize, mut emit: impl FnMut(usize, &[f64])) {
+    const PACE: f32 = 0.53;
+    let (mut race, mut p, mut t) = (Race::new(seed), Planner::new(16, 0), 0);
+    p.plain = true;
+    let mut others: Vec<(&Net, Planner)> = judges.iter().map(|&(n, w, c)| (n, Planner::new(w, c))).collect();
+    while t < most {
+        t += 1;
+        let Some((_, a, _)) = race.plan(&mut p, net, PACE) else {
+            race.reset();
+            continue;
+        };
+        if t > 60 && t % 3 == 0 {
+            let all: Vec<_> = p.ends.iter().map(|x| (x.0.cost + p.finish(net, x.0.cap, x.0.hand, race.left(), &race.holes[x.0.digs as usize..]), x.0.roots)).collect();
+            let best = all.iter().min_by(|x, y| x.0.total_cmp(&y.0)).unwrap();
+            let i = best.1.trailing_zeros();
+            let next = all.iter().filter(|x| x.1 >> i & 1 == 0).min_by(|x, y| x.0.total_cmp(&y.0));
+            if let Some(y) = next.filter(|y| y.0 - best.0 < 1.) {
+                let b = p.roots[y.1.trailing_zeros() as usize];
+                let mut d = vec![(y.0 - best.0) as f64];
+                for (net, q) in &mut others {
+                    race.plan(q, net, PACE);
+                    let mut of = |r: &super::Root| -> f64 {
+                        let Some(k) = q.roots.iter().position(|x| (x.cap, x.hand, x.dig) == (r.cap, r.hand, r.dig)) else { return f64::NAN };
+                        if q.chance > 0 {
+                            let mv = q.roots[k].mv;
+                            q.ranked.iter().find(|x| x.1 == mv).map_or(f64::NAN, |x| x.0 as f64)
+                        } else {
+                            q.ends.iter().filter(|x| x.0.roots >> k & 1 != 0).map(|x| (x.0.cost + q.finish(net, x.0.cap, x.0.hand, race.left(), &race.holes[x.0.digs as usize..])) as f64).fold(f64::NAN, f64::min)
+                        }
+                    };
+                    d.push(of(&b) - of(&a))
+                }
+                emit(t, &d)
+            }
+        }
+        race.lock(&a)
+    }
+}
+/// Every last board of the plans that begin with the first or the second choice of the same duels as `duels`: the lock, whether it
+/// belongs to the first choice, the cost said, then cells in two halves, Hold, bag and columns of the next holes.
+pub fn duel_ends(net: &Net, seed: u64, mut emit: impl FnMut(usize, &[f64])) {
+    const PACE: f32 = 0.53;
+    let (mut race, mut p, mut t) = (Race::new(seed), Planner::new(16, 0), 0);
+    p.plain = true;
+    loop {
+        t += 1;
+        let Some((_, a, _)) = race.plan(&mut p, net, PACE) else {
+            race.reset();
+            continue;
+        };
+        if t > 60 && t % 3 == 0 {
+            let all: Vec<_> = p.ends.iter().map(|x| (x.0.cost + p.finish(net, x.0.cap, x.0.hand, race.left(), &race.holes[x.0.digs as usize..]), x.0)).collect();
+            let best = all.iter().min_by(|x, y| x.0.total_cmp(&y.0)).unwrap();
+            let i = best.1.roots.trailing_zeros();
+            let next = all.iter().filter(|x| x.1.roots >> i & 1 == 0).min_by(|x, y| x.0.total_cmp(&y.0));
+            if let Some(y) = next.filter(|y| y.0 - best.0 < 1.) {
+                for (first, r) in [(0., y.1.roots.trailing_zeros()), (1., i)] {
+                    for x in all.iter().filter(|x| x.1.roots >> r & 1 != 0) {
+                        let mut d = vec![first, x.0 as f64, (x.1.cap & 0x3fff_ffff) as f64, (x.1.cap >> 30) as f64, x.1.hand as f64, race.left() as f64];
+                        d.extend((0..4).map(|j| race.holes.get(x.1.digs as usize + j).map_or(10., |h| h.trailing_zeros().min(10) as f64)));
+                        emit(t, &d)
+                    }
+                }
+            }
+        }
+        race.lock(&a)
+    }
+}
 impl Race {
     /// The bag after every piece that `plan` counts as known: the last piece of a bag is no guess.
     fn left(&self) -> u8 {
