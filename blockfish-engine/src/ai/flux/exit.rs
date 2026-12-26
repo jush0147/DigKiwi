@@ -862,6 +862,85 @@ impl Race {
         }
         p.plan(net, self.cap, &self.q, self.bag, &self.holes, pace)
     }
+    /// Selective 2-step closed-loop recourse: if the top candidate first moves from `p` are within
+    /// `cfg.margin` rows, re-evaluate up to `cfg.top_k` candidates by enumerating every legal next
+    /// piece `p7` in the remaining bag and running a nested `sub.plan()` (100% legal strict Next-5).
+    fn plan_replan(
+        &self,
+        p: &mut Planner,
+        sub: &mut Planner,
+        net: &Net,
+        pace: f32,
+        cfg: &ReplanCfg,
+        stats: &mut ReplanStats,
+    ) -> Option<Plan> {
+        let base = self.plan(p, net, pace)?;
+        if cfg.top_k < 2 || p.ranked.len() < 2 {
+            return Some(base);
+        }
+        let best_v = p.ranked[0].0;
+        if p.ranked[1].0 - best_v >= cfg.margin {
+            return Some(base);
+        }
+        let mut cands: Vec<Root> = Vec::with_capacity(cfg.top_k);
+        for &(v, mv) in p.ranked.iter().take(cfg.top_k) {
+            if v - best_v >= cfg.margin && !cands.is_empty() {
+                break;
+            }
+            if let Some(&r) = p.roots.iter().find(|r| r.mv == mv) {
+                cands.push(r);
+            }
+        }
+        if cands.len() < 2 {
+            return Some(base);
+        }
+        stats.triggered += 1;
+        let mut best_score = f32::MAX;
+        let mut best_root = base.1;
+        let mut q_next = [0u8; 8];
+        for &r in &cands {
+            let holes_next = &self.holes[r.dig as usize..];
+            q_next[0] = r.hand;
+            for i in 1..6 {
+                q_next[i] = self.q[i + 1];
+            }
+            let mean_sub = if self.bag.count_ones() == 1 {
+                q_next[6] = self.bag.trailing_zeros() as u8;
+                stats.sub_calls += 1;
+                sub.plan(net, r.cap, &q_next[..7], 127, holes_next, pace)
+                    .map_or(20.0, |x| x.0)
+            } else {
+                let mut sum = 0.0f32;
+                let n = self.bag.count_ones() as f32;
+                let mut b = self.bag;
+                while b != 0 {
+                    let p7 = b.trailing_zeros() as u8;
+                    b &= b - 1;
+                    q_next[6] = p7;
+                    let rem = self.bag ^ (1 << p7);
+                    stats.sub_calls += 1;
+                    let c = if rem.count_ones() == 1 {
+                        q_next[7] = rem.trailing_zeros() as u8;
+                        sub.plan(net, r.cap, &q_next[..8], 127, holes_next, pace)
+                    } else {
+                        sub.plan(net, r.cap, &q_next[..7], rem, holes_next, pace)
+                    }
+                    .map_or(20.0, |x| x.0);
+                    sum += c;
+                }
+                sum / n
+            };
+            let score = -(r.dig as u8 as f32) + pace + mean_sub;
+            if score < best_score {
+                best_score = score;
+                best_root = r;
+            }
+        }
+        if best_root.mv != base.1.mv {
+            stats.changed += 1;
+        }
+        Some((best_score, best_root, base.2))
+    }
     fn lock(&mut self, r: &Root) {
         self.locks += 1;
         self.cap = r.cap;
@@ -879,6 +958,31 @@ impl Race {
     }
 }
 
+#[derive(Clone, Copy)]
+struct ReplanCfg {
+    top_k: usize,
+    margin: f32,
+    width: usize,
+    chance: usize,
+}
+impl ReplanCfg {
+    fn from_env() -> Self {
+        static CFG: std::sync::OnceLock<ReplanCfg> = std::sync::OnceLock::new();
+        *CFG.get_or_init(|| Self {
+            top_k: std::env::var("REPLAN").map_or(0, |x| x.parse().unwrap()),
+            margin: std::env::var("REPLAN_MARGIN").map_or(0.40, |x| x.parse().unwrap()),
+            width: std::env::var("REPLAN_W").map_or(64, |x| x.parse().unwrap()),
+            chance: std::env::var("REPLAN_C").map_or(32, |x| x.parse().unwrap()),
+        })
+    }
+}
+#[derive(Default)]
+struct ReplanStats {
+    triggered: u64,
+    changed: u64,
+    sub_calls: u64,
+}
+
 pub struct Tally {
     pub locks: u64,
     pub digs: u64,
@@ -888,9 +992,16 @@ pub struct Tally {
 pub fn measure(net: &Net, seed: u64, locks: u64, width: usize, chance: usize, pace: f32) -> Tally {
     let mut race = Race::new(seed);
     let mut p = Planner::new(width, chance);
+    let rcfg = ReplanCfg::from_env();
+    let mut sub = if rcfg.top_k >= 2 { Some(Planner::new(rcfg.width, rcfg.chance)) } else { None };
+    let mut rstats = ReplanStats::default();
     let mut t = Tally { locks, digs: 0, resets: 0 };
     for _ in 0..locks {
-        match race.plan(&mut p, net, pace) {
+        let res = match sub.as_mut() {
+            Some(s) => race.plan_replan(&mut p, s, net, pace, &rcfg, &mut rstats),
+            None => race.plan(&mut p, net, pace),
+        };
+        match res {
             Some((_, r, _)) => {
                 t.digs += r.dig as u64;
                 race.lock(&r)
@@ -900,6 +1011,15 @@ pub fn measure(net: &Net, seed: u64, locks: u64, width: usize, chance: usize, pa
                 race.reset()
             }
         }
+    }
+    if rcfg.top_k >= 2 && std::env::var("REPLAN_LOG").is_ok() {
+        eprintln!(
+            "replan_chunk locks={} trig={:.1}% chg={:.1}% sub_calls/lock={:.2}",
+            locks,
+            100.0 * rstats.triggered as f64 / locks as f64,
+            100.0 * rstats.changed as f64 / locks as f64,
+            rstats.sub_calls as f64 / locks as f64
+        );
     }
     t
 }
