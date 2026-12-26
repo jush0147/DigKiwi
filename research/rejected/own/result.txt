@@ -1,0 +1,18 @@
+== control e (64:32)
+64:32 16:0:3 8:1:2.5          400 races,  200000 locks: raw 189.38 +- 0.17, without luck 189.59 +- 0.16 [189.29, 189.90]; boxed 0, 0.0 playouts and 21 ms a lock, other than the base in 0.000
+64:32 0:8:1 8:1:2.5           200 races,  100000 locks: raw 187.26 +- 0.23, without luck 187.36 +- 0.21 [186.93, 187.76]; boxed 0, 11.6 playouts and 505 ms a lock, other than the base in 0.141
+64:32 0:8:2 8:1:2.5           200 races,  100000 locks: raw 186.98 +- 0.22, without luck 187.00 +- 0.22 [186.59, 187.42]; boxed 0, 11.4 playouts and 519 ms a lock, other than the base in 0.147
+64:32 0:8:4 8:1:2.5           202 races,  101000 locks: raw 187.48 +- 0.24, without luck 187.95 +- 0.19 [187.57, 188.34]; boxed 0, 11.2 playouts and 1044 ms a lock, other than the base in 0.157
+64:32 0:24:2 8:1:2.5          164 races,   82000 locks: raw 186.11 +- 0.25, without luck 186.39 +- 0.22 [185.97, 186.83]; boxed 0, 25.1 playouts and 1293 ms a lock, other than the base in 0.144
+64:32 0:24:6 8:1:2.5          119 races,   59500 locks: raw 187.10 +- 0.30, without luck 187.35 +- 0.25 [186.87, 187.82]; boxed 0, 22.9 playouts and 2753 ms a lock, other than the base in 0.153
+64:32 16:0:3 8:1:2.5         189.53 [189.27, 189.79]
+64:32 0:8:1 8:1:2.5          187.33 [186.98, 187.67], minus the control -2.20 [-2.64, -1.77]
+64:32 0:8:2 8:1:2.5          186.99 [186.64, 187.34], minus the control -2.54 [-2.97, -2.10]
+64:32 0:8:4 8:1:2.5          187.81 [187.47, 188.14], minus the control -1.72 [-2.15, -1.30]
+64:32 0:24:2 8:1:2.5         186.31 [185.94, 186.67], minus the control -3.22 [-3.67, -2.77]
+64:32 0:24:6 8:1:2.5         187.28 [186.86, 187.70], minus the control -2.25 [-2.74, -1.75]
+== control f (256:48)
+256:48 16:0:3 8:1:2.5         400 races,  200000 locks: raw 187.70 +- 0.15, without luck 187.50 +- 0.15 [187.21, 187.82]; boxed 0, 0.0 playouts and 33 ms a lock, other than the base in 0.000
+256:48 0:8:2 8:1:2.5          150 races,   75000 locks: raw 185.85 +- 0.25, without luck 186.33 +- 0.23 [185.87, 186.79]; boxed 0, 12.9 playouts and 1166 ms a lock, other than the base in 0.149
+256:48 16:0:3 8:1:2.5        187.56 [187.31, 187.82]
+256:48 0:8:2 8:1:2.5         186.19 [185.80, 186.57], minus the control -1.38 [-1.83, -0.92]
