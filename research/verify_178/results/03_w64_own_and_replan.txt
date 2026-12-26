@@ -1,0 +1,4 @@
+>>> own_64 -> player=64:0 seed=20261243
+walker=64:0:0 player=64:0 N=800 mistake=+0.01203 se=0.00422 disagree=0.185 cond_mistake=+0.06504 cells=12.01 gaps=0.226 max_h=2.86 secs=149
+>>> good_replan -> player=64:0 seed=20261244
+walker=256:48:1 player=64:0 N=800 mistake=+0.01996 se=0.00400 disagree=0.166 cond_mistake=+0.12006 cells=12.23 gaps=0.265 max_h=2.93 secs=257

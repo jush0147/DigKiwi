@@ -1,0 +1,4 @@
+>>> own_16 -> player=16:0 seed=20261240
+walker=16:0:0 player=16:0 N=1200 mistake=+0.02261 se=0.00465 disagree=0.203 cond_mistake=+0.11164 cells=11.75 gaps=0.141 max_h=2.74 secs=118
+>>> good_256_48 -> player=16:0 seed=20261241
+walker=256:48:0 player=16:0 N=1200 mistake=+0.02356 se=0.00466 disagree=0.182 cond_mistake=+0.12907 cells=12.14 gaps=0.266 max_h=2.90 secs=151
