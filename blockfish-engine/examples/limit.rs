@@ -10,7 +10,7 @@
 //! limit NET lucky WIDTH:CHANCE THETA COPIES:EVERY:TRUST_PERCENT SKIP:LOCKS < seeds
 //! limit NET slips WIDTH:CHANCE[:WIDTH:CHANCE of who walks] BOARDS BLOCKS:FUTURES:LOCKS FAN:GAP < seeds
 //!   What an endless player loses by its next lock, played on by itself. Seed, board, first lock, cost said
-//!   beyond its choice, then per block the rows gained after half of LOCKS and after all of them.
+//!   beyond its choice, then per block the rows gained after half of LOCKS and after all of them. On stderr seed, locks and rows walked.
 //! limit NET gauge JUDGE.. < seeds
 //! limit NET doubts LOCKS WIDTH CHANCE NET=JUDGE.. < seeds
 //! With WIDTH 0 the last judge plays.
@@ -159,13 +159,21 @@ fn main() {
         return;
     }
     if a[1] == "slips" {
-        let f = |i: usize| -> Vec<f32> { a[i].split(':').map(|x| x.parse().unwrap()).collect() };
+        let f = |i: usize| -> Vec<f32> { a[i].split(':').filter(|x| *x != "wide").map(|x| x.parse().unwrap()).collect() };
         let (w, r, c) = (f(2), f(4), f(5));
+        // V2 Wide 48 Net, as `Elder` sets it up.
+        let mut wide = a[2].ends_with(":wide").then(|| {
+            let mut e = Engine::new(Strategy::WideV2).unwrap();
+            e.set_exit(std::sync::Arc::new(Net::open(&a[0])), None);
+            e.set_knobs(blockfish::ai::kite::Knobs { worlds: 4, refine: 999, ..Default::default() });
+            e
+        });
         for seed in seeds {
-            slips(&net, seed, (w[0] as usize, w[1] as usize), if w.len() > 2 { (w[2] as usize, w[3] as usize) } else { (0, 0) }, a[3].parse().unwrap(), (r[0] as usize, r[1] as usize, r[2] as usize), (c[0] as usize, c[1]), |board, i, said, got| {
+            let walked = slips(&net, seed, (w[0] as usize, w[1] as usize), if w.len() > 2 { (w[2] as usize, w[3] as usize) } else { (0, 0) }, wide.as_mut(), a[3].parse().unwrap(), (r[0] as usize, r[1] as usize, r[2] as usize), (c[0] as usize, c[1]), |board, i, said, got| {
                 let x: Vec<String> = got.iter().map(|x| format!("{:.4},{:.4}", x[0], x[1])).collect();
                 println!("{seed},{board},{i},{said:.4},{}", x.join(","))
-            })
+            });
+            eprintln!("{seed},{},{}", walked[0], walked[1])
         }
         return;
     }

@@ -1471,12 +1471,13 @@ pub fn lucky(net: &Net, seed: u64, (width, chance): (usize, usize), theta: f64, 
     [growth / locks as f64, all.iter().map(|x| x.2).sum::<f64>() / n as f64 / locks as f64, useful / draws, boxed]
 }
 /// What does a player lose by its own next lock, if it plays every later lock itself? The endless player
-/// (`width`, `chance`) walks, or `walker` if its width is not zero. Every eighth lock its choice and the `fan` - 1 other first locks that look
+/// (`width`, `chance`) walks, or `walker` if its width is not zero, or `wide` if there is one. Every eighth lock its choice and the `fan` - 1 other first locks that look
 /// best to it, within `gap` rows, are played on by itself through the same futures.
 /// `emit` gets the board, its number among them, the cost it is said to have beyond the choice, and per
 /// block of futures the mean rows gained after a half and after all of `locks` locks, less what the last board costs.
-pub fn slips(net: &Net, seed: u64, (width, chance): (usize, usize), walker: (usize, usize), boards: usize, (blocks, futures, locks): (usize, usize, usize), (fan, gap): (usize, f32), mut emit: impl FnMut(usize, usize, f32, &[[f64; 2]])) {
+pub fn slips(net: &Net, seed: u64, (width, chance): (usize, usize), walker: (usize, usize), mut wide: Option<&mut crate::decision::Engine>, boards: usize, (blocks, futures, locks): (usize, usize, usize), (fan, gap): (usize, f32), mut emit: impl FnMut(usize, usize, f32, &[[f64; 2]])) -> [u64; 2] {
     const PACE: f32 = 0.535;
+    let mut walked = [0; 2];
     let mut p = Planner::new(width, chance);
     let mut guide = Planner::new(walker.0.max(1), walker.1);
     let mut race = Race::new(seed);
@@ -1554,11 +1555,20 @@ pub fn slips(net: &Net, seed: u64, (width, chance): (usize, usize), walker: (usi
             }
             board += 1
         }
-        match race.plan(&mut guide, net, PACE) {
-            Some((_, r, _)) if walker.0 > 0 => race.lock(&r),
-            _ => race.lock(&own),
-        }
+        // The engine sees six rows, like the endless player.
+        let first = wide.as_mut().filter(|_| race.cap >> 60 == 0).and_then(|e| e.decide(&race.observe(), None).ok().and_then(|_| e.ranked().first().copied()));
+        let step = match first {
+            Some(m) => race.result(&p.geom, m),
+            None => match race.plan(&mut guide, net, PACE) {
+                Some((_, r, _)) if walker.0 > 0 => r,
+                _ => own,
+            },
+        };
+        walked[0] += 1;
+        walked[1] += step.dig as u64;
+        race.lock(&step)
     }
+    walked
 }
 /// How noisy are paired rollouts of the first locks V2 Wide likes best? One row per board and
 /// other lock: for every way to take luck off, the mean gain over V2 Wide's lock and its variance
