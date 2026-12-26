@@ -1,0 +1,38 @@
+record games: recorded 161.8 ; V2 Wide on the same deals 177.91 [173.74, 182.08] by t; [175.43, 180.75] by bootstrap
+ordinary games: recorded 183.59 ; V2 Wide 183.22 [181.85, 184.59] by t; [181.95, 184.45] by bootstrap
+all games: recorded 179.56 ; V2 Wide 182.23 [180.76, 183.71] by t; [180.84, 183.58] by bootstrap
+ordinary: recorded minus V2 Wide on the same deal 0.38 [-1.89, 2.64] by t; [-1.75, 2.42] by bootstrap
+all: recorded minus V2 Wide on the same deal -2.68 [-5.88, 0.52] by t; [-5.77, 0.22] by bootstrap
+share of the good luck that stays with the deal 0.24 (about .2 to .42 between two equal players of ours)
+correlation of the recorded pieces with one V2 Wide game 0.48, with its mean of 16 0.66
+V2 Wide on one deal: sd over imagined futures 3.61; sd between deals 3.61
+V2 Wide games at 165 or fewer 0 of 432 ; best 168
+
+deal,recorded,V2 Wide mean,best,worst
+01,157,176.6,171,184
+17,160,175.6,168,184
+16,163,179.9,175,184
+26,164,174.7,168,178
+20,165,182.8,177,188
+09,173,184.8,177,191
+04,176,179.8,173,184
+02,177,183.1,177,192
+10,178,182.7,178,190
+07,179,176.4,171,185
+08,179,180.6,178,185
+24,180,180.4,174,186
+05,181,184.2,176,189
+12,181,183.9,176,190
+03,182,180.2,173,187
+06,183,185.2,182,191
+27,185,184.2,174,195
+11,186,184.2,177,190
+13,186,178.4,174,185
+14,186,183.4,177,192
+15,186,189.2,183,195
+18,187,185.8,180,194
+25,188,181.7,173,187
+19,189,186.1,181,191
+21,191,188.9,180,198
+22,192,183.4,178,188
+23,194,184.2,181,191
