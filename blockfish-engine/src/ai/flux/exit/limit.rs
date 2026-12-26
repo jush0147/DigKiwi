@@ -1751,6 +1751,53 @@ impl Elder {
         };
         Self { x: *x, root: make(x.worlds), hand: make(x.lean), p: Planner::new(x.value.0, x.value.1), calm: Calm::new(16, Self::PACE), count: [0; 3] }
     }
+    /// Every one of `tried` followed to the end of V2 Wide's best plan, ten locks on, in `worlds` imagined futures, and that end priced in three ways, in rows:
+    /// by the net, as the vote does; by a look of `value` with a fresh queue, the mean of `draws` queues; and by V2 Wide playing on for `locks` more
+    /// locks with fresh pieces, as a player who does not see ahead. The rows dug on the way count the same in all three.
+    /// Locks share the futures, the queues and what follows. The spread of the first queue is taken off with the look.
+    pub fn follow(&mut self, net: &Net, o: &crate::decision::Observation, tried: &[(u64, u8, bool)], worlds: usize, draws: usize, salt: u64) -> Vec<Vec<[f64; 3]>> {
+        let race = Race::read(o).unwrap();
+        let ends = self.root.pilot().unwrap().apart(race.cap, &race.q, race.bag, &race.holes, tried, worlds, salt);
+        ends.iter().map(|row| row.iter().enumerate().map(|(f, e)| {
+            let Some(e) = e.as_ref().filter(|e| e.cap >> 60 == 0) else {
+                return [f64::NAN; 3];
+            };
+            let mut looks = vec![];
+            let mut start = None;
+            for i in 0..draws as u64 {
+                let s = !(salt ^ (f as u64) << 32 ^ i).wrapping_mul(0x9fb21c651e98df25);
+                let mut sim = Race { rng: s, hole_rng: Some(!s), locks: o.locked as u64 + 10, cap: e.cap, q: vec![e.hand], bag: e.bag, holes: e.holes[..9].to_vec() };
+                sim.pieces();
+                looks.push(sim.plan(&mut self.p, net, Self::PACE).map_or(20., |x| x.0 as f64));
+                start.get_or_insert((sim, s));
+            }
+            let (dug, look) = (e.digs as f64, looks.iter().sum::<f64>() / draws as f64);
+            let (mut sim, s) = start.unwrap();
+            let mut dice = Race::new(s ^ 0x5851f42d4c957f2d);
+            let mut paid = 0.;
+            for i in 0..=self.x.locks {
+                if i == self.x.locks {
+                    paid += sim.plan(&mut self.p, net, Self::PACE).map_or(20., |x| x.0 as f64);
+                    break;
+                }
+                self.hand.decide(&sim.observe(), None).unwrap();
+                if self.hand.ranked().is_empty() {
+                    paid += 20.;
+                    break;
+                }
+                let r = sim.result(&self.p.geom, self.hand.ranked()[0]);
+                paid += Self::PACE as f64 - r.dig as u8 as f64;
+                let known = sim.holes.len() - r.dig as usize;
+                sim.lock(&r);
+                paid += self.calm.luck(&sim, known, net, &mut dice);
+                if sim.cap >> 60 != 0 {
+                    paid += 20.;
+                    break;
+                }
+            }
+            [e.cost as f64 / 1000., look - dug, look - dug + paid - looks[0]]
+        }).collect()).collect()
+    }
     /// What the first lock `r` costs in the future `s` when V2 Wide plays on.
     fn play(&mut self, race: &Race, r: &Root, net: &Net, s: u64) -> f64 {
         let mut sim = Race { rng: s, hole_rng: Some(!s), ..race.clone() };
