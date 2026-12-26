@@ -1084,27 +1084,25 @@ pub struct Pilot {
     pub gap: f32,
     pub sure: f64,
 }
-/// An endless race of `pilot`. The first 40 locks are not counted. Returns locks, rows dug, times boxed in, playouts and locks that
-/// differ from the base's, then the rows won by luck.
-pub fn pilot(net: &Net, seed: u64, x: &Pilot, count: usize) -> ([u64; 5], f64) {
+/// The player: see `Pilot`.
+pub struct Tryer {
+    x: Pilot,
+    p: Planner,
+    calm: Calm,
+    read: Vec<f64>,
+    /// Playouts so far.
+    pub runs: u64,
+}
+impl Tryer {
     const PACE: f32 = 0.535;
-    let mut p = Planner::new(x.base.0, x.base.1);
-    let mut calm = Calm::new(if x.eye > 0 { x.eye } else { 16 }, PACE);
-    let mut race = Race::new(seed);
-    let mut out = [0u64; 5];
-    let mut read = vec![0.; x.locks + 1];
-    let (mut won, mut dice) = (0., Race::new(!seed));
-    for t in 0..40 + count as u64 {
-        if t == 40 {
-            out = [0; 5];
-            won = 0.
-        }
-        out[0] += 1;
-        let Some((_, own, _)) = race.plan(&mut p, net, PACE) else {
-            out[2] += 1;
-            race.reset();
-            continue;
-        };
+    pub fn new(x: &Pilot) -> Self {
+        let calm = Calm::new(if x.eye > 0 { x.eye } else { 16 }, Self::PACE);
+        Self { x: *x, p: Planner::new(x.base.0, x.base.1), calm, read: vec![0.; x.locks + 1], runs: 0 }
+    }
+    /// The base's own lock and the one chosen. `dice` numbers the dealt futures.
+    fn choose(&mut self, net: &Net, race: &Race, dice: impl Fn(u64) -> u64) -> Option<(Root, Root)> {
+        let (x, p, calm) = (self.x, &mut self.p, &mut self.calm);
+        let own = race.plan(p, net, Self::PACE)?.1;
         let best = p.ranked.first().map_or(0., |r| r.0);
         // Root, its cost by the base and the sum over its playouts.
         let mut left: Vec<(Root, f64)> = p.ranked.iter().take(x.fan).filter(|r| r.0 <= best + x.gap)
@@ -1122,15 +1120,15 @@ pub fn pilot(net: &Net, seed: u64, x: &Pilot, count: usize) -> ([u64; 5], f64) {
         }
         let mut f = 0;
         while left.len() > 1 && f < x.most {
-            let s = seed.wrapping_mul(0xd1342543de82ef95) ^ (t << 24 | f as u64).wrapping_mul(0x9fb21c651e98df25);
+            let s = dice(f as u64);
             for y in &mut left {
                 if x.eye > 0 {
-                    calm.run(&race, &y.0, net, !s, &mut read);
-                    y.1 += read[x.locks]
+                    calm.run(race, &y.0, net, !s, &mut self.read);
+                    y.1 += self.read[x.locks]
                 } else {
-                    y.1 += calm.own(&race, &y.0, &mut p, net, !s, x.locks)
+                    y.1 += calm.own(race, &y.0, p, net, !s, x.locks)
                 }
-                out[3] += 1
+                self.runs += 1
             }
             f += 1;
             if f % 2 == 0 {
@@ -1140,13 +1138,44 @@ pub fn pilot(net: &Net, seed: u64, x: &Pilot, count: usize) -> ([u64; 5], f64) {
                 left.retain(|y| y.1 <= low + far)
             }
         }
-        let r = left.iter().min_by(|a, b| a.1.total_cmp(&b.1)).map_or(own, |y| y.0);
+        Some((own, left.iter().min_by(|a, b| a.1.total_cmp(&b.1)).map_or(own, |y| y.0)))
+    }
+    /// The first lock in a real game, from what a player may see: the futures are numbered by the board and the queue. None when the
+    /// board does not fit the search.
+    pub fn first(&mut self, net: &Net, engine: &mut crate::decision::Engine, o: &crate::decision::Observation) -> Option<crate::decision::Decision> {
+        let race = Race::read(o)?;
+        let q = race.q.iter().fold(o.remaining as u64, |x, &p| x * 7 + p as u64);
+        let salt = race.cap.wrapping_mul(0x9e3779b97f4a7c15) ^ q.wrapping_mul(0xd1342543de82ef95);
+        let r = self.choose(net, &race, |f| (salt ^ f).wrapping_mul(0x9fb21c651e98df25))?.1;
+        engine.realize(o, r.mv)
+    }
+}
+/// An endless race of `pilot`. The first 40 locks are not counted. Returns locks, rows dug, times boxed in, playouts and locks that
+/// differ from the base's, then the rows won by luck.
+pub fn pilot(net: &Net, seed: u64, x: &Pilot, count: usize) -> ([u64; 5], f64) {
+    let mut player = Tryer::new(x);
+    let mut race = Race::new(seed);
+    let mut out = [0u64; 5];
+    let (mut won, mut dice) = (0., Race::new(!seed));
+    for t in 0..40 + count as u64 {
+        if t == 40 {
+            out = [0; 5];
+            won = 0.;
+            player.runs = 0
+        }
+        out[0] += 1;
+        let Some((own, r)) = player.choose(net, &race, |f| seed.wrapping_mul(0xd1342543de82ef95) ^ (t << 24 | f).wrapping_mul(0x9fb21c651e98df25)) else {
+            out[2] += 1;
+            race.reset();
+            continue;
+        };
         out[4] += ((r.cap, r.hand, r.dig) != (own.cap, own.hand, own.dig)) as u64;
         out[1] += r.dig as u64;
         let known = race.holes.len() - r.dig as usize;
         race.lock(&r);
-        won += calm.luck(&race, known, net, &mut dice)
+        won += player.calm.luck(&race, known, net, &mut dice)
     }
+    out[3] = player.runs;
     (out, won)
 }
 /// What `rejected` would teach about given boards (cells, Hold, bag, columns of the next holes, ten for none): the sums of the
