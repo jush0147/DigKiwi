@@ -73,13 +73,14 @@ int main(int c, char** v) {
             const uint32_t R = reach(s1, h1, 1, d1, ALL);
             if (!R) return;
             int F = 0; std::map<int, int> second;
-            moves(s1, h1, 1, d1, seq[2], [&](U s2, int h2, int d2, int, U, int) {
+            moves(s1, h1, 1, d1, seq[2], [&](U s2, int h2, int d2, int p2, U c2, int b2) {
                 if (!reach(s2, h2, 2, d2, R)) return;
                 std::map<int, int> third;
-                moves(s2, h2, 2, d2, seq[3], [&](U s3, int h3, int d3, int, U, int) {
+                moves(s2, h2, 2, d2, seq[3], [&](U s3, int h3, int d3, int p3, U c3, int b3) {
                     const uint32_t m = reach(s3, h3, 3, d3, ALL);
                     if (!m) return;
                     prefixes++, pairs += __builtin_popcount(m);
+                    if (getenv("MASKS")) printf("# %c:%d:%llx %c:%d:%llx %c:%d:%llx %u\n", P[p1], b1, (unsigned long long)c1, P[p2], b2, (unsigned long long)c2, P[p3], b3, (unsigned long long)c3, m);
                     F = std::max(F, __builtin_popcount(m));
                     for (auto& [k, g] : two) third[k] = std::max(third[k], __builtin_popcount(m & g));
                 });

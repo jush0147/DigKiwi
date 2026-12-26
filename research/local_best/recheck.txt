@@ -1,0 +1,4 @@
+positions 450 solvable 172 first locks 392 theirs 392
+sums F S R(first) R(before) [2831, 2868, 2872, 2889]  prefixes 2521 pairs 26616  cpu s 1608
+positions that differ 0
+solvable positions with a certified first lock 172

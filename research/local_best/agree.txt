@@ -1,0 +1,4 @@
+old 450 {'pick is best': 161, 'no solution': 278, 'pick reaches none': 4, 'pick is worse': 7} mean orders lost of 24 where it differs 9.7
+blind 390 {'pick is best': 126, 'no solution': 257, 'pick reaches none': 4, 'pick is worse': 3} mean orders lost of 24 where it differs 8.6
+last 392 {'pick reaches none': 5, 'no solution': 245, 'pick is best': 139, 'pick is worse': 3} mean orders lost of 24 where it differs 8.6
+{'pick is best': 426, 'no solution': 780, 'pick reaches none': 13, 'pick is worse': 13}

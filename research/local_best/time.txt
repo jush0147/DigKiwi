@@ -1,0 +1,3 @@
+blind/timing.csv defer / full 2348.4 -> 917.3 ms ratio 0.391 [0.185, 0.641] games 32 faster 31 positions 390 slower 116
+blind/timing.csv defer / cap 1125.0 -> 917.3 ms ratio 0.815 [0.586, 0.944] games 32 faster 25 positions 390 slower 140
+last/timing.csv last / defer 742.4 -> 689.7 ms ratio 0.929 [0.893, 0.958] games 32 faster 20 positions 392 slower 251
