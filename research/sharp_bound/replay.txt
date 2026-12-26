@@ -1,0 +1,10 @@
+prefix 55 locks, 29 digs, 4 garbage rows
+from 100L start: D 42 P 36 total locks 4950 (shared prefixes repeated)
+prefix 62 locks, 33 digs, 5 garbage rows
+from 100L start: D 210 P 205 total locks 29670 (shared prefixes repeated)
+route 0 unreachable dig at response 6 height 6 S hole 8 from [571, 826] to [955, 954] legal outcomes 0
+route 1 unreachable dig at response 6 height 6 S hole 8 from [574, 826] to [958, 954] legal outcomes 0
+route 2 unreachable dig at response 6 height 6 S hole 8 from [575, 824] to [959, 952] legal outcomes 0
+route 3 unreachable dig at response 6 height 6 S hole 8 from [571, 826] to [955, 954] legal outcomes 0
+route 4 unreachable dig at response 6 height 6 S hole 8 from [574, 826] to [958, 954] legal outcomes 0
+route 5 unreachable dig at response 6 height 6 S hole 8 from [575, 824] to [959, 952] legal outcomes 0

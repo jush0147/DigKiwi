@@ -1,0 +1,26 @@
+drop [(42, 0), (36, 36)] {'calls': 0, 'ends': 166, 'exits': 166, 'nodes': 3674, 'rows': 157}
+D fixed prefix (('T', True, '3f5'), ('Z', False, '401bf7')) coverage 42
+P fixed prefix (('O', False, '3fd'), ('T', False, '7')) coverage 36
+78 paths 660 locks
+D lock counts including trigger [(8, 42)]
+common keys r! <! ll<!
+P lock counts including trigger [(9, 36)]
+common keys r! Hl! Hlll2!
+free [(42, 42)] {'calls': 0, 'ends': 339, 'exits': 339, 'nodes': 4497, 'rows': 275}
+lazy [(42, 0), (36, 36)] {'calls': 42, 'ends': 339, 'exits': 224, 'nodes': 4474, 'rows': 177}
+force [(42, 0), (36, 36)] {'calls': 402, 'ends': 339, 'exits': 224, 'nodes': 4474, 'rows': 177}
+raw [(42, 0), (36, 36)] {'calls': 42, 'ends': 339, 'exits': 224, 'nodes': 7044, 'rows': 177}
+native [(42, 0), (36, 36)] {'calls': 402, 'ends': 339, 'exits': 224, 'nodes': 4474, 'rows': 177}
+drop [(210, 0), (205, 205)] {'calls': 0, 'ends': 9725, 'exits': 9725, 'nodes': 17723, 'rows': 714}
+D fixed prefix (('I', True, '200c13ed'), ('L', True, '200c73fd'), ('S', False, '8071f')) coverage 210
+P fixed prefix (('I', False, '200882308fa7fb'), ('L', True, '802208c23ef'), ('J', True, '200882338')) coverage 205
+415 paths 3940 locks
+D lock counts including trigger [(9, 210)]
+common keys rrrr>! Hll<! <! lll<!
+P lock counts including trigger [(10, 205)]
+common keys rrrr>! Hl<! ll<! H>!
+free [(210, 0), (205, 205)] {'calls': 0, 'ends': 23328, 'exits': 23328, 'nodes': 31678, 'rows': 3174}
+lazy [(210, 0), (205, 205)] {'calls': 924, 'ends': 23328, 'exits': 12339, 'nodes': 31096, 'rows': 2074}
+force [(210, 0), (205, 205)] {'calls': 6729, 'ends': 23328, 'exits': 12339, 'nodes': 31096, 'rows': 2074}
+raw [(210, 0), (205, 205)] {'calls': 924, 'ends': 23328, 'exits': 12339, 'nodes': 78742, 'rows': 2074}
+native [(210, 0), (205, 205)] {'calls': 9103, 'ends': 23328, 'exits': 12339, 'nodes': 31096, 'rows': 2074}
