@@ -1,134 +1,98 @@
 [
  {
-  "name": "own-e-0",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 16:0:3 8:1:2.5 500 157752717-157753116 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-8-2-0",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3001 3050 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:2:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-f-0",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 256:48 16:0:3 8:1:2.5 500 157753117-157753516 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-8-2-1",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3051 3100 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:2:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-e-8-2-0",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:8:2 8:1:2.5 500 157753517-157753616 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-8-2-2",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3101 3150 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:2:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-e-8-2-1",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:8:2 8:1:2.5 500 157753617-157753716 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-8-2-3",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3151 3200 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:2:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-e-8-1-0",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:8:1 8:1:2.5 500 157753717-157753816 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-24-2-0",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3001 3028 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:24:2:6:1:12 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-e-8-1-1",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:8:1 8:1:2.5 500 157753817-157753916 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-24-2-1",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3029 3057 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:24:2:6:1:12 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-e-8-4-0",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:8:4 8:1:2.5 500 157753917-157753986 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-24-2-2",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3058 3085 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:24:2:6:1:12 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-e-8-4-1",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:8:4 8:1:2.5 500 157753987-157754056 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-24-2-3",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3086 3114 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:24:2:6:1:12 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-e-8-4-2",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:8:4 8:1:2.5 500 157754057-157754126 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-24-2-4",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3115 3142 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:24:2:6:1:12 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-e-24-2-0",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:2 8:1:2.5 500 157754127-157754186 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-24-2-5",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3143 3171 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:24:2:6:1:12 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-e-24-2-1",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:2 8:1:2.5 500 157754187-157754246 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-24-2-6",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3172 3200 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:24:2:6:1:12 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-e-24-2-2",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:2 8:1:2.5 500 157754247-157754306 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-8-4-0",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3001 3040 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-e-24-6-0",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:6 8:1:2.5 500 157754307-157754331 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-8-4-1",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3041 3080 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-e-24-6-1",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:6 8:1:2.5 500 157754332-157754356 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-8-4-2",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3081 3120 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-e-24-6-2",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:6 8:1:2.5 500 157754357-157754381 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-8-4-3",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3121 3160 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "own-e-24-6-3",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:6 8:1:2.5 500 157754382-157754406 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
- },
- {
-  "name": "own-e-24-6-4",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:6 8:1:2.5 500 157754407-157754431 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
- },
- {
-  "name": "own-f-8-2-0",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 256:48 0:8:2 8:1:2.5 500 157754432-157754461 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
- },
- {
-  "name": "own-f-8-2-1",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 256:48 0:8:2 8:1:2.5 500 157754462-157754491 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
- },
- {
-  "name": "own-f-8-2-2",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 256:48 0:8:2 8:1:2.5 500 157754492-157754521 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
- },
- {
-  "name": "own-f-8-2-3",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 256:48 0:8:2 8:1:2.5 500 157754522-157754551 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
- },
- {
-  "name": "own-f-8-2-4",
-  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 256:48 0:8:2 8:1:2.5 500 157754552-157754581 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+  "name": "wise-8-4-4",
+  "commit": "b2a08589bd3021b9d05f5e8bfa1aca6121d72824",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example game",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 3161 3200 | timeout 9900 xargs -P 4 -I{} sh -c \"echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv\" || true; cat one-*.csv > \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  }
 ]
