@@ -968,6 +968,21 @@ impl Stacker {
         a
     }
 
+    /// A 100L start with whole bags of pieces and the 100 garbage holes of a recorded game, in their order. After the pieces run out, drawn ones follow.
+    pub fn dealt(rules: Rc<Ruleset>, pieces: Vec<PieceType>, holes: Vec<u16>) -> Self {
+        assert_eq!(holes.len(), 100);
+        let mut a = Self::new(rules.clone(), Config::jstris_100l(Some(0)));
+        a.next = Next { previews: vec![], source: random::Pieces::dealt(pieces) };
+        a.next.refill(rules.previews);
+        a.matrix = Matrix::new(rules.cols as u16);
+        a.deadline = Line::new(rules.cols as u16);
+        a.cheese.count = 0;
+        a.cheese.source = random::CheeseCols::dealt(holes);
+        a.cheese(0, 0);
+        a.spawn_from_queue();
+        a
+    }
+
     pub fn resample_unseen(&mut self, pieces: u64, holes: u64, residual: Vec<PieceType>) {
         let x = (0..10)
             .find(|&x| self.matrix.get((0, x)).is_none())

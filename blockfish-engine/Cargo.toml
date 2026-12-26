@@ -363,6 +363,10 @@ name = "fortune"
 required-features = ["exit-study"]
 
 [[example]]
+name = "deal"
+required-features = ["exit-study"]
+
+[[example]]
 name = "versus"
 required-features = ["exit-study"]
 

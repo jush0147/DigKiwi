@@ -110,6 +110,8 @@ pub struct CheeseCols {
     cols: u16,
     prev: Option<u16>,
     kernel: HoleKernel,
+    /// Holes known beforehand, the last one first. They come before any drawn one.
+    dealt: Vec<u16>,
 }
 
 impl CheeseCols {
@@ -123,6 +125,7 @@ impl CheeseCols {
             cols,
             prev: None,
             kernel,
+            dealt: vec![],
         }
     }
 
@@ -148,6 +151,10 @@ impl CheeseCols {
     }
 
     pub fn next_col(&mut self) -> u16 {
+        if let Some(c) = self.dealt.pop() {
+            self.prev = Some(c);
+            return c;
+        }
         let col = match self.kernel {
             HoleKernel::Uniform => match self.prev {
                 None => self.prng.gen_range(0, self.cols),
@@ -193,8 +200,21 @@ impl Pieces {
     }
 }
 
+// A recorded game dealt again. The player still sees five previews and the visible rows only.
+#[cfg(feature = "conditional-evaluation")]
+impl Pieces {
+    pub(crate) fn dealt(pieces: Vec<PieceType>) -> Self {
+        assert!(!pieces.is_empty() && pieces.len() % 7 == 0);
+        Self { first_bag: Some(pieces), ..Self::with_random_bag(prng_from_seed(0), "IJLOSTZ".chars()) }
+    }
+}
+
 #[cfg(feature = "conditional-evaluation")]
 impl CheeseCols {
+    pub(crate) fn dealt(mut holes: Vec<u16>) -> Self {
+        holes.reverse();
+        Self { dealt: holes, ..Self::with_kernel(prng_from_seed(0), 10, HoleKernel::JstrisRounded) }
+    }
     pub(crate) fn after(seed: u64, last: u16) -> Self {
         assert!(last < 10);
         let mut source = Self::with_kernel(prng_from_seed(seed), 10, HoleKernel::JstrisRounded);
