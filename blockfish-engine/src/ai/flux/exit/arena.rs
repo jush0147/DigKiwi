@@ -317,7 +317,7 @@ pub fn duels(net: &Net, seed: u64, futures: usize, locks: usize, mut emit: impl 
 }
 /// What other searches (network, width, chance) say about the same duels as `duels`: the lock, the plain gap, then for every search how much
 /// more the second choice costs than the first, NaN where a search has lost sight of one of them.
-pub fn duel_judges(net: &Net, judges: &[(&Net, usize, usize)], seed: u64, most: usize, mut emit: impl FnMut(usize, &[f64])) {
+pub fn duel_judges(net: &Net, judges: &[(&Net, usize, usize)], seed: u64, most: usize, only: &dyn Fn(usize) -> bool, mut emit: impl FnMut(usize, &[f64])) {
     const PACE: f32 = 0.53;
     let (mut race, mut p, mut t) = (Race::new(seed), Planner::new(16, 0), 0);
     p.plain = true;
@@ -328,7 +328,7 @@ pub fn duel_judges(net: &Net, judges: &[(&Net, usize, usize)], seed: u64, most: 
             race.reset();
             continue;
         };
-        if t > 60 && t % 3 == 0 {
+        if t > 60 && t % 3 == 0 && only(t) {
             let all: Vec<_> = p.ends.iter().map(|x| (x.0.cost + p.finish(net, x.0.cap, x.0.hand, race.left(), &race.holes[x.0.digs as usize..]), x.0.roots)).collect();
             let best = all.iter().min_by(|x, y| x.0.total_cmp(&y.0)).unwrap();
             let i = best.1.trailing_zeros();
@@ -348,6 +348,43 @@ pub fn duel_judges(net: &Net, judges: &[(&Net, usize, usize)], seed: u64, most: 
                         }
                     };
                     d.push(of(&b) - of(&a))
+                }
+                emit(t, &d)
+            }
+        }
+        race.lock(&a)
+    }
+}
+/// The same duels as `duels`, played on without luck: the lock, the plain gap, then for each half of the futures how much more the
+/// second choice costs than the first, read after 0, 1, .. `locks` - 1 more locks.
+pub fn duel_calm(net: &Net, seed: u64, most: usize, only: &dyn Fn(usize) -> bool, futures: usize, locks: usize, mut emit: impl FnMut(usize, &[f64])) {
+    const PACE: f32 = 0.53;
+    let (mut race, mut p, mut t) = (Race::new(seed), Planner::new(16, 0), 0);
+    let mut calm = super::limit::Calm::new(16, PACE);
+    p.plain = true;
+    while t < most {
+        t += 1;
+        let Some((_, a, _)) = race.plan(&mut p, net, PACE) else {
+            race.reset();
+            continue;
+        };
+        if t > 60 && t % 3 == 0 && only(t) {
+            let all: Vec<_> = p.ends.iter().map(|x| (x.0.cost + p.finish(net, x.0.cap, x.0.hand, race.left(), &race.holes[x.0.digs as usize..]), x.0.roots)).collect();
+            let best = all.iter().min_by(|x, y| x.0.total_cmp(&y.0)).unwrap();
+            let i = best.1.trailing_zeros();
+            let next = all.iter().filter(|x| x.1 >> i & 1 == 0).min_by(|x, y| x.0.total_cmp(&y.0));
+            if let Some(y) = next.filter(|y| y.0 - best.0 < 1.) {
+                let b = p.roots[y.1.trailing_zeros() as usize];
+                let mut d = vec![0.; 1 + 2 * locks];
+                d[0] = (y.0 - best.0) as f64;
+                let mut one = [vec![0.; locks], vec![0.; locks]];
+                for f in 0..futures {
+                    let s = (!seed ^ (t as u64) << 24 ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
+                    calm.run(&race, &a, net, s, &mut one[0]);
+                    calm.run(&race, &b, net, s, &mut one[1]);
+                    for j in 0..locks {
+                        d[1 + f % 2 * locks + j] += (one[1][j] - one[0][j]) / (futures / 2) as f64
+                    }
                 }
                 emit(t, &d)
             }

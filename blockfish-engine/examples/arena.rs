@@ -8,6 +8,7 @@
 //! With NAME PLAYER at its end, the formula PLAYER plays instead and the boards that its plans end on are added.
 //! Constants written as 0 stay 0, so that parts can be left out.
 //! arena duel-judges NET SEED LOCKS [NET2@]WIDTH:CHANCE..   What other searches say about the same duels.
+//! arena duel-calm NET SEED LOCKS FUTURES MORE   The same duels played on without luck.
 //! arena duel-ends NET SEED   Every last board behind the two choices of the same duels.
 //! arena errors NET SEED BOARDS FUTURES LOCKS NAME..   How wrong the network and formulas are, four threads. See `arena::errors`.
 //! arena swaps NET SEED SWAPS FUTURES LOCKS   With MEND=FILE. See `arena::swaps`.
@@ -155,13 +156,25 @@ fn main() {
         });
         return;
     }
+    // ONLY names a file of duels (thread,lock) and leaves out all others.
+    let only: std::collections::HashSet<(usize, usize)> = std::env::var("ONLY").map_or(Default::default(), |f| std::fs::read_to_string(f).unwrap().lines().map(|l| { let mut v = l.split(',').map(|x| x.parse().unwrap()); (v.next().unwrap(), v.next().unwrap()) }).collect());
+    let only = &only;
     if a[0] == "duel-judges" {
         let (net, seed, most) = (&Net::open(&a[1]), a[2].parse::<u64>().unwrap(), a[3].parse::<usize>().unwrap());
         // WIDTH:CHANCE, or NET@WIDTH:CHANCE for another network than the one that plays.
         let nets: Vec<Option<Net>> = a[4..].iter().map(|x| x.split_once('@').map(|y| Net::open(y.0))).collect();
         let judges: &Vec<(&Net, usize, usize)> = &a[4..].iter().zip(&nets).map(|(x, n)| x.rsplit('@').next().unwrap().split_once(':').map(|(w, c)| (n.as_ref().unwrap_or(net), w.parse().unwrap(), c.parse().unwrap())).unwrap()).collect();
         std::thread::scope(|s| for k in 0..4 {
-            s.spawn(move || arena::duel_judges(net, judges, (seed << 8 | k).wrapping_mul(0xd1342543de82ef95), most, |t, d| println!("{k},{t},{}", d.iter().map(|x| format!("{x:.4}")).collect::<Vec<_>>().join(","))));
+            s.spawn(move || arena::duel_judges(net, judges, (seed << 8 | k).wrapping_mul(0xd1342543de82ef95), most, &|t| only.is_empty() || only.contains(&(k as usize, t)), |t, d| println!("{k},{t},{}", d.iter().map(|x| format!("{x:.4}")).collect::<Vec<_>>().join(","))));
+        });
+        return;
+    }
+    if a[0] == "duel-calm" {
+        let net = &Net::open(&a[1]);
+        let n = |i: usize| a[i].parse::<usize>().unwrap();
+        let (seed, most, futures, locks) = (n(2) as u64, n(3), n(4), n(5));
+        std::thread::scope(|s| for k in 0..4 {
+            s.spawn(move || arena::duel_calm(net, (seed << 8 | k).wrapping_mul(0xd1342543de82ef95), most, &|t| only.is_empty() || only.contains(&(k as usize, t)), futures, locks, |t, d| println!("{k},{t},{}", d.iter().map(|x| format!("{x:.4}")).collect::<Vec<_>>().join(","))));
         });
         return;
     }

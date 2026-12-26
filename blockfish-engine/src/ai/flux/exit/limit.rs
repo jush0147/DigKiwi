@@ -988,6 +988,144 @@ impl Eye {
         }
     }
 }
+/// Plays on after a first lock with a narrow search, the luck of every reveal taken off.
+pub struct Calm {
+    eye: Eye,
+    k: Knobs,
+}
+impl Calm {
+    pub fn new(width: usize, pace: f32) -> Self {
+        Self { eye: Eye::new(width), k: Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace, end: 0., soft: [0.; 2], cap: 0. } }
+    }
+    /// Rows won by luck in the reveal that made `race`, which showed `known` holes before it: what the last piece was worth more
+    /// than the usual one, and the new garbage more than other garbage. Zero on average, however wrong the network is.
+    fn luck(&mut self, race: &Race, known: usize, net: &Net, dice: &mut Race) -> f64 {
+        let last = race.q[6];
+        let bag = if race.bag == 127 { 0 } else { race.bag } | 1 << last;
+        self.eye.look(net, &self.k, 0, race.cap, &race.q[..6], bag, &race.holes, false);
+        let (each, mean) = self.eye.read(bag);
+        let mut won = (mean - each[last as usize]) as f64;
+        if race.holes.len() > known {
+            let mut other = race.clone();
+            other.hole_rng = None;
+            other.holes.truncate(known);
+            other.rng = (dice.roll(1 << 31) as u64) << 32 | dice.roll(1 << 31) as u64;
+            other.garbage(race.holes.len());
+            self.eye.look(net, &self.k, 0, race.cap, &race.q[..6], bag, &other.holes, false);
+            won += (self.eye.read(bag).1 - mean) as f64
+        }
+        won
+    }
+    /// What the first lock `r` costs in the future `s`, read after the first reveal and after every lock that follows, so that
+    /// `out[i]` has followed `i` more locks. Locks that share `s` share their pieces and garbage.
+    pub(super) fn run(&mut self, race: &Race, r: &Root, net: &Net, s: u64, out: &mut [f64]) {
+        let mut sim = Race { rng: s, hole_rng: Some(!s), ..race.clone() };
+        let mut dice = Race::new(s ^ 0x5851f42d4c957f2d);
+        let mut paid = self.k.pace as f64 - r.dig as u8 as f64;
+        let mut known = sim.holes.len() - r.dig as usize;
+        sim.lock(r);
+        for i in 0..out.len() {
+            let last = sim.q[6];
+            let bag = if sim.bag == 127 { 0 } else { sim.bag } | 1 << last;
+            self.eye.look(net, &self.k, 0, sim.cap, &sim.q[..6], bag, &sim.holes, false);
+            let (each, mean) = self.eye.read(bag);
+            let now = each[last as usize];
+            let pick = self.eye.kids(last).into_iter().min_by(|x, y| x.0.total_cmp(&y.0));
+            let Some((_, a)) = pick.filter(|_| now < 20.) else {
+                out[i..].iter_mut().for_each(|x| *x = paid + 20.);
+                return;
+            };
+            paid += (mean - now) as f64;
+            if sim.holes.len() > known {
+                let mut other = sim.clone();
+                other.hole_rng = None;
+                other.holes.truncate(known);
+                other.rng = (dice.roll(1 << 31) as u64) << 32 | dice.roll(1 << 31) as u64;
+                other.garbage(sim.holes.len());
+                self.eye.look(net, &self.k, 0, sim.cap, &sim.q[..6], bag, &other.holes, false);
+                paid += (self.eye.read(bag).1 - mean) as f64
+            }
+            out[i] = paid + now as f64;
+            paid += self.k.pace as f64 - a.dig as u8 as f64;
+            known = sim.holes.len() - a.dig as usize;
+            sim.lock(&a)
+        }
+    }
+}
+/// How the player `pilot` plays: `base` searches (width, chance) for candidates, at most `fan` of them and at most `gap` rows behind
+/// the best. Each is tried in up to `most` dealt futures for `locks` more locks by a search of width `eye`, the luck taken off, and
+/// the word of the base counts as one future. After every second future those that trail by more than `sure` standard errors go.
+#[derive(Clone, Copy)]
+pub struct Pilot {
+    pub base: (usize, usize),
+    pub eye: usize,
+    pub most: usize,
+    pub locks: usize,
+    pub fan: usize,
+    pub gap: f32,
+    pub sure: f64,
+}
+/// An endless race of `pilot`. The first 40 locks are not counted. Returns locks, rows dug, times boxed in, playouts and locks that
+/// differ from the base's, then the rows won by luck.
+pub fn pilot(net: &Net, seed: u64, x: &Pilot, count: usize) -> ([u64; 5], f64) {
+    const PACE: f32 = 0.535;
+    let mut p = Planner::new(x.base.0, x.base.1);
+    let mut calm = Calm::new(x.eye, PACE);
+    let mut race = Race::new(seed);
+    let mut out = [0u64; 5];
+    let mut read = vec![0.; x.locks + 1];
+    let (mut won, mut dice) = (0., Race::new(!seed));
+    for t in 0..40 + count as u64 {
+        if t == 40 {
+            out = [0; 5];
+            won = 0.
+        }
+        out[0] += 1;
+        let Some((_, own, _)) = race.plan(&mut p, net, PACE) else {
+            out[2] += 1;
+            race.reset();
+            continue;
+        };
+        let best = p.ranked.first().map_or(0., |r| r.0);
+        // Root, its cost by the base and the sum over its playouts.
+        let mut left: Vec<(Root, f64)> = p.ranked.iter().take(x.fan).filter(|r| r.0 <= best + x.gap)
+            .map(|r| (*p.roots.iter().find(|y| y.mv == r.1).unwrap(), r.0 as f64)).collect();
+        // Two ways to the same board are one lock.
+        let mut k = 0;
+        while k < left.len() {
+            let a = left[k].0;
+            let mut i = 0;
+            left.retain(|y| {
+                i += 1;
+                i <= k + 1 || (y.0.cap, y.0.hand, y.0.dig) != (a.cap, a.hand, a.dig)
+            });
+            k += 1
+        }
+        let mut f = 0;
+        while left.len() > 1 && f < x.most {
+            let s = seed.wrapping_mul(0xd1342543de82ef95) ^ (t << 24 | f as u64).wrapping_mul(0x9fb21c651e98df25);
+            for y in &mut left {
+                calm.run(&race, &y.0, net, !s, &mut read);
+                y.1 += read[x.locks];
+                out[3] += 1
+            }
+            f += 1;
+            if f % 2 == 0 {
+                // The difference of two locks in one future is off by 0.4 rows (`duel_calm`).
+                let far = x.sure * 0.4 * (f as f64).sqrt();
+                let low = left.iter().map(|y| y.1).fold(f64::MAX, f64::min);
+                left.retain(|y| y.1 <= low + far)
+            }
+        }
+        let r = left.iter().min_by(|a, b| a.1.total_cmp(&b.1)).map_or(own, |y| y.0);
+        out[4] += ((r.cap, r.hand, r.dig) != (own.cap, own.hand, own.dig)) as u64;
+        out[1] += r.dig as u64;
+        let known = race.holes.len() - r.dig as usize;
+        race.lock(&r);
+        won += calm.luck(&race, known, net, &mut dice)
+    }
+    (out, won)
+}
 /// What `rejected` would teach about given boards (cells, Hold, bag, columns of the next holes, ten for none): the sums of the
 /// surprises after each reveal, on average over the even and over the odd ones of `chains` runs. The same runs for all `boards`.
 pub fn backup(net: &Net, boards: &[(u64, u8, u8, [u8; 4])], seed: u64, chains: usize, width: usize, pace: f32, reveals: usize) -> Vec<[Vec<f64>; 2]> {

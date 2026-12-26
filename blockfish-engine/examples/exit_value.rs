@@ -4,6 +4,7 @@
 //! CLEAN=1 takes the luck of every reveal out of the training targets.
 //! exit_value log OUT NET width locks_per_thread seed   (CLEAN=1 takes the luck off)
 //! exit_value rejected OUT NET width locks_per_thread seed reveals [own]   (boards that a search turns down too; `aim` with MEAN=0)
+//! exit_value pilot NET BASE_WIDTH:CHANCE EYE:FUTURES:LOCKS FAN:GAP:SURE locks FROM-TO   (tries its best locks out in a few short playouts without luck)
 //! exit_value backup NET width seed chains reveals < BOARDS   (what `rejected` would teach about boards: two columns that name the question, cells in two halves, Hold, bag, columns of four holes)
 //! KIND=.. exit_value fit OUT START lambda rate epochs NET=LOG..   (NET made the LOG; its last twentieth is held out)
 //! exit_value aim START lambda NET=LOG..   (writes LOG.aim: what a second part on top of the tables of START should say)
@@ -69,6 +70,26 @@ fn main() {
         let bytes = unsafe { std::slice::from_raw_parts(recs.as_ptr() as *const u8, std::mem::size_of_val(&recs[..])) };
         std::fs::write(&a[1], bytes).unwrap();
         println!("{} boards in {:.0}s", recs.len(), start.elapsed().as_secs_f64());
+        return;
+    }
+    if a[0] == "pilot" {
+        let net = &Net::open(&a[1]);
+        let f = |i: usize| -> Vec<f64> { a[i].split(':').map(|x| x.parse().unwrap()).collect() };
+        let (b, r, c) = (f(2), f(3), f(4));
+        let x = limit::Pilot { base: (b[0] as usize, b[1] as usize), eye: r[0] as usize, most: r[1] as usize, locks: r[2] as usize, fan: c[0] as usize, gap: c[1] as f32, sure: c[2] };
+        let (next, count) = (&AtomicU32::new(0), n(5) as usize);
+        let (from, to) = a[6].split_once('-').map(|(a, b)| (a.parse::<u64>().unwrap(), b.parse::<u64>().unwrap())).unwrap();
+        std::thread::scope(|s| for _ in 0..THREADS {
+            s.spawn({ let a = &a; move || loop {
+                let seed = from + next.fetch_add(1, Relaxed) as u64;
+                if seed > to {
+                    break;
+                }
+                let clock = Instant::now();
+                let (y, won) = limit::pilot(net, seed, &x, count);
+                println!("{} {} {},{seed},{},{},{},{},{},{won:.3},{:.1}", a[2], a[3], a[4], y[0], y[1], y[2], y[3], y[4], clock.elapsed().as_secs_f64())
+            } });
+        });
         return;
     }
     if a[0] == "backup" {
