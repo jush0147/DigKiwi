@@ -1,0 +1,19 @@
+slot_certificates comparison.csv 1842 changed 12 columns {'geometric_queries': 12}
+indices [173, 284, 350, 830, 833, 847, 870, 923, 1008, 1172, 1335, 1755]
+double_return points.csv 1842 changed 21 columns {'all': 13, 'split': 9, 'paired': 10, 'no_block': 13, 'no_cover': 13, 'no_double': 13, 'no_mid': 14, 'no_zero': 9, 'oracle': 13, 'early_r': 13, 'early_s': 13, 'both': 13, 'fix_c': 13, 'blind_b': 12, 'blind_bc': 10}
+indices [115, 284, 350, 404, 503, 554, 764, 779, 799, 830, 870, 924, 1008, 1092, 1125, 1148, 1205, 1500, 1576, 1601, 1810]
+double_return bounds.csv 1842 changed 24 columns {'lo_all': 10, 'lo_split': 8, 'lo_paired': 5, 'lo_no_block': 10, 'lo_no_cover': 10, 'lo_no_double': 10, 'lo_no_mid': 11, 'lo_no_zero': 7, 'lo_oracle': 10, 'lo_early_r': 10, 'lo_early_s': 10, 'lo_both': 10, 'lo_fix_c': 10, 'lo_blind_b': 11, 'lo_blind_bc': 10, 'hi_all': 10, 'hi_split': 8, 'hi_paired': 7, 'hi_no_block': 10, 'hi_no_cover': 10, 'hi_no_double': 10, 'hi_no_mid': 12, 'hi_no_zero': 10, 'hi_oracle': 10, 'hi_early_r': 10, 'hi_early_s': 10, 'hi_both': 10, 'hi_fix_c': 11, 'hi_blind_b': 9, 'hi_blind_bc': 13}
+indices [115, 241, 284, 350, 404, 554, 764, 779, 799, 830, 870, 907, 924, 1008, 1092, 1125, 1148, 1205, 1436, 1500, 1576, 1601, 1810, 1814]
+second_hole points.csv 1842 changed 30 columns {'X': 13, 'Y': 24, 'YatX': 25, 'XatY': 13, 'now': 17, 'blind': 24, 'gap': 2}
+indices [33, 96, 284, 350, 404, 476, 533, 539, 554, 764, 765, 779, 799, 830, 847, 870, 906, 924, 1008, 1105, 1125, 1148, 1205, 1312, 1327, 1334, 1438, 1500, 1608, 1640]
+X gain from 0 [350, 404, 830, 870]
+Y gain from 0 [350, 404, 830, 870]
+blind gain from 0 [350, 404, 830, 870]
+now gain from 0 [350, 404, 830, 870]
+second_hole triggers.csv 15757 changed 20 columns {'X': 11, 'Y': 18, 'YatX': 18, 'XatY': 11, 'now': 16, 'blind': 19}
+indices [3714, 3738, 5924, 5930, 6170, 6691, 6694, 9182, 9471, 10457, 11064, 11693, 12151, 13563, 13569, 13573, 13575, 13577, 13578, 13579]
+second_hole choice.csv 406 changed 3 columns {'Y': 3, 'YatX': 3}
+indices [238, 277, 348]
+first response score changes 34 [16, 33, 96, 350, 404, 476, 533, 539, 637, 764, 765, 779, 799, 830, 847, 870, 906, 924, 1008, 1105, 1125, 1148, 1205, 1297, 1303, 1312, 1327, 1334, 1500, 1601, 1608, 1640, 1672, 1814]
+cross-check 1842 Counter({'bounds': 420660, 'positive': 303688, 'open': 245529})
+recovered (2 / 3) 94.79674956898049 99.67436046713031
