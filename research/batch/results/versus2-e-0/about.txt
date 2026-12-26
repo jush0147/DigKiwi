@@ -1,0 +1,8 @@
+commit 48ed0a437f948857bad49b10b9af5678eda192eb
+build cargo build --locked --release -p blockfish --features exit-study --example versus
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for s in 8700000 8700001 8700002 8700003; do timeout 9900 $BIN/versus small.bin+dense.bin 16 8 64:32 $s 290 > one-$s.csv & done; wait; cat one-*.csv > "$OUT/versus.csv"; wc -l "$OUT/versus.csv"
+seconds 1421
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+CPU(s) scaling MHz:                      125%
