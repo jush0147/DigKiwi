@@ -1,0 +1,8 @@
+commit 402c3773a945e31306539021caa0c53d9c399b55
+build cargo build --locked --release -p blockfish --features exit-study --example limit
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 8320000 8321999 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 "$BIN/limit" $N trial 16:0 0:24 6:0.8 500 < $x > "$OUT/p16-$x.csv" & done; wait; seq 8322000 8323999 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 "$BIN/limit" $N trial 64:0 0:24 6:0.8 500 < $x > "$OUT/p64-$x.csv" & done; wait; seq 8324000 8325199 > todo; rm -f s.??; split -n r/4 todo s.; for x in s.??; do timeout 9900 "$BIN/limit" $N trial 256:48 0:24 6:0.8 500 < $x > "$OUT/p256-$x.csv" & done; wait; 
+seconds 4297
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6973P-C
+CPU(s) scaling MHz:                      138%
