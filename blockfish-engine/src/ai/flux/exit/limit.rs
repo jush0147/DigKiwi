@@ -1651,6 +1651,48 @@ pub fn headroom(net: &std::sync::Arc<Net>, x: &Trial2, seed: u64, every: u64, bo
         race.lock(&own)
     }
 }
+/// A check of `headroom` with room that is there for sure: the walk and the word are those of a weaker player, V2 Wide of `worlds` times twelve
+/// futures without a net, and everything after the first lock is unchanged. Emits also the lock V2 Wide with the net would take, which the weaker
+/// player's list may lack: its place in the list (one past the end if absent) and its cost in all futures, empty if it is the walker's own.
+pub fn headroom_check(net: &std::sync::Arc<Net>, x: &Trial2, worlds: usize, seed: u64, every: u64, boards: u64, mut emit: impl FnMut(u64, Vec<(f64, Vec<f64>)>, usize, Vec<f64>)) {
+    let (mut race, mut e) = (Race::new(seed), Elder::new(net, x));
+    let mut weak = crate::decision::Engine::new(crate::decision::Strategy::WideV2).unwrap();
+    weak.set_knobs(crate::ai::kite::Knobs { worlds, refine: 0, ..Default::default() });
+    let mut strong = std::mem::replace(&mut e.root, weak);
+    let (mut t, mut n) = (0, 0);
+    while n < boards {
+        t += 1;
+        if e.root.decide(&race.observe(), None).is_err() || e.root.ranked().is_empty() {
+            race.reset();
+            continue;
+        }
+        let own = race.result(&e.p.geom, e.root.ranked()[0]);
+        if t > 60 && t % every == 0 && strong.decide(&race.observe(), None).is_ok() && !strong.ranked().is_empty() {
+            let key = |r: &Root| (r.cap, r.hand, r.dig);
+            let (best, salt) = (race.result(&e.p.geom, strong.ranked()[0]), (seed ^ t << 40).wrapping_mul(0xd1342543de82ef95));
+            let mut list = e.tried(net, &race, salt);
+            let at = list.iter().position(|y| key(&y.0) == key(&best)).unwrap_or(list.len());
+            let mut cost = vec![];
+            if at > 0 {
+                cost = list.get(at).map_or(vec![], |y| y.2.clone());
+                // Every future counts here, also for a lock that `tried` gave up; the walker's own is played if nothing was tried.
+                for f in 0..x.most as u64 {
+                    let s = !(salt ^ f).wrapping_mul(0x9fb21c651e98df25);
+                    if cost.len() == f as usize {
+                        cost.push(e.play(&race, &best, net, s))
+                    }
+                    if list[0].2.len() == f as usize {
+                        let c = e.play(&race, &list[0].0.clone(), net, s);
+                        list[0].2.push(c)
+                    }
+                }
+            }
+            emit(t, list.into_iter().map(|x| (x.1, x.2)).collect(), at, cost);
+            n += 1
+        }
+        race.lock(&own)
+    }
+}
 impl Elder {
     const PACE: f32 = 0.535;
     pub fn new(net: &std::sync::Arc<Net>, x: &Trial2) -> Self {
