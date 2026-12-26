@@ -1617,6 +1617,21 @@ pub struct Elder {
     /// Playouts, first locks other than V2 Wide's own, and decisions so far.
     pub count: [u64; 3],
 }
+/// The locks of a player of our own against V2 Wide's, as `Elder::versus` does for a recorded game: a check with a gap that is known.
+pub fn versus_walk(net: &std::sync::Arc<Net>, x: &Trial2, base: (usize, usize), seed: u64, locks: u64, mut emit: impl FnMut(u64, Option<[f64; 6]>)) {
+    let (mut race, mut p) = (Race::new(seed), Planner::new(base.0, base.1));
+    p.plain = base.1 == 0;
+    for t in 0..locks {
+        let Some((_, a, _)) = race.plan(&mut p, net, Elder::PACE) else {
+            race.reset();
+            continue;
+        };
+        if t >= 40 {
+            emit(t, Elder::new(net, x).versus(net, &race.observe(), a.cap, a.dig, (seed ^ t << 40).wrapping_mul(0xd1342543de82ef95)))
+        }
+        race.lock(&a)
+    }
+}
 impl Elder {
     const PACE: f32 = 0.535;
     pub fn new(net: &std::sync::Arc<Net>, x: &Trial2) -> Self {
@@ -1650,16 +1665,17 @@ impl Elder {
     }
     /// Another player's lock in a real game, known by the ordinary board it left and whether it dug, against V2 Wide's own. None when the
     /// board cannot be read. Otherwise whether they agree, how much worse V2 Wide says the other is beforehand (NAN if it never scored it),
-    /// and, where they differ, how many rows more it really costs when V2 Wide plays on in `most` fresh futures, with the error of that mean.
+    /// and, where they differ, how many rows more it really costs when V2 Wide plays on in `most` fresh futures, with the error of that mean
+    /// and the means of the two halves of the futures.
     /// The futures come from `salt`, never from the game.
-    pub fn versus(&mut self, net: &Net, o: &crate::decision::Observation, cap: u64, dig: bool, salt: u64) -> Option<[f64; 4]> {
+    pub fn versus(&mut self, net: &Net, o: &crate::decision::Observation, cap: u64, dig: bool, salt: u64) -> Option<[f64; 6]> {
         let race = Race::read(o)?;
         self.root.decide(o, None).ok()?;
         let all: Vec<(Root, f64)> = self.root.ranked().iter().zip(self.root.said()).map(|(m, v)| (race.result(&self.p.geom, *m), *v)).collect();
         let own = *all.first()?;
         let is = |r: &Root| (r.cap, r.dig) == (cap, dig);
         if is(&own.0) {
-            return Some([1., 0., 0., 0.]);
+            return Some([1., 0., 0., 0., 0., 0.]);
         }
         let said = all.iter().filter(|x| is(&x.0)).map(|x| x.1 - own.1).fold(f64::NAN, f64::min);
         // The lock itself, from every one the geometry allows: V2 Wide drops some before it scores them.
@@ -1673,7 +1689,9 @@ impl Elder {
         }).collect();
         let n = d.len() as f64;
         let m = d.iter().sum::<f64>() / n;
-        Some([0., said, m, (d.iter().map(|x| (x - m).powi(2)).sum::<f64>() / n / (n - 1.)).sqrt()])
+        let half = |x: &[f64]| x.iter().sum::<f64>() / x.len() as f64;
+        let (a, b) = d.split_at(d.len() / 2);
+        Some([0., said, m, (d.iter().map(|x| (x - m).powi(2)).sum::<f64>() / n / (n - 1.)).sqrt(), half(a), half(b)])
     }
     /// The first lock in a real game, from what a player may see: the futures are numbered by the board and the queue. None leaves the
     /// lock to V2 Wide, as when the board does not fit six rows.
