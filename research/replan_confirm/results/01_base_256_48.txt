@@ -1,0 +1,12 @@
+>>> base_256_48 seed=20261230 locks=5000
+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/small.bin+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/dense.bin width 256 chance 48 rows/lock 0.53300 se 0.00176 pieces/100 187.62 se 0.62 resets 0 secs 107
+>>> base_256_48 seed=20261231 locks=5000
+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/small.bin+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/dense.bin width 256 chance 48 rows/lock 0.53340 se 0.00100 pieces/100 187.48 se 0.35 resets 0 secs 105
+>>> base_256_48 seed=20261232 locks=5000
+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/small.bin+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/dense.bin width 256 chance 48 rows/lock 0.53020 se 0.00121 pieces/100 188.61 se 0.43 resets 0 secs 108
+>>> base_256_48 seed=20261233 locks=5000
+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/small.bin+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/dense.bin width 256 chance 48 rows/lock 0.53495 se 0.00212 pieces/100 186.93 se 0.74 resets 0 secs 110
+>>> base_256_48 seed=20261234 locks=5000
+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/small.bin+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/dense.bin width 256 chance 48 rows/lock 0.53170 se 0.00142 pieces/100 188.08 se 0.50 resets 0 secs 111
+>>> base_256_48 seed=20261235 locks=5000
+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/small.bin+/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9f05c4e3-20a5-4780-9259-2786cf1537c3/scratch/arena_nets/dense.bin width 256 chance 48 rows/lock 0.52995 se 0.00171 pieces/100 188.70 se 0.61 resets 0 secs 107
