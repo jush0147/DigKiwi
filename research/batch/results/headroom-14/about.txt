@@ -1,0 +1,8 @@
+commit 9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6
+build cargo build --locked --release -p blockfish --features exit-study --example headroom
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; for s in 1039299942742 142854122866 726529014628 591302770665; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > "$OUT/headroom.csv"; wc -l "$OUT/headroom.csv"
+seconds 9900
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      131%

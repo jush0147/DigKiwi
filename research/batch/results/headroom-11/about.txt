@@ -1,0 +1,7 @@
+commit 9eb1f64ff7015cb6f0ca0987cebc25e75b1ed1f6
+build cargo build --locked --release -p blockfish --features exit-study --example headroom
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; for s in 346262097798 162192174382 880806283845 76523064866; do timeout 9900 $BIN/headroom small.bin+dense.bin $s 12 100000 48 8 > one-$s.csv & done; wait; cat one-*.csv > "$OUT/headroom.csv"; wc -l "$OUT/headroom.csv"
+seconds 9900
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
