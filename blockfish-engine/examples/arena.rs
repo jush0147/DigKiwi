@@ -9,6 +9,7 @@
 //! Constants written as 0 stay 0, so that parts can be left out.
 //! arena duel-judges NET SEED LOCKS [NET2@]WIDTH:CHANCE..   What other searches say about the same duels.
 //! arena duel-calm NET SEED LOCKS FUTURES MORE   The same duels played on without luck.
+//! arena strong NET SEED WIDTH:CHANCE FUTURES DUELS WIDTH:CHANCE..   Duels of a stronger player, played on by itself.
 //! arena duel-ends NET SEED   Every last board behind the two choices of the same duels.
 //! arena errors NET SEED BOARDS FUTURES LOCKS NAME..   How wrong the network and formulas are, four threads. See `arena::errors`.
 //! arena swaps NET SEED SWAPS FUTURES LOCKS   With MEND=FILE. See `arena::swaps`.
@@ -175,6 +176,16 @@ fn main() {
         let (seed, most, futures, locks) = (n(2) as u64, n(3), n(4), n(5));
         std::thread::scope(|s| for k in 0..4 {
             s.spawn(move || arena::duel_calm(net, (seed << 8 | k).wrapping_mul(0xd1342543de82ef95), most, &|t| only.is_empty() || only.contains(&(k as usize, t)), futures, locks, |t, d| println!("{k},{t},{}", d.iter().map(|x| format!("{x:.4}")).collect::<Vec<_>>().join(","))));
+        });
+        return;
+    }
+    if a[0] == "strong" {
+        let net = &Net::open(&a[1]);
+        let two = |x: &str| x.split_once(':').map(|(w, c)| (w.parse::<usize>().unwrap(), c.parse::<usize>().unwrap())).unwrap();
+        let (seed, base, futures, most) = (a[2].parse::<u64>().unwrap(), two(&a[3]), a[4].parse::<usize>().unwrap(), a[5].parse::<usize>().unwrap());
+        let judges: &Vec<(usize, usize)> = &a[6..].iter().map(|x| two(x)).collect();
+        std::thread::scope(|s| for k in 0..4 {
+            s.spawn(move || arena::strong(net, base, judges, (seed << 8 | k).wrapping_mul(0xd1342543de82ef95), futures, most, |t, d| println!("{k},{t},{}", d.iter().map(|x| format!("{x:.4}")).collect::<Vec<_>>().join(","))));
         });
         return;
     }

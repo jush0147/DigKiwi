@@ -392,6 +392,89 @@ pub fn duel_calm(net: &Net, seed: u64, most: usize, only: &dyn Fn(usize) -> bool
         race.lock(&a)
     }
 }
+/// Where `strong` reads a playout: after so many more locks.
+pub const READ: [usize; 9] = [0, 1, 2, 3, 4, 6, 8, 12, 16];
+/// Duels of a stronger player, `base` = (width, chance), who also plays both of them on. Its first two choices, wherever they are
+/// less than a row apart, every third lock, in the same `futures`, the luck of the reveals taken off. Emits the lock, then how much more
+/// the second costs than the first: said by the player, by every other search, by eight short playouts of width 16 (0 to 3 more
+/// locks, two halves), and by its own playouts at every `READ`, two halves, last the plain outcomes with their luck, two halves.
+pub fn strong(net: &Net, base: (usize, usize), judges: &[(usize, usize)], seed: u64, futures: usize, most: usize, mut emit: impl FnMut(usize, &[f64])) {
+    const PACE: f32 = 0.53;
+    let (mut race, mut p, mut t, mut done) = (Race::new(seed), Planner::new(base.0, base.1), 0, 0);
+    let mut others: Vec<Planner> = judges.iter().map(|&(w, c)| Planner::new(w, c)).collect();
+    let mut calm = super::limit::Calm::new(16, PACE);
+    let last = READ[READ.len() - 1];
+    while done < most {
+        t += 1;
+        let Some((_, a, _)) = race.plan(&mut p, net, PACE) else {
+            race.reset();
+            continue;
+        };
+        if t > 60 && t % 3 == 0 {
+            let of = |p: &Planner, m| *p.roots.iter().find(|y| y.mv == m).unwrap();
+            let same = |x: &super::Root, y: &super::Root| (x.cap, x.hand, x.dig) == (y.cap, y.hand, y.dig);
+            let first = p.ranked[0].0;
+            let next = p.ranked.iter().map(|r| (r.0, of(&p, r.1))).find(|r| !same(&r.1, &a));
+            if let Some((_, b)) = next.filter(|y| y.0 - first < 1.) {
+                let mut d = vec![(next.unwrap().0 - first) as f64];
+                for q in &mut others {
+                    race.plan(q, net, PACE);
+                    let word = |r: &super::Root| q.ranked.iter().find(|x| same(&of(q, x.1), r)).map_or(f64::NAN, |x| x.0 as f64);
+                    d.push(word(&b) - word(&a))
+                }
+                let mut short = [[0.; 4]; 2];
+                for f in 0..8 {
+                    let s = (!seed ^ (t as u64) << 24 ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
+                    let mut out = [[0.; 4]; 2];
+                    calm.run(&race, &a, net, s, &mut out[0]);
+                    calm.run(&race, &b, net, s, &mut out[1]);
+                    (0..4).for_each(|j| short[f % 2][j] += (out[1][j] - out[0][j]) / 4.)
+                }
+                d.extend(short.concat());
+                let (mut long, mut raw) = ([[0.; READ.len()]; 2], [0.; 2]);
+                for f in 0..futures {
+                    let s = (seed ^ (t as u64) << 24 ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
+                    for (sign, r) in [(-1., &a), (1., &b)] {
+                        let sign = sign / (futures / 2) as f64;
+                        let mut sim = Race { rng: s, hole_rng: Some(!s), ..race.clone() };
+                        let mut dice = Race::new(s ^ 0x5851f42d4c957f2d);
+                        let (mut paid, mut won, mut r) = (0., 0., *r);
+                        let mut j = 0;
+                        for i in 0..=last {
+                            paid -= r.dig as u8 as f64;
+                            let known = sim.holes.len() - r.dig as usize;
+                            sim.lock(&r);
+                            won += calm.luck(&sim, known, net, &mut dice);
+                            let (cost, go) = sim.plan(&mut p, net, PACE).map_or((20., None), |x| (x.0 as f64, Some(x.1)));
+                            if READ[j] == i {
+                                long[f % 2][j] += sign * (paid + won + cost);
+                                j += 1
+                            }
+                            if i == last {
+                                raw[f % 2] += sign * (paid + cost)
+                            }
+                            match go {
+                                Some(x) => r = x,
+                                None => {
+                                    (j..READ.len()).for_each(|j| long[f % 2][j] += sign * (paid + won + cost));
+                                    if i < last {
+                                        raw[f % 2] += sign * (paid + cost)
+                                    }
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                d.extend(long.concat());
+                d.extend(raw);
+                emit(t, &d);
+                done += 1
+            }
+        }
+        race.lock(&a)
+    }
+}
 /// Every last board of the plans that begin with the first or the second choice of the same duels as `duels`: the lock, whether it
 /// belongs to the first choice, the cost said, then cells in two halves, Hold, bag and columns of the next holes.
 pub fn duel_ends(net: &Net, seed: u64, mut emit: impl FnMut(usize, &[f64])) {

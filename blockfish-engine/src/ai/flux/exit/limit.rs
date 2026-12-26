@@ -999,7 +999,7 @@ impl Calm {
     }
     /// Rows won by luck in the reveal that made `race`, which showed `known` holes before it: what the last piece was worth more
     /// than the usual one, and the new garbage more than other garbage. Zero on average, however wrong the network is.
-    fn luck(&mut self, race: &Race, known: usize, net: &Net, dice: &mut Race) -> f64 {
+    pub(super) fn luck(&mut self, race: &Race, known: usize, net: &Net, dice: &mut Race) -> f64 {
         let last = race.q[6];
         let bag = if race.bag == 127 { 0 } else { race.bag } | 1 << last;
         self.eye.look(net, &self.k, 0, race.cap, &race.q[..6], bag, &race.holes, false);
