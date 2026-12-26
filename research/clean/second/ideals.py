@@ -9,7 +9,7 @@ def ideals(n):
     for s in order:                                      # add s to every closed set that already holds all it covers
         need = down[s] & ~(1 << s); F |= {f | 1 << s for f in F if f & need == need}
     return c, down, F
-for n in range(1, int(sys.argv[1]) + 1):
+for n in range(1, (int(sys.argv[1]) if __name__ == "__main__" else 0) + 1):
     c, down, F = ideals(n); w = max((bin(f).count('1') and sum(1 for s in range(1 << n) if f >> s & 1 and not any(f >> t & 1 and t != s and down[t] >> s & 1 for t in range(1 << n)))) for f in F) if n < 7 else '-'
     print(n, 'locks: closed sets not empty', len(F) - 1, 'most maximal schedules', w, end='')
     if n == 5:

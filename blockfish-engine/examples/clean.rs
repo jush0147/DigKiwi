@@ -1,5 +1,5 @@
 //! clean NET TIMES < lines     What V2 Wide with 12 x TIMES futures says beforehand about its own lock and about the one it was made to play.
-//! A line is: name, the ordinary board after its own lock, the one after the other, then the observation as JSON, with tabs between.
+//! A line is: name, the ordinary board after its own lock, the one after the other, then the observation as JSON, and 1 if both locks dig, with tabs between.
 use blockfish::{ai::{exit::{said_of, Net, Planner}, kite}, decision::{Engine, Observation, Strategy}};
 use std::io::BufRead;
 
@@ -14,7 +14,7 @@ fn main() {
     for l in std::io::stdin().lock().lines().map(|x| x.unwrap()) {
         let v: Vec<&str> = l.split('\t').collect();
         let o: Observation = serde_json::from_str(v[3]).unwrap();
-        match said_of(&mut e, &p, &o, &[v[1].parse().unwrap(), v[2].parse().unwrap()]) {
+        match said_of(&mut e, &p, &o, &[v[1].parse().unwrap(), v[2].parse().unwrap()], v.get(4) == Some(&"1")) {
             Some(x) => println!("{},{}", v[0], x.iter().map(|x| format!("{x:.4}")).collect::<Vec<_>>().join(",")),
             None => println!("{},,,", v[0]),
         }

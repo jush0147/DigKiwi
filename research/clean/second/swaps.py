@@ -5,5 +5,6 @@ for n, x in (('pieces', [int(r['sub']) - int(r['wide']) for r in R]), ('rows by 
 for f in sys.argv[2:]:
     Q = [l.strip().split(',') for l in open(f)]; bad = lambda v: v in ('', 'NaN'); gap = np.array([np.nan if bad(r[1]) or bad(r[2]) else float(r[2]) - float(r[1]) for r in Q])
     d = np.array([-int(G[r[0]]['d12']) for r in Q]); p = np.array([int(G[r[0]]['sub']) - int(G[r[0]]['wide']) for r in Q]); print(f.split('/')[-1], len(Q), 'swaps, its own lock is the best it knows in', sum(r[1] == r[3] and not bad(r[1]) for r in Q))
-    for n, k in (('one of the two not scored', np.isnan(gap)), ('worse by .7 or more', gap >= .7), ('.3 to .7', (gap < .7) & (gap >= .3)), ('less than .3', gap < .3)):
+    for n, k in (('dropped early, no score', np.isnan(gap)), ('worse by .7 or more', gap >= .7), ('.3 to .7', (gap < .7) & (gap >= .3)), ('less than .3', gap < .3)):
+        if not k.sum(): continue
         ci = lambda x: '%+.2f [%+.2f, %+.2f]' % (x[k].mean(), *np.percentile(x[k][rng.integers(0, k.sum(), (10000, k.sum()))].mean(1), [2.5, 97.5])); print(f'  {n:26} {k.sum():3} lost {ci(d)} rows in 12 locks, {ci(p)} pieces')
