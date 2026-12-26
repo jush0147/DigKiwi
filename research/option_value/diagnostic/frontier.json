@@ -1,0 +1,32 @@
+{
+  "historical": {
+    "cases": 213,
+    "strict": 4568,
+    "strict_beats": 39,
+    "fixed": 4434,
+    "acquired": 868,
+    "spent": 2136,
+    "matched": 3166,
+    "best_match": 3355,
+    "best_beats": 31,
+    "local_beats": 25,
+    "local_ties": 26,
+    "suboptimal": 49,
+    "no_chance": 128
+  },
+  "reused": {
+    "cases": 47,
+    "strict": 985,
+    "strict_beats": 6,
+    "fixed": 964,
+    "acquired": 173,
+    "spent": 469,
+    "matched": 668,
+    "best_match": 719,
+    "best_beats": 3,
+    "local_beats": 3,
+    "local_ties": 4,
+    "suboptimal": 7,
+    "no_chance": 28
+  }
+}

@@ -31,7 +31,7 @@ function record(s,o){
     if(s.h.has(n-1))assert.notEqual(b,s.h.get(n-1))
   }
 }
-function run(group,game,s,forced){
+function run(group,game,s,forced,shifted){
   const steps=game.trace
   let last
   for(const [i,[o,keys]] of steps.entries()){
@@ -44,7 +44,13 @@ function run(group,game,s,forced){
     }
     if(!keys){assert.equal(game.status,'no_move');continue}
     assert.ok(keys.length>0&&keys.length<=40)
-    let p=spawn(o.rows,o.current)
+    let p
+    try {p=spawn(o.rows,o.current)}
+    catch(err){
+      if(!shifted)throw err
+      assert.match(err.message,/obstructed spawn/)
+      p=shifted(o,i)
+    }
     for(const [j,k] of keys.entries()){
       assert.ok(k!=='Hold'||!j)
       assert.equal(k==='HD',j===keys.length-1)
@@ -66,6 +72,8 @@ function run(group,game,s,forced){
     assert.equal(game.status==='finish',!game.remaining)
   }
 }
+export {run,stream,report,read,seeds}
+if(process.argv.length===3){
 for(const [i,seed] of seeds.entries()){
   const id=String(i).padStart(2,'0')
   const rows=read(id+'.jsonl.gz').split('\n').map(r=>JSON.parse(r))
@@ -110,3 +118,4 @@ for(const [i,seed] of seeds.entries()){
   assert.equal(histories.size,12)
 }
 console.log(JSON.stringify(report))
+}

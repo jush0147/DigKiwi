@@ -1,0 +1,14 @@
+{
+  "starts": 64,
+  "triggered": 47,
+  "wide": 11769,
+  "actual": 13180,
+  "probe": 27072,
+  "keys": 241817,
+  "commonHoles": 3555,
+  "commonPieces": 6653,
+  "proof_paths": 843,
+  "proof_moves": 8127,
+  "proof_keys": 38358,
+  "forward_prefixes": 1421
+}

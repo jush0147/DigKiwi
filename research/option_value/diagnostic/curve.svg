@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="530" viewBox="0 0 920 530" role="img" aria-labelledby="title desc">
+<title id="title">The short-term lead disappears after the seventh dig</title>
+<desc id="desc">Replaying a winning suffix instead of handing control back to Wide after move three gains 0.63 digs by ten and loses 1.21 by twenty-four.</desc>
+<rect width="920" height="530" rx="16" fill="#f6f8fa"/>
+<g font-family="Arial,sans-serif" fill="#172d40">
+<text x="36" y="43" font-size="24" font-weight="bold">Where the lead disappears</text>
+<text x="36" y="72" font-size="16">Extra garbage rows dug by following a certificate after the same matched third move</text>
+<g font-size="14">
+<path d="M88 114H844" stroke="#d5e0e7"/><text x="72" y="119" text-anchor="end">+1.0</text>
+<path d="M88 182.0H844" stroke="#d5e0e7"/><text x="72" y="187.0" text-anchor="end">+0.5</text>
+<path d="M88 250H844" stroke="#607788"/><text x="72" y="255" text-anchor="end">+0.0</text>
+<path d="M88 318.0H844" stroke="#d5e0e7"/><text x="72" y="323.0" text-anchor="end">-0.5</text>
+<path d="M88 386H844" stroke="#d5e0e7"/><text x="72" y="391" text-anchor="end">-1.0</text>
+<path d="M88 454.0H844" stroke="#d5e0e7"/><text x="72" y="459.0" text-anchor="end">-1.5</text>
+<text x="88" y="479" text-anchor="middle">3</text>
+<text x="196" y="479" text-anchor="middle">6</text>
+<text x="268" y="479" text-anchor="middle">8</text>
+<text x="340" y="479" text-anchor="middle">10</text>
+<text x="412" y="479" text-anchor="middle">12</text>
+<text x="484" y="479" text-anchor="middle">14</text>
+<text x="556" y="479" text-anchor="middle">16</text>
+<text x="628" y="479" text-anchor="middle">18</text>
+<text x="700" y="479" text-anchor="middle">20</text>
+<text x="772" y="479" text-anchor="middle">22</text>
+<text x="844" y="479" text-anchor="middle">24</text>
+<polygon points="88,250.00 124,246.38 160,238.18 196,226.85 232,207.56 268,171.15 304,170.18 340,149.69 376,178.38 412,203.46 448,228.78 484,255.30 520,279.66 556,301.84 592,323.30 628,340.66 664,356.10 700,368.40 736,375.15 772,376.84 808,381.17 844,382.87 844,447.01 808,443.63 772,438.09 736,433.02 700,426.99 664,409.87 628,389.13 592,368.40 556,342.84 520,312.70 484,285.93 448,256.51 412,230.47 376,205.63 340,179.35 304,200.81 268,196.23 232,227.57 196,245.66 160,258.68 124,265.43 88,250.00" fill="#3087bc" opacity=".18"/>
+<polyline points="88,250.00 124,255.79 160,249.04 196,236.74 232,217.93 268,183.93 304,186.10 340,164.88 376,192.37 412,217.21 448,242.77 484,270.26 520,295.57 556,321.38 592,344.77 628,364.06 664,382.38 700,396.85 736,403.60 772,406.98 808,411.80 844,414.45" stroke="#0a5182" stroke-width="3" fill="none"/>
+<circle cx="340" cy="164.87943262411346" r="5" fill="#0a5182"/><text x="354" y="148.87943262411346" font-size="18" font-weight="bold" text-anchor="start">+0.63</text>
+<circle cx="556" cy="321.3758865248227" r="5" fill="#0a5182"/><text x="570" y="305.3758865248227" font-size="18" font-weight="bold" text-anchor="start">-0.52</text>
+<circle cx="844" cy="414.45390070921985" r="5" fill="#0a5182"/><text x="828" y="398.45390070921985" font-size="18" font-weight="bold" text-anchor="end">-1.21</text>
+<text x="466" y="510" text-anchor="middle" font-size="14">Locks since the selected position  ·  47 games × 12 paired probes  ·  Pointwise 95% game bootstrap</text>
+</g></g></svg>

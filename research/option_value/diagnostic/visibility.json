@@ -1,0 +1,30 @@
+{
+  "root_known": {
+    "n": 308,
+    "games": 43,
+    "force_min7plus": 105,
+    "wide_min7plus": 2,
+    "must_lose": 114
+  },
+  "root_hidden": {
+    "n": 25,
+    "games": 4,
+    "force_min7plus": 10,
+    "wide_min7plus": 0,
+    "must_lose": 9
+  },
+  "third_known": {
+    "n": 322,
+    "games": 45,
+    "force_min7plus": 110,
+    "wide_min7plus": 2,
+    "must_lose": 116
+  },
+  "third_hidden": {
+    "n": 11,
+    "games": 2,
+    "force_min7plus": 5,
+    "wide_min7plus": 0,
+    "must_lose": 7
+  }
+}

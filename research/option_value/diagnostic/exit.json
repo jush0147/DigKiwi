@@ -1,0 +1,52 @@
+{
+  "feasible": 333,
+  "games": 47,
+  "wide": {
+    "7": {
+      "total": 4030,
+      "censored": 0
+    },
+    "8": {
+      "total": 4827,
+      "censored": 0
+    },
+    "9": {
+      "total": 5485,
+      "censored": 1
+    },
+    "10": {
+      "total": 6086,
+      "censored": 2
+    },
+    "available": 333,
+    "at_least_7": 2,
+    "lower": 579
+  },
+  "force": {
+    "7": {
+      "total": 3200,
+      "censored": 0
+    },
+    "8": {
+      "total": 5758,
+      "censored": 26
+    },
+    "9": {
+      "total": 6547,
+      "censored": 40
+    },
+    "10": {
+      "total": 7129,
+      "censored": 76
+    },
+    "available": 333,
+    "at_least_7": 115,
+    "lower": 1559
+  },
+  "wide8_observed": 333,
+  "force_first7": 3200,
+  "wide_first7": 4030,
+  "wide_actual8": 4827,
+  "force_lower8": 4759,
+  "must_be_later": 123
+}
