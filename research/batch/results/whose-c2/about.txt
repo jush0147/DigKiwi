@@ -1,0 +1,7 @@
+commit 9f7e319d9662469903a65d29a264be2009df0923
+build cargo build --locked --release -p blockfish --features exit-study --example limit
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; T0=$(date +%s); seq 8500120 8500179 > todo; split -n r/4 todo c.; for x in c.??; do timeout 9800 "$BIN/limit" $N slips 64:0:wide 25 8:16:12 6:0.8 < $x > "$OUT/$x" 2> "walk.$x" & done; wait; cat "$OUT"/c.?? > "$OUT/c.csv"; rm "$OUT"/c.??; cat walk.c.?? > "$OUT/walk.txt"; echo c $(( $(date +%s) - T0 )) > "$OUT/clock.txt"
+seconds 4359
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
