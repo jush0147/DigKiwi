@@ -1,0 +1,16 @@
+{
+  "games": 312,
+  "eligible": 3803,
+  "possible": 1433,
+  "menus": 345,
+  "first": 213,
+  "beats_global_fixed": 25,
+  "ties_global_fixed": 26,
+  "fixed_A": 2027,
+  "fixed_B": 1981,
+  "matched": 3166,
+  "reverse": 842,
+  "global_fixed": 4434,
+  "gain": 868,
+  "gap": 21
+}

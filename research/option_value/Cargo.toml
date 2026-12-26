@@ -1,0 +1,16 @@
+[workspace]
+
+[package]
+name = "option-host"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "option-host"
+path = "host.rs"
+
+[dependencies]
+blockfish = { path = "../../blockfish-engine", features = ["strata-study", "block-stacker"] }
+block-stacker = { path = "../../block-stacker", features = ["conditional-evaluation"] }
+serde_json = "1"
