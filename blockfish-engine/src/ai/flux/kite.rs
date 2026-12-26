@@ -442,6 +442,7 @@ impl Pilot {
         // piece or a hidden hole. The residual hand stays available.
         let shared = (n - 1).min(if g == rem { n } else { g }).min(horizon);
         let mut first = Vec::new();
+        let mut first_states = [(0u64, 0u8, 0u8); 128];
         let mut prefix = vec![Item {
             cap,
             hand: q[0],
@@ -465,6 +466,16 @@ impl Pilot {
                     depth == shared,
                 );
                 std::mem::swap(&mut prefix, &mut tmp);
+                if depth == 1 {
+                    for item in &prefix {
+                        let mut r = item.roots;
+                        while r != 0 {
+                            let idx = r.trailing_zeros() as usize;
+                            r &= r - 1;
+                            first_states[idx] = (item.cap, item.hand, item.d);
+                        }
+                    }
+                }
             } else {
                 // Fixed 4-bucket round-robin parallel expansion (balances cost-sorted parents;
                 // 100% identical for threads = 1, 3, 4, 8).
@@ -748,6 +759,28 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        if s.hold.is_some()
+            && rem > 12
+            && !has_success
+            && samples > 0
+            && order.len() >= 2
+            && prefix[0].cost != GOAL
+        {
+            self.replan_rerank(
+                &mut order,
+                &first_states,
+                &scores,
+                samples,
+                cap,
+                g,
+                rem,
+                &holes,
+                &q,
+                n,
+                mask,
+                ctx.next_bag_mask.unwrap(),
+            );
+        }
         #[cfg(feature = "slack-study")]
         if matches!(
             self.study,
@@ -853,6 +886,273 @@ impl Pilot {
         }
         None
     }
+    /// Selective exact-p7 2-step closed-loop replanning for V2 Wide (100% legal strict Next-5).
+    /// Triggered only when the regret-credit gap between #1 and #2 first moves is below `margin`
+    /// milli-rows. Evaluates up to `top_k` candidates across every legal next piece `p7` using
+    /// Common Random Numbers (CRN) for `p8..p_h` and hidden holes, parallelized via `spread`.
+    #[allow(clippy::too_many_arguments)]
+    fn replan_rerank(
+        &mut self,
+        order: &mut [((i64, i64), usize)],
+        first_states: &[(u64, u8, u8); 128],
+        scores: &[i64; 128],
+        samples: i64,
+        cap: u64,
+        g: usize,
+        rem: usize,
+        holes: &[u64; 20],
+        q: &[u8; 16],
+        _n: usize,
+        mask: u8,
+        orig_mask: u8,
+    ) {
+        let cfg = KiteReplanCfg::from_env();
+        if cfg.top_k < 2 {
+            return;
+        }
+        let idx0 = order[0].1;
+        let idx1 = order[1].1;
+        let gap_milli = (scores[idx0] - scores[idx1]) / samples;
+        if gap_milli >= cfg.margin {
+            return;
+        }
+        let mut cands: Vec<usize> = Vec::with_capacity(cfg.top_k);
+        for &(_, idx) in order.iter().take(cfg.top_k) {
+            if !cands.is_empty() && (scores[idx0] - scores[idx]) / samples >= cfg.margin {
+                break;
+            }
+            cands.push(idx);
+        }
+        if cands.len() < 2 {
+            return;
+        }
+        // Build exact legal p7 list and Common Random Number (CRN) child worlds per p7.
+        struct P7Plan {
+            q_base: [u8; 16],
+            n_child: usize,
+            mask_child: u8,
+            worlds: Vec<World>,
+        }
+        let mut p7_plans: Vec<P7Plan> = Vec::with_capacity(7);
+        let p7_iter_mask = if orig_mask.count_ones() == 1 {
+            orig_mask
+        } else {
+            mask
+        };
+        let mut b = p7_iter_mask;
+        while b != 0 {
+            let p7 = b.trailing_zeros() as u8;
+            b &= b - 1;
+            let mut qc = [0u8; 16];
+            // q[0]=Hold, q[1]=Cur; after locking candidate r, q_child[0]=r.hand, q_child[1..6]=q[2..7], q_child[6]=p7
+            for i in 1..6 {
+                qc[i] = q[i + 1];
+            }
+            qc[6] = p7;
+            let mut nc = 7usize;
+            let mut mc = if orig_mask.count_ones() == 1 {
+                127u8
+            } else {
+                let rem_m = mask ^ (1 << p7);
+                if rem_m == 0 {
+                    127
+                } else {
+                    rem_m
+                }
+            };
+            if mc.count_ones() == 1 {
+                qc[nc] = mc.trailing_zeros() as u8;
+                nc += 1;
+                mc = 127;
+            }
+            // Deterministic CRN worlds for this p7 (public inputs only, thread-count invariant).
+            let mut rng = 0x9e3779b97f4a7c15u64
+                ^ cap.wrapping_mul(0xbf58476d1ce4e5b9)
+                ^ ((rem as u64) << 16)
+                ^ (p7 as u64);
+            let mut cworlds = Vec::with_capacity(cfg.worlds);
+            for wi in 0..cfg.worlds {
+                let mut roll = || {
+                    rng ^= rng << 13;
+                    rng ^= rng >> 7;
+                    rng ^= rng << 17;
+                    (rng >> 32) as u32
+                };
+                let mut qw = qc;
+                let mut m = mc;
+                for j in nc..=cfg.horizon {
+                    if m == 0 {
+                        m = 127;
+                    }
+                    let mut p = m;
+                    let pick = if j == nc {
+                        wi as u32 % m.count_ones()
+                    } else {
+                        roll() % m.count_ones()
+                    };
+                    for _ in 0..pick {
+                        p &= p - 1;
+                    }
+                    qw[j] = p.trailing_zeros() as u8;
+                    m ^= 1 << qw[j];
+                }
+                let mut hw = *holes;
+                for j in g..20 {
+                    loop {
+                        let x = (roll() % 18 + 1) / 2;
+                        let col = 1u64 << x;
+                        if hw[j - 1] != col {
+                            hw[j] = col;
+                            break;
+                        }
+                    }
+                }
+                cworlds.push(World {
+                    q: qw,
+                    holes: hw,
+                    bag: if m == 0 { 127 } else { m },
+                });
+            }
+            p7_plans.push(P7Plan {
+                q_base: qc,
+                n_child: nc,
+                mask_child: mc,
+                worlds: cworlds,
+            });
+        }
+        // Flatten all (cand_pos, p7_idx) tasks and execute in parallel across all threads via spread.
+        let mut tasks: Vec<(usize, usize)> = Vec::with_capacity(cands.len() * p7_plans.len());
+        for ci in 0..cands.len() {
+            for pi in 0..p7_plans.len() {
+                tasks.push((ci, pi));
+            }
+        }
+        let flux = &self.flux;
+        let results = spread(&mut self.work, &mut self.crew, &tasks, |work, &(ci, pi)| {
+            let (r_cap, r_hand, r_d) = first_states[cands[ci]];
+            let rd = r_d as usize;
+            let rem_c = rem - rd;
+            let g_c = g - rd;
+            let plan = &p7_plans[pi];
+            let mut holes_pref = [0u64; 20];
+            for j in 0..(20 - rd) {
+                holes_pref[j] = holes[j + rd];
+            }
+            let shared_c = (plan.n_child - 1).min(g_c).min(cfg.horizon);
+            work.bag = plan.mask_child;
+            let mut pref = vec![Item {
+                cap: r_cap,
+                hand: r_hand,
+                ..Default::default()
+            }];
+            let mut tmp = Vec::new();
+            let mut dummy_first = Vec::new();
+            for depth in 1..=shared_c {
+                work.layer(
+                    flux,
+                    &pref,
+                    &mut tmp,
+                    &holes_pref,
+                    plan.q_base[depth],
+                    rem_c,
+                    depth,
+                    cfg.w,
+                    &mut dummy_first,
+                    true,
+                    depth == shared_c,
+                );
+                std::mem::swap(&mut pref, &mut tmp);
+                if pref.is_empty() {
+                    break;
+                }
+            }
+            if pref.is_empty() {
+                return (ci, 9000i64 * cfg.worlds as i64);
+            }
+            let mut sum_cost = 0i64;
+            let mut layer = std::mem::take(&mut work.layer);
+            let mut next_l = std::mem::take(&mut work.next);
+            for wld in &plan.worlds {
+                let mut hw = [0u64; 20];
+                for j in 0..(20 - rd) {
+                    hw[j] = wld.holes[j + rd];
+                }
+                work.bag = wld.bag;
+                layer.clear();
+                layer.extend_from_slice(&pref[..pref.len().min(cfg.width)]);
+                for depth in (shared_c + 1)..=cfg.horizon {
+                    work.layer(
+                        flux,
+                        &layer,
+                        &mut next_l,
+                        &hw,
+                        wld.q[depth],
+                        rem_c,
+                        depth,
+                        cfg.width,
+                        &mut dummy_first,
+                        true,
+                        depth == cfg.horizon,
+                    );
+                    if next_l.is_empty() {
+                        layer.clear();
+                        break;
+                    }
+                    std::mem::swap(&mut next_l, &mut layer);
+                }
+                if layer.is_empty() {
+                    sum_cost += 9000;
+                    continue;
+                }
+                if let Some(net) = &flux.net {
+                    layer.truncate(cfg.final_n);
+                    let boards: Vec<_> = layer
+                        .iter()
+                        .map(|x| (x.cap, x.hand, &hw[x.d as usize..x.d as usize + 4]))
+                        .collect();
+                    net.values(&mut work.room, &boards, work.bag, |i, v| {
+                        let x = &mut layer[i];
+                        let fade = ((rem_c - x.d as usize) as f32 / 10.).min(1.);
+                        x.cost += (1000. * fade * v) as i32;
+                    });
+                    layer.sort_unstable_by_key(|x| x.cost);
+                }
+                sum_cost += i64::from(layer[0].cost);
+            }
+            work.layer = layer;
+            work.next = next_l;
+            (ci, sum_cost - 1000i64 * (rd as i64) * (cfg.worlds as i64))
+        });
+        for other in &mut self.crew {
+            self.work.nodes += std::mem::take(&mut other.nodes);
+        }
+        let mut totals = vec![0i64; cands.len()];
+        for (ci, val) in results {
+            totals[ci] += val;
+        }
+        let mut best_ci = 0usize;
+        for ci in 1..totals.len() {
+            if totals[ci] < totals[best_ci] {
+                best_ci = ci;
+            }
+        }
+        if cfg.log {
+            eprintln!(
+                "kite_replan rem={} gap={} cands={} p7s={} flipped={}",
+                rem,
+                gap_milli,
+                cands.len(),
+                p7_plans.len(),
+                best_ci != 0
+            );
+        }
+        if best_ci != 0 {
+            let best_idx = cands[best_ci];
+            if let Some(pos) = order.iter().position(|x| x.1 == best_idx) {
+                order.swap(0, pos);
+            }
+        }
+    }
     fn placement(&self, m: Move, g: usize) -> FastPlace {
         let o = &self.fst.shapes[m.piece as usize].orients[m.rot as usize];
         let y = (m.pos + 10) as i16 / 10 + g as i16 - 1;
@@ -868,6 +1168,33 @@ impl Pilot {
                 Orientation::from_u8(m.rot).unwrap(),
             ),
         }
+    }
+}
+
+#[derive(Clone, Copy)]
+struct KiteReplanCfg {
+    top_k: usize,
+    margin: i64,
+    w: usize,
+    worlds: usize,
+    width: usize,
+    horizon: usize,
+    final_n: usize,
+    log: bool,
+}
+impl KiteReplanCfg {
+    fn from_env() -> Self {
+        static CFG: std::sync::OnceLock<KiteReplanCfg> = std::sync::OnceLock::new();
+        *CFG.get_or_init(|| Self {
+            top_k: std::env::var("KITE_REPLAN").map_or(0, |x| x.parse().unwrap()),
+            margin: std::env::var("KITE_REPLAN_MARGIN").map_or(150, |x| x.parse().unwrap()),
+            w: std::env::var("KITE_REPLAN_W").map_or(128, |x| x.parse().unwrap()),
+            worlds: std::env::var("KITE_REPLAN_WORLDS").map_or(4, |x| x.parse().unwrap()),
+            width: std::env::var("KITE_REPLAN_WIDTH").map_or(96, |x| x.parse().unwrap()),
+            horizon: std::env::var("KITE_REPLAN_H").map_or(10, |x| x.parse().unwrap()),
+            final_n: std::env::var("KITE_REPLAN_FINAL").map_or(32, |x| x.parse().unwrap()),
+            log: std::env::var("KITE_REPLAN_LOG").is_ok(),
+        })
     }
 }
 
