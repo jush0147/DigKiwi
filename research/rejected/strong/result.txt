@@ -1,0 +1,23 @@
+10406 duels in 44751 locks, 0.70 a lock asked
+luck taken off changes the mean difference by +0.0018 [-0.0019, +0.0054]; noise^2 of one future with luck 0.85, without 0.71; truth^2 0.177
+  its own word                       explains 0.774, a said row pays 0.92, other choice 0.000, wins +0.0000 [+0.0000, +0.0000] rows a duel = +0.00 pieces
+  256:48                             explains 0.796, a said row pays 0.93, other choice 0.029, wins +0.0017 [+0.0008, +0.0027] rows a duel = +0.43 pieces
+  256:192                            explains 0.802, a said row pays 0.95, other choice 0.035, wins +0.0021 [+0.0010, +0.0030] rows a duel = +0.52 pieces
+  1024:192                           explains 0.801, a said row pays 0.95, other choice 0.044, wins +0.0022 [+0.0011, +0.0033] rows a duel = +0.56 pieces
+  8 short ones of width 16, 0 more   explains 0.701, a said row pays 0.90, other choice 0.144, wins -0.0054 [-0.0071, -0.0037] rows a duel = -1.36 pieces
+     with its own word as one more   explains 0.723, a said row pays 0.92, other choice 0.135, wins -0.0040 [-0.0057, -0.0023] rows a duel = -1.01 pieces
+  8 short ones of width 16, 1 more   explains 0.773, a said row pays 0.91, other choice 0.184, wins -0.0025 [-0.0045, -0.0006] rows a duel = -0.63 pieces
+     with its own word as one more   explains 0.791, a said row pays 0.93, other choice 0.170, wins -0.0011 [-0.0030, +0.0008] rows a duel = -0.28 pieces
+  8 short ones of width 16, 2 more   explains 0.796, a said row pays 0.88, other choice 0.206, wins -0.0014 [-0.0034, +0.0005] rows a duel = -0.35 pieces
+     with its own word as one more   explains 0.817, a said row pays 0.91, other choice 0.192, wins -0.0003 [-0.0023, +0.0016] rows a duel = -0.06 pieces
+  8 short ones of width 16, 3 more   explains 0.799, a said row pays 0.85, other choice 0.220, wins -0.0017 [-0.0037, +0.0002] rows a duel = -0.43 pieces
+     with its own word as one more   explains 0.822, a said row pays 0.89, other choice 0.205, wins +0.0003 [-0.0015, +0.0022] rows a duel = +0.09 pieces
+  16 of its own, 0 more              explains 0.863, a said row pays 0.97, other choice 0.193, wins +0.0044 [+0.0025, +0.0060] rows a duel = +1.09 pieces
+  16 of its own, 1 more              explains 0.914, a said row pays 0.96, other choice 0.191, wins +0.0079 [+0.0062, +0.0096] rows a duel = +1.97 pieces
+  16 of its own, 2 more              explains 0.927, a said row pays 0.95, other choice 0.200, wins +0.0085 [+0.0068, +0.0103] rows a duel = +2.13 pieces
+  16 of its own, 3 more              explains 0.929, a said row pays 0.93, other choice 0.205, wins +0.0082 [+0.0065, +0.0100] rows a duel = +2.06 pieces
+  16 of its own, 4 more              explains 0.924, a said row pays 0.92, other choice 0.208, wins +0.0083 [+0.0065, +0.0100] rows a duel = +2.07 pieces
+  16 of its own, 6 more              explains 0.905, a said row pays 0.90, other choice 0.218, wins +0.0063 [+0.0045, +0.0081] rows a duel = +1.58 pieces
+  16 of its own, 8 more              explains 0.884, a said row pays 0.89, other choice 0.222, wins +0.0047 [+0.0029, +0.0066] rows a duel = +1.17 pieces
+  16 of its own, 12 more             explains 0.838, a said row pays 0.84, other choice 0.234, wins +0.0011 [-0.0009, +0.0031] rows a duel = +0.27 pieces
+  16 of its own, 16 more             explains 0.799, a said row pays 0.80, other choice 0.244, wins -0.0019 [-0.0040, +0.0002] rows a duel = -0.47 pieces
