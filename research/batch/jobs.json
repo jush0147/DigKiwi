@@ -1,50 +1,134 @@
 [
  {
-  "name": "strong-41",
-  "commit": "693635a3bec5a6094b94d7e39f5381b83442504a",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example arena",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 6000 \"$BIN/arena\" strong small.bin+dense.bin 41 64:32 32 100000 256:48 256:192 1024:192 > \"$OUT/duels.csv\" || true; wc -l \"$OUT/duels.csv\""
+  "name": "own-e-0",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 16:0:3 8:1:2.5 500 157752717-157753116 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
  },
  {
-  "name": "strong-42",
-  "commit": "693635a3bec5a6094b94d7e39f5381b83442504a",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example arena",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 6000 \"$BIN/arena\" strong small.bin+dense.bin 42 64:32 32 100000 256:48 256:192 1024:192 > \"$OUT/duels.csv\" || true; wc -l \"$OUT/duels.csv\""
+  "name": "own-f-0",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 256:48 16:0:3 8:1:2.5 500 157753117-157753516 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
  },
  {
-  "name": "strong-43",
-  "commit": "693635a3bec5a6094b94d7e39f5381b83442504a",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example arena",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 6000 \"$BIN/arena\" strong small.bin+dense.bin 43 64:32 32 100000 256:48 256:192 1024:192 > \"$OUT/duels.csv\" || true; wc -l \"$OUT/duels.csv\""
+  "name": "own-e-8-2-0",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:8:2 8:1:2.5 500 157753517-157753616 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
  },
  {
-  "name": "strong-44",
-  "commit": "693635a3bec5a6094b94d7e39f5381b83442504a",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example arena",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 6000 \"$BIN/arena\" strong small.bin+dense.bin 44 64:32 32 100000 256:48 256:192 1024:192 > \"$OUT/duels.csv\" || true; wc -l \"$OUT/duels.csv\""
+  "name": "own-e-8-2-1",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:8:2 8:1:2.5 500 157753617-157753716 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
  },
  {
-  "name": "strong-45",
-  "commit": "693635a3bec5a6094b94d7e39f5381b83442504a",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example arena",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 6000 \"$BIN/arena\" strong small.bin+dense.bin 45 64:32 32 100000 256:48 256:192 1024:192 > \"$OUT/duels.csv\" || true; wc -l \"$OUT/duels.csv\""
+  "name": "own-e-8-1-0",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:8:1 8:1:2.5 500 157753717-157753816 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
  },
  {
-  "name": "strong-46",
-  "commit": "693635a3bec5a6094b94d7e39f5381b83442504a",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example arena",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 6000 \"$BIN/arena\" strong small.bin+dense.bin 46 64:32 32 100000 256:48 256:192 1024:192 > \"$OUT/duels.csv\" || true; wc -l \"$OUT/duels.csv\""
+  "name": "own-e-8-1-1",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:8:1 8:1:2.5 500 157753817-157753916 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
  },
  {
-  "name": "strong-47",
-  "commit": "693635a3bec5a6094b94d7e39f5381b83442504a",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example arena",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 6000 \"$BIN/arena\" strong small.bin+dense.bin 47 64:32 32 100000 256:48 256:192 1024:192 > \"$OUT/duels.csv\" || true; wc -l \"$OUT/duels.csv\""
+  "name": "own-e-8-4-0",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:8:4 8:1:2.5 500 157753917-157753986 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
  },
  {
-  "name": "strong-48",
-  "commit": "693635a3bec5a6094b94d7e39f5381b83442504a",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example arena",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 6000 \"$BIN/arena\" strong small.bin+dense.bin 48 64:32 32 100000 256:48 256:192 1024:192 > \"$OUT/duels.csv\" || true; wc -l \"$OUT/duels.csv\""
+  "name": "own-e-8-4-1",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:8:4 8:1:2.5 500 157753987-157754056 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+ },
+ {
+  "name": "own-e-8-4-2",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:8:4 8:1:2.5 500 157754057-157754126 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+ },
+ {
+  "name": "own-e-24-2-0",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:2 8:1:2.5 500 157754127-157754186 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+ },
+ {
+  "name": "own-e-24-2-1",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:2 8:1:2.5 500 157754187-157754246 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+ },
+ {
+  "name": "own-e-24-2-2",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:2 8:1:2.5 500 157754247-157754306 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+ },
+ {
+  "name": "own-e-24-6-0",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:6 8:1:2.5 500 157754307-157754331 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+ },
+ {
+  "name": "own-e-24-6-1",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:6 8:1:2.5 500 157754332-157754356 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+ },
+ {
+  "name": "own-e-24-6-2",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:6 8:1:2.5 500 157754357-157754381 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+ },
+ {
+  "name": "own-e-24-6-3",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:6 8:1:2.5 500 157754382-157754406 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+ },
+ {
+  "name": "own-e-24-6-4",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 64:32 0:24:6 8:1:2.5 500 157754407-157754431 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+ },
+ {
+  "name": "own-f-8-2-0",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 256:48 0:8:2 8:1:2.5 500 157754432-157754461 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+ },
+ {
+  "name": "own-f-8-2-1",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 256:48 0:8:2 8:1:2.5 500 157754462-157754491 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+ },
+ {
+  "name": "own-f-8-2-2",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 256:48 0:8:2 8:1:2.5 500 157754492-157754521 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+ },
+ {
+  "name": "own-f-8-2-3",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 256:48 0:8:2 8:1:2.5 500 157754522-157754551 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
+ },
+ {
+  "name": "own-f-8-2-4",
+  "commit": "24558a92e3007968eed5fb57f7927b30f71639f2",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example exit_value",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; timeout 9900 \"$BIN/exit_value\" pilot small.bin+dense.bin 256:48 0:8:2 8:1:2.5 500 157754552-157754581 > \"$OUT/races.csv\" || true; wc -l \"$OUT/races.csv\""
  }
 ]
