@@ -1,0 +1,12 @@
+Hognose, all             27 games: pieces 179.56, won by pieces +2.87, by garbage +1.26, with average reveals 183.69 [181.99, 185.35], sd 9.84 and 4.45
+Hognose, over 165        22 games: pieces 183.59, won by pieces -0.54, by garbage +0.22, with average reveals 183.27 [181.45, 184.99], sd 5.37 and 4.27
+Hognose, 165 or less      5 games: pieces 161.80, won by pieces +17.91, by garbage +5.83, with average reveals 185.54 [181.43, 189.66], sd 2.93 and 4.73
+V2 Wide 48 Net          200 games: pieces 183.57, won by pieces -0.19, by garbage -0.24, with average reveals 183.15 [182.63, 183.66], sd 4.79 and 3.78
+its best tenth           20 games: pieces 175.35, won by pieces +5.88, by garbage +1.18, with average reveals 182.41 [180.64, 184.18], sd 1.59 and 4.01
+  157 pieces: by pieces +25.3, by garbage +4.7, with average reveals 187
+  160 pieces: by pieces +20.0, by garbage +1.2, with average reveals 181
+  163 pieces: by pieces +15.7, by garbage +11.9, with average reveals 191
+  164 pieces: by pieces +12.5, by garbage +2.2, with average reveals 179
+  165 pieces: by pieces +16.0, by garbage +9.1, with average reveals 190
+  173 pieces: by pieces +8.8, by garbage +3.3, with average reveals 185
+in V2 Wide games one piece fewer goes with 0.07 fewer after the luck is off

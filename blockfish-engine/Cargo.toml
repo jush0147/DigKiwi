@@ -359,6 +359,10 @@ name = "limit"
 required-features = ["exit-study"]
 
 [[example]]
+name = "fortune"
+required-features = ["exit-study"]
+
+[[example]]
 name = "versus"
 required-features = ["exit-study"]
 
