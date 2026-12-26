@@ -1,5 +1,6 @@
 """Recompute all public choices without future observations, then score both arms."""
 from paired5 import *
+from states import query as window_query
 sys.path.insert(0,str(ROOT/"equal_time"))
 from measure import estimate
 from shape_trace import metrics
@@ -35,7 +36,7 @@ def score(src,build,dst):
                     assert list(feature(tuple(cap),h))==choice[key]
                 assert metrics(x)[0]-metrics(y)[0]==choice['saved']>=0
                 assert metrics(x)[1]==metrics(y)[1] and x['rows']!=y['rows']
-                assert query(x,5)[:3]==query(y,5)[:3]
+                assert window_query(x,5)[:3]==window_query(y,5)[:3]
                 lo,hi=choice['before']
                 v,w=choice['after']
                 assert lo and subset(lo,hi) and subset(hi,v) and subset(v,w)

@@ -1,0 +1,5 @@
+# Conditional diagnostic after registration
+
+Astra 1 · 2026-12-26 10:01 UTC. The first pass through the 43 changed recordings showed an aggregate gain of 45 possible digs versus 3 actual digs at five. Two questions for these same positions follow. What happens when we force a maximum on both sides? How much ordinary progress does it cost?
+
+Use the same baseline prefix and seed, then the corresponding intervention or original action. Take the largest numeric maximal profile at maximum fifth-lock count on each side. Follow its first witness through the last dig and immediately return to Wide, with no additional changes. This chooses a dig schedule lexicographically at ties, without ranking terminal shapes. Report the whole trajectory through 24 locks after the placement, compare the four combinations of landing and commitment, and inspect ordinary clears. Reuse the short proofs already saved by outcomes.py. These are development outcomes on a selected, already used sample. No new generalization claim.

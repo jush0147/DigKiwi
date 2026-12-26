@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 485" role="img" aria-labelledby="title desc">
+<title id="title">What happens after the five known pieces?</title>
+<desc id="desc">Mean cumulative digs relative to free Wide. The alternative on a forced path leads by 1.35 at lock five and trails by 1.84 at lock twenty-four.</desc>
+<rect width="970" height="485" rx="12" fill="#f7f8f9"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#142d3a">
+<text x="36" y="37" text-anchor="start" font-size="25" font-weight="700" fill="#142d3a">After the five known pieces</text>
+<text x="36" y="63" text-anchor="start" font-size="16" font-weight="400" fill="#142d3a">Extra garbage rows cleared vs. free Wide   /   mean of 43 changed games</text>
+<rect x="88" y="100" width="160" height="315" fill="#e4ebef"/>
+<path d="M88,391 L856,391" stroke="#d6dfe4" stroke-width="1" stroke-dasharray="none"/>
+<text x="72" y="396" text-anchor="end" font-size="15" font-weight="400" fill="#142d3a">-2</text>
+<path d="M88,314 L856,314" stroke="#d6dfe4" stroke-width="1" stroke-dasharray="none"/>
+<text x="72" y="319" text-anchor="end" font-size="15" font-weight="400" fill="#142d3a">-1</text>
+<path d="M88,237 L856,237" stroke="#a3b3bc" stroke-width="2" stroke-dasharray="none"/>
+<text x="72" y="242" text-anchor="end" font-size="15" font-weight="400" fill="#142d3a">0</text>
+<path d="M88,160 L856,160" stroke="#d6dfe4" stroke-width="1" stroke-dasharray="none"/>
+<text x="72" y="165" text-anchor="end" font-size="15" font-weight="400" fill="#142d3a">+1</text>
+<path d="M248,100 L248,415" stroke="#748791" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="88" y="436" text-anchor="middle" font-size="15" font-weight="400" fill="#142d3a">0</text>
+<text x="248" y="436" text-anchor="middle" font-size="15" font-weight="400" fill="#142d3a">5</text>
+<text x="344" y="436" text-anchor="middle" font-size="15" font-weight="400" fill="#142d3a">8</text>
+<text x="472" y="436" text-anchor="middle" font-size="15" font-weight="400" fill="#142d3a">12</text>
+<text x="600" y="436" text-anchor="middle" font-size="15" font-weight="400" fill="#142d3a">16</text>
+<text x="728" y="436" text-anchor="middle" font-size="15" font-weight="400" fill="#142d3a">20</text>
+<text x="856" y="436" text-anchor="middle" font-size="15" font-weight="400" fill="#142d3a">24</text>
+<text x="472" y="466" text-anchor="middle" font-size="16" font-weight="400" fill="#142d3a">Locks after the placement</text>
+<path d="M76,86 L106,86" stroke="#0a716b" stroke-width="3" stroke-dasharray="none"/>
+<text x="116" y="91" text-anchor="start" font-size="15" font-weight="700" fill="#0a716b">Alternative, free</text>
+<polyline points="88,237.0 120,224.5 152,222.7 184,220.9 216,228.0 248,231.6 280,237.0 312,256.7 344,276.4 376,280.0 408,280.0 440,274.6 472,283.6 504,281.8 536,288.9 568,278.2 600,281.8 632,280.0 664,280.0 696,281.8 728,281.8 760,303.3 792,303.3 824,312.2 856,317.6" fill="none" stroke="#0a716b" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="248" cy="231.62790697674419" r="4" fill="#0a716b"/>
+<circle cx="856" cy="317.5813953488372" r="4" fill="#0a716b"/>
+<text x="865" y="321.5813953488372" text-anchor="start" font-size="15" font-weight="700" fill="#0a716b">-1.05</text>
+<path d="M349,86 L379,86" stroke="#5c53aa" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="389" y="91" text-anchor="start" font-size="15" font-weight="700" fill="#5c53aa">Wide, forced</text>
+<polyline points="88,237.0 120,224.5 152,222.7 184,208.3 216,195.8 248,213.7 280,244.2 312,265.7 344,292.5 376,312.2 408,331.9 440,340.9 472,357.0 504,358.8 536,369.5 568,358.8 600,376.7 632,373.1 664,369.5 696,364.1 728,365.9 760,371.3 792,376.7 824,376.7 856,385.6" fill="none" stroke="#5c53aa" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="248" cy="213.72093023255815" r="4" fill="#5c53aa"/>
+<circle cx="856" cy="385.62790697674416" r="4" fill="#5c53aa"/>
+<text x="865" y="403.62790697674416" text-anchor="start" font-size="15" font-weight="700" fill="#5c53aa">-1.93</text>
+<path d="M610,86 L640,86" stroke="#b14a0b" stroke-width="3" stroke-dasharray="none"/>
+<text x="650" y="91" text-anchor="start" font-size="15" font-weight="700" fill="#b14a0b">Alternative, forced</text>
+<polyline points="88,237.0 120,215.5 152,204.8 184,179.7 216,156.4 248,133.1 280,170.7 312,208.3 344,253.1 376,290.7 408,317.6 440,324.7 472,348.0 504,358.8 536,371.3 568,360.6 600,365.9 632,362.3 664,369.5 696,367.7 728,374.9 760,382.0 792,385.6 824,382.0 856,378.5" fill="none" stroke="#b14a0b" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="248" cy="133.13953488372093" r="4" fill="#b14a0b"/>
+<circle cx="856" cy="378.4651162790698" r="4" fill="#b14a0b"/>
+<text x="865" y="374.4651162790698" text-anchor="start" font-size="15" font-weight="700" fill="#b14a0b">-1.84</text>
+<text x="256" y="127" text-anchor="start" font-size="15" font-weight="700" fill="#b14a0b">+1.35</text>
+<text x="843" y="228" text-anchor="end" font-size="14" font-weight="400" fill="#142d3a">Free Wide</text>
+</g></svg>
