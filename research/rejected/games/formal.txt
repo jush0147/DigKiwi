@@ -1,0 +1,6 @@
+600 starts; 0 games without a partner; topped out 0 0
+A mean 183.45, sd 4.64, best 170, at most 170: 1, at most 175: 23, 75 s a game, 0.41 s a lock, chosen by trying 0
+B mean 183.32, sd 4.90, best 169, at most 170: 2, at most 175: 28, 868 s a game, 4.73 s a lock, chosen by trying 155
+luck off 0: B minus A -0.13 [-0.60, +0.34], sd 5.93
+luck off 0.7: B minus A +0.02 [-0.31, +0.34], sd 4.05
+luck off 1: B minus A +0.08 [-0.32, +0.48], sd 5.00
