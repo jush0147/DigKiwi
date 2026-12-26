@@ -1,0 +1,120 @@
+>>> base_256_48 seed=20261232
+../specialist/dry/src/small.bin+../specialist/dry/src/dense.bin width 256 chance 48 rows/lock 0.53020 se 0.00121 pieces/100 188.61 se 0.43 resets 0 secs 67
+>>> replan_128_32 seed=20261232
+replan_chunk locks=1000 trig=37.7% chg=7.4% sub_calls/lock=3.42
+replan_chunk locks=1000 trig=38.5% chg=8.6% sub_calls/lock=3.61
+replan_chunk locks=1000 trig=43.7% chg=10.7% sub_calls/lock=4.04
+replan_chunk locks=1000 trig=43.3% chg=8.5% sub_calls/lock=3.80
+replan_chunk locks=1000 trig=42.9% chg=8.3% sub_calls/lock=3.90
+replan_chunk locks=1000 trig=40.1% chg=8.4% sub_calls/lock=3.60
+replan_chunk locks=1000 trig=41.8% chg=9.4% sub_calls/lock=3.67
+replan_chunk locks=1000 trig=43.8% chg=8.5% sub_calls/lock=3.96
+replan_chunk locks=1000 trig=39.4% chg=7.6% sub_calls/lock=3.65
+replan_chunk locks=1000 trig=41.0% chg=9.3% sub_calls/lock=3.87
+replan_chunk locks=1000 trig=40.9% chg=9.3% sub_calls/lock=3.68
+replan_chunk locks=1000 trig=41.8% chg=8.6% sub_calls/lock=3.86
+replan_chunk locks=1000 trig=41.2% chg=8.3% sub_calls/lock=3.71
+replan_chunk locks=1000 trig=38.9% chg=7.7% sub_calls/lock=3.57
+replan_chunk locks=1000 trig=40.8% chg=8.8% sub_calls/lock=3.81
+replan_chunk locks=1000 trig=42.1% chg=7.8% sub_calls/lock=3.79
+replan_chunk locks=1000 trig=36.9% chg=8.9% sub_calls/lock=3.35
+replan_chunk locks=1000 trig=41.2% chg=8.8% sub_calls/lock=3.72
+replan_chunk locks=1000 trig=38.2% chg=8.2% sub_calls/lock=3.40
+replan_chunk locks=1000 trig=40.1% chg=9.9% sub_calls/lock=3.79
+../specialist/dry/src/small.bin+../specialist/dry/src/dense.bin width 256 chance 48 rows/lock 0.53645 se 0.00120 pieces/100 186.41 se 0.42 resets 0 secs 256
+>>> base_256_48 seed=1497433469
+../specialist/dry/src/small.bin+../specialist/dry/src/dense.bin width 256 chance 48 rows/lock 0.53355 se 0.00113 pieces/100 187.42 se 0.40 resets 0 secs 55
+>>> replan_128_32 seed=1497433469
+replan_chunk locks=1000 trig=39.2% chg=8.5% sub_calls/lock=3.59
+replan_chunk locks=1000 trig=42.8% chg=9.9% sub_calls/lock=3.80
+replan_chunk locks=1000 trig=41.3% chg=9.8% sub_calls/lock=3.74
+replan_chunk locks=1000 trig=41.6% chg=8.5% sub_calls/lock=3.73
+replan_chunk locks=1000 trig=40.2% chg=9.0% sub_calls/lock=3.78
+replan_chunk locks=1000 trig=42.6% chg=10.1% sub_calls/lock=3.88
+replan_chunk locks=1000 trig=40.2% chg=9.0% sub_calls/lock=3.64
+replan_chunk locks=1000 trig=41.2% chg=7.6% sub_calls/lock=3.86
+replan_chunk locks=1000 trig=42.2% chg=8.9% sub_calls/lock=3.86
+replan_chunk locks=1000 trig=41.6% chg=9.5% sub_calls/lock=3.87
+replan_chunk locks=1000 trig=42.1% chg=7.7% sub_calls/lock=3.92
+replan_chunk locks=1000 trig=42.6% chg=8.7% sub_calls/lock=3.90
+replan_chunk locks=1000 trig=41.7% chg=7.1% sub_calls/lock=3.62
+replan_chunk locks=1000 trig=38.5% chg=8.5% sub_calls/lock=3.57
+replan_chunk locks=1000 trig=40.2% chg=9.1% sub_calls/lock=3.58
+replan_chunk locks=1000 trig=41.6% chg=8.6% sub_calls/lock=3.92
+replan_chunk locks=1000 trig=40.8% chg=8.1% sub_calls/lock=3.71
+replan_chunk locks=1000 trig=42.3% chg=9.7% sub_calls/lock=3.93
+replan_chunk locks=1000 trig=40.6% chg=6.7% sub_calls/lock=3.70
+replan_chunk locks=1000 trig=44.7% chg=8.2% sub_calls/lock=4.14
+../specialist/dry/src/small.bin+../specialist/dry/src/dense.bin width 256 chance 48 rows/lock 0.53455 se 0.00122 pieces/100 187.07 se 0.43 resets 0 secs 212
+>>> base_256_48 seed=1371135081
+../specialist/dry/src/small.bin+../specialist/dry/src/dense.bin width 256 chance 48 rows/lock 0.53280 se 0.00126 pieces/100 187.69 se 0.44 resets 0 secs 62
+>>> replan_128_32 seed=1371135081
+replan_chunk locks=1000 trig=41.4% chg=9.2% sub_calls/lock=3.75
+replan_chunk locks=1000 trig=42.7% chg=8.5% sub_calls/lock=3.85
+replan_chunk locks=1000 trig=41.9% chg=8.3% sub_calls/lock=3.94
+replan_chunk locks=1000 trig=42.1% chg=10.2% sub_calls/lock=3.87
+replan_chunk locks=1000 trig=37.4% chg=7.6% sub_calls/lock=3.28
+replan_chunk locks=1000 trig=39.9% chg=8.4% sub_calls/lock=3.52
+replan_chunk locks=1000 trig=41.1% chg=9.7% sub_calls/lock=3.90
+replan_chunk locks=1000 trig=41.6% chg=9.6% sub_calls/lock=3.71
+replan_chunk locks=1000 trig=40.8% chg=9.8% sub_calls/lock=3.73
+replan_chunk locks=1000 trig=39.1% chg=8.0% sub_calls/lock=3.50
+replan_chunk locks=1000 trig=42.4% chg=7.8% sub_calls/lock=3.80
+replan_chunk locks=1000 trig=37.2% chg=9.0% sub_calls/lock=3.41
+replan_chunk locks=1000 trig=42.0% chg=10.3% sub_calls/lock=3.83
+replan_chunk locks=1000 trig=40.4% chg=8.5% sub_calls/lock=3.65
+replan_chunk locks=1000 trig=45.4% chg=9.0% sub_calls/lock=4.09
+replan_chunk locks=1000 trig=44.9% chg=10.0% sub_calls/lock=4.03
+replan_chunk locks=1000 trig=39.3% chg=7.7% sub_calls/lock=3.49
+replan_chunk locks=1000 trig=39.9% chg=7.9% sub_calls/lock=3.76
+replan_chunk locks=1000 trig=42.3% chg=8.4% sub_calls/lock=3.79
+replan_chunk locks=1000 trig=38.8% chg=8.8% sub_calls/lock=3.49
+../specialist/dry/src/small.bin+../specialist/dry/src/dense.bin width 256 chance 48 rows/lock 0.53470 se 0.00149 pieces/100 187.02 se 0.52 resets 0 secs 189
+>>> base_256_48 seed=1617810583
+../specialist/dry/src/small.bin+../specialist/dry/src/dense.bin width 256 chance 48 rows/lock 0.53375 se 0.00130 pieces/100 187.35 se 0.45 resets 0 secs 56
+>>> replan_128_32 seed=1617810583
+replan_chunk locks=1000 trig=40.4% chg=8.8% sub_calls/lock=3.65
+replan_chunk locks=1000 trig=41.8% chg=8.8% sub_calls/lock=3.82
+replan_chunk locks=1000 trig=42.0% chg=9.0% sub_calls/lock=3.95
+replan_chunk locks=1000 trig=41.6% chg=8.7% sub_calls/lock=3.94
+replan_chunk locks=1000 trig=37.8% chg=8.4% sub_calls/lock=3.47
+replan_chunk locks=1000 trig=39.6% chg=7.8% sub_calls/lock=3.49
+replan_chunk locks=1000 trig=37.2% chg=7.3% sub_calls/lock=3.35
+replan_chunk locks=1000 trig=41.2% chg=9.7% sub_calls/lock=3.74
+replan_chunk locks=1000 trig=38.4% chg=6.6% sub_calls/lock=3.32
+replan_chunk locks=1000 trig=39.1% chg=9.0% sub_calls/lock=3.42
+replan_chunk locks=1000 trig=40.1% chg=7.0% sub_calls/lock=3.54
+replan_chunk locks=1000 trig=39.3% chg=8.1% sub_calls/lock=3.64
+replan_chunk locks=1000 trig=40.3% chg=9.8% sub_calls/lock=3.76
+replan_chunk locks=1000 trig=36.8% chg=8.5% sub_calls/lock=3.38
+replan_chunk locks=1000 trig=42.7% chg=9.5% sub_calls/lock=3.82
+replan_chunk locks=1000 trig=42.4% chg=8.9% sub_calls/lock=3.99
+replan_chunk locks=1000 trig=38.0% chg=7.2% sub_calls/lock=3.44
+replan_chunk locks=1000 trig=38.9% chg=9.4% sub_calls/lock=3.53
+replan_chunk locks=1000 trig=38.4% chg=8.6% sub_calls/lock=3.61
+replan_chunk locks=1000 trig=38.4% chg=9.0% sub_calls/lock=3.30
+../specialist/dry/src/small.bin+../specialist/dry/src/dense.bin width 256 chance 48 rows/lock 0.53670 se 0.00134 pieces/100 186.32 se 0.47 resets 0 secs 184
+>>> base_256_48 seed=1170851365
+../specialist/dry/src/small.bin+../specialist/dry/src/dense.bin width 256 chance 48 rows/lock 0.53090 se 0.00154 pieces/100 188.36 se 0.55 resets 0 secs 73
+>>> replan_128_32 seed=1170851365
+replan_chunk locks=1000 trig=37.1% chg=8.1% sub_calls/lock=3.37
+replan_chunk locks=1000 trig=42.7% chg=8.8% sub_calls/lock=3.78
+replan_chunk locks=1000 trig=40.7% chg=8.9% sub_calls/lock=3.74
+replan_chunk locks=1000 trig=43.7% chg=7.9% sub_calls/lock=4.07
+replan_chunk locks=1000 trig=43.0% chg=9.3% sub_calls/lock=3.92
+replan_chunk locks=1000 trig=40.6% chg=8.4% sub_calls/lock=3.80
+replan_chunk locks=1000 trig=39.1% chg=8.1% sub_calls/lock=3.44
+replan_chunk locks=1000 trig=37.5% chg=7.8% sub_calls/lock=3.36
+replan_chunk locks=1000 trig=41.5% chg=9.7% sub_calls/lock=3.69
+replan_chunk locks=1000 trig=40.4% chg=9.9% sub_calls/lock=3.59
+replan_chunk locks=1000 trig=40.8% chg=8.8% sub_calls/lock=3.71
+replan_chunk locks=1000 trig=39.9% chg=9.9% sub_calls/lock=3.64
+replan_chunk locks=1000 trig=39.0% chg=8.7% sub_calls/lock=3.54
+replan_chunk locks=1000 trig=42.6% chg=8.7% sub_calls/lock=3.72
+replan_chunk locks=1000 trig=39.6% chg=7.7% sub_calls/lock=3.44
+replan_chunk locks=1000 trig=39.1% chg=7.7% sub_calls/lock=3.48
+replan_chunk locks=1000 trig=41.0% chg=8.2% sub_calls/lock=3.85
+replan_chunk locks=1000 trig=39.9% chg=8.1% sub_calls/lock=3.65
+replan_chunk locks=1000 trig=41.2% chg=9.0% sub_calls/lock=3.54
+replan_chunk locks=1000 trig=41.9% chg=8.6% sub_calls/lock=3.84
+../specialist/dry/src/small.bin+../specialist/dry/src/dense.bin width 256 chance 48 rows/lock 0.53600 se 0.00136 pieces/100 186.57 se 0.47 resets 0 secs 200

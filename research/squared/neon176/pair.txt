@@ -1,0 +1,8 @@
+seed 20261232 rows a lock 0.5302 0.53645 (Neon 0.53020 0.53645)
+1497433469 187.42 187.07 -0.35
+1371135081 187.69 187.02 -0.67
+1617810583 187.35 186.32 -1.03
+1170851365 188.36 186.57 -1.79
+new seeds: base 187.71, replan 186.75, difference -0.96, se from the 4 pairs 0.31, from the chunks 0.33
+off from -1.18 by +0.49 standard errors
+both together -1.08 se 0.22
