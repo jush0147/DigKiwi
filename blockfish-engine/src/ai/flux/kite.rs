@@ -205,12 +205,15 @@ pub struct Knobs {
     pub even: bool,
     /// Other dice for the sampled worlds.
     pub salt: u64,
+    /// Best final boards of each world that the second part of a large net scores again.
+    /// The others get no credit.
+    pub refine: usize,
 }
 #[cfg(feature = "exit-study")]
 impl Default for Knobs {
     fn default() -> Self {
         let get = |name| std::env::var(name).ok().and_then(|x: String| x.parse::<usize>().ok());
-        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0 }
+        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0 }
     }
 }
 
@@ -224,6 +227,9 @@ pub struct Pilot {
     /// First locks of the last sampled vote, best first. Diagnostics only.
     #[cfg(feature = "exit-study")]
     pub(crate) ranked: Vec<Move>,
+    /// Their mean loss against the best plan of each world, in rows, all less the margin.
+    #[cfg(feature = "exit-study")]
+    pub(crate) said: Vec<f64>,
     flux: Search,
     fst: FastShapeTable,
     work: Scratch,
@@ -245,6 +251,8 @@ impl Pilot {
             knobs: Knobs::default(),
             #[cfg(feature = "exit-study")]
             ranked: vec![],
+            #[cfg(feature = "exit-study")]
+            said: vec![],
             flux: Search::new(&fst),
             fst,
             tilted,
@@ -613,6 +621,16 @@ impl Pilot {
                         );
                     }
                 }
+                #[cfg(feature = "exit-study")]
+                if let (Some((net, bag)), true) = (&self.flux.exit, self.knobs.refine > 0 && layer[0].cost != GOAL) {
+                    layer.truncate(self.knobs.refine);
+                    for x in &mut layer {
+                        let d = x.d as usize;
+                        let fade = ((rem - d) as f32 / 10.).min(1.);
+                        x.cost += (1000. * fade * net.extra(x.cap, x.hand, *bag, &holes[d..d + 4])) as i32
+                    }
+                    layer.sort_unstable_by_key(|x| x.cost)
+                }
                 let best = layer[0].cost;
                 outcomes.push((
                     best,
@@ -706,6 +724,7 @@ impl Pilot {
         #[cfg(feature = "exit-study")]
         {
             self.ranked = order.iter().map(|x| first[x.1]).collect();
+            self.said = order.iter().map(|x| -(x.0 .1 as f64) / (samples.max(1) as f64 * 1e5)).collect();
         }
         #[cfg(feature = "slack-study")]
         if matches!(

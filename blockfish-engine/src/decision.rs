@@ -378,6 +378,12 @@ impl Engine {
         self.pilot.as_ref().map_or(&[], |p| &p.ranked)
     }
 
+    /// How much each of them loses against the best plan of the imagined futures, in rows and up to a constant.
+    #[cfg(feature = "exit-study")]
+    pub(crate) fn said(&self) -> &[f64] {
+        self.pilot.as_ref().map_or(&[], |p| &p.said)
+    }
+
     /// Inputs for a first lock other than the preferred one. None when it cannot be reached.
     #[cfg(feature = "exit-study")]
     pub(crate) fn realize(&mut self, obs: &Observation, m: crate::ai::Move) -> Option<Decision> {

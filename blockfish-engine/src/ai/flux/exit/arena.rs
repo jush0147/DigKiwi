@@ -392,6 +392,47 @@ pub fn duel_calm(net: &Net, seed: u64, most: usize, only: &dyn Fn(usize) -> bool
         race.lock(&a)
     }
 }
+/// What V2 Wide says about duels: those of the plain player of width 16 (`base` with chance 0, as in `duels`) or those of `strong`.
+/// `more` times 12 imagined futures for every player asked. Emits the lock, then how much more the second costs for each.
+pub fn wide(net: &std::sync::Arc<Net>, base: (usize, usize), more: &[usize], seed: u64, most: usize, only: &dyn Fn(usize) -> bool, mut emit: impl FnMut(usize, &[f64])) {
+    const PACE: f32 = 0.53;
+    let (mut race, mut p) = (Race::new(seed), Planner::new(base.0, base.1));
+    p.plain = base.1 == 0;
+    let mut engines: Vec<_> = more.iter().map(|&w| {
+        let mut e = crate::decision::Engine::new(crate::decision::Strategy::WideV2).unwrap();
+        e.set_exit(net.clone(), None);
+        e.set_knobs(crate::ai::kite::Knobs { worlds: w, refine: 999, ..Default::default() });
+        e
+    }).collect();
+    for t in 1..=most {
+        let Some((_, a, _)) = race.plan(&mut p, net, PACE) else {
+            race.reset();
+            continue;
+        };
+        if t > 60 && t % 3 == 0 && only(t) {
+            let same = |x: &super::Root, y: &super::Root| (x.cap, x.hand, x.dig) == (y.cap, y.hand, y.dig);
+            let b = if base.1 == 0 {
+                let all: Vec<_> = p.ends.iter().map(|x| (x.0.cost + p.finish(net, x.0.cap, x.0.hand, race.left(), &race.holes[x.0.digs as usize..]), x.0.roots)).collect();
+                let i = all.iter().min_by(|x, y| x.0.total_cmp(&y.0)).unwrap().1.trailing_zeros();
+                all.iter().filter(|x| x.1 >> i & 1 == 0).min_by(|x, y| x.0.total_cmp(&y.0)).map(|y| p.roots[y.1.trailing_zeros() as usize])
+            } else {
+                p.ranked.iter().map(|r| *p.roots.iter().find(|y| y.mv == r.1).unwrap()).find(|r| !same(r, &a))
+            };
+            if let Some(b) = b {
+                let d: Vec<f64> = engines.iter_mut().map(|e| {
+                    if e.decide(&race.observe(), None).is_err() {
+                        return f64::NAN;
+                    }
+                    // The same board can be reached in two ways, and only one of them may have the credit.
+                    let of = |r: &super::Root| e.ranked().iter().zip(e.said()).filter(|(m, _)| same(&race.result(&p.geom, **m), r)).map(|x| *x.1).fold(f64::NAN, f64::min);
+                    of(&b) - of(&a)
+                }).collect();
+                emit(t, &d)
+            }
+        }
+        race.lock(&a)
+    }
+}
 /// Where `strong` reads a playout: after so many more locks.
 pub const READ: [usize; 9] = [0, 1, 2, 3, 4, 6, 8, 12, 16];
 /// Duels of a stronger player, `base` = (width, chance), who also plays both of them on. Its first two choices, wherever they are
