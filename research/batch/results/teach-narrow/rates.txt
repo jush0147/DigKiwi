@@ -1,0 +1,16 @@
+small.bin+n16-1.bin,n16-2.bin,n16-3.bin width 16 chance 0 rows/lock 0.50792 se 0.00042 pieces/100 196.88 se 0.16 resets 0 secs 119
+small.bin+n64-1.bin,n64-2.bin,n64-3.bin width 16 chance 0 rows/lock 0.50836 se 0.00045 pieces/100 196.71 se 0.18 resets 0 secs 117
+small.bin+n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin width 16 chance 0 rows/lock 0.50860 se 0.00036 pieces/100 196.62 se 0.14 resets 0 secs 195
+small.bin+n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin,~n16-1.bin,~n16-2.bin,~n16-3.bin,~n64-1.bin,~n64-2.bin,~n64-3.bin width 16 chance 0 rows/lock 0.50823 se 0.00037 pieces/100 196.76 se 0.14 resets 0 secs 361
+small.bin+n16-1.bin,n16-2.bin,n16-3.bin width 16 chance 0 rows/lock 0.50758 se 0.00054 pieces/100 197.01 se 0.21 resets 0 secs 115
+small.bin+n64-1.bin,n64-2.bin,n64-3.bin width 16 chance 0 rows/lock 0.50783 se 0.00035 pieces/100 196.92 se 0.14 resets 0 secs 116
+small.bin+n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin width 16 chance 0 rows/lock 0.50797 se 0.00033 pieces/100 196.86 se 0.13 resets 0 secs 196
+small.bin+n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin,~n16-1.bin,~n16-2.bin,~n16-3.bin,~n64-1.bin,~n64-2.bin,~n64-3.bin width 16 chance 0 rows/lock 0.50764 se 0.00039 pieces/100 196.99 se 0.15 resets 0 secs 381
+small.bin+n16-1.bin,n16-2.bin,n16-3.bin width 16 chance 0 rows/lock 0.50781 se 0.00046 pieces/100 196.92 se 0.18 resets 0 secs 119
+small.bin+n64-1.bin,n64-2.bin,n64-3.bin width 16 chance 0 rows/lock 0.50830 se 0.00040 pieces/100 196.73 se 0.15 resets 0 secs 116
+small.bin+n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin width 16 chance 0 rows/lock 0.50790 se 0.00036 pieces/100 196.89 se 0.14 resets 0 secs 185
+small.bin+n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin,~n16-1.bin,~n16-2.bin,~n16-3.bin,~n64-1.bin,~n64-2.bin,~n64-3.bin width 16 chance 0 rows/lock 0.50742 se 0.00045 pieces/100 197.08 se 0.18 resets 0 secs 376
+small.bin+n16-1.bin,n16-2.bin,n16-3.bin width 16 chance 0 rows/lock 0.50813 se 0.00040 pieces/100 196.80 se 0.16 resets 0 secs 117
+small.bin+n64-1.bin,n64-2.bin,n64-3.bin width 16 chance 0 rows/lock 0.50773 se 0.00042 pieces/100 196.95 se 0.16 resets 0 secs 126
+small.bin+n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin width 16 chance 0 rows/lock 0.50769 se 0.00043 pieces/100 196.97 se 0.17 resets 0 secs 198
+small.bin+n16-1.bin,n16-2.bin,n16-3.bin,n64-1.bin,n64-2.bin,n64-3.bin,~n16-1.bin,~n16-2.bin,~n16-3.bin,~n64-1.bin,~n64-2.bin,~n64-3.bin width 16 chance 0 rows/lock 0.50830 se 0.00047 pieces/100 196.74 se 0.18 resets 0 secs 391

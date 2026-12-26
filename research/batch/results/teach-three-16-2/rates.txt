@@ -1,0 +1,1 @@
+small.bin+n16-1.bin,n16-2.bin,n16-3.bin width 256 chance 48 rows/lock 0.53275 se 0.00033 pieces/100 187.70 se 0.11 resets 0 secs 4311

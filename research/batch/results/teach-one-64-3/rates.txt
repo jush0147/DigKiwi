@@ -1,0 +1,2 @@
+small.bin+n64-3.bin width 16 chance 0 rows/lock 0.50682 se 0.00035 pieces/100 197.31 se 0.13 resets 0 secs 54
+small.bin+n64-3.bin width 256 chance 48 rows/lock 0.53229 se 0.00014 pieces/100 187.87 se 0.05 resets 0 secs 4686

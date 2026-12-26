@@ -1,0 +1,7 @@
+commit 608b3e736fe7e003e527f4d410db7317789ce150
+build cargo build --locked --release -p blockfish --features exit-study --example exit_value
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; for t in 16 64; do for s in 1 2 3; do cp $R/teach-fit-$t-$s/net.bin n$t-$s.bin; done; done; m() { "$BIN/exit_value" measure "small.bin+$1" $2 $3 $4 $5 | tail -1 | tee -a "$OUT/rates.txt"; }; m n16-1.bin,n16-2.bin,n16-3.bin 256 48 84000 573
+seconds 4394
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
