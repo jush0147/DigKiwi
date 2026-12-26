@@ -1,0 +1,8 @@
+76 d=1 piece=I count=1 alternative=>!
+76 d=1 piece=S count=0
+76 d=3 piece=O count=0
+76 d=3 piece=S count=1 alternative=Hr>!
+688 d=0 piece=J count=1 alternative=lll>!
+688 d=0 piece=O count=0
+688 d=0 piece=T count=0
+688 d=0 piece=O count=0

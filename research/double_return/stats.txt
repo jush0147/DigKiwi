@@ -1,0 +1,6 @@
+full {'blocked': 117872741, 'candidates': 127362588, 'closures': 639579, 'direct': 1102084, 'leaves': 24068432, 'nodes': 76351183, 'options': 211399684, 'rejected': 21885509}
+forced {'blocked': 117872741, 'candidates': 127362588, 'closures': 1671850, 'direct': 0, 'leaves': 24068432, 'nodes': 76351183, 'options': 211399684, 'rejected': 21885509}
+raw {'blocked': 0, 'candidates': 160336016, 'closures': 639579, 'direct': 1102084, 'leaves': 24068432, 'nodes': 227197352, 'options': 212954961, 'rejected': 21885509}
+prefix {'blocked': 81328255, 'candidates': 90613220, 'closures': 639579, 'direct': 1102084, 'leaves': 24068432, 'nodes': 76146301, 'options': 210284798, 'rejected': 21885509}
+drop {'blocked': 60179037, 'candidates': 69996343, 'closures': 0, 'direct': 1327154, 'leaves': 1327154, 'nodes': 45996910, 'options': 106875698, 'rejected': 0}
+free {'blocked': 117872741, 'candidates': 106664381, 'closures': 0, 'direct': 0, 'leaves': 3307001, 'nodes': 76351183, 'options': 162476701, 'rejected': 0}

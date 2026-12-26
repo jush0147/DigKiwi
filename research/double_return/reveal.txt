@@ -1,0 +1,6 @@
+points.csv
+4 I (2, 2, 2, 2, 4) 2 {"['40310cfb', 'Z', True]": {'L': (1, 1, ['S']), 'S': (1, 1, ['L'])}, "['40311cdf', 'Z', False]": {'L': (1, 1, ['J']), 'S': (1, 1, ['J'])}}
+4 L (3, 3, 3, 3, 4) 2 {"['40310cfb', 'Z', True]": {'I': (1, 1, ['S']), 'S': (1, 1, ['I'])}, "['40311cdf', 'Z', False]": {'I': (1, 1, ['J']), 'S': (2, 2, ['IJ'])}}
+90 [((False, False, 0, True), 31), ((False, True, 0, False), 36), ((True, False, 0, False), 249), ((True, False, 0, True), 20)]
+alternatives.csv
+158 [((False, False, 0, True), 47), ((False, True, 0, False), 65), ((True, False, 0, False), 395), ((True, False, 0, True), 24), ((True, True, -2, False), 1)]

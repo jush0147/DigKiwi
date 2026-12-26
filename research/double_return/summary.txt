@@ -1,0 +1,44 @@
+all          27.1166 976 0 0 0
+one           9.5363 412 945 564 224
+none          1.5353 74 975 902 224
+split        22.8486 828 357 148 185
+paired       21.9098 867 507 109 208
+no_block     25.5899 915 132 61 100
+no_cover     27.0986 974 9 2 9
+no_double    27.0028 976 72 0 61
+no_mid       21.3399 844 512 132 206
+no_clear     17.7754 657 625 319 218
+no_zero       9.0239 376 873 600 224
+oracle       27.1633 976 90 0 70
+early_r      27.1551 976 72 0 58
+early_s      27.1207 976 16 0 16
+both         27.1592 976 86 0 68
+fix_c        27.0913 976 63 0 54
+blind_b      25.8966 976 248 0 157
+blind_bc     24.8173 976 418 0 191
+oracle above both 22 both-alpha-beta+legal {0: 1842}
+two-step only [(82, 'fresh.10.85'), (476, 'fresh.58.128'), (1192, 'fresh.16.78'), (1751, 'fresh.84.119')]
+split & paired both lose 96
+dev 1058 556 539 206 307 83 6 42 291 50
+trial 784 420 406 151 200 49 3 30 221 40
+3 405 255 234 86 82 41 2 2 59 0
+4 488 270 260 95 130 27 0 10 138 8
+5 949 451 451 176 295 64 7 60 315 82
+all lo=exact, hi=exact, lo=hi, hi_restricted<exact, hi_restricted<lo 1460 1420 1268 0 0
+no_double lo=exact, hi=exact, lo=hi, hi_restricted<exact, hi_restricted<lo 1461 1412 1262 29 19
+no_cover lo=exact, hi=exact, lo=hi, hi_restricted<exact, hi_restricted<lo 1460 1421 1268 7 7
+split lo=exact, hi=exact, lo=hi, hi_restricted<exact, hi_restricted<lo 1518 1477 1344 308 248
+paired lo=exact, hi=exact, lo=hi, hi_restricted<exact, hi_restricted<lo 1516 1449 1312 434 340
+no_block lo=exact, hi=exact, lo=hi, hi_restricted<exact, hi_restricted<lo 1479 1426 1285 104 77
+no_mid lo=exact, hi=exact, lo=hi, hi_restricted<exact, hi_restricted<lo 1503 1445 1313 436 353
+lo_all 23.63458137733921
+hi_all 29.165146921960968
+76 fresh.9.137 96 67 0 0 67 29 67 67 43 9 67 0 67 67 67 67 67 67 55
+82 fresh.10.85 2040 258 0 0 258 62 258 258 258 44 208 0 264 258 258 258 258 208 208
+236 fresh.28.122 64 64 0 0 0 64 60 64 64 60 0 60 64 64 64 64 64 60 60
+418 fresh.51.132 16 1 0 0 0 1 0 0 1 0 0 0 1 1 1 1 1 1 1
+688 fresh.84.121 960 3 0 0 0 3 0 0 3 3 0 0 3 3 3 3 3 3 3
+1312 fresh.30.155 1920 1112 464 0 1112 531 1112 1112 815 72 1078 0 1152 1152 1112 1152 1108 1106 900
+1574 fresh.62.41 672 332 144 0 332 227 332 332 332 296 332 232 368 368 332 368 326 314 314
+1734 fresh.82.78 2040 514 0 0 330 514 486 486 514 0 486 0 518 514 518 518 512 514 364
+1838 fresh.95.47 224 148 28 0 148 36 148 148 144 4 104 0 152 148 152 152 148 148 136
