@@ -1,0 +1,5 @@
+350 0 1 I lazy out of 120 X,Y,Y|X,X|Y,immediate,max_sum 40 1 1 40 1 41
+350 0 1 I native out of 120 X,Y,Y|X,X|Y,immediate,max_sum 40 1 1 40 1 41
+350 0 1 I free out of 120 X,Y,Y|X,X|Y,immediate,max_sum 40 1 1 40 1 41
+80 paths 722 locks
+[350,"Y",0,1,"ISTL",[["L","Hl!",8,0,false,9,"Z",[767,639,16]],["S","rrr>!",8,2,false,9,"Z",[144]],["Z","Hrrrr>!",8,1,true,8,"T",[912,512]],["T","Hr>!",5,1,true,7,"J",[1008,544]],["I","lll!",8,1,false,7,"J",[544]],["J","Hrrr2!",8,1,true,6,"O",[992]],["I","ll<!",2,1,true,5,"O",[996,4,4]],["S","<!",4,1,true,4,"O",[1020,12,4]],["T","lll>l!",0,2,true,3,"O",[13,4]],["L","lll<!",1,1,true,3,"O",[15,7]]]]
