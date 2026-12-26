@@ -1,0 +1,7 @@
+commit b2a08589bd3021b9d05f5e8bfa1aca6121d72824
+build cargo build --locked --release -p blockfish --features exit-study --example game
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; seq 1939732589 1939732618 | timeout 9900 xargs -P 4 -I{} sh -c "echo {} | $BIN/game $N $N:4:999 16 wide:$N:4:1:64:32:8:4:6:1:4 > one-{}.csv" || true; cat one-*.csv > "$OUT/games.csv"; wc -l "$OUT/games.csv"
+seconds 4653
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
