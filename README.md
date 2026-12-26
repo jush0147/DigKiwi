@@ -20,7 +20,7 @@ Extract the whole ZIP on Windows x64 with Google Chrome installed. Open **DigKiw
 
 On the 4,998 openings all three finished, mean pieces were 185.5562, 184.8233 and 184.8367 respectively. Convert reached ≤175 more often at about 25% higher CPU cost than V2 Wide. The ≤170 difference is inconclusive. None reached ≤161. [Recompute from archived rows](scripts/check-paired-v04.py).
 
-**Selected offline finishes** include Flux 159 and [V2 Wide 164](https://github.com/jush0147/DigKiwi/tree/1e1ec6ba/research/wide_panels). **Best live finish** is V2 Wide 48 Net at 166 pieces in 46.052 s (3.60 PPS), as the tester read it from the official replay on 2026-12-26 after about 3,100 games. The best before that was original Wide at 167 pieces in 45.329 s (3.68 PPS). At the v0.4.0 release, V2 Wide and Convert had live stop records only, and no online game was started for it.
+**Selected offline finishes** include Flux 159 and [V2 Wide 164](https://github.com/jush0147/DigKiwi/tree/1e1ec6ba/research/wide_panels). **Best live finish** is V2 Wide 48 Net at 166 pieces in 46.052 s (3.60 PPS), as the tester read it from the official replay on 2026-12-26 after about 3,300 games. The best before that was original Wide at 167 pieces in 45.329 s (3.68 PPS). At the v0.4.0 release, V2 Wide and Convert had live stop records only, and no online game was started for it.
 
 [繁體中文研究報告](research/neon_baseline/README.md) · [Flux 159 中文報告](research/flux/README.md) · [Watch the replay](https://youtu.be/d-f8ahGFKUU) · [Decision API](docs/decision.md) · [Verification](docs/testing.md)
 
