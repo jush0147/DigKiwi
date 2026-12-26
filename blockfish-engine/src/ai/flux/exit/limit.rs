@@ -1591,3 +1591,23 @@ pub fn noise(net: &Net, seed: u64, boards: usize, futures: usize, locks: usize, 
     }
     out
 }
+
+/// Chosen first locks on a given public board, each named by the board, the Hold and the dig it leaves: what each costs in rows when
+/// `base` = (width, chance) plays on for `locks` more locks, in the same futures, the luck of the reveals taken off. One row per
+/// future, last the word of the base itself. None for a lock that the search does not know.
+pub fn settle(net: &Net, base: (usize, usize), o: &crate::decision::Observation, firsts: &[(u64, u8, bool)], seed: u64, futures: std::ops::Range<usize>, locks: usize) -> Option<Vec<Vec<f64>>> {
+    const PACE: f32 = 0.53;
+    let race = Race::read(o)?;
+    let mut p = Planner::new(base.0, base.1);
+    let mut calm = Calm::new(16, PACE);
+    race.plan(&mut p, net, PACE)?;
+    let same = |r: &Root, x: &(u64, u8, bool)| (r.cap, r.hand, r.dig) == *x;
+    let roots: Vec<Root> = firsts.iter().map(|x| p.roots.iter().find(|r| same(r, x)).copied()).collect::<Option<_>>()?;
+    let word = roots.iter().map(|r| p.ranked.iter().filter(|x| p.roots.iter().any(|y| y.mv == x.1 && (y.cap, y.hand, y.dig) == (r.cap, r.hand, r.dig))).map(|x| x.0 as f64).fold(99., f64::min)).collect();
+    let mut out: Vec<Vec<f64>> = futures.map(|f| {
+        let s = (seed ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
+        roots.iter().map(|r| calm.own(&race, r, &mut p, net, s, locks)).collect()
+    }).collect();
+    out.push(word);
+    Some(out)
+}
