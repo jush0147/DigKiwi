@@ -18,6 +18,7 @@ if [[ ${2:-} == --generate ]]; then
 fi
 python3 "$D/audit.py" "$src" "$V" "$V/check"
 python3 "$D/measure.py" "$src" "$V/check"
+python3 "$D/selection.py" "$V/check" "$V/check"
 python3 "$D/shape_trace.py" "$src" "$V/check"
 if [[ -e $D/results/summary.json ]]; then
     for p in "$V"/check/*; do cmp "$p" "$D/results/${p##*/}"; done

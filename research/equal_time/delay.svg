@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 456" width="1040" height="456" role="img">
+<title>Ordinary clears and garbage digs after a change of board shape</title>
+<desc>Mean cumulative difference for changed cases. Counts of ordinary clears and garbage digs are shown separately for both studies.</desc>
+<rect width="1040" height="456" fill="#fbfaf6"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#20313a">
+<text x="40" y="39" font-size="23" font-weight="bold" fill="#273744" text-anchor="start">What changes after a different landing?</text>
+<text x="40" y="70" font-size="16" font-weight="normal" fill="#273744" text-anchor="start">Mean difference in cumulative rows cleared on changed paths</text>
+<path d="M740 63L770 63" stroke="#05786c" stroke-width="4"/>
+<text x="777" y="68" font-size="15" font-weight="bold" fill="#05786c" text-anchor="start">Garbage</text>
+<path d="M880 63L910 63" stroke="#bb5423" stroke-width="4"/>
+<text x="917" y="68" font-size="15" font-weight="bold" fill="#bb5423" text-anchor="start">Ordinary</text>
+<text x="51" y="116" font-size="18" font-weight="bold" fill="#273744" text-anchor="start">A   Fixed eighth dig</text>
+<text x="51" y="140" font-size="14" font-weight="normal" fill="#273744" text-anchor="start">65 changed states, nine continuations each</text>
+<path d="M85 342.0L481 342.0" stroke="#c9d6d8" stroke-width="1"/>
+<text x="76" y="347.0" font-size="14" font-weight="normal" fill="#273744" text-anchor="end">-1.5</text>
+<path d="M85 302L481 302" stroke="#c9d6d8" stroke-width="1"/>
+<text x="76" y="307" font-size="14" font-weight="normal" fill="#273744" text-anchor="end">-1.0</text>
+<path d="M85 262.0L481 262.0" stroke="#c9d6d8" stroke-width="1"/>
+<text x="76" y="267.0" font-size="14" font-weight="normal" fill="#273744" text-anchor="end">-0.5</text>
+<path d="M85 222L481 222" stroke="#516471" stroke-width="1.5"/>
+<text x="76" y="227" font-size="14" font-weight="normal" fill="#273744" text-anchor="end">0</text>
+<path d="M85 182.0L481 182.0" stroke="#c9d6d8" stroke-width="1"/>
+<text x="76" y="187.0" font-size="14" font-weight="normal" fill="#273744" text-anchor="end">+0.5</text>
+<text x="85" y="395" font-size="14" font-weight="normal" fill="#273744" text-anchor="middle">0</text>
+<text x="157" y="395" font-size="14" font-weight="normal" fill="#273744" text-anchor="middle">2</text>
+<text x="229" y="395" font-size="14" font-weight="normal" fill="#273744" text-anchor="middle">4</text>
+<text x="301" y="395" font-size="14" font-weight="normal" fill="#273744" text-anchor="middle">6</text>
+<text x="373" y="395" font-size="14" font-weight="normal" fill="#273744" text-anchor="middle">8</text>
+<text x="445" y="395" font-size="14" font-weight="normal" fill="#273744" text-anchor="middle">10</text>
+<polyline points="85,222.0 121,222.82 157,220.22 193,223.5 229,222.27 265,211.33 301,197.52 337,186.44 373,178.92 409,178.24 445,174.96 481,170.31" fill="none" stroke="#05786c" stroke-width="3.3" stroke-linejoin="round"/>
+<circle cx="85" cy="222.0" r="3.4" fill="#05786c"/>
+<circle cx="121" cy="222.82" r="3.4" fill="#05786c"/>
+<circle cx="157" cy="220.22" r="3.4" fill="#05786c"/>
+<circle cx="193" cy="223.5" r="3.4" fill="#05786c"/>
+<circle cx="229" cy="222.27" r="3.4" fill="#05786c"/>
+<circle cx="265" cy="211.33" r="3.4" fill="#05786c"/>
+<circle cx="301" cy="197.52" r="3.4" fill="#05786c"/>
+<circle cx="337" cy="186.44" r="3.4" fill="#05786c"/>
+<circle cx="373" cy="178.92" r="3.4" fill="#05786c"/>
+<circle cx="409" cy="178.24" r="3.4" fill="#05786c"/>
+<circle cx="445" cy="174.96" r="3.4" fill="#05786c"/>
+<circle cx="481" cy="170.31" r="3.4" fill="#05786c"/>
+<polyline points="85,222.0 121,215.71 157,200.53 193,194.1 229,186.58 265,189.18 301,190.55 337,196.43 373,202.72 409,209.56 445,207.64 481,207.91" fill="none" stroke="#bb5423" stroke-width="3.3" stroke-linejoin="round"/>
+<circle cx="85" cy="222.0" r="3.4" fill="#bb5423"/>
+<circle cx="121" cy="215.71" r="3.4" fill="#bb5423"/>
+<circle cx="157" cy="200.53" r="3.4" fill="#bb5423"/>
+<circle cx="193" cy="194.1" r="3.4" fill="#bb5423"/>
+<circle cx="229" cy="186.58" r="3.4" fill="#bb5423"/>
+<circle cx="265" cy="189.18" r="3.4" fill="#bb5423"/>
+<circle cx="301" cy="190.55" r="3.4" fill="#bb5423"/>
+<circle cx="337" cy="196.43" r="3.4" fill="#bb5423"/>
+<circle cx="373" cy="202.72" r="3.4" fill="#bb5423"/>
+<circle cx="409" cy="209.56" r="3.4" fill="#bb5423"/>
+<circle cx="445" cy="207.64" r="3.4" fill="#bb5423"/>
+<circle cx="481" cy="207.91" r="3.4" fill="#bb5423"/>
+<text x="556" y="116" font-size="18" font-weight="bold" fill="#273744" text-anchor="start">B   One change to Wide</text>
+<text x="556" y="140" font-size="14" font-weight="normal" fill="#273744" text-anchor="start">54 changed starts from the fresh sample</text>
+<path d="M590 342.0L986 342.0" stroke="#c9d6d8" stroke-width="1"/>
+<text x="581" y="347.0" font-size="14" font-weight="normal" fill="#273744" text-anchor="end">-1.5</text>
+<path d="M590 302L986 302" stroke="#c9d6d8" stroke-width="1"/>
+<text x="581" y="307" font-size="14" font-weight="normal" fill="#273744" text-anchor="end">-1.0</text>
+<path d="M590 262.0L986 262.0" stroke="#c9d6d8" stroke-width="1"/>
+<text x="581" y="267.0" font-size="14" font-weight="normal" fill="#273744" text-anchor="end">-0.5</text>
+<path d="M590 222L986 222" stroke="#516471" stroke-width="1.5"/>
+<text x="581" y="227" font-size="14" font-weight="normal" fill="#273744" text-anchor="end">0</text>
+<path d="M590 182.0L986 182.0" stroke="#c9d6d8" stroke-width="1"/>
+<text x="581" y="187.0" font-size="14" font-weight="normal" fill="#273744" text-anchor="end">+0.5</text>
+<text x="590" y="395" font-size="14" font-weight="normal" fill="#273744" text-anchor="middle">0</text>
+<text x="662" y="395" font-size="14" font-weight="normal" fill="#273744" text-anchor="middle">2</text>
+<text x="734" y="395" font-size="14" font-weight="normal" fill="#273744" text-anchor="middle">4</text>
+<text x="806" y="395" font-size="14" font-weight="normal" fill="#273744" text-anchor="middle">6</text>
+<text x="878" y="395" font-size="14" font-weight="normal" fill="#273744" text-anchor="middle">8</text>
+<text x="950" y="395" font-size="14" font-weight="normal" fill="#273744" text-anchor="middle">10</text>
+<polyline points="590,222.0 626,217.56 662,242.74 698,272.37 734,287.19 770,318.3 806,331.63 842,339.04 878,346.44 914,356.81 950,361.26 986,358.3" fill="none" stroke="#05786c" stroke-width="3.3" stroke-linejoin="round"/>
+<circle cx="590" cy="222.0" r="3.4" fill="#05786c"/>
+<circle cx="626" cy="217.56" r="3.4" fill="#05786c"/>
+<circle cx="662" cy="242.74" r="3.4" fill="#05786c"/>
+<circle cx="698" cy="272.37" r="3.4" fill="#05786c"/>
+<circle cx="734" cy="287.19" r="3.4" fill="#05786c"/>
+<circle cx="770" cy="318.3" r="3.4" fill="#05786c"/>
+<circle cx="806" cy="331.63" r="3.4" fill="#05786c"/>
+<circle cx="842" cy="339.04" r="3.4" fill="#05786c"/>
+<circle cx="878" cy="346.44" r="3.4" fill="#05786c"/>
+<circle cx="914" cy="356.81" r="3.4" fill="#05786c"/>
+<circle cx="950" cy="361.26" r="3.4" fill="#05786c"/>
+<circle cx="986" cy="358.3" r="3.4" fill="#05786c"/>
+<polyline points="590,222.0 626,224.96 662,235.33 698,241.26 734,239.78 770,230.89 806,217.56 842,214.59 878,224.96 914,214.59 950,211.63 986,210.15" fill="none" stroke="#bb5423" stroke-width="3.3" stroke-linejoin="round"/>
+<circle cx="590" cy="222.0" r="3.4" fill="#bb5423"/>
+<circle cx="626" cy="224.96" r="3.4" fill="#bb5423"/>
+<circle cx="662" cy="235.33" r="3.4" fill="#bb5423"/>
+<circle cx="698" cy="241.26" r="3.4" fill="#bb5423"/>
+<circle cx="734" cy="239.78" r="3.4" fill="#bb5423"/>
+<circle cx="770" cy="230.89" r="3.4" fill="#bb5423"/>
+<circle cx="806" cy="217.56" r="3.4" fill="#bb5423"/>
+<circle cx="842" cy="214.59" r="3.4" fill="#bb5423"/>
+<circle cx="878" cy="224.96" r="3.4" fill="#bb5423"/>
+<circle cx="914" cy="214.59" r="3.4" fill="#bb5423"/>
+<circle cx="950" cy="211.63" r="3.4" fill="#bb5423"/>
+<circle cx="986" cy="210.15" r="3.4" fill="#bb5423"/>
+<text x="520" y="435" font-size="15" font-weight="normal" fill="#273744" text-anchor="middle">Locks after the selected landing</text>
+</g></svg>
