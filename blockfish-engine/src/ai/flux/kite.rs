@@ -1067,9 +1067,9 @@ impl Pilot {
                 }
             }
             if pref.is_empty() {
-                return (ci, 9000i64 * cfg.worlds as i64);
+                return (ci, pi, vec![9000i32; cfg.worlds]);
             }
-            let mut sum_cost = 0i64;
+            let mut costs = Vec::with_capacity(cfg.worlds);
             let mut layer = std::mem::take(&mut work.layer);
             let mut next_l = std::mem::take(&mut work.next);
             for wld in &plan.worlds {
@@ -1101,7 +1101,7 @@ impl Pilot {
                     std::mem::swap(&mut next_l, &mut layer);
                 }
                 if layer.is_empty() {
-                    sum_cost += 9000;
+                    costs.push(9000);
                     continue;
                 }
                 if let Some(net) = &flux.net {
@@ -1117,25 +1117,67 @@ impl Pilot {
                     });
                     layer.sort_unstable_by_key(|x| x.cost);
                 }
-                sum_cost += i64::from(layer[0].cost);
+                costs.push(layer[0].cost - 1000 * rd as i32);
             }
             work.layer = layer;
             work.next = next_l;
-            (ci, sum_cost - 1000i64 * (rd as i64) * (cfg.worlds as i64))
+            (ci, pi, costs)
         });
         for other in &mut self.crew {
             self.work.nodes += std::mem::take(&mut other.nodes);
         }
-        let mut totals = vec![0i64; cands.len()];
-        for (ci, val) in results {
-            totals[ci] += val;
+        let n_c = cands.len();
+        let n_p = p7_plans.len();
+        let mut grid = vec![vec![vec![9000i32; cfg.worlds]; n_p]; n_c];
+        for (ci, pi, costs) in results {
+            grid[ci][pi] = costs;
         }
-        let mut best_ci = 0usize;
-        for ci in 1..totals.len() {
-            if totals[ci] < totals[best_ci] {
-                best_ci = ci;
+        let best_ci = if cfg.regret {
+            // v2: truncated regret credit (MARGIN = 1100) per CRN (p7, world) + Bayesian prior blending.
+            let mut replan_credit = vec![0.0f64; n_c];
+            let denom = (n_p * cfg.worlds) as f64;
+            for pi in 0..n_p {
+                for wi in 0..cfg.worlds {
+                    let mut top = i32::MAX;
+                    for ci in 0..n_c {
+                        top = top.min(grid[ci][pi][wi]);
+                    }
+                    for ci in 0..n_c {
+                        let c = (1100 - (grid[ci][pi][wi] - top)).max(0) as f64;
+                        replan_credit[ci] += c;
+                    }
+                }
             }
-        }
+            let mut best = 0usize;
+            let mut best_val = f64::NEG_INFINITY;
+            for ci in 0..n_c {
+                let rc = replan_credit[ci] / denom;
+                let bc = scores[cands[ci]] as f64 / samples as f64;
+                let val = cfg.alpha * bc + (1.0 - cfg.alpha) * rc;
+                if val > best_val {
+                    best_val = val;
+                    best = ci;
+                }
+            }
+            best
+        } else {
+            // v1 (#177): pure argmin of raw untruncated cost.
+            let mut totals = vec![0i64; n_c];
+            for ci in 0..n_c {
+                for pi in 0..n_p {
+                    for wi in 0..cfg.worlds {
+                        totals[ci] += i64::from(grid[ci][pi][wi]);
+                    }
+                }
+            }
+            let mut best = 0usize;
+            for ci in 1..n_c {
+                if totals[ci] < totals[best] {
+                    best = ci;
+                }
+            }
+            best
+        };
         if cfg.log {
             eprintln!(
                 "kite_replan rem={} gap={} cands={} p7s={} flipped={}",
@@ -1146,12 +1188,213 @@ impl Pilot {
                 best_ci != 0
             );
         }
+        if cfg.swap_audit {
+            if best_ci != 0 {
+                let (gain, se) = self.eval_swap_pair(
+                    first_states[cands[0]],
+                    first_states[cands[best_ci]],
+                    cap,
+                    g,
+                    rem,
+                    holes,
+                    q,
+                    orig_mask,
+                );
+                eprintln!(
+                    "{{\"swap\":true,\"rem\":{},\"gap\":{},\"gain\":{:.5},\"se\":{:.5}}}",
+                    rem, gap_milli, gain, se
+                );
+            }
+            // In swap-audit mode, keep the base trajectory untouched so v1 and v2 see identical boards.
+            return;
+        }
         if best_ci != 0 {
             let best_idx = cands[best_ci];
             if let Some(pos) = order.iter().position(|x| x.1 == best_idx) {
                 order.swap(0, pos);
             }
         }
+    }
+    /// Paired-future counterfactual rollout comparing two candidate first moves (base vs replan)
+    /// over 32 independent paired futures x 12 locks using fast V2 Wide (leaf.bin + net.bin).
+    /// Returns (mean_rows_gained_by_alt, se) in rows (positive = alt is better).
+    #[allow(clippy::too_many_arguments)]
+    fn eval_swap_pair(
+        &mut self,
+        base_s: (u64, u8, u8),
+        alt_s: (u64, u8, u8),
+        cap: u64,
+        g: usize,
+        rem: usize,
+        holes: &[u64; 20],
+        q: &[u8; 16],
+        orig_mask: u8,
+    ) -> (f64, f64) {
+        const FUTURES: usize = 32;
+        const LOCKS: usize = 12;
+        const W_ROLL: usize = 64;
+        const FINAL_ROLL: usize = 16;
+        // Pre-deal 32 paired future piece streams (length 24) and hole streams (length 28).
+        struct RollFut {
+            q: [u8; 26],
+            holes: [u64; 28],
+            bags: [u8; 26],
+        }
+        let mut futs = Vec::with_capacity(FUTURES);
+        let mut rng = 0x517cc1b727220a95u64
+            ^ cap.wrapping_mul(0x9e3779b97f4a7c15)
+            ^ ((rem as u64) << 20);
+        for _ in 0..FUTURES {
+            let mut roll = || {
+                rng ^= rng << 13;
+                rng ^= rng >> 7;
+                rng ^= rng << 17;
+                (rng >> 32) as u32
+            };
+            let mut fq = [0u8; 26];
+            let mut fbags = [127u8; 26];
+            for i in 1..6 {
+                fq[i] = q[i + 1];
+            }
+            let mut m = orig_mask;
+            for j in 6..26 {
+                if m == 0 {
+                    m = 127;
+                }
+                let mut p = m;
+                let pick = roll() % m.count_ones();
+                for _ in 0..pick {
+                    p &= p - 1;
+                }
+                fq[j] = p.trailing_zeros() as u8;
+                m ^= 1 << fq[j];
+                fbags[j] = if m == 0 { 127 } else { m };
+            }
+            let mut fh = [0u64; 28];
+            for j in 0..g {
+                fh[j] = holes[j];
+            }
+            for j in g..28 {
+                loop {
+                    let x = (roll() % 18 + 1) / 2;
+                    let col = 1u64 << x;
+                    if fh[j - 1] != col {
+                        fh[j] = col;
+                        break;
+                    }
+                }
+            }
+            futs.push(RollFut { q: fq, holes: fh, bags: fbags });
+        }
+        let flux = &self.flux;
+        let diffs = spread(&mut self.work, &mut self.crew, &futs, |work, fut| {
+            let mut run_one = |init: (u64, u8, u8)| -> f64 {
+                let mut cur_cap = init.0;
+                let mut cur_hand = init.1;
+                let mut cur_d = init.2 as usize;
+                let mut cur_rem = rem - cur_d;
+                let mut layer = Vec::new();
+                let mut tmp = Vec::new();
+                let mut first = Vec::new();
+                let mut fstates = [(0u64, 0u8, 0u8); 128];
+                for step in 0..LOCKS {
+                    if cur_rem == 0 {
+                        return cur_d as f64;
+                    }
+                    let mut h20 = [0u64; 20];
+                    let avail = (28 - cur_d).min(20);
+                    h20[..avail].copy_from_slice(&fut.holes[cur_d..cur_d + avail]);
+                    work.bag = fut.bags[step + 6];
+                    layer.clear();
+                    layer.push(Item {
+                        cap: cur_cap,
+                        hand: cur_hand,
+                        ..Default::default()
+                    });
+                    first.clear();
+                    let h_len = 6usize.min(cur_rem);
+                    for depth in 1..=h_len {
+                        work.layer(
+                            flux,
+                            &layer,
+                            &mut tmp,
+                            &h20,
+                            fut.q[step + depth],
+                            cur_rem,
+                            depth,
+                            W_ROLL,
+                            &mut first,
+                            true,
+                            depth == h_len,
+                        );
+                        std::mem::swap(&mut layer, &mut tmp);
+                        if depth == 1 {
+                            for item in &layer {
+                                let mut r = item.roots;
+                                while r != 0 {
+                                    let idx = r.trailing_zeros() as usize;
+                                    r &= r - 1;
+                                    fstates[idx] = (item.cap, item.hand, item.d);
+                                }
+                            }
+                        }
+                        if layer.is_empty() || layer[0].cost == GOAL {
+                            break;
+                        }
+                    }
+                    if layer.is_empty() {
+                        return cur_d as f64 - 20.0;
+                    }
+                    if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
+                        layer.truncate(FINAL_ROLL);
+                        let boards: Vec<_> = layer
+                            .iter()
+                            .map(|x| (x.cap, x.hand, &h20[x.d as usize..x.d as usize + 4]))
+                            .collect();
+                        net.values(&mut work.room, &boards, work.bag, |i, v| {
+                            let x = &mut layer[i];
+                            let fade = ((cur_rem - x.d as usize) as f32 / 10.).min(1.);
+                            x.cost += (1000. * fade * v) as i32;
+                        });
+                        layer.sort_unstable_by_key(|x| x.cost);
+                    }
+                    let chosen_idx = layer[0].roots.trailing_zeros() as usize;
+                    let (nc, nh, nd) = fstates[chosen_idx];
+                    cur_cap = nc;
+                    cur_hand = nh;
+                    cur_d += nd as usize;
+                    cur_rem -= nd as usize;
+                }
+                // Terminal board value in rows (using leaf + net at the end of LOCKS).
+                let mut h4 = [0u64; 4];
+                for j in 0..4 {
+                    h4[j] = fut.holes[cur_d + j];
+                }
+                let base_pen = predict(cur_cap, cur_hand, &h4, &flux.weights)
+                    + 50 * (cur_cap >> 30).count_ones() as i32
+                    + 5 * cur_cap.count_ones() as i32;
+                let fade_milli = (cur_rem.min(10) as i64) * 100;
+                let leaf_v = flux
+                    .leaf
+                    .as_ref()
+                    .map_or(0, |lf| lf.value_milli(cur_cap, cur_hand, fut.bags[LOCKS + 5], &h4, fade_milli));
+                let mut net_v = 0i32;
+                if let Some(net) = &flux.net {
+                    let boards = [(cur_cap, cur_hand, &h4[..])];
+                    net.values(&mut work.room, &boards, fut.bags[LOCKS + 5], |_, v| {
+                        let fade = (cur_rem as f32 / 10.).min(1.);
+                        net_v = (1000. * fade * v) as i32;
+                    });
+                }
+                let term_rows = (base_pen + leaf_v + net_v) as f64 / 1000.0;
+                cur_d as f64 - term_rows
+            };
+            run_one(alt_s) - run_one(base_s)
+        });
+        let n = diffs.len() as f64;
+        let mean = diffs.iter().sum::<f64>() / n;
+        let se = (diffs.iter().map(|x| (x - mean).powi(2)).sum::<f64>() / (n * (n - 1.0))).sqrt();
+        (mean, se)
     }
     fn placement(&self, m: Move, g: usize) -> FastPlace {
         let o = &self.fst.shapes[m.piece as usize].orients[m.rot as usize];
@@ -1180,6 +1423,9 @@ struct KiteReplanCfg {
     width: usize,
     horizon: usize,
     final_n: usize,
+    regret: bool,
+    alpha: f64,
+    swap_audit: bool,
     log: bool,
 }
 impl KiteReplanCfg {
@@ -1193,6 +1439,9 @@ impl KiteReplanCfg {
             width: std::env::var("KITE_REPLAN_WIDTH").map_or(96, |x| x.parse().unwrap()),
             horizon: std::env::var("KITE_REPLAN_H").map_or(10, |x| x.parse().unwrap()),
             final_n: std::env::var("KITE_REPLAN_FINAL").map_or(32, |x| x.parse().unwrap()),
+            regret: std::env::var("KITE_REPLAN_MODE").map_or(false, |x| x == "regret"),
+            alpha: std::env::var("KITE_REPLAN_ALPHA").map_or(0.50, |x| x.parse().unwrap()),
+            swap_audit: std::env::var("KITE_SWAP_AUDIT").is_ok(),
             log: std::env::var("KITE_REPLAN_LOG").is_ok(),
         })
     }
