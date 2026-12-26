@@ -26,3 +26,9 @@
 ## 重現
 
 `python3 pairs.py BLIND > pairs.txt`，`clean NET 4 < pairs.txt > said48.csv`，`clean none 1 < pairs.txt > said12.csv`，`python3 clean.py BLIND said12.csv said48.csv`，`python3 hold.py`。BLIND 是上面那個資料夾，NET 與 `research/opus/rejected` 相同。
+
+## 第二輪：核對 #193、#194、#200（2026-12-26 14:30 UTC，看過原文之後）
+
+- `second/ideals.py`：不看原程式，把五手的挖洞時程排成偏序，數向下封閉集合。得到 118 種，單期限分 32 類、雙期限 112 類、三期限全部分開，和 #193 一致。
+- `second/swaps.py`：#194 的顆數差 +2.047 與 12 手 −0.406 行重算一致，另附 V2 Wide 事前對那 43 手的評價。
+- `second/menus.py`：由 #200 公開的分數另寫程式重算，四個平均、兩個回收比例、98 與 25 根都一致。沒有重驗幾何分數本身。

@@ -1,0 +1,6 @@
+1 locks: closed sets not empty 2 most maximal schedules 1
+2 locks: closed sets not empty 4 most maximal schedules 1
+3 locks: closed sets not empty 9 most maximal schedules 2
+4 locks: closed sets not empty 26 most maximal schedules 2
+5 locks: closed sets not empty 118 most maximal schedules 3; told apart by up to 1 deadlines 32; told apart by up to 2 deadlines 112; told apart by up to 3 deadlines 118; keys in the atlas 118 with at most 3 maximal
+6 locks: closed sets not empty 1172 most maximal schedules 5

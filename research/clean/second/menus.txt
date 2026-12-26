@@ -1,0 +1,1 @@
+1842 roots; later, two, three, full [13.00783 13.41196 13.43267 13.43406] recovered [0.9481 0.9968] roots that still lose [np.int64(98), np.int64(25)]

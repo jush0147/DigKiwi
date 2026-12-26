@@ -1,0 +1,12 @@
+pieces 64 +2.047 [+1.047, +3.109]
+rows by lock 12 64 -0.406 [-0.656, -0.172]
+said12.csv 43 swaps, its own lock is the best it knows in 39
+  one of the two not scored    4 lost +0.50 [-0.50, +1.50] rows in 12 locks, -0.25 [-2.25, +2.00] pieces
+  worse by .7 or more         20 lost +0.85 [+0.40, +1.30] rows in 12 locks, +3.45 [+1.60, +5.30] pieces
+  .3 to .7                    11 lost +0.73 [+0.00, +1.36] rows in 12 locks, +4.55 [+1.91, +7.36] pieces
+  less than .3                 8 lost -0.12 [-0.88, +0.50] rows in 12 locks, +1.62 [-2.00, +6.50] pieces
+said48.csv 43 swaps, its own lock is the best it knows in 26
+  one of the two not scored    4 lost +0.50 [-0.50, +1.50] rows in 12 locks, -0.25 [-2.25, +2.00] pieces
+  worse by .7 or more         16 lost +0.94 [+0.38, +1.50] rows in 12 locks, +5.00 [+3.06, +7.00] pieces
+  .3 to .7                    10 lost +0.70 [+0.30, +1.10] rows in 12 locks, +2.30 [-0.40, +5.00] pieces
+  less than .3                13 lost +0.15 [-0.46, +0.85] rows in 12 locks, +2.23 [-0.54, +5.54] pieces
