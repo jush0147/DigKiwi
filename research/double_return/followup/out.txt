@@ -1,0 +1,38 @@
+old-3-80 pick 1 mean 0.346409 se 0.226538
+old-8-80 pick 1 mean 1.373390 se 0.204660
+old-8-87 pick 1 mean 0.198243 se 0.223587
+old-10-10 pick 1 mean -0.130917 se 0.281622
+old-16-45 pick 2 mean 2.429396 se 0.222314
+old-18-66 pick 1 mean -0.300932 se 0.242686
+old-20-52 pick 1 mean 0.848143 se 0.203944
+old-23-101 pick 1 mean 1.508482 se 0.242221
+old-34-73 pick 1 mean 0.783284 se 0.246376
+old-34-108 pick 1 mean 2.747818 se 0.264439
+old-35-17 pick 1 mean -0.242397 se 0.281940
+blind-6-17 pick 1 mean 0.848340 se 0.246572
+blind-6-108 pick 1 mean -0.227550 se 0.219218
+blind-12-24 pick 1 mean 0.412111 se 0.297607
+blind-16-24 pick 1 mean 0.221781 se 0.215716
+blind-21-24 pick 1 mean 1.046333 se 0.223816
+blind-23-52 pick 1 mean 0.902179 se 0.194125
+last-0-10 pick 1 mean -0.144154 se 0.202747
+last-4-31 pick 1 mean 0.534882 se 0.188754
+last-4-80 pick 1 mean 0.012571 se 0.193058
+last-12-24 pick 1 mean 2.768216 se 0.281300
+last-15-101 pick 1 mean 0.750840 se 0.255692
+last-18-38 pick 1 mean -1.215740 se 0.233369
+last-21-17 pick 1 mean 0.320486 se 0.252523
+last-31-94 pick 1 mean -0.176341 se 0.203455
+selected, complete, games 26 25 21
+all 25 0.624595 0.261569 1.008570
+at least 20 10 0.625420 0.130311 1.225495
+fewer 15 0.624045 0.139192 1.140488
+above +2SE / below -2SE 12 1
+largest means ['last-12-24', 'old-34-108']
+mean without two largest 0.439080
+omitted value needed for zero mean -15.614873
+omit one game, position weights 0.525381 0.701276
+positive game means 15
+equal game weights 0.594256
+cluster bootstrap, position weights 0.261564 1.001358
+cluster bootstrap, equal game weights 0.216496 0.995642
