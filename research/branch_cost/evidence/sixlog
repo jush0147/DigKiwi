@@ -1,0 +1,14 @@
+Y optima checked against corrected rows 29147 winning keys 38140
+I individual 2 endpoints 46 52
+L individual 2 endpoints 47 48
+O individual 3 endpoints 11 24
+S individual 2 endpoints 22 32
+T individual 2 endpoints 22 40
+Z individual 2 endpoints 44 53
+disjoint endpoint constraints
+I 0 46 ['168000000040100c0300c03c1', '16800000006010040300c03c1', '1680000000c020080300c03c1']
+I 60 52 ['36800000000000000300c03dd']
+L 0 47 ['168000000000000e0380c03c1']
+L 60 48 ['16800000000000000307c07c1']
+Z 0 44 ['13000000000010060380c03c1']
+Z 60 53 ['13000000008030040300c03c1']
