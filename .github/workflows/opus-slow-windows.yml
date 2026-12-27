@@ -1,0 +1,44 @@
+# Builds the timing test of the slow player for Windows. Reads the repository only.
+name: opus-slow-windows
+on:
+  push:
+    branches: [research/opus/slow-windows]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: src
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: research/opus/batch
+          path: batch
+          sparse-checkout: |
+            research/batch/results/nets-self
+            research/batch/results/gpu-1024-512-512-512-64
+      - name: Build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          gunzip -c batch/research/batch/results/nets-self/small.bin.gz > out/small.bin
+          cp batch/research/batch/results/gpu-1024-512-512-512-64/net.bin out/dense.bin
+          cd src
+          RUSTFLAGS="--remap-path-prefix=$PWD=/digkiwi -C target-feature=+crt-static" cargo build --locked --release -p blockfish --features exit-study --example slow_games --example slow_time
+          cp target/release/examples/slow_games.exe target/release/examples/slow_time.exe ../out/
+          cd ../out
+          echo "$GITHUB_SHA" > BUILD.txt
+          sha256sum * | tee SHA256.txt
+          ./slow_time.exe small.bin+dense.bin 700001 40 1 4 | tail -5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slow-windows
+          path: out
+          if-no-files-found: error
+          retention-days: 7
