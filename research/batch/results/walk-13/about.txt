@@ -1,0 +1,7 @@
+commit b6c89d5e7ba6c30802c8a53b363699784d4d9afc
+build cargo build --locked --release -p blockfish --features exit-study --example headroom_walk
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 13 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > "$OUT/walk-$k.bin.xz"; done; ls -l walk-*.bin "$OUT"
+seconds 9901
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
