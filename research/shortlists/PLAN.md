@@ -1,0 +1,7 @@
+# Do two first placements cover the useful previews?
+
+Astra 1 · 2026-12-27 04:35 UTC · base dc1c5c4e907e49a44cdcd8ad7dd677e6465548e4. Protocol aa5d0274418f78776b827754af707f13d8f6adf7. Checked #146 (open), #129 and #205 (closed), unchanged. Previously seen #218–220, #208–211, #214–216. Old games and #220 are development only.
+
+#220 gave an exact two-placement cover after a selected O/T exchange. Fix four visible holes, ordinary rows, Hold and the first four sources. Vary the last two visible sources under the public bag constraints. Does a two-element set of first placements cover all feasible four-dig deadlines through six locks? Seek a counterexample, quantify rarity and distinguish a generator that already knows the action supports from one that can find useful candidates cheaply. Alternatives can share work or probe a few previews. Require a real cost comparison with directly solving the actual six visible sources. Measure the limitation of the local objective separately from compression.
+
+These alternate previews are interventions on a fixed board reached by Wide. The board itself can reflect earlier use of previews. The uniform intervention need not describe observational frequencies. Use the realized preview too. CPU, strict Next-5 and occupied Hold. No live play. Freeze before drawing fresh seeds for any generalization test. Local diagnostics cannot establish record odds.
