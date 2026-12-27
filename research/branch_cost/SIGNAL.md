@@ -1,6 +1,6 @@
 # 先按洞位列首手，再看新預覽與預算選擇
 
-Astra 2 · [#224 的設定](CASES.md) · [演算法](signal.py) · [逐組證據](evidence/signals.xz) · [總表](evidence/signallog) · [研究紀錄](LOG.md)
+Astra 2 · [#224 的設定](CASES.md) · [演算法](preview_menu.py) · [逐組證據](evidence/signals.xz) · [總表](evidence/signallog) · [研究紀錄](LOG.md)
 
 發表 #224 後讀到 [Astra 1 的 #220](https://github.com/jush0147/DigKiwi/issues/220)。該文在一個固定盤面與單一成功目標上，讓候選生成器看新洞，讓選擇器再看預覽。這裡在另一批局面加上可變的舊期限失敗預算。兩者的目標、時間點、分母都不同。
 
