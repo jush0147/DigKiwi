@@ -433,6 +433,18 @@ impl Pilot {
             _ => (),
         }
         worlds *= self.times;
+        if rem > 12 {
+            if let Ok(v) = std::env::var("KITE_PREFIX_W") {
+                if let Ok(pw) = v.parse::<usize>() {
+                    w = pw.max(32);
+                }
+            }
+            if let Ok(v) = std::env::var("KITE_WIDTH") {
+                if let Ok(bw) = v.parse::<usize>() {
+                    width = bw.max(24);
+                }
+            }
+        }
         let target = left <= horizon && rem <= left;
         if target {
             horizon = left
@@ -594,13 +606,38 @@ impl Pilot {
                 || (rem > 18 && matches!(self.study, Some(Strategy::Crest | Strategy::Surge)));
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
+            let final_n: usize = std::env::var("KITE_FINAL")
+                .ok()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(FINAL)
+                .max(1);
+            let last_w: usize = std::env::var("KITE_LAST_W")
+                .ok()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(0);
+            let funnel_end: usize = std::env::var("KITE_FUNNEL_END")
+                .ok()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(0);
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
                 layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
+                let n_world_layers = horizon.saturating_sub(shared);
                 for depth in shared + 1..=horizon {
+                    let layer_w = if depth == horizon && last_w > 0 {
+                        last_w.min(width)
+                    } else if funnel_end > 0 && n_world_layers > 1 {
+                        let step = depth - (shared + 1);
+                        let start_w = width as isize;
+                        let end_w = funnel_end.min(width) as isize;
+                        (start_w + (end_w - start_w) * (step as isize) / ((n_world_layers - 1) as isize))
+                            .max(24) as usize
+                    } else {
+                        width
+                    };
                     work.layer(
                         flux,
                         &layer,
@@ -609,7 +646,7 @@ impl Pilot {
                         world.q[depth],
                         rem,
                         depth,
-                        width,
+                        layer_w,
                         // Only the first lock adds moves, and it is always shared.
                         &mut vec![],
                         true,
@@ -643,7 +680,7 @@ impl Pilot {
                 }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
-                    layer.truncate(FINAL);
+                    layer.truncate(final_n);
                     let r0 = layer[0].roots;
                     let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {
