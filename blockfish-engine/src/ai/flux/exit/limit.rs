@@ -1473,14 +1473,18 @@ pub fn lucky(net: &Net, seed: u64, (width, chance): (usize, usize), theta: f64, 
     }
     [growth / locks as f64, all.iter().map(|x| x.2).sum::<f64>() / n as f64 / locks as f64, useful / draws, boxed]
 }
-/// Boards of the games that go well, and what their first locks cost there. `n` copies of V2 Wide with twelve futures play endless garbage as in `lucky`; after
+/// Boards of the games that go well, and what their first locks cost there. `n` copies of the cheap follower of `Slowly` play endless garbage as in `lucky`; after
 /// `skip` locks, every `gap` locks one of them is stopped and the first locks V2 Wide 48 Net thinks within a row of its best are played on through `worlds`
-/// futures: by the cheap follower of `Slowly` for four locks, then through other futures by V2 Wide with twelve futures for eight.
+/// futures: by that same follower for four locks, then through other futures by V2 Wide with twelve futures for eight.
 /// `emit` gets the lock number and, for each first lock, its word and the two sets of costs, each with the luck taken off and left in.
 #[allow(clippy::type_complexity)]
 pub fn lucky_boards(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, seed: u64, theta: f64, (n, every, trust): (usize, usize, f64), (skip, gap): (usize, usize), worlds: u64, mut emit: impl FnMut(usize, f64, Vec<(f64, [Vec<[f64; 2]>; 2])>) -> bool) {
     let x = Trial2 { worlds: 4, lean: 1, value: (64, 32), most: 0, locks: 8, fan: 6, gap: 1., trust: 0., sure: 2.5 };
     let mut e = Elder::new(net, &x);
+    // The narrowing beam of #246 and #245: the same choices for four sevenths of the time.
+    let fast = crate::ai::kite::Knobs { worlds: 1, refine: 24, narrow: (768, 192), funnel: 48, ..Default::default() };
+    e.root.set_knobs(crate::ai::kite::Knobs { worlds: 4, ..fast });
+    e.hand.set_knobs(fast);
     let mut cheap = Elder::new(net, &Trial2 { locks: 4, ..x });
     cheap.slim(Slowly::FOLLOWER);
     e.hurry(quick);
@@ -1537,11 +1541,11 @@ pub fn lucky_boards(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, seed: u
             }
         }
         for x in &mut all {
-            if e.hand.decide(&x.0.observe(), None).is_err() || e.hand.ranked().is_empty() {
+            if cheap.hand.decide(&x.0.observe(), None).is_err() || cheap.hand.ranked().is_empty() {
                 x.0.reset();
                 continue;
             }
-            let r = x.0.result(&e.p.geom, e.hand.ranked()[0]);
+            let r = x.0.result(&e.p.geom, cheap.hand.ranked()[0]);
             x.1 += r.dig as u8 as f64;
             x.0.lock(&r)
         }

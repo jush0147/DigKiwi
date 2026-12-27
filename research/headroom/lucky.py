@@ -11,7 +11,7 @@ def read(files):
         if v[1:] and all(len(x) == 5 for x in locks): out.append((v[0], [float(x[0]) for x in locks], [[np.array([float(y) for y in x[1 + q].split(',')]) / 1000 if x[1 + q] else np.zeros(0) for q in range(4)] for x in locks]))
     return out
 def price(x, T): return -np.log(np.mean(np.exp(-T * (x - x.mean())))) / T + x.mean() if T else x.mean()
-cls = lambda s: (s >= .1) + (s >= .4)
+cls = lambda s: int(s >= .1) + int(s >= .4)
 def study(R, T, seed=1):
     seeds = sorted({r[0] for r in R}); at = np.array([seeds.index(r[0]) for r in R]); F = max(len(R[0][2][0][0]) if R[0][2] else 0, max((len(x[0]) for r in R for x in r[2]), default=0)); G = max((len(x[2]) for r in R for x in r[2]), default=0)
     D = []      # per board with a choice: words, and per lock (seen mean, seen price, true mean, true price), against the first; None: given up

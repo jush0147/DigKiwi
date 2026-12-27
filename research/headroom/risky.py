@@ -1,4 +1,5 @@
-"""risky.py DIR OLD NEW     After the fact: what the choices are worth in the lucky games that make a record. In those every row of cost c counts as exp(-T c) (T = 2.05 a row for 161, 2.6 for 156:
+"""WRONG INPUT, kept as a record: the costs of the benchmark have the luck taken off, so the price of lucky games below is not that price. See step nine of PLAN.md.
+risky.py DIR OLD NEW     After the fact: what the choices are worth in the lucky games that make a record. In those every row of cost c counts as exp(-T c) (T = 2.05 a row for 161, 2.6 for 156:
 the tilt that turns 183 pieces into the target with the measured spread of 4.75), so a lock is priced -log(mean(exp(-T c)))/T over the 48 measured futures instead of their mean.
 A choice made from other futures by the mean, and one made by that price, are both graded by both; the times a record is likelier are exp(T x saved x 140 locks)."""
 import sys, os, numpy as np, contextlib, io
