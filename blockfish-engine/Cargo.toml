@@ -419,6 +419,10 @@ name = "lucky_boards"
 required-features = ["exit-study"]
 
 [[example]]
+name = "lucky_words"
+required-features = ["exit-study"]
+
+[[example]]
 name = "tail"
 required-features = ["exit-study", "split-study"]
 

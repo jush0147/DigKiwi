@@ -1479,6 +1479,13 @@ pub fn lucky(net: &Net, seed: u64, (width, chance): (usize, usize), theta: f64, 
 /// `emit` gets the lock number and, for each first lock, its word and the two sets of costs, each with the luck taken off and left in.
 #[allow(clippy::type_complexity)]
 pub fn lucky_boards(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, seed: u64, theta: f64, (n, every, trust): (usize, usize, f64), (skip, gap): (usize, usize), worlds: u64, mut emit: impl FnMut(usize, f64, Vec<(f64, [Vec<[f64; 2]>; 2])>) -> bool) {
+    lucky_walk(net, quick, seed, theta, (n, every, trust), (skip, gap), worlds, |t, useful, _, _, costs| emit(t, useful, costs))
+}
+/// The boards of `lucky_boards` again, without playing anything out, as `headroom_boards` gives them.
+pub fn lucky_look(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, seed: u64, theta: f64, copies: (usize, usize, f64), at: (usize, usize), mut emit: impl FnMut(usize, crate::decision::Observation, Vec<(u64, u8, bool, f64)>) -> bool) {
+    lucky_walk(net, quick, seed, theta, copies, at, 0, |t, _, race, tried, _| emit(t, race.observe(), tried.iter().map(|x| (x.0.cap, x.0.hand as u8, x.0.dig, x.1)).collect()))
+}
+fn lucky_walk(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, seed: u64, theta: f64, (n, every, trust): (usize, usize, f64), (skip, gap): (usize, usize), worlds: u64, mut emit: impl FnMut(usize, f64, &Race, &[(Root, f64, Vec<f64>)], Vec<(f64, [Vec<[f64; 2]>; 2])>) -> bool) {
     let x = Trial2 { worlds: 4, lean: 1, value: (64, 32), most: 0, locks: 8, fan: 6, gap: 1., trust: 0., sure: 2.5 };
     let mut e = Elder::new(net, &x);
     // The narrowing beam of #246 and #245: the same choices for four sevenths of the time.
@@ -1536,7 +1543,7 @@ pub fn lucky_boards(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, seed: u
                     }
                 }
             }
-            if !emit(t, useful, costs) {
+            if !emit(t, useful, &race, &tried, costs) {
                 return;
             }
         }
