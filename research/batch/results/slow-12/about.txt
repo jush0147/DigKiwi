@@ -1,0 +1,7 @@
+commit b3a195e7be0bce08190bb21afc194bfde4a3c38d
+build cargo build --locked --release -p blockfish --features exit-study --example slow_race
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 12 + k)) 3000 plain 36:4:1.5 > "$OUT/slow-$k.tsv"; true) & done; wait; wc -l "$OUT"/slow-*.tsv
+seconds 9900
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
