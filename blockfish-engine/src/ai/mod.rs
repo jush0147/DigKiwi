@@ -163,7 +163,7 @@ impl FastAI {
     }
 
     #[cfg(feature = "convert-study")]
-    pub(crate) fn enable_v2_landings(&mut self) {
+    pub fn enable_v2_landings(&mut self) {
         self.searcher.enable_v2_landings();
     }
 

@@ -299,8 +299,110 @@ fn run_paired(variants: &[Variant], n_games: usize, deterministic: bool) {
     }
 }
 
+/// The shipped engine plays; the benchmark's own call is asked about every board. Prints where they part.
+fn side(seed: u64) {
+    use blockfish::decision::{Decision, Engine, Observation, Strategy};
+    use std::convert::TryInto;
+    let mut st = Stacker::new(Rc::new(Ruleset::jstris_180()), Config::jstris_100l(Some(seed)));
+    let mut engine = Engine::new(Strategy::WideV2).unwrap();
+    engine.sample(4, 1);
+    engine.learn();
+    let (mut pilot, mut ai, mut bag) = (find_variant("base").build(), FastAI::new(BeamConfig::default()), BagTracker::new());
+    let (mut rem, mut locks, mut other) = (100u16, 0usize, 0);
+    let mut past: Vec<Vec<Input>> = vec![];
+    while rem > 0 && !st.is_top_out() && locks < 400 {
+        let mut rows = [0u16; 20];
+        for ((i, j), _) in st.matrix() {
+            rows[i as usize] |= 1 << j;
+        }
+        let o = Observation { current: st.current_piece_type().unwrap(), next: st.next().try_into().unwrap(), hold: st.held(), garbage_rows: st.garbage_rows() as u16, remaining: rem, locked: locks as u16, rows };
+        let (s, ctx) = make_snapshot_ctx(&st, rem, &mut bag);
+        let a = pilot.decide(&mut ai, &s, ctx, locks);
+        let Decision::Play { inputs, piece, row, column, rotation } = engine.decide(&o, None).unwrap() else { break };
+        if o.bag_mask().ok() != ctx.next_bag_mask {
+            println!("lock {locks}: bag {:07b} in the benchmark, {:07b} in the engine; hold {:?}", ctx.next_bag_mask.unwrap(), o.bag_mask().unwrap(), o.hold)
+        }
+        if a.as_ref().map(|x| &x.1) != Some(&inputs) {
+            other += 1;
+            // Play the past again and press both, to see where the piece comes to rest.
+            let land = |keys: Vec<Input>| {
+                let mut st = Stacker::new(Rc::new(Ruleset::jstris_180()), Config::jstris_100l(Some(seed)));
+                for k in &past {
+                    apply_keys(&mut st, k.clone());
+                }
+                apply_keys(&mut st, keys);
+                let mut v: Vec<(u32, u32)> = st.matrix().map(|((y, x), _)| (y as u32, x as u32)).collect();
+                v.sort();
+                v
+            };
+            let same_place = a.as_ref().map_or(false, |x| (x.0.norm_i, x.0.norm_j, x.0.tf.2 as u8) == (row, column, rotation));
+            let same_board = a.as_ref().map_or(false, |x| land(x.1.clone()) == land(inputs.clone()));
+            if !same_board {
+                println!("lock {locks}: engine {piece} {row},{column},{rotation} {:?}; benchmark {}, {:?}", inputs, if same_place { "wants the same place, comes to rest elsewhere" } else { "wants another place" }, a.map(|x| (x.0.color_idx, x.0.norm_i, x.0.norm_j, x.0.tf.2, x.1)))
+            }
+        }
+        past.push(inputs.clone());
+        rem = rem.saturating_sub(apply_keys(&mut st, inputs));
+        locks += 1
+    }
+    println!("{seed}: {locks} pieces, {other} other moves")
+}
+
+/// The same games through the shipped engine: `engine NAME SEED..`.
+fn through_engine(v: Variant, seed: u64) -> (usize, bool) {
+    use blockfish::decision::{Decision, Engine, Observation, Strategy};
+    use std::convert::TryInto;
+    let mut st = Stacker::new(Rc::new(Ruleset::jstris_180()), Config::jstris_100l(Some(seed)));
+    let mut engine = Engine::new(Strategy::WideV2).unwrap();
+    engine.sample(4, 1);
+    engine.learn();
+    engine.reinvest(v.shared, v.funnel, v.horizon, v.worlds, v.final_cut);
+    let (mut rem, mut locks) = (100u16, 0usize);
+    while rem > 0 && !st.is_top_out() && locks < 400 {
+        let mut rows = [0u16; 20];
+        for ((i, j), _) in st.matrix() {
+            rows[i as usize] |= 1 << j;
+        }
+        let o = Observation {
+            current: st.current_piece_type().unwrap(),
+            next: st.next().try_into().unwrap(),
+            hold: st.held(),
+            garbage_rows: st.garbage_rows() as u16,
+            remaining: rem,
+            locked: locks as u16,
+            rows,
+        };
+        let Decision::Play { inputs, .. } = engine.decide(&o, None).unwrap() else { break };
+        rem = rem.saturating_sub(apply_keys(&mut st, inputs));
+        locks += 1
+    }
+    (locks, rem > 0)
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.len() > 3 && args[1] == "asis" || args.len() > 3 && args[1] == "landings" || args.len() > 3 && args[1] == "rules" {
+        // The benchmark's own loop, as published or with the one missing setting.
+        for x in &args[3..] {
+            let mut ai = FastAI::new(BeamConfig { jstris_official_rules: args[1] == "rules", ..BeamConfig::default() });
+            if args[1] == "landings" {
+                ai.enable_v2_landings()
+            }
+            let r = play_100l(&Rc::new(Ruleset::jstris_180()), x.parse().unwrap(), &mut find_variant(&args[2]).build(), &mut ai);
+            println!("{},{},{x},{},{}", args[1], args[2], r.pieces, r.topout as u8);
+        }
+        return;
+    }
+    if args.len() == 3 && args[1] == "side" {
+        return side(args[2].parse().unwrap());
+    }
+    if args.len() > 3 && args[1] == "engine" {
+        for x in &args[3..] {
+            let (n, top) = through_engine(find_variant(&args[2]), x.parse().unwrap());
+            println!("{},{x},{n},{}", args[2], top as u8);
+        }
+        return;
+    }
     let mut mode = "screen".to_string();
     let mut n = 8usize;
     let mut vlist = "base,fun192_h10,fun192_h11,fun192_h12,fun192_w72,s1152_f224".to_string();

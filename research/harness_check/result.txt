@@ -1,0 +1,7 @@
+base       shipped engine 48 games, mean 184.40, sd 4.47, topped out 0
+base       published      48 games, mean 188.92, sd 11.23, topped out 2
+           same count in 30, published took more in 17, fewer in 1
+fun192_w72 shipped engine 48 games, mean 182.83, sd 4.78, topped out 0
+fun192_w72 published      48 games, mean 185.92, sd 7.81, topped out 0
+           same count in 34, published took more in 12, fewer in 2
+fun192_w72 minus base through the shipped engine: -1.56 [-2.73, -0.42], fewer/same/more 26/8/14

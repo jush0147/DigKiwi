@@ -355,6 +355,12 @@ impl Engine {
         }
     }
 
+    #[doc(hidden)]
+    pub fn reinvest(&mut self, shared: Option<usize>, funnel: Option<(usize, usize)>, horizon: Option<usize>, worlds: Option<usize>, cut: usize) {
+        if let Some(p) = &mut self.pilot {
+            p.configure_reinvest(shared, funnel, horizon, worlds, cut)
+        }
+    }
     /// Scores boards with the learned correction of study #113 on top. Only for
     /// strategies that vote over sampled futures.
     pub fn learn(&mut self) {
