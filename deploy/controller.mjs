@@ -104,7 +104,14 @@ export async function race(io, bot, first, { pps, bound = null }) {
             await io.sleep(Math.floor(wait() - 40))
             await refresh()
           }
-          while (wait() > 0) await io.sleep(Math.ceil(wait()))
+          // A Windows timer may wake 16 ms late, and that was paid on every piece.
+          // Sleep short of the time and let the clock itself end the wait.
+          while (wait() > 0)
+            await (!io.tick
+              ? io.sleep(Math.ceil(wait()))
+              : wait() > 18
+                ? io.sleep(Math.floor(wait() - 17))
+                : io.tick())
           if (key === 'HD') session.pace.check(io.now())
         }
         // Re-run the remaining path at the actual height after gravity and each input.
@@ -156,10 +163,11 @@ export async function race(io, bot, first, { pps, bound = null }) {
         count++
         sent.push(key)
         if (key === 'HD') {
-          // Use completion of the actual key press, never a scheduled timestamp.
+          // Use the actual key press, never a scheduled timestamp. The key goes down
+          // between `at` and `pressed`. Count at most 10 ms of that as part of the interval.
           const pressed = io.lastDrop?.() ?? io.now()
           assert(pressed >= at && pressed <= io.now(), 'invalid hard drop time')
-          session.pace.confirm(pressed)
+          session.pace.confirm(Math.max(at, pressed - 10))
           if (pred.remaining) {
             const confirmSpawn = (f) => {
               assert.equal(f.hold, q.hold, 'post-lock Hold')
