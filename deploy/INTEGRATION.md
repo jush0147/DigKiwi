@@ -26,7 +26,7 @@ held-keys.mjs 只追蹤 Bot 在該遊戲分頁按下的鍵。急停信號會中�
 2. pixels.mjs 讀取可見的 myCanvas、holdCanvas 和 queueCanvas，共 200、16、60 個格心，另取剩餘行數與提示。尺寸不符、超出視窗或預覽區不是五格時拒絕。直接取樣須通過兩次開場核對。若開場盤面與預覽均透明，本機實戰用 native.mjs 和 sampler.rs，避免每鍵要求 Chrome 縮放截圖。透過瀏覽器程序資訊只選取專用 Chrome 的 PID。Windows 助手核對前景程序、唯一可見渲染視窗、DPI、邊界及格心遮擋，使用 BitBlt 在記憶體複製格心外接矩形，僅傳回 276 個格心的 RGB（828 位元組）。不保存桌面影像。遇到可恢復錯誤，incident 與 resample 保存當時最後一組合法可見格心。中止時 last_visible_centres 保存末次取樣。停止後，控制台可在本機讀取含完整格心的事件重建現場。取樣前後重新核對視窗、帳號、房間、版面與計數。局中不切換來源。原有的 CDP 截圖僅用於回放校準與離線測試。
 3. vision.mjs 以標準色、透明度、形狀、已知堆疊與重力方向排除鬼影及活動方塊。physics.mjs 重用規則資料，重新檢查旋轉、踢牆、位置、消行和補行數，只允許未知的新行出現在應補入的位置。看不見的頂線不推測。相同方塊互換 Hold 時畫面可能完全不變，只能核對按鍵事件和交換後姿態。
 4. controller.mjs 建立可見快照，交給 session.mjs 與 protocol.mjs。它們核對階段、七袋歷史、Hold、輸入序列、末端座標和下一手盤面。engine.mjs 重建單一白名單 JSON 物件，傳給獨立 digkiwi-decide 子程序。Windows 子程序只額外繼承 SystemRoot 環境變數。邊界防止誤傳資料，不提供對惡意本機執行檔的作業系統沙箱。
-5. keyboard.mjs 送常規按鍵並逐鍵取樣。水平點按須短於 DAS，避免 ARR 連移。SD 按下後觀察是否到達預期高度，再釋放。HD 前重新驗證路徑。鎖定延遲採保守逾時門檻，沒有讀取遊戲內部計時器。
+5. keyboard.mjs 送常規按鍵。半空中的移動、旋轉與 Hold 可[連續送出後取樣一次](V2-WINDOWS.md#連按後一次確認)，其餘逐鍵取樣。水平點按須短於 DAS，避免 ARR 連移。SD 按下後觀察是否到達預期高度，再釋放。HD 前重新驗證路徑。鎖定延遲採保守逾時門檻，沒有讀取遊戲內部計時器。
 6. demo.mjs 與 fixture.mjs 僅供離線使用，資料來自發布版模擬器。實機路徑不匯入它們。離線 JSON Lines 的 digkiwi-100l-v1 是本專案測試契約，不是已註冊的官方 TBP Worker。它接受 rules → 每手 start、suggest、play → finish，任一階段可 stop。每次 start 限 20×10 由下往上的 settled board，空格用 null，垃圾用 G，queue 恰為當前加五顆。turn 是已鎖定數。沒有 new_piece、隨機器或額外隱藏列。
 
 本機只讀取被允許的畫面資訊，不讀取遊戲實例、儲存空間、亂數狀態、網路封包或 Replay 內容資料。無腳本原型替換、計數器寫入或直接成績提交。
