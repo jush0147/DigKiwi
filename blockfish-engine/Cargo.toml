@@ -415,6 +415,10 @@ name = "slow_time"
 required-features = ["exit-study"]
 
 [[example]]
+name = "lucky_boards"
+required-features = ["exit-study"]
+
+[[example]]
 name = "slow_games"
 required-features = ["exit-study"]
 

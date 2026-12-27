@@ -1,0 +1,19 @@
+2422 boards with a choice
+36 old futures                     another lock on 10.0%, saves +0.75% [+0.52, +1.00]
+36 new futures                     another lock on 10.5%, saves +0.71% [+0.46, +0.98], against the first -0.04% [-0.23, +0.16]
+72 new futures                     another lock on 12.4%, saves +0.65% [+0.40, +0.91], against the first -0.10% [-0.29, +0.09]
+108 futures                        another lock on 12.0%, saves +0.77% [+0.53, +1.02], against the first +0.01% [-0.14, +0.18]
+spent: 36 futures, 80 plays, 1e-06 another lock on  8.8%, saves +0.55% [+0.34, +0.77], against the first -0.21% [-0.40, -0.00]
+      17.1 plays a board
+spent: 36 futures, 80 plays, 0     another lock on  9.6%, saves +0.66% [+0.42, +0.91], against the first -0.09% [-0.31, +0.12]
+      58.6 plays a board
+spent: 36 futures, 999 plays, 0    another lock on 10.0%, saves +0.75% [+0.51, +1.02], against the first +0.00% [-0.20, +0.21]
+      108.3 plays a board
+spent: 72 futures, 80 plays, 0     another lock on  9.6%, saves +0.67% [+0.42, +0.92], against the first -0.09% [-0.31, +0.13]
+      59.7 plays a board
+spent: 72 futures, 150 plays, 1e-06 another lock on  8.9%, saves +0.58% [+0.34, +0.82], against the first -0.18% [-0.37, +0.01]
+      23.8 plays a board
+spent: 72 futures, 150 plays, 0    another lock on  9.7%, saves +0.66% [+0.42, +0.93], against the first -0.09% [-0.29, +0.11]
+      104.5 plays a board
+spent: 72 futures, 999 plays, 0    another lock on  9.9%, saves +0.68% [+0.42, +0.94], against the first -0.08% [-0.28, +0.12]
+      183.3 plays a board

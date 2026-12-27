@@ -1473,6 +1473,80 @@ pub fn lucky(net: &Net, seed: u64, (width, chance): (usize, usize), theta: f64, 
     }
     [growth / locks as f64, all.iter().map(|x| x.2).sum::<f64>() / n as f64 / locks as f64, useful / draws, boxed]
 }
+/// Boards of the games that go well, and what their first locks cost there. `n` copies of V2 Wide with twelve futures play endless garbage as in `lucky`; after
+/// `skip` locks, every `gap` locks one of them is stopped and the first locks V2 Wide 48 Net thinks within a row of its best are played on through `worlds`
+/// futures: by the cheap follower of `Slowly` for four locks, then through other futures by V2 Wide with twelve futures for eight.
+/// `emit` gets the lock number and, for each first lock, its word and the two sets of costs, each with the luck taken off and left in.
+#[allow(clippy::type_complexity)]
+pub fn lucky_boards(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, seed: u64, theta: f64, (n, every, trust): (usize, usize, f64), (skip, gap): (usize, usize), worlds: u64, mut emit: impl FnMut(usize, f64, Vec<(f64, [Vec<[f64; 2]>; 2])>) -> bool) {
+    let x = Trial2 { worlds: 4, lean: 1, value: (64, 32), most: 0, locks: 8, fan: 6, gap: 1., trust: 0., sure: 2.5 };
+    let mut e = Elder::new(net, &x);
+    let mut cheap = Elder::new(net, &Trial2 { locks: 4, ..x });
+    cheap.slim(Slowly::FOLLOWER);
+    e.hurry(quick);
+    cheap.hurry(quick);
+    let mut dice = Race::new(seed ^ 0x5851f42d4c957f2d);
+    let mut fresh = move || (dice.roll(1 << 31) as u64) << 32 | dice.roll(1 << 31) as u64;
+    // A race, its rows since the last draw and what its last board was said to cost.
+    let mut all: Vec<(Race, f64, f64)> = (0..n).map(|_| (Race::new(fresh()), 0., 0.)).collect();
+    let mut useful = 0.;
+    for t in 0.. {
+        if t % every == 0 {
+            let cost: Vec<Option<f64>> = all.iter().map(|x| x.0.plan(&mut e.p, net, Elder::PACE).map(|x| x.0 as f64)).collect();
+            // A copy that is boxed in never dug again.
+            let w: Vec<f64> = all.iter().zip(&cost).map(|(x, c)| c.map_or(0., |c| (theta * (x.1 - trust * (c - x.2))).exp())).collect();
+            let sum: f64 = w.iter().sum();
+            useful = sum * sum / w.iter().map(|x| x * x).sum::<f64>() / n as f64;
+            let (mut at, mut left) = (0, fresh() as f64 / 2f64.powi(63) * sum / n as f64);
+            all = (0..n).map(|_| {
+                while left >= w[at] && at + 1 < n {
+                    left -= w[at];
+                    at += 1
+                }
+                left += sum / n as f64;
+                let mut race = all[at].0.clone();
+                race.rng = fresh();
+                (race, 0., cost[at].unwrap_or(0.))
+            }).collect()
+        }
+        if t > skip && t % gap == 0 {
+            let race = all[fresh() as usize % n].0.clone();
+            let tried = if e.root.decide(&race.observe(), None).is_ok() && !e.root.ranked().is_empty() { e.tried(net, &race, 0) } else { vec![] };
+            let salt = fresh();
+            let mut costs: Vec<(f64, [Vec<[f64; 2]>; 2])> = tried.iter().map(|x| (x.1, [vec![], vec![]])).collect();
+            if tried.len() > 1 {
+                for (k, e) in [&mut cheap, &mut e].iter_mut().enumerate() {
+                    for f in 0..worlds {
+                        for i in 0..tried.len() {
+                            // A hopeless lock gets twelve futures of each kind only: 0.35 rows and three errors behind V2 Wide's own.
+                            if f >= 12 && i > 0 {
+                                let d: Vec<f64> = costs[i].1[k].iter().zip(&costs[0].1[k]).take(12).map(|(a, b)| a[0] - b[0]).collect();
+                                let m = d.iter().sum::<f64>() / 12.;
+                                if m > 0.35 && m > 3. * (d.iter().map(|x| (x - m).powi(2)).sum::<f64>() / 11. / 12.).sqrt() {
+                                    continue;
+                                }
+                            }
+                            let c = e.play_two(&race, &tried[i].0, net, !(salt ^ f ^ (k as u64) << 40).wrapping_mul(0x9fb21c651e98df25));
+                            costs[i].1[k].push(c)
+                        }
+                    }
+                }
+            }
+            if !emit(t, useful, costs) {
+                return;
+            }
+        }
+        for x in &mut all {
+            if e.hand.decide(&x.0.observe(), None).is_err() || e.hand.ranked().is_empty() {
+                x.0.reset();
+                continue;
+            }
+            let r = x.0.result(&e.p.geom, e.hand.ranked()[0]);
+            x.1 += r.dig as u8 as f64;
+            x.0.lock(&r)
+        }
+    }
+}
 /// What does a player lose by its own next lock, if it plays every later lock itself? The endless player
 /// (`width`, `chance`) walks, or `walker` if its width is not zero. Every eighth lock its choice and the `fan` - 1 other first locks that look
 /// best to it, within `gap` rows, are played on by itself through the same futures.
@@ -2207,6 +2281,17 @@ impl Slowly {
             None => own,
         })
     }
+    /// The choice on a measured board (see `headroom_boards`), as `slow_choice`: its place in the list and the plays it took.
+    pub fn choice(&mut self, net: &Net, o: &crate::decision::Observation, list: &[(u64, u8, bool, f64)], salt: u64) -> (usize, u64) {
+        let mut race = Race::read(o).unwrap();
+        race.locks = o.locked as u64;
+        let p = &mut self.seats[0].p;
+        race.plan(p, net, Elder::PACE);
+        let tried: Vec<(Root, f64, Vec<f64>)> = list.iter().map(|t| (*p.roots.iter().find(|r| (r.cap, r.hand, r.dig) == (t.0, t.1, t.2)).unwrap(), t.3, vec![])).collect();
+        let before = self.count[0];
+        let i = if tried.len() > 1 { self.spend(net, &race, &tried, salt, std::time::Instant::now()) } else { 0 };
+        (i, self.count[0] - before)
+    }
     fn spend(&mut self, net: &Net, race: &Race, tried: &[(Root, f64, Vec<f64>)], salt: u64, t0: std::time::Instant) -> usize {
         let k = tried.len();
         let prior = |i: usize| &Self::PRIOR[(tried[i].1 >= 0.1) as usize + (tried[i].1 >= 0.4) as usize];
@@ -2484,32 +2569,38 @@ impl Elder {
     }
     /// What the first lock `r` costs in the future `s` when V2 Wide plays on.
     fn play(&mut self, race: &Race, r: &Root, net: &Net, s: u64) -> f64 {
+        self.play_two(race, r, net, s)[0]
+    }
+    /// `play`, and the same with the luck left in.
+    fn play_two(&mut self, race: &Race, r: &Root, net: &Net, s: u64) -> [f64; 2] {
         let mut sim = Race { rng: s, hole_rng: Some(!s), ..race.clone() };
         let mut dice = Race::new(s ^ 0x5851f42d4c957f2d);
-        let (mut r, mut paid) = (*r, 0.);
+        let (mut r, mut paid, mut bare) = (*r, 0., 0.);
         for i in 0..=self.x.locks {
             paid += Self::PACE as f64 - r.dig as u8 as f64;
+            bare += Self::PACE as f64 - r.dig as u8 as f64;
             let known = sim.holes.len() - r.dig as usize;
             sim.lock(&r);
             paid += self.calm.luck(&sim, known, net, &mut dice);
             if i == self.x.locks {
-                return paid + sim.plan(&mut self.p, net, Self::PACE).map_or(20., |x| x.0 as f64);
+                let v = sim.plan(&mut self.p, net, Self::PACE).map_or(20., |x| x.0 as f64);
+                return [paid + v, bare + v];
             }
             if sim.cap >> 60 != 0 {
-                return paid + 20.;
+                return [paid + 20., bare + 20.];
             }
             if let Some((eye, k)) = &mut self.other {
                 eye.look(net, k, 0, sim.cap, &sim.q, sim.bag, &sim.holes, false);
                 match eye.firsts(sim.bag).first() {
                     Some(x) if x.0 < 19. => r = x.1,
-                    _ => return paid + 20.,
+                    _ => return [paid + 20., bare + 20.],
                 }
                 continue;
             }
             // A refusal is a mistake in the caller, not a lost game.
             self.hand.decide(&sim.observe(), None).unwrap();
             if self.hand.ranked().is_empty() {
-                return paid + 20.;
+                return [paid + 20., bare + 20.];
             }
             r = sim.result(&self.p.geom, self.hand.ranked()[0])
         }

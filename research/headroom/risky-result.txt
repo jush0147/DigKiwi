@@ -1,0 +1,7 @@
+spread of a lock over eight more locks: sd 0.54 rows
+target 161, T 2.05
+   picked by the mean: saves +0.68 [+0.42, +0.95]% on average, +0.33 [-0.09, +0.73]% in lucky games, kept 0.48; record 0.87 to 3.09, middle 1.65 times
+   picked by the price: saves +0.28 [+0.04, +0.51]% on average, +0.66 [+0.31, +1.02]% in lucky games; more than the mean +0.33 [-0.00, +0.67]%, record 1.66 [1.00, 2.80] times; other lock than the mean 9.0% of boards with a choice
+target 156, T 2.6
+   picked by the mean: saves +0.68 [+0.42, +0.95]% on average, +0.25 [-0.25, +0.72]% in lucky games, kept 0.36; record 0.62 to 4.05, middle 1.62 times
+   picked by the price: saves +0.14 [-0.09, +0.36]% on average, +0.68 [+0.26, +1.12]% in lucky games; more than the mean +0.44 [-0.03, +0.92]%, record 2.34 [0.94, 6.05] times; other lock than the mean 10.7% of boards with a choice
