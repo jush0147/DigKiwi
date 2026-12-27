@@ -1,0 +1,6 @@
+pairs 390 lost in either 0
+pieces: base 20.931, same 20.913, difference -0.0179 [-0.0897, +0.0538] fewer/equal/more 28 339 23
+finished within 161: base 0.1769, same 0.1744, difference -0.0026 [-0.0154, +0.0103] only base 4 only same 3
+left 15-17: n 202, base 0.010, same 0.005, only base 1, only same 0, pieces +0.040
+left 18-19: n 97, base 0.165, same 0.155, only base 2, only same 1, pieces +0.010
+left 20-21: n 91, base 0.560, same 0.571, only base 1, only same 2, pieces -0.176
