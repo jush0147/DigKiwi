@@ -1,0 +1,6 @@
+history 161 prefix [('T', 'll<!'), ('Z', 'H>!'), ('S', 'Hrr>!')]
+C path [('T', 'll<!'), ('Z', 'H>!'), ('S', 'Hrr>!'), ('O', 'llll!'), ('I', 'Hll<!'), ('L', 'rrr<!')]
+winning words 124 IJL IJO IJS IJT IJZ ILJ ILO ILS ILT ILZ IOL IOS IOT ISJ ISL ISO IST ISZ ITJ ITL ITO ITS ITZ IZL IZS IZT JIL JIO JIS JIT JIZ JLI JLO JLS JLT JLZ JOI JOL JSI JSL JTI JTL JZI JZL LIJ LIO LIS LIT LIZ LJI LJO LJS LJT LJZ OIL OIS OIT OJI OJL SIJ SIL SIO SIT SIZ SJI SJL TIJ TIL TIO TIS TIZ TJI TJL TJO TJS TJZ TLI TLJ TLO TLS TLZ TOI TOJ TOL TOS TSI TSJ TSL TSO TSZ TZI TZJ TZL TZS ZIJ ZIL ZIO ZIS ZIT ZJI ZJL ZJO ZJS ZJT ZLI ZLJ ZLO ZLS ZLT ZOI ZOJ ZOL ZOS ZOT ZSI ZSJ ZSL ZSO ZST ZTI ZTJ ZTL ZTO ZTS
+first Y path IJL [('T', 'll<!'), ('Z', 'H>!'), ('S', 'Hrr>!'), ('O', 'llll!'), ('J', 'rrrr>!'), ('L', 'll<!'), ('I', 'rr>!'), ('J', '>!'), ('L', 'rr<!')]
+paths 334 prefix locks 53774 response locks 2376
+verified all 211 budgets

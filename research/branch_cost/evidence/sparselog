@@ -1,0 +1,2 @@
+{'nodes': 21481, 'sparse_output': 47005, 'pareto_output': 203119, 'joins': 95958, 'pareto_pairs': 3140710, 'sparse_pairs': 251230, 'after_carries': 342772, 'smaller': 61778, 'larger': 629, 'naive_wrong': 15031}
+tested pre-carry sums 11046 distinct chains 21

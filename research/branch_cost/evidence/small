@@ -1,0 +1,19 @@
+(2, 1) actions 8 {'curves': 10, 'digit': 9, 'pairs': 20, 'envelope': 11, 'real': 9, 'joint': 11} {}
+(3, 1) actions 13 {'curves': 35, 'digit': 25, 'pairs': 98, 'envelope': 26, 'real': 22, 'joint': 26} {'digits_only': (0, 0, 1, 1)}
+(4, 1) actions 19 {'curves': 126, 'digit': 66, 'pairs': 462, 'envelope': 57, 'real': 49, 'joint': 57} {'digits_only': (0, 0, 0, 1, 1)}
+(4, 2, 1) actions 59 {'curves': 126, 'digit': 72, 'pairs': 1158, 'envelope': 159, 'real': 65, 'joint': 159} {'digits_only': (0, 0, 0, 1, 1)}
+(5, 1) actions 26 {'curves': 462, 'digit': 168, 'pairs': 2112, 'envelope': 120, 'real': 104, 'joint': 120} {'digits_only': (0, 0, 0, 0, 1, 1)}
+(6, 1) actions 34 {'curves': 1716, 'digit': 416, 'pairs': 9438, 'envelope': 247, 'real': 215, 'joint': 247} {'digits_only': (0, 0, 0, 0, 0, 1, 1)}
+(6, 2, 1) actions 185 {'curves': 1716, 'digit': 504, 'pairs': 32175, 'envelope': 1293, 'real': 374, 'joint': 1293} {'digits_only': (0, 0, 0, 0, 0, 1, 1)}
+(6, 3, 1) actions 265 {'curves': 1716, 'digit': 499, 'pairs': 32175, 'envelope': 1195, 'real': 379, 'joint': 1195} {'digits_only': (0, 0, 0, 0, 0, 1, 1)}
+(7, 1) actions 43 {'curves': 6435, 'digit': 1008, 'pairs': 41470, 'envelope': 502, 'real': 438, 'joint': 502} {'digits_only': (0, 0, 0, 0, 0, 0, 1, 1)}
+(8, 1) actions 53 {'curves': 24310, 'digit': 2400, 'pairs': 179894, 'envelope': 1013, 'real': 885, 'joint': 1013} {'digits_only': (0, 0, 0, 0, 0, 0, 0, 1, 1)}
+(8, 2, 1) actions 458 {'curves': 24310, 'digit': 3257, 'pairs': 781014, 'envelope': 9160, 'real': 1971, 'joint': 9160} {'digits_only': (0, 0, 0, 0, 0, 0, 0, 1, 1)}
+(8, 4, 1) actions 1090 {'curves': 24310, 'digit': 3161, 'pairs': 781014, 'envelope': 8095, 'real': 2044, 'joint': 8095} {'digits_only': (0, 0, 0, 0, 0, 0, 0, 1, 1)}
+(8, 4, 2, 1) actions 5410 {'curves': 24310, 'digit': 3770, 'pairs': 2570230, 'envelope': 41646, 'real': 2855, 'joint': 41646} {'digits_only': (0, 0, 0, 0, 0, 0, 0, 1, 1)}
+(1, 1) actions 4 {'curves': 3, 'digit': 3, 'pairs': 4, 'envelope': 4, 'real': 3, 'joint': 4} {}
+(2, 2, 1) actions 13 {'curves': 10, 'digit': 9, 'pairs': 33, 'envelope': 16, 'real': 9, 'joint': 16} {}
+(2, 1, 1) actions 12 {'curves': 10, 'digit': 9, 'pairs': 33, 'envelope': 17, 'real': 9, 'joint': 17} {}
+(2, 2, 1, 1) actions 19 {'curves': 10, 'digit': 9, 'pairs': 49, 'envelope': 23, 'real': 9, 'joint': 23} {}
+(4, 2, 2, 1, 1) actions 208 {'curves': 126, 'digit': 72, 'pairs': 4385, 'envelope': 536, 'real': 65, 'joint': 536} {'digits_only': (0, 0, 0, 1, 1)}
+(6, 6, 3, 1) actions 1201 {'curves': 1716, 'digit': 499, 'pairs': 85943, 'envelope': 2033, 'real': 379, 'joint': 2033} {'digits_only': (0, 0, 0, 0, 0, 1, 1)}
