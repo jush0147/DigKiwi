@@ -1,0 +1,80 @@
+source games 224
+g 3 4 5 pooled
+roots 169 213 224 606
+worlds 1521 7821 36945 46287
+graph 104170 51928 72136 228234
+one_up1 20 23 17 60
+one_up2 18 31 54 103
+one_down1 0 0 0 0
+one_down2 0 0 0 0
+one_mix1 0 0 0 0
+one_mix2 0 0 0 0
+one_early 104 95 103 302
+one_mid 124 120 123 367
+one_late 142 152 400 694
+one_free 104 95 103 302
+all_up1 18 22 19 59
+all_up2 17 33 55 105
+all_down1 4 1 0 5
+all_down2 0 0 1 1
+all_mix1 0 0 0 0
+all_mix2 0 0 0 0
+all_early 147 169 206 522
+all_mid 161 197 242 600
+all_late 179 239 802 1220
+all_free 143 168 205 516
+positive 98 81 69 248
+strict 494 1650 4514 6658
+oracle 522 1812 4985 7319
+gt_after 42 52 36 130
+gt_floor 6 14 15 35
+lt_first 3 20 16 39
+lt_initial 23 35 26 84
+lt_letters 0 3 5 8
+lt_oracle 23 35 27 85
+Zonly 36 27 26 89
+family_gap 4 1 1 6
+more 27 30 33 90
+atoms 702 2372 8990 12064
+exits 32477 15146 26077 73700
+large gaps [(25, 126, [4, 4, 15, 4, 4], [29, 32, 154, 32, 29]), (13, 317, [1, 1, 2, 1, 1], [14, 14, 15, 14, 14]), (9, 524, [2, 2, 11, 2, 2], [11, 11, 62, 11, 11]), (9, 64, [3, 3, 8, 3, 3], [12, 12, 20, 12, 12])]
+floor tie [35, 126, 139, 346, 348, 592]
+after tie [35, 126, 346, 348]
+drops [(49, [1, 1, 1, 1, 1], [2, 1, 1, 1, 1]), (71, [1, 1, 1, 1, 1], [2, 1, 1, 1, 1]), (107, [1, 1, 1, 1, 1], [2, 2, 1, 1, 1]), (405, [1, 1, 1, 1, 1], [2, 1, 1, 1, 1]), (460, [1, 1, 1, 1, 1], [2, 1, 1, 1, 1]), (494, [1, 1, 1, 1, 1], [5, 4, 4, 4, 4])]
+after flip [139, 592]
+R 49 {'b': [223, 128, 0, 0, 0, 0, 0, 0, 0], 'holes': '516', 'hold': 'I', 'tape': 'OOILZS', 'left': 46, 'id': ['visible_bridges', 17, 103], 'words': [''], 'g': 3}
+[3, [3, 3, 3, 3, 3], 3, {'D': 3, 'Z': 3, 'C': 0}] [{'D': 3, 'Z': 3, 'C': 0}, {'D': 3, 'Z': 3, 'C': 0}, {'D': 3, 'Z': 3, 'C': 0}]
+0 -> 2 H>! D 1 1 [255, 160, 32, 0, 0] ['O', 3] winning x with full info at destination [2, 3, 4]
+0 -> 1 rrrr! Z 1 0 [991, 896, 0, 0, 0] ['I', 9] winning x with full info at destination [2, 3, 4]
+R 139 {'b': [512, 0, 0, 0, 0, 0, 0, 0, 0], 'holes': '864', 'hold': 'O', 'tape': 'ITSTLS', 'left': 53, 'id': ['visible_bridges', 50, 87], 'words': [''], 'g': 3}
+[8, [6, 7, 8, 9, 8], 9, {'D': 7, 'Z': 8, 'C': 0}] [{'D': 7, 'Z': 8, 'C': 0}, {'D': 7, 'Z': 7, 'C': 0}, {'D': 6, 'Z': 5, 'C': 0}]
+0 -> 11 rrr>! D 1 1 [768, 256, 256, 0, 0] ['O', 3] winning x with full info at destination [0, 1, 2, 3, 5, 6, 7]
+0 -> 2 lll<l! Z 1 0 [513, 1, 1, 1, 0] ['O', 9] winning x with full info at destination [1, 2, 3, 5, 6, 7, 8, 9]
+0 -> 3 lll<! Z 1 0 [514, 2, 2, 2, 0] ['O', 9] winning x with full info at destination [3]
+0 -> 5 ll<! Z 1 0 [516, 4, 4, 4, 0] ['O', 9] winning x with full info at destination [0, 1, 5, 6, 7, 8, 9]
+0 -> 8 lll! Z 1 0 [527, 0, 0, 0, 0] ['O', 9] winning x with full info at destination [0, 1, 2, 6, 7, 8, 9]
+0 -> 9 ll! Z 1 0 [542, 0, 0, 0, 0] ['O', 9] winning x with full info at destination [7, 9]
+0 -> 10 ! Z 1 0 [632, 0, 0, 0, 0] ['O', 9] winning x with full info at destination [9]
+0 -> 1 rrr>r! Z 1 0 [512, 512, 512, 512, 512] ['O', 9] winning x with full info at destination [0, 1, 2, 3, 7]
+0 -> 4 Hllll! Z 1 0 [515, 3, 0, 0, 0] ['I', 9] winning x with full info at destination [2, 3, 5, 6, 7, 8, 9]
+0 -> 6 Hlll! Z 1 0 [518, 6, 0, 0, 0] ['I', 9] winning x with full info at destination [0, 3, 5, 6, 7, 8, 9]
+0 -> 7 Hll! Z 1 0 [524, 12, 0, 0, 0] ['I', 9] winning x with full info at destination [0, 1, 6, 7]
+R 592 {'b': [608, 512, 0, 0, 0, 0, 0, 0, 0], 'holes': '7108', 'hold': 'T', 'tape': 'SLZJOI', 'left': 46, 'id': ['prep_timing', 90, 97], 'words': ['T'], 'g': 4}
+[8, [7, 7, 8, 8, 8], 8, {'D': 7, 'Z': 8, 'C': 0}] [{'D': 7, 'Z': 8, 'C': 0}, {'D': 7, 'Z': 7, 'C': 0}, {'D': 7, 'Z': 6, 'C': 0}]
+0 -> 4 Hrrr>! D 1 1 [992, 640, 0, 0, 0] ['S', 3] winning x with full info at destination [0, 1, 2, 3, 4, 5, 6, 7]
+0 -> 3 ! Z 1 0 [632, 560, 0, 0, 0] ['T', 9] winning x with full info at destination [0, 1, 2, 3, 4, 5, 6, 7]
+0 -> 1 Hr<! Z 1 0 [608, 544, 48, 32, 0] ['S', 9] winning x with full info at destination [4]
+0 -> 2 H! Z 1 0 [608, 568, 16, 0, 0] ['S', 9] winning x with full info at destination [4]
+3 -> 10 rrr<! D 2 1 [760, 752, 0, 0, 0] ['T', 8] winning x with full info at destination [0, 1, 2, 4, 5, 6, 7]
+3 -> 17 Hrrr>! D 2 1 [1016, 688, 0, 0, 0] ['L', 8] winning x with full info at destination [3, 6]
+3 -> 5 Hl<! Z 2 0 [632, 568, 12, 8, 0] ['L', 9] winning x with full info at destination [0, 1, 4, 5, 6, 7]
+3 -> 6 Hl>! Z 2 0 [632, 568, 24, 8, 0] ['L', 9] winning x with full info at destination [0, 1, 2, 5, 6, 7]
+3 -> 7 Hl2! Z 2 0 [632, 568, 28, 0, 0] ['L', 9] winning x with full info at destination [0, 1, 5, 6, 7]
+4 -> 19 ll2! D 2 2 [1006, 640, 0, 0, 0] ['S', 3] winning x with full info at destination [2, 3, 5, 6]
+4 -> 16 l>! Z 2 1 [1016, 648, 8, 0, 0] ['S', 9] winning x with full info at destination [4, 5, 6]
+4 -> 14 r>! Z 2 1 [992, 736, 32, 32, 0] ['S', 9] winning x with full info at destination [0, 1, 2, 3, 4, 6, 7]
+4 -> 11 rrr<! Z 2 1 [992, 640, 128, 128, 192] ['S', 9] winning x with full info at destination [5, 6]
+4 -> 13 rrrr<r! Z 2 1 [992, 640, 512, 512, 768] ['S', 9] winning x with full info at destination [5, 6]
+4 -> 18 H! Z 2 1 [1016, 688, 0, 0, 0] ['L', 9] winning x with full info at destination [3, 6]
+4 -> 15 Hrr! Z 2 1 [992, 736, 192, 0, 0] ['L', 9] winning x with full info at destination [0, 1, 2, 3, 4, 5]
+4 -> 12 Hrr>! Z 2 1 [992, 640, 128, 192, 64] ['L', 9] winning x with full info at destination [2, 3, 4, 5, 6]
