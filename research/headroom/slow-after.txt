@@ -1,0 +1,11 @@
+multiple of the luck 0                       +0.82% [+0.45, +1.21]
+multiple of the luck 0.277                   +0.77% [+0.46, +1.07]
+multiple of the luck 0.5                     +0.73% [+0.45, +1.01]
+multiple of the luck 0.7                     +0.69% [+0.40, +0.97]
+first half of the walks                      +0.82% [+0.27, +1.40]
+second half of the walks                     +0.71% [+0.39, +1.02]
+slow player, locks 0 to 20                   -1.19% [-3.73, +1.38]
+slow player, locks 20 to 120                 +0.73% [-0.16, +1.59]
+slow player, locks 120 to 300                +0.64% [-0.01, +1.29]
+slow player, locks 300 to 850                +0.86% [+0.42, +1.32]
+plays a lock 33.3183460949464 seconds a play 0.4568702865484389

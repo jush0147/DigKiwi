@@ -1,0 +1,5 @@
+V2 Wide 48 Net: 56 walks, 168000 locks, 0.5391 rows a lock without luck, 0.5391 as dug, other lock on 0.0%, games lost 0, 0.31 s a lock
+slow player: 56 walks, 31530 locks, 0.5433 rows a lock without luck, 0.5435 as dug, other lock on 12.6%, games lost 0, 15.14 s a lock
+multiple of the luck taken off: 0.277
+MAIN: slow player, luck taken off: +0.77% [+0.47, +1.07] rows a lock, about -1.41 pieces a hundred rows [-1.97, -0.86]
+as dug: +0.82% [+0.45, +1.21] rows a lock, about -1.51 pieces a hundred rows [-2.21, -0.82]
