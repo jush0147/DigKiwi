@@ -1698,6 +1698,120 @@ impl Words {
         ends.iter().map(|v| v.iter().map(|x| x.as_ref().map_or(20., |x| x.cost as f64 / 1000.)).collect()).collect()
     }
 }
+/// What a player says about the first locks `tried` that never plans as if it saw ahead: the six known pieces searched `width` wide, then every
+/// combination of the next `ahead` pieces, `thin` wide each; hidden holes are left to the net. Rows, NAN for a lock it dropped.
+pub fn honest_words(net: &Net, (width, ahead, thin): (usize, usize, usize), o: &crate::decision::Observation, tried: &[(u64, u8, bool)]) -> Vec<f64> {
+    let race = Race::read(o).unwrap();
+    let mut eye = Eye::new(width);
+    let k = Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead, thin, deep: 9, fee: [1.; 2], trust: 1., pace: Elder::PACE, end: 0., soft: [0.; 2], cap: 0. };
+    eye.look(net, &k, 0, race.cap, &race.q, race.bag, &race.holes, false);
+    let all = eye.firsts(race.bag);
+    tried.iter().map(|t| all.iter().filter(|x| (x.1.cap, x.1.hand, x.1.dig) == *t && x.0 < 19.).map(|x| x.0 as f64).fold(f64::NAN, f64::min)).collect()
+}
+/// A first lock priced without seeing ahead for free: in every imagined future the best plan of `locks` more locks is searched `beam` boards wide,
+/// but the luck of each reveal, against all pieces and `other` other deals of garbage that could have come, is taken off on the way (#112). For a plan
+/// that does not use what it cannot know the charges average zero, so what remains cheap is not cheap by foresight. Boards are read by a look `eye` wide.
+pub struct Priced {
+    eye: Eye,
+    k: Knobs,
+    pub beam: usize,
+    pub fan: usize,
+    pub locks: usize,
+    pub other: usize,
+    /// Boards looked at.
+    pub looks: u64,
+}
+struct Node {
+    race: Race,
+    paid: f64,
+    score: f64,
+    kids: Vec<(f32, Root)>,
+}
+impl Priced {
+    pub fn new(eye: usize, beam: usize, fan: usize, locks: usize, other: usize, cap: f32) -> Self {
+        let k = Knobs { width: 0, fan: 0, eye, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: Elder::PACE, end: 0., soft: [0.; 2], cap };
+        Self { eye: Eye::new(eye), k, beam, fan, locks, other, looks: 0 }
+    }
+    /// The board after `r`, what the reveal cost in luck taken off, and the first locks that follow. `t` numbers the reveal for the other deals.
+    fn step(&mut self, net: &Net, from: &Race, paid: f64, r: &Root, s: u64, t: usize) -> Node {
+        let mut race = from.clone();
+        let known = race.holes.len() - r.dig as usize;
+        race.lock(r);
+        let last = race.q[6];
+        let bag = if race.bag == 127 { 0 } else { race.bag } | 1 << last;
+        let mut paid = paid + self.k.pace as f64 - r.dig as u8 as f64;
+        let mut others = 0.;
+        let more = race.holes.len() > known && self.other > 0;
+        if more {
+            for i in 0..self.other as u64 {
+                let mut x = race.clone();
+                x.holes.truncate(known);
+                x.hole_rng = None;
+                // The same other deals for every board with this many locks and holes.
+                x.rng = (s ^ (t as u64) << 48 ^ (known as u64) << 40 ^ i << 32).wrapping_mul(0xe7037ed1a0b428db);
+                x.garbage(race.holes.len());
+                self.eye.look(net, &self.k, 0, race.cap, &race.q[..6], bag, &x.holes, false);
+                others += self.eye.read(bag).1 as f64 / self.other as f64;
+                self.looks += 1
+            }
+        }
+        self.eye.look(net, &self.k, 0, race.cap, &race.q[..6], bag, &race.holes, false);
+        self.looks += 1;
+        let (each, mean) = self.eye.read(bag);
+        let got = each[last as usize] as f64;
+        paid += mean as f64 - got;
+        if more {
+            paid += others - mean as f64
+        }
+        let mut kids = self.eye.kids(last);
+        kids.retain(|x| x.0 < 19.);
+        kids.sort_by(|a, b| a.0.total_cmp(&b.0));
+        kids.truncate(self.fan);
+        Node { race, paid, score: paid + got, kids }
+    }
+    /// Rows, for the first lock `r` in the future `s`: the cheapest priced plan after every depth from 0 to `locks`.
+    pub fn cost(&mut self, net: &Net, race: &Race, r: &Root, s: u64) -> Vec<f64> {
+        let start = Race { rng: s, hole_rng: Some(!s), ..race.clone() };
+        let mut layer = vec![self.step(net, &start, 0., r, s, 0)];
+        let mut out = vec![layer[0].score];
+        for t in 1..=self.locks {
+            let mut kids: Vec<(f64, usize, Root)> = layer.iter().enumerate().flat_map(|(i, x)| x.kids.iter().map(move |k| (x.paid + k.0 as f64, i, k.1))).collect();
+            kids.sort_by(|a, b| a.0.total_cmp(&b.0).then((a.2.cap, a.2.hand, a.2.dig).cmp(&(b.2.cap, b.2.hand, b.2.dig))));
+            let mut seen = std::collections::HashSet::new();
+            let mut next: Vec<Node> = vec![];
+            for (_, i, r) in kids {
+                if next.len() == self.beam {
+                    break;
+                }
+                let x = &layer[i];
+                let known = x.race.holes.len() - r.dig as usize;
+                if r.cap >> 60 == 0 && seen.insert((r.cap, r.hand, known, r.lines, x.race.holes.len())) {
+                    next.push(self.step(net, &x.race, x.paid, &r, s, t))
+                }
+            }
+            if next.is_empty() {
+                out.resize(self.locks + 1, 20.);
+                break;
+            }
+            out.push(next.iter().map(|x| x.score).fold(f64::MAX, f64::min));
+            layer = next
+        }
+        out
+    }
+    /// Every one of `tried` in `worlds` futures they share: `[lock][future][depth]`.
+    pub fn words(&mut self, net: &Net, o: &crate::decision::Observation, tried: &[(u64, u8, bool)], worlds: usize, salt: u64) -> Vec<Vec<Vec<f64>>> {
+        let race = Race::read(o).unwrap();
+        self.eye.look(net, &self.k, 0, race.cap, &race.q[..6], 1 << race.q[6], &race.holes, false);
+        let mut p = Planner::new(16, 0);
+        race.plan(&mut p, net, Elder::PACE);
+        tried.iter().map(|t| {
+            let Some(r) = self.eye.roots.iter().chain(&p.roots).copied().find(|r| (r.cap, r.hand, r.dig) == *t) else {
+                return vec![vec![f64::NAN; self.locks + 1]; worlds];
+            };
+            (0..worlds as u64).map(|f| self.cost(net, &race, &r, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25))).collect()
+        }).collect()
+    }
+}
 /// A check of `headroom` with room that is there for sure: the walk and the word are those of a weaker player, V2 Wide of `worlds` times twelve
 /// futures without a net, and everything after the first lock is unchanged. Emits also the lock V2 Wide with the net would take, which the weaker
 /// player's list may lack: its place in the list (one past the end if absent) and its cost in all futures, empty if it is the walker's own.

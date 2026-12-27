@@ -379,6 +379,14 @@ name = "headroom_check_boards"
 required-features = ["exit-study"]
 
 [[example]]
+name = "headroom_honest"
+required-features = ["exit-study"]
+
+[[example]]
+name = "headroom_priced"
+required-features = ["exit-study"]
+
+[[example]]
 name = "headroom_boards"
 required-features = ["exit-study"]
 
