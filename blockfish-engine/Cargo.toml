@@ -399,6 +399,10 @@ name = "headroom_settle"
 required-features = ["exit-study"]
 
 [[example]]
+name = "headroom_walk"
+required-features = ["exit-study"]
+
+[[example]]
 name = "headroom_boards"
 required-features = ["exit-study"]
 

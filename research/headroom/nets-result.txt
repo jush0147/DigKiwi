@@ -1,0 +1,9 @@
+picks by the honest search, against the first lock of V2 Wide
+  small table alone                  -1.24% [-1.60, -0.90]   error of a gap, noise taken off: 0.1836 rows over 1811 locks
+  with 1024 256 64                   -0.69% [-0.97, -0.41]   error of a gap, noise taken off: 0.1537 rows over 1811 locks
+  with the shipped net               -0.23% [-0.46, +0.00]   error of a gap, noise taken off: 0.1453 rows over 1811 locks
+  with 2048 .. 8 layers              -0.26% [-0.48, -0.03]   error of a gap, noise taken off: 0.1473 rows over 1811 locks
+against the shipped net
+  small table alone                  -1.01% [-1.36, -0.68]
+  with 1024 256 64                   -0.46% [-0.69, -0.24]
+  with 2048 .. 8 layers              -0.03% [-0.17, +0.12]

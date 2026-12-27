@@ -1859,6 +1859,51 @@ pub fn lessons(net: &std::sync::Arc<Net>, seed: u64, every: u64, boards: u64, (g
         race.lock(&own)
     }
 }
+/// One lock of an ordinary walk: what the player knew right after it, what it had said about it, and the luck of the reveal that followed.
+pub struct Step {
+    /// The first lock after a lost game or after the warm-up.
+    pub fresh: bool,
+    pub cap: u64,
+    pub hand: u8,
+    pub dig: bool,
+    pub lines: u8,
+    /// Pieces still to come that were in sight, then the rest of the bag behind them.
+    pub q: Vec<u8>,
+    pub bag: u8,
+    pub holes: Vec<u64>,
+    /// The lock planned by itself in `worlds` futures that had no part in choosing it, in rows.
+    pub said: f64,
+    /// Rows won or lost by the reveal, zero on average.
+    pub luck: f64,
+}
+/// V2 Wide of twelve futures walks an endless race for `locks` locks after a warm-up of sixty. No lock is ever tried out: what a lock really cost is
+/// what the walk paid later, so `said` of one lock can be checked against `said` of a later one plus the rows between them.
+pub fn headroom_walk(net: &std::sync::Arc<Net>, seed: u64, locks: u64, worlds: usize, mut emit: impl FnMut(Step)) {
+    let mut e = Elder::new(net, &Trial2 { worlds: 1, lean: 1, value: (16, 0), most: 0, locks: 0, fan: 1, gap: 0., trust: 0., sure: 0. });
+    let (mut race, mut dice, mut fresh) = (Race::new(seed), Race::new(seed ^ 0x5851f42d4c957f2d), true);
+    for t in 0..locks + 60 {
+        if e.hand.decide(&race.observe(), None).is_err() || e.hand.ranked().is_empty() {
+            race.reset();
+            fresh = true;
+            continue;
+        }
+        let own = race.result(&e.p.geom, e.hand.ranked()[0]);
+        if t < 60 {
+            race.lock(&own);
+            continue;
+        }
+        let salt = !(seed ^ t << 40).wrapping_mul(0xd1342543de82ef95);
+        let plans = e.hand.pilot().unwrap().apart(race.cap, &race.q, race.bag, &race.holes, &[(own.cap, own.hand, own.dig)], worlds, salt);
+        let said = plans[0].iter().map(|x| x.as_ref().map_or(20., |x| x.cost as f64 / 1000.)).sum::<f64>() / worlds as f64;
+        let mut x = race.past(&own);
+        let lines = if own.dig { 0 } else { (race.cap.count_ones() + 4 - own.cap.count_ones()) / 10 };
+        let known = x.holes.len();
+        race.lock(&own);
+        let luck = if race.cap >> 60 == 0 { e.calm.luck(&race, known, net, &mut dice) } else { 0. };
+        emit(Step { fresh, cap: own.cap, hand: own.hand, dig: own.dig, lines: lines as u8, q: x.q.split_off(1), bag: x.bag, holes: x.holes.iter().map(|h| h.trailing_zeros() as u64).collect(), said, luck });
+        fresh = false
+    }
+}
 /// Who plays on after a first lock: V2 Wide of twelve futures a unit, or the honest search of `honest_words`.
 #[derive(Clone, Copy)]
 pub enum Follower {
