@@ -3,7 +3,7 @@ WALKS: files of headroom_walk. DIR: main.csv many.tsv words.tsv honest.tsv and c
 A lesson: what eight locks really cost, with half the luck of the reveals off, plus the word after them, less the word before them."""
 import sys, os, glob, json, numpy as np, torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import words as w, correct as C
-S = sys.argv[1].rstrip('/') + '/'; N, LUCK, PACE = 8, .53, .535; T = [('one', '<u8'), ('two', '<u8'), ('w', '<i2'), ('l', '<i2')]
+S = sys.argv[1].rstrip('/') + '/'; N, LUCK, PACE = int(os.environ.get('N', 8)), .53, .535; T = [('one', '<u8'), ('two', '<u8'), ('w', '<i2'), ('l', '<i2')]
 def parts(cap, hand, dig, holes, q, bag, lines):
     """Arrays over locks: board after the lock, Hold, dig, nine hole columns (15 none), five pieces in sight, the rest of the bag, lines cleared."""
     n = len(cap); b = ((cap[:, None] >> np.arange(60, dtype=np.uint64)) & np.uint64(1)).astype(np.float32).reshape(n, 6, 10); y = np.arange(1, 7)[None, :, None]
