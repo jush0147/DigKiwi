@@ -1,0 +1,867 @@
+{
+  "square": {
+    "0": "OS",
+    "1": "O",
+    "2": "O",
+    "3": "O",
+    "4": "O",
+    "5": "O",
+    "6": "O",
+    "7": "O",
+    "8": "O",
+    "9": "OZ"
+  },
+  "dev34": {
+    "t": 77,
+    "keys": [
+      "Hold",
+      "Left",
+      "CCW",
+      "HD"
+    ],
+    "source": "JZSLI",
+    "hold": "T",
+    "holes": "76421",
+    "cap": [
+      830,
+      808,
+      776,
+      776,
+      8
+    ],
+    "I": [
+      {
+        "piece": "J",
+        "keys": [
+          "Left",
+          "Left",
+          "Left",
+          "CW",
+          "Left",
+          "HD"
+        ],
+        "digs": 0,
+        "cells": 22,
+        "ordinary": 0,
+        "cap": [
+          831,
+          809,
+          779,
+          776,
+          8
+        ]
+      },
+      {
+        "piece": "T",
+        "keys": [
+          "Hold",
+          "Right",
+          "Right",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        "digs": 1,
+        "cells": 15,
+        "ordinary": 1,
+        "cap": [
+          937,
+          779,
+          776,
+          8
+        ]
+      },
+      {
+        "piece": "S",
+        "keys": [
+          "Left",
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ],
+        "digs": 1,
+        "cells": 19,
+        "ordinary": 1,
+        "cap": [
+          937,
+          779,
+          778,
+          11,
+          1
+        ]
+      },
+      {
+        "piece": "L",
+        "keys": [
+          "Right",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        "digs": 2,
+        "cells": 22,
+        "ordinary": 1,
+        "cap": [
+          1001,
+          875,
+          778,
+          11,
+          1
+        ]
+      },
+      {
+        "piece": "I",
+        "keys": [
+          "CCW",
+          "HD"
+        ],
+        "digs": 3,
+        "cells": 25,
+        "ordinary": 1,
+        "cap": [
+          1017,
+          891,
+          794,
+          11,
+          1
+        ]
+      },
+      {
+        "piece": "I",
+        "keys": [
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ],
+        "digs": 4,
+        "cells": 28,
+        "ordinary": 1,
+        "cap": [
+          1021,
+          895,
+          798,
+          11,
+          1
+        ]
+      }
+    ],
+    "T": [
+      {
+        "piece": "J",
+        "keys": [
+          "Left",
+          "Left",
+          "Left",
+          "CW",
+          "Left",
+          "HD"
+        ],
+        "digs": 0,
+        "cells": 22,
+        "ordinary": 0,
+        "cap": [
+          831,
+          809,
+          779,
+          776,
+          8
+        ]
+      },
+      {
+        "piece": "T",
+        "keys": [
+          "Hold",
+          "Right",
+          "Right",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        "digs": 1,
+        "cells": 15,
+        "ordinary": 1,
+        "cap": [
+          937,
+          779,
+          776,
+          8
+        ]
+      },
+      {
+        "piece": "Z",
+        "keys": [
+          "Hold",
+          "Left",
+          "CCW",
+          "HD"
+        ],
+        "digs": 1,
+        "cells": 19,
+        "ordinary": 1,
+        "cap": [
+          937,
+          779,
+          776,
+          12,
+          12,
+          8
+        ]
+      },
+      {
+        "piece": "L",
+        "keys": [
+          "Right",
+          "Right",
+          "CCW",
+          "HD"
+        ],
+        "digs": 2,
+        "cells": 22,
+        "ordinary": 1,
+        "cap": [
+          1001,
+          875,
+          776,
+          12,
+          12,
+          8
+        ]
+      },
+      {
+        "piece": "I",
+        "keys": [
+          "CCW",
+          "HD"
+        ],
+        "digs": 3,
+        "cells": 25,
+        "ordinary": 1,
+        "cap": [
+          1017,
+          891,
+          792,
+          12,
+          12,
+          8
+        ]
+      },
+      {
+        "piece": "T",
+        "keys": [
+          "Left",
+          "Left",
+          "Left",
+          "CW",
+          "Left",
+          "SD",
+          "CCW",
+          "CCW",
+          "HD"
+        ],
+        "digs": 4,
+        "cells": 18,
+        "ordinary": 2,
+        "cap": [
+          895,
+          792,
+          12,
+          12,
+          8
+        ]
+      }
+    ],
+    "upper": {
+      "cases": {
+        "I": [
+          11420,
+          202
+        ],
+        "O": [
+          11218,
+          0
+        ],
+        "T": [
+          11287,
+          69
+        ],
+        "S": [
+          11218,
+          0
+        ],
+        "Z": [
+          11218,
+          0
+        ],
+        "J": [
+          11218,
+          0
+        ],
+        "L": [
+          11218,
+          0
+        ]
+      },
+      "profiles": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          19,
+          2,
+          2
+        ],
+        [
+          2,
+          75,
+          23,
+          22
+        ],
+        [
+          3,
+          152,
+          69,
+          66
+        ],
+        [
+          4,
+          202,
+          69,
+          66
+        ],
+        [
+          5,
+          202,
+          69,
+          66
+        ],
+        [
+          6,
+          202,
+          69,
+          0
+        ]
+      ],
+      "valid": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          13,
+          2,
+          2
+        ],
+        [
+          2,
+          50,
+          4,
+          2
+        ],
+        [
+          3,
+          94,
+          4,
+          0
+        ],
+        [
+          4,
+          129,
+          4,
+          0
+        ],
+        [
+          5,
+          129,
+          4,
+          0
+        ],
+        [
+          6,
+          129,
+          4,
+          0
+        ]
+      ],
+      "exclusions": {
+        "I": {
+          "0": 129,
+          "2": 3,
+          "3": 6,
+          "4": 9,
+          "5": 1,
+          "6": 54
+        },
+        "O": {},
+        "T": {
+          "0": 4,
+          "3": 1,
+          "4": 4,
+          "6": 60
+        },
+        "S": {},
+        "Z": {},
+        "J": {},
+        "L": {}
+      }
+    }
+  },
+  "panel07": {
+    "t": 82,
+    "keys": [
+      "HD"
+    ],
+    "source": "OJILT",
+    "hold": "L",
+    "holes": "46713",
+    "cap": [
+      815,
+      831,
+      524
+    ],
+    "steps": [
+      {
+        "piece": "O",
+        "keys": [
+          "Right",
+          "Right",
+          "HD"
+        ],
+        "digs": 0,
+        "cells": 12,
+        "ordinary": 1,
+        "cap": [
+          1007,
+          524
+        ]
+      },
+      {
+        "piece": "J",
+        "keys": [
+          "CW",
+          "HD"
+        ],
+        "digs": 1,
+        "cells": 5,
+        "ordinary": 2,
+        "cap": [
+          572
+        ]
+      },
+      {
+        "piece": "I",
+        "keys": [
+          "Right",
+          "CW",
+          "HD"
+        ],
+        "digs": 2,
+        "cells": 8,
+        "ordinary": 2,
+        "cap": [
+          636,
+          64,
+          64
+        ]
+      },
+      {
+        "piece": "L",
+        "keys": [
+          "Left",
+          "HD"
+        ],
+        "digs": 2,
+        "cells": 12,
+        "ordinary": 2,
+        "cap": [
+          636,
+          92,
+          80
+        ]
+      },
+      {
+        "piece": "T",
+        "keys": [
+          "Right",
+          "Right",
+          "Right",
+          "CW",
+          "HD"
+        ],
+        "digs": 3,
+        "cells": 15,
+        "ordinary": 2,
+        "cap": [
+          1020,
+          220,
+          80
+        ]
+      },
+      {
+        "piece": "L",
+        "keys": [
+          "Hold",
+          "Left",
+          "Left",
+          "Left",
+          "CCW",
+          "HD"
+        ],
+        "digs": 4,
+        "cells": 18,
+        "ordinary": 2,
+        "cap": [
+          1022,
+          223,
+          80
+        ]
+      }
+    ]
+  },
+  "dev04": {
+    "t": 67,
+    "source": "JSOLJ",
+    "hold": "Z",
+    "holes": "86815",
+    "cap": [
+      543,
+      31,
+      25,
+      24
+    ],
+    "routes": {
+      "I": [
+        {
+          "piece": "J",
+          "keys": [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "digs": 1,
+          "cells": 19,
+          "ordinary": 0,
+          "cap": [
+            799,
+            799,
+            25,
+            24
+          ]
+        },
+        {
+          "piece": "S",
+          "keys": [
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "digs": 2,
+          "cells": 22,
+          "ordinary": 0,
+          "cap": [
+            895,
+            831,
+            25,
+            24
+          ]
+        },
+        {
+          "piece": "Z",
+          "keys": [
+            "Hold",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "digs": 2,
+          "cells": 16,
+          "ordinary": 1,
+          "cap": [
+            895,
+            121,
+            24
+          ]
+        },
+        {
+          "piece": "L",
+          "keys": [
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "HD"
+          ],
+          "digs": 2,
+          "cells": 10,
+          "ordinary": 2,
+          "cap": [
+            249,
+            216
+          ]
+        },
+        {
+          "piece": "J",
+          "keys": [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "digs": 3,
+          "cells": 13,
+          "ordinary": 2,
+          "cap": [
+            505,
+            984
+          ]
+        },
+        {
+          "piece": "I",
+          "keys": [
+            "Left",
+            "Left",
+            "Left",
+            "CCW",
+            "HD"
+          ],
+          "digs": 4,
+          "cells": 16,
+          "ordinary": 2,
+          "cap": [
+            507,
+            986,
+            2
+          ]
+        }
+      ],
+      "T": [
+        {
+          "piece": "J",
+          "keys": [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "digs": 1,
+          "cells": 19,
+          "ordinary": 0,
+          "cap": [
+            799,
+            799,
+            25,
+            24
+          ]
+        },
+        {
+          "piece": "S",
+          "keys": [
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "digs": 2,
+          "cells": 22,
+          "ordinary": 0,
+          "cap": [
+            895,
+            831,
+            25,
+            24
+          ]
+        },
+        {
+          "piece": "Z",
+          "keys": [
+            "Hold",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "digs": 2,
+          "cells": 16,
+          "ordinary": 1,
+          "cap": [
+            895,
+            121,
+            24
+          ]
+        },
+        {
+          "piece": "L",
+          "keys": [
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "HD"
+          ],
+          "digs": 2,
+          "cells": 10,
+          "ordinary": 2,
+          "cap": [
+            249,
+            216
+          ]
+        },
+        {
+          "piece": "J",
+          "keys": [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "digs": 3,
+          "cells": 13,
+          "ordinary": 2,
+          "cap": [
+            505,
+            984
+          ]
+        },
+        {
+          "piece": "T",
+          "keys": [
+            "Left",
+            "Left",
+            "Left",
+            "CW",
+            "HD"
+          ],
+          "digs": 4,
+          "cells": 16,
+          "ordinary": 2,
+          "cap": [
+            511,
+            986
+          ]
+        }
+      ],
+      "Z": [
+        {
+          "piece": "J",
+          "keys": [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "digs": 1,
+          "cells": 19,
+          "ordinary": 0,
+          "cap": [
+            799,
+            799,
+            25,
+            24
+          ]
+        },
+        {
+          "piece": "S",
+          "keys": [
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "digs": 2,
+          "cells": 22,
+          "ordinary": 0,
+          "cap": [
+            895,
+            831,
+            25,
+            24
+          ]
+        },
+        {
+          "piece": "Z",
+          "keys": [
+            "Hold",
+            "Right",
+            "Right",
+            "HD"
+          ],
+          "digs": 2,
+          "cells": 16,
+          "ordinary": 1,
+          "cap": [
+            895,
+            121,
+            24
+          ]
+        },
+        {
+          "piece": "L",
+          "keys": [
+            "Right",
+            "Right",
+            "Right",
+            "CCW",
+            "HD"
+          ],
+          "digs": 2,
+          "cells": 10,
+          "ordinary": 2,
+          "cap": [
+            249,
+            216
+          ]
+        },
+        {
+          "piece": "J",
+          "keys": [
+            "Right",
+            "Right",
+            "Right",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          "digs": 3,
+          "cells": 13,
+          "ordinary": 2,
+          "cap": [
+            505,
+            984
+          ]
+        },
+        {
+          "piece": "Z",
+          "keys": [
+            "Left",
+            "Left",
+            "CCW",
+            "HD"
+          ],
+          "digs": 4,
+          "cells": 16,
+          "ordinary": 2,
+          "cap": [
+            511,
+            988
+          ]
+        }
+      ]
+    }
+  }
+}

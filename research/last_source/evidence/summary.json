@@ -1,0 +1,146 @@
+{
+  "totals": {
+    "paths": 1668,
+    "locks": 9901,
+    "transfers": 819,
+    "transferLocks": 4795
+  },
+  "extra": {
+    "paths": 563,
+    "locks": 3378
+  },
+  "groups": [
+    {
+      "group": "panel",
+      "matched": 31,
+      "wideNoneSomeAll": {
+        "both": [
+          8,
+          1,
+          22
+        ],
+        "timing": [
+          2,
+          1,
+          28
+        ],
+        "balance": [
+          3,
+          1,
+          27
+        ],
+        "pace": [
+          1,
+          0,
+          30
+        ]
+      },
+      "lostBoth": 8,
+      "recoverAll": 7,
+      "recoverBalanced": 4,
+      "allSevenByO": 62,
+      "positive": 70,
+      "multiWin": 55,
+      "sharedLengths": {
+        "2": 0,
+        "5": 3,
+        "6": 52
+      }
+    },
+    {
+      "group": "dev",
+      "matched": 31,
+      "wideNoneSomeAll": {
+        "both": [
+          13,
+          2,
+          16
+        ],
+        "timing": [
+          5,
+          1,
+          25
+        ],
+        "balance": [
+          1,
+          1,
+          29
+        ],
+        "pace": [
+          1,
+          1,
+          29
+        ]
+      },
+      "lostBoth": 13,
+      "recoverAll": 11,
+      "recoverBalanced": 11,
+      "allSevenByO": 55,
+      "positive": 66,
+      "multiWin": 59,
+      "sharedLengths": {
+        "2": 1,
+        "5": 5,
+        "6": 53
+      }
+    },
+    {
+      "group": "all",
+      "matched": 62,
+      "wideNoneSomeAll": {
+        "both": [
+          21,
+          3,
+          38
+        ],
+        "timing": [
+          7,
+          2,
+          53
+        ],
+        "balance": [
+          4,
+          2,
+          56
+        ],
+        "pace": [
+          2,
+          1,
+          59
+        ]
+      },
+      "lostBoth": 21,
+      "recoverAll": 18,
+      "recoverBalanced": 15,
+      "allSevenByO": 117,
+      "positive": 136,
+      "multiWin": 114,
+      "sharedLengths": {
+        "2": 1,
+        "5": 8,
+        "6": 105
+      }
+    }
+  ],
+  "veto": {
+    "indices": [
+      0,
+      7,
+      31,
+      34,
+      47,
+      50,
+      51
+    ],
+    "sums": {
+      "wide6": 23,
+      "hi6": 24,
+      "wide12": 46,
+      "hi12": 38,
+      "wide24": 95,
+      "hi24": 88,
+      "wide": 1306,
+      "hi": 1302
+    }
+  }
+}
