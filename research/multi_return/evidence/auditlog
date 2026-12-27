@@ -1,0 +1,8 @@
+2 {'streams': 129, 'observations': 5, 'grids': 1, 'shorter': 0}
+3 {'streams': 702, 'observations': 36, 'grids': 3, 'shorter': 1}
+4 {'streams': 2307, 'observations': 119, 'grids': 7, 'shorter': 5}
+5 {'streams': 5884, 'observations': 274, 'grids': 15, 'shorter': 17}
+6 {'streams': 12805, 'observations': 540, 'grids': 31, 'shorter': 58}
+7 {'streams': 24954, 'observations': 960, 'grids': 63, 'shorter': 168}
+8 {'streams': 44807, 'observations': 1600, 'grids': 127, 'shorter': 565}
+total {'streams': 91588, 'observations': 3534, 'grids': 247, 'shorter': 814}

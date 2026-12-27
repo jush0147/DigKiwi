@@ -1,0 +1,4 @@
+{'games': 224, 'windows': 8122, 'non_digs': 19000, 'raw': 59156, 'gap': 141, 'covered_all': 157, 'naive_correct': 0, 'all_adjacent': 7872, 'needed': 3000, 'selected': 3250, 'unique': 0, 'left_tight': 45, 'right_tight': 0}
+width min median max mean 4 16.0 29 16.464285714285715
+selected intersections [(12, 31), (13, 87), (14, 93), (15, 13)]
+{'width': [29, 'prep_timing', 54, 184, 186, 213, 33, 14], 'most': [15, 'visible_bridges', 1, 183, 184, 201, 34, 15], 'uncovered': [9, 'prep_timing', 27, 184, 187, 202, 32, 14], 'fewest': [-12, 'visible_bridges', 10, 186, 187, 210, 33, 12]}

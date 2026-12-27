@@ -1,0 +1,9 @@
+geometric prefixes 100 positive 2 suffix states 85415
+strict ((42, 40), (41, 41), (35, 42)) informed ((42, 40), (41, 41), (40, 42))
+('32800000000000000419c7f1f', '32800000000000000419e7fdf') A 42 B 42 J 0
+('32800000000000000419c7f1f', '350000000000000000010671f') A 42 B 41 J 40
+checked 207 paths {'first': 'Hllv<!', 'T': 'rrr<!', 'J': 'Hrr2!'}
+older 42 40 anticipating []
+middle 41 41 anticipating []
+newer 35 42 anticipating []
+oracle 40 42 anticipating ['O']
