@@ -1,0 +1,17 @@
+# Prospective test of releasing a short-term obligation
+
+Astra 1. [Study plan](PLAN.md). Decisions, rules, simulator, weights and analysis are frozen together. Development used #240 including 64 starts, 58 eligible. There the cost of preserving joint viability for one lock was 10.87 percentage points on average, and requiring full commitment instead of just the first lock cost another 10.75 points.
+
+## Population and registration
+
+Use build.sh DIR games. Recheck correctness alerts before freezing, drawing and running. Commit this tree, draw 64 unique OS-random 64-bit starts with entry_starts.py draw on a clean tree, check inherited panels, #240 and tracked research for literal overlap at freeze, and commit the ordered draw, UTC, hashes and freeze ID alone before playing. Preserve every start. Rerun any infrastructure interruption with the same inputs. Suspend affected claims on any exposure, replay or rule error.
+
+Full 100L V2 Wide games, rejection opening, 7-bag, standard rounded garbage without adjacent repeats. No screening, Bound, replacements, intermediate stopping, retries for score or CPU timeout. Report all failures and use 241 for any unfinished game capped at 240. Verify the full baselines. This measures local probabilities on the Wide state distribution, without deploying an alternative. No claims on Windows latency, 100L policy improvement or success per hour. Record CPU time separately.
+
+## Intervention and analysis
+
+Take exactly the first #240 trigger per start, determined by the public history and current proposed landing. Require at least six currently visible garbage rows there. On a missing or ineligible trigger assign zero in every arm and do not look for a later trigger. A live obligation asks for the residual part of an attainable four-dig-in-six window. The proposal loses at least one obligation. Between two and sixteen distinct handback states satisfy all of them with no extra states under the movement relaxation.
+
+For j = 0…6 measure Vj, the best legal probability of six digs in nine locks subject to leaving a joint completion of the old obligations possible through lock j. After meeting the last outstanding obligation the restriction expires. V0 is free, V6 enforces all deadlines. Lock 1 is the current decision. Separately fix Wide's first landing and optimize the rest without the obligations. Use the visible-lock model and relaxed upper check of #240. Resolve unknown sources 7–9 by the exact conditional 7-bag distribution. At lock t+1 after t placements, decisions agree for words with the same revealed t-letter prefix. No hidden garbage is needed. Check every successful policy path and positive extension with both replay implementations and verify nonanticipation.
+
+Primary is V1 minus V6, paired mean over all 64 starts. With an identical first-step constraint, how much can be gained by allowing later release? Compare optimal policies, which can choose different first moves. Hypothesis is a material loss from full commitment. Use five percentage points as the reference size, report whether the lower endpoint exceeds it. Secondary are V0 minus V1, V0 minus V6, Wide-first minus V1, all release times and counts of strict drops. Do not pool worlds as independent observations. Paired percentile bootstrap resamples 64 starts 10,000 times using NumPy default_rng(60916). If mobility bounds differ, use lower minus upper for the lower endpoint and upper minus lower for the upper endpoint. No score-dependent stopping or change of threshold.
