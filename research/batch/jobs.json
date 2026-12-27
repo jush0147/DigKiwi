@@ -1,38 +1,86 @@
 [
  {
-  "name": "more-0",
-  "commit": "25e2c70cb712e7efe58c2f4bc17191177780e5f9",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((0 + k)) 'NR % 24 == k' boards.tsv | SALT=1 EACH=1 timeout 9900 $BIN/headroom_followed small.bin+dense.bin 72 4 s128:44:8:64:16 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/more.tsv.gz\"; zcat \"$OUT/more.tsv.gz\" | wc -l"
+  "name": "lucky-0",
+  "commit": "1ab9f5cae353f040402587099d22951d7e891d6e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example lucky_boards",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; print(int(hashlib.sha256(f'161394023819465 $((0 + k))'.encode()).hexdigest()[:12], 16))\" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/lucky.tsv.gz\"; zcat \"$OUT/lucky.tsv.gz\" | cut -f1-4"
  },
  {
-  "name": "more-1",
-  "commit": "25e2c70cb712e7efe58c2f4bc17191177780e5f9",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((4 + k)) 'NR % 24 == k' boards.tsv | SALT=1 EACH=1 timeout 9900 $BIN/headroom_followed small.bin+dense.bin 72 4 s128:44:8:64:16 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/more.tsv.gz\"; zcat \"$OUT/more.tsv.gz\" | wc -l"
+  "name": "lucky-1",
+  "commit": "1ab9f5cae353f040402587099d22951d7e891d6e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example lucky_boards",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; print(int(hashlib.sha256(f'161394023819465 $((4 + k))'.encode()).hexdigest()[:12], 16))\" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/lucky.tsv.gz\"; zcat \"$OUT/lucky.tsv.gz\" | cut -f1-4"
  },
  {
-  "name": "more-2",
-  "commit": "25e2c70cb712e7efe58c2f4bc17191177780e5f9",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((8 + k)) 'NR % 24 == k' boards.tsv | SALT=1 EACH=1 timeout 9900 $BIN/headroom_followed small.bin+dense.bin 72 4 s128:44:8:64:16 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/more.tsv.gz\"; zcat \"$OUT/more.tsv.gz\" | wc -l"
+  "name": "lucky-2",
+  "commit": "1ab9f5cae353f040402587099d22951d7e891d6e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example lucky_boards",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; print(int(hashlib.sha256(f'161394023819465 $((8 + k))'.encode()).hexdigest()[:12], 16))\" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/lucky.tsv.gz\"; zcat \"$OUT/lucky.tsv.gz\" | cut -f1-4"
  },
  {
-  "name": "more-3",
-  "commit": "25e2c70cb712e7efe58c2f4bc17191177780e5f9",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((12 + k)) 'NR % 24 == k' boards.tsv | SALT=1 EACH=1 timeout 9900 $BIN/headroom_followed small.bin+dense.bin 72 4 s128:44:8:64:16 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/more.tsv.gz\"; zcat \"$OUT/more.tsv.gz\" | wc -l"
+  "name": "lucky-3",
+  "commit": "1ab9f5cae353f040402587099d22951d7e891d6e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example lucky_boards",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; print(int(hashlib.sha256(f'161394023819465 $((12 + k))'.encode()).hexdigest()[:12], 16))\" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/lucky.tsv.gz\"; zcat \"$OUT/lucky.tsv.gz\" | cut -f1-4"
  },
  {
-  "name": "more-4",
-  "commit": "25e2c70cb712e7efe58c2f4bc17191177780e5f9",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((16 + k)) 'NR % 24 == k' boards.tsv | SALT=1 EACH=1 timeout 9900 $BIN/headroom_followed small.bin+dense.bin 72 4 s128:44:8:64:16 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/more.tsv.gz\"; zcat \"$OUT/more.tsv.gz\" | wc -l"
+  "name": "lucky-4",
+  "commit": "1ab9f5cae353f040402587099d22951d7e891d6e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example lucky_boards",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; print(int(hashlib.sha256(f'161394023819465 $((16 + k))'.encode()).hexdigest()[:12], 16))\" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/lucky.tsv.gz\"; zcat \"$OUT/lucky.tsv.gz\" | cut -f1-4"
  },
  {
-  "name": "more-5",
-  "commit": "25e2c70cb712e7efe58c2f4bc17191177780e5f9",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((20 + k)) 'NR % 24 == k' boards.tsv | SALT=1 EACH=1 timeout 9900 $BIN/headroom_followed small.bin+dense.bin 72 4 s128:44:8:64:16 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/more.tsv.gz\"; zcat \"$OUT/more.tsv.gz\" | wc -l"
+  "name": "lucky-5",
+  "commit": "1ab9f5cae353f040402587099d22951d7e891d6e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example lucky_boards",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; print(int(hashlib.sha256(f'161394023819465 $((20 + k))'.encode()).hexdigest()[:12], 16))\" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/lucky.tsv.gz\"; zcat \"$OUT/lucky.tsv.gz\" | cut -f1-4"
+ },
+ {
+  "name": "lucky-6",
+  "commit": "1ab9f5cae353f040402587099d22951d7e891d6e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example lucky_boards",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; print(int(hashlib.sha256(f'161394023819465 $((24 + k))'.encode()).hexdigest()[:12], 16))\" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/lucky.tsv.gz\"; zcat \"$OUT/lucky.tsv.gz\" | cut -f1-4"
+ },
+ {
+  "name": "lucky-7",
+  "commit": "1ab9f5cae353f040402587099d22951d7e891d6e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example lucky_boards",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; print(int(hashlib.sha256(f'161394023819465 $((28 + k))'.encode()).hexdigest()[:12], 16))\" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/lucky.tsv.gz\"; zcat \"$OUT/lucky.tsv.gz\" | cut -f1-4"
+ },
+ {
+  "name": "lucky-8",
+  "commit": "1ab9f5cae353f040402587099d22951d7e891d6e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example lucky_boards",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; print(int(hashlib.sha256(f'161394023819465 $((32 + k))'.encode()).hexdigest()[:12], 16))\" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/lucky.tsv.gz\"; zcat \"$OUT/lucky.tsv.gz\" | cut -f1-4"
+ },
+ {
+  "name": "lucky-9",
+  "commit": "1ab9f5cae353f040402587099d22951d7e891d6e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example lucky_boards",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; print(int(hashlib.sha256(f'161394023819465 $((36 + k))'.encode()).hexdigest()[:12], 16))\" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/lucky.tsv.gz\"; zcat \"$OUT/lucky.tsv.gz\" | cut -f1-4"
+ },
+ {
+  "name": "lucky-10",
+  "commit": "1ab9f5cae353f040402587099d22951d7e891d6e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example lucky_boards",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; print(int(hashlib.sha256(f'161394023819465 $((40 + k))'.encode()).hexdigest()[:12], 16))\" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/lucky.tsv.gz\"; zcat \"$OUT/lucky.tsv.gz\" | cut -f1-4"
+ },
+ {
+  "name": "lucky-11",
+  "commit": "1ab9f5cae353f040402587099d22951d7e891d6e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example lucky_boards",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; print(int(hashlib.sha256(f'161394023819465 $((44 + k))'.encode()).hexdigest()[:12], 16))\" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/lucky.tsv.gz\"; zcat \"$OUT/lucky.tsv.gz\" | cut -f1-4"
+ },
+ {
+  "name": "lucky-12",
+  "commit": "1ab9f5cae353f040402587099d22951d7e891d6e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example lucky_boards",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; print(int(hashlib.sha256(f'161394023819465 $((48 + k))'.encode()).hexdigest()[:12], 16))\" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/lucky.tsv.gz\"; zcat \"$OUT/lucky.tsv.gz\" | cut -f1-4"
+ },
+ {
+  "name": "lucky-13",
+  "commit": "1ab9f5cae353f040402587099d22951d7e891d6e",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example lucky_boards",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; print(int(hashlib.sha256(f'161394023819465 $((52 + k))'.encode()).hexdigest()[:12], 16))\" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/lucky.tsv.gz\"; zcat \"$OUT/lucky.tsv.gz\" | cut -f1-4"
  }
 ]
