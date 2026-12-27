@@ -1,86 +1,86 @@
 [
  {
-  "name": "followed-0",
-  "commit": "52359525f3b06f9ee47cc13d6d34843aba84e206",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((0 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 w1 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/followed.tsv.gz\"; zcat \"$OUT/followed.tsv.gz\" | wc -l"
+  "name": "walk-0",
+  "commit": "b6c89d5e7ba6c30802c8a53b363699784d4d9afc",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 0 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
  },
  {
-  "name": "followed-1",
-  "commit": "52359525f3b06f9ee47cc13d6d34843aba84e206",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((4 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 w1 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/followed.tsv.gz\"; zcat \"$OUT/followed.tsv.gz\" | wc -l"
+  "name": "walk-1",
+  "commit": "b6c89d5e7ba6c30802c8a53b363699784d4d9afc",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 1 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
  },
  {
-  "name": "followed-2",
-  "commit": "52359525f3b06f9ee47cc13d6d34843aba84e206",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((8 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 w1 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/followed.tsv.gz\"; zcat \"$OUT/followed.tsv.gz\" | wc -l"
+  "name": "walk-2",
+  "commit": "b6c89d5e7ba6c30802c8a53b363699784d4d9afc",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 2 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
  },
  {
-  "name": "followed-3",
-  "commit": "52359525f3b06f9ee47cc13d6d34843aba84e206",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((12 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 w1 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/followed.tsv.gz\"; zcat \"$OUT/followed.tsv.gz\" | wc -l"
+  "name": "walk-3",
+  "commit": "b6c89d5e7ba6c30802c8a53b363699784d4d9afc",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 3 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
  },
  {
-  "name": "followed-4",
-  "commit": "52359525f3b06f9ee47cc13d6d34843aba84e206",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((16 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 w1 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/followed.tsv.gz\"; zcat \"$OUT/followed.tsv.gz\" | wc -l"
+  "name": "walk-4",
+  "commit": "b6c89d5e7ba6c30802c8a53b363699784d4d9afc",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 4 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
  },
  {
-  "name": "followed-5",
-  "commit": "52359525f3b06f9ee47cc13d6d34843aba84e206",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((20 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 w1 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/followed.tsv.gz\"; zcat \"$OUT/followed.tsv.gz\" | wc -l"
+  "name": "walk-5",
+  "commit": "b6c89d5e7ba6c30802c8a53b363699784d4d9afc",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 5 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
  },
  {
-  "name": "followed-6",
-  "commit": "52359525f3b06f9ee47cc13d6d34843aba84e206",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((24 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 w1 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/followed.tsv.gz\"; zcat \"$OUT/followed.tsv.gz\" | wc -l"
+  "name": "walk-6",
+  "commit": "b6c89d5e7ba6c30802c8a53b363699784d4d9afc",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 6 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
  },
  {
-  "name": "followed-7",
-  "commit": "52359525f3b06f9ee47cc13d6d34843aba84e206",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((28 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 w1 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/followed.tsv.gz\"; zcat \"$OUT/followed.tsv.gz\" | wc -l"
+  "name": "walk-7",
+  "commit": "b6c89d5e7ba6c30802c8a53b363699784d4d9afc",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 7 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
  },
  {
-  "name": "followed-8",
-  "commit": "52359525f3b06f9ee47cc13d6d34843aba84e206",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((32 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 w1 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/followed.tsv.gz\"; zcat \"$OUT/followed.tsv.gz\" | wc -l"
+  "name": "walk-8",
+  "commit": "b6c89d5e7ba6c30802c8a53b363699784d4d9afc",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 8 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
  },
  {
-  "name": "followed-9",
-  "commit": "52359525f3b06f9ee47cc13d6d34843aba84e206",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((36 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 w1 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/followed.tsv.gz\"; zcat \"$OUT/followed.tsv.gz\" | wc -l"
+  "name": "walk-9",
+  "commit": "b6c89d5e7ba6c30802c8a53b363699784d4d9afc",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 9 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
  },
  {
-  "name": "followed-10",
-  "commit": "52359525f3b06f9ee47cc13d6d34843aba84e206",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((40 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 w1 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/followed.tsv.gz\"; zcat \"$OUT/followed.tsv.gz\" | wc -l"
+  "name": "walk-10",
+  "commit": "b6c89d5e7ba6c30802c8a53b363699784d4d9afc",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 10 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
  },
  {
-  "name": "followed-11",
-  "commit": "52359525f3b06f9ee47cc13d6d34843aba84e206",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((44 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 w1 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/followed.tsv.gz\"; zcat \"$OUT/followed.tsv.gz\" | wc -l"
+  "name": "walk-11",
+  "commit": "b6c89d5e7ba6c30802c8a53b363699784d4d9afc",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 11 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
  },
  {
-  "name": "followed-12",
-  "commit": "52359525f3b06f9ee47cc13d6d34843aba84e206",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((48 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 w1 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/followed.tsv.gz\"; zcat \"$OUT/followed.tsv.gz\" | wc -l"
+  "name": "walk-12",
+  "commit": "b6c89d5e7ba6c30802c8a53b363699784d4d9afc",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 12 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
  },
  {
-  "name": "followed-13",
-  "commit": "52359525f3b06f9ee47cc13d6d34843aba84e206",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((52 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 w1 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/followed.tsv.gz\"; zcat \"$OUT/followed.tsv.gz\" | wc -l"
+  "name": "walk-13",
+  "commit": "b6c89d5e7ba6c30802c8a53b363699784d4d9afc",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/headroom_walk small.bin+dense.bin $((7100000 + 4 * 13 + k)) 1000000 12 walk-$k.bin; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
  }
 ]
