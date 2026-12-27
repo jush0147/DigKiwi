@@ -18,7 +18,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: read
-        run: echo "jobs=$(jq -c . research/batch/jobs.json)" >> "$GITHUB_OUTPUT"
+        run: |
+          # Results are kept by job name. A name of an earlier run would overwrite its files.
+          for n in $(jq -r '.[].name' research/batch/jobs.json); do
+            if [ -e "research/batch/results/$n" ]; then echo "::error::the job name $n was used before"; exit 1; fi
+          done
+          echo "jobs=$(jq -c . research/batch/jobs.json)" >> "$GITHUB_OUTPUT"
 
   run:
     needs: list
