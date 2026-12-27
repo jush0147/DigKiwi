@@ -291,3 +291,7 @@ required-features = ["pivotal-study", "block-stacker", "zero-profile"]
 [[example]]
 name = "endgame_4pps"
 required-features = ["convert-study", "block-stacker"]
+
+[[example]]
+name = "endgame_record"
+required-features = ["convert-study", "block-stacker"]
