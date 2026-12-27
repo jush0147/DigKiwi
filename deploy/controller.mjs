@@ -3,11 +3,35 @@ import { Session } from './session.mjs'
 import { rules, tbpMove } from './protocol.mjs'
 import { readSpawn, track } from './vision.mjs'
 import { afterHold, move, plan, predict, fall } from './physics.mjs'
-import { observeTwice, reroute, recoverableKey, faultKind } from './recovery.mjs'
+import { observeTwice, partial, reroute, recoverableKey, faultKind } from './recovery.mjs'
 
 // Remove only the verified active piece and its ghost. No raster data enters Session.
 export function visibleBoard(f, rows) {
   return f.grid.map((line, y) => [...line].map((k, x) => (rows[y] & (1 << x) ? k : null)))
+}
+// The keys from `i` on that only move the piece through open air, and where they take it.
+// Gravity may pull it down while they are sent: two rows lower they must do exactly the same.
+export function airborne(o, pose, inputs, i) {
+  const keys = []
+  let end = pose
+  for (; !['SD', 'HD'].includes(inputs[i]); i++) keys.push(inputs[i])
+  const shift = keys[0] === 'Hold' ? 1 : 0
+  try {
+    for (const lower of [0, 1, 2]) {
+      const start = shift ? move(o, pose, 'Hold') : pose
+      let p = { ...start, y: start.y - lower }
+      for (const key of keys.slice(shift)) {
+        const q = move(o, p, key)
+        if (!fall(o.rows, p) || !fall(o.rows, q)) return null
+        p = q
+      }
+      if (!lower) end = p
+      else if (p.x !== end.x || p.r !== end.r || p.y !== end.y - lower) return null
+    }
+  } catch {
+    return null
+  }
+  return keys.length > 1 ? { keys, end } : null
 }
 export async function race(io, bot, first, { pps, bound = null }) {
   const start = io.now()
@@ -23,6 +47,7 @@ export async function race(io, bot, first, { pps, bound = null }) {
     },
   })
   let count = 0,
+    misses = 0,
     frame = first,
     seen = readSpawn(first)
   try {
@@ -125,6 +150,59 @@ export async function race(io, bot, first, { pps, bound = null }) {
           await refresh()
           repair(pose, 'gravity')
           i--
+          continue
+        }
+        // After two bursts that went wrong, this game goes on one key at a time.
+        const run = io.burst && misses < 2 ? airborne(o, pose, d.inputs, i) : null
+        if (run) {
+          const at = io.now()
+          assert(at < deadline(), 'lock delay budget exhausted')
+          const last = run.keys.at(-1)
+          let p = pose
+          const tell = (n) => {
+            io.log('input', { turn: o.locked, key: run.keys[n], pose: p, at: io.now() })
+            p = move(o, p, run.keys[n])
+          }
+          if (run.keys[0] === 'Hold') q = afterHold(o, true)
+          const seen = (f) => {
+            try {
+              assert(f.remaining === o.remaining && f.garbage_rows === o.garbage_rows && f.hold === q.hold)
+              assert.deepEqual(f.next.slice(0, q.queue.length), q.queue)
+              track(f, o.rows, run.end)
+              return true
+            } catch {
+              return false
+            }
+          }
+          try {
+            frame = await io.burst(run.keys, seen, deadline(), tell)
+            count += run.keys.length
+            sent.push(...run.keys)
+            i += run.keys.length - 1
+          } catch (error) {
+            if (!io.recover || !recoverableKey(error) || !error.sent) throw error
+            misses++
+            const done = run.keys.slice(0, error.sent)
+            count += done.length
+            sent.push(...done)
+            io.log('incident', { turn: o.locked, key: last, burst: done, reason: error.message.split('\n')[0] })
+            const moves = done.slice(done[0] === 'Hold' ? 1 : 0)
+            const start = done[0] === 'Hold' ? move(o, pose, 'Hold') : pose
+            if (q.queue.length < 5) {
+              const { next } = await io.read()
+              assert.deepEqual(next.slice(0, q.queue.length), q.queue, 'preview shift mismatch')
+              q = { ...q, queue: next.slice() }
+            }
+            const found = await observeTwice(io, o, q, start, start, done.at(-1), deadline(), partial(o, start, moves))
+            pose = verify(found.frame, found.actual)
+            frame = found.frame
+            repair(pose, error.message.split('\n')[0])
+            i += done.length - 1
+            continue
+          }
+          pose = verify(frame, run.end, last, at)
+          if (q.queue.length < 5) q = { ...q, queue: frame.next.slice() }
+          io.log('key_ack', { pose, hold: frame.hold, next: frame.next, elapsed_ms: io.now() - at, burst: run.keys.length })
           continue
         }
         const target = move(o, pose, key)

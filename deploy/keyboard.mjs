@@ -341,6 +341,37 @@ export async function controller(page, { url, account, log, signal, das, native 
     } while (now() - t < (last ? 3000 : 180))
     throw Error('no visual acknowledgement for ' + key)
   }
+  // Moves through the open air: every key is still armed, trusted and released on its own,
+  // but the screen is read once, after the last one, until `seen` accepts what it shows.
+  async function burst(list, seen, deadline = Infinity, tell = () => {}) {
+    assert(started && list.length, 'unarmed input')
+    let sent = 0
+    try {
+      for (const key of list) {
+        assert(['Hold', 'Left', 'Right', 'CW', 'CCW', 'Rot180'].includes(key), 'not a move in the air')
+        await check(keys[key])
+        const t = now()
+        assert(t < deadline, 'lock delay budget exhausted before dispatch')
+        tell(sent)
+        await input.press(keys[key])
+        sent++
+        if (key === 'Left' || key === 'Right') assert(now() - t < das - 10, 'tap too close to DAS')
+      }
+      const t = now()
+      do {
+        if (!presented) await sleep(12)
+        const raw = await capture()
+        if (topout(raw.caption)) throw Error('topout')
+        assert(!raw.caption, 'overlay while playing')
+        const f = decode(raw, raw.remaining)
+        if (seen(f)) return f
+      } while (now() - t < 180)
+      throw Error('no visual acknowledgement for ' + list.at(-1))
+    } catch (error) {
+      error.sent = sent
+      throw error
+    }
+  }
   return {
     guard: check,
     recover: true,
@@ -350,6 +381,7 @@ export async function controller(page, { url, account, log, signal, das, native 
     log,
     read,
     send,
+    burst,
     start,
     reloadReady,
     diagnostic: () => lastSample,

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import { binary, engine, observation } from './engine.mjs'
 import { cells, move, plan, spawn, drop, predict, afterHold } from './physics.mjs'
 import { decode, palette, readSpawn, track, terminalRows } from './vision.mjs'
-import { race } from './controller.mjs'
+import { airborne, race } from './controller.mjs'
 
 test('split board and preview renders after Hold or HD get one guarded reread without a second key', async () => {
   for (const key of ['Hold', 'HD'])
@@ -499,4 +499,99 @@ test('coarse Windows timers and the key press itself no longer add to every hard
   }
   assert((await run(true)) < 251)
   assert((await run(false)) > 255)
+})
+// The same page as `fixture`, which also takes several moves at once. `lose` names a key that never arrives.
+function bursting(lose = () => false, spoil = (f) => f) {
+  const io = fixture(),
+    { send, read, sleep } = io
+  let shown = null,
+    pose
+  io.recover = true
+  io.tick = () => sleep(0.05)
+  io.bursts = 0
+  io.read = async () => shown ?? read()
+  io.send = async (...args) => {
+    shown = null
+    return send(...args)
+  }
+  io.burst = async (list, seen, deadline, tell) => {
+    io.bursts++
+    for (const [n, key] of list.entries()) {
+      tell(n)
+      const { turn, pose: from } = io.events.at(-1)
+      if (!n) pose = from
+      await sleep(6)
+      if (lose(turn, key)) continue
+      const { observation } = turns[turn]
+      pose = move(observation, pose, key)
+      await send(key, null, null, pose, observation.rows, false)
+      await sleep(-17)
+    }
+    await sleep(20)
+    shown = spoil(await read())
+    if (seen(shown)) return shown
+    await sleep(180)
+    throw Object.assign(Error('no visual acknowledgement for ' + list.at(-1)), { sent: list.length })
+  }
+  return io
+}
+const replayed = { decide: async (o) => structuredClone(turns[o.locked].decision), stop() {} }
+test('moves in open air go out together, with every input, observation and landing of the full game unchanged', async () => {
+  const one = fixture(),
+    many = bursting()
+  assert.equal((await race(one, replayed, draw(opening), { pps: 4 })).keys, 729)
+  const result = await race(many, replayed, draw(opening), { pps: 4 })
+  assert.equal(result.status, 'finish')
+  assert.equal(result.keys, 729)
+  const list = (io, type, field) => io.events.filter((e) => e.type === type).map((e) => e[field])
+  assert.deepEqual(list(many, 'input', 'key'), list(one, 'input', 'key'))
+  assert.deepEqual(list(many, 'request', 'observation'), turns.map((t) => t.observation))
+  assert.equal(list(many, 'recovery', 'suffix').length, 0)
+  assert(many.bursts > 100)
+  const hd = many.events.filter((e) => e.type === 'input' && e.key === 'HD').map((e) => e.at)
+  assert(hd.slice(1).every((at, i) => at - hd[i] >= 250))
+})
+test('a key lost in a burst is found on the screen and only the route changes', async () => {
+  const lost = new Set()
+  const io = bursting((turn, key) => {
+    if (key === 'Hold' || lost.has(turn) || lost.size > 1) return false
+    lost.add(turn)
+    return true
+  })
+  const result = await race(io, replayed, draw(opening), { pps: 4 })
+  assert.equal(result.locked, 159)
+  assert.equal(lost.size, 2)
+  assert.equal(io.events.filter((e) => e.type === 'recovery').length, 2)
+  assert.deepEqual(
+    io.events.filter((e) => e.type === 'request').map((e) => e.observation),
+    turns.map((t) => t.observation),
+  )
+  assert.equal(io.events.filter((e) => e.type === 'input' && e.key === 'HD').length, 159)
+  // Two misses, and the rest of the game goes one key at a time again.
+  assert(io.bursts < 20)
+})
+test('a burst never leads to a hard drop on a wrong Hold, board, counter or preview', async () => {
+  for (const spoil of [
+    (f) => ({ ...f, hold: 'L' }),
+    (f) => ({ ...f, rows: f.rows.map((m, i) => (i === 2 ? m ^ 4 : m)) }),
+    (f) => ({ ...f, remaining: f.remaining - 1 }),
+    (f) => ({ ...f, next: ['O', ...f.next.slice(1)] }),
+  ]) {
+    const io = bursting(() => false, spoil)
+    await assert.rejects(race(io, replayed, draw(opening), { pps: 4 }), /unconfirmed position|mismatch|no safe route/)
+    const last = io.events.findLastIndex((e) => e.type === 'incident')
+    assert(last > 0 && !io.events.slice(last).some((e) => e.key === 'HD'))
+  }
+})
+test('only moves that gravity cannot change are sent together', () => {
+  const o = { ...opening, rows: Array(20).fill(0), garbage_rows: 0 }
+  const p = spawn(o.rows, 'T')
+  assert.deepEqual(airborne(o, p, ['Left', 'Left', 'CW', 'HD'], 0).keys, ['Left', 'Left', 'CW'])
+  assert.deepEqual(airborne(o, p, ['Left', 'CW', 'SD', 'Right', 'HD'], 0).keys, ['Left', 'CW'])
+  assert.equal(airborne(o, p, ['Left', 'HD'], 0), null)
+  assert.equal(airborne(o, { ...p, y: 1 }, ['Left', 'Left', 'HD'], 0), null)
+  // A tower beside the piece: one row lower the same two shifts are blocked.
+  const rows = Array.from({ length: 20 }, (_, y) => (y < p.y ? 1 : 0))
+  const end = airborne({ ...o, rows }, p, ['Left', 'Left', 'Left', 'HD'], 0)
+  assert.equal(end, null)
 })

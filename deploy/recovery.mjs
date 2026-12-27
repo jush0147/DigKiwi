@@ -31,7 +31,7 @@ export function recoverableKey(e) {
 }
 // Conservative hypotheses: delivered key, missed key, gravity or one extra
 // horizontal repeat. The board, Hold and all known previews must still agree.
-export function locate(frame, o, queue, pose, target, key) {
+export function locate(frame, o, queue, pose, target, key, others = []) {
   assert(
     frame.remaining === o.remaining &&
       frame.garbage_rows === o.garbage_rows &&
@@ -39,7 +39,7 @@ export function locate(frame, o, queue, pose, target, key) {
       isDeepStrictEqual(frame.next, queue.queue),
     'unconfirmed position',
   )
-  const candidates = [target, pose]
+  const candidates = [target, pose, ...others]
   if (key === 'Left' || key === 'Right') {
     try {
       candidates.push(move(o, target, key))
@@ -55,13 +55,28 @@ export function locate(frame, o, queue, pose, target, key) {
   assert(matches.size === 1, 'unconfirmed position')
   return [...matches.values()][0]
 }
-export async function observeTwice(io, o, q, pose, target, key, deadline) {
+// Where a piece may be if some moves of a burst did not arrive.
+export function partial(o, start, list) {
+  let poses = [start]
+  for (const key of list) {
+    const more = poses.flatMap((p) => {
+      try {
+        return [move(o, p, key)]
+      } catch {
+        return []
+      }
+    })
+    poses = [...new Map([...poses, ...more].map((p) => [[p.x, p.y, p.r].join(','), p])).values()]
+  }
+  return poses
+}
+export async function observeTwice(io, o, q, pose, target, key, deadline, others) {
   await io.guard()
-  const first = locate(await io.read(), o, q, pose, target, key)
+  const first = locate(await io.read(), o, q, pose, target, key, others)
   await io.sleep(12)
   await io.guard()
   const frame = await io.read()
-  const second = locate(frame, o, q, pose, target, key)
+  const second = locate(frame, o, q, pose, target, key, others)
   assert(
     isDeepStrictEqual(first, second) || isDeepStrictEqual(fall(o.rows, first), second),
     'unconfirmed position',

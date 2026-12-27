@@ -226,7 +226,7 @@ try {
       for (const [k, v] of Object.entries(by)) console.log('keys', k, 'pieces', v.length, 'gap', mean(v.map((p) => p.gap)), 'first key after', mean(v.map((p) => p.first)), 'thinking', mean(v.map((p) => p.think)), 'over 252 ms', v.filter((p) => p.gap > 252).length)
       const acks = {}
       let key
-      for (const e of log) { if (e.event === 'input') key = e.key; if (e.event === 'key_ack') (acks[key] ??= []).push(e.elapsed_ms) }
+      for (const e of log) { if (e.event === 'input') key = e.key; if (e.event === 'key_ack') (acks[e.burst ? e.burst + ' at once' : key] ??= []).push(e.elapsed_ms) }
       console.log(Object.entries(acks).map(([k, v]) => k + ' ' + mean(v) + ' x' + v.length).join(', '))
     }
     assert.equal(res.keys, prefix || paired ? commands.length : 729)
@@ -243,10 +243,13 @@ try {
         ...res,
         pps: (n * 1000) / res.elapsed_ms,
         minGap: Math.min(...gaps),
+        bursts: log.filter((e) => e.burst > 1).length,
+        incidents: log.filter((e) => e.event === 'incident').length,
         keyP50: log
           .filter((e) => e.event === 'key_ack')
           .map((e) => e.elapsed_ms)
-          .sort((a, b) => a - b)[Math.floor((res.keys - n) / 2)],
+          .sort((a, b) => a - b)
+          .filter((_, i, v) => i === v.length >> 1)[0],
       }),
     )
   } catch (e) {
