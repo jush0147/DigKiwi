@@ -1,4 +1,6 @@
-// OFFLINE ONLY. Published reference rows from 2aacb765, games_15000.csv.gz.
+// OFFLINE ONLY. Openings and piece counts from the published rows of 2aacb765, games_15000.csv.gz.
+// Keys and digests as of dc76dfb6 (#128), which settles ties in the last rows otherwise: five of these games
+// end on other equal landings, with the same number of pieces.
 // Only the simulator receives an opening identifier. Never import this in live play.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
@@ -8,13 +10,13 @@ import { plan, predict } from './physics.mjs'
 export const pairedOpening = '8927141098130747419'
 export const examples = [
   // policy, simulator opening, pieces, inputs, digs at lock 161, FNV path digest
-  ['wide', '13561664937333871548', 165, 773, 97, '6088af6309c6c4ec'],
-  ['wide_v2', '13561664937333871548', 165, 770, 97, '01b08252a7e37e1d'],
-  ['wide', pairedOpening, 172, 798, 94, '073cfae4ca1ccec6'],
-  ['wide_v2', pairedOpening, 172, 797, 94, '490b0699ea4e8c4f'],
+  ['wide', '13561664937333871548', 165, 769, 97, '51e41f0025b68a5d'],
+  ['wide_v2', '13561664937333871548', 165, 769, 97, '51e41f0025b68a5d'],
+  ['wide', pairedOpening, 172, 795, 94, '223f8373235130c6'],
+  ['wide_v2', pairedOpening, 172, 799, 94, '230b7bfe81a79fa9'],
   ['convert', pairedOpening, 167, 756, 97, 'd05a76792a388002'],
   ['convert', '16635777308647422653', 167, 781, 95, '3c404994e5b0f88f'],
-  ['convert', '736921201940953599', 167, 782, 95, '9a0cc6db1fea0985'],
+  ['convert', '736921201940953599', 167, 783, 95, '029862ed7cd46182'],
   ['wide_v2', '3674775034044664793', 184, 840, 85, 'e9ae2961534ea05f'],
   // From the simulator, not from the published table.
   ['wide_v2_48', pairedOpening, 183, 842, 87, 'c6b5d1c3a95671e9'],
