@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 function same(a,b){ return a.mask===b.mask && a.until===b.until }
 function union(a) {return a.reduce((s,k)=>s|k,0)}
 function letters(mask){return [...types].filter((p,i)=>mask>>i&1)}
-function initial(z,w,x) {
+export function initial(z,w,x) {
   const holes=[...z.h].map(Number)
   while(holes.length<w.g)holes.push(holes.at(-1)===0?1:0)
   assert.equal(holes.length,w.g)

@@ -95,12 +95,12 @@ function place(a,g,h,f,y) {
 }
 
 const empty={mask:0,until:-1,proof:[]}
-export function search(z,root,model='keys',full=false,budget=Infinity) {
+export function search(z,root,model='keys',full=false,budget=Infinity,upper=null) {
   const pool=z.mask,H=[...z.h].map(Number)
   if(!pool||z.q.length!==5||H.length<4||root.g<4||!z.held)throw Error('bad query')
   if(!['keys','gravity','drop','free'].includes(model))throw Error('mobility')
   if(model!=='drop'&&budget!==Infinity)throw Error('only truncate lower bounds')
-  const memo=new Map(),atRoot=[]
+  const memo=model==='free'&&upper ? upper : new Map(),atRoot=[]
   const counts={states:0,edges:0,walks:0,hits:0,visits:0}
   function node(a,g,t,d,hold) {
     if(counts.visits>=budget)return empty
@@ -111,6 +111,8 @@ export function search(z,root,model='keys',full=false,budget=Infinity) {
     if(need>4*left)return empty
     const id=[t,d,g,hold,...a].join('/')
     if(memo.has(id)){counts.hits++;return memo.get(id)}
+    const bound=upper&&model==='keys'?upper.get(id):null
+    if(bound && !bound.mask){counts.hits++;return empty}
     counts.states++
     const last=t===5,src=z.q[t]
     let active=pool
@@ -157,6 +159,7 @@ export function search(z,root,model='keys',full=false,budget=Infinity) {
           else if(union!==mask)until=0
           mask=union
           if(!full&&mask===pool&&until===6)break moves
+          if(bound&&mask===bound.mask&&until===bound.until)break moves
         }
       }
     }
@@ -185,4 +188,41 @@ export function screen(z,w) {
   const low=quick.counts.visits===256?run('drop'):quick
   if(low.mask&~cap.mask || low.mask===cap.mask&&low.until>cap.until)throw Error('bad bracket')
   return verdict(same(low,cap)?'drop':'open',low,cap)
+}
+
+// One relaxed traversal builds per-state certificates. Test only the
+// edges in the root proof. If necessary, recover the exact answer with
+// the same constructive solver, retaining every valid upper bound.
+export function guided(z,w) {
+  const upper=new Map(),bound=search(z,w,'free',false,Infinity,upper)
+  const checked=new Map()
+  let walks=0,edges=0
+  function test(){
+    for(let i=0;i<7;i++)if(bound.mask>>i&1){
+      const path=bound.proof[i]
+      let a=w.cap,g=w.g,d=0
+      for(const [t,step]of path.entries()){
+        const [j,r,x,y]=step,p=types[j],h=Number(z.h[d]),cur=z.q[t]??types[i]
+        const f=forms[p].find(v=>v.r===r&&v.x===x)
+        if(!spawn(a,g,h,cur)||!spawn(a,g,h,p))throw Error('bad relaxed spawn')
+        if(!open(a,g,f,y)){
+          const id=[g,h,p,r,x,y,...a].join('/')
+          if(!checked.has(id)){
+            walks++
+            checked.set(id,distance(a,g,h,f,y,false))
+          }
+          if(checked.get(id)+Number(p!==cur)>40)return false
+        }
+        edges++
+        ;[a,g]=place(a,g,h,f,y)
+        d+=Number(y===-1)
+      }
+      if(d!==4)throw Error('missing dig')
+    }
+    return true
+  }
+  const direct=test()
+  const result=direct?bound:search(z,w,'keys',false,Infinity,upper)
+  const visits=bound.counts.visits+(direct?0:result.counts.visits)
+  return {result,direct,visits,walks:walks+result.counts.walks,edges}
 }
