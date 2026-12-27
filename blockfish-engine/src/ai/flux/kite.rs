@@ -381,11 +381,25 @@ impl Pilot {
         let mut horizon = 10;
         const MARGIN: i32 = 1100;
         const PRIOR: i64 = 15;
+        let eg_exact = rem <= 12
+            && std::env::var("KITE_EG_MODE").map_or(false, |v| v == "exact_depth");
+        let eg_extra: usize = std::env::var("KITE_EG_EXTRA")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(2);
+        let eg_step: i32 = std::env::var("KITE_EG_STEP")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(500);
         if rem <= 12 {
             w = w.max(1152);
             worlds = worlds.max(28);
             width = width.max(192);
-            horizon = 12;
+            horizon = std::env::var("KITE_EG_HORIZON")
+                .ok()
+                .and_then(|v| v.parse::<usize>().ok())
+                .unwrap_or(12)
+                .min(15);
         }
         #[cfg(feature = "slack-study")]
         match self.study.map(|strategy| {
@@ -600,6 +614,9 @@ impl Pilot {
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
                 layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
+                let mut finished_roots = 0u128;
+                let mut best_goal_depth = usize::MAX;
+                let mut goal_entries: Vec<(i32, u128)> = Vec::new();
                 for depth in shared + 1..=horizon {
                     work.layer(
                         flux,
@@ -620,6 +637,39 @@ impl Pilot {
                     }
                     std::mem::swap(&mut tmp, &mut layer);
                     if layer[0].cost == GOAL {
+                        if eg_exact && !target {
+                            let mut g_roots = 0u128;
+                            for x in &layer {
+                                if x.cost == GOAL {
+                                    g_roots |= x.roots;
+                                } else {
+                                    break;
+                                }
+                            }
+                            let new_g = g_roots & !finished_roots;
+                            if new_g != 0 {
+                                if best_goal_depth == usize::MAX {
+                                    best_goal_depth = depth;
+                                }
+                                let delta = (depth - best_goal_depth) as i32 * eg_step;
+                                if delta < MARGIN {
+                                    goal_entries.push((GOAL + delta, new_g));
+                                }
+                                finished_roots |= new_g;
+                            }
+                            layer.retain(|x| x.cost != GOAL);
+                            if layer.is_empty() {
+                                break;
+                            }
+                        } else {
+                            break;
+                        }
+                    }
+                    if eg_exact
+                        && !target
+                        && best_goal_depth != usize::MAX
+                        && depth >= best_goal_depth + eg_extra
+                    {
                         break;
                     }
                     #[cfg(feature = "tail-study")]
@@ -640,6 +690,11 @@ impl Pilot {
                             study == Some(Strategy::Mean),
                         );
                     }
+                }
+                if eg_exact && !target && best_goal_depth != usize::MAX {
+                    work.layer = layer;
+                    work.next = tmp;
+                    return (GOAL, goal_entries);
                 }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
