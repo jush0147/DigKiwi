@@ -1,0 +1,51 @@
+3206 boards, 2422 followed, 4804 locks measured in full
+ own word 0 to 0.1: 756 locks. Squared error of the word, rows^2
+   all             +0.0087 [+0.0063, +0.0111]
+   end mispriced   +0.0018 [+0.0010, +0.0027]  share +0.2064 [+0.1139, +0.3415]
+   seeing ahead    +0.0088 [+0.0058, +0.0119]  share +1.0100 [+0.7645, +1.2735]
+   both together   -0.0019 [-0.0045, +0.0006]  share -0.2164 [-0.5626, +0.0622]
+   (look for played: end +0.0020 [+0.0014, +0.0026]  ahead +0.0101 [+0.0074, +0.0129])
+   a gap of 1 in the word is really: with the end played +1.0462 [+0.9294, +1.1589]   in the measured games +0.3703 [+0.2380, +0.5188]
+   measured = b0 word + b1 (played - word):  b0 +0.3511 [+0.2294, +0.4978]   b1 +0.5780 [+0.1332, +1.1800]
+ own word 0.1 to 0.3: 993 locks. Squared error of the word, rows^2
+   all             +0.0177 [+0.0149, +0.0208]
+   end mispriced   +0.0030 [+0.0019, +0.0042]  share +0.1704 [+0.1091, +0.2399]
+   seeing ahead    +0.0196 [+0.0158, +0.0238]  share +1.1120 [+0.9537, +1.2809]
+   both together   -0.0050 [-0.0083, -0.0019]  share -0.2824 [-0.4738, -0.1038]
+   (look for played: end +0.0034 [+0.0026, +0.0041]  ahead +0.0195 [+0.0160, +0.0234])
+   a gap of 1 in the word is really: with the end played +1.0121 [+0.9585, +1.0655]   in the measured games +0.6962 [+0.6408, +0.7490]
+   measured = b0 word + b1 (played - word):  b0 +0.6961 [+0.6387, +0.7501]   b1 +0.2516 [-0.1560, +0.7132]
+ own word 0 to 0.3: 1749 locks. Squared error of the word, rows^2
+   all             +0.0138 [+0.0119, +0.0158]
+   end mispriced   +0.0025 [+0.0017, +0.0033]  share +0.1802 [+0.1247, +0.2485]
+   seeing ahead    +0.0149 [+0.0124, +0.0177]  share +1.0843 [+0.9474, +1.2323]
+   both together   -0.0036 [-0.0060, -0.0014]  share -0.2644 [-0.4477, -0.1032]
+   (look for played: end +0.0027 [+0.0022, +0.0033]  ahead +0.0154 [+0.0130, +0.0179])
+   a gap of 1 in the word is really: with the end played +1.0161 [+0.9640, +1.0661]   in the measured games +0.6581 [+0.6046, +0.7093]
+   measured = b0 word + b1 (played - word):  b0 +0.6566 [+0.6012, +0.7090]   b1 +0.3430 [+0.0094, +0.7407]
+ own word 0.3 to 1.01: 3055 locks. Squared error of the word, rows^2
+   all             +0.0285 [+0.0248, +0.0327]
+   end mispriced   +0.0047 [+0.0039, +0.0056]  share +0.1653 [+0.1301, +0.2058]
+   seeing ahead    +0.0334 [+0.0291, +0.0382]  share +1.1708 [+1.0872, +1.2607]
+   both together   -0.0096 [-0.0123, -0.0070]  share -0.3361 [-0.4415, -0.2368]
+   (look for played: end +0.0057 [+0.0050, +0.0064]  ahead +0.0336 [+0.0295, +0.0381])
+   a gap of 1 in the word is really: with the end played +1.0034 [+0.9926, +1.0138]   in the measured games +0.7786 [+0.7623, +0.7944]
+   measured = b0 word + b1 (played - word):  b0 +0.7784 [+0.7625, +0.7943]   b1 +0.0367 [-0.1561, +0.2284]
+
+What picking by it saves, % of the pace
+  word + 0.25 (looked - word): +0.06% [-0.18, +0.29]   half the futures +0.05% [-0.17, +0.27]   a quarter +0.06% [-0.15, +0.27]   endless +0.07% [-0.24, +0.35]
+  word + 0.5 (looked - word): +0.04% [-0.21, +0.28]   half the futures +0.02% [-0.20, +0.23]   a quarter -0.04% [-0.25, +0.17]   endless +0.05% [-0.30, +0.38]
+  word + 0.75 (looked - word): +0.00% [-0.28, +0.29]   half the futures -0.11% [-0.35, +0.13]   a quarter -0.27% [-0.48, -0.07]   endless +0.14% [-0.33, +0.62]
+  word + 1.0 (looked - word): -0.15% [-0.43, +0.13]   half the futures -0.36% [-0.63, -0.09]   a quarter -0.59% [-0.81, -0.37]   endless +0.12% [-0.32, +0.58]
+  word + 0.25 (played - word): +0.02% [-0.22, +0.26]   half the futures -0.02% [-0.26, +0.20]   a quarter -0.06% [-0.26, +0.14]   endless +0.09% [-0.23, +0.40]
+  word + 0.5 (played - word): +0.06% [-0.20, +0.31]   half the futures -0.02% [-0.22, +0.20]   a quarter -0.31% [-0.51, -0.10]   endless +0.08% [-0.31, +0.46]
+  word + 0.75 (played - word): -0.00% [-0.25, +0.25]   half the futures -0.34% [-0.57, -0.08]   a quarter -0.79% [-1.02, -0.55]   endless +0.40% [-0.05, +0.84]
+  word + 1.0 (played - word): -0.33% [-0.61, -0.05]   half the futures -0.90% [-1.19, -0.62]   a quarter -1.70% [-1.99, -1.40]   endless +0.36% [-0.18, +0.93]
+  played alone: -0.53% [-0.83, -0.25]   half -1.50% [-1.81, -1.19]   a quarter -3.11% [-3.48, -2.75]   endless +0.54% [-0.09, +1.13]
+  word alone (these futures): -0.07% [-0.31, +0.18]   a384: +0.02% [-0.20, +0.24]
+
+Where beta sits: 80 walks, 4804 locks
+  all of it, D - S           +0.0222 [+0.0159, +0.0286]
+  seeing ahead, D - P        +0.0256 [+0.0180, +0.0332]
+  the end, P - S             -0.0034 [-0.0070, +0.0000]
+  seeing ahead less the end  +0.0290 [+0.0191, +0.0389]

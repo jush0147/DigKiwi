@@ -1,0 +1,27 @@
+2422 boards
+ends 553728 features torch.Size([553728, 64]) torch.Size([553728, 512]) 10 s
+nothing learned                    on a384 +0.02 [-0.20, +0.24]   on v32 +0.11 [-0.03, +0.27]  other lock 6.7%  11 s
+played MAIN: mean of three slope 1.39 corr 0.144 size 0.032
+played MAIN: mean of three         on a384 +0.04 [-0.18, +0.27]   on v32 +0.12 [-0.04, +0.28]  other lock 6.8%  473 s
+played ridge 300 slope 0.95 corr 0.134 size 0.043
+played ridge 300                   on a384 +0.06 [-0.17, +0.29]   on v32 +0.10 [-0.06, +0.26]  other lock 6.9%  473 s
+played ridge 3000 slope 1.01 corr 0.132 size 0.040
+played ridge 3000                  on a384 +0.08 [-0.15, +0.32]   on v32 +0.11 [-0.04, +0.27]  other lock 6.9%  474 s
+played small net slope 0.94 corr 0.118 size 0.038
+played small net                   on a384 +0.03 [-0.21, +0.26]   on v32 +0.17 [+0.01, +0.34]  other lock 6.7%  474 s
+played larger net slope 0.67 corr 0.131 size 0.059
+played larger net                  on a384 +0.05 [-0.18, +0.27]   on v32 +0.14 [-0.03, +0.32]  other lock 6.9%  475 s
+played on net layers slope 0.97 corr 0.112 size 0.035
+played on net layers               on a384 +0.02 [-0.20, +0.23]   on v32 +0.12 [-0.03, +0.27]  other lock 7.1%  475 s
+looked mean of three slope 1.41 corr 0.276 size 0.039
+looked mean of three               on a384 +0.02 [-0.21, +0.24]   on v32 +0.14 [-0.02, +0.31]  other lock 7.0%  968 s
+looked ridge 300 slope 0.99 corr 0.254 size 0.051
+looked ridge 300                   on a384 +0.04 [-0.20, +0.28]   on v32 +0.13 [-0.03, +0.30]  other lock 7.0%  968 s
+looked ridge 3000 slope 1.03 corr 0.252 size 0.048
+looked ridge 3000                  on a384 +0.04 [-0.20, +0.28]   on v32 +0.10 [-0.07, +0.27]  other lock 7.0%  969 s
+looked small net slope 1.00 corr 0.213 size 0.042
+looked small net                   on a384 +0.05 [-0.18, +0.28]   on v32 +0.10 [-0.06, +0.27]  other lock 6.6%  969 s
+looked larger net slope 0.79 corr 0.239 size 0.060
+looked larger net                  on a384 -0.07 [-0.32, +0.17]   on v32 +0.10 [-0.10, +0.30]  other lock 7.1%  970 s
+looked on net layers slope 0.98 corr 0.232 size 0.047
+looked on net layers               on a384 +0.01 [-0.21, +0.23]   on v32 +0.04 [-0.13, +0.21]  other lock 7.2%  970 s
