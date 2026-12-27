@@ -1,0 +1,7 @@
+commit d7b537e0cf2804efa6d6d1332fa9692509ea75b0
+build cargo build --locked --release -p blockfish --features "exit-study split-study" --example tail
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; python3 -c "import hashlib; [print(int(hashlib.sha256(f'214715794498583 10 {i}'.encode()).hexdigest()[:15], 16)) for i in range(2)]" | JUDGE=32:32 timeout 9600 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.6500,0.4568 175 64:999:64 4 plain > "$OUT/tail.csv" || true; cat "$OUT/tail.csv"
+seconds 3610
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
