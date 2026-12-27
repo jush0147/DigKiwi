@@ -113,6 +113,15 @@ impl Scratch {
                             let cost = penalty - factor * dd as i32 - tail * cap.count_ones() as i32;
                             #[cfg(feature = "exit-study")]
                             let cost = match &geom.exit {
+                                // As the shipped player: a board more than a row behind is dropped before the slow tables are read (#110).
+                                Some((_, bag)) if geom.quick.is_some() => {
+                                    let cost = cost + (factor - 1000) * dd as i32;
+                                    if cost > bound.saturating_add(1000) {
+                                        continue;
+                                    }
+                                    let fade = ((rem - dd).min(10) as i64) * 100;
+                                    cost + geom.quick.as_ref().unwrap().0.value_milli(cap, hand, *bag, &h[dd..dd + 4], fade)
+                                }
                                 // Trained without an end in sight, so fade out near it.
                                 Some((net, bag)) => {
                                     let fade = ((rem - dd) as f32 / 10.).min(1.);
@@ -148,7 +157,11 @@ impl Scratch {
                             cost,
                             roots,
                         });
-                        if self.buf.len() >= w * 4 && depth != 1 {
+                        #[cfg(feature = "exit-study")]
+                        let full = if geom.quick.is_some() { w * 2 + w / 2 } else { w * 4 };
+                        #[cfg(not(feature = "exit-study"))]
+                        let full = w * 4;
+                        if self.buf.len() >= full && depth != 1 {
                             self.buf.select_nth_unstable_by_key(w * 2, |x| x.cost);
                             bound = self.buf[w * 2].cost;
                             self.buf.truncate(w * 2);
@@ -237,6 +250,8 @@ pub struct Pilot {
     solo: Option<super::exit::Planner>,
     #[cfg(feature = "exit-study")]
     pub(crate) knobs: Knobs,
+    #[cfg(feature = "exit-study")]
+    room: super::net::Room,
     /// First locks of the last sampled vote, best first. Diagnostics only.
     #[cfg(feature = "exit-study")]
     pub(crate) ranked: Vec<Move>,
@@ -263,6 +278,8 @@ impl Pilot {
             #[cfg(feature = "exit-study")]
             knobs: Knobs::default(),
             #[cfg(feature = "exit-study")]
+            room: Default::default(),
+            #[cfg(feature = "exit-study")]
             ranked: vec![],
             #[cfg(feature = "exit-study")]
             said: vec![],
@@ -281,6 +298,13 @@ impl Pilot {
                 nodes: 0,
             },
         }
+    }
+    /// Search as the shipped player does: its fast tables and network in place of the same ones read from files, 64 last boards of every future
+    /// scored by the network, and hopeless boards dropped early.
+    #[cfg(feature = "exit-study")]
+    pub(crate) fn hurry(&mut self, parts: std::sync::Arc<(super::leaf::Leaf, super::net::Net)>) {
+        self.flux.quick = Some(parts);
+        self.knobs.refine = 64
     }
     /// Add a learned exit value. A solo width replaces sampled futures
     /// with a known-queue search until twelve rows remain.
@@ -637,11 +661,20 @@ impl Pilot {
                 #[cfg(feature = "exit-study")]
                 if let (Some((net, bag)), true) = (&self.flux.exit, self.knobs.refine > 0 && layer[0].cost != GOAL) {
                     layer.truncate(self.knobs.refine);
-                    for x in &mut layer {
+                    if let Some(quick) = &self.flux.quick {
+                        // Where every board that counts begins with the same locks, the order cannot change the vote.
+                        if layer.iter().any(|x| x.roots != layer[0].roots) {
+                            let boards: Vec<_> = layer.iter().map(|x| (x.cap, x.hand, &holes[x.d as usize..x.d as usize + 4])).collect();
+                            quick.1.values(&mut self.room, &boards, *bag, |i, v| {
+                                let fade = ((rem - layer[i].d as usize) as f32 / 10.).min(1.);
+                                layer[i].cost += (1000. * fade * v) as i32
+                            })
+                        }
+                    } else { for x in &mut layer {
                         let d = x.d as usize;
                         let fade = ((rem - d) as f32 / 10.).min(1.);
                         x.cost += (1000. * fade * net.extra(x.cap, x.hand, *bag, &holes[d..d + 4])) as i32
-                    }
+                    } }
                     layer.sort_unstable_by_key(|x| x.cost)
                 }
                 let best = layer[0].cost;
@@ -920,10 +953,13 @@ impl Pilot {
                 }
                 if let (Some((net, _)), true) = (&self.flux.exit, self.knobs.refine > 0) {
                     layer.truncate(self.knobs.refine);
-                    for x in &mut layer {
+                    if let Some(quick) = &self.flux.quick {
+                        let boards: Vec<_> = layer.iter().map(|x| (x.cap, x.hand, &holes[x.d as usize..x.d as usize + 4])).collect();
+                        quick.1.values(&mut self.room, &boards, bag, |i, v| layer[i].cost += (1000. * v) as i32)
+                    } else { for x in &mut layer {
                         let d = x.d as usize;
                         x.cost += (1000. * net.extra(x.cap, x.hand, bag, &holes[d..d + 4])) as i32
-                    }
+                    } }
                 }
                 out.push(layer.iter().min_by_key(|x| x.cost).map(|x| {
                     let d = x.d as usize;

@@ -366,6 +366,13 @@ impl Engine {
         }
     }
 
+    /// Call after `set_knobs`: the same search as the shipped player, several times as fast.
+    #[cfg(feature = "exit-study")]
+    pub fn hurry(&mut self, quick: &crate::ai::Quick) {
+        if let Some(p) = &mut self.pilot {
+            p.hurry(quick.0.clone())
+        }
+    }
     #[cfg(feature = "exit-study")]
     pub fn set_knobs(&mut self, knobs: crate::ai::kite::Knobs) {
         if let Some(p) = &mut self.pilot {

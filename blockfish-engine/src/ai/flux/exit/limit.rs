@@ -1878,8 +1878,11 @@ pub struct Step {
 }
 /// V2 Wide of twelve futures walks an endless race for `locks` locks after a warm-up of sixty. No lock is ever tried out: what a lock really cost is
 /// what the walk paid later, so `said` of one lock can be checked against `said` of a later one plus the rows between them.
-pub fn headroom_walk(net: &std::sync::Arc<Net>, seed: u64, locks: u64, worlds: usize, mut emit: impl FnMut(Step)) {
+pub fn headroom_walk(net: &std::sync::Arc<Net>, quick: Option<&crate::ai::Quick>, seed: u64, locks: u64, worlds: usize, mut emit: impl FnMut(Step)) {
     let mut e = Elder::new(net, &Trial2 { worlds: 1, lean: 1, value: (16, 0), most: 0, locks: 0, fan: 1, gap: 0., trust: 0., sure: 0. });
+    if let Some(q) = quick {
+        e.hurry(q)
+    }
     let (mut race, mut dice, mut fresh) = (Race::new(seed), Race::new(seed ^ 0x5851f42d4c957f2d), true);
     for t in 0..locks + 60 {
         if e.hand.decide(&race.observe(), None).is_err() || e.hand.ranked().is_empty() {
@@ -2000,8 +2003,11 @@ pub fn fixes(fix: &Fix, o: &crate::decision::Observation, tried: &[(u64, u8, boo
 /// V2 Wide of 12 x `worlds` futures in an endless race, by its own word or by the corrected one, which picks among at most six locks within a row of the
 /// best word as on the measured boards. Emits, for every hundred locks after a warm-up of sixty: rows dug, rows won by luck, locks that differ from
 /// V2 Wide's own, and games lost.
-pub fn fixed_race(net: &std::sync::Arc<Net>, fix: Option<(&Fix, bool)>, worlds: usize, seed: u64, blocks: usize, mut emit: impl FnMut([f64; 4])) {
+pub fn fixed_race(net: &std::sync::Arc<Net>, quick: Option<&crate::ai::Quick>, fix: Option<(&Fix, bool)>, worlds: usize, seed: u64, blocks: usize, mut emit: impl FnMut([f64; 4])) {
     let mut e = Elder::new(net, &Trial2 { worlds, lean: 1, value: (16, 0), most: 0, locks: 0, fan: 6, gap: 1., trust: 0., sure: 0. });
+    if let Some(q) = quick {
+        e.hurry(q)
+    }
     let (mut race, mut dice) = (Race::new(seed), Race::new(seed ^ 0x5851f42d4c957f2d));
     let mut out = [0.; 4];
     for t in 0..60 + 100 * blocks {
@@ -2141,6 +2147,11 @@ pub fn headroom_check_boards(net: &std::sync::Arc<Net>, x: &Trial2, worlds: usiz
     }
 }
 impl Elder {
+    /// Decide as the shipped player does, several times as fast.
+    pub fn hurry(&mut self, quick: &crate::ai::Quick) {
+        self.root.hurry(quick);
+        self.hand.hurry(quick)
+    }
     const PACE: f32 = 0.535;
     pub fn new(net: &std::sync::Arc<Net>, x: &Trial2) -> Self {
         let make = |w| {

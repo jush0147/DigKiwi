@@ -1,4 +1,4 @@
-//! clean NET TIMES < lines     What V2 Wide with 12 x TIMES futures says beforehand about its own lock and about the one it was made to play.
+//! clean NET TIMES [quick] < lines     What V2 Wide with 12 x TIMES futures says beforehand about its own lock and about the one it was made to play.
 //! A line is: name, the ordinary board after its own lock, the one after the other, then the observation as JSON, with tabs between.
 use blockfish::{ai::{exit::{said_of, Net, Planner}, kite}, decision::{Engine, Observation, Strategy}};
 use std::io::BufRead;
@@ -10,6 +10,9 @@ fn main() {
         e.set_exit(std::sync::Arc::new(Net::open(&a[0])), None)
     }
     e.set_knobs(kite::Knobs { worlds: a[1].parse().unwrap(), refine: 999, ..Default::default() });
+    if a.get(2).is_some() {
+        e.hurry(&blockfish::ai::Quick::new(&a[0]).expect("not the shipped networks"))
+    }
     let p = Planner::new(16, 0);
     for l in std::io::stdin().lock().lines().map(|x| x.unwrap()) {
         let v: Vec<&str> = l.split('\t').collect();

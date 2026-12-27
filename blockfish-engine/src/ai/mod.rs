@@ -18,7 +18,7 @@ pub use flux::kite;
 #[cfg(feature = "v2-eval-study")]
 pub use flux::{stock_predict, v2_eval};
 #[cfg(feature = "exit-study")]
-pub use flux::exit;
+pub use flux::{exit, Quick};
 #[cfg(feature = "exit-study")]
 pub(crate) use flux::Move;
 pub use fast::landing::LandingCache;

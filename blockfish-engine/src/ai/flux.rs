@@ -252,6 +252,9 @@ pub(super) struct Search {
     pub(super) v2_final_only: bool,
     #[cfg(feature = "exit-study")]
     exit: Option<(std::sync::Arc<exit::Net>, u8)>,
+    /// The shipped player's fast tables and network, which then stand in for `exit`.
+    #[cfg(feature = "exit-study")]
+    quick: Option<std::sync::Arc<(leaf::Leaf, net::Net)>>,
     pub nodes: usize,
 }
 impl Search {
@@ -355,6 +358,8 @@ impl Search {
             v2_final_only: false,
             #[cfg(feature = "exit-study")]
             exit: None,
+            #[cfg(feature = "exit-study")]
+            quick: None,
             beam: vec![],
             next: vec![],
             table: vec![0; 4096],
@@ -1094,4 +1099,22 @@ pub mod kite;
 #[cfg(feature = "v2-eval-study")]
 pub mod v2_eval;
 #[cfg(feature = "exit-study")]
+mod leaf;
+#[cfg(feature = "exit-study")]
+mod net;
+#[cfg(feature = "exit-study")]
 pub mod exit;
+
+/// The fast parts of the shipped player, for studies that use exactly its networks.
+#[cfg(feature = "exit-study")]
+#[derive(Clone)]
+pub struct Quick(pub(crate) std::sync::Arc<(leaf::Leaf, net::Net)>);
+#[cfg(feature = "exit-study")]
+impl Quick {
+    /// `path` is that of `exit::Net::open`. None if the files are not those the player ships with.
+    pub fn new(path: &str) -> Option<Self> {
+        let (a, b) = path.split_once('+')?;
+        let same = std::fs::read(a).ok()? == leaf::WEIGHTS[..] && std::fs::read(b).ok()? == net::WEIGHTS;
+        same.then(|| Self(std::sync::Arc::new((leaf::Leaf::new(), net::Net::new()))))
+    }
+}
