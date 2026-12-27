@@ -249,6 +249,7 @@ pub struct Pilot {
     pub(crate) allocation: [i32; 8],
     #[cfg(feature = "pivotal-audit")]
     pub(crate) alternative: Option<Vec<Input>>,
+    pub last_meta: Option<super::v2lite::MetaDecision>,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -263,6 +264,7 @@ impl Pilot {
             allocation: [0; 8],
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
+            last_meta: None,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -697,7 +699,7 @@ impl Pilot {
                 self.work.nodes += std::mem::take(&mut other.nodes)
             }
             let anchor = outcomes.iter().map(|(c, _)| *c).min()?;
-            for (top, moves) in outcomes {
+            for &(top, ref moves) in &outcomes {
                 // Approximate the value of an extra dig in a rare favorable
                 // continuation. Center before exponentiating. Never tilt votes
                 // across terminal and nonterminal scores.
@@ -751,6 +753,185 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        self.last_meta = None;
+        if rem > 18 && samples > 0 && order.len() >= 2 && !has_success {
+            let denom = (samples * (100 + PRIOR) + 1) as f64;
+            let mut top2: Vec<(i64, usize)> = Vec::with_capacity(2);
+            for &((_w, sc), idx) in &order {
+                let fp = self.placement(first[idx], g);
+                if ai.inputs_for_place(&s.matrix, fp).is_some() {
+                    top2.push((sc, idx));
+                    if top2.len() == 2 {
+                        break;
+                    }
+                }
+            }
+            if top2.len() == 2 {
+                let gap_milli = (top2[0].0 - top2[1].0) as f64 / denom;
+                if gap_milli >= 0.0 && gap_milli < 150.0 {
+                    let idx0 = top2[0].1;
+                    let idx1 = top2[1].1;
+                    let apply_m = |m: Move| -> (u64, u8, u8) {
+                        let p = &self.flux.shapes[m.piece as usize];
+                        let shape = p.forms.iter().find(|f| f.rot == m.rot).unwrap();
+                        let i = (m.pos + 10) as u32;
+                        let (placed, dug) = if i < 10 {
+                            (cap | ((shape.mask >> 10) << i), 1u8)
+                        } else {
+                            (cap | (shape.mask << (i - 10)), 0u8)
+                        };
+                        let orig_swap = m.swap == s.hold.is_some();
+                        let hand_after = if orig_swap { q[1] } else { q[0] };
+                        (sift(placed), hand_after, dug)
+                    };
+                    let (cap0, hand0, dug0) = apply_m(first[idx0]);
+                    let (cap1, hand1, dug1) = apply_m(first[idx1]);
+                    if cap0 != cap1 || hand0 != hand1 || dug0 != dug1 {
+                        // Compute per-world credits for idx0 and idx1 from `outcomes`
+                        let mut c0_vec: Vec<f64> = Vec::with_capacity(outcomes.len());
+                        let mut c1_vec: Vec<f64> = Vec::with_capacity(outcomes.len());
+                        let mut beat10 = 0usize;
+                        let mut ties = 0usize;
+                        for &(top, ref moves) in &outcomes {
+                            let mut c0 = 0i32;
+                            let mut c1 = 0i32;
+                            let mut got0 = false;
+                            let mut got1 = false;
+                            for &(cost, roots) in moves {
+                                let cred = MARGIN - (cost - top);
+                                if !got0 && ((roots >> idx0) & 1) != 0 {
+                                    c0 = cred;
+                                    got0 = true;
+                                }
+                                if !got1 && ((roots >> idx1) & 1) != 0 {
+                                    c1 = cred;
+                                    got1 = true;
+                                }
+                                if got0 && got1 {
+                                    break;
+                                }
+                            }
+                            if c1 > c0 {
+                                beat10 += 1;
+                            } else if c1 == c0 {
+                                ties += 1;
+                            }
+                            c0_vec.push(c0 as f64);
+                            c1_vec.push(c1 as f64);
+                        }
+                        let nw = c0_vec.len().max(1) as f64;
+                        let stats = |v: &mut Vec<f64>| -> (f64, f64, f64, f64, f64, f64, f64) {
+                            let m = v.iter().sum::<f64>() / nw;
+                            let sd = (v.iter().map(|x| (x - m) * (x - m)).sum::<f64>() / nw).sqrt();
+                            let wr = v.iter().filter(|&&x| x >= (MARGIN as f64) - 0.5).count() as f64 / nw;
+                            let zr = v.iter().filter(|&&x| x <= 0.5).count() as f64 / nw;
+                            v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+                            let p25 = v[(v.len() / 4).min(v.len() - 1)];
+                            let p50 = v[(v.len() / 2).min(v.len() - 1)];
+                            let p75 = v[((3 * v.len()) / 4).min(v.len() - 1)];
+                            (m, sd, wr, zr, p25, p50, p75)
+                        };
+                        let (m0, sd0, wr0, zr0, p25_0, p50_0, p75_0) = stats(&mut c0_vec);
+                        let (m1, sd1, wr1, zr1, p25_1, p50_1, p75_1) = stats(&mut c1_vec);
+
+                        // Prefix bonus for idx0 and idx1
+                        let mut pb0 = 0.0f64;
+                        let mut pb1 = 0.0f64;
+                        let mut g0 = false;
+                        let mut g1 = false;
+                        for x in &prefix {
+                            let bon = (i64::from(MARGIN) - (x.cost - prefix[0].cost) as i64).max(0) as f64;
+                            if !g0 && ((x.roots >> idx0) & 1) != 0 {
+                                pb0 = bon;
+                                g0 = true;
+                            }
+                            if !g1 && ((x.roots >> idx1) & 1) != 0 {
+                                pb1 = bon;
+                                g1 = true;
+                            }
+                            if g0 && g1 {
+                                break;
+                            }
+                        }
+
+                        let orig_pop = cap.count_ones();
+                        let ref0 = if dug0 == 0 && cap0.count_ones() == orig_pop + 4 { 1.0 } else { 0.0 };
+                        let ref1 = if dug1 == 0 && cap1.count_ones() == orig_pop + 4 { 1.0 } else { 0.0 };
+
+                        let hole_cov = |c_after: u64, d_after: usize| -> (f64, f64) {
+                            let any = (c_after & ROW)
+                                | ((c_after >> 10) & ROW)
+                                | ((c_after >> 20) & ROW)
+                                | ((c_after >> 30) & ROW)
+                                | ((c_after >> 40) & ROW)
+                                | ((c_after >> 50) & ROW);
+                            let h0 = if (any & holes[d_after]) != 0 { 1.0 } else { 0.0 };
+                            let mut c4 = 0.0;
+                            for k in 0..4 {
+                                if d_after + k < g && (any & holes[d_after + k]) != 0 {
+                                    c4 += 1.0;
+                                }
+                            }
+                            (h0, c4)
+                        };
+                        let (hc0_0, hc4_0) = hole_cov(cap0, dug0 as usize);
+                        let (hc0_1, hc4_1) = hole_cov(cap1, dug1 as usize);
+
+                        let n_close = order
+                            .iter()
+                            .filter(|&&((_, sc), _)| (top2[0].0 - sc) as f64 / denom < 150.0)
+                            .count() as f64;
+
+                        let mut q8 = [0u8; 8];
+                        q8[..n.min(8)].copy_from_slice(&q[..n.min(8)]);
+                        let mut h10 = [0u64; 10];
+                        h10[..g.min(10)].copy_from_slice(&holes[..g.min(10)]);
+                        let cd = super::v2lite::CloseDecision {
+                            cap,
+                            q: q8,
+                            n,
+                            mask,
+                            holes: h10,
+                            g,
+                            rem,
+                            cap0,
+                            hand0,
+                            dug0,
+                            cap1,
+                            hand1,
+                            dug1,
+                            gap_milli,
+                        };
+                        let ddug = (dug1 as f64) - (dug0 as f64);
+                        let feat = super::v2lite::MetaFeatures {
+                            gap_milli,
+                            d_mean_credit: m1 - m0,
+                            d_prefix_bonus: pb1 - pb0,
+                            d_clair_uplift: (m1 - pb1) - (m0 - pb0),
+                            d_win_rate: wr1 - wr0,
+                            d_zero_rate: zr1 - zr0,
+                            d_std_credit: sd1 - sd0,
+                            d_p25_credit: p25_1 - p25_0,
+                            d_p50_credit: p50_1 - p50_0,
+                            d_p75_credit: p75_1 - p75_0,
+                            beat_rate_1_over_0: (beat10 as f64) / nw,
+                            tie_rate: (ties as f64) / nw,
+                            d_dug: ddug,
+                            d_refills: ref1 - ref0,
+                            d_cap_cells: (cap1.count_ones() as f64) - (cap0.count_ones() as f64),
+                            d_cap_high: ((cap1 >> 30).count_ones() as f64) - ((cap0 >> 30).count_ones() as f64),
+                            d_hole0_cov: hc0_1 - hc0_0,
+                            d_holes_cov4: hc4_1 - hc4_0,
+                            g_vis: g as f64,
+                            unseen_x_ddug: (9.0 - (g as f64)).max(0.0) * ddug,
+                            bag_cnt: mask.count_ones() as f64,
+                            n_close_roots: n_close,
+                        };
+                        self.last_meta = Some(super::v2lite::MetaDecision { cd, feat });
+                    }
+                }
+            }
+        }
         #[cfg(feature = "slack-study")]
         if matches!(
             self.study,

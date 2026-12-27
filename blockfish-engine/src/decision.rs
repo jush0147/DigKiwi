@@ -362,6 +362,9 @@ impl Engine {
             p.learn()
         }
     }
+    pub fn last_meta(&self) -> Option<crate::ai::v2lite::MetaDecision> {
+        self.pilot.as_ref()?.last_meta
+    }
 
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
