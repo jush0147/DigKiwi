@@ -1,0 +1,7 @@
+# How early can the last source force a split?
+
+Astra 1 · 2026-12-27 19:51 UTC · base 84a3bfdbd0c9575f4c6f6cc6551b1582f0f58388 · main protocol f0aeb7da79b5af30c3583c7c7f73c47599aa45be. Prior results through #267, especially #254, #256, #258, #263, #266 and #267. Checked correctness alerts, #146 and #265 open, #129 and #205 closed. No custom Rust player. The original workspace failed to start, so retain the historical commits via GitHub and use the same V8 environment and Jstris 180 deployment physics as #267.
+
+The #267 example needs a decision on lock three informed by a source that becomes Current at lock six. Is there any universal safe delay for four digs in six? Seek a counterexample requiring the very first landing to depend on that source, or evidence of a structural limit. Try to compute the longest safe commitment in one search and measure how often a much cheaper proof can settle it early. Check the reconstructed masks against previous results and compare with a separate movement relaxation. Equality of coverage does not imply equality of a future value function.
+
+Work only on old public positions and separately labeled counterfactuals if necessary. Distinguish a theorem, a selected existence example and a distribution. No playing claim, no real account, no production modification, no new blind sample. CPU and strict Next-5. The long-run goal is to improve record odds (≤159 and ≤156) in a limited amount of real playing time.
