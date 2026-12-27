@@ -1,0 +1,8 @@
+commit 25e2c70cb712e7efe58c2f4bc17191177780e5f9
+build cargo build --locked --release -p blockfish --features exit-study --example headroom_followed
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((4 + k)) 'NR % 24 == k' boards.tsv | SALT=1 EACH=1 timeout 9900 $BIN/headroom_followed small.bin+dense.bin 72 4 s128:44:8:64:16 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > "$OUT/more.tsv.gz"; zcat "$OUT/more.tsv.gz" | wc -l
+seconds 8329
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      133%
