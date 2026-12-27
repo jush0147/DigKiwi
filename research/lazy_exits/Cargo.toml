@@ -1,0 +1,19 @@
+[package]
+name = "lazy-exits"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+block-stacker = { path = "../../block-stacker" }
+serde_json = "1.0"
+serde = {version="1.0", features=["derive"]}
+
+[[bin]]
+name = "verify"
+path = "../handoff/src/bin/verify.rs"
+
+[[bin]]
+name = "confirm"
+path = "../exit_choice/src/bin/confirm.rs"

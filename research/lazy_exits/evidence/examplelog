@@ -1,0 +1,13 @@
+P323 ['visible_bridges', 83, 176] [895, 830, 768, 768, 0, 0, 0, 0, 0] 703634 LTZIJT S
+first 2 example rrr<! rrrr<! copies 4 by q JLOSZ ILOSZ IJ IJ IJL IJ total 19
+first 2 example rrr<! Hrrr>! copies 3 by q JLOSZ L IJOSZ L L L total 14
+first 9571 example Hrrr>! Hrv<r! copies 1 by q JLOSZ L IJOSZ L L L total 14
+first 9622 example Hrrrr! Hrv<r! copies 1 by q JLOSZ L IJOSZ L L L total 14
+first 9673 example Hrrrr>! Hrrr<! copies 1 by q JLOSZ L IJOSZ L L L total 14
+H116 width by dig [(1, 1), (1, 1), (1, 1), (1, 1), (6, 6)]
+V235 width by dig [(1, 2), (1, 2), (1, 2), (1, 2), (6, 12)]
+P323 width by dig [(1, 1), (2, 2), (2, 2), (2, 2), (6, 8)]
+goal 108134399 22 second move [('I', 'rrrr<!'), ('J', 'rrrr<!'), ('L', 'Hrrr>!'), ('O', 'rrrr<!'), ('S', 'rrrr<!'), ('Z', 'rrrr<!')]
+goal 108167167 21 second move [('I', 'rrrr<!'), ('J', 'rrrr<!'), ('L', 'Hrrr>!'), ('O', 'Hrrr>!'), ('S', 'rrrr<!'), ('Z', 'rrrr<!')]
+goal 141688831 21 second move [('I', 'rrrr<!'), ('J', 'rrrr<!'), ('L', 'Hrrr>!'), ('O', 'rrrr<!'), ('S', 'rrrr<!'), ('Z', 'Hrrr>!')]
+goal 141721599 20 second move [('I', 'rrrr<!'), ('J', 'rrrr<!'), ('L', 'Hrrr>!'), ('O', 'Hrrr>!'), ('S', 'rrrr<!'), ('Z', 'Hrrr>!')]

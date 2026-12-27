@@ -1,0 +1,39 @@
+H 196
+ref sum_ms p50 p95 max 200283.245 343.746 4936.794 8459.113
+direct sum_ms p50 p95 max 68258.584 118.577 1465.769 7375.278
+full sum_ms p50 p95 max 78215.633 5.38 2863.842 8333.458
+lazy sum_ms p50 p95 max 2994.65 1.967 26.525 976.039
+solutions sum_ms p50 p95 max 16.139 0.03 0.2 3.334
+graph+solve sum_ms p50 p95 max 3010.789 1.989 27.103 979.373
+ratios total median slower_count 66.522 115.009 0
+reference move keys, successful records 4460704 61646
+kind {'fixed': 110, 'zero': 79, 'circuit': 7}
+work {'exact_edges': 16342, 'exact_nodes': 13388, 'geom_edges': 2250604, 'geom_nodes': 843148, 'graph_edges': 22147, 'move_queries': 21806, 'peak': 15, 'tested': 34781}
+uniform [(1, 113), (2, 2), (6, 2)] all weights [(1, 112), (2, 3), (6, 2)]
+timing gaps {(False, False, False): 116, (False, False, True): 1}
+full move keys, edges 589825 973899
+V 567
+ref sum_ms p50 p95 max 282281.189 329.655 1408.011 2654.153
+direct sum_ms p50 p95 max 250160.829 283.933 1236.711 2100.569
+full sum_ms p50 p95 max 37352.525 21.259 229.081 1449.674
+lazy sum_ms p50 p95 max 10557.261 6.918 84.444 540.163
+solutions sum_ms p50 p95 max 616.842 0.105 4.303 169.498
+graph+solve sum_ms p50 p95 max 11174.103 7.078 91.418 543.09
+ratios total median slower_count 25.262 47.625 0
+reference move keys, successful records 7419014 149213
+kind {'fixed': 374, 'circuit': 115, 'zero': 78}
+work {'exact_edges': 101062, 'exact_nodes': 47792, 'geom_edges': 7484116, 'geom_nodes': 3061656, 'graph_edges': 119618, 'move_queries': 75791, 'peak': 15, 'tested': 146855}
+uniform [(1, 394), (2, 37), (3, 1), (5, 6), (6, 51)] all weights [(1, 376), (2, 51), (3, 5), (5, 6), (6, 46), (12, 5)]
+timing gaps {(False, False, False): 463, (False, False, True): 26}
+full move keys, edges 284383 532112
+P 2496
+lazy sum_ms p50 p95 max 22467.398 3.02 20.871 1053.435
+solutions sum_ms p50 p95 max 170.143 0.005 0.224 6.709
+graph+solve sum_ms p50 p95 max 22637.541 3.071 21.006 1060.143
+kind {'zero': 1740, 'circuit': 101, 'fixed': 655}
+work {'geom_edges': 37009468, 'geom_nodes': 13561524, 'exact_nodes': 76020, 'move_queries': 110917, 'tested': 236900, 'exact_edges': 109956, 'graph_edges': 119865, 'peak': 17}
+uniform [(1, 693), (2, 43), (3, 5), (4, 13), (5, 2)] all weights [(1, 671), (2, 62), (3, 8), (4, 12), (5, 3)]
+timing gaps {(False, False, False): 713, (False, False, True): 24, (True, False, False): 16, (True, True, False): 1, (False, True, False): 2}
+H36 [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [6, 6, 6, 6]]
+H77 [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [6, 6, 6, 6]]
+H116 [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [6, 6, 6, 6]]
