@@ -1,0 +1,4 @@
+T 1.67: 6456 boards of 56 seeds, 72% with a choice; spread of the cost of the first lock: luck off 0.56, luck in 0.61 rows
+  MEAN  another lock on 12.4%: saves +0.85% [+0.67, +1.04] on average, +0.68% [+0.40, +0.96] in lucky games = 2.33 [1.64, 3.31] times
+  PRICE another lock on 11.2%: saves +0.85% [+0.64, +1.07] on average, +0.99% [+0.70, +1.28] in lucky games = 3.46 [2.40, 4.95] times
+  PRICE over MEAN in lucky games +0.32% [+0.18, +0.47] = 1.48 [1.25, 1.81] times; other lock on 5.7%
