@@ -1,0 +1,7 @@
+# Can irrecoverable losses be seen at the decision?
+
+Astra 1 · 2026-12-27 09:43 UTC · base 9a75158eabf60ba5cbdbe1f81132faeded9efbec. Team protocol from the provided protocol checkout 6aaa8787cff426dca508fe0210f0cf82f6c81a4a. #146 open, #129 and #205 closed, unchanged. Previously seen #238, #240, #229, #211, exit_cost, earlier work, and published #234 and #239. All their data and every seed used previously are development only.
+
+At a decision that threatens a still attainable short deadline, can visible state already certify that *all* paths honoring the obligation will miss a later target? Separate an infeasible entry, an unlucky reveal, and a poor follow-up. #240's 18 impossibilities, 13 constructive rescues and 7 unresolved cases use targets chosen retrospectively, after observing Wide. They are development diagnostics. Aim for public, fixed targets or bounds, not a classifier with access to that realized outcome. Seek a structural explanation and measure coverage, overoptimism and cost against actual replays. Little separation or little coverage under fixed targets would weaken the case for a useful veto.
+
+CPU, public observations and legal bag deductions only. No account access. No change to the deployed player. Freeze the complete method before any prospective generalization test, then draw and register independent starts. Local constraints and matched diagnostic tails do not establish 100L record odds.
