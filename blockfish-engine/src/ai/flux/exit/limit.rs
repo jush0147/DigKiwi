@@ -1690,6 +1690,13 @@ impl Words {
         };
         Self { engines: settings.iter().map(make).collect(), geom: Planner::new(16, 0) }
     }
+    /// The same settings with the shipped player's fast code.
+    pub fn hurry(&mut self, quick: &crate::ai::Quick, settings: &[crate::ai::kite::Knobs]) {
+        for (e, k) in self.engines.iter_mut().zip(settings) {
+            e.hurry(quick);
+            e.set_knobs(*k)
+        }
+    }
     pub fn ask(&mut self, i: usize, o: &crate::decision::Observation, tried: &[(u64, u8, bool)]) -> Vec<f64> {
         let (race, e, geom) = (Race::read(o).unwrap(), &mut self.engines[i], &self.geom.geom);
         e.decide(o, None).unwrap();
