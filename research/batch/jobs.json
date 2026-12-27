@@ -1,38 +1,86 @@
 [
  {
-  "name": "slim-0",
-  "commit": "2accf0d2903388334bdb1801aad43555871b7b73",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((0 + k)) 'NR % 24 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 s256:88:8:64:16 s128:44:8:64:16 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/slim.tsv.gz\"; zcat \"$OUT/slim.tsv.gz\" | wc -l"
+  "name": "slow100-0",
+  "commit": "774cae5a8299591cb10dc1808eeb0c37ed42dbef",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_games",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; [print(int(hashlib.sha256(f'66375300333424 $((0 + k)) {i}'.encode()).hexdigest()[:12], 16)) for i in range(200)]\" > seeds-$k.txt; JUDGE=16 timeout 9900 $BIN/slow_games small.bin+dense.bin 150 plain 36:4:80:0.000001:0:1:18 < seeds-$k.txt > \"$OUT/games-$k.csv\" 2> /dev/null; true) & done; wait; wc -l \"$OUT\"/games-*.csv"
  },
  {
-  "name": "slim-1",
-  "commit": "2accf0d2903388334bdb1801aad43555871b7b73",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((4 + k)) 'NR % 24 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 s256:88:8:64:16 s128:44:8:64:16 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/slim.tsv.gz\"; zcat \"$OUT/slim.tsv.gz\" | wc -l"
+  "name": "slow100-1",
+  "commit": "774cae5a8299591cb10dc1808eeb0c37ed42dbef",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_games",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; [print(int(hashlib.sha256(f'66375300333424 $((4 + k)) {i}'.encode()).hexdigest()[:12], 16)) for i in range(200)]\" > seeds-$k.txt; JUDGE=16 timeout 9900 $BIN/slow_games small.bin+dense.bin 150 plain 36:4:80:0.000001:0:1:18 < seeds-$k.txt > \"$OUT/games-$k.csv\" 2> /dev/null; true) & done; wait; wc -l \"$OUT\"/games-*.csv"
  },
  {
-  "name": "slim-2",
-  "commit": "2accf0d2903388334bdb1801aad43555871b7b73",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((8 + k)) 'NR % 24 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 s256:88:8:64:16 s128:44:8:64:16 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/slim.tsv.gz\"; zcat \"$OUT/slim.tsv.gz\" | wc -l"
+  "name": "slow100-2",
+  "commit": "774cae5a8299591cb10dc1808eeb0c37ed42dbef",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_games",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; [print(int(hashlib.sha256(f'66375300333424 $((8 + k)) {i}'.encode()).hexdigest()[:12], 16)) for i in range(200)]\" > seeds-$k.txt; JUDGE=16 timeout 9900 $BIN/slow_games small.bin+dense.bin 150 plain 36:4:80:0.000001:0:1:18 < seeds-$k.txt > \"$OUT/games-$k.csv\" 2> /dev/null; true) & done; wait; wc -l \"$OUT\"/games-*.csv"
  },
  {
-  "name": "slim-3",
-  "commit": "2accf0d2903388334bdb1801aad43555871b7b73",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((12 + k)) 'NR % 24 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 s256:88:8:64:16 s128:44:8:64:16 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/slim.tsv.gz\"; zcat \"$OUT/slim.tsv.gz\" | wc -l"
+  "name": "slow100-3",
+  "commit": "774cae5a8299591cb10dc1808eeb0c37ed42dbef",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_games",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; [print(int(hashlib.sha256(f'66375300333424 $((12 + k)) {i}'.encode()).hexdigest()[:12], 16)) for i in range(200)]\" > seeds-$k.txt; JUDGE=16 timeout 9900 $BIN/slow_games small.bin+dense.bin 150 plain 36:4:80:0.000001:0:1:18 < seeds-$k.txt > \"$OUT/games-$k.csv\" 2> /dev/null; true) & done; wait; wc -l \"$OUT\"/games-*.csv"
  },
  {
-  "name": "slim-4",
-  "commit": "2accf0d2903388334bdb1801aad43555871b7b73",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((16 + k)) 'NR % 24 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 s256:88:8:64:16 s128:44:8:64:16 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/slim.tsv.gz\"; zcat \"$OUT/slim.tsv.gz\" | wc -l"
+  "name": "slow100-4",
+  "commit": "774cae5a8299591cb10dc1808eeb0c37ed42dbef",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_games",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; [print(int(hashlib.sha256(f'66375300333424 $((16 + k)) {i}'.encode()).hexdigest()[:12], 16)) for i in range(200)]\" > seeds-$k.txt; JUDGE=16 timeout 9900 $BIN/slow_games small.bin+dense.bin 150 plain 36:4:80:0.000001:0:1:18 < seeds-$k.txt > \"$OUT/games-$k.csv\" 2> /dev/null; true) & done; wait; wc -l \"$OUT\"/games-*.csv"
  },
  {
-  "name": "slim-5",
-  "commit": "2accf0d2903388334bdb1801aad43555871b7b73",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_followed",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((20 + k)) 'NR % 24 == k' boards.tsv | timeout 9900 $BIN/headroom_followed small.bin+dense.bin 36 4 s256:88:8:64:16 s128:44:8:64:16 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/slim.tsv.gz\"; zcat \"$OUT/slim.tsv.gz\" | wc -l"
+  "name": "slow100-5",
+  "commit": "774cae5a8299591cb10dc1808eeb0c37ed42dbef",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_games",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; [print(int(hashlib.sha256(f'66375300333424 $((20 + k)) {i}'.encode()).hexdigest()[:12], 16)) for i in range(200)]\" > seeds-$k.txt; JUDGE=16 timeout 9900 $BIN/slow_games small.bin+dense.bin 150 plain 36:4:80:0.000001:0:1:18 < seeds-$k.txt > \"$OUT/games-$k.csv\" 2> /dev/null; true) & done; wait; wc -l \"$OUT\"/games-*.csv"
+ },
+ {
+  "name": "slow100-6",
+  "commit": "774cae5a8299591cb10dc1808eeb0c37ed42dbef",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_games",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; [print(int(hashlib.sha256(f'66375300333424 $((24 + k)) {i}'.encode()).hexdigest()[:12], 16)) for i in range(200)]\" > seeds-$k.txt; JUDGE=16 timeout 9900 $BIN/slow_games small.bin+dense.bin 150 plain 36:4:80:0.000001:0:1:18 < seeds-$k.txt > \"$OUT/games-$k.csv\" 2> /dev/null; true) & done; wait; wc -l \"$OUT\"/games-*.csv"
+ },
+ {
+  "name": "slow100-7",
+  "commit": "774cae5a8299591cb10dc1808eeb0c37ed42dbef",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_games",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; [print(int(hashlib.sha256(f'66375300333424 $((28 + k)) {i}'.encode()).hexdigest()[:12], 16)) for i in range(200)]\" > seeds-$k.txt; JUDGE=16 timeout 9900 $BIN/slow_games small.bin+dense.bin 150 plain 36:4:80:0.000001:0:1:18 < seeds-$k.txt > \"$OUT/games-$k.csv\" 2> /dev/null; true) & done; wait; wc -l \"$OUT\"/games-*.csv"
+ },
+ {
+  "name": "slow100-8",
+  "commit": "774cae5a8299591cb10dc1808eeb0c37ed42dbef",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_games",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; [print(int(hashlib.sha256(f'66375300333424 $((32 + k)) {i}'.encode()).hexdigest()[:12], 16)) for i in range(200)]\" > seeds-$k.txt; JUDGE=16 timeout 9900 $BIN/slow_games small.bin+dense.bin 150 plain 36:4:80:0.000001:0:1:18 < seeds-$k.txt > \"$OUT/games-$k.csv\" 2> /dev/null; true) & done; wait; wc -l \"$OUT\"/games-*.csv"
+ },
+ {
+  "name": "slow100-9",
+  "commit": "774cae5a8299591cb10dc1808eeb0c37ed42dbef",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_games",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; [print(int(hashlib.sha256(f'66375300333424 $((36 + k)) {i}'.encode()).hexdigest()[:12], 16)) for i in range(200)]\" > seeds-$k.txt; JUDGE=16 timeout 9900 $BIN/slow_games small.bin+dense.bin 150 plain 36:4:80:0.000001:0:1:18 < seeds-$k.txt > \"$OUT/games-$k.csv\" 2> /dev/null; true) & done; wait; wc -l \"$OUT\"/games-*.csv"
+ },
+ {
+  "name": "slow100-10",
+  "commit": "774cae5a8299591cb10dc1808eeb0c37ed42dbef",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_games",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; [print(int(hashlib.sha256(f'66375300333424 $((40 + k)) {i}'.encode()).hexdigest()[:12], 16)) for i in range(200)]\" > seeds-$k.txt; JUDGE=16 timeout 9900 $BIN/slow_games small.bin+dense.bin 150 plain 36:4:80:0.000001:0:1:18 < seeds-$k.txt > \"$OUT/games-$k.csv\" 2> /dev/null; true) & done; wait; wc -l \"$OUT\"/games-*.csv"
+ },
+ {
+  "name": "slow100-11",
+  "commit": "774cae5a8299591cb10dc1808eeb0c37ed42dbef",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_games",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; [print(int(hashlib.sha256(f'66375300333424 $((44 + k)) {i}'.encode()).hexdigest()[:12], 16)) for i in range(200)]\" > seeds-$k.txt; JUDGE=16 timeout 9900 $BIN/slow_games small.bin+dense.bin 150 plain 36:4:80:0.000001:0:1:18 < seeds-$k.txt > \"$OUT/games-$k.csv\" 2> /dev/null; true) & done; wait; wc -l \"$OUT\"/games-*.csv"
+ },
+ {
+  "name": "slow100-12",
+  "commit": "774cae5a8299591cb10dc1808eeb0c37ed42dbef",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_games",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; [print(int(hashlib.sha256(f'66375300333424 $((48 + k)) {i}'.encode()).hexdigest()[:12], 16)) for i in range(200)]\" > seeds-$k.txt; JUDGE=16 timeout 9900 $BIN/slow_games small.bin+dense.bin 150 plain 36:4:80:0.000001:0:1:18 < seeds-$k.txt > \"$OUT/games-$k.csv\" 2> /dev/null; true) & done; wait; wc -l \"$OUT\"/games-*.csv"
+ },
+ {
+  "name": "slow100-13",
+  "commit": "774cae5a8299591cb10dc1808eeb0c37ed42dbef",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_games",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (python3 -c \"import hashlib; [print(int(hashlib.sha256(f'66375300333424 $((52 + k)) {i}'.encode()).hexdigest()[:12], 16)) for i in range(200)]\" > seeds-$k.txt; JUDGE=16 timeout 9900 $BIN/slow_games small.bin+dense.bin 150 plain 36:4:80:0.000001:0:1:18 < seeds-$k.txt > \"$OUT/games-$k.csv\" 2> /dev/null; true) & done; wait; wc -l \"$OUT\"/games-*.csv"
  }
 ]
