@@ -951,6 +951,7 @@ impl Pilot {
         ctx: GameContext,
         beam: usize,
         max_depth: usize,
+        mut future_hole_rng: u64,
     ) -> f64 {
         let g = match ctx.garbage_rows {
             Some(v) => v as usize,
@@ -972,6 +973,23 @@ impl Pilot {
         let mut holes = [0u64; 20];
         for d in 0..g {
             holes[d] = (!b.data[g - 1 - d]) as u64 & ROW;
+        }
+        // Fill unseen holes[g..20] from the imagined future's hole_rng so leaf.bin / net.bin
+        // never see OOD 0-holes when x.d + 4 > g (e.g., x.d >= 6 on 5-lock settlement).
+        if g > 0 {
+            for j in g..20 {
+                loop {
+                    future_hole_rng ^= future_hole_rng << 13;
+                    future_hole_rng ^= future_hole_rng >> 7;
+                    future_hole_rng ^= future_hole_rng << 17;
+                    let x = ((future_hole_rng >> 32) as u32 % 18 + 1) / 2;
+                    let col = 1u64 << x;
+                    if holes[j - 1] != col {
+                        holes[j] = col;
+                        break;
+                    }
+                }
+            }
         }
         let mut q = [0u8; 16];
         let mut n = 0;

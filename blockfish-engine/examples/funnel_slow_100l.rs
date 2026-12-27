@@ -306,7 +306,7 @@ fn rollout_one(
         }
     }
     let (snap, gctx) = sim.to_snapshot_ctx();
-    let tail = pilot.settle_known_rows(&snap, gctx, settle_beam, 5);
+    let tail = pilot.settle_known_rows(&snap, gctx, settle_beam, 5, sim.hole_rng | 1);
     tail - total_dug
 }
 
@@ -873,6 +873,114 @@ fn run_blind(n_games: usize, teacher_name: &str, max_gap: f64, max_cands: usize,
     }
 }
 
+fn run_diag(n_boards: usize) {
+    let fst = FastShapeTable::jstris_180();
+    let rules = Rc::new(Ruleset::jstris_180());
+    let mut root_pilot = Pilot::new_wide_v2(4, 4);
+    root_pilot.configure_funnel(None, Some((192, 48)), 24);
+    root_pilot.record_ranked = true;
+    let mut root_ai = FastAI::new(BeamConfig::default());
+
+    let tcfg = TeacherCfg {
+        name: "T_fun_256_96_24_F16",
+        shared: Some(256),
+        funnel: Some((96, 24)),
+        final_cut: 16,
+        settle_beam: 192,
+    };
+    let mut pool = WorkerPool::new(tcfg, 4);
+    let scfg = SlowCfg {
+        teacher: tcfg,
+        steps: 4,
+        most: 36,
+        batch: 4,
+        sure: 2.0,
+        max_cands: 6,
+        max_gap: 1.0,
+    };
+
+    let mut boards = Vec::with_capacity(n_boards);
+    let mut g_seed = 0x1234_5678_9abc_def0u64;
+    while boards.len() < n_boards {
+        let seed = splitmix64(&mut g_seed);
+        let mut st = Stacker::new(rules.clone(), Config::jstris_100l(Some(seed)));
+        let mut bag = BagTracker::new();
+        let mut rem = 100u16;
+        let mut locks = 0usize;
+        while rem > 18 && !st.is_top_out() && locks < 240 && boards.len() < n_boards {
+            let (s, ctx) = make_snapshot_ctx(&st, rem, &mut bag);
+            let Some((_, keys, _, _)) = root_pilot.decide(&mut root_ai, &s, ctx, locks) else {
+                break;
+            };
+            if locks >= 15 && locks % 5 == 0 {
+                let cands = dedup_candidates(&fst, &s, ctx, &root_pilot.last_ranked, 1.0, 6);
+                if cands.len() >= 2 {
+                    boards.push((s, ctx, locks, cands, seed ^ (locks as u64).wrapping_mul(0x9e3779b97f4a7c15)));
+                }
+            }
+            let dug = apply_keys(&mut st, keys);
+            rem = rem.saturating_sub(dug);
+            locks += 1;
+        }
+    }
+
+    let mut flips = 0usize;
+    let mut bucket_vars: [Vec<f64>; 3] = Default::default();
+    let mut bucket_means: [Vec<f64>; 3] = Default::default();
+    let mut bucket_saids: [Vec<f64>; 3] = Default::default();
+
+    for (s, ctx, locks, cands, salt) in &boards {
+        let (chosen, _) = sift_parallel(&fst, &mut pool, s, *ctx, *locks, cands, &scfg, *salt);
+        if chosen > 0 {
+            flips += 1;
+        }
+        // Measure empirical 12-future variance of (c_1 - c_0) for cand 1
+        let active = vec![0usize, 1usize];
+        let mut ds = Vec::with_capacity(12);
+        let fst_ref = &fst;
+        for batch_start in (0..12).step_by(4) {
+            let res: Vec<[f64; 2]> = std::thread::scope(|scope| {
+                let mut hs = Vec::new();
+                for (slot, (pilot, ai)) in pool.pilots[..4].iter_mut().zip(pool.ais[..4].iter_mut()).enumerate() {
+                    let f_idx = batch_start + slot;
+                    let f_seed = !(salt ^ f_idx as u64).wrapping_mul(0x9fb21c651e98df25);
+                    let act = &active;
+                    hs.push(scope.spawn(move || {
+                        let c0 = rollout_one(fst_ref, pilot, ai, s, *ctx, *locks, cands[act[0]].0, f_seed, f_idx as u32, 4, 192);
+                        let c1 = rollout_one(fst_ref, pilot, ai, s, *ctx, *locks, cands[act[1]].0, f_seed, f_idx as u32, 4, 192);
+                        [c0, c1]
+                    }));
+                }
+                hs.into_iter().map(|h| h.join().unwrap()).collect()
+            });
+            for [c0, c1] in res {
+                ds.push(c1 - c0);
+            }
+        }
+        let m = ds.iter().sum::<f64>() / ds.len() as f64;
+        let var = ds.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (ds.len() - 1) as f64;
+        let said = cands[1].2;
+        let b = (said >= 0.1) as usize + (said >= 0.4) as usize;
+        bucket_vars[b].push(var);
+        bucket_means[b].push(m);
+        bucket_saids[b].push(said);
+    }
+    println!("Diag (post-OOD-fix, N={}): flip%={:.1}% ({}/{})", boards.len(), 100.0 * flips as f64 / boards.len() as f64, flips, boards.len());
+    let labels = ["<0.1", "0.1..0.4", "0.4..1.0"];
+    for b in 0..3 {
+        let n = bucket_vars[b].len();
+        if n > 0 {
+            let mv = bucket_vars[b].iter().sum::<f64>() / n as f64;
+            let mm = bucket_means[b].iter().sum::<f64>() / n as f64;
+            let ms = bucket_saids[b].iter().sum::<f64>() / n as f64;
+            println!(
+                "  bucket {:8} (n={:2}): mean_said={:.4}, mean_rollout_d={:+.4}, emp_var={:.4} (Opus PRIOR.one={:.4}, ratio={:.2}x)",
+                labels[b], n, ms, mm, mv, PRIOR[b][7], mv / PRIOR[b][7]
+            );
+        }
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let mut mode = "bench".to_string();
@@ -921,6 +1029,7 @@ fn main() {
 
     match mode.as_str() {
         "bench" => run_bench(n),
+        "diag" => run_diag(n),
         "blind" => run_blind(n, &teacher, max_gap, max_cands, most, sure),
         other => panic!("unknown mode: {}", other),
     }

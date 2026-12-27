@@ -1,0 +1,4 @@
+Diag (post-OOD-fix, N=24): flip%=29.2% (7/24)
+  bucket <0.1     (n= 8): mean_said=0.0456, mean_rollout_d=-0.2815, emp_var=0.1627 (Opus PRIOR.one=0.1388, ratio=1.17x)
+  bucket 0.1..0.4 (n= 8): mean_said=0.2682, mean_rollout_d=+0.2129, emp_var=0.3014 (Opus PRIOR.one=0.2524, ratio=1.19x)
+  bucket 0.4..1.0 (n= 8): mean_said=0.7513, mean_rollout_d=+0.6736, emp_var=0.5276 (Opus PRIOR.one=0.3205, ratio=1.65x)
