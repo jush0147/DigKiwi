@@ -1,0 +1,25 @@
+200 boards
+price in sight less price with nine rows, by rows in sight at the stop
+  3 966 +0.293
+  4 1209 +0.210
+  5 2283 +0.126
+  6 3195 +0.067
+  7 6013 +0.036
+  8 10289 +0.013
+  9 19245 +0.000
+rows in sight after 8 locks: digging lock [  8  34 155 307 390 584 922]  other [ 26  79 162 243 391 569 930]
+g<=6 140 boards; digging lock less the other
+  after 0 locks: in sight +0.1488 [+0.1034, +0.1998]   nine rows -0.0347 [-0.0828, +0.0161]   difference +0.1835 [+0.1567, +0.2107]
+  after 1 locks: in sight +0.0669 [+0.0181, +0.1158]   nine rows -0.0056 [-0.0541, +0.0425]   difference +0.0726 [+0.0501, +0.0963]
+  after 2 locks: in sight +0.0446 [-0.0039, +0.0944]   nine rows +0.0037 [-0.0443, +0.0522]   difference +0.0409 [+0.0231, +0.0610]
+  after 4 locks: in sight -0.0055 [-0.0585, +0.0468]   nine rows +0.0030 [-0.0499, +0.0570]   difference -0.0085 [-0.0132, -0.0036]
+  after 6 locks: in sight +0.0036 [-0.0483, +0.0553]   nine rows +0.0180 [-0.0344, +0.0742]   difference -0.0145 [-0.0208, -0.0088]
+  after 8 locks: in sight -0.0011 [-0.0548, +0.0496]   nine rows +0.0113 [-0.0440, +0.0674]   difference -0.0123 [-0.0193, -0.0056]
+g>=7 60 boards; digging lock less the other
+  after 0 locks: in sight -0.0144 [-0.0795, +0.0523]   nine rows -0.0508 [-0.1154, +0.0129]   difference +0.0364 [+0.0238, +0.0507]
+  after 1 locks: in sight -0.0806 [-0.1533, -0.0126]   nine rows -0.0910 [-0.1597, -0.0253]   difference +0.0103 [-0.0033, +0.0239]
+  after 2 locks: in sight -0.0832 [-0.1629, -0.0107]   nine rows -0.0845 [-0.1619, -0.0142]   difference +0.0013 [-0.0103, +0.0131]
+  after 4 locks: in sight -0.0825 [-0.1664, -0.0067]   nine rows -0.0670 [-0.1559, +0.0165]   difference -0.0155 [-0.0292, -0.0030]
+  after 6 locks: in sight -0.1025 [-0.1891, -0.0217]   nine rows -0.0944 [-0.1853, -0.0097]   difference -0.0080 [-0.0195, +0.0018]
+  after 8 locks: in sight -0.0965 [-0.1837, -0.0100]   nine rows -0.1053 [-0.1973, -0.0177]   difference +0.0088 [-0.0035, +0.0216]
+part of beta that is the price at the stop, rows a hidden row: -0.003262422777330111

@@ -1883,6 +1883,25 @@ pub fn followed(net: &std::sync::Arc<Net>, who: Follower, locks: usize, o: &crat
         None => vec![vec![f64::NAN; locks + 1]; worlds as usize],
     }).collect()
 }
+/// `followed` with two ways to price where the play stops, see `play_seen`.
+#[allow(clippy::too_many_arguments)]
+pub fn followed_seen(net: &std::sync::Arc<Net>, who: Follower, locks: usize, o: &crate::decision::Observation, tried: &[(u64, u8, bool)], worlds: u64, salt: u64) -> Vec<Vec<Vec<[f64; 3]>>> {
+    let lean = if let Follower::Wide(n) = who { n } else { 1 };
+    let mut e = Elder::new(net, &Trial2 { worlds: 1, lean, value: (64, 32), most: 0, locks, fan: 6, gap: 1., trust: 0., sure: 2.5 });
+    if let Follower::Honest(width, ahead, thin) = who {
+        let k = Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead, thin, deep: 9, fee: [1.; 2], trust: 1., pace: Elder::PACE, end: 0., soft: [0.; 2], cap: 0. };
+        e.other = Some((Eye::new(width), k))
+    }
+    let mut race = Race::read(o).unwrap();
+    // The bag follows from the number of locks.
+    race.locks = o.locked as u64;
+    race.plan(&mut e.p, net, Elder::PACE);
+    let roots = e.p.roots.clone();
+    tried.iter().map(|t| match roots.iter().find(|r| (r.cap, r.hand, r.dig) == *t) {
+        Some(r) => (0..worlds).map(|f| e.play_seen(&race, r, net, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25))).collect(),
+        None => vec![vec![[f64::NAN; 3]; locks + 1]; worlds as usize],
+    }).collect()
+}
 /// A check of `headroom` with room that is there for sure: the walk and the word are those of a weaker player, V2 Wide of `worlds` times twelve
 /// futures without a net, and everything after the first lock is unchanged. Emits also the lock V2 Wide with the net would take, which the weaker
 /// player's list may lack: its place in the list (one past the end if absent) and its cost in all futures, empty if it is the walker's own.
@@ -2063,6 +2082,50 @@ impl Elder {
                 return lost(out, paid, self.x.locks);
             }
             out.push(paid + sim.plan(&mut self.p, net, Self::PACE).map_or(20., |x| x.0 as f64));
+            if i == self.x.locks {
+                return out;
+            }
+            if let Some((eye, k)) = &mut self.other {
+                eye.look(net, k, 0, sim.cap, &sim.q, sim.bag, &sim.holes, false);
+                match eye.firsts(sim.bag).first() {
+                    Some(x) if x.0 < 19. => r = x.1,
+                    _ => return lost(out, paid, self.x.locks),
+                }
+                continue;
+            }
+            // A refusal is a mistake in the caller, not a lost game.
+            self.hand.decide(&sim.observe(), None).unwrap();
+            if self.hand.ranked().is_empty() {
+                return lost(out, paid, self.x.locks);
+            }
+            r = sim.result(&self.p.geom, self.hand.ranked()[0])
+        }
+        unreachable!()
+    }
+    /// `play_out` with two ways to price where it stops: by the rows in sight, as `play` does, and with garbage dealt on to nine rows that the look may
+    /// use, so that no plan runs out of rows to dig. Then the rows that were in sight.
+    fn play_seen(&mut self, race: &Race, r: &Root, net: &Net, s: u64) -> Vec<[f64; 3]> {
+        let mut sim = Race { rng: s, hole_rng: Some(!s), ..race.clone() };
+        let mut dice = Race::new(s ^ 0x5851f42d4c957f2d);
+        let (mut r, mut paid) = (*r, 0.);
+        let mut out = vec![];
+        let lost = |mut out: Vec<[f64; 3]>, paid: f64, n: usize| {
+            out.resize(n + 1, [paid + 20., paid + 20., 9.]);
+            out
+        };
+        for i in 0..=self.x.locks {
+            paid += Self::PACE as f64 - r.dig as u8 as f64;
+            let known = sim.holes.len() - r.dig as usize;
+            sim.lock(&r);
+            paid += self.calm.luck(&sim, known, net, &mut dice);
+            if sim.cap >> 60 != 0 && i < self.x.locks {
+                return lost(out, paid, self.x.locks);
+            }
+            let seen = paid + sim.plan(&mut self.p, net, Self::PACE).map_or(20., |x| x.0 as f64);
+            let mut full = sim.clone();
+            full.garbage(9);
+            let full = if sim.holes.len() == 9 { seen } else { paid + full.plan(&mut self.p, net, Self::PACE).map_or(20., |x| x.0 as f64) };
+            out.push([seen, full, sim.holes.len() as f64]);
             if i == self.x.locks {
                 return out;
             }
