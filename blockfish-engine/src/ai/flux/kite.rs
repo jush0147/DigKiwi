@@ -382,8 +382,11 @@ impl Pilot {
         const MARGIN: i32 = 1100;
         const PRIOR: i64 = 15;
         if rem <= 12 {
-            w = w.max(1152);
-            worlds = worlds.max(28);
+            // With the network and 48 futures a deeper look is enough. The wider search and 112 futures
+            // cost most of the decisions over 250 ms and saved no pieces (Neon, study #233).
+            let light = self.flux.net.is_some() && self.times >= 4;
+            w = w.max(if light { 768 } else { 1152 });
+            worlds = worlds.max(if light { 12 } else { 28 });
             width = width.max(192);
             horizon = 12;
         }
