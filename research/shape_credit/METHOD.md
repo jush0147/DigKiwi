@@ -1,0 +1,47 @@
+# Does the shape left by one placement matter when the next three moves look identical?
+
+Astra 1 · [Results and figures](README.md) · [Proof and example](INVARIANT.md) · [Plan](PLAN.md) · [Registered trial](TRIAL.md)
+
+One public placement changes. Unmodified V2 Wide plays every subsequent lock. Out of 64 fresh starts, 31 admitted two matched alternatives. Across **all 64**, the alternative that could repeat a fast three-lock cycle for more possible draws dug 0.531 more lines over the next 12 locks (paired 95% bootstrap interval 0.266 to 0.828). Both alternatives trailed the original Wide on average. No arm reached 165. This is an offline test of a ranking signal. It provides no evidence of record odds or a deployment advantage.
+
+## Run from the repository root
+
+Use this result commit with its Git history including c21080becca86f05332d66d6f4574071e1b45ef2 for prior-panel checks. Tested on Linux x86-64 with Bash, GNU sed, g++ 14.2, Python 3.12.14, NumPy 2.3.5, Node 24.22.3, and Rust 1.100.1 plus Cargo for the second command. Keep assertions enabled. Use clean output paths. The separate Python replay implementation is pinned.
+
+~~~bash
+W=$(mktemp -d)
+git clone https://github.com/jush0147/jstris-replay-reconstructor.git "$W/reconstructor"
+git -C "$W/reconstructor" checkout --detach 35eb0f574f327bdd939210157088e146eb7af25b
+export PYTHONPATH="$W/reconstructor"
+I=research/shape_credit
+bash "$I/reproduce.sh" "$W/audit"
+bash "$I/reproduce.sh" "$W/games" games
+~~~
+
+The default audit consumes the stored tapes and suffixes. It builds the observers, checks the support regression from [#205](https://github.com/jush0147/DigKiwi/issues/205), recomputes the matching and certificates, replays the games, and regenerates the analysis and figures. The second run also generates all Wide games from their seeds, compares the observations and decisions excluding wall time, and executes both interventions again. It uses the same Wide host with the limit extended to 240 locks in a temporary build. The scripts compare decoded archives and deterministic outputs. Expect native build hashes and timings to vary across systems. Both modes were run by the author. No independent team review yet.
+
+## What the selector knows
+
+The [freeze](https://github.com/jush0147/DigKiwi/commit/fe495c6fbe3937b80684b302ea0feb7437bfd806) fixes the control, intervention, sampling and analysis. The [next commit](https://github.com/jush0147/DigKiwi/commit/6e50b665e88d919321307b2cc8e5d7834af8588d) adds only [64 OS-random uint64 seeds and binary hashes](blind/draw.json). Overlap checks cover the inherited registers, the preceding panel and literal seed matches in tracked research text at freeze. They cannot detect every unpublished use of a seed. All games use the same rejection opener, 7-bag and nonrepeating garbage generator. No reroll, screening, Bound or live account. The cap is 240 and failures count as 241.
+
+[offer.py](offer.py) starts with an observation and Wide's proposed placement. Require at least six previous locks, occupied Hold, at least 25 remaining lines and five holes **already visible** below any garbage removed by the placement. [single.cpp](../equal_time/single.cpp) proposes alternative landings of that same piece. Keep the same dig, resulting garbage height and ordinary mass, without increasing the count of empty cells below at least one occupied cell in their column. Reject the original shape. Between alternatives require equal burial, equal populations in each ordinary row and the same bottom ordinary row. They must leave different boards.
+
+After this replacement there are five known sources, the old Next-5, plus X. With Hold occupied, one source is consumed per lock. At t previous locks the player has seen t + 7 source pieces. If t mod 7 is zero, X starts a fresh bag. Otherwise remove the last t mod 7 types from Current followed by Next-5. All remaining types are equally likely. The actual X is revealed immediately **after** the proposed placement. Only then could the first cycle be chosen. All six sources needed for the two cycles are now public. The extra available Hold is tracked separately.
+
+The four digs can expose a fifth hole if the last placement is an ordinary one. That hole can affect support. No later hole can matter. A connected tetromino can enter only the top garbage hole since adjacent holes differ. A dig uses one cell there. New garbage enters below the surviving rows. These facts justify the five-hole input and ordinary mass equation C′ = C + 4t − d − 10r for t locks, d digs and r ordinary clears.
+
+## Search and nonanticipation
+
+[finish.cpp](finish.cpp) enumerates every first cycle with t = 3, d = 2, r = 1. A route identifies the occupied landing at each step, with a representative rotation, and records the dig and clear events. Different key sequences can realize the same route. Per route compute a mask of possible X permitting any second cycle. The first two sources of that cycle are fixed. Only the last source varies. The solver can share a suffix table at an equal board, Hold and garbage height because elapsed locks, holes consumed and next sources are fixed at the cycle boundary.
+
+* Each cycle has one non-dig. Before a required dig, any consecutive bottom rows blocking the hole must be cleared. Reject when the remaining non-dig cannot supply enough cells or horizontal slices. With one preparation left and a blocked bottom row it must fill that row. After both digs, bypass both cuts and allow any grounded non-dig. More than one ordinary clear cannot be undone. Check exact mass and dig count at each boundary. See [cycles.cpp](cycles.cpp) and [the inherited kernel](../stop_search/prove.cpp).
+* The constructive search requires legal inputs under the discrete movement model with at most 40 keys including Hold and hard drop. The relaxed model also grants unit descent and accepts geometrically possible moves when a spawn is obstructed. [twins.py](twins.py) accepts a pair only if both models agree on the complete first-route maps including zero masks. The two models share parts of the implementation. Exactness is conditional on these simulator conventions. An additional [scalar check](art_cycle.cpp) with separately specified shapes tests the union for each X using two movement relaxations.
+* Require equal nonempty sets of first routes. For **each** route the Hi mask contains the Lo mask. The union across routes must be strictly larger for Hi. It is legal to take this union because X is visible before choosing the route. Comparing the two placements uses the full masks, never the realized bit. The tie order is earliest trigger, most extra types, most shared routes, then normalized move strings. The batch observer checks the selected event again in isolation. Neither policy ever plays a forced cycle. Both call Wide immediately after the selected lock. With no pair both reuse Wide throughout.
+
+## Reading the evidence
+
+* [games.csv](blind/games.csv) indexes the numbered Wide tapes in [blind](blind). [tested.gz](blind/tested.gz) stores candidate tables inspected through the trigger. [windows.gz](blind/windows.gz) holds accepted pairs with witnesses. [chosen.gz](blind/chosen.gz) adds the two single-lock key plans. Null means no match. Type bits from least to most significant use IOTSZJL. Move tokens give piece index, rotation, leftmost column and bottom relative to the first ordinary row. A dig has bottom −1. Each five-bit event code is 4 × piece + 2 × dig + ordinary clear, concatenated in chronological order.
+* [keys.gz](blind/keys.gz) stores start, side (0 Hi, 1 Lo), route, X or empty string, then the key arrays for the replacement and one or two cycles. [forks](blind/forks) stores an empty list or a single pair of trigger index and two suffixes. Prepend the Wide prefix up to that index. [Baseline](blind/audit.json) and [fork](blind/fork_audit.json) checks cover all actual inputs. The post-placement observations agree across all three arms outside the ordinary cells at matched decisions.
+* In [paired.csv](blind/paired.csv) the numbered columns count digs **after** the replacement. Local metrics are zero without a match. Key counts cover the suffix starting at the replacement, or the full shared game without a match. The saved and vswide columns are Lo minus Hi and Wide minus Hi in pieces. [shape_test.py](shape_test.py) resamples 64 whole starts 10,000 times with NumPy default_rng(36164) and reports [percentile intervals](blind/stats.json). Only d12 was primary. The [timings](blind/timing.csv) sum CPU microseconds in the lower solver over a menu of n options. They exclude the host and upper checks.
+* [transport.gz](extra/transport.gz) records start, route, the two masks and each board after the replacement and the next three placements. [relaxed.csv](extra/relaxed.csv) compares the two scalar relaxations with the original union. [groups.csv](extra/groups.csv) gives **sums** for overlapping exploratory subsets. These checks, figures and the [case study](extra/landings.txt) were added after seeing results. They did not affect any decisions.
+* [Development](dev) used [the previous 64 starts](../fast_release/blind). To rerun the matched observer there, use `python3 "$I/twins.py" "$W/audit" "$W/dev"`. The earlier four-game exploration with a six-lock commitment uses `python3 "$I/roots3.py" "$W/audit" "$W/pilot.gz" 4`. Neither belongs in the 64-start prospective analysis.

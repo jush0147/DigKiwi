@@ -1,0 +1,15 @@
+{
+ "routes": 177,
+ "trials": {
+  "count": 222,
+  "exact": 87,
+  "free": 88,
+  "sky": 87
+ },
+ "extra_letters_on_lo": {
+  "count": 71,
+  "exact": 0,
+  "free": 1,
+  "sky": 0
+ }
+}

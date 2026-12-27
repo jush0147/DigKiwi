@@ -1,0 +1,8 @@
+group,count,wins12,losses12,wide12,hi12,lo12,d12,d24,saved,vswide,hi_both,lo_both
+all_matches,31,22,3,219,174,140,34,26,43,-69,3,0
+all_vs_none,19,17,0,134,107,77,30,24,29,-20,3,0
+all_vs_none_nonforced,14,13,0,97,79,57,22,19,24,-9,1,0
+partial,12,5,3,85,67,63,4,2,14,-49,0,0
+extra_revealed,25,21,2,176,137,102,35,28,32,-41,3,0
+other_revealed,6,1,1,43,37,38,-1,-2,11,-28,0,0
+neither_repeated,28,19,3,195,157,127,30,26,31,-63,0,0
