@@ -1,0 +1,28 @@
+3206 boards, 784 with one lock only, 0 not judged
+
+judge      other lock       saves, % of the pace    pieces per 100 rows       rows for each change
+p16:4@0      19.4%      -4.03 [-4.76, -3.32]    -7.69 [-9.15, -6.30]     -0.111 [-0.129, -0.094]
+p16:4@2      14.7%      -1.25 [-1.70, -0.81]    -2.33 [-3.17, -1.50]     -0.046 [-0.062, -0.029]
+p16:4@4      15.0%      -0.88 [-1.31, -0.47]    -1.62 [-2.44, -0.86]     -0.031 [-0.047, -0.017]
+p16:4@6      15.3%      -0.83 [-1.23, -0.44]    -1.54 [-2.29, -0.81]     -0.029 [-0.043, -0.015]
+p16:4@8      16.1%      -0.98 [-1.41, -0.55]    -1.81 [-2.62, -1.01]     -0.033 [-0.047, -0.018]
+
+4804 locks measured in full. The spread of the true gap around b x word, in rows (the noise of the futures is taken off)
+ own word 0 to 0.1: 756 locks, noise 0.073, true gap +0.013
+   p16:4@0 b +0.04, spread 0.084, with b = 1 0.260, corr +0.101
+   p16:4@2 b +0.13, spread 0.082, with b = 1 0.177, corr +0.210
+   p16:4@4 b +0.16, spread 0.081, with b = 1 0.168, corr +0.233
+   p16:4@6 b +0.16, spread 0.080, with b = 1 0.172, corr +0.241
+   p16:4@8 b +0.15, spread 0.081, with b = 1 0.175, corr +0.235
+ own word 0.1 to 0.3: 993 locks, noise 0.095, true gap +0.118
+   p16:4@0 b +0.22, spread 0.165, with b = 1 0.302, corr +0.239
+   p16:4@2 b +0.36, spread 0.156, with b = 1 0.227, corr +0.264
+   p16:4@4 b +0.41, spread 0.149, with b = 1 0.210, corr +0.297
+   p16:4@6 b +0.41, spread 0.148, with b = 1 0.208, corr +0.305
+   p16:4@8 b +0.41, spread 0.148, with b = 1 0.212, corr +0.316
+ own word 0.3 to 1.01: 3055 locks, noise 0.107, true gap +0.404
+   p16:4@0 b +0.70, spread 0.251, with b = 1 0.297, corr +0.469
+   p16:4@2 b +0.78, spread 0.184, with b = 1 0.218, corr +0.589
+   p16:4@4 b +0.77, spread 0.168, with b = 1 0.208, corr +0.618
+   p16:4@6 b +0.77, spread 0.166, with b = 1 0.207, corr +0.624
+   p16:4@8 b +0.77, spread 0.170, with b = 1 0.212, corr +0.621

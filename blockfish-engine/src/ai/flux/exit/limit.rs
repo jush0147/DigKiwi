@@ -1812,6 +1812,51 @@ impl Priced {
         }).collect()
     }
 }
+/// A first lock of a lesson: ordinary board, Hold, dig, V2 Wide's word, its mean plan in the futures of `apart`, and what legal play cost.
+pub struct Said {
+    pub cap: u64,
+    pub hand: u8,
+    pub dig: bool,
+    pub said: f64,
+    pub apart: f64,
+    /// By future, then after two, four, .. more locks.
+    pub cost: Vec<Vec<f64>>,
+}
+/// Lessons about seeing ahead: V2 Wide walks an endless race, and every `every` locks the first locks it puts within `gap` rows of its best, `fan` at
+/// most, are priced twice: by its plans in `worlds` futures, each lock by itself, and by cheap legal play in `futures` other ones they share.
+#[allow(clippy::too_many_arguments)]
+pub fn lessons(net: &std::sync::Arc<Net>, seed: u64, every: u64, boards: u64, (gap, fan): (f64, usize), worlds: usize, futures: u64, play: &mut Priced, mut emit: impl FnMut(u64, &[u8], u8, &[u64], Vec<Said>)) {
+    let x = Trial2 { worlds: 4, lean: 1, value: (16, 0), most: 0, locks: 0, fan, gap, trust: 0., sure: 0. };
+    let (mut race, mut e) = (Race::new(seed), Elder::new(net, &x));
+    let (mut t, mut n) = (0, 0);
+    while n < boards {
+        t += 1;
+        if e.root.decide(&race.observe(), None).is_err() || e.root.ranked().is_empty() {
+            race.reset();
+            continue;
+        }
+        let own = race.result(&e.p.geom, e.root.ranked()[0]);
+        if t > 60 && t % every == 0 {
+            let tried = e.tried(net, &race, 0);
+            n += 1;
+            if tried.len() > 1 {
+                let salt = (seed ^ t << 40).wrapping_mul(0xd1342543de82ef95);
+                let key: Vec<(u64, u8, bool)> = tried.iter().map(|x| (x.0.cap, x.0.hand, x.0.dig)).collect();
+                let plans = e.root.pilot().unwrap().apart(race.cap, &race.q, race.bag, &race.holes, &key, worlds, !salt);
+                let out = tried.iter().zip(plans).map(|((r, said, _), p)| Said {
+                    cap: r.cap,
+                    hand: r.hand,
+                    dig: r.dig,
+                    said: *said,
+                    apart: p.iter().map(|x| x.as_ref().map_or(20., |x| x.cost as f64 / 1000.)).sum::<f64>() / worlds as f64,
+                    cost: (0..futures).map(|f| play.cost(net, &race, r, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25)).into_iter().skip(2).step_by(2).collect()).collect(),
+                }).collect();
+                emit(t, &race.q, race.bag, &race.holes, out)
+            }
+        }
+        race.lock(&own)
+    }
+}
 /// A check of `headroom` with room that is there for sure: the walk and the word are those of a weaker player, V2 Wide of `worlds` times twelve
 /// futures without a net, and everything after the first lock is unchanged. Emits also the lock V2 Wide with the net would take, which the weaker
 /// player's list may lack: its place in the list (one past the end if absent) and its cost in all futures, empty if it is the walker's own.
