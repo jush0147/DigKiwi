@@ -2040,6 +2040,90 @@ pub fn fixed_race(net: &std::sync::Arc<Net>, quick: Option<&crate::ai::Quick>, f
     }
     emit(out)
 }
+/// How a player tries locks out before it chooses: V2 Wide of twelve futures plays on for four locks in `step` more shared futures at a time, `most` at
+/// the utmost, and a lock goes once another is ahead of it by `sure` errors.
+#[derive(Clone, Copy)]
+pub struct Slow {
+    pub most: usize,
+    pub step: usize,
+    pub sure: f64,
+}
+impl Slow {
+    /// By how far V2 Wide's word puts a lock behind its best (under 0.1, under 0.4, up to 1 row): the usual true gap (slope, offset) and its spread, the usual
+    /// gap after four locks played on, how the two go together, the spread of the latter, and the noise of one future. From `research/headroom/slow4.py`.
+    const PRIOR: [[f64; 8]; 3] = [
+        [0.3013, 0.0016, 0.0070, 0.3881, 0.0048, 0.0072, 0.0085, 0.1388],
+        [0.7060, -0.0200, 0.0181, 0.7863, -0.0418, 0.0166, 0.0188, 0.2524],
+        [0.7421, -0.0455, 0.0206, 0.8343, -0.0727, 0.0233, 0.0287, 0.3205],
+    ];
+    /// The likely gap of a lock and its error, after the futures whose gaps to V2 Wide's own lock are `d`.
+    fn gap(said: f64, d: &[f64]) -> (f64, f64) {
+        let [a, o, t, a4, o4, c, v, one] = Self::PRIOR[(said >= 0.1) as usize + (said >= 0.4) as usize];
+        let (n, line) = (d.len() as f64, a * said + o);
+        if d.is_empty() {
+            return (line, t.sqrt());
+        }
+        // The noise of one future counts as six futures already seen.
+        let m = d.iter().sum::<f64>() / n;
+        let noise = (6. * one + d.iter().map(|x| (x - m).powi(2)).sum::<f64>()) / (5. + n) / n;
+        (line + c / (v + noise) * (m - a4 * said - o4), (t - c * c / (v + noise)).max(1e-6).sqrt())
+    }
+}
+/// Players in an endless race: `slow` None plays V2 Wide's own locks, otherwise it tries locks out first. The same report as
+/// `fixed_race` for every ten locks after the warm-up, and the plays so far.
+pub fn slow_race(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, slow: Option<Slow>, seed: u64, locks: usize, mut emit: impl FnMut([f64; 4], u64)) {
+    let mut e = Elder::new(net, &Trial2 { worlds: 4, lean: 1, value: (64, 32), most: 0, locks: 4, fan: 6, gap: 1., trust: 0., sure: 0. });
+    e.hurry(quick);
+    let (mut race, mut dice) = (Race::new(seed), Race::new(seed ^ 0x5851f42d4c957f2d));
+    let mut out = [0.; 4];
+    for t in 0..60 + locks {
+        if t >= 60 && t % 10 == 0 {
+            if t > 60 {
+                emit(out, e.count[0])
+            }
+            out = [0.; 4]
+        }
+        if e.root.decide(&race.observe(), None).is_err() || e.root.ranked().is_empty() {
+            race.reset();
+            out[3] += 1.;
+            continue;
+        }
+        let mut r = race.result(&e.p.geom, e.root.ranked()[0]);
+        // The warm-up is V2 Wide's own.
+        if let Some(slow) = slow.filter(|_| t >= 60) {
+            let tried = e.tried(net, &race, 0);
+            // The futures imagined have nothing to do with the dice of the race.
+            let salt = race.cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (seed << 32 ^ t as u64).wrapping_mul(0xd1342543de82ef95) ^ 0x6a09e667f3bcc909;
+            let i = e.sift(net, &race, &tried, &slow, salt);
+            if i > 0 {
+                r = tried[i].0;
+                out[2] += 1.
+            }
+        }
+        let known = race.holes.len() - r.dig as usize;
+        race.lock(&r);
+        out[0] += r.dig as u8 as f64;
+        if race.cap >> 60 == 0 {
+            out[1] += e.calm.luck(&race, known, net, &mut dice)
+        }
+    }
+    emit(out, e.count[0])
+}
+/// The choice of a slow player on a measured board (see `headroom_boards`): its place in the list and the plays it took.
+pub fn slow_choice(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, slow: &Slow, boards: &mut dyn Iterator<Item = (crate::decision::Observation, Vec<(u64, u8, bool, f64)>)>, mut emit: impl FnMut(usize, u64)) {
+    let mut e = Elder::new(net, &Trial2 { worlds: 4, lean: 1, value: (64, 32), most: 0, locks: 4, fan: 6, gap: 1., trust: 0., sure: 0. });
+    e.hurry(quick);
+    for (n, (o, list)) in boards.enumerate() {
+        let mut race = Race::read(&o).unwrap();
+        race.locks = o.locked as u64;
+        race.plan(&mut e.p, net, Elder::PACE);
+        let roots = e.p.roots.clone();
+        let tried: Vec<(Root, f64, Vec<f64>)> = list.iter().map(|t| (*roots.iter().find(|r| (r.cap, r.hand, r.dig) == (t.0, t.1, t.2)).unwrap(), t.3, vec![])).collect();
+        let before = e.count[0];
+        let i = if tried.len() > 1 { e.sift(net, &race, &tried, slow, 0x6a09e667f3bcc909 ^ (n as u64) << 32) } else { 0 };
+        emit(i, e.count[0] - before)
+    }
+}
 /// Who plays on after a first lock: V2 Wide of twelve futures a unit, or the honest search of `honest_words`.
 #[derive(Clone, Copy)]
 pub enum Follower {
@@ -2393,6 +2477,35 @@ impl Elder {
             }
         }
         left
+    }
+    /// Which of `tried` a slow player takes. All locks share the futures, and V2 Wide's own is played in every one of them.
+    fn sift(&mut self, net: &Net, race: &Race, tried: &[(Root, f64, Vec<f64>)], x: &Slow, salt: u64) -> usize {
+        let mut gaps = vec![vec![]; tried.len()];
+        let mut now: Vec<(f64, f64)> = tried.iter().enumerate().map(|(i, y)| if i == 0 { (0., 0.) } else { Slow::gap(y.1, &[]) }).collect();
+        let mut live: Vec<usize> = (1..tried.len()).collect();
+        let mut f = 0;
+        while !live.is_empty() && f < x.most as u64 {
+            for _ in 0..x.step {
+                let s = !(salt ^ f).wrapping_mul(0x9fb21c651e98df25);
+                let own = self.play(race, &tried[0].0, net, s);
+                for &i in &live {
+                    let c = self.play(race, &tried[i].0, net, s);
+                    gaps[i].push(c - own)
+                }
+                self.count[0] += 1 + live.len() as u64;
+                f += 1
+            }
+            for &i in &live {
+                now[i] = Slow::gap(tried[i].1, &gaps[i])
+            }
+            let best = live.iter().copied().chain(Some(0)).min_by(|&a, &b| now[a].0.total_cmp(&now[b].0)).unwrap();
+            let far = |i: usize| now[i].0 - now[best].0 > x.sure * now[i].1.hypot(now[best].1);
+            live.retain(|&i| i == best || !far(i));
+            if best > 0 && live.len() == 1 && far(0) {
+                break;
+            }
+        }
+        live.into_iter().chain(Some(0)).min_by(|&a, &b| now[a].0.total_cmp(&now[b].0)).unwrap()
     }
     /// The first lock in a real game, from what a player may see: the futures are numbered by the board and the queue. None leaves the
     /// lock to V2 Wide, as when the board does not fit six rows.

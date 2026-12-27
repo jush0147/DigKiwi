@@ -1,0 +1,15 @@
+1987580 lessons from 80 walks, spread 0.346 rows
+  held-out error: nothing 0.11891, ridge 0.11693
+    net 256: held-out error 0.11516 at epoch 4 of 20, without it 0.11693
+    net 256: held-out error 0.11555 at epoch 4 of 20, without it 0.11745
+    net 256: held-out error 0.11658 at epoch 6 of 20, without it 0.11856
+ridge                both sets    another lock on  8.5% of 5209 boards, saves +0.02% [-0.14, +0.18] of the pace
+ridge                main set     another lock on  8.0% of 3206 boards, saves +0.15% [+0.01, +0.30] of the pace
+ridge                other walks  another lock on  9.2% of 2003 boards, saves -0.18% [-0.53, +0.13] of the pace
+MAIN: small network  both sets    another lock on  8.9% of 5209 boards, saves +0.01% [-0.16, +0.17] of the pace
+MAIN: small network  main set     another lock on  8.5% of 3206 boards, saves +0.06% [-0.15, +0.26] of the pace
+MAIN: small network  other walks  another lock on  9.4% of 2003 boards, saves -0.07% [-0.38, +0.20] of the pace
+
+real	15m7.904s
+user	51m35.605s
+sys	0m36.776s

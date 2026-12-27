@@ -407,6 +407,10 @@ name = "headroom_race"
 required-features = ["exit-study"]
 
 [[example]]
+name = "slow_race"
+required-features = ["exit-study"]
+
+[[example]]
 name = "headroom_fix"
 required-features = ["exit-study"]
 
