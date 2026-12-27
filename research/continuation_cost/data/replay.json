@@ -1,0 +1,23 @@
+{
+ "stored": {
+  "baseline": 11864,
+  "locks": 32284,
+  "combinedKeys": 203581,
+  "shifts": [],
+  "second_locks": 32284
+ },
+ "ranked": {
+  "baseline": 11864,
+  "locks": 16142,
+  "combinedKeys": 129368,
+  "shifts": [],
+  "second_locks": 16142
+ },
+ "other": {
+  "baseline": 11864,
+  "locks": 23156,
+  "combinedKeys": 162636,
+  "shifts": [],
+  "second_locks": 23156
+ }
+}
