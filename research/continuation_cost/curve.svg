@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="DejaVu Sans, sans-serif">
+<rect width="960" height="560" fill="#fff"/>
+<text x="36" y="43" fill="#24364a" font-size="26" text-anchor="start" font-weight="700">What happens after repairing a deadline?</text>
+<text x="37" y="72" fill="#24364a" font-size="17" text-anchor="start" >Mean extra garbage lines cleared relative to Wide  ·  64 fresh starts</text>
+<path d="M100,119 L763,119" stroke="#dfe6ed" stroke-width="1"/>
+<text x="80" y="124" fill="#24364a" font-size="15" text-anchor="end" >+1.0</text>
+<path d="M100,171.5 L763,171.5" stroke="#dfe6ed" stroke-width="1"/>
+<text x="80" y="176.5" fill="#24364a" font-size="15" text-anchor="end" >+0.5</text>
+<path d="M100,224 L763,224" stroke="#70859b" stroke-width="2"/>
+<text x="80" y="229" fill="#24364a" font-size="15" text-anchor="end" >0</text>
+<path d="M100,276.5 L763,276.5" stroke="#dfe6ed" stroke-width="1"/>
+<text x="80" y="281.5" fill="#24364a" font-size="15" text-anchor="end" >-0.5</text>
+<path d="M100,329 L763,329" stroke="#dfe6ed" stroke-width="1"/>
+<text x="80" y="334" fill="#24364a" font-size="15" text-anchor="end" >-1.0</text>
+<path d="M100,381.5 L763,381.5" stroke="#dfe6ed" stroke-width="1"/>
+<text x="80" y="386.5" fill="#24364a" font-size="15" text-anchor="end" >-1.5</text>
+<path d="M100,434 L763,434" stroke="#dfe6ed" stroke-width="1"/>
+<text x="80" y="439" fill="#24364a" font-size="15" text-anchor="end" >-2.0</text>
+<text x="100" y="463" fill="#24364a" font-size="15" text-anchor="middle" >1</text>
+<text x="151" y="463" fill="#24364a" font-size="15" text-anchor="middle" >2</text>
+<text x="202" y="463" fill="#24364a" font-size="15" text-anchor="middle" >3</text>
+<text x="253" y="463" fill="#24364a" font-size="15" text-anchor="middle" >4</text>
+<text x="304" y="463" fill="#24364a" font-size="15" text-anchor="middle" >5</text>
+<text x="355" y="463" fill="#24364a" font-size="15" text-anchor="middle" >6</text>
+<text x="406" y="463" fill="#24364a" font-size="15" text-anchor="middle" >7</text>
+<text x="457" y="463" fill="#24364a" font-size="15" text-anchor="middle" >8</text>
+<text x="508" y="463" fill="#24364a" font-size="15" text-anchor="middle" >9</text>
+<text x="559" y="463" fill="#24364a" font-size="15" text-anchor="middle" >10</text>
+<text x="610" y="463" fill="#24364a" font-size="15" text-anchor="middle" >11</text>
+<text x="661" y="463" fill="#24364a" font-size="15" text-anchor="middle" >12</text>
+<text x="712" y="463" fill="#24364a" font-size="15" text-anchor="middle" >13</text>
+<text x="763" y="463" fill="#24364a" font-size="15" text-anchor="middle" >14</text>
+<text x="433" y="491" fill="#24364a" font-size="16" text-anchor="middle" font-weight="600">Locks since the intervention</text>
+<polyline points="100,176.42 151,166.58 202,150.17 253,141.97 304,145.25 355,163.3 406,215.8 457,261.73 508,301.11 559,335.56 610,368.38 661,394.62 712,404.47 763,415.95" fill="none" stroke="#9c3c32" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="355" cy="163.3" r="5" fill="#9c3c32" stroke="white" stroke-width="1.5"/>
+<circle cx="559" cy="335.56" r="5" fill="#9c3c32" stroke="white" stroke-width="1.5"/>
+<circle cx="763" cy="415.95" r="5" fill="#9c3c32" stroke="white" stroke-width="1.5"/>
+<text x="778" y="431.95" fill="#9c3c32" font-size="15" text-anchor="start" font-weight="700">First path  -1.83</text>
+<polyline points="100,176.42 151,168.22 202,150.17 253,145.25 304,146.89 355,171.5 406,214.16 457,253.53 508,287.98 559,319.16 610,350.33 661,374.94 712,391.34 763,402.83" fill="none" stroke="#5842aa" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="355" cy="171.5" r="5" fill="#5842aa" stroke="white" stroke-width="1.5"/>
+<circle cx="559" cy="319.16" r="5" fill="#5842aa" stroke="white" stroke-width="1.5"/>
+<circle cx="763" cy="402.83" r="5" fill="#5842aa" stroke="white" stroke-width="1.5"/>
+<text x="778" y="397.83" fill="#5842aa" font-size="15" text-anchor="start" font-weight="700">Fitted exit  -1.70</text>
+<polyline points="100,171.5 151,161.66 202,146.89 253,140.33 304,140.33 355,151.81 406,194.47 457,230.56 508,260.09 559,289.62 610,304.39 661,319.16 712,312.59 763,320.8" fill="none" stroke="#00695d" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="355" cy="151.81" r="5" fill="#00695d" stroke="white" stroke-width="1.5"/>
+<circle cx="559" cy="289.62" r="5" fill="#00695d" stroke="white" stroke-width="1.5"/>
+<circle cx="763" cy="320.8" r="5" fill="#00695d" stroke="white" stroke-width="1.5"/>
+<text x="778" y="323.8" fill="#00695d" font-size="15" text-anchor="start" font-weight="700">Hindsight  -0.92</text>
+<text x="36" y="535" fill="#485c71" font-size="15" text-anchor="start" >Hindsight takes the best exit separately at each lock. It cannot be played as one policy.</text>
+</svg>

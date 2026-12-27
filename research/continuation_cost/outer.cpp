@@ -6,6 +6,7 @@ bool brute(const Rows& a,char held,int t,int d){
     ++work;
     if(d<due[t])return false;
     if(d==goal)return true;
+    for(int j=t+1;j<=7;j++)if(d+j-t<due[j])return false;
     assert(t<7&&d<goal);
     char src=sources[t];
     int h=holes[d]-'0';

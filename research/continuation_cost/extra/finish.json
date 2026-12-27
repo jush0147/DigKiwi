@@ -1,0 +1,62 @@
+{
+ "wide": {
+  "n": 64,
+  "total": 0,
+  "mean": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "mean_pieces": 184.828125,
+  "best": 173,
+  "wins": 0,
+  "losses": 0,
+  "hits175": 1,
+  "failures": 0
+ },
+ "first": {
+  "n": 64,
+  "total": 222,
+  "mean": 3.46875,
+  "ci": [
+   1.78125,
+   5.062890624999994
+  ],
+  "mean_pieces": 188.296875,
+  "best": 173,
+  "wins": 16,
+  "losses": 44,
+  "hits175": 1,
+  "failures": 0
+ },
+ "rank": {
+  "n": 64,
+  "total": 189,
+  "mean": 2.953125,
+  "ci": [
+   1.28125,
+   4.562890624999994
+  ],
+  "mean_pieces": 187.78125,
+  "best": 177,
+  "wins": 17,
+  "losses": 40,
+  "hits175": 0,
+  "failures": 0
+ },
+ "hindsight": {
+  "n": 64,
+  "total": 165,
+  "mean": 2.578125,
+  "ci": [
+   0.953125,
+   4.140625
+  ],
+  "mean_pieces": 187.40625,
+  "best": 173,
+  "wins": 20,
+  "losses": 38,
+  "hits175": 1,
+  "failures": 0
+ }
+}
