@@ -1,0 +1,7 @@
+commit 10f06f5a3bcb53194341298b980e4145543482dc
+build cargo build --locked --release -p blockfish --features exit-study --example headroom_priced
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((4 + k)) 'NR % 56 == k' boards.tsv > in-$k.tsv; timeout 4500 $BIN/headroom_priced small.bin+dense.bin 48 16:1:8:8:2:0 < in-$k.tsv > a-$k.tsv 2> /dev/null; timeout 5400 $BIN/headroom_priced small.bin+dense.bin 24 16:4:8:8:2:0 < in-$k.tsv > b-$k.tsv 2> /dev/null; true) & done; wait; cat a-*.tsv | gzip -9 > "$OUT/one.tsv.gz"; cat b-*.tsv | gzip -9 > "$OUT/four.tsv.gz"; zcat "$OUT/one.tsv.gz" | wc -l; zcat "$OUT/four.tsv.gz" | wc -l
+seconds 3126
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
