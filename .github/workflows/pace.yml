@@ -1,0 +1,32 @@
+# Offline: the pace of the console on real Windows timers, before and after the change on this branch.
+name: Pace
+on:
+  push:
+    branches: ['research/opus/console-pace']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Keep the game site out of reach
+        shell: pwsh
+        run: Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" "`n127.0.0.1 jstris.jezevec10.com"
+      - run: cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play --bin digkiwi-decide
+      - run: npm --prefix deploy ci --ignore-scripts --no-audit --no-fund
+      - name: Old and new pace in turn
+        shell: bash
+        run: |
+          cp -r deploy old
+          git show aa5d0274418f78776b827754af707f13d8f6adf7:deploy/controller.mjs > old/controller.mjs
+          git show aa5d0274418f78776b827754af707f13d8f6adf7:deploy/keyboard.mjs > old/keyboard.mjs
+          for turn in 1 2 3; do for player in kite wide; do for version in old deploy; do
+            echo "$version $player"; node $version/speed-check.mjs 4 $player --prefix || true
+          done; done; done
