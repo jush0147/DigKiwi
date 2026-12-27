@@ -1,0 +1,20 @@
+first: 3206 boards on 80 walks, 1091 with a lead below 0.2 rows, 732 below 0.1, 143 changes
+second: 2003 boards on 48 walks, 708 with a lead below 0.2 rows, 480 below 0.1, 88 changes
+both sets (main)                   -0.04% [-0.19, +0.10]   -0.08 pieces per 100 rows
+   229 changes graded (4.4% of the boards), 2 with a lock that was not measured; each saves -0.0054 rows, sd 0.142, better in 51%
+first set                          -0.02% [-0.18, +0.15]   -0.03 pieces per 100 rows
+   143 changes graded (4.5% of the boards), 0 with a lock that was not measured; each saves -0.0020 rows, sd 0.141, better in 51%
+second set                         -0.09% [-0.38, +0.18]   -0.16 pieces per 100 rows
+   86 changes graded (4.3% of the boards), 2 with a lock that was not measured; each saves -0.0111 rows, sd 0.143, better in 51%
+
+1208 close pairs graded: second lock costs +0.0242 rows more on average; rollouts and measured gap correlate +0.110 [+0.029, +0.201]
+lead (thousandths) and measured gap correlate +0.189
+always the second lock                                                -1.05% [-1.35, -0.74]   -1.94 pieces per 100 rows
+other thresholds, described only
+  dug 0.00 more, 334 changes       -0.18% [-0.35, +0.00]   -0.32 pieces per 100 rows
+  dug 0.05 more, 308 changes       -0.16% [-0.34, +0.02]   -0.29 pieces per 100 rows
+  dug 0.10 more, 248 changes       -0.04% [-0.20, +0.11]   -0.08 pieces per 100 rows
+  dug 0.20 more, 189 changes       -0.03% [-0.18, +0.11]   -0.05 pieces per 100 rows
+  dug 0.25 more, 166 changes       -0.02% [-0.16, +0.11]   -0.04 pieces per 100 rows
+  dug 0.30 more, 152 changes       +0.01% [-0.12, +0.14]   +0.02 pieces per 100 rows
+  dug 0.40 more, 117 changes       +0.05% [-0.06, +0.16]   +0.10 pieces per 100 rows
