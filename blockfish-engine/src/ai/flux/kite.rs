@@ -382,10 +382,18 @@ impl Pilot {
         const MARGIN: i32 = 1100;
         const PRIOR: i64 = 15;
         if rem <= 12 {
-            w = w.max(1152);
+            let eg_w: usize = std::env::var("KITE_EG_W")
+                .ok()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(1152);
+            let eg_h: usize = std::env::var("KITE_EG_HORIZON")
+                .ok()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(12);
+            w = w.max(eg_w);
             worlds = worlds.max(28);
             width = width.max(192);
-            horizon = 12;
+            horizon = eg_h;
         }
         #[cfg(feature = "slack-study")]
         match self.study.map(|strategy| {
@@ -433,6 +441,13 @@ impl Pilot {
             _ => (),
         }
         worlds *= self.times;
+        if rem <= 12 {
+            if let Ok(v) = std::env::var("KITE_EG_WORLDS") {
+                if let Ok(ew) = v.parse::<usize>() {
+                    worlds = ew.max(1);
+                }
+            }
+        }
         let target = left <= horizon && rem <= left;
         if target {
             horizon = left
@@ -687,6 +702,55 @@ impl Pilot {
                 }
                 if votes.iter().any(|&n| n >= 9) {
                     start = worlds
+                }
+            }
+            if rem <= 12 && start == 0 {
+                let adapt_first: usize = std::env::var("KITE_EG_ADAPT_FIRST")
+                    .ok()
+                    .and_then(|v| v.parse().ok())
+                    .unwrap_or(0);
+                let adapt_gap: i64 = std::env::var("KITE_EG_ADAPT_GAP")
+                    .ok()
+                    .and_then(|v| v.parse().ok())
+                    .unwrap_or(150);
+                if adapt_first > 0 && adapt_first < worlds {
+                    start = adapt_first;
+                    outcomes = spread(&mut self.work, &mut self.crew, &dealt[..start], search);
+                    // Compute deterministic regret sum per root over first `start` worlds
+                    let mut p_scores = [0i64; 128];
+                    let mut seen_any = 0u128;
+                    for (top, moves) in &outcomes {
+                        let mut seen = 0u128;
+                        for &(cost, roots) in moves {
+                            let credit = MARGIN - (cost - top);
+                            let mut fresh = roots & !seen;
+                            while fresh != 0 {
+                                let idx = fresh.trailing_zeros() as usize;
+                                fresh &= fresh - 1;
+                                p_scores[idx] += i64::from(credit);
+                            }
+                            seen |= roots;
+                        }
+                        seen_any |= seen;
+                    }
+                    let mut best1 = -1i64;
+                    let mut best2 = -1i64;
+                    let mut m = seen_any;
+                    while m != 0 {
+                        let idx = m.trailing_zeros() as usize;
+                        m &= m - 1;
+                        let sc = p_scores[idx];
+                        if sc > best1 {
+                            best2 = best1;
+                            best1 = sc;
+                        } else if sc > best2 {
+                            best2 = sc;
+                        }
+                    }
+                    // Early-stop if only 1 contending root OR mean regret gap >= adapt_gap milli-rows
+                    if best2 < 0 || (best1 - best2) >= adapt_gap * (start as i64) {
+                        start = worlds;
+                    }
                 }
             }
             outcomes.extend(spread(&mut self.work, &mut self.crew, &dealt[start..], search));
