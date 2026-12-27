@@ -1740,6 +1740,27 @@ pub fn headroom_check(net: &std::sync::Arc<Net>, x: &Trial2, worlds: usize, seed
         race.lock(&own)
     }
 }
+/// The boards of `headroom_check` again, without playing anything out, as `headroom_boards` gives those of `headroom`.
+pub fn headroom_check_boards(net: &std::sync::Arc<Net>, x: &Trial2, worlds: usize, seed: u64, every: u64, boards: u64, mut emit: impl FnMut(u64, crate::decision::Observation, Vec<(u64, u8, bool, f64)>)) {
+    let (mut race, mut e) = (Race::new(seed), Elder::new(net, &Trial2 { most: 0, ..*x }));
+    let mut weak = crate::decision::Engine::new(crate::decision::Strategy::WideV2).unwrap();
+    weak.set_knobs(crate::ai::kite::Knobs { worlds, refine: 0, ..Default::default() });
+    e.root = weak;
+    let (mut t, mut n) = (0, 0);
+    while n < boards {
+        t += 1;
+        if e.root.decide(&race.observe(), None).is_err() || e.root.ranked().is_empty() {
+            race.reset();
+            continue;
+        }
+        let own = race.result(&e.p.geom, e.root.ranked()[0]);
+        if t > 60 && t % every == 0 {
+            emit(t, race.observe(), e.tried(net, &race, 0).into_iter().map(|x| (x.0.cap, x.0.hand as u8, x.0.dig, x.1)).collect());
+            n += 1
+        }
+        race.lock(&own)
+    }
+}
 impl Elder {
     const PACE: f32 = 0.535;
     pub fn new(net: &std::sync::Arc<Net>, x: &Trial2) -> Self {
