@@ -299,3 +299,7 @@ required-features = ["convert-study", "block-stacker"]
 [[example]]
 name = "oncr_blind_bench"
 required-features = ["convert-study", "block-stacker"]
+
+[[example]]
+name = "oncr_boards"
+required-features = ["convert-study", "block-stacker"]

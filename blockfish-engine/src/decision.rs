@@ -365,6 +365,9 @@ impl Engine {
     pub fn last_close(&self) -> Option<crate::ai::rollout::CloseDecision> {
         self.pilot.as_ref()?.last_close
     }
+    pub fn last_dd(&self) -> f64 {
+        self.pilot.as_ref().map_or(f64::NAN, |p| p.last_dd)
+    }
     pub fn oncr_stats(&self) -> (u32, u32) {
         self.pilot
             .as_ref()

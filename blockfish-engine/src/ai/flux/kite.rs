@@ -250,6 +250,8 @@ pub struct Pilot {
     #[cfg(feature = "pivotal-audit")]
     pub(crate) alternative: Option<Vec<Input>>,
     pub last_close: Option<super::rollout::CloseDecision>,
+    /// What the rollouts of the last close decision said, NAN if there were none.
+    pub last_dd: f64,
     oncr_scratches: Vec<super::rollout::RolloutScratch>,
     pub oncr_triggers: u32,
     pub oncr_flips: u32,
@@ -268,6 +270,7 @@ impl Pilot {
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
             last_close: None,
+            last_dd: f64::NAN,
             oncr_scratches: vec![super::rollout::RolloutScratch::new()],
             oncr_triggers: 0,
             oncr_flips: 0,
@@ -767,6 +770,7 @@ impl Pilot {
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
         self.last_close = None;
+        self.last_dd = f64::NAN;
         if rem > 18 && samples > 0 && order.len() >= 2 && !has_success {
             let denom = (samples * (100 + PRIOR) + 1) as f64;
             let mut top2: Vec<(i64, usize, usize)> = Vec::with_capacity(2);
@@ -830,6 +834,7 @@ impl Pilot {
                                 4,
                                 32,
                             );
+                            self.last_dd = dd_diff as f64;
                             if dd_diff > 0.15 {
                                 self.oncr_flips += 1;
                                 order.swap(top2[0].2, top2[1].2);
