@@ -209,6 +209,26 @@ try {
     }
     const hd = log.filter((e) => e.event === 'input' && e.key === 'HD')
     const gaps = hd.slice(1).map((e, i) => e.at - hd[i].at)
+    if (process.argv.includes('--parts')) {
+      // Where the time of every piece goes.
+      const parts = []
+      let last
+      for (const [i, h] of hd.entries()) {
+        const turn = log.filter((e) => e.turn === h.turn && e.event === 'input')
+        const spawnAt = log.find((e) => e.event === 'request' && e.observation?.locked === h.turn)
+        const think = log.find((e) => e.event === 'decision' && e.turn === h.turn)
+        if (last) parts.push({ gap: h.at - last, keys: turn.length, first: turn[0].at - last, think: think.decision_ms, moving: h.at - turn[0].at })
+        last = h.at
+      }
+      const mean = (v) => +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(1)
+      const by = {}
+      for (const p of parts) (by[Math.min(p.keys, 9)] ??= []).push(p)
+      for (const [k, v] of Object.entries(by)) console.log('keys', k, 'pieces', v.length, 'gap', mean(v.map((p) => p.gap)), 'first key after', mean(v.map((p) => p.first)), 'thinking', mean(v.map((p) => p.think)), 'over 252 ms', v.filter((p) => p.gap > 252).length)
+      const acks = {}
+      let key
+      for (const e of log) { if (e.event === 'input') key = e.key; if (e.event === 'key_ack') (acks[key] ??= []).push(e.elapsed_ms) }
+      console.log(Object.entries(acks).map(([k, v]) => k + ' ' + mean(v) + ' x' + v.length).join(', '))
+    }
     assert.equal(res.keys, prefix || paired ? commands.length : 729)
     assert.equal(hd.length, n)
     assert.equal(res.status, prefix ? 'prefix' : 'finish')
