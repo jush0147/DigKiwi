@@ -1,0 +1,7 @@
+learned from 2422 boards of 80 walks
+  on the same boards, walks left out in turn another lock on  8.2% of the boards, saves +0.31% [+0.14, +0.48] of the pace against the lock that a192 likes best
+graded on 1528 boards of 48 other walks
+  MAIN: the correction, new walks            another lock on  8.8% of the boards, saves +0.19% [-0.19, +0.54] of the pace against the lock that a192 likes best
+  half a192, half honest word                another lock on  2.6% of the boards, saves +0.02% [-0.20, +0.22] of the pace against the lock that a192 likes best
+  honest word alone                          another lock on  8.9% of the boards, saves -0.23% [-0.74, +0.21] of the pace against the lock that a192 likes best
+  the correction without the honest word     another lock on  7.6% of the boards, saves -0.13% [-0.45, +0.14] of the pace against the lock that a192 likes best
