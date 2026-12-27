@@ -1,12 +1,16 @@
 //! final_cut NET CUT.. < lines of `headroom_boards`     V2 Wide 48 Net's word about the measured first locks when only the best CUT last boards of every
-//! future see the large network (Neon's #245; 64 in the shipped player). One line a board: seed, lock, `fCUT=word,word,..` and `tCUT=milliseconds`.
+//! future see the large network (Neon's #245; 64 in the shipped player). CUT may be W:T:END:CUT, beams W wide before the reveal and from T to END after it (#246). One line a board: seed, lock, `fCUT=word,word,..` and `tCUT=milliseconds`.
 use blockfish::ai::{exit::{limit::Words, Net}, kite::Knobs, Quick};
 use std::{io::BufRead, sync::Arc, time::Instant};
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let quick = Quick::new(&a[0]).expect("not the shipped networks");
-    let set: Vec<Knobs> = a[1..].iter().map(|x| Knobs { worlds: 4, refine: x.parse().unwrap(), ..Default::default() }).collect();
+    let set: Vec<Knobs> = a[1..].iter().map(|x| {
+        let v: Vec<usize> = x.split(':').map(|x| x.parse().unwrap()).collect();
+        let (narrow, funnel) = if v.len() > 1 { ((v[0], v[1]), v[2]) } else { ((0, 0), 0) };
+        Knobs { worlds: 4, refine: v[v.len() - 1], narrow, funnel, ..Default::default() }
+    }).collect();
     let mut w = Words::new(&Arc::new(Net::open(&a[0])), &set);
     w.hurry(&quick, &set);
     for l in std::io::stdin().lock().lines().map(|x| x.unwrap()) {

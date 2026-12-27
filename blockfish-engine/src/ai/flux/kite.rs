@@ -223,6 +223,8 @@ pub struct Knobs {
     pub refine: usize,
     /// Beams of just this width before and after the reveal while more than twelve rows remain. Zeros keep the usual ones.
     pub narrow: (usize, usize),
+    /// Let the beam of each future narrow evenly to this width at its last lock while more than twelve rows remain (Neon's funnel, #246). Zero: no.
+    pub funnel: usize,
     /// The end of the game as the shipped V2 Wide 48 Net has searched it since #233: 48 futures and beams of 768 in the last twelve rows.
     pub light: bool,
 }
@@ -230,7 +232,7 @@ pub struct Knobs {
 impl Default for Knobs {
     fn default() -> Self {
         let get = |name| std::env::var(name).ok().and_then(|x: String| x.parse::<usize>().ok());
-        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, narrow: (0, 0), light: false }
+        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, narrow: (0, 0), funnel: 0, light: false }
     }
 }
 
@@ -629,7 +631,11 @@ impl Pilot {
                 }
                 layer.clear();
                 layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
+                #[cfg(feature = "exit-study")]
+                let funnel = if rem > 12 { self.knobs.funnel } else { 0 };
                 for depth in shared + 1..=horizon {
+                    #[cfg(feature = "exit-study")]
+                    let width = if funnel == 0 { width } else { width - (width - funnel) * (depth - shared - 1) / (horizon - shared - 1).max(1) };
                     self.work.layer(
                         &self.flux,
                         &layer,

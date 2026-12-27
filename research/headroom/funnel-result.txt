@@ -1,0 +1,6 @@
+2422 boards with a choice; percentages over all boards, those with one lock only included
+  64 last boards: another lock on 0 boards (0.00%), saves +0.000% [+0.000, +0.000] of the pace; time +0.0% (median of the ratios)
+768:256:48:24 last boards: another lock on 28 boards (0.87%), saves -0.068% [-0.151, +0.008] of the pace; time -31.4% (median of the ratios)
+768:192:48:24 last boards: another lock on 42 boards (1.31%), saves +0.001% [-0.108, +0.112] of the pace; time -42.5% (median of the ratios)
+768:128:48:24 last boards: another lock on 63 boards (1.97%), saves -0.081% [-0.228, +0.069] of the pace; time -54.0% (median of the ratios)
+256:96:24:16 last boards: another lock on 121 boards (3.77%), saves -0.382% [-0.640, -0.138] of the pace; time -68.1% (median of the ratios)
