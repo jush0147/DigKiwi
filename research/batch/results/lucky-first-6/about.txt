@@ -1,0 +1,7 @@
+commit 1ab9f5cae353f040402587099d22951d7e891d6e
+build cargo build --locked --release -p blockfish --features exit-study --example lucky_boards
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; for k in 0 1 2 3; do (python3 -c "import hashlib; print(int(hashlib.sha256(f'161394023819465 $((24 + k))'.encode()).hexdigest()[:12], 16))" | timeout 9900 $BIN/lucky_boards small.bin+dense.bin 1.67 48:2:70 60:4 48 150 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > "$OUT/lucky.tsv.gz"; zcat "$OUT/lucky.tsv.gz" | cut -f1-4
+seconds 9080
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
