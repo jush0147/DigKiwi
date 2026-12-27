@@ -2134,6 +2134,153 @@ pub fn slow_choice(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, slow: &S
         emit(i, e.count[0] - before)
     }
 }
+/// How the slow player for real games spends its thinking: each round tries `step` more futures of the lock whose next futures are the most likely to
+/// change the choice, up to `most` futures a lock and `cap` plays, and stops when no play is worth `least` rows or after `ms` milliseconds (0: no clock).
+/// It plays on with the cheapest follower measured, on `threads` threads, while at least `until` rows remain. See `research/headroom/spend.py`.
+#[derive(Clone, Copy)]
+pub struct Spend {
+    pub most: usize,
+    pub step: usize,
+    pub cap: usize,
+    pub least: f64,
+    pub ms: u64,
+    pub threads: usize,
+    pub until: u16,
+}
+pub struct Slowly {
+    x: Spend,
+    seats: Vec<Elder>,
+    /// Plays, locks other than V2 Wide's own, decisions with more than one lock to try, and all decisions so far.
+    pub count: [u64; 4],
+}
+impl Slowly {
+    pub const FOLLOWER: Follower = Follower::Slim((128, 44), 8, (64, 16));
+    /// As `Slow::PRIOR`, for that follower.
+    const PRIOR: [[f64; 8]; 3] = [
+        [0.3011, 0.0016, 0.0070, 0.4002, -0.0017, 0.0069, 0.0101, 0.1637],
+        [0.7064, -0.0201, 0.0181, 0.7552, -0.0352, 0.0161, 0.0209, 0.3003],
+        [0.7421, -0.0455, 0.0206, 0.8279, -0.0751, 0.0225, 0.0298, 0.3792],
+    ];
+    /// `net` should be hurried too.
+    pub fn new(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, x: Spend) -> Self {
+        let seats = (0..x.threads).map(|_| {
+            let mut e = Elder::new(net, &Trial2 { worlds: 4, lean: 1, value: (64, 32), most: 0, locks: 4, fan: 6, gap: 1., trust: 0., sure: 0. });
+            e.slim(Self::FOLLOWER);
+            e.root.set_knobs(crate::ai::kite::Knobs { worlds: 4, refine: 999, light: true, ..Default::default() });
+            e.hurry(quick);
+            e
+        }).collect();
+        Self { x, seats, count: [0; 4] }
+    }
+    /// What V2 Wide 48 Net plays, or another lock if trying them out says so.
+    pub fn decide(&mut self, net: &Net, o: &crate::decision::Observation) -> Result<crate::decision::Decision, &'static str> {
+        let t0 = std::time::Instant::now();
+        let own = self.seats[0].root.decide(o, None)?;
+        self.count[3] += 1;
+        let Some(mut race) = Race::read(o).filter(|_| o.remaining >= self.x.until && !self.seats[0].root.ranked().is_empty()) else { return Ok(own) };
+        race.locks = o.locked as u64;
+        let tried = self.seats[0].tried(net, &race, 0);
+        // V2 Wide's own lock is the first of them, unless it leaves the board they fit on.
+        let r = race.result(&self.seats[0].p.geom, self.seats[0].root.ranked()[0]);
+        if tried.len() < 2 || (r.cap, r.hand, r.dig) != (tried[0].0.cap, tried[0].0.hand, tried[0].0.dig) {
+            return Ok(own);
+        }
+        self.count[2] += 1;
+        // The futures are numbered by what the player sees.
+        let q = race.q.iter().fold(o.remaining as u64, |x, &p| x * 7 + p as u64);
+        let salt = race.cap.wrapping_mul(0x9e3779b97f4a7c15) ^ q.wrapping_mul(0xd1342543de82ef95) ^ 0x6a09e667f3bcc909;
+        let i = self.spend(net, &race, &tried, salt, t0);
+        if i == 0 {
+            return Ok(own);
+        }
+        let g = &self.seats[0].p.geom;
+        let same = |m: crate::ai::Move| {
+            let r = race.result(g, m);
+            (r.cap, r.hand, r.dig) == (tried[i].0.cap, tried[i].0.hand, tried[i].0.dig)
+        };
+        let mv = self.seats[0].root.ranked().iter().copied().find(|&m| same(m)).unwrap();
+        Ok(match self.seats[0].root.realize(o, mv) {
+            Some(d) => {
+                self.count[1] += 1;
+                d
+            }
+            None => own,
+        })
+    }
+    fn spend(&mut self, net: &Net, race: &Race, tried: &[(Root, f64, Vec<f64>)], salt: u64, t0: std::time::Instant) -> usize {
+        let k = tried.len();
+        let prior = |i: usize| &Self::PRIOR[(tried[i].1 >= 0.1) as usize + (tried[i].1 >= 0.4) as usize];
+        let mut cost = vec![vec![]; k];
+        let mut mean: Vec<f64> = (0..k).map(|i| if i == 0 { 0. } else { prior(i)[0] * tried[i].1 + prior(i)[1] }).collect();
+        // The noise of one future counts as six futures already seen.
+        let mut noise: Vec<f64> = (0..k).map(|i| 1.2 * prior(i)[7]).collect();
+        let mut plays = 0;
+        loop {
+            let mut pick = (self.x.least, 0, 0);
+            for i in 1..k {
+                let n = cost[i].len();
+                let fresh = self.x.step + (n + self.x.step).saturating_sub(cost[0].len());
+                if n + self.x.step > self.x.most || plays + fresh > self.x.cap {
+                    continue;
+                }
+                let [.., c, v, _] = *prior(i);
+                let told = |n: usize| if n == 0 { 0. } else { c * c / (v + noise[i] / n as f64) };
+                let d = (told(n + self.x.step) - told(n)).max(1e-12).sqrt();
+                let other = (0..k).filter(|&j| j != i).map(|j| mean[j]).fold(f64::MAX, f64::min);
+                let worth = d * tail((mean[i] - other).abs() / d) / fresh as f64;
+                if worth > pick.0 {
+                    pick = (worth, i, fresh)
+                }
+            }
+            let (_, i, fresh) = pick;
+            if i == 0 || self.x.ms > 0 && t0.elapsed().as_millis() as u64 >= self.x.ms {
+                break;
+            }
+            let n = cost[i].len();
+            let jobs: Vec<(usize, usize)> = (cost[0].len()..(n + self.x.step).max(cost[0].len())).map(|f| (0, f)).chain((n..n + self.x.step).map(|f| (i, f))).collect();
+            let got = self.play(net, race, tried, &jobs, salt);
+            for (&(j, _), v) in jobs.iter().zip(got) {
+                cost[j].push(v)
+            }
+            plays += fresh;
+            let [a, o, _, a4, o4, c, v, one] = *prior(i);
+            let gap: Vec<f64> = cost[i].iter().zip(&cost[0]).map(|(x, y): (&f64, &f64)| x - y).collect();
+            let n = gap.len() as f64;
+            let m = gap.iter().sum::<f64>() / n;
+            noise[i] = (6. * one + gap.iter().map(|x| (x - m).powi(2)).sum::<f64>()) / (5. + n);
+            mean[i] = a * tried[i].1 + o + c / (v + noise[i] / n) * (m - a4 * tried[i].1 - o4)
+        }
+        self.count[0] += plays as u64;
+        (0..k).min_by(|&a, &b| mean[a].total_cmp(&mean[b])).unwrap()
+    }
+    /// Play the given futures of the given locks out, each seat a job at a time. The numbers do not depend on the number of seats.
+    fn play(&mut self, net: &Net, race: &Race, tried: &[(Root, f64, Vec<f64>)], jobs: &[(usize, usize)], salt: u64) -> Vec<f64> {
+        let next = std::sync::atomic::AtomicUsize::new(0);
+        let out: Vec<std::sync::atomic::AtomicU64> = jobs.iter().map(|_| Default::default()).collect();
+        let run = &|e: &mut Elder| loop {
+            let j = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            let Some(&(i, f)) = jobs.get(j) else { break };
+            let s = !(salt ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
+            out[j].store(e.play(race, &tried[i].0, net, s).to_bits(), std::sync::atomic::Ordering::Relaxed)
+        };
+        let (first, rest) = self.seats.split_first_mut().unwrap();
+        std::thread::scope(|s| {
+            for e in rest {
+                s.spawn(move || run(e));
+            }
+            run(first)
+        });
+        out.into_iter().map(|x| f64::from_bits(x.into_inner())).collect()
+    }
+}
+/// What a normal of mean -z and spread one is worth above zero.
+fn tail(z: f64) -> f64 {
+    // Abramowitz and Stegun 7.1.26 for the error function, off by at most 1.5e-7.
+    let x = z / std::f64::consts::SQRT_2;
+    let t = 1. / (1. + 0.3275911 * x);
+    let e = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * (-x * x).exp();
+    ((-z * z / 2.).exp() / 2.5066282746 - z * 0.5 * e).max(0.)
+}
 /// Who plays on after a first lock: V2 Wide of twelve futures a unit, or the honest search of `honest_words`.
 #[derive(Clone, Copy)]
 pub enum Follower {

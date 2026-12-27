@@ -223,12 +223,14 @@ pub struct Knobs {
     pub refine: usize,
     /// Beams of just this width before and after the reveal while more than twelve rows remain. Zeros keep the usual ones.
     pub narrow: (usize, usize),
+    /// The end of the game as the shipped V2 Wide 48 Net has searched it since #233: 48 futures and beams of 768 in the last twelve rows.
+    pub light: bool,
 }
 #[cfg(feature = "exit-study")]
 impl Default for Knobs {
     fn default() -> Self {
         let get = |name| std::env::var(name).ok().and_then(|x: String| x.parse::<usize>().ok());
-        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, narrow: (0, 0) }
+        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, narrow: (0, 0), light: false }
     }
 }
 
@@ -428,8 +430,12 @@ impl Pilot {
         const MARGIN: i32 = 1100;
         const PRIOR: i64 = 15;
         if rem <= 12 {
-            w = w.max(1152);
-            worlds = worlds.max(28);
+            #[cfg(feature = "exit-study")]
+            let light = self.knobs.light;
+            #[cfg(not(feature = "exit-study"))]
+            let light = false;
+            w = w.max(if light { 768 } else { 1152 });
+            worlds = worlds.max(if light { 12 } else { 28 });
             width = width.max(192);
             horizon = 12;
         }

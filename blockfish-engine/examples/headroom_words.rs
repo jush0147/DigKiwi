@@ -9,7 +9,7 @@ use std::{io::BufRead, sync::Arc};
 fn main() {
     let net = Arc::new(Net::open(&std::env::args().nth(1).unwrap()));
     let only: Option<usize> = std::env::args().nth(2).map(|x| x.parse().unwrap());
-    let k = Knobs { worlds: 4, beams: 1, deeper: 0, margin: 1100, even: false, salt: 0, refine: 999 };
+    let k = Knobs { worlds: 4, beams: 1, deeper: 0, margin: 1100, even: false, salt: 0, refine: 999, ..Default::default() };
     let dice = 0x2545f4914f6cdd1d;
     let more = |worlds| Knobs { worlds, salt: dice, ..k };
     let set = [("v0", k), ("v1", more(1)), ("v4", more(4)), ("v8", more(8)), ("v16", more(16)), ("v32", more(32)),
