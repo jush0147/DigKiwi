@@ -1,0 +1,5 @@
+base: mean 184.19, sd 4.37, topped out 0
+fun192_w72: mean 184.02, sd 4.78, topped out 0
+the 64 registered starts: 64 pairs, fun192_w72 minus base -0.17 [-1.42, +1.06], fewer/same/more 25/15/24
+the 48 that picked it: 48 pairs, fun192_w72 minus base -1.56 [-2.71, -0.42], fewer/same/more 26/8/14
+all: 112 pairs, fun192_w72 minus base -0.77 [-1.64, +0.11], fewer/same/more 51/23/38
