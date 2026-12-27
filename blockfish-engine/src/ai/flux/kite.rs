@@ -221,12 +221,14 @@ pub struct Knobs {
     /// Best final boards of each world that the second part of a large net scores again.
     /// The others get no credit.
     pub refine: usize,
+    /// Beams of just this width before and after the reveal while more than twelve rows remain. Zeros keep the usual ones.
+    pub narrow: (usize, usize),
 }
 #[cfg(feature = "exit-study")]
 impl Default for Knobs {
     fn default() -> Self {
         let get = |name| std::env::var(name).ok().and_then(|x: String| x.parse::<usize>().ok());
-        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0 }
+        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, narrow: (0, 0) }
     }
 }
 
@@ -486,7 +488,10 @@ impl Pilot {
             w *= self.knobs.beams;
             width *= self.knobs.beams;
             if rem > 12 {
-                horizon += self.knobs.deeper
+                horizon += self.knobs.deeper;
+                if self.knobs.narrow.0 > 0 {
+                    (w, width) = self.knobs.narrow
+                }
             }
         }
         let target = left <= horizon && rem <= left;

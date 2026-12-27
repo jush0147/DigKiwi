@@ -6,8 +6,10 @@ use std::{io::BufRead, sync::Arc, time::Instant};
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
-    let net = Arc::new(Net::open(&a[0]));
     let quick = Quick::new(&a[0]).expect("not the shipped networks");
+    // OLD=1 plays with the study's own code for the network.
+    let net = Net::open(&a[0]);
+    let net = Arc::new(if std::env::var("OLD").is_ok() { net } else { net.hurry(&quick) });
     let slow = |p: &str| (p != "plain").then(|| {
         let v: Vec<f64> = p.split(':').map(|x| x.parse().unwrap()).collect();
         Slow { most: v[0] as usize, step: v[1] as usize, sure: v[2] }

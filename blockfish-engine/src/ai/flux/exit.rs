@@ -84,6 +84,8 @@ pub struct Net {
     plain: bool,
     /// A formula of the arena instead of everything above.
     rule: Option<arena::Rule>,
+    /// The shipped player's code for the same second part, several boards at a time.
+    quick: Option<super::Quick>,
 }
 /// What a net adds to the pattern tables of the small one.
 #[derive(Clone, Copy, PartialEq)]
@@ -123,6 +125,7 @@ impl Net {
             solved: None,
             plain: false,
             rule: None,
+            quick: None,
         }
     }
     pub fn save(&self, path: &str) {
@@ -305,6 +308,22 @@ impl Net {
         }
         s
     }
+    /// The same net with its second part computed by the shipped player's code. The numbers differ by rounding only.
+    pub fn hurry(mut self, quick: &super::Quick) -> Self {
+        assert!(self.dense.is_some() && self.solved.is_none());
+        self.quick = Some(quick.clone());
+        self
+    }
+    /// `extra` of up to six boards that share the unseen bag.
+    fn extras(&self, boards: &[super::net::Board], bag: u8) -> [f32; 6] {
+        thread_local!(static ROOM: std::cell::RefCell<super::net::Room> = Default::default());
+        let mut out = [0.; 6];
+        match &self.quick {
+            Some(q) => ROOM.with(|room| q.0 .1.values(&mut room.borrow_mut(), boards, bag, |i, v| out[i] = v)),
+            None => boards.iter().zip(&mut out).for_each(|(b, x)| *x = self.extra(b.0, b.1, bag, b.2)),
+        }
+        out
+    }
     /// What the larger patterns add. Searches rank with the small net and add this at the end.
     #[inline(always)]
     pub(super) fn extra(&self, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -486,7 +505,11 @@ impl Planner {
         if net.rule.is_some() {
             return 0.;
         }
-        let x = self.lean * net.extra(a, hand, bag, h);
+        self.finished(net, net.extra(a, hand, bag, h), a, hand, bag, h)
+    }
+    /// `finish` where `x` is what the second part says.
+    fn finished(&self, net: &Net, x: f32, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
+        let x = self.lean * x;
         let x = if net.dense.as_ref().map_or(false, |d| d.whole) { x + (1. - self.lean) * USUAL - self.value(net, a, hand, bag, h) } else { x };
         let x = x + noise(a, hand, h, true);
         match arena::mended().filter(|_| !self.plain) {
@@ -760,6 +783,14 @@ impl Planner {
             if piece == hand {
                 break;
             }
+        }
+        if net.quick.is_some() {
+            let n = top.iter().filter(|x| x.0 < f32::MAX).count();
+            let boards: [super::net::Board; 6] = std::array::from_fn(|i| (top[i].1, top[i].2, &rest[top[i].3.min(rest.len())..]));
+            let more = net.extras(&boards[..n], bag);
+            return top[..n].iter().zip(more)
+                .map(|(&(v, a, hand, dig), x)| (v + self.finished(net, x, a, hand, bag, &rest[dig..]), Leaf::new(a, hand, bag, &rest[dig..])))
+                .reduce(|x, y| if y.0 < x.0 { y } else { x });
         }
         top[..keep].iter().filter(|x| x.0 < f32::MAX)
             .map(|&(v, a, hand, dig)| (v + self.finish(net, a, hand, bag, &rest[dig..]), Leaf::new(a, hand, bag, &rest[dig..])))

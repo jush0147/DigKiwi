@@ -510,8 +510,11 @@ impl Planner {
                 break;
             }
         }
-        for &(v, a, hand, dig) in top.iter().filter(|x| x.0 < f32::MAX) {
-            let v = v + net.extra(a, hand, bag, &rest[dig..]);
+        let n = top.iter().filter(|x| x.0 < f32::MAX).count();
+        let boards: [super::super::net::Board; 6] = std::array::from_fn(|i| (top[i].1, top[i].2, &rest[top[i].3.min(rest.len())..]));
+        let more = net.extras(&boards[..n], bag);
+        for (&(v, a, hand, dig), x) in top[..n].iter().zip(more) {
+            let v = v + x;
             if v < best.0 {
                 best = (v, Leaf::new(a, hand, bag, &rest[dig..]))
             }
@@ -2129,6 +2132,23 @@ pub fn slow_choice(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, slow: &S
 pub enum Follower {
     Wide(usize),
     Honest(usize, usize, usize),
+    /// V2 Wide of twelve futures with beams so wide before and after the reveal, the luck read so wide, and the last board priced by a look of (width, chance).
+    Slim((usize, usize), usize, (usize, usize)),
+}
+/// `followed` for V2 Wide's own kind with the shipped player's fast code. `net` should be hurried too.
+pub fn followed_fast(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, who: Follower, locks: usize, o: &crate::decision::Observation, tried: &[(u64, u8, bool)], worlds: u64, salt: u64) -> Vec<Vec<Vec<f64>>> {
+    let mut e = Elder::new(net, &Trial2 { worlds: 1, lean: 1, value: (64, 32), most: 0, locks, fan: 6, gap: 1., trust: 0., sure: 2.5 });
+    let mut race = Race::read(o).unwrap();
+    // The bag follows from the number of locks.
+    race.locks = o.locked as u64;
+    race.plan(&mut e.p, net, Elder::PACE);
+    let roots = e.p.roots.clone();
+    e.slim(who);
+    e.hurry(quick);
+    tried.iter().map(|t| match roots.iter().find(|r| (r.cap, r.hand, r.dig) == *t) {
+        Some(r) => (0..worlds).map(|f| e.play_out(&race, r, net, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25))).collect(),
+        None => vec![vec![f64::NAN; locks + 1]; worlds as usize],
+    }).collect()
 }
 /// What the first locks `tried` cost in `worlds` futures they share when `who` plays on for `locks` more locks, the luck taken off: `[lock][future][locks played on]`.
 pub fn followed(net: &std::sync::Arc<Net>, who: Follower, locks: usize, o: &crate::decision::Observation, tried: &[(u64, u8, bool)], worlds: u64, salt: u64) -> Vec<Vec<Vec<f64>>> {
@@ -2231,6 +2251,14 @@ pub fn headroom_check_boards(net: &std::sync::Arc<Net>, x: &Trial2, worlds: usiz
     }
 }
 impl Elder {
+    /// Let a cheaper player play on.
+    fn slim(&mut self, who: Follower) {
+        if let Follower::Slim(narrow, luck, value) = who {
+            self.hand.set_knobs(crate::ai::kite::Knobs { worlds: 1, refine: 999, narrow, ..Default::default() });
+            self.calm = Calm::new(luck, Self::PACE);
+            self.p = Planner::new(value.0, value.1)
+        }
+    }
     /// Decide as the shipped player does, several times as fast.
     pub fn hurry(&mut self, quick: &crate::ai::Quick) {
         self.root.hurry(quick);
