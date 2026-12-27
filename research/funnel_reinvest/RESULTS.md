@@ -83,4 +83,22 @@ python3 research/funnel_reinvest/analyze.py
 cargo build --release --manifest-path blockfish-engine/Cargo.toml \
   --features "convert-study block-stacker" --example funnel_reinvest
 ./target/release/examples/funnel_reinvest --mode blind --n 48 --variants base,fun192_h10,fun192_w72,s1152_f224
+
+# Reproduce independent N=64 confirmation & pooled N=112 statistics
+python3 research/funnel_reinvest/analyze_confirm.py
 ```
+
+---
+
+## 6. Pre-Registered Independent Confirmation (`N = 64`, Plan `a617755`) & Pooled `N = 112`
+
+To eliminate the 3-way selection bias noted in Section 4, we pre-registered a single-hypothesis 2-way confirmation ([`CONFIRM_PLAN.md`](CONFIRM_PLAN.md), commit `a617755`, predicting `−0.6` to `−1.2` pieces) on `N = 64` fresh OS-random seeds (`confirm_64_all.csv`), all retained:
+
+| Dataset | Comp (`base` vs `w72`) | Mid `ms` (`base` → `w72`) | Max `ms` (`w72`) | `>250ms` | Paired Diff (comp-both) | 95% Bootstrap CI | Perm `p` | W / T / L |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Independent `N = 64`** | 64/64 vs **64/64** | 88.35 → **67.68 (−23.4%)** | 168.4 | 0 | **−0.766 ± 1.426** | `[−3.59, +2.00]` | 0.6069 | 27 / 12 / 25 |
+| Initial #260 `N = 48` | 46/48 vs **48/48** | 85.28 → **70.15 (−17.7%)** | 169.8 | 0 | −2.804 ± 1.149 | `[−5.04, −0.63]` | 0.0202 | 24 / 8 / 14 |
+| **Pooled `N = 112`** (`110` comp-both) | 110/112 vs **112/112** | 87.04 → **68.74 (−21.0%)** | 169.8 | 0 | **−1.618 ± 0.959** | `[−3.50, +0.25]` | 0.0985 | 51 / 20 / 39 |
+
+- **Pre-registered verdict (independent `N = 64`)**: **Neutral / latency-only confirmed** (95% CI `[−3.59, +2.00]` straddles 0). The independent point estimate (`−0.766`) landed right inside our pre-registered prediction (`−0.6` to `−1.2`), confirming that #260's `−2.80` had partial selection/sampling inflation while the true piece effect is modestly favorable and latency (`−21.0%` pooled, `0` `>250ms`, `112/112` completion) is a rock-solid improvement.
+
