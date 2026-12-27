@@ -1,0 +1,19 @@
+{
+ "eligible": 56,
+ "positive": 36,
+ "paths": 1477,
+ "locks": 13292,
+ "tie_improved": 9,
+ "unavoidable": 10,
+ "all_dirty": 2,
+ "no_clean": 1,
+ "more_if_hard": 5,
+ "means": {
+  "win": 0.36728316326530613,
+  "original": 0.22621173469387754,
+  "tie": 0.29043367346938775,
+  "hard": 0.30072278911564626,
+  "one": 0.292984693877551,
+  "two": 0.29043367346938775
+ }
+}

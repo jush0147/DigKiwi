@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif"><title>Average extra garbage lines dug, relative to V2 Wide</title>
+<rect width="920" height="460" fill="white"/>
+<text x="32" y="39" fill="#173247" font-size="26" text-anchor="start" font-weight="700">The lead was gone three locks after the target</text>
+<text x="32" y="71" fill="#173247" font-size="17" text-anchor="start" font-weight="400">Mean extra garbage lines dug relative to V2 Wide   ·   64 paired starts</text>
+<text x="73" y="126.0" fill="#173247" font-size="15" text-anchor="end" font-weight="400">+0.5</text>
+<rect x="93" y="120.0" width="736" height="1" fill="#d4e1e7" rx="2"/>
+<text x="73" y="199" fill="#173247" font-size="15" text-anchor="end" font-weight="400">0</text>
+<rect x="93" y="193" width="736" height="1" fill="#d4e1e7" rx="2"/>
+<text x="73" y="272.0" fill="#173247" font-size="15" text-anchor="end" font-weight="400">-0.5</text>
+<rect x="93" y="266.0" width="736" height="1" fill="#d4e1e7" rx="2"/>
+<text x="73" y="345" fill="#173247" font-size="15" text-anchor="end" font-weight="400">-1.0</text>
+<rect x="93" y="339" width="736" height="1" fill="#d4e1e7" rx="2"/>
+<polygon points="93,193.0 125,199.84 157,208.97 189,211.25 221,195.28 253,188.44 285,197.56 317,181.59 349,167.91 381,199.84 413,213.53 445,243.19 477,261.44 509,295.66 541,304.78 573,318.47 605,327.59 637,336.72 669,336.72 701,336.72 733,325.31 765,339.0 797,350.41 829,345.84 829,245.47 797,245.47 765,238.62 733,229.5 701,240.91 669,243.19 637,245.47 605,243.19 573,238.62 541,229.5 509,220.38 477,202.12 445,186.16 413,163.34 381,145.09 349,106.31 317,133.69 285,151.94 253,158.78 221,167.91 189,179.31 157,177.03 125,165.62 93,163.34" fill="#cae4ec" opacity=".74"/>
+<rect x="93" y="193" width="736" height="1.4" fill="#657e8e" rx="2"/>
+<polyline points="93,179.31 125,183.88 157,193.0 189,195.28 221,181.59 253,174.75 285,174.75 317,158.78 349,138.25 381,172.47 413,188.44 445,213.53 477,231.78 509,256.88 541,266.0 573,277.41 605,284.25 637,288.81 669,288.81 701,286.53 733,275.12 765,286.53 797,295.66 829,293.38" stroke="#173247" stroke-width="3.4" fill="none"/>
+<text x="93" y="385" fill="#173247" font-size="15" text-anchor="middle" font-weight="400">1</text>
+<text x="157" y="385" fill="#173247" font-size="15" text-anchor="middle" font-weight="400">3</text>
+<text x="253" y="385" fill="#173247" font-size="15" text-anchor="middle" font-weight="400">6</text>
+<text x="349" y="385" fill="#173247" font-size="15" text-anchor="middle" font-weight="400">9</text>
+<text x="445" y="385" fill="#173247" font-size="15" text-anchor="middle" font-weight="400">12</text>
+<text x="541" y="385" fill="#173247" font-size="15" text-anchor="middle" font-weight="400">15</text>
+<text x="637" y="385" fill="#173247" font-size="15" text-anchor="middle" font-weight="400">18</text>
+<text x="733" y="385" fill="#173247" font-size="15" text-anchor="middle" font-weight="400">21</text>
+<text x="829" y="385" fill="#173247" font-size="15" text-anchor="middle" font-weight="400">24</text>
+<circle cx="349" cy="138.25" r="6" fill="#126f69" stroke="white" stroke-width="2"/>
+<text x="361" y="143.25" fill="#126f69" font-size="17" text-anchor="start" font-weight="700">+0.375</text>
+<circle cx="829" cy="293.38" r="6" fill="#af4824" stroke="white" stroke-width="2"/>
+<text x="841" y="298.38" fill="#af4824" font-size="17" text-anchor="start" font-weight="700">-0.688</text>
+<text x="460" y="410" fill="#173247" font-size="16" text-anchor="middle" font-weight="600">Locks since the first decision</text>
+<text x="32" y="440" fill="#173247" font-size="14" text-anchor="start" font-weight="400">Shading shows pointwise 95% paired bootstrap intervals. Lock 24 was the primary endpoint.</text>
+</svg>
