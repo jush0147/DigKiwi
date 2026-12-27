@@ -287,3 +287,15 @@ required-features = ["pivotal-audit"]
 [[example]]
 name = "paired_eval_4p"
 required-features = ["pivotal-study", "block-stacker", "zero-profile"]
+
+[[example]]
+name = "nc_rollout_ladder"
+required-features = ["convert-study", "block-stacker"]
+
+[[example]]
+name = "nc_rollout_audit"
+required-features = ["convert-study", "block-stacker"]
+
+[[example]]
+name = "oncr_blind_bench"
+required-features = ["convert-study", "block-stacker"]

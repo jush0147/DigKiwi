@@ -362,6 +362,14 @@ impl Engine {
             p.learn()
         }
     }
+    pub fn last_close(&self) -> Option<crate::ai::rollout::CloseDecision> {
+        self.pilot.as_ref()?.last_close
+    }
+    pub fn oncr_stats(&self) -> (u32, u32) {
+        self.pilot
+            .as_ref()
+            .map_or((0, 0), |p| (p.oncr_triggers, p.oncr_flips))
+    }
 
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
