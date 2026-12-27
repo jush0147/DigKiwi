@@ -1,0 +1,496 @@
+{
+ "observation": {
+  "current": "L",
+  "garbage_rows": 6,
+  "hold": "O",
+  "locked": 72,
+  "next": [
+   "J",
+   "T",
+   "I",
+   "L",
+   "Z"
+  ],
+  "remaining": 61,
+  "rows": [
+   959,
+   895,
+   959,
+   1019,
+   1021,
+   959,
+   952,
+   784,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "prior": {
+  "current": "Z",
+  "garbage_rows": 7,
+  "hold": "O",
+  "locked": 71,
+  "next": [
+   "L",
+   "J",
+   "T",
+   "I",
+   "L"
+  ],
+  "remaining": 62,
+  "rows": [
+   959,
+   895,
+   959,
+   1019,
+   1021,
+   959,
+   895,
+   568,
+   528,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "final": {
+  "I": {
+   "ground_nodes": 24090,
+   "sky_nodes": 24091,
+   "paths": {
+    "6,3,5,-1": {
+     "route": [
+      "6,3,5,-1",
+      "5,1,7,1",
+      "2,2,0,-1",
+      "0,0,0,0",
+      "6,2,2,-1",
+      "0,1,6,-1"
+     ],
+     "keys": [
+      [
+       "Right",
+       "Right",
+       "CCW",
+       "HD"
+      ],
+      [
+       "Right",
+       "Right",
+       "Right",
+       "CW",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "Rot180",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "HD"
+      ],
+      [
+       "Left",
+       "Rot180",
+       "HD"
+      ],
+      [
+       "Right",
+       "CW",
+       "HD"
+      ]
+     ]
+    },
+    "6,3,4,1": {
+     "route": [
+      "6,3,4,1",
+      "5,1,6,-1",
+      "2,2,0,-1",
+      "0,0,0,0",
+      "6,3,1,-1",
+      "0,1,6,-1"
+     ],
+     "keys": [
+      [
+       "Right",
+       "CCW",
+       "HD"
+      ],
+      [
+       "Right",
+       "Right",
+       "CW",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "Rot180",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "CCW",
+       "HD"
+      ],
+      [
+       "Right",
+       "CW",
+       "HD"
+      ]
+     ]
+    }
+   }
+  },
+  "O": {
+   "ground_nodes": 35492,
+   "sky_nodes": 35492,
+   "paths": {}
+  },
+  "T": {
+   "ground_nodes": 24090,
+   "sky_nodes": 24091,
+   "paths": {
+    "6,3,5,-1": {
+     "route": [
+      "6,3,5,-1",
+      "5,1,7,1",
+      "2,2,0,-1",
+      "0,0,0,0",
+      "6,2,2,-1",
+      "2,3,5,-1"
+     ],
+     "keys": [
+      [
+       "Right",
+       "Right",
+       "CCW",
+       "HD"
+      ],
+      [
+       "Right",
+       "Right",
+       "Right",
+       "CW",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "Rot180",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "HD"
+      ],
+      [
+       "Left",
+       "Rot180",
+       "HD"
+      ],
+      [
+       "Right",
+       "Right",
+       "CCW",
+       "HD"
+      ]
+     ]
+    },
+    "6,3,4,1": {
+     "route": [
+      "6,3,4,1",
+      "5,1,6,-1",
+      "2,2,0,-1",
+      "0,0,0,0",
+      "6,3,1,-1",
+      "2,1,6,-1"
+     ],
+     "keys": [
+      [
+       "Right",
+       "CCW",
+       "HD"
+      ],
+      [
+       "Right",
+       "Right",
+       "CW",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "Rot180",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "CCW",
+       "HD"
+      ],
+      [
+       "Right",
+       "Right",
+       "CW",
+       "HD"
+      ]
+     ]
+    }
+   }
+  },
+  "S": {
+   "ground_nodes": 24427,
+   "sky_nodes": 24427,
+   "paths": {
+    "6,3,5,-1": {
+     "route": [
+      "6,3,5,-1",
+      "5,1,7,1",
+      "2,2,0,-1",
+      "0,0,0,0",
+      "6,2,2,-1",
+      "3,1,5,-1"
+     ],
+     "keys": [
+      [
+       "Right",
+       "Right",
+       "CCW",
+       "HD"
+      ],
+      [
+       "Right",
+       "Right",
+       "Right",
+       "CW",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "Rot180",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "HD"
+      ],
+      [
+       "Left",
+       "Rot180",
+       "HD"
+      ],
+      [
+       "Right",
+       "CW",
+       "HD"
+      ]
+     ]
+    }
+   }
+  },
+  "Z": {
+   "ground_nodes": 35155,
+   "sky_nodes": 35156,
+   "paths": {
+    "6,3,4,1": {
+     "route": [
+      "6,3,4,1",
+      "5,1,6,-1",
+      "2,2,0,-1",
+      "0,0,0,0",
+      "6,3,1,-1",
+      "4,1,6,-1"
+     ],
+     "keys": [
+      [
+       "Right",
+       "CCW",
+       "HD"
+      ],
+      [
+       "Right",
+       "Right",
+       "CW",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "Rot180",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "CCW",
+       "HD"
+      ],
+      [
+       "Right",
+       "Right",
+       "CW",
+       "HD"
+      ]
+     ]
+    }
+   }
+  },
+  "J": {
+   "ground_nodes": 24091,
+   "sky_nodes": 24092,
+   "paths": {
+    "6,3,5,-1": {
+     "route": [
+      "6,3,5,-1",
+      "5,1,7,1",
+      "2,2,0,-1",
+      "0,0,0,0",
+      "6,3,1,-1",
+      "5,2,4,-1"
+     ],
+     "keys": [
+      [
+       "Right",
+       "Right",
+       "CCW",
+       "HD"
+      ],
+      [
+       "Right",
+       "Right",
+       "Right",
+       "CW",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "Rot180",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "CCW",
+       "HD"
+      ],
+      [
+       "Right",
+       "Rot180",
+       "HD"
+      ]
+     ]
+    },
+    "6,3,4,1": {
+     "route": [
+      "6,3,4,1",
+      "5,1,6,-1",
+      "2,2,0,-1",
+      "0,0,0,0",
+      "6,3,1,-1",
+      "5,1,6,-1"
+     ],
+     "keys": [
+      [
+       "Right",
+       "CCW",
+       "HD"
+      ],
+      [
+       "Right",
+       "Right",
+       "CW",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "Rot180",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "Left",
+       "HD"
+      ],
+      [
+       "Left",
+       "Left",
+       "CCW",
+       "HD"
+      ],
+      [
+       "Right",
+       "Right",
+       "CW",
+       "HD"
+      ]
+     ]
+    }
+   }
+  }
+ }
+}
