@@ -243,6 +243,12 @@ pub struct Pilot {
     /// Times as many sampled futures as the strategy asks for.
     times: usize,
     tilted: bool,
+    wide_v2: bool,
+    shared_override: Option<usize>,
+    funnel: Option<(usize, usize)>,
+    horizon_override: Option<usize>,
+    worlds_override: Option<usize>,
+    final_cut: usize,
     #[cfg(feature = "slack-study")]
     study: Option<Strategy>,
     #[cfg(feature = "pivotal-study")]
@@ -257,6 +263,12 @@ impl Pilot {
             flux: Search::new(&fst),
             fst,
             tilted,
+            wide_v2: false,
+            shared_override: None,
+            funnel: None,
+            horizon_override: None,
+            worlds_override: None,
+            final_cut: FINAL,
             #[cfg(feature = "slack-study")]
             study: None,
             #[cfg(feature = "pivotal-study")]
@@ -267,6 +279,29 @@ impl Pilot {
             crew: vec![],
             times: 1,
         }
+    }
+    pub fn new_wide_v2(times: usize, threads: usize) -> Self {
+        let mut p = Self::new(false);
+        #[cfg(feature = "convert-study")]
+        p.flux.enable_v2_landings();
+        p.wide_v2 = true;
+        p.learn();
+        p.sample(times, threads);
+        p
+    }
+    pub fn configure_reinvest(
+        &mut self,
+        shared_override: Option<usize>,
+        funnel: Option<(usize, usize)>,
+        horizon_override: Option<usize>,
+        worlds_override: Option<usize>,
+        final_cut: usize,
+    ) {
+        self.shared_override = shared_override;
+        self.funnel = funnel;
+        self.horizon_override = horizon_override;
+        self.worlds_override = worlds_override;
+        self.final_cut = final_cut.max(1);
     }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
@@ -435,7 +470,22 @@ impl Pilot {
             }
             _ => (),
         }
+        if self.wide_v2 {
+            w = w.max(768);
+            width = width.max(256);
+        }
         worlds *= self.times;
+        if rem > 12 {
+            if let Some(sw) = self.shared_override {
+                w = sw;
+            }
+            if let Some(h) = self.horizon_override {
+                horizon = h;
+            }
+            if let Some(ww) = self.worlds_override {
+                worlds = ww;
+            }
+        }
         let target = left <= horizon && rem <= left;
         if target {
             horizon = left
@@ -597,13 +647,28 @@ impl Pilot {
                 || (rem > 18 && matches!(self.study, Some(Strategy::Crest | Strategy::Surge)));
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
+            let funnel = if rem > 12 { self.funnel } else { None };
+            let final_cut = self.final_cut;
+            let init_w = funnel.map_or(width, |(top, _)| top);
+            let steps_after = horizon.saturating_sub(shared + 1);
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
-                layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
+                layer.extend_from_slice(&prefix[..prefix.len().min(init_w)]);
                 for depth in shared + 1..=horizon {
+                    let cur_w = match funnel {
+                        Some((top, bot)) => {
+                            if steps_after == 0 {
+                                bot
+                            } else {
+                                let k = depth - (shared + 1);
+                                top - (top.saturating_sub(bot)) * k / steps_after
+                            }
+                        }
+                        None => width,
+                    };
                     work.layer(
                         flux,
                         &layer,
@@ -612,7 +677,7 @@ impl Pilot {
                         world.q[depth],
                         rem,
                         depth,
-                        width,
+                        cur_w,
                         // Only the first lock adds moves, and it is always shared.
                         &mut vec![],
                         true,
@@ -646,7 +711,7 @@ impl Pilot {
                 }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
-                    layer.truncate(FINAL);
+                    layer.truncate(final_cut);
                     let r0 = layer[0].roots;
                     let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {
