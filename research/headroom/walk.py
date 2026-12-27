@@ -1,4 +1,4 @@
-"""walk.py DIR 'WALKS' [EPOCHS]   Learn from ordinary walks how far off V2 Wide's word is, and grade the corrected word on the measured boards.
+"""walk.py DIR 'WALKS' [EPOCHS [OUT]]   Learn from ordinary walks how far off V2 Wide's word is, and grade the corrected word on the measured boards.
 WALKS: files of headroom_walk. DIR: main.csv many.tsv words.tsv honest.tsv and check.csv cmany.tsv cwords.tsv chonest.tsv, none of them learned from.
 A lesson: what eight locks really cost, with half the luck of the reveals off, plus the word after them, less the word before them."""
 import sys, os, glob, json, numpy as np, torch
@@ -48,7 +48,11 @@ def net(X, R, y, keep, epochs, wide=256, drop=.1, seed=0):
     g.load_state_dict(best[1]); g.eval(); print(f'    net {wide}: held-out error {best[0]:.5f} at epoch {best[2] + 1} of {epochs}, without it {(t[te] ** 2).mean():.5f}')
     @torch.no_grad()
     def say(X, R): return g(f(X, R))[:, 0].numpy()
-    return say
+    say.weights = [g[i].weight.detach().numpy() if k == 'w' else g[i].bias.detach().numpy() for i in (0, 3, 6) for k in 'wb']; return say
+def save(path, X, y, nets, lam=30.):
+    """The file that `Fix` in limit.rs reads: means, scales and slopes of the line, then every network."""
+    m, sc = X.mean(0), X.std(0) + 1e-6; Z = (X - m) / sc; b = np.linalg.solve(Z.T @ Z + lam * np.eye(Z.shape[1]), Z.T @ (y - y.mean()))
+    with open(path, 'wb') as f: f.write(np.array([X.shape[1], 192, len(nets), 0], '<u4').tobytes()); [f.write(np.ascontiguousarray(a, '<f4').tobytes()) for a in [m, sc, b] + [z for n in nets for z in n.weights]]
 def gains(B, out, fix):
     """What picking by the corrected word saves on every board against picking by the word."""
     pos = {b: i for i, b in enumerate(B)}; g = np.zeros(len(B)); n = 0
@@ -60,6 +64,7 @@ if __name__ == '__main__':
     print(f'{len(y)} lessons from {len(files)} walks, spread {y.std():.3f} rows'); keep = at % 10 == 0; line = ridge(X[~keep], y[~keep]); e = lambda p: ((y[keep] - p) ** 2).mean(); print(f'  held-out error: nothing {e(0):.5f}, ridge {e(line(X[keep])):.5f}')
     line = ridge(X, y); fits = {'ridge': lambda X, R: line(X)}; E = int(sys.argv[3]) if len(sys.argv) > 3 else 20
     said = [net(X, R, y - line(X), keep if s == 0 else at % 10 == s, E, seed=s) for s in range(3)]; fits['MAIN: small network'] = lambda X, R: line(X) + np.mean([f(X, R) for f in said], 0)
+    if len(sys.argv) > 4: save(sys.argv[4], X, y, said)
     M = [boards('main.csv', 'many.tsv', 'words.tsv', 'honest.tsv'), boards('check.csv', 'cmany.tsv', 'cwords.tsv', 'chonest.tsv')]
     for name, fix in fits.items():
         G = [gains(B, out, fix) for B, D, out in M]

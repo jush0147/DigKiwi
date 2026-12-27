@@ -1904,6 +1904,136 @@ pub fn headroom_walk(net: &std::sync::Arc<Net>, seed: u64, locks: u64, worlds: u
         fresh = false
     }
 }
+/// How far off V2 Wide's word about a first lock is, in rows, learned from ordinary walks by `research/headroom/walk.py`: a line in thirty plain
+/// features and small networks on top. It reads only what the player sees. Little endian: four u32 (features, raw inputs, networks, zero), then f32: means,
+/// scales and slopes of the features, and for every network two hidden layers of 256 and 64 and one output, weights before offsets.
+pub struct Fix {
+    sizes: [usize; 3],
+    w: Vec<f32>,
+}
+impl Fix {
+    pub fn open(path: &str) -> Self {
+        use std::convert::TryInto;
+        let b = std::fs::read(path).unwrap();
+        let sizes = [0, 1, 2].map(|i| u32::from_le_bytes(b[4 * i..4 * i + 4].try_into().unwrap()) as usize);
+        let w: Vec<f32> = b[16..].chunks(4).map(|x| f32::from_le_bytes(x.try_into().unwrap())).collect();
+        let n = sizes[0] + sizes[1];
+        assert_eq!(w.len(), 3 * sizes[0] + sizes[2] * (n * 256 + 256 + 256 * 64 + 64 + 64 + 1));
+        assert_eq!(sizes[..2], [30, 192]);
+        Self { sizes, w }
+    }
+    /// The inputs of `parts` in `walk.py`: `x` is the race right after the lock, before anything new is shown.
+    fn inputs(cap: u64, hand: u8, dig: bool, lines: u32, x: &Race) -> Vec<f32> {
+        let bit = |r: usize, c: usize| (cap >> (10 * r + c) & 1) as f32;
+        let top: Vec<f32> = (0..10).map(|c| (0..6).filter(|&r| bit(r, c) > 0.).map(|r| r as f32 + 1.).fold(0., f32::max)).collect();
+        let cells = cap.count_ones() as f32;
+        let (max, sum) = (top.iter().copied().fold(0., f32::max), top.iter().sum::<f32>());
+        let above = |r: usize| (cap >> (10 * r)).count_ones() as f32;
+        let holes: Vec<usize> = x.holes.iter().map(|h| h.trailing_zeros() as usize).collect();
+        let (rows, d) = (holes.len(), dig as u8 as f32);
+        let before = rows + dig as usize;
+        let sight = if dig { 3.max(before - 1) } else if lines > 0 { before } else { 9 };
+        let hid = 8usize.saturating_sub(sight) as f32;
+        let mut v = vec![d, cells, max, sum - cells, top.windows(2).map(|t| (t[0] - t[1]).abs()).sum(), above(1), above(2)];
+        for i in 0..3 {
+            match holes.get(i) {
+                Some(&h) => v.extend([top[h], (0..6).map(|r| bit(r, h)).sum()]),
+                None => v.extend([0., 0.]),
+            }
+        }
+        v.push((0..10).map(|c| {
+            let l = if c > 0 { top[c - 1] } else { 6. };
+            let r = if c < 9 { top[c + 1] } else { 6. };
+            (l.min(r) - top[c]).max(0.)
+        }).sum());
+        v.extend((0..7).map(|p| (hand == p) as u8 as f32));
+        v.extend([rows as f32, hid, hid * hid, lines as f32, d * (cells - 10.), cells * cells / 50., (sum - cells).powi(2) / 5., max * max / 5., hid * cells / 10.]);
+        v.extend((0..60).map(|i| (cap >> i & 1) as f32));
+        for i in 0..9 {
+            v.extend((0..10).map(|c| (holes.get(i) == Some(&c)) as u8 as f32))
+        }
+        for i in 0..5 {
+            v.extend((0..7).map(|p| (x.q[1 + i] == p) as u8 as f32))
+        }
+        v.extend((0..7).map(|p| (x.bag >> p & 1) as f32));
+        v
+    }
+    /// What to add to the word about the first lock `r`. `line`: without the networks.
+    fn read(&self, race: &Race, r: &Root, line: bool) -> f64 {
+        let lines = if r.dig { 0 } else { (race.cap.count_ones() + 4 - r.cap.count_ones()) / 10 };
+        let mut v = Self::inputs(r.cap, r.hand, r.dig, lines, &race.past(r));
+        let [n, raw, nets] = self.sizes;
+        let mut out = 0.;
+        for i in 0..n {
+            v[i] = (v[i] - self.w[i]) / self.w[n + i];
+            out += v[i] * self.w[2 * n + i]
+        }
+        if line {
+            return out as f64;
+        }
+        let mut w = &self.w[3 * n..];
+        let mut sum = 0.;
+        for _ in 0..nets {
+            let mut x = v.clone();
+            for (a, b) in [(n + raw, 256), (256, 64), (64, 1)] {
+                let (m, rest) = w.split_at(a * b);
+                let (o, rest) = rest.split_at(b);
+                x = m.chunks(a).zip(o).map(|(m, o)| m.iter().zip(&x).map(|(a, b)| a * b).sum::<f32>() + o).map(|y| if b > 1 { y.max(0.) } else { y }).collect();
+                w = rest
+            }
+            sum += x[0]
+        }
+        (out + sum / nets.max(1) as f32) as f64
+    }
+}
+/// The corrections of `Fix` for the first locks `tried` of a measured board, by the line alone and with the networks.
+pub fn fixes(fix: &Fix, o: &crate::decision::Observation, tried: &[(u64, u8, bool)]) -> Vec<[f64; 2]> {
+    let mut race = Race::read(o).unwrap();
+    race.locks = o.locked as u64;
+    let bag = race.bag;
+    tried.iter().map(|&(cap, hand, dig)| {
+        let r = Root { cap, hand, dig, ..Default::default() };
+        assert_eq!(race.bag, bag);
+        [fix.read(&race, &r, true), fix.read(&race, &r, false)]
+    }).collect()
+}
+/// V2 Wide of 12 x `worlds` futures in an endless race, by its own word or by the corrected one, which picks among at most six locks within a row of the
+/// best word as on the measured boards. Emits, for every hundred locks after a warm-up of sixty: rows dug, rows won by luck, locks that differ from
+/// V2 Wide's own, and games lost.
+pub fn fixed_race(net: &std::sync::Arc<Net>, fix: Option<(&Fix, bool)>, worlds: usize, seed: u64, blocks: usize, mut emit: impl FnMut([f64; 4])) {
+    let mut e = Elder::new(net, &Trial2 { worlds, lean: 1, value: (16, 0), most: 0, locks: 0, fan: 6, gap: 1., trust: 0., sure: 0. });
+    let (mut race, mut dice) = (Race::new(seed), Race::new(seed ^ 0x5851f42d4c957f2d));
+    let mut out = [0.; 4];
+    for t in 0..60 + 100 * blocks {
+        if t >= 60 && (t - 60) % 100 == 0 {
+            if t > 60 {
+                emit(out)
+            }
+            out = [0.; 4]
+        }
+        if e.root.decide(&race.observe(), None).is_err() || e.root.ranked().is_empty() {
+            race.reset();
+            out[3] += 1.;
+            continue;
+        }
+        let mut r = race.result(&e.p.geom, e.root.ranked()[0]);
+        if let Some((fix, line)) = fix {
+            let tried = e.tried(net, &race, 0);
+            let best = tried.iter().map(|x| x.1 + fix.read(&race, &x.0, line)).enumerate().min_by(|a, b| a.1.total_cmp(&b.1));
+            if let Some((i, _)) = best.filter(|x| x.0 > 0) {
+                r = tried[i].0;
+                out[2] += 1.
+            }
+        }
+        let known = race.holes.len() - r.dig as usize;
+        race.lock(&r);
+        out[0] += r.dig as u8 as f64;
+        if race.cap >> 60 == 0 {
+            out[1] += e.calm.luck(&race, known, net, &mut dice)
+        }
+    }
+    emit(out)
+}
 /// Who plays on after a first lock: V2 Wide of twelve futures a unit, or the honest search of `honest_words`.
 #[derive(Clone, Copy)]
 pub enum Follower {
