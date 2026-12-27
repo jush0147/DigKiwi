@@ -1,7 +1,8 @@
 //! slow_race NET SEED LOCKS PLAYER..     V2 Wide 48 Net against itself trying locks out first, in endless garbage: LOCKS locks each, the last player until stopped.
 //! PLAYER: plain, or MOST:STEP:SURE (see `Slow`). Prints for every ten locks: player, seed, rows dug, rows won by luck, locks other than V2 Wide's own, games
 //! lost, plays so far, seconds. With `boards` for SEED: the choice of PLAYER on the first LOCKS boards of `headroom_boards` on stdin (seed, lock, choice, plays, seconds);
-//! there PLAYER may also be MOST:STEP:CAP:LEAST:MS:THREADS:UNTIL (see `Spend`).
+//! there PLAYER may also be MOST:STEP:CAP:LEAST:MS:THREADS:UNTIL (see `Spend`),
+//! and with PRICE=1 that player chooses by the price of lucky games (`Slowly::lucky`).
 use blockfish::ai::{exit::{limit::{slow_choice, slow_race, Slow, Slowly, Spend}, Net}, Quick};
 use std::{io::BufRead, sync::Arc, time::Instant};
 
@@ -29,7 +30,8 @@ fn main() {
         });
         let v: Vec<f64> = a[3].split(':').map(|x| x.parse().unwrap()).collect();
         if v.len() > 3 {
-            let mut e = Slowly::new(&net, &quick, Spend { most: v[0] as usize, step: v[1] as usize, cap: v[2] as usize, least: v[3], ms: v[4] as u64, threads: v[5] as usize, until: v[6] as u16 });
+            let made = if std::env::var("PRICE").is_ok() { Slowly::lucky } else { Slowly::new };
+            let mut e = made(&net, &quick, Spend { most: v[0] as usize, step: v[1] as usize, cap: v[2] as usize, least: v[3], ms: v[4] as u64, threads: v[5] as usize, until: v[6] as u16 });
             for (n, (l, (o, tried))) in lines.iter().zip(boards).enumerate() {
                 let (j, plays) = e.choice(&net, &o, &tried, 0x6a09e667f3bcc909 ^ (n as u64) << 32);
                 println!("{}\t{}\t{j}\t{plays}\t{:.2}", part(l, 0), part(l, 1), t0.elapsed().as_secs_f64());

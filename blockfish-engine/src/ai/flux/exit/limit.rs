@@ -2227,6 +2227,8 @@ pub struct Spend {
 }
 pub struct Slowly {
     x: Spend,
+    /// Not zero: choose by the price of lucky games at this tilt, per row (see `research/headroom/price_race.py`).
+    tilt: f64,
     seats: Vec<Elder>,
     /// Plays, locks other than V2 Wide's own, decisions with more than one lock to try, and all decisions so far.
     pub count: [u64; 4],
@@ -2239,6 +2241,18 @@ impl Slowly {
         [0.7064, -0.0201, 0.0181, 0.7552, -0.0352, 0.0161, 0.0209, 0.3003],
         [0.7421, -0.0455, 0.0206, 0.8279, -0.0751, 0.0225, 0.0298, 0.3792],
     ];
+    /// By the price of lucky games at a tilt of 1.67 a row, which goes with 156 pieces. For V2 Wide's word below 0.1, below 0.4 and above: slope and offset of
+    /// the line of the price, of the mean cost with the luck off and of the seen price; what these two share with the price; their own variances and what
+    /// they share; the same three for the noise of one future.
+    const LUCKY: [[f64; 14]; 3] = [
+        [0.4764, -0.0014, 0.3700, -0.0009, 0.5102, 0.0000, 0.0074, 0.0093, 0.0101, 0.0125, 0.0094, 0.1635, 0.2197, 0.0417],
+        [0.9008, -0.0608, 0.8661, -0.0494, 0.8492, -0.0477, 0.0188, 0.0246, 0.0261, 0.0314, 0.0233, 0.3199, 0.5420, 0.0873],
+        [1.0819, -0.1670, 1.0856, -0.1551, 1.0894, -0.1760, 0.0380, 0.0460, 0.0453, 0.0640, 0.0453, 0.3844, 0.6087, 0.1022],
+    ];
+    /// The slow player that chooses by the price of lucky games.
+    pub fn lucky(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, x: Spend) -> Self {
+        Self { tilt: 1.67, ..Self::new(net, quick, x) }
+    }
     /// `net` should be hurried too.
     pub fn new(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, x: Spend) -> Self {
         let seats = (0..x.threads).map(|_| {
@@ -2248,7 +2262,7 @@ impl Slowly {
             e.hurry(quick);
             e
         }).collect();
-        Self { x, seats, count: [0; 4] }
+        Self { x, tilt: 0., seats, count: [0; 4] }
     }
     /// What V2 Wide 48 Net plays, or another lock if trying them out says so.
     pub fn decide(&mut self, net: &Net, o: &crate::decision::Observation) -> Result<crate::decision::Decision, &'static str> {
@@ -2297,6 +2311,9 @@ impl Slowly {
         (i, self.count[0] - before)
     }
     fn spend(&mut self, net: &Net, race: &Race, tried: &[(Root, f64, Vec<f64>)], salt: u64, t0: std::time::Instant) -> usize {
+        if self.tilt > 0. {
+            return self.spend_lucky(net, race, tried, salt, t0);
+        }
         let k = tried.len();
         let prior = |i: usize| &Self::PRIOR[(tried[i].1 >= 0.1) as usize + (tried[i].1 >= 0.4) as usize];
         let mut cost = vec![vec![]; k];
@@ -2329,7 +2346,7 @@ impl Slowly {
             let jobs: Vec<(usize, usize)> = (cost[0].len()..(n + self.x.step).max(cost[0].len())).map(|f| (0, f)).chain((n..n + self.x.step).map(|f| (i, f))).collect();
             let got = self.play(net, race, tried, &jobs, salt);
             for (&(j, _), v) in jobs.iter().zip(got) {
-                cost[j].push(v)
+                cost[j].push(v[0])
             }
             plays += fresh;
             let [a, o, _, a4, o4, c, v, one] = *prior(i);
@@ -2342,15 +2359,83 @@ impl Slowly {
         self.count[0] += plays as u64;
         (0..k).min_by(|&a, &b| mean[a].total_cmp(&mean[b])).unwrap()
     }
+    /// `spend` with two signals for the price of a lock in lucky games: its mean cost with the luck off, and the price of the futures seen.
+    fn spend_lucky(&mut self, net: &Net, race: &Race, tried: &[(Root, f64, Vec<f64>)], salt: u64, t0: std::time::Instant) -> usize {
+        let (k, tilt) = (tried.len(), self.tilt);
+        let prior = |i: usize| &Self::LUCKY[(tried[i].1 >= 0.1) as usize + (tried[i].1 >= 0.4) as usize];
+        // x' (V + N / n)^-1 y for 2 x 2 matrices given by their two diagonal numbers and the other one.
+        let form = |x: [f64; 2], v: &[f64], noise: &[f64; 3], n: usize, y: [f64; 2]| {
+            let m: Vec<f64> = (0..3).map(|i| v[i] + noise[i] / n as f64).collect();
+            (x[0] * (m[1] * y[0] - m[2] * y[1]) + x[1] * (m[0] * y[1] - m[2] * y[0])) / (m[0] * m[1] - m[2] * m[2])
+        };
+        let mut cost: Vec<Vec<[f64; 2]>> = vec![vec![]; k];
+        let mut mean: Vec<f64> = (0..k).map(|i| if i == 0 { 0. } else { prior(i)[0] * tried[i].1 + prior(i)[1] }).collect();
+        let mut noise: Vec<[f64; 3]> = (0..k).map(|i| [prior(i)[11], prior(i)[12], prior(i)[13]]).collect();
+        let mut plays = 0;
+        loop {
+            let mut pick = (self.x.least, 0, 0);
+            for i in 1..k {
+                let n = cost[i].len();
+                let fresh = self.x.step + (n + self.x.step).saturating_sub(cost[0].len());
+                if n + self.x.step > self.x.most || plays + fresh > self.x.cap {
+                    continue;
+                }
+                let g = [prior(i)[6], prior(i)[7]];
+                let told = |n: usize| if n == 0 { 0. } else { form(g, &prior(i)[8..11], &noise[i], n, g) };
+                let d = (told(n + self.x.step) - told(n)).max(1e-12).sqrt();
+                let other = (0..k).filter(|&j| j != i).map(|j| mean[j]).fold(f64::MAX, f64::min);
+                let worth = d * tail((mean[i] - other).abs() / d) / fresh as f64;
+                if worth > pick.0 {
+                    pick = (worth, i, fresh)
+                }
+            }
+            let (_, i, fresh) = pick;
+            if i == 0 || self.x.ms > 0 && t0.elapsed().as_millis() as u64 >= self.x.ms {
+                break;
+            }
+            let n = cost[i].len();
+            let jobs: Vec<(usize, usize)> = (cost[0].len()..(n + self.x.step).max(cost[0].len())).map(|f| (0, f)).chain((n..n + self.x.step).map(|f| (i, f))).collect();
+            let got = self.play(net, race, tried, &jobs, salt);
+            for (&(j, _), v) in jobs.iter().zip(got) {
+                cost[j].push(v)
+            }
+            plays += fresh;
+            let pairs: Vec<([f64; 2], [f64; 2])> = cost[i].iter().copied().zip(cost[0].iter().copied()).collect();
+            let n = pairs.len() as f64;
+            // The mean difference, the price of the futures seen and the linear part of each future in it.
+            let low = pairs.iter().map(|x| x.0[1].min(x.1[1])).fold(f64::MAX, f64::min);
+            let grow = |c: f64| (-tilt * (c - low)).exp();
+            let (a, b) = (pairs.iter().map(|x| grow(x.0[1])).sum::<f64>() / n, pairs.iter().map(|x| grow(x.1[1])).sum::<f64>() / n);
+            let m = [pairs.iter().map(|x| x.0[0] - x.1[0]).sum::<f64>() / n, -(a / b).ln() / tilt];
+            let mut s = [0.; 3];
+            for x in &pairs {
+                let (d, q) = (x.0[0] - x.1[0] - m[0], (grow(x.1[1]) / b - grow(x.0[1]) / a) / tilt);
+                s[0] += d * d;
+                s[1] += q * q;
+                s[2] += d * q
+            }
+            // The noise of one future counts as twelve futures already seen.
+            for (j, s) in s.iter().enumerate() {
+                noise[i][j] = (12. * prior(i)[11 + j] + s) / (11. + n)
+            }
+            let (p, w) = (prior(i), tried[i].1);
+            mean[i] = p[0] * w + p[1] + form([p[6], p[7]], &p[8..11], &noise[i], pairs.len(), [m[0] - p[2] * w - p[3], m[1] - p[4] * w - p[5]])
+        }
+        self.count[0] += plays as u64;
+        (0..k).min_by(|&a, &b| mean[a].total_cmp(&mean[b])).unwrap()
+    }
     /// Play the given futures of the given locks out, each seat a job at a time. The numbers do not depend on the number of seats.
-    fn play(&mut self, net: &Net, race: &Race, tried: &[(Root, f64, Vec<f64>)], jobs: &[(usize, usize)], salt: u64) -> Vec<f64> {
+    /// Each cost with the luck taken off and left in.
+    fn play(&mut self, net: &Net, race: &Race, tried: &[(Root, f64, Vec<f64>)], jobs: &[(usize, usize)], salt: u64) -> Vec<[f64; 2]> {
         let next = std::sync::atomic::AtomicUsize::new(0);
-        let out: Vec<std::sync::atomic::AtomicU64> = jobs.iter().map(|_| Default::default()).collect();
+        let out: Vec<[std::sync::atomic::AtomicU64; 2]> = jobs.iter().map(|_| Default::default()).collect();
         let run = &|e: &mut Elder| loop {
             let j = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
             let Some(&(i, f)) = jobs.get(j) else { break };
             let s = !(salt ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
-            out[j].store(e.play(race, &tried[i].0, net, s).to_bits(), std::sync::atomic::Ordering::Relaxed)
+            for (o, c) in out[j].iter().zip(e.play_two(race, &tried[i].0, net, s)) {
+                o.store(c.to_bits(), std::sync::atomic::Ordering::Relaxed)
+            }
         };
         let (first, rest) = self.seats.split_first_mut().unwrap();
         std::thread::scope(|s| {
@@ -2359,7 +2444,7 @@ impl Slowly {
             }
             run(first)
         });
-        out.into_iter().map(|x| f64::from_bits(x.into_inner())).collect()
+        out.into_iter().map(|[a, b]| [f64::from_bits(a.into_inner()), f64::from_bits(b.into_inner())]).collect()
     }
 }
 /// What a normal of mean -z and spread one is worth above zero.

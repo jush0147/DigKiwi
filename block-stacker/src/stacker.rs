@@ -983,6 +983,11 @@ impl Stacker {
         a
     }
 
+    /// Stop sharing the rules with the stackers this one was cloned from or to, so that it can go to another thread. Offline studies only.
+    /// `rules` must be a new copy of the same rules.
+    pub fn own_rules(&mut self, rules: Ruleset) {
+        self.rules = Rc::new(rules)
+    }
     pub fn resample_unseen(&mut self, pieces: u64, holes: u64, residual: Vec<PieceType>) {
         let x = (0..10)
             .find(|&x| self.matrix.get((0, x)).is_none())
