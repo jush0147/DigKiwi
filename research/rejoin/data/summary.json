@@ -1,0 +1,211 @@
+{
+  "all": {
+    "total": {
+      "events": 4105,
+      "progress": 4098,
+      "joined": 694,
+      "first": {
+        "4": 193,
+        "2": 57,
+        "5": 128,
+        "3": 243,
+        "6": 73
+      }
+    },
+    "rows": {
+      "progress": 2154,
+      "refill": 7544,
+      "no": 8662,
+      "route": 2165
+    },
+    "dev": {
+      "events": 2056,
+      "progress": 2052,
+      "joined": 362,
+      "first": {
+        "4": 104,
+        "2": 32,
+        "5": 62,
+        "3": 123,
+        "6": 41
+      }
+    },
+    "blind": {
+      "events": 2049,
+      "progress": 2046,
+      "joined": 332,
+      "first": {
+        "2": 25,
+        "4": 89,
+        "5": 66,
+        "3": 120,
+        "6": 32
+      }
+    }
+  },
+  "free": {
+    "total": {
+      "events": 4105,
+      "progress": 4098,
+      "joined": 832,
+      "first": {
+        "2": 744,
+        "4": 17,
+        "3": 60,
+        "5": 8,
+        "6": 3
+      }
+    },
+    "rows": {
+      "progress": 2154,
+      "no": 14341,
+      "route": 4030
+    },
+    "dev": {
+      "events": 2056,
+      "progress": 2052,
+      "joined": 432,
+      "first": {
+        "2": 391,
+        "4": 9,
+        "3": 28,
+        "5": 3,
+        "6": 1
+      }
+    },
+    "blind": {
+      "events": 2049,
+      "progress": 2046,
+      "joined": 400,
+      "first": {
+        "2": 353,
+        "4": 8,
+        "3": 32,
+        "5": 5,
+        "6": 2
+      }
+    }
+  },
+  "r1": {
+    "total": {
+      "events": 48,
+      "progress": 47,
+      "joined": 5,
+      "first": {
+        "7": 1,
+        "3": 2,
+        "2": 1,
+        "4": 1
+      }
+    },
+    "rows": {
+      "progress": 47,
+      "refill": 70,
+      "no": 178,
+      "route": 36
+    },
+    "dev": {
+      "events": 19,
+      "progress": 18,
+      "joined": 0,
+      "first": {}
+    },
+    "dev_pick": {
+      "events": 13,
+      "progress": 12,
+      "joined": 0,
+      "first": {}
+    },
+    "blind": {
+      "events": 29,
+      "progress": 29,
+      "joined": 5,
+      "first": {
+        "7": 1,
+        "3": 2,
+        "2": 1,
+        "4": 1
+      }
+    },
+    "blind_pick": {
+      "events": 17,
+      "progress": 17,
+      "joined": 2,
+      "first": {
+        "3": 1,
+        "2": 1
+      }
+    }
+  },
+  "r2": {
+    "total": {
+      "events": 48,
+      "progress": 47,
+      "joined": 5,
+      "first": {
+        "3": 2,
+        "2": 3
+      }
+    },
+    "rows": {
+      "progress": 47,
+      "no": 241,
+      "route": 43
+    },
+    "dev": {
+      "events": 19,
+      "progress": 18,
+      "joined": 0,
+      "first": {}
+    },
+    "dev_pick": {
+      "events": 13,
+      "progress": 12,
+      "joined": 0,
+      "first": {}
+    },
+    "blind": {
+      "events": 29,
+      "progress": 29,
+      "joined": 5,
+      "first": {
+        "3": 2,
+        "2": 3
+      }
+    },
+    "blind_pick": {
+      "events": 17,
+      "progress": 17,
+      "joined": 2,
+      "first": {
+        "2": 2
+      }
+    }
+  },
+  "windows": {
+    "considered": 8614,
+    "dig_now": 4105,
+    "games": 128
+  },
+  "pair": {
+    "same": 57,
+    "more_if_early": 555,
+    "more_if_late": 132,
+    "counts": {
+      "8-4": 6,
+      "8-9": 555,
+      "8-8": 56,
+      "8-6": 40,
+      "8-7": 54,
+      "8-5": 30,
+      "8-3": 2,
+      "6-6": 1
+    }
+  },
+  "peek": {
+    "roots": 38,
+    "cells": 48,
+    "positive": 7,
+    "strict": 1
+  }
+}
