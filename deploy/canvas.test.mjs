@@ -514,9 +514,13 @@ function bursting(lose = () => false, spoil = (f) => f) {
     shown = null
     return send(...args)
   }
-  io.burst = async (list, seen, deadline, tell) => {
+  io.pauses = []
+  io.burst = async (list, seen, deadline, tell, pause) => {
     io.bursts++
+    io.pauses.push(pause)
+    const began = io.now()
     for (const [n, key] of list.entries()) {
+      while (io.now() < began + n * pause) await io.tick()
       tell(n)
       const { turn, pose: from } = io.events.at(-1)
       if (!n) pose = from
@@ -550,6 +554,24 @@ test('moves in open air go out together, with every input, observation and landi
   assert(many.bursts > 100)
   const hd = many.events.filter((e) => e.type === 'input' && e.key === 'HD').map((e) => e.at)
   assert(hd.slice(1).every((at, i) => at - hd[i] >= 250))
+})
+test('keys are spread over the wait for the hard drop, which comes at the same time', async () => {
+  const drops = async (even) => {
+    const io = bursting(),
+      burst = io.burst
+    io.burst = (list, seen, deadline, tell, pause) => burst(list, seen, deadline, tell, even ? pause : 0)
+    const result = await race(io, replayed, draw(opening), { pps: 4 })
+    assert.equal(result.status, 'finish')
+    assert.equal(result.keys, 729)
+    return [io, io.events.filter((e) => e.type === 'input' && e.key === 'HD').map((e) => e.at)]
+  }
+  const [io, spread] = await drops(true),
+    [, jump] = await drops(false)
+  const total = (v) => v.at(-1) - v[0]
+  assert(Math.abs(total(spread) - total(jump)) < 5)
+  assert(spread.slice(1).every((at, i) => at - spread[i] >= 250))
+  assert(io.pauses.filter((x) => x > 5).length > 50)
+  assert(io.pauses.every((x) => x >= 0 && x <= 30))
 })
 test('a key lost in a burst is found on the screen and only the route changes', async () => {
   const lost = new Set()

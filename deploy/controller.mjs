@@ -174,8 +174,12 @@ export async function race(io, bot, first, { pps, bound = null }) {
               return false
             }
           }
+          // When only the hard drop is left, slide over instead of jumping and then standing still:
+          // use the wait for the drop, less the time to look at the screen, and never more than 30 ms a key.
+          const spare = d.inputs[i + run.keys.length] === 'HD' ? session.pace.wait(io.now()) - 80 : 0
+          const pause = Math.max(0, Math.min(30, spare / run.keys.length))
           try {
-            frame = await io.burst(run.keys, seen, deadline(), tell)
+            frame = await io.burst(run.keys, seen, deadline(), tell, pause)
             count += run.keys.length
             sent.push(...run.keys)
             i += run.keys.length - 1
