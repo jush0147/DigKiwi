@@ -343,12 +343,18 @@ export async function controller(page, { url, account, log, signal, das, native 
   }
   // Moves through the open air: every key is still armed, trusted and released on its own,
   // but the screen is read once, after the last one, until `seen` accepts what it shows.
-  async function burst(list, seen, deadline = Infinity, tell = () => {}) {
+  // `pause` spreads the keys over time that would be spent waiting for the hard drop anyway.
+  async function burst(list, seen, deadline = Infinity, tell = () => {}, pause = 0) {
     assert(started && list.length, 'unarmed input')
+    const began = now()
     let sent = 0
     try {
       for (const key of list) {
         assert(['Hold', 'Left', 'Right', 'CW', 'CCW', 'Rot180'].includes(key), 'not a move in the air')
+        if (sent && pause > 0) {
+          const until = began + sent * pause
+          while (now() < until) await tick()
+        }
         await check(keys[key])
         const t = now()
         assert(t < deadline, 'lock delay budget exhausted before dispatch')
