@@ -1,0 +1,23 @@
+early [4, 4, 2, 3] 153552 [[['r>!'], [], 9699], [['Hllll!', 'Hr>!'], [], 4301], [['lll<!', 'll<!', 'r2!'], ['lll<!', 'll<!', 'r2!', 'rrr<!', '<!'], 8]]
+construct 32 [0, 0, 0, 0]
+construct 256 [1, 0, 0, 0]
+rescue 65
+alias 0 ['ll!', 'Hlll!', 'r>v>!'] [262, 2, 30, 6, 6, 0, 0, 0, 0] (0, 5, 5, 3, 3, 0, 0, 0, 1, 0) 0 ['rrr<!', 'r<v>v<!']
+alias 1 ['ll!', 'H!', 'rr>v>l!'] [262, 2, 30, 48, 48, 0, 0, 0, 0] (0, 3, 3, 3, 5, 5, 0, 0, 1, 0) 2 ['rrr<!', 'rrrr2!', 'Hrrrr!', 'rv<r<2<<>!']
+alias 2 ['Hrrr!', 'Hrrr!', '2vr!'] [262, 386, 384, 960, 0, 0, 0, 0, 0] (0, 2, 1, 0, 0, 0, 4, 4, 4, 4) 3 ['Hvrr!', '<v2!', 'lll<l!', 'rr<v<!', 'Hll2!', 'l<!', 'Hll2!', 'Hll!', 'rrr>r!', 'lll>l!', 'Hrrr>!', 'Hr2!']
+alias 3 ['Hrrrr!', 'Hrrr!', '2vr!'] [262, 770, 768, 960, 0, 0, 0, 0, 0] (0, 2, 1, 0, 0, 0, 4, 4, 4, 4) 0 ['vrr<!', '<!']
+skyline relaxed [5, 5, 5, 5] 74543
+earlyJ DCDZZCD 184
+waitJ ZZDDD 182
+earlyO DCDZZCD 184
+waitO ZZDDD 182
+earlyS DCDZZCD 184
+waitS ZZDDD 182
+earlyT DCDZZCD 184
+waitT ZZDDD 182
+earlyZ DCDZZCD 184
+waitZ ZZDDD 182
+alias0 ZZDDD 182
+alias1 ZZDDZZD 184
+alias2 ZZDZZZZCZZZCZDD 192
+alias3 ZZDDD 182
