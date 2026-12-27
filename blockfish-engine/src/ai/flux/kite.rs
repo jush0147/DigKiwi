@@ -243,6 +243,12 @@ pub struct Pilot {
     /// Times as many sampled futures as the strategy asks for.
     times: usize,
     tilted: bool,
+    wide_v2: bool,
+    shared_override: Option<usize>,
+    funnel: Option<(usize, usize)>,
+    final_cut: usize,
+    pub record_ranked: bool,
+    pub last_ranked: Vec<(FastPlace, Vec<Input>, f64)>,
     #[cfg(feature = "slack-study")]
     study: Option<Strategy>,
     #[cfg(feature = "pivotal-study")]
@@ -257,6 +263,12 @@ impl Pilot {
             flux: Search::new(&fst),
             fst,
             tilted,
+            wide_v2: false,
+            shared_override: None,
+            funnel: None,
+            final_cut: FINAL,
+            record_ranked: false,
+            last_ranked: Vec::new(),
             #[cfg(feature = "slack-study")]
             study: None,
             #[cfg(feature = "pivotal-study")]
@@ -267,6 +279,27 @@ impl Pilot {
             crew: vec![],
             times: 1,
         }
+    }
+    /// Construct a standalone `wide_v2` pilot (12*times worlds, leaf+net, v2 landings).
+    pub fn new_wide_v2(times: usize, threads: usize) -> Self {
+        let mut p = Self::new(false);
+        #[cfg(feature = "convert-study")]
+        p.flux.enable_v2_landings();
+        p.wide_v2 = true;
+        p.learn();
+        p.sample(times, threads);
+        p
+    }
+    /// Configure optional mid-game shared beam override, funnel world beam (top -> bot), and net final_cut.
+    pub fn configure_funnel(
+        &mut self,
+        shared_override: Option<usize>,
+        funnel: Option<(usize, usize)>,
+        final_cut: usize,
+    ) {
+        self.shared_override = shared_override;
+        self.funnel = funnel;
+        self.final_cut = final_cut.max(1);
     }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
@@ -435,6 +468,15 @@ impl Pilot {
             }
             _ => (),
         }
+        if self.wide_v2 {
+            w = w.max(768);
+            width = width.max(256);
+        }
+        if rem > 12 {
+            if let Some(sw) = self.shared_override {
+                w = sw;
+            }
+        }
         worlds *= self.times;
         let target = left <= horizon && rem <= left;
         if target {
@@ -597,13 +639,28 @@ impl Pilot {
                 || (rem > 18 && matches!(self.study, Some(Strategy::Crest | Strategy::Surge)));
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
+            let funnel = if rem > 12 { self.funnel } else { None };
+            let final_cut = self.final_cut;
+            let init_w = funnel.map_or(width, |(top, _)| top);
+            let steps_after = horizon.saturating_sub(shared + 1);
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
-                layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
+                layer.extend_from_slice(&prefix[..prefix.len().min(init_w)]);
                 for depth in shared + 1..=horizon {
+                    let cur_w = match funnel {
+                        Some((top, bot)) => {
+                            if steps_after == 0 {
+                                bot
+                            } else {
+                                let k = depth - (shared + 1);
+                                top - (top.saturating_sub(bot)) * k / steps_after
+                            }
+                        }
+                        None => width,
+                    };
                     work.layer(
                         flux,
                         &layer,
@@ -612,7 +669,7 @@ impl Pilot {
                         world.q[depth],
                         rem,
                         depth,
-                        width,
+                        cur_w,
                         // Only the first lock adds moves, and it is always shared.
                         &mut vec![],
                         true,
@@ -646,7 +703,7 @@ impl Pilot {
                 }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
-                    layer.truncate(FINAL);
+                    layer.truncate(final_cut);
                     let r0 = layer[0].roots;
                     let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {
@@ -751,6 +808,35 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        if self.record_ranked {
+            self.last_ranked.clear();
+            let unit_rows = 1000.0 * (1 + samples * (100 + PRIOR)) as f64;
+            let mut best_score: Option<i64> = None;
+            let mut best_wins: i64 = 0;
+            for &((wins, score), idx) in &order {
+                if let Some(bw) = best_score.map(|_| best_wins) {
+                    if wins < bw {
+                        break;
+                    }
+                }
+                let fp = self.placement(first[idx], g);
+                if let Some(keys) = ai.inputs_for_place(&s.matrix, fp) {
+                    let bs = match best_score {
+                        Some(v) => v,
+                        None => {
+                            best_score = Some(score);
+                            best_wins = wins;
+                            score
+                        }
+                    };
+                    let gap_rows = (bs - score) as f64 / unit_rows;
+                    self.last_ranked.push((fp, keys, gap_rows));
+                    if self.last_ranked.len() >= 16 || gap_rows > 1.25 {
+                        break;
+                    }
+                }
+            }
+        }
         #[cfg(feature = "slack-study")]
         if matches!(
             self.study,
@@ -855,6 +941,102 @@ impl Pilot {
             return Some(choice);
         }
         None
+    }
+    /// Deterministic Next-5 known-queue settlement (no future sampling).
+    /// Runs `max_depth` known locks using `leaf` + `net` on top `final_cut` leaves.
+    /// Returns remaining cost in rows (lower is better; `20.0` on compact overflow/topout).
+    pub fn settle_known_rows(
+        &mut self,
+        s: &Snapshot,
+        ctx: GameContext,
+        beam: usize,
+        max_depth: usize,
+    ) -> f64 {
+        let g = match ctx.garbage_rows {
+            Some(v) => v as usize,
+            None => return 20.0,
+        };
+        let rem = match ctx.remaining_garbage {
+            Some(0) => return 0.0,
+            Some(v) => v as usize,
+            None => return 20.0,
+        };
+        let b = FastBoard::from_basic_matrix(&s.matrix, g as u16);
+        if b.rows as usize > g + 6 {
+            return 20.0;
+        }
+        let mut cap = 0u64;
+        for y in (g..b.rows as usize).rev() {
+            cap = cap << 10 | (b.data[y] as u64 & ROW);
+        }
+        let mut holes = [0u64; 20];
+        for d in 0..g {
+            holes[d] = (!b.data[g - 1 - d]) as u64 & ROW;
+        }
+        let mut q = [0u8; 16];
+        let mut n = 0;
+        for &c in s.hold.iter().chain(s.queue.iter()) {
+            q[n] = color_to_idx(c) as u8;
+            n += 1;
+        }
+        let mut mask = match ctx.next_bag_mask {
+            Some(m) => m,
+            None => return 20.0,
+        };
+        if mask.count_ones() == 1 {
+            q[n] = mask.trailing_zeros() as u8;
+            n += 1;
+            mask = 127;
+        }
+        let depth_cap = (n.saturating_sub(1)).min(g).min(max_depth);
+        if depth_cap == 0 {
+            return 20.0;
+        }
+        self.work.bag = mask;
+        let mut layer = vec![Item {
+            cap,
+            hand: q[0],
+            roots: 1,
+            ..Default::default()
+        }];
+        let mut tmp = Vec::new();
+        let mut dummy_first = Vec::new();
+        for depth in 1..=depth_cap {
+            self.work.layer(
+                &self.flux,
+                &layer,
+                &mut tmp,
+                &holes,
+                q[depth],
+                rem,
+                depth,
+                beam,
+                &mut dummy_first,
+                s.hold.is_some(),
+                depth == depth_cap,
+            );
+            if tmp.is_empty() {
+                return 20.0;
+            }
+            std::mem::swap(&mut layer, &mut tmp);
+            if layer[0].cost == GOAL {
+                return -(rem as f64) - (depth_cap - depth) as f64 * 0.54;
+            }
+        }
+        if let Some(net) = &self.flux.net {
+            layer.truncate(self.final_cut);
+            let boards: Vec<_> = layer
+                .iter()
+                .map(|x| (x.cap, x.hand, &holes[x.d as usize..x.d as usize + 4]))
+                .collect();
+            net.values(&mut self.work.room, &boards, self.work.bag, |i, v| {
+                let x = &mut layer[i];
+                let fade = ((rem - x.d as usize) as f32 / 10.).min(1.);
+                x.cost += (1000. * fade * v) as i32;
+            });
+            layer.sort_unstable_by_key(|x| x.cost);
+        }
+        layer[0].cost as f64 / 1000.0
     }
     fn placement(&self, m: Move, g: usize) -> FastPlace {
         let o = &self.fst.shapes[m.piece as usize].orients[m.rot as usize];
