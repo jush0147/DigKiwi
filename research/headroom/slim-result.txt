@@ -1,0 +1,12 @@
+2419 boards with a choice judged by all, 4 locks played on
+w1                 another lock on 12.8%, saves +0.92% [+0.65, +1.21], against w1 +0.00% [+0.00, +0.00], one future off by 0.517 rows
+s256:88:8:64:16    another lock on 11.1%, saves +0.71% [+0.45, +0.98], against w1 -0.21% [-0.37, -0.06], one future off by 0.571 rows
+s128:44:8:64:16    another lock on 10.0%, saves +0.75% [+0.52, +1.00], against w1 -0.17% [-0.37, +0.02], one future off by 0.564 rows
+2419 boards with a choice judged by all, 3 locks played on
+w1                 another lock on 12.0%, saves +0.86% [+0.61, +1.11], against w1 +0.00% [+0.00, +0.00], one future off by 0.465 rows
+s256:88:8:64:16    another lock on 10.3%, saves +0.62% [+0.38, +0.88], against w1 -0.24% [-0.40, -0.08], one future off by 0.518 rows
+s128:44:8:64:16    another lock on  9.7%, saves +0.60% [+0.35, +0.85], against w1 -0.27% [-0.46, -0.08], one future off by 0.511 rows
+2419 boards with a choice judged by all, 2 locks played on
+w1                 another lock on  9.7%, saves +0.71% [+0.47, +0.97], against w1 +0.00% [+0.00, +0.00], one future off by 0.403 rows
+s256:88:8:64:16    another lock on  8.0%, saves +0.55% [+0.32, +0.79], against w1 -0.16% [-0.34, +0.01], one future off by 0.453 rows
+s128:44:8:64:16    another lock on  8.0%, saves +0.59% [+0.36, +0.83], against w1 -0.12% [-0.31, +0.06], one future off by 0.448 rows
