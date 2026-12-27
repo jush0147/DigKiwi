@@ -1,0 +1,7 @@
+commit 4a8e53931ec9f1b01a4f5d3a2e00be77625bb97d
+build cargo build --locked --release -p blockfish --features exit-study --example headroom_ends
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; gunzip -c $R/../headroom-boards.tsv.gz > boards.tsv; for k in 0 1 2 3; do (awk -v k=$((40 + k)) 'NR % 56 == k' boards.tsv | timeout 9900 $BIN/headroom_ends small.bin+dense.bin 56 16 4 > one-$k.tsv || true) & done; wait; cat one-*.tsv | gzip -9 > "$OUT/ends.tsv.gz"; zcat "$OUT/ends.tsv.gz" | wc -l
+seconds 9900
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
