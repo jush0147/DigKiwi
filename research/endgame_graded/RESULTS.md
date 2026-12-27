@@ -48,3 +48,21 @@ cargo build --release --manifest-path blockfish-engine/Cargo.toml \
   --features "convert-study block-stacker" --example endgame_bench
 ./target/release/examples/endgame_bench --mode blind --n 96
 ```
+
+---
+
+## 5. Correction per #265 (`jstris_official_rules: true`, Exact Same 96 Seeds)
+
+Per correctness alert [#265](https://github.com/jush0147/DigKiwi/issues/265), the original run (`e206282`, `blind_96_all.csv`) instantiated `FastAI::new(BeamConfig::default())` (`jstris_official_rules: false`), disabling 180° spin input generation. We fixed `endgame_bench.rs` to set `jstris_official_rules: true` (matching `Engine::new`) and re-ran the **exact same 96 seeds** in [`blind_96_jstris180.csv`](blind_96_jstris180.csv) (preserving `blind_96_all.csv` intact):
+
+- **Full-game `eg_base` average**: **`183.20` pieces** (matching shipped `wide_v2_48_net`), **`0 / 384` topouts**, **`0` locks `>250ms`**.
+
+| Variant (`rem <= 12`, Jstris-180) | Comp | Eg Pieces | Eg `ms` (vs base) | Max `ms` | `>250ms` | Paired Diff vs `eg_base` | 95% Bootstrap CI | Perm `p` | W / T / L |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `eg_base` (`origin/main`: `w=48, h=12, u192, F=64`) | 96/96 | 20.552 | 64.12 (+0.0%) | 169.7 | 0 | (control) | — | — | — |
+| `eg_graded` (graded `GOAL` only) | 96/96 | 20.552 | 63.91 (−0.3%) | 186.0 | 0 | **+0.000 ± 0.000** | `[+0.00, +0.00]` | 1.0000 | 0 / 96 / 0 |
+| **`eg_gr_h14`** (`192→64, h=14, F=24`) | 96/96 | 20.656 | **47.04 (−26.6%)** | **118.5** | 0 | +0.104 ± 0.088 | `[−0.06, +0.28]` | 0.2868 | 10 / 73 / 13 |
+| `eg_gr_h14_w72` (`192→48, h=14, w=72, F=24`) | 96/96 | 20.698 | 61.00 (−4.9%) | 159.2 | 0 | +0.146 ± 0.100 | `[−0.04, +0.34]` | 0.1748 | 11 / 71 / 14 |
+
+All three qualitative conclusions hold with ~3.5× tighter precision (`SE = 0.088–0.100` pieces): (1) `eg_graded` is an exact null (`0/96/0`), (2) endgame Funnel `192→64 + F=24` cuts latency by **`−26.6%`** (`max_ms` `169.7 → 118.5 ms`) with neutral piece delta (`+0.104 ± 0.088`, `p = 0.29`), and (3) extending to `h=14, w=72` yields no endgame piece gain over #233 `eg_w48_h12`.
+

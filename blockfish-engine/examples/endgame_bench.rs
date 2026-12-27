@@ -186,10 +186,37 @@ fn splitmix64(state: &mut u64) -> u64 {
     z ^ (z >> 31)
 }
 
+fn jstris_ai() -> FastAI {
+    FastAI::new(BeamConfig {
+        jstris_official_rules: true,
+        bag_det_extend: true,
+        simulate_cheese_spawn: true,
+        ..BeamConfig::default()
+    })
+}
+
+fn load_seeds_from_csv(path: &str) -> Vec<u64> {
+    let text = std::fs::read_to_string(path).unwrap();
+    let mut seeds = Vec::new();
+    for line in text.lines() {
+        if line.is_empty() || line.starts_with('#') || line.starts_with("game,") {
+            continue;
+        }
+        if let Some(col) = line.split(',').nth(1) {
+            if let Ok(s) = col.trim().parse::<u64>() {
+                seeds.push(s);
+            }
+        }
+    }
+    seeds
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let mut mode = "screen".to_string();
     let mut n_games = 8usize;
+    let mut seeds_file: Option<String> = None;
+    let mut start_idx = 0usize;
     let mut i = 1;
     while i < args.len() {
         match args[i].as_str() {
@@ -201,22 +228,28 @@ fn main() {
                 i += 1;
                 n_games = args[i].parse().unwrap();
             }
+            "--seeds-file" => {
+                i += 1;
+                seeds_file = Some(args[i].clone());
+            }
+            "--start" => {
+                i += 1;
+                start_idx = args[i].parse().unwrap();
+            }
             _ => {}
         }
         i += 1;
     }
     let deterministic = mode == "screen";
+    let fixed_seeds: Option<Vec<u64>> = seeds_file.as_deref().map(load_seeds_from_csv);
 
     let rules = Rc::new(Ruleset::jstris_180());
-    // Stock origin/main wide_v2_48_net for mid-game (rem > 12)
+    // Stock origin/main wide_v2_48_net with official Jstris 180 rules for mid-game (rem > 12)
     let mut mid_pilot = Pilot::new_wide_v2(4, 4);
-    let mut mid_ai = FastAI::new(BeamConfig::default());
+    let mut mid_ai = jstris_ai();
 
     let mut pilots: Vec<Pilot> = ALL_VARIANTS.iter().map(|v| v.build()).collect();
-    let mut ais: Vec<FastAI> = ALL_VARIANTS
-        .iter()
-        .map(|_| FastAI::new(BeamConfig::default()))
-        .collect();
+    let mut ais: Vec<FastAI> = ALL_VARIANTS.iter().map(|_| jstris_ai()).collect();
 
     print!("game,seed,entry_rem,entry_locks");
     for v in &ALL_VARIANTS {
@@ -235,7 +268,12 @@ fn main() {
     let mut diffs_vs0: Vec<Vec<f64>> = vec![Vec::with_capacity(n_games); ALL_VARIANTS.len()];
 
     while completed < n_games {
-        let seed = if deterministic {
+        let seed = if let Some(ref fs) = fixed_seeds {
+            match fs.get(start_idx + attempt) {
+                Some(&s) => s,
+                None => break,
+            }
+        } else if deterministic {
             splitmix64(&mut det_state)
         } else {
             os_random_seed(attempt)
