@@ -1,0 +1,12 @@
+   average count 186.0 unluckiest third: -0.55 [-1.00, -0.10]
+   average count 183.2 middle third: -0.28 [-0.72, +0.17]
+   average count 180.0 luckiest third: -0.30 [-0.74, +0.13]
+pieces for the last ten rows: +0.15 [+0.01, +0.29]
+pieces until eighteen or so rows are left (20): -0.44 [-0.74, -0.14]
+best 12 games of each: 170.3 and 170.8, +0.50 [-1.17, +2.08]
+best 58 games of each: 173.6 and 173.2, -0.34 [-1.22, +0.47]
+best 115 games of each: 175.0 and 174.5, -0.50 [-1.13, +0.16]
+best 289 games of each: 177.2 and 176.6, -0.59 [-1.03, -0.12]
+correlation of the two on the same start 0.33 ; games equal 0.098 slow fewer 0.502
+first half: -0.51 [-0.87, -0.15]
+second half: -0.25 [-0.60, +0.11]
