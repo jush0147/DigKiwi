@@ -1,0 +1,37 @@
+distinct source games 61
+116 | 561368 | ITZLJO | maximal targets | IJ IL IS IT IZ JI JT JZ LI LJ LS LT LZ SI SJ SL ST SZ TI TJ TL TS TZ ZI ZJ ZT
+oracle minimum [3656, 3664, 3670, 3679, 3687, 3702]
+3445 lll<l! size 26 deleted words -
+4128 ll<! size 26 deleted words -
+174 | 732851 | TILZJO | maximal targets | IJ IL IS IT IZ JI JL JS JT JZ LI LJ LS LT LZ TI TJ TL TS TZ ZI ZJ ZL ZS ZT | JI LI SI TI ZI
+oracle minimum [18291, 18458]
+3727 Hrr>! size 5 deleted words IJ IL IS IT IZ
+18270 Hlll<l! size 5 deleted words -
+18372 Hlll! size 19 deleted words IL IS IT JI JL JS JT LI LJ LS LT LZ TI TL TS ZI ZL ZS ZT
+18453 H<! size 25 deleted words -
+18683 Hll! size 5 deleted words -
+18727 Hr>! size 5 deleted words IJ IL IS IT IZ
+input peak 19 edges 6562056 links 61646
+235 | 561361 | ITZLJO | maximal targets | IJ JI LI LJ SI SJ TI TJ ZI ZJ | IL JI JL LI SI SL TI TL ZI ZL
+oracle minimum [3661, 3665, 3671, 3674, 3683, 4238, 4242, 4245, 4342, 4361]
+3445 lll<l! size 10 deleted words JI
+4081 ll<! size 10 deleted words LI
+5493 rrr>! size 8 deleted words LI
+7691 Hrrrr>! size 10 deleted words JI
+last dig by piece {'I': 5, 'IJ': 17, 'IL': 35}
+3452 global JI first [3445] local I
+4342 global JI JL first [4081] local IL
+284 | 561365 | ITZLJT | maximal targets | IJ IL IO IS IZ JI JL JO JS JZ LI LJ LO LS LZ OI OJ OL OS SI SJ SL SO SZ ZI ZJ ZL ZO ZS
+oracle minimum [2263, 2282, 3707, 5059, 6224]
+1750 <! size 18 deleted words JI LI LJ LO LS LZ OI SI
+3055 rrr>r! size 26 deleted words JI JL JS LI LJ LO LS LZ OI OL OS
+4055 lll<l! size 22 deleted words JI JL JO JS JZ LI LJ LO LS LZ OI OL SI SL ZI ZJ ZL
+4824 ll<! size 22 deleted words OI OL SI SL ZI ZJ ZL
+5867 lll! size 29 deleted words JI JL JO JS JZ LI LJ LO LS LZ
+6686 rrr>! size 26 deleted words JI JL JO JS JZ LI LJ LO LS LZ OI OL OS ZI ZL ZS
+9850 Hrrrr>! size 29 deleted words JI JL JO JS JZ LI LJ LO LS LZ
+multiple q [(5059, 'JL', [4824])]
+v peak 17 edges 10009746 links 149213
+controls 11
+criterion 0 {'roots': 567, 'positive': 489, 'oracle_gap': 26, 'multi': 95, 'strict_loss': 4} [235, 262, 280, 284]
+criterion 1 {'roots': 567, 'positive': 489, 'oracle_gap': 28, 'multi': 101, 'strict_loss': 4} [235, 262, 280, 284]
