@@ -49,6 +49,11 @@ export async function controller(page, { url, account, log, signal, das, native 
   const watcher = await page.evaluateHandle(guard, account)
   const input = heldKeys(page.keyboard, signal)
   const sleep = (ms) => delay(ms, undefined, { signal })
+  // One turn of the event loop, for the last moments before a hard drop.
+  const tick = () => {
+    signal.throwIfAborted()
+    return new Promise((resolve) => setImmediate(resolve))
+  }
   let closed = false,
     dispose
   if (onInterrupt) {
@@ -341,6 +346,7 @@ export async function controller(page, { url, account, log, signal, das, native 
     recover: true,
     now,
     sleep,
+    tick,
     log,
     read,
     send,

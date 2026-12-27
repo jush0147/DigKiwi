@@ -475,3 +475,28 @@ test('unknown colours, bad geometry and tampered garbage fail closed', () => {
   f.grid[0] = 'GGGGGGGGGG'
   assert.throws(() => readSpawn(f))
 })
+test('coarse Windows timers and the key press itself no longer add to every hard drop interval', async () => {
+  const run = async (precise) => {
+    const io = fixture(),
+      { now, send, sleep } = io
+    let pressed
+    io.sleep = (ms) => sleep(Math.ceil((now() + ms) / 15.625) * 15.625 - now())
+    // The key is down five milliseconds after the send, well before its new frame is seen.
+    io.send = async (key, ...args) => {
+      const at = now()
+      const frame = await send(key, ...args)
+      if (key === 'HD') pressed = at + 5
+      return frame
+    }
+    io.lastDrop = () => pressed
+    if (precise) io.tick = () => sleep(0.05)
+    const replay = { decide: async (o) => turns[o.locked].decision, stop() {} }
+    assert.equal((await race(io, replay, draw(opening), { pps: 4 })).status, 'finish')
+    const hd = io.events.filter((e) => e.key === 'HD').map((e) => e.at)
+    const gaps = hd.slice(1).map((at, i) => at - hd[i])
+    assert(Math.min(...gaps) >= 250)
+    return gaps.reduce((a, b) => a + b) / gaps.length
+  }
+  assert((await run(true)) < 251)
+  assert((await run(false)) > 255)
+})
