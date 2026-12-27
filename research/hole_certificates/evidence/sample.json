@@ -1,0 +1,996 @@
+[
+  {
+    "begin": 0,
+    "end": 100,
+    "stats": {
+      "inputs": 700,
+      "geometry": 3484,
+      "direct": 3484,
+      "reachable": 3484,
+      "closures": 7000,
+      "open": 807891,
+      "sealed": 80059,
+      "equal": 700,
+      "failed": 3516,
+      "prepared": 69962,
+      "extraKick": 0,
+      "badLate": 0
+    },
+    "examples": {}
+  },
+  {
+    "begin": 100,
+    "end": 200,
+    "stats": {
+      "inputs": 700,
+      "geometry": 2686,
+      "direct": 2686,
+      "reachable": 2686,
+      "closures": 7000,
+      "open": 791004,
+      "sealed": 78682,
+      "equal": 700,
+      "failed": 4314,
+      "prepared": 90294,
+      "extraKick": 0,
+      "badLate": 0
+    },
+    "examples": {}
+  },
+  {
+    "begin": 200,
+    "end": 300,
+    "stats": {
+      "inputs": 700,
+      "geometry": 2446,
+      "direct": 2446,
+      "reachable": 2446,
+      "closures": 7000,
+      "open": 793497,
+      "sealed": 78963,
+      "equal": 700,
+      "failed": 4554,
+      "prepared": 96890,
+      "extraKick": 0,
+      "badLate": 0
+    },
+    "examples": {}
+  },
+  {
+    "begin": 300,
+    "end": 400,
+    "stats": {
+      "inputs": 700,
+      "geometry": 2002,
+      "direct": 2002,
+      "reachable": 2002,
+      "closures": 7000,
+      "open": 801508,
+      "sealed": 79840,
+      "equal": 700,
+      "failed": 4998,
+      "prepared": 108314,
+      "extraKick": 0,
+      "badLate": 0
+    },
+    "examples": {}
+  },
+  {
+    "begin": 400,
+    "end": 500,
+    "stats": {
+      "inputs": 700,
+      "geometry": 1700,
+      "direct": 1700,
+      "reachable": 1700,
+      "closures": 7000,
+      "open": 803603,
+      "sealed": 80101,
+      "equal": 700,
+      "failed": 5300,
+      "prepared": 116406,
+      "extraKick": 0,
+      "badLate": 0
+    },
+    "examples": {}
+  },
+  {
+    "begin": 500,
+    "end": 600,
+    "stats": {
+      "inputs": 700,
+      "geometry": 2706,
+      "direct": 2706,
+      "reachable": 2706,
+      "closures": 7000,
+      "open": 803632,
+      "sealed": 79910,
+      "equal": 700,
+      "failed": 4294,
+      "prepared": 90090,
+      "extraKick": 0,
+      "badLate": 0
+    },
+    "examples": {}
+  },
+  {
+    "begin": 600,
+    "end": 700,
+    "stats": {
+      "inputs": 700,
+      "geometry": 2114,
+      "direct": 2114,
+      "reachable": 2114,
+      "closures": 7000,
+      "open": 782437,
+      "sealed": 77923,
+      "equal": 700,
+      "failed": 4886,
+      "prepared": 104778,
+      "extraKick": 0,
+      "badLate": 0
+    },
+    "examples": {}
+  },
+  {
+    "begin": 700,
+    "end": 800,
+    "stats": {
+      "inputs": 700,
+      "geometry": 1966,
+      "direct": 1966,
+      "reachable": 1966,
+      "closures": 7000,
+      "open": 788364,
+      "sealed": 78518,
+      "equal": 700,
+      "failed": 5034,
+      "prepared": 109266,
+      "extraKick": 0,
+      "badLate": 0
+    },
+    "examples": {}
+  },
+  {
+    "begin": 800,
+    "end": 900,
+    "stats": {
+      "inputs": 700,
+      "geometry": 1828,
+      "direct": 1828,
+      "reachable": 1828,
+      "closures": 7000,
+      "open": 779451,
+      "sealed": 77665,
+      "equal": 700,
+      "failed": 5172,
+      "prepared": 112598,
+      "extraKick": 0,
+      "badLate": 0
+    },
+    "examples": {}
+  },
+  {
+    "begin": 900,
+    "end": 1000,
+    "stats": {
+      "inputs": 700,
+      "geometry": 1646,
+      "direct": 1646,
+      "reachable": 1646,
+      "closures": 7000,
+      "open": 770040,
+      "sealed": 76748,
+      "equal": 700,
+      "failed": 5354,
+      "prepared": 117698,
+      "extraKick": 0,
+      "badLate": 0
+    },
+    "examples": {}
+  },
+  {
+    "begin": 1000,
+    "end": 1100,
+    "stats": {
+      "inputs": 700,
+      "geometry": 3727,
+      "direct": 3436,
+      "reachable": 3544,
+      "closures": 7000,
+      "open": 924535,
+      "sealed": 91811,
+      "equal": 451,
+      "failed": 3456,
+      "prepared": 69772,
+      "extraKick": 108,
+      "badLate": 140
+    },
+    "examples": {
+      "shaftMiss": {
+        "i": 1024,
+        "B": [
+          1,
+          2
+        ],
+        "G": 3,
+        "p": "L",
+        "h": 1,
+        "lower": 1020,
+        "upper": 1022,
+        "exact": 1022,
+        "path": "vll2!"
+      },
+      "kick": {
+        "i": 1024,
+        "B": [
+          1,
+          2
+        ],
+        "G": 3,
+        "p": "L",
+        "h": 1,
+        "lower": 1020,
+        "upper": 1022,
+        "exact": 1022,
+        "path": "vll2!"
+      },
+      "staticMiss": {
+        "i": 1024,
+        "B": [
+          1,
+          2
+        ],
+        "G": 3,
+        "p": "Z",
+        "h": 1,
+        "lower": 508,
+        "upper": 510,
+        "exact": 508,
+        "path": ""
+      },
+      "lateKick": {
+        "i": 1024,
+        "B": [
+          1,
+          2
+        ],
+        "G": 3,
+        "p": "Z",
+        "h": 1,
+        "lower": 508,
+        "upper": 510,
+        "exact": 508,
+        "path": ""
+      }
+    }
+  },
+  {
+    "begin": 1100,
+    "end": 1200,
+    "stats": {
+      "inputs": 700,
+      "geometry": 4586,
+      "direct": 4214,
+      "reachable": 4352,
+      "closures": 7000,
+      "open": 984012,
+      "sealed": 97596,
+      "equal": 378,
+      "failed": 2648,
+      "prepared": 49188,
+      "extraKick": 138,
+      "badLate": 178
+    },
+    "examples": {
+      "staticMiss": {
+        "i": 1101,
+        "B": [
+          128,
+          256
+        ],
+        "G": 3,
+        "p": "T",
+        "h": 9,
+        "lower": 127,
+        "upper": 639,
+        "exact": 127,
+        "path": ""
+      },
+      "lateKick": {
+        "i": 1101,
+        "B": [
+          128,
+          256
+        ],
+        "G": 3,
+        "p": "T",
+        "h": 9,
+        "lower": 127,
+        "upper": 639,
+        "exact": 127,
+        "path": ""
+      },
+      "shaftMiss": {
+        "i": 1103,
+        "B": [
+          256,
+          1
+        ],
+        "G": 3,
+        "p": "L",
+        "h": 0,
+        "lower": 766,
+        "upper": 767,
+        "exact": 767,
+        "path": "vlll2!"
+      },
+      "kick": {
+        "i": 1103,
+        "B": [
+          256,
+          1
+        ],
+        "G": 3,
+        "p": "L",
+        "h": 0,
+        "lower": 766,
+        "upper": 767,
+        "exact": 767,
+        "path": "vlll2!"
+      }
+    }
+  },
+  {
+    "begin": 1200,
+    "end": 1300,
+    "stats": {
+      "inputs": 700,
+      "geometry": 4586,
+      "direct": 4214,
+      "reachable": 4352,
+      "closures": 7000,
+      "open": 984012,
+      "sealed": 97596,
+      "equal": 378,
+      "failed": 2648,
+      "prepared": 49188,
+      "extraKick": 138,
+      "badLate": 178
+    },
+    "examples": {
+      "staticMiss": {
+        "i": 1201,
+        "B": [
+          128,
+          256
+        ],
+        "G": 4,
+        "p": "T",
+        "h": 9,
+        "lower": 127,
+        "upper": 639,
+        "exact": 127,
+        "path": ""
+      },
+      "lateKick": {
+        "i": 1201,
+        "B": [
+          128,
+          256
+        ],
+        "G": 4,
+        "p": "T",
+        "h": 9,
+        "lower": 127,
+        "upper": 639,
+        "exact": 127,
+        "path": ""
+      },
+      "shaftMiss": {
+        "i": 1203,
+        "B": [
+          256,
+          1
+        ],
+        "G": 4,
+        "p": "L",
+        "h": 0,
+        "lower": 766,
+        "upper": 767,
+        "exact": 767,
+        "path": "vlll2!"
+      },
+      "kick": {
+        "i": 1203,
+        "B": [
+          256,
+          1
+        ],
+        "G": 4,
+        "p": "L",
+        "h": 0,
+        "lower": 766,
+        "upper": 767,
+        "exact": 767,
+        "path": "vlll2!"
+      }
+    }
+  },
+  {
+    "begin": 1300,
+    "end": 1400,
+    "stats": {
+      "inputs": 700,
+      "geometry": 4586,
+      "direct": 4214,
+      "reachable": 4352,
+      "closures": 7000,
+      "open": 984012,
+      "sealed": 97596,
+      "equal": 378,
+      "failed": 2648,
+      "prepared": 49188,
+      "extraKick": 138,
+      "badLate": 178
+    },
+    "examples": {
+      "staticMiss": {
+        "i": 1301,
+        "B": [
+          128,
+          256
+        ],
+        "G": 5,
+        "p": "T",
+        "h": 9,
+        "lower": 127,
+        "upper": 639,
+        "exact": 127,
+        "path": ""
+      },
+      "lateKick": {
+        "i": 1301,
+        "B": [
+          128,
+          256
+        ],
+        "G": 5,
+        "p": "T",
+        "h": 9,
+        "lower": 127,
+        "upper": 639,
+        "exact": 127,
+        "path": ""
+      },
+      "shaftMiss": {
+        "i": 1303,
+        "B": [
+          256,
+          1
+        ],
+        "G": 5,
+        "p": "L",
+        "h": 0,
+        "lower": 766,
+        "upper": 767,
+        "exact": 767,
+        "path": "vlll2!"
+      },
+      "kick": {
+        "i": 1303,
+        "B": [
+          256,
+          1
+        ],
+        "G": 5,
+        "p": "L",
+        "h": 0,
+        "lower": 766,
+        "upper": 767,
+        "exact": 767,
+        "path": "vlll2!"
+      }
+    }
+  },
+  {
+    "begin": 1400,
+    "end": 1500,
+    "stats": {
+      "inputs": 700,
+      "geometry": 4586,
+      "direct": 4214,
+      "reachable": 4352,
+      "closures": 7000,
+      "open": 984012,
+      "sealed": 97596,
+      "equal": 378,
+      "failed": 2648,
+      "prepared": 49188,
+      "extraKick": 138,
+      "badLate": 178
+    },
+    "examples": {
+      "staticMiss": {
+        "i": 1401,
+        "B": [
+          128,
+          256
+        ],
+        "G": 6,
+        "p": "T",
+        "h": 9,
+        "lower": 127,
+        "upper": 639,
+        "exact": 127,
+        "path": ""
+      },
+      "lateKick": {
+        "i": 1401,
+        "B": [
+          128,
+          256
+        ],
+        "G": 6,
+        "p": "T",
+        "h": 9,
+        "lower": 127,
+        "upper": 639,
+        "exact": 127,
+        "path": ""
+      },
+      "shaftMiss": {
+        "i": 1403,
+        "B": [
+          256,
+          1
+        ],
+        "G": 6,
+        "p": "L",
+        "h": 0,
+        "lower": 766,
+        "upper": 767,
+        "exact": 767,
+        "path": "vlll2!"
+      },
+      "kick": {
+        "i": 1403,
+        "B": [
+          256,
+          1
+        ],
+        "G": 6,
+        "p": "L",
+        "h": 0,
+        "lower": 766,
+        "upper": 767,
+        "exact": 767,
+        "path": "vlll2!"
+      }
+    }
+  },
+  {
+    "begin": 1500,
+    "end": 1600,
+    "stats": {
+      "inputs": 700,
+      "geometry": 4586,
+      "direct": 4214,
+      "reachable": 4352,
+      "closures": 7000,
+      "open": 984012,
+      "sealed": 97596,
+      "equal": 378,
+      "failed": 2648,
+      "prepared": 49188,
+      "extraKick": 138,
+      "badLate": 178
+    },
+    "examples": {
+      "staticMiss": {
+        "i": 1501,
+        "B": [
+          128,
+          256
+        ],
+        "G": 7,
+        "p": "T",
+        "h": 9,
+        "lower": 127,
+        "upper": 639,
+        "exact": 127,
+        "path": ""
+      },
+      "lateKick": {
+        "i": 1501,
+        "B": [
+          128,
+          256
+        ],
+        "G": 7,
+        "p": "T",
+        "h": 9,
+        "lower": 127,
+        "upper": 639,
+        "exact": 127,
+        "path": ""
+      },
+      "shaftMiss": {
+        "i": 1503,
+        "B": [
+          256,
+          1
+        ],
+        "G": 7,
+        "p": "L",
+        "h": 0,
+        "lower": 766,
+        "upper": 767,
+        "exact": 767,
+        "path": "vlll2!"
+      },
+      "kick": {
+        "i": 1503,
+        "B": [
+          256,
+          1
+        ],
+        "G": 7,
+        "p": "L",
+        "h": 0,
+        "lower": 766,
+        "upper": 767,
+        "exact": 767,
+        "path": "vlll2!"
+      }
+    }
+  },
+  {
+    "begin": 1600,
+    "end": 1700,
+    "stats": {
+      "inputs": 700,
+      "geometry": 4586,
+      "direct": 4214,
+      "reachable": 4352,
+      "closures": 7000,
+      "open": 984012,
+      "sealed": 97596,
+      "equal": 378,
+      "failed": 2648,
+      "prepared": 49188,
+      "extraKick": 138,
+      "badLate": 178
+    },
+    "examples": {
+      "staticMiss": {
+        "i": 1601,
+        "B": [
+          128,
+          256
+        ],
+        "G": 8,
+        "p": "T",
+        "h": 9,
+        "lower": 127,
+        "upper": 639,
+        "exact": 127,
+        "path": ""
+      },
+      "lateKick": {
+        "i": 1601,
+        "B": [
+          128,
+          256
+        ],
+        "G": 8,
+        "p": "T",
+        "h": 9,
+        "lower": 127,
+        "upper": 639,
+        "exact": 127,
+        "path": ""
+      },
+      "shaftMiss": {
+        "i": 1603,
+        "B": [
+          256,
+          1
+        ],
+        "G": 8,
+        "p": "L",
+        "h": 0,
+        "lower": 766,
+        "upper": 767,
+        "exact": 767,
+        "path": "vlll2!"
+      },
+      "kick": {
+        "i": 1603,
+        "B": [
+          256,
+          1
+        ],
+        "G": 8,
+        "p": "L",
+        "h": 0,
+        "lower": 766,
+        "upper": 767,
+        "exact": 767,
+        "path": "vlll2!"
+      }
+    }
+  },
+  {
+    "begin": 1700,
+    "end": 1800,
+    "stats": {
+      "inputs": 700,
+      "geometry": 2738,
+      "direct": 1386,
+      "reachable": 2108,
+      "closures": 7000,
+      "open": 965844,
+      "sealed": 96171,
+      "equal": 306,
+      "failed": 4892,
+      "prepared": 122377,
+      "extraKick": 324,
+      "badLate": 77
+    },
+    "examples": {
+      "staticMiss": {
+        "i": 1701,
+        "B": [
+          128,
+          256
+        ],
+        "G": 9,
+        "p": "T",
+        "h": 9,
+        "lower": 127,
+        "upper": 639,
+        "exact": 127,
+        "path": ""
+      },
+      "lateKick": {
+        "i": 1701,
+        "B": [
+          128,
+          256
+        ],
+        "G": 9,
+        "p": "T",
+        "h": 9,
+        "lower": 127,
+        "upper": 639,
+        "exact": 127,
+        "path": ""
+      },
+      "shaftMiss": {
+        "i": 1703,
+        "B": [
+          256,
+          1
+        ],
+        "G": 9,
+        "p": "L",
+        "h": 0,
+        "lower": 766,
+        "upper": 767,
+        "exact": 767,
+        "path": "vlll2!"
+      },
+      "kick": {
+        "i": 1703,
+        "B": [
+          256,
+          1
+        ],
+        "G": 9,
+        "p": "L",
+        "h": 0,
+        "lower": 766,
+        "upper": 767,
+        "exact": 767,
+        "path": "vlll2!"
+      }
+    }
+  },
+  {
+    "begin": 1800,
+    "end": 1900,
+    "stats": {
+      "inputs": 700,
+      "geometry": 2010,
+      "direct": 392,
+      "reachable": 1343,
+      "closures": 7000,
+      "open": 966093,
+      "sealed": 96347,
+      "equal": 289,
+      "failed": 5657,
+      "prepared": 147674,
+      "extraKick": 452,
+      "badLate": 62
+    },
+    "examples": {
+      "staticMiss": {
+        "i": 1800,
+        "B": [
+          133,
+          947,
+          832,
+          632,
+          452,
+          675,
+          461,
+          938
+        ],
+        "G": 9,
+        "p": "I",
+        "h": 3,
+        "lower": 0,
+        "upper": 8,
+        "exact": 0,
+        "path": ""
+      },
+      "shaftMiss": {
+        "i": 1802,
+        "B": [
+          0,
+          264,
+          680,
+          768,
+          16,
+          0,
+          0,
+          0,
+          1,
+          512
+        ],
+        "G": 9,
+        "p": "I",
+        "h": 0,
+        "lower": 0,
+        "upper": 87,
+        "exact": 87,
+        "path": "vl>ll!"
+      },
+      "kick": {
+        "i": 1802,
+        "B": [
+          0,
+          264,
+          680,
+          768,
+          16,
+          0,
+          0,
+          0,
+          1,
+          512
+        ],
+        "G": 9,
+        "p": "I",
+        "h": 4,
+        "lower": 0,
+        "upper": 87,
+        "exact": 87,
+        "path": "vl>v><!"
+      },
+      "lateKick": {
+        "i": 1802,
+        "B": [
+          0,
+          264,
+          680,
+          768,
+          16,
+          0,
+          0,
+          0,
+          1,
+          512
+        ],
+        "G": 9,
+        "p": "S",
+        "h": 3,
+        "lower": 0,
+        "upper": 494,
+        "exact": 230,
+        "path": ""
+      }
+    }
+  },
+  {
+    "begin": 1900,
+    "end": 1979,
+    "stats": {
+      "inputs": 553,
+      "geometry": 1519,
+      "direct": 373,
+      "reachable": 1014,
+      "closures": 5530,
+      "open": 762483,
+      "sealed": 76021,
+      "equal": 234,
+      "failed": 4516,
+      "prepared": 119306,
+      "extraKick": 252,
+      "badLate": 50
+    },
+    "examples": {
+      "staticMiss": {
+        "i": 1900,
+        "B": [
+          113,
+          686,
+          920,
+          93
+        ],
+        "G": 9,
+        "p": "J",
+        "h": 3,
+        "lower": 0,
+        "upper": 520,
+        "exact": 0,
+        "path": ""
+      },
+      "shaftMiss": {
+        "i": 1902,
+        "B": [
+          4,
+          392,
+          0,
+          0,
+          16,
+          768
+        ],
+        "G": 9,
+        "p": "I",
+        "h": 4,
+        "lower": 99,
+        "upper": 627,
+        "exact": 627,
+        "path": ">vl!"
+      },
+      "kick": {
+        "i": 1902,
+        "B": [
+          4,
+          392,
+          0,
+          0,
+          16,
+          768
+        ],
+        "G": 9,
+        "p": "J",
+        "h": 7,
+        "lower": 35,
+        "upper": 1011,
+        "exact": 499,
+        "path": "rrvlvr2!"
+      },
+      "lateKick": {
+        "i": 1902,
+        "B": [
+          4,
+          392,
+          0,
+          0,
+          16,
+          768
+        ],
+        "G": 9,
+        "p": "S",
+        "h": 7,
+        "lower": 66,
+        "upper": 226,
+        "exact": 98,
+        "path": ""
+      }
+    }
+  }
+]
