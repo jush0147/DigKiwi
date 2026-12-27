@@ -243,6 +243,12 @@ pub struct Pilot {
     /// Times as many sampled futures as the strategy asks for.
     times: usize,
     tilted: bool,
+    wide_v2: bool,
+    eg_graded_goal: bool,
+    eg_funnel: Option<(usize, usize)>,
+    eg_horizon: Option<usize>,
+    eg_worlds: Option<usize>,
+    eg_final_cut: Option<usize>,
     #[cfg(feature = "slack-study")]
     study: Option<Strategy>,
     #[cfg(feature = "pivotal-study")]
@@ -257,6 +263,12 @@ impl Pilot {
             flux: Search::new(&fst),
             fst,
             tilted,
+            wide_v2: false,
+            eg_graded_goal: false,
+            eg_funnel: None,
+            eg_horizon: None,
+            eg_worlds: None,
+            eg_final_cut: None,
             #[cfg(feature = "slack-study")]
             study: None,
             #[cfg(feature = "pivotal-study")]
@@ -267,6 +279,29 @@ impl Pilot {
             crew: vec![],
             times: 1,
         }
+    }
+    pub fn new_wide_v2(times: usize, threads: usize) -> Self {
+        let mut p = Self::new(false);
+        #[cfg(feature = "convert-study")]
+        p.flux.enable_v2_landings();
+        p.wide_v2 = true;
+        p.learn();
+        p.sample(times, threads);
+        p
+    }
+    pub fn configure_endgame(
+        &mut self,
+        graded_goal: bool,
+        funnel: Option<(usize, usize)>,
+        horizon: Option<usize>,
+        worlds: Option<usize>,
+        final_cut: Option<usize>,
+    ) {
+        self.eg_graded_goal = graded_goal;
+        self.eg_funnel = funnel;
+        self.eg_horizon = horizon.map(|h| h.min(15));
+        self.eg_worlds = worlds;
+        self.eg_final_cut = final_cut.map(|f| f.max(1));
     }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
@@ -435,7 +470,19 @@ impl Pilot {
             }
             _ => (),
         }
+        if self.wide_v2 {
+            w = w.max(768);
+            width = width.max(256);
+        }
         worlds *= self.times;
+        if rem <= 12 {
+            if let Some(h) = self.eg_horizon {
+                horizon = h;
+            }
+            if let Some(ww) = self.eg_worlds {
+                worlds = ww;
+            }
+        }
         let target = left <= horizon && rem <= left;
         if target {
             horizon = left
@@ -597,13 +644,36 @@ impl Pilot {
                 || (rem > 18 && matches!(self.study, Some(Strategy::Crest | Strategy::Surge)));
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
+            let eg_graded = rem <= 12 && self.eg_graded_goal;
+            let eg_funnel = if rem <= 12 { self.eg_funnel } else { None };
+            let final_cut = if rem <= 12 {
+                self.eg_final_cut.unwrap_or(FINAL)
+            } else {
+                FINAL
+            };
+            let init_w = eg_funnel.map_or(width, |(top, _)| top);
+            let steps_after = horizon.saturating_sub(shared + 1);
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
-                layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
+                layer.extend_from_slice(&prefix[..prefix.len().min(init_w)]);
+                let mut goal_seen = 0u128;
+                let mut goal_first_depth: Option<usize> = None;
+                let mut goal_moves: Vec<(i32, u128)> = Vec::new();
                 for depth in shared + 1..=horizon {
+                    let cur_w = match eg_funnel {
+                        Some((top, bot)) => {
+                            if steps_after == 0 {
+                                bot
+                            } else {
+                                let k = depth - (shared + 1);
+                                top - (top.saturating_sub(bot)) * k / steps_after
+                            }
+                        }
+                        None => width,
+                    };
                     work.layer(
                         flux,
                         &layer,
@@ -612,7 +682,7 @@ impl Pilot {
                         world.q[depth],
                         rem,
                         depth,
-                        width,
+                        cur_w,
                         // Only the first lock adds moves, and it is always shared.
                         &mut vec![],
                         true,
@@ -623,7 +693,39 @@ impl Pilot {
                     }
                     std::mem::swap(&mut tmp, &mut layer);
                     if layer[0].cost == GOAL {
-                        break;
+                        if !eg_graded {
+                            break;
+                        }
+                        let mut newly = 0u128;
+                        for x in &layer {
+                            if x.cost != GOAL {
+                                break;
+                            }
+                            newly |= x.roots;
+                        }
+                        newly &= !goal_seen;
+                        if newly != 0 {
+                            let df = *goal_first_depth.get_or_insert(depth);
+                            let delta = (depth - df) as i32;
+                            goal_moves.push((GOAL + delta * 540, newly));
+                            goal_seen |= newly;
+                        }
+                        if goal_seen == available {
+                            break;
+                        }
+                        layer.retain(|x| x.cost != GOAL && (x.roots & !goal_seen) != 0);
+                        for x in &mut layer {
+                            x.roots &= !goal_seen;
+                        }
+                        if layer.is_empty() {
+                            break;
+                        }
+                    }
+                    if let Some(df) = goal_first_depth {
+                        let stop_depth = if target { horizon } else { (df + 2).min(horizon) };
+                        if depth >= stop_depth {
+                            break;
+                        }
                     }
                     #[cfg(feature = "tail-study")]
                     if depth == horizon
@@ -644,9 +746,14 @@ impl Pilot {
                         );
                     }
                 }
+                if goal_first_depth.is_some() {
+                    work.layer = layer;
+                    work.next = tmp;
+                    return (GOAL, goal_moves);
+                }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
-                    layer.truncate(FINAL);
+                    layer.truncate(final_cut);
                     let r0 = layer[0].roots;
                     let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {
@@ -721,7 +828,7 @@ impl Pilot {
                 has_success |= success;
                 let mut seen = 0u128;
                 for (cost, roots) in moves {
-                    let credit = MARGIN - (cost - top);
+                    let credit = (MARGIN - (cost - top)).max(0);
                     let mut fresh = roots & !seen;
                     while fresh != 0 {
                         let idx = fresh.trailing_zeros() as usize;
