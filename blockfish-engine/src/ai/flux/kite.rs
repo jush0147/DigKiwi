@@ -249,6 +249,7 @@ pub struct Pilot {
     pub(crate) allocation: [i32; 8],
     #[cfg(feature = "pivotal-audit")]
     pub(crate) alternative: Option<Vec<Input>>,
+    pub last_close: Option<super::v2lite::CloseDecision>,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -263,6 +264,7 @@ impl Pilot {
             allocation: [0; 8],
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
+            last_close: None,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -748,6 +750,62 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        self.last_close = None;
+        if rem > 18 && samples > 0 && order.len() >= 2 && !has_success {
+            let denom = (samples * (100 + PRIOR) + 1) as f64;
+            let mut top2: Vec<(i64, usize)> = Vec::with_capacity(2);
+            for &((_w, sc), idx) in &order {
+                let fp = self.placement(first[idx], g);
+                if ai.inputs_for_place(&s.matrix, fp).is_some() {
+                    top2.push((sc, idx));
+                    if top2.len() == 2 {
+                        break;
+                    }
+                }
+            }
+            if top2.len() == 2 {
+                let gap_milli = (top2[0].0 - top2[1].0) as f64 / denom;
+                if gap_milli >= 0.0 && gap_milli < 150.0 {
+                    let apply_m = |m: Move| -> (u64, u8, u8) {
+                        let p = &self.flux.shapes[m.piece as usize];
+                        let shape = p.forms.iter().find(|f| f.rot == m.rot).unwrap();
+                        let i = (m.pos + 10) as u32;
+                        let (placed, dug) = if i < 10 {
+                            (cap | ((shape.mask >> 10) << i), 1u8)
+                        } else {
+                            (cap | (shape.mask << (i - 10)), 0u8)
+                        };
+                        let orig_swap = m.swap == s.hold.is_some();
+                        let hand_after = if orig_swap { q[1] } else { q[0] };
+                        (sift(placed), hand_after, dug)
+                    };
+                    let (cap0, hand0, dug0) = apply_m(first[top2[0].1]);
+                    let (cap1, hand1, dug1) = apply_m(first[top2[1].1]);
+                    if cap0 != cap1 || hand0 != hand1 || dug0 != dug1 {
+                        let mut q8 = [0u8; 8];
+                        q8[..n.min(8)].copy_from_slice(&q[..n.min(8)]);
+                        let mut h10 = [0u64; 10];
+                        h10[..g.min(10)].copy_from_slice(&holes[..g.min(10)]);
+                        self.last_close = Some(super::v2lite::CloseDecision {
+                            cap,
+                            q: q8,
+                            n,
+                            mask,
+                            holes: h10,
+                            g,
+                            rem,
+                            cap0,
+                            hand0,
+                            dug0,
+                            cap1,
+                            hand1,
+                            dug1,
+                            gap_milli,
+                        });
+                    }
+                }
+            }
+        }
         #[cfg(feature = "slack-study")]
         if matches!(
             self.study,
