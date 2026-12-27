@@ -541,11 +541,193 @@ impl Pilot {
                 rng,
             );
         }
+        let nc_mode = std::env::var("KITE_NC_MODE").unwrap_or_default();
+        let nc_active = rem > 12
+            && !target
+            && available.count_ones() > 1
+            && prefix[0].cost != GOAL
+            && matches!(nc_mode.as_str(), "nc0" | "nc1" | "blend0" | "blend");
+        let run_worlds = !nc_active || nc_mode == "blend0" || nc_mode == "blend";
+
+        let mut nc_root_cost = [i32::MAX; 128];
+        if nc_active {
+            let nc_p: usize = std::env::var("KITE_NC_P")
+                .ok()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(if nc_mode == "nc0" || nc_mode == "blend0" { 256 } else { 128 });
+            let nc_k: usize = std::env::var("KITE_NC_K")
+                .ok()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(8);
+            let p_cnt = prefix.len().min(nc_p);
+            let flux = &self.flux;
+            if nc_mode == "nc0" || nc_mode == "blend0" {
+                let mut chunks: [Vec<Item>; 4] = Default::default();
+                for (i, &item) in prefix[..p_cnt].iter().enumerate() {
+                    chunks[i & 3].push(item);
+                }
+                let scored_chunks = spread(&mut self.work, &mut self.crew, &chunks, |work, chunk| {
+                    let mut out: Vec<(i32, u128)> = Vec::with_capacity(chunk.len());
+                    if let Some(net) = &flux.net {
+                        let boards: Vec<_> = chunk
+                            .iter()
+                            .map(|x| (x.cap, x.hand, &holes[x.d as usize..x.d as usize + 4]))
+                            .collect();
+                        let mut costs: Vec<i32> = chunk.iter().map(|x| x.cost).collect();
+                        net.values(&mut work.room, &boards, mask, |i, v| {
+                            let fade = ((rem - chunk[i].d as usize) as f32 / 10.0).min(1.0);
+                            costs[i] += (1000.0 * fade * v) as i32;
+                        });
+                        for (i, x) in chunk.iter().enumerate() {
+                            out.push((costs[i], x.roots));
+                        }
+                    } else {
+                        for x in chunk {
+                            out.push((x.cost, x.roots));
+                        }
+                    }
+                    out
+                });
+                for part in scored_chunks {
+                    for (c, mut roots) in part {
+                        while roots != 0 {
+                            let idx = roots.trailing_zeros() as usize;
+                            roots &= roots - 1;
+                            if c < nc_root_cost[idx] {
+                                nc_root_cost[idx] = c;
+                            }
+                        }
+                    }
+                }
+            } else {
+                // Exact 1-ply p7 Non-Clairvoyant Expectimax:
+                // For each prefix state s_p, enumerate ALL legal p7 in `mask`,
+                // pick min_a cost_net(T(s_p, p7, a)), and average over p7.
+                let mut p7_list = [0u8; 7];
+                let mut b_cnt = 0usize;
+                let mut m_iter = mask & 127;
+                while m_iter != 0 {
+                    let p = m_iter.trailing_zeros() as u8;
+                    m_iter &= m_iter - 1;
+                    p7_list[b_cnt] = p;
+                    b_cnt += 1;
+                }
+                let p7_slice = &p7_list[..b_cnt];
+                let mut chunks: [Vec<Item>; 4] = Default::default();
+                for (i, &item) in prefix[..p_cnt].iter().enumerate() {
+                    chunks[i & 3].push(item);
+                }
+                let scored_chunks = spread(&mut self.work, &mut self.crew, &chunks, |work, chunk| {
+                    let mut out: Vec<(i32, u128)> = Vec::with_capacity(chunk.len());
+                    let mut kids: Vec<(i32, u64, u8, u8)> = Vec::with_capacity(64);
+                    let mut uniq: Vec<(i32, u64, u8, u8)> = Vec::with_capacity(16);
+                    for &parent in chunk {
+                        let a = parent.cap;
+                        let d = parent.d as usize;
+                        let old = parent.hand;
+                        let mut sum_min: i64 = 0;
+                        for &p7 in p7_slice {
+                            let bag_next = {
+                                let m2 = (mask & 127) ^ (1 << p7);
+                                if m2 == 0 { 127 } else { m2 }
+                            };
+                            kids.clear();
+                            for (piece, hand, swap) in [(old, p7, true), (p7, old, false)] {
+                                if !swap && p7 == old {
+                                    continue;
+                                }
+                                let p = &flux.shapes[piece as usize];
+                                let land = p.landings(a, holes[d]);
+                                for (shape, &bits) in p.forms.iter().zip(land.iter()) {
+                                    let mut spots = bits;
+                                    while spots != 0 {
+                                        let i = spots.trailing_zeros();
+                                        spots &= spots - 1;
+                                        let (placed, dd) = if i < 10 {
+                                            (a | ((shape.mask >> 10) << i), d + 1)
+                                        } else {
+                                            (a | (shape.mask << (i - 10)), d)
+                                        };
+                                        let cap2 = sift(placed);
+                                        let cost = if dd == rem {
+                                            GOAL
+                                        } else {
+                                            let penalty = predict(cap2, hand, &holes[dd..], &flux.weights)
+                                                + 50 * (cap2 >> 30).count_ones() as i32
+                                                + 5 * cap2.count_ones() as i32;
+                                            let base = penalty - 1000 * dd as i32;
+                                            match &flux.leaf {
+                                                Some(leaf) => {
+                                                    let fade_milli = ((rem - dd).min(10) as i64) * 100;
+                                                    base + leaf.value_milli(cap2, hand, bag_next, &holes[dd..dd + 4], fade_milli)
+                                                }
+                                                None => base,
+                                            }
+                                        };
+                                        kids.push((cost, cap2, hand, dd as u8));
+                                    }
+                                }
+                            }
+                            if kids.is_empty() {
+                                sum_min += 6000;
+                                continue;
+                            }
+                            kids.sort_unstable_by_key(|x| x.0);
+                            if kids[0].0 == GOAL {
+                                sum_min += i64::from(GOAL);
+                                continue;
+                            }
+                            uniq.clear();
+                            for &k_item in &kids {
+                                if !uniq.iter().any(|u| u.1 == k_item.1 && u.2 == k_item.2 && u.3 == k_item.3) {
+                                    uniq.push(k_item);
+                                    if uniq.len() == nc_k {
+                                        break;
+                                    }
+                                }
+                            }
+                            let mut best_c = i32::MAX;
+                            if let Some(net) = &flux.net {
+                                let boards: Vec<_> = uniq
+                                    .iter()
+                                    .map(|x| (x.1, x.2, &holes[x.3 as usize..x.3 as usize + 4]))
+                                    .collect();
+                                net.values(&mut work.room, &boards, bag_next, |i, v| {
+                                    let fade = ((rem - uniq[i].3 as usize) as f32 / 10.0).min(1.0);
+                                    let c = uniq[i].0 + (1000.0 * fade * v) as i32;
+                                    if c < best_c {
+                                        best_c = c;
+                                    }
+                                });
+                            } else {
+                                best_c = uniq[0].0;
+                            }
+                            sum_min += i64::from(best_c);
+                        }
+                        let e_cost = (sum_min / b_cnt as i64) as i32;
+                        out.push((e_cost, parent.roots));
+                    }
+                    out
+                });
+                for part in scored_chunks {
+                    for (c, mut roots) in part {
+                        while roots != 0 {
+                            let idx = roots.trailing_zeros() as usize;
+                            roots &= roots - 1;
+                            if c < nc_root_cost[idx] {
+                                nc_root_cost[idx] = c;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         let mut samples = 0;
         let mut finishes = [0i64; 128];
         let mut has_success = false;
         let mut outcomes = Vec::with_capacity(worlds);
-        if available.count_ones() > 1 && prefix[0].cost != GOAL {
+        if run_worlds && available.count_ones() > 1 && prefix[0].cost != GOAL {
             // Deal every world before searching any, so that the order of the
             // dice does not depend on the number of threads.
             let mut dealt = Vec::with_capacity(worlds);
@@ -734,6 +916,15 @@ impl Pilot {
         }
         let mut order = Vec::new();
         let mut seen = 0;
+        let nc_best = if nc_active {
+            *nc_root_cost.iter().min().unwrap_or(&i32::MAX)
+        } else {
+            i32::MAX
+        };
+        let nc_alpha_pct: i64 = std::env::var("KITE_NC_ALPHA_PCT")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(50);
         for x in &prefix {
             let mut fresh = x.roots & !seen;
             while fresh != 0 {
@@ -741,7 +932,24 @@ impl Pilot {
                 fresh &= fresh - 1;
                 let bonus = (i64::from(MARGIN) - (x.cost - prefix[0].cost) as i64).max(0);
                 // A deadline hit takes precedence over every tie-break.
-                let score = scores[idx] * 100 + bonus * (1 + samples * PRIOR);
+                let score = if nc_active && nc_best < i32::MAX {
+                    if (nc_mode == "blend" || nc_mode == "blend0") && samples > 0 {
+                        let wide_milli = (scores[idx] * 100 + bonus * (1 + samples * PRIOR))
+                            / (samples * (100 + PRIOR)).max(1);
+                        let nc_milli = if nc_root_cost[idx] < i32::MAX {
+                            (i64::from(MARGIN) - i64::from(nc_root_cost[idx] - nc_best)).max(0)
+                        } else {
+                            0
+                        };
+                        wide_milli * (100 - nc_alpha_pct) + nc_milli * nc_alpha_pct
+                    } else if nc_root_cost[idx] < i32::MAX {
+                        -i64::from(nc_root_cost[idx]) * 1000 + bonus
+                    } else {
+                        i64::MIN / 4 + bonus
+                    }
+                } else {
+                    scores[idx] * 100 + bonus * (1 + samples * PRIOR)
+                };
                 let wins = if has_success { finishes[idx] } else { 0 };
                 order.push(((wins, score), idx));
             }
