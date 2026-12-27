@@ -1,38 +1,86 @@
 [
  {
-  "name": "walkfast-0",
-  "commit": "2704fd1e33b4bcee18429bf845f212a2eaf97ee3",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 5700 $BIN/headroom_walk small.bin+dense.bin $((7200000 + 4 * 0 + k)) 1000000 12 walk-$k.bin quick; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
+  "name": "slow-0",
+  "commit": "b3a195e7be0bce08190bb21afc194bfde4a3c38d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_race",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 0 + k)) 3000 plain 36:4:1.5 > \"$OUT/slow-$k.tsv\"; true) & done; wait; wc -l \"$OUT\"/slow-*.tsv"
  },
  {
-  "name": "walkfast-1",
-  "commit": "2704fd1e33b4bcee18429bf845f212a2eaf97ee3",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 5700 $BIN/headroom_walk small.bin+dense.bin $((7200000 + 4 * 1 + k)) 1000000 12 walk-$k.bin quick; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
+  "name": "slow-1",
+  "commit": "b3a195e7be0bce08190bb21afc194bfde4a3c38d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_race",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 1 + k)) 3000 plain 36:4:1.5 > \"$OUT/slow-$k.tsv\"; true) & done; wait; wc -l \"$OUT\"/slow-*.tsv"
  },
  {
-  "name": "walkfast-2",
-  "commit": "2704fd1e33b4bcee18429bf845f212a2eaf97ee3",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 5700 $BIN/headroom_walk small.bin+dense.bin $((7200000 + 4 * 2 + k)) 1000000 12 walk-$k.bin quick; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
+  "name": "slow-2",
+  "commit": "b3a195e7be0bce08190bb21afc194bfde4a3c38d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_race",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 2 + k)) 3000 plain 36:4:1.5 > \"$OUT/slow-$k.tsv\"; true) & done; wait; wc -l \"$OUT\"/slow-*.tsv"
  },
  {
-  "name": "walkfast-3",
-  "commit": "2704fd1e33b4bcee18429bf845f212a2eaf97ee3",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 5700 $BIN/headroom_walk small.bin+dense.bin $((7200000 + 4 * 3 + k)) 1000000 12 walk-$k.bin quick; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
+  "name": "slow-3",
+  "commit": "b3a195e7be0bce08190bb21afc194bfde4a3c38d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_race",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 3 + k)) 3000 plain 36:4:1.5 > \"$OUT/slow-$k.tsv\"; true) & done; wait; wc -l \"$OUT\"/slow-*.tsv"
  },
  {
-  "name": "walkfast-4",
-  "commit": "2704fd1e33b4bcee18429bf845f212a2eaf97ee3",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 5700 $BIN/headroom_walk small.bin+dense.bin $((7200000 + 4 * 4 + k)) 1000000 12 walk-$k.bin quick; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
+  "name": "slow-4",
+  "commit": "b3a195e7be0bce08190bb21afc194bfde4a3c38d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_race",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 4 + k)) 3000 plain 36:4:1.5 > \"$OUT/slow-$k.tsv\"; true) & done; wait; wc -l \"$OUT\"/slow-*.tsv"
  },
  {
-  "name": "walkfast-5",
-  "commit": "2704fd1e33b4bcee18429bf845f212a2eaf97ee3",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example headroom_walk",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 5700 $BIN/headroom_walk small.bin+dense.bin $((7200000 + 4 * 5 + k)) 1000000 12 walk-$k.bin quick; true) & done; wait; for k in 0 1 2 3; do xz -9e -c walk-$k.bin > \"$OUT/walk-$k.bin.xz\"; done; ls -l walk-*.bin \"$OUT\""
+  "name": "slow-5",
+  "commit": "b3a195e7be0bce08190bb21afc194bfde4a3c38d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_race",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 5 + k)) 3000 plain 36:4:1.5 > \"$OUT/slow-$k.tsv\"; true) & done; wait; wc -l \"$OUT\"/slow-*.tsv"
+ },
+ {
+  "name": "slow-6",
+  "commit": "b3a195e7be0bce08190bb21afc194bfde4a3c38d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_race",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 6 + k)) 3000 plain 36:4:1.5 > \"$OUT/slow-$k.tsv\"; true) & done; wait; wc -l \"$OUT\"/slow-*.tsv"
+ },
+ {
+  "name": "slow-7",
+  "commit": "b3a195e7be0bce08190bb21afc194bfde4a3c38d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_race",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 7 + k)) 3000 plain 36:4:1.5 > \"$OUT/slow-$k.tsv\"; true) & done; wait; wc -l \"$OUT\"/slow-*.tsv"
+ },
+ {
+  "name": "slow-8",
+  "commit": "b3a195e7be0bce08190bb21afc194bfde4a3c38d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_race",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 8 + k)) 3000 plain 36:4:1.5 > \"$OUT/slow-$k.tsv\"; true) & done; wait; wc -l \"$OUT\"/slow-*.tsv"
+ },
+ {
+  "name": "slow-9",
+  "commit": "b3a195e7be0bce08190bb21afc194bfde4a3c38d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_race",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 9 + k)) 3000 plain 36:4:1.5 > \"$OUT/slow-$k.tsv\"; true) & done; wait; wc -l \"$OUT\"/slow-*.tsv"
+ },
+ {
+  "name": "slow-10",
+  "commit": "b3a195e7be0bce08190bb21afc194bfde4a3c38d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_race",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 10 + k)) 3000 plain 36:4:1.5 > \"$OUT/slow-$k.tsv\"; true) & done; wait; wc -l \"$OUT\"/slow-*.tsv"
+ },
+ {
+  "name": "slow-11",
+  "commit": "b3a195e7be0bce08190bb21afc194bfde4a3c38d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_race",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 11 + k)) 3000 plain 36:4:1.5 > \"$OUT/slow-$k.tsv\"; true) & done; wait; wc -l \"$OUT\"/slow-*.tsv"
+ },
+ {
+  "name": "slow-12",
+  "commit": "b3a195e7be0bce08190bb21afc194bfde4a3c38d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_race",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 12 + k)) 3000 plain 36:4:1.5 > \"$OUT/slow-$k.tsv\"; true) & done; wait; wc -l \"$OUT\"/slow-*.tsv"
+ },
+ {
+  "name": "slow-13",
+  "commit": "b3a195e7be0bce08190bb21afc194bfde4a3c38d",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example slow_race",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/slow_race small.bin+dense.bin $((106954252693 + 4 * 13 + k)) 3000 plain 36:4:1.5 > \"$OUT/slow-$k.tsv\"; true) & done; wait; wc -l \"$OUT\"/slow-*.tsv"
  }
 ]
