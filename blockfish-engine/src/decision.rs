@@ -378,6 +378,19 @@ impl Engine {
         self.patient = self.pilot.as_ref().and_then(|p| crate::ai::patient::Patient::new(p, line, target, threads, limit))
     }
 
+    /// Decides as usual and also tells the board after every first lock and what that lock costs in every sampled future of the search.
+    pub fn wishes(&mut self, obs: &Observation) -> (Vec<(u64, u8, u8)>, Vec<f64>, Vec<Vec<i32>>) {
+        self.pilot.as_mut().unwrap().wishes = Some(vec![]);
+        self.decide(obs, None).unwrap();
+        let pilot = self.pilot.as_mut().unwrap();
+        (pilot.after.clone(), pilot.said.clone(), pilot.wishes.take().unwrap())
+    }
+
+    /// The free lucky choice of step twelve of study #212. For tests of its rule.
+    pub fn set_soft(&mut self, soft: Option<(f64, [[f64; 4]; 3])>) {
+        self.pilot.as_mut().unwrap().soft = soft
+    }
+
     pub fn set_funnel(&mut self, on: bool) {
         if let Some(p) = &mut self.pilot {
             p.set_funnel(on)

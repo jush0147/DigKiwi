@@ -301,6 +301,34 @@ impl Scratch {
     }
 }
 
+/// The tilt of a lucky game, and for locks said less than 0.1, less than 0.4 and more rows behind: the weights of the search's word, of one, of the mean
+/// of the sampled futures and of their price.
+pub(crate) type Soft = (f64, [[f64; 4]; 3]);
+/// Which of the locks `order`, best first, is best in lucky games by the rule `soft`. `said` goes with `order`; `wishes` holds, for every future, the cost
+/// of every lock in thousandths of a row.
+fn lucky((tilt, rule): &Soft, order: &[usize], said: &[f64], wishes: &[Vec<i32>]) -> usize {
+    let n = wishes.len() as f64;
+    // The mean of a lock's futures, and their price: -ln(mean of exp(-tilt * rows)) / tilt.
+    let of = |i: usize| {
+        let mean = wishes.iter().map(|w| w[i] as f64).sum::<f64>() / n / 1000.;
+        let grown = wishes.iter().map(|w| (-tilt * (w[i] as f64 / 1000. - mean)).exp()).sum::<f64>() / n;
+        (mean, mean - grown.ln() / tilt)
+    };
+    let (mut best, own) = ((0., 0), of(order[0]));
+    for (i, (&idx, x)) in order.iter().zip(said).enumerate().skip(1) {
+        let gap = x - said[0];
+        if gap > 1. {
+            break;
+        }
+        let (r, x) = (&rule[(gap >= 0.1) as usize + (gap >= 0.4) as usize], of(idx));
+        let price = r[0] * gap + r[1] + r[2] * (x.0 - own.0) + r[3] * (x.1 - own.1);
+        if price < best.0 {
+            best = (price, i)
+        }
+    }
+    best.1
+}
+
 /// The policy only sees a snapshot, a public context and the lock count.
 /// All state retained between calls is scratch space or read-only geometry.
 pub struct Pilot {
@@ -328,6 +356,15 @@ pub struct Pilot {
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
+    /// What every first lock costs in every sampled future of the last search, in thousandths of a row, if anyone asks. A lock that the
+    /// search dropped there counts as `MARGIN` worse than the best one.
+    pub(crate) wishes: Option<Vec<Vec<i32>>>,
+    /// Among locks said to be within a row of the best, play the one that the sampled futures find cheapest in lucky games. See `lucky`.
+    pub(crate) soft: Option<Soft>,
+    /// The board, the piece in Hold and the digs after every first lock.
+    pub(crate) after: Vec<(u64, u8, u8)>,
+    /// What the search says of every first lock, in rows, less being better.
+    pub(crate) said: Vec<f64>,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -347,6 +384,10 @@ impl Pilot {
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
+            wishes: None,
+            soft: None,
+            after: vec![],
+            said: vec![],
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -566,7 +607,10 @@ impl Pilot {
             }
             _ => (),
         }
-        worlds *= self.times;
+        let soft = self.soft.filter(|_| rem >= 18 && s.hold.is_some());
+        worlds *= if soft.is_some() { 2 * self.times } else { self.times };
+        let mut wishes: Vec<Vec<i32>> = vec![];
+        let wish = soft.is_some() || self.wishes.is_some();
         if let (Some(narrow), true) = (self.narrow, rem > 12) {
             (w, width) = narrow
         }
@@ -749,7 +793,7 @@ impl Pilot {
                 || (rem > 18 && matches!(self.study, Some(Strategy::Crest | Strategy::Surge)));
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
-            let use_funnel = self.funnel && rem > 12;
+            let use_funnel = (self.funnel && rem > 12) || soft.is_some();
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
@@ -877,6 +921,13 @@ impl Pilot {
                 // the target in time, credit its earliest discovered completions.
                 // Otherwise accumulate truncated regret against that world's best.
                 samples += weight;
+                if wish {
+                    let mut row = vec![top.saturating_add(MARGIN); first.len()];
+                    for (cost, roots) in moves.iter().rev() {
+                        (0..first.len()).filter(|i| roots >> i & 1 != 0).for_each(|i| row[i] = *cost)
+                    }
+                    wishes.push(row)
+                }
                 let success = target && top == GOAL;
                 has_success |= success;
                 let mut seen = 0u128;
@@ -911,6 +962,17 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        let said = |x: &((i64, i64), usize)| -(x.0 .1 as f64) / (samples.max(1) as f64 * 1e5);
+        if let (Some(soft), false) = (&soft, wishes.is_empty()) {
+            let i = lucky(soft, &order.iter().map(|x| x.1).collect::<Vec<_>>(), &order.iter().map(said).collect::<Vec<_>>(), &wishes);
+            order[..=i].rotate_right(1)
+        }
+        if self.wishes.is_some() {
+            self.after.clone_from(&first_after);
+            self.said = vec![f64::MAX; first.len()];
+            order.iter().for_each(|x| self.said[x.1] = said(x));
+            self.wishes = Some(wishes)
+        }
         if s.hold.is_some()
             && rem > 14
             && g <= 10
