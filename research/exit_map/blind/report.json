@@ -1,0 +1,638 @@
+{
+  "starts": 128,
+  "all": {
+    "rows": 4035,
+    "arms": 1487,
+    "positive": 490,
+    "extensions": 437,
+    "ties": 225,
+    "separated": 152,
+    "games": 63,
+    "wide_ties": 211,
+    "improvable": 30,
+    "intervened": 25,
+    "conflict": 1,
+    "mean_ties": 0.14184740502440307,
+    "mean_separated": 0.20997148770059665,
+    "pairs": {
+      "n": 768,
+      "kinds": {
+        "physical": 65,
+        "objective": 30,
+        "all": 382,
+        "empty": 289,
+        "information": 2
+      },
+      "physical": 149,
+      "information": 3,
+      "objective": 54,
+      "retained": 1441,
+      "exchange": 92
+    }
+  },
+  "by_g": {
+    "3": {
+      "rows": 434,
+      "arms": 712,
+      "positive": 132,
+      "extensions": 113,
+      "ties": 86,
+      "separated": 66,
+      "games": 44,
+      "wide_ties": 81,
+      "improvable": 14,
+      "intervened": 12,
+      "conflict": 0,
+      "mean_ties": 0.18340386831461902,
+      "mean_separated": 0.23898079810692782,
+      "pairs": {
+        "n": 477,
+        "kinds": {
+          "empty": 187,
+          "all": 270,
+          "physical": 20
+        },
+        "physical": 21,
+        "information": 0,
+        "objective": 0,
+        "retained": 638,
+        "exchange": 20
+      }
+    },
+    "4": {
+      "rows": 538,
+      "arms": 336,
+      "positive": 105,
+      "extensions": 91,
+      "ties": 57,
+      "separated": 40,
+      "games": 38,
+      "wide_ties": 51,
+      "improvable": 9,
+      "intervened": 7,
+      "conflict": 0,
+      "mean_ties": 0.14758286980509203,
+      "mean_separated": 0.21030558947225614,
+      "pairs": {
+        "n": 180,
+        "kinds": {
+          "all": 72,
+          "empty": 73,
+          "physical": 24,
+          "objective": 9,
+          "information": 2
+        },
+        "physical": 25,
+        "information": 2,
+        "objective": 9,
+        "retained": 188,
+        "exchange": 33
+      }
+    },
+    "5": {
+      "rows": 1111,
+      "arms": 237,
+      "positive": 118,
+      "extensions": 108,
+      "ties": 50,
+      "separated": 34,
+      "games": 34,
+      "wide_ties": 48,
+      "improvable": 5,
+      "intervened": 5,
+      "conflict": 0,
+      "mean_ties": 0.13084171075837742,
+      "mean_separated": 0.19241428052702564,
+      "pairs": {
+        "n": 96,
+        "kinds": {
+          "all": 39,
+          "physical": 16,
+          "empty": 26,
+          "objective": 15
+        },
+        "physical": 53,
+        "information": 0,
+        "objective": 31,
+        "retained": 425,
+        "exchange": 29
+      }
+    },
+    "6": {
+      "rows": 1952,
+      "arms": 202,
+      "positive": 135,
+      "extensions": 125,
+      "ties": 32,
+      "separated": 12,
+      "games": 11,
+      "wide_ties": 31,
+      "improvable": 2,
+      "intervened": 1,
+      "conflict": 1,
+      "mean_ties": 0.037144510582010584,
+      "mean_separated": 0.0990520282186949,
+      "pairs": {
+        "n": 15,
+        "kinds": {
+          "physical": 5,
+          "objective": 6,
+          "empty": 3,
+          "all": 1
+        },
+        "physical": 50,
+        "information": 1,
+        "objective": 14,
+        "retained": 190,
+        "exchange": 10
+      }
+    }
+  },
+  "first": {
+    "n": 25,
+    "kinds": {
+      "physical": 8,
+      "empty": 6,
+      "all": 10,
+      "objective": 1
+    },
+    "physical": 28,
+    "information": 0,
+    "objective": 1,
+    "retained": 69,
+    "exchange": 8
+  },
+  "by_kind": {
+    "physical": {
+      "n": 8,
+      "short": 1,
+      "long": 2,
+      "progress": -12,
+      "saved": -15
+    },
+    "empty": {
+      "n": 6,
+      "short": 1,
+      "long": 0,
+      "progress": 0,
+      "saved": 3
+    },
+    "all": {
+      "n": 10,
+      "short": 2,
+      "long": 0,
+      "progress": -8,
+      "saved": -5
+    },
+    "objective": {
+      "n": 1,
+      "short": 0,
+      "long": 0,
+      "progress": 0,
+      "saved": -5
+    }
+  },
+  "first_g": {
+    "6": {
+      "n": 1,
+      "short": 0,
+      "long": 1,
+      "progress": -1,
+      "saved": 5
+    },
+    "4": {
+      "n": 7,
+      "short": 1,
+      "long": 0,
+      "progress": -3,
+      "saved": -17
+    },
+    "3": {
+      "n": 12,
+      "short": 4,
+      "long": 2,
+      "progress": -6,
+      "saved": 0
+    },
+    "5": {
+      "n": 5,
+      "short": -1,
+      "long": -1,
+      "progress": -10,
+      "saved": -10
+    }
+  },
+  "wide": {
+    "mean": 184.796875,
+    "best": 174,
+    "fail": 0,
+    "hits": {
+      "156": 0,
+      "159": 0,
+      "165": 0,
+      "170": 0,
+      "175": 2
+    },
+    "short": 3,
+    "long": 1
+  },
+  "new": {
+    "mean": 184.96875,
+    "best": 172,
+    "fail": 0,
+    "hits": {
+      "156": 0,
+      "159": 0,
+      "165": 0,
+      "170": 0,
+      "175": 3
+    },
+    "short": 7,
+    "long": 3
+  },
+  "upper_zero": 0.023132405251746757,
+  "time": {
+    "price": {
+      "total_us": 1608625,
+      "quantiles_us": [
+        109.0,
+        1041.399999999995,
+        5363.0,
+        98608.0
+      ]
+    },
+    "reference": {
+      "total_us": 45163478,
+      "quantiles_us": [
+        1167.0,
+        51401.7,
+        152420.63999999943,
+        1183567.0
+      ]
+    },
+    "ratio": 28.075827492423652,
+    "wide": {
+      "mean_seconds": 49.58327743493426,
+      "attempts_hour": 72.60512386911306
+    },
+    "hidden": {
+      "mean_seconds": 49.62939361416689,
+      "attempts_hour": 72.53765838824127
+    },
+    "added": {
+      "mean_seconds": 49.6408118797919,
+      "attempts_hour": 72.52097344252968
+    }
+  },
+  "gain": {
+    "mean": 0.00740809176965398,
+    "ci": [
+      0.005313867165543022,
+      0.009650025862826822
+    ],
+    "positive": 63,
+    "negative": 0
+  },
+  "potential": {
+    "mean": 0.03179563492063492,
+    "ci": [
+      0.019716951884920633,
+      0.04542410714285714
+    ],
+    "positive": 25,
+    "negative": 0
+  },
+  "hit_short": {
+    "mean": 0.03125,
+    "ci": [
+      -0.0078125,
+      0.078125
+    ],
+    "positive": 6,
+    "negative": 2
+  },
+  "hit_long": {
+    "mean": 0.015625,
+    "ci": [
+      -0.015625,
+      0.046875
+    ],
+    "positive": 3,
+    "negative": 1
+  },
+  "diffshort": {
+    "mean": 0.0,
+    "ci": [
+      -0.0546875,
+      0.0546875
+    ],
+    "positive": 6,
+    "negative": 5
+  },
+  "difflong": {
+    "mean": 0.0,
+    "ci": [
+      -0.0703125,
+      0.0703125
+    ],
+    "positive": 6,
+    "negative": 7
+  },
+  "key_delta": {
+    "mean": 0.546875,
+    "ci": [
+      -1.9296875,
+      2.9453125
+    ],
+    "positive": 13,
+    "negative": 12
+  },
+  "saved": {
+    "mean": -0.171875,
+    "ci": [
+      -0.625,
+      0.296875
+    ],
+    "positive": 11,
+    "negative": 13
+  },
+  "time_us": {
+    "mean": 11418.265625,
+    "ci": [
+      8950.5953125,
+      14327.0060546875
+    ],
+    "positive": 128,
+    "negative": 0
+  },
+  "diff1": {
+    "mean": 0.0234375,
+    "ci": [
+      -0.0234375,
+      0.0703125
+    ],
+    "positive": 6,
+    "negative": 3
+  },
+  "diff2": {
+    "mean": -0.0078125,
+    "ci": [
+      -0.0546875,
+      0.0390625
+    ],
+    "positive": 4,
+    "negative": 5
+  },
+  "diff3": {
+    "mean": -0.0234375,
+    "ci": [
+      -0.0703125,
+      0.0234375
+    ],
+    "positive": 4,
+    "negative": 7
+  },
+  "diff4": {
+    "mean": 0.0078125,
+    "ci": [
+      -0.046875,
+      0.0625
+    ],
+    "positive": 6,
+    "negative": 4
+  },
+  "diff5": {
+    "mean": 0.0078125,
+    "ci": [
+      -0.0625,
+      0.078125
+    ],
+    "positive": 6,
+    "negative": 6
+  },
+  "diff6": {
+    "mean": -0.015625,
+    "ci": [
+      -0.09375,
+      0.0703125
+    ],
+    "positive": 5,
+    "negative": 9
+  },
+  "diff7": {
+    "mean": -0.046875,
+    "ci": [
+      -0.1328125,
+      0.046875
+    ],
+    "positive": 4,
+    "negative": 10
+  },
+  "diff8": {
+    "mean": -0.0390625,
+    "ci": [
+      -0.1171875,
+      0.046875
+    ],
+    "positive": 5,
+    "negative": 10
+  },
+  "diff9": {
+    "mean": -0.046875,
+    "ci": [
+      -0.125,
+      0.0234375
+    ],
+    "positive": 5,
+    "negative": 10
+  },
+  "diff10": {
+    "mean": -0.0859375,
+    "ci": [
+      -0.1640625,
+      -0.015625
+    ],
+    "positive": 4,
+    "negative": 11
+  },
+  "diff11": {
+    "mean": -0.1171875,
+    "ci": [
+      -0.203125,
+      -0.0390625
+    ],
+    "positive": 2,
+    "negative": 12
+  },
+  "diff12": {
+    "mean": -0.109375,
+    "ci": [
+      -0.1953125,
+      -0.03125
+    ],
+    "positive": 3,
+    "negative": 12
+  },
+  "diff13": {
+    "mean": -0.09375,
+    "ci": [
+      -0.1796875,
+      -0.0078125
+    ],
+    "positive": 6,
+    "negative": 13
+  },
+  "diff14": {
+    "mean": -0.125,
+    "ci": [
+      -0.234375,
+      -0.0234375
+    ],
+    "positive": 6,
+    "negative": 15
+  },
+  "diff15": {
+    "mean": -0.140625,
+    "ci": [
+      -0.25,
+      -0.0390625
+    ],
+    "positive": 4,
+    "negative": 14
+  },
+  "diff16": {
+    "mean": -0.15625,
+    "ci": [
+      -0.2734375,
+      -0.046875
+    ],
+    "positive": 4,
+    "negative": 17
+  },
+  "diff17": {
+    "mean": -0.109375,
+    "ci": [
+      -0.2265625,
+      0.00019531249999715783
+    ],
+    "positive": 6,
+    "negative": 13
+  },
+  "diff18": {
+    "mean": -0.15625,
+    "ci": [
+      -0.28125,
+      -0.0390625
+    ],
+    "positive": 4,
+    "negative": 15
+  },
+  "diff19": {
+    "mean": -0.15625,
+    "ci": [
+      -0.2890625,
+      -0.03125
+    ],
+    "positive": 4,
+    "negative": 15
+  },
+  "diff20": {
+    "mean": -0.1640625,
+    "ci": [
+      -0.3046875,
+      -0.0390625
+    ],
+    "positive": 4,
+    "negative": 15
+  },
+  "diff21": {
+    "mean": -0.1953125,
+    "ci": [
+      -0.3515625,
+      -0.046875
+    ],
+    "positive": 5,
+    "negative": 16
+  },
+  "diff22": {
+    "mean": -0.1796875,
+    "ci": [
+      -0.3203125,
+      -0.046875
+    ],
+    "positive": 4,
+    "negative": 17
+  },
+  "diff23": {
+    "mean": -0.1484375,
+    "ci": [
+      -0.2734375,
+      -0.0234375
+    ],
+    "positive": 3,
+    "negative": 14
+  },
+  "diff24": {
+    "mean": -0.15625,
+    "ci": [
+      -0.3046875,
+      -0.015625
+    ],
+    "positive": 4,
+    "negative": 15
+  },
+  "change_156": {
+    "mean": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "positive": 0,
+    "negative": 0
+  },
+  "change_159": {
+    "mean": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "positive": 0,
+    "negative": 0
+  },
+  "change_165": {
+    "mean": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "positive": 0,
+    "negative": 0
+  },
+  "change_170": {
+    "mean": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "positive": 0,
+    "negative": 0
+  },
+  "change_175": {
+    "mean": 0.0078125,
+    "ci": [
+      0.0,
+      0.0234375
+    ],
+    "positive": 1,
+    "negative": 0
+  },
+  "change_241": {
+    "mean": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "positive": 0,
+    "negative": 0
+  }
+}
