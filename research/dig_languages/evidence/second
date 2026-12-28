@@ -1,0 +1,9 @@
+0 1 [1, 1, 1]
+1 58 [58, 88, 3]
+2 2256 [2256, 4226, 6]
+3 25750 [51056, 97132, 12]
+4 88734 [523456, 865542, 12]
+5 63396 [1503444, 2025144, 9]
+6 12904 [1083196, 1339384, 7]
+All frontier counts and all F, J, U cover histograms match.
+Six-dig membership and five pruning decisions match for 1083196 positive words.
