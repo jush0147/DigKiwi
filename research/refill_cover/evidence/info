@@ -1,0 +1,15 @@
+example 3 route covers 1 binary y 0
+example 4 route covers 7 binary y 1
+dense 2 34
+dense 3 188
+dense 4 34
+single 2 79 38
+single 2 80 10
+single 3 81 208
+x 2 2 134
+x 2 3 122
+y 2 2 138
+y 2 3 118
+y-single-vs-all 2 2 54
+y-single-vs-all 3 2 76
+y-single-vs-all 3 3 78

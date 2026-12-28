@@ -1,0 +1,23 @@
+[package]
+name = "refill-cover"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+block-stacker = { path = "../../block-stacker" }
+serde_json = "1.0"
+serde = {version="1.0", features=["derive"]}
+
+[[bin]]
+name = "verify"
+path = "../handoff/src/bin/verify.rs"
+
+[[bin]]
+name = "native"
+path = "../contact_transfer/src/bin/native.rs"
+
+[[bin]]
+name = "witness"
+path = "../contact_transfer/src/main.rs"
