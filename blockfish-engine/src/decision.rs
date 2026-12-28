@@ -363,6 +363,20 @@ impl Engine {
         }
     }
 
+    /// Optional mid-game Log-Sum-Exp risk-tilting temperature (0 = mean, >0 = risk-seeking, <0 = risk-averse).
+    pub fn set_lse_temp(&mut self, temp: Option<f64>) {
+        if let Some(p) = &mut self.pilot {
+            p.set_lse_temp(temp)
+        }
+    }
+
+    /// Optional mid-game funnel beam tapering and net final_cut (Neon #246).
+    pub fn set_funnel(&mut self, top: usize, bot: usize, final_cut: usize) {
+        if let Some(p) = &mut self.pilot {
+            p.set_funnel(top, bot, final_cut)
+        }
+    }
+
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
     pub fn allocation(&self) -> [i32; 8] {

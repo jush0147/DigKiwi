@@ -243,6 +243,9 @@ pub struct Pilot {
     /// Times as many sampled futures as the strategy asks for.
     times: usize,
     tilted: bool,
+    lse_temp: Option<f64>,
+    funnel: Option<(usize, usize)>,
+    final_cut: usize,
     #[cfg(feature = "slack-study")]
     study: Option<Strategy>,
     #[cfg(feature = "pivotal-study")]
@@ -257,6 +260,9 @@ impl Pilot {
             flux: Search::new(&fst),
             fst,
             tilted,
+            lse_temp: None,
+            funnel: None,
+            final_cut: FINAL,
             #[cfg(feature = "slack-study")]
             study: None,
             #[cfg(feature = "pivotal-study")]
@@ -267,6 +273,13 @@ impl Pilot {
             crew: vec![],
             times: 1,
         }
+    }
+    pub(crate) fn set_lse_temp(&mut self, temp: Option<f64>) {
+        self.lse_temp = temp;
+    }
+    pub(crate) fn set_funnel(&mut self, top: usize, bot: usize, final_cut: usize) {
+        self.funnel = Some((top, bot));
+        self.final_cut = final_cut.max(1);
     }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
@@ -597,13 +610,29 @@ impl Pilot {
                 || (rem > 18 && matches!(self.study, Some(Strategy::Crest | Strategy::Surge)));
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
+            let funnel = if rem > 12 { self.funnel } else { None };
+            let final_cut = if rem > 12 { self.final_cut } else { FINAL };
+            let lse_active = rem > 12 && self.lse_temp.is_some();
+            let init_w = funnel.map_or(width, |(top, _)| top);
+            let steps_after = horizon.saturating_sub(shared + 1);
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
-                layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
+                layer.extend_from_slice(&prefix[..prefix.len().min(init_w)]);
                 for depth in shared + 1..=horizon {
+                    let cur_w = match funnel {
+                        Some((top, bot)) => {
+                            if steps_after == 0 {
+                                bot
+                            } else {
+                                let k = depth - (shared + 1);
+                                top - (top.saturating_sub(bot)) * k / steps_after
+                            }
+                        }
+                        None => width,
+                    };
                     work.layer(
                         flux,
                         &layer,
@@ -612,7 +641,7 @@ impl Pilot {
                         world.q[depth],
                         rem,
                         depth,
-                        width,
+                        cur_w,
                         // Only the first lock adds moves, and it is always shared.
                         &mut vec![],
                         true,
@@ -646,9 +675,9 @@ impl Pilot {
                 }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
-                    layer.truncate(FINAL);
+                    layer.truncate(final_cut);
                     let r0 = layer[0].roots;
-                    let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
+                    let same_roots = !tilted_world && !lse_active && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {
                         let boards: Vec<_> = layer
                             .iter()
@@ -697,6 +726,49 @@ impl Pilot {
                 self.work.nodes += std::mem::take(&mut other.nodes)
             }
             let anchor = outcomes.iter().map(|(c, _)| *c).min()?;
+            if let Some(temp) = self.lse_temp.filter(|_| rem > 12 && anchor != GOAL) {
+                let n_w = outcomes.len();
+                // Per-root per-world capped cost delta in rows relative to anchor.
+                let mut root_costs: Vec<[f64; 128]> = Vec::with_capacity(n_w);
+                for (top, moves) in &outcomes {
+                    let cap_val = (*top + MARGIN - anchor) as f64 / 1000.0;
+                    let mut row = [cap_val; 128];
+                    let mut seen = 0u128;
+                    for &(cost, roots) in moves {
+                        let c_rows = (cost - anchor) as f64 / 1000.0;
+                        let mut fresh = roots & !seen;
+                        while fresh != 0 {
+                            let idx = fresh.trailing_zeros() as usize;
+                            fresh &= fresh - 1;
+                            row[idx] = c_rows;
+                        }
+                        seen |= roots;
+                    }
+                    root_costs.push(row);
+                }
+                samples = (n_w as i64) * 1000;
+                let mut avail = available;
+                while avail != 0 {
+                    let idx = avail.trailing_zeros() as usize;
+                    avail &= avail - 1;
+                    let util_rows = if temp.abs() < 1e-9 {
+                        -root_costs.iter().map(|r| r[idx]).sum::<f64>() / (n_w as f64)
+                    } else {
+                        let max_arg = root_costs
+                            .iter()
+                            .map(|r| -temp * r[idx])
+                            .fold(f64::NEG_INFINITY, f64::max);
+                        let mean_exp = root_costs
+                            .iter()
+                            .map(|r| (-temp * r[idx] - max_arg).exp())
+                            .sum::<f64>()
+                            / (n_w as f64);
+                        (max_arg + mean_exp.ln()) / temp
+                    };
+                    // Match stock `scores[idx]` scale: 1 row = 1000 * samples.
+                    scores[idx] = (util_rows * 1000.0 * (samples as f64)).round() as i64;
+                }
+            } else {
             for (top, moves) in outcomes {
                 // Approximate the value of an extra dig in a rare favorable
                 // continuation. Center before exponentiating. Never tilt votes
@@ -733,6 +805,7 @@ impl Pilot {
                     }
                     seen |= roots;
                 }
+            }
             }
         }
         let mut order = Vec::new();
