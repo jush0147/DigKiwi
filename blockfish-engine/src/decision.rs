@@ -363,6 +363,23 @@ impl Engine {
         }
     }
 
+    pub fn set_funnel(&mut self, top: usize, bot: usize, final_cut: usize) {
+        if let Some(p) = &mut self.pilot {
+            p.set_funnel(top, bot, final_cut)
+        }
+    }
+
+    pub fn set_prefix_prior(
+        &mut self,
+        margin_override: Option<i32>,
+        prior_override: Option<i64>,
+        prefix_net: bool,
+    ) {
+        if let Some(p) = &mut self.pilot {
+            p.set_prefix_prior(margin_override, prior_override, prefix_net)
+        }
+    }
+
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
     pub fn allocation(&self) -> [i32; 8] {

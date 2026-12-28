@@ -243,6 +243,11 @@ pub struct Pilot {
     /// Times as many sampled futures as the strategy asks for.
     times: usize,
     tilted: bool,
+    funnel: Option<(usize, usize)>,
+    final_cut: usize,
+    margin_override: Option<i32>,
+    prior_override: Option<i64>,
+    prefix_net: bool,
     #[cfg(feature = "slack-study")]
     study: Option<Strategy>,
     #[cfg(feature = "pivotal-study")]
@@ -257,6 +262,11 @@ impl Pilot {
             flux: Search::new(&fst),
             fst,
             tilted,
+            funnel: None,
+            final_cut: FINAL,
+            margin_override: None,
+            prior_override: None,
+            prefix_net: false,
             #[cfg(feature = "slack-study")]
             study: None,
             #[cfg(feature = "pivotal-study")]
@@ -267,6 +277,20 @@ impl Pilot {
             crew: vec![],
             times: 1,
         }
+    }
+    pub(crate) fn set_funnel(&mut self, top: usize, bot: usize, final_cut: usize) {
+        self.funnel = Some((top, bot));
+        self.final_cut = final_cut.max(1);
+    }
+    pub(crate) fn set_prefix_prior(
+        &mut self,
+        margin_override: Option<i32>,
+        prior_override: Option<i64>,
+        prefix_net: bool,
+    ) {
+        self.margin_override = margin_override;
+        self.prior_override = prior_override;
+        self.prefix_net = prefix_net;
     }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
@@ -379,8 +403,16 @@ impl Pilot {
         let mut worlds = 12;
         let mut width = 88;
         let mut horizon = 10;
-        const MARGIN: i32 = 1100;
-        const PRIOR: i64 = 15;
+        let margin: i32 = if rem > 12 {
+            self.margin_override.unwrap_or(1100)
+        } else {
+            1100
+        };
+        let prior: i64 = if rem > 12 {
+            self.prior_override.unwrap_or(15)
+        } else {
+            15
+        };
         if rem <= 12 {
             // With the network and 48 futures a deeper look is enough. The wider search and 112 futures
             // cost most of the decisions over 250 ms and saved no pieces (Neon, study #233).
@@ -597,13 +629,28 @@ impl Pilot {
                 || (rem > 18 && matches!(self.study, Some(Strategy::Crest | Strategy::Surge)));
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
+            let funnel = if rem > 12 { self.funnel } else { None };
+            let final_cut = if rem > 12 { self.final_cut } else { FINAL };
+            let init_w = funnel.map_or(width, |(top, _)| top);
+            let steps_after = horizon.saturating_sub(shared + 1);
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
-                layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
+                layer.extend_from_slice(&prefix[..prefix.len().min(init_w)]);
                 for depth in shared + 1..=horizon {
+                    let cur_w = match funnel {
+                        Some((top, bot)) => {
+                            if steps_after == 0 {
+                                bot
+                            } else {
+                                let k = depth - (shared + 1);
+                                top - (top.saturating_sub(bot)) * k / steps_after
+                            }
+                        }
+                        None => width,
+                    };
                     work.layer(
                         flux,
                         &layer,
@@ -612,7 +659,7 @@ impl Pilot {
                         world.q[depth],
                         rem,
                         depth,
-                        width,
+                        cur_w,
                         // Only the first lock adds moves, and it is always shared.
                         &mut vec![],
                         true,
@@ -646,7 +693,7 @@ impl Pilot {
                 }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
-                    layer.truncate(FINAL);
+                    layer.truncate(final_cut);
                     let r0 = layer[0].roots;
                     let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {
@@ -665,7 +712,7 @@ impl Pilot {
                 let best = layer[0].cost;
                 let near = layer
                     .iter()
-                    .take_while(|x| x.cost < best + MARGIN)
+                    .take_while(|x| x.cost < best + margin)
                     .map(|x| (x.cost, x.roots))
                     .collect::<Vec<_>>();
                 work.layer = layer;
@@ -721,7 +768,7 @@ impl Pilot {
                 has_success |= success;
                 let mut seen = 0u128;
                 for (cost, roots) in moves {
-                    let credit = MARGIN - (cost - top);
+                    let credit = margin - (cost - top);
                     let mut fresh = roots & !seen;
                     while fresh != 0 {
                         let idx = fresh.trailing_zeros() as usize;
@@ -735,20 +782,65 @@ impl Pilot {
                 }
             }
         }
+        // Optional non-clairvoyant Next-5 + net.bin prefix scoring (only affects `bonus`, not world search).
+        let prefix_scored: Vec<Item>;
+        let bonus_slice: &[Item] = if self.prefix_net
+            && rem > 12
+            && prefix[0].cost != GOAL
+            && self.flux.net.is_some()
+        {
+            let net = self.flux.net.as_ref().unwrap();
+            let k = prefix.len().min(96);
+            let mut ps = prefix[..k].to_vec();
+            let mut safe_holes = holes;
+            for j in g..20 {
+                // Non-OOD modal column for the rare leaf with x.d + 4 > g
+                safe_holes[j] = if j > 0 && safe_holes[j - 1] == (1u64 << 4) {
+                    1u64 << 5
+                } else {
+                    1u64 << 4
+                };
+            }
+            let boards: Vec<_> = ps
+                .iter()
+                .map(|x| (x.cap, x.hand, &safe_holes[x.d as usize..x.d as usize + 4]))
+                .collect();
+            let pbag = if mask == 0 { 127 } else { mask };
+            net.values(&mut self.work.room, &boards, pbag, |i, v| {
+                let x = &mut ps[i];
+                let fade = ((rem - x.d as usize) as f32 / 10.).min(1.);
+                x.cost += (1000. * fade * v) as i32;
+            });
+            ps.sort_unstable_by_key(|x| x.cost);
+            prefix_scored = ps;
+            &prefix_scored
+        } else {
+            &prefix
+        };
         let mut order = Vec::new();
         let mut seen = 0;
-        for x in &prefix {
+        let bonus_best = bonus_slice[0].cost;
+        for x in bonus_slice {
             let mut fresh = x.roots & !seen;
             while fresh != 0 {
                 let idx = fresh.trailing_zeros() as usize;
                 fresh &= fresh - 1;
-                let bonus = (i64::from(MARGIN) - (x.cost - prefix[0].cost) as i64).max(0);
+                let bonus = (i64::from(margin) - (x.cost - bonus_best) as i64).max(0);
                 // A deadline hit takes precedence over every tie-break.
-                let score = scores[idx] * 100 + bonus * (1 + samples * PRIOR);
+                let score = scores[idx] * 100 + bonus * (1 + samples * prior);
                 let wins = if has_success { finishes[idx] } else { 0 };
                 order.push(((wins, score), idx));
             }
             seen |= x.roots;
+        }
+        // Include any available roots not present in top-96 prefix_scored with bonus = 0.
+        let mut missing = available & !seen;
+        while missing != 0 {
+            let idx = missing.trailing_zeros() as usize;
+            missing &= missing - 1;
+            let score = scores[idx] * 100;
+            let wins = if has_success { finishes[idx] } else { 0 };
+            order.push(((wins, score), idx));
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
         #[cfg(feature = "slack-study")]
@@ -758,7 +850,7 @@ impl Pilot {
         ) {
             // One input costs ~57 ms outside the search window. Price it
             // at 0.03 or 0.06 of a dig, but never trade a deadline vote for speed.
-            let unit = 1 + samples * (100 + PRIOR);
+            let unit = 1 + samples * (100 + prior);
             let price = if self.study == Some(Strategy::Tempo) {
                 60
             } else {
