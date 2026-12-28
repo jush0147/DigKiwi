@@ -1,0 +1,13 @@
+45 boards of 26 decisions, 64 futures: the higher-scoring lock costs +0.690 [+0.424, +1.015] rows more; player right on 42
+beyond two standard errors: player right 33, count right 0
+by locks played on: 0:+0.538 1:+0.576 2:+0.631 3:+0.706 4:+0.725 5:+0.731 6:+0.738 7:+0.723 8:+0.716 9:+0.699 10:+0.689 11:+0.692 12:+0.690
+score at least 10 apart, 18 boards: +0.641 [+0.232, +1.290]
+player said +0.616, correlation with the play-outs 0.92
+  most against the player: blind/29/99 8 scores 0 and 30, -0.180 rows (-1.4 se), player said +0.048
+  most against the player: dev/45/99 7 scores 15 and 30, -0.189 rows (-1.3 se), player said +0.108
+  most against the player: dev/45/99 6 scores 0 and 5, -0.082 rows (-0.7 se), player said +0.050
+  most against the player: dev/53/99 8 scores 0 and 15, +0.005 rows (+0.0 se), player said +0.067
+  most against the player: dev/36/63 1 scores 0 and 42, +0.028 rows (+0.2 se), player said +0.052
+  most against the player: dev/33/127 1 scores 0 and 30, +0.042 rows (+0.4 se), player said +0.021
+  most against the player: dev/13/49 3 scores 1 and 6, +0.069 rows (+0.6 se), player said +0.182
+  most against the player: blind/61/20 2 scores 0 and 3, +0.109 rows (+1.0 se), player said +0.061
