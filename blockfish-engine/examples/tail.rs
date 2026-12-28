@@ -3,7 +3,7 @@
 //! How likely are games within TARGET pieces, and how much likelier if another player takes over in the promising ones? The estimate is that of #95: every
 //! reveal is drawn in favour of a fast finish as the judge sees it, and the weights undo the favour exactly, so a wrong judge costs precision and never
 //! correctness. V2 Wide 48 Net plays N copies until the judge expects LINE pieces or fewer. KEEP of them, drawn by weight, are then played to the end by each
-//! PLAYER in turn: `plain`, `slow` (the mean) or `price` (lucky games) with :MOST:STEP:CAP:LEAST:UNTIL. The first part is shared, so the players are paired.
+//! PLAYER in turn: `plain`, `slow` (the mean) or `price` (lucky games) with :MOST:STEP:CAP:LEAST:UNTIL, `price` also with a tilt. The first part is shared, so the players are paired.
 //! FIT is A,B,C,S0,S1: the judge expects A + B rows + C cost more locks, with a variance of S0^2 + S1^2 rows.
 //! Offline only: it chooses the reveals, not the locks. Players see public information only.
 //! A player written PLAYER*M gets M times KEEP copies.
@@ -119,7 +119,7 @@ fn seat(path: &str, net: &Arc<Net>, quick: &Quick, spec: &str) -> Seat {
         Who::Plain(plain(net, quick))
     } else {
         let x = Spend { most: v[1].parse().unwrap(), step: v[2].parse().unwrap(), cap: v[3].parse().unwrap(), least: v[4].parse().unwrap(), ms: 0, threads: 1, until: v[5].parse().unwrap() };
-        Who::Slow(if v[0] == "price" { Slowly::lucky(net, quick, x) } else { Slowly::new(net, quick, x) })
+        Who::Slow(if v[0] == "price" { Slowly::lucky(net, quick, x, v.get(6).map_or(1.67, |t| t.parse().unwrap())) } else { Slowly::new(net, quick, x) })
     };
     Seat { who, judge: judge(path, quick) }
 }

@@ -2256,9 +2256,16 @@ impl Slowly {
         [0.9008, -0.0608, 0.8661, -0.0494, 0.8492, -0.0477, 0.0188, 0.0246, 0.0261, 0.0314, 0.0233, 0.3199, 0.5420, 0.0873],
         [1.0819, -0.1670, 1.0856, -0.1551, 1.0894, -0.1760, 0.0380, 0.0460, 0.0453, 0.0640, 0.0453, 0.3844, 0.6087, 0.1022],
     ];
-    /// The slow player that chooses by the price of lucky games.
-    pub fn lucky(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, x: Spend) -> Self {
-        Self { tilt: 1.67, ..Self::new(net, quick, x) }
+    /// The same at a tilt of 1.35, which goes with 165 pieces.
+    const LUCKY_NEAR: [[f64; 14]; 3] = [
+        [0.4880, -0.0017, 0.3700, -0.0009, 0.5037, -0.0004, 0.0075, 0.0089, 0.0101, 0.0116, 0.0095, 0.1635, 0.1923, 0.0420],
+        [0.8900, -0.0584, 0.8661, -0.0494, 0.8382, -0.0457, 0.0187, 0.0229, 0.0261, 0.0282, 0.0235, 0.3199, 0.4748, 0.0879],
+        [1.0842, -0.1697, 1.0856, -0.1551, 1.0928, -0.1782, 0.0384, 0.0444, 0.0453, 0.0573, 0.0452, 0.3844, 0.5640, 0.1039],
+    ];
+    /// The slow player that chooses by the price of lucky games, at a tilt of 1.67 (156 pieces) or 1.35 (165).
+    pub fn lucky(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, x: Spend, tilt: f64) -> Self {
+        assert!(tilt == 1.67 || tilt == 1.35);
+        Self { tilt, ..Self::new(net, quick, x) }
     }
     /// `net` should be hurried too.
     pub fn new(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, x: Spend) -> Self {
@@ -2369,7 +2376,8 @@ impl Slowly {
     /// `spend` with two signals for the price of a lock in lucky games: its mean cost with the luck off, and the price of the futures seen.
     fn spend_lucky(&mut self, net: &Net, race: &Race, tried: &[(Root, f64, Vec<f64>)], salt: u64, t0: std::time::Instant) -> usize {
         let (k, tilt) = (tried.len(), self.tilt);
-        let prior = |i: usize| &Self::LUCKY[(tried[i].1 >= 0.1) as usize + (tried[i].1 >= 0.4) as usize];
+        let table = if tilt == 1.35 { &Self::LUCKY_NEAR } else { &Self::LUCKY };
+        let prior = |i: usize| &table[(tried[i].1 >= 0.1) as usize + (tried[i].1 >= 0.4) as usize];
         // x' (V + N / n)^-1 y for 2 x 2 matrices given by their two diagonal numbers and the other one.
         let form = |x: [f64; 2], v: &[f64], noise: &[f64; 3], n: usize, y: [f64; 2]| {
             let m: Vec<f64> = (0..3).map(|i| v[i] + noise[i] / n as f64).collect();
