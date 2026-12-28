@@ -1,7 +1,7 @@
 """How the free rule gains with more futures: the first N of the 384 stored ones, and the learned rule's gain against the noise in the price."""
 import sys, os, glob, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from lucky import read, price, cls, PACE
-B, F, T = sys.argv[1], sys.argv[2], 1.67; Ns = list(map(int, sys.argv[3:]))
+B, F, T = sys.argv[1], sys.argv[2], float(os.environ.get("TILT", 1.67)); Ns = list(map(int, sys.argv[3:]))
 W = {}
 for f in glob.glob(F + '/*.tsv'):
     for l in open(f): v = l.rstrip('\n').split('\t'); W[tuple(v[:2])] = [np.array(x.split(','), np.float32) / 1000 for x in v[2:]]
