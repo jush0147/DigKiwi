@@ -24,6 +24,8 @@ Get-Content docs/opening.jsonl | .\target\release\digkiwi-decide.exe --strategy 
 
 `--leaf` adds a learned correction to the board score of the same strategies. Tables score every board and a small neural network orders the best final boards of each future again. Both are built into the program, run on the processor alone and read only the board, the visible holes, the hand and the bag. With `--strategy wide_v2 --samples 4` it saved 1.09 pieces per game over [3,000 paired games](https://github.com/jush0147/DigKiwi/issues/113) for about three times the processor time.
 
+`--patience PIECES:MILLISECONDS` needs `wide_v2 --leaf`. While the game is expected to end within so many pieces, up to six first locks are tried out in imagined futures and the one with the best price in lucky games is played, see [#285](https://github.com/jush0147/DigKiwi/issues/285). The futures are drawn from what the player sees, under the public rules, with dice of its own. `--bound` also tells it the target, 165 without one. The trials stop after the given time, so a slow computer may decide otherwise than a fast one. All other locks are those of the player without the option.
+
 On Linux the equivalent command is
 
 ```sh

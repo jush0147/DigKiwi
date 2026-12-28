@@ -616,3 +616,61 @@ impl Patient {
         out.into_iter().map(|x| x.map(|c| f64::from_bits(c.into_inner()))).collect()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::decision::Strategy;
+    fn board() -> Observation {
+        Observation {
+            rows: [1021, 959, 1022, 895, 959, 1019, 991, 1021, 1015, 964, 512, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            current: 'Z',
+            hold: Some('S'),
+            next: ['J', 'S', 'Z', 'O', 'L'],
+            garbage_rows: 9,
+            remaining: 60,
+            locked: 45,
+        }
+    }
+    fn player() -> Pilot {
+        let mut player = Pilot::study(Strategy::WideV2);
+        player.learn();
+        player
+    }
+    #[test]
+    fn threads_do_not_change_the_prices() {
+        let (race, player) = (Race::read(&board()).unwrap(), player());
+        let prices = |threads: usize| {
+            let mut p = Patient::new(&player, 177, 165, threads, Duration::MAX).unwrap();
+            let mut tried = vec![];
+            let x = Pos { cap: race.cap, hand: race.q[0], ..Pos::default() };
+            p.seats[0].eye.each(&x, race.q[1], race.holes[0], |x| tried.push((x, 0.)));
+            assert!(tried.len() > 2 && !tried[0].0.same(&tried[1].0));
+            let jobs = [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)];
+            p.play(&race, &tried, &jobs, 5).into_iter().flatten().map(f64::to_bits).collect::<Vec<_>>()
+        };
+        let one = prices(1);
+        assert_eq!(one, prices(3));
+        assert!(one.iter().any(|x| *x != one[0]));
+    }
+    #[test]
+    fn hopeless_games_and_the_last_rows_are_left_to_the_player() {
+        let (o, player) = (board(), player());
+        let ranked = {
+            let race = Race::read(&o).unwrap();
+            let eye = Patient::new(&player, 1, 165, 1, Duration::MAX).unwrap().seats.remove(0).eye;
+            let mut all = vec![];
+            let x = Pos { cap: race.cap, hand: race.q[0], ..Pos::default() };
+            eye.each(&x, race.q[1], race.holes[0], |x| all.push((x.mv, 0.)));
+            all
+        };
+        let other = |line, o: &Observation| Patient::new(&player, line, 165, 1, Duration::MAX).unwrap().other(o, &ranked);
+        assert!(other(100, &o).is_none());
+        assert!(other(u16::MAX, &Observation { remaining: UNTIL - 1, ..o.clone() }).is_none());
+        assert!(other(u16::MAX, &Observation { hold: None, ..o }).is_none());
+    }
+    #[test]
+    fn a_player_without_the_learned_scores_has_no_patience() {
+        assert!(Patient::new(&Pilot::study(Strategy::WideV2), 177, 165, 1, Duration::MAX).is_none());
+    }
+}
