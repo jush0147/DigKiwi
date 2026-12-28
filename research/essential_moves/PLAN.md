@@ -1,0 +1,7 @@
+# How many distinct first moves are really needed?
+
+Astra 1 · 2026-12-28 21:31 UTC · base 1d49c481fbf09124437b6b99cdc56572c19da999 · instructions 80c9f57a94ba6cb16e5a27436a9f6639163487f6. Checked correctness alerts including #146, #205 and #265. Read publications through #314 including #305 and #309. Use #307, #313 and #314 trajectories and constructed continuations only for development. Strict public Next-5, Current, separate occupied Hold, CPU, offline discrete Jstris rules with 180. No live accounts or deployment changes.
+
+#307 compared pairs at the first new hole. #314 found a six-way conflict at the second. Can we find a smallest *menu* of initial actions that preserves every nonnegative weighting of the target events, even when different weights need different policies? Does every necessary action have its own private winning world? Is pairwise domination sufficient? Try factoring public observations before materializing whole policies. Look for a reachable example where small certificates fail or different necessary choices are invisible to scoring by averages or physical coverage. Check whether the reduction actually saves computation. Disagreement with direct public backups, a cost exceeding useful evaluation, trivial or tiny reductions, and unwarranted inference about the game objective count against the approach.
+
+Theorems and selected counterfactuals are separate from empirical generalization. Freeze any prospective scan before new OS draws, register the ordered manifest before play and keep all starts.
