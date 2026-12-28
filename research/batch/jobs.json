@@ -1,170 +1,146 @@
 [
  {
-  "name": "three-real-28",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3024, 3132)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-0",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 0' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-29",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3132, 3240)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-1",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 1' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-30",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3240, 3348)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-2",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 2' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-31",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3348, 3456)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-3",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 3' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-32",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3456, 3564)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-4",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 4' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-33",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3564, 3672)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-5",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 5' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-34",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3672, 3780)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-6",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 6' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-35",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3780, 3888)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-7",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 7' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-36",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3888, 3996)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-8",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 8' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-37",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3996, 4104)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-9",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 9' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-38",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4104, 4212)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-10",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 10' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-39",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4212, 4320)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-11",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 11' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-40",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4320, 4428)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-12",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 12' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-41",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4428, 4536)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-13",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 13' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-42",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4536, 4644)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-14",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 14' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-43",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4644, 4752)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-15",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 15' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-44",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4752, 4860)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-16",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 16' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-45",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4860, 4968)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-17",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 17' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-46",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4968, 5076)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-18",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 18' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-47",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5076, 5184)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-19",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 19' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-48",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5184, 5292)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-20",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 20' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-49",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5292, 5400)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-21",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 21' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-50",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5400, 5508)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-22",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 22' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  },
  {
-  "name": "three-real-51",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5508, 5616)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
- },
- {
-  "name": "three-real-52",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5616, 5724)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
- },
- {
-  "name": "three-real-53",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5724, 5832)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
- },
- {
-  "name": "three-real-54",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5832, 5940)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
- },
- {
-  "name": "three-real-55",
-  "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5940, 6048)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "name": "leave-trace-23",
+  "commit": "fcca248038a82ae429751c9e6036d0c4657e9839",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 23' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > \"$OUT/trace.csv.gz\"; wc -l < todo.txt; ls t | wc -l"
  }
 ]
