@@ -1,86 +1,86 @@
 [
  {
-  "name": "select-real-0",
+  "name": "select-real-14",
   "commit": "3b19bc56e6359addf6b8e09c710d9363735c86ef",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study block-stacker\" --example selective_bench",
-  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(0, 108)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1512, 1620)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "select-real-1",
+  "name": "select-real-15",
   "commit": "3b19bc56e6359addf6b8e09c710d9363735c86ef",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study block-stacker\" --example selective_bench",
-  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(108, 216)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1620, 1728)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "select-real-2",
+  "name": "select-real-16",
   "commit": "3b19bc56e6359addf6b8e09c710d9363735c86ef",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study block-stacker\" --example selective_bench",
-  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(216, 324)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1728, 1836)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "select-real-3",
+  "name": "select-real-17",
   "commit": "3b19bc56e6359addf6b8e09c710d9363735c86ef",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study block-stacker\" --example selective_bench",
-  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(324, 432)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1836, 1944)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "select-real-4",
+  "name": "select-real-18",
   "commit": "3b19bc56e6359addf6b8e09c710d9363735c86ef",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study block-stacker\" --example selective_bench",
-  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(432, 540)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1944, 2052)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "select-real-5",
+  "name": "select-real-19",
   "commit": "3b19bc56e6359addf6b8e09c710d9363735c86ef",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study block-stacker\" --example selective_bench",
-  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(540, 648)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2052, 2160)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "select-real-6",
+  "name": "select-real-20",
   "commit": "3b19bc56e6359addf6b8e09c710d9363735c86ef",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study block-stacker\" --example selective_bench",
-  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(648, 756)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2160, 2268)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "select-real-7",
+  "name": "select-real-21",
   "commit": "3b19bc56e6359addf6b8e09c710d9363735c86ef",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study block-stacker\" --example selective_bench",
-  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(756, 864)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2268, 2376)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "select-real-8",
+  "name": "select-real-22",
   "commit": "3b19bc56e6359addf6b8e09c710d9363735c86ef",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study block-stacker\" --example selective_bench",
-  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(864, 972)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2376, 2484)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "select-real-9",
+  "name": "select-real-23",
   "commit": "3b19bc56e6359addf6b8e09c710d9363735c86ef",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study block-stacker\" --example selective_bench",
-  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(972, 1080)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2484, 2592)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "select-real-10",
+  "name": "select-real-24",
   "commit": "3b19bc56e6359addf6b8e09c710d9363735c86ef",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study block-stacker\" --example selective_bench",
-  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1080, 1188)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2592, 2700)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "select-real-11",
+  "name": "select-real-25",
   "commit": "3b19bc56e6359addf6b8e09c710d9363735c86ef",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study block-stacker\" --example selective_bench",
-  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1188, 1296)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2700, 2808)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "select-real-12",
+  "name": "select-real-26",
   "commit": "3b19bc56e6359addf6b8e09c710d9363735c86ef",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study block-stacker\" --example selective_bench",
-  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1296, 1404)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2808, 2916)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  },
  {
-  "name": "select-real-13",
+  "name": "select-real-27",
   "commit": "3b19bc56e6359addf6b8e09c710d9363735c86ef",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study block-stacker\" --example selective_bench",
-  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1404, 1512)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
+  "run": "$BIN/selective_bench --verify 2> \"$OUT/verify.txt\"; timeout 9600 $BIN/selective_bench $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2916, 3024)])\") > \"$OUT/games.csv\" || true; tail -3 \"$OUT/games.csv\"; wc -l \"$OUT/games.csv\""
  }
 ]
