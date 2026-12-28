@@ -226,3 +226,6 @@ export function guided(z,w) {
   const visits=bound.counts.visits+(direct?0:result.counts.visits)
   return {result,direct,visits,walks:walks+result.counts.walks,edges}
 }
+
+// Shared by the two-reveal solver.
+export {spawn, place, open, distance}
