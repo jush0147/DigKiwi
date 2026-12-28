@@ -1,0 +1,11 @@
+1740 [['prep_timing', 83, 45], '15738', [1021, 793, 1], 'JLSTLJZ', 'IOST', 75]
+prefixes 3 10 34
+common across all triples ["['J', True, [799, 1]]"]
+mergeable y 2 0 1
+mergeable y 2 1 5
+conflicts y 2 43
+conflicts y 3 45
+mergeable z 2 6 8
+mergeable z 2 8 9
+conflicts z 2 43
+conflicts z 3 45

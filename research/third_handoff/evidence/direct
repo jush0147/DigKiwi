@@ -1,0 +1,24 @@
+1745 [['prep_timing', 84, 38], '58732', [991, 3], 'ZJISTSI', 'JLOZ', 79]
+lock 1 states 24 new queries 2
+lock 2 states 1224 new queries 51
+lock 3 states 1944 new queries 118
+lock 4 states 4488 new queries 58
+lock 5 states 2568 new queries 95
+lock 6 states 5640 new queries 91
+lock 7 states 2904 new queries 153
+lock 8 states 2394 new queries 438
+lock 9 states 4454 new queries 4
+dug 7 distinct history / word 362 old histories 34 words 24
+dug 8 distinct history / word 20 old histories 1 words 20
+387 [['visible_bridges', 49, 15], '45828', [1007, 1, 1, 1], 'LOIZTSO', 'IJLSTZ', 92]
+lock 1 states 120 new queries 2
+lock 2 states 5160 new queries 40
+lock 3 states 7680 new queries 62
+lock 4 states 9960 new queries 89
+lock 5 states 27720 new queries 198
+lock 6 states 24000 new queries 4
+lock 7 states 480 new queries 17
+lock 8 states 380 new queries 74
+lock 9 states 304 new queries 23
+dug 7 distinct history / word 264 old histories 4 words 116
+dug 8 distinct history / word 45 old histories 3 words 22

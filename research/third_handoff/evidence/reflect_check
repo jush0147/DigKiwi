@@ -1,0 +1,24 @@
+lock 1 states 24 new queries 2
+lock 2 states 1632 new queries 31
+lock 3 states 1776 new queries 69
+lock 4 states 4248 new queries 234
+lock 5 states 14880 new queries 811
+lock 6 states 52680 new queries 2210
+lock 7 states 74616 new queries 2681
+lock 8 states 18582 new queries 571
+lock 9 states 2730 new queries 192
+native agrees 727 212 history/word pairs
+lock 1 states 24 new queries 2
+lock 2 states 1632 new queries 31
+lock 3 states 1776 new queries 69
+lock 4 states 4248 new queries 234
+lock 5 states 14880 new queries 811
+lock 6 states 52680 new queries 2210
+lock 7 states 74616 new queries 2681
+lock 8 states 18582 new queries 301
+lock 9 states 1690 new queries 41
+native agrees 737 129 history/word pairs
+scores [727] 13 routes [15, 295, 308, 319]
+scores [737] 20 routes [27, 44, 52]
+scores [727, 737] 23 routes [27, 44, 52, 358, 374, 468]
+replays 56 locks 3024

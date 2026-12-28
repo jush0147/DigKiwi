@@ -1,0 +1,100 @@
+g 0 roots 1842 calls 2043571
+old2 9426 positive 341
+old3 6633 positive 321
+p2 6817 positive 341
+p3 6337 positive 321
+triples 28709 positive 321
+common_lost 432 positive 37
+union_lost 409 positive 37
+oracle_lost 424 positive 37
+live2 positive 341 mean % 3.77793242 below live 0 worst -
+live positive 321 mean % 1.29279945 below live 0 worst -
+oracle positive 321 mean % 1.29478567 below live 0 worst -
+xy positive 321 mean % 1.18321979 below live 181 worst (Fraction(196411, 887808), 1740)
+z1 positive 321 mean % 1.27583229 below live 61 worst (Fraction(363, 7616), 973)
+z2 positive 321 mean % 1.24648829 below live 97 worst (Fraction(1925, 18496), 973)
+z3 positive 321 mean % 1.22240427 below live 123 worst (Fraction(246873, 1479680), 1662)
+xz positive 321 mean % 1.16393655 below live 178 worst (Fraction(364763, 1775616), 1740)
+y1 positive 321 mean % 1.26983208 below live 59 worst (Fraction(6625, 129472), 973)
+y2 positive 321 mean % 1.23638085 below live 96 worst (Fraction(837, 7616), 973)
+y3 positive 321 mean % 1.21019207 below live 122 worst (Fraction(58551, 369920), 1662)
+yz positive 321 mean % 1.12575715 below live 176 worst (Fraction(459581, 1775616), 1740)
+original positive 321 mean % 1.28981769 below live 48 worst (Fraction(1273, 129472), 973)
+best4 positive 321 mean % 1.29178141 below live 16 worst (Fraction(1273, 129472), 973)
+shortfirst positive 321 mean % 1.2883895 below live 37 worst (Fraction(4327, 208896), 1745)
+longfirst positive 341 mean % 3.76997124 below live2 37 worst (Fraction(24019, 731136), 1536)
+g 3 roots 405 calls 507177
+old2 3552 positive 108
+old3 2643 positive 102
+p2 2075 positive 108
+p3 1956 positive 102
+triples 8600 positive 102
+common_lost 0 positive 0
+union_lost 5 positive 2
+oracle_lost 5 positive 2
+live2 positive 108 mean % 6.71280277 below live 0 worst -
+live positive 102 mean % 2.5260098 below live 0 worst -
+oracle positive 102 mean % 2.52629429 below live 0 worst -
+xy positive 102 mean % 2.27390587 below live 51 worst (Fraction(124159, 739840), 1662)
+z1 positive 102 mean % 2.47593114 below live 24 worst (Fraction(363, 7616), 973)
+z2 positive 102 mean % 2.37027915 below live 37 worst (Fraction(1925, 18496), 973)
+z3 positive 102 mean % 2.29875732 below live 47 worst (Fraction(246873, 1479680), 1662)
+xz positive 102 mean % 2.23696843 below live 53 worst (Fraction(58551, 369920), 1662)
+y1 positive 102 mean % 2.45692947 below live 24 worst (Fraction(6625, 129472), 973)
+y2 positive 102 mean % 2.34454278 below live 37 worst (Fraction(837, 7616), 973)
+y3 positive 102 mean % 2.2700288 below live 46 worst (Fraction(58551, 369920), 1662)
+yz positive 102 mean % 2.18263575 below live 55 worst (Fraction(26091, 129472), 973)
+original positive 102 mean % 2.52127078 below live 7 worst (Fraction(1273, 129472), 973)
+best4 positive 102 mean % 2.52350171 below live 2 worst (Fraction(1273, 129472), 973)
+shortfirst positive 102 mean % 2.5260098 below live 0 worst -
+longfirst positive 108 mean % 6.71280277 below live2 0 worst -
+g 4 roots 488 calls 504792
+old2 2479 positive 100
+old3 1676 positive 97
+p2 1798 positive 100
+p3 1654 positive 97
+triples 6768 positive 97
+common_lost 33 positive 9
+union_lost 29 positive 11
+oracle_lost 30 positive 11
+live2 positive 100 mean % 3.77896321 below live 0 worst -
+live positive 97 mean % 1.20068562 below live 0 worst -
+oracle positive 97 mean % 1.20136654 below live 0 worst -
+xy positive 97 mean % 1.12175301 below live 54 worst (Fraction(122845, 2071552), 1482)
+z1 positive 97 mean % 1.19378052 below live 15 worst (Fraction(73, 6528), 1794)
+z2 positive 97 mean % 1.18032602 below live 26 worst (Fraction(2951, 130560), 207)
+z3 positive 97 mean % 1.16114837 below live 36 worst (Fraction(5227, 121856), 1482)
+xz positive 97 mean % 1.09345382 below live 54 worst (Fraction(655, 8704), 1482)
+y1 positive 97 mean % 1.19071225 below live 15 worst (Fraction(3433, 261120), 15)
+y2 positive 97 mean % 1.17006551 below live 27 worst (Fraction(189, 5120), 207)
+y3 positive 97 mean % 1.1445533 below live 37 worst (Fraction(109, 1904), 1482)
+yz positive 97 mean % 1.03431351 below live 52 worst (Fraction(20059, 174080), 750)
+original positive 97 mean % 1.19614602 below live 15 worst (Fraction(139, 26112), 1794)
+best4 positive 97 mean % 1.19972537 below live 4 worst (Fraction(709, 348160), 750)
+shortfirst positive 97 mean % 1.1998085 below live 9 worst (Fraction(151, 87040), 362)
+longfirst positive 100 mean % 3.77589382 below live2 9 worst (Fraction(53, 10880), 362)
+g 5 roots 949 calls 1031602
+old2 3395 positive 133
+old3 2314 positive 122
+p2 2944 positive 133
+p3 2727 positive 122
+triples 13341 positive 122
+common_lost 399 positive 28
+union_lost 375 positive 24
+oracle_lost 389 positive 24
+live2 positive 133 mean % 2.52490236 below live 0 worst -
+live positive 122 mean % 0.81387569 below live 0 worst -
+oracle positive 122 mean % 0.81725937 below live 0 worst -
+xy positive 122 mean % 0.74936092 below live 76 worst (Fraction(196411, 887808), 1740)
+z1 positive 122 mean % 0.8058652 below live 22 worst (Fraction(74857, 4143104), 533)
+z2 positive 122 mean % 0.800916 below live 34 worst (Fraction(8447, 417792), 1740)
+z3 positive 122 mean % 0.79455379 below live 40 worst (Fraction(5249, 104448), 1740)
+xz positive 122 mean % 0.74224809 below live 71 worst (Fraction(364763, 1775616), 1740)
+y1 positive 122 mean % 0.80390587 below live 20 worst (Fraction(130829, 6214656), 533)
+y2 positive 122 mean % 0.79755715 below live 32 worst (Fraction(130829, 6214656), 533)
+y3 positive 122 mean % 0.79164396 below live 39 worst (Fraction(14431, 417792), 1740)
+yz positive 122 mean % 0.72174098 below live 69 worst (Fraction(459581, 1775616), 1740)
+original positive 122 mean % 0.81244495 below live 26 worst (Fraction(517, 69632), 1740)
+best4 positive 122 mean % 0.81346384 below live 10 worst (Fraction(977, 417792), 1740)
+shortfirst positive 122 mean % 0.80576706 below live 28 worst (Fraction(4327, 208896), 1745)
+longfirst positive 133 mean % 2.51102816 below live2 28 worst (Fraction(24019, 731136), 1536)
