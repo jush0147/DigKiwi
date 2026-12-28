@@ -20,7 +20,7 @@ const fieldLines = readFileSync(new URL('./evidence/field-100l.jsonl', import.me
   .map(JSON.parse)
 const obs0 = fieldLines.find((e) => e.event === 'request').observation
 
-for (const policy of ['flux', 'wide_v2', 'wide_v2_48', 'wide_v2_48_net', 'convert'])
+for (const policy of ['flux', 'wide_v2', 'wide_v2_48', 'wide_v2_48_net', 'wide_v2_48_trial', 'wide_v2_48_luck', 'convert'])
   test(
     'Rust digkiwi-decide ' +
       policy +

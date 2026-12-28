@@ -8,7 +8,7 @@ export const root = resolve(import.meta.dirname, '..')
 export const binary = (name) =>
   resolve(root, 'target/release/digkiwi-' + name + (process.platform === 'win32' ? '.exe' : ''))
 export const defaultStrategy = 'wide_v2_48_net'
-export const strategies = [defaultStrategy, 'wide_v2_48_luck', 'wide_v2_48', 'wide_v2', 'convert', 'flux', 'kite', 'tilt', 'wide', 'pivot', 'bc4']
+export const strategies = [defaultStrategy, 'wide_v2_48_trial', 'wide_v2_48_luck', 'wide_v2_48', 'wide_v2', 'convert', 'flux', 'kite', 'tilt', 'wide', 'pivot', 'bc4']
 // V2 Wide with four times as many sampled futures, and the same with the learned board score of
 // study #113 on top. Threads change the time, never a move.
 // Two are left for the browser and the console. The lucky player of study #285 is the same one until a
@@ -19,6 +19,7 @@ export const player = (strategy) =>
     ? [
         '--strategy', 'wide_v2', '--samples', '4', '--threads', String(threads),
         ...(strategy === 'wide_v2_48' ? [] : ['--leaf']),
+        ...(strategy === 'wide_v2_48_trial' ? ['--trial'] : []),
         ...(strategy === 'wide_v2_48_luck' ? ['--patience', '177:2500'] : []),
       ]
     : ['--strategy', strategy]

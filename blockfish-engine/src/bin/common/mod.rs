@@ -8,6 +8,8 @@ pub struct Options {
     pub threads: usize,
     /// Score boards with the learned correction.
     pub leaf: bool,
+    /// Narrow the search with depth and try the two best locks out where they are close, as measured in #284.
+    pub trial: bool,
     /// Think longer while the count expected in the end is at most the first number, for about so many milliseconds a lock.
     pub patience: Option<(u16, u64)>,
     pub bound: Option<Bound>,
@@ -24,6 +26,7 @@ impl Default for Options {
             samples: 1,
             threads: 1,
             leaf: false,
+            trial: false,
             patience: None,
             bound: None,
             seed: None,
@@ -41,6 +44,8 @@ pub fn engine(opt: &Options) -> std::io::Result<Engine> {
     if opt.leaf {
         engine.learn()
     }
+    engine.set_funnel(opt.trial);
+    engine.set_selective_v2(opt.trial);
     #[cfg(feature = "convert-study")]
     if let Some((line, ms)) = opt.patience {
         let target = opt.bound.map_or(165, |b| b.target);
@@ -69,6 +74,7 @@ impl Options {
                     }
                 }
                 "--leaf" => opt.leaf = true,
+                "--trial" => opt.trial = true,
                 "--patience" => {
                     opt.patience = args
                         .next()
@@ -120,7 +126,7 @@ impl Options {
                     } else {
                         ""
                     };
-                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--leaf] [--patience PIECES:MILLISECONDS]", usage, extra);
+                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--leaf] [--trial | --patience PIECES:MILLISECONDS]", usage, extra);
                     std::process::exit(0);
                 }
                 _ => return Err("unknown option, see --help"),
@@ -128,6 +134,9 @@ impl Options {
         }
         if opt.patience.is_some() && !(cfg!(feature = "convert-study") && opt.leaf && opt.strategy == "wide_v2".parse()?) {
             return Err("patience is for wide_v2 with --leaf");
+        }
+        if opt.trial && !(opt.leaf && opt.patience.is_none()) {
+            return Err("trial needs --leaf and goes without patience");
         }
         Ok(opt)
     }
