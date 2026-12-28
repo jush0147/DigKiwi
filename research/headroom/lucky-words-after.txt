@@ -1,0 +1,16 @@
+SOFT, 96 futures                   another lock on 10.9%: average -0.03% [-0.25, +0.19], lucky games +0.55% [+0.28, +0.81]; even seeds +0.67%, odd +0.42%
+SOFT, first 48                     another lock on  9.0%: average +0.00% [-0.21, +0.22], lucky games +0.46% [+0.17, +0.75]; even seeds +0.70%, odd +0.22%
+SOFT, last 48                      another lock on 11.0%: average -0.09% [-0.29, +0.11], lucky games +0.41% [+0.15, +0.65]; even seeds +0.58%, odd +0.23%
+SOFT, 24                           another lock on  9.4%: average -0.04% [-0.25, +0.18], lucky games +0.45% [+0.16, +0.74]; even seeds +0.59%, odd +0.30%
+SOFT, 12                           another lock on  8.9%: average -0.02% [-0.19, +0.15], lucky games +0.30% [+0.08, +0.51]; even seeds +0.52%, odd +0.08%
+MEAN, first 48                     another lock on  9.0%: average +0.17% [-0.00, +0.34], lucky games +0.24% [+0.00, +0.47]; even seeds +0.48%, odd -0.01%
+word alone                         another lock on  4.0%: average +0.10% [+0.02, +0.18], lucky games -0.01% [-0.11, +0.09]; even seeds +0.05%, odd -0.06%
+SOFT, futures of another lock      another lock on  6.4%: average -0.10% [-0.24, +0.04], lucky games -0.01% [-0.18, +0.16]; even seeds +0.06%, odd -0.09%
+SOFT, futures tilted 0.5           another lock on 10.5%: average -0.08% [-0.29, +0.14], lucky games +0.57% [+0.28, +0.84]; even seeds +0.68%, odd +0.44%
+SOFT, futures tilted 1             another lock on 10.4%: average -0.09% [-0.31, +0.15], lucky games +0.59% [+0.31, +0.85]; even seeds +0.69%, odd +0.48%
+SOFT, futures tilted 1.35          another lock on 11.1%: average -0.06% [-0.28, +0.17], lucky games +0.56% [+0.29, +0.83]; even seeds +0.70%, odd +0.43%
+SOFT, futures tilted 2.5           another lock on 10.6%: average -0.04% [-0.25, +0.18], lucky games +0.42% [+0.14, +0.68]; even seeds +0.51%, odd +0.32%
+graded at 1.35, tilted 1.35        another lock on 10.7%: average -0.01% [-0.21, +0.21], lucky games +0.43% [+0.18, +0.67]; even seeds +0.50%, odd +0.36%
+class 0: 1573 locks, word 0.0167, constant -0.0008, mean -0.2120, price 0.7501
+class 1: 2536 locks, word 0.2695, constant -0.0374, mean -0.1605, price 0.7591
+class 2: 4375 locks, word 0.2746, constant -0.0396, mean -0.1084, price 0.7033

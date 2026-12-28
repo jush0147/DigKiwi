@@ -1,0 +1,5 @@
+6456 boards of 56 seeds; corr with the true lucky price: word 0.69, mean of the futures 0.73, their price 0.76
+  MEAN another lock on  9.8%: saves +0.17% [-0.01, +0.35] on average, +0.32% [+0.06, +0.57] in lucky games = 1.49 [1.07, 2.03] times
+  SOFT another lock on 10.9%: saves -0.03% [-0.25, +0.19] on average, +0.55% [+0.28, +0.81] in lucky games = 1.99 [1.41, 2.75] times
+  BARE another lock on  6.5%: saves -0.11% [-0.29, +0.07] on average, +0.48% [+0.22, +0.73] in lucky games = 1.82 [1.31, 2.49] times
+  SOFT over MEAN in lucky games +0.23% [+0.06, +0.41], other lock on 5.0%
