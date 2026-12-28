@@ -1,0 +1,6 @@
+U=S 128 futures; @0: +0.29±0.01  @2: +0.28±0.03  @4: +0.35±0.05  @6: +0.33±0.05  @8: +0.37±0.06  @10: +0.35±0.06  @12: +0.35±0.07
+   spread of the cost by future: 180 0.66, CCW 0.59; share of futures where 180 is cheaper 0.68; cheapest tenth 2.39 and 2.90
+U=J 128 futures; @0: -0.19±0.01  @2: -0.19±0.03  @4: -0.12±0.05  @6: -0.11±0.06  @8: -0.10±0.06  @10: -0.15±0.07  @12: -0.14±0.08
+   spread of the cost by future: 180 0.60, CCW 0.61; share of futures where 180 is cheaper 0.38; cheapest tenth 2.87 and 2.75
+U=Z 128 futures; @0: +0.06±0.01  @2: -0.03±0.04  @4: -0.04±0.05  @6: -0.06±0.05  @8: +0.03±0.06  @10: -0.04±0.07  @12: -0.03±0.08
+   spread of the cost by future: 180 0.59, CCW 0.67; share of futures where 180 is cheaper 0.51; cheapest tenth 2.93 and 2.71
