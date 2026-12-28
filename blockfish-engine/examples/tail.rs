@@ -365,7 +365,7 @@ fn main() {
             let (_, mass, roots, [resampled, boxed], time, changed, locks, noise) = play(spec, &mut pop, &|_| false, 0x13198a2e03707344 ^ (j as u64) << 40);
             let mut sum = 0.;
             let tail: Vec<f64> = mass.iter().map(|x| { sum += w * x; sum }).collect();
-            println!("{seed},{spec},{alive},{:.1},{resampled},{boxed},{time:.0},{:.2},{changed},{locks},{noise:.2},{}", effective(&roots), time * threads as f64 / locks as f64, tail[target as usize - 12..].iter().map(|x| format!("{x:.4e}")).collect::<Vec<_>>().join(","))
+            println!("{seed},{},{alive},{:.1},{resampled},{boxed},{time:.0},{:.2},{changed},{locks},{noise:.2},{}", spec.replace(',', " "), effective(&roots), time * threads as f64 / locks as f64, tail[target as usize - 12..].iter().map(|x| format!("{x:.4e}")).collect::<Vec<_>>().join(","))
         }
     }
 }
