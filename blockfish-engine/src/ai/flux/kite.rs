@@ -324,6 +324,7 @@ pub struct Pilot {
     #[cfg(feature = "pivotal-audit")]
     pub(crate) alternative: Option<Vec<Input>>,
     funnel: bool,
+    funnel_mode: u8,
     selective_v2: bool,
     sel_triggers: usize,
     sel_switches: usize,
@@ -343,6 +344,7 @@ impl Pilot {
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
             funnel: false,
+            funnel_mode: 0,
             selective_v2: false,
             sel_triggers: 0,
             sel_switches: 0,
@@ -380,6 +382,11 @@ impl Pilot {
     }
     pub(crate) fn set_funnel(&mut self, on: bool) {
         self.funnel = on;
+        self.funnel_mode = if on { 1 } else { 0 };
+    }
+    pub(crate) fn set_funnel_mode(&mut self, mode: u8) {
+        self.funnel = mode != 0;
+        self.funnel_mode = mode;
     }
     pub(crate) fn set_selective_v2(&mut self, on: bool) {
         self.selective_v2 = on;
@@ -749,20 +756,27 @@ impl Pilot {
                 || (rem > 18 && matches!(self.study, Some(Strategy::Crest | Strategy::Surge)));
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
-            let use_funnel = self.funnel && rem > 12;
+            let fmode = if rem > 12 { self.funnel_mode } else { 0 };
+            let steps_after = horizon.saturating_sub(shared + 1);
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
-                let start_w = if use_funnel { 192 } else { width };
+                let start_w = if fmode == 1 || fmode == 2 { 192 } else { width };
                 layer.extend_from_slice(&prefix[..prefix.len().min(start_w)]);
                 let funnel_widths = [192usize, 128, 96, 64, 48];
                 for (step_idx, depth) in (shared + 1..=horizon).enumerate() {
-                    let cur_w = if use_funnel {
-                        funnel_widths[step_idx.min(funnel_widths.len() - 1)]
-                    } else {
-                        width
+                    let cur_w = match fmode {
+                        1 => funnel_widths[step_idx.min(funnel_widths.len() - 1)],
+                        2 => {
+                            if steps_after == 0 {
+                                48
+                            } else {
+                                192 - 144 * step_idx / steps_after
+                            }
+                        }
+                        _ => width,
                     };
                     work.layer(
                         flux,
@@ -806,7 +820,7 @@ impl Pilot {
                 }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
-                    layer.truncate(if use_funnel { 24 } else { FINAL });
+                    layer.truncate(if fmode != 0 { 24 } else { FINAL });
                     let r0 = layer[0].roots;
                     let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {

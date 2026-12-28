@@ -384,6 +384,12 @@ impl Engine {
         }
     }
 
+    pub fn set_funnel_mode(&mut self, mode: u8) {
+        if let Some(p) = &mut self.pilot {
+            p.set_funnel_mode(mode)
+        }
+    }
+
     pub fn set_selective_v2(&mut self, on: bool) {
         if let Some(p) = &mut self.pilot {
             p.set_selective_v2(on)
