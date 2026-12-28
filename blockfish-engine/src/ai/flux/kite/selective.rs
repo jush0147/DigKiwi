@@ -53,6 +53,7 @@ pub struct Top2Context {
 #[derive(Clone, Copy, Debug)]
 pub struct RolloutPairResult {
     pub mean_diff_milli: f64,
+    pub lse_diff_milli: f64,
     pub se_diff_milli: f64,
     pub overflows: usize,
     pub elapsed_ms: f64,
@@ -579,25 +580,42 @@ impl Pilot {
         let results = spread(&mut self.work, &mut self.crew, &futures, |work, fut| {
             let (c1, o1) = rollout_one(flux, work, m1, rem, fut, spec);
             let (c2, o2) = rollout_one(flux, work, m2, rem, fut, spec);
-            (c2 - c1, usize::from(o1) + usize::from(o2))
+            (c1, c2, usize::from(o1) + usize::from(o2))
         });
 
         let n = results.len() as f64;
-        let mean = results.iter().map(|(d, _)| *d).sum::<f64>() / n;
+        let mean = results.iter().map(|(c1, c2, _)| c2 - c1).sum::<f64>() / n;
         let var = if results.len() > 1 {
             results
                 .iter()
-                .map(|(d, _)| (d - mean) * (d - mean))
+                .map(|(c1, c2, _)| {
+                    let d = c2 - c1;
+                    (d - mean) * (d - mean)
+                })
                 .sum::<f64>()
                 / (n - 1.0)
         } else {
             0.0
         };
         let se = (var / n).sqrt();
-        let overflows: usize = results.iter().map(|(_, o)| *o).sum();
+
+        // Exact T = 1.67 rows^-1 (= 0.00167 mrow^-1) log-sum-exp god-run price:
+        // P_T(c) = -(1/T) * ln( (1/n) * sum_w exp(-T * c_w) ), stabilized by min(c).
+        fn lse_price<I: Iterator<Item = f64> + Clone>(vals: I, n: f64) -> f64 {
+            const T_MROW: f64 = 1.67 / 1000.0;
+            let min_c = vals.clone().fold(f64::INFINITY, f64::min);
+            let sum_exp: f64 = vals.map(|c| (-T_MROW * (c - min_c)).exp()).sum();
+            min_c - (sum_exp / n).ln() / T_MROW
+        }
+        let p1 = lse_price(results.iter().map(|(c1, _, _)| *c1), n);
+        let p2 = lse_price(results.iter().map(|(_, c2, _)| *c2), n);
+        let lse_diff = p2 - p1;
+
+        let overflows: usize = results.iter().map(|(_, _, o)| *o).sum();
         let elapsed_ms = t0.elapsed().as_secs_f64() * 1000.0;
         RolloutPairResult {
             mean_diff_milli: mean,
+            lse_diff_milli: lse_diff,
             se_diff_milli: se,
             overflows,
             elapsed_ms,

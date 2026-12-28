@@ -375,6 +375,12 @@ impl Engine {
         }
     }
 
+    pub fn set_sel_lse_weight(&mut self, w: f64) {
+        if let Some(p) = &mut self.pilot {
+            p.set_sel_lse_weight(w)
+        }
+    }
+
     pub fn selective_stats(&self) -> (usize, usize) {
         self.pilot.as_ref().map_or((0, 0), |p| p.selective_stats())
     }

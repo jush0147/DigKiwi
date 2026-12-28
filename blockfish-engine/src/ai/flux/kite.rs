@@ -317,6 +317,7 @@ pub struct Pilot {
     pub(crate) alternative: Option<Vec<Input>>,
     funnel: bool,
     selective_v2: bool,
+    sel_lse_weight: f64,
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
@@ -336,6 +337,7 @@ impl Pilot {
             alternative: None,
             funnel: false,
             selective_v2: false,
+            sel_lse_weight: 0.0,
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
@@ -349,6 +351,9 @@ impl Pilot {
     }
     pub(crate) fn set_selective_v2(&mut self, on: bool) {
         self.selective_v2 = on;
+    }
+    pub(crate) fn set_sel_lse_weight(&mut self, w: f64) {
+        self.sel_lse_weight = w;
     }
     pub(crate) fn selective_stats(&self) -> (usize, usize) {
         (self.sel_triggers, self.sel_switches)
@@ -899,7 +904,9 @@ impl Pilot {
                 if self.selective_v2 && ctx.gap_milli <= 250.0 && ctx.m1_after != ctx.m2_after {
                     self.sel_triggers += 1;
                     let res = self.eval_rollout_pair(&ctx, &selective::FROZEN_V2_SPEC);
-                    if res.mean_diff_milli + 0.5 * ctx.gap_milli < 0.0 {
+                    let w = self.sel_lse_weight;
+                    let diff = (1.0 - w) * res.mean_diff_milli + w * res.lse_diff_milli;
+                    if diff + 0.5 * ctx.gap_milli < 0.0 {
                         self.sel_switches += 1;
                         order.swap(0, 1);
                     }

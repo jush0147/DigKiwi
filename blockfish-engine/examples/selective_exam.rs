@@ -24,7 +24,17 @@ fn main() {
                     e.set_funnel(true);
                     e.set_selective_v2(true);
                 }
-                _ => panic!("unknown variant: {n}"),
+                "sel_v2_blend" => {
+                    e.set_funnel(true);
+                    e.set_selective_v2(true);
+                    e.set_sel_lse_weight(0.5);
+                }
+                "sel_v2_lse" => {
+                    e.set_funnel(true);
+                    e.set_selective_v2(true);
+                    e.set_sel_lse_weight(1.0);
+                }
+                _ => panic!("unknown variant: {}", n),
             }
             e
         })
