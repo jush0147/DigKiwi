@@ -1,0 +1,7 @@
+commit a265f3aebffbb418e9ee99338e322c707f27c240
+build cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play
+run for s in $(python3 -c "import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(1620, 1728)])"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> "$OUT/net.jsonl"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> "$OUT/sel.jsonl"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> "$OUT/wide.jsonl"; done; wc -l "$OUT"/*.jsonl; tail -1 "$OUT/wide.jsonl"
+seconds 3418
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
