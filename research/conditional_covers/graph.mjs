@@ -18,8 +18,8 @@ export function layout(mask){
   return {sizes,width}
 }
 
-export function graph(pos,model='keys',motion=null){
-  if(motion)assert.equal(model,'keys')
+export function graph(pos,model='keys',motion=null,boundary=null,filter=null){
+  if(motion||boundary||filter)assert.equal(model,'keys')
   const {h,q,mask}=pos
   assert(h.length===9&&q.length===5&&pos.hold&&mask)
   assert(['keys','gravity'].includes(model))
@@ -40,7 +40,17 @@ export function graph(pos,model='keys',motion=null){
     }
     const id=[g,t,d,held,B,...a].join('/')
     if(memo.has(id))return memo.get(id)
+    if(filter&&t<5&&!filter(a,d,left))return -1
     stats.states++
+    if(t===5&&boundary){
+      const result=boundary(a,g,d,held)
+      if(result[0]){
+        terminal.set(result,layers[5].length)
+        layers[5].push({id,values:result})
+      }
+      memo.set(id,result)
+      return result
+    }
     const choices=late?pool[B]:[q[t]]
     const actions=[],out=zero.slice()
     for(let j=0;j<choices.length;j++){
