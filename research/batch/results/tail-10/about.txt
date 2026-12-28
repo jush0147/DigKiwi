@@ -1,7 +1,7 @@
-commit f4dd8a04eab46e910628d764a6ccdfa35a9774b6
-build cargo build --locked --release -p blockfish --features exit-study --example limit --example exit_value --example exit_tail
-run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/nn-1024-256-64/net.bin dense.bin; N=small.bin+dense.bin; "$BIN/exit_tail" $N 16:0 180 64 11000000 16000 4 > "$OUT/a.csv"; "$BIN/exit_tail" $N 64:0 176 64 11000000 7000 4 > "$OUT/c.csv"; "$BIN/exit_tail" $N 256:48 172 64 11000000 4000 4 > "$OUT/f.csv"; wc -l "$OUT"/*.csv
-seconds 6476
+commit d7b537e0cf2804efa6d6d1332fa9692509ea75b0
+build cargo build --locked --release -p blockfish --features "exit-study split-study" --example tail
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; python3 -c "import hashlib; print(int(hashlib.sha256(f'540523009569653 10'.encode()).hexdigest()[:15], 16))" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 156 64:177:36 4 plain*3 price:48:6:150:0.00001:18 > "$OUT/tail.csv" || true; cat "$OUT/tail.csv"
+seconds 6816
 rustc 1.97.0 (2d8144b78 2026-07-07)
 CPU(s):                                  4
-Model name:                              AMD EPYC 9V74 80-Core Processor
+Model name:                              AMD EPYC 7763 64-Core Processor
