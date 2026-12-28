@@ -10,6 +10,7 @@ mod pivotal;
 mod shield;
 #[cfg(feature = "tail-study")]
 pub mod tail;
+pub mod selective;
 use super::*;
 use crate::ai::fast::FastPlaceGen;
 #[cfg(feature = "slack-study")]
@@ -109,6 +110,68 @@ impl Scratch {
         held: bool,
         final_layer: bool,
     ) {
+        self.layer_inner(
+            geom,
+            layer,
+            dst,
+            h,
+            c,
+            rem,
+            depth,
+            w,
+            first,
+            None,
+            held,
+            final_layer,
+        );
+    }
+
+    fn layer_with_after(
+        &mut self,
+        geom: &Search,
+        layer: &[Item],
+        dst: &mut Vec<Item>,
+        h: &[u64; 20],
+        c: u8,
+        rem: usize,
+        depth: usize,
+        w: usize,
+        first: &mut Vec<Move>,
+        first_after: &mut Vec<(u64, u8, u8)>,
+        held: bool,
+        final_layer: bool,
+    ) {
+        self.layer_inner(
+            geom,
+            layer,
+            dst,
+            h,
+            c,
+            rem,
+            depth,
+            w,
+            first,
+            Some(first_after),
+            held,
+            final_layer,
+        );
+    }
+
+    fn layer_inner(
+        &mut self,
+        geom: &Search,
+        layer: &[Item],
+        dst: &mut Vec<Item>,
+        h: &[u64; 20],
+        c: u8,
+        rem: usize,
+        depth: usize,
+        w: usize,
+        first: &mut Vec<Move>,
+        mut first_after: Option<&mut Vec<(u64, u8, u8)>>,
+        held: bool,
+        final_layer: bool,
+    ) {
         self.buf.clear();
         let mut bound = i32::MAX;
         for parent in layer {
@@ -176,6 +239,9 @@ impl Scratch {
                                 rot: shape.rot,
                                 swap: swap == held,
                             });
+                            if let Some(after) = first_after.as_deref_mut() {
+                                after.push((cap, hand, dd as u8));
+                            }
                             bit
                         } else {
                             parent.roots
@@ -249,6 +315,11 @@ pub struct Pilot {
     pub(crate) allocation: [i32; 8],
     #[cfg(feature = "pivotal-audit")]
     pub(crate) alternative: Option<Vec<Input>>,
+    funnel: bool,
+    selective_v2: bool,
+    sel_triggers: usize,
+    sel_switches: usize,
+    last_top2: Option<selective::Top2Context>,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -263,10 +334,27 @@ impl Pilot {
             allocation: [0; 8],
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
+            funnel: false,
+            selective_v2: false,
+            sel_triggers: 0,
+            sel_switches: 0,
+            last_top2: None,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
         }
+    }
+    pub(crate) fn set_funnel(&mut self, on: bool) {
+        self.funnel = on;
+    }
+    pub(crate) fn set_selective_v2(&mut self, on: bool) {
+        self.selective_v2 = on;
+    }
+    pub(crate) fn selective_stats(&self) -> (usize, usize) {
+        (self.sel_triggers, self.sel_switches)
+    }
+    pub(crate) fn last_top2(&self) -> Option<selective::Top2Context> {
+        self.last_top2
     }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
@@ -344,6 +432,8 @@ impl Pilot {
         ctx: GameContext,
         locks: usize,
     ) -> Option<(FastPlace, Vec<Input>, i32, usize)> {
+        self.last_top2 = None;
+        let plan_t0 = std::time::Instant::now();
         let g = ctx.garbage_rows? as usize;
         let rem = ctx.remaining_garbage? as usize;
         let b = FastBoard::from_basic_matrix(&s.matrix, g as u16);
@@ -358,6 +448,8 @@ impl Pilot {
         for d in 0..g {
             holes[d] = (!b.data[g - 1 - d]) as u64 & ROW
         }
+        let mut holes_vis = [0u64; 10];
+        holes_vis[..g.min(10)].copy_from_slice(&holes[..g.min(10)]);
         assert_eq!(s.queue.len(), 6);
         let mut q = [0u8; 16];
         let mut n = 0;
@@ -365,7 +457,10 @@ impl Pilot {
             q[n] = color_to_idx(c) as u8;
             n += 1
         }
-        let mut mask = ctx.next_bag_mask?;
+        let mut q_vis = [0u8; 7];
+        q_vis[..n.min(7)].copy_from_slice(&q[..n.min(7)]);
+        let raw_mask = ctx.next_bag_mask?;
+        let mut mask = raw_mask;
         if mask.count_ones() == 1 {
             q[n] = mask.trailing_zeros() as u8;
             n += 1;
@@ -445,6 +540,7 @@ impl Pilot {
         // piece or a hidden hole. The residual hand stays available.
         let shared = (n - 1).min(if g == rem { n } else { g }).min(horizon);
         let mut first = Vec::new();
+        let mut first_after = Vec::new();
         let mut prefix = vec![Item {
             cap,
             hand: q[0],
@@ -454,19 +550,36 @@ impl Pilot {
         self.work.nodes = 0;
         for depth in 1..=shared {
             if depth == 1 || prefix.len() < 128 {
-                self.work.layer(
-                    &self.flux,
-                    &prefix,
-                    &mut tmp,
-                    &holes,
-                    q[depth],
-                    rem,
-                    depth,
-                    w,
-                    &mut first,
-                    s.hold.is_some(),
-                    depth == shared,
-                );
+                if depth == 1 {
+                    self.work.layer_with_after(
+                        &self.flux,
+                        &prefix,
+                        &mut tmp,
+                        &holes,
+                        q[depth],
+                        rem,
+                        depth,
+                        w,
+                        &mut first,
+                        &mut first_after,
+                        s.hold.is_some(),
+                        depth == shared,
+                    );
+                } else {
+                    self.work.layer(
+                        &self.flux,
+                        &prefix,
+                        &mut tmp,
+                        &holes,
+                        q[depth],
+                        rem,
+                        depth,
+                        w,
+                        &mut first,
+                        s.hold.is_some(),
+                        depth == shared,
+                    );
+                }
                 std::mem::swap(&mut prefix, &mut tmp);
             } else {
                 // Fixed 4-bucket round-robin parallel expansion (balances cost-sorted parents;
@@ -597,13 +710,21 @@ impl Pilot {
                 || (rem > 18 && matches!(self.study, Some(Strategy::Crest | Strategy::Surge)));
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
+            let use_funnel = self.funnel && rem > 12;
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
-                layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
-                for depth in shared + 1..=horizon {
+                let start_w = if use_funnel { 192 } else { width };
+                layer.extend_from_slice(&prefix[..prefix.len().min(start_w)]);
+                let funnel_widths = [192usize, 128, 96, 64, 48];
+                for (step_idx, depth) in (shared + 1..=horizon).enumerate() {
+                    let cur_w = if use_funnel {
+                        funnel_widths[step_idx.min(funnel_widths.len() - 1)]
+                    } else {
+                        width
+                    };
                     work.layer(
                         flux,
                         &layer,
@@ -612,7 +733,7 @@ impl Pilot {
                         world.q[depth],
                         rem,
                         depth,
-                        width,
+                        cur_w,
                         // Only the first lock adds moves, and it is always shared.
                         &mut vec![],
                         true,
@@ -646,7 +767,7 @@ impl Pilot {
                 }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
-                    layer.truncate(FINAL);
+                    layer.truncate(if use_funnel { 24 } else { FINAL });
                     let r0 = layer[0].roots;
                     let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {
@@ -751,6 +872,40 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        if s.hold.is_some()
+            && rem > 14
+            && g <= 10
+            && order.len() >= 2
+            && samples > 0
+            && !has_success
+        {
+            let i1 = order[0].1;
+            let i2 = order[1].1;
+            if let (Some(&m1_after), Some(&m2_after)) = (first_after.get(i1), first_after.get(i2)) {
+                let gap_milli =
+                    (order[0].0 .1 - order[1].0 .1) as f64 / (samples as f64 * (100.0 + PRIOR as f64));
+                let ctx = selective::Top2Context {
+                    rem,
+                    g,
+                    q_vis,
+                    raw_mask,
+                    holes_vis,
+                    m1_after,
+                    m2_after,
+                    gap_milli,
+                    base_ms: plan_t0.elapsed().as_secs_f64() * 1000.0,
+                };
+                self.last_top2 = Some(ctx);
+                if self.selective_v2 && ctx.gap_milli <= 250.0 && ctx.m1_after != ctx.m2_after {
+                    self.sel_triggers += 1;
+                    let res = self.eval_rollout_pair(&ctx, &selective::FROZEN_V2_SPEC);
+                    if res.mean_diff_milli + 0.5 * ctx.gap_milli < 0.0 {
+                        self.sel_switches += 1;
+                        order.swap(0, 1);
+                    }
+                }
+            }
+        }
         #[cfg(feature = "slack-study")]
         if matches!(
             self.study,

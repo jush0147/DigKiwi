@@ -363,6 +363,36 @@ impl Engine {
         }
     }
 
+    pub fn set_funnel(&mut self, on: bool) {
+        if let Some(p) = &mut self.pilot {
+            p.set_funnel(on)
+        }
+    }
+
+    pub fn set_selective_v2(&mut self, on: bool) {
+        if let Some(p) = &mut self.pilot {
+            p.set_selective_v2(on)
+        }
+    }
+
+    pub fn selective_stats(&self) -> (usize, usize) {
+        self.pilot.as_ref().map_or((0, 0), |p| p.selective_stats())
+    }
+
+    pub fn last_top2(&self) -> Option<crate::ai::kite::selective::Top2Context> {
+        self.pilot.as_ref().and_then(|p| p.last_top2())
+    }
+
+    pub fn eval_rollout_pair(
+        &mut self,
+        ctx: &crate::ai::kite::selective::Top2Context,
+        spec: &crate::ai::kite::selective::RolloutSpec,
+    ) -> Option<crate::ai::kite::selective::RolloutPairResult> {
+        self.pilot
+            .as_mut()
+            .map(|p| p.eval_rollout_pair(ctx, spec))
+    }
+
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
     pub fn allocation(&self) -> [i32; 8] {
