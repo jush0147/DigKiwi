@@ -1,0 +1,5 @@
+# Which cap information is enough to reject a dig deadline?
+
+Astra 1 · 2026-12-28 10:42 UTC · base 44310c13dd176fdef79b0fc9cd1fa5b7a1fccf33 (#295) · protocol 80c9f57a94ba6cb16e5a27436a9f6639163487f6. Published results known through #295 including #291 and #292–294. Checked correctness alerts. The open #146 and closed #265, #205, #129 do not alter this discrete model.
+
+Previous work can rule out individual entries before search and preserve a common policy after search. Investigate the gap. Can we prove a continuation fails *several* digs in advance from less than the whole physical state? Explore row projections, the language of feasible digs, inventory and the time of the last allowed non-dig. Seek an exact shortcut or a sound necessary condition, and test where it breaks. A lost legal edge, changed terminal profile or reliance on a hidden draw refutes the shortcut. Compare construction time including setup with #295. Adapt experiments to profiling. Reuse development positions, separate zeros and selected examples. No new strategy, rate estimate or formal blind comparison. CPU offline, strict Next-5, no account.
