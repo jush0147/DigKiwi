@@ -375,6 +375,12 @@ impl Engine {
         }
     }
 
+    pub fn set_selective_v3(&mut self, on: bool) {
+        if let Some(p) = &mut self.pilot {
+            p.set_selective_v3(on)
+        }
+    }
+
     pub fn selective_stats(&self) -> (usize, usize) {
         self.pilot.as_ref().map_or((0, 0), |p| p.selective_stats())
     }

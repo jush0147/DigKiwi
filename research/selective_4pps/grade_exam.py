@@ -181,6 +181,10 @@ def main():
         )
 
     pairs = []
+    if "sel_v3" in names and "fun_base" in names:
+        pairs.append(("sel_v3", "fun_base"))
+    if "sel_v3" in names and "sel_v2" in names:
+        pairs.append(("sel_v3", "sel_v2"))
     if "sel_v2" in names and "fun_base" in names:
         pairs.append(("sel_v2", "fun_base"))
     if "sel_v2" in names and "shipped" in names:
@@ -189,6 +193,42 @@ def main():
         pairs.append(("fun_base", "shipped"))
     for a, b in pairs:
         against(a, b)
+
+    # Also compare every variant directly against original exam lock-0 (shipped)
+    print("\nAgainst original exam lock-0 (shipped):")
+    for a in names:
+        gains, oks, changed, better, worse = [], [], 0, 0, 0
+        for q in keys:
+            if q not in picks:
+                gains.append(0.0)
+                oks.append(1.0)
+                continue
+            xa = picks[q][a]
+            if xa < 0:
+                gains.append(0.0)
+                oks.append(0.0)
+                continue
+            oks.append(1.0)
+            if xa != 0:
+                changed += 1
+                u, v = B[q][1][0], B[q][1][xa]
+                m = min(len(u), len(v))
+                diff = sum(u[i] - v[i] for i in range(m)) / m
+                gains.append(diff)
+                better += int(diff > 0)
+                worse += int(diff < 0)
+            else:
+                gains.append(0.0)
+        obs, lo, hi = cluster_ratio_ci(seed_list, gains, oks)
+        pct = [100.0 * x / PACE for x in (obs, lo, hi)]
+        pc = [RATE * (1.0 - 1.0 / (1.0 + p / 100.0)) for p in pct]
+        ok_n = sum(oks)
+        print(
+            f"{a:10} vs lock-0    : changed {changed:4}/{int(ok_n)} ({100*changed/ok_n:4.1f}%), "
+            f"saves {pct[0]:+.2f}% [{pct[1]:+.2f}, {pct[2]:+.2f}], "
+            f"100L equiv {-pc[0]:+.2f} [{-pc[2]:+.2f}, {-pc[1]:+.2f}] pcs; "
+            f"better {better}, worse {worse}"
+        )
 
     print("\nLatency on 2,422 choice boards (4 cores):")
     for n in names:

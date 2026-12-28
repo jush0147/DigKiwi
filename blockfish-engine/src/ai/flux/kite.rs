@@ -317,6 +317,7 @@ pub struct Pilot {
     pub(crate) alternative: Option<Vec<Input>>,
     funnel: bool,
     selective_v2: bool,
+    selective_v3: bool,
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
@@ -336,6 +337,7 @@ impl Pilot {
             alternative: None,
             funnel: false,
             selective_v2: false,
+            selective_v3: false,
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
@@ -349,6 +351,9 @@ impl Pilot {
     }
     pub(crate) fn set_selective_v2(&mut self, on: bool) {
         self.selective_v2 = on;
+    }
+    pub(crate) fn set_selective_v3(&mut self, on: bool) {
+        self.selective_v3 = on;
     }
     pub(crate) fn selective_stats(&self) -> (usize, usize) {
         (self.sel_triggers, self.sel_switches)
@@ -896,7 +901,54 @@ impl Pilot {
                     base_ms: plan_t0.elapsed().as_secs_f64() * 1000.0,
                 };
                 self.last_top2 = Some(ctx);
-                if self.selective_v2 && ctx.gap_milli <= 250.0 && ctx.m1_after != ctx.m2_after {
+                if self.selective_v3 {
+                    let denom = samples as f64 * (100.0 + PRIOR as f64);
+                    let mut chall_after = [(0u64, 0u8, 0u8); 2];
+                    let mut chall_gap = [0.0f64; 2];
+                    let mut chall_order_idx = [0usize; 2];
+                    let mut n_chall = 0usize;
+                    for ord_idx in 1..order.len() {
+                        let gap = (order[0].0 .1 - order[ord_idx].0 .1) as f64 / denom;
+                        if gap > 300.0 {
+                            break;
+                        }
+                        if let Some(&cand) = first_after.get(order[ord_idx].1) {
+                            if cand != m1_after
+                                && (n_chall == 0 || cand != chall_after[0])
+                            {
+                                chall_after[n_chall] = cand;
+                                chall_gap[n_chall] = gap;
+                                chall_order_idx[n_chall] = ord_idx;
+                                n_chall += 1;
+                                if n_chall == 2 {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if n_chall > 0 {
+                        self.sel_triggers += 1;
+                        let ctx3 = selective::Top3Context {
+                            rem,
+                            g,
+                            q_vis,
+                            raw_mask,
+                            holes_vis,
+                            m1_after,
+                            chall_after,
+                            chall_gap,
+                            chall_order_idx,
+                            n_chall,
+                        };
+                        if let Some(swap_idx) = self.eval_adaptive_top3(&ctx3, plan_t0) {
+                            self.sel_switches += 1;
+                            order.swap(0, swap_idx);
+                        }
+                    }
+                } else if self.selective_v2
+                    && ctx.gap_milli <= 250.0
+                    && ctx.m1_after != ctx.m2_after
+                {
                     self.sel_triggers += 1;
                     let res = self.eval_rollout_pair(&ctx, &selective::FROZEN_V2_SPEC);
                     if res.mean_diff_milli + 0.5 * ctx.gap_milli < 0.0 {

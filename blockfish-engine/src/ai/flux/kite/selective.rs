@@ -51,6 +51,20 @@ pub struct Top2Context {
 }
 
 #[derive(Clone, Copy, Debug)]
+pub struct Top3Context {
+    pub rem: usize,
+    pub g: usize,
+    pub q_vis: [u8; 7],
+    pub raw_mask: u8,
+    pub holes_vis: [u64; 10],
+    pub m1_after: (u64, u8, u8),
+    pub chall_after: [(u64, u8, u8); 2],
+    pub chall_gap: [f64; 2],
+    pub chall_order_idx: [usize; 2],
+    pub n_chall: usize,
+}
+
+#[derive(Clone, Copy, Debug)]
 pub struct RolloutPairResult {
     pub mean_diff_milli: f64,
     pub se_diff_milli: f64,
@@ -601,6 +615,121 @@ impl Pilot {
             se_diff_milli: se,
             overflows,
             elapsed_ms,
+        }
+    }
+
+    /// 2-stage adaptive Top-3 CRN verifier (`sel_v3_adapt3`):
+    /// Stage 1: 8 stratified CRN worlds on m1 + up to 2 distinct challengers (gap <= 300 mrow).
+    /// Early-stop if strongest challenger trails by > +100 mrow (including 0.5*gap prior).
+    /// Stage 2: +12 fresh stratified CRN worlds (+8 if elapsed > 145ms) on m1 vs best challenger.
+    /// Returns `Some(order_idx)` to swap with `order[0]` iff 20-world combined score < 0.
+    pub fn eval_adaptive_top3(
+        &mut self,
+        ctx: &Top3Context,
+        plan_t0: Instant,
+    ) -> Option<usize> {
+        let spec = &FROZEN_V2_SPEC;
+        let mut rng = 0x519633d25dcd4e1u64
+            ^ ctx.m1_after.0.wrapping_mul(0x9e3779b97f4a7c15)
+            ^ ctx.chall_after[0].0.wrapping_mul(0xbf58476d1ce4e5b9)
+            ^ (ctx.rem as u64)
+            ^ spec.seed_salt;
+        if rng == 0 {
+            rng = 0x94d049bb133111ebu64;
+        }
+
+        let deal = |count: usize, offset: usize, rng: &mut u64| -> Vec<FutureWorld> {
+            let mut futures = Vec::with_capacity(count);
+            for k in 0..count {
+                let i = offset + k;
+                let mut q = [0u8; 32];
+                let mut mask_after = [0u8; 32];
+                q[..7].copy_from_slice(&ctx.q_vis);
+                let mut m = if ctx.raw_mask == 0 { 127 } else { ctx.raw_mask };
+                mask_after[6] = m;
+                for j in 7..32 {
+                    if m == 0 {
+                        m = 127;
+                    }
+                    let mut p = m;
+                    let idx = if j == 7 {
+                        i as u32 % m.count_ones()
+                    } else {
+                        xorshift(rng) % m.count_ones()
+                    };
+                    for _ in 0..idx {
+                        p &= p - 1;
+                    }
+                    q[j] = p.trailing_zeros() as u8;
+                    m ^= 1 << q[j];
+                    mask_after[j] = if m == 0 { 127 } else { m };
+                }
+                let mut holes = [0u64; 32];
+                holes[..ctx.g].copy_from_slice(&ctx.holes_vis[..ctx.g]);
+                fill_future_holes(&mut holes, ctx.g, rng);
+                let settle_seed = ((xorshift(rng) as u64) << 32) | (xorshift(rng) as u64);
+                futures.push(FutureWorld {
+                    q,
+                    mask_after,
+                    holes,
+                    settle_seed,
+                });
+            }
+            futures
+        };
+
+        const W1: usize = 8;
+        let futures1 = deal(W1, 0, &mut rng);
+        let flux = &self.flux;
+        let m1 = ctx.m1_after;
+        let n_chall = ctx.n_chall;
+        let challs = ctx.chall_after;
+        let rem = ctx.rem;
+
+        let res1 = spread(&mut self.work, &mut self.crew, &futures1, |work, fut| {
+            let (c1, _) = rollout_one(flux, work, m1, rem, fut, spec);
+            let mut d = [0.0f64; 2];
+            for j in 0..n_chall {
+                let (cj, _) = rollout_one(flux, work, challs[j], rem, fut, spec);
+                d[j] = cj - c1;
+            }
+            d
+        });
+
+        let mut s1_diff = [0.0f64; 2];
+        for j in 0..n_chall {
+            s1_diff[j] = res1.iter().map(|d| d[j]).sum::<f64>() / W1 as f64;
+        }
+        let mut best_j = 0usize;
+        let mut best_s1 = s1_diff[0] + 0.5 * ctx.chall_gap[0];
+        if n_chall == 2 {
+            let s1_1 = s1_diff[1] + 0.5 * ctx.chall_gap[1];
+            if s1_1 < best_s1 {
+                best_j = 1;
+                best_s1 = s1_1;
+            }
+        }
+        // Early-stop: if strongest challenger trails by > +100 mrow after 8 CRN worlds, keep m1.
+        if best_s1 > 100.0 {
+            return None;
+        }
+
+        // Stage 2: confirm m1 vs strongest challenger on fresh stratified CRN worlds.
+        let elapsed_ms = plan_t0.elapsed().as_secs_f64() * 1000.0;
+        let w2 = if elapsed_ms > 145.0 { 8 } else { 12 };
+        let futures2 = deal(w2, W1, &mut rng);
+        let best_c = challs[best_j];
+        let res2 = spread(&mut self.work, &mut self.crew, &futures2, |work, fut| {
+            let (c1, _) = rollout_one(flux, work, m1, rem, fut, spec);
+            let (c2, _) = rollout_one(flux, work, best_c, rem, fut, spec);
+            c2 - c1
+        });
+        let s2_diff = res2.iter().sum::<f64>() / w2 as f64;
+        let combined = (W1 as f64 * s1_diff[best_j] + w2 as f64 * s2_diff) / (W1 + w2) as f64;
+        if combined + 0.5 * ctx.chall_gap[best_j] < 0.0 {
+            Some(ctx.chall_order_idx[best_j])
+        } else {
+            None
         }
     }
 }

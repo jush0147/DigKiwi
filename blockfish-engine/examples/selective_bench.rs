@@ -69,13 +69,17 @@ struct GameRes {
     switches: usize,
 }
 
-fn run_game(seed: u64, selective: bool) -> GameRes {
+fn run_game(seed: u64, mode: u8) -> GameRes {
     let rules = Rc::new(Ruleset::jstris_180());
     let mut engine = Engine::new(Strategy::WideV2).expect("WideV2");
     engine.sample(4, 4);
     engine.learn();
     engine.set_funnel(true);
-    engine.set_selective_v2(selective);
+    match mode {
+        1 => engine.set_selective_v2(true),
+        2 => engine.set_selective_v3(true),
+        _ => {}
+    }
 
     let mut st = Stacker::new(rules, Config::jstris_100l(Some(seed)));
     let (mut dug, mut locks) = (0u16, 0u16);
@@ -134,6 +138,7 @@ fn main() {
             return;
         }
     }
+    let mode: u8 = if args.iter().any(|a| a == "--v3") { 2 } else { 1 };
     let seeds: Vec<u64> = args
         .iter()
         .filter(|a| !a.starts_with("--"))
@@ -151,8 +156,8 @@ fn main() {
     }
 
     for &seed in &seeds {
-        let b = run_game(seed, false);
-        let s = run_game(seed, true);
+        let b = run_game(seed, 0);
+        let s = run_game(seed, mode);
         writeln!(
             out,
             "{},{},{},{:.2},{:.2},{},{},{},{:.2},{:.2},{:.2},{},{},{}",

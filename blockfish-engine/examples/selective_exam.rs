@@ -24,7 +24,11 @@ fn main() {
                     e.set_funnel(true);
                     e.set_selective_v2(true);
                 }
-                _ => panic!("unknown variant: {n}"),
+                "sel_v3" => {
+                    e.set_funnel(true);
+                    e.set_selective_v3(true);
+                }
+                _ => panic!("unknown variant: {}", n),
             }
             e
         })
