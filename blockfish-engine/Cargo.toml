@@ -291,3 +291,11 @@ required-features = ["pivotal-study", "block-stacker", "zero-profile"]
 [[example]]
 name = "patient_probe"
 required-features = ["convert-study"]
+
+[[example]]
+name = "selective_diag"
+required-features = ["convert-study", "block-stacker"]
+
+[[example]]
+name = "selective_bench"
+required-features = ["convert-study", "block-stacker"]
