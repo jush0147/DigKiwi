@@ -1,0 +1,8 @@
+commit 3b19bc56e6359addf6b8e09c710d9363735c86ef
+build cargo build --locked --release -p blockfish --features "convert-study block-stacker" --example selective_bench
+run $BIN/selective_bench --verify 2> "$OUT/verify.txt"; timeout 9600 $BIN/selective_bench $(python3 -c "import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2592, 2700)])") > "$OUT/games.csv" || true; tail -3 "$OUT/games.csv"; wc -l "$OUT/games.csv"
+seconds 1974
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6973P-C
+CPU(s) scaling MHz:                      139%
