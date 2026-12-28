@@ -1,5 +1,5 @@
 //! Shared CLI options for v0.2 only.
-use blockfish::decision::{Bound, Strategy};
+use blockfish::decision::{Bound, Engine, Strategy};
 
 pub struct Options {
     pub strategy: Strategy,
@@ -8,6 +8,8 @@ pub struct Options {
     pub threads: usize,
     /// Score boards with the learned correction.
     pub leaf: bool,
+    /// Think longer while the count expected in the end is at most the first number, for about so many milliseconds a lock.
+    pub patience: Option<(u16, u64)>,
     pub bound: Option<Bound>,
     pub seed: Option<u64>,
     pub uniform: bool,
@@ -22,6 +24,7 @@ impl Default for Options {
             samples: 1,
             threads: 1,
             leaf: false,
+            patience: None,
             bound: None,
             seed: None,
             uniform: false,
@@ -29,6 +32,21 @@ impl Default for Options {
             limit: None,
         }
     }
+}
+
+/// The player asked for.
+pub fn engine(opt: &Options) -> std::io::Result<Engine> {
+    let mut engine = Engine::new(opt.strategy)?;
+    engine.sample(opt.samples, opt.threads);
+    if opt.leaf {
+        engine.learn()
+    }
+    #[cfg(feature = "convert-study")]
+    if let Some((line, ms)) = opt.patience {
+        let target = opt.bound.map_or(165, |b| b.target);
+        engine.patience(line, target, opt.threads, std::time::Duration::from_millis(ms))
+    }
+    Ok(engine)
 }
 
 impl Options {
@@ -51,6 +69,14 @@ impl Options {
                     }
                 }
                 "--leaf" => opt.leaf = true,
+                "--patience" => {
+                    opt.patience = args
+                        .next()
+                        .and_then(|x| x.split_once(':').and_then(|(a, b)| Some((a.parse().ok()?, b.parse().ok()?))));
+                    if opt.patience.is_none() {
+                        return Err("patience takes PIECES:MILLISECONDS");
+                    }
+                }
                 "--bound" => {
                     let target = args
                         .next()
@@ -94,11 +120,14 @@ impl Options {
                     } else {
                         ""
                     };
-                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--leaf]", usage, extra);
+                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--leaf] [--patience PIECES:MILLISECONDS]", usage, extra);
                     std::process::exit(0);
                 }
                 _ => return Err("unknown option, see --help"),
             }
+        }
+        if opt.patience.is_some() && !(cfg!(feature = "convert-study") && opt.leaf && opt.strategy == "wide_v2".parse()?) {
+            return Err("patience is for wide_v2 with --leaf");
         }
         Ok(opt)
     }

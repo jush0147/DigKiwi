@@ -22,7 +22,7 @@ struct Shape {
     rot: u8,
 }
 #[derive(Default, Clone, Copy, PartialEq, Eq)]
-struct Move {
+pub(crate) struct Move {
     pos: i8,
     rot: u8,
     piece: u8,
@@ -241,9 +241,9 @@ pub(super) struct Search {
     table: Vec<u64>,
     weights: [i16; SIZE],
     /// Learned correction to the weights above.
-    leaf: Option<leaf::Leaf>,
+    leaf: Option<std::sync::Arc<leaf::Leaf>>,
     /// The slower and better part of that correction, for final boards only.
-    net: Option<net::Net>,
+    net: Option<std::sync::Arc<net::Net>>,
     pub nodes: usize,
 }
 impl Search {
@@ -1023,3 +1023,5 @@ mod tests {
 pub mod kite;
 mod leaf;
 mod net;
+#[cfg(feature = "convert-study")]
+pub(crate) mod patient;

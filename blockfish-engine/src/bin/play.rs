@@ -2,7 +2,7 @@
 mod common;
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
-    decision::{Bound, Decision, Engine, Observation},
+    decision::{Bound, Decision, Observation},
     Input, StackerExt,
 };
 use serde_json::json;
@@ -14,11 +14,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut cfg = Config::jstris_100l(Some(seed));
     cfg.jstris_first_bag = !opt.uniform;
     let mut st = Stacker::new(Ruleset::jstris_180().into(), cfg);
-    let mut engine = Engine::new(opt.strategy)?;
-    engine.sample(opt.samples, opt.threads);
-    if opt.leaf {
-        engine.learn()
-    }
+    let mut engine = common::engine(&opt)?;
     let mut remaining = 100;
     let mut locked = 0;
     let status = loop {

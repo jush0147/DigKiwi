@@ -190,7 +190,7 @@ impl Observation {
         self.bag_mask()
     }
 
-    fn snapshot(&self) -> Result<Snapshot, Invalid> {
+    pub(crate) fn snapshot(&self) -> Result<Snapshot, Invalid> {
         let mut matrix = BasicMatrix::with_cols(10);
         for (i, &row) in self.rows.iter().enumerate() {
             for j in 0..10 {
@@ -294,6 +294,8 @@ pub enum Decision {
 pub struct Engine {
     ai: FastAI,
     pilot: Option<Pilot>,
+    #[cfg(feature = "convert-study")]
+    patient: Option<crate::ai::patient::Patient>,
 }
 
 impl Engine {
@@ -343,7 +345,12 @@ impl Engine {
             #[cfg(feature = "slack-study")]
             _ => Some(Pilot::study(strategy)),
         };
-        Ok(Self { ai, pilot })
+        Ok(Self {
+            ai,
+            pilot,
+            #[cfg(feature = "convert-study")]
+            patient: None,
+        })
     }
 
     /// Samples `times` as many futures per lock on `threads` threads. Only for
@@ -361,6 +368,14 @@ impl Engine {
         if let Some(p) = &mut self.pilot {
             p.learn()
         }
+    }
+
+    /// Thinks longer about a lock while the game is expected to end within `line` locks, for at most about `limit` more, and then
+    /// prefers what may still reach `target` over what is best on average (study #285). Call it after `learn`, without which it
+    /// does nothing. Threads change the time only, unless the limit is reached.
+    #[cfg(feature = "convert-study")]
+    pub fn patience(&mut self, line: u16, target: u16, threads: usize, limit: std::time::Duration) {
+        self.patient = self.pilot.as_ref().and_then(|p| crate::ai::patient::Patient::new(p, line, target, threads, limit))
     }
 
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
@@ -405,9 +420,18 @@ impl Engine {
                 .search_with_ctx(&s, ctx)
                 .map(|r| (r.best_place, r.inputs)),
         };
-        let Some((m, inputs)) = result else {
+        let Some((mut m, mut inputs)) = result else {
             return Ok(Decision::NoMove);
         };
+        #[cfg(feature = "convert-study")]
+        if let (Some(patient), Some(pilot)) = (&mut self.patient, &self.pilot) {
+            if let Some(other) = patient.other(obs, pilot.ranked()) {
+                let place = pilot.placement(other, obs.garbage_rows as usize);
+                if let Some(keys) = self.ai.inputs_for_place(&s.matrix, place) {
+                    (m, inputs) = (place, keys)
+                }
+            }
+        }
         if inputs.last() != Some(&Input::HD)
             || inputs.iter().filter(|&&k| k == Input::HD).count() != 1
             || inputs.iter().filter(|&&k| k == Input::Hold).count() != m.did_hold as usize

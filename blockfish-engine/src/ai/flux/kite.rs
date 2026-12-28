@@ -15,7 +15,10 @@ use crate::ai::fast::FastPlaceGen;
 #[cfg(feature = "slack-study")]
 use crate::decision::Strategy;
 use crate::{ai::FastAI, Input};
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{
+    atomic::{AtomicUsize, Ordering},
+    Arc,
+};
 
 /// Final boards of every sampled future that the learned network orders again.
 const FINAL: usize = 64;
@@ -242,6 +245,11 @@ pub struct Pilot {
     crew: Vec<Scratch>,
     /// Times as many sampled futures as the strategy asks for.
     times: usize,
+    /// Beams before and after the reveal while more than twelve rows remain, in place of the usual ones.
+    narrow: Option<(usize, usize)>,
+    /// First locks of the last decision, best first, and how many rows each of them loses against the best plan
+    /// of the imagined futures, up to a constant.
+    ranked: Vec<(Move, f64)>,
     tilted: bool,
     #[cfg(feature = "slack-study")]
     study: Option<Strategy>,
@@ -266,7 +274,33 @@ impl Pilot {
             work: Scratch::new(),
             crew: vec![],
             times: 1,
+            narrow: None,
+            ranked: vec![],
         }
+    }
+    /// The quick player that plays an imagined future on: V2 Wide with twelve futures of its own and narrow beams.
+    #[cfg(feature = "convert-study")]
+    pub(super) fn follower(leaf: &Arc<super::leaf::Leaf>, net: &Arc<super::net::Net>, narrow: (usize, usize)) -> Self {
+        let mut pilot = Self::study(Strategy::WideV2);
+        pilot.flux.leaf = Some(leaf.clone());
+        pilot.flux.net = Some(net.clone());
+        pilot.narrow = Some(narrow);
+        pilot
+    }
+    /// The learned scores, if this player has them.
+    #[cfg(feature = "convert-study")]
+    pub(super) fn learned(&self) -> Option<(&Arc<super::leaf::Leaf>, &Arc<super::net::Net>)> {
+        self.flux.leaf.as_ref().zip(self.flux.net.as_ref())
+    }
+    #[cfg(feature = "convert-study")]
+    pub(crate) fn ranked(&self) -> &[(Move, f64)] {
+        &self.ranked
+    }
+    /// The first lock it would play, without the keys for it.
+    #[cfg(feature = "convert-study")]
+    pub(super) fn first(&mut self, s: &Snapshot, ctx: GameContext, locks: usize) -> Option<Move> {
+        self.plan(None, s, ctx, locks);
+        self.ranked.first().map(|x| x.0)
     }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
@@ -274,8 +308,8 @@ impl Pilot {
     }
     /// Adds the learned correction of study #113: tables for every board, a network for final boards.
     pub(crate) fn learn(&mut self) {
-        self.flux.leaf = Some(super::leaf::Leaf::new());
-        self.flux.net = Some(super::net::Net::new());
+        self.flux.leaf = Some(Arc::new(super::leaf::Leaf::new()));
+        self.flux.net = Some(Arc::new(super::net::Net::new()));
     }
     #[cfg(feature = "slack-study")]
     pub(crate) fn study(strategy: Strategy) -> Self {
@@ -294,7 +328,7 @@ impl Pilot {
         ctx: GameContext,
         locks: usize,
     ) -> Option<(FastPlace, Vec<Input>, i32, usize)> {
-        if let Some(result) = self.plan(ai, s, ctx, locks) {
+        if let Some(result) = self.plan(Some(&mut *ai), s, ctx, locks) {
             #[cfg(feature = "convert-study")]
             if self.study == Some(Strategy::Convert) {
                 return Some(self.convert(ai, s, ctx, locks, result));
@@ -337,13 +371,15 @@ impl Pilot {
                 })
             })
     }
+    /// Without `ai` it only ranks the first locks.
     fn plan(
         &mut self,
-        ai: &mut FastAI,
+        ai: Option<&mut FastAI>,
         s: &Snapshot,
         ctx: GameContext,
         locks: usize,
     ) -> Option<(FastPlace, Vec<Input>, i32, usize)> {
+        self.ranked.clear();
         let g = ctx.garbage_rows? as usize;
         let rem = ctx.remaining_garbage? as usize;
         let b = FastBoard::from_basic_matrix(&s.matrix, g as u16);
@@ -436,6 +472,9 @@ impl Pilot {
             _ => (),
         }
         worlds *= self.times;
+        if let (Some(narrow), true) = (self.narrow, rem > 12) {
+            (w, width) = narrow
+        }
         let target = left <= horizon && rem <= left;
         if target {
             horizon = left
@@ -530,7 +569,7 @@ impl Pilot {
             )
         {
             return self.pivotal(
-                ai,
+                ai?,
                 s,
                 cap,
                 g,
@@ -751,6 +790,9 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        let unit = samples.max(1) as f64 * 1e5;
+        self.ranked.extend(order.iter().map(|x| (first[x.1], -(x.0 .1 as f64) / unit)));
+        let ai = ai?;
         #[cfg(feature = "slack-study")]
         if matches!(
             self.study,
@@ -856,7 +898,7 @@ impl Pilot {
         }
         None
     }
-    fn placement(&self, m: Move, g: usize) -> FastPlace {
+    pub(crate) fn placement(&self, m: Move, g: usize) -> FastPlace {
         let o = &self.fst.shapes[m.piece as usize].orients[m.rot as usize];
         let y = (m.pos + 10) as i16 / 10 + g as i16 - 1;
         let x = (m.pos + 10) as i16 % 10;

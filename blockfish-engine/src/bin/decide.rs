@@ -1,16 +1,12 @@
 //! JSON Lines interface. An invalid request consumes one line and makes no move.
 mod common;
-use blockfish::decision::{Engine, Observation};
+use blockfish::decision::Observation;
 use serde_json::json;
 use std::io::{self, BufRead, Write};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let opt = common::Options::parse(false)?;
-    let mut engine = Engine::new(opt.strategy)?;
-    engine.sample(opt.samples, opt.threads);
-    if opt.leaf {
-        engine.learn()
-    }
+    let mut engine = common::engine(&opt)?;
     let mut out = io::stdout().lock();
     for line in io::stdin().lock().lines() {
         let response = match serde_json::from_str::<Observation>(&line?) {
