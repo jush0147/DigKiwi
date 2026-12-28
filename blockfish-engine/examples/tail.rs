@@ -8,6 +8,8 @@
 //! FIT is A,B,C,S0,S1: the judge expects A + B rows + C cost more locks, with a variance of S0^2 + S1^2 rows.
 //! Offline only: it chooses the reveals, not the locks. Players see public information only.
 //! A player written PLAYER*M gets M times KEEP copies.
+//! LEAVE=C0,C1,.. adds a line PLAYER+leave: the chance of the finishes that a rule would have played to the end, which leaves a game of N locks once the judge
+//! expects more than CN pieces. The copies play on as before, so the other lines do not change.
 //! seed,player,copies left at the line,effective first copies,resamplings,topped out,seconds,seconds a lock,other locks,locks,noise, then P(N <= t) for t = TARGET-12 ..= TARGET
 //! The noise is the squared spread of the weights gained at a lock, summed over the locks: about the number of copies for which one estimate is off by its own size.
 use block_stacker::{Config, Ruleset, Stacker};
@@ -95,6 +97,8 @@ struct Copy {
     guess: f64,
     w: f64,
     root: usize,
+    /// The rule of LEAVE would have given this game up.
+    left: bool,
 }
 /// `Stacker` keeps its rules in an `Rc`. Every copy lives behind a lock and has rules of its own, so no count is ever shared by two threads.
 struct Held(Stacker);
@@ -136,7 +140,7 @@ fn start(seed: u64) -> Stacker {
     Stacker::new(Rc::new(Ruleset::jstris_180()), Config::jstris_100l(Some(seed)))
 }
 /// One more lock. The chance of a finish now, if there is one. `w` is zero when the copy is out.
-fn advance(x: &mut Copy, seat: &mut Seat, net: &Net, fit: &Fit, target: u16, seed: u64, boxed: &AtomicUsize) -> Option<f64> {
+fn advance(x: &mut Copy, seat: &mut Seat, net: &Net, fit: &Fit, target: u16, seed: u64, boxed: &AtomicUsize, leave: &[f64]) -> Option<f64> {
     let mut rng = Rng(seed);
     let mut held = x.st.lock().unwrap();
     let o = observe(&held.0, x.dug, x.n);
@@ -220,6 +224,7 @@ fn advance(x: &mut Copy, seat: &mut Seat, net: &Net, fit: &Fit, target: u16, see
     x.w *= mean / x.hope;
     x.hope = hope[i];
     x.guess = x.n as f64 + fit.more(rows, all[i].2);
+    x.left |= leave.get(x.n as usize).map_or(false, |&c| x.guess > c);
     x.dug = dug;
     held.0 = st;
     None
@@ -250,6 +255,7 @@ fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let quick = Quick::new(&a[0]).expect("not the shipped networks");
     let net = Arc::new(Net::open(&a[0]).hurry(&quick));
+    let leave: Vec<f64> = std::env::var("LEAVE").map_or(vec![], |x| x.split(',').map(|x| x.parse().unwrap()).collect());
     for line in std::io::stdin().lock().lines() {
         let seed: u64 = line.unwrap().trim().parse().unwrap();
         if a[1] == "trace" {
@@ -288,14 +294,14 @@ fn main() {
             }).collect();
             let hope: Vec<f64> = cost.iter().map(|c| c.map_or(0., |c| fit.hope(target as f64, 100., c))).collect();
             let i = rng.pick(&hope);
-            Copy { st: Arc::new(Mutex::new(Held(each.swap_remove(i)))), dug: 0, n: 0, hope: hope[i], guess: fit.more(100., cost[i].unwrap()), w: hope.iter().sum::<f64>() / 32., root }
+            Copy { st: Arc::new(Mutex::new(Held(each.swap_remove(i)))), dug: 0, n: 0, hope: hope[i], guess: fit.more(100., cost[i].unwrap()), w: hope.iter().sum::<f64>() / 32., root, left: false }
         }).collect();
         // Plays every copy on that is not `done`, a lock at a time, until none is left. The numbers do not depend on the number of threads.
         let play = |spec: &str, pop: &mut Vec<Copy>, done: &dyn Fn(&Copy) -> bool, salt: u64| {
             let clock = Instant::now();
             let mut seats: Vec<Seat> = (0..threads).map(|_| seat(&a[0], &net, &quick, spec)).collect();
             let (mut rng, size, mut norm) = (Rng(seed ^ salt), pop.len(), 1.);
-            let (mut mass, mut roots) = (vec![0.; target as usize + 1], vec![0.; many]);
+            let (mut mass, mut stay, mut roots) = (vec![0.; target as usize + 1], vec![0.; target as usize + 1], vec![0.; many]);
             let (boxed, mut resampled, mut locks, mut noise) = (AtomicUsize::new(0), 0, 0, 0.);
             loop {
                 let at: Vec<usize> = (0..size).filter(|&i| pop[i].w > 0. && !done(&pop[i])).collect();
@@ -308,12 +314,12 @@ fn main() {
                 let next = AtomicUsize::new(0);
                 std::thread::scope(|s| {
                     for seat in &mut seats {
-                        let (slots, next, net, boxed, at) = (&slots, &next, &net, &boxed, &at);
+                        let (slots, next, net, boxed, at, leave) = (&slots, &next, &net, &boxed, &at, &leave);
                         s.spawn(move || loop {
                             let j = next.fetch_add(1, Ordering::Relaxed);
                             let Some(slot) = slots.get(j) else { break };
                             let mut slot = slot.lock().unwrap();
-                            let got = advance(&mut slot.0, seat, net, &fit, target, base ^ (at[j] as u64).wrapping_mul(0xd1342543de82ef95), boxed);
+                            let got = advance(&mut slot.0, seat, net, &fit, target, base ^ (at[j] as u64).wrapping_mul(0xd1342543de82ef95), boxed, leave);
                             slot.1 = got
                         });
                     }
@@ -328,6 +334,9 @@ fn main() {
                     square += pop[i].w / before * gain * gain;
                     if let Some(m) = got {
                         mass[x.n as usize] += norm * m / size as f64;
+                        if !x.left {
+                            stay[x.n as usize] += norm * m / size as f64
+                        }
                         roots[x.root] += norm * m
                     }
                     pop[i] = x
@@ -344,7 +353,7 @@ fn main() {
                 }
             }
             let changed: u64 = seats.iter().map(|s| if let Who::Slow(s) = &s.who { s.count[1] } else { 0 }).sum();
-            (norm, mass, roots, [resampled, boxed.into_inner()], clock.elapsed().as_secs_f64(), changed, locks, noise)
+            (norm, [mass, stay], roots, [resampled, boxed.into_inner()], clock.elapsed().as_secs_f64(), changed, locks, noise)
         };
         let effective = |r: &[f64]| { let s: f64 = r.iter().sum(); if s > 0. { s * s / r.iter().map(|x| x * x).sum::<f64>() } else { 0. } };
         let mut pop = first;
@@ -363,9 +372,11 @@ fn main() {
             let (spec, times) = spec.split_once('*').map_or((&spec[..], 1), |x| (x.0, x.1.parse().unwrap()));
             let mut pop = redraw(&pop, keep * times, &mut Rng(from));
             let (_, mass, roots, [resampled, boxed], time, changed, locks, noise) = play(spec, &mut pop, &|_| false, 0x13198a2e03707344 ^ (j as u64) << 40);
-            let mut sum = 0.;
-            let tail: Vec<f64> = mass.iter().map(|x| { sum += w * x; sum }).collect();
-            println!("{seed},{},{alive},{:.1},{resampled},{boxed},{time:.0},{:.2},{changed},{locks},{noise:.2},{}", spec.replace(',', " "), effective(&roots), time * threads as f64 / locks as f64, tail[target as usize - 12..].iter().map(|x| format!("{x:.4e}")).collect::<Vec<_>>().join(","))
+            for (mass, more) in mass.iter().zip(["", "+leave"]).take(if leave.is_empty() { 1 } else { 2 }) {
+                let mut sum = 0.;
+                let tail: Vec<f64> = mass.iter().map(|x| { sum += w * x; sum }).collect();
+                println!("{seed},{}{more},{alive},{:.1},{resampled},{boxed},{time:.0},{:.2},{changed},{locks},{noise:.2},{}", spec.replace(',', " "), effective(&roots), time * threads as f64 / locks as f64, tail[target as usize - 12..].iter().map(|x| format!("{x:.4e}")).collect::<Vec<_>>().join(","))
+            }
         }
     }
 }

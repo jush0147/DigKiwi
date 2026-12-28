@@ -1,0 +1,30 @@
+T 1.67, 6456 boards
+        6 trials of every lock: model +0.89%, the stored trials +0.34%
+       12 trials of every lock: model +1.24%, the stored trials +0.48%
+       24 trials of every lock: model +1.57%, the stored trials +0.73%
+       48 trials of every lock: model +1.82%, the stored trials +0.94%
+       96 trials of every lock: model +1.99%
+      192 trials of every lock: model +2.10%
+      384 trials of every lock: model +2.16%
+  endless trials of every lock: model +2.23%
+  up to 48 a lock, 150 a board, stop at 1e-05:  20.3 trials a board, model +1.75%
+  up to 96 a lock, 300 a board, stop at 5e-06:  25.8 trials a board, model +1.84%
+  up to 192 a lock, 600 a board, stop at 2e-06:  50.7 trials a board, model +1.97%
+  up to 384 a lock, 1200 a board, stop at 1e-06:  56.7 trials a board, model +1.98%
+  up to 384 a lock, 1200 a board, stop at 3e-07:  67.1 trials a board, model +2.01%
+  up to 768 a lock, 4800 a board, stop at 1e-07: 122.5 trials a board, model +2.13%
+T 1.35, 6456 boards
+        6 trials of every lock: model +0.88%, the stored trials +0.35%
+       12 trials of every lock: model +1.21%, the stored trials +0.51%
+       24 trials of every lock: model +1.53%, the stored trials +0.75%
+       48 trials of every lock: model +1.77%, the stored trials +0.94%
+       96 trials of every lock: model +1.94%
+      192 trials of every lock: model +2.05%
+      384 trials of every lock: model +2.11%
+  endless trials of every lock: model +2.17%
+  up to 48 a lock, 150 a board, stop at 1e-05:  20.1 trials a board, model +1.66%
+  up to 96 a lock, 300 a board, stop at 5e-06:  25.4 trials a board, model +1.82%
+  up to 192 a lock, 600 a board, stop at 2e-06:  49.7 trials a board, model +1.96%
+  up to 384 a lock, 1200 a board, stop at 1e-06:  56.3 trials a board, model +2.00%
+  up to 384 a lock, 1200 a board, stop at 3e-07:  67.2 trials a board, model +1.98%
+  up to 768 a lock, 4800 a board, stop at 1e-07: 121.9 trials a board, model +2.11%
