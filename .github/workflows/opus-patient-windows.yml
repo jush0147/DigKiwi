@@ -1,0 +1,33 @@
+# Builds the console's engine and the timing test of V2 Wide 48 Luck for Windows. Reads the repository only.
+name: opus-patient-windows
+on:
+  push:
+    branches: [research/opus/patient-windows]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          RUSTFLAGS="--remap-path-prefix=$PWD=/digkiwi -C target-feature=+crt-static" cargo build --locked --release -p blockfish --features convert-study,block-stacker --bins --example patient_probe
+          cp target/release/digkiwi-decide.exe target/release/digkiwi-play.exe target/release/examples/patient_probe.exe out/
+          cp boards.jsonl out/
+          cd out
+          echo "$GITHUB_SHA" > BUILD.txt
+          sha256sum * | tee SHA256.txt
+          head -12 boards.jsonl | ./patient_probe.exe 999 156 4 2500
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patient-windows
+          path: out
+          if-no-files-found: error
+          retention-days: 7
