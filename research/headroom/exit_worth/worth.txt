@@ -1,0 +1,10 @@
+6456 boards of 56 games; {'choice': 4646, 'asked': 1630, 'hope': 270, 'exits': 240, 'tied': 137, 'differ': 97, 'unmeasured': 5, 'shipped_tops': 241, 'shipped_best': 216}
+1. locks tied on the short goal, slope on the chance of one more dig: 288 locks, spread 0.168; correlation with V2 Wide's word -0.54
+   average: alone -0.593 [-0.792, -0.392] rows, beside V2 Wide's word +0.139 [+0.040, +0.265] rows
+   lucky games: alone -0.800 [-1.032, -0.589] rows, beside V2 Wide's word -0.092 [-0.277, +0.120] rows
+3. all measured locks, slope on the chance of the short goal: 603 locks, spread 0.448; correlation with V2 Wide's word -0.63
+   average: alone -0.295 [-0.338, -0.253] rows, beside V2 Wide's word +0.053 [+0.019, +0.094] rows
+   lucky games: alone -0.330 [-0.383, -0.283] rows, beside V2 Wide's word +0.039 [-0.008, +0.090] rows
+2. the rule changes 21 locks (0.3% of the boards), chance up 0.221, V2 Wide's word worse by 0.352
+   average: saves -0.197 [-0.326, -0.086] % of the pace, -0.324 rows a changed lock; better on 2, worse on 19
+   lucky games: saves -0.147 [-0.270, -0.048] % of the pace, -0.242 rows a changed lock; better on 6, worse on 15
