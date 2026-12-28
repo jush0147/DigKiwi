@@ -1,0 +1,473 @@
+{
+  "counts": {
+    "A": {
+      "ambiguous_J": 592,
+      "ambiguous_L": 587,
+      "app": 134812,
+      "batch": 593455,
+      "blocked": 27121,
+      "copies": 5662815,
+      "digest_I": 1729,
+      "digest_J": 1700,
+      "digest_L": 1712,
+      "digest_S": 1076,
+      "digest_T": 1304,
+      "digest_Z": 1051,
+      "edges_D": 11403,
+      "edges_P": 1222802,
+      "forks": 48660,
+      "loss_tasks": 63,
+      "loss_worlds": 68,
+      "lost_D_I": 0,
+      "lost_D_J": 0,
+      "lost_D_L": 0,
+      "lost_D_S": 0,
+      "lost_D_T": 81,
+      "lost_D_Z": 0,
+      "lost_P_I": 166,
+      "lost_P_J": 45,
+      "lost_P_L": 23,
+      "lost_P_O": 0,
+      "lost_P_S": 57,
+      "lost_P_T": 209,
+      "lost_P_Z": 45,
+      "over_J": 136,
+      "over_L": 108,
+      "pose": 581290,
+      "positive": 8572,
+      "queries": 4200,
+      "singles": 11538,
+      "straight_0": 261642,
+      "straight_1": 30494,
+      "straight_2": 1864,
+      "triple_I": 14,
+      "turns": 12093,
+      "width_0": 248431,
+      "width_1": 41008,
+      "width_2": 4547,
+      "width_3": 14,
+      "worlds": 200189
+    },
+    "D": {
+      "ambiguous_J": 98,
+      "ambiguous_L": 98,
+      "app": 23034,
+      "batch": 112424,
+      "blocked": 3242,
+      "copies": 984012,
+      "digest_I": 810,
+      "digest_J": 815,
+      "digest_L": 815,
+      "digest_S": 576,
+      "digest_T": 760,
+      "digest_Z": 576,
+      "edges_D": 6060,
+      "edges_P": 164010,
+      "forks": 32439,
+      "loss_tasks": 28,
+      "loss_worlds": 28,
+      "lost_D_I": 0,
+      "lost_D_J": 0,
+      "lost_D_L": 0,
+      "lost_D_S": 0,
+      "lost_D_T": 28,
+      "lost_D_Z": 0,
+      "lost_P_I": 9,
+      "lost_P_J": 1,
+      "lost_P_L": 1,
+      "lost_P_O": 0,
+      "lost_P_S": 0,
+      "lost_P_T": 28,
+      "lost_P_Z": 0,
+      "over_J": 42,
+      "over_L": 42,
+      "pose": 105638,
+      "positive": 4352,
+      "queries": 700,
+      "singles": 6062,
+      "straight_0": 22888,
+      "straight_1": 22454,
+      "straight_2": 3658,
+      "turns": 6829,
+      "width_0": 22888,
+      "width_1": 22452,
+      "width_2": 3660,
+      "worlds": 139104
+    },
+    "F": {
+      "ambiguous_J": 18,
+      "ambiguous_L": 19,
+      "app": 84973,
+      "batch": 489364,
+      "blocked": 11654,
+      "copies": 4744358,
+      "digest_I": 1448,
+      "digest_J": 1070,
+      "digest_L": 1035,
+      "digest_S": 627,
+      "digest_T": 964,
+      "digest_Z": 623,
+      "edges_D": 6733,
+      "edges_P": 775663,
+      "forks": 48354,
+      "loss_tasks": 10,
+      "loss_worlds": 17,
+      "lost_D_I": 0,
+      "lost_D_J": 0,
+      "lost_D_L": 0,
+      "lost_D_S": 0,
+      "lost_D_T": 6,
+      "lost_D_Z": 0,
+      "lost_P_I": 0,
+      "lost_P_J": 6,
+      "lost_P_L": 18,
+      "lost_P_O": 0,
+      "lost_P_S": 5,
+      "lost_P_T": 16,
+      "lost_P_Z": 7,
+      "over_J": 3,
+      "over_L": 6,
+      "pose": 483601,
+      "positive": 5767,
+      "queries": 3318,
+      "singles": 6738,
+      "straight_0": 206635,
+      "straight_1": 24206,
+      "straight_2": 1419,
+      "triple_I": 5,
+      "turns": 4796,
+      "width_0": 206408,
+      "width_1": 24325,
+      "width_2": 1522,
+      "width_3": 5,
+      "worlds": 75709
+    },
+    "R": {
+      "ambiguous_J": 3,
+      "ambiguous_L": 8,
+      "app": 112524,
+      "batch": 553225,
+      "blocked": 10216,
+      "copies": 5224374,
+      "digest_I": 2485,
+      "digest_J": 2185,
+      "digest_L": 2201,
+      "digest_S": 1394,
+      "digest_T": 2095,
+      "digest_Z": 1394,
+      "edges_D": 14248,
+      "edges_P": 968512,
+      "forks": 80269,
+      "lost_D_I": 0,
+      "lost_D_J": 0,
+      "lost_D_L": 0,
+      "lost_D_S": 0,
+      "lost_D_T": 0,
+      "lost_D_Z": 0,
+      "lost_P_I": 17,
+      "lost_P_J": 0,
+      "lost_P_L": 0,
+      "lost_P_O": 0,
+      "lost_P_S": 0,
+      "lost_P_T": 0,
+      "lost_P_Z": 0,
+      "over_J": 3,
+      "over_L": 7,
+      "pose": 540112,
+      "positive": 11754,
+      "queries": 4242,
+      "singles": 14248,
+      "straight_0": 235500,
+      "straight_1": 57110,
+      "straight_2": 4330,
+      "turns": 12957,
+      "width_0": 235490,
+      "width_1": 57188,
+      "width_2": 4262,
+      "worlds": 202909
+    },
+    "S": {
+      "app": 192350,
+      "batch": 865911,
+      "blocked": 19488,
+      "copies": 8090454,
+      "digest_I": 5120,
+      "digest_J": 4736,
+      "digest_L": 4736,
+      "digest_S": 2304,
+      "digest_T": 3584,
+      "digest_Z": 2304,
+      "edges_D": 26624,
+      "edges_P": 1630636,
+      "forks": 133046,
+      "lost_D_I": 0,
+      "lost_D_J": 0,
+      "lost_D_L": 0,
+      "lost_D_S": 0,
+      "lost_D_T": 0,
+      "lost_D_Z": 0,
+      "lost_P_I": 0,
+      "lost_P_J": 0,
+      "lost_P_L": 0,
+      "lost_P_O": 0,
+      "lost_P_S": 0,
+      "lost_P_T": 0,
+      "lost_P_Z": 0,
+      "pose": 841803,
+      "positive": 22784,
+      "queries": 7161,
+      "singles": 26624,
+      "straight_0": 380760,
+      "straight_1": 114566,
+      "straight_2": 5944,
+      "turns": 26880,
+      "width_0": 380760,
+      "width_1": 114630,
+      "width_2": 5880,
+      "worlds": 395054
+    },
+    "total": {
+      "ambiguous_J": 711,
+      "ambiguous_L": 712,
+      "app": 547693,
+      "batch": 2614379,
+      "blocked": 71721,
+      "copies": 24706013,
+      "digest_I": 11592,
+      "digest_J": 10506,
+      "digest_L": 10499,
+      "digest_S": 5977,
+      "digest_T": 8707,
+      "digest_Z": 5948,
+      "edges_D": 65068,
+      "edges_P": 4761623,
+      "forks": 342768,
+      "loss_tasks": 101,
+      "loss_worlds": 113,
+      "lost_D_I": 0,
+      "lost_D_J": 0,
+      "lost_D_L": 0,
+      "lost_D_S": 0,
+      "lost_D_T": 115,
+      "lost_D_Z": 0,
+      "lost_P_I": 192,
+      "lost_P_J": 52,
+      "lost_P_L": 42,
+      "lost_P_O": 0,
+      "lost_P_S": 62,
+      "lost_P_T": 253,
+      "lost_P_Z": 52,
+      "over_J": 184,
+      "over_L": 163,
+      "pose": 2552444,
+      "positive": 53229,
+      "queries": 19621,
+      "singles": 65210,
+      "straight_0": 1107425,
+      "straight_1": 248830,
+      "straight_2": 17215,
+      "triple_I": 19,
+      "turns": 63555,
+      "width_0": 1093977,
+      "width_1": 259603,
+      "width_2": 19871,
+      "width_3": 19,
+      "worlds": 1012965
+    }
+  },
+  "forms": {
+    "I": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    ],
+    "J": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    ],
+    "L": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    ],
+    "O": [],
+    "S": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          -1
+        ]
+      ]
+    ],
+    "T": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    ],
+    "Z": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    ]
+  }
+}
