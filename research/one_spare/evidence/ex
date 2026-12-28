@@ -1,0 +1,12 @@
+zero coverable 9 best fixed 8 optimal weighted 476 full cover routes -
+late coverable 64 best fixed 55 optimal weighted 2796 full cover routes -
+early coverable 81 best fixed 48 optimal weighted 2844 full cover routes 7
+spare coverable 81 best fixed 55 optimal weighted 2844 full cover routes 6
+incompatible [5, 40, 42, 45, 50, 52] cover [68, 74, 245, 69, 67, 159]
+68 [['J', True, [960]], ['I', False, [961, 1, 1, 1]], ['T', True, [1017, 1, 1, 1]], ['Z', True, [5, 1, 1]]] 48 ['45'] ('Hll2!', 'lll<l!', '2!', 'Hll<!')
+74 [['J', True, [960]], ['I', False, [975]], ['T', True, [16]], ['Z', True, [22, 4]]] 29 ['50'] ('Hll2!', 'lll!', '>!', 'Hll<!')
+245 [['J', True, [960]], ['Z', True, [1008, 32]], ['T', True, [1015, 32]]] 55 ['40'] ('Hll2!', 'H>!', 'lll2!')
+69 [['J', True, [960]], ['I', False, [961, 1, 1, 1]], ['Z', True, [1009, 33, 1, 1]], ['L', True, [33, 1, 1]]] 46 ['42'] ('Hll2!', 'lll<l!', 'H>!', 'll2!')
+67 [['J', True, [960]], ['I', False, [961, 1, 1, 1]], ['T', True, [1009, 17, 1, 1]], ['L', True, [17, 1, 1]]] 46 ['52'] ('Hll2!', 'lll<l!', '>!', 'll2!')
+159 [['J', True, [960]], ['Z', False, [960, 256, 768, 512]], ['T', True, [1008, 272, 768, 512]], ['L', True, [1022, 272, 768, 512]]] 6 ['05'] ('Hll2!', 'Hrrrr>!', '>!', 'll2!')
+replays 81 locks 9151 peak 12

@@ -1,0 +1,35 @@
+cells 1 107
+cells 2 94
+cells 3 49
+cells 4 31
+cells 5 23
+cells 6 16
+cells 7 13
+cells 8 2
+cells 9 4
+cells 12 2
+labels 1 136
+labels 2 111
+labels 3 52
+labels 4 26
+labels 5 9
+labels 6 6
+labels 7 1
+pair_gap 1 1 136
+pair_gap 2 2 111
+pair_gap 2 3 16
+pair_gap 3 3 36
+pair_gap 3 4 19
+pair_gap 3 5 3
+pair_gap 3 6 1
+pair_gap 4 4 7
+pair_gap 4 5 4
+pair_gap 4 6 4
+pair_gap 4 7 1
+pair_gap 5 5 2
+pair_gap 5 6 1
+varying 1 136
+varying 2 127
+varying 3 59
+varying 4 16
+varying 5 3

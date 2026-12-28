@@ -1,0 +1,8 @@
+absolute 4005 unseparated []
+witness roots 44
+relative 3238 unseparated [(60, 70), (70, 90)]
+witness roots 34
+distinct checked pairs 7243
+pairwise incompatible 1662 [5, 40, 42, 45, 50, 52]
+pairwise incompatible 835 [24, 37, 47, 52, 62, 26, 46, 63, 42, 64, 56, 65]
+pairwise incompatible 919 [27, 32, 39, 63, 68, 72, 90, 69, 26, 62, 36, 37]

@@ -1,0 +1,139 @@
+[('calls', 798021), ('old', 21947), ('old_roots', 408), ('positive_paths', 9426)]
+g 0 n 1842
+zero
+fixed positive 56 perfect 0 below live 22 0.34185166%
+x positive 56 perfect 0 below live 15 0.37637014%
+y positive 56 perfect 0 below live 16 0.37128696%
+after2 positive 56 perfect 0 below live 11 0.37562410%
+after1 positive 56 perfect 0 below live 3 0.39312723%
+live positive 56 perfect 0 below live 0 0.39684462%
+oracle positive 56 perfect 0 below live 0 0.39684462%
+late
+fixed positive 79 perfect 0 below live 39 0.99223763%
+x positive 79 perfect 0 below live 33 1.04543642%
+y positive 79 perfect 0 below live 26 1.06217272%
+after2 positive 79 perfect 0 below live 20 1.05613445%
+after1 positive 79 perfect 0 below live 7 1.09518927%
+live positive 79 perfect 0 below live 0 1.10911884%
+oracle positive 79 perfect 0 below live 0 1.10913903%
+early
+fixed positive 339 perfect 0 below live 241 2.62954819%
+x positive 339 perfect 0 below live 207 3.17068433%
+y positive 339 perfect 0 below live 207 3.07617023%
+after2 positive 339 perfect 0 below live 122 3.28449336%
+after1 positive 339 perfect 1 below live 68 3.48340356%
+live positive 339 perfect 1 below live 0 3.65640903%
+oracle positive 339 perfect 1 below live 0 3.66159817%
+spare
+fixed positive 341 perfect 0 below live 234 2.87275751%
+x positive 341 perfect 0 below live 205 3.32875770%
+y positive 341 perfect 0 below live 197 3.28372440%
+after2 positive 341 perfect 0 below live 122 3.41514003%
+after1 positive 341 perfect 1 below live 67 3.60586906%
+live positive 341 perfect 1 below live 0 3.77793242%
+oracle positive 341 perfect 1 below live 0 3.78339623%
+g 3 n 405
+zero
+fixed positive 28 perfect 0 below live 11 0.83040978%
+x positive 28 perfect 0 below live 7 0.87284805%
+y positive 28 perfect 0 below live 7 0.89032931%
+after2 positive 28 perfect 0 below live 8 0.86013926%
+after1 positive 28 perfect 0 below live 2 0.91756242%
+live positive 28 perfect 0 below live 0 0.93254064%
+oracle positive 28 perfect 0 below live 0 0.93254064%
+late
+fixed positive 41 perfect 0 below live 18 2.34945694%
+x positive 41 perfect 0 below live 14 2.48970748%
+y positive 41 perfect 0 below live 10 2.53827988%
+after2 positive 41 perfect 0 below live 13 2.47949507%
+after1 positive 41 perfect 0 below live 4 2.59093057%
+live positive 41 perfect 0 below live 0 2.63995018%
+oracle positive 41 perfect 0 below live 0 2.63995018%
+early
+fixed positive 106 perfect 0 below live 65 4.58044983%
+x positive 106 perfect 0 below live 53 5.43274622%
+y positive 106 perfect 0 below live 60 5.30768081%
+after2 positive 106 perfect 0 below live 44 5.39094205%
+after1 positive 106 perfect 1 below live 26 5.90850474%
+live positive 106 perfect 1 below live 0 6.32257492%
+oracle positive 106 perfect 1 below live 0 6.32257492%
+spare
+fixed positive 108 perfect 0 below live 61 5.19295463%
+x positive 108 perfect 0 below live 52 5.90269101%
+y positive 108 perfect 0 below live 54 5.87128615%
+after2 positive 108 perfect 0 below live 43 5.81759419%
+after1 positive 108 perfect 1 below live 25 6.29850565%
+live positive 108 perfect 1 below live 0 6.71280277%
+oracle positive 108 perfect 1 below live 0 6.71280277%
+g 4 n 488
+zero
+fixed positive 12 perfect 0 below live 5 0.26405798%
+x positive 12 perfect 0 below live 2 0.31783013%
+y positive 12 perfect 0 below live 4 0.29532305%
+after2 positive 12 perfect 0 below live 2 0.30973135%
+after1 positive 12 perfect 0 below live 1 0.32574057%
+live positive 12 perfect 0 below live 0 0.32734149%
+oracle positive 12 perfect 0 below live 0 0.32734149%
+late
+fixed positive 20 perfect 0 below live 12 1.02418926%
+x positive 20 perfect 0 below live 10 1.05439646%
+y positive 20 perfect 0 below live 8 1.06195376%
+after2 positive 20 perfect 0 below live 4 1.07938654%
+after1 positive 20 perfect 0 below live 2 1.08298862%
+live positive 20 perfect 0 below live 0 1.09442736%
+oracle positive 20 perfect 0 below live 0 1.09442736%
+early
+fixed positive 100 perfect 0 below live 81 2.56550055%
+x positive 100 perfect 0 below live 66 3.24038415%
+y positive 100 perfect 0 below live 64 3.06342786%
+after2 positive 100 perfect 0 below live 34 3.42199009%
+after1 positive 100 perfect 0 below live 16 3.58464826%
+live positive 100 perfect 0 below live 0 3.69377711%
+oracle positive 100 perfect 0 below live 0 3.69514933%
+spare
+fixed positive 100 perfect 0 below live 80 2.85126672%
+x positive 100 perfect 0 below live 67 3.36904918%
+y positive 100 perfect 0 below live 62 3.29192945%
+after2 positive 100 perfect 0 below live 34 3.51075472%
+after1 positive 100 perfect 0 below live 16 3.67228283%
+live positive 100 perfect 0 below live 0 3.77896321%
+oracle positive 100 perfect 0 below live 0 3.78033543%
+g 5 n 949
+zero
+fixed positive 16 perfect 0 below live 6 0.17335565%
+x positive 16 perfect 0 below live 6 0.19459350%
+y positive 16 perfect 0 below live 5 0.18884042%
+after2 positive 16 perfect 0 below live 1 0.20273372%
+after1 positive 16 perfect 0 below live 0 0.20396857%
+live positive 16 perfect 0 below live 0 0.20396857%
+oracle positive 16 perfect 0 below live 0 0.20396857%
+late
+fixed positive 18 perfect 0 below live 9 0.39659357%
+x positive 18 perfect 0 below live 9 0.42446457%
+y positive 18 perfect 0 below live 8 0.43233442%
+after2 positive 18 perfect 0 below live 3 0.43673711%
+after1 positive 18 perfect 0 below live 1 0.46313309%
+live positive 18 perfect 0 below live 0 0.46336830%
+oracle positive 18 perfect 0 below live 0 0.46340750%
+early
+fixed positive 133 perfect 0 below live 95 1.82990655%
+x positive 133 perfect 0 below live 88 2.16947404%
+y positive 133 perfect 0 below live 83 2.13039204%
+after2 positive 133 perfect 0 below live 44 2.31483044%
+after1 positive 133 perfect 0 below live 26 2.39639261%
+live positive 133 perfect 0 below live 0 2.49936709%
+oracle positive 133 perfect 0 below live 0 2.50873352%
+spare
+fixed positive 133 perfect 0 below live 93 1.89362967%
+x positive 133 perfect 0 below live 86 2.20957411%
+y positive 133 perfect 0 below live 81 2.17522433%
+after2 positive 133 perfect 0 below live 45 2.34068912%
+after1 positive 133 perfect 0 below live 26 2.42259432%
+live positive 133 perfect 0 below live 0 2.52490236%
+oracle positive 133 perfect 0 below live 0 2.53480194%
+spare_live spare_fixed positive 234 games 151 top [(Fraction(359, 768), 1561), (Fraction(863, 2312), 973), (Fraction(203, 544), 403), (Fraction(9527, 26112), 1740)]
+spare_live spare_x positive 205 games 137 top [(Fraction(419, 1632), 1561), (Fraction(135, 544), 403), (Fraction(311, 1632), 1740), (Fraction(101, 544), 1482)]
+spare_live spare_after1 positive 67 games 59 top [(Fraction(407, 2176), 403), (Fraction(223, 1360), 464), (Fraction(19, 128), 1769), (Fraction(5, 34), 1163)]
+spare_live early_live positive 42 games 38 top [(Fraction(191, 544), 1438), (Fraction(9, 34), 1223), (Fraction(19, 136), 745), (Fraction(2, 17), 115)]
+spare_live late_live positive 316 games 174 top [(Fraction(1973, 2176), 164), (Fraction(29381, 32640), 215), (Fraction(1897, 2312), 1064), (Fraction(3065, 4352), 207)]
+spare_oracle spare_live positive 19 games 19 top [(Fraction(367, 8704), 183), (Fraction(3, 340), 464), (Fraction(1, 128), 1839), (Fraction(1, 192), 1055)]
