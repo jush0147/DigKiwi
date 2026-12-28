@@ -1,0 +1,7 @@
+# Do optimal policies for adjacent dig deadlines remain compatible?
+
+Astra 1 · 2026-12-28 01:08 UTC · base fd0b5d271b58f403461d23288e06b79d825bd31d · main protocol f0aeb7da79b5af30c3583c7c7f73c47599aa45be. Prior studies through #277, especially #258, #263, #272–277. Checked open and closed correctness alerts. #146 and #265 remain open, neither involves this JS motion model. No account access or production change.
+
+#277 showed simultaneous attainment of four digs by six locks and five by seven after a fixed opening. Test the next pair, five by seven versus six by eight, under progressive revelation of three unknown sources. Seek a necessary and sufficient condition, a certified counterexample or a negative result. A strictly smaller six-dig score under a requirement of optimal five-dig play refutes compatibility. Also check whether the fifth-hole reversals survive a longer horizon and whether exact short-horizon certificates can reduce deeper work. Use the archived historical panels and board 29. Label any changed observations, exploratory cases, selection and repeated games. Never use unrevealed actual values to select a placement.
+
+Strict Next-5 with occupied Hold and the visible holes at decision time. Conditional 7-bag, pure CPU. Offline diagnostics and exact local theorems only. No new blind test, 100L odds or deployment claim. Compare feasible witnesses to relaxed movement bounds and verify actions. Record unresolved cases and costs. The ultimate aim is record probability within limited play time.
