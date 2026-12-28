@@ -32,6 +32,10 @@ fn main() {
                     e.set_funnel(true);
                     e.set_sel_spec(blockfish::ai::kite::selective::MC16_3STEP_SPEC);
                 }
+                "strong_2step" => {
+                    e.set_funnel(true);
+                    e.set_sel_spec(blockfish::ai::kite::selective::STRONG_2STEP_SPEC);
+                }
                 _ => panic!("unknown variant: {}", n),
             }
             e

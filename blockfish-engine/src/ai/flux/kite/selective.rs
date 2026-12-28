@@ -69,6 +69,22 @@ pub const MC16_3STEP_SPEC: RolloutSpec = RolloutSpec {
     seed_salt: 0x4444_5555_6666_7777,
 };
 
+pub const STRONG_2STEP_SPEC: RolloutSpec = RolloutSpec {
+    steps: 2,
+    worlds: 12,
+    inner_w: 128,
+    inner_worlds: 8,
+    inner_width: 44,
+    inner_h: 8,
+    inner_final: 12,
+    settle_w: 160,
+    settle_worlds: 6,
+    settle_width: 72,
+    settle_h: 10,
+    settle_final: 16,
+    seed_salt: 0x4444_5555_6666_7777,
+};
+
 #[derive(Clone, Copy, Debug)]
 pub struct Top2Context {
     pub rem: usize,
