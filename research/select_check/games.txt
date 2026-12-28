@@ -1,0 +1,4 @@
+== registered
+1 files, 3024 pairs, topped out base 0, sel_v2 0; 3024 pairs count
+sel_v2 minus fun_base: -0.271 pieces a game [-0.469, -0.069], standard error 0.102; fewer 1432, equal 305, more 1287
+  fun_base mean 183.215, spread 4.78, least 168; <=180: 884, <=175: 154, <=170: 12, <=166: 0, <=165: 0; 38 ms a lock, over 250 ms 0.00%
