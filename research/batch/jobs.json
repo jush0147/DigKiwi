@@ -1,170 +1,170 @@
 [
  {
-  "name": "three-real-0",
+  "name": "three-real-28",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(0, 108)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3024, 3132)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-1",
+  "name": "three-real-29",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(108, 216)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3132, 3240)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-2",
+  "name": "three-real-30",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(216, 324)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3240, 3348)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-3",
+  "name": "three-real-31",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(324, 432)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3348, 3456)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-4",
+  "name": "three-real-32",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(432, 540)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3456, 3564)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-5",
+  "name": "three-real-33",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(540, 648)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3564, 3672)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-6",
+  "name": "three-real-34",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(648, 756)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3672, 3780)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-7",
+  "name": "three-real-35",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(756, 864)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3780, 3888)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-8",
+  "name": "three-real-36",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(864, 972)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3888, 3996)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-9",
+  "name": "three-real-37",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(972, 1080)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(3996, 4104)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-10",
+  "name": "three-real-38",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(1080, 1188)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4104, 4212)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-11",
+  "name": "three-real-39",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(1188, 1296)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4212, 4320)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-12",
+  "name": "three-real-40",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(1296, 1404)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4320, 4428)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-13",
+  "name": "three-real-41",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(1404, 1512)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4428, 4536)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-14",
+  "name": "three-real-42",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(1512, 1620)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4536, 4644)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-15",
+  "name": "three-real-43",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(1620, 1728)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4644, 4752)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-16",
+  "name": "three-real-44",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(1728, 1836)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4752, 4860)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-17",
+  "name": "three-real-45",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(1836, 1944)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4860, 4968)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-18",
+  "name": "three-real-46",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(1944, 2052)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(4968, 5076)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-19",
+  "name": "three-real-47",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(2052, 2160)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5076, 5184)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-20",
+  "name": "three-real-48",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(2160, 2268)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5184, 5292)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-21",
+  "name": "three-real-49",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(2268, 2376)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5292, 5400)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-22",
+  "name": "three-real-50",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(2376, 2484)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5400, 5508)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-23",
+  "name": "three-real-51",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(2484, 2592)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5508, 5616)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-24",
+  "name": "three-real-52",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(2592, 2700)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5616, 5724)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-25",
+  "name": "three-real-53",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(2700, 2808)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5724, 5832)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-26",
+  "name": "three-real-54",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(2808, 2916)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5832, 5940)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  },
  {
-  "name": "three-real-27",
+  "name": "three-real-55",
   "commit": "a265f3aebffbb418e9ee99338e322c707f27c240",
   "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(2916, 3024)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'953716961597331 {i}'.encode()).hexdigest()[:15], 16) for i in range(5940, 6048)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1 >> \"$OUT/net.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial | tail -1 >> \"$OUT/sel.jsonl\"; $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf --trial-wide | tail -1 >> \"$OUT/wide.jsonl\"; done; wc -l \"$OUT\"/*.jsonl; tail -1 \"$OUT/wide.jsonl\""
  }
 ]
