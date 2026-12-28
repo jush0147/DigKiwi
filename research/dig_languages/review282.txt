@@ -1,0 +1,21 @@
+1 1 (210, 150) 1 ['IOTSZJL']
+2 63 (210, 181) 1 ['ITSJL|OZ']
+3 301 (210, 183) 2 ['IOJ|TSL|Z', 'ITSL|OJ|Z']
+4 350 (210, 183) 13 ['IOJ|TS|Z|L']
+5 140 (210, 183) 20 ['IO|TS|Z|J|L']
+6 21 (210, 183) 9 ['IO|T|S|Z|J|L']
+7 1 (210, 183) 1 ['I|O|T|S|Z|J|L']
+conflicting V pairs, one witness U per edge
+IZ O 4 0
+OT Z 4 0
+OS Z 4 0
+OZ J 9 8
+OL Z 4 0
+TZ O 4 0
+TJ Z 9 8
+SZ O 4 0
+SJ Z 9 8
+ZJ O 4 0
+ZL O 4 0
+JL Z 9 8
+UV bit (210, 183)
