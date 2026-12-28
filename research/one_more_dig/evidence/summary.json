@@ -1,0 +1,357 @@
+{
+  "reference": {
+    "rows": 186,
+    "decisions": 62,
+    "unresolved": 0,
+    "freeDiff": 63,
+    "overestimate": 8,
+    "positive": 100,
+    "verified": 1995,
+    "locks": 12997,
+    "types": {
+      "same": {
+        "more": 34,
+        "equal": 33,
+        "less": 5
+      },
+      "superset": {
+        "more": 83,
+        "equal": 31,
+        "less": 0
+      }
+    },
+    "reversedAt": [],
+    "info": [
+      [
+        [
+          "blind",
+          27,
+          14,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        42
+      ],
+      [
+        [
+          "dev",
+          37,
+          133,
+          0
+        ],
+        [
+          36,
+          38,
+          40
+        ],
+        42
+      ]
+    ],
+    "shared": {
+      "states": 1566324,
+      "calls": 2973994,
+      "bfs": 70413,
+      "edges": 3184375
+    },
+    "separate": {
+      "states": 5089308,
+      "calls": 9036555,
+      "bfs": 65603,
+      "edges": 9136831
+    }
+  },
+  "partial": {
+    "rows": 252,
+    "decisions": 173,
+    "unresolved": 0,
+    "freeDiff": 77,
+    "overestimate": 25,
+    "positive": 143,
+    "verified": 3664,
+    "locks": 23263,
+    "types": {
+      "same": {
+        "more": 18,
+        "equal": 26,
+        "less": 21
+      },
+      "superset": {
+        "more": 23,
+        "equal": 6,
+        "less": 15
+      },
+      "otherK": {
+        "more": 1,
+        "equal": 1,
+        "less": 1
+      },
+      "incomparable": {
+        "more": 0,
+        "equal": 1,
+        "less": 0
+      }
+    },
+    "reversedAt": [
+      "blind/2/56",
+      "dev/5/67",
+      "dev/30/58",
+      "dev/41/81",
+      "dev/60/7",
+      "dev/61/21"
+    ],
+    "info": [
+      [
+        [
+          "blind",
+          9,
+          30,
+          3
+        ],
+        [
+          4,
+          5,
+          5
+        ],
+        20
+      ],
+      [
+        [
+          "blind",
+          15,
+          42,
+          2
+        ],
+        [
+          16,
+          19,
+          20
+        ],
+        42
+      ],
+      [
+        [
+          "blind",
+          27,
+          14,
+          11
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        42
+      ],
+      [
+        [
+          "dev",
+          57,
+          24,
+          0
+        ],
+        [
+          7,
+          8,
+          8
+        ],
+        12
+      ],
+      [
+        [
+          "dev",
+          57,
+          24,
+          1
+        ],
+        [
+          7,
+          8,
+          8
+        ],
+        12
+      ],
+      [
+        [
+          "dev",
+          57,
+          24,
+          2
+        ],
+        [
+          7,
+          8,
+          8
+        ],
+        12
+      ]
+    ],
+    "shared": {
+      "states": 2675626,
+      "calls": 5134222,
+      "bfs": 95198,
+      "edges": 5336163
+    },
+    "separate": {
+      "states": 11499962,
+      "calls": 20592293,
+      "bfs": 76870,
+      "edges": 20697827
+    }
+  },
+  "overlap": 28,
+  "split": [
+    [
+      [
+        0,
+        0,
+        0
+      ],
+      20
+    ],
+    [
+      [
+        0,
+        0,
+        0
+      ],
+      20
+    ],
+    [
+      [
+        17,
+        17,
+        17
+      ],
+      20
+    ]
+  ],
+  "sweep": {
+    "candidates": 109,
+    "instances": 900,
+    "rootGaps": [
+      [
+        183,
+        [
+          "6"
+        ]
+      ]
+    ],
+    "pairs": 71,
+    "decisions": 49,
+    "flips": 46,
+    "flipAt": [
+      "blind/0/109",
+      "blind/4/86",
+      "blind/5/114",
+      "blind/12/18",
+      "blind/23/65",
+      "blind/24/60",
+      "blind/29/99",
+      "blind/31/93",
+      "blind/36/75",
+      "blind/40/111",
+      "blind/44/18",
+      "blind/50/27",
+      "blind/51/17",
+      "blind/58/19",
+      "blind/60/85",
+      "blind/61/20",
+      "dev/9/32",
+      "dev/14/37",
+      "dev/18/32",
+      "dev/21/82",
+      "dev/26/124",
+      "dev/33/127",
+      "dev/36/63",
+      "dev/39/134",
+      "dev/44/90",
+      "dev/45/99",
+      "dev/47/68",
+      "dev/51/8",
+      "dev/53/99",
+      "dev/59/31"
+    ],
+    "full": 15,
+    "fullAt": [
+      "blind/0/109",
+      "blind/29/99",
+      "blind/36/75",
+      "blind/40/111",
+      "blind/50/27",
+      "dev/21/82",
+      "dev/26/124",
+      "dev/36/63",
+      "dev/47/68"
+    ]
+  },
+  "board": {
+    "observation": {
+      "current": "O",
+      "garbage_rows": 5,
+      "hold": "L",
+      "locked": 99,
+      "next": [
+        "S",
+        "Z",
+        "I",
+        "T",
+        "J"
+      ],
+      "remaining": 48,
+      "rows": [
+        1007,
+        1019,
+        1007,
+        1022,
+        1019,
+        960,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "holes": "013456789",
+    "best": [
+      22,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "choose": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      6,
+      6
+    ],
+    "adaptive": 262,
+    "fixed": 240,
+    "fixedO": 202,
+    "fixedIndex": 31,
+    "rootGaps": 5
+  }
+}

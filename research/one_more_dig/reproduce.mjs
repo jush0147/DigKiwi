@@ -1,9 +1,7 @@
 // Node 24 from the repository root. This command only reads the repository.
-import {execFile} from 'node:child_process'
-import {promisify} from 'node:util'
+import {Worker} from 'node:worker_threads'
 import {readFileSync} from 'node:fs'
 const dir='research/one_more_dig/'
-const run=promisify(execFile)
 const tasks=[
  ['opening','frontier','',4],['tied','tied','',4],
  ['reference','worker','reference',2],['partial','worker','partial',2],
@@ -13,11 +11,17 @@ const tasks=[
 const queue=[],logs={}
 for(const [key,name,panel,n] of tasks){
   logs[key]=[]
-  for(let j=0;j<n;j++)queue.push(async()=>{
-    const args=[dir+name+'.mjs',...[panel].filter(Boolean),String(j),String(n)]
-    const {stdout}=await run(process.execPath,args,{maxBuffer:32*1024*1024})
-    logs[key].push(...stdout.trim().split('\n').filter(Boolean).map(JSON.parse))
-  })
+  for(let j=0;j<n;j++)queue.push(()=>new Promise((resolve,reject)=>{
+    const argv=[...[panel].filter(Boolean),String(j),String(n)]
+    const thread=new Worker(new URL('./'+name+'.mjs',import.meta.url),{argv})
+    let received=0
+    thread.on('message',item=>{logs[key].push(item);received++})
+    thread.once('error',reject)
+    thread.once('exit',code=>{
+      if(code!==0||!received)reject(Error('Failed or empty '+key+' shard '+j))
+      else resolve()
+    })
+  }))
 }
 async function runner(){while(queue.length)await queue.shift()()}
 await Promise.all(Array.from({length:4},runner))

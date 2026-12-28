@@ -1,3 +1,4 @@
+import {emit} from './batch.mjs'
 import {records} from './inputs.mjs'
 import {sweep} from './sweep.mjs'
 export function tied() {
@@ -7,4 +8,4 @@ export function tied() {
 }
 const [offset='0',stride='1']=process.argv.slice(2)
 for(const [j,i] of tied().entries())if(j%(+stride)===+offset)
-  console.log(JSON.stringify(sweep('reference',i)))
+  emit(sweep('reference',i))
