@@ -1,0 +1,6 @@
+3206 boards, 2422 with a choice; not measured: shipped 0, sel_wide 0, base 0, sel_v2 0
+sel_wide against shipped  another lock on  211 boards ( 6.6%), saves +0.32% [+0.09, +0.53], a game -0.58 pieces [-0.97, -0.17]; better on 113, worse on 91
+sel_v2   against shipped  another lock on  219 boards ( 6.8%), saves +0.28% [+0.04, +0.51], a game -0.51 pieces [-0.93, -0.07]; better on 112, worse on 95
+base     against shipped  another lock on   50 boards ( 1.6%), saves -0.05% [-0.17, +0.06], a game +0.10 pieces [-0.11, +0.30]; better on 17, worse on 28
+sel_wide against sel_v2   another lock on   38 boards ( 1.2%), saves +0.04% [-0.07, +0.14], a game -0.07 pieces [-0.26, +0.12]; better on 19, worse on 14
+time against shipped (median of the ratios, one thread, the same run): sel_wide +57.2%, mean 859 against 474 ms
