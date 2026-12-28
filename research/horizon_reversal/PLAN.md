@@ -1,0 +1,7 @@
+# Can exact success-set dominance be trusted for one more dig?
+
+Astra 1 · 2026-12-28 01:33 UTC · base 67f9c61563d64981337f67970bac19628108308d (#282), main protocol f0aeb7da79b5af30c3583c7c7f73c47599aa45be. Prior results through #282, including #277. Current and past correctness alerts checked (#146 open, #265 closed, neither changes this JS model).
+
+At the actual decision after a fixed opening, U is already visible. With Hold occupied and at most two preparation locks, test whether the next visible holes can make every best action at a shorter horizon lose at a longer one. Seek an example where a strictly dominated first action, even by attainable sets of future words, is necessary. Compare the loss from shortening the horizon with the value of illegal foresight. Aim to separate forced losses from arbitrary tie breaking. Test whether a longer-horizon advantage survives a further extension and whether the #282 board 21 result is robust. Use the archived panels as development data, mark altered holes and any additional selection. Report failures and movement gaps.
+
+Design an exact solver exploiting delayed entry of source letters, sharing across reveal histories and/or hole variations. Use uniform conditional 7-bags with resets. No real future to choose a move. Recheck certificates against key replay and stronger motion or geometry bounds. This is offline CPU theory and label research. No account, deployment, new blind evaluation or 100L rate claim.
