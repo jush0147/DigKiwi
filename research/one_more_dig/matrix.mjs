@@ -13,9 +13,9 @@ const none={hit:row(),ways:[]}
 
 // Each row indexed by X is a 7-bit mask of Y. After step one both
 // are public. At step one preserve the entire menu of relations.
-export function solve(z,w,model='keys',single=0) {
+export function solve(z,w,model='keys',single=0,target=5-z.dig,workspace=null) {
   assert.equal(z.q.length,5)
-  const target=5-z.dig
+  assert([4,5,6].includes(target))
   assert.equal(z.h.length,target)
   assert(w.g>=target&&w.g<=9)
   assert([0,1].includes(z.dig))
@@ -25,19 +25,26 @@ export function solve(z,w,model='keys',single=0) {
   assert(!(xs&~z.mask))
   const all=row(),H=[...z.h].map(Number)
   for(const k of slots[xs])all[k]=(z.mask^(1<<k))||127
-  const memo=new Map(),walks=new Map(),roots=[]
+  // Optional batch mode computes only row maxima and the union.
+  // Keep all comparison queries in a workspace local to this position.
+  const scope=[model,z.q,z.mask,z.h,target].join('/')
+  if(workspace&&!workspace.has(scope))workspace.set(scope,new Map())
+  if(workspace&&!workspace.has(model))workspace.set(model,new Map())
+  const memo=workspace?workspace.get(scope):new Map()
+  const walks=workspace?workspace.get(model):new Map(),roots=[]
+  let unsolved=xs
   const stats={calls:0,states:0,edges:0,bfs:0}
   // X does not enter the physical state before lock 6. Y enters
   // only at lock 7. Group sources when a held piece ends the task.
   function visit(a,g,t,d,held,X) {
     stats.calls++
     const left=7-target-t+d,h=H[d]
-    assert(left>=0&&t<7&&d<5)
+    assert(left>=0&&t<7&&d<target)
     let need=0
     for(let i=0;(a[i]>>h)&1;i++)need+=10-count[a[i]]
     if(need>4*left)return none
     const id=[t,d,g,held,X,...a].join('/')
-    if(memo.has(id))return memo.get(id)
+    if(t&&memo.has(id))return memo.get(id)
     stats.states++
     const hit=row(),ways=[]
     let outstanding=0
@@ -92,14 +99,21 @@ export function solve(z,w,model='keys',single=0) {
             hit[k]|=m
           }
           if(!add.some(Boolean))continue
-          if(t===0)roots.push({step,hit:add,sub})
+          if(t===0){
+            roots.push({step,hit:add,sub})
+            // A different move can be chosen per revealed letter.
+            if(workspace){
+              for(const k of slots[unsolved])if(add[k]===all[k])unsolved^=1<<k
+              if(!unsolved)break outer
+            }
+          }
           else ways.push({step,hit:add,sub})
           if(t&&outstanding===0)break outer
         }
       }
     }
     const result={hit,ways}
-    memo.set(id,result)
+    if(t)memo.set(id,result)
     return result
   }
   const union=visit(w.cap,w.g,0,0,z.held,xs).hit
@@ -108,6 +122,7 @@ export function solve(z,w,model='keys',single=0) {
   const oracle=union.reduce((s,m)=>s+count[m],0)
   const total=all.reduce((s,m)=>s+count[m],0)
   assert(fixed<=legal&&legal<=oracle&&oracle<=total)
+  if(workspace)return {all,union,legal,oracle,total,stats}
   return {all,roots,union,fixed,legal,oracle,total,stats}
 }
 

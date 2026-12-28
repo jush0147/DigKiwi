@@ -126,3 +126,5 @@ export function example(z) {
   }
   return {cases,profiles,valid,exclusions}
 }
+// Reuse the independently drawn shapes for the longer deadline audit.
+export {drawings}

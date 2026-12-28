@@ -1,0 +1,84 @@
+{
+  "reference": {
+    "rows": 186,
+    "positive5": 100,
+    "positive6": 71,
+    "revealedAfter": 18,
+    "conflicts": [
+      1,
+      52
+    ],
+    "gaps": [],
+    "baseline": {
+      "queries": 1687,
+      "states": 3344158,
+      "calls": 6806328,
+      "bfs": 367737
+    },
+    "fast": {
+      "queries": 869,
+      "states": 1682269,
+      "calls": 3668798,
+      "bfs": 60128
+    }
+  },
+  "partial": {
+    "rows": 252,
+    "positive5": 143,
+    "positive6": 66,
+    "revealedAfter": 12,
+    "conflicts": [
+      30,
+      40,
+      53
+    ],
+    "gaps": [
+      235
+    ],
+    "baseline": {
+      "queries": 1556,
+      "states": 2698905,
+      "calls": 5369416,
+      "bfs": 46820
+    },
+    "fast": {
+      "queries": 1427,
+      "states": 2465059,
+      "calls": 4935408,
+      "bfs": 24263
+    }
+  },
+  "wide21": {
+    "rows": 1,
+    "positive5": 1,
+    "positive6": 1,
+    "revealedAfter": 0,
+    "conflicts": [
+      0
+    ],
+    "gaps": [],
+    "baseline": {
+      "queries": 71,
+      "states": 170383,
+      "calls": 282184,
+      "bfs": 2665
+    },
+    "fast": {
+      "queries": 22,
+      "states": 146431,
+      "calls": 247870,
+      "bfs": 2636
+    }
+  },
+  "replays": {
+    "policies": 15,
+    "routes": 1842,
+    "locks": 15468
+  },
+  "board29": {
+    "O6": 3701,
+    "O8": 5275,
+    "oneBit": 6714,
+    "total": 9720
+  }
+}
