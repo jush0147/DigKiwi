@@ -1,0 +1,10 @@
+fun_base <=170: only it 6, only the installed player 14, both 6; two-sided 0.12
+fun_base <=175: only it 76, only the installed player 103, both 78; two-sided 0.05
+fun_base <=180: only it 338, only the installed player 353, both 546; two-sided 0.59
+fun_base games weighed by exp(-0.25 a piece): 0.94 times [0.89, 1.00]
+fun_base games weighed by exp(-0.5 a piece): 0.83 times [0.65, 1.06]
+sel_v2 <=170: only it 11, only the installed player 18, both 2; two-sided 0.26
+sel_v2 <=175: only it 159, only the installed player 152, both 29; two-sided 0.73
+sel_v2 <=180: only it 554, only the installed player 503, both 396; two-sided 0.12
+sel_v2 games weighed by exp(-0.25 a piece): 1.02 times [0.95, 1.10]
+sel_v2 games weighed by exp(-0.5 a piece): 1.01 times [0.76, 1.33]

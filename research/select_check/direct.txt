@@ -1,0 +1,6 @@
+28 files, 3024 lines (0 unreadable), 3024 games of the installed player, 3024 openings played by the others; in both 3024; not finished 0
+sel_v2 minus installed: -0.192 pieces a game [-0.399, +0.018], standard error 0.105; fewer 1411, equal 292, more 1321; halves -0.277, -0.108
+fun_base minus installed: +0.079 pieces a game [-0.089, +0.247], standard error 0.086; fewer 1055, equal 888, more 1081; halves +0.047, +0.110
+  installed mean 183.137, spread 4.88, least 168; <=180: 899, <=175: 181, <=170: 20, <=166: 0, <=165: 0
+  fun_base  mean 183.215, spread 4.78, least 168; <=180: 884, <=175: 154, <=170: 12, <=166: 0, <=165: 0
+  sel_v2    mean 182.944, spread 4.78, least 167; <=180: 950, <=175: 188, <=170: 13, <=166: 0, <=165: 0
