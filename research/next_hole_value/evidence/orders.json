@@ -1,0 +1,4149 @@
+{
+  "sums": {
+    "old_paths": 132534,
+    "extra_paths": 253074,
+    "old_words": 3204,
+    "extra_words": 3184,
+    "early": 14665,
+    "late": 13392,
+    "strict": 778,
+    "strict_prefixes": 178
+  },
+  "byhole": {
+    "0": 2000,
+    "1": 2286,
+    "3": 1880,
+    "4": 1705,
+    "8": 808,
+    "5": 2790,
+    "6": 2808,
+    "7": 388
+  },
+  "minimal": {
+    "1": 2406,
+    "2": 698,
+    "3": 80
+  },
+  "three": [
+    [
+      "OJITSZ",
+      "01345678",
+      [
+        "0134",
+        "678",
+        "5"
+      ]
+    ],
+    [
+      "OJITSL",
+      "1345678",
+      [
+        "1348",
+        "3458",
+        "3678"
+      ]
+    ],
+    [
+      "OJITZS",
+      "01345678",
+      [
+        "0134",
+        "678",
+        "15"
+      ]
+    ],
+    [
+      "OJITZL",
+      "01345678",
+      [
+        "01348",
+        "1678",
+        "158"
+      ]
+    ],
+    [
+      "OJITLS",
+      "01345678",
+      [
+        "01348",
+        "678",
+        "145"
+      ]
+    ],
+    [
+      "OJITLZ",
+      "01345678",
+      [
+        "01348",
+        "678",
+        "56"
+      ]
+    ],
+    [
+      "OJLTIS",
+      "0134567",
+      [
+        "0167",
+        "0134",
+        "145"
+      ]
+    ],
+    [
+      "OJLTIZ",
+      "0134567",
+      [
+        "0167",
+        "0134",
+        "56"
+      ]
+    ],
+    [
+      "OJLTSI",
+      "0134567",
+      [
+        "0134",
+        "0345",
+        "0367"
+      ]
+    ],
+    [
+      "OJLTSZ",
+      "0134567",
+      [
+        "0134",
+        "67",
+        "5"
+      ]
+    ],
+    [
+      "OJLTZI",
+      "0134567",
+      [
+        "0134",
+        "0145",
+        "0167"
+      ]
+    ],
+    [
+      "OJLTZS",
+      "0134567",
+      [
+        "0134",
+        "67",
+        "15"
+      ]
+    ],
+    [
+      "OLITZJ",
+      "0134568",
+      [
+        "01348",
+        "01345",
+        "016"
+      ]
+    ],
+    [
+      "TOIZJL",
+      "01345678",
+      [
+        "01348",
+        "17",
+        "56"
+      ]
+    ],
+    [
+      "TOIZLJ",
+      "01345678",
+      [
+        "01348",
+        "037",
+        "56"
+      ]
+    ],
+    [
+      "TJIOSZ",
+      "34567",
+      [
+        "34",
+        "67",
+        "5"
+      ]
+    ],
+    [
+      "TJIOLS",
+      "145678",
+      [
+        "145",
+        "78",
+        "6"
+      ]
+    ],
+    [
+      "TJIOLZ",
+      "034567",
+      [
+        "034",
+        "45",
+        "67"
+      ]
+    ],
+    [
+      "TJISOZ",
+      "34567",
+      [
+        "34",
+        "67",
+        "5"
+      ]
+    ],
+    [
+      "TJIZOS",
+      "15678",
+      [
+        "178",
+        "15",
+        "6"
+      ]
+    ],
+    [
+      "TJILOS",
+      "145678",
+      [
+        "145",
+        "78",
+        "6"
+      ]
+    ],
+    [
+      "TJILOZ",
+      "034567",
+      [
+        "034",
+        "45",
+        "67"
+      ]
+    ],
+    [
+      "TJLIOS",
+      "14567",
+      [
+        "145",
+        "16",
+        "17"
+      ]
+    ],
+    [
+      "TJLIOZ",
+      "03456",
+      [
+        "034",
+        "05",
+        "06"
+      ]
+    ],
+    [
+      "TJLOIS",
+      "14567",
+      [
+        "145",
+        "16",
+        "17"
+      ]
+    ],
+    [
+      "TJLOIZ",
+      "03456",
+      [
+        "034",
+        "05",
+        "06"
+      ]
+    ],
+    [
+      "TJLOSZ",
+      "3456",
+      [
+        "34",
+        "5",
+        "6"
+      ]
+    ],
+    [
+      "TJLSOZ",
+      "3456",
+      [
+        "34",
+        "5",
+        "6"
+      ]
+    ],
+    [
+      "TJLZOS",
+      "1567",
+      [
+        "15",
+        "17",
+        "6"
+      ]
+    ],
+    [
+      "TLISOZ",
+      "013456",
+      [
+        "0156",
+        "4",
+        "3"
+      ]
+    ],
+    [
+      "TLISZO",
+      "13456",
+      [
+        "156",
+        "13",
+        "4"
+      ]
+    ],
+    [
+      "SJITOZ",
+      "34567",
+      [
+        "34",
+        "67",
+        "5"
+      ]
+    ],
+    [
+      "SJLTOZ",
+      "3456",
+      [
+        "34",
+        "5",
+        "6"
+      ]
+    ],
+    [
+      "SJLZIO",
+      "1456",
+      [
+        "56",
+        "45",
+        "1"
+      ]
+    ],
+    [
+      "SLITOZ",
+      "345",
+      [
+        "5",
+        "4",
+        "3"
+      ]
+    ],
+    [
+      "SLITZO",
+      "1345",
+      [
+        "13",
+        "5",
+        "4"
+      ]
+    ],
+    [
+      "ZJITOL",
+      "135678",
+      [
+        "1368",
+        "1678",
+        "158"
+      ]
+    ],
+    [
+      "ZJLTOI",
+      "0134567",
+      [
+        "0136",
+        "0145",
+        "0167"
+      ]
+    ],
+    [
+      "ZLITSO",
+      "0134568",
+      [
+        "01368",
+        "01356",
+        "4"
+      ]
+    ],
+    [
+      "ZLITJO",
+      "0134568",
+      [
+        "01368",
+        "01356",
+        "04"
+      ]
+    ],
+    [
+      "JOITSZ",
+      "01345678",
+      [
+        "0134",
+        "678",
+        "5"
+      ]
+    ],
+    [
+      "JOITSL",
+      "1345678",
+      [
+        "3678",
+        "3458",
+        "1348"
+      ]
+    ],
+    [
+      "JOITZS",
+      "01345678",
+      [
+        "0134",
+        "678",
+        "15"
+      ]
+    ],
+    [
+      "JOITZL",
+      "01345678",
+      [
+        "01348",
+        "1678",
+        "158"
+      ]
+    ],
+    [
+      "JOITLS",
+      "01345678",
+      [
+        "01348",
+        "678",
+        "145"
+      ]
+    ],
+    [
+      "JOITLZ",
+      "01345678",
+      [
+        "01348",
+        "678",
+        "56"
+      ]
+    ],
+    [
+      "JOLTIS",
+      "0134567",
+      [
+        "0167",
+        "0134",
+        "145"
+      ]
+    ],
+    [
+      "JOLTIZ",
+      "0134567",
+      [
+        "0167",
+        "0134",
+        "05"
+      ]
+    ],
+    [
+      "JOLTSI",
+      "0134567",
+      [
+        "0367",
+        "0345",
+        "0134"
+      ]
+    ],
+    [
+      "JOLTSZ",
+      "0134567",
+      [
+        "0134",
+        "67",
+        "5"
+      ]
+    ],
+    [
+      "JOLTZI",
+      "0134567",
+      [
+        "0167",
+        "0145",
+        "0134"
+      ]
+    ],
+    [
+      "JOLTZS",
+      "0134567",
+      [
+        "0134",
+        "67",
+        "15"
+      ]
+    ],
+    [
+      "JTIOSZ",
+      "34567",
+      [
+        "67",
+        "34",
+        "5"
+      ]
+    ],
+    [
+      "JTIOLS",
+      "145678",
+      [
+        "145",
+        "78",
+        "6"
+      ]
+    ],
+    [
+      "JTIOLZ",
+      "034567",
+      [
+        "034",
+        "67",
+        "45"
+      ]
+    ],
+    [
+      "JTISOZ",
+      "34567",
+      [
+        "67",
+        "34",
+        "5"
+      ]
+    ],
+    [
+      "JTIZOS",
+      "15678",
+      [
+        "178",
+        "15",
+        "6"
+      ]
+    ],
+    [
+      "JTILOS",
+      "145678",
+      [
+        "145",
+        "78",
+        "6"
+      ]
+    ],
+    [
+      "JTILOZ",
+      "034567",
+      [
+        "034",
+        "67",
+        "45"
+      ]
+    ],
+    [
+      "JTLIOS",
+      "14567",
+      [
+        "145",
+        "17",
+        "16"
+      ]
+    ],
+    [
+      "JTLIOZ",
+      "03456",
+      [
+        "034",
+        "06",
+        "05"
+      ]
+    ],
+    [
+      "JTLOIS",
+      "14567",
+      [
+        "145",
+        "17",
+        "16"
+      ]
+    ],
+    [
+      "JTLOIZ",
+      "03456",
+      [
+        "034",
+        "06",
+        "05"
+      ]
+    ],
+    [
+      "JTLOSZ",
+      "3456",
+      [
+        "34",
+        "6",
+        "5"
+      ]
+    ],
+    [
+      "JTLSOZ",
+      "3456",
+      [
+        "34",
+        "6",
+        "5"
+      ]
+    ],
+    [
+      "JTLZOS",
+      "1567",
+      [
+        "17",
+        "15",
+        "6"
+      ]
+    ],
+    [
+      "JSITOZ",
+      "34567",
+      [
+        "67",
+        "34",
+        "5"
+      ]
+    ],
+    [
+      "JSLTOZ",
+      "3456",
+      [
+        "34",
+        "6",
+        "5"
+      ]
+    ],
+    [
+      "JSLZIO",
+      "1456",
+      [
+        "56",
+        "45",
+        "1"
+      ]
+    ],
+    [
+      "JZITOS",
+      "14578",
+      [
+        "178",
+        "48",
+        "15"
+      ]
+    ],
+    [
+      "JZITOL",
+      "1345678",
+      [
+        "1678",
+        "348",
+        "158"
+      ]
+    ],
+    [
+      "JZLTOI",
+      "0134567",
+      [
+        "0347",
+        "0167",
+        "0145"
+      ]
+    ],
+    [
+      "JZLTOS",
+      "1457",
+      [
+        "17",
+        "15",
+        "4"
+      ]
+    ],
+    [
+      "LOITZJ",
+      "0134568",
+      [
+        "01348",
+        "01345",
+        "016"
+      ]
+    ],
+    [
+      "LTISOZ",
+      "013456",
+      [
+        "0156",
+        "4",
+        "3"
+      ]
+    ],
+    [
+      "LTISZO",
+      "13456",
+      [
+        "156",
+        "13",
+        "4"
+      ]
+    ],
+    [
+      "LSITOZ",
+      "345",
+      [
+        "4",
+        "3",
+        "5"
+      ]
+    ],
+    [
+      "LSITZO",
+      "1345",
+      [
+        "13",
+        "4",
+        "5"
+      ]
+    ],
+    [
+      "LZITSO",
+      "0134568",
+      [
+        "01368",
+        "01356",
+        "4"
+      ]
+    ],
+    [
+      "LZITJO",
+      "0134568",
+      [
+        "01368",
+        "01356",
+        "04"
+      ]
+    ]
+  ],
+  "conflicts": {
+    "05": "IOLZTS",
+    "06": "IOLZTS",
+    "15": "IOLZTS",
+    "16": "IOLZTS",
+    "04": "IZLTSO",
+    "07": "IJOTSZ",
+    "17": "IJOTSZ",
+    "36": "IJOTSZ",
+    "37": "IJOTSZ",
+    "46": "IJOTSZ",
+    "47": "IJOTSZ",
+    "56": "IJOTSZ",
+    "57": "IJOTSZ",
+    "08": "IJOTZS",
+    "38": "IJOTZS",
+    "48": "IJOTZS",
+    "58": "IJOTZS",
+    "67": "IJOTLS",
+    "78": "IJOTLZ",
+    "68": "IJTZOS",
+    "18": "IJTLOS",
+    "03": "ILTSOZ",
+    "13": "ILTSOZ",
+    "14": "ILTSOZ",
+    "35": "OTISLZ",
+    "45": "OTISLZ",
+    "34": "TZIJLO"
+  },
+  "fixed": [
+    "019",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+  ],
+  "prefixes": {
+    "IOTS": {
+      "early": 30,
+      "late": 30
+    },
+    "IOTZ": {
+      "early": 37,
+      "late": 37
+    },
+    "IOTJ": {
+      "early": 36,
+      "late": 36
+    },
+    "IOTL": {
+      "early": 41,
+      "late": 41
+    },
+    "IOST": {
+      "early": 30,
+      "late": 30
+    },
+    "IOSZ": {
+      "early": 13,
+      "late": 13
+    },
+    "IOSJ": {
+      "early": 5,
+      "late": 5
+    },
+    "IOSL": {
+      "early": 0,
+      "late": 0
+    },
+    "IOZT": {
+      "early": 37,
+      "late": 37
+    },
+    "IOZS": {
+      "early": 13,
+      "late": 13
+    },
+    "IOZJ": {
+      "early": 28,
+      "late": 28
+    },
+    "IOZL": {
+      "early": 24,
+      "late": 24
+    },
+    "IOJT": {
+      "early": 36,
+      "late": 36
+    },
+    "IOJS": {
+      "early": 5,
+      "late": 5
+    },
+    "IOJZ": {
+      "early": 28,
+      "late": 28
+    },
+    "IOJL": {
+      "early": 14,
+      "late": 14
+    },
+    "IOLT": {
+      "early": 41,
+      "late": 41
+    },
+    "IOLS": {
+      "early": 3,
+      "late": 3
+    },
+    "IOLZ": {
+      "early": 30,
+      "late": 24
+    },
+    "IOLJ": {
+      "early": 17,
+      "late": 17
+    },
+    "ITOS": {
+      "early": 30,
+      "late": 30
+    },
+    "ITOZ": {
+      "early": 37,
+      "late": 37
+    },
+    "ITOJ": {
+      "early": 36,
+      "late": 36
+    },
+    "ITOL": {
+      "early": 41,
+      "late": 41
+    },
+    "ITSO": {
+      "early": 30,
+      "late": 30
+    },
+    "ITSZ": {
+      "early": 23,
+      "late": 23
+    },
+    "ITSJ": {
+      "early": 31,
+      "late": 31
+    },
+    "ITSL": {
+      "early": 31,
+      "late": 31
+    },
+    "ITZO": {
+      "early": 37,
+      "late": 37
+    },
+    "ITZS": {
+      "early": 23,
+      "late": 23
+    },
+    "ITZJ": {
+      "early": 35,
+      "late": 35
+    },
+    "ITZL": {
+      "early": 36,
+      "late": 36
+    },
+    "ITJO": {
+      "early": 36,
+      "late": 36
+    },
+    "ITJS": {
+      "early": 31,
+      "late": 31
+    },
+    "ITJZ": {
+      "early": 33,
+      "late": 33
+    },
+    "ITJL": {
+      "early": 37,
+      "late": 37
+    },
+    "ITLO": {
+      "early": 41,
+      "late": 41
+    },
+    "ITLS": {
+      "early": 32,
+      "late": 32
+    },
+    "ITLZ": {
+      "early": 36,
+      "late": 36
+    },
+    "ITLJ": {
+      "early": 37,
+      "late": 37
+    },
+    "ISOT": {
+      "early": 30,
+      "late": 30
+    },
+    "ISOZ": {
+      "early": 13,
+      "late": 13
+    },
+    "ISOJ": {
+      "early": 5,
+      "late": 5
+    },
+    "ISOL": {
+      "early": 0,
+      "late": 0
+    },
+    "ISTO": {
+      "early": 30,
+      "late": 30
+    },
+    "ISTZ": {
+      "early": 23,
+      "late": 23
+    },
+    "ISTJ": {
+      "early": 31,
+      "late": 31
+    },
+    "ISTL": {
+      "early": 31,
+      "late": 31
+    },
+    "ISZO": {
+      "early": 13,
+      "late": 13
+    },
+    "ISZT": {
+      "early": 23,
+      "late": 23
+    },
+    "ISZJ": {
+      "early": 20,
+      "late": 20
+    },
+    "ISZL": {
+      "early": 17,
+      "late": 17
+    },
+    "ISJO": {
+      "early": 5,
+      "late": 5
+    },
+    "ISJT": {
+      "early": 31,
+      "late": 31
+    },
+    "ISJZ": {
+      "early": 13,
+      "late": 13
+    },
+    "ISJL": {
+      "early": 16,
+      "late": 16
+    },
+    "ISLO": {
+      "early": 3,
+      "late": 3
+    },
+    "ISLT": {
+      "early": 29,
+      "late": 29
+    },
+    "ISLZ": {
+      "early": 15,
+      "late": 15
+    },
+    "ISLJ": {
+      "early": 24,
+      "late": 24
+    },
+    "IZOT": {
+      "early": 37,
+      "late": 37
+    },
+    "IZOS": {
+      "early": 13,
+      "late": 13
+    },
+    "IZOJ": {
+      "early": 28,
+      "late": 28
+    },
+    "IZOL": {
+      "early": 24,
+      "late": 24
+    },
+    "IZTO": {
+      "early": 37,
+      "late": 37
+    },
+    "IZTS": {
+      "early": 23,
+      "late": 23
+    },
+    "IZTJ": {
+      "early": 35,
+      "late": 35
+    },
+    "IZTL": {
+      "early": 36,
+      "late": 36
+    },
+    "IZSO": {
+      "early": 13,
+      "late": 13
+    },
+    "IZST": {
+      "early": 23,
+      "late": 23
+    },
+    "IZSJ": {
+      "early": 20,
+      "late": 20
+    },
+    "IZSL": {
+      "early": 17,
+      "late": 17
+    },
+    "IZJO": {
+      "early": 28,
+      "late": 28
+    },
+    "IZJT": {
+      "early": 35,
+      "late": 35
+    },
+    "IZJS": {
+      "early": 20,
+      "late": 20
+    },
+    "IZJL": {
+      "early": 31,
+      "late": 31
+    },
+    "IZLO": {
+      "early": 24,
+      "late": 24
+    },
+    "IZLT": {
+      "early": 36,
+      "late": 35
+    },
+    "IZLS": {
+      "early": 18,
+      "late": 18
+    },
+    "IZLJ": {
+      "early": 28,
+      "late": 28
+    },
+    "IJOT": {
+      "early": 45,
+      "late": 36
+    },
+    "IJOS": {
+      "early": 5,
+      "late": 5
+    },
+    "IJOZ": {
+      "early": 28,
+      "late": 28
+    },
+    "IJOL": {
+      "early": 14,
+      "late": 14
+    },
+    "IJTO": {
+      "early": 45,
+      "late": 36
+    },
+    "IJTS": {
+      "early": 40,
+      "late": 31
+    },
+    "IJTZ": {
+      "early": 41,
+      "late": 33
+    },
+    "IJTL": {
+      "early": 44,
+      "late": 37
+    },
+    "IJSO": {
+      "early": 5,
+      "late": 5
+    },
+    "IJST": {
+      "early": 40,
+      "late": 31
+    },
+    "IJSZ": {
+      "early": 13,
+      "late": 13
+    },
+    "IJSL": {
+      "early": 16,
+      "late": 16
+    },
+    "IJZO": {
+      "early": 28,
+      "late": 28
+    },
+    "IJZT": {
+      "early": 43,
+      "late": 35
+    },
+    "IJZS": {
+      "early": 20,
+      "late": 20
+    },
+    "IJZL": {
+      "early": 31,
+      "late": 31
+    },
+    "IJLO": {
+      "early": 19,
+      "late": 19
+    },
+    "IJLT": {
+      "early": 44,
+      "late": 37
+    },
+    "IJLS": {
+      "early": 26,
+      "late": 26
+    },
+    "IJLZ": {
+      "early": 33,
+      "late": 27
+    },
+    "ILOT": {
+      "early": 41,
+      "late": 41
+    },
+    "ILOS": {
+      "early": 3,
+      "late": 3
+    },
+    "ILOZ": {
+      "early": 30,
+      "late": 30
+    },
+    "ILOJ": {
+      "early": 17,
+      "late": 17
+    },
+    "ILTO": {
+      "early": 41,
+      "late": 41
+    },
+    "ILTS": {
+      "early": 35,
+      "late": 32
+    },
+    "ILTZ": {
+      "early": 38,
+      "late": 37
+    },
+    "ILTJ": {
+      "early": 37,
+      "late": 37
+    },
+    "ILSO": {
+      "early": 3,
+      "late": 3
+    },
+    "ILST": {
+      "early": 29,
+      "late": 29
+    },
+    "ILSZ": {
+      "early": 15,
+      "late": 15
+    },
+    "ILSJ": {
+      "early": 24,
+      "late": 24
+    },
+    "ILZO": {
+      "early": 30,
+      "late": 30
+    },
+    "ILZT": {
+      "early": 37,
+      "late": 36
+    },
+    "ILZS": {
+      "early": 21,
+      "late": 21
+    },
+    "ILZJ": {
+      "early": 28,
+      "late": 28
+    },
+    "ILJO": {
+      "early": 19,
+      "late": 19
+    },
+    "ILJT": {
+      "early": 37,
+      "late": 37
+    },
+    "ILJS": {
+      "early": 26,
+      "late": 26
+    },
+    "ILJZ": {
+      "early": 27,
+      "late": 27
+    },
+    "OITS": {
+      "early": 30,
+      "late": 30
+    },
+    "OITZ": {
+      "early": 37,
+      "late": 37
+    },
+    "OITJ": {
+      "early": 36,
+      "late": 36
+    },
+    "OITL": {
+      "early": 41,
+      "late": 41
+    },
+    "OIST": {
+      "early": 30,
+      "late": 30
+    },
+    "OISZ": {
+      "early": 13,
+      "late": 13
+    },
+    "OISJ": {
+      "early": 5,
+      "late": 5
+    },
+    "OISL": {
+      "early": 0,
+      "late": 0
+    },
+    "OIZT": {
+      "early": 37,
+      "late": 37
+    },
+    "OIZS": {
+      "early": 13,
+      "late": 13
+    },
+    "OIZJ": {
+      "early": 28,
+      "late": 28
+    },
+    "OIZL": {
+      "early": 24,
+      "late": 24
+    },
+    "OIJT": {
+      "early": 36,
+      "late": 36
+    },
+    "OIJS": {
+      "early": 5,
+      "late": 5
+    },
+    "OIJZ": {
+      "early": 28,
+      "late": 28
+    },
+    "OIJL": {
+      "early": 14,
+      "late": 14
+    },
+    "OILT": {
+      "early": 41,
+      "late": 41
+    },
+    "OILS": {
+      "early": 3,
+      "late": 3
+    },
+    "OILZ": {
+      "early": 30,
+      "late": 24
+    },
+    "OILJ": {
+      "early": 17,
+      "late": 17
+    },
+    "OTIS": {
+      "early": 30,
+      "late": 26
+    },
+    "OTIZ": {
+      "early": 37,
+      "late": 29
+    },
+    "OTIJ": {
+      "early": 31,
+      "late": 27
+    },
+    "OTIL": {
+      "early": 40,
+      "late": 30
+    },
+    "OTSI": {
+      "early": 0,
+      "late": 0
+    },
+    "OTSZ": {
+      "early": 0,
+      "late": 0
+    },
+    "OTSJ": {
+      "early": 0,
+      "late": 0
+    },
+    "OTSL": {
+      "early": 0,
+      "late": 0
+    },
+    "OTZI": {
+      "early": 0,
+      "late": 0
+    },
+    "OTZS": {
+      "early": 0,
+      "late": 0
+    },
+    "OTZJ": {
+      "early": 0,
+      "late": 0
+    },
+    "OTZL": {
+      "early": 0,
+      "late": 0
+    },
+    "OTJI": {
+      "early": 0,
+      "late": 0
+    },
+    "OTJS": {
+      "early": 0,
+      "late": 0
+    },
+    "OTJZ": {
+      "early": 0,
+      "late": 0
+    },
+    "OTJL": {
+      "early": 0,
+      "late": 0
+    },
+    "OTLI": {
+      "early": 34,
+      "late": 24
+    },
+    "OTLS": {
+      "early": 28,
+      "late": 24
+    },
+    "OTLZ": {
+      "early": 32,
+      "late": 24
+    },
+    "OTLJ": {
+      "early": 28,
+      "late": 24
+    },
+    "OSIT": {
+      "early": 30,
+      "late": 26
+    },
+    "OSIZ": {
+      "early": 13,
+      "late": 8
+    },
+    "OSIJ": {
+      "early": 5,
+      "late": 4
+    },
+    "OSIL": {
+      "early": 0,
+      "late": 0
+    },
+    "OSTI": {
+      "early": 0,
+      "late": 0
+    },
+    "OSTZ": {
+      "early": 0,
+      "late": 0
+    },
+    "OSTJ": {
+      "early": 0,
+      "late": 0
+    },
+    "OSTL": {
+      "early": 0,
+      "late": 0
+    },
+    "OSZI": {
+      "early": 0,
+      "late": 0
+    },
+    "OSZT": {
+      "early": 0,
+      "late": 0
+    },
+    "OSZJ": {
+      "early": 0,
+      "late": 0
+    },
+    "OSZL": {
+      "early": 0,
+      "late": 0
+    },
+    "OSJI": {
+      "early": 0,
+      "late": 0
+    },
+    "OSJT": {
+      "early": 0,
+      "late": 0
+    },
+    "OSJZ": {
+      "early": 0,
+      "late": 0
+    },
+    "OSJL": {
+      "early": 0,
+      "late": 0
+    },
+    "OSLI": {
+      "early": 0,
+      "late": 0
+    },
+    "OSLT": {
+      "early": 28,
+      "late": 24
+    },
+    "OSLZ": {
+      "early": 17,
+      "late": 9
+    },
+    "OSLJ": {
+      "early": 5,
+      "late": 4
+    },
+    "OZIT": {
+      "early": 37,
+      "late": 27
+    },
+    "OZIS": {
+      "early": 13,
+      "late": 8
+    },
+    "OZIJ": {
+      "early": 28,
+      "late": 17
+    },
+    "OZIL": {
+      "early": 24,
+      "late": 16
+    },
+    "OZTI": {
+      "early": 0,
+      "late": 0
+    },
+    "OZTS": {
+      "early": 0,
+      "late": 0
+    },
+    "OZTJ": {
+      "early": 0,
+      "late": 0
+    },
+    "OZTL": {
+      "early": 0,
+      "late": 0
+    },
+    "OZSI": {
+      "early": 0,
+      "late": 0
+    },
+    "OZST": {
+      "early": 0,
+      "late": 0
+    },
+    "OZSJ": {
+      "early": 0,
+      "late": 0
+    },
+    "OZSL": {
+      "early": 0,
+      "late": 0
+    },
+    "OZJI": {
+      "early": 0,
+      "late": 0
+    },
+    "OZJT": {
+      "early": 0,
+      "late": 0
+    },
+    "OZJS": {
+      "early": 0,
+      "late": 0
+    },
+    "OZJL": {
+      "early": 0,
+      "late": 0
+    },
+    "OZLI": {
+      "early": 28,
+      "late": 16
+    },
+    "OZLT": {
+      "early": 34,
+      "late": 24
+    },
+    "OZLS": {
+      "early": 17,
+      "late": 9
+    },
+    "OZLJ": {
+      "early": 26,
+      "late": 14
+    },
+    "OJIT": {
+      "early": 47,
+      "late": 27
+    },
+    "OJIS": {
+      "early": 4,
+      "late": 4
+    },
+    "OJIZ": {
+      "early": 28,
+      "late": 17
+    },
+    "OJIL": {
+      "early": 12,
+      "late": 12
+    },
+    "OJTI": {
+      "early": 0,
+      "late": 0
+    },
+    "OJTS": {
+      "early": 0,
+      "late": 0
+    },
+    "OJTZ": {
+      "early": 0,
+      "late": 0
+    },
+    "OJTL": {
+      "early": 0,
+      "late": 0
+    },
+    "OJSI": {
+      "early": 0,
+      "late": 0
+    },
+    "OJST": {
+      "early": 0,
+      "late": 0
+    },
+    "OJSZ": {
+      "early": 0,
+      "late": 0
+    },
+    "OJSL": {
+      "early": 0,
+      "late": 0
+    },
+    "OJZI": {
+      "early": 0,
+      "late": 0
+    },
+    "OJZT": {
+      "early": 0,
+      "late": 0
+    },
+    "OJZS": {
+      "early": 0,
+      "late": 0
+    },
+    "OJZL": {
+      "early": 0,
+      "late": 0
+    },
+    "OJLI": {
+      "early": 12,
+      "late": 12
+    },
+    "OJLT": {
+      "early": 42,
+      "late": 24
+    },
+    "OJLS": {
+      "early": 4,
+      "late": 4
+    },
+    "OJLZ": {
+      "early": 26,
+      "late": 14
+    },
+    "OLIT": {
+      "early": 41,
+      "late": 34
+    },
+    "OLIS": {
+      "early": 0,
+      "late": 0
+    },
+    "OLIZ": {
+      "early": 30,
+      "late": 28
+    },
+    "OLIJ": {
+      "early": 12,
+      "late": 12
+    },
+    "OLTI": {
+      "early": 35,
+      "late": 35
+    },
+    "OLTS": {
+      "early": 28,
+      "late": 28
+    },
+    "OLTZ": {
+      "early": 34,
+      "late": 34
+    },
+    "OLTJ": {
+      "early": 33,
+      "late": 33
+    },
+    "OLSI": {
+      "early": 0,
+      "late": 0
+    },
+    "OLST": {
+      "early": 28,
+      "late": 28
+    },
+    "OLSZ": {
+      "early": 17,
+      "late": 17
+    },
+    "OLSJ": {
+      "early": 5,
+      "late": 5
+    },
+    "OLZI": {
+      "early": 28,
+      "late": 28
+    },
+    "OLZT": {
+      "early": 34,
+      "late": 34
+    },
+    "OLZS": {
+      "early": 17,
+      "late": 17
+    },
+    "OLZJ": {
+      "early": 26,
+      "late": 26
+    },
+    "OLJI": {
+      "early": 16,
+      "late": 16
+    },
+    "OLJT": {
+      "early": 33,
+      "late": 33
+    },
+    "OLJS": {
+      "early": 5,
+      "late": 5
+    },
+    "OLJZ": {
+      "early": 26,
+      "late": 26
+    },
+    "TIOS": {
+      "early": 30,
+      "late": 30
+    },
+    "TIOZ": {
+      "early": 39,
+      "late": 37
+    },
+    "TIOJ": {
+      "early": 36,
+      "late": 36
+    },
+    "TIOL": {
+      "early": 41,
+      "late": 41
+    },
+    "TISO": {
+      "early": 30,
+      "late": 30
+    },
+    "TISZ": {
+      "early": 23,
+      "late": 23
+    },
+    "TISJ": {
+      "early": 31,
+      "late": 31
+    },
+    "TISL": {
+      "early": 31,
+      "late": 31
+    },
+    "TIZO": {
+      "early": 39,
+      "late": 37
+    },
+    "TIZS": {
+      "early": 23,
+      "late": 23
+    },
+    "TIZJ": {
+      "early": 38,
+      "late": 35
+    },
+    "TIZL": {
+      "early": 39,
+      "late": 36
+    },
+    "TIJO": {
+      "early": 36,
+      "late": 36
+    },
+    "TIJS": {
+      "early": 31,
+      "late": 31
+    },
+    "TIJZ": {
+      "early": 33,
+      "late": 33
+    },
+    "TIJL": {
+      "early": 37,
+      "late": 37
+    },
+    "TILO": {
+      "early": 41,
+      "late": 41
+    },
+    "TILS": {
+      "early": 32,
+      "late": 32
+    },
+    "TILZ": {
+      "early": 38,
+      "late": 36
+    },
+    "TILJ": {
+      "early": 37,
+      "late": 37
+    },
+    "TOIS": {
+      "early": 30,
+      "late": 26
+    },
+    "TOIZ": {
+      "early": 37,
+      "late": 27
+    },
+    "TOIJ": {
+      "early": 31,
+      "late": 27
+    },
+    "TOIL": {
+      "early": 40,
+      "late": 30
+    },
+    "TOSI": {
+      "early": 0,
+      "late": 0
+    },
+    "TOSZ": {
+      "early": 0,
+      "late": 0
+    },
+    "TOSJ": {
+      "early": 0,
+      "late": 0
+    },
+    "TOSL": {
+      "early": 0,
+      "late": 0
+    },
+    "TOZI": {
+      "early": 0,
+      "late": 0
+    },
+    "TOZS": {
+      "early": 0,
+      "late": 0
+    },
+    "TOZJ": {
+      "early": 0,
+      "late": 0
+    },
+    "TOZL": {
+      "early": 0,
+      "late": 0
+    },
+    "TOJI": {
+      "early": 0,
+      "late": 0
+    },
+    "TOJS": {
+      "early": 0,
+      "late": 0
+    },
+    "TOJZ": {
+      "early": 0,
+      "late": 0
+    },
+    "TOJL": {
+      "early": 0,
+      "late": 0
+    },
+    "TOLI": {
+      "early": 34,
+      "late": 24
+    },
+    "TOLS": {
+      "early": 28,
+      "late": 24
+    },
+    "TOLZ": {
+      "early": 32,
+      "late": 24
+    },
+    "TOLJ": {
+      "early": 28,
+      "late": 24
+    },
+    "TSIO": {
+      "early": 2,
+      "late": 2
+    },
+    "TSIZ": {
+      "early": 12,
+      "late": 9
+    },
+    "TSIJ": {
+      "early": 5,
+      "late": 5
+    },
+    "TSIL": {
+      "early": 6,
+      "late": 6
+    },
+    "TSOI": {
+      "early": 0,
+      "late": 0
+    },
+    "TSOZ": {
+      "early": 0,
+      "late": 0
+    },
+    "TSOJ": {
+      "early": 0,
+      "late": 0
+    },
+    "TSOL": {
+      "early": 0,
+      "late": 0
+    },
+    "TSZI": {
+      "early": 0,
+      "late": 0
+    },
+    "TSZO": {
+      "early": 0,
+      "late": 0
+    },
+    "TSZJ": {
+      "early": 0,
+      "late": 0
+    },
+    "TSZL": {
+      "early": 0,
+      "late": 0
+    },
+    "TSJI": {
+      "early": 0,
+      "late": 0
+    },
+    "TSJO": {
+      "early": 0,
+      "late": 0
+    },
+    "TSJZ": {
+      "early": 0,
+      "late": 0
+    },
+    "TSJL": {
+      "early": 0,
+      "late": 0
+    },
+    "TSLI": {
+      "early": 6,
+      "late": 6
+    },
+    "TSLO": {
+      "early": 2,
+      "late": 2
+    },
+    "TSLZ": {
+      "early": 8,
+      "late": 8
+    },
+    "TSLJ": {
+      "early": 8,
+      "late": 5
+    },
+    "TZIO": {
+      "early": 17,
+      "late": 14
+    },
+    "TZIS": {
+      "early": 21,
+      "late": 19
+    },
+    "TZIJ": {
+      "early": 29,
+      "late": 22
+    },
+    "TZIL": {
+      "early": 25,
+      "late": 21
+    },
+    "TZOI": {
+      "early": 0,
+      "late": 0
+    },
+    "TZOS": {
+      "early": 0,
+      "late": 0
+    },
+    "TZOJ": {
+      "early": 0,
+      "late": 0
+    },
+    "TZOL": {
+      "early": 0,
+      "late": 0
+    },
+    "TZSI": {
+      "early": 0,
+      "late": 0
+    },
+    "TZSO": {
+      "early": 0,
+      "late": 0
+    },
+    "TZSJ": {
+      "early": 0,
+      "late": 0
+    },
+    "TZSL": {
+      "early": 0,
+      "late": 0
+    },
+    "TZJI": {
+      "early": 0,
+      "late": 0
+    },
+    "TZJO": {
+      "early": 0,
+      "late": 0
+    },
+    "TZJS": {
+      "early": 0,
+      "late": 0
+    },
+    "TZJL": {
+      "early": 0,
+      "late": 0
+    },
+    "TZLI": {
+      "early": 25,
+      "late": 20
+    },
+    "TZLO": {
+      "early": 18,
+      "late": 14
+    },
+    "TZLS": {
+      "early": 22,
+      "late": 20
+    },
+    "TZLJ": {
+      "early": 27,
+      "late": 20
+    },
+    "TJIO": {
+      "early": 32,
+      "late": 19
+    },
+    "TJIS": {
+      "early": 40,
+      "late": 26
+    },
+    "TJIZ": {
+      "early": 40,
+      "late": 28
+    },
+    "TJIL": {
+      "early": 43,
+      "late": 29
+    },
+    "TJOI": {
+      "early": 0,
+      "late": 0
+    },
+    "TJOS": {
+      "early": 0,
+      "late": 0
+    },
+    "TJOZ": {
+      "early": 0,
+      "late": 0
+    },
+    "TJOL": {
+      "early": 0,
+      "late": 0
+    },
+    "TJSI": {
+      "early": 0,
+      "late": 0
+    },
+    "TJSO": {
+      "early": 0,
+      "late": 0
+    },
+    "TJSZ": {
+      "early": 0,
+      "late": 0
+    },
+    "TJSL": {
+      "early": 0,
+      "late": 0
+    },
+    "TJZI": {
+      "early": 0,
+      "late": 0
+    },
+    "TJZO": {
+      "early": 0,
+      "late": 0
+    },
+    "TJZS": {
+      "early": 0,
+      "late": 0
+    },
+    "TJZL": {
+      "early": 0,
+      "late": 0
+    },
+    "TJLI": {
+      "early": 38,
+      "late": 26
+    },
+    "TJLO": {
+      "early": 29,
+      "late": 18
+    },
+    "TJLS": {
+      "early": 37,
+      "late": 25
+    },
+    "TJLZ": {
+      "early": 37,
+      "late": 25
+    },
+    "TLIO": {
+      "early": 35,
+      "late": 35
+    },
+    "TLIS": {
+      "early": 34,
+      "late": 25
+    },
+    "TLIZ": {
+      "early": 36,
+      "late": 31
+    },
+    "TLIJ": {
+      "early": 33,
+      "late": 33
+    },
+    "TLOI": {
+      "early": 35,
+      "late": 35
+    },
+    "TLOS": {
+      "early": 28,
+      "late": 28
+    },
+    "TLOZ": {
+      "early": 34,
+      "late": 34
+    },
+    "TLOJ": {
+      "early": 33,
+      "late": 33
+    },
+    "TLSI": {
+      "early": 24,
+      "late": 24
+    },
+    "TLSO": {
+      "early": 28,
+      "late": 28
+    },
+    "TLSZ": {
+      "early": 24,
+      "late": 24
+    },
+    "TLSJ": {
+      "early": 30,
+      "late": 30
+    },
+    "TLZI": {
+      "early": 32,
+      "late": 32
+    },
+    "TLZO": {
+      "early": 34,
+      "late": 34
+    },
+    "TLZS": {
+      "early": 24,
+      "late": 24
+    },
+    "TLZJ": {
+      "early": 33,
+      "late": 33
+    },
+    "TLJI": {
+      "early": 34,
+      "late": 34
+    },
+    "TLJO": {
+      "early": 33,
+      "late": 33
+    },
+    "TLJS": {
+      "early": 30,
+      "late": 30
+    },
+    "TLJZ": {
+      "early": 32,
+      "late": 32
+    },
+    "SIOT": {
+      "early": 30,
+      "late": 30
+    },
+    "SIOZ": {
+      "early": 13,
+      "late": 13
+    },
+    "SIOJ": {
+      "early": 5,
+      "late": 5
+    },
+    "SIOL": {
+      "early": 0,
+      "late": 0
+    },
+    "SITO": {
+      "early": 30,
+      "late": 30
+    },
+    "SITZ": {
+      "early": 23,
+      "late": 23
+    },
+    "SITJ": {
+      "early": 31,
+      "late": 31
+    },
+    "SITL": {
+      "early": 31,
+      "late": 31
+    },
+    "SIZO": {
+      "early": 13,
+      "late": 13
+    },
+    "SIZT": {
+      "early": 23,
+      "late": 23
+    },
+    "SIZJ": {
+      "early": 20,
+      "late": 20
+    },
+    "SIZL": {
+      "early": 17,
+      "late": 17
+    },
+    "SIJO": {
+      "early": 5,
+      "late": 5
+    },
+    "SIJT": {
+      "early": 31,
+      "late": 31
+    },
+    "SIJZ": {
+      "early": 13,
+      "late": 13
+    },
+    "SIJL": {
+      "early": 16,
+      "late": 16
+    },
+    "SILO": {
+      "early": 3,
+      "late": 3
+    },
+    "SILT": {
+      "early": 29,
+      "late": 29
+    },
+    "SILZ": {
+      "early": 15,
+      "late": 15
+    },
+    "SILJ": {
+      "early": 24,
+      "late": 24
+    },
+    "SOIT": {
+      "early": 30,
+      "late": 26
+    },
+    "SOIZ": {
+      "early": 13,
+      "late": 8
+    },
+    "SOIJ": {
+      "early": 5,
+      "late": 4
+    },
+    "SOIL": {
+      "early": 0,
+      "late": 0
+    },
+    "SOTI": {
+      "early": 0,
+      "late": 0
+    },
+    "SOTZ": {
+      "early": 0,
+      "late": 0
+    },
+    "SOTJ": {
+      "early": 0,
+      "late": 0
+    },
+    "SOTL": {
+      "early": 0,
+      "late": 0
+    },
+    "SOZI": {
+      "early": 0,
+      "late": 0
+    },
+    "SOZT": {
+      "early": 0,
+      "late": 0
+    },
+    "SOZJ": {
+      "early": 0,
+      "late": 0
+    },
+    "SOZL": {
+      "early": 0,
+      "late": 0
+    },
+    "SOJI": {
+      "early": 0,
+      "late": 0
+    },
+    "SOJT": {
+      "early": 0,
+      "late": 0
+    },
+    "SOJZ": {
+      "early": 0,
+      "late": 0
+    },
+    "SOJL": {
+      "early": 0,
+      "late": 0
+    },
+    "SOLI": {
+      "early": 0,
+      "late": 0
+    },
+    "SOLT": {
+      "early": 28,
+      "late": 24
+    },
+    "SOLZ": {
+      "early": 17,
+      "late": 9
+    },
+    "SOLJ": {
+      "early": 5,
+      "late": 4
+    },
+    "STIO": {
+      "early": 2,
+      "late": 2
+    },
+    "STIZ": {
+      "early": 12,
+      "late": 9
+    },
+    "STIJ": {
+      "early": 5,
+      "late": 5
+    },
+    "STIL": {
+      "early": 6,
+      "late": 6
+    },
+    "STOI": {
+      "early": 0,
+      "late": 0
+    },
+    "STOZ": {
+      "early": 0,
+      "late": 0
+    },
+    "STOJ": {
+      "early": 0,
+      "late": 0
+    },
+    "STOL": {
+      "early": 0,
+      "late": 0
+    },
+    "STZI": {
+      "early": 0,
+      "late": 0
+    },
+    "STZO": {
+      "early": 0,
+      "late": 0
+    },
+    "STZJ": {
+      "early": 0,
+      "late": 0
+    },
+    "STZL": {
+      "early": 0,
+      "late": 0
+    },
+    "STJI": {
+      "early": 0,
+      "late": 0
+    },
+    "STJO": {
+      "early": 0,
+      "late": 0
+    },
+    "STJZ": {
+      "early": 0,
+      "late": 0
+    },
+    "STJL": {
+      "early": 0,
+      "late": 0
+    },
+    "STLI": {
+      "early": 6,
+      "late": 6
+    },
+    "STLO": {
+      "early": 2,
+      "late": 2
+    },
+    "STLZ": {
+      "early": 8,
+      "late": 8
+    },
+    "STLJ": {
+      "early": 8,
+      "late": 5
+    },
+    "SZIO": {
+      "early": 6,
+      "late": 6
+    },
+    "SZIT": {
+      "early": 23,
+      "late": 19
+    },
+    "SZIJ": {
+      "early": 13,
+      "late": 13
+    },
+    "SZIL": {
+      "early": 11,
+      "late": 11
+    },
+    "SZOI": {
+      "early": 0,
+      "late": 0
+    },
+    "SZOT": {
+      "early": 0,
+      "late": 0
+    },
+    "SZOJ": {
+      "early": 0,
+      "late": 0
+    },
+    "SZOL": {
+      "early": 0,
+      "late": 0
+    },
+    "SZTI": {
+      "early": 0,
+      "late": 0
+    },
+    "SZTO": {
+      "early": 0,
+      "late": 0
+    },
+    "SZTJ": {
+      "early": 0,
+      "late": 0
+    },
+    "SZTL": {
+      "early": 0,
+      "late": 0
+    },
+    "SZJI": {
+      "early": 0,
+      "late": 0
+    },
+    "SZJO": {
+      "early": 0,
+      "late": 0
+    },
+    "SZJT": {
+      "early": 0,
+      "late": 0
+    },
+    "SZJL": {
+      "early": 0,
+      "late": 0
+    },
+    "SZLI": {
+      "early": 11,
+      "late": 11
+    },
+    "SZLO": {
+      "early": 7,
+      "late": 7
+    },
+    "SZLT": {
+      "early": 24,
+      "late": 20
+    },
+    "SZLJ": {
+      "early": 14,
+      "late": 13
+    },
+    "SJIO": {
+      "early": 4,
+      "late": 4
+    },
+    "SJIT": {
+      "early": 40,
+      "late": 26
+    },
+    "SJIZ": {
+      "early": 13,
+      "late": 13
+    },
+    "SJIL": {
+      "early": 14,
+      "late": 14
+    },
+    "SJOI": {
+      "early": 0,
+      "late": 0
+    },
+    "SJOT": {
+      "early": 0,
+      "late": 0
+    },
+    "SJOZ": {
+      "early": 0,
+      "late": 0
+    },
+    "SJOL": {
+      "early": 0,
+      "late": 0
+    },
+    "SJTI": {
+      "early": 0,
+      "late": 0
+    },
+    "SJTO": {
+      "early": 0,
+      "late": 0
+    },
+    "SJTZ": {
+      "early": 0,
+      "late": 0
+    },
+    "SJTL": {
+      "early": 0,
+      "late": 0
+    },
+    "SJZI": {
+      "early": 0,
+      "late": 0
+    },
+    "SJZO": {
+      "early": 0,
+      "late": 0
+    },
+    "SJZT": {
+      "early": 0,
+      "late": 0
+    },
+    "SJZL": {
+      "early": 0,
+      "late": 0
+    },
+    "SJLI": {
+      "early": 14,
+      "late": 14
+    },
+    "SJLO": {
+      "early": 4,
+      "late": 4
+    },
+    "SJLT": {
+      "early": 37,
+      "late": 25
+    },
+    "SJLZ": {
+      "early": 17,
+      "late": 13
+    },
+    "SLIO": {
+      "early": 0,
+      "late": 0
+    },
+    "SLIT": {
+      "early": 28,
+      "late": 18
+    },
+    "SLIZ": {
+      "early": 14,
+      "late": 11
+    },
+    "SLIJ": {
+      "early": 14,
+      "late": 14
+    },
+    "SLOI": {
+      "early": 0,
+      "late": 0
+    },
+    "SLOT": {
+      "early": 28,
+      "late": 28
+    },
+    "SLOZ": {
+      "early": 17,
+      "late": 17
+    },
+    "SLOJ": {
+      "early": 5,
+      "late": 5
+    },
+    "SLTI": {
+      "early": 24,
+      "late": 24
+    },
+    "SLTO": {
+      "early": 28,
+      "late": 28
+    },
+    "SLTZ": {
+      "early": 24,
+      "late": 24
+    },
+    "SLTJ": {
+      "early": 30,
+      "late": 30
+    },
+    "SLZI": {
+      "early": 20,
+      "late": 20
+    },
+    "SLZO": {
+      "early": 17,
+      "late": 17
+    },
+    "SLZT": {
+      "early": 24,
+      "late": 24
+    },
+    "SLZJ": {
+      "early": 21,
+      "late": 21
+    },
+    "SLJI": {
+      "early": 19,
+      "late": 19
+    },
+    "SLJO": {
+      "early": 5,
+      "late": 5
+    },
+    "SLJT": {
+      "early": 30,
+      "late": 30
+    },
+    "SLJZ": {
+      "early": 17,
+      "late": 17
+    },
+    "ZIOT": {
+      "early": 37,
+      "late": 37
+    },
+    "ZIOS": {
+      "early": 13,
+      "late": 13
+    },
+    "ZIOJ": {
+      "early": 28,
+      "late": 28
+    },
+    "ZIOL": {
+      "early": 24,
+      "late": 24
+    },
+    "ZITO": {
+      "early": 37,
+      "late": 37
+    },
+    "ZITS": {
+      "early": 23,
+      "late": 23
+    },
+    "ZITJ": {
+      "early": 35,
+      "late": 35
+    },
+    "ZITL": {
+      "early": 36,
+      "late": 36
+    },
+    "ZISO": {
+      "early": 13,
+      "late": 13
+    },
+    "ZIST": {
+      "early": 23,
+      "late": 23
+    },
+    "ZISJ": {
+      "early": 20,
+      "late": 20
+    },
+    "ZISL": {
+      "early": 17,
+      "late": 17
+    },
+    "ZIJO": {
+      "early": 28,
+      "late": 28
+    },
+    "ZIJT": {
+      "early": 35,
+      "late": 35
+    },
+    "ZIJS": {
+      "early": 20,
+      "late": 20
+    },
+    "ZIJL": {
+      "early": 31,
+      "late": 31
+    },
+    "ZILO": {
+      "early": 24,
+      "late": 24
+    },
+    "ZILT": {
+      "early": 36,
+      "late": 35
+    },
+    "ZILS": {
+      "early": 18,
+      "late": 18
+    },
+    "ZILJ": {
+      "early": 28,
+      "late": 28
+    },
+    "ZOIT": {
+      "early": 37,
+      "late": 27
+    },
+    "ZOIS": {
+      "early": 13,
+      "late": 8
+    },
+    "ZOIJ": {
+      "early": 28,
+      "late": 17
+    },
+    "ZOIL": {
+      "early": 24,
+      "late": 16
+    },
+    "ZOTI": {
+      "early": 0,
+      "late": 0
+    },
+    "ZOTS": {
+      "early": 0,
+      "late": 0
+    },
+    "ZOTJ": {
+      "early": 0,
+      "late": 0
+    },
+    "ZOTL": {
+      "early": 0,
+      "late": 0
+    },
+    "ZOSI": {
+      "early": 0,
+      "late": 0
+    },
+    "ZOST": {
+      "early": 0,
+      "late": 0
+    },
+    "ZOSJ": {
+      "early": 0,
+      "late": 0
+    },
+    "ZOSL": {
+      "early": 0,
+      "late": 0
+    },
+    "ZOJI": {
+      "early": 0,
+      "late": 0
+    },
+    "ZOJT": {
+      "early": 0,
+      "late": 0
+    },
+    "ZOJS": {
+      "early": 0,
+      "late": 0
+    },
+    "ZOJL": {
+      "early": 0,
+      "late": 0
+    },
+    "ZOLI": {
+      "early": 28,
+      "late": 16
+    },
+    "ZOLT": {
+      "early": 34,
+      "late": 24
+    },
+    "ZOLS": {
+      "early": 17,
+      "late": 9
+    },
+    "ZOLJ": {
+      "early": 26,
+      "late": 14
+    },
+    "ZTIO": {
+      "early": 17,
+      "late": 14
+    },
+    "ZTIS": {
+      "early": 21,
+      "late": 19
+    },
+    "ZTIJ": {
+      "early": 29,
+      "late": 22
+    },
+    "ZTIL": {
+      "early": 25,
+      "late": 21
+    },
+    "ZTOI": {
+      "early": 0,
+      "late": 0
+    },
+    "ZTOS": {
+      "early": 0,
+      "late": 0
+    },
+    "ZTOJ": {
+      "early": 0,
+      "late": 0
+    },
+    "ZTOL": {
+      "early": 0,
+      "late": 0
+    },
+    "ZTSI": {
+      "early": 0,
+      "late": 0
+    },
+    "ZTSO": {
+      "early": 0,
+      "late": 0
+    },
+    "ZTSJ": {
+      "early": 0,
+      "late": 0
+    },
+    "ZTSL": {
+      "early": 0,
+      "late": 0
+    },
+    "ZTJI": {
+      "early": 0,
+      "late": 0
+    },
+    "ZTJO": {
+      "early": 0,
+      "late": 0
+    },
+    "ZTJS": {
+      "early": 0,
+      "late": 0
+    },
+    "ZTJL": {
+      "early": 0,
+      "late": 0
+    },
+    "ZTLI": {
+      "early": 25,
+      "late": 20
+    },
+    "ZTLO": {
+      "early": 18,
+      "late": 14
+    },
+    "ZTLS": {
+      "early": 22,
+      "late": 20
+    },
+    "ZTLJ": {
+      "early": 27,
+      "late": 20
+    },
+    "ZSIO": {
+      "early": 6,
+      "late": 6
+    },
+    "ZSIT": {
+      "early": 23,
+      "late": 19
+    },
+    "ZSIJ": {
+      "early": 13,
+      "late": 13
+    },
+    "ZSIL": {
+      "early": 11,
+      "late": 11
+    },
+    "ZSOI": {
+      "early": 0,
+      "late": 0
+    },
+    "ZSOT": {
+      "early": 0,
+      "late": 0
+    },
+    "ZSOJ": {
+      "early": 0,
+      "late": 0
+    },
+    "ZSOL": {
+      "early": 0,
+      "late": 0
+    },
+    "ZSTI": {
+      "early": 0,
+      "late": 0
+    },
+    "ZSTO": {
+      "early": 0,
+      "late": 0
+    },
+    "ZSTJ": {
+      "early": 0,
+      "late": 0
+    },
+    "ZSTL": {
+      "early": 0,
+      "late": 0
+    },
+    "ZSJI": {
+      "early": 0,
+      "late": 0
+    },
+    "ZSJO": {
+      "early": 0,
+      "late": 0
+    },
+    "ZSJT": {
+      "early": 0,
+      "late": 0
+    },
+    "ZSJL": {
+      "early": 0,
+      "late": 0
+    },
+    "ZSLI": {
+      "early": 11,
+      "late": 11
+    },
+    "ZSLO": {
+      "early": 7,
+      "late": 7
+    },
+    "ZSLT": {
+      "early": 24,
+      "late": 20
+    },
+    "ZSLJ": {
+      "early": 14,
+      "late": 13
+    },
+    "ZJIO": {
+      "early": 3,
+      "late": 3
+    },
+    "ZJIT": {
+      "early": 40,
+      "late": 28
+    },
+    "ZJIS": {
+      "early": 3,
+      "late": 3
+    },
+    "ZJIL": {
+      "early": 10,
+      "late": 10
+    },
+    "ZJOI": {
+      "early": 0,
+      "late": 0
+    },
+    "ZJOT": {
+      "early": 0,
+      "late": 0
+    },
+    "ZJOS": {
+      "early": 0,
+      "late": 0
+    },
+    "ZJOL": {
+      "early": 0,
+      "late": 0
+    },
+    "ZJTI": {
+      "early": 0,
+      "late": 0
+    },
+    "ZJTO": {
+      "early": 0,
+      "late": 0
+    },
+    "ZJTS": {
+      "early": 0,
+      "late": 0
+    },
+    "ZJTL": {
+      "early": 0,
+      "late": 0
+    },
+    "ZJSI": {
+      "early": 0,
+      "late": 0
+    },
+    "ZJSO": {
+      "early": 0,
+      "late": 0
+    },
+    "ZJST": {
+      "early": 0,
+      "late": 0
+    },
+    "ZJSL": {
+      "early": 0,
+      "late": 0
+    },
+    "ZJLI": {
+      "early": 20,
+      "late": 10
+    },
+    "ZJLO": {
+      "early": 6,
+      "late": 3
+    },
+    "ZJLT": {
+      "early": 37,
+      "late": 25
+    },
+    "ZJLS": {
+      "early": 6,
+      "late": 3
+    },
+    "ZLIO": {
+      "early": 28,
+      "late": 28
+    },
+    "ZLIT": {
+      "early": 37,
+      "late": 29
+    },
+    "ZLIS": {
+      "early": 20,
+      "late": 20
+    },
+    "ZLIJ": {
+      "early": 25,
+      "late": 25
+    },
+    "ZLOI": {
+      "early": 28,
+      "late": 28
+    },
+    "ZLOT": {
+      "early": 34,
+      "late": 34
+    },
+    "ZLOS": {
+      "early": 17,
+      "late": 17
+    },
+    "ZLOJ": {
+      "early": 26,
+      "late": 26
+    },
+    "ZLTI": {
+      "early": 32,
+      "late": 32
+    },
+    "ZLTO": {
+      "early": 34,
+      "late": 34
+    },
+    "ZLTS": {
+      "early": 24,
+      "late": 24
+    },
+    "ZLTJ": {
+      "early": 33,
+      "late": 33
+    },
+    "ZLSI": {
+      "early": 20,
+      "late": 20
+    },
+    "ZLSO": {
+      "early": 17,
+      "late": 17
+    },
+    "ZLST": {
+      "early": 24,
+      "late": 24
+    },
+    "ZLSJ": {
+      "early": 21,
+      "late": 21
+    },
+    "ZLJI": {
+      "early": 29,
+      "late": 29
+    },
+    "ZLJO": {
+      "early": 26,
+      "late": 26
+    },
+    "ZLJT": {
+      "early": 33,
+      "late": 33
+    },
+    "ZLJS": {
+      "early": 21,
+      "late": 21
+    },
+    "JIOT": {
+      "early": 47,
+      "late": 36
+    },
+    "JIOS": {
+      "early": 5,
+      "late": 5
+    },
+    "JIOZ": {
+      "early": 28,
+      "late": 28
+    },
+    "JIOL": {
+      "early": 14,
+      "late": 14
+    },
+    "JITO": {
+      "early": 47,
+      "late": 36
+    },
+    "JITS": {
+      "early": 40,
+      "late": 31
+    },
+    "JITZ": {
+      "early": 43,
+      "late": 35
+    },
+    "JITL": {
+      "early": 44,
+      "late": 37
+    },
+    "JISO": {
+      "early": 5,
+      "late": 5
+    },
+    "JIST": {
+      "early": 40,
+      "late": 31
+    },
+    "JISZ": {
+      "early": 13,
+      "late": 13
+    },
+    "JISL": {
+      "early": 16,
+      "late": 16
+    },
+    "JIZO": {
+      "early": 28,
+      "late": 28
+    },
+    "JIZT": {
+      "early": 45,
+      "late": 35
+    },
+    "JIZS": {
+      "early": 20,
+      "late": 20
+    },
+    "JIZL": {
+      "early": 33,
+      "late": 31
+    },
+    "JILO": {
+      "early": 19,
+      "late": 19
+    },
+    "JILT": {
+      "early": 44,
+      "late": 37
+    },
+    "JILS": {
+      "early": 26,
+      "late": 26
+    },
+    "JILZ": {
+      "early": 33,
+      "late": 27
+    },
+    "JOIT": {
+      "early": 47,
+      "late": 27
+    },
+    "JOIS": {
+      "early": 4,
+      "late": 4
+    },
+    "JOIZ": {
+      "early": 28,
+      "late": 17
+    },
+    "JOIL": {
+      "early": 12,
+      "late": 12
+    },
+    "JOTI": {
+      "early": 0,
+      "late": 0
+    },
+    "JOTS": {
+      "early": 0,
+      "late": 0
+    },
+    "JOTZ": {
+      "early": 0,
+      "late": 0
+    },
+    "JOTL": {
+      "early": 0,
+      "late": 0
+    },
+    "JOSI": {
+      "early": 0,
+      "late": 0
+    },
+    "JOST": {
+      "early": 0,
+      "late": 0
+    },
+    "JOSZ": {
+      "early": 0,
+      "late": 0
+    },
+    "JOSL": {
+      "early": 0,
+      "late": 0
+    },
+    "JOZI": {
+      "early": 0,
+      "late": 0
+    },
+    "JOZT": {
+      "early": 0,
+      "late": 0
+    },
+    "JOZS": {
+      "early": 0,
+      "late": 0
+    },
+    "JOZL": {
+      "early": 0,
+      "late": 0
+    },
+    "JOLI": {
+      "early": 12,
+      "late": 12
+    },
+    "JOLT": {
+      "early": 42,
+      "late": 24
+    },
+    "JOLS": {
+      "early": 4,
+      "late": 4
+    },
+    "JOLZ": {
+      "early": 26,
+      "late": 14
+    },
+    "JTIO": {
+      "early": 32,
+      "late": 19
+    },
+    "JTIS": {
+      "early": 40,
+      "late": 26
+    },
+    "JTIZ": {
+      "early": 40,
+      "late": 28
+    },
+    "JTIL": {
+      "early": 43,
+      "late": 29
+    },
+    "JTOI": {
+      "early": 0,
+      "late": 0
+    },
+    "JTOS": {
+      "early": 0,
+      "late": 0
+    },
+    "JTOZ": {
+      "early": 0,
+      "late": 0
+    },
+    "JTOL": {
+      "early": 0,
+      "late": 0
+    },
+    "JTSI": {
+      "early": 0,
+      "late": 0
+    },
+    "JTSO": {
+      "early": 0,
+      "late": 0
+    },
+    "JTSZ": {
+      "early": 0,
+      "late": 0
+    },
+    "JTSL": {
+      "early": 0,
+      "late": 0
+    },
+    "JTZI": {
+      "early": 0,
+      "late": 0
+    },
+    "JTZO": {
+      "early": 0,
+      "late": 0
+    },
+    "JTZS": {
+      "early": 0,
+      "late": 0
+    },
+    "JTZL": {
+      "early": 0,
+      "late": 0
+    },
+    "JTLI": {
+      "early": 38,
+      "late": 26
+    },
+    "JTLO": {
+      "early": 29,
+      "late": 18
+    },
+    "JTLS": {
+      "early": 37,
+      "late": 25
+    },
+    "JTLZ": {
+      "early": 37,
+      "late": 25
+    },
+    "JSIO": {
+      "early": 4,
+      "late": 4
+    },
+    "JSIT": {
+      "early": 40,
+      "late": 26
+    },
+    "JSIZ": {
+      "early": 13,
+      "late": 13
+    },
+    "JSIL": {
+      "early": 14,
+      "late": 14
+    },
+    "JSOI": {
+      "early": 0,
+      "late": 0
+    },
+    "JSOT": {
+      "early": 0,
+      "late": 0
+    },
+    "JSOZ": {
+      "early": 0,
+      "late": 0
+    },
+    "JSOL": {
+      "early": 0,
+      "late": 0
+    },
+    "JSTI": {
+      "early": 0,
+      "late": 0
+    },
+    "JSTO": {
+      "early": 0,
+      "late": 0
+    },
+    "JSTZ": {
+      "early": 0,
+      "late": 0
+    },
+    "JSTL": {
+      "early": 0,
+      "late": 0
+    },
+    "JSZI": {
+      "early": 0,
+      "late": 0
+    },
+    "JSZO": {
+      "early": 0,
+      "late": 0
+    },
+    "JSZT": {
+      "early": 0,
+      "late": 0
+    },
+    "JSZL": {
+      "early": 0,
+      "late": 0
+    },
+    "JSLI": {
+      "early": 14,
+      "late": 14
+    },
+    "JSLO": {
+      "early": 4,
+      "late": 4
+    },
+    "JSLT": {
+      "early": 37,
+      "late": 25
+    },
+    "JSLZ": {
+      "early": 17,
+      "late": 13
+    },
+    "JZIO": {
+      "early": 3,
+      "late": 3
+    },
+    "JZIT": {
+      "early": 42,
+      "late": 28
+    },
+    "JZIS": {
+      "early": 3,
+      "late": 3
+    },
+    "JZIL": {
+      "early": 10,
+      "late": 10
+    },
+    "JZOI": {
+      "early": 0,
+      "late": 0
+    },
+    "JZOT": {
+      "early": 0,
+      "late": 0
+    },
+    "JZOS": {
+      "early": 0,
+      "late": 0
+    },
+    "JZOL": {
+      "early": 0,
+      "late": 0
+    },
+    "JZTI": {
+      "early": 0,
+      "late": 0
+    },
+    "JZTO": {
+      "early": 0,
+      "late": 0
+    },
+    "JZTS": {
+      "early": 0,
+      "late": 0
+    },
+    "JZTL": {
+      "early": 0,
+      "late": 0
+    },
+    "JZSI": {
+      "early": 0,
+      "late": 0
+    },
+    "JZSO": {
+      "early": 0,
+      "late": 0
+    },
+    "JZST": {
+      "early": 0,
+      "late": 0
+    },
+    "JZSL": {
+      "early": 0,
+      "late": 0
+    },
+    "JZLI": {
+      "early": 20,
+      "late": 10
+    },
+    "JZLO": {
+      "early": 6,
+      "late": 3
+    },
+    "JZLT": {
+      "early": 38,
+      "late": 25
+    },
+    "JZLS": {
+      "early": 6,
+      "late": 3
+    },
+    "JLIO": {
+      "early": 16,
+      "late": 16
+    },
+    "JLIT": {
+      "early": 44,
+      "late": 35
+    },
+    "JLIS": {
+      "early": 19,
+      "late": 19
+    },
+    "JLIZ": {
+      "early": 32,
+      "late": 26
+    },
+    "JLOI": {
+      "early": 16,
+      "late": 16
+    },
+    "JLOT": {
+      "early": 42,
+      "late": 33
+    },
+    "JLOS": {
+      "early": 5,
+      "late": 5
+    },
+    "JLOZ": {
+      "early": 26,
+      "late": 26
+    },
+    "JLTI": {
+      "early": 39,
+      "late": 34
+    },
+    "JLTO": {
+      "early": 42,
+      "late": 33
+    },
+    "JLTS": {
+      "early": 37,
+      "late": 30
+    },
+    "JLTZ": {
+      "early": 39,
+      "late": 32
+    },
+    "JLSI": {
+      "early": 19,
+      "late": 19
+    },
+    "JLSO": {
+      "early": 5,
+      "late": 5
+    },
+    "JLST": {
+      "early": 37,
+      "late": 30
+    },
+    "JLSZ": {
+      "early": 17,
+      "late": 17
+    },
+    "JLZI": {
+      "early": 29,
+      "late": 29
+    },
+    "JLZO": {
+      "early": 26,
+      "late": 26
+    },
+    "JLZT": {
+      "early": 40,
+      "late": 33
+    },
+    "JLZS": {
+      "early": 21,
+      "late": 21
+    },
+    "LIOT": {
+      "early": 41,
+      "late": 41
+    },
+    "LIOS": {
+      "early": 3,
+      "late": 3
+    },
+    "LIOZ": {
+      "early": 30,
+      "late": 30
+    },
+    "LIOJ": {
+      "early": 17,
+      "late": 17
+    },
+    "LITO": {
+      "early": 41,
+      "late": 41
+    },
+    "LITS": {
+      "early": 35,
+      "late": 32
+    },
+    "LITZ": {
+      "early": 38,
+      "late": 37
+    },
+    "LITJ": {
+      "early": 37,
+      "late": 37
+    },
+    "LISO": {
+      "early": 3,
+      "late": 3
+    },
+    "LIST": {
+      "early": 29,
+      "late": 29
+    },
+    "LISZ": {
+      "early": 15,
+      "late": 15
+    },
+    "LISJ": {
+      "early": 24,
+      "late": 24
+    },
+    "LIZO": {
+      "early": 31,
+      "late": 30
+    },
+    "LIZT": {
+      "early": 39,
+      "late": 36
+    },
+    "LIZS": {
+      "early": 23,
+      "late": 21
+    },
+    "LIZJ": {
+      "early": 33,
+      "late": 28
+    },
+    "LIJO": {
+      "early": 19,
+      "late": 19
+    },
+    "LIJT": {
+      "early": 37,
+      "late": 37
+    },
+    "LIJS": {
+      "early": 26,
+      "late": 26
+    },
+    "LIJZ": {
+      "early": 27,
+      "late": 27
+    },
+    "LOIT": {
+      "early": 41,
+      "late": 34
+    },
+    "LOIS": {
+      "early": 0,
+      "late": 0
+    },
+    "LOIZ": {
+      "early": 30,
+      "late": 28
+    },
+    "LOIJ": {
+      "early": 12,
+      "late": 12
+    },
+    "LOTI": {
+      "early": 35,
+      "late": 35
+    },
+    "LOTS": {
+      "early": 28,
+      "late": 28
+    },
+    "LOTZ": {
+      "early": 34,
+      "late": 34
+    },
+    "LOTJ": {
+      "early": 33,
+      "late": 33
+    },
+    "LOSI": {
+      "early": 0,
+      "late": 0
+    },
+    "LOST": {
+      "early": 28,
+      "late": 28
+    },
+    "LOSZ": {
+      "early": 17,
+      "late": 17
+    },
+    "LOSJ": {
+      "early": 5,
+      "late": 5
+    },
+    "LOZI": {
+      "early": 28,
+      "late": 28
+    },
+    "LOZT": {
+      "early": 34,
+      "late": 34
+    },
+    "LOZS": {
+      "early": 17,
+      "late": 17
+    },
+    "LOZJ": {
+      "early": 26,
+      "late": 26
+    },
+    "LOJI": {
+      "early": 16,
+      "late": 16
+    },
+    "LOJT": {
+      "early": 33,
+      "late": 33
+    },
+    "LOJS": {
+      "early": 5,
+      "late": 5
+    },
+    "LOJZ": {
+      "early": 26,
+      "late": 26
+    },
+    "LTIO": {
+      "early": 35,
+      "late": 35
+    },
+    "LTIS": {
+      "early": 34,
+      "late": 25
+    },
+    "LTIZ": {
+      "early": 36,
+      "late": 31
+    },
+    "LTIJ": {
+      "early": 33,
+      "late": 33
+    },
+    "LTOI": {
+      "early": 35,
+      "late": 35
+    },
+    "LTOS": {
+      "early": 28,
+      "late": 28
+    },
+    "LTOZ": {
+      "early": 34,
+      "late": 34
+    },
+    "LTOJ": {
+      "early": 33,
+      "late": 33
+    },
+    "LTSI": {
+      "early": 24,
+      "late": 24
+    },
+    "LTSO": {
+      "early": 28,
+      "late": 28
+    },
+    "LTSZ": {
+      "early": 24,
+      "late": 24
+    },
+    "LTSJ": {
+      "early": 30,
+      "late": 30
+    },
+    "LTZI": {
+      "early": 32,
+      "late": 32
+    },
+    "LTZO": {
+      "early": 34,
+      "late": 34
+    },
+    "LTZS": {
+      "early": 24,
+      "late": 24
+    },
+    "LTZJ": {
+      "early": 33,
+      "late": 33
+    },
+    "LTJI": {
+      "early": 34,
+      "late": 34
+    },
+    "LTJO": {
+      "early": 33,
+      "late": 33
+    },
+    "LTJS": {
+      "early": 30,
+      "late": 30
+    },
+    "LTJZ": {
+      "early": 32,
+      "late": 32
+    },
+    "LSIO": {
+      "early": 0,
+      "late": 0
+    },
+    "LSIT": {
+      "early": 28,
+      "late": 18
+    },
+    "LSIZ": {
+      "early": 14,
+      "late": 11
+    },
+    "LSIJ": {
+      "early": 14,
+      "late": 14
+    },
+    "LSOI": {
+      "early": 0,
+      "late": 0
+    },
+    "LSOT": {
+      "early": 28,
+      "late": 28
+    },
+    "LSOZ": {
+      "early": 17,
+      "late": 17
+    },
+    "LSOJ": {
+      "early": 5,
+      "late": 5
+    },
+    "LSTI": {
+      "early": 24,
+      "late": 24
+    },
+    "LSTO": {
+      "early": 28,
+      "late": 28
+    },
+    "LSTZ": {
+      "early": 24,
+      "late": 24
+    },
+    "LSTJ": {
+      "early": 30,
+      "late": 30
+    },
+    "LSZI": {
+      "early": 20,
+      "late": 20
+    },
+    "LSZO": {
+      "early": 17,
+      "late": 17
+    },
+    "LSZT": {
+      "early": 24,
+      "late": 24
+    },
+    "LSZJ": {
+      "early": 21,
+      "late": 21
+    },
+    "LSJI": {
+      "early": 19,
+      "late": 19
+    },
+    "LSJO": {
+      "early": 5,
+      "late": 5
+    },
+    "LSJT": {
+      "early": 30,
+      "late": 30
+    },
+    "LSJZ": {
+      "early": 17,
+      "late": 17
+    },
+    "LZIO": {
+      "early": 28,
+      "late": 28
+    },
+    "LZIT": {
+      "early": 37,
+      "late": 29
+    },
+    "LZIS": {
+      "early": 20,
+      "late": 20
+    },
+    "LZIJ": {
+      "early": 25,
+      "late": 25
+    },
+    "LZOI": {
+      "early": 28,
+      "late": 28
+    },
+    "LZOT": {
+      "early": 34,
+      "late": 34
+    },
+    "LZOS": {
+      "early": 17,
+      "late": 17
+    },
+    "LZOJ": {
+      "early": 26,
+      "late": 26
+    },
+    "LZTI": {
+      "early": 32,
+      "late": 32
+    },
+    "LZTO": {
+      "early": 34,
+      "late": 34
+    },
+    "LZTS": {
+      "early": 24,
+      "late": 24
+    },
+    "LZTJ": {
+      "early": 33,
+      "late": 33
+    },
+    "LZSI": {
+      "early": 20,
+      "late": 20
+    },
+    "LZSO": {
+      "early": 17,
+      "late": 17
+    },
+    "LZST": {
+      "early": 24,
+      "late": 24
+    },
+    "LZSJ": {
+      "early": 21,
+      "late": 21
+    },
+    "LZJI": {
+      "early": 29,
+      "late": 29
+    },
+    "LZJO": {
+      "early": 26,
+      "late": 26
+    },
+    "LZJT": {
+      "early": 33,
+      "late": 33
+    },
+    "LZJS": {
+      "early": 21,
+      "late": 21
+    },
+    "LJIO": {
+      "early": 16,
+      "late": 16
+    },
+    "LJIT": {
+      "early": 44,
+      "late": 33
+    },
+    "LJIS": {
+      "early": 19,
+      "late": 19
+    },
+    "LJIZ": {
+      "early": 26,
+      "late": 26
+    },
+    "LJOI": {
+      "early": 16,
+      "late": 16
+    },
+    "LJOT": {
+      "early": 39,
+      "late": 33
+    },
+    "LJOS": {
+      "early": 5,
+      "late": 5
+    },
+    "LJOZ": {
+      "early": 26,
+      "late": 26
+    },
+    "LJTI": {
+      "early": 39,
+      "late": 34
+    },
+    "LJTO": {
+      "early": 39,
+      "late": 33
+    },
+    "LJTS": {
+      "early": 37,
+      "late": 30
+    },
+    "LJTZ": {
+      "early": 38,
+      "late": 32
+    },
+    "LJSI": {
+      "early": 19,
+      "late": 19
+    },
+    "LJSO": {
+      "early": 5,
+      "late": 5
+    },
+    "LJST": {
+      "early": 37,
+      "late": 30
+    },
+    "LJSZ": {
+      "early": 17,
+      "late": 17
+    },
+    "LJZI": {
+      "early": 29,
+      "late": 29
+    },
+    "LJZO": {
+      "early": 26,
+      "late": 26
+    },
+    "LJZT": {
+      "early": 39,
+      "late": 33
+    },
+    "LJZS": {
+      "early": 21,
+      "late": 21
+    }
+  }
+}
