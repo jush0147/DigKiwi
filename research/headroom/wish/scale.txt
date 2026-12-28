@@ -1,0 +1,13 @@
+6456 boards of 56 seeds
+   12 futures: corr of the price 0.629, another lock on 4.8%, lucky games +0.19% [-0.03, +0.42], average -0.11% [-0.27, +0.06]; against 12 futures +0.00% [+0.00, +0.00]
+   96 futures: corr of the price 0.717, another lock on 5.6%, lucky games +0.36% [+0.15, +0.57], average -0.32% [-0.49, -0.14]; against 12 futures +0.17% [+0.01, +0.35]
+6456 boards of 56 seeds
+   12 futures: corr of the price 0.629, another lock on 4.8%, lucky games +0.19% [-0.03, +0.42], average -0.11% [-0.27, +0.06]; against 12 futures +0.00% [+0.00, +0.00]
+  192 futures: corr of the price 0.729, another lock on 5.9%, lucky games +0.46% [+0.25, +0.66], average -0.29% [-0.46, -0.12]; against 12 futures +0.27% [+0.10, +0.46]
+6456 boards of 56 seeds
+   12 futures: corr of the price 0.629, another lock on 4.8%, lucky games +0.19% [-0.03, +0.42], average -0.11% [-0.27, +0.06]; against 12 futures +0.00% [+0.00, +0.00]
+  384 futures: corr of the price 0.734, another lock on 5.8%, lucky games +0.58% [+0.36, +0.80], average -0.20% [-0.40, +0.01]; against 12 futures +0.39% [+0.20, +0.61]
+6456 boards of 56 seeds
+   96 futures: corr of the price 0.717, another lock on 5.6%, lucky games +0.36% [+0.15, +0.57], average -0.32% [-0.49, -0.14]; against 96 futures +0.00% [+0.00, +0.00]
+  192 futures: corr of the price 0.729, another lock on 5.9%, lucky games +0.46% [+0.25, +0.66], average -0.29% [-0.46, -0.12]; against 96 futures +0.10% [-0.03, +0.23]
+  384 futures: corr of the price 0.734, another lock on 5.8%, lucky games +0.58% [+0.36, +0.80], average -0.20% [-0.40, +0.01]; against 96 futures +0.22% [+0.07, +0.38]

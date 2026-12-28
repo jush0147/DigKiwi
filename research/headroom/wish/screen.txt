@@ -1,0 +1,7 @@
+384 futures count as 255 [170, 326] in the price; share of its weight in the best {48: '31%', 96: '49%', 192: '73%'}
+  all 384                                    lucky games +0.58% [+0.36, +0.80]; against the first +0.00% [+0.00, +0.00]
+  first 96                                   lucky games +0.36% [+0.15, +0.57]; against the first -0.22% [-0.38, -0.07]
+  best 96 of 384, mean of the first 96       lucky games +0.34% [+0.12, +0.54]; against the first -0.24% [-0.36, -0.14]
+  best 48 of 384, mean of the first 48       lucky games +0.42% [+0.19, +0.64]; against the first -0.16% [-0.30, -0.03]
+  best 96 of 384, their own mean             lucky games +0.46% [+0.23, +0.68]; against the first -0.12% [-0.23, -0.02]
+  best 48 of 384, their own mean             lucky games +0.47% [+0.26, +0.67]; against the first -0.11% [-0.23, +0.01]
