@@ -316,6 +316,7 @@ pub struct Pilot {
     #[cfg(feature = "pivotal-audit")]
     pub(crate) alternative: Option<Vec<Input>>,
     funnel: bool,
+    funnel_linear: bool,
     selective_v2: bool,
     sel_spec: Option<selective::RolloutSpec>,
     sel_triggers: usize,
@@ -336,6 +337,7 @@ impl Pilot {
             #[cfg(feature = "pivotal-audit")]
             alternative: None,
             funnel: false,
+            funnel_linear: false,
             selective_v2: false,
             sel_spec: None,
             sel_triggers: 0,
@@ -348,6 +350,10 @@ impl Pilot {
     }
     pub(crate) fn set_funnel(&mut self, on: bool) {
         self.funnel = on;
+    }
+    pub(crate) fn set_funnel_linear(&mut self, on: bool) {
+        self.funnel = on;
+        self.funnel_linear = on;
     }
     pub(crate) fn set_selective_v2(&mut self, on: bool) {
         self.selective_v2 = on;
@@ -717,6 +723,8 @@ impl Pilot {
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
             let use_funnel = self.funnel && rem > 12;
+            let use_linear = self.funnel_linear && rem > 12;
+            let steps_after = horizon.saturating_sub(shared + 1);
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
@@ -726,7 +734,13 @@ impl Pilot {
                 layer.extend_from_slice(&prefix[..prefix.len().min(start_w)]);
                 let funnel_widths = [192usize, 128, 96, 64, 48];
                 for (step_idx, depth) in (shared + 1..=horizon).enumerate() {
-                    let cur_w = if use_funnel {
+                    let cur_w = if use_linear {
+                        if steps_after == 0 {
+                            48
+                        } else {
+                            192 - 144 * step_idx / steps_after
+                        }
+                    } else if use_funnel {
                         funnel_widths[step_idx.min(funnel_widths.len() - 1)]
                     } else {
                         width

@@ -369,6 +369,12 @@ impl Engine {
         }
     }
 
+    pub fn set_funnel_linear(&mut self, on: bool) {
+        if let Some(p) = &mut self.pilot {
+            p.set_funnel_linear(on)
+        }
+    }
+
     pub fn set_selective_v2(&mut self, on: bool) {
         if let Some(p) = &mut self.pilot {
             p.set_selective_v2(on)
