@@ -1,0 +1,6 @@
+3206 boards, 2422 with a choice; not measured: base 0, sel_v2 0
+sel_v2   against base     another lock on  202 boards ( 6.3%), saves +0.33% [+0.09, +0.56], a game -0.60 pieces [-1.03, -0.17]; better on 111, worse on 84
+time against base (median of the ratios): base +0.0%, sel_v2 +6.4%
+  said -1 to 0.05 rows dearer: 85 boards, saves +0.033 rows each (+-0.014)
+  said 0.05 to 0.1 rows dearer: 50 boards, saves +0.040 rows each (+-0.019)
+  said 0.1 to 0.3 rows dearer: 66 boards, saves +0.013 rows each (+-0.020)
