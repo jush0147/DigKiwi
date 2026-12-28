@@ -18,7 +18,8 @@ export function layout(mask){
   return {sizes,width}
 }
 
-export function graph(pos,model='keys'){
+export function graph(pos,model='keys',motion=null){
+  if(motion)assert.equal(model,'keys')
   const {h,q,mask}=pos
   assert(h.length===9&&q.length===5&&pos.hold&&mask)
   assert(['keys','gravity'].includes(model))
@@ -65,7 +66,7 @@ export function graph(pos,model='keys'){
           if(!open(a,g,f,y)){
             const wk=[g,x,p,f.r,f.x,y,...a].join('/')
             if(!walks.has(wk)){
-              walks.set(wk,distance(a,g,x,f,y,model==='gravity'))
+              walks.set(wk,motion?motion(a,g,x,f,y):distance(a,g,x,f,y,model==='gravity'))
               stats.bfs++
             }
             const n=walks.get(wk)
