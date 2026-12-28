@@ -187,3 +187,5 @@ export function solve(z,root,upper=false,only=ALL,delay=0,mode="pace") {
   for (const p of types) if (!(mask&bit(p))) delete witness[p]
   return {mask,witness,nodes,walks}
 }
+
+export {forms}
