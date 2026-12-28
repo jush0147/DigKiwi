@@ -227,12 +227,16 @@ pub struct Knobs {
     pub funnel: usize,
     /// The end of the game as the shipped V2 Wide 48 Net has searched it since #233: 48 futures and beams of 768 in the last twelve rows.
     pub light: bool,
+    /// Step twelve of study #212, while at least eighteen rows remain and Hold is taken: 96 futures in Neon's funnel (#246), and among the locks within a
+    /// row of its best the one that its own futures find cheapest in lucky games. The tilt, and for locks said less than 0.1, less than 0.4 and more rows
+    /// behind: the weights of the word, of one, of the mean of the futures and of their price.
+    pub soft: Option<(f64, [[f64; 4]; 3])>,
 }
 #[cfg(feature = "exit-study")]
 impl Default for Knobs {
     fn default() -> Self {
         let get = |name| std::env::var(name).ok().and_then(|x: String| x.parse::<usize>().ok());
-        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, narrow: (0, 0), funnel: 0, light: false }
+        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, narrow: (0, 0), funnel: 0, light: false, soft: None }
     }
 }
 
@@ -247,6 +251,40 @@ pub(crate) struct End {
     pub bag: u8,
     /// The garbage left in that future, from the lowest row up to the twentieth.
     pub holes: Vec<u64>,
+}
+
+/// `Knobs::soft` from its tilt and twelve numbers with commas between them.
+#[cfg(feature = "exit-study")]
+pub fn soft(tilt: &str, rule: &str) -> (f64, [[f64; 4]; 3]) {
+    let v: Vec<f64> = rule.split(',').map(|x| x.parse().unwrap()).collect();
+    assert_eq!(v.len(), 12);
+    (tilt.parse().unwrap(), std::array::from_fn(|c| std::array::from_fn(|i| v[4 * c + i])))
+}
+
+#[cfg(feature = "exit-study")]
+/// Which of the locks `order`, best first, is best in lucky games by the rule `soft`. `said` goes with `order`; `wishes` holds, for every future, the cost
+/// of every lock in thousandths of a row.
+fn lucky((tilt, rule): &(f64, [[f64; 4]; 3]), order: &[usize], said: &[f64], wishes: &[Vec<i32>]) -> usize {
+    let n = wishes.len() as f64;
+    // The mean of a lock's futures, and their price: -ln(mean of exp(-tilt * rows)) / tilt.
+    let of = |i: usize| {
+        let mean = wishes.iter().map(|w| w[i] as f64).sum::<f64>() / n / 1000.;
+        let grown = wishes.iter().map(|w| (-tilt * (w[i] as f64 / 1000. - mean)).exp()).sum::<f64>() / n;
+        (mean, mean - grown.ln() / tilt)
+    };
+    let (mut best, own) = ((0., 0), of(order[0]));
+    for (i, (&idx, x)) in order.iter().zip(said).enumerate().skip(1) {
+        let gap = x - said[0];
+        if gap > 1. {
+            break;
+        }
+        let (r, x) = (&rule[(gap >= 0.1) as usize + (gap >= 0.4) as usize], of(idx));
+        let price = r[0] * gap + r[1] + r[2] * (x.0 - own.0) + r[3] * (x.1 - own.1);
+        if price < best.0 {
+            best = (price, i)
+        }
+    }
+    best.1
 }
 
 /// The policy only sees a snapshot, a public context and the lock count.
@@ -488,11 +526,13 @@ impl Pilot {
         }
         #[cfg(feature = "exit-study")]
         let Knobs { even, salt, margin, .. } = self.knobs;
+        #[cfg(feature = "exit-study")]
+        let soft = self.knobs.soft.filter(|_| rem >= 18 && s.hold.is_some());
         #[cfg(not(feature = "exit-study"))]
         let margin = MARGIN;
         #[cfg(feature = "exit-study")]
         {
-            worlds *= self.knobs.worlds;
+            worlds *= if soft.is_some() { 8 } else { self.knobs.worlds };
             w *= self.knobs.beams;
             width *= self.knobs.beams;
             if rem > 12 {
@@ -588,6 +628,8 @@ impl Pilot {
         let mut samples = 0;
         let mut finishes = [0i64; 128];
         let mut has_success = false;
+        #[cfg(feature = "exit-study")]
+        let mut wishes: Vec<Vec<i32>> = vec![];
         let mut outcomes = Vec::with_capacity(worlds);
         if available.count_ones() > 1 && prefix[0].cost != GOAL {
             for i in 0..worlds {
@@ -630,12 +672,14 @@ impl Pilot {
                     x.1 = if m == 0 { 127 } else { m }
                 }
                 layer.clear();
+                #[cfg(feature = "exit-study")]
+                let width = if soft.is_some() { 192 } else { width };
                 layer.extend_from_slice(&prefix[..prefix.len().min(width)]);
                 #[cfg(feature = "exit-study")]
                 let funnel = if rem > 12 { self.knobs.funnel } else { 0 };
                 for depth in shared + 1..=horizon {
                     #[cfg(feature = "exit-study")]
-                    let width = if funnel == 0 { width } else { width - (width - funnel) * (depth - shared - 1) / (horizon - shared - 1).max(1) };
+                    let width = if soft.is_some() { [192, 128, 96, 64, 48][(depth - shared - 1).min(4)] } else if funnel == 0 { width } else { width - (width - funnel) * (depth - shared - 1) / (horizon - shared - 1).max(1) };
                     self.work.layer(
                         &self.flux,
                         &layer,
@@ -677,7 +721,7 @@ impl Pilot {
                 }
                 #[cfg(feature = "exit-study")]
                 if let (Some((net, bag)), true) = (&self.flux.exit, self.knobs.refine > 0 && layer[0].cost != GOAL) {
-                    layer.truncate(self.knobs.refine);
+                    layer.truncate(if soft.is_some() { 24 } else { self.knobs.refine });
                     if let Some(quick) = &self.flux.quick {
                         // Where every board that counts begins with the same locks, the order cannot change the vote.
                         if layer.iter().any(|x| x.roots != layer[0].roots) {
@@ -724,6 +768,15 @@ impl Pilot {
             #[cfg(feature = "exit-study")]
             let mut world = 0;
             for (top, moves) in outcomes {
+                #[cfg(feature = "exit-study")]
+                if soft.is_some() {
+                    // A lock that the search dropped in this future is at least this far behind there.
+                    let mut row = vec![top + margin; first.len()];
+                    for (cost, roots) in moves.iter().rev() {
+                        (0..first.len()).filter(|i| roots >> i & 1 != 0).for_each(|i| row[i] = *cost)
+                    }
+                    wishes.push(row)
+                }
                 // Approximate the value of an extra dig in a rare favorable
                 // continuation. Center before exponentiating. Never tilt votes
                 // across terminal and nonterminal scores.
@@ -788,6 +841,12 @@ impl Pilot {
         {
             self.ranked = order.iter().map(|x| first[x.1]).collect();
             self.said = order.iter().map(|x| -(x.0 .1 as f64) / (samples.max(1) as f64 * 1e5)).collect();
+            if let (Some(soft), false) = (soft, wishes.is_empty()) {
+                let i = lucky(&soft, &order.iter().map(|x| x.1).collect::<Vec<_>>(), &self.said, &wishes);
+                order[..=i].rotate_right(1);
+                self.ranked[..=i].rotate_right(1);
+                self.said[..=i].rotate_right(1)
+            }
         }
         #[cfg(feature = "slack-study")]
         if matches!(

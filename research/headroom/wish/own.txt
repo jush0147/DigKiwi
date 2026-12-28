@@ -1,0 +1,4 @@
+T 1.67: 6456 boards, the best own lock was not measured on 0; corr with the true lucky price: own word 0.69, mean 0.68, price 0.72
+  OWN  another lock than the shipped player on  1.8%: average +0.11% [+0.04, +0.19], lucky games +0.16% [+0.04, +0.28] = 1.22 times
+  SOFT another lock than the shipped player on  4.5%: average -0.30% [-0.46, -0.14], lucky games +0.44% [+0.25, +0.64] = 1.74 times
+  SOFT over OWN in lucky games +0.28% [+0.10, +0.47]

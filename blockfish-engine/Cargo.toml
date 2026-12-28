@@ -465,3 +465,7 @@ required-features = ["exit-study"]
 [[example]]
 name = "lucky_probe"
 required-features = ["exit-study"]
+
+[[example]]
+name = "soft_probe"
+required-features = ["exit-study"]

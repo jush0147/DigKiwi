@@ -374,6 +374,12 @@ impl Engine {
         }
     }
     #[cfg(feature = "exit-study")]
+    pub fn set_soft(&mut self, soft: (f64, [[f64; 4]; 3])) {
+        if let Some(p) = &mut self.pilot {
+            p.knobs.soft = Some(soft)
+        }
+    }
+    #[cfg(feature = "exit-study")]
     pub fn set_knobs(&mut self, knobs: crate::ai::kite::Knobs) {
         if let Some(p) = &mut self.pilot {
             p.knobs = knobs
