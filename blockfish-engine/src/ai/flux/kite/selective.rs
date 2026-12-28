@@ -37,6 +37,38 @@ pub const FROZEN_V2_SPEC: RolloutSpec = RolloutSpec {
     seed_salt: 0x4444_5555_6666_7777,
 };
 
+pub const MC24_2STEP_SPEC: RolloutSpec = RolloutSpec {
+    steps: 2,
+    worlds: 24,
+    inner_w: 64,
+    inner_worlds: 6,
+    inner_width: 28,
+    inner_h: 7,
+    inner_final: 8,
+    settle_w: 96,
+    settle_worlds: 4,
+    settle_width: 48,
+    settle_h: 9,
+    settle_final: 12,
+    seed_salt: 0x4444_5555_6666_7777,
+};
+
+pub const MC16_3STEP_SPEC: RolloutSpec = RolloutSpec {
+    steps: 3,
+    worlds: 16,
+    inner_w: 64,
+    inner_worlds: 6,
+    inner_width: 28,
+    inner_h: 7,
+    inner_final: 8,
+    settle_w: 96,
+    settle_worlds: 4,
+    settle_width: 48,
+    settle_h: 9,
+    settle_final: 12,
+    seed_salt: 0x4444_5555_6666_7777,
+};
+
 #[derive(Clone, Copy, Debug)]
 pub struct Top2Context {
     pub rem: usize,

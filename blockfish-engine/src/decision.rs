@@ -375,6 +375,12 @@ impl Engine {
         }
     }
 
+    pub fn set_sel_spec(&mut self, spec: crate::ai::kite::selective::RolloutSpec) {
+        if let Some(p) = &mut self.pilot {
+            p.set_sel_spec(spec)
+        }
+    }
+
     pub fn selective_stats(&self) -> (usize, usize) {
         self.pilot.as_ref().map_or((0, 0), |p| p.selective_stats())
     }

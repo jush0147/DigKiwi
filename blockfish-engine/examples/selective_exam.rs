@@ -24,7 +24,15 @@ fn main() {
                     e.set_funnel(true);
                     e.set_selective_v2(true);
                 }
-                _ => panic!("unknown variant: {n}"),
+                "mc24_2step" => {
+                    e.set_funnel(true);
+                    e.set_sel_spec(blockfish::ai::kite::selective::MC24_2STEP_SPEC);
+                }
+                "mc16_3step" => {
+                    e.set_funnel(true);
+                    e.set_sel_spec(blockfish::ai::kite::selective::MC16_3STEP_SPEC);
+                }
+                _ => panic!("unknown variant: {}", n),
             }
             e
         })
