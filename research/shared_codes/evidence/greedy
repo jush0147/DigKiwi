@@ -1,0 +1,16 @@
+R 330 greedy clique 4 opt 4 graph 4 valid False
+R 377 greedy clique 6 opt 7 graph 7 valid True
+R 741 greedy clique 3 opt 3 graph 3 valid False
+R 1016 greedy clique 3 opt 3 graph 3 valid False
+R 1198 greedy clique 4 opt 4 graph 4 valid False
+R 1243 greedy clique 4 opt 5 graph 5 valid True
+R 1482 greedy clique 5 opt 5 graph 5 valid False
+R 1502 greedy clique 4 opt 4 graph 4 valid False
+R 1662 greedy clique 6 opt 6 graph 6 valid False
+R 1672 greedy clique 1 opt 2 graph 1 valid False
+R 1740 greedy clique 6 opt 6 graph 6 valid False
+R 1769 greedy clique 4 opt 4 graph 4 valid False
+R 1794 greedy clique 3 opt 4 graph 3 valid False
+R 1839 greedy clique 7 opt 7 graph 7 valid False
+clique gap, graph gap, valid [((-1, -1, False), 2), ((-1, 0, True), 2), ((0, 0, False), 10), ((0, 0, True), 220)]
+full constraints 234 greedy matched all known optima

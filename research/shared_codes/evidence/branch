@@ -1,0 +1,30 @@
+all successful old routes OT 38 [13, 41]
+all successful old routes OT 39 [13, 41]
+all successful old routes OZ 38 [13, 41]
+all successful old routes OZ 39 []
+all successful old routes TO 38 [13, 24, 41]
+all successful old routes TO 39 [13, 24, 41]
+all successful old routes TZ 38 [13, 24, 41]
+all successful old routes TZ 39 [13, 24, 41]
+all successful old routes ZO 38 [13, 24, 41]
+all successful old routes ZO 39 [24]
+all successful old routes ZT 38 [13, 24, 41]
+all successful old routes ZT 39 [13, 24, 41]
+route 13 zero-clear at 4 from garbage 6 to 9
+route 41 zero-clear at 5 from garbage 5 to 9
+early oracle count 10 weighted 16
+late oracle count 8 weighted 12
+old routes 165 best fixed count 10 weighted 16
+route 13 [6, 4] route 24 [4, 4]
+OT.38.13 DDDZDDDD rr>! Hrrrr>! <! rr<! Hrrr>! ll<! Hl<! rrrr>!
+OT.39.13 DDDZDDDD rr>! Hrrrr>! <! rr<! Hrrr>! ll<! Hl<! rrrr<r!
+OZ.38.13 DDDZDDDD rr>! Hrrrr>! <! rr<! Hrrr>! ll<! Hl<! rrrr>!
+TO.38.13 DDDZDDDD rr>! Hrrrr>! <! rr<! Hrrr>! ll<! Hl<! Hrrrr>!
+TO.39.13 DDDZDDDD rr>! Hrrrr>! <! rr<! Hrrr>! ll<! Hl<! Hrrrr<r!
+TZ.38.13 DDDZDDDD rr>! Hrrrr>! <! rr<! Hrrr>! ll<! Hl<! Hrrrr>!
+TZ.39.13 DDDZDDDD rr>! Hrrrr>! <! rr<! Hrrr>! ll<! Hl<! Hrrrr<r!
+ZO.38.24 DDDDDDCD rr>! Hrrrr>! <! rrr2! Hll<! Hl<! r>! Hrrr>!
+ZO.39.24 DDDDDDCD rr>! Hrrrr>! <! rrr2! Hll<! Hl<! r>! Hrrrr>!
+ZT.38.24 DDDDDDCD rr>! Hrrrr>! <! rrr2! Hll<! Hl<! r>! Hrrr>!
+ZT.39.24 DDDDDDCD rr>! Hrrrr>! <! rrr2! Hll<! Hl<! r>! Hrrrr>!
+weighted 17 / 18, replays 11 locks 1210

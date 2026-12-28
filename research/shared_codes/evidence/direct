@@ -1,0 +1,16 @@
+R 1502 [['prep_timing', 53, 37], '803', [575], 'ZJSILIJ', 'LOSTZ', 79]
+step 1 front 1 new queries 2
+step 2 front 51 new queries 57
+step 3 front 129 new queries 62
+step 4 front 95 new queries 172
+step 5 front 1090 new queries 2341
+step 6 front 11122 new queries 16615
+identical routes 173 route / pair / mode 2438
+R 1672 [['prep_timing', 74, 117], '042', [1022, 896, 384], 'LISITOJ', 'LZ', 36]
+step 1 front 1 new queries 2
+step 2 front 51 new queries 33
+step 3 front 81 new queries 113
+step 4 front 235 new queries 495
+step 5 front 3451 new queries 1361
+step 6 front 6182 new queries 878
+identical routes 112 route / pair / mode 687

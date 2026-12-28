@@ -1,0 +1,38 @@
+R 1502 routes 173 words [12, 25, 27, 28, 29]
+omit 12 route 123 keys rrr2! Hlll<! rrr! 2!
+omit 25 route 28 keys rrr2! r>! lll<l! H<!
+omit 27 route 11 keys rr>! rrr>v>2v>! lll<l! H<!
+omit 28 route 49 keys rrr2! rrr>! lll<l! H<!
+omit 29 route 61 keys rrr2! rrrr>! lll<l! H<!
+1502.12.123.25 DDZDDD rrr2! Hlll<! rrr! 2! ll<! r>!
+1502.12.123.27 DDZDDD rrr2! Hlll<! rrr! 2! ll<! rrr>!
+1502.12.123.28 DDZDDD rrr2! Hlll<! rrr! 2! ll<! rrrr>!
+1502.12.123.29 DDZDDD rrr2! Hlll<! rrr! 2! ll<! rrrr2!
+1502.25.28.12 DZDDDD rrr2! r>! lll<l! H<! lll<! ll>!
+1502.25.28.27 DZDDDD rrr2! r>! lll<l! H<! ll<! rrr>!
+1502.25.28.28 DZDDDD rrr2! r>! lll<l! H<! ll<! rrrr>!
+1502.25.28.29 DZDDDD rrr2! r>! lll<l! H<! ll<! rrrr2!
+1502.27.11.12 ZDDDDD rr>! rrr>v>2v>! lll<l! H<! lll<! ll>!
+1502.27.11.25 ZDDDDD rr>! rrr>v>2v>! lll<l! H<! Hll<! H>!
+1502.27.11.28 ZDDDDD rr>! rrr>v>2v>! lll<l! H<! ll<! rrrr>!
+1502.27.11.29 ZDDDDD rr>! rrr>v>2v>! lll<l! H<! ll<! Hrrrr<r!
+1502.28.49.12 DZDDDD rrr2! rrr>! lll<l! H<! lll<! ll>!
+1502.28.49.25 DZDDDD rrr2! rrr>! lll<l! H<! ll<! r>!
+1502.28.49.27 DZDDDD rrr2! rrr>! lll<l! H<! ll<! r>v>!
+1502.28.49.29 DZDDDD rrr2! rrr>! lll<l! H<! Hll<! Hv<<>!
+1502.29.61.12 DZDDDD rrr2! rrrr>! lll<l! H<! lll<! ll>!
+1502.29.61.25 DZDDDD rrr2! rrrr>! lll<l! H<! ll<! r>!
+1502.29.61.27 DZDDDD rrr2! rrrr>! lll<l! H<! ll<! rr2!
+1502.29.61.28 DZDDDD rrr2! rrrr>! lll<l! H<! ll<! rrvr2!
+replays 20 locks 860
+R 1672 routes 112 words [12, 46, 91]
+omit 12 route 29 keys lll<l! <! Hr>! ll<!
+omit 46 route 2 keys lll<l! rr>! H2vr! ll2!
+omit 91 route 22 keys lll<l! rrrr>! Hr2! ll2!
+1672.12.29.46 DDZDDD lll<l! <! Hr>! ll<! H<! rr>!
+1672.12.29.91 DDZDDD lll<l! <! Hr>! ll<! Hv>>>! lll>!
+1672.46.2.12 DZDDDD lll<l! rr>! H2vr! ll2! Hlll<! ll>!
+1672.46.2.91 DZDDDD lll<l! rr>! H2vr! ll2! Hrrr>r! lll>!
+1672.91.22.12 DZDDDD lll<l! rrrr>! Hr2! ll2! Hlll<! ll>!
+1672.91.22.46 DZDDDD lll<l! rrrr>! Hr2! ll2! H<! rr>!
+replays 6 locks 738

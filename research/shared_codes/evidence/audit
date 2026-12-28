@@ -1,0 +1,5 @@
+joint 12 tables 13 step -1
+joint 16 tables 9 step 50
+y selectors 23
+counts [('distinct cells', 68295), ('joint', 468), ('roots', 1842), ('y', 4715)]
+prefix 68 only y=1 and 7 may merge
