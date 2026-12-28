@@ -1,0 +1,4 @@
+Net: mean 114 ms, half within 112, 95% within 148, longest 177
+free: mean 144 ms, half within 145, 95% within 172, longest 196
+Luck: mean 1261 ms, half within 1036, 95% within 2955, longest 3236
+Trial: mean 152 ms, half within 164, 95% within 277, longest 327
