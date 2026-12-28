@@ -19,7 +19,7 @@ export const player = (strategy) =>
     ? [
         '--strategy', 'wide_v2', '--samples', '4', '--threads', String(threads),
         ...(strategy === 'wide_v2_48' ? [] : ['--leaf']),
-        ...(strategy === 'wide_v2_48_trial' ? ['--trial'] : []),
+        ...(strategy === 'wide_v2_48_trial' ? ['--trial-wide'] : []),
         ...(strategy === 'wide_v2_48_luck' ? ['--patience', '177:2500'] : []),
       ]
     : ['--strategy', strategy]

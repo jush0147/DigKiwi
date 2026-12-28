@@ -10,6 +10,8 @@ pub struct Options {
     pub leaf: bool,
     /// Narrow the search with depth and try the two best locks out where they are close, as measured in #284.
     pub trial: bool,
+    /// The same trials without narrowing the search.
+    pub trial_wide: bool,
     /// Think longer while the count expected in the end is at most the first number, for about so many milliseconds a lock.
     pub patience: Option<(u16, u64)>,
     pub bound: Option<Bound>,
@@ -27,6 +29,7 @@ impl Default for Options {
             threads: 1,
             leaf: false,
             trial: false,
+            trial_wide: false,
             patience: None,
             bound: None,
             seed: None,
@@ -45,7 +48,7 @@ pub fn engine(opt: &Options) -> std::io::Result<Engine> {
         engine.learn()
     }
     engine.set_funnel(opt.trial);
-    engine.set_selective_v2(opt.trial);
+    engine.set_selective_v2(opt.trial || opt.trial_wide);
     #[cfg(feature = "convert-study")]
     if let Some((line, ms)) = opt.patience {
         let target = opt.bound.map_or(165, |b| b.target);
@@ -75,6 +78,7 @@ impl Options {
                 }
                 "--leaf" => opt.leaf = true,
                 "--trial" => opt.trial = true,
+                "--trial-wide" => opt.trial_wide = true,
                 "--patience" => {
                     opt.patience = args
                         .next()
@@ -126,7 +130,7 @@ impl Options {
                     } else {
                         ""
                     };
-                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--leaf] [--trial | --patience PIECES:MILLISECONDS]", usage, extra);
+                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--leaf] [--trial | --trial-wide | --patience PIECES:MILLISECONDS]", usage, extra);
                     std::process::exit(0);
                 }
                 _ => return Err("unknown option, see --help"),
@@ -135,7 +139,7 @@ impl Options {
         if opt.patience.is_some() && !(cfg!(feature = "convert-study") && opt.leaf && opt.strategy == "wide_v2".parse()?) {
             return Err("patience is for wide_v2 with --leaf");
         }
-        if opt.trial && !(opt.leaf && opt.patience.is_none()) {
+        if (opt.trial || opt.trial_wide) && !(opt.leaf && opt.patience.is_none() && !(opt.trial && opt.trial_wide)) {
             return Err("trial needs --leaf and goes without patience");
         }
         Ok(opt)
