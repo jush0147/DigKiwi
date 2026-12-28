@@ -1,0 +1,7 @@
+6456 boards of 56 games, 4646 with a choice
+base      another lock than the shipped player on 0.4% (not measured 0); average +0.05% [-0.00, +0.10]; 1.67 +0.03% [-0.06, +0.12]; 1.35 +0.03% [-0.05, +0.12]
+sel_v2    another lock than the shipped player on 5.3% (not measured 0); average +0.20% [+0.04, +0.35]; 1.67 +0.28% [+0.05, +0.51]; 1.35 +0.26% [+0.06, +0.47]
+sel_wide  another lock than the shipped player on 5.8% (not measured 1); average +0.19% [+0.03, +0.34]; 1.67 +0.22% [-0.01, +0.45]; 1.35 +0.21% [+0.01, +0.42]
+sel_v2 minus base: average +0.15% [+0.00, +0.30]; 1.67 +0.25% [+0.03, +0.47]; 1.35 +0.23% [+0.04, +0.43]
+sel_v2 minus sel_wide: average +0.01% [-0.05, +0.06]; 1.67 +0.06% [-0.04, +0.16]; 1.35 +0.05% [-0.04, +0.14]
+sel_wide minus base: average +0.14% [-0.02, +0.30]; 1.67 +0.19% [-0.04, +0.42]; 1.35 +0.18% [-0.02, +0.38]
