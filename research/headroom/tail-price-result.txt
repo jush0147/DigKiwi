@@ -1,0 +1,5 @@
+56 groups of 56; at the line on average lock 41, 26 rows dug; plain: 35.8 hours of a job, 0.64 s a lock, another lock on 0.0%, 3.0 copies at the line count, noise 100; price:48:6:150:0.00001:18: 49.5 hours of a job, 2.68 s a lock, another lock on 7.3%, 1.9 copies at the line count, noise 9714
+  <= 156: plain 9.83e-09 (+-11%, 56 groups); price 1.81e-08 (+-16%, 55 groups); price against plain 1.84 times [1.32, 2.43]
+  <= 155: plain 3.03e-09 (+-11%, 53 groups); price 4.66e-09 (+-17%, 43 groups); price against plain 1.54 times [1.00, 2.22]
+  <= 154: plain 1.03e-09 (+-17%, 48 groups); price 8.60e-10 (+-30%, 20 groups); price against plain 0.84 times [0.42, 1.44]
+  <= 153: plain 3.32e-10 (+-22%, 31 groups); price 3.14e-10 (+-34%, 11 groups); price against plain 0.94 times [0.41, 1.67]

@@ -1,0 +1,3 @@
+56 groups; 1.84 times; first half 1.94, second half 1.74; one group left out 1.74 to 2.01; without the three best groups of the new player 1.55; ahead in 36 groups
+redrawn below 1: 0.05%; interval from redrawn t values [1.28, 2.48]; largest share of one group 12% (new), 8% (plain)
+one in 102 million games plain, one in 55 million with the new player from the line on
