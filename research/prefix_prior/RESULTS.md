@@ -69,4 +69,22 @@ python3 research/prefix_prior/analyze.py
 cargo build --release --manifest-path blockfish-engine/Cargo.toml \
   --features "convert-study block-stacker" --example prefix_prior_bench
 ./target/release/examples/prefix_prior_bench --verify --mode blind --n 96 --variants base,p40_net
+
+# Reproduce independent N=96 confirmation & pooled N=192 statistics
+python3 research/prefix_prior/analyze_confirm.py
 ```
+
+---
+
+## 6. Pre-Registered Independent Confirmation (`N = 96`, Plan `dbd9234`) & Pooled `N = 192`
+
+Following [`CONFIRM_PLAN.md`](CONFIRM_PLAN.md) (`dbd9234`, committed before drawing seeds), we ran `N = 96` fresh OS-random pairs (`confirm_96_all.csv`, all retained, `0` topouts, `0` `>250ms`, `--verify` passed):
+
+| Dataset | `base` Mean (`min`, `≤175`, `≤170`) | `p40_net` Mean (`min`, `≤175`, `≤170`) | `ms/lock` (`base` → `p40_net`) | Paired Diff | 95% Bootstrap CI | Perm `p` | W / T / L |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Independent `N = 96`** | 183.000 (`173`, 5, 0) | 182.969 (`169`, 5, 1) | 52.47 → **50.69 (−3.4%)** | **−0.031 ± 0.489** | `[−0.96, +0.94]` | 0.9664 | 45 / 17 / 34 |
+| Initial #283 `N = 96` | 183.615 (`174`, 3, 0) | 182.594 (`169`, 6, 1) | 52.98 → **50.98 (−3.8%)** | −1.021 ± 0.552 | `[−2.08, +0.07]` | 0.0695 | 42 / 18 / 36 |
+| **Pooled `N = 192`** | 183.307 (`173`, 8, 0) | 182.781 (`169`, 11, 2) | 52.72 → **50.84 (−3.6%)** | **−0.526 ± 0.369** | `[−1.24, +0.21]` | 0.1661 | 87 / 35 / 70 |
+
+- **Pre-registered verdict**: **Neutral / unconfirmed**. Independent `N = 96` regressed to `−0.031 ± 0.489` (`p = 0.97`, though `45W/34L`), and pooled `N = 192` is `−0.526 ± 0.369` (`95% CI [−1.24, +0.21]`, `p = 0.166`). `p40_net` is safe and slightly faster (`−3.6%`), with a small possible `~0.2–0.5`-piece edge, but does **not** clear confirmation at `N = 192`.
+
