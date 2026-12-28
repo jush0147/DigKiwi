@@ -1,0 +1,7 @@
+56 parts, 6048 openings, 6048 finished by all three (0 unreadable lines); not finished: net 0, sel 0, wide 0
+wide minus net (MAIN, 97.5%): -0.188 pieces [-0.356, -0.021]; good games 1.033 times [0.969, 1.100]; fewer 2874, equal 541, more 2633
+sel minus wide (the clue, 95%): +0.039 pieces [-0.070, +0.147]; good games 0.963 times [0.929, 0.996]; fewer 1896, equal 2246, more 1906
+sel minus net (described, 95%): -0.150 pieces [-0.295, -0.005]; good games 0.995 times [0.941, 1.052]; fewer 2821, equal 549, more 2678
+  net   mean 183.054, spread 4.76, least 164; <=180: 1764, <=175: 351, <=170: 32, <=166: 1, <=165: 1
+  sel   mean 182.904, spread 4.67, least 165; <=180: 1876, <=175: 351, <=170: 23, <=166: 2, <=165: 1
+  wide  mean 182.866, spread 4.73, least 165; <=180: 1885, <=175: 358, <=170: 27, <=166: 2, <=165: 1

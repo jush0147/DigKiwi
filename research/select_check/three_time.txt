@@ -1,0 +1,6 @@
+Net: mean 127 ms, half within 128, 95% within 152, longest 178
+Trial: mean 174 ms, half within 216, 95% within 300, longest 326
+Trial wide: mean 229 ms, half within 263, 95% within 368, longest 382
+Net: mean 117 ms, half within 116, 95% within 156, longest 195
+Trial: mean 164 ms, half within 184, 95% within 293, longest 315
+Trial wide: mean 215 ms, half within 237, 95% within 350, longest 381

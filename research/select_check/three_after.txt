@@ -1,0 +1,6 @@
+3024 old openings, 6048 new
+sel_v2 minus net, both samples, 9072 openings: -0.164 [-0.282, -0.045] pieces; good games (0.25 a piece) 1.003 [+0.959, +1.047], good games (0.5 a piece) 0.905 [+0.700, +1.144]
+sel_wide minus net, 6048 openings: -0.188 [-0.331, -0.041] pieces; good games (0.25 a piece) 1.033 [+0.977, +1.091], good games (0.5 a piece) 1.005 [+0.714, +1.376]
+sel_v2 against sel_wide, 6048 openings: +0.039 [-0.074, +0.146] pieces; good games (0.25 a piece) 0.963 [+0.930, +0.997], good games (0.5 a piece) 0.854 [+0.748, +0.962]
+sel_wide minus net, one half, 3024 openings: -0.306 [-0.516, -0.098] pieces; good games (0.25 a piece) 1.074 [+0.991, +1.167], good games (0.5 a piece) 1.038 [+0.609, +1.692]
+sel_wide minus net, other half, 3024 openings: -0.070 [-0.271, +0.135] pieces; good games (0.25 a piece) 0.993 [+0.919, +1.074], good games (0.5 a piece) 0.967 [+0.680, +1.366]
