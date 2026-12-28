@@ -1,0 +1,8 @@
+T 1.67: 6456 boards; the trials themselves promise 0.99%
+  a new part of 0.0208 rows, known perfectly: +0.17% more; known half (r = 0.5): +0.06%
+  a new part of 0.0376 rows, known perfectly: +0.42% more; known half (r = 0.5): +0.15%
+  a new part of 0.049 rows, known perfectly: +0.63% more; known half (r = 0.5): +0.22%
+T 1.35: 6456 boards; the trials themselves promise 0.97%
+  a new part of 0.0182 rows, known perfectly: +0.14% more; known half (r = 0.5): +0.05%
+  a new part of 0.031 rows, known perfectly: +0.31% more; known half (r = 0.5): +0.11%
+  a new part of 0.0397 rows, known perfectly: +0.45% more; known half (r = 0.5): +0.16%
