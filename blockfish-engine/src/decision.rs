@@ -371,8 +371,8 @@ impl Engine {
     }
 
     /// Thinks longer about a lock while the game is expected to end within `line` locks, for at most about `limit` more, and then
-    /// prefers what may still reach `target` over what is best on average (study #285). Call it after `learn`, without which it
-    /// does nothing. Threads change the time only, unless the limit is reached.
+    /// prefers what may still reach `target` over what is best on average (study #285). With a limit of zero it takes that preference
+    /// from the futures of the search itself, at no extra time (study #281). Call it after `learn`, without which it does nothing. Threads change the time only, unless the limit is reached.
     #[cfg(feature = "convert-study")]
     pub fn patience(&mut self, line: u16, target: u16, threads: usize, limit: std::time::Duration) {
         self.patient = self.pilot.as_ref().and_then(|p| crate::ai::patient::Patient::new(p, line, target, threads, limit))
@@ -454,6 +454,10 @@ impl Engine {
             remaining_garbage: Some(obs.remaining),
             next_bag_mask: Some(mask),
         };
+        #[cfg(feature = "convert-study")]
+        if let (Some(patient), Some(pilot)) = (&mut self.patient, &mut self.pilot) {
+            pilot.soft = patient.free(obs)
+        }
         let result = match &mut self.pilot {
             Some(pilot) => pilot
                 .decide(&mut self.ai, &s, ctx, obs.locked as usize)

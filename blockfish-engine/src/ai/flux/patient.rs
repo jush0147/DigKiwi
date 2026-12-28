@@ -3,7 +3,7 @@
 //! games is played: -ln(mean of exp(-tilt * rows)) / tilt, where the plain mean would be best for the average game.
 //! It reads what a player may see and nothing else. A game counts as promising while the count expected in the end is low enough.
 use super::{
-    kite::Pilot,
+    kite::{Pilot, Soft},
     leaf::Leaf,
     net::{Board, Net, Room},
     *,
@@ -52,6 +52,10 @@ const NEAR: (f64, Prior) = (1.35, [
     [0.8900, -0.0584, 0.8661, -0.0494, 0.8382, -0.0457, 0.0187, 0.0229, 0.0261, 0.0282, 0.0235, 0.3199, 0.4748, 0.0879],
     [1.0842, -0.1697, 1.0856, -0.1551, 1.0928, -0.1782, 0.0384, 0.0444, 0.0453, 0.0573, 0.0452, 0.3844, 0.5640, 0.1039],
 ]);
+
+/// The same two tilts for the choice that costs no time: see `kite::Soft`. From step twelve of study #212.
+const FREE_FAR: Soft = (1.67, [[0.2365, 0.0087, -0.5559, 0.6160], [0.6590, -0.0235, -0.6578, 0.7535], [0.6964, -0.0349, -0.7789, 0.8692]]);
+const FREE_NEAR: Soft = (1.35, [[0.2266, 0.0073, -0.5676, 0.6649], [0.6624, -0.0230, -0.7721, 0.8546], [0.6901, -0.0343, -0.8985, 0.9898]]);
 
 #[derive(Clone, Copy, Default)]
 struct Pos {
@@ -502,18 +506,30 @@ impl Patient {
         let prior = if target <= 160 { &FAR } else { &NEAR };
         Some(Self { seats: (0..threads.max(1)).map(|_| seat()).collect(), prior, line: line as f64, limit })
     }
-    /// A better first lock than the player's own, whose `ranked` locks these are.
-    pub fn other(&mut self, o: &Observation, ranked: &[(Move, f64)]) -> Option<Move> {
-        let start = Instant::now();
-        if o.remaining < UNTIL {
+    /// The game is expected to end within the line.
+    fn promising(&mut self, o: &Observation, race: &Race) -> bool {
+        let cost = self.seats[0].eye.plan(race, 0.525, 32, 32).unwrap_or(LOST) as f64;
+        o.locked as f64 + MORE[0] + MORE[1] * o.remaining as f64 + MORE[2] * cost <= self.line
+    }
+    /// With no time to play locks on, the rule by which the player's own search may prefer what luck can still save, in a promising game.
+    pub fn free(&mut self, o: &Observation) -> Option<Soft> {
+        if !self.limit.is_zero() || o.remaining < UNTIL {
             return None;
         }
         let race = Race::read(o)?;
-        let eye = &mut self.seats[0].eye;
-        let cost = eye.plan(&race, 0.525, 32, 32).unwrap_or(LOST) as f64;
-        if o.locked as f64 + MORE[0] + MORE[1] * o.remaining as f64 + MORE[2] * cost > self.line {
+        self.promising(o, &race).then_some(if self.prior.0 == FAR.0 { FREE_FAR } else { FREE_NEAR })
+    }
+    /// A better first lock than the player's own, whose `ranked` locks these are.
+    pub fn other(&mut self, o: &Observation, ranked: &[(Move, f64)]) -> Option<Move> {
+        let start = Instant::now();
+        if self.limit.is_zero() || o.remaining < UNTIL {
             return None;
         }
+        let race = Race::read(o)?;
+        if !self.promising(o, &race) {
+            return None;
+        }
+        let eye = &mut self.seats[0].eye;
         let best = ranked.first()?.1;
         let mut tried: Vec<(Lock, f64)> = vec![];
         for &(m, v) in ranked.iter().take_while(|x| x.1 <= best + 1.) {
@@ -668,6 +684,16 @@ mod tests {
         assert!(other(100, &o).is_none());
         assert!(other(u16::MAX, &Observation { remaining: UNTIL - 1, ..o.clone() }).is_none());
         assert!(other(u16::MAX, &Observation { hold: None, ..o }).is_none());
+    }
+    #[test]
+    fn the_free_choice_is_for_promising_games_and_no_time() {
+        let (o, player) = (board(), player());
+        let free = |line, target, ms, o: &Observation| Patient::new(&player, line, target, 1, Duration::from_millis(ms)).unwrap().free(o).map(|x| x.0);
+        assert_eq!(free(u16::MAX, 165, 0, &o), Some(1.35));
+        assert_eq!(free(u16::MAX, 156, 0, &o), Some(1.67));
+        assert_eq!(free(u16::MAX, 165, 1, &o), None);
+        assert_eq!(free(100, 165, 0, &o), None);
+        assert_eq!(free(u16::MAX, 165, 0, &Observation { remaining: UNTIL - 1, ..o }), None);
     }
     #[test]
     fn a_player_without_the_learned_scores_has_no_patience() {
