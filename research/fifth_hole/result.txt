@@ -1,0 +1,14 @@
+fifth hole 0: likes O turned 0 at 8, 22 of 30 (best 22); second O turned 0 at 7, 0.113 rows dearer
+fifth hole 1: likes O turned 0 at 8, 30 of 30 (best 30); second L turned 2 at 5, 0.098 rows dearer
+fifth hole 3: likes O turned 0 at 8, 30 of 30 (best 30); second O turned 0 at 7, 0.534 rows dearer
+fifth hole 4: likes O turned 0 at 8, 30 of 30 (best 30); second L turned 2 at 5, 0.293 rows dearer
+fifth hole 5: likes O turned 0 at 8, 30 of 30 (best 30); second O turned 0 at 7, 0.391 rows dearer
+fifth hole 6: likes O turned 0 at 8, 30 of 30 (best 30); second L turned 2 at 5, 0.252 rows dearer
+fifth hole 7: likes O turned 0 at 8, 30 of 30 (best 30); second L turned 2 at 5, 0.221 rows dearer
+fifth hole 8: likes O turned 0 at 5, 30 of 30 (best 30); second L turned 2 at 5, 0.140 rows dearer
+fifth hole 9: likes O turned 0 at 5, 30 of 30 (best 30); second L turned 2 at 5, 0.081 rows dearer
+board 29: 262 of 270, best possible 262, best single lock 240
+sweep: 48 decisions, 336 comparisons with different scores (228 even): the player sides with the higher score in 80.4% [73.7%, 86.6%] (decisions redrawn)
+all against nothing: 117 of 130; pairs whose order flips with the hole: preference moves the right way in 43 of 44
+score of the lock it likes best: 4657 of 5132
+where it sides against the score it is by 0.658 rows on average; where with it, 1.340
