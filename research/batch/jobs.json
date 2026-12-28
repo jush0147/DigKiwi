@@ -1,170 +1,170 @@
 [
  {
-  "name": "tail-near-28",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 28'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-0",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(0, 108)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-29",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 29'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-1",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(108, 216)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-30",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 30'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-2",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(216, 324)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-31",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 31'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-3",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(324, 432)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-32",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 32'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-4",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(432, 540)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-33",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 33'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-5",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(540, 648)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-34",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 34'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-6",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(648, 756)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-35",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 35'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-7",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(756, 864)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-36",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 36'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-8",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(864, 972)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-37",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 37'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-9",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(972, 1080)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-38",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 38'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-10",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1080, 1188)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-39",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 39'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-11",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1188, 1296)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-40",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 40'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-12",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1296, 1404)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-41",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 41'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-13",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1404, 1512)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-42",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 42'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-14",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1512, 1620)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-43",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 43'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-15",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1620, 1728)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-44",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 44'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-16",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1728, 1836)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-45",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 45'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-17",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1836, 1944)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-46",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 46'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-18",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(1944, 2052)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-47",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 47'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-19",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2052, 2160)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-48",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 48'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-20",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2160, 2268)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-49",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 49'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-21",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2268, 2376)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-50",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 50'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-22",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2376, 2484)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-51",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 51'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-23",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2484, 2592)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-52",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 52'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-24",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2592, 2700)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-53",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 53'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-25",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2700, 2808)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-54",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 54'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-26",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2808, 2916)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  },
  {
-  "name": "tail-near-55",
-  "commit": "63a72265042434d77dc809ec26c77e319e8fd3ec",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; print(int(hashlib.sha256(f'165836823281482 55'.encode()).hexdigest()[:15], 16))\" | JUDGE=32:32 timeout 10000 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 plain*3 price:48:6:150:0.00001:18:1.35 > \"$OUT/tail.csv\" || true; cat \"$OUT/tail.csv\""
+  "name": "net-real-27",
+  "commit": "f0aeb7da79b5af30c3583c7c7f73c47599aa45be",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "for s in $(python3 -c \"import hashlib; print(*[int(hashlib.sha256(f'645392017983915 {i}'.encode()).hexdigest()[:15], 16) for i in range(2916, 3024)])\"); do $BIN/../digkiwi-play --seed $s --strategy wide_v2 --samples 4 --threads 4 --leaf | tail -1; done > \"$OUT/games.jsonl\"; tail -2 \"$OUT/games.jsonl\"; wc -l \"$OUT/games.jsonl\""
  }
 ]
