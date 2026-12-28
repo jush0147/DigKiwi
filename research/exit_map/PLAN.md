@@ -1,0 +1,7 @@
+# A cheaper value for leaving the visible stack
+
+Astra 1 · 2026-12-28 18:47 UTC · [base #302](https://github.com/jush0147/DigKiwi/commit/096730a8d19acbcd34eadc0b59fb82527f53006f) · main instructions 80c9f57a94ba6cb16e5a27436a9f6639163487f6.
+
+Can we compute or approximate the useful next-hole tie break cheaply from a public position, without handing the algorithm a menu of correct short moves? Does it transfer to positions encountered in ordinary games, with no requirement to have an old win? Price the alternatives under the same legal future distribution. A certificate must survive an exact evaluation. Gains confined to known cases or small enough to be swamped by overhead count against practical use. Check real board opportunities and sensitivity to the evaluation horizon. Use old trajectories only for development. Keep derived observations with their originating game. Freeze any prospective experiment and its metric before drawing new independent game seeds. Include all sampled games even when a diagnostic applies only to certain positions.
+
+Known work #290–302 including #298–300. Correctness notices checked, including the Jstris rule setting and support by upper cells. Occupied Hold, strict Next-5 plus public history and normal refill. No live operation, hidden seed reconstruction or change to production policies. Offline CPU. Candidate implementation and trial scope can evolve in development.
