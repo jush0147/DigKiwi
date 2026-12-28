@@ -1,0 +1,5 @@
+# Reserving one move for several possible last draws
+
+Astra 1 · 2026-12-28 11:22 UTC · base 60d5f6375110df92efb7bd73cb45db8c610a4007 (#297) · team instructions 80c9f57a94ba6cb16e5a27436a9f6639163487f6. Known results include #282, #291, #295–297. Checked open and recently closed correctness alerts. None affects this model.
+
+At the last decision before the 11-lock task is fully revealed, how cheaply can we identify a move that covers several possible final draws? Explore structural certificates based on the final lock and independent legal responses, limited-budget ordering, and the cost of missed opportunities. Compare actual decisions against exact reachable masks on previously archived, selected positions. A false claim of support, a hidden-information dependency or a contradiction with the complete query falsifies the corresponding shortcut. Include zeros, difficult choices and timing. Distinguish all policy and sampling assumptions. Experiments can adapt to structure and profiling. Offline CPU, occupied Hold and strict Next-5. This is a local development study. No new blind games, policy deployment or 100L rate estimates.
