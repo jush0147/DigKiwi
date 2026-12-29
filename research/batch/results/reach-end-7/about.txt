@@ -1,0 +1,7 @@
+commit f9f1252e2f7c46542c349519270f42196583b316
+build cargo build --locked --release -p blockfish --features "convert-study split-study" --example reach
+run mkdir -p t; seq 280 319 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > "$OUT/reach.csv"; wc -l "$OUT/reach.csv"
+seconds 9600
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
