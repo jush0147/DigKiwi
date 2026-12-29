@@ -1,0 +1,60 @@
+total 17496 28409856
+T7 2
+vertex 8316 12807936 first 2 ('S', True, (537, 8), 3, 'L')
+switch 544/949
+vertex 7776 13460736 first 10 ('L', True, (625,), 3, 'S')
+uniform [3888, 0, 8316, 0, 0, 6102, 0, 324, 3132, 7128, 7776]
+rounded [6619392, 0, 12807936, 0, 0, 10653696, 0, 554880, 4275840, 10301184, 13460736]
+fixed ('262/237', 6841344, 6188544)
+restricted 9 13460736
+restricted 11 13460736
+restricted 12 13460736
+restricted 4 13460736
+restricted 55-0 13460736
+restricted 55-1 13460736
+restricted 55-2 13460736
+T8 1
+vertex 10206 17307904 first 10 ('L', True, (625,), 3, 'S')
+uniform [7542, 0, 8388, 0, 108, 6156, 0, 396, 3960, 8208, 10206]
+rounded [13158272, 0, 12842752, 0, 221952, 10705920, 0, 628864, 5737024, 13036416, 17307904]
+fixed ('4385/2333', 9541760, 5076608)
+restricted 9 16753024
+restricted 11 17196928
+restricted 12 17252416
+restricted 4 17252416
+restricted 55-0 17307904
+restricted 55-1 17307904
+restricted 55-2 17307904
+Q9 9
+vertex 7256 12476108 first 10 ('L', True, (625,), 3, 'S')
+switch 17408/78401
+vertex 7253 12493176 first 10 ('L', True, (625,), 3, 'S')
+switch 17408/69653
+vertex 7250 12507796 first 10 ('L', True, (625,), 3, 'S')
+switch 8704/20125
+vertex 7247 12514188 first 10 ('L', True, (625,), 3, 'S')
+switch 17408/37577
+vertex 7241 12525476 first 10 ('L', True, (625,), 3, 'S')
+switch 87040/167959
+vertex 7231 12540572 first 10 ('L', True, (625,), 3, 'S')
+switch 34816/53527
+vertex 7219 12551044 first 10 ('L', True, (625,), 3, 'S')
+switch 34816/37003
+vertex 7215 12551452 first 10 ('L', True, (625,), 3, 'S')
+switch 69632/70361
+vertex 7191 12551860 first 10 ('L', True, (625,), 3, 'S')
+uniform [4336, 0, 3336, 0, 0, 2636, 0, 0, 1270, 4319, 7256]
+rounded [8230992, 0, 5134916, 0, 0, 4717024, 0, 0, 1905980, 6904284, 12551860]
+fixed ('269113/84674', 8611616, 2709568)
+restricted 9 11905112
+restricted 11 12398860
+restricted 12 12551452
+restricted 4 12551452
+restricted 55-0 12551860
+restricted 55-1 12551860
+restricted 55-2 12551860
+blindQ 12551860
+lateQ 12399268
+afterS 11961408
+exit 13408548
+lateW 12508340
