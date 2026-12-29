@@ -1,0 +1,7 @@
+commit fcca248038a82ae429751c9e6036d0c4657e9839
+build cargo build --locked --release -p blockfish --features "exit-study split-study" --example tail
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; cat research/headroom/leave/good.txt research/headroom/leave/some.txt | cut -d, -f1 | sort -u | awk 'NR % 24 == 0' > todo.txt; mkdir -p t; JUDGE=32:32 xargs -P4 -I{} sh -c 'echo {} | $BIN/tail small.bin+dense.bin trace > t/{}.csv' < todo.txt; cat t/*.csv | gzip -9 > "$OUT/trace.csv.gz"; wc -l < todo.txt; ls t | wc -l
+seconds 1489
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
