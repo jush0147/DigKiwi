@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 774 454" width="774" height="454">
+<title>Thirteen winning pairs among 36 possible continuations</title>
+<rect width="774" height="454" fill="#f5f8fc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#122b40">
+<text x="32" y="45" font-size="27" text-anchor="start" font-weight="700" fill="#122b40">Two clues change the last L placement</text>
+<text x="32" y="77" font-size="16" text-anchor="start" font-weight="400" fill="#122b40">Game 35  /  98 locks   •   First new hole 8, second 4   •   Columns start at 0</text>
+<text x="32" y="126" font-size="15" text-anchor="start" font-weight="700" fill="#122b40">Piece</text>
+<text x="112" y="110" font-size="14" text-anchor="start" font-weight="400" fill="#425c74">Third new hole</text>
+<text x="142" y="136" font-size="17" text-anchor="middle" font-weight="700" fill="#122b40">0</text>
+<text x="54" y="176" font-size="21" text-anchor="middle" font-weight="700" fill="#122b40">I</text>
+<rect x="111" y="146" width="62" height="46" rx="6" fill="#16657a"/>
+<text x="142" y="176" font-size="20" text-anchor="middle" font-weight="700" fill="white">A</text>
+<text x="54" y="229" font-size="21" text-anchor="middle" font-weight="700" fill="#122b40">O</text>
+<rect x="111" y="199" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="142" y="229" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<text x="54" y="282" font-size="21" text-anchor="middle" font-weight="700" fill="#122b40">T</text>
+<rect x="111" y="252" width="62" height="46" rx="6" fill="#16657a"/>
+<text x="142" y="282" font-size="20" text-anchor="middle" font-weight="700" fill="white">A</text>
+<text x="54" y="335" font-size="21" text-anchor="middle" font-weight="700" fill="#122b40">S</text>
+<rect x="111" y="305" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="142" y="335" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<text x="213" y="136" font-size="17" text-anchor="middle" font-weight="700" fill="#122b40">1</text>
+<rect x="182" y="146" width="62" height="46" rx="6" fill="#16657a"/>
+<text x="213" y="176" font-size="20" text-anchor="middle" font-weight="700" fill="white">A</text>
+<rect x="182" y="199" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="213" y="229" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="182" y="252" width="62" height="46" rx="6" fill="#16657a"/>
+<text x="213" y="282" font-size="20" text-anchor="middle" font-weight="700" fill="white">A</text>
+<rect x="182" y="305" width="62" height="46" rx="6" fill="#16657a"/>
+<text x="213" y="335" font-size="20" text-anchor="middle" font-weight="700" fill="white">A</text>
+<text x="284" y="136" font-size="17" text-anchor="middle" font-weight="700" fill="#122b40">2</text>
+<rect x="253" y="146" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="284" y="176" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="253" y="199" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="284" y="229" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="253" y="252" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="284" y="282" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="253" y="305" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="284" y="335" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<text x="355" y="136" font-size="17" text-anchor="middle" font-weight="700" fill="#122b40">3</text>
+<rect x="324" y="146" width="62" height="46" rx="6" fill="#16657a"/>
+<text x="355" y="176" font-size="20" text-anchor="middle" font-weight="700" fill="white">A</text>
+<rect x="324" y="199" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="355" y="229" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="324" y="252" width="62" height="46" rx="6" fill="#16657a"/>
+<text x="355" y="282" font-size="20" text-anchor="middle" font-weight="700" fill="white">A</text>
+<rect x="324" y="305" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="355" y="335" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<text x="426" y="136" font-size="17" text-anchor="middle" font-weight="700" fill="#122b40">5</text>
+<rect x="395" y="146" width="62" height="46" rx="6" fill="#bb4a18"/>
+<text x="426" y="176" font-size="20" text-anchor="middle" font-weight="700" fill="white">B</text>
+<rect x="395" y="199" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="426" y="229" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="395" y="252" width="62" height="46" rx="6" fill="#16657a"/>
+<text x="426" y="282" font-size="20" text-anchor="middle" font-weight="700" fill="white">A</text>
+<rect x="395" y="305" width="62" height="46" rx="6" fill="#16657a"/>
+<text x="426" y="335" font-size="20" text-anchor="middle" font-weight="700" fill="white">A</text>
+<text x="497" y="136" font-size="17" text-anchor="middle" font-weight="700" fill="#122b40">6</text>
+<rect x="466" y="146" width="62" height="46" rx="6" fill="#bb4a18"/>
+<text x="497" y="176" font-size="20" text-anchor="middle" font-weight="700" fill="white">B</text>
+<rect x="466" y="199" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="497" y="229" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="466" y="252" width="62" height="46" rx="6" fill="#16657a"/>
+<text x="497" y="282" font-size="20" text-anchor="middle" font-weight="700" fill="white">A</text>
+<rect x="466" y="305" width="62" height="46" rx="6" fill="#16657a"/>
+<text x="497" y="335" font-size="20" text-anchor="middle" font-weight="700" fill="white">A</text>
+<text x="568" y="136" font-size="17" text-anchor="middle" font-weight="700" fill="#122b40">7</text>
+<rect x="537" y="146" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="568" y="176" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="537" y="199" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="568" y="229" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="537" y="252" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="568" y="282" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="537" y="305" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="568" y="335" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<text x="639" y="136" font-size="17" text-anchor="middle" font-weight="700" fill="#122b40">8</text>
+<rect x="608" y="146" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="639" y="176" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="608" y="199" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="639" y="229" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="608" y="252" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="639" y="282" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="608" y="305" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="639" y="335" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<text x="710" y="136" font-size="17" text-anchor="middle" font-weight="700" fill="#122b40">9</text>
+<rect x="679" y="146" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="710" y="176" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="679" y="199" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="710" y="229" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="679" y="252" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="710" y="282" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<rect x="679" y="305" width="62" height="46" rx="6" fill="#e2eaf3"/>
+<text x="710" y="335" font-size="20" text-anchor="middle" font-weight="700" fill="white"></text>
+<text x="32" y="392" font-size="21" text-anchor="start" font-weight="700" fill="#16657a">A</text>
+<text x="60" y="392" font-size="17" text-anchor="start" font-weight="400" fill="#122b40">11 pairs</text>
+<text x="190" y="392" font-size="21" text-anchor="start" font-weight="700" fill="#bb4a18">B</text>
+<text x="218" y="392" font-size="17" text-anchor="start" font-weight="400" fill="#122b40">2 more pairs</text>
+<text x="390" y="392" font-size="16" text-anchor="start" font-weight="400" fill="#425c74">Blank cells miss the deadline</text>
+<text x="32" y="431" font-size="18" text-anchor="start" font-weight="700" fill="#122b40">With either clue alone, at most 11 pairs win. With both, 13 win.</text>
+</g></svg>
