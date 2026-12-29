@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="402" viewBox="0 0 840 402">
+<title>One first move, two incompatible next moves</title>
+<rect width="840" height="402" rx="14" fill="#f2f6fa"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="34" y="40" fill="#193047" font-size="26" font-weight="700" text-anchor="start">One opening can defend either objective</text>
+<text x="34" y="70" fill="#193047" font-size="15" font-weight="400" text-anchor="start">After S at 0, both possible wins show the same letter L and the same new hole 1.</text>
+<text x="70" y="122" fill="#193047" font-size="20" font-weight="700" text-anchor="start">Place O at 5</text>
+<rect x="70" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="94" y="239" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="118" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="142" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="166" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="190" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="214" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="238" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="262" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="286" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="70" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="94" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="118" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="142" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="166" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="190" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="214" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="238" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="262" y="215" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="286" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="70" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="94" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="118" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="142" y="191" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="166" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="190" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="214" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="238" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="262" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="286" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="70" y="167" width="22" height="22" rx="2" fill="#10856c"/>
+<rect x="94" y="167" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="118" y="167" width="22" height="22" rx="2" fill="#314967"/>
+<rect x="142" y="167" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="166" y="167" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="190" y="167" width="22" height="22" rx="2" fill="#f1af23"/>
+<rect x="214" y="167" width="22" height="22" rx="2" fill="#f1af23"/>
+<rect x="238" y="167" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="262" y="167" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="286" y="167" width="22" height="22" rx="2" fill="#314967"/>
+<rect x="70" y="143" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="94" y="143" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="118" y="143" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="142" y="143" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="166" y="143" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="190" y="143" width="22" height="22" rx="2" fill="#f1af23"/>
+<rect x="214" y="143" width="22" height="22" rx="2" fill="#f1af23"/>
+<rect x="238" y="143" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="262" y="143" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="286" y="143" width="22" height="22" rx="2" fill="#314967"/>
+<text x="81" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">0</text>
+<text x="105" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">1</text>
+<text x="129" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">2</text>
+<text x="153" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">3</text>
+<text x="177" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">4</text>
+<text x="201" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">5</text>
+<text x="225" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">6</text>
+<text x="249" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">7</text>
+<text x="273" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">8</text>
+<text x="297" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">9</text>
+<text x="70" y="312" fill="#193047" font-size="16" font-weight="700" text-anchor="start">Wins with new holes 1, 7, 3</text>
+<text x="530" y="122" fill="#193047" font-size="20" font-weight="700" text-anchor="start">Place O at 6</text>
+<rect x="530" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="554" y="239" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="578" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="602" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="626" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="650" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="674" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="698" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="722" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="746" y="239" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="530" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="554" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="578" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="602" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="626" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="650" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="674" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="698" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="722" y="215" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="746" y="215" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="530" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="554" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="578" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="602" y="191" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="626" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="650" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="674" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="698" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="722" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="746" y="191" width="22" height="22" rx="2" fill="#95a8bc"/>
+<rect x="530" y="167" width="22" height="22" rx="2" fill="#10856c"/>
+<rect x="554" y="167" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="578" y="167" width="22" height="22" rx="2" fill="#314967"/>
+<rect x="602" y="167" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="626" y="167" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="650" y="167" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="674" y="167" width="22" height="22" rx="2" fill="#f1af23"/>
+<rect x="698" y="167" width="22" height="22" rx="2" fill="#f1af23"/>
+<rect x="722" y="167" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="746" y="167" width="22" height="22" rx="2" fill="#314967"/>
+<rect x="530" y="143" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="554" y="143" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="578" y="143" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="602" y="143" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="626" y="143" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="650" y="143" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="674" y="143" width="22" height="22" rx="2" fill="#f1af23"/>
+<rect x="698" y="143" width="22" height="22" rx="2" fill="#f1af23"/>
+<rect x="722" y="143" width="22" height="22" rx="2" fill="#e3eaf2"/>
+<rect x="746" y="143" width="22" height="22" rx="2" fill="#314967"/>
+<text x="541" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">0</text>
+<text x="565" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">1</text>
+<text x="589" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">2</text>
+<text x="613" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">3</text>
+<text x="637" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">4</text>
+<text x="661" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">5</text>
+<text x="685" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">6</text>
+<text x="709" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">7</text>
+<text x="733" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">8</text>
+<text x="757" y="280" fill="#193047" font-size="12" font-weight="400" text-anchor="middle">9</text>
+<text x="530" y="312" fill="#193047" font-size="16" font-weight="700" text-anchor="start">Wins with new holes 1, 5, 3</text>
+<text x="420" y="206" fill="#526578" font-size="20" font-weight="700" text-anchor="middle">OR</text>
+<text x="420" y="230" fill="#526578" font-size="14" font-weight="400" text-anchor="middle">Choose now</text>
+<text x="34" y="352" fill="#193047" font-size="16" font-weight="700" text-anchor="start">The next hole is still hidden. Choose the route using its payoff, never the hidden draw.</text>
+<text x="34" y="379" fill="#526578" font-size="14" font-weight="400" text-anchor="start">Development panel  /  Game 88  /  129 locks  /  Active columns numbered from 0</text>
+</g></svg>
