@@ -328,6 +328,10 @@ pub struct Pilot {
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
+    strat_final_k: usize,
+    linear_funnel: bool,
+    starved_worlds: usize,
+    total_net_worlds: usize,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -347,6 +351,10 @@ impl Pilot {
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
+            strat_final_k: 0,
+            linear_funnel: false,
+            starved_worlds: 0,
+            total_net_worlds: 0,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -380,6 +388,12 @@ impl Pilot {
     }
     pub(crate) fn set_funnel(&mut self, on: bool) {
         self.funnel = on;
+    }
+    pub(crate) fn set_linear_funnel(&mut self, on: bool) {
+        self.linear_funnel = on;
+    }
+    pub(crate) fn set_strat_final_k(&mut self, k: usize) {
+        self.strat_final_k = k;
     }
     pub(crate) fn set_selective_v2(&mut self, on: bool) {
         self.selective_v2 = on;
@@ -750,16 +764,21 @@ impl Pilot {
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
             let use_funnel = self.funnel && rem > 12;
+            let use_lin_funnel = self.linear_funnel && rem > 12;
+            let strat_k = self.strat_final_k;
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
-                let start_w = if use_funnel { 192 } else { width };
+                let start_w = if use_funnel || use_lin_funnel { 192 } else { width };
                 layer.extend_from_slice(&prefix[..prefix.len().min(start_w)]);
                 let funnel_widths = [192usize, 128, 96, 64, 48];
+                let steps_after = horizon.saturating_sub(shared + 1).max(1);
                 for (step_idx, depth) in (shared + 1..=horizon).enumerate() {
-                    let cur_w = if use_funnel {
+                    let cur_w = if use_lin_funnel {
+                        192 - 144 * step_idx.min(steps_after) / steps_after
+                    } else if use_funnel {
                         funnel_widths[step_idx.min(funnel_widths.len() - 1)]
                     } else {
                         width
@@ -806,7 +825,51 @@ impl Pilot {
                 }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
-                    layer.truncate(if use_funnel { 24 } else { FINAL });
+                    let cap_n = if use_funnel || use_lin_funnel { 24 } else { FINAL };
+                    if strat_k > 0 && layer.len() > cap_n {
+                        // Zero-extra-CPU root-stratified FINAL selection:
+                        // Guarantee up to `strat_k` best leaves per surviving root (within best+1500)
+                        // before filling remaining slots in leaf.bin order.
+                        let best_leaf = layer[0].cost;
+                        let mut counts = [0u8; 128];
+                        let mut picked = vec![false; layer.len()];
+                        let mut selected = Vec::with_capacity(cap_n);
+                        for (i, x) in layer.iter().enumerate() {
+                            if selected.len() >= cap_n || x.cost > best_leaf + 1500 {
+                                break;
+                            }
+                            let mut r = x.roots;
+                            let mut needed = false;
+                            while r != 0 {
+                                let idx = r.trailing_zeros() as usize;
+                                r &= r - 1;
+                                if (counts[idx] as usize) < strat_k {
+                                    needed = true;
+                                }
+                            }
+                            if needed {
+                                picked[i] = true;
+                                selected.push(*x);
+                                let mut r2 = x.roots;
+                                while r2 != 0 {
+                                    let idx = r2.trailing_zeros() as usize;
+                                    r2 &= r2 - 1;
+                                    counts[idx] = counts[idx].saturating_add(1);
+                                }
+                            }
+                        }
+                        for (i, x) in layer.iter().enumerate() {
+                            if selected.len() >= cap_n {
+                                break;
+                            }
+                            if !picked[i] {
+                                selected.push(*x);
+                            }
+                        }
+                        layer = selected;
+                    } else {
+                        layer.truncate(cap_n);
+                    }
                     let r0 = layer[0].roots;
                     let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {
