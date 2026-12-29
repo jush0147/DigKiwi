@@ -649,7 +649,8 @@ mod tests {
                 assert!((most[*lock as usize] - want).abs() < 0.11, "{} at {}: {}", target, lock, most[*lock as usize])
             }
             // Until a new game may start, going on costs nothing.
-            assert!(most[8] > 200.)
+            let free = ((every - Leave::START) * pps) as usize;
+            assert!(most[..free].iter().all(|m| m.is_infinite()) && most[free..].iter().all(|m| m.is_finite()));
         }
         let mut leave = Leave::new(&player(), 165, 4., 10.).unwrap();
         let (expected, most) = leave.over(&Observation { locked: 80, ..board() }).unwrap();
@@ -716,14 +717,15 @@ impl Leave {
     }
     /// The count expected in the end and the most it may be at this lock, if it is more.
     pub fn over(&mut self, o: &Observation) -> Option<(f64, f64)> {
-        let most = *self.most.get(o.locked as usize)?;
+        // While going on is free there is nothing to look for.
+        let most = *self.most.get(o.locked as usize).filter(|m| m.is_finite())?;
         let cost = self.eye.plan(&Race::read(o)?, 0.525, 32, 32).unwrap_or(LOST) as f64;
         let more = Self::MORE;
         let expected = o.locked as f64 + more[0] + more[1] * o.remaining as f64 + more[2] * cost;
         (expected > most).then_some((expected, most))
     }
     /// For every lock, the highest expected count at which going on is worth its time. The hits an hour of the best such rule
-    /// are found by halving: with the right price on time, a new game is worth just what it costs.
+    /// are found by halving: with the right price on time, a new game is worth just what it costs. No limit where none of the counts looked at is left.
     fn most(target: u16, pps: f64, every: f64) -> Vec<f64> {
         const STEP: f64 = 0.1;
         let x: Vec<f64> = (0..700).map(|i| 145. + STEP * i as f64).collect();
@@ -767,7 +769,8 @@ impl Leave {
                 high = price
             }
         }
-        run(low).2
+        let last = x[x.len() - 1];
+        run(low).2.into_iter().map(|m| if m < last { m } else { f64::INFINITY }).collect()
     }
 }
 /// One minus the error function, for x of 0 and more: Abramowitz and Stegun 7.1.26, off by at most 1.5e-7.
