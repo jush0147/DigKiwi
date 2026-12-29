@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { runSeries, shouldRestart } from './series.mjs'
+import { givesUp, runSeries, shouldRestart } from './series.mjs'
 import { launchArgs } from './desk.mjs'
 import { sameFootprintRotation } from './keyboard.mjs'
 import { RestartTransition } from './transition.mjs'
@@ -92,6 +92,33 @@ test('a Combo restart must match the attempt target and its remaining budget', (
   for (const bound of [null, 158, 166]) assert(!shouldRestart({ ...opts, bound }))
   for (const change of [{ locked: 120 }, { upper: 40 }, { upper: 38 }, { combo: {} }])
     assert(!shouldRestart({ ...opts, result: { ...result, ...change } }))
+})
+
+test('giving up early needs its own option, a series, a player with the learned scores and a covered target', () => {
+  const net = { ...settings, strategy: 'wide_v2_48_net', attempts: 'goal', bound: 161 }
+  assert(!launchArgs(net).includes('--give-up'))
+  assert(launchArgs({ ...net, giveUp: true }).includes('--give-up'))
+  for (const change of [
+    { attempts: 1 }, { bound: null }, { bound: 149 }, { bound: 181 }, { strategy: 'wide_v2_48' }, { giveUp: 1 },
+  ])
+    assert.throws(() => launchArgs({ ...net, giveUp: true, ...change }))
+  assert(givesUp('wide_v2_48_net', 150) && givesUp('wide_v2_48_luck', 180) && !givesUp('flux', 161))
+})
+test('a game left early restarts only with the option on and an expected count over its line', () => {
+  const leave = { expected: 18464, most: 18250 }
+  const opts = {
+    attempts: 3, index: 1, bound: 161, giveUp: true, result: { status: 'bound', locked: 32, remaining: 90, leave },
+  }
+  assert(shouldRestart(opts))
+  assert(!shouldRestart({ ...opts, giveUp: false }))
+  assert(!shouldRestart({ ...opts, index: 3 }))
+  for (const change of [
+    { leave: null }, { leave: {} }, { leave: { expected: 18250, most: 18250 } }, { leave: { ...leave, most: 0 } },
+    { leave: { ...leave, expected: 184.64 } }, { locked: 161 }, { remaining: 0 },
+  ])
+    assert(!shouldRestart({ ...opts, result: { ...opts.result, ...change } }))
+  // The proof still works next to it.
+  assert(shouldRestart({ ...opts, result: { ...loss, locked: 140 } }))
 })
 
 test('early Bound, topout, ordinary finish and recoverable failures continue, target stops', () => {

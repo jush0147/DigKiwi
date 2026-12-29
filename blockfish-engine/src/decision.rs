@@ -288,6 +288,11 @@ pub enum Decision {
         #[serde(skip_serializing_if = "Option::is_none")]
         combo: Option<ComboProof>,
     },
+    /// Not proven, unlike `Stop`: the game is expected to end with more pieces than is worth waiting for. Hundredths of a piece.
+    Leave {
+        expected: u16,
+        most: u16,
+    },
     NoMove,
 }
 
@@ -296,6 +301,8 @@ pub struct Engine {
     pilot: Option<Pilot>,
     #[cfg(feature = "convert-study")]
     patient: Option<crate::ai::patient::Patient>,
+    #[cfg(feature = "convert-study")]
+    leave: Option<crate::ai::patient::Leave>,
 }
 
 impl Engine {
@@ -350,6 +357,8 @@ impl Engine {
             pilot,
             #[cfg(feature = "convert-study")]
             patient: None,
+            #[cfg(feature = "convert-study")]
+            leave: None,
         })
     }
 
@@ -376,6 +385,13 @@ impl Engine {
     #[cfg(feature = "convert-study")]
     pub fn patience(&mut self, line: u16, target: u16, threads: usize, limit: std::time::Duration) {
         self.patient = self.pilot.as_ref().and_then(|p| crate::ai::patient::Patient::new(p, line, target, threads, limit))
+    }
+
+    /// Leaves games that are unlikely to be done in `target` locks once a new one is the better use of time, with `pps` locks a
+    /// second and `every` seconds at least from one start to the next. Call it after `learn`, without which it does nothing.
+    #[cfg(feature = "convert-study")]
+    pub fn leave(&mut self, target: u16, pps: f64, every: f64) {
+        self.leave = self.pilot.as_ref().and_then(|p| crate::ai::patient::Leave::new(p, target, pps, every))
     }
 
     pub fn set_funnel(&mut self, on: bool) {
@@ -434,6 +450,11 @@ impl Engine {
             if upper < obs.remaining {
                 return Ok(Decision::Stop { upper, combo });
             }
+        }
+        #[cfg(feature = "convert-study")]
+        if let Some((expected, most)) = self.leave.as_mut().and_then(|x| x.over(obs)) {
+            let (expected, most) = ((expected * 100.).ceil() as u16, (most * 100.).round() as u16);
+            return Ok(Decision::Leave { expected, most });
         }
         let s = obs.snapshot()?;
         let ctx = GameContext {

@@ -12,6 +12,8 @@ pub struct Options {
     pub trial: bool,
     /// Think longer while the count expected in the end is at most the first number, for about so many milliseconds a lock.
     pub patience: Option<(u16, u64)>,
+    /// Leave games unlikely to make the bound's target, given locks a second and the least seconds from one start to the next.
+    pub leave: Option<(f64, f64)>,
     pub bound: Option<Bound>,
     pub seed: Option<u64>,
     pub uniform: bool,
@@ -28,6 +30,7 @@ impl Default for Options {
             leaf: false,
             trial: false,
             patience: None,
+            leave: None,
             bound: None,
             seed: None,
             uniform: false,
@@ -50,6 +53,10 @@ pub fn engine(opt: &Options) -> std::io::Result<Engine> {
     if let Some((line, ms)) = opt.patience {
         let target = opt.bound.map_or(165, |b| b.target);
         engine.patience(line, target, opt.threads, std::time::Duration::from_millis(ms))
+    }
+    #[cfg(feature = "convert-study")]
+    if let (Some((pps, every)), Some(bound)) = (opt.leave, opt.bound) {
+        engine.leave(bound.target, pps, every)
     }
     Ok(engine)
 }
@@ -81,6 +88,15 @@ impl Options {
                         .and_then(|x| x.split_once(':').and_then(|(a, b)| Some((a.parse().ok()?, b.parse().ok()?))));
                     if opt.patience.is_none() {
                         return Err("patience takes PIECES:MILLISECONDS");
+                    }
+                }
+                "--leave" => {
+                    opt.leave = args
+                        .next()
+                        .and_then(|x| x.split_once(':').and_then(|(a, b)| Some((a.parse().ok()?, b.parse().ok()?))))
+                        .filter(|&(pps, every): &(f64, f64)| (0.5..=20.).contains(&pps) && (0. ..=600.).contains(&every));
+                    if opt.leave.is_none() {
+                        return Err("leave takes PPS:SECONDS");
                     }
                 }
                 "--bound" => {
@@ -126,7 +142,7 @@ impl Options {
                     } else {
                         ""
                     };
-                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--leaf] [--trial | --patience PIECES:MILLISECONDS]", usage, extra);
+                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--leaf] [--trial | --patience PIECES:MILLISECONDS] [--leave PPS:SECONDS]", usage, extra);
                     std::process::exit(0);
                 }
                 _ => return Err("unknown option, see --help"),
@@ -134,6 +150,14 @@ impl Options {
         }
         if opt.patience.is_some() && !(cfg!(feature = "convert-study") && opt.leaf && opt.strategy == "wide_v2".parse()?) {
             return Err("patience is for wide_v2 with --leaf");
+        }
+        if opt.leave.is_some() {
+            if !(cfg!(feature = "convert-study") && opt.leaf && opt.strategy == "wide_v2".parse()?) {
+                return Err("leave is for wide_v2 with --leaf");
+            }
+            if !opt.bound.map_or(false, |b| (150..=180).contains(&b.target)) {
+                return Err("leave needs a bound of 150 to 180");
+            }
         }
         if opt.trial && !(opt.leaf && opt.patience.is_none()) {
             return Err("trial needs --leaf and goes without patience");

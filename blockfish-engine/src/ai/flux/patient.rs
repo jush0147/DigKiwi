@@ -475,10 +475,7 @@ impl Seat {
 
 /// What a normal of mean -z and spread one is worth above zero.
 fn above(z: f64) -> f64 {
-    // Abramowitz and Stegun 7.1.26 for the error function, off by at most 1.5e-7.
-    let x = z / std::f64::consts::SQRT_2;
-    let t = 1. / (1. + 0.3275911 * x);
-    let e = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * (-x * x).exp();
+    let e = erfc(z / std::f64::consts::SQRT_2);
     ((-z * z / 2.).exp() / 2.5066282746 - z * 0.5 * e).max(0.)
 }
 /// x' (V + N / n)^-1 y for 2 x 2 matrices given by their two diagonal numbers and the other one.
@@ -637,6 +634,29 @@ mod tests {
         player.learn();
         player
     }
+    /// The same thresholds as rule.py of the study gives on a grid twice as fine.
+    #[test]
+    fn a_game_is_left_where_a_new_one_is_worth_more() {
+        for (target, pps, every, want) in [
+            (156, 4., 10., [181.4, 178.65, 173.9, 166.9]),
+            (165, 4., 10., [182.5, 180.85, 178.05, 174.05]),
+            (180, 4., 10., [184.6, 184.9, 185., 184.65]),
+            (165, 3., 12., [182.45, 180.8, 178., 174.]),
+        ] {
+            let most = Leave::most(target, pps, every);
+            assert_eq!(most.len(), target as usize);
+            for (lock, want) in [32, 60, 100, 140].iter().zip(want) {
+                assert!((most[*lock as usize] - want).abs() < 0.11, "{} at {}: {}", target, lock, most[*lock as usize])
+            }
+            // Until a new game may start, going on costs nothing.
+            assert!(most[8] > 200.)
+        }
+        let mut leave = Leave::new(&player(), 165, 4., 10.).unwrap();
+        let (expected, most) = leave.over(&Observation { locked: 80, ..board() }).unwrap();
+        assert!(expected > most && most > 178. && expected < 200.);
+        assert_eq!(leave.over(&Observation { locked: 45, ..board() }), None);
+        assert_eq!(leave.over(&Observation { locked: 165, ..board() }), None);
+    }
     #[test]
     fn threads_do_not_change_the_prices() {
         let (race, player) = (Race::read(&board()).unwrap(), player());
@@ -673,4 +693,85 @@ mod tests {
     fn a_player_without_the_learned_scores_has_no_patience() {
         assert!(Patient::new(&Pilot::study(Strategy::WideV2), 177, 165, 1, Duration::MAX).is_none());
     }
+}
+
+/// When it no longer pays to go on with a game that is unlikely to make its target, from the study in research/headroom/leave.
+/// The count expected in the end is taken as a walk without drift: its variance falls with the rows left. A game is left once the
+/// time it still needs would bring more hits in new games. Unlike Bound this gives up some games that would have made it.
+pub(crate) struct Leave {
+    eye: Eye,
+    most: Vec<f64>,
+}
+impl Leave {
+    /// Expected locks to the end, as `MORE`, and what they miss: a variance, and so much more a row. From 1,000 ordinary games.
+    const MORE: [f64; 3] = [-8.126, 1.8588, 1.286];
+    const MISS: [f64; 2] = [0.655, 0.2073];
+    /// The count expected before the first lock, and the seconds from a restart to the first lock.
+    const MEAN: f64 = 183.1;
+    const START: f64 = 2.;
+    /// None for a player without the learned scores. `pps` locks a second, and a new game at most every `every` seconds.
+    pub fn new(player: &Pilot, target: u16, pps: f64, every: f64) -> Option<Self> {
+        let (leaf, net) = player.learned()?;
+        Some(Self { eye: Eye::new(leaf, net), most: Self::most(target, pps, every) })
+    }
+    /// The count expected in the end and the most it may be at this lock, if it is more.
+    pub fn over(&mut self, o: &Observation) -> Option<(f64, f64)> {
+        let most = *self.most.get(o.locked as usize)?;
+        let cost = self.eye.plan(&Race::read(o)?, 0.525, 32, 32).unwrap_or(LOST) as f64;
+        let more = Self::MORE;
+        let expected = o.locked as f64 + more[0] + more[1] * o.remaining as f64 + more[2] * cost;
+        (expected > most).then_some((expected, most))
+    }
+    /// For every lock, the highest expected count at which going on is worth its time. The hits an hour of the best such rule
+    /// are found by halving: with the right price on time, a new game is worth just what it costs.
+    fn most(target: u16, pps: f64, every: f64) -> Vec<f64> {
+        const STEP: f64 = 0.1;
+        let x: Vec<f64> = (0..700).map(|i| 145. + STEP * i as f64).collect();
+        let normal = |z: f64| 0.5 + (0.5 - 0.5 * erfc(z.abs() / std::f64::consts::SQRT_2)).copysign(z);
+        let end: Vec<f64> = x.iter().map(|g| normal((target as f64 + 0.5 - g) / Self::MISS[0].sqrt())).collect();
+        // A game that makes the target digs 100 rows in `target` locks.
+        let s = (Self::MISS[1] * 100. / target as f64).sqrt();
+        let reach = (5. * s / STEP) as isize;
+        let mut step: Vec<f64> = (-reach..=reach).map(|i| (-(i as f64 * STEP / s).powi(2) / 2.).exp()).collect();
+        let sum: f64 = step.iter().sum();
+        step.iter_mut().for_each(|p| *p /= sum);
+        let ahead = |v: &[f64]| -> Vec<f64> {
+            let at = |i: isize| v[i.clamp(0, v.len() as isize - 1) as usize];
+            (0..v.len() as isize).map(|i| step.iter().zip(-reach..).map(|(p, j)| p * at(i + j)).sum()).collect()
+        };
+        let start = ((Self::MEAN - x[0]) / STEP).round() as usize;
+        let run = |price: f64| {
+            let (mut hit, mut time, mut most) = (end.clone(), vec![0.; x.len()], vec![0.; target as usize]);
+            for n in (0..target as usize).rev() {
+                // Until the next game may start, time costs nothing.
+                let free = (every - Self::START - n as f64 / pps).clamp(0., 1. / pps);
+                (hit, time) = (ahead(&hit), ahead(&time));
+                for i in 0..x.len() {
+                    time[i] += 1. / pps - free;
+                    if hit[i] >= price * time[i] {
+                        most[n] = x[i]
+                    } else {
+                        (hit[i], time[i]) = (0., 0.)
+                    }
+                }
+            }
+            (hit[start], time[start] + every.max(Self::START), most)
+        };
+        let (mut low, mut high) = (0., 1.);
+        while high > low * 1.001 + 1e-15 {
+            let price = if low > 0. { f64::sqrt(low * high) } else { high / 4. };
+            let (hit, time, _) = run(price);
+            if hit > price * time {
+                low = price
+            } else {
+                high = price
+            }
+        }
+        run(low).2
+    }
+}
+/// One minus the error function, for x of 0 and more: Abramowitz and Stegun 7.1.26, off by at most 1.5e-7.
+fn erfc(x: f64) -> f64 {
+    let t = 1. / (1. + 0.3275911 * x);
+    t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * (-x * x).exp()
 }

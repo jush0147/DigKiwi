@@ -717,6 +717,10 @@
                 ><input id="limit" type="number" value="161" min="1" max="65535" required disabled />
               </div>
               <small>含 Combo 檢查，證明目標無法達成才停損。</small>
+              <label class="row"
+                ><input type="checkbox" id="giveUp" disabled />希望不大就提早重開</label
+              >
+              <small id="giveUpHint"></small>
             </div>
             <div>
               <div class="row">
@@ -986,7 +990,15 @@
             ['最佳顆數', s.best?.locked ?? '—'],
             ['開局', s.starts],
             ['完賽', s.finishes],
-            [s.combo ? 'Bound 淘汰（含 Combo ' + s.combo + '）' : 'Bound 淘汰', s.bound],
+            [
+              'Bound 淘汰' +
+                (s.combo || s.left
+                  ? '（含 ' +
+                    [s.combo && 'Combo ' + s.combo, s.left && '提早重開 ' + s.left].filter(Boolean).join('、') +
+                    '）'
+                  : ''),
+              s.bound,
+            ],
             ['頂出', s.topout],
             ['操作異常局', s.operation],
             ['平均 PPS', s.pps.toFixed(2)],
@@ -1045,6 +1057,13 @@
         $('limit').disabled = !$('bound').checked
         const mode = $('mode').value
         const many = mode !== 'single'
+        const goal = +$('limit').value
+        $('giveUp').disabled = !(
+          many && $('bound').checked && ['wide_v2_48_net', 'wide_v2_48_trial', 'wide_v2_48_luck'].includes(strategy) && goal >= 150 && goal <= 180
+        )
+        $('giveUpHint').textContent = $('giveUp').disabled
+          ? '限 V2 Wide 48 Net、Trial、Luck 連跑，Bound 設 150 至 180 顆時可用。'
+          : '預計總顆數太高就重開，門檻跟著 Bound 的目標自動調整。不是證明，會錯過一些本來能達標的局。'
         $('attempts').hidden = $('attempts').disabled = mode !== 'batch'
         $('limit').min = many ? 100 : 1
         $('multi').hidden = !many
@@ -1127,7 +1146,7 @@
         for (const t of [
           label,
           names[s.strategy] || '—',
-          s.review ? '回放已核對' : s.combo ? 'Combo 停損' : statusText[s.status] || '未知',
+          s.review ? '回放已核對' : s.combo ? 'Combo 停損' : s.left ? '提早重開' : statusText[s.status] || '未知',
           (s.review ? 100 : s.cleared) + ' / 100',
           s.review?.locked ?? s.locked,
           (s.review?.pps ?? s.pps)?.toFixed?.(2) || '—',
@@ -1452,7 +1471,9 @@
             message(
               e.reason ||
                 (e.status === 'bound'
-                  ? e.combo ? 'Combo 已證明本局無法達成顆數目標。' : '非 O 方塊供應不足，已停損。'
+                  ? e.left
+                    ? '預計總顆數太高，重開比較划算，已提早重開。'
+                    : e.combo ? 'Combo 已證明本局無法達成顆數目標。' : '非 O 方塊供應不足，已停損。'
                   : claimed
                     ? '已儲存本局官方 Replay。'
                     : '本局已結束。'),
@@ -1501,6 +1522,7 @@
       }
       for (const id of [
         'bound',
+        'giveUp',
         'limit',
         'attempts',
         'mode',
@@ -1593,6 +1615,7 @@
           rate: $('restartRate').disabled ? 6 : +$('restartRate').value,
           finishRate: $('finishRate').disabled ? 6 : +$('finishRate').value,
           reloadOnce: !$('reloadOnce').disabled && $('reloadOnce').checked,
+          giveUp: !$('giveUp').disabled && $('giveUp').checked,
         }
         batchStart = performance.now()
         setBusy(true)

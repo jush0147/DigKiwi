@@ -28,6 +28,8 @@ Get-Content docs/opening.jsonl | .\target\release\digkiwi-decide.exe --strategy 
 
 `--patience PIECES:MILLISECONDS` needs `wide_v2 --leaf`. While the game is expected to end within so many pieces, up to six first locks are tried out in imagined futures and the one with the best price in lucky games is played, see [#285](https://github.com/jush0147/DigKiwi/issues/285). The futures are drawn from what the player sees, under the public rules, with dice of its own. `--bound` also tells it the target, 165 without one. The trials stop after the given time, so a slow computer may decide otherwise than a fast one. All other locks are those of the player without the option.
 
+`--leave PPS:SECONDS` needs `wide_v2 --leaf` and a `--bound` of 150 to 180. The player answers `leave` once a new game is the better use of time than this one, by the count it expects in the end, for so many locks a second and at least so many seconds from one start to the next. The line follows the target of `--bound`. This is a bet, not a proof: some games that would have made the target are left too. Moves that are played do not change. See [the study](https://github.com/jush0147/DigKiwi/tree/research/opus/headroom/research/headroom/leave).
+
 On Linux the equivalent command is
 
 ```sh
@@ -60,6 +62,7 @@ For the example above, Flux returns this action. Object key order is immaterial.
 
 * **play** — Apply `inputs` in order. `Hold` appears at most once, first. `Left` and `Right` move one cell. `CW`, `CCW` and `Rot180` rotate. `SD` is a sonic drop without locking. The final `HD` hard drops and locks exactly once. Coordinates are zero-based, at the lower-left corner of the occupied bounding box before clears. Rotation 0–3 identifies the search placement. Symmetric orientations can occupy the same cells. Follow the inputs even if their final orientation index differs.
 * **stop** — The optional Bound certificate gives `upper`, an optimistic maximum for additional digs. Stop only when this is strictly less than `remaining`. The host decides what to do next. Enabling Bound never changes a move that is played.
+* **leave** — Only with `--leave`. `expected` is the count expected in the end and `most` the highest worth going on with, both in hundredths of a piece. It proves nothing about feasibility.
 * **no_move** — Search failed to produce a reachable move. Treat this as a failed decision. It proves nothing about feasibility.
 * **error** — Invalid JSON, unknown fields, invalid state or an invalid generated path. The response includes a `message`. Discard it and reacquire the observation. Bad CLI flags instead terminate the process.
 

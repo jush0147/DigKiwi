@@ -47,10 +47,12 @@ export function observation(o) {
   // Rebuild everything, including arrays. No host metadata, custom properties or toJSON.
   return { current, hold, next: [...next], locked, remaining, garbage_rows: g, rows: [...rows] }
 }
-export function engine(strategy, bound = null) {
+// `leave`: locks a second, and the least seconds from one start to the next.
+export function engine(strategy, bound = null, leave = null) {
   assert(strategies.includes(strategy) && (bound === null || int(bound, 65535, 1)))
   const args = player(strategy)
   if (bound !== null) args.push('--bound', String(bound))
+  if (leave) args.push('--leave', `${leave.pps}:${leave.every}`)
   // No host environment, browser, simulator path or credentials in the child configuration.
   const env = process.platform === 'win32' ? { SystemRoot: process.env.SystemRoot } : {}
   const child = spawn(binary('decide'), args, {

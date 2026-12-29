@@ -122,6 +122,7 @@ fn run_one(engine: &mut Engine, strategy: Strategy, seed: u64, rules: &Rc<Rulese
         let dt_us = t0.elapsed().as_micros() as u64;
         match decision {
             Decision::Stop { .. } => break "stop",
+            Decision::Leave { .. } => break "leave",
             Decision::NoMove => break "no_move",
             Decision::Play { mut inputs, .. } => {
                 let n_keys = inputs.len() as u64;

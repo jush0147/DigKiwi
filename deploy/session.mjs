@@ -4,7 +4,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { History, exact, rules, startObservation, publicBoard, tbpMove } from './protocol.mjs'
 import { afterHold, plan, predict } from './physics.mjs'
 import { Pace } from './safety.mjs'
-import { validBoundStop } from './series.mjs'
+import { validBoundStop, validLeave } from './series.mjs'
 
 // One session per process. No input may be queued behind an outstanding decision.
 // This is the consumer of a proposed host interface, not a Jstris network client.
@@ -24,11 +24,12 @@ export class Session {
   }
   constructor(
     bot,
-    { pps = 2, bound = null, log = () => {}, clock = performance, wait = sleep, canvas = false } = {},
+    { pps = 2, bound = null, giveUp = false, log = () => {}, clock = performance, wait = sleep, canvas = false } = {},
   ) {
     this.#rules = canvas ? { ...rules, account: 'verified-hidden-profile' } : rules
     this.bot = bot
     this.bound = bound
+    this.giveUp = giveUp
     this.log = log
     this.clock = clock
     this.wait = wait
@@ -111,6 +112,12 @@ export class Session {
           const stop = { type: 'suggestion', turn: m.turn, moves: [], reason: 'bound', upper: d.upper }
           if (d.combo) stop.combo = { target: d.combo.target, supply_upper: d.combo.supply_upper }
           return stop
+        }
+        if (d.action === 'leave') {
+          const leave = { expected: d.expected, most: d.most }
+          assert(this.giveUp && validLeave(this.bound, o, leave), 'invalid leave')
+          this.close('bound')
+          return { type: 'suggestion', turn: m.turn, moves: [], reason: 'bound', leave }
         }
         const landing = plan(o, d)
         this.#decision = d

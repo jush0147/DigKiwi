@@ -17,9 +17,14 @@ export function policy(input) {
     rate = 6,
     finishRate = 6,
     reloadOnce = false,
+    giveUp = false,
   } = input
   const attempts = seriesOptions(input.attempts, bound)
   assert(typeof reloadOnce === 'boolean' && (!reloadOnce || attempts !== 1), '單局不允許重整。')
+  assert(
+    typeof giveUp === 'boolean' && (!giveUp || (attempts !== 1 && bound >= 150 && bound <= 180)),
+    '提早重開只用於連跑，Bound 需在 150 至 180 顆。',
+  )
   assert(
     attempts === 'time'
       ? Number.isFinite(minutes) && minutes > 0 && Number.isSafeInteger(Math.ceil(minutes * 60000))
@@ -35,7 +40,20 @@ export function policy(input) {
     Number.isInteger(finishRate) && finishRate >= 1 && finishRate <= 12,
     '完賽頻率應為每小時 1 至 12 局。',
   )
-  return { attempts, bound, minutes, target, rate, finishRate, reloadOnce }
+  return { attempts, bound, minutes, target, rate, finishRate, reloadOnce, giveUp }
+}
+// Optional, off by default: a game is left once a new one is the better use of time, by the count the engine expects in the
+// end (research/headroom/leave). The line follows the target of Bound. Unlike Bound, this gives up some games that would have
+// made it. Fitted to V2 Wide 48 Net, whose learned scores the other two share.
+const LEAVERS = ['wide_v2_48_net', 'wide_v2_48_trial', 'wide_v2_48_luck']
+export const givesUp = (strategy, bound) => LEAVERS.includes(strategy) && Number.isInteger(bound) && bound >= 150 && bound <= 180
+// The engine names both counts in hundredths of a piece.
+export function validLeave(bound, { locked, remaining }, { expected, most }) {
+  return (
+    Number.isInteger(bound) && Number.isInteger(locked) && locked >= 0 && locked < bound &&
+    Number.isInteger(remaining) && remaining > 0 && remaining <= 100 &&
+    Number.isInteger(most) && most > 0 && Number.isInteger(expected) && expected > most && expected <= 65535
+  )
 }
 // Both stop paths must certify upper < remaining. For Combo the original
 // supply upper is separate, and must agree with the target and the slack gate.
@@ -55,7 +73,7 @@ export function validBoundStop(bound, { locked, remaining }, { upper, combo }) {
 }
 
 export function shouldRestart(input) {
-  const { attempts, bound, target } = policy(input)
+  const { attempts, bound, target, giveUp } = policy(input)
   const { index, result } = input
   assert(Number.isSafeInteger(index) && index > 0)
   if (typeof attempts === 'number' && index >= attempts) return false
@@ -68,6 +86,7 @@ export function shouldRestart(input) {
     )
   if (result?.status === 'topout' || result?.status === 'operation') return true
   if (result?.status !== 'bound' || bound === null) return false
+  if (result.leave !== undefined) return giveUp && validLeave(bound, result, result.leave ?? {})
   return validBoundStop(bound, result, result)
 }
 

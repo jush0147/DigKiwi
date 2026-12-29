@@ -55,6 +55,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         match decision {
             Decision::Stop { .. } => break "stop",
+            Decision::Leave { .. } => break "leave",
             Decision::NoMove => break "no_move",
             Decision::Play { mut inputs, .. } => {
                 assert_eq!(inputs.pop(), Some(Input::HD));

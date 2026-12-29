@@ -353,6 +353,42 @@ test('invalid actions and uncertified stops never send a key', async () => {
     assert(!io.events.some((e) => e.type === 'input'))
   }
 })
+test('the engine leaves a real 195-lock game early, keeps a real 159-lock game, and needs the option', async () => {
+  const log = readFileSync(new URL('./evidence/field-100l.jsonl', import.meta.url), 'utf8')
+    .trim().split('\n').map(JSON.parse)
+  const slow = log.filter((e) => e.event === 'request').map((e) => ({ observation: e.observation }))
+  const moves = log.filter((e) => e.event === 'decision').map((e) => e.decision)
+  const bot = engine('wide_v2_48_net', 161, { pps: 4, every: 10 })
+  try {
+    for (const i of [32, 60, 100, 140]) assert.equal((await bot.decide(turns[i].observation)).action, 'play')
+    // Its own moves until the engine would leave.
+    const asked = [], io = fixture('', slow)
+    const decide = async (o) => {
+      asked.push(o.locked)
+      const d = o.locked < 28 ? null : await bot.decide(o)
+      return d?.action === 'leave' ? d : moves[o.locked]
+    }
+    const result = await race(io, { decide, stop() {} }, draw(slow[0].observation), { pps: 4, bound: 161, giveUp: true })
+    assert.equal(result.status, 'bound')
+    assert(result.locked >= 32 && result.locked < 90 && result.leave.expected > result.leave.most)
+    assert.equal(result.upper, undefined)
+    // The player is not asked again, and no key follows the last confirmed lock.
+    assert.equal(asked.length, result.locked + 1)
+    assert.deepEqual(io.events.findLast((e) => e.type === 'decision').decision, { action: 'leave', ...result.leave })
+    assert(io.events.findLastIndex((e) => e.type === 'input') < io.events.findLastIndex((e) => e.type === 'request'))
+    const early = fixture('', slow)
+    await assert.rejects(
+      race(early, { decide: async () => ({ action: 'leave', ...result.leave }), stop() {} }, draw(slow[0].observation), {
+        pps: 4,
+        bound: 161,
+      }),
+      /invalid leave/,
+    )
+    assert(!early.events.some((e) => e.type === 'input'))
+  } finally {
+    bot.stop()
+  }
+})
 test('Bound via native process, no restart', async () => {
   const bot = engine('flux', 1),
     io = fixture()

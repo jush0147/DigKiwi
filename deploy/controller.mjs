@@ -33,11 +33,12 @@ export function airborne(o, pose, inputs, i) {
   }
   return keys.length > 1 ? { keys, end } : null
 }
-export async function race(io, bot, first, { pps, bound = null }) {
+export async function race(io, bot, first, { pps, bound = null, giveUp = false }) {
   const start = io.now()
   const session = new Session(bot, {
     pps,
     bound,
+    giveUp,
     canvas: true,
     clock: { now: io.now },
     log: io.log,
@@ -74,7 +75,9 @@ export async function race(io, bot, first, { pps, bound = null }) {
         assert.equal(current.hold, o.hold, 'Bound Hold changed')
         assert.deepEqual(current.next, o.next, 'Bound queue changed')
         track(current, o.rows, pose)
-        const result = { status: 'bound', locked: o.locked, remaining: o.remaining, upper: reply.upper }
+        const result = { status: 'bound', locked: o.locked, remaining: o.remaining }
+        if (reply.leave) return { ...result, leave: reply.leave }
+        result.upper = reply.upper
         if (reply.combo) result.combo = reply.combo
         return result
       }
