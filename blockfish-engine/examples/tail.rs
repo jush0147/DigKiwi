@@ -7,6 +7,11 @@
 //! the search that also chooses by its own futures (`Knobs::soft`). The first part is shared, so the players are paired.
 //! FIT is A,B,C,S0,S1: the judge expects A + B rows + C cost more locks, with a variance of S0^2 + S1^2 rows.
 //! Offline only: it chooses the reveals, not the locks. Players see public information only.
+//! `early:TILT:WEIGHTS:PIECES:LOCKS` is that search too, but only while the judge expects more than PIECES and in the first LOCKS locks. Otherwise it is V2 Wide 48 Net.
+//! UNTIL=N stops every player after N locks. Instead of the finishes the line then ends with the mean chance of a finish within TARGET that the judge
+//! still sees there. With a LINE no game is above, the players start from the opening.
+//! FREE=K leaves the reveals as the game deals them. The weights then only follow the judge, every K locks and at the end, which needs more copies but
+//! far less time a lock.
 //! A player written PLAYER*M gets M times KEEP copies.
 //! LEAVE=C0,C1,.. adds a line PLAYER+leave: the chance of the finishes that a rule would have played to the end, which leaves a game of N locks once the judge
 //! expects more than CN pieces. The copies play on as before, so the other lines do not change.
@@ -106,6 +111,7 @@ unsafe impl Send for Held {}
 enum Who {
     Plain(Engine),
     Slow(Slowly),
+    Early(Engine, (f64, [[f64; 4]; 3]), f64, u16),
 }
 struct Seat {
     who: Who,
@@ -126,6 +132,8 @@ fn seat(path: &str, net: &Arc<Net>, quick: &Quick, spec: &str) -> Seat {
         let mut e = plain(net, quick);
         e.set_soft(kite::soft(v[1], v[2]));
         Who::Plain(e)
+    } else if v[0] == "early" {
+        Who::Early(plain(net, quick), kite::soft(v[1], v[2]), v[3].parse().unwrap(), v[4].parse().unwrap())
     } else {
         let x = Spend { most: v[1].parse().unwrap(), step: v[2].parse().unwrap(), cap: v[3].parse().unwrap(), least: v[4].parse().unwrap(), ms: 0, threads: 1, until: v[5].parse().unwrap() };
         Who::Slow(if v[0] == "price" { Slowly::lucky(net, quick, x, v.get(6).map_or(1.67, |t| t.parse().unwrap())) } else { Slowly::new(net, quick, x) })
@@ -140,13 +148,17 @@ fn start(seed: u64) -> Stacker {
     Stacker::new(Rc::new(Ruleset::jstris_180()), Config::jstris_100l(Some(seed)))
 }
 /// One more lock. The chance of a finish now, if there is one. `w` is zero when the copy is out.
-fn advance(x: &mut Copy, seat: &mut Seat, net: &Net, fit: &Fit, target: u16, seed: u64, boxed: &AtomicUsize, leave: &(Vec<f64>, Option<Vec<f64>>)) -> Option<f64> {
+fn advance(x: &mut Copy, seat: &mut Seat, net: &Net, fit: &Fit, target: u16, seed: u64, boxed: &AtomicUsize, leave: &(Vec<f64>, Option<Vec<f64>>), free: Option<(u16, u16)>) -> Option<f64> {
     let mut rng = Rng(seed);
     let mut held = x.st.lock().unwrap();
     let o = observe(&held.0, x.dug, x.n);
     let d = match &mut seat.who {
         Who::Plain(e) => e.decide(&o, None),
         Who::Slow(s) => s.decide(net, &o),
+        Who::Early(e, rule, line, last) => {
+            e.set_soft_or(if x.guess > *line && x.n < *last { Some(*rule) } else { None });
+            e.decide(&o, None)
+        }
     };
     let Ok(Decision::Play { inputs: mut keys, .. }) = d else {
         x.w = 0.;
@@ -178,6 +190,20 @@ fn advance(x: &mut Copy, seat: &mut Seat, net: &Net, fit: &Fit, target: u16, see
     }
     let new = first.garbage_rows() + got as usize - o.garbage_rows as usize;
     let (rows, left) = (100. - dug as f64, (target - x.n) as f64);
+    if let Some((every, until)) = free {
+        let st = future(&held.0, rng.next(), rng.next()).0;
+        if let Some(cost) = seat.judge.now(&observe(&st, dug, x.n)) {
+            x.guess = x.n as f64 + fit.more(rows, cost);
+            if x.n % every == 0 || x.n == until {
+                let hope = fit.hope(left, rows, cost);
+                x.w *= hope / x.hope;
+                x.hope = hope
+            }
+        }
+        x.dug = dug;
+        held.0 = st;
+        return None;
+    }
     let mut tries = vec![];
     // The hole of the first new row is one of nine columns, an outer one half as likely as an inner one: each of them once, what follows drawn.
     let mut met = 0u16;
@@ -258,6 +284,8 @@ fn main() {
     let net = Arc::new(Net::open(&a[0]).hurry(&quick));
     let list = |name: &str| std::env::var(name).ok().map(|x| x.split(',').map(|x| x.parse().unwrap()).collect::<Vec<f64>>());
     let leave = (list("LEAVE").unwrap_or_default(), list("LEAVE_FIT"));
+    let until = list("UNTIL").map(|x| x[0] as u16);
+    let free = list("FREE").map(|x| (x[0] as u16, until.expect("FREE needs UNTIL")));
     for line in std::io::stdin().lock().lines() {
         let seed: u64 = line.unwrap().trim().parse().unwrap();
         if a[1] == "trace" {
@@ -321,7 +349,7 @@ fn main() {
                             let j = next.fetch_add(1, Ordering::Relaxed);
                             let Some(slot) = slots.get(j) else { break };
                             let mut slot = slot.lock().unwrap();
-                            let got = advance(&mut slot.0, seat, net, &fit, target, base ^ (at[j] as u64).wrapping_mul(0xd1342543de82ef95), boxed, leave);
+                            let got = advance(&mut slot.0, seat, net, &fit, target, base ^ (at[j] as u64).wrapping_mul(0xd1342543de82ef95), boxed, leave, free);
                             slot.1 = got
                         });
                     }
@@ -373,7 +401,14 @@ fn main() {
         for (j, spec) in a[5..].iter().enumerate() {
             let (spec, times) = spec.split_once('*').map_or((&spec[..], 1), |x| (x.0, x.1.parse().unwrap()));
             let mut pop = redraw(&pop, keep * times, &mut Rng(from));
-            let (_, mass, roots, [resampled, boxed], time, changed, locks, noise) = play(spec, &mut pop, &|_| false, 0x13198a2e03707344 ^ (j as u64) << 40);
+            let (norm, mass, roots, [resampled, boxed], time, changed, locks, noise) = play(spec, &mut pop, &|x| until.map_or(false, |n| x.n >= n), 0x13198a2e03707344 ^ (j as u64) << 40);
+            if until.is_some() {
+                let sum: f64 = pop.iter().map(|x| x.w).sum();
+                let mean = |f: &dyn Fn(&Copy) -> f64| pop.iter().map(|x| x.w * f(x)).sum::<f64>() / sum;
+                println!("{seed},{},{alive},{},{resampled},{boxed},{time:.0},{:.2},{changed},{locks},{noise:.3},{:.5e},{:.2},{:.2},{:.3}", spec.replace(',', " "), pop.len(), time * threads as f64 / locks as f64,
+                    w * norm * sum / pop.len() as f64, mean(&|x| x.dug as f64), mean(&|x| x.guess), mean(&|x| (x.guess > line.min(177.)) as u8 as f64));
+                continue;
+            }
             for (mass, more) in mass.iter().zip(["", "+leave"]).take(if leave.0.is_empty() { 1 } else { 2 }) {
                 let mut sum = 0.;
                 let tail: Vec<f64> = mass.iter().map(|x| { sum += w * x; sum }).collect();

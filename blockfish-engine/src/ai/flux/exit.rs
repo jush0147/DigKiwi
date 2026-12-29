@@ -1454,6 +1454,10 @@ impl Judge {
             (crate::ai::fast::idx_to_color(x as usize).as_char(), r.plan(&mut self.p, &self.net, 0.525).map_or(20., |x| x.0 as f64))
         }).collect())
     }
+    /// The cost to go of `forecast` for the piece that was shown.
+    pub fn now(&mut self, o: &crate::decision::Observation) -> Option<f64> {
+        Some(Race::read(o)?.plan(&mut self.p, &self.net, 0.525).map_or(20., |x| x.0 as f64))
+    }
     /// Expected minus actual cost, in rows, for the piece and the `new` garbage rows that this
     /// observation shows for the first time. Positive is lucky. None when the board cannot be read,
     /// which never depends on what was revealed.
