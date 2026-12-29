@@ -1,0 +1,6 @@
+thinking moves the count by 0.0047 pieces a lock
+target 156, leaving on: line 170 x1.355, line 174 x1.563, line 177 x1.701, line 180 x1.689, best x1.797 (thinks below 178.7 at lock 32, 176.1 at lock 60, 171.8 at lock 100, 169.0 at lock 120)
+target 160, leaving on: line 170 x1.217, line 174 x1.400, line 177 x1.505, line 180 x1.450, best x1.570 (thinks below 178.8 at lock 32, 176.8 at lock 60, 173.4 at lock 100, 171.2 at lock 120)
+target 165, leaving on: line 170 x1.063, line 174 x1.208, line 177 x1.266, line 180 x1.162, best x1.303 (thinks below 178.6 at lock 32, 177.3 at lock 60, 175.0 at lock 100, 173.6 at lock 120)
+target 170, leaving on: line 170 x1.003, line 174 x1.054, line 177 x1.068, line 180 x0.915, best x1.086 (thinks below 177.5 at lock 32, 177.0 at lock 60, 176.0 at lock 100, 175.4 at lock 120)
+target 175, leaving on: line 170 x1.000, line 174 x0.990, line 177 x0.948, line 180 x0.763, best x1.000 (thinks below 0.0 at lock 32, 0.0 at lock 60, 0.0 at lock 100, 0.0 at lock 120)
