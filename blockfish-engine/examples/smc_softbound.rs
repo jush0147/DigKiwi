@@ -284,11 +284,11 @@ fn run_smc_group(
     let mut hits = [0usize; 3];
     let mut phat = [0.0f64; 3];
     let mut final_families = 0usize;
+    let mut log_w = vec![0.0f64; n_particles];
 
     for &to in &checkpoints {
-        let mut weights = Vec::with_capacity(n_particles);
         let mut fam_counts = vec![0usize; n_particles];
-        for x in &mut pop {
+        for (idx_p, x) in pop.iter_mut().enumerate() {
             for lock in from..to {
                 if x.dead || x.d >= 100 {
                     break;
@@ -328,20 +328,45 @@ fn run_smc_group(
             let h = if to == 165 || x.dead {
                 0.0
             } else if x.d >= 100 {
-                let progress = 100.0 + 0.54 * (to.saturating_sub(x.finish_lock)) as f64;
-                tilt * (progress - 0.58 * to as f64)
+                -tilt * (x.finish_lock as f64 - 183.0)
             } else {
-                let rem_est = model.pred_cost(x.d as usize, x.last_wcost);
-                let progress = 100.0 - rem_est;
-                tilt * (progress - 0.58 * to as f64)
+                let wc_clamped = x.last_wcost.map(|w| w.clamp(-2.5, 2.5));
+                let exp_total = to as f64 + model.pred_cost(x.d as usize, wc_clamped);
+                -tilt * (exp_total - 183.0)
             };
-            let w = if x.dead { 0.0 } else { (h - x.h).exp() };
-            x.h = h;
-            weights.push(w);
-            if !x.dead {
+            if x.dead {
+                log_w[idx_p] = f64::NEG_INFINITY;
+            } else {
+                log_w[idx_p] += h - x.h;
                 fam_counts[x.root] += 1;
-                if to == 165 && x.d >= 100 {
-                    let mass = norm * w / n_particles as f64;
+            }
+            x.h = h;
+        }
+
+        let max_lw = log_w.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+        if !max_lw.is_finite() {
+            norm = 0.0;
+            break;
+        }
+        let rel_w: Vec<f64> = log_w
+            .iter()
+            .map(|&lw| if lw.is_finite() { (lw - max_lw).exp() } else { 0.0 })
+            .collect();
+        let sum_rel: f64 = rel_w.iter().sum();
+        let ess = if sum_rel > 0.0 {
+            sum_rel * sum_rel / rel_w.iter().map(|a| a * a).sum::<f64>()
+        } else {
+            0.0
+        };
+        if to < 165 && ess < min_ess {
+            min_ess = ess;
+        }
+
+        if to == 165 {
+            final_families = fam_counts.iter().filter(|&&c| c > 0).count();
+            for (idx_p, x) in pop.iter().enumerate() {
+                if !x.dead && x.d >= 100 && log_w[idx_p].is_finite() {
+                    let mass = norm * log_w[idx_p].exp() / n_particles as f64;
                     winners.push(SmcWinner {
                         group_id,
                         group_seed,
@@ -358,37 +383,32 @@ fn run_smc_group(
                     }
                 }
             }
-        }
-        let sum: f64 = weights.iter().sum();
-        let ess = if sum > 0.0 {
-            sum * sum / weights.iter().map(|a| a * a).sum::<f64>()
-        } else {
-            0.0
-        };
-        if to < 165 && ess < min_ess {
-            min_ess = ess;
-        }
-        norm *= sum / n_particles as f64;
-        if to == 165 || sum == 0.0 {
-            final_families = fam_counts.iter().filter(|&&c| c > 0).count();
+            norm *= (sum_rel / n_particles as f64) * max_lw.exp();
             break;
         }
-        // Systematic resampling of unseen suffixes only
-        let mut next = Vec::with_capacity(n_particles);
-        let mut i = 0usize;
-        let mut end = weights[0];
-        let offset = rng.unit();
-        for k in 0..n_particles {
-            let at = (k as f64 + offset) * sum / n_particles as f64;
-            while i + 1 < n_particles && at >= end {
-                i += 1;
-                end += weights[i];
+
+        // Adaptive systematic resampling only when ESS < 0.65 * N
+        if ess < 0.65 * n_particles as f64 {
+            norm *= (sum_rel / n_particles as f64) * max_lw.exp();
+            let mut next = Vec::with_capacity(n_particles);
+            let mut i = 0usize;
+            let mut end = rel_w[0];
+            let offset = rng.unit();
+            for k in 0..n_particles {
+                let at = (k as f64 + offset) * sum_rel / n_particles as f64;
+                while i + 1 < n_particles && at >= end {
+                    i += 1;
+                    end += rel_w[i];
+                }
+                let mut child = pop[i].clone();
+                child.branch(&mut rng);
+                next.push(child);
             }
-            let mut child = pop[i].clone();
-            child.branch(&mut rng);
-            next.push(child);
+            pop = next;
+            for lw in &mut log_w {
+                *lw = 0.0;
+            }
         }
-        pop = next;
         from = to;
     }
 
@@ -495,6 +515,7 @@ fn main() {
     let mut out_path = String::new();
     let mut out_winners = String::new();
     let mut workers = 4usize;
+    let mut engine_threads = 1usize;
     let mut n_particles = 12usize;
     let mut tilt = 0.85f64;
     let mut target = 165u16;
@@ -510,6 +531,7 @@ fn main() {
             "--out" => { i += 1; out_path = args[i].clone(); }
             "--winners" => { i += 1; out_winners = args[i].clone(); }
             "--workers" => { i += 1; workers = args[i].parse().unwrap(); }
+            "--engine-threads" => { i += 1; engine_threads = args[i].parse().unwrap(); }
             "--particles" => { i += 1; n_particles = args[i].parse().unwrap(); }
             "--tilt" => { i += 1; tilt = args[i].parse().unwrap(); }
             "--target" => { i += 1; target = args[i].parse().unwrap(); }
@@ -600,7 +622,7 @@ fn main() {
             let ww = Arc::clone(&ww);
             handles.push(thread::spawn(move || {
                 let mut engine = Engine::new(Strategy::WideV2).expect("WideV2");
-                engine.sample(4, 1);
+                engine.sample(4, engine_threads);
                 engine.learn();
                 loop {
                     let idx = next_idx.fetch_add(1, Ordering::Relaxed);
