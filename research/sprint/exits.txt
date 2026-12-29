@@ -1,0 +1,6 @@
+240 worlds of 240 with both players priced; 526 boards for the strategy, 60 worlds with a choice
+kept       total against V2 Wide -2.145 [-2.353, -1.943] rows; against kept +0.000 [+0.000, +0.000]
+next hole  total against V2 Wide -2.209 [-2.417, -2.004] rows; against kept -0.065 [-0.110, -0.026]
+cheapest   total against V2 Wide -2.062 [-2.264, -1.868] rows; against kept +0.083 [+0.044, +0.126]
+dearest    total against V2 Wide -2.685 [-2.991, -2.402] rows; against kept -0.540 [-0.735, -0.367]
+the cheapest is another board than the strategy's own in 12% of the worlds; rows dug 7.00 against 6.01

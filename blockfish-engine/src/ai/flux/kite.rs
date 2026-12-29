@@ -481,6 +481,12 @@ impl Pilot {
         ctx: GameContext,
         locks: usize,
     ) -> Option<(FastPlace, Vec<Input>, i32, usize)> {
+        #[cfg(feature = "exit-study")]
+        {
+            // Or a board without a plan would leave the list of the one before.
+            self.ranked.clear();
+            self.said.clear()
+        }
         let g = ctx.garbage_rows? as usize;
         let rem = ctx.remaining_garbage? as usize;
         let b = FastBoard::from_basic_matrix(&s.matrix, g as u16);
