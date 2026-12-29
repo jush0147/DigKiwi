@@ -603,4 +603,155 @@ impl Pilot {
             elapsed_ms,
         }
     }
+
+    /// Exact-completion non-clairvoyant endgame CRN rollout (`rem <= 14`).
+    /// Rolls out both m1 and m2 strictly using visible Next-5 + visible holes until `dug == rem`
+    /// (exact 100L finish, zero terminal heuristic/settle bias).
+    /// Returns `(mean_lock_diff, se_lock_diff, overflows, elapsed_ms)` where `diff = locks(m2) - locks(m1)`.
+    pub fn eval_endgame_finish_pair(
+        &mut self,
+        ctx: &Top2Context,
+        worlds: usize,
+    ) -> RolloutPairResult {
+        struct EgFuture {
+            q: [u8; 48],
+            mask_after: [u8; 48],
+            holes: [u64; 24],
+            seed: u64,
+        }
+
+        const EG_INNER: RolloutSpec = RolloutSpec {
+            steps: 0,
+            worlds: 16,
+            inner_w: 48,
+            inner_worlds: 4,
+            inner_width: 24,
+            inner_h: 8,
+            inner_final: 8,
+            settle_w: 48,
+            settle_worlds: 4,
+            settle_width: 24,
+            settle_h: 8,
+            settle_final: 8,
+            seed_salt: 0xE6E6_1234_5678_9ABC,
+        };
+
+        let t0 = Instant::now();
+        let mut rng = 0x519633d25dcd4e1u64
+            ^ ctx.m1_after.0.wrapping_mul(0x9e3779b97f4a7c15)
+            ^ ctx.m2_after.0.wrapping_mul(0xbf58476d1ce4e5b9)
+            ^ (ctx.rem as u64)
+            ^ EG_INNER.seed_salt;
+        if rng == 0 {
+            rng = 0x94d049bb133111ebu64;
+        }
+
+        let mut futures = Vec::with_capacity(worlds);
+        for i in 0..worlds {
+            let mut q = [0u8; 48];
+            let mut mask_after = [0u8; 48];
+            q[..7].copy_from_slice(&ctx.q_vis);
+            let mut m = if ctx.raw_mask == 0 { 127 } else { ctx.raw_mask };
+            mask_after[6] = m;
+            for j in 7..48 {
+                if m == 0 {
+                    m = 127;
+                }
+                let mut p = m;
+                let idx = if j == 7 {
+                    i as u32 % m.count_ones()
+                } else {
+                    xorshift(&mut rng) % m.count_ones()
+                };
+                for _ in 0..idx {
+                    p &= p - 1;
+                }
+                q[j] = p.trailing_zeros() as u8;
+                m ^= 1 << q[j];
+                mask_after[j] = if m == 0 { 127 } else { m };
+            }
+            let mut holes = [0u64; 24];
+            holes[..ctx.g].copy_from_slice(&ctx.holes_vis[..ctx.g]);
+            fill_future_holes(&mut holes, ctx.g, &mut rng);
+            let seed = ((xorshift(&mut rng) as u64) << 32) | (xorshift(&mut rng) as u64);
+            futures.push(EgFuture {
+                q,
+                mask_after,
+                holes,
+                seed,
+            });
+        }
+
+        fn rollout_to_finish(
+            flux: &Search,
+            work: &mut Scratch,
+            start: (u64, u8, u8),
+            rem_root: usize,
+            fut: &EgFuture,
+        ) -> (f64, bool) {
+            const MAX_STEPS: usize = 28;
+            let (mut cap, mut hand, d0) = start;
+            let mut dug = d0 as usize;
+            let mut rem_now = rem_root.saturating_sub(dug);
+            if rem_now == 0 {
+                return (1.0, false);
+            }
+            for t in 1..=MAX_STEPS {
+                let vis_g = rem_now.min(9);
+                let vis_q = &fut.q[t + 1..t + 7];
+                let vis_mask = fut.mask_after[t + 6];
+                let vis_holes = &fut.holes[dug..dug + vis_g];
+                let step_seed = fut.seed.wrapping_add((t as u64) * 0x9e3779b97f4a7c15);
+                match plan_compact_step(
+                    flux, work, cap, hand, vis_q, vis_mask, vis_holes, rem_now, &EG_INNER,
+                    step_seed,
+                ) {
+                    Some((nc, nh, dd)) => {
+                        cap = nc;
+                        hand = nh;
+                        dug += dd as usize;
+                        rem_now = rem_root.saturating_sub(dug);
+                        if rem_now == 0 {
+                            return ((t + 1) as f64, false);
+                        }
+                    }
+                    None => {
+                        return ((t + 1) as f64 + 1.8 * rem_now as f64 + 4.0, true);
+                    }
+                }
+            }
+            ((MAX_STEPS + 1) as f64 + 1.8 * rem_now as f64, true)
+        }
+
+        let flux = &self.flux;
+        let m1 = ctx.m1_after;
+        let m2 = ctx.m2_after;
+        let rem = ctx.rem;
+        let results = spread(&mut self.work, &mut self.crew, &futures, |work, fut| {
+            let (l1, o1) = rollout_to_finish(flux, work, m1, rem, fut);
+            let (l2, o2) = rollout_to_finish(flux, work, m2, rem, fut);
+            (l2 - l1, usize::from(o1) + usize::from(o2))
+        });
+
+        let n = results.len() as f64;
+        let mean = results.iter().map(|(d, _)| *d).sum::<f64>() / n;
+        let var = if results.len() > 1 {
+            results
+                .iter()
+                .map(|(d, _)| (d - mean) * (d - mean))
+                .sum::<f64>()
+                / (n - 1.0)
+        } else {
+            0.0
+        };
+        let se = (var / n).sqrt();
+        let overflows: usize = results.iter().map(|(_, o)| *o).sum();
+        let elapsed_ms = t0.elapsed().as_secs_f64() * 1000.0;
+        RolloutPairResult {
+            mean_diff_milli: mean,
+            se_diff_milli: se,
+            overflows,
+            elapsed_ms,
+        }
+    }
 }

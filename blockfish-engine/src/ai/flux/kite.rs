@@ -325,6 +325,7 @@ pub struct Pilot {
     pub(crate) alternative: Option<Vec<Input>>,
     funnel: bool,
     selective_v2: bool,
+    endgame_nc: u8,
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
@@ -344,6 +345,7 @@ impl Pilot {
             alternative: None,
             funnel: false,
             selective_v2: false,
+            endgame_nc: 0,
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
@@ -383,6 +385,9 @@ impl Pilot {
     }
     pub(crate) fn set_selective_v2(&mut self, on: bool) {
         self.selective_v2 = on;
+    }
+    pub(crate) fn set_endgame_nc(&mut self, mode: u8) {
+        self.endgame_nc = mode;
     }
     pub(crate) fn selective_stats(&self) -> (usize, usize) {
         (self.sel_triggers, self.sel_switches)
@@ -939,6 +944,81 @@ impl Pilot {
                     self.sel_triggers += 1;
                     let res = self.eval_rollout_pair(&ctx, &selective::FROZEN_V2_SPEC);
                     if res.mean_diff_milli + 0.5 * ctx.gap_milli < 0.0 {
+                        self.sel_switches += 1;
+                        order.swap(0, 1);
+                    }
+                }
+            }
+        } else if self.endgame_nc == 3
+            && s.hold.is_some()
+            && rem >= 4
+            && rem <= 14
+            && g <= 10
+            && order.len() >= 2
+            && samples > 0
+            && !has_success
+            && prefix[0].cost != GOAL
+        {
+            let i1 = order[0].1;
+            let i2 = order[1].1;
+            if let (Some(&m1_after), Some(&m2_after)) = (first_after.get(i1), first_after.get(i2)) {
+                let gap_milli =
+                    (order[0].0 .1 - order[1].0 .1) as f64 / (samples as f64 * (100.0 + PRIOR as f64));
+                if gap_milli <= 250.0 && m1_after != m2_after {
+                    let ctx = selective::Top2Context {
+                        rem,
+                        g,
+                        q_vis,
+                        raw_mask,
+                        holes_vis,
+                        m1_after,
+                        m2_after,
+                        gap_milli,
+                        base_ms: plan_t0.elapsed().as_secs_f64() * 1000.0,
+                    };
+                    self.sel_triggers += 1;
+                    let res = self.eval_rollout_pair(&ctx, &selective::FROZEN_V2_SPEC);
+                    if res.mean_diff_milli + 0.5 * ctx.gap_milli < 0.0 {
+                        self.sel_switches += 1;
+                        order.swap(0, 1);
+                    }
+                }
+            }
+        } else if self.endgame_nc > 0
+            && s.hold.is_some()
+            && rem >= 2
+            && rem <= 14
+            && g <= 10
+            && order.len() >= 2
+            && samples > 0
+            && !has_success
+            && prefix[0].cost != GOAL
+        {
+            let i1 = order[0].1;
+            let i2 = order[1].1;
+            if let (Some(&m1_after), Some(&m2_after)) = (first_after.get(i1), first_after.get(i2)) {
+                let gap_milli =
+                    (order[0].0 .1 - order[1].0 .1) as f64 / (samples as f64 * (100.0 + PRIOR as f64));
+                if gap_milli <= 450.0 && m1_after != m2_after {
+                    let ctx = selective::Top2Context {
+                        rem,
+                        g,
+                        q_vis,
+                        raw_mask,
+                        holes_vis,
+                        m1_after,
+                        m2_after,
+                        gap_milli,
+                        base_ms: plan_t0.elapsed().as_secs_f64() * 1000.0,
+                    };
+                    self.sel_triggers += 1;
+                    let res = self.eval_endgame_finish_pair(&ctx, 16);
+                    let switch = if self.endgame_nc == 1 {
+                        res.mean_diff_milli < -0.15
+                    } else {
+                        res.mean_diff_milli + 0.5 * (gap_milli / 1000.0) < 0.0
+                    };
+                    if switch {
                         self.sel_switches += 1;
                         order.swap(0, 1);
                     }

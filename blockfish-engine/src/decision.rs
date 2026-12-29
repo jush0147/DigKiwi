@@ -390,6 +390,12 @@ impl Engine {
         }
     }
 
+    pub fn set_endgame_nc(&mut self, mode: u8) {
+        if let Some(p) = &mut self.pilot {
+            p.set_endgame_nc(mode)
+        }
+    }
+
     pub fn selective_stats(&self) -> (usize, usize) {
         self.pilot.as_ref().map_or((0, 0), |p| p.selective_stats())
     }
