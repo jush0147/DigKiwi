@@ -1,0 +1,16 @@
+DD, by U [1930 1653 1855 1818] [1923 1649 1855 1818]
+JS 3 11-table, full, other, delayed, exclusive443, exclusive444, both, neither 117 118 117 100 29 31 58 44
+all maximizing exits [[443, 444]]
+JZ 3 11-table, full, other, delayed, exclusive443, exclusive444, both, neither 115 121 115 103 31 35 55 41
+all maximizing exits [[443, 444]]
+OZ 3 11-table, full, other, delayed, exclusive443, exclusive444, both, neither 96 100 96 81 48 23 29 62
+all maximizing exits [[443, 444]]
+DDD 70 groups 20 losing blocks 22 legal 917 exit oracle 942
+DDD 122 groups 36 losing blocks 30 legal 2545 exit oracle 2584
+DDD 334 groups 39 losing blocks 92 legal 1108 exit oracle 1227
+DDD 359 groups 39 losing blocks 192 legal 3630 exit oracle 3853
+DDD 428 groups 42 losing blocks 598 legal 7065 exit oracle 7987
+pairs with only Q different [43781, 44161, 44825]
+leak 664 [(('JOS', 1, 2, 1), 8), (('JOS', 3, 1, 0), 3), (('JOS', 3, 1, 0), 8), (('JOS', 3, 1, 0), 9)]
+delay 380 [(('JOS', 1, 0, 6), 8), (('JOS', 1, 2, 0), 1), (('JOS', 1, 2, 0), 6), (('JOS', 1, 2, 0), 9)]
+55: missing 90 first ('JOS', 1, 3, 0) clauses [[176], [180], [281], [400], [402, 407], [429, 431]] repair (6, 4)

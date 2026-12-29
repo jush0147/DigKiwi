@@ -1,0 +1,4 @@
+{"roots":832,"words":19968,"omitted":13032,"pruned":38878,"bfs":131309,"final_hit":2407640,"final_test":629638,"impossible":450354,"straight":94203,"q_states":14826,"pair_states":557013,"t_transitions":373509}
+{"roots":832,"words":19968,"omitted":14378,"pruned":24120,"bfs":91542,"final_hit":1677538,"final_test":501553,"impossible":329524,"straight":120285,"q_states":10948,"pair_states":321578,"t_transitions":355168}
+{"roots":832,"words":19968,"omitted":8608,"pruned":41240,"bfs":270679,"final_hit":3935393,"final_test":1124392,"impossible":692312,"straight":244632,"q_states":29564,"pair_states":583322,"t_transitions":897599}
+{"roots":783,"words":18792,"omitted":2096,"pruned":31331,"bfs":748585,"final_hit":9908898,"final_test":2903351,"impossible":1594508,"straight":752789,"q_states":86594,"pair_states":753565,"t_transitions":2373861}

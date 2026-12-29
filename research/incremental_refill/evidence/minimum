@@ -1,0 +1,50 @@
+winning exits [418, 428, 443, 444]
+upper bounds using published tables
+11 7245 9111
+0 7256 8159
+1 7256 8159
+2 7256 8159
+first 13 old 7542 new 4336 singletons [] remaining upper 7542
+  additional 0 tested 1 best upper 7542 workable 0
+  additional 1 tested 4 best upper 6232 workable 2
+  least S paths at min 8
+first 38 old 0 new 0 singletons [] remaining upper 0
+  additional 0 tested 1 best upper 0 workable 1
+  least S paths at min 0
+first 39 old 8388 new 3336 singletons [124, 128, 140] remaining upper 6210
+  additional 0 tested 1 best upper 6210 workable 1
+  least S paths at min 35
+first 208 old 0 new 0 singletons [] remaining upper 0
+  additional 0 tested 1 best upper 0 workable 1
+  least S paths at min 0
+first 215 old 108 new 0 singletons [] remaining upper 108
+  additional 0 tested 1 best upper 108 workable 1
+  least S paths at min 0
+first 231 old 6156 new 2636 singletons [] remaining upper 6156
+  additional 0 tested 1 best upper 6156 workable 1
+  least S paths at min 0
+first 239 old 0 new 0 singletons [] remaining upper 0
+  additional 0 tested 1 best upper 0 workable 1
+  least S paths at min 0
+first 266 old 396 new 0 singletons [] remaining upper 396
+  additional 0 tested 1 best upper 396 workable 1
+  least S paths at min 0
+first 270 old 3960 new 1270 singletons [] remaining upper 3960
+  additional 0 tested 1 best upper 3960 workable 1
+  least S paths at min 0
+first 273 old 8208 new 4319 singletons [369] remaining upper 8118
+  additional 0 tested 1 best upper 8118 workable 0
+  additional 1 tested 69 best upper 7425 workable 0
+  additional 2 tested 2346 best upper 7092 workable 3
+  least S paths at min 369
+first 399 old 10206 new 7256 singletons [417, 418, 419, 423, 425, 427, 428, 429, 430, 431, 432, 435, 436, 438, 439, 440, 442, 443, 444] remaining upper 7542
+  additional 0 tested 1 best upper 7542 workable 0
+  additional 1 tested 27 best upper 7295 workable 0
+  additional 2 tested 351 best upper 7256 workable 6
+  least S paths at min 797
+fewest 28 ways 36
+direct tree matches
+warm [('bfs', 1242115), ('final_hit', 17929469), ('final_test', 5158934), ('impossible', 3066698), ('omitted', 38114), ('pair_states', 2215478), ('pruned', 135569), ('q_states', 141932), ('roots', 3279), ('straight', 1211909), ('t_transitions', 4000137), ('words', 78696)]
+cold [('bfs', 1262193), ('final_hit', 21071633), ('final_test', 5823705), ('impossible', 3719396), ('omitted', 0), ('pair_states', 4160040), ('pruned', 7562), ('q_states', 141932), ('roots', 3279), ('straight', 1211909), ('t_transitions', 4018971), ('words', 78696)]
+online [('bfs', 933684), ('final_hit', 12370080), ('final_test', 3618237), ('impossible', 1970488), ('omitted', 7036), ('pair_states', 1062660), ('pruned', 48271), ('q_states', 106136), ('roots', 1217), ('straight', 954261), ('t_transitions', 2957898), ('words', 29208)]
+audit [('bfs', 5520722), ('final_hit', 17929469), ('final_test', 5158934), ('impossible', 3066698), ('omitted', 38114), ('pair_states', 2215478), ('pruned', 135569), ('q_states', 141932), ('roots', 3279), ('straight', 1211909), ('t_transitions', 4000137), ('words', 78696)]

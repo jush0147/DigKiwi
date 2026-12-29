@@ -1,0 +1,14 @@
+roots
+free exits omitted 0
+first 13 forced 0 optimal 8 calls 3 add [[15]]
+first 39 forced 35 optimal 35 calls 1 add [[]]
+first 273 forced 13 optimal 369 calls 3 add [[333, 359]]
+first 399 forced 782 optimal 797 calls 6 add [[463, 467]]
+total 3279 live 1217 optimal 1209 ways 1 exits [15, 124, 128, 140, 333, 359, 369, 417, 418, 419, 423, 425, 427, 428, 429, 430, 431, 432, 435, 436, 438, 439, 440, 442, 443, 444, 463, 467]
+bfs
+free exits omitted 45
+first 13 forced 0 optimal 1756 calls 3 add [[15]]
+first 39 forced 58943 optimal 58943 calls 1 add [[]]
+first 273 forced 17860 optimal 56349 calls 4 add [[333, 359]]
+first 399 forced 804741 optimal 809497 calls 6 add [[463, 467]]
+total 1241966 live 933684 optimal 926545 ways 1 exits [15, 124, 128, 140, 333, 359, 369, 417, 418, 419, 423, 425, 427, 428, 429, 430, 431, 432, 435, 436, 438, 439, 440, 442, 443, 444, 463, 467]

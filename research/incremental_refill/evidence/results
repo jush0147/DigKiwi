@@ -1,0 +1,44 @@
+oracle 15174
+legal 10206
+exit 10206
+lateW 10206
+lateQ 10206
+blindQ 10206
+afterS 10206
+earlyW 10206
+alwaysQ 10206
+both 10206
+policy 883 [418, 419, 423, 428, 443]
+optimal 10206 clauses 3 fewest (3, 1) [418, 428, 443]
+9 10116
+11 10206
+55-0 10206
+55-1 10206
+55-2 10206
+original [123, 570, 603, 619, 632, 755] (9, 24)
+joint 319 (11, 8) [418, 443]
+joint 328 (55, 3) []
+oracle 13364
+legal 7256
+exit 7987
+lateW 7238
+lateQ 7245
+blindQ 7256
+afterS 6978
+earlyW 7258
+alwaysQ 7987
+both 7988
+policy 1808 [418, 428, 443, 444]
+optimal 7256 clauses 4 fewest (4, 1) [418, 428, 443, 444]
+9 7065
+11 7245
+55-0 7256
+55-1 7256
+55-2 7256
+original [123, 570, 603, 619, 632, 755] (9, 24)
+joint 319 (12, 8) [418, 443, 444]
+joint 328 (55, 3) []
+T lock 6 756
+T lock 7 5094
+T lock 8 6929
+T by 7 5120
