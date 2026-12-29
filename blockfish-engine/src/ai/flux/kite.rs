@@ -328,6 +328,8 @@ pub struct Pilot {
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
+    horizon_override: Option<usize>,
+    linear_funnel: bool,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -347,6 +349,8 @@ impl Pilot {
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
+            horizon_override: None,
+            linear_funnel: false,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -380,6 +384,12 @@ impl Pilot {
     }
     pub(crate) fn set_funnel(&mut self, on: bool) {
         self.funnel = on;
+    }
+    pub(crate) fn set_linear_funnel(&mut self, on: bool) {
+        self.linear_funnel = on;
+    }
+    pub(crate) fn set_horizon(&mut self, h: Option<usize>) {
+        self.horizon_override = h;
     }
     pub(crate) fn set_selective_v2(&mut self, on: bool) {
         self.selective_v2 = on;
@@ -570,6 +580,9 @@ impl Pilot {
         if let (Some(narrow), true) = (self.narrow, rem > 12) {
             (w, width) = narrow
         }
+        if let (Some(h), true) = (self.horizon_override, rem > 12) {
+            horizon = h;
+        }
         let target = left <= horizon && rem <= left;
         if target {
             horizon = left
@@ -750,16 +763,20 @@ impl Pilot {
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
             let use_funnel = self.funnel && rem > 12;
+            let use_lin_funnel = self.linear_funnel && rem > 12;
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
-                let start_w = if use_funnel { 192 } else { width };
+                let start_w = if use_funnel || use_lin_funnel { 192 } else { width };
                 layer.extend_from_slice(&prefix[..prefix.len().min(start_w)]);
                 let funnel_widths = [192usize, 128, 96, 64, 48];
+                let steps_after = horizon.saturating_sub(shared + 1).max(1);
                 for (step_idx, depth) in (shared + 1..=horizon).enumerate() {
-                    let cur_w = if use_funnel {
+                    let cur_w = if use_lin_funnel {
+                        192 - 144 * step_idx.min(steps_after) / steps_after
+                    } else if use_funnel {
                         funnel_widths[step_idx.min(funnel_widths.len() - 1)]
                     } else {
                         width
@@ -806,7 +823,7 @@ impl Pilot {
                 }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
-                    layer.truncate(if use_funnel { 24 } else { FINAL });
+                    layer.truncate(if use_funnel || use_lin_funnel { 24 } else { FINAL });
                     let r0 = layer[0].roots;
                     let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {
