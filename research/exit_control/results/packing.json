@@ -1,0 +1,107 @@
+{
+  "stats": {
+    "prefixes": 176772,
+    "gain": 3533,
+    "max_gain": 2,
+    "snapshots": 23738,
+    "improved_snapshots": 1006,
+    "improved": 3515,
+    "multi": 3471,
+    "starts_improved": 128,
+    "minus_base_excluded": 29,
+    "minus_graph_excluded": 29,
+    "minus_labels_N": 49,
+    "plus_base_excluded": 0,
+    "plus_graph_excluded": 0,
+    "plus_labels_N": 0
+  },
+  "examples": [
+    {
+      "i": 0,
+      "t": 12,
+      "j": 6,
+      "cap": [
+        1007,
+        963,
+        736,
+        160
+      ],
+      "h": [
+        2,
+        0,
+        3,
+        2,
+        1,
+        2
+      ],
+      "base": 1,
+      "bound": 2,
+      "gain": 1,
+      "actual": 5,
+      "proof": {
+        "deadline": 6,
+        "cells": [
+          [
+            2,
+            8
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "slots": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "i": 31,
+      "t": 109,
+      "j": 4,
+      "cap": [
+        447,
+        284,
+        48
+      ],
+      "h": [
+        7,
+        5,
+        6,
+        4
+      ],
+      "base": 2,
+      "bound": 4,
+      "gain": 2,
+      "actual": 8,
+      "proof": {
+        "deadline": 4,
+        "cells": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "slots": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}
