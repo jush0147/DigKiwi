@@ -10,6 +10,7 @@ mod pivotal;
 mod shield;
 #[cfg(feature = "tail-study")]
 pub mod tail;
+pub mod deadline;
 pub mod selective;
 use super::*;
 use crate::ai::fast::FastPlaceGen;
@@ -124,6 +125,39 @@ impl Scratch {
             w,
             first,
             None,
+            None,
+            held,
+            final_layer,
+        );
+    }
+
+    fn layer_deadline(
+        &mut self,
+        geom: &Search,
+        layer: &[Item],
+        dst: &mut Vec<Item>,
+        h: &[u64; 20],
+        c: u8,
+        rem: usize,
+        depth: usize,
+        w: usize,
+        first: &mut Vec<Move>,
+        goal_roots: Option<&mut u128>,
+        held: bool,
+        final_layer: bool,
+    ) {
+        self.layer_inner(
+            geom,
+            layer,
+            dst,
+            h,
+            c,
+            rem,
+            depth,
+            w,
+            first,
+            None,
+            goal_roots,
             held,
             final_layer,
         );
@@ -155,6 +189,7 @@ impl Scratch {
             w,
             first,
             Some(first_after),
+            None,
             held,
             final_layer,
         );
@@ -172,16 +207,22 @@ impl Scratch {
         w: usize,
         first: &mut Vec<Move>,
         mut first_after: Option<&mut Vec<(u64, u8, u8)>>,
+        mut goal_roots: Option<&mut u128>,
         held: bool,
         final_layer: bool,
     ) {
         self.buf.clear();
         let mut bound = i32::MAX;
         for parent in layer {
+            if let Some(gr) = goal_roots.as_deref() {
+                if (parent.roots & !*gr) == 0 {
+                    continue;
+                }
+            }
             let a = parent.cap;
             let d = parent.d as usize;
             let old = parent.hand;
-            for (piece, hand, swap) in [(old, c, true), (c, old, false)] {
+            'parent_moves: for (piece, hand, swap) in [(old, c, true), (c, old, false)] {
                 if !swap && c == old {
                     continue;
                 }
@@ -200,6 +241,13 @@ impl Scratch {
                         self.nodes += 1;
                         let cap = sift(placed);
                         let cost = if dd == rem {
+                            if let Some(gr) = goal_roots.as_deref_mut() {
+                                *gr |= parent.roots;
+                                if (parent.roots & !*gr) == 0 {
+                                    break 'parent_moves;
+                                }
+                                continue;
+                            }
                             GOAL
                         } else {
                             let penalty = predict(cap, hand, &h[dd..], &geom.weights)
@@ -328,6 +376,12 @@ pub struct Pilot {
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
+    target_locks: Option<usize>,
+    deadline_all_roots: bool,
+    narrow_endgame: Option<(usize, usize, usize)>,
+    deadline_nc: Option<deadline::Config>,
+    deadline_nc_triggers: usize,
+    deadline_nc_switches: usize,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -347,6 +401,12 @@ impl Pilot {
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
+            target_locks: None,
+            deadline_all_roots: false,
+            narrow_endgame: None,
+            deadline_nc: None,
+            deadline_nc_triggers: 0,
+            deadline_nc_switches: 0,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -383,6 +443,18 @@ impl Pilot {
     }
     pub(crate) fn set_selective_v2(&mut self, on: bool) {
         self.selective_v2 = on;
+    }
+    pub(crate) fn set_target_locks(&mut self, target: Option<usize>) {
+        self.target_locks = target;
+    }
+    pub(crate) fn set_deadline_all_roots(&mut self, on: bool) {
+        self.deadline_all_roots = on;
+    }
+    pub(crate) fn set_deadline_nc(&mut self, cfg: Option<deadline::Config>) {
+        self.deadline_nc = cfg;
+    }
+    pub(crate) fn deadline_nc_stats(&self) -> (usize, usize) {
+        (self.deadline_nc_triggers, self.deadline_nc_switches)
     }
     pub(crate) fn selective_stats(&self) -> (usize, usize) {
         (self.sel_triggers, self.sel_switches)
@@ -505,7 +577,7 @@ impl Pilot {
         self.work.bag = mask;
         // Commit only to this lock. All comparisons use the same sampled
         // suffix for a given world. The executable need not know any test key.
-        let left = 161usize.saturating_sub(locks);
+        let left = self.target_locks.unwrap_or(161).saturating_sub(locks);
         let mut w = 256;
         let mut worlds = 12;
         let mut width = 88;
@@ -569,6 +641,11 @@ impl Pilot {
         worlds *= self.times;
         if let (Some(narrow), true) = (self.narrow, rem > 12) {
             (w, width) = narrow
+        }
+        if let (Some((nw, nwidth, nworlds)), true) = (self.narrow_endgame, rem <= 12) {
+            w = nw;
+            width = nwidth;
+            worlds = nworlds;
         }
         let target = left <= horizon && rem <= left;
         if target {
@@ -750,6 +827,7 @@ impl Pilot {
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
             let use_funnel = self.funnel && rem > 12;
+            let all_roots = target && self.deadline_all_roots;
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
@@ -758,13 +836,17 @@ impl Pilot {
                 let start_w = if use_funnel { 192 } else { width };
                 layer.extend_from_slice(&prefix[..prefix.len().min(start_w)]);
                 let funnel_widths = [192usize, 128, 96, 64, 48];
+                let mut goal_roots = 0u128;
+                let mut goal_by_depth = [(0usize, 0u128); 16];
+                let mut goal_len = 0usize;
                 for (step_idx, depth) in (shared + 1..=horizon).enumerate() {
                     let cur_w = if use_funnel {
                         funnel_widths[step_idx.min(funnel_widths.len() - 1)]
                     } else {
                         width
                     };
-                    work.layer(
+                    let prev_goals = goal_roots;
+                    work.layer_deadline(
                         flux,
                         &layer,
                         &mut tmp,
@@ -775,15 +857,31 @@ impl Pilot {
                         cur_w,
                         // Only the first lock adds moves, and it is always shared.
                         &mut vec![],
+                        if all_roots { Some(&mut goal_roots) } else { None },
                         true,
                         depth == horizon,
                     );
-                    if tmp.is_empty() {
-                        break;
-                    }
-                    std::mem::swap(&mut tmp, &mut layer);
-                    if layer[0].cost == GOAL {
-                        break;
+                    if all_roots {
+                        let newly_won = goal_roots & !prev_goals;
+                        if newly_won != 0 && goal_len < goal_by_depth.len() {
+                            goal_by_depth[goal_len] = (depth, newly_won);
+                            goal_len += 1;
+                        }
+                        if (available & !goal_roots) == 0 {
+                            break;
+                        }
+                        if tmp.is_empty() {
+                            break;
+                        }
+                        std::mem::swap(&mut tmp, &mut layer);
+                    } else {
+                        if tmp.is_empty() {
+                            break;
+                        }
+                        std::mem::swap(&mut tmp, &mut layer);
+                        if layer[0].cost == GOAL {
+                            break;
+                        }
                     }
                     #[cfg(feature = "tail-study")]
                     if depth == horizon
@@ -803,6 +901,16 @@ impl Pilot {
                             study == Some(Strategy::Mean),
                         );
                     }
+                }
+                if all_roots && goal_roots != 0 {
+                    let min_d = goal_by_depth[0].0;
+                    let near = goal_by_depth[..goal_len]
+                        .iter()
+                        .map(|&(d, mask)| (GOAL + ((d - min_d) as i32) * 50, mask))
+                        .collect::<Vec<_>>();
+                    work.layer = layer;
+                    work.next = tmp;
+                    return (GOAL, near);
                 }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
@@ -911,6 +1019,34 @@ impl Pilot {
             seen |= x.roots;
         }
         order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        if let Some(cfg) = self.deadline_nc {
+            if target
+                && has_success
+                && horizon > shared
+                && prefix[0].cost != GOAL
+                && s.hold.is_some()
+                && order.len() >= 2
+                && samples > 0
+                && ai.is_some()
+            {
+                let target_locks = self.target_locks.unwrap_or(161);
+                if let Some(best_pos) = self.eval_deadline_nc(
+                    s,
+                    ctx,
+                    locks,
+                    target_locks,
+                    &first,
+                    &order,
+                    cfg,
+                ) {
+                    self.deadline_nc_triggers += 1;
+                    if best_pos != 0 {
+                        self.deadline_nc_switches += 1;
+                        order.swap(0, best_pos);
+                    }
+                }
+            }
+        }
         if s.hold.is_some()
             && rem > 14
             && g <= 10

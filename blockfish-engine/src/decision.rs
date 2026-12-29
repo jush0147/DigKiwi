@@ -390,6 +390,28 @@ impl Engine {
         }
     }
 
+    pub fn set_target_locks(&mut self, target: Option<usize>) {
+        if let Some(p) = &mut self.pilot {
+            p.set_target_locks(target)
+        }
+    }
+
+    pub fn set_deadline_all_roots(&mut self, on: bool) {
+        if let Some(p) = &mut self.pilot {
+            p.set_deadline_all_roots(on)
+        }
+    }
+
+    pub fn set_deadline_nc(&mut self, cfg: Option<crate::ai::kite::deadline::Config>) {
+        if let Some(p) = &mut self.pilot {
+            p.set_deadline_nc(cfg)
+        }
+    }
+
+    pub fn deadline_nc_stats(&self) -> (usize, usize) {
+        self.pilot.as_ref().map_or((0, 0), |p| p.deadline_nc_stats())
+    }
+
     pub fn selective_stats(&self) -> (usize, usize) {
         self.pilot.as_ref().map_or((0, 0), |p| p.selective_stats())
     }
