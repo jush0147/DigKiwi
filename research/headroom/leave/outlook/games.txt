@@ -1,0 +1,4 @@
+149 games of at most 172, 200 ordinary ones; the good games end as {'finish': 116, 'leave': 33}
+ours: keeps 120 of 149, a try 40.0 -> 15.7 s; hits an hour x2.05 [1.820, 2.292] over Bound
+the player's: keeps 116 of 149, a try 40.0 -> 15.8 s; hits an hour x1.98 [1.741, 2.227] over Bound
+MAIN D: the player's / ours x0.965 [0.898, 1.032]   no

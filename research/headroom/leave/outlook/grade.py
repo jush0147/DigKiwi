@@ -7,7 +7,7 @@ for f in sys.argv[3:]:
 listed = {n: [l.strip().split(',') for l in open(f'{H}/{n}.txt')] for n in ('good', 'some')}
 proof = {v[0]: [int(x) or 999 for x in v[3].split()] for f in glob.glob(sys.argv[2] + '/giveup-*/games.csv') for v in (l.split(',') for l in open(f))}; AT = [159, 161, 167, 170, 172, 175]
 def old(s): n, x = G[s]; g = np.array([i + A + B * r + C * c for i, (r, c) in enumerate(x)])[:T]; o = np.flatnonzero(g > most[:len(g)]); return int(o[0]) if len(o) else 999
-good = [s for s, n in listed['good'] if s in new and int(n) <= T and G[s][0] == int(n)]; some = [s for s, n in listed['some'] if s in new]; end = {s: int(n) for s, n in listed['some']}
+good = [s for s, n in listed['good'] if s in new and int(n) <= T and G[s][0] == int(n)]; some = [s for s, n in listed['some'][:200] if s in new]; end = {s: int(n) for s, n in listed['some']}
 bound = np.array([min(np.interp(T, AT, proof[s]), end[s], T) for s in some]); secs = lambda q: np.maximum(10, 2 + np.minimum(q, bound) / 4)
 kept = {'ours': np.array([old(s) >= G[s][0] for s in good]), "the player's": np.array([new[s] == ('finish', G[s][0]) for s in good])}; stop = {'ours': np.array([old(s) for s in some]), "the player's": np.array([new[s][1] if new[s][0] == 'leave' else 999 for s in some])}
 print(f'{len(good)} games of at most {T}, {len(some)} ordinary ones; the good games end as', {x: [new[s][0] for s in good].count(x) for x in {new[s][0] for s in good}})
