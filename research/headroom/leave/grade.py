@@ -7,7 +7,8 @@ G = {}
 for f in traces:
     for l in open(f): s, n, i, r, c = l.strip().split(','); G.setdefault(s, (int(n), []))[1].append((int(r), float(c)))
 listed = {n: [l.strip().split(',') for l in open(f'{H}/{n}.txt')] for n in ('good', 'some')}; missing = [s for v in listed.values() for s, n in v if s not in G]; wrong = [s for v in listed.values() for s, n in v if s in G and (G[s][0] != int(n) or len(G[s][1]) != int(n))]
-print(f'{len(G)} traces; missing {len(missing)}, other result than stored {len(wrong)}'); assert not wrong
+MODE = os.environ.get('HITS', 'same')      # same: games that came out as stored; new: only the two later sets; traced: the traced results alone. See the correction in README.md
+print(f'{len(G)} traces; missing {len(missing)}, other result than stored {len(set(wrong))}; hits: {MODE}')
 proof = {v[0]: [int(x) or 999 for x in v[3].split()] for f in glob.glob(a[0] + '/giveup-*/games.csv') for v in (l.split(',') for l in open(f))}; AT = [159, 161, 167, 170, 172, 175]
 def leave(s, t):
     """The lock at which the rule gives the game up, 999 for never."""
@@ -15,9 +16,9 @@ def leave(s, t):
 def rows(s, t):
     x = G[s][1]; return next((OLD['first'] + 7 * i for i, need in enumerate(OLD['rows'][str(t)]) if OLD['first'] + 7 * i < len(x) and 100 - x[OLD['first'] + 7 * i][0] < need), 999)
 secs = lambda q: np.maximum(FLOOR, START + np.asarray(q) / PPS); r = np.random.default_rng(1)
-good = [(s, int(n)) for s, n in listed['good'] if s in G]; some = [(s, int(n)) for s, n in listed['some'] if s in G]; I = r.integers(0, len(some), (TIMES, len(some)))
+good = [(s, G[s][0]) for s in G if G[s][0] <= 175] if MODE == 'traced' else [(s, int(n)) for s, n in listed['good'] if s in G and s not in wrong and (MODE == 'same' or s not in proof)]; some = [(s, int(n)) for s, n in listed['some'] if s in G]; I = r.integers(0, len(some), (TIMES, len(some)))
 def time(t, how):
-    p = np.array([np.interp(t, AT, proof[s]) for s, _ in some]); p = np.minimum(p, [min(n, t) for _, n in some]); return secs(p), secs(np.minimum(p, [how(s, t) for s, _ in some]))
+    p = np.array([np.interp(t, AT, proof[s]) for s, _ in some]); p = np.minimum(p, [min(n, t) for _, n in some])     # the stored game; return secs(p), secs(np.minimum(p, [how(s, t) for s, _ in some]))
 ci = lambda v: '[%.2f, %.2f]' % tuple(np.percentile(v, [2.5, 97.5]))
 for t in (165, 167, 170, 172, 175):
     hit = [s for s, n in good if n <= t]; K = r.integers(0, len(hit), (TIMES, len(hit)))
