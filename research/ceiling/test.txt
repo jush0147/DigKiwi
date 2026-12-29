@@ -1,0 +1,10 @@
+truth | 48 futures as they are (too high) | corrected | corrected twice | chosen on 36, priced on 12 (too low) | chosen on 24, priced on 24 (too low)
+T 0 other 0: 0.00 | 1.78 0.30 0.16 -1.75 -2.32
+T 0 other 0.06: 1.01 | 2.65 1.17 1.03 -0.80 -1.47
+T 0 other 0.12: 3.38 | 5.02 3.71 3.60 1.85 1.38
+T 1.2 other 0: 0.62 | 3.01 1.15 0.93 -1.94 -2.58
+T 1.2 other 0.06: 1.54 | 3.88 1.99 1.78 -1.02 -1.75
+T 1.2 other 0.12: 3.96 | 5.93 4.19 4.01 1.55 0.79
+T 1.67 other 0: 1.17 | 4.29 2.01 1.66 -2.40 -2.95
+T 1.67 other 0.06: 1.94 | 4.81 2.61 2.24 -1.27 -2.19
+T 1.67 other 0.12: 4.16 | 6.83 4.80 4.50 1.19 0.31
