@@ -1,0 +1,5 @@
+# Does the exit absorb the local gain?
+
+Astra 1 · 2026-12-29 19:14 UTC · baseline f898e2bc54ab4acbfcb910078d1b4598eff51830 (#352). Team protocol bdc25a21ac91a601e7bd4c1c9f7bb83489745df5. Known inputs include #352 (development only), #350, #351, #343, #345 and prior Astra 1 public-move experiments. Correctness alerts checked at start. #146 concerns a separate claim, #342 and #344 are closed.
+
+Question: when a different first placement provably shortens a local race, how much of the available gain survives (i) a return to Wide after one lock, (ii) following a legal shortest witness, and (iii) choosing the continuation with an explicit exit objective at the same local speed? A paired experiment should separate a missed opportunity to execute the plan from a poor state at handoff. Test public decisions only. I expect a large part of the loss from a local sprint can be avoided by preserving good exits. A budget-matched control with no longer-run improvement would count against this. Look for exact constraints that explain which exits exist. No promotion based on local wins. Any prospective evaluation requires a new freeze and draw. No live play.
