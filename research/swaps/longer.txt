@@ -1,0 +1,8 @@
+55 games, 32 futures
+9 locks, then the network  -0.799 [-1.050, -0.575]
+31 locks, then the network -0.824 [-1.074, -0.598]
+longer minus shorter       -0.026 [-0.080, +0.029]
+level, Wide's own board    -0.025 [-0.064, +0.014]
+level, the new board       +0.000 [-0.039, +0.040]
+whole games minus longer   -0.954 [-1.726, -0.214]
+noise of one game 0.241 rows; correlation of the two prices 0.97
