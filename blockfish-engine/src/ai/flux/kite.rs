@@ -46,6 +46,7 @@ struct Scratch {
     bag: u8,
     /// Working space of the learned score.
     room: super::net::Room,
+    style: Playstyle,
 }
 /// One sampled future: the queue, the holes and what is left of its last bag.
 struct World {
@@ -87,6 +88,20 @@ fn spread<T: Sync, R: Send>(
     all.sort_unstable_by_key(|x| x.0);
     all.into_iter().map(|x| x.1).collect()
 }
+/// Opt-in full-trajectory playstyle parameters for board-distribution & tail studies.
+/// All fields default to 0 / 0.0, preserving 100% bit-exact shipped behavior.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Playstyle {
+    /// Extra penalty (milli-rows) per occupied cell in cap (>0 = Clean-Cap, <0 = Messy/Greedy).
+    pub cell_bias_milli: i32,
+    /// Extra bias (milli-rows, negative = reward) per garbage row dug (<0 = Greedy-Dig).
+    pub dig_bias_milli: i32,
+    /// Exact per-root Log-Sum-Exp risk-seeking tilt across sampled worlds (0.0 = mean regret).
+    pub lse_theta: f64,
+    /// Bonus (milli-rows, positive = reward) for a 0-line-clear lock 1 when visible g <= 3.
+    pub refill_info_milli: i32,
+}
+
 impl Scratch {
     fn new() -> Self {
         Self {
@@ -97,6 +112,7 @@ impl Scratch {
             nodes: 0,
             bag: 127,
             room: Default::default(),
+            style: Playstyle::default(),
         }
     }
     fn layer(
@@ -177,6 +193,7 @@ impl Scratch {
     ) {
         self.buf.clear();
         let mut bound = i32::MAX;
+        let style_active = rem > 12 && (self.style.cell_bias_milli != 0 || self.style.dig_bias_milli != 0);
         for parent in layer {
             let a = parent.cap;
             let d = parent.d as usize;
@@ -212,7 +229,11 @@ impl Scratch {
                                 3 => 8,
                                 _ => 0,
                             };
-                            let cost = penalty - factor * dd as i32 - tail * cap.count_ones() as i32;
+                            let mut cost = penalty - factor * dd as i32 - tail * cap.count_ones() as i32;
+                            if style_active {
+                                cost += self.style.cell_bias_milli * cap.count_ones() as i32
+                                    + self.style.dig_bias_milli * dd as i32;
+                            }
                             match &geom.leaf {
                                 // Learned far from the end of a game, so it fades out there.
                                 Some(leaf) => {
@@ -328,6 +349,7 @@ pub struct Pilot {
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
+    style: Playstyle,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -347,6 +369,7 @@ impl Pilot {
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
+            style: Playstyle::default(),
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -378,6 +401,39 @@ impl Pilot {
         self.plan(None, s, ctx, locks);
         self.ranked.first().map(|x| x.0)
     }
+    pub(crate) fn set_playstyle(&mut self, style: Playstyle) {
+        self.style = style;
+        self.work.style = style;
+        for c in &mut self.crew {
+            c.style = style;
+        }
+    }
+    pub(crate) fn set_narrow(&mut self, narrow: Option<(usize, usize)>) {
+        self.narrow = narrow;
+    }
+    /// Evaluates the learned value (rows of cost, lower is better) of a snapshot using net.bin.
+    pub(crate) fn eval_net_cost(&mut self, s: &Snapshot, ctx: GameContext) -> Option<f64> {
+        let net = self.flux.net.as_ref()?;
+        let g = ctx.garbage_rows? as usize;
+        let b = FastBoard::from_basic_matrix(&s.matrix, g as u16);
+        if b.rows as usize > g + 6 {
+            return None;
+        }
+        let mut cap = 0u64;
+        for y in (g..b.rows as usize).rev() {
+            cap = cap << 10 | (b.data[y] as u64 & ROW);
+        }
+        let mut holes = [0u64; 20];
+        for d in 0..g {
+            holes[d] = (!b.data[g - 1 - d]) as u64 & ROW;
+        }
+        let hand = color_to_idx(s.hold?) as u8;
+        let bag = ctx.next_bag_mask?;
+        let boards = [(cap, hand, &holes[..4])];
+        let mut out = 0.0f32;
+        net.values(&mut self.work.room, &boards, bag, |_, v| out = v);
+        Some(out as f64)
+    }
     pub(crate) fn set_funnel(&mut self, on: bool) {
         self.funnel = on;
     }
@@ -392,7 +448,14 @@ impl Pilot {
     }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
-        self.crew = (1..threads).map(|_| Scratch::new()).collect();
+        let style = self.style;
+        self.crew = (1..threads)
+            .map(|_| {
+                let mut sc = Scratch::new();
+                sc.style = style;
+                sc
+            })
+            .collect();
     }
     /// Adds the learned correction of study #113: tables for every board, a network for final boards.
     pub(crate) fn learn(&mut self) {
@@ -857,6 +920,10 @@ impl Pilot {
                 self.work.nodes += std::mem::take(&mut other.nodes)
             }
             let anchor = outcomes.iter().map(|(c, _)| *c).min()?;
+            let use_lse = self.style.lse_theta > 0.0 && rem > 12 && anchor != GOAL;
+            let mut lse_sum = [0.0f64; 128];
+            let theta = self.style.lse_theta;
+            let n_worlds = outcomes.len().max(1) as f64;
             for (top, moves) in outcomes {
                 // Approximate the value of an extra dig in a rare favorable
                 // continuation. Center before exponentiating. Never tilt votes
@@ -887,11 +954,43 @@ impl Pilot {
                         let idx = fresh.trailing_zeros() as usize;
                         fresh &= fresh - 1;
                         scores[idx] += weight * i64::from(credit);
+                        if use_lse {
+                            lse_sum[idx] += (-theta * (cost - anchor) as f64 / 1000.0).exp();
+                        }
                         if success {
                             finishes[idx] += 1
                         }
                     }
                     seen |= roots;
+                }
+                if use_lse {
+                    let mut missing = available & !seen;
+                    let miss_val = (-theta * (top + MARGIN - anchor) as f64 / 1000.0).exp();
+                    while missing != 0 {
+                        let idx = missing.trailing_zeros() as usize;
+                        missing &= missing - 1;
+                        lse_sum[idx] += miss_val;
+                    }
+                }
+            }
+            if use_lse {
+                // Replace linear scores with exact scaled Log-Sum-Exp utility:
+                // U_theta(r) = (1 / theta) * ln(mean(exp(-theta * (c - anchor) / 1000)))
+                for idx in 0..first.len().min(128) {
+                    if (available & (1u128 << idx)) != 0 && lse_sum[idx] > 0.0 {
+                        let u_rows = (lse_sum[idx] / n_worlds).ln() / theta;
+                        scores[idx] = (u_rows * 1000.0 * samples as f64).round() as i64;
+                    }
+                }
+            }
+        }
+        if self.style.refill_info_milli != 0 && g <= 3 && rem > 12 && !has_success && samples > 0 {
+            let base_cells = cap.count_ones();
+            let bonus_units = i64::from(self.style.refill_info_milli) * samples;
+            for (idx, &(cap_after, _, dd_after)) in first_after.iter().enumerate() {
+                // 0-line-clear lock 1 triggers Jstris G: 3 -> 9 visibility refill.
+                if dd_after == 0 && cap_after.count_ones() == base_cells + 4 {
+                    scores[idx] += bonus_units;
                 }
             }
         }

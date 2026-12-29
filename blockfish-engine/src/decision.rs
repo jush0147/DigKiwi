@@ -390,6 +390,51 @@ impl Engine {
         }
     }
 
+    pub fn set_playstyle(&mut self, style: crate::ai::kite::Playstyle) {
+        if let Some(p) = &mut self.pilot {
+            p.set_playstyle(style)
+        }
+    }
+
+    pub fn set_narrow(&mut self, narrow: Option<(usize, usize)>) {
+        if let Some(p) = &mut self.pilot {
+            p.set_narrow(narrow)
+        }
+    }
+
+    pub fn eval_net_cost(&mut self, obs: &Observation) -> Option<f64> {
+        let mask = obs.validate().ok()?;
+        let s = obs.snapshot().ok()?;
+        let ctx = GameContext {
+            garbage_rows: Some(obs.garbage_rows),
+            remaining_garbage: Some(obs.remaining),
+            next_bag_mask: Some(mask),
+        };
+        self.pilot.as_mut()?.eval_net_cost(&s, ctx)
+    }
+
+    /// Returns all legal first moves ranked by the last `decide()` call, with cost gap (rows)
+    /// relative to the best-ranked move (0.0 for rank 0).
+    #[cfg(feature = "convert-study")]
+    pub fn last_ranked_places(&mut self, obs: &Observation) -> Option<Vec<(Vec<Input>, f64)>> {
+        let s = obs.snapshot().ok()?;
+        let pilot = self.pilot.as_ref()?;
+        let ranked = pilot.ranked();
+        if ranked.is_empty() {
+            return None;
+        }
+        let best_cost = ranked[0].1;
+        let g = obs.garbage_rows as usize;
+        let mut out = Vec::with_capacity(ranked.len());
+        for &(mv, cost) in ranked {
+            let fp = pilot.placement(mv, g);
+            if let Some(keys) = self.ai.inputs_for_place(&s.matrix, fp) {
+                out.push((keys, (cost - best_cost).max(0.0)));
+            }
+        }
+        Some(out)
+    }
+
     pub fn selective_stats(&self) -> (usize, usize) {
         self.pilot.as_ref().map_or((0, 0), |p| p.selective_stats())
     }
