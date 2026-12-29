@@ -385,6 +385,13 @@ impl Engine {
         }
     }
 
+    /// The first locks of the last decision on `obs`, best first: the rows each loses, up to a constant, and the keys for it.
+    pub fn options(&mut self, obs: &Observation) -> Vec<(f64, Vec<Input>)> {
+        let (Ok(s), Some(pilot)) = (obs.snapshot(), &self.pilot) else { return vec![] };
+        let list: Vec<_> = pilot.ranked().iter().map(|&(m, lost)| (lost, pilot.placement(m, obs.garbage_rows as usize))).collect();
+        list.into_iter().filter_map(|(lost, place)| Some((lost, self.ai.inputs_for_place(&s.matrix, place)?))).collect()
+    }
+
     pub fn set_funnel(&mut self, on: bool) {
         if let Some(p) = &mut self.pilot {
             p.set_funnel(on)
