@@ -1,0 +1,286 @@
+[
+ {
+  "id": "LT96",
+  "move": "3/0/0/1",
+  "cap": [
+   1019,
+   878,
+   8
+  ],
+  "bag": "OSJ",
+  "possible": {},
+  "entered": {},
+  "before": [],
+  "states": 20322,
+  "clears": 0
+ },
+ {
+  "id": "LT97",
+  "move": "3/0/0/1",
+  "cap": [
+   1019,
+   942,
+   8
+  ],
+  "bag": "OSJ",
+  "possible": {},
+  "entered": {},
+  "before": [],
+  "states": 20340,
+  "clears": 0
+ },
+ {
+  "id": "LS97",
+  "move": "3/0/0/1",
+  "cap": [
+   1019,
+   878,
+   8
+  ],
+  "bag": "OTJ",
+  "possible": {},
+  "entered": {},
+  "before": [],
+  "states": 33885,
+  "clears": 0
+ },
+ {
+  "id": "LJ96",
+  "move": "3/0/0/1",
+  "cap": [
+   891,
+   1006,
+   8
+  ],
+  "bag": "OTS",
+  "possible": {},
+  "entered": {},
+  "before": [],
+  "states": 20322,
+  "clears": 0
+ },
+ {
+  "id": "LT96",
+  "move": "3/1/0/1",
+  "cap": [
+   1018,
+   875,
+   9
+  ],
+  "bag": "OSJ",
+  "possible": {
+   "I": [
+    2
+   ]
+  },
+  "entered": {
+   "I": [
+    2
+   ]
+  },
+  "before": [
+   "I2"
+  ],
+  "states": 20394,
+  "clears": 0
+ },
+ {
+  "id": "LT97",
+  "move": "3/1/0/1",
+  "cap": [
+   1018,
+   939,
+   9
+  ],
+  "bag": "OSJ",
+  "possible": {
+   "I": [
+    2
+   ]
+  },
+  "entered": {
+   "I": [
+    2
+   ]
+  },
+  "before": [
+   "I2"
+  ],
+  "states": 20412,
+  "clears": 0
+ },
+ {
+  "id": "LS97",
+  "move": "3/1/0/1",
+  "cap": [
+   1018,
+   875,
+   9
+  ],
+  "bag": "OTJ",
+  "possible": {
+   "I": [
+    2
+   ]
+  },
+  "entered": {
+   "I": [
+    2
+   ]
+  },
+  "before": [
+   "I2"
+  ],
+  "states": 33858,
+  "clears": 0
+ },
+ {
+  "id": "LJ96",
+  "move": "3/1/0/1",
+  "cap": [
+   890,
+   1003,
+   9
+  ],
+  "bag": "OTS",
+  "possible": {
+   "I": [
+    2
+   ]
+  },
+  "entered": {
+   "I": [
+    2
+   ]
+  },
+  "before": [
+   "I2"
+  ],
+  "states": 20367,
+  "clears": 18
+ },
+ {
+  "id": "LT96",
+  "move": "3/1/1/1",
+  "cap": [
+   1020,
+   878,
+   10
+  ],
+  "bag": "OSJ",
+  "possible": {
+   "I": [
+    0
+   ],
+   "T": [
+    0
+   ],
+   "S": [
+    1
+   ]
+  },
+  "entered": {
+   "I": [
+    0
+   ]
+  },
+  "before": [
+   "I0"
+  ],
+  "states": 20295,
+  "clears": 0
+ },
+ {
+  "id": "LT97",
+  "move": "3/1/1/1",
+  "cap": [
+   1020,
+   942,
+   10
+  ],
+  "bag": "OSJ",
+  "possible": {
+   "I": [
+    0
+   ],
+   "T": [
+    0
+   ],
+   "S": [
+    1
+   ]
+  },
+  "entered": {
+   "I": [
+    0
+   ]
+  },
+  "before": [
+   "I0"
+  ],
+  "states": 20313,
+  "clears": 0
+ },
+ {
+  "id": "LS97",
+  "move": "3/1/1/1",
+  "cap": [
+   1020,
+   878,
+   10
+  ],
+  "bag": "OTJ",
+  "possible": {
+   "I": [
+    0
+   ],
+   "T": [
+    0
+   ],
+   "S": [
+    1
+   ]
+  },
+  "entered": {
+   "I": [
+    0
+   ]
+  },
+  "before": [
+   "I0"
+  ],
+  "states": 33831,
+  "clears": 0
+ },
+ {
+  "id": "LJ96",
+  "move": "3/1/1/1",
+  "cap": [
+   892,
+   1006,
+   10
+  ],
+  "bag": "OTS",
+  "possible": {
+   "I": [
+    0
+   ],
+   "T": [
+    0
+   ],
+   "S": [
+    1
+   ]
+  },
+  "entered": {
+   "I": [
+    0
+   ]
+  },
+  "before": [
+   "I0"
+  ],
+  "states": 20286,
+  "clears": 0
+ }
+]
