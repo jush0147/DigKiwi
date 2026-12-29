@@ -1,0 +1,7 @@
+commit 18c20720fe0fac5110feca05d36b7b42b313f5b1
+build cargo build --locked --release -p blockfish --features exit-study --example tastes
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((16 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > "$OUT/tastes.tsv.gz"; zcat "$OUT/tastes.tsv.gz" | cut -f1 | sort | uniq -c
+seconds 9078
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
