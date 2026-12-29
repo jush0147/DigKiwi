@@ -592,6 +592,131 @@ impl Patient {
         }
         (0..k).min_by(|&a, &b| mean[a].total_cmp(&mean[b])).unwrap()
     }
+    /// Pure Mean-Pace (tilt = 0, control-variate x[0]) gravity-bounded Bayesian KG verifier.
+    /// Returns (chosen_move, elapsed_ms) at each `plays` checkpoint in `checkpoints` (sorted ascending).
+    pub fn other_mean_curve(
+        &mut self,
+        o: &Observation,
+        ranked: &[(Move, f64)],
+        checkpoints: &[usize],
+        max_plays: usize,
+        most_worlds: usize,
+        limit: Duration,
+    ) -> Vec<(Option<Move>, f64)> {
+        let start = Instant::now();
+        let none_vec = || vec![(None, 0.0); checkpoints.len()];
+        if o.remaining <= 14 {
+            return none_vec();
+        }
+        let Some(race) = Race::read(o) else {
+            return none_vec();
+        };
+        let eye = &self.seats[0].eye;
+        let Some(&(_, best)) = ranked.first() else {
+            return none_vec();
+        };
+        let mut tried: Vec<(Lock, f64)> = vec![];
+        for &(m, v) in ranked.iter().take_while(|x| x.1 <= best + 1.0) {
+            let x = race.result(&eye.geom, m);
+            if tried.len() < FAN && x.cap >> 60 == 0 && !tried.iter().any(|y| y.0.same(&x)) {
+                tried.push((x, v - best));
+            }
+        }
+        if tried.len() < 2 || !race.result(&eye.geom, ranked[0].0).same(&tried[0].0) {
+            return none_vec();
+        }
+        let q = race.q.iter().fold(o.remaining as u64, |x, &p| x * 7 + p as u64);
+        let salt = race.cap.wrapping_mul(0x9e3779b97f4a7c15)
+            ^ q.wrapping_mul(0xd1342543de82ef95)
+            ^ 0x6a09e667f3bcc909;
+        self.choose_mean_curve(&race, &tried, salt, start, checkpoints, max_plays, most_worlds, limit)
+    }
+    fn choose_mean_curve(
+        &mut self,
+        race: &Race,
+        tried: &[(Lock, f64)],
+        salt: u64,
+        start: Instant,
+        checkpoints: &[usize],
+        max_plays: usize,
+        most_worlds: usize,
+        limit: Duration,
+    ) -> Vec<(Option<Move>, f64)> {
+        let (k, (_, prior)) = (tried.len(), self.prior);
+        let p = |i: usize| &prior[(tried[i].1 >= 0.1) as usize + (tried[i].1 >= 0.4) as usize];
+        let mut cost: Vec<Vec<[f64; 2]>> = vec![vec![]; k];
+        // 1D Mean-Pace conjugate prior using FAR's fitted mean-cost slope/offset (p[2], p[3]),
+        // prior variance V0 = p[8], and per-future CV noise variance N0 = p[11].
+        let mut mean: Vec<f64> = (0..k)
+            .map(|i| if i == 0 { 0.0 } else { p(i)[2] * tried[i].1 + p(i)[3] })
+            .collect();
+        let mut noise: Vec<f64> = (0..k).map(|i| p(i)[11]).collect();
+        let mut plays = 0usize;
+        let mut out: Vec<(Option<Move>, f64)> = vec![(None, 0.0); checkpoints.len()];
+        let mut cp_idx = 0usize;
+
+        let record_until = |cur_plays: usize, mean: &[f64], cp_idx: &mut usize, out: &mut [(Option<Move>, f64)]| {
+            let best_i = (0..k).min_by(|&a, &b| mean[a].total_cmp(&mean[b])).unwrap();
+            let mv = (best_i > 0).then(|| tried[best_i].0.mv);
+            let ms = start.elapsed().as_secs_f64() * 1000.0;
+            while *cp_idx < checkpoints.len() && cur_plays >= checkpoints[*cp_idx] {
+                out[*cp_idx] = (mv, ms);
+                *cp_idx += 1;
+            }
+        };
+
+        while start.elapsed() < limit {
+            let mut pick = (LEAST, 0usize, 0usize);
+            for i in 1..k {
+                let n = cost[i].len();
+                let fresh = STEP + (n + STEP).saturating_sub(cost[0].len());
+                if n + STEP > most_worlds || plays + fresh > max_plays {
+                    continue;
+                }
+                let v0 = p(i)[8];
+                let n0 = noise[i];
+                let told = |m: usize| if m == 0 { 0.0 } else { v0 * v0 / (v0 + n0 / m as f64) };
+                let d = (told(n + STEP) - told(n)).max(1e-12).sqrt();
+                let other = (0..k).filter(|&j| j != i).map(|j| mean[j]).fold(f64::MAX, f64::min);
+                let worth = d * above((mean[i] - other).abs() / d) / fresh as f64;
+                if worth > pick.0 {
+                    pick = (worth, i, fresh);
+                }
+            }
+            let (_, i, fresh) = pick;
+            if i == 0 {
+                break;
+            }
+            let n = cost[i].len();
+            let jobs: Vec<(usize, usize)> = (cost[0].len()..(n + STEP).max(cost[0].len()))
+                .map(|f| (0, f))
+                .chain((n..n + STEP).map(|f| (i, f)))
+                .collect();
+            for (&(j, _), v) in jobs.iter().zip(self.play(race, tried, &jobs, salt)) {
+                cost[j].push(v);
+            }
+            plays += fresh;
+            let nf = cost[i].len() as f64;
+            let m: f64 = cost[i].iter().zip(&cost[0]).map(|(x, y)| x[0] - y[0]).sum::<f64>() / nf;
+            let ss: f64 = cost[i].iter().zip(&cost[0]).map(|(x, y)| (x[0] - y[0] - m).powi(2)).sum();
+            let pr = p(i);
+            noise[i] = (12.0 * pr[11] + ss) / (11.0 + nf);
+            let mu0 = pr[2] * tried[i].1 + pr[3];
+            let v0 = pr[8];
+            let weight = v0 / (v0 + noise[i] / nf);
+            mean[i] = mu0 + weight * (m - mu0);
+            record_until(plays, &mean, &mut cp_idx, &mut out);
+        }
+        // Fill any remaining checkpoints with final converged choice
+        let best_i = (0..k).min_by(|&a, &b| mean[a].total_cmp(&mean[b])).unwrap();
+        let mv = (best_i > 0).then(|| tried[best_i].0.mv);
+        let ms = start.elapsed().as_secs_f64() * 1000.0;
+        while cp_idx < checkpoints.len() {
+            out[cp_idx] = (mv, ms);
+            cp_idx += 1;
+        }
+        out
+    }
     /// Plays the given futures of the given locks, each thread one at a time. The numbers do not depend on the threads.
     fn play(&mut self, race: &Race, tried: &[(Lock, f64)], jobs: &[(usize, usize)], salt: u64) -> Vec<[f64; 2]> {
         let next = AtomicUsize::new(0);

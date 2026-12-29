@@ -477,6 +477,60 @@ impl Engine {
             inputs,
         })
     }
+
+    #[cfg(feature = "convert-study")]
+    pub fn decide_mean_curve(
+        &mut self,
+        obs: &Observation,
+        checkpoints: &[usize],
+        max_plays: usize,
+        most_worlds: usize,
+        limit: std::time::Duration,
+    ) -> Result<Vec<(Decision, f64)>, Invalid> {
+        let mut pat = self.patient.take();
+        let base_t = std::time::Instant::now();
+        let base_dec = self.decide(obs, None)?;
+        let base_ms = base_t.elapsed().as_secs_f64() * 1000.0;
+        let Decision::Play { .. } = base_dec else {
+            self.patient = pat;
+            return Ok(vec![(base_dec, base_ms); checkpoints.len()]);
+        };
+        let mut out = Vec::with_capacity(checkpoints.len());
+        if let (Some(patient), Some(pilot)) = (&mut pat, &self.pilot) {
+            let s = obs.snapshot()?;
+            let curve = patient.other_mean_curve(
+                obs,
+                pilot.ranked(),
+                checkpoints,
+                max_plays,
+                most_worlds,
+                limit,
+            );
+            for (opt_mv, extra_ms) in curve {
+                let dec = if let Some(mv) = opt_mv {
+                    let fp = pilot.placement(mv, obs.garbage_rows as usize);
+                    if let Some(inputs) = self.ai.inputs_for_place(&s.matrix, fp) {
+                        Decision::Play {
+                            piece: idx_to_color(fp.color_idx as usize).as_char(),
+                            row: fp.norm_i,
+                            column: fp.norm_j,
+                            rotation: fp.tf.2 as u8,
+                            inputs,
+                        }
+                    } else {
+                        base_dec.clone()
+                    }
+                } else {
+                    base_dec.clone()
+                };
+                out.push((dec, base_ms + extra_ms));
+            }
+        } else {
+            out = vec![(base_dec, base_ms); checkpoints.len()];
+        }
+        self.patient = pat;
+        Ok(out)
+    }
 }
 
 #[cfg(test)]
