@@ -394,6 +394,14 @@ impl Engine {
         self.leave = self.pilot.as_ref().and_then(|p| crate::ai::patient::Leave::new(p, target, pps, every))
     }
 
+    /// The count to finish within, 161 unless told (research/goal on research/opus/goal). Close to it the player prefers what is likely to make it to what
+    /// is best on average.
+    pub fn aim(&mut self, goal: u16) {
+        if let Some(p) = &mut self.pilot {
+            p.aim(goal)
+        }
+    }
+
     pub fn set_funnel(&mut self, on: bool) {
         if let Some(p) = &mut self.pilot {
             p.set_funnel(on)

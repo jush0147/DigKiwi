@@ -47,6 +47,9 @@ pub fn engine(opt: &Options) -> std::io::Result<Engine> {
     if opt.leaf {
         engine.learn()
     }
+    if let (true, Some(bound)) = (opt.leaf, opt.bound) {
+        engine.aim(bound.target)
+    }
     engine.set_funnel(opt.trial);
     engine.set_selective_v2(opt.trial);
     #[cfg(feature = "convert-study")]

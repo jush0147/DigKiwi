@@ -28,6 +28,8 @@ Get-Content docs/opening.jsonl | .\target\release\digkiwi-decide.exe --strategy 
 
 `--patience PIECES:MILLISECONDS` needs `wide_v2 --leaf`. While the game is expected to end within so many pieces, up to six first locks are tried out in imagined futures and the one with the best price in lucky games is played, see [#285](https://github.com/jush0147/DigKiwi/issues/285). The futures are drawn from what the player sees, under the public rules, with dice of its own. `--bound` also tells it the target, 165 without one. The trials stop after the given time, so a slow computer may decide otherwise than a fast one. All other locks are those of the player without the option.
 
+With `--leaf`, the target of `--bound` is also what the player aims at in its last locks: from twelve locks before it, first locks are ranked by the imagined futures that finish in time. Without a bound, and for the other players, that count is 161. See [the study](https://github.com/jush0147/DigKiwi/tree/research/opus/goal/research/goal).
+
 `--leave PPS:SECONDS` needs `wide_v2 --leaf` and a `--bound` of 150 to 180. The player answers `leave` once a new game is the better use of time than this one, by the count it expects in the end, for so many locks a second and at least so many seconds from one start to the next. The line follows the target of `--bound`. This is a bet, not a proof: some games that would have made the target are left too. Moves that are played do not change. See [the study](https://github.com/jush0147/DigKiwi/tree/research/opus/headroom/research/headroom/leave).
 
 On Linux the equivalent command is
