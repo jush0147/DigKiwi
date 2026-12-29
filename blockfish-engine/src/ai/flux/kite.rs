@@ -328,6 +328,8 @@ pub struct Pilot {
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
+    strat_worlds: bool,
+    linear_funnel: bool,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -347,6 +349,8 @@ impl Pilot {
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
+            strat_worlds: false,
+            linear_funnel: false,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -380,6 +384,12 @@ impl Pilot {
     }
     pub(crate) fn set_funnel(&mut self, on: bool) {
         self.funnel = on;
+    }
+    pub(crate) fn set_linear_funnel(&mut self, on: bool) {
+        self.linear_funnel = on;
+    }
+    pub(crate) fn set_strat_worlds(&mut self, on: bool) {
+        self.strat_worlds = on;
     }
     pub(crate) fn set_selective_v2(&mut self, on: bool) {
         self.selective_v2 = on;
@@ -704,42 +714,143 @@ impl Pilot {
             // Deal every world before searching any, so that the order of the
             // dice does not depend on the number of threads.
             let mut dealt = Vec::with_capacity(worlds);
-            for i in 0..worlds {
+            if self.strat_worlds {
                 let mut roll = || {
                     rng ^= rng << 13;
                     rng ^= rng >> 7;
                     rng ^= rng << 17;
                     (rng >> 32) as u32
                 };
-                let mut m = mask;
-                for j in n..=horizon {
-                    if m == 0 {
-                        m = 127
+                // 1. Exact random permutation of remaining pieces for q[n]
+                let m1 = if mask == 0 { 127u8 } else { mask };
+                let mut bag1 = Vec::with_capacity(7);
+                for p in 0..7u8 {
+                    if (m1 & (1 << p)) != 0 {
+                        bag1.push(p);
                     }
-                    let mut p = m;
-                    let idx = if j == n {
-                        i as u32 % m.count_ones()
-                    } else {
-                        roll() % m.count_ones()
-                    };
-                    for _ in 0..idx {
-                        p &= p - 1
-                    }
-                    q[j] = p.trailing_zeros() as u8;
-                    m ^= 1 << q[j]
                 }
-                // Jstris rounded ten-column weights, rejecting adjacent repeats.
-                for j in g..20 {
-                    loop {
-                        let x = (roll() % 18 + 1) / 2;
-                        let col = 1u64 << x;
-                        if holes[j - 1] != col {
-                            holes[j] = col;
-                            break;
+                for a in (1..bag1.len()).rev() {
+                    let b = (roll() as usize) % (a + 1);
+                    bag1.swap(a, b);
+                }
+                let k1 = bag1.len();
+                // 2. For each choice of q[n], exact random permutation of remaining pieces for q[n+1]
+                let mut bag2_for = Vec::with_capacity(k1);
+                for &p1 in &bag1 {
+                    let m2_raw = m1 ^ (1 << p1);
+                    let m2 = if m2_raw == 0 { 127u8 } else { m2_raw };
+                    let mut b2 = Vec::with_capacity(7);
+                    for p in 0..7u8 {
+                        if (m2 & (1 << p)) != 0 {
+                            b2.push(p);
                         }
                     }
+                    for a in (1..b2.len()).rev() {
+                        let b = (roll() as usize) % (a + 1);
+                        b2.swap(a, b);
+                    }
+                    bag2_for.push(b2);
                 }
-                dealt.push(World { q, holes, bag: m })
+                // 3. Exact Jstris multiset for first unseen hole holes[g], independently permuted across worlds (LHS)
+                let mut valid_h = Vec::with_capacity(18);
+                if g < 20 && g > 0 {
+                    let prev_h = holes[g - 1];
+                    for u in 0..18u32 {
+                        let col = 1u64 << ((u + 1) / 2);
+                        if col != prev_h {
+                            valid_h.push(col);
+                        }
+                    }
+                    for a in (1..valid_h.len()).rev() {
+                        let b = (roll() as usize) % (a + 1);
+                        valid_h.swap(a, b);
+                    }
+                }
+                let mut hole_perm: Vec<usize> = (0..worlds).collect();
+                for a in (1..worlds).rev() {
+                    let b = (roll() as usize) % (a + 1);
+                    hole_perm.swap(a, b);
+                }
+                for i in 0..worlds {
+                    let mut m = m1;
+                    let s1 = i % k1;
+                    let p1 = bag1[s1];
+                    q[n] = p1;
+                    m ^= 1 << p1;
+                    if n + 1 <= horizon {
+                        if m == 0 {
+                            m = 127;
+                        }
+                        let b2 = &bag2_for[s1];
+                        let p2 = b2[(i / k1) % b2.len()];
+                        q[n + 1] = p2;
+                        m ^= 1 << p2;
+                    }
+                    for j in (n + 2)..=horizon {
+                        if m == 0 {
+                            m = 127;
+                        }
+                        let mut p = m;
+                        let idx = roll() % m.count_ones();
+                        for _ in 0..idx {
+                            p &= p - 1;
+                        }
+                        q[j] = p.trailing_zeros() as u8;
+                        m ^= 1 << q[j];
+                    }
+                    if g < 20 && !valid_h.is_empty() {
+                        holes[g] = valid_h[hole_perm[i] % valid_h.len()];
+                    }
+                    for j in (g + 1)..20 {
+                        loop {
+                            let x = (roll() % 18 + 1) / 2;
+                            let col = 1u64 << x;
+                            if holes[j - 1] != col {
+                                holes[j] = col;
+                                break;
+                            }
+                        }
+                    }
+                    dealt.push(World { q, holes, bag: m });
+                }
+            } else {
+                for i in 0..worlds {
+                    let mut roll = || {
+                        rng ^= rng << 13;
+                        rng ^= rng >> 7;
+                        rng ^= rng << 17;
+                        (rng >> 32) as u32
+                    };
+                    let mut m = mask;
+                    for j in n..=horizon {
+                        if m == 0 {
+                            m = 127
+                        }
+                        let mut p = m;
+                        let idx = if j == n {
+                            i as u32 % m.count_ones()
+                        } else {
+                            roll() % m.count_ones()
+                        };
+                        for _ in 0..idx {
+                            p &= p - 1
+                        }
+                        q[j] = p.trailing_zeros() as u8;
+                        m ^= 1 << q[j]
+                    }
+                    // Jstris rounded ten-column weights, rejecting adjacent repeats.
+                    for j in g..20 {
+                        loop {
+                            let x = (roll() % 18 + 1) / 2;
+                            let col = 1u64 << x;
+                            if holes[j - 1] != col {
+                                holes[j] = col;
+                                break;
+                            }
+                        }
+                    }
+                    dealt.push(World { q, holes, bag: m })
+                }
             }
             let flux = &self.flux;
             #[cfg(feature = "tail-study")]
@@ -750,16 +861,20 @@ impl Pilot {
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
             let use_funnel = self.funnel && rem > 12;
+            let use_lin_funnel = self.linear_funnel && rem > 12;
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
-                let start_w = if use_funnel { 192 } else { width };
+                let start_w = if use_funnel || use_lin_funnel { 192 } else { width };
                 layer.extend_from_slice(&prefix[..prefix.len().min(start_w)]);
                 let funnel_widths = [192usize, 128, 96, 64, 48];
+                let steps_after = horizon.saturating_sub(shared + 1).max(1);
                 for (step_idx, depth) in (shared + 1..=horizon).enumerate() {
-                    let cur_w = if use_funnel {
+                    let cur_w = if use_lin_funnel {
+                        192 - 144 * step_idx.min(steps_after) / steps_after
+                    } else if use_funnel {
                         funnel_widths[step_idx.min(funnel_widths.len() - 1)]
                     } else {
                         width
@@ -806,7 +921,7 @@ impl Pilot {
                 }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
-                    layer.truncate(if use_funnel { 24 } else { FINAL });
+                    layer.truncate(if use_funnel || use_lin_funnel { 24 } else { FINAL });
                     let r0 = layer[0].roots;
                     let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {

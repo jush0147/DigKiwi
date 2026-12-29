@@ -384,6 +384,18 @@ impl Engine {
         }
     }
 
+    pub fn set_linear_funnel(&mut self, on: bool) {
+        if let Some(p) = &mut self.pilot {
+            p.set_linear_funnel(on)
+        }
+    }
+
+    pub fn set_strat_worlds(&mut self, on: bool) {
+        if let Some(p) = &mut self.pilot {
+            p.set_strat_worlds(on)
+        }
+    }
+
     pub fn set_selective_v2(&mut self, on: bool) {
         if let Some(p) = &mut self.pilot {
             p.set_selective_v2(on)
