@@ -1,0 +1,16 @@
+T 0.0: read with 48, 24, 12 futures [2.35 3.23 4.77]; spread of a cost 0.56, of a gap 0.68 rows
+  noise 0.48, word misses 0.10: reads [2.52 3.46 5.14], corrected twice 1.51, truth 1.50, too high by +0.02
+  noise 0.53, word misses 0.07: reads [2.22 3.36 5.36], corrected twice 1.00, truth 0.87, too high by +0.13
+  noise 0.43, word misses 0.10: reads [2.34 3.12 4.53], corrected twice 1.51, truth 1.50, too high by +0.01
+  noise 0.38, word misses 0.13: reads [2.86 3.46 4.57], corrected twice 2.24, truth 2.25, too high by -0.01
+  best other lock 0.00 to 0.02 rows 10.8% of boards, +0.41 of 1.39 [+0.29, +0.54]
+  best other lock 0.02 to 0.05 rows  4.8% of boards, +0.22 of 1.39 [+0.14, +0.31]
+  best other lock 0.05 to 0.10 rows  6.2% of boards, +0.25 of 1.39 [+0.17, +0.34]
+  best other lock 0.10 to 0.20 rows  9.3% of boards, +0.28 of 1.39 [+0.19, +0.38]
+  best other lock 0.20 to 0.40 rows 11.8% of boards, +0.19 of 1.39 [+0.09, +0.30]
+  best other lock 0.40 to 1.01 rows 17.7% of boards, +0.03 of 1.39 [-0.01, +0.07]
+  2 locks                          26.9% of boards, +0.39 of 1.39 [+0.29, +0.50]
+  3 locks                          13.5% of boards, +0.25 of 1.39 [+0.17, +0.32]
+  4 locks                           8.8% of boards, +0.09 of 1.39 [+0.02, +0.16]
+  5 locks                           5.9% of boards, +0.26 of 1.39 [+0.19, +0.34]
+  6 locks                           5.5% of boards, +0.40 of 1.39 [+0.28, +0.53]

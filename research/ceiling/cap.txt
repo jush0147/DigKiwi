@@ -1,0 +1,18 @@
+T 0.0: 6456 boards of 56 seeds, 61% with a choice
+  48 futures as they are (too high)      +2.35% [+2.14, +2.55]
+  corrected                              +1.47% [+1.25, +1.69]
+  corrected twice                        +1.39% [+1.17, +1.63]
+  chosen on 36, priced on 12 (too low)   +0.29% [+0.06, +0.53]
+  chosen on 24, priced on 24 (too low)   -0.10% [-0.34, +0.14]
+T 1.2: 6456 boards of 56 seeds, 61% with a choice
+  48 futures as they are (too high)      +2.78% [+2.51, +3.05]   x9.8 [7.8, 12.2]
+  corrected                              +1.75% [+1.47, +2.02]   x4.2 [3.4, 5.3]
+  corrected twice                        +1.68% [+1.40, +1.96]   x4.0 [3.2, 5.0]
+  chosen on 36, priced on 12 (too low)   +0.13% [-0.17, +0.41]   x1.1 [0.9, 1.4]
+  chosen on 24, priced on 24 (too low)   -0.46% [-0.76, -0.17]   x0.7 [0.5, 0.9]
+T 1.67: 6456 boards of 56 seeds, 61% with a choice
+  48 futures as they are (too high)      +3.36% [+3.03, +3.68]   x46.6 [31.9, 67.2]
+  corrected                              +2.13% [+1.79, +2.47]   x11.4 [7.7, 16.8]
+  corrected twice                        +1.99% [+1.63, +2.34]   x9.7 [6.4, 14.5]
+  chosen on 36, priced on 12 (too low)   -0.22% [-0.58, +0.12]   x0.8 [0.5, 1.2]
+  chosen on 24, priced on 24 (too low)   -0.97% [-1.29, -0.65]   x0.3 [0.2, 0.5]
