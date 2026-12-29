@@ -1,0 +1,4 @@
+leave-split, target 165, 28 groups: Luck / Net a game x1.28 [0.93, 1.71]; Luck leaving / Net with Bound an hour x3.10 [2.25, 4.16]; one hit in 85 h -> 27 h of play
+leave-console-165, target 165, 14 groups: Luck / Net a game x1.49 [1.17, 1.78]; Luck leaving / Net with Bound an hour x3.22 [2.55, 3.80]; one hit in 104 h -> 32 h of play
+leave-console-160, target 160, 14 groups: Luck / Net a game x1.58 [0.97, 2.50]; Luck leaving / Net with Bound an hour x3.55 [2.23, 5.56]; one hit in 8119 h -> 2288 h of play
+165, both parts: x3.14 [2.48, 3.90]
