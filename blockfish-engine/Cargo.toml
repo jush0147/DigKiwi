@@ -303,3 +303,7 @@ required-features = ["convert-study", "block-stacker"]
 [[example]]
 name = "trace_100l"
 required-features = ["convert-study", "block-stacker"]
+
+[[example]]
+name = "smc_softbound"
+required-features = ["convert-study", "split-study"]
