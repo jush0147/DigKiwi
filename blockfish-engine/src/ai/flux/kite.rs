@@ -23,6 +23,9 @@ struct Item {
     cost: i32,
     hand: u8,
     d: u8,
+    /// What the taste of `Knobs::taste` has added to `cost` on the way.
+    #[cfg(feature = "exit-study")]
+    liking: i32,
 }
 
 // A bit identifies a first placement, not a continuation. All states
@@ -32,6 +35,8 @@ struct Scratch {
     buf: Vec<Item>,
     table: Vec<usize>,
     nodes: usize,
+    #[cfg(feature = "exit-study")]
+    taste: Option<(Taste, f32)>,
 }
 impl Scratch {
     fn layer(
@@ -72,6 +77,8 @@ impl Scratch {
                         };
                         self.nodes += 1;
                         let cap = sift(placed);
+                        #[cfg(feature = "exit-study")]
+                        let mut liking = 0;
                         let cost = if dd == rem {
                             GOAL
                         } else {
@@ -103,6 +110,14 @@ impl Scratch {
                             let penalty = base_pred
                                 + 50 * (cap >> 30).count_ones() as i32
                                 + 5 * cap.count_ones() as i32;
+                            #[cfg(feature = "exit-study")]
+                            let penalty = match self.taste {
+                                Some((taste, pull)) => {
+                                    liking = parent.liking + (1000. * pull * taste.of(cap)) as i32;
+                                    penalty + liking
+                                }
+                                None => penalty,
+                            };
                             let factor = if final_layer { 1000 } else { 920 };
                             let tail = match rem - dd {
                                 1 => 24,
@@ -156,6 +171,8 @@ impl Scratch {
                             hand,
                             cost,
                             roots,
+                            #[cfg(feature = "exit-study")]
+                            liking,
                         });
                         #[cfg(feature = "exit-study")]
                         let full = if geom.quick.is_some() { w * 2 + w / 2 } else { w * 4 };
@@ -231,12 +248,40 @@ pub struct Knobs {
     /// row of its best the one that its own futures find cheapest in lucky games. The tilt, and for locks said less than 0.1, less than 0.4 and more rows
     /// behind: the weights of the word, of one, of the mean of the futures and of their price.
     pub soft: Option<(f64, [[f64; 4]; 3])>,
+    /// A liking for some boards on the way through every plan, in rows a lock and unit: study of boards V2 Wide would not come to by itself. Offline only.
+    pub taste: Option<(Taste, f32)>,
+}
+#[cfg(feature = "exit-study")]
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Taste { Plain, Tall, Low, Left, Rough, Smooth, Buried, Edges, Middle }
+#[cfg(feature = "exit-study")]
+impl Taste {
+    pub const ALL: [Taste; 9] = [Taste::Plain, Taste::Tall, Taste::Low, Taste::Left, Taste::Rough, Taste::Smooth, Taste::Buried, Taste::Edges, Taste::Middle];
+    /// What it dislikes about a board of ordinary cells, six rows of ten.
+    pub fn of(self, cap: u64) -> f32 {
+        let col = |c: usize| (0..6).filter(move |r| cap >> (10 * r + c) & 1 != 0);
+        let top = |c: usize| col(c).max().map_or(0., |r| r as f32 + 1.);
+        let n = |c: usize| col(c).count() as f32;
+        let all = |f: &dyn Fn(usize) -> f32| (0..10).map(f).sum::<f32>();
+        let steps = || (0..9).map(|c| (top(c) - top(c + 1)).abs()).sum::<f32>();
+        match self {
+            Taste::Plain => 0.,
+            Taste::Tall => -(cap.count_ones() as f32) / 10.,
+            Taste::Low => cap.count_ones() as f32 / 10.,
+            Taste::Left => all(&|c| n(c) * (c as f32 - 4.5)) / 10.,
+            Taste::Rough => -steps() / 10.,
+            Taste::Smooth => steps() / 10.,
+            Taste::Buried => -all(&|c| top(c) - n(c)) / 10.,
+            Taste::Edges => -all(&|c| n(c) * ((c as f32 - 4.5).abs() - 2.5)) / 10.,
+            Taste::Middle => all(&|c| n(c) * ((c as f32 - 4.5).abs() - 2.5)) / 10.,
+        }
+    }
 }
 #[cfg(feature = "exit-study")]
 impl Default for Knobs {
     fn default() -> Self {
         let get = |name| std::env::var(name).ok().and_then(|x: String| x.parse::<usize>().ok());
-        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, narrow: (0, 0), funnel: 0, light: false, soft: None }
+        Self { worlds: get("WORLDS").unwrap_or(1), beams: 1, deeper: 0, margin: 1100, even: get("EVEN") == Some(1), salt: 0, refine: 0, narrow: (0, 0), funnel: 0, light: false, soft: None, taste: None }
     }
 }
 
@@ -340,6 +385,8 @@ impl Pilot {
                 buf: vec![],
                 table: vec![usize::MAX; 16384],
                 nodes: 0,
+                #[cfg(feature = "exit-study")]
+                taste: None,
             },
         }
     }
@@ -572,6 +619,10 @@ impl Pilot {
         }];
         let mut tmp = vec![];
         self.work.nodes = 0;
+        #[cfg(feature = "exit-study")]
+        {
+            self.work.taste = self.knobs.taste
+        }
         for depth in 1..=shared {
             self.work.layer(
                 &self.flux,

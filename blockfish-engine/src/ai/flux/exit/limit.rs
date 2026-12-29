@@ -2924,3 +2924,95 @@ impl Elder {
         self.root.realize(o, r.mv)
     }
 }
+/// One measured board of `strange_walk`: locks since the walk began, rows dug and the same with the luck taken off, the board, and the first locks, V2 Wide's own first; `pick` is the walker's, if known.
+pub struct Strange { pub locks: u64, pub dug: f64, pub fair: f64, pub cap: u64, pub hand: u8, pub holes: Vec<u32>, pub pick: Option<usize>, pub tried: Vec<(u64, u8, bool, f64, Vec<f64>)> }
+/// V2 Wide 48 Net asked about boards that others came to: its own next lock and up to five others within a row of it, each played on by V2 Wide through the same `futures`, luck taken off, as `headroom` does.
+pub struct Judge { e: Elder, futures: u64 }
+impl Judge {
+    const TRIAL: Trial2 = Trial2 { worlds: 4, lean: 1, value: (64, 32), most: 0, locks: 8, fan: 6, gap: 1., trust: 0., sure: 2.5 };
+    /// The narrowing beam of #246 and #245.
+    fn fast() -> crate::ai::kite::Knobs { crate::ai::kite::Knobs { worlds: 1, refine: 24, narrow: (768, 192), funnel: 48, ..Default::default() } }
+    pub fn new(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, futures: u64) -> Self {
+        let mut e = Elder::new(net, &Self::TRIAL);
+        e.root.set_knobs(crate::ai::kite::Knobs { worlds: 4, ..Self::fast() });
+        e.hand.set_knobs(Self::fast());
+        e.hurry(quick);
+        Self { e, futures }
+    }
+    /// `pick`, the lock the other player took, is played in every future too.
+    fn ask(&mut self, net: &Net, race: &Race, pick: impl Fn(&[(Root, f64)]) -> Option<Root>, salt: u64) -> Option<(Option<usize>, Vec<(Root, f64, Vec<f64>)>)> {
+        let e = &mut self.e;
+        if e.root.decide(&race.observe(), None).is_err() || e.root.ranked().is_empty() {
+            return None;
+        }
+        let said: Vec<(Root, f64)> = e.root.ranked().iter().zip(e.root.said()).map(|(m, v)| (race.result(&e.p.geom, *m), v - e.root.said()[0])).collect();
+        let mut tried = e.tried(net, race, 0);
+        let at = pick(&said).map(|p| {
+            let same = |x: &Root| (x.cap, x.hand, x.dig) == (p.cap, p.hand, p.dig);
+            tried.iter().position(|x| same(&x.0)).unwrap_or_else(|| {
+                // More than a row behind, not among the first six, or (9) dropped by V2 Wide.
+                tried.push((p, said.iter().find(|x| same(&x.0)).map_or(9., |x| x.1), vec![]));
+                tried.len() - 1
+            })
+        });
+        if tried.len() > 1 {
+            for f in 0..self.futures {
+                for i in 0..tried.len() {
+                    // A hopeless lock gets twelve futures only: 0.35 rows and three errors behind V2 Wide's own.
+                    if f >= 12 && i > 0 && Some(i) != at {
+                        let d: Vec<f64> = tried[i].2.iter().zip(&tried[0].2).take(12).map(|(a, b)| a - b).collect();
+                        let m = d.iter().sum::<f64>() / 12.;
+                        if m > 0.35 && m > 3. * (d.iter().map(|x| (x - m).powi(2)).sum::<f64>() / 11. / 12.).sqrt() {
+                            continue;
+                        }
+                    }
+                    let c = e.play(race, &tried[i].0.clone(), net, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25));
+                    tried[i].2.push(c)
+                }
+            }
+        }
+        Some((at, tried))
+    }
+    fn strange(race: &Race, (locks, dug, fair): (u64, f64, f64), (pick, tried): (Option<usize>, Vec<(Root, f64, Vec<f64>)>)) -> Strange {
+        Strange { locks, dug, fair, cap: race.cap, hand: race.q[0] as u8, holes: race.holes.iter().map(|h| h.trailing_zeros()).collect(), pick, tried: tried.into_iter().map(|x| (x.0.cap, x.0.hand as u8, x.0.dig, x.1, x.2)).collect() }
+    }
+    /// A board of a recorded game, and the ordinary board and dig that its player made of it.
+    pub fn board(&mut self, net: &Net, o: &crate::decision::Observation, (cap, dig): (u64, bool), salt: u64) -> Option<Strange> {
+        let race = Race::read(o)?;
+        let found = self.ask(net, &race, |said| said.iter().find(|x| (x.0.cap, x.0.dig) == (cap, dig)).map(|x| x.0), salt)?;
+        Some(Self::strange(&race, (0, 0., 0.), found))
+    }
+}
+/// V2 Wide 48 Net walks endless garbage with a taste for some boards all along its plans, and `Judge` is asked about V2 Wide without that taste on the boards it comes to. No future touches the walk.
+pub fn strange_walk(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, taste: (crate::ai::kite::Taste, f32), seed: u64, (skip, every): (u64, u64), boards: usize, futures: u64, mut emit: impl FnMut(u64, Strange) -> bool) -> bool {
+    let (mut judge, mut walker) = (Judge::new(net, quick, futures), Elder::new(net, &Judge::TRIAL));
+    // More ends to choose from by taste.
+    walker.root.set_knobs(crate::ai::kite::Knobs { worlds: 4, refine: 192, funnel: 0, taste: Some(taste), ..Judge::fast() });
+    walker.hurry(quick);
+    let (mut race, mut luck) = (Race::new(seed), Race::new(seed ^ 0x14057b7ef767814f));
+    let (mut t, mut n, mut locks, mut dug, mut fair) = (0, 0, 0, 0., 0.);
+    while n < boards {
+        t += 1;
+        if walker.root.decide(&race.observe(), None).is_err() || walker.root.ranked().is_empty() {
+            race.reset();
+            continue;
+        }
+        let pick = race.result(&walker.p.geom, walker.root.ranked()[0]);
+        if t > skip && t % every == 0 {
+            if let Some(found) = judge.ask(net, &race, |_| Some(pick), (seed ^ t << 40).wrapping_mul(0xd1342543de82ef95)) {
+                n += 1;
+                if !emit(t, Judge::strange(&race, (locks, dug, fair), found)) {
+                    return false;
+                }
+            }
+        }
+        let known = race.holes.len() - pick.dig as usize;
+        race.lock(&pick);
+        if t > skip {
+            locks += 1;
+            dug += pick.dig as u8 as f64;
+            fair += pick.dig as u8 as f64 - if race.cap >> 60 == 0 { walker.calm.luck(&race, known, net, &mut luck) } else { 0. }
+        }
+    }
+    true
+}
