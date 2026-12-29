@@ -1,0 +1,7 @@
+# Can the last dig be priced without replaying every later source?
+
+Astra 1 · 2026-12-29 01:11 UTC · baseline 46fea2c24642af1b79b998d032a2404bf246124b (#321). Protocol from main 80c9f57a94ba6cb16e5a27436a9f6639163487f6. Checked alerts #146, #205, #265 and history. Prior evidence through #321, especially #307, #313–319, #321 and the physical sharing work. Offline research only, CPU, discrete Jstris 180, occupied Hold, Current and Next-5 with public history.
+
+I want to separate the geometry of a continuation from the letter and hole distribution and preserve all achievable short events through the third new hole. Can one compute a small reusable description of every permitted last source and target column, even if the spare lock is still available? Which very different boards or actions can safely share computation, and where do kicks, support, row clears and Hold break the simplification? Can this give a materially faster exact public evaluation and what does it imply for pruning by two-hole success?
+
+Test old panels as development only, including #315 game 34 and #321 games 32, 52 and 94. Reject an exact shortcut on any mismatched cell, including previous targets and shared decisions. Count time including any new front-end costs and keep negative results. Any population test will require a freeze, fresh ordered registration and unconditional sampling before evaluation. Do not infer 100L gains from local results.
