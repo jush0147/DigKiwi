@@ -1,0 +1,5 @@
+168 groups of 168
+plain: 2.504e-04 +-3.7%; spread a copy 14.5 (said 7.3); 21 h, 0.31 s a lock; topped out 0; in the lucky games 53.57 rows dug, 174.17 pieces expected, above the line 16%
+early: 2.487e-04 +-3.3%; spread a copy 12.1 (said 7.6); 21 h, 0.31 s a lock; topped out 0; in the lucky games 53.56 rows dug, 174.21 pieces expected, above the line 16%
+early against plain x0.993 [0.902, 1.095], log -0.007 +-0.050
+halves ['+0.108', '-0.123']
