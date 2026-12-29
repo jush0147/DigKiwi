@@ -2992,10 +2992,18 @@ pub fn strange_walk(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, taste: 
     walker.root.set_knobs(crate::ai::kite::Knobs { worlds: 4, refine: 192, funnel: 0, taste: Some(taste), ..Judge::fast() });
     walker.hurry(quick);
     let (mut race, mut luck) = (Race::new(seed), Race::new(seed ^ 0x14057b7ef767814f));
-    let (mut t, mut n, mut locks, mut dug, mut fair) = (0, 0, 0, 0., 0.);
+    let (mut t, mut n, mut locks, mut dug, mut fair, mut dropped) = (0, 0, 0, 0., 0., 0);
     while n < boards {
         t += 1;
-        if walker.root.decide(&race.observe(), None).is_err() || walker.root.ranked().is_empty() {
+        let mut seen = race.observe();
+        if matches!(taste.0, crate::ai::kite::Taste::Nine) {
+            seen.remaining = seen.garbage_rows;
+            // Whole bags later, or the counters would not fit.
+            seen.locked += 56
+        }
+        if walker.root.decide(&seen, None).is_err() || walker.root.ranked().is_empty() {
+            dropped += 1;
+            assert!(dropped < 100, "no lock on {dropped} boards");
             race.reset();
             continue;
         }

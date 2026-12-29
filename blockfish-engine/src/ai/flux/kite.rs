@@ -253,10 +253,10 @@ pub struct Knobs {
 }
 #[cfg(feature = "exit-study")]
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Taste { Plain, Tall, Low, Left, Rough, Smooth, Buried, Edges, Middle }
+pub enum Taste { Plain, Tall, Low, Left, Rough, Smooth, Buried, Edges, Middle, Nine }
 #[cfg(feature = "exit-study")]
 impl Taste {
-    pub const ALL: [Taste; 9] = [Taste::Plain, Taste::Tall, Taste::Low, Taste::Left, Taste::Rough, Taste::Smooth, Taste::Buried, Taste::Edges, Taste::Middle];
+    pub const ALL: [Taste; 10] = [Taste::Plain, Taste::Tall, Taste::Low, Taste::Left, Taste::Rough, Taste::Smooth, Taste::Buried, Taste::Edges, Taste::Middle, Taste::Nine];
     /// What it dislikes about a board of ordinary cells, six rows of ten.
     pub fn of(self, cap: u64) -> f32 {
         let col = |c: usize| (0..6).filter(move |r| cap >> (10 * r + c) & 1 != 0);
@@ -265,7 +265,8 @@ impl Taste {
         let all = |f: &dyn Fn(usize) -> f32| (0..10).map(f).sum::<f32>();
         let steps = || (0..9).map(|c| (top(c) - top(c + 1)).abs()).sum::<f32>();
         match self {
-            Taste::Plain => 0.,
+            // Nine: no taste for boards. `strange_walk` tells it that the garbage in sight is all there is.
+            Taste::Plain | Taste::Nine => 0.,
             Taste::Tall => -(cap.count_ones() as f32) / 10.,
             Taste::Low => cap.count_ones() as f32 / 10.,
             Taste::Left => all(&|c| n(c) * (c as f32 - 4.5)) / 10.,
