@@ -2978,7 +2978,9 @@ impl Judge {
     }
     /// A board of a recorded game, and the ordinary board and dig that its player made of it.
     pub fn board(&mut self, net: &Net, o: &crate::decision::Observation, (cap, dig): (u64, bool), salt: u64) -> Option<Strange> {
-        let race = Race::read(o)?;
+        let mut race = Race::read(o)?;
+        // The bag follows from the number of locks.
+        race.locks = o.locked as u64;
         let found = self.ask(net, &race, |said| said.iter().find(|x| (x.0.cap, x.0.dig) == (cap, dig)).map(|x| x.0), salt)?;
         Some(Self::strange(&race, (0, 0., 0.), found))
     }
