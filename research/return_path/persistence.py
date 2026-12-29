@@ -73,15 +73,15 @@ def verify(c,test,sides):
         if same[k-2]:assert sides[0]['trace'][k]==sides[1]['trace'][k]
     return dict(join=2+same.index(True) if any(same)else 0,
                 **{f'd{j}':diff(j) for j in (2,4,7,12)},**{f'eq{j}':int(same[j-2]) for j in (2,4,7,12)})
-def main(dest):
-    m=json.loads((out/'manifest.json').read_bytes())
+def main(dest,folder=out):
+    m=json.loads((folder/'manifest.json').read_bytes())
     cases=m['cases']
     assert cases==generate(m['master'])
     rows=[]
     shifts=[]
     count=0
     for idx,c in enumerate(cases):
-        seq=read(out/f'{idx:02}.json.gz')
+        seq=read(folder/f'{idx:02}.json.gz')
         assert len(seq)==24
         for j,test in enumerate(c['tests']):
             rows.append(dict(idx=idx,i=c['i'],t=c['t'],p=c['p'],j=j,**verify(c,test,seq[2*j:2*j+2])))
