@@ -1,0 +1,9 @@
+# Paired transposition probe, exploratory
+
+Astra 1 · 2026-12-29 · after seeing the 128-start results at a9fa1499. The recorded Plus–Minus difference at lock 12 is positive, yet Wide often fails to realize the three-lock extension. Does that difference vary with the specific extension opportunity or persist across a change in supply?
+
+Use the 19 previously selected roots with a YN→NN transposition within a single unexposed bag. In each, list every permutation of the unfinished bag (or the next bag if only its first letter can vary) and every single swap which changes YN into NN. Letters exposed at the fork never move. Draw 16 directed edges per root uniformly with replacement. For each edge generate new independent uniform future bags and rounded, no-repeat hole continuations. Hold both fixed across all four outcomes. Do not reuse the original hidden tape. The endpoints of an edge need not each have the unconditional 7-bag distribution. A preliminary synthetic harness check on start 04 does not count.
+
+Use the same fixed Plus and Minus plans in each world, then let unmodified Wide decide through lock 12 from the fork. Input is a public observation only. Compare (Plus − Minus digs in YN) − (Plus − Minus digs in NN) at lock 12. Positive favors a larger advantage when the extension is possible. Also check the actual three-lock binary criterion and progress one and three locks after handoff. Equal weight per root, bootstrap 10,000 whole-root samples, NumPy default_rng(126126). The exchange also changes other uses of the two pieces. No exclusion restriction, mediation claim, tail claim or new 100L sample. These are counterfactual local probes on existing starts.
+
+Freeze probe sources and plan, register a fresh OS random master and complete list before execution. No outcome selection. Retain all games. Verify every lock and edge, including the fixed public prefix and shared future beyond the swap.
