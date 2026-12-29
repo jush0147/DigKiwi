@@ -390,6 +390,23 @@ impl Engine {
         }
     }
 
+    pub fn set_narrow(&mut self, narrow: Option<(usize, usize)>) {
+        if let Some(p) = &mut self.pilot {
+            p.set_narrow(narrow)
+        }
+    }
+
+    pub fn eval_full_cost(&mut self, obs: &Observation) -> Option<f64> {
+        let mask = obs.validate().ok()?;
+        let s = obs.snapshot().ok()?;
+        let ctx = GameContext {
+            garbage_rows: Some(obs.garbage_rows),
+            remaining_garbage: Some(obs.remaining),
+            next_bag_mask: Some(mask),
+        };
+        self.pilot.as_mut()?.eval_full_cost(&s, ctx)
+    }
+
     pub fn selective_stats(&self) -> (usize, usize) {
         self.pilot.as_ref().map_or((0, 0), |p| p.selective_stats())
     }
