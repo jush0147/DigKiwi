@@ -1,0 +1,40 @@
+[['six', 0, 73], '487', [513], 'LSJILTI', 'JOSZ', 60]
+calls 11024 paths 482 exits 482 failures []
+S prefixes 126 positive 61 maximal [123, 570, 603, 619, 632, 755]
+column 1 offers 148 prefixes 46
+column 3 offers 36 prefixes 13
+column 4 offers 41 prefixes 17
+column 5 offers 132 prefixes 39
+column 6 offers 58 prefixes 26
+column 9 offers 30 prefixes 30
+shared across prefixes 0
+omit 1 prefix 9 choices 2 representatives {3: 15, 4: 15, 5: 13, 6: 17, 9: 15}
+omit 3 prefix 123 choices 4 representatives {1: 124, 4: 124, 5: 123, 6: 124, 9: 124}
+omit 4 prefix 456 choices 1 representatives {1: 456, 3: 456, 5: 456, 6: 458, 9: 456}
+omit 5 prefix 462 choices 1 representatives {1: 462, 3: 462, 4: 462, 6: 464, 9: 462}
+omit 6 prefix 399 choices 1 representatives {1: 399, 3: 399, 4: 399, 5: 399, 9: 399}
+omit 9 prefix 417 choices 1 representatives {1: 417, 3: 417, 4: 417, 5: 417, 6: 428}
+offers 445 63 nonempty tests Counter({3: 20, 2: 15, 4: 15, 5: 7, 1: 6})
+offers 30 63 nonempty tests Counter({3: 20, 2: 15, 4: 15, 5: 7, 1: 6})
+slim counts [5, 5, 5, 5, 5, 5]
+six 122 options 1 prefix 417 fewest 1 exits (428,)
+six 570 options 1 prefix 399 fewest 1 exits (399,)
+six 602 options 1 prefix 462 fewest 2 exits (462, 464)
+six 618 options 1 prefix 456 fewest 2 exits (456, 458)
+six 626 options 4 prefix 123 fewest 1 exits (124,)
+six 632 options 2 prefix 9 fewest 2 exits (15, 17)
+six offers 445 min offers 30 min exits 9
+six positive exits 205 reachable S 6 oracle cover (15, 70)
+six chosen exits and all supported S [(15, '3459'), (17, '3456'), (124, '14569'), (399, '13459'), (428, '13456'), (456, '1359'), (458, '156'), (462, '1349'), (464, '136')]
+six passed subset count 64
+all 123 options 1 prefix 417 fewest 1 exits (428,)
+all 570 options 1 prefix 399 fewest 1 exits (399,)
+all 603 options 1 prefix 462 fewest 2 exits (462, 464)
+all 619 options 1 prefix 456 fewest 2 exits (456, 458)
+all 632 options 2 prefix 9 fewest 2 exits (15, 17)
+all 755 options 4 prefix 123 fewest 1 exits (124,)
+all offers 527 min offers 35 min exits 9
+all positive exits 205 reachable S 8 oracle cover (15, 124)
+all chosen exits and all supported S [(15, '3459'), (17, '3456'), (124, '0145679'), (399, '13459'), (428, '013456'), (456, '01359'), (458, '0156'), (462, '01349'), (464, '0136')]
+all passed subset count 512
+verified keys 35 locks 209
