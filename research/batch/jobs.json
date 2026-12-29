@@ -1,84 +1,84 @@
 [
  {
-  "name": "ending-0",
+  "name": "reach-end-0",
   "commit": "f9f1252e2f7c46542c349519270f42196583b316",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study split-study\" --example reach",
   "run": "mkdir -p t; seq 0 39 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > \"$OUT/reach.csv\"; wc -l \"$OUT/reach.csv\""
  },
  {
-  "name": "ending-1",
+  "name": "reach-end-1",
   "commit": "f9f1252e2f7c46542c349519270f42196583b316",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study split-study\" --example reach",
   "run": "mkdir -p t; seq 40 79 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > \"$OUT/reach.csv\"; wc -l \"$OUT/reach.csv\""
  },
  {
-  "name": "ending-2",
+  "name": "reach-end-2",
   "commit": "f9f1252e2f7c46542c349519270f42196583b316",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study split-study\" --example reach",
   "run": "mkdir -p t; seq 80 119 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > \"$OUT/reach.csv\"; wc -l \"$OUT/reach.csv\""
  },
  {
-  "name": "ending-3",
+  "name": "reach-end-3",
   "commit": "f9f1252e2f7c46542c349519270f42196583b316",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study split-study\" --example reach",
   "run": "mkdir -p t; seq 120 159 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > \"$OUT/reach.csv\"; wc -l \"$OUT/reach.csv\""
  },
  {
-  "name": "ending-4",
+  "name": "reach-end-4",
   "commit": "f9f1252e2f7c46542c349519270f42196583b316",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study split-study\" --example reach",
   "run": "mkdir -p t; seq 160 199 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > \"$OUT/reach.csv\"; wc -l \"$OUT/reach.csv\""
  },
  {
-  "name": "ending-5",
+  "name": "reach-end-5",
   "commit": "f9f1252e2f7c46542c349519270f42196583b316",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study split-study\" --example reach",
   "run": "mkdir -p t; seq 200 239 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > \"$OUT/reach.csv\"; wc -l \"$OUT/reach.csv\""
  },
  {
-  "name": "ending-6",
+  "name": "reach-end-6",
   "commit": "f9f1252e2f7c46542c349519270f42196583b316",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study split-study\" --example reach",
   "run": "mkdir -p t; seq 240 279 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > \"$OUT/reach.csv\"; wc -l \"$OUT/reach.csv\""
  },
  {
-  "name": "ending-7",
+  "name": "reach-end-7",
   "commit": "f9f1252e2f7c46542c349519270f42196583b316",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study split-study\" --example reach",
   "run": "mkdir -p t; seq 280 319 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > \"$OUT/reach.csv\"; wc -l \"$OUT/reach.csv\""
  },
  {
-  "name": "ending-8",
+  "name": "reach-end-8",
   "commit": "f9f1252e2f7c46542c349519270f42196583b316",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study split-study\" --example reach",
   "run": "mkdir -p t; seq 320 359 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > \"$OUT/reach.csv\"; wc -l \"$OUT/reach.csv\""
  },
  {
-  "name": "ending-9",
+  "name": "reach-end-9",
   "commit": "f9f1252e2f7c46542c349519270f42196583b316",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study split-study\" --example reach",
   "run": "mkdir -p t; seq 360 399 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > \"$OUT/reach.csv\"; wc -l \"$OUT/reach.csv\""
  },
  {
-  "name": "ending-10",
+  "name": "reach-end-10",
   "commit": "f9f1252e2f7c46542c349519270f42196583b316",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study split-study\" --example reach",
   "run": "mkdir -p t; seq 400 439 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > \"$OUT/reach.csv\"; wc -l \"$OUT/reach.csv\""
  },
  {
-  "name": "ending-11",
+  "name": "reach-end-11",
   "commit": "f9f1252e2f7c46542c349519270f42196583b316",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study split-study\" --example reach",
   "run": "mkdir -p t; seq 440 479 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > \"$OUT/reach.csv\"; wc -l \"$OUT/reach.csv\""
  },
  {
-  "name": "ending-12",
+  "name": "reach-end-12",
   "commit": "f9f1252e2f7c46542c349519270f42196583b316",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study split-study\" --example reach",
   "run": "mkdir -p t; seq 480 519 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > \"$OUT/reach.csv\"; wc -l \"$OUT/reach.csv\""
  },
  {
-  "name": "ending-13",
+  "name": "reach-end-13",
   "commit": "f9f1252e2f7c46542c349519270f42196583b316",
   "build": "cargo build --locked --release -p blockfish --features \"convert-study split-study\" --example reach",
   "run": "mkdir -p t; seq 520 559 | timeout 9600 xargs -P4 -I{} sh -c '$BIN/reach 517083992503616 {} $(({}+1)) 128 4 0.6 16:26 12:19 9:14 > t/{}.csv' || true; cat t/*.csv > \"$OUT/reach.csv\"; wc -l \"$OUT/reach.csv\""
