@@ -398,6 +398,10 @@ impl Engine {
         self.pilot.as_ref().and_then(|p| p.last_top2())
     }
 
+    pub fn last_world_cost_milli(&self) -> Option<f64> {
+        self.pilot.as_ref().and_then(|p| p.last_world_cost_milli())
+    }
+
     pub fn eval_rollout_pair(
         &mut self,
         ctx: &crate::ai::kite::selective::Top2Context,

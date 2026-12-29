@@ -328,6 +328,7 @@ pub struct Pilot {
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
+    last_world_cost_milli: Option<f64>,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -347,6 +348,7 @@ impl Pilot {
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
+            last_world_cost_milli: None,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -389,6 +391,9 @@ impl Pilot {
     }
     pub(crate) fn last_top2(&self) -> Option<selective::Top2Context> {
         self.last_top2
+    }
+    pub(crate) fn last_world_cost_milli(&self) -> Option<f64> {
+        self.last_world_cost_milli
     }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
@@ -469,6 +474,7 @@ impl Pilot {
     ) -> Option<(FastPlace, Vec<Input>, i32, usize)> {
         self.ranked.clear();
         self.last_top2 = None;
+        self.last_world_cost_milli = None;
         let plan_t0 = std::time::Instant::now();
         let g = ctx.garbage_rows? as usize;
         let rem = ctx.remaining_garbage? as usize;
@@ -857,6 +863,17 @@ impl Pilot {
                 self.work.nodes += std::mem::take(&mut other.nodes)
             }
             let anchor = outcomes.iter().map(|(c, _)| *c).min()?;
+            let mut finite_sum = 0.0f64;
+            let mut finite_n = 0usize;
+            for &(top, _) in &outcomes {
+                if top != GOAL {
+                    finite_sum += top as f64;
+                    finite_n += 1;
+                }
+            }
+            if finite_n > 0 {
+                self.last_world_cost_milli = Some(finite_sum / finite_n as f64);
+            }
             for (top, moves) in outcomes {
                 // Approximate the value of an extra dig in a rare favorable
                 // continuation. Center before exponentiating. Never tilt votes
