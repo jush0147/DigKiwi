@@ -1,0 +1,21 @@
+8 walks, 96000 boards
+
+after every lock: 96000 boards, 55764 different, new to the rest 46.4%
+  the 10 most common cover 1.9% of new boards (1.9% to 2.0%)
+  the 100 most common cover 7.1% of new boards (7.0% to 7.3%)
+  the 1000 most common cover 19.7% of new boards (19.2% to 20.0%)
+  the 8000 most common cover 34.2% of new boards (33.8% to 34.6%)
+  the 31736 most common cover 45.3% of new boards (44.8% to 45.7%)
+
+after every ninth row dug: 5734 boards, 4780 different, new to the rest 74.7%
+  the 10 most common cover 2.1% of new boards (1.8% to 2.5%)
+  the 100 most common cover 6.1% of new boards (5.3% to 6.8%)
+  the 1000 most common cover 11.6% of new boards (10.7% to 12.1%)
+  the 2546 most common cover 18.2% of new boards (16.8% to 19.3%)
+  the 2546 most common cover 18.2% of new boards (16.8% to 19.3%)
+
+right after any dig: 51637 boards; ten handoffs, nine digs apart, all on the list
+  the 100 most common cover 8.4% (chance alone, ten in a row 1.7e-11); ten of ten 0.0e+00, eight or more 0.00%; spread 0.88 against 0.87 if independent
+  the 1000 most common cover 22.2% (chance alone, ten in a row 2.9e-07); ten of ten 0.0e+00, eight or more 0.02%; spread 1.32 against 1.31 if independent
+  the 8000 most common cover 36.4% (chance alone, ten in a row 4.0e-05); ten of ten 2.5e-05, eight or more 0.61%; spread 1.52 against 1.52 if independent
+  the 17320 most common cover 44.8% (chance alone, ten in a row 3.3e-04); ten of ten 2.9e-04, eight or more 2.60%; spread 1.57 against 1.57 if independent

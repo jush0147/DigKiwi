@@ -20,3 +20,7 @@ for T in (175, 172, 170):
 # How often a good game stands on a board that is good for ordinary games, at the handoffs with 90 to 18 rows left.
 good = [s for s in G if G[s][0] <= 172 and was[s] == G[s][0]]; X = np.array([at(s) for s in good])[:, 1:10, 1]; Y = O[:, 1:10, 1]; print('\nshare of the handoffs of the <= 172 games on the boards that are the best q of the ordinary ones, and games that stay there at all nine')
 for q in (.1, .25, .5, .75): c = np.quantile(Y, q, axis=0); print(f'  best {q:.0%}: {(X <= c).mean():.0%} of the handoffs (ordinary {(Y <= c).mean():.0%}); all nine: {(X <= c).all(1).mean():.1%} (ordinary {(Y <= c).all(1).mean():.1%})')
+# Does a good board at one handoff lead to a good one at the next? Correlation of the price over handoffs 9, 18 and 27 rows apart, ordinary games.
+Y = O[:, 1:10, 1] - O[:, 1:10, 1].mean(0); print('\nprice of the board, correlation between handoffs of ordinary games, 95% by whole games')
+for lag in (1, 2, 3):
+    f = lambda Z: (Z[:, lag:] * Z[:, :-lag]).mean() / (Z ** 2).mean(); V = [f(Y[rng.integers(0, len(Y), len(Y))]) for _ in range(4000)]; print(f'  {9 * lag} rows apart: {f(Y):+.3f} [{np.percentile(V, 2.5):+.3f}, {np.percentile(V, 97.5):+.3f}]')

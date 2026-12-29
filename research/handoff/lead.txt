@@ -47,3 +47,8 @@ share of the handoffs of the <= 172 games on the boards that are the best q of t
   best 25%: 34% of the handoffs (ordinary 25%); all nine: 0.0% (ordinary 0.0%)
   best 50%: 58% of the handoffs (ordinary 50%); all nine: 1.3% (ordinary 0.1%)
   best 75%: 80% of the handoffs (ordinary 75%); all nine: 12.8% (ordinary 6.8%)
+
+price of the board, correlation between handoffs of ordinary games, 95% by whole games
+  9 rows apart: +0.003 [-0.019, +0.025]
+  18 rows apart: +0.021 [-0.000, +0.044]
+  27 rows apart: -0.023 [-0.048, +0.000]
