@@ -1,0 +1,9 @@
+258 openings, 728 boards, 429 with a choice, 128 futures a lock
+  16 rows left: 258 boards, in time 24.4%, other lock 5.2%, one better lock x1.0040 [0.998, 1.011]
+  12 rows left: 238 boards, in time 29.3%, other lock 5.0%, one better lock x1.0067 [1.000, 1.016]
+  9 rows left: 232 boards, in time 36.5%, other lock 4.5%, one better lock x1.0055 [1.000, 1.013]
+MAIN: all of the last sixteen rows, choosing by 64 futures: x1.125 [1.037, 1.239]   stop
+lead of 0 standard errors, 64 futures: x1.071 [0.958, 1.210]
+lead of 2 standard errors, 64 futures: x1.086 [1.020, 1.175]
+lead of 1 standard errors, 32 futures: x1.075 [1.001, 1.172]
+lead of 1 standard errors, 16 futures: x1.004 [0.938, 1.090]
