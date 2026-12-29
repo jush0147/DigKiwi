@@ -1,0 +1,284 @@
+[
+  {
+    "o": {
+      "rows": [
+        959,
+        991,
+        1007,
+        1015,
+        1019,
+        1021,
+        1022,
+        959,
+        1022,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "locked": 0,
+      "remaining": 100,
+      "garbage_rows": 9,
+      "hold": null,
+      "current": "J",
+      "next": [
+        "O",
+        "L",
+        "I",
+        "S",
+        "T"
+      ]
+    },
+    "step": {
+      "action": "play",
+      "piece": "O",
+      "rotation": 0,
+      "column": 3,
+      "row": 9,
+      "inputs": [
+        "Hold",
+        "Left",
+        "HD"
+      ]
+    },
+    "digs": 0,
+    "cap": [
+      24,
+      24
+    ]
+  },
+  {
+    "o": {
+      "rows": [
+        959,
+        991,
+        1007,
+        1015,
+        1019,
+        1021,
+        1022,
+        959,
+        1022,
+        24,
+        24,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "locked": 1,
+      "remaining": 100,
+      "garbage_rows": 9,
+      "hold": "J",
+      "current": "L",
+      "next": [
+        "I",
+        "S",
+        "T",
+        "Z",
+        "J"
+      ]
+    },
+    "step": {
+      "action": "play",
+      "piece": "L",
+      "rotation": 2,
+      "column": 0,
+      "row": 8,
+      "inputs": [
+        "Rot180",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ]
+    },
+    "digs": 1,
+    "cap": [
+      31,
+      24
+    ]
+  },
+  {
+    "o": {
+      "rows": [
+        959,
+        991,
+        1007,
+        1015,
+        1019,
+        1021,
+        1022,
+        959,
+        31,
+        24,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "locked": 2,
+      "remaining": 99,
+      "garbage_rows": 8,
+      "hold": "J",
+      "current": "I",
+      "next": [
+        "S",
+        "T",
+        "Z",
+        "J",
+        "I"
+      ]
+    },
+    "step": {
+      "action": "play",
+      "piece": "J",
+      "rotation": 0,
+      "column": 7,
+      "row": 8,
+      "inputs": [
+        "Hold",
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ]
+    },
+    "digs": 0,
+    "cap": [
+      927,
+      152
+    ]
+  },
+  {
+    "o": {
+      "rows": [
+        895,
+        959,
+        991,
+        1007,
+        1015,
+        1019,
+        1021,
+        1022,
+        959,
+        927,
+        152,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "locked": 3,
+      "remaining": 99,
+      "garbage_rows": 9,
+      "hold": "I",
+      "current": "S",
+      "next": [
+        "T",
+        "Z",
+        "J",
+        "I",
+        "T"
+      ]
+    },
+    "step": {
+      "action": "play",
+      "piece": "S",
+      "rotation": 1,
+      "column": 5,
+      "row": 8,
+      "inputs": [
+        "CW",
+        "Right",
+        "HD"
+      ]
+    },
+    "digs": 1,
+    "cap": [
+      184
+    ]
+  },
+  {
+    "o": {
+      "rows": [
+        895,
+        959,
+        991,
+        1007,
+        1015,
+        1019,
+        1021,
+        1022,
+        184,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "locked": 4,
+      "remaining": 98,
+      "garbage_rows": 8,
+      "hold": "I",
+      "current": "T",
+      "next": [
+        "Z",
+        "J",
+        "I",
+        "T",
+        "O"
+      ]
+    },
+    "step": {
+      "action": "play",
+      "piece": "T",
+      "rotation": 1,
+      "column": 0,
+      "row": 7,
+      "inputs": [
+        "CW",
+        "Left",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ]
+    },
+    "digs": 1,
+    "cap": [
+      187,
+      1
+    ]
+  }
+]
