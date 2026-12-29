@@ -1,0 +1,1 @@
+1100 cases, 1920 deadlines, 843 fully determined clipped values

@@ -1,0 +1,54 @@
+{
+  "sub": {
+    "n": 20,
+    "locks_saved": 9,
+    "d24": -12,
+    "finish_saved": -82,
+    "wide_witness": 18,
+    "sub_witness": 20,
+    "sub_matched_or_beat_witness": 11,
+    "local_wins": 12,
+    "local_losses": 5,
+    "finish_wins": 4,
+    "finish_losses": 15
+  },
+  "unresolved": {
+    "n": 33,
+    "locks_saved": -49,
+    "d24": -20,
+    "finish_saved": -94,
+    "wide_witness": 1,
+    "sub_witness": 1,
+    "sub_matched_or_beat_witness": 0,
+    "local_wins": 3,
+    "local_losses": 15,
+    "finish_wins": 7,
+    "finish_losses": 17
+  },
+  "wide": {
+    "n": 1,
+    "locks_saved": -3,
+    "d24": -1,
+    "finish_saved": -2,
+    "wide_witness": 1,
+    "sub_witness": 0,
+    "sub_matched_or_beat_witness": 0,
+    "local_wins": 0,
+    "local_losses": 1,
+    "finish_wins": 0,
+    "finish_losses": 1
+  },
+  "equal": {
+    "n": 1,
+    "locks_saved": 1,
+    "d24": -1,
+    "finish_saved": -1,
+    "wide_witness": 1,
+    "sub_witness": 1,
+    "sub_matched_or_beat_witness": 1,
+    "local_wins": 1,
+    "local_losses": 0,
+    "finish_wins": 0,
+    "finish_losses": 1
+  }
+}

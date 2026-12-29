@@ -1,0 +1,7155 @@
+[
+ {
+  "i": 0,
+  "seed": "1053237257230625849",
+  "t": 32,
+  "count": 4,
+  "limit": 6,
+  "holes": [
+   8,
+   4,
+   2,
+   7
+  ],
+  "o": {
+   "current": "J",
+   "garbage_rows": 7,
+   "hold": "T",
+   "locked": 32,
+   "next": [
+    "Z",
+    "S",
+    "O",
+    "T",
+    "L"
+   ],
+   "remaining": 84,
+   "rows": [
+    511,
+    1015,
+    1007,
+    895,
+    1019,
+    1007,
+    767,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "5/2/6/-1",
+    5,
+    5,
+    5,
+    5
+   ],
+   [
+    "5/1/8/-1",
+    4,
+    4,
+    4,
+    4
+   ]
+  ],
+  "pool": "IZJ",
+  "wide": {
+   "tests": [
+    {
+     "l": 4,
+     "free": 14,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 101,
+     "possible": true,
+     "keys": 101
+    }
+   ],
+   "route": [
+    [
+     5,
+     2,
+     6,
+     -1
+    ],
+    [
+     4,
+     1,
+     4,
+     -1
+    ],
+    [
+     2,
+     2,
+     1,
+     -1
+    ],
+    [
+     3,
+     1,
+     8,
+     0
+    ],
+    [
+     2,
+     3,
+     6,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Rot180",
+     "HD"
+    ],
+    [
+     "CW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "Rot180",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 4,
+     "free": 4,
+     "possible": true,
+     "keys": 4
+    }
+   ],
+   "route": [
+    [
+     5,
+     1,
+     8,
+     -1
+    ],
+    [
+     4,
+     1,
+     4,
+     -1
+    ],
+    [
+     3,
+     1,
+     1,
+     -1
+    ],
+    [
+     2,
+     3,
+     6,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "CW",
+     "HD"
+    ],
+    [
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "Right",
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 1,
+  "seed": "1578090055180113980",
+  "t": 31,
+  "count": 5,
+  "limit": 6,
+  "holes": [
+   6,
+   1,
+   7,
+   3,
+   6
+  ],
+  "o": {
+   "current": "T",
+   "garbage_rows": 8,
+   "hold": "S",
+   "locked": 31,
+   "next": [
+    "I",
+    "Z",
+    "L",
+    "J",
+    "S"
+   ],
+   "remaining": 84,
+   "rows": [
+    511,
+    1022,
+    767,
+    959,
+    1015,
+    895,
+    1021,
+    959,
+    927,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "2/3/5/-1",
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   [
+    "3/1/5/-1",
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  ],
+  "pool": "IOTZ",
+  "wide": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 16,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 1198,
+     "possible": true,
+     "keys": 1180
+    }
+   ],
+   "route": [
+    [
+     2,
+     3,
+     5,
+     -1
+    ],
+    [
+     3,
+     1,
+     0,
+     -1
+    ],
+    [
+     0,
+     0,
+     2,
+     0
+    ],
+    [
+     6,
+     2,
+     7,
+     -1
+    ],
+    [
+     5,
+     1,
+     3,
+     -1
+    ],
+    [
+     3,
+     1,
+     5,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Right",
+     "Right",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Rot180",
+     "HD"
+    ],
+    [
+     "Left",
+     "CW",
+     "HD"
+    ],
+    [
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 5,
+     "possible": true,
+     "keys": 5
+    }
+   ],
+   "route": [
+    [
+     3,
+     1,
+     5,
+     -1
+    ],
+    [
+     0,
+     1,
+     1,
+     -1
+    ],
+    [
+     4,
+     1,
+     7,
+     -1
+    ],
+    [
+     6,
+     3,
+     2,
+     -1
+    ],
+    [
+     5,
+     1,
+     6,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "Left",
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 2,
+  "seed": "8145348659911683402",
+  "t": 29,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   6,
+   2,
+   4,
+   5,
+   7,
+   5
+  ],
+  "o": {
+   "current": "S",
+   "garbage_rows": 9,
+   "hold": "Z",
+   "locked": 29,
+   "next": [
+    "T",
+    "L",
+    "I",
+    "O",
+    "S"
+   ],
+   "remaining": 85,
+   "rows": [
+    991,
+    1021,
+    767,
+    991,
+    895,
+    991,
+    1007,
+    1019,
+    959,
+    31,
+    3,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "3/1/5/-1",
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   [
+    "4/1/6/-1",
+    8,
+    9,
+    9,
+    8,
+    8,
+    9,
+    8
+   ]
+  ],
+  "pool": "IOTZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 2,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 2,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 3,
+  "seed": "13411095791362231660",
+  "t": 29,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   3,
+   1,
+   4,
+   5,
+   8,
+   2
+  ],
+  "o": {
+   "current": "T",
+   "garbage_rows": 9,
+   "hold": "O",
+   "locked": 29,
+   "next": [
+    "I",
+    "S",
+    "J",
+    "Z",
+    "S"
+   ],
+   "remaining": 84,
+   "rows": [
+    767,
+    1007,
+    1021,
+    1019,
+    767,
+    991,
+    1007,
+    1021,
+    1015,
+    1015,
+    1009,
+    624,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "1/0/6/3",
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   [
+    "2/0/1/1",
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ]
+  ],
+  "pool": "IOTZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 5,
+  "seed": "18070559209424929163",
+  "t": 29,
+  "count": 5,
+  "limit": 6,
+  "holes": [
+   5,
+   6,
+   8,
+   2,
+   7
+  ],
+  "o": {
+   "current": "L",
+   "garbage_rows": 8,
+   "hold": "T",
+   "locked": 29,
+   "next": [
+    "S",
+    "I",
+    "O",
+    "T",
+    "I"
+   ],
+   "remaining": 85,
+   "rows": [
+    1007,
+    1019,
+    767,
+    895,
+    1019,
+    767,
+    959,
+    991,
+    973,
+    648,
+    512,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "2/2/0/0",
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    7
+   ],
+   [
+    "2/3/4/-1",
+    7,
+    8,
+    7,
+    7,
+    7,
+    7,
+    7
+   ]
+  ],
+  "pool": "OTSZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 8,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 2,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 58,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 6,
+  "seed": "1881894763129797406",
+  "t": 36,
+  "count": 4,
+  "limit": 6,
+  "holes": [
+   4,
+   5,
+   9,
+   4
+  ],
+  "o": {
+   "current": "I",
+   "garbage_rows": 9,
+   "hold": "Z",
+   "locked": 36,
+   "next": [
+    "J",
+    "T",
+    "S",
+    "L",
+    "Z"
+   ],
+   "remaining": 81,
+   "rows": [
+    1021,
+    767,
+    991,
+    1007,
+    895,
+    1007,
+    511,
+    991,
+    1007,
+    967,
+    455,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "4/0/1/2",
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   [
+    "4/1/4/-1",
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  ],
+  "pool": "IOTSJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 4,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 4,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 463,
+     "possible": true,
+     "keys": 411
+    }
+   ],
+   "route": [
+    [
+     4,
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     4
+    ],
+    [
+     2,
+     2,
+     3,
+     -1
+    ],
+    [
+     5,
+     2,
+     3,
+     -1
+    ],
+    [
+     6,
+     3,
+     8,
+     -1
+    ],
+    [
+     4,
+     1,
+     4,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    [
+     "CW",
+     "SD",
+     "CW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Right",
+     "CCW",
+     "SD",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "CCW",
+     "Right",
+     "HD"
+    ],
+    [
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 4,
+     "free": 2,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 53,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 2643,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "wide"
+ },
+ {
+  "i": 7,
+  "seed": "647895582213767751",
+  "t": 35,
+  "count": 2,
+  "limit": 4,
+  "holes": [
+   5,
+   4
+  ],
+  "o": {
+   "current": "Z",
+   "garbage_rows": 6,
+   "hold": "S",
+   "locked": 35,
+   "next": [
+    "O",
+    "T",
+    "L",
+    "I",
+    "J"
+   ],
+   "remaining": 82,
+   "rows": [
+    991,
+    511,
+    1021,
+    1015,
+    1007,
+    991,
+    513,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "3/0/7/0",
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    "4/1/5/-1",
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  ],
+  "pool": "IOTSZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 3,
+     "free": 3,
+     "possible": true,
+     "keys": 3
+    }
+   ],
+   "route": [
+    [
+     3,
+     0,
+     7,
+     0
+    ],
+    [
+     4,
+     1,
+     5,
+     -1
+    ],
+    [
+     2,
+     3,
+     3,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 2,
+     "possible": true,
+     "keys": 2
+    }
+   ],
+   "route": [
+    [
+     4,
+     1,
+     5,
+     -1
+    ],
+    [
+     3,
+     1,
+     3,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 8,
+  "seed": "6097280348219588118",
+  "t": 34,
+  "count": 1,
+  "limit": 3,
+  "holes": [
+   3
+  ],
+  "o": {
+   "current": "S",
+   "garbage_rows": 4,
+   "hold": "I",
+   "locked": 34,
+   "next": [
+    "J",
+    "I",
+    "Z",
+    "T",
+    "L"
+   ],
+   "remaining": 81,
+   "rows": [
+    1021,
+    895,
+    959,
+    1015,
+    961,
+    768,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "0/0/4/1",
+    2,
+    2
+   ],
+   [
+    "3/1/2/-1",
+    1,
+    1
+   ]
+  ],
+  "pool": "O",
+  "wide": {
+   "tests": [
+    {
+     "l": 1,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 2,
+     "free": 2,
+     "possible": true,
+     "keys": 2
+    }
+   ],
+   "route": [
+    [
+     0,
+     0,
+     4,
+     1
+    ],
+    [
+     5,
+     2,
+     1,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Right",
+     "HD"
+    ],
+    [
+     "Left",
+     "Left",
+     "Rot180",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 1,
+     "free": 1,
+     "possible": true,
+     "keys": 1
+    }
+   ],
+   "route": [
+    [
+     3,
+     1,
+     2,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Left",
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 9,
+  "seed": "2558137041093130549",
+  "t": 33,
+  "count": 4,
+  "limit": 6,
+  "holes": [
+   9,
+   6,
+   1,
+   4
+  ],
+  "o": {
+   "current": "Z",
+   "garbage_rows": 8,
+   "hold": "I",
+   "locked": 33,
+   "next": [
+    "O",
+    "Z",
+    "L",
+    "T",
+    "J"
+   ],
+   "remaining": 83,
+   "rows": [
+    1015,
+    1007,
+    1019,
+    895,
+    1007,
+    1021,
+    959,
+    511,
+    484,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "4/0/2/0",
+    6,
+    6,
+    6
+   ],
+   [
+    "0/1/9/-1",
+    5,
+    5,
+    5
+   ]
+  ],
+  "pool": "IS",
+  "wide": {
+   "tests": [
+    {
+     "l": 4,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 3,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 64,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 4,
+     "free": 2,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 28,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 443,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 10,
+  "seed": "1167235244035160655",
+  "t": 32,
+  "count": 4,
+  "limit": 6,
+  "holes": [
+   2,
+   5,
+   1,
+   6
+  ],
+  "o": {
+   "current": "I",
+   "garbage_rows": 7,
+   "hold": "T",
+   "locked": 32,
+   "next": [
+    "S",
+    "J",
+    "S",
+    "I",
+    "Z"
+   ],
+   "remaining": 81,
+   "rows": [
+    991,
+    1021,
+    767,
+    959,
+    1021,
+    991,
+    1019,
+    638,
+    48,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "0/1/0/0",
+    7,
+    7,
+    7,
+    7
+   ],
+   [
+    "0/0/6/1",
+    6,
+    6,
+    6,
+    6
+   ]
+  ],
+  "pool": "OTL",
+  "wide": {
+   "tests": [
+    {
+     "l": 4,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 2,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 57,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 4,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 2,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 53,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 12,
+  "seed": "12547917511196117255",
+  "t": 30,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   7,
+   5,
+   6,
+   2,
+   5,
+   8
+  ],
+  "o": {
+   "current": "J",
+   "garbage_rows": 9,
+   "hold": "S",
+   "locked": 30,
+   "next": [
+    "L",
+    "Z",
+    "O",
+    "J",
+    "L"
+   ],
+   "remaining": 83,
+   "rows": [
+    1007,
+    1021,
+    895,
+    767,
+    991,
+    1019,
+    959,
+    991,
+    895,
+    895,
+    774,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "5/1/0/1",
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   [
+    "3/1/8/2",
+    8,
+    8,
+    9,
+    8,
+    9,
+    9
+   ]
+  ],
+  "pool": "IOTSZ",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 14,
+  "seed": "5780566928831915436",
+  "t": 32,
+  "count": 3,
+  "limit": 5,
+  "holes": [
+   1,
+   5,
+   3
+  ],
+  "o": {
+   "current": "O",
+   "garbage_rows": 6,
+   "hold": "L",
+   "locked": 32,
+   "next": [
+    "J",
+    "L",
+    "S",
+    "O",
+    "I"
+   ],
+   "remaining": 82,
+   "rows": [
+    1007,
+    767,
+    991,
+    1015,
+    991,
+    1021,
+    829,
+    513,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "6/1/6/0",
+    5,
+    5,
+    5,
+    5
+   ],
+   [
+    "1/0/6/0",
+    4,
+    4,
+    4,
+    4
+   ]
+  ],
+  "pool": "TZJ",
+  "wide": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 4,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 91,
+     "possible": true,
+     "keys": 89
+    }
+   ],
+   "route": [
+    [
+     6,
+     1,
+     6,
+     0
+    ],
+    [
+     5,
+     1,
+     1,
+     -1
+    ],
+    [
+     1,
+     0,
+     0,
+     2
+    ],
+    [
+     3,
+     1,
+     4,
+     -1
+    ],
+    [
+     6,
+     3,
+     2,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "Left",
+     "Left",
+     "Left",
+     "CW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    [
+     "CW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 4,
+     "possible": true,
+     "keys": 4
+    }
+   ],
+   "route": [
+    [
+     1,
+     0,
+     6,
+     0
+    ],
+    [
+     5,
+     1,
+     1,
+     -1
+    ],
+    [
+     6,
+     3,
+     4,
+     -1
+    ],
+    [
+     6,
+     3,
+     2,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Right",
+     "Right",
+     "HD"
+    ],
+    [
+     "Left",
+     "Left",
+     "Left",
+     "CW",
+     "HD"
+    ],
+    [
+     "Right",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 15,
+  "seed": "9886991407413283359",
+  "t": 31,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   8,
+   9,
+   6,
+   3,
+   2,
+   5
+  ],
+  "o": {
+   "current": "L",
+   "garbage_rows": 9,
+   "hold": "O",
+   "locked": 31,
+   "next": [
+    "I",
+    "S",
+    "S",
+    "I",
+    "J"
+   ],
+   "remaining": 83,
+   "rows": [
+    1015,
+    991,
+    1021,
+    991,
+    1019,
+    1015,
+    959,
+    511,
+    767,
+    30,
+    24,
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "6/2/0/0",
+    8,
+    9,
+    8,
+    9,
+    8
+   ],
+   [
+    "1/0/5/0",
+    8,
+    8,
+    8,
+    8,
+    8
+   ]
+  ],
+  "pool": "OTZL",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 16,
+  "seed": "9169744543635358423",
+  "t": 34,
+  "count": 2,
+  "limit": 4,
+  "holes": [
+   3,
+   4
+  ],
+  "o": {
+   "current": "O",
+   "garbage_rows": 5,
+   "hold": "T",
+   "locked": 34,
+   "next": [
+    "I",
+    "S",
+    "T",
+    "L",
+    "Z"
+   ],
+   "remaining": 80,
+   "rows": [
+    767,
+    959,
+    767,
+    1007,
+    1015,
+    803,
+    512,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "2/2/2/-1",
+    3,
+    3
+   ],
+   [
+    "2/3/2/-1",
+    2,
+    2
+   ]
+  ],
+  "pool": "J",
+  "wide": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 2,
+     "possible": false
+    },
+    {
+     "l": 3,
+     "free": 26,
+     "possible": true,
+     "keys": 26
+    }
+   ],
+   "route": [
+    [
+     2,
+     2,
+     2,
+     -1
+    ],
+    [
+     1,
+     0,
+     6,
+     0
+    ],
+    [
+     3,
+     1,
+     3,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Left",
+     "Rot180",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "HD"
+    ],
+    [
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 2,
+     "possible": true,
+     "keys": 2
+    }
+   ],
+   "route": [
+    [
+     2,
+     3,
+     2,
+     -1
+    ],
+    [
+     0,
+     1,
+     4,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    [
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 17,
+  "seed": "17955992493638123619",
+  "t": 31,
+  "count": 5,
+  "limit": 6,
+  "holes": [
+   5,
+   9,
+   6,
+   3,
+   9
+  ],
+  "o": {
+   "current": "O",
+   "garbage_rows": 8,
+   "hold": "J",
+   "locked": 31,
+   "next": [
+    "Z",
+    "T",
+    "O",
+    "Z",
+    "S"
+   ],
+   "remaining": 83,
+   "rows": [
+    1021,
+    895,
+    1015,
+    511,
+    1015,
+    959,
+    511,
+    991,
+    967,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "5/2/3/-1",
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   [
+    "1/0/3/0",
+    7,
+    7,
+    7,
+    8,
+    7
+   ]
+  ],
+  "pool": "ITJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 2,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 56,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 4,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 18,
+  "seed": "4076581418499078212",
+  "t": 36,
+  "count": 3,
+  "limit": 5,
+  "holes": [
+   2,
+   3,
+   1
+  ],
+  "o": {
+   "current": "T",
+   "garbage_rows": 8,
+   "hold": "S",
+   "locked": 36,
+   "next": [
+    "J",
+    "L",
+    "Z",
+    "O",
+    "Z"
+   ],
+   "remaining": 80,
+   "rows": [
+    767,
+    991,
+    1022,
+    991,
+    1007,
+    1021,
+    1015,
+    1019,
+    624,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "3/1/6/0",
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   [
+    "3/0/7/0",
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  ],
+  "pool": "IOTSJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 9,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 90,
+     "possible": true,
+     "keys": 90
+    }
+   ],
+   "route": [
+    [
+     3,
+     1,
+     6,
+     0
+    ],
+    [
+     5,
+     2,
+     0,
+     -1
+    ],
+    [
+     6,
+     3,
+     2,
+     -1
+    ],
+    [
+     4,
+     1,
+     8,
+     0
+    ],
+    [
+     2,
+     3,
+     0,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "Left",
+     "Left",
+     "Left",
+     "Rot180",
+     "HD"
+    ],
+    [
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 5,
+     "possible": true,
+     "keys": 5
+    }
+   ],
+   "route": [
+    [
+     3,
+     0,
+     7,
+     0
+    ],
+    [
+     5,
+     2,
+     0,
+     -1
+    ],
+    [
+     6,
+     3,
+     2,
+     -1
+    ],
+    [
+     2,
+     3,
+     0,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "HD"
+    ],
+    [
+     "Left",
+     "Left",
+     "Left",
+     "Rot180",
+     "HD"
+    ],
+    [
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 19,
+  "seed": "2703883812052760772",
+  "t": 32,
+  "count": 3,
+  "limit": 5,
+  "holes": [
+   6,
+   8,
+   3
+  ],
+  "o": {
+   "current": "J",
+   "garbage_rows": 6,
+   "hold": "S",
+   "locked": 32,
+   "next": [
+    "I",
+    "O",
+    "T",
+    "L",
+    "Z"
+   ],
+   "remaining": 82,
+   "rows": [
+    959,
+    991,
+    895,
+    1015,
+    767,
+    959,
+    947,
+    545,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "3/0/2/0",
+    5,
+    5,
+    5,
+    5
+   ],
+   [
+    "5/1/6/-1",
+    4,
+    4,
+    4,
+    4
+   ]
+  ],
+  "pool": "ISJ",
+  "wide": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 6,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 52,
+     "possible": true,
+     "keys": 52
+    }
+   ],
+   "route": [
+    [
+     3,
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     1,
+     6,
+     -1
+    ],
+    [
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     2,
+     3,
+     7,
+     -1
+    ],
+    [
+     6,
+     2,
+     3,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Left",
+     "HD"
+    ],
+    [
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "Left",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Rot180",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 2,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 37,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 544,
+     "possible": true,
+     "keys": 538
+    }
+   ],
+   "route": [
+    [
+     5,
+     1,
+     6,
+     -1
+    ],
+    [
+     3,
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     1,
+     8,
+     -1
+    ],
+    [
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     6,
+     2,
+     3,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    [
+     "Rot180",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "equal"
+ },
+ {
+  "i": 20,
+  "seed": "462429488737745496",
+  "t": 30,
+  "count": 5,
+  "limit": 6,
+  "holes": [
+   2,
+   4,
+   0,
+   5,
+   4
+  ],
+  "o": {
+   "current": "T",
+   "garbage_rows": 8,
+   "hold": "J",
+   "locked": 30,
+   "next": [
+    "S",
+    "I",
+    "Z",
+    "O",
+    "J"
+   ],
+   "remaining": 84,
+   "rows": [
+    1015,
+    767,
+    959,
+    1007,
+    991,
+    1022,
+    1007,
+    1019,
+    1016,
+    480,
+    448,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "5/0/0/0",
+    7,
+    7,
+    7,
+    7,
+    8,
+    7
+   ],
+   [
+    "2/3/1/-1",
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ]
+  ],
+  "pool": "ITSZL",
+  "wide": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 12,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 2,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 55,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 21,
+  "seed": "6562885043994522126",
+  "t": 29,
+  "count": 5,
+  "limit": 6,
+  "holes": [
+   4,
+   2,
+   5,
+   1,
+   5
+  ],
+  "o": {
+   "current": "I",
+   "garbage_rows": 8,
+   "hold": "S",
+   "locked": 29,
+   "next": [
+    "T",
+    "J",
+    "L",
+    "Z",
+    "J"
+   ],
+   "remaining": 85,
+   "rows": [
+    1007,
+    991,
+    1021,
+    991,
+    1021,
+    991,
+    1019,
+    1007,
+    1022,
+    192,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "0/1/0/0",
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   [
+    "0/0/6/2",
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ]
+  ],
+  "pool": "IOTSZL",
+  "wide": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 16,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 2,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 23,
+  "seed": "13772287983867918730",
+  "t": 35,
+  "count": 1,
+  "limit": 3,
+  "holes": [
+   5
+  ],
+  "o": {
+   "current": "I",
+   "garbage_rows": 4,
+   "hold": "L",
+   "locked": 35,
+   "next": [
+    "J",
+    "Z",
+    "S",
+    "T",
+    "O"
+   ],
+   "remaining": 80,
+   "rows": [
+    767,
+    1015,
+    767,
+    991,
+    861,
+    24,
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "6/2/7/0",
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    "0/1/5/-1",
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "pool": "IOTSZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 1,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 2,
+     "free": 2,
+     "possible": true,
+     "keys": 2
+    }
+   ],
+   "route": [
+    [
+     6,
+     2,
+     7,
+     0
+    ],
+    [
+     5,
+     1,
+     5,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Rot180",
+     "HD"
+    ],
+    [
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 1,
+     "free": 1,
+     "possible": true,
+     "keys": 1
+    }
+   ],
+   "route": [
+    [
+     0,
+     1,
+     5,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 24,
+  "seed": "9574730800809993881",
+  "t": 41,
+  "count": 1,
+  "limit": 3,
+  "holes": [
+   8
+  ],
+  "o": {
+   "current": "I",
+   "garbage_rows": 8,
+   "hold": "T",
+   "locked": 41,
+   "next": [
+    "J",
+    "L",
+    "S",
+    "T",
+    "Z"
+   ],
+   "remaining": 78,
+   "rows": [
+    895,
+    959,
+    511,
+    767,
+    991,
+    1015,
+    1019,
+    767,
+    761,
+    225,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "0/0/1/1",
+    2,
+    2
+   ],
+   [
+    "0/1/8/-1",
+    1,
+    1
+   ]
+  ],
+  "pool": "O",
+  "wide": {
+   "tests": [
+    {
+     "l": 1,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 2,
+     "free": 2,
+     "possible": true,
+     "keys": 2
+    }
+   ],
+   "route": [
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     5,
+     1,
+     8,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Left",
+     "Left",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 1,
+     "free": 1,
+     "possible": true,
+     "keys": 1
+    }
+   ],
+   "route": [
+    [
+     0,
+     1,
+     8,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 27,
+  "seed": "3957127101027961695",
+  "t": 30,
+  "count": 5,
+  "limit": 6,
+  "holes": [
+   2,
+   3,
+   4,
+   7,
+   1
+  ],
+  "o": {
+   "current": "I",
+   "garbage_rows": 8,
+   "hold": "J",
+   "locked": 30,
+   "next": [
+    "J",
+    "S",
+    "O",
+    "Z",
+    "J"
+   ],
+   "remaining": 84,
+   "rows": [
+    991,
+    895,
+    1022,
+    1021,
+    895,
+    1007,
+    1015,
+    1019,
+    1011,
+    480,
+    96,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "5/2/7/1",
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   [
+    "0/1/2/-1",
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ]
+  ],
+  "pool": "IOTSL",
+  "wide": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 5,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 3,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 118,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 29,
+  "seed": "7166916791183820264",
+  "t": 39,
+  "count": 3,
+  "limit": 5,
+  "holes": [
+   3,
+   0,
+   6
+  ],
+  "o": {
+   "current": "T",
+   "garbage_rows": 8,
+   "hold": "Z",
+   "locked": 39,
+   "next": [
+    "J",
+    "O",
+    "I",
+    "S",
+    "T"
+   ],
+   "remaining": 79,
+   "rows": [
+    1007,
+    1015,
+    1021,
+    991,
+    1007,
+    959,
+    1022,
+    1015,
+    992,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "2/1/3/-1",
+    4,
+    4,
+    4,
+    4
+   ],
+   [
+    "2/2/2/-1",
+    3,
+    3,
+    3,
+    3
+   ]
+  ],
+  "pool": "ZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 4,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 50,
+     "possible": true,
+     "keys": 50
+    }
+   ],
+   "route": [
+    [
+     2,
+     1,
+     3,
+     -1
+    ],
+    [
+     4,
+     1,
+     0,
+     -1
+    ],
+    [
+     5,
+     1,
+     2,
+     0
+    ],
+    [
+     0,
+     1,
+     6,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Left",
+     "CW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "CW",
+     "HD"
+    ],
+    [
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 4,
+     "possible": true,
+     "keys": 4
+    }
+   ],
+   "route": [
+    [
+     2,
+     2,
+     2,
+     -1
+    ],
+    [
+     4,
+     1,
+     0,
+     -1
+    ],
+    [
+     5,
+     1,
+     6,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Left",
+     "Rot180",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 30,
+  "seed": "2475764155592702390",
+  "t": 33,
+  "count": 4,
+  "limit": 6,
+  "holes": [
+   8,
+   7,
+   3,
+   5
+  ],
+  "o": {
+   "current": "L",
+   "garbage_rows": 7,
+   "hold": "T",
+   "locked": 33,
+   "next": [
+    "T",
+    "L",
+    "Z",
+    "I",
+    "J"
+   ],
+   "remaining": 82,
+   "rows": [
+    959,
+    895,
+    1021,
+    991,
+    1015,
+    895,
+    767,
+    639,
+    63,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "2/3/5/1",
+    7,
+    7,
+    7
+   ],
+   [
+    "2/3/7/-1",
+    5,
+    5,
+    5
+   ]
+  ],
+  "pool": "OS",
+  "wide": {
+   "tests": [
+    {
+     "l": 4,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 4,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 261,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 4,
+     "free": 4,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 38,
+     "possible": true,
+     "keys": 38
+    }
+   ],
+   "route": [
+    [
+     2,
+     3,
+     7,
+     -1
+    ],
+    [
+     2,
+     3,
+     6,
+     -1
+    ],
+    [
+     6,
+     3,
+     8,
+     0
+    ],
+    [
+     4,
+     1,
+     3,
+     -1
+    ],
+    [
+     0,
+     1,
+     5,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "CCW",
+     "Right",
+     "HD"
+    ],
+    [
+     "CCW",
+     "HD"
+    ],
+    [
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 31,
+  "seed": "5319033480347637508",
+  "t": 39,
+  "count": 1,
+  "limit": 3,
+  "holes": [
+   6
+  ],
+  "o": {
+   "current": "J",
+   "garbage_rows": 8,
+   "hold": "S",
+   "locked": 39,
+   "next": [
+    "T",
+    "I",
+    "L",
+    "J",
+    "Z"
+   ],
+   "remaining": 81,
+   "rows": [
+    767,
+    991,
+    959,
+    1007,
+    767,
+    991,
+    1021,
+    959,
+    29,
+    25,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "3/1/7/0",
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    "3/1/5/-1",
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "pool": "OTS",
+  "wide": {
+   "tests": [
+    {
+     "l": 1,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 2,
+     "free": 2,
+     "possible": true,
+     "keys": 2
+    }
+   ],
+   "route": [
+    [
+     3,
+     1,
+     7,
+     0
+    ],
+    [
+     2,
+     1,
+     6,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "CCW",
+     "SD",
+     "Rot180",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 1,
+     "free": 1,
+     "possible": true,
+     "keys": 1
+    }
+   ],
+   "route": [
+    [
+     3,
+     1,
+     5,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 32,
+  "seed": "14883803280519686269",
+  "t": 35,
+  "count": 5,
+  "limit": 6,
+  "holes": [
+   8,
+   7,
+   6,
+   3,
+   4
+  ],
+  "o": {
+   "current": "L",
+   "garbage_rows": 8,
+   "hold": "I",
+   "locked": 35,
+   "next": [
+    "Z",
+    "J",
+    "T",
+    "O",
+    "S"
+   ],
+   "remaining": 82,
+   "rows": [
+    1021,
+    1019,
+    991,
+    1007,
+    1015,
+    959,
+    895,
+    767,
+    31,
+    63,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "6/2/0/2",
+    7,
+    7,
+    8,
+    7,
+    8,
+    7,
+    7,
+    7
+   ],
+   [
+    "0/1/0/2",
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ]
+  ],
+  "pool": "IOTSZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 14,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 17,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 33,
+  "seed": "5783496363418619376",
+  "t": 35,
+  "count": 3,
+  "limit": 5,
+  "holes": [
+   7,
+   0,
+   5
+  ],
+  "o": {
+   "current": "L",
+   "garbage_rows": 6,
+   "hold": "T",
+   "locked": 35,
+   "next": [
+    "Z",
+    "S",
+    "J",
+    "O",
+    "I"
+   ],
+   "remaining": 82,
+   "rows": [
+    1021,
+    959,
+    1019,
+    991,
+    1022,
+    895,
+    831,
+    26,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "6/2/2/1",
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   [
+    "2/3/6/-1",
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  ],
+  "pool": "IOTSZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 3,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 141,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 2,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 53,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 1761,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 35,
+  "seed": "10005779291272189240",
+  "t": 34,
+  "count": 2,
+  "limit": 4,
+  "holes": [
+   4,
+   6
+  ],
+  "o": {
+   "current": "J",
+   "garbage_rows": 6,
+   "hold": "S",
+   "locked": 34,
+   "next": [
+    "T",
+    "I",
+    "O",
+    "S",
+    "L"
+   ],
+   "remaining": 81,
+   "rows": [
+    895,
+    991,
+    1015,
+    1021,
+    959,
+    1007,
+    911,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "5/0/7/1",
+    3,
+    3
+   ],
+   [
+    "5/1/4/-1",
+    2,
+    2
+   ]
+  ],
+  "pool": "Z",
+  "wide": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 3,
+     "free": 3,
+     "possible": true,
+     "keys": 3
+    }
+   ],
+   "route": [
+    [
+     5,
+     0,
+     7,
+     1
+    ],
+    [
+     2,
+     1,
+     4,
+     -1
+    ],
+    [
+     0,
+     1,
+     6,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "HD"
+    ],
+    [
+     "CW",
+     "HD"
+    ],
+    [
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 2,
+     "possible": true,
+     "keys": 2
+    },
+    {
+     "l": 3,
+     "free": 2,
+     "possible": true,
+     "keys": 3
+    }
+   ],
+   "route": [
+    [
+     5,
+     1,
+     4,
+     -1
+    ],
+    [
+     2,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     6,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "CW",
+     "HD"
+    ],
+    [
+     "Left",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    [
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 36,
+  "seed": "2035957117521816515",
+  "t": 35,
+  "count": 1,
+  "limit": 3,
+  "holes": [
+   8
+  ],
+  "o": {
+   "current": "O",
+   "garbage_rows": 4,
+   "hold": "I",
+   "locked": 35,
+   "next": [
+    "Z",
+    "S",
+    "I",
+    "T",
+    "J"
+   ],
+   "remaining": 79,
+   "rows": [
+    1019,
+    1015,
+    1007,
+    767,
+    231,
+    224,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "1/0/5/2",
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    "0/1/8/-1",
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "pool": "IOTSZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 1,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 2,
+     "free": 2,
+     "possible": true,
+     "keys": 2
+    }
+   ],
+   "route": [
+    [
+     1,
+     0,
+     5,
+     2
+    ],
+    [
+     4,
+     1,
+     8,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Right",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 1,
+     "free": 1,
+     "possible": true,
+     "keys": 1
+    }
+   ],
+   "route": [
+    [
+     0,
+     1,
+     8,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 37,
+  "seed": "16991659306687654470",
+  "t": 33,
+  "count": 2,
+  "limit": 4,
+  "holes": [
+   9,
+   7
+  ],
+  "o": {
+   "current": "O",
+   "garbage_rows": 5,
+   "hold": "L",
+   "locked": 33,
+   "next": [
+    "J",
+    "S",
+    "T",
+    "L",
+    "Z"
+   ],
+   "remaining": 82,
+   "rows": [
+    1019,
+    1007,
+    1021,
+    895,
+    511,
+    23,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "1/0/5/0",
+    4,
+    4,
+    4
+   ],
+   [
+    "6/3/8/-1",
+    2,
+    2,
+    2
+   ]
+  ],
+  "pool": "IO",
+  "wide": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 3,
+     "free": 4,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 14,
+     "possible": true,
+     "keys": 14
+    }
+   ],
+   "route": [
+    [
+     1,
+     0,
+     5,
+     0
+    ],
+    [
+     5,
+     2,
+     7,
+     -1
+    ],
+    [
+     3,
+     1,
+     2,
+     0
+    ],
+    [
+     2,
+     1,
+     7,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Right",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Rot180",
+     "HD"
+    ],
+    [
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 2,
+     "possible": true,
+     "keys": 2
+    }
+   ],
+   "route": [
+    [
+     6,
+     3,
+     8,
+     -1
+    ],
+    [
+     5,
+     2,
+     5,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "CCW",
+     "Right",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Rot180",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 38,
+  "seed": "16300731074945021091",
+  "t": 33,
+  "count": 2,
+  "limit": 4,
+  "holes": [
+   5,
+   7
+  ],
+  "o": {
+   "current": "O",
+   "garbage_rows": 5,
+   "hold": "I",
+   "locked": 33,
+   "next": [
+    "O",
+    "I",
+    "Z",
+    "L",
+    "T"
+   ],
+   "remaining": 82,
+   "rows": [
+    767,
+    895,
+    1019,
+    895,
+    991,
+    979,
+    960,
+    768,
+    512,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "0/0/4/2",
+    6,
+    6,
+    6
+   ],
+   [
+    "1/0/2/0",
+    4,
+    4,
+    4
+   ]
+  ],
+  "pool": "SJ",
+  "wide": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 3,
+     "free": 2,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 11,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 3,
+     "free": 3,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 74,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 39,
+  "seed": "16446588102478714317",
+  "t": 28,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   0,
+   3,
+   4,
+   5,
+   7,
+   4
+  ],
+  "o": {
+   "current": "Z",
+   "garbage_rows": 9,
+   "hold": "O",
+   "locked": 28,
+   "next": [
+    "T",
+    "O",
+    "J",
+    "S",
+    "I"
+   ],
+   "remaining": 86,
+   "rows": [
+    895,
+    991,
+    1021,
+    1007,
+    895,
+    991,
+    1007,
+    1015,
+    1022,
+    764,
+    1020,
+    112,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "1/0/0/0",
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   [
+    "1/0/8/2",
+    9,
+    9,
+    10,
+    9,
+    9,
+    9,
+    9,
+    9
+   ]
+  ],
+  "pool": "IOTSZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 41,
+  "seed": "18087525461764090396",
+  "t": 33,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   9,
+   2,
+   5,
+   8,
+   4,
+   5
+  ],
+  "o": {
+   "current": "L",
+   "garbage_rows": 9,
+   "hold": "Z",
+   "locked": 33,
+   "next": [
+    "J",
+    "S",
+    "L",
+    "T",
+    "O"
+   ],
+   "remaining": 82,
+   "rows": [
+    1022,
+    991,
+    1019,
+    991,
+    1007,
+    767,
+    991,
+    1019,
+    511,
+    991,
+    31,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "4/1/5/0",
+    9,
+    9,
+    9
+   ],
+   [
+    "6/0/5/1",
+    8,
+    8,
+    9
+   ]
+  ],
+  "pool": "IZ",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 42,
+  "seed": "8309137537994732011",
+  "t": 29,
+  "count": 5,
+  "limit": 6,
+  "holes": [
+   5,
+   6,
+   8,
+   5,
+   6
+  ],
+  "o": {
+   "current": "Z",
+   "garbage_rows": 8,
+   "hold": "J",
+   "locked": 29,
+   "next": [
+    "I",
+    "O",
+    "T",
+    "S",
+    "S"
+   ],
+   "remaining": 85,
+   "rows": [
+    895,
+    1021,
+    1007,
+    959,
+    991,
+    767,
+    959,
+    991,
+    543,
+    519,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "4/0/2/1",
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   [
+    "5/1/5/-1",
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ]
+  ],
+  "pool": "IOTZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 6,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 4,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 131,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 43,
+  "seed": "417145992500620936",
+  "t": 37,
+  "count": 3,
+  "limit": 5,
+  "holes": [
+   5,
+   4,
+   0
+  ],
+  "o": {
+   "current": "Z",
+   "garbage_rows": 6,
+   "hold": "O",
+   "locked": 37,
+   "next": [
+    "I",
+    "L",
+    "S",
+    "O",
+    "Z"
+   ],
+   "remaining": 80,
+   "rows": [
+    1015,
+    959,
+    767,
+    1022,
+    1007,
+    991,
+    1011,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "4/0/1/0",
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   [
+    "1/0/2/0",
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  ],
+  "pool": "ITSJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 4,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 175,
+     "possible": true,
+     "keys": 163
+    }
+   ],
+   "route": [
+    [
+     4,
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     6,
+     2,
+     5,
+     -1
+    ],
+    [
+     3,
+     1,
+     3,
+     -1
+    ],
+    [
+     0,
+     1,
+     0,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Left",
+     "Left",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Rot180",
+     "HD"
+    ],
+    [
+     "CCW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "CCW",
+     "Left",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 4,
+     "possible": true,
+     "keys": 4
+    }
+   ],
+   "route": [
+    [
+     1,
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     1,
+     5,
+     -1
+    ],
+    [
+     6,
+     3,
+     3,
+     -1
+    ],
+    [
+     4,
+     1,
+     0,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    [
+     "CW",
+     "HD"
+    ],
+    [
+     "CCW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 44,
+  "seed": "9233423453328873364",
+  "t": 32,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   3,
+   1,
+   5,
+   9,
+   6,
+   4
+  ],
+  "o": {
+   "current": "I",
+   "garbage_rows": 9,
+   "hold": "L",
+   "locked": 32,
+   "next": [
+    "T",
+    "L",
+    "O",
+    "S",
+    "Z"
+   ],
+   "remaining": 83,
+   "rows": [
+    1021,
+    959,
+    1015,
+    1007,
+    959,
+    511,
+    991,
+    1021,
+    1015,
+    995,
+    705,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "6/3/7/1",
+    8,
+    9,
+    8,
+    9
+   ],
+   [
+    "6/3/2/-1",
+    7,
+    7,
+    7,
+    7
+   ]
+  ],
+  "pool": "ITJ",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 2,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 45,
+  "seed": "16796155795031604202",
+  "t": 36,
+  "count": 5,
+  "limit": 6,
+  "holes": [
+   1,
+   8,
+   4,
+   2,
+   6
+  ],
+  "o": {
+   "current": "I",
+   "garbage_rows": 8,
+   "hold": "T",
+   "locked": 36,
+   "next": [
+    "S",
+    "J",
+    "Z",
+    "L",
+    "S"
+   ],
+   "remaining": 79,
+   "rows": [
+    1007,
+    1021,
+    1015,
+    959,
+    1019,
+    1007,
+    767,
+    1021,
+    176,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "2/2/5/0",
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   [
+    "2/1/1/-1",
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ]
+  ],
+  "pool": "IOTZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 7,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 3,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 127,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 46,
+  "seed": "2460203708559395018",
+  "t": 34,
+  "count": 2,
+  "limit": 4,
+  "holes": [
+   1,
+   8
+  ],
+  "o": {
+   "current": "S",
+   "garbage_rows": 6,
+   "hold": "I",
+   "locked": 34,
+   "next": [
+    "J",
+    "Z",
+    "T",
+    "L",
+    "O"
+   ],
+   "remaining": 80,
+   "rows": [
+    1021,
+    767,
+    1019,
+    991,
+    767,
+    1021,
+    624,
+    192,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "3/0/7/0",
+    5,
+    5
+   ],
+   [
+    "3/1/0/-1",
+    2,
+    2
+   ]
+  ],
+  "pool": "I",
+  "wide": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 3,
+     "free": 4,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 214,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 2,
+     "possible": true,
+     "keys": 2
+    }
+   ],
+   "route": [
+    [
+     3,
+     1,
+     0,
+     -1
+    ],
+    [
+     5,
+     1,
+     8,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Left",
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 47,
+  "seed": "14333919438044992536",
+  "t": 29,
+  "count": 5,
+  "limit": 6,
+  "holes": [
+   6,
+   7,
+   5,
+   7,
+   5
+  ],
+  "o": {
+   "current": "O",
+   "garbage_rows": 8,
+   "hold": "L",
+   "locked": 29,
+   "next": [
+    "S",
+    "Z",
+    "J",
+    "T",
+    "J"
+   ],
+   "remaining": 84,
+   "rows": [
+    511,
+    959,
+    1019,
+    991,
+    895,
+    991,
+    895,
+    959,
+    927,
+    783,
+    15,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "1/0/8/2",
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   [
+    "1/0/0/4",
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ]
+  ],
+  "pool": "IOTSZL",
+  "wide": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 5,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 5,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 48,
+  "seed": "1185527903653957323",
+  "t": 29,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   3,
+   2,
+   4,
+   8,
+   5,
+   3
+  ],
+  "o": {
+   "current": "L",
+   "garbage_rows": 9,
+   "hold": "I",
+   "locked": 29,
+   "next": [
+    "Z",
+    "T",
+    "J",
+    "S",
+    "O"
+   ],
+   "remaining": 83,
+   "rows": [
+    1021,
+    991,
+    1007,
+    1015,
+    991,
+    767,
+    1007,
+    1019,
+    1015,
+    999,
+    963,
+    769,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "0/0/2/1",
+    8,
+    8,
+    8,
+    9,
+    8,
+    8,
+    9
+   ],
+   [
+    "0/1/3/-1",
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ]
+  ],
+  "pool": "ITSZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 2,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 49,
+  "seed": "4717680502811832705",
+  "t": 30,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   2,
+   5,
+   6,
+   1,
+   6,
+   4
+  ],
+  "o": {
+   "current": "L",
+   "garbage_rows": 9,
+   "hold": "S",
+   "locked": 30,
+   "next": [
+    "Z",
+    "I",
+    "J",
+    "Z",
+    "I"
+   ],
+   "remaining": 83,
+   "rows": [
+    1019,
+    991,
+    1019,
+    1007,
+    959,
+    1021,
+    959,
+    991,
+    1019,
+    795,
+    779,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "3/1/3/1",
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   [
+    "6/0/5/0",
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ]
+  ],
+  "pool": "OTSJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 50,
+  "seed": "9635465946989138123",
+  "t": 33,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   9,
+   8,
+   7,
+   5,
+   6,
+   3
+  ],
+  "o": {
+   "current": "Z",
+   "garbage_rows": 9,
+   "hold": "T",
+   "locked": 33,
+   "next": [
+    "Z",
+    "L",
+    "I",
+    "T",
+    "J"
+   ],
+   "remaining": 85,
+   "rows": [
+    767,
+    1021,
+    1019,
+    1015,
+    959,
+    991,
+    895,
+    767,
+    511,
+    975,
+    639,
+    32,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "4/0/6/1",
+    10,
+    10,
+    10
+   ],
+   [
+    "4/0/0/2",
+    9,
+    10,
+    9
+   ]
+  ],
+  "pool": "OS",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 51,
+  "seed": "8409442055484124166",
+  "t": 37,
+  "count": 2,
+  "limit": 4,
+  "holes": [
+   1,
+   7
+  ],
+  "o": {
+   "current": "S",
+   "garbage_rows": 8,
+   "hold": "I",
+   "locked": 37,
+   "next": [
+    "Z",
+    "T",
+    "O",
+    "Z",
+    "T"
+   ],
+   "remaining": 79,
+   "rows": [
+    991,
+    1021,
+    767,
+    895,
+    767,
+    959,
+    895,
+    1021,
+    121,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "0/1/9/0",
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    "0/1/1/-1",
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  ],
+  "pool": "IOSJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 3,
+     "free": 3,
+     "possible": true,
+     "keys": 3
+    }
+   ],
+   "route": [
+    [
+     0,
+     1,
+     9,
+     0
+    ],
+    [
+     4,
+     1,
+     1,
+     -1
+    ],
+    [
+     2,
+     1,
+     7,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "Right",
+     "HD"
+    ],
+    [
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 2,
+     "possible": true,
+     "keys": 2
+    }
+   ],
+   "route": [
+    [
+     0,
+     1,
+     1,
+     -1
+    ],
+    [
+     4,
+     1,
+     7,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 52,
+  "seed": "6241654740022384864",
+  "t": 32,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   8,
+   3,
+   2,
+   3,
+   1,
+   3
+  ],
+  "o": {
+   "current": "Z",
+   "garbage_rows": 9,
+   "hold": "J",
+   "locked": 32,
+   "next": [
+    "S",
+    "O",
+    "T",
+    "L",
+    "J"
+   ],
+   "remaining": 82,
+   "rows": [
+    1021,
+    895,
+    511,
+    1015,
+    1021,
+    1015,
+    1019,
+    1015,
+    767,
+    615,
+    99,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "5/0/5/2",
+    9,
+    9,
+    9,
+    9
+   ],
+   [
+    "5/3/6/2",
+    8,
+    9,
+    8,
+    9
+   ]
+  ],
+  "pool": "ISZ",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 53,
+  "seed": "4886224927082389815",
+  "t": 32,
+  "count": 3,
+  "limit": 5,
+  "holes": [
+   4,
+   8,
+   2
+  ],
+  "o": {
+   "current": "I",
+   "garbage_rows": 6,
+   "hold": "J",
+   "locked": 32,
+   "next": [
+    "S",
+    "S",
+    "L",
+    "Z",
+    "J"
+   ],
+   "remaining": 82,
+   "rows": [
+    959,
+    1019,
+    895,
+    1019,
+    767,
+    1007,
+    1021,
+    64,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "0/0/2/1",
+    6,
+    6,
+    6,
+    6
+   ],
+   [
+    "0/0/4/2",
+    5,
+    5,
+    5,
+    5
+   ]
+  ],
+  "pool": "IOT",
+  "wide": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 2,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 53,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 2,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 14,
+     "possible": true,
+     "keys": 58
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 54,
+  "seed": "15530370933162304912",
+  "t": 33,
+  "count": 5,
+  "limit": 6,
+  "holes": [
+   4,
+   6,
+   7,
+   4,
+   8
+  ],
+  "o": {
+   "current": "O",
+   "garbage_rows": 8,
+   "hold": "I",
+   "locked": 33,
+   "next": [
+    "Z",
+    "O",
+    "J",
+    "I",
+    "S"
+   ],
+   "remaining": 84,
+   "rows": [
+    1019,
+    1022,
+    991,
+    767,
+    1007,
+    895,
+    959,
+    1007,
+    963,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "1/0/2/0",
+    7,
+    7,
+    8
+   ],
+   [
+    "1/0/0/1",
+    7,
+    7,
+    7
+   ]
+  ],
+  "pool": "TL",
+  "wide": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 7,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 4,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 55,
+  "seed": "9077402952261043789",
+  "t": 28,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   9,
+   5,
+   6,
+   4,
+   6,
+   8
+  ],
+  "o": {
+   "current": "I",
+   "garbage_rows": 9,
+   "hold": "J",
+   "locked": 28,
+   "next": [
+    "S",
+    "T",
+    "L",
+    "O",
+    "Z"
+   ],
+   "remaining": 87,
+   "rows": [
+    511,
+    895,
+    1007,
+    767,
+    959,
+    1007,
+    959,
+    991,
+    511,
+    927,
+    287,
+    267,
+    256,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "5/1/2/2",
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   [
+    "5/2/0/2",
+    8,
+    9,
+    9,
+    8,
+    9,
+    8,
+    9,
+    9
+   ]
+  ],
+  "pool": "IOTSZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 56,
+  "seed": "8456963813067450141",
+  "t": 28,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   7,
+   6,
+   3,
+   9,
+   4,
+   7
+  ],
+  "o": {
+   "current": "T",
+   "garbage_rows": 9,
+   "hold": "J",
+   "locked": 28,
+   "next": [
+    "L",
+    "Z",
+    "I",
+    "O",
+    "S"
+   ],
+   "remaining": 86,
+   "rows": [
+    1021,
+    895,
+    1019,
+    895,
+    1007,
+    511,
+    1015,
+    959,
+    895,
+    1007,
+    775,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "2/3/3/0",
+    8,
+    8,
+    9,
+    8,
+    9,
+    8,
+    8,
+    8
+   ],
+   [
+    "2/1/4/0",
+    8,
+    8,
+    9,
+    8,
+    8,
+    8,
+    8,
+    8
+   ]
+  ],
+  "pool": "IOTSZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 57,
+  "seed": "14310899352535657925",
+  "t": 34,
+  "count": 2,
+  "limit": 4,
+  "holes": [
+   7,
+   4
+  ],
+  "o": {
+   "current": "J",
+   "garbage_rows": 5,
+   "hold": "J",
+   "locked": 34,
+   "next": [
+    "L",
+    "Z",
+    "I",
+    "O",
+    "S"
+   ],
+   "remaining": 81,
+   "rows": [
+    1007,
+    959,
+    895,
+    1007,
+    895,
+    622,
+    512,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "5/1/0/0",
+    3,
+    3
+   ],
+   [
+    "5/1/7/-1",
+    2,
+    2
+   ]
+  ],
+  "pool": "T",
+  "wide": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 3,
+     "free": 3,
+     "possible": true,
+     "keys": 3
+    }
+   ],
+   "route": [
+    [
+     5,
+     1,
+     0,
+     0
+    ],
+    [
+     6,
+     3,
+     6,
+     -1
+    ],
+    [
+     5,
+     1,
+     4,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Left",
+     "Left",
+     "Left",
+     "CW",
+     "Left",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "Right",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "CW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 2,
+     "possible": true,
+     "keys": 2
+    }
+   ],
+   "route": [
+    [
+     5,
+     1,
+     7,
+     -1
+    ],
+    [
+     6,
+     3,
+     3,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Right",
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 58,
+  "seed": "3369430486537726228",
+  "t": 40,
+  "count": 2,
+  "limit": 4,
+  "holes": [
+   3,
+   2
+  ],
+  "o": {
+   "current": "L",
+   "garbage_rows": 7,
+   "hold": "O",
+   "locked": 40,
+   "next": [
+    "T",
+    "O",
+    "I",
+    "Z",
+    "J"
+   ],
+   "remaining": 79,
+   "rows": [
+    1019,
+    1015,
+    959,
+    767,
+    895,
+    1019,
+    1015,
+    1011,
+    1011,
+    784,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "1/0/0/2",
+    4,
+    4,
+    4
+   ],
+   [
+    "1/0/3/3",
+    3,
+    3,
+    3
+   ]
+  ],
+  "pool": "SL",
+  "wide": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 3,
+     "free": 4,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 4,
+     "possible": true,
+     "keys": 4
+    }
+   ],
+   "route": [
+    [
+     1,
+     0,
+     0,
+     2
+    ],
+    [
+     2,
+     3,
+     2,
+     -1
+    ],
+    [
+     1,
+     0,
+     0,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    [
+     "Left",
+     "CCW",
+     "HD"
+    ],
+    [
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    [
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 2,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 3,
+     "free": 3,
+     "possible": true,
+     "keys": 3
+    }
+   ],
+   "route": [
+    [
+     1,
+     0,
+     3,
+     3
+    ],
+    [
+     2,
+     3,
+     2,
+     -1
+    ],
+    [
+     6,
+     3,
+     1,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Left",
+     "HD"
+    ],
+    [
+     "Left",
+     "Left",
+     "CCW",
+     "SD",
+     "Rot180",
+     "SD",
+     "Rot180",
+     "HD"
+    ],
+    [
+     "Hold",
+     "Left",
+     "Left",
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 59,
+  "seed": "17180593558773072763",
+  "t": 32,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   7,
+   2,
+   5,
+   6,
+   0,
+   9
+  ],
+  "o": {
+   "current": "T",
+   "garbage_rows": 9,
+   "hold": "I",
+   "locked": 32,
+   "next": [
+    "O",
+    "J",
+    "Z",
+    "T",
+    "I"
+   ],
+   "remaining": 83,
+   "rows": [
+    895,
+    959,
+    1015,
+    511,
+    1022,
+    959,
+    991,
+    1019,
+    895,
+    927,
+    273,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "0/1/9/1",
+    12,
+    12,
+    12,
+    12
+   ],
+   [
+    "2/0/7/2",
+    8,
+    9,
+    9,
+    8
+   ]
+  ],
+  "pool": "OSL",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 60,
+  "seed": "15872710015153799667",
+  "t": 34,
+  "count": 5,
+  "limit": 6,
+  "holes": [
+   0,
+   2,
+   6,
+   0,
+   4
+  ],
+  "o": {
+   "current": "L",
+   "garbage_rows": 8,
+   "hold": "O",
+   "locked": 34,
+   "next": [
+    "S",
+    "Z",
+    "T",
+    "O",
+    "I"
+   ],
+   "remaining": 80,
+   "rows": [
+    991,
+    511,
+    1019,
+    1007,
+    1022,
+    959,
+    1019,
+    1022,
+    1022,
+    822,
+    512,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "1/0/8/3",
+    9,
+    9
+   ],
+   [
+    "1/0/6/1",
+    8,
+    8
+   ]
+  ],
+  "pool": "J",
+  "wide": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 2,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 5,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 6,
+     "free": 2,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 61,
+  "seed": "1255860007563812003",
+  "t": 30,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   7,
+   6,
+   0,
+   8,
+   1,
+   5
+  ],
+  "o": {
+   "current": "S",
+   "garbage_rows": 9,
+   "hold": "I",
+   "locked": 30,
+   "next": [
+    "J",
+    "O",
+    "L",
+    "O",
+    "J"
+   ],
+   "remaining": 81,
+   "rows": [
+    1007,
+    959,
+    1021,
+    991,
+    1021,
+    767,
+    1022,
+    959,
+    895,
+    924,
+    768,
+    768,
+    512,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "3/0/5/0",
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   [
+    "3/0/0/0",
+    9,
+    9,
+    9,
+    9,
+    10,
+    9
+   ]
+  ],
+  "pool": "ITSZL",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ },
+ {
+  "i": 62,
+  "seed": "9539442535102698018",
+  "t": 31,
+  "count": 3,
+  "limit": 5,
+  "holes": [
+   7,
+   6,
+   4
+  ],
+  "o": {
+   "current": "L",
+   "garbage_rows": 6,
+   "hold": "O",
+   "locked": 31,
+   "next": [
+    "Z",
+    "I",
+    "I",
+    "O",
+    "J"
+   ],
+   "remaining": 84,
+   "rows": [
+    895,
+    959,
+    1022,
+    1007,
+    959,
+    895,
+    127,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "1/0/8/0",
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   [
+    "6/2/7/-1",
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  ],
+  "pool": "TSZL",
+  "wide": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 1,
+     "possible": false
+    },
+    {
+     "l": 4,
+     "free": 3,
+     "possible": false
+    },
+    {
+     "l": 5,
+     "free": 40,
+     "possible": true,
+     "keys": 40
+    }
+   ],
+   "route": [
+    [
+     1,
+     0,
+     8,
+     0
+    ],
+    [
+     4,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     7,
+     -1
+    ],
+    [
+     0,
+     1,
+     6,
+     -1
+    ],
+    [
+     6,
+     3,
+     3,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Hold",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "HD"
+    ],
+    [
+     "Left",
+     "Left",
+     "Left",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "Hold",
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 3,
+     "free": 3,
+     "possible": true,
+     "keys": 3
+    }
+   ],
+   "route": [
+    [
+     6,
+     2,
+     7,
+     -1
+    ],
+    [
+     4,
+     1,
+     6,
+     -1
+    ],
+    [
+     0,
+     1,
+     4,
+     -1
+    ]
+   ],
+   "inputs": [
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Rot180",
+     "HD"
+    ],
+    [
+     "Right",
+     "Right",
+     "CW",
+     "HD"
+    ],
+    [
+     "CCW",
+     "HD"
+    ]
+   ]
+  },
+  "verdict": "sub"
+ },
+ {
+  "i": 63,
+  "seed": "15169756789013702409",
+  "t": 28,
+  "count": 6,
+  "limit": 6,
+  "holes": [
+   2,
+   4,
+   5,
+   8,
+   7,
+   9
+  ],
+  "o": {
+   "current": "Z",
+   "garbage_rows": 9,
+   "hold": "I",
+   "locked": 28,
+   "next": [
+    "J",
+    "L",
+    "O",
+    "T",
+    "S"
+   ],
+   "remaining": 85,
+   "rows": [
+    1019,
+    991,
+    895,
+    511,
+    895,
+    767,
+    991,
+    1007,
+    1019,
+    1022,
+    958,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prices": [
+   [
+    "4/1/6/1",
+    9,
+    10,
+    10,
+    9,
+    10,
+    10,
+    10,
+    10
+   ],
+   [
+    "0/1/0/0",
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ]
+  ],
+  "pool": "IOTSZJL",
+  "wide": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "sub": {
+   "tests": [
+    {
+     "l": 6,
+     "free": 1,
+     "possible": false
+    }
+   ]
+  },
+  "verdict": "unresolved"
+ }
+]
