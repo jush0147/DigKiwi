@@ -1680,6 +1680,51 @@ pub fn noise(net: &Net, seed: u64, boards: usize, futures: usize, locks: usize, 
     out
 }
 
+/// Betting on luck from the first lock. V2 Wide 48 Net walks `locks` locks of endless garbage from a fresh start. At every lock each of `rules` (`Knobs::soft`) is asked too; where one takes another lock,
+/// both locks are played on through the same `futures` as `Judge` does. `emit`: lock, and for every rule nothing, or for V2 Wide's lock and the rule's the rows of every future, luck off and on.
+pub fn early_walk(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, rules: &[(f64, [[f64; 4]; 3])], seed: u64, locks: u64, futures: u64, mut emit: impl FnMut(u64, Vec<Option<[Vec<[f64; 2]>; 2]>>) -> bool) -> bool {
+    let mut judge = Judge::new(net, quick, futures);
+    let mut player = |soft| {
+        let mut e = Elder::new(net, &Judge::TRIAL);
+        e.root.set_knobs(crate::ai::kite::Knobs { worlds: 4, refine: 999, light: true, soft, ..Default::default() });
+        e.hurry(quick);
+        e
+    };
+    let (mut own, mut bold) = (player(None), rules.iter().map(|r| player(Some(*r))).collect::<Vec<_>>());
+    let mut race = Race::new(seed);
+    for t in 1..=locks {
+        let mut ask = |e: &mut Elder| e.root.decide(&race.observe(), None).ok().and_then(|_| e.root.ranked().first().map(|m| race.result(&e.p.geom, *m)));
+        let Some(a) = ask(&mut own) else { return true };
+        let picks: Vec<_> = bold.iter_mut().map(|e| ask(e).filter(|b| (b.cap, b.hand, b.dig) != (a.cap, a.hand, a.dig))).collect();
+        let salt = (seed ^ t << 40).wrapping_mul(0xd1342543de82ef95);
+        let mut play = |r: &Root| -> Vec<[f64; 2]> { (0..futures).map(|f| judge.e.play_two(&race, r, net, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25))).collect() };
+        let base = if picks.iter().any(|p| p.is_some()) { play(&a) } else { vec![] };
+        if !emit(t, picks.iter().map(|p| p.as_ref().map(|b| [base.clone(), play(b)])).collect()) {
+            return false;
+        }
+        race.lock(&a);
+        if race.cap >> 60 != 0 {
+            return true;
+        }
+    }
+    true
+}
+/// The boards V2 Wide with 12 futures leaves behind in endless garbage, for counting how often they come back: `emit` gets the lock, whether it dug, and the board. Only what a player may see is used.
+pub fn plain_boards(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, seed: u64, locks: u64, mut emit: impl FnMut(u64, bool, u64)) {
+    let mut walker = Elder::new(net, &Judge::TRIAL);
+    walker.root.set_knobs(Judge::fast());
+    walker.hurry(quick);
+    let mut race = Race::new(seed);
+    for t in 1..=locks {
+        if walker.root.decide(&race.observe(), None).is_err() || walker.root.ranked().is_empty() {
+            race.reset();
+            continue;
+        }
+        let pick = race.result(&walker.p.geom, walker.root.ranked()[0]);
+        race.lock(&pick);
+        emit(t, pick.dig as u8 == 1, race.cap as u64);
+    }
+}
 /// How V2 Wide tries its own first locks: it searches with 12 x `worlds` futures, then plays at most `fan` of its first locks, at most
 /// `gap` rows behind the best, on by itself with 12 x `lean` futures for `locks` more locks in up to `most` shared dealt futures, the
 /// luck taken off. A search of `value` = (width, chance) prices the last board. V2 Wide's own word counts as `trust` futures.

@@ -415,6 +415,10 @@ name = "slow_time"
 required-features = ["exit-study"]
 
 [[example]]
+name = "early"
+required-features = ["exit-study"]
+
+[[example]]
 name = "tastes"
 required-features = ["exit-study"]
 

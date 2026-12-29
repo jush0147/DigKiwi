@@ -2,9 +2,10 @@
 //! the tastes in turn, each on its own seed, until the time is up. See `limit::strange_walk`. Offline study in endless garbage; every player sees only what a player may see.
 //! tastes NET FUTURES games < lines     The same for boards of recorded games: name, the ordinary board its player made, 1 if it dug, the observation as JSON, with tabs between.
 //! tastes NET FUTURES price < lines     What boards cost, in thousandths of a row for every future, luck off and then on: a number for the futures first, anything, the observation last.
+//! tastes NET LOCKS boards SEED     The boards after each of LOCKS locks of one walk with 12 futures: lock, 1 if it dug, board.
 //! One line a board, tab-separated: taste, pull, walk, lock, seconds, locks so far, rows dug, the same with the luck off, board, Hold, holes from the top, place of the walker's lock,
 //! then for each first lock (V2 Wide's own first) board, Hold, dig, word, a semicolon and its cost in thousandths of a row in every future.
-use blockfish::ai::{exit::{limit::{strange_walk, Judge, Strange}, Net}, kite::Taste, Quick};
+use blockfish::ai::{exit::{limit::{plain_boards, strange_walk, Judge, Strange}, Net}, kite::Taste, Quick};
 use std::{io::{BufRead, Write}, sync::Arc, time::Instant};
 
 fn line(head: String, x: Strange) -> String {
@@ -19,6 +20,10 @@ fn main() {
     let quick = Quick::new(&a[0]).expect("not the shipped networks");
     let net = Arc::new(Net::open(&a[0]).hurry(&quick));
     let n = |i: usize| a[i].parse::<u64>().unwrap();
+    if a[2] == "boards" {
+        plain_boards(&net, &quick, n(3), n(1), |t, dug, cap| writeln!(std::io::stdout(), "{t}\t{}\t{cap}", dug as u8).unwrap());
+        return;
+    }
     if a[2] == "price" {
         let mut judge = Judge::new(&net, &quick, n(1));
         for l in std::io::stdin().lock().lines().map(|x| x.unwrap()) {

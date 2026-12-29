@@ -1,0 +1,6 @@
+V2 Wide, as they are: 1553 boards, 1492 different, seen once 92.7% (= chance that the next is new), most common [5, 3, 3, 3, 3], empty 5
+V2 Wide, mirror images as one: 1553 boards, 1462 different, seen once 89.8% (= chance that the next is new), most common [5, 5, 4, 4, 4], empty 5
+V2 Wide, with the first hole: 1553 boards, 1541 different, seen once 98.5% (= chance that the next is new), most common [2, 2, 2, 2, 2], empty 0
+all nine walks, as they are: 13650 boards, 11979 different, seen once 81.3% (= chance that the next is new), most common [53, 18, 17, 17, 15], empty 53
+all nine walks, mirror images as one: 13650 boards, 11310 different, seen once 75.0% (= chance that the next is new), most common [53, 32, 30, 29, 29], empty 53
+all nine walks, with the first hole: 13650 boards, 13101 different, seen once 93.0% (= chance that the next is new), most common [10, 10, 6, 6, 6], empty 0
