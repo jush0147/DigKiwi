@@ -1,0 +1,60 @@
+packed R 437 duplicated exit 804 private 768 890 891 permutation axis 0
+packed R 437 duplicated exit 814 private 783 830 831 permutation axis 1
+packed R 2469 duplicated exit 263 private 202 334 335 permutation axis 1
+packed R 2469 duplicated exit 264 private 203 336 337 permutation axis 1
+packed R 2982 duplicated exit 216 private 185 238 239 permutation axis 1
+g 0 total 3517 old feasible 525 multiple exits 461 coalescence roots 6
+paths 28452
+exits 28437
+calls 1168305
+distinct 13396833
+raw 13404042
+minimum 13397562
+P4 729
+common positive 396 mean % 1.23379313
+live positive 396 mean % 1.50507228
+oracle positive 396 mean % 1.78637748
+strict vs common 214 oracle vs strict 194
+g 3 total 676 old feasible 193 multiple exits 171 coalescence roots 2
+paths 11445
+exits 11442
+calls 173953
+distinct 926802
+raw 927045
+minimum 927045
+P4 243
+common positive 128 mean % 2.73212068
+live positive 128 mean % 3.37132004
+oracle positive 128 mean % 3.89181094
+strict vs common 68 oracle vs strict 55
+g 4 total 935 old feasible 165 multiple exits 146 coalescence roots 2
+paths 9729
+exits 9726
+calls 319777
+distinct 3479841
+raw 3480651
+minimum 3480327
+P4 486
+common positive 125 mean % 1.41614087
+live positive 125 mean % 1.70797926
+oracle positive 125 mean % 2.08340485
+strict vs common 66 oracle vs strict 68
+g 5 total 1906 old feasible 167 multiple exits 144 coalescence roots 2
+paths 7278
+exits 7269
+calls 674575
+distinct 8990190
+raw 8996346
+minimum 8990190
+P4 0
+common positive 143 mean % 0.6129303
+live positive 143 mean % 0.74363392
+oracle positive 143 mean % 0.89393592
+strict vs common 80 oracle vs strict 71
+nonunique {'i': 437, 'g': 4, 'calls': 12775, 'worlds': 243, 'paths': 952, 'exits': 950, 'distinct': 230850, 'raw': 231336, 'lower': 231336, 'minimum': 231336, 'P4': 486, 'oracle': 31, 'live': 15, 'common': 12}
+nonunique {'i': 546, 'g': 5, 'calls': 19236, 'worlds': 567, 'paths': 187, 'exits': 179, 'distinct': 101493, 'raw': 106029, 'lower': 101493, 'minimum': 101493, 'P4': 0, 'oracle': 368, 'live': 367, 'common': 283}
+nonunique {'i': 2469, 'g': 3, 'calls': 2939, 'worlds': 81, 'paths': 409, 'exits': 407, 'distinct': 32967, 'raw': 33129, 'lower': 33129, 'minimum': 33129, 'P4': 162, 'oracle': 14, 'live': 14, 'common': 10}
+nonunique {'i': 2982, 'g': 3, 'calls': 2184, 'worlds': 81, 'paths': 265, 'exits': 264, 'distinct': 21384, 'raw': 21465, 'lower': 21465, 'minimum': 21465, 'P4': 81, 'oracle': 35, 'live': 22, 'common': 16}
+nonunique {'i': 3425, 'g': 5, 'calls': 4944, 'worlds': 1620, 'paths': 127, 'exits': 126, 'distinct': 204120, 'raw': 205740, 'lower': 204120, 'minimum': 204120, 'P4': 0, 'oracle': 711, 'live': 392, 'common': 308}
+nonunique {'i': 3426, 'g': 4, 'calls': 2274, 'worlds': 324, 'paths': 104, 'exits': 103, 'distinct': 33372, 'raw': 33696, 'lower': 33372, 'minimum': 33372, 'P4': 0, 'oracle': 135, 'live': 72, 'common': 58}
+separate case11 {'i': 3517, 'g': 5, 'calls': 881, 'worlds': 567, 'paths': 30, 'exits': 30, 'distinct': 17010, 'raw': 17010, 'lower': 17010, 'minimum': 17010, 'P4': 0, 'oracle': 198, 'live': 183, 'common': 136}

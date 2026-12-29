@@ -1,0 +1,23 @@
+3517 [['Astra1', 11, 97], '71485', [892], 'ILJITZS', 'O', 49]
+lock 1 queue 51 keys 2 ends 0
+lock 2 queue 190 keys 77 ends 0
+lock 3 queue 405 keys 246 ends 0
+lock 4 queue 59 keys 26 ends 0
+lock 5 queue 97 keys 97 ends 0
+lock 6 queue 0 keys 32 ends 30
+R 2 3 [((687, 6), 3, 'O')]
+R 2 4 [((699, 10), 3, 'O')]
+R 3 3 [((463, 6), 3, 'O')]
+R 3 4 [((475, 10), 3, 'O')]
+R 24 3 [((687, 6), 3, 'O')]
+R 24 4 [((699, 10), 3, 'O')]
+R 25 3 [((463, 6), 3, 'O')]
+R 25 4 [((475, 10), 3, 'O')]
+exact set equality 30 histories total queries 1056
+1566 [['visible_bridges', 102, 125], '356', [1015, 899], 'JTJISZL', 'O', 34]
+lock 1 queue 68 keys 2 ends 0
+lock 2 queue 3568 keys 102 ends 0
+lock 3 queue 8626 keys 2673 ends 0
+lock 4 queue 16810 keys 4396 ends 31
+lock 5 queue 0 keys 818 ends 1039
+exact set equality 1039 histories total queries 9047

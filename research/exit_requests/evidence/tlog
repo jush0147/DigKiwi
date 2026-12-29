@@ -1,0 +1,21 @@
+triangle root 1023 2
+triangle root 1566 8
+ask 27 139 end (5, (1019, 473, 769, 259), 6, 'Z')
+action 5 old route 139 rrrr>! lll>l! l<! >! Hrr>! then Hlll! Hvll<!
+action 8 old route 226 Hlll>l! Hrrrr>! l<! >! Hrr>! then Hlll! Hvll<!
+ask 07 144 end (5, (476, 780, 256), 6, 'Z')
+action 5 old route 144 rrrr>! ll>! rvl>! >! Hrr>! then Hlll<!
+action 19 old route 442 Hll>! Hrrrr>! rvl>! >! Hrr>! then Hlll<!
+ask 57 212 end (5, (205, 141, 3), 6, 'S')
+action 8 old route 212 Hlll>l! ll>! rvl>! Hr2! rr>! then r<!
+action 19 old route 363 Hll>! lll>l! rvl>! Hr2! rr>! then r<!
+139.5 ZZDDDZD
+139.8 ZZDDDZD
+144.5 ZZDDDD
+144.19 ZZDDDD
+212.8 ZZDDDD
+212.19 ZZDDDD
+replayed 6 locks 788
+triangle root 1753 5
+triangle root 2707 4
+total [('exits', 21058), ('found', 4), ('paths', 34570), ('queries', 475841), ('roots', 97), ('triangles', 19)]

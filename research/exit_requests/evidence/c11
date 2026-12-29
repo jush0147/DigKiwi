@@ -1,0 +1,29 @@
+2 ('LIIJZT', [2, 2, 2, 2, 2, 2])
+3 ('LIIJTZ', [2, 2, 2, 2, 2, 2])
+24 ('ILIJZT', [0, 0, 0, 1, 2, 2])
+25 ('ILIJTZ', [0, 0, 0, 1, 2, 2])
+OI 3 [4, 6, 8] [4, 5, 9] loss 2
+OI 4 [2, 6, 8] [2, 5, 9] loss 2
+OJ 3 [4, 6, 8] [4, 5] loss 1
+OJ 4 [6, 8] [5] loss 1
+OL 3 [4, 6, 8] [4, 5, 9] loss 2
+OL 4 [6, 8] [5, 9] loss 2
+OO 3 [] [] loss 0
+OO 4 [] [] loss 0
+OS 3 [] [5] loss 0
+OS 4 [] [] loss 0
+OT 3 [] [4, 5] loss 0
+OT 4 [] [] loss 0
+OZ 3 [] [4] loss 0
+OZ 4 [] [] loss 0
+fixed first, preserve every R 126 known S 30 late S 20 of 567
+budget 1 ['0123456789'] dig 20 worst loss 56 of 567
+budget 2 ['68', '01234579'] dig 30 worst loss 56 of 567
+budget 3 ['34', '068', '12579'] dig 30 worst loss 42 of 567
+budget 4 ['34', '068', '12579'] dig 30 worst loss 42 of 567
+budget 5 ['34', '1', '2', '068', '579'] dig 30 worst loss 28 of 567
+budget 6 ['34', '1', '2', '068', '579'] dig 30 worst loss 28 of 567
+budget 7 ['34', '1', '2', '5', '7', '068', '9'] dig 30 worst loss 14 of 567
+budget 8 ['34', '1', '2', '5', '7', '068', '9'] dig 30 worst loss 14 of 567
+budget 9 ['34', '1', '2', '5', '7', '0', '6', '8', '9'] dig 30 worst loss 0 of 567
+local replays 504 locks 3596
