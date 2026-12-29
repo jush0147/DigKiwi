@@ -317,6 +317,8 @@ pub struct Pilot {
     /// of the imagined futures, up to a constant.
     ranked: Vec<(Move, f64)>,
     tilted: bool,
+    /// In the last twelve locks before this count, finishes within it come before everything else.
+    goal: u16,
     #[cfg(feature = "slack-study")]
     study: Option<Strategy>,
     #[cfg(feature = "pivotal-study")]
@@ -330,12 +332,16 @@ pub struct Pilot {
     last_top2: Option<selective::Top2Context>,
 }
 impl Pilot {
+    pub fn aim(&mut self, goal: u16) {
+        self.goal = goal
+    }
     pub fn new(tilted: bool) -> Self {
         let fst = FastShapeTable::jstris_180();
         Self {
             flux: Search::new(&fst),
             fst,
             tilted,
+            goal: 161,
             #[cfg(feature = "slack-study")]
             study: None,
             #[cfg(feature = "pivotal-study")]
@@ -505,7 +511,7 @@ impl Pilot {
         self.work.bag = mask;
         // Commit only to this lock. All comparisons use the same sampled
         // suffix for a given world. The executable need not know any test key.
-        let left = 161usize.saturating_sub(locks);
+        let left = (self.goal as usize).saturating_sub(locks);
         let mut w = 256;
         let mut worlds = 12;
         let mut width = 88;

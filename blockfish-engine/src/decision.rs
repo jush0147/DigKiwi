@@ -378,6 +378,13 @@ impl Engine {
         self.patient = self.pilot.as_ref().and_then(|p| crate::ai::patient::Patient::new(p, line, target, threads, limit))
     }
 
+    /// The count to finish within once it is at most twelve locks away, 161 unless told. Zero: only the average counts.
+    pub fn aim(&mut self, goal: u16) {
+        if let Some(p) = &mut self.pilot {
+            p.aim(goal)
+        }
+    }
+
     pub fn set_funnel(&mut self, on: bool) {
         if let Some(p) = &mut self.pilot {
             p.set_funnel(on)
