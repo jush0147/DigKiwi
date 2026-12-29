@@ -36,7 +36,7 @@ def read(files):
     return P
 def kept(P, n): S = sorted(P[n]); x, y = np.array([P[n][s] for s in S]), np.array([P[n + '+leave'][s] for s in S]); W = r.integers(0, len(S), (TIMES, len(S))); return len(S), x.mean(), y.sum() / x.sum(), y[W].sum(1) / x[W].sum(1)
 if checks:
-    P = read(checks); m, x, f, F = kept(P, 'plain*3'); hit = np.array([leave(s, 175) >= n for s, n in good]); X = hit[r.integers(0, len(hit), (TIMES, len(hit)))].mean(1)
+    P = read(checks); m, x, f, F = kept(P, 'plain'); hit = np.array([leave(s, 175) >= n for s, n in good]); X = hit[r.integers(0, len(hit), (TIMES, len(hit)))].mean(1)
     print(f'CHECK at 175: splitting, {m} groups, chance {x:.4f} against {len(good) / 12072:.4f} counted, the rule keeps {f:.0%} {ci(F)}; counted games {hit.mean():.0%} {ci(X)}')
 if tails:
     P = read(tails); b, q = time(TARGET, leave)

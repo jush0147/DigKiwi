@@ -1,0 +1,15 @@
+1627 traces; missing 0, other result than stored 158; hits: same
+target 165, expected count: keeps 3 of 3 (100%), a try 34.9 -> 11.6 s; hits an hour x3.00 [2.93, 3.06]
+target 165, rows only, #95 again: keeps 3 of 3 (100%), a try 34.9 -> 12.5 s; hits an hour x2.78 [2.72, 2.85]
+target 167, expected count: keeps 5 of 6 (83%), a try 36.2 -> 12.2 s; hits an hour x2.47 [1.47, 3.01]
+target 167, rows only, #95 again: keeps 5 of 6 (83%), a try 36.2 -> 12.6 s; hits an hour x2.40 [1.43, 2.93]
+target 170, expected count: keeps 41 of 58 (71%), a try 38.5 -> 13.5 s; hits an hour x2.02 [1.67, 2.36]
+target 170, rows only, #95 again: keeps 38 of 58 (66%), a try 38.5 -> 13.0 s; hits an hour x1.95 [1.57, 2.31]
+target 172, expected count: keeps 102 of 149 (68%), a try 40.0 -> 14.5 s; hits an hour x1.88 [1.67, 2.10]   MAIN A: pass
+target 172, rows only, #95 again: keeps 87 of 149 (58%), a try 40.0 -> 13.5 s; hits an hour x1.73 [1.49, 1.96]
+target 175, expected count: keeps 430 of 663 (65%), a try 41.6 -> 17.1 s; hits an hour x1.58 [1.47, 1.69]
+target 175, rows only, #95 again: keeps 335 of 663 (51%), a try 41.6 -> 15.5 s; hits an hour x1.36 [1.25, 1.48]
+expected count minus the real one in the ordinary games: +0.50 pieces
+CHECK at 175: splitting, 8 groups, chance 0.0509 against 0.0549 counted, the rule keeps 68% [0.60, 0.76]; counted games 65% [0.61, 0.68]
+splitting, 165, plain: 28 groups, chance 1.14e-04, the rule keeps 82% [0.77, 0.87]; a try 34.9 -> 11.6 s; hits an hour x2.47 [2.30, 2.61]
+splitting, 165, price: 28 groups, chance 1.45e-04, the rule keeps 87% [0.81, 0.93]; a try 34.9 -> 11.6 s; hits an hour x2.62 [2.43, 2.79]   MAIN B: pass
