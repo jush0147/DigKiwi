@@ -328,8 +328,6 @@ pub struct Pilot {
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
-    /// See `outlook`.
-    outlook: Option<f64>,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -349,7 +347,6 @@ impl Pilot {
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
-            outlook: None,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -389,11 +386,6 @@ impl Pilot {
     }
     pub(crate) fn selective_stats(&self) -> (usize, usize) {
         (self.sel_triggers, self.sel_switches)
-    }
-    /// How the imagined futures of the last decision went: the score of the best plan of each, in rows, on average over those that
-    /// do not end the game. Neon found that it tells the final count (study #322).
-    pub(crate) fn outlook(&self) -> Option<f64> {
-        self.outlook
     }
     pub(crate) fn last_top2(&self) -> Option<selective::Top2Context> {
         self.last_top2
@@ -477,7 +469,6 @@ impl Pilot {
     ) -> Option<(FastPlace, Vec<Input>, i32, usize)> {
         self.ranked.clear();
         self.last_top2 = None;
-        self.outlook = None;
         let plan_t0 = std::time::Instant::now();
         let g = ctx.garbage_rows? as usize;
         let rem = ctx.remaining_garbage? as usize;
@@ -866,8 +857,6 @@ impl Pilot {
                 self.work.nodes += std::mem::take(&mut other.nodes)
             }
             let anchor = outcomes.iter().map(|(c, _)| *c).min()?;
-            let (sum, n) = outcomes.iter().map(|x| x.0).filter(|&c| c != GOAL).fold((0., 0), |(sum, n), c| (sum + c as f64, n + 1));
-            self.outlook = (n > 0).then(|| sum / n as f64 / 1000.);
             for (top, moves) in outcomes {
                 // Approximate the value of an extra dig in a rare favorable
                 // continuation. Center before exponentiating. Never tilt votes
