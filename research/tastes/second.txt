@@ -1,0 +1,33 @@
+rerun, the check of the ruler
+buried  single minus walk +0.02 [-1.44, +1.55]  z +0.03
+edges   single minus walk -0.89 [-3.39, +1.84]  z -0.67
+left    single minus walk -1.21 [-3.61, +1.24]  z -0.99
+low     single minus walk -0.21 [-1.76, +1.32]  z -0.27
+middle  single minus walk +1.23 [-2.50, +5.11]  z +0.64
+rough   single minus walk -0.64 [-3.33, +2.19]  z -0.45
+smooth  single minus walk +0.65 [-1.15, +2.43]  z +0.70
+tall    single minus walk +1.87 [-0.19, +4.05]  z +1.72
+sum of squares 5.6 of 8, 5% point 15.5; mean z 0.09
+all eight together +1.97% [+1.73, +2.22]
+{'plain': [np.float64(2.82), np.float64(3.6), np.float64(5.2)], 'low': [np.float64(3.32), np.float64(4.22), np.float64(5.89)], 'rough': [np.float64(2.52), np.float64(3.36), np.float64(4.89)], 'buried': [np.float64(2.8), np.float64(3.71), np.float64(5.45)], 'tall': [np.float64(2.43), np.float64(3.38), np.float64(4.95)], 'left': [np.float64(3.22), np.float64(4.07), np.float64(5.78)], 'smooth': [np.float64(2.43), np.float64(3.35), np.float64(5.06)], 'edges': [np.float64(3.54), np.float64(4.46), np.float64(6.14)], 'middle': [np.float64(3.03), np.float64(3.92), np.float64(5.65)]}
+
+rerun alone
+plain: 0.5388 rows a lock [0.5349, 0.5430]; cells 11.73 (sd 5.35), height 2.85 (sd 1.13), rough 6.10 (sd 2.67), side -0.09 (sd 1.47), over the hole 0.25 (sd 0.52), rows in sight 7.55 (sd 1.61)
+plain:0: 857 boards, 38 walks, another lock than V2 Wide on 1%; pace +0.00% [-1.05, +1.10]; boards moved, in sd: cells +0.0 height +0.0 rough +0.0 side +0.0 over the hole +0.0 rows in sight +0.0
+    room in the next lock +2.03% [+1.48, +2.60], for eight tastes at once +2.03% [+1.29, +2.83]; ruler: the taste costs -0.13% [-0.29, -0.00] by single boards, -0.00% [-1.10, +1.05] by the walks; 62 s a board
+buried:0.35: 817 boards, 36 walks, another lock than V2 Wide on 8%; pace -2.49% [-3.60, -1.40]; boards moved, in sd: cells +0.2 height +0.2 rough +0.1 side +0.0 over the hole +0.1 rows in sight +0.2
+    room in the next lock +1.85% [+1.24, +2.47], for eight tastes at once +1.85% [+1.04, +2.72]; ruler: the taste costs +2.52% [+1.41, +3.66] by single boards, +2.49% [+1.40, +3.60] by the walks; 64 s a board
+edges:0.17: 879 boards, 38 walks, another lock than V2 Wide on 22%; pace -10.57% [-11.77, -9.37]; boards moved, in sd: cells +0.6 height +0.9 rough +0.5 side +0.1 over the hole +0.2 rows in sight +0.2
+    room in the next lock +2.55% [+1.90, +3.25], for eight tastes at once +2.55% [+1.63, +3.50]; ruler: the taste costs +9.68% [+7.31, +12.32] by single boards, +10.57% [+9.37, +11.77] by the walks; 67 s a board
+left:0.07: 859 boards, 37 walks, another lock than V2 Wide on 18%; pace -9.35% [-10.36, -8.35]; boards moved, in sd: cells +0.4 height +0.5 rough +0.1 side -1.2 over the hole +0.2 rows in sight +0.1
+    room in the next lock +2.37% [+1.65, +3.20], for eight tastes at once +2.37% [+1.40, +3.58]; ruler: the taste costs +8.14% [+6.01, +10.31] by single boards, +9.35% [+8.35, +10.36] by the walks; 70 s a board
+low:0.35: 884 boards, 37 walks, another lock than V2 Wide on 17%; pace -5.95% [-7.04, -4.85]; boards moved, in sd: cells -0.5 height -0.5 rough -0.5 side +0.0 over the hole +0.0 rows in sight +0.1
+    room in the next lock +2.38% [+1.67, +3.12], for eight tastes at once +2.38% [+1.41, +3.41]; ruler: the taste costs +5.73% [+4.62, +6.88] by single boards, +5.95% [+4.85, +7.04] by the walks; 70 s a board
+middle:0.2: 809 boards, 35 walks, another lock than V2 Wide on 29%; pace -19.99% [-21.17, -18.84]; boards moved, in sd: cells +0.7 height +0.7 rough +0.7 side +0.1 over the hole +0.6 rows in sight +0.3
+    room in the next lock +2.13% [+1.37, +2.93], for eight tastes at once +2.13% [+1.10, +3.28]; ruler: the taste costs +21.22% [+17.50, +25.29] by single boards, +19.99% [+18.84, +21.17] by the walks; 69 s a board
+rough:0.3: 866 boards, 38 walks, another lock than V2 Wide on 19%; pace -11.59% [-12.72, -10.47]; boards moved, in sd: cells +0.7 height +0.9 rough +1.4 side +0.0 over the hole +0.1 rows in sight +0.3
+    room in the next lock +1.62% [+1.05, +2.24], for eight tastes at once +1.62% [+0.84, +2.47]; ruler: the taste costs +10.95% [+8.58, +13.47] by single boards, +11.59% [+10.47, +12.72] by the walks; 64 s a board
+smooth:0.4: 858 boards, 37 walks, another lock than V2 Wide on 13%; pace -4.59% [-5.56, -3.62]; boards moved, in sd: cells -0.3 height -0.5 rough -0.6 side +0.1 over the hole +0.0 rows in sight +0.1
+    room in the next lock +1.46% [+0.98, +1.94], for eight tastes at once +1.46% [+0.79, +2.14]; ruler: the taste costs +5.23% [+3.76, +6.76] by single boards, +4.59% [+3.62, +5.56] by the walks; 68 s a board
+tall:0.18: 838 boards, 37 walks, another lock than V2 Wide on 17%; pace -5.86% [-6.74, -4.99]; boards moved, in sd: cells +0.7 height +0.6 rough +0.5 side +0.1 over the hole +0.0 rows in sight +0.2
+    room in the next lock +1.37% [+0.76, +2.04], for eight tastes at once +1.37% [+0.53, +2.35]; ruler: the taste costs +7.73% [+5.86, +9.90] by single boards, +5.86% [+4.99, +6.74] by the walks; 61 s a board

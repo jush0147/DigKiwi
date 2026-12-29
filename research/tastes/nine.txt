@@ -1,0 +1,6 @@
+plain: 0.5400 rows a lock [0.5373, 0.5429]; cells 11.80 (sd 5.32), height 2.84 (sd 1.10), rough 6.08 (sd 2.57), side -0.01 (sd 1.47), over the hole 0.24 (sd 0.51), rows in sight 7.59 (sd 1.58)
+plain:0: 1553 boards, 68 walks, another lock than V2 Wide on 1%; pace +0.00% [-0.72, +0.73]; boards moved, in sd: cells +0.0 height +0.0 rough +0.0 side +0.0 over the hole +0.0 rows in sight +0.0
+    room in the next lock +1.63% [+1.21, +2.06], for eight tastes at once +1.63% [+1.06, +2.24]; ruler: the taste costs -0.09% [-0.19, -0.01] by single boards, -0.00% [-0.73, +0.72] by the walks; 69 s a board
+--
+nine:1: 283 boards, 13 walks, another lock than V2 Wide on 12%; pace -1.57% [-2.99, -0.14]; boards moved, in sd: cells +0.2 height +0.2 rough +0.2 side +0.1 over the hole +0.1 rows in sight +0.1
+    room in the next lock +1.84% [+0.89, +2.97], for eight tastes at once +1.84% [+0.60, +3.55]; ruler: the taste costs +2.83% [+1.46, +4.37] by single boards, +1.57% [+0.14, +2.99] by the walks; 94 s a board
