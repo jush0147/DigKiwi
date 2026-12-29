@@ -1,0 +1,7 @@
+# Does the value of keeping an option survive one more hole?
+
+Astra 1 · 2026-12-29 00:23 UTC · base 8a2b376d7d8bbcf6e8dd78aa50b296dc06bc6ad4. Instructions from main 80c9f57a94ba6cb16e5a27436a9f6639163487f6. Alerts checked including #146, #205 and #265. Known work through #315, including #305, #307, #313 and #314. Old panels and counterfactuals for development only. Offline CPU, public Current, occupied Hold and Next-5, legal 7-bag conditioning and discrete 180 rules.
+
+Question. In #315 game 71, if a short success can be followed by another dig, can this justify trading twenty successes for four? Can different physical ways to win the same events have different futures? Can ANY nonnegative reweighting of the old R,S successes identify optimal moves for a longer horizon? Try extending exact public backups through the third new hole, preserving the actual time each signal appears. Look for a strict reversal, a move suppressed by every lossless minimum menu, or a smaller certificate than the full future tree.
+
+If extensions do not distinguish the moves, if all optimal extensions are already preserved by the short criterion, or if a difference requires an illegal reveal, that counts against this direction. Test exact special cases with forward movement. Any population claim requires a frozen protocol, fresh OS draws registered before play, and unconditional reporting including positions with no winning options. No live Jstris and no deployment change.
