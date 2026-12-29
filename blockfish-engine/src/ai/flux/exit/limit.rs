@@ -2976,6 +2976,15 @@ impl Judge {
     fn strange(race: &Race, (locks, dug, fair): (u64, f64, f64), (pick, tried): (Option<usize>, Vec<(Root, f64, Vec<f64>)>)) -> Strange {
         Strange { locks, dug, fair, cap: race.cap, hand: race.q[0] as u8, holes: race.holes.iter().map(|h| h.trailing_zeros()).collect(), pick, tried: tried.into_iter().map(|x| (x.0.cap, x.0.hand as u8, x.0.dig, x.1, x.2)).collect() }
     }
+    /// What a board far from the end costs, in rows: V2 Wide takes the next lock, its hand the eight after it, then the network's word. The same with the luck left in.
+    pub fn price(&mut self, net: &Net, o: &crate::decision::Observation, salt: u64) -> Option<Vec<[f64; 2]>> {
+        let mut race = Race::read(o)?;
+        race.locks = o.locked as u64;
+        let e = &mut self.e;
+        e.root.decide(&race.observe(), None).ok()?;
+        let r = race.result(&e.p.geom, *e.root.ranked().first()?);
+        Some((0..self.futures).map(|f| e.play_two(&race, &r, net, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25))).collect())
+    }
     /// A board of a recorded game, and the ordinary board and dig that its player made of it.
     pub fn board(&mut self, net: &Net, o: &crate::decision::Observation, (cap, dig): (u64, bool), salt: u64) -> Option<Strange> {
         let mut race = Race::read(o)?;

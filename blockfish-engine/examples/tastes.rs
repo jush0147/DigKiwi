@@ -1,6 +1,7 @@
 //! tastes NET FUTURES SKIP:EVERY:BOARDS MINUTES BASE FROM STEP TASTE:PULL..     V2 Wide's next lock on boards it would not come to by itself. Walk number FROM, FROM + STEP, .. takes
 //! the tastes in turn, each on its own seed, until the time is up. See `limit::strange_walk`. Offline study in endless garbage; every player sees only what a player may see.
 //! tastes NET FUTURES games < lines     The same for boards of recorded games: name, the ordinary board its player made, 1 if it dug, the observation as JSON, with tabs between.
+//! tastes NET FUTURES price < lines     What boards cost, in thousandths of a row for every future, luck off and then on: a number for the futures first, anything, the observation last.
 //! One line a board, tab-separated: taste, pull, walk, lock, seconds, locks so far, rows dug, the same with the luck off, board, Hold, holes from the top, place of the walker's lock,
 //! then for each first lock (V2 Wide's own first) board, Hold, dig, word, a semicolon and its cost in thousandths of a row in every future.
 use blockfish::ai::{exit::{limit::{strange_walk, Judge, Strange}, Net}, kite::Taste, Quick};
@@ -18,6 +19,18 @@ fn main() {
     let quick = Quick::new(&a[0]).expect("not the shipped networks");
     let net = Arc::new(Net::open(&a[0]).hurry(&quick));
     let n = |i: usize| a[i].parse::<u64>().unwrap();
+    if a[2] == "price" {
+        let mut judge = Judge::new(&net, &quick, n(1));
+        for l in std::io::stdin().lock().lines().map(|x| x.unwrap()) {
+            // The two players of a world get the same futures.
+            let (head, o) = l.rsplit_once('\t').unwrap();
+            let salt = head.split('\t').next().unwrap().parse::<u64>().unwrap().wrapping_mul(0xd1342543de82ef95) ^ 0x5851f42d4c957f2d;
+            let costs = judge.price(&net, &serde_json::from_str(o).unwrap(), salt);
+            let list = |i: usize| costs.iter().flatten().map(|c| format!("{:.0}", 1000. * c[i])).collect::<Vec<_>>().join(",");
+            writeln!(std::io::stdout(), "{head}\t{}\t{}", list(0), list(1)).unwrap()
+        }
+        return;
+    }
     if a[2] == "games" {
         let mut judge = Judge::new(&net, &quick, n(1));
         for l in std::io::stdin().lock().lines().map(|x| x.unwrap()) {
