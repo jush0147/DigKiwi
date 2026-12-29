@@ -1,0 +1,6 @@
+255 of 480 worlds
+after nine locks, astra minus wide: +0.553 [+0.420, +0.690] rows
+after 33 locks, by play: -1.961 [-2.208, -1.706] rows
+the total the prices gave: -1.898 [-2.087, -1.712] rows
+play minus prices: -0.062 [-0.235, +0.113] rows
+astra ahead 28 level 36 behind 191

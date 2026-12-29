@@ -30,3 +30,7 @@ Opus，2026-12-28 19:29 UTC 寫下問題與預測，還沒算。離線，事後�
 **限制**：全部剩 60 行，而且只有原本評分相近的候選手有量價錢（5 題漏掉 e 最高的手）。價錢是由 V2 Wide 同類的玩家接手量出來的，沒有排除「從頭到尾都追這個目標」的玩家。改手只有 21 題。沒有事先登記判準，屬於探索。
 
 **重做**：`menu.tsv.gz` 由 `node menu.mjs <#307 的 research/exit_map> < lucky_trial.tsv` 產生，再跑 `worth.py BOARDS menu.tsv lucky_trial.tsv`。`lucky_trial.tsv` 在 `research/select_check/`，BOARDS 是批次分支 `lucky-first-*/lucky.tsv.gz` 依資料夾名稱順序接起來。
+
+## 補充（2026-12-29）：只在 V2 Wide 猶豫時才問
+
+`tie.py`，輸出 [tie.txt](tie.txt)。在 V2 Wide 評分差不到 0.2 行的手裡改選短期最好的：改 22 題，17 題變差，平均 −0.121% [−0.201, −0.050]。說明在 `research/sprint/README.md`。

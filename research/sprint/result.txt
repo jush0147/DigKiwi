@@ -1,0 +1,10 @@
+480 worlds, 0 without a price
+the two end on the same board in 47%
+astra: deadline met 37.1%, rows in nine locks 5.850, cost of the board left 6.102
+wide: deadline met 10.0%, rows in nine locks 5.556, cost of the board left 4.800
+rows dug, astra minus wide: +0.294 [+0.217, +0.371]
+cost of the board left, astra minus wide: +1.302 [+1.144, +1.463]
+TOTAL, astra minus wide: -1.009 [-1.140, -0.879] rows
+  in pieces saved: -1.863 [-2.105, -1.624]
+the same at the price of a record game: -0.722 [-0.904, -0.543] rows
+where only astra makes the deadline (134): total -1.914

@@ -1,0 +1,6 @@
+6456 boards of 56 games
+gap 0.05: 1018 boards with a rival, the solver has a word on 20, changes 5: average -0.005% [-0.027, +0.012] (-0.038 rows each, better on 3), lucky games -0.032% [-0.081, +0.001] (-0.224 each, better on 2)
+gap 0.1: 1415 boards with a rival, the solver has a word on 36, changes 11: average -0.065% [-0.132, -0.009] (-0.205 rows each, better on 4), lucky games -0.108% [-0.202, -0.032] (-0.338 each, better on 2)
+gap 0.2: 2018 boards with a rival, the solver has a word on 65, changes 22: average -0.121% [-0.201, -0.050] (-0.190 rows each, better on 5), lucky games -0.148% [-0.246, -0.063] (-0.233 each, better on 5)
+gap 0.5: 3034 boards with a rival, the solver has a word on 138, changes 33: average -0.214% [-0.313, -0.123] (-0.224 rows each, better on 5), lucky games -0.210% [-0.331, -0.100] (-0.220 each, better on 9)
+gap 9.0: 3915 boards with a rival, the solver has a word on 234, changes 44: average -0.401% [-0.564, -0.254] (-0.315 rows each, better on 5), lucky games -0.358% [-0.539, -0.198] (-0.281 each, better on 10)
