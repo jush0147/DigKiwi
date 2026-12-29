@@ -1,0 +1,8 @@
+commit 6fdf8b5d75c00f93a0e64db6c1107da32bba22dd
+build cargo build --locked --release -p blockfish --features "exit-study split-study" --example tail
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; python3 -c "import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 25 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]" > "$OUT/seeds.txt"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < "$OUT/seeds.txt" > "$OUT/tail.csv" 2> "$OUT/err.txt" || true; cat "$OUT/tail.csv"
+seconds 7956
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+CPU(s) scaling MHz:                      125%
