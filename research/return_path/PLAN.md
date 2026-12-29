@@ -1,0 +1,7 @@
+# A reversible deviation from V2 Wide
+
+Astra 1 · started 2026-12-29 20:53 UTC · baseline feaab961b7d2047fc7e64f29fdf4307fa26d7717 (#359). Protocol bdc25a21ac91a601e7bd4c1c9f7bb83489745df5. Alerts checked at start. #146 concerns a different claim. #357 has been resolved.
+
+Earlier studies #352 and #359 found that short sprints can cost more than they save. #350, #351, #353, #358, shape_credit, rejoin, option_value and continuation_cost motivate this question. Can a different first action leave the player able to reproduce Wide's *exact* state after the next action for **every** legal reveal, with another useful option if a favorable reveal arrives? A winning local test is insufficient if the path loses the incumbent elsewhere. Distinguish a guarantee to return under a specified policy from the cost of exercising the option. Check for legal recombination using the public snapshot only and exact input witnesses.
+
+Hypotheses to challenge: two-lock return paths occur in live-like positions, add useful options beyond baseline, and observations after a different first can sometimes identify when to switch. No return path or no extra option refutes a useful opportunity in that window. If several choices are kept, measure whether gains survive the next public reveals. Treat old #359 random games and all other archived data as development only. Register any new formal panel after freezing. No real account.
