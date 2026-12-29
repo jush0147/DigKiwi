@@ -378,6 +378,21 @@ impl Engine {
         self.patient = self.pilot.as_ref().and_then(|p| crate::ai::patient::Patient::new(p, line, target, threads, limit))
     }
 
+    #[cfg(feature = "convert-study")]
+    pub fn patience_custom(
+        &mut self,
+        line: u16,
+        target: u16,
+        threads: usize,
+        limit: std::time::Duration,
+        narrow: (usize, usize),
+        follower_times: usize,
+    ) {
+        self.patient = self.pilot.as_ref().and_then(|p| {
+            crate::ai::patient::Patient::new_custom(p, line, target, threads, limit, narrow, follower_times)
+        })
+    }
+
     pub fn set_funnel(&mut self, on: bool) {
         if let Some(p) = &mut self.pilot {
             p.set_funnel(on)
@@ -485,6 +500,7 @@ impl Engine {
         checkpoints: &[usize],
         max_plays: usize,
         most_worlds: usize,
+        n_locks: usize,
         limit: std::time::Duration,
     ) -> Result<Vec<(Decision, f64)>, Invalid> {
         let mut pat = self.patient.take();
@@ -504,6 +520,7 @@ impl Engine {
                 checkpoints,
                 max_plays,
                 most_worlds,
+                n_locks,
                 limit,
             );
             for (opt_mv, extra_ms) in curve {

@@ -435,6 +435,9 @@ struct Seat {
 impl Seat {
     /// Rows paid for the first lock `x` in the future `s`, with the luck of the reveals taken off and left in.
     fn play(&mut self, race: &Race, x: &Lock, s: u64) -> [f64; 2] {
+        self.play_n(race, x, s, LOCKS)
+    }
+    fn play_n(&mut self, race: &Race, x: &Lock, s: u64, n_locks: usize) -> [f64; 2] {
         let mut sim = Race { dice: s, hole_dice: !s, ..race.clone() };
         // The numbers that #285 dealt another opening with are passed over, so that it plays exactly like the player measured there.
         let mut dice = s ^ 0x5851f42d4c957f2d;
@@ -444,13 +447,13 @@ impl Seat {
         deal.draw();
         dice = deal.dice;
         let (mut x, mut paid) = (*x, [0.; 2]);
-        for i in 0..=LOCKS {
+        for i in 0..=n_locks {
             let known = sim.holes.len() - x.dig as usize;
             sim.lock(&x);
             let own = PACE as f64 - x.dig as u8 as f64;
             let luck = self.eye.luck(&sim, known, &mut dice);
             paid = [paid[0] + own + luck, paid[1] + own];
-            if i == LOCKS {
+            if i == n_locks {
                 let v = self.eye.plan(&sim, PACE, 64, 16).unwrap_or(LOST) as f64;
                 return paid.map(|p| p + v);
             }
@@ -497,8 +500,25 @@ pub(crate) struct Patient {
 impl Patient {
     /// None for a player without the learned scores. `target` is the count that would be a success.
     pub fn new(player: &Pilot, line: u16, target: u16, threads: usize, limit: Duration) -> Option<Self> {
+        Self::new_custom(player, line, target, threads, limit, (128, 44), 1)
+    }
+    pub fn new_custom(
+        player: &Pilot,
+        line: u16,
+        target: u16,
+        threads: usize,
+        limit: Duration,
+        narrow: (usize, usize),
+        follower_times: usize,
+    ) -> Option<Self> {
         let (leaf, net) = player.learned()?;
-        let seat = || Seat { hand: Pilot::follower(leaf, net, (128, 44)), eye: Eye::new(leaf, net) };
+        let seat = || {
+            let mut hand = Pilot::follower(leaf, net, narrow);
+            if follower_times > 1 {
+                hand.sample(follower_times, 1);
+            }
+            Seat { hand, eye: Eye::new(leaf, net) }
+        };
         let prior = if target <= 160 { &FAR } else { &NEAR };
         Some(Self { seats: (0..threads.max(1)).map(|_| seat()).collect(), prior, line: line as f64, limit })
     }
@@ -601,6 +621,7 @@ impl Patient {
         checkpoints: &[usize],
         max_plays: usize,
         most_worlds: usize,
+        n_locks: usize,
         limit: Duration,
     ) -> Vec<(Option<Move>, f64)> {
         let start = Instant::now();
@@ -629,7 +650,7 @@ impl Patient {
         let salt = race.cap.wrapping_mul(0x9e3779b97f4a7c15)
             ^ q.wrapping_mul(0xd1342543de82ef95)
             ^ 0x6a09e667f3bcc909;
-        self.choose_mean_curve(&race, &tried, salt, start, checkpoints, max_plays, most_worlds, limit)
+        self.choose_mean_curve(&race, &tried, salt, start, checkpoints, max_plays, most_worlds, n_locks, limit)
     }
     fn choose_mean_curve(
         &mut self,
@@ -640,6 +661,7 @@ impl Patient {
         checkpoints: &[usize],
         max_plays: usize,
         most_worlds: usize,
+        n_locks: usize,
         limit: Duration,
     ) -> Vec<(Option<Move>, f64)> {
         let (k, (_, prior)) = (tried.len(), self.prior);
@@ -692,7 +714,7 @@ impl Patient {
                 .map(|f| (0, f))
                 .chain((n..n + STEP).map(|f| (i, f)))
                 .collect();
-            for (&(j, _), v) in jobs.iter().zip(self.play(race, tried, &jobs, salt)) {
+            for (&(j, _), v) in jobs.iter().zip(self.play_n(race, tried, &jobs, salt, n_locks)) {
                 cost[j].push(v);
             }
             plays += fresh;
@@ -719,6 +741,9 @@ impl Patient {
     }
     /// Plays the given futures of the given locks, each thread one at a time. The numbers do not depend on the threads.
     fn play(&mut self, race: &Race, tried: &[(Lock, f64)], jobs: &[(usize, usize)], salt: u64) -> Vec<[f64; 2]> {
+        self.play_n(race, tried, jobs, salt, LOCKS)
+    }
+    fn play_n(&mut self, race: &Race, tried: &[(Lock, f64)], jobs: &[(usize, usize)], salt: u64, n_locks: usize) -> Vec<[f64; 2]> {
         let next = AtomicUsize::new(0);
         let out: Vec<[AtomicU64; 2]> = jobs.iter().map(|_| Default::default()).collect();
         let run = &|seat: &mut Seat| {
@@ -726,7 +751,7 @@ impl Patient {
                 let j = next.fetch_add(1, Relaxed);
                 let Some(&(i, f)) = jobs.get(j) else { break };
                 let s = !(salt ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
-                for (o, c) in out[j].iter().zip(seat.play(race, &tried[i].0, s)) {
+                for (o, c) in out[j].iter().zip(seat.play_n(race, &tried[i].0, s, n_locks)) {
                     o.store(c.to_bits(), Relaxed)
                 }
             }

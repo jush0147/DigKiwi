@@ -1,6 +1,5 @@
-//! Maps the gravity-bounded Mean-Pace Pareto frontier (plays = 24, 48, 72, 108, 150)
-//! of `MeanPatient` (4-step 128/44 CV-rollouts, Top-6, 1D Bayesian KG) on frozen exam choice boards,
-//! while checking exact legal Jstris gravity free-fall clearance (0.8s/row) on every board.
+//! Maps gravity-bounded MeanPatient scaling axes (worlds, rollout depth, follower strength)
+//! on the frozen exam choice boards with strict legal Jstris gravity clearance (0.8s/row).
 use blockfish::decision::{Engine, Observation, Strategy};
 use std::{
     env,
@@ -21,16 +20,64 @@ fn legal_fall_ms(obs: &Observation) -> f64 {
 
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
-    let skip: usize = args.get(0).and_then(|s| s.parse().ok()).unwrap_or(0);
-    let take: usize = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(600);
-    let checkpoints = [24usize, 48, 72, 108, 150];
-    let names = ["mp24", "mp48", "mp72", "mp108", "mp150"];
+    let mode = args.get(0).map(String::as_str).unwrap_or("l4_w96");
+    let skip: usize = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(0);
+    let take: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(400);
+
+    let (n_locks, narrow, f_times, most_worlds, max_plays, cap_ms, checkpoints, names): (
+        usize,
+        (usize, usize),
+        usize,
+        usize,
+        usize,
+        f64,
+        Vec<usize>,
+        Vec<&str>,
+    ) = match mode {
+        "l4_w96" => (
+            4,
+            (128, 44),
+            1,
+            96,
+            240,
+            4500.0,
+            vec![108, 150, 192, 240],
+            vec!["l4w96_108", "l4w96_150", "l4w96_192", "l4w96_240"],
+        ),
+        "l2_strong" => (
+            2,
+            (256, 88),
+            2,
+            96,
+            240,
+            3500.0,
+            vec![72, 108, 150, 240],
+            vec!["l2s_72", "l2s_108", "l2s_150", "l2s_240"],
+        ),
+        "l6_w48" => (
+            6,
+            (128, 44),
+            1,
+            48,
+            150,
+            4500.0,
+            vec![72, 108, 150],
+            vec!["l6_72", "l6_108", "l6_150"],
+        ),
+        other => panic!("unknown mode: {}", other),
+    };
 
     let mut engine = Engine::new(Strategy::WideV2).expect("WideV2");
     engine.sample(4, 4);
     engine.learn();
-    // Initialize Patient's 4-thread Seat pool (target=156 loads FAR prior with mean-cost params)
-    engine.patience(999, 156, 4, Duration::from_millis(3500));
+    engine.patience_custom(
+        999,
+        156,
+        4,
+        Duration::from_millis(cap_ms as u64),
+        narrow,
+        f_times,
+    );
 
     let stdin = io::stdin();
     let mut out = io::BufWriter::new(io::stdout());
@@ -53,14 +100,15 @@ fn main() {
         seen += 1;
         let o: Observation = serde_json::from_str(p[3]).unwrap();
         let fall_ms = legal_fall_ms(&o);
-        // Strictly legal gravity-bounded per-board budget: leave >= 37.5% gravity margin + 400ms keys
-        let legal_budget_ms = (fall_ms * 0.625 - 400.0).clamp(200.0, 3500.0);
+        // Strictly legal gravity-bounded per-board budget: >= 30% gravity margin + 400ms keys
+        let legal_budget_ms = (fall_ms * 0.70 - 400.0).clamp(200.0, cap_ms);
         let curve = engine
             .decide_mean_curve(
                 &o,
                 &checkpoints,
-                150,
-                48,
+                max_plays,
+                most_worlds,
+                n_locks,
                 Duration::from_millis(legal_budget_ms as u64),
             )
             .unwrap();
@@ -72,7 +120,8 @@ fn main() {
         done += 1;
         if done % 100 == 0 || done == take {
             eprintln!(
-                "Progress: {}/{} ({:.1}s, {:.2}s/board)",
+                "[{}] Progress: {}/{} ({:.1}s, {:.2}s/board)",
+                mode,
                 done,
                 take,
                 t0.elapsed().as_secs_f64(),
