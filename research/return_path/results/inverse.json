@@ -1,0 +1,15 @@
+{
+  "endpoints": 4662,
+  "clear": 3042,
+  "decoded": 1620,
+  "tests": 3244,
+  "ambiguous": 2,
+  "other_firsts": 153,
+  "hist": [
+    1467,
+    153,
+    0,
+    0
+  ],
+  "two_digs": 390
+}
