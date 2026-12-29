@@ -1,0 +1,428 @@
+{
+ "both": {
+  "10": {
+   "rms": 0.22534695471649932,
+   "largest_block": 7,
+   "example": [
+    12,
+    12,
+    12,
+    14
+   ],
+   "holes": {
+    "flip_count": 1,
+    "tie_count": 22,
+    "flips": [
+     9
+    ],
+    "irreducible_rank_cost": 0.015625
+   },
+   "pieces": {
+    "flip_count": 1,
+    "tie_count": 27,
+    "flips": [
+     9
+    ],
+    "irreducible_rank_cost": 0.015625
+   }
+  },
+  "25": {
+   "rms": 0.3029799910885206,
+   "largest_block": 31,
+   "example": [
+    33,
+    32,
+    31,
+    33
+   ],
+   "holes": {
+    "flip_count": 1,
+    "tie_count": 16,
+    "flips": [
+     31
+    ],
+    "irreducible_rank_cost": 0.015625
+   },
+   "pieces": {
+    "flip_count": 4,
+    "tie_count": 20,
+    "flips": [
+     10,
+     25,
+     30,
+     31
+    ],
+    "irreducible_rank_cost": 0.0625
+   }
+  },
+  "50": {
+   "rms": 0.414578098794425,
+   "largest_block": 31,
+   "example": [
+    64,
+    65,
+    66,
+    63
+   ],
+   "holes": {
+    "flip_count": 2,
+    "tie_count": 11,
+    "flips": [
+     23,
+     31
+    ],
+    "irreducible_rank_cost": 0.03125
+   },
+   "pieces": {
+    "flip_count": 5,
+    "tie_count": 21,
+    "flips": [
+     10,
+     23,
+     26,
+     30,
+     31
+    ],
+    "irreducible_rank_cost": 0.09375
+   }
+  },
+  "75": {
+   "rms": 0.4861359120657514,
+   "largest_block": 12,
+   "example": [
+    94,
+    99,
+    97,
+    98
+   ],
+   "holes": {
+    "flip_count": 4,
+    "tie_count": 12,
+    "flips": [
+     6,
+     11,
+     15,
+     18
+    ],
+    "irreducible_rank_cost": 0.0625
+   },
+   "pieces": {
+    "flip_count": 9,
+    "tie_count": 16,
+    "flips": [
+     6,
+     12,
+     14,
+     15,
+     16,
+     18,
+     20,
+     25,
+     26
+    ],
+    "irreducible_rank_cost": 0.15625
+   }
+  },
+  "100": {
+   "rms": 0.49804304532841337,
+   "largest_block": 12,
+   "example": [
+    126,
+    132,
+    129,
+    131
+   ],
+   "holes": {
+    "flip_count": 6,
+    "tie_count": 7,
+    "flips": [
+     15,
+     18,
+     21,
+     27,
+     29,
+     31
+    ],
+    "irreducible_rank_cost": 0.125
+   },
+   "pieces": {
+    "flip_count": 10,
+    "tie_count": 13,
+    "flips": [
+     9,
+     12,
+     14,
+     15,
+     16,
+     18,
+     20,
+     26,
+     29,
+     31
+    ],
+    "irreducible_rank_cost": 0.171875
+   }
+  }
+ },
+ "actual": {
+  "10": {
+   "rms": 0.7918037162074955,
+   "largest_block": 4,
+   "example": [
+    22,
+    13,
+    20,
+    17
+   ],
+   "holes": {
+    "flip_count": 10,
+    "tie_count": 8,
+    "flips": [
+     3,
+     5,
+     13,
+     16,
+     19,
+     21,
+     22,
+     27,
+     30,
+     31
+    ],
+    "irreducible_rank_cost": 0.171875
+   },
+   "pieces": {
+    "flip_count": 15,
+    "tie_count": 6,
+    "flips": [
+     0,
+     1,
+     3,
+     4,
+     7,
+     12,
+     17,
+     18,
+     19,
+     21,
+     22,
+     23,
+     24,
+     29,
+     31
+    ],
+    "irreducible_rank_cost": 0.328125
+   }
+  },
+  "25": {
+   "rms": 1.4523687548277813,
+   "largest_block": 16,
+   "example": [
+    50,
+    45,
+    42,
+    51
+   ],
+   "holes": {
+    "flip_count": 14,
+    "tie_count": 7,
+    "flips": [
+     0,
+     5,
+     6,
+     7,
+     8,
+     9,
+     13,
+     16,
+     19,
+     20,
+     21,
+     23,
+     30,
+     31
+    ],
+    "irreducible_rank_cost": 0.625
+   },
+   "pieces": {
+    "flip_count": 12,
+    "tie_count": 7,
+    "flips": [
+     0,
+     3,
+     5,
+     8,
+     9,
+     11,
+     16,
+     19,
+     21,
+     23,
+     30,
+     31
+    ],
+    "irreducible_rank_cost": 0.5625
+   }
+  },
+  "50": {
+   "rms": 1.7683192938493886,
+   "largest_block": 30,
+   "example": [
+    100,
+    89,
+    90,
+    96
+   ],
+   "holes": {
+    "flip_count": 16,
+    "tie_count": 4,
+    "flips": [
+     2,
+     4,
+     5,
+     8,
+     13,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     23,
+     27,
+     28,
+     30
+    ],
+    "irreducible_rank_cost": 0.6875
+   },
+   "pieces": {
+    "flip_count": 13,
+    "tie_count": 9,
+    "flips": [
+     3,
+     11,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     23,
+     27,
+     28,
+     29,
+     30
+    ],
+    "irreducible_rank_cost": 0.6875
+   }
+  },
+  "75": {
+   "rms": 2.1790013480950394,
+   "largest_block": 16,
+   "example": [
+    150,
+    145,
+    135,
+    148
+   ],
+   "holes": {
+    "flip_count": 16,
+    "tie_count": 2,
+    "flips": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6,
+     16,
+     18,
+     19,
+     20,
+     22,
+     23,
+     25,
+     29,
+     30,
+     31
+    ],
+    "irreducible_rank_cost": 0.78125
+   },
+   "pieces": {
+    "flip_count": 16,
+    "tie_count": 2,
+    "flips": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     8,
+     14,
+     16,
+     18,
+     19,
+     20,
+     22,
+     23,
+     28,
+     29,
+     30
+    ],
+    "irreducible_rank_cost": 0.9375
+   }
+  },
+  "100": {
+   "rms": 2.398730132799436,
+   "largest_block": 29,
+   "example": [
+    191,
+    181,
+    181,
+    193
+   ],
+   "holes": {
+    "flip_count": 12,
+    "tie_count": 2,
+    "flips": [
+     0,
+     4,
+     7,
+     13,
+     15,
+     16,
+     18,
+     19,
+     22,
+     23,
+     29,
+     30
+    ],
+    "irreducible_rank_cost": 0.796875
+   },
+   "pieces": {
+    "flip_count": 15,
+    "tie_count": 3,
+    "flips": [
+     0,
+     4,
+     9,
+     10,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     22,
+     23,
+     26,
+     29,
+     30
+    ],
+    "irreducible_rank_cost": 0.921875
+   }
+  }
+ }
+}
