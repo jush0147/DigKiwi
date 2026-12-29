@@ -1,0 +1,14 @@
+55 games of 55 with both boards priced; noise of one game 0.085 rows
+the new lock against V2 Wide   -0.786 [-1.032, -0.564] rows; a start, unchanged ones as zero -0.675 [-0.894, -0.478]
+  rows dug at once             +0.418 [+0.273, +0.564]
+  the board it leaves          -1.204 [-1.466, -0.966]
+whole games, pieces saved      -3.255 [-4.782, -1.764] ; in rows at 1.83 pieces a row -1.778 [-2.603, -0.954]
+  whole games minus the price  -0.993 [-1.758, -0.259] rows
+  proof sub        20 games -0.708 [-0.955, -0.478]
+  proof unresolved 33 games -0.831 [-1.216, -0.498]
+  proof wide        1 games [-1.32757813]
+  proof equal       1 games [-0.30810938]
+  digs 0 more          30 games -0.898 [-1.226, -0.591]
+  digs 1 more          24 games -0.631 [-1.011, -0.335]
+better by more than two errors 3 , worse 41 ; best [0.28 0.23 0.14 0.09] worst [-4.08 -3.07 -2.85 -2.33]
+correlation of price and whole game 0.41

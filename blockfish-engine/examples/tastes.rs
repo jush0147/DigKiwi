@@ -1,7 +1,7 @@
 //! tastes NET FUTURES SKIP:EVERY:BOARDS MINUTES BASE FROM STEP TASTE:PULL..     V2 Wide's next lock on boards it would not come to by itself. Walk number FROM, FROM + STEP, .. takes
 //! the tastes in turn, each on its own seed, until the time is up. See `limit::strange_walk`. Offline study in endless garbage; every player sees only what a player may see.
 //! tastes NET FUTURES games < lines     The same for boards of recorded games: name, the ordinary board its player made, 1 if it dug, the observation as JSON, with tabs between.
-//! tastes NET FUTURES price < lines     What boards cost, in thousandths of a row for every future, luck off and then on: a number for the futures first, anything, the observation last.
+//! tastes NET FUTURES price < lines     What boards cost, in thousandths of a row for every future, luck off and then on: a number for the futures first, anything, the observation last. LOCKS=N: N locks by the hand before the network's word, not 8.
 //! tastes NET LOCKS boards SEED     The boards after each of LOCKS locks of one walk with 12 futures: lock, 1 if it dug, board.
 //! One line a board, tab-separated: taste, pull, walk, lock, seconds, locks so far, rows dug, the same with the luck off, board, Hold, holes from the top, place of the walker's lock,
 //! then for each first lock (V2 Wide's own first) board, Hold, dig, word, a semicolon and its cost in thousandths of a row in every future.
@@ -25,7 +25,7 @@ fn main() {
         return;
     }
     if a[2] == "price" {
-        let mut judge = Judge::new(&net, &quick, n(1));
+        let mut judge = Judge::new(&net, &quick, n(1)).longer(std::env::var("LOCKS").map_or(8, |x| x.parse().unwrap()));
         for l in std::io::stdin().lock().lines().map(|x| x.unwrap()) {
             // The two players of a world get the same futures.
             let (head, o) = l.rsplit_once('\t').unwrap();

@@ -2984,6 +2984,11 @@ impl Judge {
         e.hurry(quick);
         Self { e, futures }
     }
+    /// Play on for `locks` locks in place of eight before the network's word.
+    pub fn longer(mut self, locks: usize) -> Self {
+        self.e.x.locks = locks;
+        self
+    }
     /// `pick`, the lock the other player took, is played in every future too.
     fn ask(&mut self, net: &Net, race: &Race, pick: impl Fn(&[(Root, f64)]) -> Option<Root>, salt: u64) -> Option<(Option<usize>, Vec<(Root, f64, Vec<f64>)>)> {
         let e = &mut self.e;
