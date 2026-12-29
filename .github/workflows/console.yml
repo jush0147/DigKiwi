@@ -5,8 +5,8 @@ name: Console
 on:
   workflow_dispatch:
   push:
-    branches: ['research/opus/net-option']
-    paths: ['deploy/**', '!deploy/**.md', 'blockfish-engine/**', 'block-stacker/**', '.github/workflows/console.yml']
+    branches: ['research/opus/three-build']
+    paths: ['.github/workflows/console.yml']
 
 permissions:
   contents: read
