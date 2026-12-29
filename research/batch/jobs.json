@@ -1,86 +1,170 @@
 [
  {
-  "name": "early-0",
-  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((0 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
+  "name": "whole-0",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 0 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
  },
  {
-  "name": "early-1",
-  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((4 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
+  "name": "whole-1",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 1 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
  },
  {
-  "name": "early-2",
-  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((8 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
+  "name": "whole-2",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 2 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
  },
  {
-  "name": "early-3",
-  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((12 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
+  "name": "whole-3",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 3 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
  },
  {
-  "name": "early-4",
-  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((16 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
+  "name": "whole-4",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 4 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
  },
  {
-  "name": "early-5",
-  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((20 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
+  "name": "whole-5",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 5 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
  },
  {
-  "name": "early-6",
-  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((24 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
+  "name": "whole-6",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 6 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
  },
  {
-  "name": "early-7",
-  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((28 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
+  "name": "whole-7",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 7 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
  },
  {
-  "name": "early-8",
-  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((32 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
+  "name": "whole-8",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 8 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
  },
  {
-  "name": "early-9",
-  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((36 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
+  "name": "whole-9",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 9 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
  },
  {
-  "name": "early-10",
-  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((40 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
+  "name": "whole-10",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 10 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
  },
  {
-  "name": "early-11",
-  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((44 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
+  "name": "whole-11",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 11 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
  },
  {
-  "name": "early-12",
-  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((48 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
+  "name": "whole-12",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 12 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
  },
  {
-  "name": "early-13",
-  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((52 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
+  "name": "whole-13",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 13 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+ },
+ {
+  "name": "whole-14",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 14 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+ },
+ {
+  "name": "whole-15",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 15 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+ },
+ {
+  "name": "whole-16",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 16 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+ },
+ {
+  "name": "whole-17",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 17 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+ },
+ {
+  "name": "whole-18",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 18 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+ },
+ {
+  "name": "whole-19",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 19 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+ },
+ {
+  "name": "whole-20",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 20 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+ },
+ {
+  "name": "whole-21",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 21 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+ },
+ {
+  "name": "whole-22",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 22 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+ },
+ {
+  "name": "whole-23",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 23 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+ },
+ {
+  "name": "whole-24",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 24 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+ },
+ {
+  "name": "whole-25",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 25 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+ },
+ {
+  "name": "whole-26",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 26 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+ },
+ {
+  "name": "whole-27",
+  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
+  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 27 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
  }
 ]
