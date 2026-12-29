@@ -1,0 +1,30 @@
+all closures 233336 [('checked', 946378), ('clauses', 2483838), ('early', 57923), ('forced', 8677), ('late_q', 149525), ('late_t', 25888), ('paths', 26831662), ('possible', 333273), ('proved', 292970), ('retained', 2038753), ('successful', 312936), ('uncertain', 14048), ('words', 40582)]
+428 closures 113132 [('checked', 440175), ('clauses', 1392652), ('early', 27439), ('forced', 4424), ('late_q', 75192), ('late_t', 10501), ('paths', 12993290), ('possible', 154581), ('proved', 135071), ('retained', 1132312), ('successful', 145815), ('uncertain', 6102), ('words', 12744)]
+5 closures 11379 [('checked', 2924), ('clauses', 24585), ('early', 10699), ('forced', 8), ('late_q', 86), ('late_t', 594), ('paths', 2685048), ('possible', 2961), ('proved', 2870), ('retained', 4951), ('successful', 2882), ('uncertain', 33), ('words', 260)]
+6 closures 221957 [('checked', 943454), ('clauses', 2459253), ('early', 47224), ('forced', 8669), ('late_q', 149439), ('late_t', 25294), ('paths', 24146614), ('possible', 330312), ('proved', 290100), ('retained', 2033802), ('successful', 310054), ('uncertain', 14015), ('words', 40322)]
+floor 292970 7039 12276088
+answer 312936 7256 12551860
+ceiling 333273 7310 12634140
+groups 311 cells 16816
+before closures 19851 [19851, 0, 0] calls 5030 cells 5030 rows 805 words 12968 428 1852 exact bits 0 cell support 69925 208941 463835 initial 578430
+fixed ('L', True, (625,), 3, 'S') 6681 11590132 spread 2 strict True
+rival 0 (6681, 10084172) ('L', True, (529, 24), 3, 'S')
+REJECT historical #344 6638 6681 withheld 6638
+stagefirst11 closures 12211 [12211, 0, 0] calls 2452 cells 2452 rows 470 words 6010 428 998 exact bits 0 cell support 43593 208941 516808 initial 578430
+fixed ('L', True, (625,), 3, 'S') 6101 10792308 spread 1 strict True
+rival 0 (6030, 9898624) ('S', True, (537, 8), 3, 'L')
+rival 1 (5886, 10229376) ('S', True, (537, 8), 3, 'L')
+stagefirst21 closures 20868 [18526, 212, 2130] calls 5408 cells 5034 rows 776 words 12822 428 998 exact bits 388 cell support 63139 208941 466166 initial 578430
+fixed ('L', True, (625,), 3, 'S') 6101 10792308 spread 2 strict False
+rival 0 (6709, 10176036) ('L', True, (529, 24), 3, 'S')
+stagefirst22 closures 19895 [19895, 0, 0] calls 5070 cells 5070 rows 805 words 13114 428 1852 exact bits 0 cell support 70125 208941 463132 initial 578430
+fixed ('L', True, (625,), 3, 'S') 6681 11590132 spread 2 strict True
+rival 0 (6627, 10232780) ('L', True, (529, 24), 3, 'S')
+rival 1 (6114, 11015252) ('S', False, (515, 3, 1), 9, 'L')
+stagecurve closures 35949 [34248, 208, 1493] calls 6933 cells 6566 rows 887 words 17636 428 12724 exact bits 510 cell support 125475 208941 413146 initial 578430
+curve closures 77678 [34248, 5376, 38054] calls 62513 cells 6566 rows 887 words 17636 428 12724 exact bits 8530 cell support 129070 208941 408721 initial 578430
+wait closures 70140 [34248, 4794, 31098] calls 62610 cells 6566 rows 887 words 17636 428 12724 exact bits 6504 cell support 128115 208941 409792 initial 578430
+rounded closures 33360 [31774, 191, 1395] calls 6222 cells 5876 rows 793 words 16050 428 12500 exact bits 471 cell support 115449 208941 431603 initial 578430
+uniform closures 35741 [34041, 207, 1493] calls 6896 cells 6530 rows 883 words 17494 428 12724 exact bits 509 cell support 124367 208941 413831 initial 578430
+matched [[7256, 12476108], [7253, 12493176], [7250, 12507796], [7247, 12514188], [7241, 12525476], [7231, 12540572], [7219, 12551044], [7215, 12551452], [7191, 12551860]]
+matched [[7256, 12476108], [7253, 12493176], [7250, 12507796], [7247, 12514188], [7241, 12525476], [7231, 12540572], [7219, 12551044], [7215, 12551452], [7191, 12551860]]

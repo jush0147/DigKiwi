@@ -121,12 +121,14 @@ impl Node {
             // All information visible: the union of successful histories
             // per world can be counted in one terminal.
             let obs = if c.actions.len() == d + 1 {
-                (0, 0, 0)
+                (0, 0, 0, 0)
             } else {
                 (
                     w,
                     if h >= 1 { c.s } else { 0 },
                     if h >= 2 { tq / 10 } else { 0 },
+                    // A refill may show Q before the third new source W (#344).
+                    if h >= 3 { tq % 10 } else { 0 },
                 )
             };
             map.entry(k)
@@ -457,5 +459,35 @@ impl Game {
             }
         }
         println!("[\"strict\"]");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    // Two different third locks. They are compatible iff lock two has
+    // already distinguished the inputs. On the same U,V branch, W is hidden.
+    fn toy(h: usize, w: usize, q: u8) -> Point {
+        let cell = |word, col, act| {
+            let mask = 1u128 << col;
+            Cell {
+                word,
+                s: 3,
+                lo: mask,
+                hi: mask,
+                actions: vec![(0, 1), (1, h), (act, 3)],
+                ..Cell::default()
+            }
+        };
+        let cells = [cell(0, 1u8, 2), cell(w, q, 3)];
+        let mut root = Node::build(&cells, vec![(0, 1), (1, q)], 0);
+        root.optimize(&cells, (1, 0), true, None, None)
+    }
+    #[test]
+    fn q_is_visible_even_while_w_is_not() {
+        assert_eq!(toy(3, 0, 4).0, 2);
+        assert_eq!(toy(2, 0, 4).0, 1);
+        assert_eq!(toy(3, 1, 1).0, 1);
+        assert_eq!(toy(3, 2, 1).0, 2);
     }
 }
