@@ -56,6 +56,8 @@ split-study = ["bounded", "block-stacker/conditional-evaluation"]
 numeric-probe = ["zero-profile"]
 route-probe = ["numeric-probe"]
 zero-profile = ["libc"]
+# Players in garbage without end, offline.
+endless-study = ["convert-study"]
 default = []
 gen-shtb = ["block-stacker"]
 protos = ["protobuf", "protoc-rust"]
@@ -299,3 +301,7 @@ required-features = ["convert-study", "block-stacker"]
 [[example]]
 name = "selective_bench"
 required-features = ["convert-study", "block-stacker"]
+
+[[example]]
+name = "endless"
+required-features = ["endless-study"]

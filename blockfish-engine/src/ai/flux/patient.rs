@@ -625,6 +625,52 @@ impl Patient {
     }
 }
 
+/// A game in garbage without end, sixty rows from the end for ever, for the shipped players as they are. Offline: it deals the
+/// reveals itself and the player only gets the public view.
+#[cfg(feature = "endless-study")]
+pub struct Endless {
+    race: Race,
+    eye: Eye,
+    dice: u64,
+}
+#[cfg(feature = "endless-study")]
+impl Endless {
+    /// None unless the player uses the learned tables.
+    pub fn new(player: &crate::decision::Engine, seed: u64) -> Option<Self> {
+        let eye = Patient::new(player.pilot()?, 0, 165, 1, Duration::ZERO, false)?.seats.remove(0).eye;
+        let mut x = Self { race: Race { dice: seed, hole_dice: !seed, locks: 0, cap: 0, q: vec![], bag: 127, holes: vec![] }, eye, dice: seed ^ 0x5851f42d4c957f2d };
+        x.fresh();
+        Some(x)
+    }
+    fn fresh(&mut self) {
+        self.race = Race { locks: 0, cap: 0, q: vec![], bag: 127, holes: vec![], ..self.race };
+        self.race.garbage(9);
+        self.race.draw()
+    }
+    /// The board, Hold and dig that another player would make of the present board.
+    pub fn ask(&self, player: &mut crate::decision::Engine) -> Option<(u64, u8, bool)> {
+        player.decide(&self.race.observe(), None).ok()?;
+        let x = self.race.result(&self.eye.geom, player.pilot()?.ranked().first()?.0);
+        Some((x.cap, x.hand, x.dig))
+    }
+    /// One lock of the player: rows dug and rows won by luck. None, and an empty board, when the game is lost.
+    pub fn step(&mut self, player: &mut crate::decision::Engine) -> Option<[f64; 2]> {
+        let sound = player.decide(&self.race.observe(), None).is_ok();
+        let Some(mv) = player.pilot().and_then(|p| p.ranked().first()).filter(|_| sound).map(|x| x.0) else {
+            self.fresh();
+            return None;
+        };
+        let x = self.race.result(&self.eye.geom, mv);
+        let known = self.race.holes.len() - x.dig as usize;
+        self.race.lock(&x);
+        if self.race.cap >> 60 != 0 {
+            self.fresh();
+            return None;
+        }
+        Some([x.dig as u8 as f64, self.eye.luck(&self.race, known, &mut self.dice)])
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

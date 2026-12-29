@@ -389,6 +389,11 @@ impl Engine {
         self.patient = self.pilot.as_ref().and_then(|p| crate::ai::patient::Patient::new(p, line, target, threads, limit, early))
     }
 
+    #[cfg(feature = "endless-study")]
+    pub(crate) fn pilot(&self) -> Option<&Pilot> {
+        self.pilot.as_ref()
+    }
+
     /// Leaves games that are unlikely to be done in `target` locks once a new one is the better use of time, with `pps` locks a
     /// second and `every` seconds at least from one start to the next. Call it after `learn`, without which it does nothing.
     #[cfg(feature = "convert-study")]
