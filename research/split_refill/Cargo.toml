@@ -1,0 +1,32 @@
+[package]
+name = "split-refill"
+version = "0.1.0"
+edition = "2021"
+build = "../incremental_refill/build.rs"
+
+[workspace]
+
+[dependencies]
+block-stacker = { path = "../../block-stacker" }
+serde_json = "1.0"
+serde = {version="1.0", features=["derive"]}
+
+[[bin]]
+name = "reference"
+path = "../incremental_refill/src/main.rs"
+
+[[bin]]
+name = "restore"
+path = "../incremental_refill/src/bin/restore.rs"
+
+[[bin]]
+name = "verify"
+path = "../handoff/src/bin/verify.rs"
+
+[[bin]]
+name = "native"
+path = "../contact_transfer/src/bin/native.rs"
+
+[[bin]]
+name = "witness"
+path = "../third_handoff/src/witness.rs"
