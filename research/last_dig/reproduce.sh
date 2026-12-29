@@ -41,10 +41,13 @@ for f in flip.json checked.json report.json counts.csv; do cmp "$k/blind/$f" "$d
 run_node "$k/bridge.mjs" "$d/dev"
 run_node "$k/audit.mjs" bridge "$d/dev"
 python3 -B "$k/menu.py" "$d/dev"
-for f in bridge cross menu sensitivity; do cmp "$k/dev/$f.json" "$d/dev/$f.json"; done
+for f in bridge cross menu sensitivity kernel; do cmp "$k/dev/$f.json" "$d/dev/$f.json"; done
 python3 -B "$k/illustrate.py" "$d/dev" "$d"
 cmp "$k/signals.svg" "$d/signals.svg"
 run_node "$k/delay.mjs" "$d/blind"
 run_node "$k/delay.mjs" "$prior" "$d/dev"
 for f in blind dev; do cmp "$k/$f/delay.json" "$d/$f/delay.json"; done
+run_node "$k/delay.mjs" "$d/blind" --rounded
+run_node "$k/audit.mjs" rounded "$d/blind"
+for f in changes rounded; do cmp "$k/blind/$f.json" "$d/blind/$f.json"; done
 echo "Audit passed, new clocks at $d/blind/local.json"

@@ -10,7 +10,8 @@ import {types} from '../last_source/solver.mjs'
 import {count} from '../one_more_dig/matrix.mjs'
 import {prepare} from '../physical_sharing/reverse.mjs'
 import {signals} from './signals.mjs'
-const [dir,dest=dir]=process.argv.slice(2)
+const rounded=process.argv.includes('--rounded')
+const [dir,dest=dir]=process.argv.slice(2).filter(a=>a!=='--rounded')
 prepare()
 const load=f=>gunzipSync(readFileSync(dir+'/'+f+'.gz')).toString().trim().split('\n').map(JSON.parse)
 const data=dest===dir?load('values'):load('queries').map(({i,t,o,wide})=>{
@@ -19,7 +20,20 @@ const data=dest===dir?load('values'):load('queries').map(({i,t,o,wide})=>{
 })
 const sum=(m,k,v)=>m.set(k,(m.get(k)||0)+v)
 const max=(m,k,v)=>m.set(k,Math.max(m.get(k)||0,v))
-const size=a=>a.reduce((n,v)=>n+count[v],0)
+// For rounded holes, integer mass per word is (18-q_prev)*272^2.
+// Collapse the R and S factors separately. T stays a 10-bit mask.
+const q=h=>+h===0||+h===9?1:2
+const factor=h=>q(h)===1?16:34
+const prefix=id=>rounded?factor(id.at(-2))*factor(id.at(-1)):1
+const weight=h=>rounded?q(h):1
+const mass=mask=>rounded?2*count[mask]-count[mask&513]:count[mask]
+const size=(id,a)=>prefix(id)*a.reduce((n,v)=>n+mass(v),0)
+for(let prev=0;prev<10;prev++){
+  let n=0
+  for(let r=0;r<10;r++)if(r!==prev)for(let s=0;s<10;s++)if(s!==r)
+    n+=size(''+r+s,[1023^(1<<s)])
+  assert.equal(n,rounded?(18-q(prev))*272**2:729)
+}
 function append(m,k,masks){
   if(!m.has(k))m.set(k,masks.map(()=>0))
   const u=m.get(k)
@@ -27,6 +41,7 @@ function append(m,k,masks){
 }
 function scan({i,t,o,arms,wide,unit}){
   const rep=compile(o)
+  if(rounded)unit=unit/729*(18-q(o.h.at(-1)))*272**2
   const {state,through,last}=machine({})
   // Each R edge already specifies a legal route up to that dig.
   // Within one such choice we may use both signals for S once R is past.
@@ -47,11 +62,11 @@ function scan({i,t,o,arms,wide,unit}){
           const row=[...letters].map(x=>last(c,z,current,index(x))&~(1<<s))
           if(!row.some(Boolean))return
           const k=w+'/'+r+s
-          max(afterS,k,size(row))
+          max(afterS,k,size(k,row))
           append(partial,k,row)
           for(const [e,mask]of row.entries())if(mask)full.set(w+letters[e]+'/'+r+s,mask|(full.get(w+letters[e]+'/'+r+s)||0))
         })
-        for(const [k,row]of partial)max(afterR,k,size(row))
+        for(const [k,row]of partial)max(afterR,k,size(k,row))
       })
     }
     return {afterS,afterR,full}
@@ -74,8 +89,8 @@ function scan({i,t,o,arms,wide,unit}){
       if(k<0){
         for(const [id,v]of k===-2?z.afterS:z.afterR)add(id,v)
       }else for(const [id,v]of z.full){
-        if(holes<3)add(id,count[v])
-        else for(let h=0;h<10;h++)if(v>>h&1)add(id+h,1)
+        if(holes<3)add(id,prefix(id)*mass(v))
+        else for(let h=0;h<10;h++)if(v>>h&1)add(id+h,prefix(id)*weight(h))
       }
     }
     return m
@@ -89,11 +104,17 @@ function scan({i,t,o,arms,wide,unit}){
     const m=moves[c.move]=Array.from({length:9},(_,j)=>backup(c,rep.tree,j-2).get('/')||0)
     const union=new Map()
     pool(c,union)
-    upper[c.move]=size([...union.values()])
+    upper[c.move]=0
+    for(const [id,v]of union)upper[c.move]+=size(id,[v])
     assert(upper[c.move]>=m[8]&&upper[c.move]<=unit)
     assert(m.every((v,j)=>j===0||v>=m[j-1]))
-    assert.equal(m[0],arms[c.move][0])
-    assert.equal(m[8],arms[c.move][3])
+    if(!rounded){
+      assert.equal(m[0],arms[c.move][0])
+      assert.equal(m[8],arms[c.move][3])
+    }else{
+      assert.equal(m[8]>0,arms[c.move][3]>0)
+      assert(Number.isSafeInteger(unit))
+    }
   }
   const values=Array.from({length:9},(_,j)=>Math.max(...Object.values(moves).map(m=>m[j])))
   return {i,t,unit,g:o.g,wide,moves,upper,values}
@@ -125,4 +146,4 @@ function part(a){
 }
 const summary={positive:part(rows),gain:part(gain)}
 console.log(summary.positive.stages.map(z=>[z.label,z.below[0],z.forced[0],z.unsafe[0],z.certified_multi_T[0]]))
-writeFileSync(dest+'/delay.json',JSON.stringify({summary,rows})+'\n')
+writeFileSync(dest+(rounded?'/rounded.json':'/delay.json'),JSON.stringify({summary,rows})+'\n')

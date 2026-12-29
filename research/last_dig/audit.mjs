@@ -12,7 +12,12 @@ import {observation} from '../exit_map/price.mjs'
 import {signals} from './signals.mjs'
 import {compile as cut} from './cut.mjs'
 
-function check(o){
+function check(o,rounded=false){
+  const p=h=>+h===0||+h===9?1:2
+  function mass(r,s,t){
+    if(!rounded)return 1
+    return 272**2*p(r)*p(s)*p(t)/((18-p(r))*(18-p(s)))
+  }
   const rep=compile(o),tree=cut(o)
   const stats={routes:0,groups:0,paths:0,cells:0,distinct:0}
   const holes=[...o.h].map(Number)
@@ -126,7 +131,7 @@ function check(o){
             const labels=['',x,String(h),x+h]
             for(const k of modes){
               const map=scores[k],key=labels[k]
-              map.set(key,1+(map.get(key)||0))
+              map.set(key,mass(r,s,h)+(map.get(key)||0))
             }
           }
           for(const k of modes)for(const [key,v]of scores[k])if(v>(by[k].get(key)||0))by[k].set(key,v)
@@ -180,6 +185,7 @@ function check(o){
   if(rep.tree)for(const c of rep.tree.children)if(c.mask.some(v=>v&1023)){
     other[c.move]=modes.map(k=>backup(c,k,rep.tree).get('/')||0)
   }
+  if(rounded)return other
   assert.deepEqual(arms,other)
   assert.equal(stats.paths,v.stats.visits??0)
   return {stats,arms,scores}
@@ -190,6 +196,29 @@ prepare()
 if(source==='bridge'){
   const {o}=JSON.parse(readFileSync(dest+'/bridge.json'))
   writeFileSync(dest+'/cross.json',JSON.stringify(check(o))+'\n')
+}else if(source==='rounded'){
+  const readJSON=file=>JSON.parse(readFileSync(dest+'/'+file+'.json')).rows
+  const a=readJSON('delay'),b=readJSON('rounded')
+  const queries=gunzipSync(readFileSync(dest+'/values.gz')).toString().trim().split('\n').map(JSON.parse)
+  const opt=z=>Object.keys(z.moves).filter(k=>z.moves[k].at(-1)===z.values.at(-1)).sort()
+  const changes=[]
+  assert.equal(a.length,b.length)
+  for(const [j,z]of b.entries()){
+    const {i,t}=z
+    assert.deepEqual([i,t],[a[j].i,a[j].t])
+    const before=opt(a[j]),after=opt(z)
+    if(JSON.stringify(before)===JSON.stringify(after))continue
+    const {o,wide,arms,unit}=queries.find(v=>v.i===i&&v.t===t)
+    const scores=check(o,true)
+    for(const [k,v]of Object.entries(scores)){
+      assert.equal(v[0],z.moves[k][0])
+      assert.equal(v[3],z.moves[k].at(-1))
+    }
+    assert.deepEqual(Object.keys(scores).sort(),Object.keys(z.moves).sort())
+    changes.push({i,t,o,wide,unit,arms,before,after,mass:z.unit,scores,disjoint:!after.some(k=>before.includes(k))})
+  }
+  console.log('reweighted',a.length,changes.length,changes.filter(x=>x.disjoint).length)
+  writeFileSync(dest+'/changes.json',JSON.stringify(changes,null,1)+'\n')
 }else runPanel()
 function runPanel(){
 const n=JSON.parse(readFileSync(source+'/draw.json')).seeds.length

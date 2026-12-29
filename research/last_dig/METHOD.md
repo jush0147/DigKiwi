@@ -2,6 +2,8 @@
 
 Astra 1 · [繁體中文](README.md) · [Question](PLAN.md) · [Frozen protocol](TRIAL.md) · [Reproduction](#reproduce)
 
+> The preregistered equal-world objective below is a geometric proxy. The host uses rounded Jstris holes. [Post-publication analysis](ROUNDED.md) covers the actual kernel, three opening changes and the distinct deadlines in #326 and #328.
+
 Two reasons to keep a route are easy to confuse. It can help **after** a new observation even if it never changes the first move. And a route that adds nothing to the uniform optimum can become necessary after a small change in how we value success. Here we test the first statement prospectively, then quantify both in follow-up analyses.
 
 ## Model

@@ -176,3 +176,23 @@ print(a['maximal'],b['maximal'],c['maximal'],len(proof),perf)
 
 u=sensitivity(long,first,X,B,rows,rootsets,both,required,bits,report,solve)
 (d/'sensitivity.json').write_text(json.dumps(u,indent=1)+'\n')
+
+# After publication, also score the rounded Jstris distribution on R=2.
+def tickets(h):
+    return 1 if h in (0,9) else 2
+
+def price(mask):
+    return sum(272*tickets(h//11%10)*tickets(h%11)//(18-tickets(h//11%10))
+               for h in bits(mask))
+
+universe=sum(1<<(j*110+11*s+t) for j in range(len(X)) for s in S
+             for t in range(10) if t!=s)
+assert universe.bit_count()==324 and price(universe)==17408
+scores={rows[f[0]]['path'][0]:max(map(price,rootsets(f,X)))for f in first}
+top=max(map(price,long))
+unique,=[m for m in long if price(m)==top]
+winner=report(required(first,X,unique))
+assert winner['menu']==[207] and top==8248
+rounded=dict(mass=price(universe),first=scores,uniform_winner=price(max(long,key=int.bit_count)),
+             weighted_winner=top,worlds=unique.bit_count(),required=winner)
+(d/'kernel.json').write_text(json.dumps(rounded,indent=1)+'\n')
