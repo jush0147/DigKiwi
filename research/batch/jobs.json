@@ -1,86 +1,86 @@
 [
  {
-  "name": "tastes-b0",
-  "commit": "18c20720fe0fac5110feca05d36b7b42b313f5b1",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example tastes",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((0 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/tastes.tsv.gz\"; zcat \"$OUT/tastes.tsv.gz\" | cut -f1 | sort | uniq -c"
+  "name": "early-0",
+  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((0 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
  },
  {
-  "name": "tastes-b1",
-  "commit": "18c20720fe0fac5110feca05d36b7b42b313f5b1",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example tastes",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((4 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/tastes.tsv.gz\"; zcat \"$OUT/tastes.tsv.gz\" | cut -f1 | sort | uniq -c"
+  "name": "early-1",
+  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((4 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
  },
  {
-  "name": "tastes-b2",
-  "commit": "18c20720fe0fac5110feca05d36b7b42b313f5b1",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example tastes",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((8 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/tastes.tsv.gz\"; zcat \"$OUT/tastes.tsv.gz\" | cut -f1 | sort | uniq -c"
+  "name": "early-2",
+  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((8 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
  },
  {
-  "name": "tastes-b3",
-  "commit": "18c20720fe0fac5110feca05d36b7b42b313f5b1",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example tastes",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((12 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/tastes.tsv.gz\"; zcat \"$OUT/tastes.tsv.gz\" | cut -f1 | sort | uniq -c"
+  "name": "early-3",
+  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((12 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
  },
  {
-  "name": "tastes-b4",
-  "commit": "18c20720fe0fac5110feca05d36b7b42b313f5b1",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example tastes",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((16 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/tastes.tsv.gz\"; zcat \"$OUT/tastes.tsv.gz\" | cut -f1 | sort | uniq -c"
+  "name": "early-4",
+  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((16 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
  },
  {
-  "name": "tastes-b5",
-  "commit": "18c20720fe0fac5110feca05d36b7b42b313f5b1",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example tastes",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((20 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/tastes.tsv.gz\"; zcat \"$OUT/tastes.tsv.gz\" | cut -f1 | sort | uniq -c"
+  "name": "early-5",
+  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((20 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
  },
  {
-  "name": "tastes-b6",
-  "commit": "18c20720fe0fac5110feca05d36b7b42b313f5b1",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example tastes",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((24 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/tastes.tsv.gz\"; zcat \"$OUT/tastes.tsv.gz\" | cut -f1 | sort | uniq -c"
+  "name": "early-6",
+  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((24 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
  },
  {
-  "name": "tastes-b7",
-  "commit": "18c20720fe0fac5110feca05d36b7b42b313f5b1",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example tastes",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((28 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/tastes.tsv.gz\"; zcat \"$OUT/tastes.tsv.gz\" | cut -f1 | sort | uniq -c"
+  "name": "early-7",
+  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((28 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
  },
  {
-  "name": "tastes-b8",
-  "commit": "18c20720fe0fac5110feca05d36b7b42b313f5b1",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example tastes",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((32 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/tastes.tsv.gz\"; zcat \"$OUT/tastes.tsv.gz\" | cut -f1 | sort | uniq -c"
+  "name": "early-8",
+  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((32 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
  },
  {
-  "name": "tastes-b9",
-  "commit": "18c20720fe0fac5110feca05d36b7b42b313f5b1",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example tastes",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((36 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/tastes.tsv.gz\"; zcat \"$OUT/tastes.tsv.gz\" | cut -f1 | sort | uniq -c"
+  "name": "early-9",
+  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((36 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
  },
  {
-  "name": "tastes-b10",
-  "commit": "18c20720fe0fac5110feca05d36b7b42b313f5b1",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example tastes",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((40 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/tastes.tsv.gz\"; zcat \"$OUT/tastes.tsv.gz\" | cut -f1 | sort | uniq -c"
+  "name": "early-10",
+  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((40 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
  },
  {
-  "name": "tastes-b11",
-  "commit": "18c20720fe0fac5110feca05d36b7b42b313f5b1",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example tastes",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((44 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/tastes.tsv.gz\"; zcat \"$OUT/tastes.tsv.gz\" | cut -f1 | sort | uniq -c"
+  "name": "early-11",
+  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((44 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
  },
  {
-  "name": "tastes-b12",
-  "commit": "18c20720fe0fac5110feca05d36b7b42b313f5b1",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example tastes",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((48 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/tastes.tsv.gz\"; zcat \"$OUT/tastes.tsv.gz\" | cut -f1 | sort | uniq -c"
+  "name": "early-12",
+  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((48 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
  },
  {
-  "name": "tastes-b13",
-  "commit": "18c20720fe0fac5110feca05d36b7b42b313f5b1",
-  "build": "cargo build --locked --release -p blockfish --features exit-study --example tastes",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 9900 $BIN/tastes small.bin+dense.bin 48 60:12:25 150 15649720401243 $((52 + k)) 56 plain:0 tall:0.18 low:0.35 left:0.07 rough:0.3 smooth:0.4 buried:0.35 edges:0.17 middle:0.2 > one-$k.tsv 2> /dev/null; true) & done; wait; cat one-*.tsv | gzip -9 > \"$OUT/tastes.tsv.gz\"; zcat \"$OUT/tastes.tsv.gz\" | cut -f1 | sort | uniq -c"
+  "name": "early-13",
+  "commit": "87f57c64e1531477fe7bf953fa1895a4e0ea28fd",
+  "build": "cargo build --locked --release -p blockfish --features exit-study --example early",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((52 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > \"$OUT/early-$k.tsv.gz\"; done; cat err-*.txt | tail -20 > \"$OUT/err.txt\"; cat one-*.tsv | grep -c end"
  }
 ]
