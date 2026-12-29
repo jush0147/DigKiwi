@@ -1,0 +1,20 @@
+32 good and 64 blind games; the same count in both programs: 96
+Neon, as frozen, c0 8            keeps 18 of 32, a try 38.6 -> 12.7 s, hits an hour x1.71 [1.16, 2.33]; blind games left before ten seconds: 81%
+Neon, as frozen, c0 12           keeps 23 of 32, a try 38.6 -> 13.6 s, hits an hour x2.05 [1.53, 2.59]; blind games left before ten seconds: 75%
+Neon, as frozen, c0 20           keeps 24 of 32, a try 38.6 -> 14.3 s, hits an hour x2.03 [1.55, 2.55]; blind games left before ten seconds: 66%
+Neon, not before lock 32, c0 8   keeps 27 of 32, a try 38.6 -> 14.3 s, hits an hour x2.28 [1.83, 2.76]; blind games left before ten seconds: 0%
+Neon, not before lock 32, c0 12  keeps 29 of 32, a try 38.6 -> 14.7 s, hits an hour x2.38 [1.97, 2.84]; blind games left before ten seconds: 0%
+Neon, not before lock 32, c0 20  keeps 29 of 32, a try 38.6 -> 15.0 s, hits an hour x2.34 [1.94, 2.78]; blind games left before ten seconds: 0%
+Opus, registered                 keeps 25 of 32, a try 38.6 -> 13.4 s, hits an hour x2.26 [1.77, 2.79]; blind games left before ten seconds: 0%
+Opus, recalibrated               keeps 27 of 32, a try 38.6 -> 14.3 s, hits an hour x2.28 [1.83, 2.76]; blind games left before ten seconds: 0%
+Neon, as frozen, c0 8 / Opus, recalibrated: x0.75 [0.53, 0.97]
+Neon, not before lock 32, c0 12 / Opus, recalibrated: x1.04 [0.95, 1.20]
+expected minus real count at lock 32: Neon +0.09 sd 3.80, Opus +0.04 sd 3.75, together 0.99
+expected minus real count at lock 60: Neon +0.02 sd 3.32, Opus -0.05 sd 3.43, together 0.99
+expected minus real count at lock 90: Neon -0.11 sd 2.75, Opus -0.01 sd 2.78, together 0.98
+expected minus real count at lock 120: Neon -0.10 sd 2.34, Opus -0.19 sd 2.29, together 0.98
+whole games: 47.8 s a try, so leaving alone gives at most x4.78
+Bound 156: 28.9 s a try, so leaving alone gives at most x2.89 over it
+Bound 161: 32.1 s a try, so leaving alone gives at most x3.21 over it
+Bound 165: 35.3 s a try, so leaving alone gives at most x3.53 over it
+Bound 170: 38.6 s a try, so leaving alone gives at most x3.86 over it
