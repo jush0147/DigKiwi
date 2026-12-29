@@ -411,9 +411,11 @@ impl Pilot {
     pub(crate) fn set_narrow(&mut self, narrow: Option<(usize, usize)>) {
         self.narrow = narrow;
     }
-    /// Evaluates the learned value (rows of cost, lower is better) of a snapshot using net.bin.
+    /// Evaluates the full learned board cost (rows, lower is better):
+    /// predict + cap terms + leaf + net (matching kite.rs and patient.rs).
     pub(crate) fn eval_net_cost(&mut self, s: &Snapshot, ctx: GameContext) -> Option<f64> {
         let net = self.flux.net.as_ref()?;
+        let leaf = self.flux.leaf.as_ref()?;
         let g = ctx.garbage_rows? as usize;
         let b = FastBoard::from_basic_matrix(&s.matrix, g as u16);
         if b.rows as usize > g + 6 {
@@ -429,10 +431,14 @@ impl Pilot {
         }
         let hand = color_to_idx(s.hold?) as u8;
         let bag = ctx.next_bag_mask?;
+        let base = predict(cap, hand, &holes, &self.flux.weights)
+            + 50 * (cap >> 30).count_ones() as i32
+            + 5 * cap.count_ones() as i32
+            + leaf.value_milli(cap, hand, bag, &holes[..4], 1000);
         let boards = [(cap, hand, &holes[..4])];
-        let mut out = 0.0f32;
-        net.values(&mut self.work.room, &boards, bag, |_, v| out = v);
-        Some(out as f64)
+        let mut net_v = 0.0f32;
+        net.values(&mut self.work.room, &boards, bag, |_, v| net_v = v);
+        Some(base as f64 / 1000.0 + net_v as f64)
     }
     pub(crate) fn set_funnel(&mut self, on: bool) {
         self.funnel = on;
