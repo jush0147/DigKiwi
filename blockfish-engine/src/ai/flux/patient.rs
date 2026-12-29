@@ -3,7 +3,7 @@
 //! games is played: -ln(mean of exp(-tilt * rows)) / tilt, where the plain mean would be best for the average game.
 //! It reads what a player may see and nothing else. A game counts as promising while the count expected in the end is low enough.
 use super::{
-    kite::Pilot,
+    kite::{Pilot, Soft},
     leaf::Leaf,
     net::{Board, Net, Room},
     *,
@@ -52,6 +52,10 @@ const NEAR: (f64, Prior) = (1.35, [
     [0.8900, -0.0584, 0.8661, -0.0494, 0.8382, -0.0457, 0.0187, 0.0229, 0.0261, 0.0282, 0.0235, 0.3199, 0.4748, 0.0879],
     [1.0842, -0.1697, 1.0856, -0.1551, 1.0928, -0.1782, 0.0384, 0.0444, 0.0453, 0.0573, 0.0452, 0.3844, 0.5640, 0.1039],
 ]);
+
+/// The same two tilts for the choice that costs no time: see `kite::Soft`. From step twelve of study #212.
+const FREE_FAR: Soft = (1.67, [[0.2365, 0.0087, -0.5559, 0.6160], [0.6590, -0.0235, -0.6578, 0.7535], [0.6964, -0.0349, -0.7789, 0.8692]]);
+const FREE_NEAR: Soft = (1.35, [[0.2266, 0.0073, -0.5676, 0.6649], [0.6624, -0.0230, -0.7721, 0.8546], [0.6901, -0.0343, -0.8985, 0.9898]]);
 
 #[derive(Clone, Copy, Default)]
 struct Pos {
@@ -490,27 +494,34 @@ pub(crate) struct Patient {
     /// Thinks while the count expected in the end is at most this.
     line: f64,
     limit: Duration,
+    /// Until then, prefers what luck can still save by the futures of the player's own search.
+    early: bool,
 }
 impl Patient {
     /// None for a player without the learned scores. `target` is the count that would be a success.
-    pub fn new(player: &Pilot, line: u16, target: u16, threads: usize, limit: Duration) -> Option<Self> {
+    pub fn new(player: &Pilot, line: u16, target: u16, threads: usize, limit: Duration, early: bool) -> Option<Self> {
         let (leaf, net) = player.learned()?;
         let seat = || Seat { hand: Pilot::follower(leaf, net, (128, 44)), eye: Eye::new(leaf, net) };
         let prior = if target <= 160 { &FAR } else { &NEAR };
-        Some(Self { seats: (0..threads.max(1)).map(|_| seat()).collect(), prior, line: line as f64, limit })
+        Some(Self { seats: (0..threads.max(1)).map(|_| seat()).collect(), prior, line: line as f64, limit, early })
     }
-    /// A better first lock than the player's own, whose `ranked` locks these are.
-    pub fn other(&mut self, o: &Observation, ranked: &[(Move, f64)]) -> Option<Move> {
-        let start = Instant::now();
+    /// Whether the game is expected to end within the line. None where the player is left alone: near the end and on boards that cannot be read.
+    pub fn promising(&mut self, o: &Observation) -> Option<bool> {
         if o.remaining < UNTIL {
             return None;
         }
+        let cost = self.seats[0].eye.plan(&Race::read(o)?, 0.525, 32, 32).unwrap_or(LOST) as f64;
+        Some(o.locked as f64 + MORE[0] + MORE[1] * o.remaining as f64 + MORE[2] * cost <= self.line)
+    }
+    /// The rule by which the player's own search is to prefer what luck can still save in a game not `promising` enough for more time.
+    pub fn free(&self, promising: Option<bool>) -> Option<Soft> {
+        (self.early && promising == Some(false)).then_some(if self.prior.0 == FAR.0 { FREE_FAR } else { FREE_NEAR })
+    }
+    /// A better first lock in a promising game than the player's own, whose `ranked` locks these are.
+    pub fn other(&mut self, o: &Observation, ranked: &[(Move, f64)]) -> Option<Move> {
+        let start = Instant::now();
         let race = Race::read(o)?;
         let eye = &mut self.seats[0].eye;
-        let cost = eye.plan(&race, 0.525, 32, 32).unwrap_or(LOST) as f64;
-        if o.locked as f64 + MORE[0] + MORE[1] * o.remaining as f64 + MORE[2] * cost > self.line {
-            return None;
-        }
         let best = ranked.first()?.1;
         let mut tried: Vec<(Lock, f64)> = vec![];
         for &(m, v) in ranked.iter().take_while(|x| x.1 <= best + 1.) {
@@ -662,7 +673,7 @@ mod tests {
     fn threads_do_not_change_the_prices() {
         let (race, player) = (Race::read(&board()).unwrap(), player());
         let prices = |threads: usize| {
-            let mut p = Patient::new(&player, 177, 165, threads, Duration::MAX).unwrap();
+            let mut p = Patient::new(&player, 177, 165, threads, Duration::MAX, false).unwrap();
             let mut tried = vec![];
             let x = Pos { cap: race.cap, hand: race.q[0], ..Pos::default() };
             p.seats[0].eye.each(&x, race.q[1], race.holes[0], |x| tried.push((x, 0.)));
@@ -677,22 +688,25 @@ mod tests {
     #[test]
     fn hopeless_games_and_the_last_rows_are_left_to_the_player() {
         let (o, player) = (board(), player());
-        let ranked = {
-            let race = Race::read(&o).unwrap();
-            let eye = Patient::new(&player, 1, 165, 1, Duration::MAX).unwrap().seats.remove(0).eye;
-            let mut all = vec![];
-            let x = Pos { cap: race.cap, hand: race.q[0], ..Pos::default() };
-            eye.each(&x, race.q[1], race.holes[0], |x| all.push((x.mv, 0.)));
-            all
-        };
-        let other = |line, o: &Observation| Patient::new(&player, line, 165, 1, Duration::MAX).unwrap().other(o, &ranked);
-        assert!(other(100, &o).is_none());
-        assert!(other(u16::MAX, &Observation { remaining: UNTIL - 1, ..o.clone() }).is_none());
-        assert!(other(u16::MAX, &Observation { hold: None, ..o }).is_none());
+        let promising = |line, o: &Observation| Patient::new(&player, line, 165, 1, Duration::MAX, true).unwrap().promising(o);
+        assert_eq!(promising(100, &o), Some(false));
+        assert_eq!(promising(u16::MAX, &o), Some(true));
+        assert_eq!(promising(u16::MAX, &Observation { remaining: UNTIL - 1, ..o.clone() }), None);
+        assert_eq!(promising(u16::MAX, &Observation { hold: None, ..o }), None);
+    }
+    #[test]
+    fn early_luck_ends_where_the_long_thinking_starts() {
+        let player = player();
+        let free = |target, early, promising| Patient::new(&player, 177, target, 1, Duration::MAX, early).unwrap().free(promising).map(|x| x.0);
+        assert_eq!(free(165, true, Some(false)), Some(1.35));
+        assert_eq!(free(156, true, Some(false)), Some(1.67));
+        assert_eq!(free(165, false, Some(false)), None);
+        assert_eq!(free(165, true, Some(true)), None);
+        assert_eq!(free(165, true, None), None);
     }
     #[test]
     fn a_player_without_the_learned_scores_has_no_patience() {
-        assert!(Patient::new(&Pilot::study(Strategy::WideV2), 177, 165, 1, Duration::MAX).is_none());
+        assert!(Patient::new(&Pilot::study(Strategy::WideV2), 177, 165, 1, Duration::MAX, false).is_none());
     }
 }
 

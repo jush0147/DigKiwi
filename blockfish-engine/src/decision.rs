@@ -383,8 +383,10 @@ impl Engine {
     /// prefers what may still reach `target` over what is best on average (study #285). Call it after `learn`, without which it
     /// does nothing. Threads change the time only, unless the limit is reached.
     #[cfg(feature = "convert-study")]
-    pub fn patience(&mut self, line: u16, target: u16, threads: usize, limit: std::time::Duration) {
-        self.patient = self.pilot.as_ref().and_then(|p| crate::ai::patient::Patient::new(p, line, target, threads, limit))
+    /// With `early`, a game not yet expected to end so soon also prefers what luck can still save, by the futures of the search itself
+    /// and at no extra time (study #353).
+    pub fn patience(&mut self, line: u16, target: u16, threads: usize, limit: std::time::Duration, early: bool) {
+        self.patient = self.pilot.as_ref().and_then(|p| crate::ai::patient::Patient::new(p, line, target, threads, limit, early))
     }
 
     /// Leaves games that are unlikely to be done in `target` locks once a new one is the better use of time, with `pps` locks a
@@ -470,6 +472,12 @@ impl Engine {
             remaining_garbage: Some(obs.remaining),
             next_bag_mask: Some(mask),
         };
+        #[cfg(feature = "convert-study")]
+        let promising = self.patient.as_mut().and_then(|p| p.promising(obs));
+        #[cfg(feature = "convert-study")]
+        if let (Some(patient), Some(pilot)) = (&self.patient, &mut self.pilot) {
+            pilot.soft = patient.free(promising)
+        }
         let result = match &mut self.pilot {
             Some(pilot) => pilot
                 .decide(&mut self.ai, &s, ctx, obs.locked as usize)
@@ -483,7 +491,7 @@ impl Engine {
             return Ok(Decision::NoMove);
         };
         #[cfg(feature = "convert-study")]
-        if let (Some(patient), Some(pilot)) = (&mut self.patient, &self.pilot) {
+        if let (Some(true), Some(patient), Some(pilot)) = (promising, &mut self.patient, &self.pilot) {
             if let Some(other) = patient.other(obs, pilot.ranked()) {
                 let place = pilot.placement(other, obs.garbage_rows as usize);
                 if let Some(keys) = self.ai.inputs_for_place(&s.matrix, place) {

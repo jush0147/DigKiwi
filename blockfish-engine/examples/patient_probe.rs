@@ -1,4 +1,4 @@
-//! patient_probe LINE TARGET THREADS MS < boards.jsonl     The lock and the milliseconds for every board, as `row,column,rotation,piece ms`.
+//! patient_probe LINE TARGET THREADS MS [EARLY] < boards.jsonl     The lock and the milliseconds for every board, as `row,column,rotation,piece ms`.
 use blockfish::decision::{Decision, Engine, Observation, Strategy};
 use std::{io::BufRead, time::{Duration, Instant}};
 fn main() {
@@ -7,7 +7,7 @@ fn main() {
     e.sample(4, a[2] as usize);
     e.learn();
     if a[0] > 0 {
-        e.patience(a[0] as u16, a[1] as u16, a[2] as usize, Duration::from_millis(a[3]))
+        e.patience(a[0] as u16, a[1] as u16, a[2] as usize, Duration::from_millis(a[3]), a.get(4) == Some(&1))
     }
     for line in std::io::stdin().lock().lines() {
         let o: Observation = serde_json::from_str(&line.unwrap()).unwrap();

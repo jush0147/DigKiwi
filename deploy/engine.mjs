@@ -11,8 +11,8 @@ export const defaultStrategy = 'wide_v2_48_net'
 export const strategies = [defaultStrategy, 'wide_v2_48_trial', 'wide_v2_48_luck', 'wide_v2_48', 'wide_v2', 'convert', 'flux', 'kite', 'tilt', 'wide', 'pivot', 'bc4']
 // V2 Wide with four times as many sampled futures, and the same with the learned board score of
 // study #113 on top. Threads change the time, never a move.
-// Two are left for the browser and the console. The lucky player of study #285 is the same one until a
-// game is expected to end within 177 pieces. Then it tries its best locks out, for up to 2.5 s each.
+// Two are left for the browser and the console. The lucky player bets on luck by its own futures, at no extra time (study
+// #353), until a game is expected to end within 177 pieces. Then it tries its best locks out, for up to 2.5 s each (#285).
 const threads = Math.min(8, Math.max(1, availableParallelism() - 2))
 export const player = (strategy) =>
   strategy.startsWith('wide_v2_48')
@@ -20,7 +20,7 @@ export const player = (strategy) =>
         '--strategy', 'wide_v2', '--samples', '4', '--threads', String(threads),
         ...(strategy === 'wide_v2_48' ? [] : ['--leaf']),
         ...(strategy === 'wide_v2_48_trial' ? ['--trial-wide'] : []),
-        ...(strategy === 'wide_v2_48_luck' ? ['--patience', '177:2500'] : []),
+        ...(strategy === 'wide_v2_48_luck' ? ['--patience', '177:2500', '--early'] : []),
       ]
     : ['--strategy', strategy]
 const piece = (v) => typeof v === 'string' && /^[IJLOSTZ]$/.test(v)
