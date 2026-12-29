@@ -1,170 +1,170 @@
 [
  {
-  "name": "whole-0",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 0 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-0",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 0 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-1",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 1 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-1",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 1 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-2",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 2 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-2",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 2 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-3",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 3 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-3",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 3 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-4",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 4 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-4",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 4 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-5",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 5 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-5",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 5 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-6",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 6 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-6",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 6 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-7",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 7 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-7",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 7 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-8",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 8 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-8",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 8 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-9",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 9 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-9",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 9 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-10",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 10 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-10",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 10 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-11",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 11 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-11",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 11 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-12",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 12 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-12",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 12 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-13",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 13 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-13",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 13 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-14",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 14 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-14",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 14 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-15",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 15 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-15",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 15 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-16",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 16 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-16",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 16 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-17",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 17 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-17",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 17 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-18",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 18 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-18",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 18 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-19",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 19 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-19",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 19 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-20",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 20 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-20",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 20 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-21",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 21 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-21",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 21 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-22",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 22 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-22",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 22 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-23",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 23 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-23",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 23 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-24",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 24 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-24",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 24 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-25",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 25 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-25",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 25 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-26",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 26 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-26",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 26 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  },
  {
-  "name": "whole-27",
-  "commit": "6fdf8b5d75c00f93a0e64db6c1107da32bba22dd",
-  "build": "cargo build --locked --release -p blockfish --features \"exit-study split-study\" --example tail",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > \"$OUT/nets.txt\"; python3 -c \"import hashlib; [print(int(hashlib.sha256(f'159619655074911 whole 27 {k}'.encode()).hexdigest()[:15], 16)) for k in range(6)]\" > \"$OUT/seeds.txt\"; FREE=4 UNTIL=90 JUDGE=32:32 timeout 9900 $BIN/tail small.bin+dense.bin -8.370,1.8660,1.363,0.7540,0.5299 165 64:999:64 4 plain early:1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898:177:78 < \"$OUT/seeds.txt\" > \"$OUT/tail.csv\" 2> \"$OUT/err.txt\" || true; cat \"$OUT/tail.csv\""
+  "name": "endless-27",
+  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 27 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
  }
 ]
