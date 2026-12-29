@@ -1,0 +1,36 @@
+1627 traces; missing 0, other result than stored 158; hits: same
+target 165, expected count: keeps 3 of 3 (100%), a try 34.9 -> 11.6 s; hits an hour x3.00 [2.93, 3.06]
+target 165, rows only, #95 again: keeps 3 of 3 (100%), a try 34.9 -> 12.5 s; hits an hour x2.78 [2.72, 2.85]
+target 167, expected count: keeps 5 of 6 (83%), a try 36.2 -> 12.2 s; hits an hour x2.47 [1.47, 3.01]
+target 167, rows only, #95 again: keeps 5 of 6 (83%), a try 36.2 -> 12.6 s; hits an hour x2.40 [1.43, 2.93]
+target 170, expected count: keeps 41 of 58 (71%), a try 38.5 -> 13.5 s; hits an hour x2.02 [1.67, 2.36]
+target 170, rows only, #95 again: keeps 38 of 58 (66%), a try 38.5 -> 13.0 s; hits an hour x1.95 [1.57, 2.31]
+target 172, expected count: keeps 102 of 149 (68%), a try 40.0 -> 14.5 s; hits an hour x1.88 [1.67, 2.10]   MAIN A: pass
+target 172, rows only, #95 again: keeps 87 of 149 (58%), a try 40.0 -> 13.5 s; hits an hour x1.73 [1.49, 1.96]
+target 175, expected count: keeps 430 of 663 (65%), a try 41.6 -> 17.1 s; hits an hour x1.58 [1.47, 1.69]
+target 175, rows only, #95 again: keeps 335 of 663 (51%), a try 41.6 -> 15.5 s; hits an hour x1.36 [1.25, 1.48]
+expected count minus the real one in the ordinary games: +0.50 pieces
+1627 traces; missing 0, other result than stored 158; hits: new
+target 165, expected count: keeps 1 of 1 (100%), a try 34.9 -> 11.6 s; hits an hour x3.00 [2.93, 3.06]
+target 165, rows only, #95 again: keeps 1 of 1 (100%), a try 34.9 -> 12.5 s; hits an hour x2.78 [2.72, 2.85]
+target 167, expected count: keeps 2 of 3 (67%), a try 36.2 -> 12.2 s; hits an hour x1.97 [0.00, 3.01]
+target 167, rows only, #95 again: keeps 2 of 3 (67%), a try 36.2 -> 12.6 s; hits an hour x1.92 [0.00, 2.93]
+target 170, expected count: keeps 36 of 52 (69%), a try 38.5 -> 13.5 s; hits an hour x1.98 [1.59, 2.34]
+target 170, rows only, #95 again: keeps 33 of 52 (63%), a try 38.5 -> 13.0 s; hits an hour x1.89 [1.48, 2.27]
+target 172, expected count: keeps 84 of 123 (68%), a try 40.0 -> 14.5 s; hits an hour x1.88 [1.64, 2.12]   MAIN A: pass
+target 172, rows only, #95 again: keeps 72 of 123 (59%), a try 40.0 -> 13.5 s; hits an hour x1.73 [1.47, 1.99]
+target 175, expected count: keeps 340 of 529 (64%), a try 41.6 -> 17.1 s; hits an hour x1.57 [1.45, 1.69]
+target 175, rows only, #95 again: keeps 264 of 529 (50%), a try 41.6 -> 15.5 s; hits an hour x1.34 [1.22, 1.47]
+expected count minus the real one in the ordinary games: +0.50 pieces
+1627 traces; missing 0, other result than stored 158; hits: traced
+target 165, expected count: keeps 3 of 3 (100%), a try 34.9 -> 11.6 s; hits an hour x3.00 [2.93, 3.06]
+target 165, rows only, #95 again: keeps 3 of 3 (100%), a try 34.9 -> 12.5 s; hits an hour x2.78 [2.72, 2.85]
+target 167, expected count: keeps 5 of 6 (83%), a try 36.2 -> 12.2 s; hits an hour x2.47 [1.47, 3.02]
+target 167, rows only, #95 again: keeps 5 of 6 (83%), a try 36.2 -> 12.6 s; hits an hour x2.40 [1.43, 2.93]
+target 170, expected count: keeps 41 of 58 (71%), a try 38.5 -> 13.5 s; hits an hour x2.02 [1.68, 2.35]
+target 170, rows only, #95 again: keeps 38 of 58 (66%), a try 38.5 -> 13.0 s; hits an hour x1.95 [1.58, 2.31]
+target 172, expected count: keeps 104 of 152 (68%), a try 40.0 -> 14.5 s; hits an hour x1.88 [1.67, 2.09]   MAIN A: pass
+target 172, rows only, #95 again: keeps 88 of 152 (58%), a try 40.0 -> 13.5 s; hits an hour x1.71 [1.47, 1.94]
+target 175, expected count: keeps 440 of 677 (65%), a try 41.6 -> 17.1 s; hits an hour x1.58 [1.48, 1.70]
+target 175, rows only, #95 again: keeps 344 of 677 (51%), a try 41.6 -> 15.5 s; hits an hour x1.37 [1.25, 1.49]
+expected count minus the real one in the ordinary games: +0.50 pieces

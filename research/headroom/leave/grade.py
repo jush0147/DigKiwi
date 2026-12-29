@@ -18,7 +18,7 @@ def rows(s, t):
 secs = lambda q: np.maximum(FLOOR, START + np.asarray(q) / PPS); r = np.random.default_rng(1)
 good = [(s, G[s][0]) for s in G if G[s][0] <= 175] if MODE == 'traced' else [(s, int(n)) for s, n in listed['good'] if s in G and s not in wrong and (MODE == 'same' or s not in proof)]; some = [(s, int(n)) for s, n in listed['some'] if s in G]; I = r.integers(0, len(some), (TIMES, len(some)))
 def time(t, how):
-    p = np.array([np.interp(t, AT, proof[s]) for s, _ in some]); p = np.minimum(p, [min(n, t) for _, n in some])     # the stored game; return secs(p), secs(np.minimum(p, [how(s, t) for s, _ in some]))
+    p = np.array([np.interp(t, AT, proof[s]) for s, _ in some]); p = np.minimum(p, [min(n, t) for _, n in some]); return secs(p), secs(np.minimum(p, [how(s, t) for s, _ in some]))
 ci = lambda v: '[%.2f, %.2f]' % tuple(np.percentile(v, [2.5, 97.5]))
 for t in (165, 167, 170, 172, 175):
     hit = [s for s, n in good if n <= t]; K = r.integers(0, len(hit), (TIMES, len(hit)))
