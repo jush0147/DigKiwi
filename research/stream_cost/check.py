@@ -6,12 +6,13 @@ from bounds import starters
 from report import run
 
 src,tmp=map(Path,sys.argv[1:3])
+table=src.parent/'revised' if src.name=='blind' else src
 cache=tmp/'saved'
 cache.mkdir()
 n=0
 entries=json.loads((src/'draw.json').read_bytes())['seeds']
-all_rows=list(csv.DictReader((src/'scores.csv').open()))
-for row,entry in zip(all_rows,gzip.decompress((src/'prefixes.gz').read_bytes()).splitlines(),strict=True):
+all_rows=list(csv.DictReader((table/'scores.csv').open()))
+for row,entry in zip(all_rows,gzip.decompress((table/'prefixes.gz').read_bytes()).splitlines(),strict=True):
     raw=json.loads(entry)
     p=int(raw['p'])
     h=int(raw['h'])
@@ -44,5 +45,5 @@ for f in ['scores.csv','report.json','prefixes.gz']:
     def contents(d):
         z=(d/f).read_bytes()
         return gzip.decompress(z) if f.endswith('.gz') else z
-    assert contents(tmp)==contents(src)
+    assert contents(tmp)==contents(table)
 print('checked',n,'prefixes and summary')

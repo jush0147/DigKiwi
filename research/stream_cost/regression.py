@@ -2,7 +2,7 @@
 from oracle import forms,slots,erase,subprocess,sys,json
 h='328257563'
 q='LTJSZIOLTSOJI'
-def feasible(target,limit):
+def feasible(target,limit,h=h,q=q):
     states={(0,q[0],(),0,0):[]}
     for t,c in enumerate(q[1:limit+1],1):
         out={}
