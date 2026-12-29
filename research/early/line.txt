@@ -1,0 +1,4 @@
+0-167: 6 games, first at the line at lock 61 (quartiles 46, 75), 64 rows left; locks above the line with 18 rows or more left: 64
+168-170: 52 games, first at the line at lock 64 (quartiles 49, 92), 62 rows left; locks above the line with 18 rows or more left: 73
+171-172: 94 games, first at the line at lock 86 (quartiles 63, 102), 50 rows left; locks above the line with 18 rows or more left: 93
+173-175: 525 games, first at the line at lock 109 (quartiles 82, 133), 38 rows left; locks above the line with 18 rows or more left: 115

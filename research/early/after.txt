@@ -1,0 +1,4 @@
+all +0.285%, better than nothing in 56% of the walks, median walk +0.116%
+jobs 0-6 +0.323%, jobs 7-13 +0.251%
+without the best 8, 40 walks: +0.242%, +0.133%; without the worst 8, 40: +0.319%, +0.404%
+2270 changed locks: +0.031 and +0.031 rows by even and odd futures, correlation 0.38; better by all futures in 54%

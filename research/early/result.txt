@@ -1,0 +1,11 @@
+806 whole walks, 48360 locks; 56 cut off by the clock
+T 1.35, locks  1-60: another lock on 4.7% (2270); saves in lucky games +0.285% [+0.209, +0.362], on average -0.187% [-0.251, -0.123]
+    over 60 locks x1.13 [1.09, 1.17], with .78 of the log x1.10; the average game longer by 0.11 pieces
+T 1.35, locks  1-12: another lock on 5.3% (510); saves in lucky games +0.367% [+0.185, +0.549], on average -0.170% [-0.320, -0.022]
+T 1.35, locks 13-36: another lock on 4.5% (880); saves in lucky games +0.244% [+0.132, +0.358], on average -0.211% [-0.318, -0.107]
+T 1.35, locks 37-60: another lock on 4.5% (880); saves in lucky games +0.285% [+0.163, +0.406], on average -0.171% [-0.272, -0.074]
+T 1.67, locks  1-60: another lock on 5.1% (2462); saves in lucky games +0.348% [+0.262, +0.435], on average -0.276% [-0.343, -0.210]
+    over 41 locks x1.14 [1.10, 1.17], with .78 of the log x1.10; the average game longer by 0.11 pieces
+T 1.67, locks  1-12: another lock on 5.7% (549); saves in lucky games +0.450% [+0.250, +0.652], on average -0.248% [-0.405, -0.092]
+T 1.67, locks 13-36: another lock on 5.0% (958); saves in lucky games +0.308% [+0.186, +0.434], on average -0.302% [-0.415, -0.194]
+T 1.67, locks 37-60: another lock on 4.9% (955); saves in lucky games +0.336% [+0.197, +0.475], on average -0.263% [-0.370, -0.161]
