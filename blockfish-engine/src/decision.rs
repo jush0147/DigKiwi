@@ -414,6 +414,11 @@ impl Engine {
         self.pilot.as_ref().and_then(|p| p.last_top2())
     }
 
+    /// Rows lost by the best plan of an imagined future on average, at the last decision, if there were any to imagine.
+    pub fn outlook(&self) -> Option<f64> {
+        self.pilot.as_ref().and_then(|p| p.outlook())
+    }
+
     pub fn eval_rollout_pair(
         &mut self,
         ctx: &crate::ai::kite::selective::Top2Context,
@@ -451,11 +456,6 @@ impl Engine {
                 return Ok(Decision::Stop { upper, combo });
             }
         }
-        #[cfg(feature = "convert-study")]
-        if let Some((expected, most)) = self.leave.as_mut().and_then(|x| x.over(obs)) {
-            let (expected, most) = ((expected * 100.).ceil() as u16, (most * 100.).round() as u16);
-            return Ok(Decision::Leave { expected, most });
-        }
         let s = obs.snapshot()?;
         let ctx = GameContext {
             garbage_rows: Some(obs.garbage_rows),
@@ -474,6 +474,13 @@ impl Engine {
         let Some((mut m, mut inputs)) = result else {
             return Ok(Decision::NoMove);
         };
+        #[cfg(feature = "convert-study")]
+        if let (Some(leave), Some(pilot)) = (&self.leave, &self.pilot) {
+            if let Some((expected, most)) = leave.over(obs, pilot.outlook()) {
+                let (expected, most) = ((expected * 100.).ceil() as u16, (most * 100.).round() as u16);
+                return Ok(Decision::Leave { expected, most });
+            }
+        }
         #[cfg(feature = "convert-study")]
         if let (Some(patient), Some(pilot)) = (&mut self.patient, &self.pilot) {
             if let Some(other) = patient.other(obs, pilot.ranked()) {

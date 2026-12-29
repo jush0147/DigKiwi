@@ -651,11 +651,17 @@ mod tests {
             // Until a new game may start, going on costs nothing.
             assert!(most[8] > 200.)
         }
-        let mut leave = Leave::new(&player(), 165, 4., 10.).unwrap();
-        let (expected, most) = leave.over(&Observation { locked: 80, ..board() }).unwrap();
-        assert!(expected > most && most > 178. && expected < 200.);
-        assert_eq!(leave.over(&Observation { locked: 45, ..board() }), None);
-        assert_eq!(leave.over(&Observation { locked: 165, ..board() }), None);
+        let leave = Leave::new(&player(), 165, 4., 10.).unwrap();
+        for outlook in [Some(0.), None] {
+            let (expected, most) = leave.over(&Observation { locked: 80, ..board() }, outlook).unwrap();
+            assert!(expected > most && most > 178. && expected < 200.);
+            assert_eq!(leave.over(&Observation { locked: 45, ..board() }, outlook), None);
+            assert_eq!(leave.over(&Observation { locked: 165, ..board() }, outlook), None);
+        }
+        // Futures that lose more rows make a longer game, except in the last rows.
+        let at = |remaining, locked, outlook| leave.over(&Observation { remaining, locked, ..board() }, Some(outlook)).map(|x| x.0);
+        assert!((at(60, 80, 1.).unwrap() - at(60, 80, 0.).unwrap() - Leave::MORE[2]).abs() < 1e-9);
+        assert_eq!(at(14, 155, 1.), at(14, 155, 0.));
     }
     #[test]
     fn threads_do_not_change_the_prices() {
@@ -695,31 +701,38 @@ mod tests {
     }
 }
 
-/// When it no longer pays to go on with a game that is unlikely to make its target, from the study in research/headroom/leave.
+/// When it no longer pays to go on with a game that is unlikely to make its target: study #322 of Neon and research/headroom/leave.
 /// The count expected in the end is taken as a walk without drift: its variance falls with the rows left. A game is left once the
 /// time it still needs would bring more hits in new games. Unlike Bound this gives up some games that would have made it.
 pub(crate) struct Leave {
-    eye: Eye,
     most: Vec<f64>,
 }
 impl Leave {
-    /// Expected locks to the end, as `MORE`, and what they miss: a variance, and so much more a row. From 1,000 ordinary games.
-    const MORE: [f64; 3] = [-8.126, 1.8588, 1.286];
+    /// Expected locks to the end by Neon's fit: some, more a row left, and more a row that the imagined futures lose. Then the same
+    /// without the futures, and that for the last rows, where they are of another length.
+    const MORE: [f64; 3] = [-0.3141, 1.8575, 1.8768];
+    const PLAIN: [f64; 2] = [-1.6857, 1.8563];
+    const LAST: [f64; 2] = [-1.2752, 1.8266];
+    const LAST_ROWS: u16 = 14;
+    /// What these miss: a variance, and so much more a row. From 1,000 ordinary games.
     const MISS: [f64; 2] = [0.655, 0.2073];
     /// The count expected before the first lock, and the seconds from a restart to the first lock.
     const MEAN: f64 = 183.1;
     const START: f64 = 2.;
     /// None for a player without the learned scores. `pps` locks a second, and a new game at most every `every` seconds.
     pub fn new(player: &Pilot, target: u16, pps: f64, every: f64) -> Option<Self> {
-        let (leaf, net) = player.learned()?;
-        Some(Self { eye: Eye::new(leaf, net), most: Self::most(target, pps, every) })
+        player.learned()?;
+        Some(Self { most: Self::most(target, pps, every) })
     }
-    /// The count expected in the end and the most it may be at this lock, if it is more.
-    pub fn over(&mut self, o: &Observation) -> Option<(f64, f64)> {
+    /// The count expected in the end and the most it may be at this lock, if it is more. `outlook` is the player's own at this board.
+    pub fn over(&self, o: &Observation, outlook: Option<f64>) -> Option<(f64, f64)> {
         let most = *self.most.get(o.locked as usize)?;
-        let cost = self.eye.plan(&Race::read(o)?, 0.525, 32, 32).unwrap_or(LOST) as f64;
-        let more = Self::MORE;
-        let expected = o.locked as f64 + more[0] + more[1] * o.remaining as f64 + more[2] * cost;
+        let more = match outlook {
+            _ if o.remaining <= Self::LAST_ROWS => [Self::LAST[0], Self::LAST[1], 0.],
+            Some(_) => Self::MORE,
+            None => [Self::PLAIN[0], Self::PLAIN[1], 0.],
+        };
+        let expected = o.locked as f64 + more[0] + more[1] * o.remaining as f64 + more[2] * outlook.unwrap_or(0.);
         (expected > most).then_some((expected, most))
     }
     /// For every lock, the highest expected count at which going on is worth its time. The hits an hour of the best such rule
