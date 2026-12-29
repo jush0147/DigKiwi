@@ -10,6 +10,8 @@ pub struct Options {
     pub leaf: bool,
     /// Narrow the search with depth and try the two best locks out where they are close, as measured in #284.
     pub trial: bool,
+    /// The same trials without narrowing the search.
+    pub trial_wide: bool,
     /// Think longer while the count expected in the end is at most the first number, for about so many milliseconds a lock.
     pub patience: Option<(u16, u64)>,
     /// Leave games unlikely to make the bound's target, given locks a second and the least seconds from one start to the next.
@@ -29,6 +31,7 @@ impl Default for Options {
             threads: 1,
             leaf: false,
             trial: false,
+            trial_wide: false,
             patience: None,
             leave: None,
             bound: None,
@@ -51,7 +54,7 @@ pub fn engine(opt: &Options) -> std::io::Result<Engine> {
         engine.aim(bound.target)
     }
     engine.set_funnel(opt.trial);
-    engine.set_selective_v2(opt.trial);
+    engine.set_selective_v2(opt.trial || opt.trial_wide);
     #[cfg(feature = "convert-study")]
     if let Some((line, ms)) = opt.patience {
         let target = opt.bound.map_or(165, |b| b.target);
@@ -85,6 +88,7 @@ impl Options {
                 }
                 "--leaf" => opt.leaf = true,
                 "--trial" => opt.trial = true,
+                "--trial-wide" => opt.trial_wide = true,
                 "--patience" => {
                     opt.patience = args
                         .next()
@@ -145,7 +149,7 @@ impl Options {
                     } else {
                         ""
                     };
-                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--leaf] [--trial | --patience PIECES:MILLISECONDS] [--leave PPS:SECONDS]", usage, extra);
+                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--leaf] [--trial | --trial-wide | --patience PIECES:MILLISECONDS] [--leave PPS:SECONDS]", usage, extra);
                     std::process::exit(0);
                 }
                 _ => return Err("unknown option, see --help"),
@@ -162,7 +166,7 @@ impl Options {
                 return Err("leave needs a bound of 150 to 180");
             }
         }
-        if opt.trial && !(opt.leaf && opt.patience.is_none()) {
+        if (opt.trial || opt.trial_wide) && !(opt.leaf && opt.patience.is_none() && !(opt.trial && opt.trial_wide)) {
             return Err("trial needs --leaf and goes without patience");
         }
         Ok(opt)
