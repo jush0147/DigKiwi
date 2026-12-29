@@ -1,0 +1,30 @@
+663 good 1000 ordinary; ordinary mean 182.99
+error of the count, ordinary games: lock, mean, sd, sd by the model, correlation with the final count
+0 0.37 4.8 4.62 0.19
+4 0.22 4.74 4.57 0.24
+8 0.23 4.7 4.52 0.28
+12 0.23 4.65 4.47 0.31
+16 0.21 4.62 4.42 0.33
+20 0.21 4.57 4.37 0.36
+24 0.17 4.48 4.32 0.4
+32 0.16 4.39 4.22 0.44
+48 0.11 4.21 4.0 0.51
+64 0.04 3.91 3.77 0.6
+start 2, target 170 (58 real hits), floor 10: keeps 78%, 14.9 s a try, x1.00 [1.00, 1.00]
+start 2, target 170 (58 real hits), floor 5: keeps 69%, 10.1 s a try, x1.31 [1.16, 1.44]
+start 2, target 170 (58 real hits), floor 0: keeps 48%, 7.2 s a try, x1.28 [0.98, 1.58]
+start 2, target 172 (149 real hits), floor 10: keeps 81%, 16.3 s a try, x1.00 [1.00, 1.00]
+start 2, target 172 (149 real hits), floor 5: keeps 66%, 11.2 s a try, x1.20 [1.08, 1.30]
+start 2, target 172 (149 real hits), floor 0: keeps 50%, 8.3 s a try, x1.23 [1.05, 1.41]
+start 2, target 175 (663 real hits), floor 10: keeps 77%, 19.2 s a try, x1.00 [1.00, 1.00]
+start 2, target 175 (663 real hits), floor 5: keeps 62%, 13.7 s a try, x1.12 [1.06, 1.19]
+start 2, target 175 (663 real hits), floor 0: keeps 48%, 10.0 s a try, x1.20 [1.09, 1.31]
+start 3, target 170 (58 real hits), floor 10: keeps 78%, 15.1 s a try, x1.00 [1.00, 1.00]
+start 3, target 170 (58 real hits), floor 5: keeps 67%, 10.6 s a try, x1.24 [1.09, 1.38]
+start 3, target 170 (58 real hits), floor 0: keeps 59%, 9.2 s a try, x1.24 [1.02, 1.45]
+start 3, target 172 (149 real hits), floor 10: keeps 79%, 16.6 s a try, x1.00 [1.00, 1.00]
+start 3, target 172 (149 real hits), floor 5: keeps 67%, 12.0 s a try, x1.18 [1.09, 1.28]
+start 3, target 172 (149 real hits), floor 0: keeps 58%, 10.4 s a try, x1.17 [1.04, 1.31]
+start 3, target 175 (663 real hits), floor 10: keeps 76%, 19.6 s a try, x1.00 [1.00, 1.00]
+start 3, target 175 (663 real hits), floor 5: keeps 61%, 14.4 s a try, x1.10 [1.04, 1.16]
+start 3, target 175 (663 real hits), floor 0: keeps 54%, 12.4 s a try, x1.13 [1.05, 1.21]
