@@ -140,7 +140,7 @@ fn start(seed: u64) -> Stacker {
     Stacker::new(Rc::new(Ruleset::jstris_180()), Config::jstris_100l(Some(seed)))
 }
 /// One more lock. The chance of a finish now, if there is one. `w` is zero when the copy is out.
-fn advance(x: &mut Copy, seat: &mut Seat, net: &Net, fit: &Fit, target: u16, seed: u64, boxed: &AtomicUsize, leave: &[f64]) -> Option<f64> {
+fn advance(x: &mut Copy, seat: &mut Seat, net: &Net, fit: &Fit, target: u16, seed: u64, boxed: &AtomicUsize, leave: &(Vec<f64>, Option<Vec<f64>>)) -> Option<f64> {
     let mut rng = Rng(seed);
     let mut held = x.st.lock().unwrap();
     let o = observe(&held.0, x.dug, x.n);
@@ -224,7 +224,8 @@ fn advance(x: &mut Copy, seat: &mut Seat, net: &Net, fit: &Fit, target: u16, see
     x.w *= mean / x.hope;
     x.hope = hope[i];
     x.guess = x.n as f64 + fit.more(rows, all[i].2);
-    x.left |= leave.get(x.n as usize).map_or(false, |&c| x.guess > c);
+    let guess = leave.1.as_ref().map_or(x.guess, |f| x.n as f64 + f[0] + f[1] * rows as f64 + f[2] * all[i].2 as f64);
+    x.left |= leave.0.get(x.n as usize).map_or(false, |&c| guess > c);
     x.dug = dug;
     held.0 = st;
     None
@@ -255,7 +256,8 @@ fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let quick = Quick::new(&a[0]).expect("not the shipped networks");
     let net = Arc::new(Net::open(&a[0]).hurry(&quick));
-    let leave: Vec<f64> = std::env::var("LEAVE").map_or(vec![], |x| x.split(',').map(|x| x.parse().unwrap()).collect());
+    let list = |name: &str| std::env::var(name).ok().map(|x| x.split(',').map(|x| x.parse().unwrap()).collect::<Vec<f64>>());
+    let leave = (list("LEAVE").unwrap_or_default(), list("LEAVE_FIT"));
     for line in std::io::stdin().lock().lines() {
         let seed: u64 = line.unwrap().trim().parse().unwrap();
         if a[1] == "trace" {
@@ -372,7 +374,7 @@ fn main() {
             let (spec, times) = spec.split_once('*').map_or((&spec[..], 1), |x| (x.0, x.1.parse().unwrap()));
             let mut pop = redraw(&pop, keep * times, &mut Rng(from));
             let (_, mass, roots, [resampled, boxed], time, changed, locks, noise) = play(spec, &mut pop, &|_| false, 0x13198a2e03707344 ^ (j as u64) << 40);
-            for (mass, more) in mass.iter().zip(["", "+leave"]).take(if leave.is_empty() { 1 } else { 2 }) {
+            for (mass, more) in mass.iter().zip(["", "+leave"]).take(if leave.0.is_empty() { 1 } else { 2 }) {
                 let mut sum = 0.;
                 let tail: Vec<f64> = mass.iter().map(|x| { sum += w * x; sum }).collect();
                 println!("{seed},{}{more},{alive},{:.1},{resampled},{boxed},{time:.0},{:.2},{changed},{locks},{noise:.2},{}", spec.replace(',', " "), effective(&roots), time * threads as f64 / locks as f64, tail[target as usize - 12..].iter().map(|x| format!("{x:.4e}")).collect::<Vec<_>>().join(","))

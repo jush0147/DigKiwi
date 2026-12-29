@@ -2,7 +2,8 @@
 give-up study's games.csv (the lock at which the proof of Bound ends a game). TAILS: tail.csv of `tail` with LEAVE for 165 pieces, after `check` for 175."""
 import csv, glob, json, os, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); a = sys.argv[1:]; c = a.index('check') if 'check' in a else len(a); a, checks = a[:c], a[c + 1:]; k = a.index('split') if 'split' in a else len(a); traces, tails = a[1:k], a[k + 1:]
-J = json.load(open(H + '/rule.json')); A, B, C = J['fit']; RULE = {int(t): np.array(v) for t, v in J['leave_above'].items()}; OLD = json.load(open(H + '/give-up.json')); START, PPS, FLOOR = 2., 4., 10.; TIMES = 10000
+J = json.load(open(H + '/' + os.environ.get('RULE_FILE', 'rule.json'))); A, B, C = J['fit']; RULE = {int(t): np.array(v) for t, v in J['leave_above'].items()}; TARGET = int(os.environ.get('TARGET', 165))      # part C: RULE_FILE=console_rule.json TARGET=165 or 160
+OLD = json.load(open(H + '/give-up.json')); START, PPS, FLOOR = 2., 4., 10.; TIMES = 10000
 G = {}
 for f in traces:
     for l in open(f): s, n, i, r, c = l.strip().split(','); G.setdefault(s, (int(n), []))[1].append((int(r), float(c)))
@@ -20,7 +21,7 @@ good = [(s, G[s][0]) for s in G if G[s][0] <= 175] if MODE == 'traced' else [(s,
 def time(t, how):
     p = np.array([np.interp(t, AT, proof[s]) for s, _ in some]); p = np.minimum(p, [min(n, t) for _, n in some]); return secs(p), secs(np.minimum(p, [how(s, t) for s, _ in some]))
 ci = lambda v: '[%.2f, %.2f]' % tuple(np.percentile(v, [2.5, 97.5]))
-for t in (165, 167, 170, 172, 175):
+for t in [t for t in (165, 167, 170, 172, 175) if t in RULE]:
     hit = [s for s, n in good if n <= t]; K = r.integers(0, len(hit), (TIMES, len(hit)))
     for name, how in (('expected count', leave),) + ((('rows only, #95 again', rows),) if str(t) in OLD['rows'] else ()):
         b, q = time(t, how); keep = np.array([how(s, t) >= dict(good)[s] for s in hit]); x = keep.mean() * b.mean() / q.mean(); X = keep[K].mean(1) * b[I].mean(1) / q[I].mean(1)
@@ -38,7 +39,7 @@ if checks:
     P = read(checks); m, x, f, F = kept(P, 'plain*3'); hit = np.array([leave(s, 175) >= n for s, n in good]); X = hit[r.integers(0, len(hit), (TIMES, len(hit)))].mean(1)
     print(f'CHECK at 175: splitting, {m} groups, chance {x:.4f} against {len(good) / 12072:.4f} counted, the rule keeps {f:.0%} {ci(F)}; counted games {hit.mean():.0%} {ci(X)}')
 if tails:
-    P = read(tails); b, q = time(165, leave)
+    P = read(tails); b, q = time(TARGET, leave)
     for n in [n for n in P if n + '+leave' in P]:
         m, x, f, F = kept(P, n); X = F * b[I].mean(1) / q[I].mean(1)
-        print(f'splitting, 165, {n.split(":")[0]}: {m} groups, chance {x:.2e}, the rule keeps {f:.0%} {ci(F)}; a try {b.mean():.1f} -> {q.mean():.1f} s; hits an hour x{f * b.mean() / q.mean():.2f} {ci(X)}' + (f'   MAIN B: {"pass" if np.percentile(X, 2.5) > 1.3 else "no"}' if n.startswith('price') else ''))
+        print(f'splitting, {TARGET}, {n.split(":")[0]}: {m} groups, chance {x:.2e}, the rule keeps {f:.0%} {ci(F)}; a try {b.mean():.1f} -> {q.mean():.1f} s; hits an hour x{f * b.mean() / q.mean():.2f} {ci(X)}' + (f'   MAIN B: {"pass" if np.percentile(X, 2.5) > 1.3 else "no"}' if n.startswith('price') else ''))
