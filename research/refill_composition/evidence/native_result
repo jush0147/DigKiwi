@@ -1,0 +1,7 @@
+locks 1 unresolved 459 queries 2 old 0 through S 0
+locks 2 unresolved 2448 queries 80 old 0 through S 0
+locks 3 unresolved 7020 queries 487 old 5 through S 0
+locks 4 unresolved 6462 queries 1009 old 482 through S 0
+locks 5 unresolved 15265 queries 2144 old 482 through S 16
+locks 6 unresolved 0 queries 5867 old 482 through S 3279
+native equality 482 3279

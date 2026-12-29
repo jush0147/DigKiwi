@@ -1,0 +1,6 @@
+clauses 65 distinct candidates 46 nonredundant constraints 38 best size among these candidates (38, 1)
+selected tests by size [(2, 6), (3, 17), (4, 8), (5, 7)]
+DD 419, third locks 16 positive exits 22
+all local losses of size <=4 [('JO', 1, [3, 5, 7, 9]), ('JS', 1, [3, 5, 7, 9]), ('JZ', 1, [3, 5, 7, 9])]
+419 deleted False best on five 5
+419 deleted True best on five 4

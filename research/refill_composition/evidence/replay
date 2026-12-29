@@ -1,0 +1,8 @@
+A.OJ.90.124 ['<!', 'Hl<!', 'rrr>!', 'Hrr2!', 'lll<vr!', 'rrr>r!', 'Hl2!', 'lll>l!'] [3, 3, 9, 8, 7, 6, 5, 9, 8]
+A.OZ.90.124 ['<!', 'Hl<!', 'rrr>!', 'Hrr2!', 'lll<vr!', 'rrr>r!', 'Hl2!', 'lll<!'] [3, 3, 9, 8, 7, 6, 5, 9, 8]
+A.SJ.90.124 ['<!', 'Hl<!', 'rrr>!', 'Hrr2!', 'lll<vr!', 'rrr>r!', 'Hl2!', 'lll>l!'] [3, 3, 9, 8, 7, 6, 5, 9, 8]
+A.SZ.90.124 ['<!', 'Hl<!', 'rrr>!', 'Hrr2!', 'lll<vr!', 'rrr>r!', 'Hl2!', 'lll<!'] [3, 3, 9, 8, 7, 6, 5, 9, 8]
+joint.OJ.01.128 ['<!', 'H2!', 'rrr>!', 'Hrr>v>!', 'll<!', 'lll<l!', 'Hl<!', 'lll<v>v>!'] [3, 3, 9, 8, 7, 6, 5, 9, 8]
+joint.OJ.74.128 ['<!', 'H2!', 'rrr>!', 'Hrr>v>!', 'll<!', 'rr>!', 'Hrr<v<!'] [3, 3, 9, 8, 7, 6, 5, 4]
+successful short paths including extensions 1413 locks 9613
+native results [(('A', 5, False), 290), (('A', 6, False), 462), (('A', 6, True), 4), (('B', 5, False), 81), (('B', 6, False), 567), (('alone124', 6, False), 1), (('alone428', 6, False), 1), (('five', 6, False), 5), (('joint', 6, False), 1), (('joint', 6, True), 1)] distinct decisions 6227
