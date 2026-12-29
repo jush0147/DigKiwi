@@ -1,0 +1,11 @@
+32 openings; V2 Wide 48 Net over 6048 openings: mean 183.05, sd 4.76
+shipped: mean 181.62, sd 5.45, tail(.40) -7.31; share of 32-game samples of the long run at or below: mean 0.047, sd 0.882, tail 0.025
+clean_cap: mean 183.81, sd 3.20, tail(.40) -1.04; share of 32-game samples of the long run at or below: mean 0.819, sd 0.004, tail 0.987
+    against the long run, shared luck off: mean +0.94 [-0.21, +2.08]
+    tail against shipped +6.27; without the best game of shipped (168) +4.08
+greedy_dig: mean 182.91, sd 3.72, tail(.40) -3.20; share of 32-game samples of the long run at or below: mean 0.436, sd 0.047, tail 0.677
+    against the long run, shared luck off: mean +0.38 [-0.77, +1.53]
+    tail against shipped +4.10; without the best game of shipped (168) +1.30
+lse_167: mean 181.72, sd 4.99, tail(.40) -4.78; share of 32-game samples of the long run at or below: mean 0.059, sd 0.669, tail 0.277
+    against the long run, shared luck off: mean -0.82 [-2.49, +0.86]
+    tail against shipped +2.53; without the best game of shipped (168) -0.01
