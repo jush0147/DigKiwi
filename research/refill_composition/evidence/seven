@@ -1,0 +1,28 @@
+native additional 16 280 636
+original [123, 570, 603, 619, 632, 755] (9, 24)
+uniform 4 all 462 old nine 462 clauses 1 min (1, 1) [124]
+both (9, 6) [15, 17, 124, 399, 428, 456, 458, 462, 464]
+24 tables [(432, 18), (462, 6)]
+joint full and old [(756, 462)] [(756, 462)]
+third lock on the DD branch, mode 4
+- 432 []
+U 432 []
+V 432 []
+UV 432 []
+S 432 []
+US 432 []
+VS 432 []
+UVS 432 []
+third lock on the DD branch, mode 0
+- 562 []
+U 562 []
+V 562 []
+UV 562 []
+S 566 [((5,), [418], 4)]
+US 567 [(('O', 5), [443], 3), (('S', 5), [418], 1), (('Z', 5), [418], 1)]
+VS 566 [(('O', 5), [418], 1), (('S', 5), [418], 1), (('J', 5), [418, 435], 2)]
+UVS 567 [(('O', 'J', 5), [418, 435, 443], 1), (('O', 'S', 5), [418, 443], 1), (('O', 'Z', 5), [443], 1), (('S', 'O', 5), [418], 1), (('Z', 'J', 5), [418, 435], 1)]
+new cells vs immediate 0
+simple U,S policy 3 648
+simple U,S policy 0 567
+simple U,S policy 1 567
