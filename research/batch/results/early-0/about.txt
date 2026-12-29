@@ -1,0 +1,7 @@
+commit 87f57c64e1531477fe7bf953fa1895a4e0ea28fd
+build cargo build --locked --release -p blockfish --features exit-study --example early
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; sha256sum small.bin dense.bin > "$OUT/nets.txt"; for k in 0 1 2 3; do (timeout 6000 $BIN/early small.bin+dense.bin 48 60 75 98646344333595 $((0 + k)) 56 1.35:0.2266,0.0073,-0.5676,0.6649,0.6624,-0.0230,-0.7721,0.8546,0.6901,-0.0343,-0.8985,0.9898 1.67:0.2365,0.0087,-0.5559,0.6160,0.6590,-0.0235,-0.6578,0.7535,0.6964,-0.0349,-0.7789,0.8692 > one-$k.tsv 2> err-$k.txt; true) & done; wait; for k in 0 1 2 3; do gzip -9c one-$k.tsv > "$OUT/early-$k.tsv.gz"; done; cat err-*.txt | tail -20 > "$OUT/err.txt"; cat one-*.tsv | grep -c end
+seconds 4527
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
