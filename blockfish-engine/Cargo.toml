@@ -305,3 +305,8 @@ required-features = ["convert-study", "block-stacker"]
 [[example]]
 name = "endless"
 required-features = ["endless-study"]
+
+
+[[example]]
+name = "siblings"
+required-features = ["endless-study"]

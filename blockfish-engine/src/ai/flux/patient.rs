@@ -655,7 +655,15 @@ impl Endless {
     }
     /// One lock of the player: rows dug and rows won by luck. None, and an empty board, when the game is lost.
     pub fn step(&mut self, player: &mut crate::decision::Engine) -> Option<[f64; 2]> {
-        let sound = player.decide(&self.race.observe(), None).is_ok();
+        let sound = self.think(player);
+        self.go(player, sound)
+    }
+    /// The player decides on the present board; false when it finds no lock.
+    pub fn think(&self, player: &mut crate::decision::Engine) -> bool {
+        player.decide(&self.race.observe(), None).is_ok()
+    }
+    /// `step` for a player that has just thought, with what `think` said.
+    pub fn go(&mut self, player: &crate::decision::Engine, sound: bool) -> Option<[f64; 2]> {
         let Some(mv) = player.pilot().and_then(|p| p.ranked().first()).filter(|_| sound).map(|x| x.0) else {
             self.fresh();
             return None;
@@ -668,6 +676,53 @@ impl Endless {
             return None;
         }
         Some([x.dig as u8 as f64, self.eye.luck(&self.race, known, &mut self.dice)])
+    }
+}
+
+/// One board of an endless game with a choice: ordinary board, Hold and the six pieces in sight, the rest of the bag, hole columns from the
+/// top, and the first locks that V2 Wide thinks of, its own first: board after it, Hold, dig, rows behind by V2 Wide's word, and the rows paid
+/// in each of a few futures that all of them share, luck taken off.
+#[cfg(feature = "endless-study")]
+pub struct Siblings {
+    pub cap: u64,
+    pub q: Vec<u8>,
+    pub bag: u8,
+    pub holes: Vec<u32>,
+    pub tried: Vec<(u64, u8, bool, f64, Vec<f64>)>,
+}
+/// Plays every first lock of a board on, as the slow player of #212 does, but in few futures: they say little about one board, yet the
+/// boards never repeat, and a net can learn the mean over many that are alike.
+#[cfg(feature = "endless-study")]
+pub struct Follow(Seat);
+#[cfg(feature = "endless-study")]
+impl Follow {
+    /// The one who plays on is V2 Wide of twelve futures with beams so wide.
+    pub fn new(player: &crate::decision::Engine, wide: (usize, usize)) -> Option<Self> {
+        let (leaf, net) = player.pilot()?.learned()?;
+        Some(Self(Seat { hand: Pilot::follower(leaf, net, wide), eye: Eye::new(leaf, net) }))
+    }
+}
+#[cfg(feature = "endless-study")]
+impl Endless {
+    /// What the board at hand teaches, for the `ranked` locks of `player` at most `gap` rows behind its best, `fan` at the most. None without
+    /// a choice. The futures have nothing to do with the dice of the game: they are numbered by `salt`. Call it between `think` and `go`.
+    pub fn lesson(&self, player: &crate::decision::Engine, who: &mut Follow, (gap, fan): (f64, usize), futures: u64, salt: u64) -> Option<Siblings> {
+        let ranked = player.pilot()?.ranked();
+        let best = ranked.first()?.1;
+        let mut tried: Vec<(Lock, f64)> = vec![];
+        for &(m, v) in ranked.iter().take_while(|x| x.1 <= best + gap) {
+            let x = self.race.result(&self.eye.geom, m);
+            if tried.len() < fan && x.cap >> 60 == 0 && !tried.iter().any(|y| y.0.same(&x)) {
+                tried.push((x, v - best))
+            }
+        }
+        if tried.len() < 2 || !self.race.result(&self.eye.geom, ranked[0].0).same(&tried[0].0) {
+            return None;
+        }
+        let r = &self.race;
+        let s = |f: u64| !(salt ^ f).wrapping_mul(0x9fb21c651e98df25);
+        let tried = tried.iter().map(|(x, v)| (x.cap, x.hand, x.dig, *v, (0..futures).map(|f| who.0.play(r, x, s(f))[0]).collect())).collect();
+        Some(Siblings { cap: r.cap, q: r.q.clone(), bag: r.bag, holes: r.holes.iter().map(|h| h.trailing_zeros()).collect(), tried })
     }
 }
 

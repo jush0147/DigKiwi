@@ -18,7 +18,7 @@ pub use flux::kite;
 #[cfg(feature = "convert-study")]
 pub(crate) use flux::patient;
 #[cfg(feature = "endless-study")]
-pub use flux::patient::Endless;
+pub use flux::patient::{Endless, Follow, Siblings};
 pub use fast::landing::LandingCache;
 pub mod fast_eval;
 #[cfg(feature = "zero-profile")]
