@@ -1,0 +1,11 @@
+# Plan (Opus)
+
+2026-12-30T14:30:10Z
+Question: how many locks does the best player that sees only Hold, Current and Next-5 need for the first D holes, and what does each further hole cost? #112 bounded the whole game to 169..183 and could not say more, because nothing could be solved exactly on the real board. Now the first 6 to 12 holes can.
+Game: the first D holes from an empty board, all D holes shown (a gift, #115: worth about 1 lock in 100 holes), pieces strictly Next-5 with one Hold and the 7-bag rule, real moves, eleven rows. Cost: locks until hole D is dug.
+Below: everything known (#386), slope 1.63 a hole. Above: a legal player that draws K futures that fit what it sees, solves each exactly after every move, and takes the move with the lowest mean.
+Prediction, before any run: the legal player loses 0.2 at 6 holes, 0.7 at 8, 1.3 at 10 against everything known; slope 8 to 10 about 1.9 a hole.
+Meaning if the slope settles near 1.7: a whole game near 170 is possible with Next-5 in principle. Near 1.85: V2 Wide (184.8) is close to the end.
+
+Seen before the 8 and 10 hole runs: 60 games of 6 holes lose 0.15 on average; five games of 8 holes with 8 futures (13 12 11 12 14 against 12 12 11 11 12).
+Runs: 6, 8 and 10 holes on the 100 games of #141. All games kept. 12 holes only if 10 takes less than an hour of cloud time.
