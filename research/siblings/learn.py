@@ -174,12 +174,11 @@ class Lessons:
             h, k, one, said, cost = read(f, futures)
             # with too few files the last tenth of each is kept out instead
             held = np.arange(len(k)) >= .9 * len(k) if len(files) < 10 else np.full(len(k), i % 10 == 0)
-            out.append((h, k, one, said, cost, held))
-        h, k, one, said, cost, held = (np.concatenate(v) for v in zip(*out))
+            out.append((k, cost, held, *inputs(h, np.repeat(np.arange(len(k)), k), one, said)))
+        k, cost, held, X, Y = (np.concatenate(v) for v in zip(*out))
         at, first = np.repeat(np.arange(len(k)), k), starts(k)
         # a lost game costs twenty rows; cut, so that one of them does not outweigh a thousand boards
         cost = np.minimum(cost, np.minimum.reduceat(cost, first[:-1])[at] + 3.)
-        X, Y = inputs(h, at, one, said)
         s.flip = torch.from_numpy(mirror(X)).to(dev)
         s.X, s.Y, s.y = (torch.from_numpy(v).to(dev) for v in (X, Y, cost.mean(1).astype(np.float32)))
         s.first, s.k, s.dev = torch.from_numpy(first).to(dev), torch.from_numpy(k).to(dev), dev
