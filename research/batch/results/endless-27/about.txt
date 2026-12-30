@@ -1,0 +1,8 @@
+commit 67a2689bd928f4868c3f3fcec5781c68bea848c4
+build cargo build --locked --release -p blockfish --features "endless-study,block-stacker" --example endless
+run for p in 0 1 2 3; do S=$(python3 -c "import hashlib; print(int(hashlib.sha256('160702484612523 endless 27 '.encode() + b'$p').hexdigest()[:15], 16))"); echo $S >> "$OUT/seeds.txt"; timeout 7600 $BIN/endless $S 120 plain trial luck > "$OUT/endless-$p.csv" 2> "$OUT/err-$p.txt" & done; wait; tail -n 3 "$OUT"/endless-*.csv
+seconds 7293
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      135%
