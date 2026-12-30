@@ -1,0 +1,11 @@
+1 before 0 3 [513, 0, 0, 0, 0, 0] L S play Hr2! L lines 1 dig 1
+2 before 1 3 [625, 0, 0, 0, 0, 0] S J play rrrr>! J lines 1 dig 1
+3 before 2 3 [881, 768, 0, 0, 0, 0] S I play rr>! I lines 1 dig 1
+4 before 3 3 [1009, 896, 128, 0, 0, 0] S L play Hlll<! S lines 0 dig 0
+5 before 3 9 [1011, 899, 129, 0, 0, 0] L T play ll>! T lines 2 dig 1
+6 before 4 8 [903, 129, 0, 0, 0, 0] L I play Hl<! L lines 1 dig 1
+7 before 5 7 [911, 141, 0, 0, 0, 0] I J play r! J lines 1 dig 0
+8 before 5 7 [157, 0, 0, 0, 0, 0] I O play Hrrr>! I lines 1 dig 1
+9 before 6 6 [413, 256, 256, 0, 0, 0] O S play r>! S lines 1 dig 1
+after [7, 5, [509, 288, 256, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'O']
+native [((7, 8), 218), ((7, 9), 15), ((8, 9), 78)] locks 2581 max keys 9

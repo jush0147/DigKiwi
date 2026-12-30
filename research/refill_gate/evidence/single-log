@@ -1,0 +1,2 @@
+reverse Stats { queries: 29322, accepted: 4273, expanded: 116617, fallback: 0, max: 45 }
+BFS [1603, 539, 0] cached 78 demand 4718 positive 4278

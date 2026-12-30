@@ -1,0 +1,19 @@
+command input wall_s user_s sys_s counters
+target/release/refill-gate data 0.56138 0.48062 0.07543 -
+target/release/refill-gate full data 0.81023 0.73286 0.04516 -
+target/release/refill-gate raw data 4.2493 4.0667 0.15672 reverse Stats { queries: 274800, accepted: 27976, expanded: 712230, fallback: 1, max: 52 } BFS [550, 775, 0] cached 2664 demand 6343272 positive 310054
+target/release/refill-gate full exact data 2.14868 1.98722 0.10559 reverse Stats { queries: 254924, accepted: 21077, expanded: 624730, fallback: 1, max: 52 } BFS [462, 685, 0] cached 2563 demand 90818 positive 52392
+target/release/refill-gate exact data 2.40269 2.1961 0.15593 reverse Stats { queries: 254924, accepted: 21077, expanded: 624730, fallback: 1, max: 52 } BFS [462, 685, 0] cached 2563 demand 90818 positive 52392
+target/release/refill-gate exact forward data 13.62943 13.29533 0.23281 reverse Stats { queries: 0, accepted: 0, expanded: 0, fallback: 0, max: 0 } BFS [1356, 34586, 134132] cached 82264 demand 90818 positive 52392
+target/release/refill-gate exact forward data 11.38397 11.18466 0.14935 reverse Stats { queries: 0, accepted: 0, expanded: 0, fallback: 0, max: 0 } BFS [1356, 34586, 134132] cached 82264 demand 90818 positive 52392
+target/release/refill-gate exact data 1.49188 1.39286 0.08417 reverse Stats { queries: 254924, accepted: 21077, expanded: 624730, fallback: 1, max: 52 } BFS [462, 685, 0] cached 2563 demand 90818 positive 52392
+target/release/refill-gate full exact data 1.67503 1.54473 0.10033 reverse Stats { queries: 254924, accepted: 21077, expanded: 624730, fallback: 1, max: 52 } BFS [462, 685, 0] cached 2563 demand 90818 positive 52392
+target/release/refill-gate raw data 3.34281 3.217 0.12055 reverse Stats { queries: 274800, accepted: 27976, expanded: 712230, fallback: 1, max: 52 } BFS [550, 775, 0] cached 2664 demand 6343272 positive 310054
+target/release/refill-gate full data 0.94149 0.84898 0.07317 -
+target/release/refill-gate data 0.43585 0.34045 0.09091 -
+target/release/refill-gate data 0.35996 0.30788 0.05062 -
+target/release/refill-gate full data 0.57395 0.48136 0.06443 -
+target/release/refill-gate raw data 2.21593 2.15261 0.06185 reverse Stats { queries: 274800, accepted: 27976, expanded: 712230, fallback: 1, max: 52 } BFS [550, 775, 0] cached 2664 demand 6343272 positive 310054
+target/release/refill-gate full exact data 1.41617 1.32628 0.08763 reverse Stats { queries: 254924, accepted: 21077, expanded: 624730, fallback: 1, max: 52 } BFS [462, 685, 0] cached 2563 demand 90818 positive 52392
+target/release/refill-gate exact data 0.87956 0.84207 0.03692 reverse Stats { queries: 254924, accepted: 21077, expanded: 624730, fallback: 1, max: 52 } BFS [462, 685, 0] cached 2563 demand 90818 positive 52392
+target/release/refill-gate exact forward data 12.03164 11.73201 0.27875 reverse Stats { queries: 0, accepted: 0, expanded: 0, fallback: 0, max: 0 } BFS [1356, 34586, 134132] cached 82264 demand 90818 positive 52392

@@ -1,0 +1,3 @@
+# Single process. Old cold mode on six-lock rows, first run.
+wall_s 90.946 user_s 89.513 sys_s 0.483
+{"roots":3263,"words":78312,"omitted":0,"pruned":7090,"bfs":1179953,"final_hit":18234664,"final_test":5164103,"impossible":685794,"straight":1131219,"q_states":118278,"pair_states":3520544,"t_transitions":3839200}

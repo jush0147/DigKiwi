@@ -1,0 +1,13 @@
+legacy decisions 1890 cuts [((False, 2, 3), 5832), ((False, 3, 3), 1170), ((False, 4, 3), 200), ((False, 5, 3), 27), ((True, 3, 9), 2430), ((True, 4, 9), 7083), ((True, 5, 3), 55), ((True, 5, 9), 491), ((True, 6, 3), 208)]
+all six-lock histories {'total': 6343272, 'masks': 78312, 'open_masks': 16417, 'reference': 310054, 'plain_drop': 180252, 'plain_static': 238278, 'lower': 257662, 'upper': 348480, 'unknown': 90818, 'rejected': 5994792, 'inside_yes': 52392, 'inside_no': 38426, 'assist_required': 94492, 'before_required': 58393, 'middle_required': 11233, 'drop_not_direct': 41502, 'parking_first_needed': 20773}
+UV swap {'cases': 3171636, 'both': 145993, 'either': 18068, 'outside_plain': 17140, 'inside_plain': 928}
+extra77 {'candidates': 2336, 'lower': 129, 'upper': 332, 'positive': 311, 'cut': 2327, 'sure': 126, 'trigger': 329, 'needed': 308, 'unknown': 203, 'successful_unknown': 182, 'false_alarm': 21}
+false positives [(682, [2922]), (1681, [2922]), (2682, [2922]), (3681, [2922]), (3682, [2922]), (8154, [2770]), (8156, [2770]), (9136, [2618]), (9154, [2770]), (9156, [2770]), (9165, [2770]), (14154, [2770]), (14156, [2770]), (15136, [2618]), (15154, [2770]), (15156, [2770]), (15165, [2770]), (16156, [2770]), (17156, [2770]), (22156, [2770]), (23156, [2770])]
+extra79 {'candidates': 842, 'lower': 41, 'upper': 65, 'positive': 58, 'cut': 833, 'sure': 38, 'trigger': 62, 'needed': 55, 'unknown': 24, 'successful_unknown': 17, 'false_alarm': 7}
+false positives [(682, [2922]), (1681, [2922]), (2682, [2922]), (3681, [2922]), (3682, [2922]), (9136, [2618]), (15136, [2618])]
+outside91 {'candidates': 959, 'lower': 0, 'upper': 0, 'positive': 0, 'cut': 851, 'sure': 0, 'trigger': 0, 'needed': 0, 'unknown': 0, 'successful_unknown': 0, 'false_alarm': 0}
+all {'candidates': 28676, 'lower': 7023, 'upper': 11741, 'positive': 11301, 'cut': 10212, 'sure': 4905, 'trigger': 7233, 'needed': 7201, 'unknown': 3244, 'successful_unknown': 3030, 'false_alarm': 32}
+order + assist 386.2918.8.9 JOS ['Hr2!', 'rrrr>!', 'rr>!', 'Hlll<!', 'll>!', 'Hl<!', 'r!', 'Hrrr>!', 'r>!']
+order + assist 396.2918.8.9 JOS ['Hr2!', 'rrrr>!', 'rr>!', 'Hlll<!', 'll>!', 'Hl<!', 'r!', 'Hrrr>r!', 'r>!']
+order + assist 1385.2918.8.9 JOZ ['Hr2!', 'rrrr>!', 'rr>!', 'Hlll<!', 'll>!', 'Hl<!', 'r!', 'Hrrr>!', 'r>!']
+order + assist 1395.2918.8.9 JOZ ['Hr2!', 'rrrr>!', 'rr>!', 'Hlll<!', 'll>!', 'Hl<!', 'r!', 'Hrrr>r!', 'r>!']
