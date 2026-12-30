@@ -1,170 +1,170 @@
 [
  {
-  "name": "endless-0",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 0 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-0",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 0 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-1",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 1 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-1",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 1 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-2",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 2 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-2",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 2 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-3",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 3 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-3",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 3 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-4",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 4 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-4",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 4 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-5",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 5 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-5",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 5 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-6",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 6 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-6",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 6 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-7",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 7 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-7",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 7 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-8",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 8 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-8",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 8 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-9",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 9 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-9",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 9 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-10",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 10 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-10",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 10 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-11",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 11 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-11",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 11 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-12",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 12 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-12",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 12 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-13",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 13 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-13",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 13 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-14",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 14 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-14",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 14 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-15",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 15 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-15",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 15 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-16",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 16 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-16",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 16 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-17",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 17 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-17",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 17 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-18",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 18 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-18",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 18 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-19",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 19 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-19",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 19 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-20",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 20 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-20",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 20 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-21",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 21 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-21",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 21 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-22",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 22 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-22",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 22 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-23",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 23 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-23",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 23 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-24",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 24 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-24",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 24 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-25",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 25 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-25",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 25 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-26",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 26 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-26",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 26 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  },
  {
-  "name": "endless-27",
-  "commit": "67a2689bd928f4868c3f3fcec5781c68bea848c4",
-  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example endless",
-  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('160702484612523 endless 27 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 7600 $BIN/endless $S 120 plain trial luck > \"$OUT/endless-$p.csv\" 2> \"$OUT/err-$p.txt\" & done; wait; tail -n 3 \"$OUT\"/endless-*.csv"
+  "name": "siblings-27",
+  "commit": "2a6920c0b21be71cc175d85d15d61deecc52f84e",
+  "build": "cargo build --locked --release -p blockfish --features \"endless-study,block-stacker\" --example siblings",
+  "run": "for p in 0 1 2 3; do S=$(python3 -c \"import hashlib; print(int(hashlib.sha256('945012998429672 siblings 27 '.encode() + b'$p').hexdigest()[:15], 16))\"); echo $S >> \"$OUT/seeds.txt\"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 \"$OUT/lessons-$p.bin\" > \"$OUT/count-$p.txt\" 2> \"$OUT/err-$p.txt\" & done; wait; cat \"$OUT\"/count-*.txt; gzip -9 \"$OUT\"/lessons-*.bin"
  }
 ]
