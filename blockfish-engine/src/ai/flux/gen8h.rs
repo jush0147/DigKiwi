@@ -90,10 +90,12 @@ pub fn generate_8h_selfplay(
     threads: usize,
     locks_per_thread: usize,
     width: usize,
+    horizon: usize,
 ) -> GenSummary {
     let fst = Arc::new(FastShapeTable::jstris_180());
     let leaf = Arc::new(Leaf::new());
     let net = Arc::new(Net::new());
+    let h = horizon.clamp(1, 6);
 
     let parts: Vec<GenSummary> = std::thread::scope(|scope| {
         let mut handles = Vec::with_capacity(threads);
@@ -102,7 +104,7 @@ pub fn generate_8h_selfplay(
             let leaf = Arc::clone(&leaf);
             let net = Arc::clone(&net);
             handles.push(scope.spawn(move || {
-                worker(seed, tid as u64, locks_per_thread, width, &fst, &leaf, &net)
+                worker(seed, tid as u64, locks_per_thread, width, h, &fst, &leaf, &net)
             }));
         }
         handles.into_iter().map(|h| h.join().unwrap()).collect()
@@ -129,6 +131,7 @@ fn worker(
     tid: u64,
     locks: usize,
     width: usize,
+    horizon: usize,
     fst: &FastShapeTable,
     leaf: &Leaf,
     net: &Net,
@@ -189,10 +192,10 @@ fn worker(
             first_dig: 0,
         });
 
-        for depth in 0..6usize {
+        for depth in 0..horizon {
             next_layer.clear();
             let c = queue[depth];
-            let final_layer = depth == 5;
+            let final_layer = depth + 1 == horizon;
             for parent in &layer {
                 let d = parent.d as usize;
                 let a = parent.cap;

@@ -14,10 +14,11 @@ fn main() {
     let threads: usize = args[3].parse().expect("threads");
     let width: usize = args[4].parse().expect("width");
     let seed: u64 = args[5].parse().expect("seed");
+    let horizon: usize = args.get(6).and_then(|s| s.parse().ok()).unwrap_or(6);
 
     assert_eq!(std::mem::size_of::<Rec8H>(), 24);
     let t0 = Instant::now();
-    let sum = generate_8h_selfplay(seed, threads, locks_per_thread, width);
+    let sum = generate_8h_selfplay(seed, threads, locks_per_thread, width, horizon);
     let secs = t0.elapsed().as_secs_f64();
     let n = sum.recs.len();
     let pace = sum.total_digs as f64 / (locks_per_thread * threads) as f64;
