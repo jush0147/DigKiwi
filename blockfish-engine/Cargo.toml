@@ -303,3 +303,7 @@ required-features = ["convert-study", "block-stacker"]
 [[example]]
 name = "gravity_mean_exam"
 required-features = ["convert-study"]
+
+[[example]]
+name = "gravity_mean_full100l"
+required-features = ["convert-study", "block-stacker"]

@@ -631,6 +631,60 @@ impl Patient {
             ^ 0x6a09e667f3bcc909;
         self.choose_mean_curve(&race, &tried, salt, start, checkpoints, max_plays, most_worlds, limit)
     }
+
+    /// Gravity-bounded Mean-Pace rollout for real full-100L play.
+    /// Triggers only when rem >= UNTIL, hold is present, and the #2 distinct candidate's
+    /// V2-Wide self-evaluated gap is <= `max_gap_rows`. Returns `(triggered, Option<Move>)`.
+    pub(crate) fn other_mean_selective(
+        &mut self,
+        o: &Observation,
+        ranked: &[(Move, f64)],
+        max_plays: usize,
+        most_worlds: usize,
+        max_gap_rows: f64,
+        limit: Duration,
+    ) -> (bool, Option<Move>) {
+        if o.remaining < UNTIL || o.hold.is_none() || limit.is_zero() {
+            return (false, None);
+        }
+        let Some(race) = Race::read(o) else {
+            return (false, None);
+        };
+        let eye = &self.seats[0].eye;
+        let Some(&(_, best)) = ranked.first() else {
+            return (false, None);
+        };
+        let mut tried: Vec<(Lock, f64)> = vec![];
+        for &(m, v) in ranked.iter().take_while(|x| x.1 <= best + 1.0) {
+            let x = race.result(&eye.geom, m);
+            if tried.len() < FAN && x.cap >> 60 == 0 && !tried.iter().any(|y| y.0.same(&x)) {
+                tried.push((x, v - best));
+            }
+        }
+        if tried.len() < 2 || !race.result(&eye.geom, ranked[0].0).same(&tried[0].0) {
+            return (false, None);
+        }
+        // Selective gate: skip when the #2 distinct move is already > max_gap_rows behind #1.
+        if tried[1].1 > max_gap_rows {
+            return (false, None);
+        }
+        let q = race.q.iter().fold(o.remaining as u64, |x, &p| x * 7 + p as u64);
+        let salt = race.cap.wrapping_mul(0x9e3779b97f4a7c15)
+            ^ q.wrapping_mul(0xd1342543de82ef95)
+            ^ 0x6a09e667f3bcc909;
+        let start = Instant::now();
+        let res = self.choose_mean_curve(
+            &race,
+            &tried,
+            salt,
+            start,
+            &[max_plays],
+            max_plays,
+            most_worlds,
+            limit,
+        );
+        (true, res[0].0)
+    }
     fn choose_mean_curve(
         &mut self,
         race: &Race,

@@ -296,6 +296,12 @@ pub struct Engine {
     pilot: Option<Pilot>,
     #[cfg(feature = "convert-study")]
     patient: Option<crate::ai::patient::Patient>,
+    #[cfg(feature = "convert-study")]
+    mean_patience: Option<(usize, f64)>,
+    #[cfg(feature = "convert-study")]
+    mp_triggers: usize,
+    #[cfg(feature = "convert-study")]
+    mp_switches: usize,
 }
 
 impl Engine {
@@ -350,6 +356,12 @@ impl Engine {
             pilot,
             #[cfg(feature = "convert-study")]
             patient: None,
+            #[cfg(feature = "convert-study")]
+            mean_patience: None,
+            #[cfg(feature = "convert-study")]
+            mp_triggers: 0,
+            #[cfg(feature = "convert-study")]
+            mp_switches: 0,
         })
     }
 
@@ -376,6 +388,24 @@ impl Engine {
     #[cfg(feature = "convert-study")]
     pub fn patience(&mut self, line: u16, target: u16, threads: usize, limit: std::time::Duration) {
         self.patient = self.pilot.as_ref().and_then(|p| crate::ai::patient::Patient::new(p, line, target, threads, limit))
+    }
+
+    /// Enables gravity-bounded Mean-Pace rollout (`#332` MeanPatient) with selective Top-2 gap gate.
+    /// Automatically enforces legal Jstris natural-fall gravity budget per lock. Call after `learn()`.
+    #[cfg(feature = "convert-study")]
+    pub fn set_mean_patience(&mut self, max_plays: usize, max_gap_rows: f64, threads: usize) {
+        self.patient = self
+            .pilot
+            .as_ref()
+            .and_then(|p| crate::ai::patient::Patient::new(p, u16::MAX, 156, threads, std::time::Duration::MAX));
+        self.mean_patience = Some((max_plays, max_gap_rows));
+        self.mp_triggers = 0;
+        self.mp_switches = 0;
+    }
+
+    #[cfg(feature = "convert-study")]
+    pub fn mean_patience_stats(&self) -> (usize, usize) {
+        (self.mp_triggers, self.mp_switches)
     }
 
     pub fn set_funnel(&mut self, on: bool) {
@@ -441,6 +471,7 @@ impl Engine {
             remaining_garbage: Some(obs.remaining),
             next_bag_mask: Some(mask),
         };
+        let decide_t0 = std::time::Instant::now();
         let result = match &mut self.pilot {
             Some(pilot) => pilot
                 .decide(&mut self.ai, &s, ctx, obs.locked as usize)
@@ -454,7 +485,30 @@ impl Engine {
             return Ok(Decision::NoMove);
         };
         #[cfg(feature = "convert-study")]
-        if let (Some(patient), Some(pilot)) = (&mut self.patient, &self.pilot) {
+        if let (Some((max_plays, max_gap)), Some(patient), Some(pilot)) =
+            (self.mean_patience, &mut self.patient, &self.pilot)
+        {
+            let top_y = obs.rows.iter().rposition(|&r| r != 0).map_or(0, |i| i + 1);
+            // Conservative legal Jstris natural-fall gravity budget (same formula as #332):
+            // 0.625 * 800ms/row * (19 - top_y) - 400ms, clamped to [200ms, 3500ms].
+            let legal_ms = (500.0 * (19isize - top_y as isize).max(0) as f64 - 400.0).clamp(200.0, 3500.0);
+            let elapsed_ms = decide_t0.elapsed().as_secs_f64() * 1000.0;
+            // Reserve 150ms safety margin for final step + input path.
+            let rem_ms = (legal_ms - elapsed_ms - 150.0).max(0.0);
+            let limit = std::time::Duration::from_secs_f64(rem_ms / 1000.0);
+            let (trig, other) =
+                patient.other_mean_selective(obs, pilot.ranked(), max_plays, 48, max_gap, limit);
+            if trig {
+                self.mp_triggers += 1;
+            }
+            if let Some(other) = other {
+                let place = pilot.placement(other, obs.garbage_rows as usize);
+                if let Some(keys) = self.ai.inputs_for_place(&s.matrix, place) {
+                    self.mp_switches += 1;
+                    (m, inputs) = (place, keys);
+                }
+            }
+        } else if let (Some(patient), Some(pilot)) = (&mut self.patient, &self.pilot) {
             if let Some(other) = patient.other(obs, pilot.ranked()) {
                 let place = pilot.placement(other, obs.garbage_rows as usize);
                 if let Some(keys) = self.ai.inputs_for_place(&s.matrix, place) {
