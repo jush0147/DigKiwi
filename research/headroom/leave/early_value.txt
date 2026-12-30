@@ -1,0 +1,15 @@
+1. the model
+target 165, x hits an hour: start 0.1: 1.002, 0.25: 1.004, 0.5: 1.009, 1.0: 1.018, 2.0: 1.036; all game 0.1: 1.013, 0.25: 1.033, 0.5: 1.066, 1.0: 1.130, 2.0: 1.250
+target 160, x hits an hour: start 0.1: 1.002, 0.25: 1.005, 0.5: 1.010, 1.0: 1.019, 2.0: 1.039; all game 0.1: 1.013, 0.25: 1.032, 0.5: 1.062, 1.0: 1.119, 2.0: 1.222
+2. an estimate that peeks (clairvoyant), stored games
+target 172, 149 hits,  0 locks ahead (about 0.00): keeps 65%, 11.2 s a try, x1.00 [1.00, 1.00]; by the model x1.00
+target 172, 149 hits,  4 locks ahead (about 0.48): keeps 66%, 10.8 s a try, x1.05 [1.00, 1.10]; by the model x1.06
+target 172, 149 hits,  8 locks ahead (about 0.96): keeps 67%, 10.4 s a try, x1.11 [1.03, 1.19]; by the model x1.11
+target 172, 149 hits, 16 locks ahead (about 1.93): keeps 68%, 9.9 s a try, x1.17 [1.07, 1.29]; by the model x1.22
+target 175, 663 hits,  0 locks ahead (about 0.00): keeps 62%, 13.8 s a try, x1.00 [1.00, 1.00]; by the model x1.00
+target 175, 663 hits,  4 locks ahead (about 0.47): keeps 62%, 13.3 s a try, x1.05 [1.01, 1.08]; by the model x1.05
+target 175, 663 hits,  8 locks ahead (about 0.95): keeps 63%, 13.0 s a try, x1.08 [1.03, 1.12]; by the model x1.09
+target 175, 663 hits, 16 locks ahead (about 1.90): keeps 63%, 12.3 s a try, x1.14 [1.08, 1.21]; by the model x1.19
+3. what the estimate itself gives away, 30 locks on, ordinary games
+locks 8-24: const -1.82 (0.15), last change -0.18 (0.03), 2nd -0.11 (0.04), 3-4 -0.04 (0.04), 5-8 +0.04 (0.04), cost +0.38 (0.03) | variance of the change 3.62, predicted 0.12
+locks 8-119: const -1.83 (0.06), last change -0.23 (0.01), 2nd -0.15 (0.02), 3-4 -0.08 (0.02), 5-8 +0.00 (0.02), cost +0.38 (0.01) | variance of the change 3.67, predicted 0.11
