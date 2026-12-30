@@ -1,0 +1,10 @@
+trial minus plain, 0.00 of the luck off: +0.153% [+0.054, +0.252], error 0.051
+trial minus plain, 0.25 of the luck off: +0.142% [+0.059, +0.226], error 0.043
+trial minus plain, 0.50 of the luck off: +0.132% [+0.052, +0.212], error 0.041
+trial minus plain, 0.75 of the luck off: +0.121% [+0.031, +0.211], error 0.046
+trial minus plain, 1.00 of the luck off: +0.110% [-0.001, +0.221], error 0.056
+luck  minus plain, 0.00 of the luck off: -0.129% [-0.234, -0.028], error 0.053
+luck  minus plain, 0.25 of the luck off: -0.119% [-0.202, -0.039], error 0.041
+luck  minus plain, 0.50 of the luck off: -0.110% [-0.183, -0.038], error 0.037
+luck  minus plain, 0.75 of the luck off: -0.101% [-0.183, -0.019], error 0.042
+luck  minus plain, 1.00 of the luck off: -0.091% [-0.197, +0.012], error 0.053

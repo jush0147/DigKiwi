@@ -1,0 +1,10 @@
+112 processes
+luck taken off
+  plain     824600 locks, 0.53926 rows a lock
+  trial     824600 locks, 0.53985 rows a lock; against plain +0.110% [-0.001, +0.221], error 0.056
+  luck      824600 locks, 0.53877 rows a lock; against plain -0.091% [-0.195, +0.012], error 0.053
+luck left in
+  plain     824600 locks, 0.53948 rows a lock
+  trial     824600 locks, 0.54031 rows a lock; against plain +0.153% [+0.054, +0.251], error 0.051
+  luck      824600 locks, 0.53878 rows a lock; against plain -0.129% [-0.235, -0.029], error 0.053
+lost {'plain': 0, 'trial': 0, 'luck': 0} ; seconds a lock {'plain': np.float64(0.267), 'trial': np.float64(0.416), 'luck': np.float64(0.292)}
