@@ -1,0 +1,40 @@
+wide - v2   whole games: +0.73
+   3 digs + finish  -0.0010 [-0.0024, +0.0000]  a board differs by 0.03, on 0.1% of 2051 boards, 4 not solved | per 100 holes -0.03
+   2 digs + finish  -0.0005 [-0.0015, +0.0000]  a board differs by 0.02, on 0.0% of 2048 boards, 7 not solved | per 100 holes -0.02
+   1 dig + finish   +0.0000 [+0.0000, +0.0000]  a board differs by 0.00, on 0.0% of 2053 boards, 2 not solved | per 100 holes +0.00
+   3 digs only      -0.0010 [-0.0029, +0.0000]  a board differs by 0.04, on 0.0% of 2055 boards, 0 not solved | per 100 holes -0.03
+v2 - four   whole games: +0.65
+   3 digs + finish  +0.0078 [-0.0089, +0.0244]  a board differs by 0.37, on 6.8% of 2050 boards, 5 not solved | per 100 holes +0.26
+   2 digs + finish  +0.0034 [-0.0092, +0.0160]  a board differs by 0.30, on 4.2% of 2049 boards, 6 not solved | per 100 holes +0.17
+   1 dig + finish   +0.0024 [-0.0073, +0.0117]  a board differs by 0.21, on 2.1% of 2053 boards, 2 not solved | per 100 holes +0.24
+   3 digs only      -0.0005 [-0.0205, +0.0200]  a board differs by 0.50, on 9.1% of 2055 boards, 0 not solved | per 100 holes -0.02
+four - net   whole games: +1.09
+   3 digs + finish  +0.0298 [+0.0093, +0.0500]  a board differs by 0.48, on 9.7% of 2049 boards, 6 not solved | per 100 holes +0.99
+   2 digs + finish  +0.0156 [+0.0024, +0.0302]  a board differs by 0.38, on 7.2% of 2048 boards, 7 not solved | per 100 holes +0.78
+   1 dig + finish   +0.0093 [-0.0010, +0.0191]  a board differs by 0.24, on 3.7% of 2052 boards, 3 not solved | per 100 holes +0.93
+   3 digs only      +0.0219 [-0.0034, +0.0480]  a board differs by 0.62, on 12.6% of 2055 boards, 0 not solved | per 100 holes +0.73
+convert - v2   whole games: +0.01
+   3 digs + finish  +0.0171 [+0.0063, +0.0283]  a board differs by 0.31, on 4.6% of 2051 boards, 4 not solved | per 100 holes +0.57
+   2 digs + finish  +0.0073 [-0.0059, +0.0224]  a board differs by 0.27, on 3.4% of 2049 boards, 6 not solved | per 100 holes +0.37
+   1 dig + finish   -0.0015 [-0.0103, +0.0073]  a board differs by 0.20, on 2.0% of 2053 boards, 2 not solved | per 100 holes -0.15
+   3 digs only      +0.0063 [-0.0151, +0.0271]  a board differs by 0.44, on 5.9% of 2055 boards, 0 not solved | per 100 holes +0.21
+flux - wide   whole games: +6
+   3 digs + finish  +0.1588 [+0.1283, +0.1892]  a board differs by 0.81, on 21.7% of 2047 boards, 8 not solved | per 100 holes +5.29
+   2 digs + finish  +0.0947 [+0.0682, +0.1215]  a board differs by 0.66, on 15.7% of 2048 boards, 7 not solved | per 100 holes +4.74
+   1 dig + finish   +0.0497 [+0.0306, +0.0692]  a board differs by 0.49, on 8.7% of 2053 boards, 2 not solved | per 100 holes +4.97
+   3 digs only      +0.1134 [+0.0764, +0.1517]  a board differs by 0.95, on 27.1% of 2055 boards, 0 not solved | per 100 holes +3.78
+kite - wide   whole games: +1.5
+   3 digs + finish  +0.0449 [+0.0229, +0.0677]  a board differs by 0.54, on 9.4% of 2050 boards, 5 not solved | per 100 holes +1.50
+   2 digs + finish  +0.0234 [+0.0078, +0.0394]  a board differs by 0.38, on 5.9% of 2047 boards, 8 not solved | per 100 holes +1.17
+   1 dig + finish   +0.0151 [+0.0029, +0.0285]  a board differs by 0.27, on 3.5% of 2053 boards, 2 not solved | per 100 holes +1.51
+   3 digs only      +0.0151 [-0.0126, +0.0448]  a board differs by 0.64, on 10.4% of 2055 boards, 0 not solved | per 100 holes +0.50
+tilt - wide   whole games: +1.7
+   3 digs + finish  +0.0541 [+0.0296, +0.0808]  a board differs by 0.64, on 12.1% of 2050 boards, 5 not solved | per 100 holes +1.80
+   2 digs + finish  +0.0362 [+0.0162, +0.0566]  a board differs by 0.45, on 8.0% of 2047 boards, 8 not solved | per 100 holes +1.81
+   1 dig + finish   +0.0136 [+0.0000, +0.0291]  a board differs by 0.33, on 4.1% of 2053 boards, 2 not solved | per 100 holes +1.36
+   3 digs only      +0.0263 [-0.0064, +0.0614]  a board differs by 0.70, on 12.7% of 2055 boards, 0 not solved | per 100 holes +0.88
+wide - net   whole games: +2.47
+   3 digs + finish  +0.0366 [+0.0156, +0.0583]  a board differs by 0.53, on 11.6% of 2049 boards, 6 not solved | per 100 holes +1.22
+   2 digs + finish  +0.0186 [+0.0015, +0.0344]  a board differs by 0.41, on 8.1% of 2047 boards, 8 not solved | per 100 holes +0.93
+   1 dig + finish   +0.0117 [-0.0010, +0.0238]  a board differs by 0.27, on 4.1% of 2052 boards, 3 not solved | per 100 holes +1.17
+   3 digs only      +0.0204 [-0.0053, +0.0447]  a board differs by 0.70, on 14.6% of 2055 boards, 0 not solved | per 100 holes +0.68
