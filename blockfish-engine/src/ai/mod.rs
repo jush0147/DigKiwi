@@ -17,6 +17,8 @@ mod flux;
 pub use flux::kite;
 #[cfg(feature = "convert-study")]
 pub(crate) use flux::patient;
+#[cfg(feature = "convert-study")]
+pub use flux::gen8h;
 pub use fast::landing::LandingCache;
 pub mod fast_eval;
 #[cfg(feature = "zero-profile")]

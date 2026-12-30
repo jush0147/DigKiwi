@@ -299,3 +299,11 @@ required-features = ["convert-study", "block-stacker"]
 [[example]]
 name = "selective_bench"
 required-features = ["convert-study", "block-stacker"]
+
+[[example]]
+name = "gen_8h_data"
+required-features = ["convert-study"]
+
+[[example]]
+name = "eval_net_exam"
+required-features = ["convert-study", "block-stacker"]

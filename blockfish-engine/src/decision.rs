@@ -370,6 +370,13 @@ impl Engine {
         }
     }
 
+    /// Loads custom leaf value network weights (`DENS`, `DEN8`, `COL4`, or `COL8`) on top of `leaf.bin`.
+    pub fn set_net_bytes(&mut self, bytes: &[u8]) {
+        if let Some(p) = &mut self.pilot {
+            p.set_net_bytes(bytes)
+        }
+    }
+
     /// Thinks longer about a lock while the game is expected to end within `line` locks, for at most about `limit` more, and then
     /// prefers what may still reach `target` over what is best on average (study #285). Call it after `learn`, without which it
     /// does nothing. Threads change the time only, unless the limit is reached.

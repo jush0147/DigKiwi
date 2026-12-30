@@ -399,6 +399,12 @@ impl Pilot {
         self.flux.leaf = Some(Arc::new(super::leaf::Leaf::new()));
         self.flux.net = Some(Arc::new(super::net::Net::new()));
     }
+    pub(crate) fn set_net_bytes(&mut self, bytes: &[u8]) {
+        if self.flux.leaf.is_none() {
+            self.flux.leaf = Some(Arc::new(super::leaf::Leaf::new()));
+        }
+        self.flux.net = Some(Arc::new(super::net::Net::from_bytes(bytes)));
+    }
     #[cfg(feature = "slack-study")]
     pub(crate) fn study(strategy: Strategy) -> Self {
         let mut pilot = Self::new(false);
@@ -812,7 +818,10 @@ impl Pilot {
                     if !same_roots {
                         let boards: Vec<_> = layer
                             .iter()
-                            .map(|x| (x.cap, x.hand, &world.holes[x.d as usize..x.d as usize + 4]))
+                            .map(|x| {
+                                let d = x.d as usize;
+                                (x.cap, x.hand, &world.holes[d..(d + 8).min(world.holes.len())])
+                            })
                             .collect();
                         net.values(&mut work.room, &boards, work.bag, |i, v| {
                             let x = &mut layer[i];

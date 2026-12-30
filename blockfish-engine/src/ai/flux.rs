@@ -1021,7 +1021,10 @@ mod tests {
 
 #[cfg(feature = "decision")]
 pub mod kite;
+mod colnet;
 mod leaf;
 mod net;
 #[cfg(feature = "convert-study")]
 pub(crate) mod patient;
+#[cfg(feature = "convert-study")]
+pub mod gen8h;

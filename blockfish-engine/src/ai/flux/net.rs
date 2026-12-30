@@ -7,14 +7,16 @@
 //! - Exploits ~90% ReLU sparsity via `on` lists without dense zero-FLOP overhead.
 //! - Hoists AVX2+FMA feature detection once in `Net::new()`, hoists bias loads across boards,
 //!   uses unchecked indexing after bounds validation, and vectorizes `positive()` with AVX2.
+use super::colnet::{ColNet, ColRoom};
 use std::convert::TryInto;
 
-const BITS: usize = 60 + 44 + 7 + 7;
 /// Outputs computed together, eight registers of eight.
 const WIDE: usize = 64;
+#[cfg(test)]
+const BITS: usize = 60 + 44 + 7 + 7;
 static WEIGHTS: &[u8] = include_bytes!("net.bin");
 
-/// A board, Hold and the next four holes.
+/// A board, Hold and up to eight next holes.
 pub(super) type Board<'a> = (u64, u8, &'a [u64]);
 struct Layer {
     /// For every group of `WIDE` outputs, their weights input by input.
@@ -22,10 +24,18 @@ struct Layer {
     b: Vec<[f32; WIDE]>,
     inputs: usize,
 }
-pub(super) struct Net {
+struct DenseNet {
+    h_count: usize,
     layers: Vec<Layer>,
     last: (Vec<f32>, f32),
     use_avx2: bool,
+}
+enum NetKind {
+    Dense(DenseNet),
+    Col(ColNet),
+}
+pub(super) struct Net {
+    kind: NetKind,
 }
 /// Inputs that are on, with their values.
 type On = Vec<(u32, f32)>;
@@ -35,15 +45,32 @@ pub(super) struct Room {
     on: Vec<On>,
     x: Vec<[f32; WIDE]>,
     y: Vec<[f32; WIDE]>,
+    col: ColRoom,
 }
 impl Net {
     pub fn new() -> Self {
-        let mut words = WEIGHTS[4..]
+        Self::from_bytes(WEIGHTS)
+    }
+
+    pub fn from_bytes(weights: &[u8]) -> Self {
+        let magic = &weights[..4];
+        if magic == b"COL4" || magic == b"COL8" {
+            return Self {
+                kind: NetKind::Col(ColNet::from_bytes(weights)),
+            };
+        }
+        let h_count = match magic {
+            b"DENS" => 4usize,
+            b"DEN8" => 8usize,
+            _ => panic!("unknown net magic: {:?}", magic),
+        };
+        let expected_bits = 60 + 11 * h_count + 7 + 7;
+        let mut words = weights[4..]
             .chunks_exact(4)
             .map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
         let n = words.next().unwrap() as usize;
         let sizes: Vec<usize> = (0..=n).map(|_| words.next().unwrap() as usize).collect();
-        assert!(WEIGHTS[..4] == *b"DENS" && sizes[0] == BITS && sizes[n] == 1);
+        assert!(sizes[0] == expected_bits && sizes[n] == 1);
         let mut take = |n: usize| {
             (0..n)
                 .map(|_| f32::from_bits(words.next().unwrap()))
@@ -74,9 +101,12 @@ impl Net {
         let last = (take(sizes[n - 1]), take(1)[0]);
         assert!(words.next().is_none());
         Self {
-            layers,
-            last,
-            use_avx2,
+            kind: NetKind::Dense(DenseNet {
+                h_count,
+                layers,
+                last,
+                use_avx2,
+            }),
         }
     }
 
@@ -88,8 +118,18 @@ impl Net {
         bag: u8,
         mut told: impl FnMut(usize, f32),
     ) {
-        let Room { on, x, y } = room;
+        let dnet = match &self.kind {
+            NetKind::Col(cnet) => {
+                cnet.values(&mut room.col, boards, bag, told);
+                return;
+            }
+            NetKind::Dense(d) => d,
+        };
+        let Room { on, x, y, .. } = room;
         let n = boards.len();
+        let hc = dnet.h_count as u32;
+        let hand_off = 60 + 11 * hc;
+        let bag_off = hand_off + 7;
         on.resize_with(on.len().max(n), Vec::new);
         for (on, &(cap, hand, holes)) in on.iter_mut().zip(boards) {
             on.clear();
@@ -99,27 +139,27 @@ impl Net {
                 bits &= bits - 1;
                 on.push((i, 1.));
             }
-            for i in 0..4 {
+            for i in 0..hc {
                 let col = holes
                     .get(i as usize)
                     .filter(|&&h| h != 0)
                     .map_or(10, |h| h.trailing_zeros());
                 on.push((60 + 11 * i + col, 1.));
             }
-            on.push((104 + hand as u32, 1.));
+            on.push((hand_off + hand as u32, 1.));
             let mut bmask = bag & 127;
             while bmask != 0 {
                 let p = bmask.trailing_zeros();
                 bmask &= bmask - 1;
-                on.push((111 + p, 1.));
+                on.push((bag_off + p, 1.));
             }
         }
-        for (at, layer) in self.layers.iter().enumerate() {
+        for (at, layer) in dnet.layers.iter().enumerate() {
             let groups = layer.b.len();
             let same = at > 1 && layer.inputs == groups * WIDE;
             y.resize(y.len().max(n * groups), [0.; WIDE]);
             #[cfg(target_arch = "x86_64")]
-            if self.use_avx2 {
+            if dnet.use_avx2 {
                 // SAFETY: AVX2 + FMA verified once in Net::new().
                 unsafe { forward_sparse_avx2(layer, &on[..n], x, y, n, groups, same, at == 0) };
             } else {
@@ -130,7 +170,7 @@ impl Net {
 
             std::mem::swap(x, y);
             #[cfg(target_arch = "x86_64")]
-            if self.use_avx2 {
+            if dnet.use_avx2 {
                 for (k, on) in on[..n].iter_mut().enumerate() {
                     on.clear();
                     unsafe { positive_avx2(&x[k * groups..][..groups], on) };
@@ -150,9 +190,9 @@ impl Net {
         for (k, on) in on[..n].iter().enumerate() {
             told(
                 k,
-                self.last.1
+                dnet.last.1
                     + on.iter()
-                        .map(|&(i, x)| x * self.last.0[i as usize])
+                        .map(|&(i, x)| x * dnet.last.0[i as usize])
                         .sum::<f32>(),
             )
         }
