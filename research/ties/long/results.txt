@@ -1,0 +1,30 @@
+6 holes, 100 games: fewest 8.700 [8.500, 8.900]
+   width 60 misses 0.280 [0.180, 0.390] | is the fewest in 76%
+   width 600 misses 0.080 [0.030, 0.150] | is the fewest in 93%
+   width 3000 misses 0.030 [0.000, 0.070] | is the fewest in 97%
+8 holes, 100 games: fewest 11.970 [11.770, 12.170]
+   width 60 misses 0.590 [0.430, 0.760] | is the fewest in 60%
+   width 600 misses 0.230 [0.140, 0.330] | is the fewest in 80%
+   width 3000 misses 0.090 [0.030, 0.160] | is the fewest in 92%
+10 holes, 100 games: fewest 15.190 [15.010, 15.390]
+   width 60 misses 0.920 [0.750, 1.110] | is the fewest in 39%
+   width 600 misses 0.430 [0.300, 0.570] | is the fewest in 68%
+   width 3000 misses 0.280 [0.170, 0.400] | is the fewest in 78%
+   width 30000 misses 0.140 [0.060, 0.240] | is the fewest in 90%
+12 holes, 97 games: fewest 18.464 [18.268, 18.660]
+   width 60 misses 1.216 [0.979, 1.454] | is the fewest in 34%
+   width 600 misses 0.536 [0.371, 0.722] | is the fewest in 66%
+   width 3000 misses 0.340 [0.206, 0.495] | is the fewest in 78%
+   width 30000 misses 0.155 [0.072, 0.247] | is the fewest in 88%
+per hole, 6 to 8: fewest 1.629 [1.526, 1.732] | missed by width 3000 0.031 [0.000, 0.067]
+per hole, 8 to 10: fewest 1.619 [1.526, 1.711] | missed by width 3000 0.093 [0.041, 0.149]
+per hole, 10 to 12: fewest 1.639 [1.552, 1.727] | missed by width 3000 0.031 [-0.036, 0.103]
+per hole, 6 to 12: fewest 1.629 [1.593, 1.667] | missed by width 3000 0.052 [0.027, 0.079]
+width 3000 above width 30000 at 10, 12, 14 holes:
+   0.140 [0.070, 0.220]
+   0.180 [0.080, 0.290]
+   0.170 [0.080, 0.280]
+width 30000 per hole, 10 to 12 and 12 to 14: 1.665 [1.580, 1.745] 1.600 [1.520, 1.680]
+is the miss speeding up? (10 to 12) minus (8 to 10), per hole: -0.062 [-0.175, 0.041]
+ROUGH: missed by width 3000 over 100 holes, if every later hole missed as much as 6 to 12 do: 4.876 [2.636, 7.309]
+ROUGH: fewest over 100 holes, if every later hole cost as much as 6 to 12 do: 161.804 [158.443, 165.168]

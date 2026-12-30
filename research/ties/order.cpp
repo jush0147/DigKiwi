@@ -23,8 +23,9 @@ void forms(){ vector<vector<pair<int,int>>> base={{{0,0},{0,1},{0,2},{0,3}},{{0,
     for(int o=0;o+w<10;o++){Form f{h+1,k,{0,0,0,0}}; for(auto&[y,x]:s)f.r[y]|=1<<(x+o); F.push_back(f); if(pc(f.r[0])==1)G[__builtin_ctz(f.r[0])].push_back({h,k,{f.r[1],f.r[2],f.r[3],0}});} } } }
 struct Case{A r; vector<int> q,h,took; int game; A then[5]; int hold[5];};
 struct Bill{int locks,odd;}; // preparations by the groups, and the odd runs, of the rows gone
+bool ALONE=false; // one group for all, as in the bank of #352
 Bill bill(const A&r,uint32_t gone){ if(!gone)return{0,0}; int Z=32-__builtin_clz(gone); int R[96],Y[96],id[96],n=0,from[17],odd=0; for(int y=0;y<Z;y++){from[y]=n; int m=FULL&~r[y]; while(m){int q=m&-m,e=(m+q)&~m; if(gone>>y&1)odd+=pc(e-q)&1; R[n]=e-q; Y[n]=y; id[n]=n; n++; m&=~(e-1);} } from[Z]=n;
-  auto root=[&](int a){while(id[a]!=a)a=id[a]=id[id[a]]; return a;}; for(int a=0;a<n;a++)for(int b=from[Y[a]+1];b<n;b++)if(R[a]&R[b]){int x=root(a),y=root(b); if(x!=y)id[max(x,y)]=min(x,y);}
+  auto root=[&](int a){while(id[a]!=a)a=id[a]=id[id[a]]; return a;}; for(int a=0;a<n;a++)for(int b=from[Y[a]+1];b<n;b++)if(ALONE||(R[a]&R[b])){int x=root(a),y=root(b); if(x!=y)id[max(x,y)]=min(x,y);}
   int s=0; for(int g=0;g<n;g++)if(id[g]==g){int k=0,most=0,per=0,at=-1; for(int a=g;a<n;a++)if((gone>>Y[a]&1)&&root(a)==g){k+=pc(R[a]); if(Y[a]!=at)per=0,at=Y[a]; most=max(most,++per);} s+=max((k+3)/4,most);} return{s,odd}; }
 uint64_t mix(uint64_t h,uint64_t v){h^=v+0x9e3779b97f4a7c15ull+(h<<6)+(h>>2); return h*0xff51afd7ed558ccdull;}
 struct Plan{ // earliest locks T[r] at which j digs are done and r is in Hold
@@ -38,13 +39,14 @@ struct Plan{ // earliest locks T[r] at which j digs are done and r is in Hold
     uint32_t g=gone; for(int z=y+1;z<H-2;z++){ if(g>>z&1)continue; if(!(r[z]&f.r[layer])&&up(t,g,j,f,layer+1,z,T,vd))return true; g|=1u<<z; if(j+bill(r,g).locks+(D-j)>N)break; } return false; }
   bool within(const A&r,const int*s,int n,const int*holes,int d,int most){ tape(s,n); h=holes; D=d; N=most; no.clear(); E T; T.fill(INF); T[s[0]]=0; return go(r,0,0,T,0); } };
 int least(Plan&p,const Case&c,int d,int cap){ for(int n=d;n<=cap;n++)if(p.within(c.r,c.q.data(),c.q.size(),c.h.data(),d,n))return n; return cap+1; }
+int TOP=11; bool KEEP=false; // pieces may float up to row TOP; KEEP: none may be thrown away
 struct Truth{ Plan p; const Case*c; int D,N; long seen,most; int aid; unordered_map<uint64_t,char> no;
   // t locks done, hand in Hold
   bool can(const vector<int>&r,int j,int t,int hand){ if(j==D)return true; int left=N-t; if(left<D-j)return false; if(++seen>most)return false; uint64_t k=mix(j*97+t,hand); for(int m:r)k=mix(k,m+7); if(no.count(k))return false;
     if((int)r.size()<=H-5){ A a{}; for(size_t y=0;y<r.size();y++)a[y]=r[y]; bool ok=true; if(aid){ int s[64]; s[0]=hand; int n=1; for(int i=t+1;i<(int)c->q.size();i++)s[n++]=c->q[i]; ok=p.within(a,s,n,c->h.data()+j,D-j,left); } else { // area alone: rows below the floors of Lift
         int last[10],cur=0; fill(last,last+10,-1); for(int i=j;i<D&&ok;i++){int x=c->h[i],y=max(cur,last[x]+1); while(y<H&&(a[y]>>x&1))y++; cur=y; last[x]=y; int n=0; for(int z=0;z<y;z++)n+=10-pc(a[z]); ok=n<=4*(left-(D-j))+3*(i-j);} } if(!ok){no[k]=1;return false;} }
     int x=c->h[j],in=c->q[t+1]; auto put=[&](int i,const Form&f){ vector<int> o; for(int a=0;a<f.h;a++)if(i+a<(int)r.size()&&(r[i+a]&f.r[a]))return vector<int>{-1}; int n=max((int)r.size(),i+f.h); for(int y=0;y<n;y++){int m=(y<(int)r.size()?r[y]:0)|(y>=i&&y-i<f.h?f.r[y-i]:0); if(m!=FULL)o.push_back(m);} while(o.size()&&!o.back())o.pop_back(); return o; };
-    for(int w=0;w<(hand==in?1:2);w++){ int kind=w?hand:in,keep=w?in:hand; for(auto&f:G[x])if(f.kind==kind){auto o=put(0,f); if(o.size()&&o[0]<0)continue; if(can(o,j+1,t+1,keep))return true;} if(left>D-j){ if(can(r,j,t+1,keep))return true; for(int i=0;i<=(int)r.size();i++)for(auto&f:F)if(f.kind==kind){auto o=put(i,f); if(o.size()&&o[0]<0)continue; if(can(o,j,t+1,keep))return true;} } }
+    for(int w=0;w<(hand==in?1:2);w++){ int kind=w?hand:in,keep=w?in:hand; for(auto&f:G[x])if(f.kind==kind){auto o=put(0,f); if(o.size()&&o[0]<0)continue; if(can(o,j+1,t+1,keep))return true;} if(left>D-j){ if(!KEEP&&can(r,j,t+1,keep))return true; for(int i=0;i<TOP;i++)for(auto&f:F)if(f.kind==kind&&i+f.h<=TOP){auto o=put(i,f); if(o.size()&&o[0]<0)continue; if(can(o,j,t+1,keep))return true;} } }
     if(seen<=most)no[k]=1; return false; }
   int find(const Case&q,int d,int cap,int from){ c=&q; D=d; vector<int> r; for(int y=0;y<H;y++)r.push_back(q.r[y]); while(r.size()&&!r.back())r.pop_back(); for(N=from;N<=cap;N++){no.clear(); seen=0; if(can(r,0,0,q.q[0]))return N; if(seen>most)return -1;} return cap+1; } };
 // The fewest locks the engine's own moves need: true order, one Hold, six rows above the garbage at most.

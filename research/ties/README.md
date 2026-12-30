@@ -73,3 +73,4 @@ bash research/ties/run.sh 路徑/到/shortfall/results   # 79bcca31 的 research
 
 * [SEVERAL.md](SEVERAL.md)：連挖好幾個洞。
 * [ORDER.md](ORDER.md)：加上方塊順序與真的落點，並拆開玩家多用的顆數。
+* [long/](long/README.md)：從空盤挖到 12 洞的真正最少顆數，重算 #141。
