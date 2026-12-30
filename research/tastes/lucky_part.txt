@@ -1,0 +1,28 @@
+966 boards on 68 walks, 3.3 candidates each; 587 more boards had one candidate in the running, so a lock has a choice 62% of the time
+Rows a lock below: over ALL locks, those without a choice counted as nothing.
+
+T = 1.35
+  mean worth, spread (rows): 0.2396 [0.2335, 0.2460]
+  lucky part, spread (rows): 0.0401 [0.0364, 0.0435]
+  mean worth and lucky worth, correlation: 0.9865 [0.9844, 0.9888]
+  mean worth and lucky part, correlation: 0.0469 [-0.0413, 0.1297]
+  error of the search's own word on the mean, spread (rows): 0.1463 [0.1403, 0.1522]
+  choosing by the lucky worth instead of the mean, both known exactly (model): +0.0028 [+0.0026, +0.0030] rows a lock, x1.25 over 60 locks if single locks add up
+  the same known from 24 futures, lucky part times 0.1: +0.0001 [-0.0002, +0.0004] rows a lock
+  the same known from 24 futures, lucky part times 0.2: -0.0002 [-0.0006, +0.0002] rows a lock
+  the same known from 24 futures, lucky part times 0.3: -0.0002 [-0.0008, +0.0003] rows a lock
+  the same known from 24 futures, lucky part times 0.5: -0.0011 [-0.0019, -0.0003] rows a lock
+  the same known from 24 futures, lucky part times 1.0: -0.0037 [-0.0051, -0.0023] rows a lock
+
+T = 1.67
+  mean worth, spread (rows): 0.2398 [0.2337, 0.2460]
+  lucky part, spread (rows): 0.0480 [0.0434, 0.0522]
+  mean worth and lucky worth, correlation: 0.9809 [0.9778, 0.9841]
+  mean worth and lucky part, correlation: 0.0478 [-0.0397, 0.1320]
+  error of the search's own word on the mean, spread (rows): 0.1466 [0.1408, 0.1526]
+  choosing by the lucky worth instead of the mean, both known exactly (model): +0.0038 [+0.0036, +0.0041] rows a lock, x1.47 over 60 locks if single locks add up
+  the same known from 24 futures, lucky part times 0.1: +0.0003 [-0.0001, +0.0007] rows a lock
+  the same known from 24 futures, lucky part times 0.2: +0.0002 [-0.0005, +0.0008] rows a lock
+  the same known from 24 futures, lucky part times 0.3: -0.0002 [-0.0010, +0.0007] rows a lock
+  the same known from 24 futures, lucky part times 0.5: -0.0013 [-0.0024, -0.0001] rows a lock
+  the same known from 24 futures, lucky part times 1.0: -0.0061 [-0.0077, -0.0045] rows a lock
