@@ -1,0 +1,1408 @@
+[
+  [
+    {
+      "digs": [
+        0,
+        1,
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        {
+          "m": 1,
+          "k": 1,
+          "nodes": 2,
+          "success": true,
+          "keys": [
+            [
+              "Hold",
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "Rot180",
+              "HD"
+            ],
+            [
+              "Hold",
+              "CW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 2,
+          "k": 2,
+          "nodes": 3,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 3,
+          "nodes": 44,
+          "success": true,
+          "keys": [
+            [
+              "Hold",
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "Rot180",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Left",
+              "Rot180",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 3,
+          "k": 3,
+          "nodes": 3,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 3,
+          "k": 4,
+          "nodes": 45,
+          "success": true,
+          "keys": [
+            [
+              "Hold",
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "Rot180",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Left",
+              "Rot180",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Right",
+              "Right",
+              "CW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 4,
+          "k": 4,
+          "nodes": 3,
+          "success": false,
+          "keys": null
+        }
+      ]
+    },
+    {
+      "digs": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "rows": [
+        {
+          "m": 1,
+          "k": 1,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 2,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 3,
+          "nodes": 18,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 4,
+          "nodes": 11,
+          "success": true,
+          "keys": [
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "HD"
+            ],
+            [
+              "Right",
+              "Right",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "CCW",
+              "Left",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 2,
+          "k": 2,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 3,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 4,
+          "nodes": 18,
+          "success": false,
+          "keys": null
+        }
+      ]
+    },
+    {
+      "digs": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "rows": [
+        {
+          "m": 1,
+          "k": 1,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 2,
+          "nodes": 18,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 3,
+          "nodes": 4,
+          "success": true,
+          "keys": [
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "Rot180",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            [
+              "Left",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 2,
+          "k": 2,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 3,
+          "nodes": 18,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 4,
+          "nodes": 660,
+          "success": false,
+          "keys": null
+        }
+      ]
+    },
+    {
+      "digs": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "rows": [
+        {
+          "m": 1,
+          "k": 1,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 2,
+          "nodes": 2,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 3,
+          "nodes": 5,
+          "success": true,
+          "keys": [
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 2,
+          "k": 2,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 3,
+          "nodes": 2,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 4,
+          "nodes": 82,
+          "success": false,
+          "keys": null
+        }
+      ]
+    },
+    {
+      "digs": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rows": [
+        {
+          "m": 1,
+          "k": 1,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 2,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 3,
+          "nodes": 18,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 4,
+          "nodes": 447,
+          "success": false,
+          "keys": null
+        }
+      ]
+    },
+    {
+      "digs": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "rows": [
+        {
+          "m": 1,
+          "k": 1,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 2,
+          "nodes": 3,
+          "success": true,
+          "keys": [
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Left",
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Right",
+              "CCW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 2,
+          "k": 2,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 3,
+          "nodes": 4,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 4,
+          "nodes": 5,
+          "success": true,
+          "keys": [
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Left",
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Left",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Right",
+              "Right",
+              "CW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 3,
+          "k": 3,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 3,
+          "k": 4,
+          "nodes": 4,
+          "success": false,
+          "keys": null
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "digs": [
+        1,
+        2,
+        3,
+        3,
+        4
+      ],
+      "rows": [
+        {
+          "m": 1,
+          "k": 1,
+          "nodes": 2,
+          "success": true,
+          "keys": [
+            [
+              "Hold",
+              "Right",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Right",
+              "Right",
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Rot180",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 2,
+          "k": 2,
+          "nodes": 3,
+          "success": true,
+          "keys": [
+            [
+              "Hold",
+              "Right",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Right",
+              "Right",
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Rot180",
+              "HD"
+            ],
+            [
+              "Left",
+              "CCW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 3,
+          "k": 3,
+          "nodes": 5,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 3,
+          "k": 4,
+          "nodes": 16,
+          "success": true,
+          "keys": [
+            [
+              "Hold",
+              "Right",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Right",
+              "Right",
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Rot180",
+              "HD"
+            ],
+            [
+              "Right",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Left",
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Left",
+              "CCW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 4,
+          "k": 4,
+          "nodes": 5,
+          "success": false,
+          "keys": null
+        }
+      ]
+    },
+    {
+      "digs": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "rows": [
+        {
+          "m": 1,
+          "k": 1,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 2,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 3,
+          "nodes": 52,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 4,
+          "nodes": 78,
+          "success": true,
+          "keys": [
+            [
+              "Right",
+              "CW",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Right",
+              "Right",
+              "CW",
+              "SD",
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            [
+              "Left",
+              "CCW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 2,
+          "k": 2,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 3,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 4,
+          "nodes": 52,
+          "success": false,
+          "keys": null
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "digs": [
+        1,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        {
+          "m": 1,
+          "k": 1,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 1,
+          "k": 2,
+          "nodes": 3,
+          "success": true,
+          "keys": [
+            [
+              "Hold",
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "CW",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Left",
+              "Left",
+              "Left",
+              "CW",
+              "Left",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 2,
+          "k": 2,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 3,
+          "nodes": 4,
+          "success": true,
+          "keys": [
+            [
+              "Hold",
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "CW",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Left",
+              "Left",
+              "Left",
+              "CW",
+              "Left",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "CW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 3,
+          "k": 3,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 3,
+          "k": 4,
+          "nodes": 5,
+          "success": true,
+          "keys": [
+            [
+              "Hold",
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "CW",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Left",
+              "Left",
+              "Left",
+              "CW",
+              "Left",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "CW",
+              "HD"
+            ],
+            [
+              "Right",
+              "CW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 4,
+          "k": 4,
+          "nodes": 1,
+          "success": false,
+          "keys": null
+        }
+      ]
+    },
+    {
+      "digs": [
+        1,
+        2,
+        2,
+        2,
+        3
+      ],
+      "rows": [
+        {
+          "m": 1,
+          "k": 1,
+          "nodes": 2,
+          "success": true,
+          "keys": [
+            [
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "CW",
+              "Left",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 2,
+          "k": 2,
+          "nodes": 2,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 3,
+          "nodes": 97,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 4,
+          "nodes": 317,
+          "success": true,
+          "keys": [
+            [
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "CW",
+              "Left",
+              "HD"
+            ],
+            [
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "CCW",
+              "Right",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 3,
+          "k": 3,
+          "nodes": 2,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 3,
+          "k": 4,
+          "nodes": 97,
+          "success": false,
+          "keys": null
+        }
+      ]
+    },
+    {
+      "digs": [
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "rows": [
+        {
+          "m": 1,
+          "k": 1,
+          "nodes": 2,
+          "success": true,
+          "keys": [
+            [
+              "Hold",
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "CW",
+              "Left",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 2,
+          "k": 2,
+          "nodes": 3,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 2,
+          "k": 3,
+          "nodes": 71,
+          "success": true,
+          "keys": [
+            [
+              "Hold",
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "CW",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Left",
+              "Left",
+              "Left",
+              "CW",
+              "Left",
+              "SD",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Left",
+              "Left",
+              "Left",
+              "CW",
+              "Left",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "CW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 3,
+          "k": 3,
+          "nodes": 3,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 3,
+          "k": 4,
+          "nodes": 134,
+          "success": false,
+          "keys": null
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "digs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        {
+          "m": 1,
+          "k": 1,
+          "nodes": 2,
+          "success": true,
+          "keys": [
+            [
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "CCW",
+              "Right",
+              "HD"
+            ],
+            [
+              "Right",
+              "Right",
+              "Right",
+              "Rot180",
+              "HD"
+            ],
+            [
+              "Left",
+              "CCW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 2,
+          "k": 2,
+          "nodes": 3,
+          "success": true,
+          "keys": [
+            [
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "CCW",
+              "Right",
+              "HD"
+            ],
+            [
+              "Right",
+              "Right",
+              "Right",
+              "Rot180",
+              "HD"
+            ],
+            [
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "CCW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 3,
+          "k": 3,
+          "nodes": 5,
+          "success": true,
+          "keys": [
+            [
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "CCW",
+              "Right",
+              "HD"
+            ],
+            [
+              "Right",
+              "Right",
+              "Right",
+              "Rot180",
+              "HD"
+            ],
+            [
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Left",
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Right",
+              "Right",
+              "CW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 4,
+          "k": 4,
+          "nodes": 6,
+          "success": true,
+          "keys": [
+            [
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "CCW",
+              "Right",
+              "HD"
+            ],
+            [
+              "Right",
+              "Right",
+              "Right",
+              "Rot180",
+              "HD"
+            ],
+            [
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Hold",
+              "Left",
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Right",
+              "Right",
+              "CW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "CCW",
+              "HD"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "digs": [
+        1,
+        2,
+        3,
+        3,
+        3
+      ],
+      "rows": [
+        {
+          "m": 1,
+          "k": 1,
+          "nodes": 2,
+          "success": true,
+          "keys": [
+            [
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            [
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "CCW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 2,
+          "k": 2,
+          "nodes": 3,
+          "success": true,
+          "keys": [
+            [
+              "Right",
+              "Right",
+              "Right",
+              "Right",
+              "HD"
+            ],
+            [
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Left",
+              "Left",
+              "Left",
+              "CCW",
+              "HD"
+            ],
+            [
+              "Right",
+              "Right",
+              "CCW",
+              "HD"
+            ]
+          ]
+        },
+        {
+          "m": 3,
+          "k": 3,
+          "nodes": 3,
+          "success": false,
+          "keys": null
+        },
+        {
+          "m": 3,
+          "k": 4,
+          "nodes": 159,
+          "success": false,
+          "keys": null
+        }
+      ]
+    }
+  ]
+]
