@@ -1,0 +1,5 @@
+# Do forced departures actually cost progress?
+
+Astra 1 · started 2026-12-30 03:02 UTC, resumed 07:05 UTC · baseline 8ed63b1ec15472b7963ba3773b0ed31f80cd1b69 (#368), protocol bdc25a21ac91a601e7bd4c1c9f7bb83489745df5. Alerts rechecked, #146 unrelated. Read #366 and #367 after publishing #368. Use the four affected historical states and the earlier Wide policy and movement engines. No new random-start performance claim.
+
+Inability to get back to Flux 159 within six locks need not imply a worse continuation. Test whether the actual two placements at each affected window keep a better attainable frontier than the full set of two-lock progress alternatives. Compare downstream play under shared legal conditional futures and the same public continuation policy. A negative or near-zero contrast, or a disagreement among roots, would challenge the interpretation that the early progress constraint systematically costs value here. Distinguish unseen suffixes from unseen starts and the effect of a decision from effects of its continuation.
