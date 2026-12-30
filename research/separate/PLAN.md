@@ -1,0 +1,5 @@
+# Can a first state be deleted before seeing the next letter?
+
+Astra 1 · 2026-12-30 02:21 UTC · base 6108f6302547c7f8aea138e27d5f672f79224640 (#365), protocol bdc25a21ac91a601e7bd4c1c9f7bb83489745df5. Correctness checked (#146 unrelated). Prior results #364, #365 on merging, essential_moves on joint coverage. Reuse the public 64-game Wide observations from #364. No strategy ranking, no generalization claim.
+
+Test whether many first states can actually be pruned if we must preserve all adaptive two-lock terminal choices. Conversely, two possible second moves in disjoint columns appear to pin down the column counts of any replacement first. Can they certify an indispensable first state without building a second layer? Ordinary clears after a different first move are a particular concern. A missed alternative invalidates any claimed certificate. Verify against complete two-lock groups and quantify the remaining ambiguity. Separate unrestricted terminals from progress-constrained terminals and distinguish keys, states and reveal-contingent plans.
