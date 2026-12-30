@@ -1,0 +1,32 @@
+Post Z
+D  projected direct/static, actual direct/static, forced-D legal, legal, certificate, necessary help, clear tests
+1 1607 1671 1936 2017 1552 2013 1607 345 [2640, 5012, 113766, 76229]
+2 1093 1190 1547 1705 976 1694 1093 509 [2207, 7896, 175793, 95823]
+3 695 801 1123 1298 571 1281 695 482 [1450, 7453, 161084, 72174]
+outside certificate 4 (26, 26) [4, 4, 3, 4, 0, 4]
+4 389 471 725 879 284 857 388 395 [770, 5244, 110201, 43715]
+outside certificate 5 (14, 86) [5, 5, 4, 4, 1, 4]
+outside certificate 5 (24, 52) [5, 5, 4, 5, 0, 5]
+outside certificate 5 (37, 101) [5, 5, 4, 5, 2, 5]
+outside certificate 5 (60, 26) [5, 5, 4, 5, 4, 5]
+5 195 256 397 534 125 498 191 251 [327, 2629, 53289, 18219]
+Pre Z
+split (4, 37) 3 4 [4, 4, 4, 4, 3] Z menu 1
+split (8, 140) 3 4 [3, 3, 3, 3, 2] Z menu 1
+split (8, 140) 3 5 [7, 5, 5, 5, 5] Z menu 2
+split (17, 61) 3 5 [22, 20, 20, 20, 20] Z menu 2
+split (33, 155) 3 5 [4, 3, 3, 3, 3] Z menu 2
+split (52, 18) 3 4 [6, 5, 5, 5, 5] Z menu 2
+split (52, 18) 3 5 [9, 6, 6, 6, 6] Z menu 3
+split (52, 164) 3 4 [3, 3, 3, 2, 2] Z menu 1
+split (53, 84) 4 5 [5, 3, 3, 3, 3, 3] Z menu 2
+split (61, 67) 3 4 [3, 3, 3, 2, 2] Z menu 1
+split (61, 67) 3 5 [4, 4, 3, 2, 2] Z menu 1
+Roots [(3, 123), (4, 159), (5, 265), (6, 398), (7, 591), (8, 664)]
+Work [('actual1', 1653), ('actual2', 1142), ('actual3', 714), ('actual4', 378), ('actual5', 164), ('any1', 1653), ('any2', 1142), ('any3', 714), ('any4', 395), ('any5', 182), ('bfs', 21451), ('candidates', 90434), ('cold_lanes', 992470), ('cold_parents', 83624), ('historical1', 1540), ('historical2', 967), ('historical3', 566), ('historical4', 282), ('historical5', 123), ('lanes', 226166), ('parents', 21472), ('partial', 1674)]
+Crossing work [('bfs', 1313), ('cold_lanes', 790200), ('cold_parents', 65763), ('lanes', 23896), ('parents', 3611), ('partial', 123)]
+(3, 4) games with hits 20 [('D_loss', 4), ('Z_loss', 1), ('active', 23), ('at0', 65), ('at1', 64), ('at2', 64), ('at3', 62), ('at4', 60), ('cases', 123), ('hist', 34), ('menu0', 100), ('menu1', 22), ('menu2', 1), ('old', 24)]
+(3, 5) games with hits 13 [('D_loss', 1), ('Z_loss', 4), ('active', 14), ('at0', 71), ('at1', 63), ('at2', 62), ('at3', 61), ('at4', 61), ('cases', 123), ('hist', 27), ('menu0', 109), ('menu1', 10), ('menu2', 3), ('menu3', 1), ('old', 24)]
+(4, 5) games with hits 7 [('D_loss', 0), ('Z_loss', 1), ('active', 7), ('at0', 20), ('at1', 18), ('at2', 18), ('at3', 18), ('at4', 18), ('at5', 18), ('cases', 159), ('hist', 17), ('menu0', 152), ('menu1', 6), ('menu2', 1), ('old', 10)]
+paths 476
+All two-dig projected bits and unrestricted objectives agree with #385.
