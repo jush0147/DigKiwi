@@ -33,15 +33,15 @@ Bill bill(const A&r,uint32_t gone){ if(!gone)return{0,0}; if(ALONE)return slow_b
   for(int i=0;i<n;i++){ int k=0,most=0; for(uint32_t z=gone;z;z&=z-1){ int x=~r[__builtin_ctz(z)]&g[i]; k+=pc(x); most=max(most,pc(x&~(x<<1))); } s+=max((k+3)/4,most); } return{s,odd}; }
 uint64_t mix(uint64_t h,uint64_t v){h^=v+0x9e3779b97f4a7c15ull+(h<<6)+(h>>2); return h*0xff51afd7ed558ccdull;}
 struct Plan{ // earliest locks T[r] at which j digs are done and r is in Hold
-  typedef array<signed char,7> E; const int*q; const int*h; int L,D,N; int V[64],nx[64][7]; unordered_map<uint64_t,char> no; bool order=true;
+  typedef array<signed char,7> E; const int*q; const int*h; int L,D,N; int V[64],nx[64][7]; unordered_map<uint64_t,char> no; bool order=true; long used=0,limit=1L<<50; // after limit positions the bound gives up and says "maybe", which only makes it cut less
   void tape(const int*s,int n){ q=s; L=n; int v=0; for(int i=0;i<n;i++)V[i]=v+=ODD[s[i]]; for(int k=0;k<7;k++){int z=INF; for(int i=n-1;i>=0;i--){nx[i][k]=z; if(s[i]==k)z=i;}} }
   bool dig(const E&T,int j,Bill b,int vd,int kind,E&U){ int A[7],lo=INF; for(int r=0;r<7;r++)lo=min<int>(lo,T[r]); for(int r=0;r<7;r++){ int s=min<int>(T[r],lo<L?nx[lo][r]:INF); if(s<INF){ s=max(s,j+b.locks); while(s<L&&V[s]-ODD[r]-vd<b.odd)s++; if(s>=L)s=INF; } A[r]=s; }
     int best=INF; for(int r=0;r<7;r++){int t=INF; if(A[kind]<L)t=nx[A[kind]][r]; if(A[r]<L)t=min(t,nx[A[r]][kind]); U[r]=t; best=min(best,t);} return best<=N-(D-j-1); }
-  bool go(const A&r,uint32_t gone,int j,const E&T,int vd){ if(j==D)return true; uint64_t key=j*31+gone*64ull+(uint64_t)vd<<20; key=mix(key,gone*32+j); for(int y=0;y<H;y++)if(r[y])key=mix(key,r[y]*32+y); for(int k=0;k<7;k++)key=mix(key,T[k]+200*k); if(no.count(key))return false; int x=h[j]; uint32_t g=gone;
+  bool go(const A&r,uint32_t gone,int j,const E&T,int vd){ if(j==D||++used>limit)return true; uint64_t key=j*31+gone*64ull+(uint64_t)vd<<20; key=mix(key,gone*32+j); for(int y=0;y<H;y++)if(r[y])key=mix(key,r[y]*32+y); for(int k=0;k<7;k++)key=mix(key,T[k]+200*k); if(no.count(key))return false; int x=h[j]; uint32_t g=gone;
     for(int y=0;y<H-3;y++){ if(g>>y&1)continue; if(j+bill(r,g).locks+(D-j)>N)break; if(!(r[y]>>x&1))for(auto&f:G[x]){ if(r[y]&f.r[0])continue; if(up(r,g,j,f,1,y,T,vd))return true; } g|=1u<<y; } no[key]=1; return false; }
   bool up(const A&r,uint32_t gone,int j,const Form&f,int layer,int y,const E&T,int vd){ A t=r; t[y]|=f.r[layer-1]; if(layer==f.h){ E U; Bill b=bill(t,gone); if(order){ if(!dig(T,j,b,vd,f.kind,U))return false; } else { if(b.locks+D>N)return false; U=T; } return go(t,gone,j+1,U,vd+(order?ODD[f.kind]:0)); }
     uint32_t g=gone; for(int z=y+1;z<H-2;z++){ if(g>>z&1)continue; if(!(r[z]&f.r[layer])&&up(t,g,j,f,layer+1,z,T,vd))return true; g|=1u<<z; if(j+bill(r,g).locks+(D-j)>N)break; } return false; }
-  bool within(const A&r,const int*s,int n,const int*holes,int d,int most){ tape(s,n); h=holes; D=d; N=most; no.clear(); E T; T.fill(INF); T[s[0]]=0; return go(r,0,0,T,0); } };
+  bool within(const A&r,const int*s,int n,const int*holes,int d,int most){ tape(s,n); h=holes; D=d; N=most; used=0; if(no.bucket_count()>4096)unordered_map<uint64_t,char>().swap(no); else no.clear(); E T; T.fill(INF); T[s[0]]=0; return go(r,0,0,T,0); } };
 int least(Plan&p,const Case&c,int d,int cap){ for(int n=d;n<=cap;n++)if(p.within(c.r,c.q.data(),c.q.size(),c.h.data(),d,n))return n; return cap+1; }
 int TOP=11; bool KEEP=false; // pieces may float up to row TOP; KEEP: none may be thrown away
 struct Truth{ Plan p; const Case*c; int D,N; long seen,most; int aid; unordered_map<uint64_t,char> no;
