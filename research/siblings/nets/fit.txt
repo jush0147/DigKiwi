@@ -1,0 +1,21 @@
+487511 boards to learn from, 56889 kept out, 2.94 locks each, on cuda, 3 s to read
+which size
+  [256, 64] decay 0.05 part 1.0 seed 0: kept out 0.04519 at epoch 8 of 12, bare word 0.04658; saves +0.170 hundredths of a row a board with a choice, another lock on 21.0%; 33 s
+  [256, 64] decay 1.0 part 1.0 seed 0: kept out 0.04520 at epoch 12 of 12, bare word 0.04658; saves +0.175 hundredths of a row a board with a choice, another lock on 17.7%; 26 s
+  [512, 128] decay 0.05 part 1.0 seed 0: kept out 0.04523 at epoch 7 of 12, bare word 0.04658; saves +0.157 hundredths of a row a board with a choice, another lock on 20.1%; 25 s
+  [512, 128] decay 1.0 part 1.0 seed 0: kept out 0.04519 at epoch 12 of 12, bare word 0.04658; saves +0.181 hundredths of a row a board with a choice, another lock on 17.9%; 25 s
+  [1024, 256] decay 0.05 part 1.0 seed 0: kept out 0.04522 at epoch 6 of 12, bare word 0.04658; saves +0.150 hundredths of a row a board with a choice, another lock on 20.1%; 26 s
+  [1024, 256] decay 1.0 part 1.0 seed 0: kept out 0.04519 at epoch 12 of 12, bare word 0.04658; saves +0.167 hundredths of a row a board with a choice, another lock on 18.0%; 26 s
+  [1024, 512, 128] decay 0.05 part 1.0 seed 0: kept out 0.04521 at epoch 7 of 12, bare word 0.04658; saves +0.160 hundredths of a row a board with a choice, another lock on 21.5%; 28 s
+  [1024, 512, 128] decay 1.0 part 1.0 seed 0: kept out 0.04520 at epoch 12 of 12, bare word 0.04658; saves +0.171 hundredths of a row a board with a choice, another lock on 18.1%; 28 s
+  [2048, 1024, 256] decay 0.05 part 1.0 seed 0: kept out 0.04520 at epoch 8 of 12, bare word 0.04658; saves +0.180 hundredths of a row a board with a choice, another lock on 20.8%; 30 s
+  [2048, 1024, 256] decay 1.0 part 1.0 seed 0: kept out 0.04519 at epoch 12 of 12, bare word 0.04658; saves +0.193 hundredths of a row a board with a choice, another lock on 17.9%; 30 s
+  ['c64x4', 256] decay 0.05 part 1.0 seed 0: kept out 0.04520 at epoch 7 of 12, bare word 0.04658; saves +0.186 hundredths of a row a board with a choice, another lock on 19.1%; 257 s
+  ['c96x4', 256] decay 0.05 part 1.0 seed 0: kept out 0.04517 at epoch 9 of 12, bare word 0.04658; saves +0.161 hundredths of a row a board with a choice, another lock on 19.3%; 398 s
+chosen: ['c96x4', 256], decay 0.05
+fewer lessons
+  ['c96x4', 256] decay 0.05 part 0.1 seed 0: kept out 0.04548 at epoch 5 of 12, bare word 0.04658; saves +0.142 hundredths of a row a board with a choice, another lock on 19.5%; 65 s
+  ['c96x4', 256] decay 0.05 part 0.3 seed 0: kept out 0.04533 at epoch 7 of 12, bare word 0.04658; saves +0.129 hundredths of a row a board with a choice, another lock on 21.2%; 139 s
+the rest
+  ['c96x4', 256] decay 0.05 part 1.0 seed 1: kept out 0.04514 at epoch 8 of 12, bare word 0.04658; saves +0.162 hundredths of a row a board with a choice, another lock on 18.7%; 398 s
+  ['c96x4', 256] decay 0.05 part 1.0 seed 2: kept out 0.04520 at epoch 8 of 12, bare word 0.04658; saves +0.122 hundredths of a row a board with a choice, another lock on 20.1%; 398 s
