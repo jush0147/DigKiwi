@@ -1,0 +1,34 @@
+share left, floor 5, target 165; stored: {12: 0.502, 15: 0.4, 20: 0.297, 30: 0.203, 40: 0.151}
+  walk as used 183.1 0 {12: 0.581, 15: 0.446, 20: 0.338, 30: 0.213, 40: 0.149}
+  start at the stored mean 183.36 0 {12: 0.484, 15: 0.357, 20: 0.262, 30: 0.161, 40: 0.111}
+  and the spread at the start 183.36 0.81 {12: 0.497, 15: 0.387, 20: 0.299, 30: 0.195, 40: 0.139}
+  spread only 183.1 0.81 {12: 0.567, 15: 0.454, 20: 0.357, 30: 0.238, 40: 0.171}
+of 3677 games, with 185, 4 and 3498 starts at 10, 7.5 and 5 s, left after a lock (standard error): 12: 1940 (58), 15: 1584 (57), 20: 1225 (53), 30: 894 (47), 40: 573 (42), 60: 347 (34), 80: 158 (23), 100: 68 (15), 120: 42 (12), 150: 7 (5)
+early lines: added to the line before lock 30 (fading to none by 40); 5 s between starts, 2 s to start
+  target 170, 58 real hits,  -0.6: keeps 57%, 8.8 s, x0.950 [0.800, 1.080]
+  target 170, 58 real hits,  -0.3: keeps 62%, 9.4 s, x0.966 [0.856, 1.055]
+  target 170, 58 real hits,  +0.0: keeps 69%, 10.1 s, x1.000 [1.000, 1.000]
+  target 170, 58 real hits,  +0.3: keeps 71%, 10.8 s, x0.961 [0.925, 1.025]
+  target 170, 58 real hits,  +0.6: keeps 76%, 11.5 s, x0.966 [0.885, 1.079]
+  target 170, 58 real hits,  +1.0: keeps 76%, 12.5 s, x0.891 [0.815, 0.997]
+  target 170, 58 real hits,  +2.0: keeps 78%, 14.1 s, x0.809 [0.734, 0.919]
+  target 170, 58 real hits, +99.0: keeps 79%, 16.0 s, x0.725 [0.651, 0.830]
+   real hits lost at locks under 20 / 20-39 / 40 and later: 10 5 3
+  target 172, 149 real hits,  -0.6: keeps 52%, 9.8 s, x0.915 [0.815, 1.008]
+  target 172, 149 real hits,  -0.3: keeps 59%, 10.5 s, x0.960 [0.887, 1.024]
+  target 172, 149 real hits,  +0.0: keeps 66%, 11.2 s, x1.000 [1.000, 1.000]
+  target 172, 149 real hits,  +0.3: keeps 71%, 12.2 s, x0.998 [0.945, 1.062]
+  target 172, 149 real hits,  +0.6: keeps 73%, 13.0 s, x0.962 [0.902, 1.038]
+  target 172, 149 real hits,  +1.0: keeps 77%, 14.0 s, x0.935 [0.866, 1.019]
+  target 172, 149 real hits,  +2.0: keeps 80%, 15.6 s, x0.871 [0.800, 0.960]
+  target 172, 149 real hits, +99.0: keeps 82%, 17.4 s, x0.801 [0.731, 0.889]
+   real hits lost at locks under 20 / 20-39 / 40 and later: 34 13 4
+  target 175, 663 real hits,  -0.6: keeps 51%, 11.7 s, x0.976 [0.922, 1.029]
+  target 175, 663 real hits,  -0.3: keeps 56%, 12.7 s, x0.991 [0.955, 1.029]
+  target 175, 663 real hits,  +0.0: keeps 62%, 13.8 s, x1.000 [1.000, 1.000]
+  target 175, 663 real hits,  +0.3: keeps 67%, 14.8 s, x1.008 [0.975, 1.045]
+  target 175, 663 real hits,  +0.6: keeps 70%, 16.0 s, x0.983 [0.942, 1.029]
+  target 175, 663 real hits,  +1.0: keeps 73%, 17.1 s, x0.963 [0.916, 1.015]
+  target 175, 663 real hits,  +2.0: keeps 76%, 18.9 s, x0.906 [0.856, 0.962]
+  target 175, 663 real hits, +99.0: keeps 78%, 20.5 s, x0.853 [0.803, 0.908]
+   real hits lost at locks under 20 / 20-39 / 40 and later: 157 59 39

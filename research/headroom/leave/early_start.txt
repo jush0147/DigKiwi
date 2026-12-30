@@ -1,0 +1,6 @@
+165 as used 10 s: 12.45 s a try; 5 s: 8.20 s a try; 5 s over 10 s x1.262
+165 stored start 10 s: 12.27 s a try; 5 s: 7.93 s a try; 5 s over 10 s x1.321
+  other lines from the stored start: {-0.6: 0.964, -0.3: 0.995, -0.1: 1.001, 0.1: 0.996, 0.3: 0.982, 0.6: 0.948} solved anew for 183.36: x0.987
+172 as used 10 s: 16.21 s a try; 5 s: 11.62 s a try; 5 s over 10 s x1.130
+172 stored start 10 s: 15.67 s a try; 5 s: 10.92 s a try; 5 s over 10 s x1.167
+  other lines from the stored start: {-0.6: 0.955, -0.3: 0.99, -0.1: 0.999, 0.1: 0.998, 0.3: 0.989, 0.6: 0.964} solved anew for 183.36: x0.993
