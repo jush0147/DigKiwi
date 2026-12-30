@@ -1,0 +1,15 @@
+the word leaves 0.04658, the noise of four futures is 0.03536, to learn 0.01122 [0.01070, 0.01174]: sd 0.106 rows
+  a tenth of the lessons: 9.8% of it caught
+  three tenths: 11.1% of it caught
+  all, three seeds: 12.6% of it caught
+  all, the smallest net: 12.4% of it caught
+3206 boards
+  the nets' picks, priced by the exam     +0.02% [-0.17, +0.21]
+  the nets' picks, priced by the teacher  +0.20% [-0.03, +0.44]
+  the second less the first               +0.18% [-0.07, +0.44]
+  the teacher's own picks (36 futures, best mean), priced by the exam +0.33% [+0.03, +0.64]
+  all, 3245 locks, the word taken off: net and exam +0.29, net and teacher +0.32, teacher and exam +0.57; a row said by the net is 0.82 in the exam
+  word within 0.1, 756 locks, the word taken off: net and exam +0.22, net and teacher +0.17, teacher and exam +0.51; a row said by the net is 0.50 in the exam
+  0.1 to 0.3, 982 locks, the word taken off: net and exam +0.34, net and teacher +0.35, teacher and exam +0.56; a row said by the net is 1.01 in the exam
+  0.3 to 0.6, 1507 locks, the word taken off: net and exam +0.27, net and teacher +0.35, teacher and exam +0.59; a row said by the net is 0.82 in the exam
+56889 boards with a choice: saves +0.32% [+0.17, +0.46] of the pace by the teacher
