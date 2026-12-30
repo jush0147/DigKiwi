@@ -1,0 +1,55 @@
+{
+  "pairs": [
+    [
+      2,
+      "TJZOSILITJZOLS",
+      0,
+      1
+    ],
+    [
+      3,
+      "ITJZOSLITJZOLS",
+      0,
+      1
+    ],
+    [
+      4,
+      "OTJZSILITJZOLS",
+      0,
+      1
+    ],
+    [
+      5,
+      "LTJZOSIITJZOLS",
+      0,
+      1
+    ],
+    [
+      6,
+      "ITJZOSLITJZOLS",
+      0,
+      1
+    ],
+    [
+      7,
+      "OLTJZSIITJZOLS",
+      0,
+      1
+    ],
+    [
+      8,
+      "IOTJZSLITJZOLS",
+      0,
+      1
+    ]
+  ],
+  "false_rejections": 72,
+  "closed": [
+    132,
+    133,
+    134,
+    135,
+    136,
+    137
+  ]
+}

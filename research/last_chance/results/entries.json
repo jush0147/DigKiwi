@@ -1,0 +1,646 @@
+{
+  "totals": {
+    "all": {
+      "supported": 50104,
+      "unreachable": 261,
+      "certified": 113,
+      "rows_3": 94,
+      "rows_4": 2,
+      "rows_2": 17,
+      "pair": 2
+    },
+    "I": {
+      "supported": 9453,
+      "unreachable": 1
+    },
+    "playableType": {
+      "supported": 16742,
+      "unreachable": 54,
+      "certified": 23,
+      "rows_3": 16,
+      "rows_2": 7,
+      "pair": 2
+    },
+    "T": {
+      "supported": 11935,
+      "unreachable": 46,
+      "certified": 13,
+      "rows_2": 8,
+      "rows_3": 5
+    },
+    "S": {
+      "supported": 4742,
+      "unreachable": 39,
+      "certified": 2,
+      "rows_3": 1,
+      "rows_4": 1
+    },
+    "Z": {
+      "supported": 4783,
+      "unreachable": 39,
+      "certified": 3,
+      "rows_4": 1,
+      "pair": 2,
+      "rows_3": 2
+    },
+    "J": {
+      "supported": 9601,
+      "unreachable": 64,
+      "certified": 47,
+      "rows_3": 42,
+      "rows_2": 5
+    },
+    "L": {
+      "supported": 9590,
+      "unreachable": 72,
+      "certified": 48,
+      "rows_3": 44,
+      "rows_2": 4
+    }
+  },
+  "games": [
+    {
+      "states": 188,
+      "supported": 737,
+      "unreachable": 4
+    },
+    {
+      "states": 176,
+      "supported": 720
+    },
+    {
+      "states": 188,
+      "supported": 802,
+      "unreachable": 2
+    },
+    {
+      "states": 181,
+      "supported": 860,
+      "unreachable": 4,
+      "certified": 1,
+      "rows_3": 1
+    },
+    {
+      "states": 182,
+      "supported": 836,
+      "unreachable": 5,
+      "certified": 2,
+      "rows_3": 1,
+      "rows_4": 1
+    },
+    {
+      "states": 174,
+      "supported": 817,
+      "unreachable": 4,
+      "certified": 1,
+      "rows_3": 1
+    },
+    {
+      "states": 182,
+      "supported": 859,
+      "unreachable": 4,
+      "certified": 3,
+      "rows_3": 3
+    },
+    {
+      "states": 188,
+      "supported": 796,
+      "unreachable": 8,
+      "certified": 1,
+      "rows_3": 1
+    },
+    {
+      "states": 177,
+      "supported": 778,
+      "unreachable": 2,
+      "certified": 1,
+      "rows_3": 1
+    },
+    {
+      "states": 194,
+      "supported": 841,
+      "unreachable": 11,
+      "certified": 3,
+      "rows_2": 1,
+      "rows_3": 2
+    },
+    {
+      "states": 188,
+      "supported": 726,
+      "unreachable": 6,
+      "certified": 2,
+      "rows_3": 2
+    },
+    {
+      "states": 184,
+      "supported": 853,
+      "unreachable": 4,
+      "certified": 2,
+      "rows_2": 1,
+      "rows_3": 1
+    },
+    {
+      "states": 192,
+      "supported": 788,
+      "unreachable": 4
+    },
+    {
+      "states": 186,
+      "supported": 752,
+      "unreachable": 3,
+      "certified": 3,
+      "rows_3": 3
+    },
+    {
+      "states": 188,
+      "supported": 799,
+      "unreachable": 1
+    },
+    {
+      "states": 189,
+      "supported": 801,
+      "unreachable": 6,
+      "certified": 3,
+      "rows_3": 3
+    },
+    {
+      "states": 184,
+      "supported": 846,
+      "unreachable": 6,
+      "certified": 2,
+      "rows_3": 1,
+      "rows_2": 1
+    },
+    {
+      "states": 188,
+      "supported": 841,
+      "unreachable": 4,
+      "certified": 1,
+      "rows_3": 1
+    },
+    {
+      "states": 191,
+      "supported": 839,
+      "unreachable": 4,
+      "certified": 2,
+      "rows_2": 1,
+      "rows_3": 1
+    },
+    {
+      "states": 186,
+      "supported": 814,
+      "unreachable": 4,
+      "certified": 3,
+      "rows_3": 3
+    },
+    {
+      "states": 187,
+      "supported": 748,
+      "unreachable": 8,
+      "certified": 6,
+      "rows_3": 6
+    },
+    {
+      "states": 185,
+      "supported": 762,
+      "unreachable": 6,
+      "certified": 4,
+      "rows_3": 4
+    },
+    {
+      "states": 184,
+      "supported": 826,
+      "unreachable": 5,
+      "certified": 5,
+      "rows_3": 5
+    },
+    {
+      "states": 184,
+      "supported": 815,
+      "unreachable": 3,
+      "certified": 1,
+      "rows_3": 1
+    },
+    {
+      "states": 183,
+      "supported": 693,
+      "unreachable": 4
+    },
+    {
+      "states": 188,
+      "supported": 821,
+      "unreachable": 6,
+      "certified": 2,
+      "rows_3": 2
+    },
+    {
+      "states": 171,
+      "supported": 735,
+      "unreachable": 4,
+      "certified": 3,
+      "rows_3": 3
+    },
+    {
+      "states": 188,
+      "supported": 925,
+      "unreachable": 2
+    },
+    {
+      "states": 181,
+      "supported": 798,
+      "unreachable": 7,
+      "certified": 4,
+      "rows_3": 3,
+      "rows_2": 1
+    },
+    {
+      "states": 182,
+      "supported": 807,
+      "unreachable": 4,
+      "certified": 3,
+      "rows_3": 3
+    },
+    {
+      "states": 191,
+      "supported": 778,
+      "unreachable": 3,
+      "pair": 2,
+      "certified": 2,
+      "rows_3": 2
+    },
+    {
+      "states": 185,
+      "supported": 801,
+      "unreachable": 3,
+      "certified": 2,
+      "rows_3": 2
+    },
+    {
+      "states": 184,
+      "supported": 791,
+      "unreachable": 3
+    },
+    {
+      "states": 184,
+      "supported": 756,
+      "unreachable": 3,
+      "certified": 1,
+      "rows_3": 1
+    },
+    {
+      "states": 191,
+      "supported": 746,
+      "unreachable": 2,
+      "certified": 1,
+      "rows_2": 1
+    },
+    {
+      "states": 178,
+      "supported": 700,
+      "unreachable": 3
+    },
+    {
+      "states": 175,
+      "supported": 748,
+      "unreachable": 3,
+      "certified": 1,
+      "rows_3": 1
+    },
+    {
+      "states": 183,
+      "supported": 724,
+      "unreachable": 1,
+      "certified": 1,
+      "rows_3": 1
+    },
+    {
+      "states": 183,
+      "supported": 795,
+      "unreachable": 7,
+      "certified": 3,
+      "rows_3": 3
+    },
+    {
+      "states": 199,
+      "supported": 787,
+      "unreachable": 3,
+      "certified": 2,
+      "rows_2": 2
+    },
+    {
+      "states": 178,
+      "supported": 734
+    },
+    {
+      "states": 180,
+      "supported": 771,
+      "unreachable": 2,
+      "certified": 1,
+      "rows_3": 1
+    },
+    {
+      "states": 184,
+      "supported": 857,
+      "unreachable": 1
+    },
+    {
+      "states": 189,
+      "supported": 759,
+      "unreachable": 4
+    },
+    {
+      "states": 189,
+      "supported": 775,
+      "unreachable": 7,
+      "certified": 2,
+      "rows_3": 1,
+      "rows_2": 1
+    },
+    {
+      "states": 189,
+      "supported": 775,
+      "unreachable": 9,
+      "certified": 3,
+      "rows_3": 3
+    },
+    {
+      "states": 193,
+      "supported": 803,
+      "unreachable": 11,
+      "certified": 4,
+      "rows_3": 3,
+      "rows_2": 1
+    },
+    {
+      "states": 181,
+      "supported": 787,
+      "unreachable": 6,
+      "certified": 3,
+      "rows_3": 3
+    },
+    {
+      "states": 186,
+      "supported": 759,
+      "unreachable": 4
+    },
+    {
+      "states": 181,
+      "supported": 736,
+      "unreachable": 9,
+      "certified": 5,
+      "rows_2": 5
+    },
+    {
+      "states": 189,
+      "supported": 818,
+      "unreachable": 2,
+      "certified": 1,
+      "rows_3": 1
+    },
+    {
+      "states": 189,
+      "supported": 757,
+      "unreachable": 5,
+      "certified": 3,
+      "rows_3": 3
+    },
+    {
+      "states": 182,
+      "supported": 695,
+      "unreachable": 3,
+      "certified": 3,
+      "rows_3": 3
+    },
+    {
+      "states": 185,
+      "supported": 771,
+      "unreachable": 4
+    },
+    {
+      "states": 187,
+      "supported": 778,
+      "unreachable": 8,
+      "certified": 6,
+      "rows_3": 6
+    },
+    {
+      "states": 190,
+      "supported": 794,
+      "unreachable": 4,
+      "certified": 3,
+      "rows_3": 3
+    },
+    {
+      "states": 189,
+      "supported": 851,
+      "unreachable": 1
+    },
+    {
+      "states": 188,
+      "supported": 753
+    },
+    {
+      "states": 182,
+      "supported": 727,
+      "unreachable": 1
+    },
+    {
+      "states": 182,
+      "supported": 767,
+      "unreachable": 4,
+      "certified": 3,
+      "rows_2": 1,
+      "rows_3": 2
+    },
+    {
+      "states": 183,
+      "supported": 712,
+      "unreachable": 2,
+      "certified": 1,
+      "rows_2": 1
+    },
+    {
+      "states": 175,
+      "supported": 690,
+      "unreachable": 3,
+      "certified": 2,
+      "rows_3": 1,
+      "rows_4": 1
+    },
+    {
+      "states": 186,
+      "supported": 767,
+      "unreachable": 5,
+      "certified": 2,
+      "rows_3": 2
+    },
+    {
+      "states": 184,
+      "supported": 807
+    }
+  ],
+  "examples": [
+    [
+      0,
+      89,
+      4,
+      [
+        903,
+        960,
+        512
+      ],
+      "L",
+      2,
+      4
+    ],
+    [
+      0,
+      109,
+      8,
+      [
+        252,
+        432
+      ],
+      "Z",
+      1,
+      8
+    ],
+    [
+      0,
+      152,
+      4,
+      [
+        992,
+        560,
+        16
+      ],
+      "S",
+      1,
+      3
+    ],
+    [
+      0,
+      170,
+      3,
+      [
+        1011,
+        903,
+        899,
+        896
+      ],
+      "T",
+      3,
+      2
+    ],
+    [
+      2,
+      106,
+      3,
+      [
+        961,
+        67,
+        3,
+        1
+      ],
+      "J",
+      2,
+      1
+    ],
+    [
+      3,
+      144,
+      8,
+      [
+        255,
+        99,
+        227,
+        3
+      ],
+      "L",
+      3,
+      7
+    ],
+    [
+      4,
+      64,
+      7,
+      [
+        775,
+        514,
+        768,
+        512
+      ],
+      "J",
+      1,
+      7
+    ],
+    [
+      4,
+      83,
+      7,
+      [
+        127,
+        240,
+        224,
+        192
+      ],
+      "Z",
+      1,
+      7
+    ],
+    [
+      11,
+      35,
+      6,
+      [
+        543,
+        207
+      ],
+      "T",
+      2,
+      5
+    ],
+    [
+      21,
+      157,
+      3,
+      [
+        1011,
+        1009,
+        975,
+        512
+      ],
+      "S",
+      1,
+      2
+    ],
+    [
+      30,
+      157,
+      2,
+      [
+        3,
+        6,
+        14,
+        12
+      ],
+      "Z",
+      1,
+      2
+    ],
+    [
+      60,
+      8,
+      5,
+      [
+        967,
+        199,
+        195,
+        96
+      ],
+      "I",
+      1,
+      5
+    ]
+  ]
+}
