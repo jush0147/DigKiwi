@@ -1,0 +1,8 @@
+{
+  windows: 3677,
+  endpoints: 4662,
+  forward_ms: 7185.672987000023,
+  inverse_ms: 155.94889999998097,
+  orig: 8826126,
+  inverse: 7063
+}
