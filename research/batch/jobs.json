@@ -1,80 +1,58 @@
 [
  {
-  "name": "strict10-0",
-  "commit": "b8a11807c4480ec50679caacbc916020a775c497",
+  "name": "strict10b-0",
+  "commit": "223bb78aa586690d67f0e806b9ea4c9c748102f8",
+  "data": 52771596568,
+  "pattern": "out-strict10-*",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; timeout 9600 /tmp/strict long/shapes.txt 10 long/games/e10.in 12 50000 1 0 8 > \"$OUT/games.txt\" || true; wc -l \"$OUT/games.txt\""
+  "run": "cd research/ties; find \"$DATA_IN\" -type f | head -40; cat $(find \"$DATA_IN\" -name games.txt) | sed \"s/^/DONE /\"; python3 strict/missing.py long/games/e10.in 0 7 $(find \"$DATA_IN\" -name games.txt) > /tmp/rest.in; wc -l /tmp/rest.in; cut -c1-6 /tmp/rest.in; timeout 9900 /tmp/strict long/shapes.txt 10 /tmp/rest.in 12 20000 1 0 99 3000000 > \"$OUT/games.txt\" || true; sed \"s/^/NEW /\" \"$OUT/games.txt\""
  },
  {
-  "name": "strict10-1",
-  "commit": "b8a11807c4480ec50679caacbc916020a775c497",
+  "name": "strict10b-1",
+  "commit": "223bb78aa586690d67f0e806b9ea4c9c748102f8",
+  "data": 52771596568,
+  "pattern": "out-strict10-*",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; timeout 9600 /tmp/strict long/shapes.txt 10 long/games/e10.in 12 50000 1 8 8 > \"$OUT/games.txt\" || true; wc -l \"$OUT/games.txt\""
+  "run": "cd research/ties; find \"$DATA_IN\" -type f | head -40; cat $(find \"$DATA_IN\" -name games.txt) | sed \"s/^/DONE /\"; python3 strict/missing.py long/games/e10.in 1 7 $(find \"$DATA_IN\" -name games.txt) > /tmp/rest.in; wc -l /tmp/rest.in; cut -c1-6 /tmp/rest.in; timeout 9900 /tmp/strict long/shapes.txt 10 /tmp/rest.in 12 20000 1 0 99 3000000 > \"$OUT/games.txt\" || true; sed \"s/^/NEW /\" \"$OUT/games.txt\""
  },
  {
-  "name": "strict10-2",
-  "commit": "b8a11807c4480ec50679caacbc916020a775c497",
+  "name": "strict10b-2",
+  "commit": "223bb78aa586690d67f0e806b9ea4c9c748102f8",
+  "data": 52771596568,
+  "pattern": "out-strict10-*",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; timeout 9600 /tmp/strict long/shapes.txt 10 long/games/e10.in 12 50000 1 16 8 > \"$OUT/games.txt\" || true; wc -l \"$OUT/games.txt\""
+  "run": "cd research/ties; find \"$DATA_IN\" -type f | head -40; cat $(find \"$DATA_IN\" -name games.txt) | sed \"s/^/DONE /\"; python3 strict/missing.py long/games/e10.in 2 7 $(find \"$DATA_IN\" -name games.txt) > /tmp/rest.in; wc -l /tmp/rest.in; cut -c1-6 /tmp/rest.in; timeout 9900 /tmp/strict long/shapes.txt 10 /tmp/rest.in 12 20000 1 0 99 3000000 > \"$OUT/games.txt\" || true; sed \"s/^/NEW /\" \"$OUT/games.txt\""
  },
  {
-  "name": "strict10-3",
-  "commit": "b8a11807c4480ec50679caacbc916020a775c497",
+  "name": "strict10b-3",
+  "commit": "223bb78aa586690d67f0e806b9ea4c9c748102f8",
+  "data": 52771596568,
+  "pattern": "out-strict10-*",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; timeout 9600 /tmp/strict long/shapes.txt 10 long/games/e10.in 12 50000 1 24 8 > \"$OUT/games.txt\" || true; wc -l \"$OUT/games.txt\""
+  "run": "cd research/ties; find \"$DATA_IN\" -type f | head -40; cat $(find \"$DATA_IN\" -name games.txt) | sed \"s/^/DONE /\"; python3 strict/missing.py long/games/e10.in 3 7 $(find \"$DATA_IN\" -name games.txt) > /tmp/rest.in; wc -l /tmp/rest.in; cut -c1-6 /tmp/rest.in; timeout 9900 /tmp/strict long/shapes.txt 10 /tmp/rest.in 12 20000 1 0 99 3000000 > \"$OUT/games.txt\" || true; sed \"s/^/NEW /\" \"$OUT/games.txt\""
  },
  {
-  "name": "strict10-4",
-  "commit": "b8a11807c4480ec50679caacbc916020a775c497",
+  "name": "strict10b-4",
+  "commit": "223bb78aa586690d67f0e806b9ea4c9c748102f8",
+  "data": 52771596568,
+  "pattern": "out-strict10-*",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; timeout 9600 /tmp/strict long/shapes.txt 10 long/games/e10.in 12 50000 1 32 8 > \"$OUT/games.txt\" || true; wc -l \"$OUT/games.txt\""
+  "run": "cd research/ties; find \"$DATA_IN\" -type f | head -40; cat $(find \"$DATA_IN\" -name games.txt) | sed \"s/^/DONE /\"; python3 strict/missing.py long/games/e10.in 4 7 $(find \"$DATA_IN\" -name games.txt) > /tmp/rest.in; wc -l /tmp/rest.in; cut -c1-6 /tmp/rest.in; timeout 9900 /tmp/strict long/shapes.txt 10 /tmp/rest.in 12 20000 1 0 99 3000000 > \"$OUT/games.txt\" || true; sed \"s/^/NEW /\" \"$OUT/games.txt\""
  },
  {
-  "name": "strict10-5",
-  "commit": "b8a11807c4480ec50679caacbc916020a775c497",
+  "name": "strict10b-5",
+  "commit": "223bb78aa586690d67f0e806b9ea4c9c748102f8",
+  "data": 52771596568,
+  "pattern": "out-strict10-*",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; timeout 9600 /tmp/strict long/shapes.txt 10 long/games/e10.in 12 50000 1 40 8 > \"$OUT/games.txt\" || true; wc -l \"$OUT/games.txt\""
+  "run": "cd research/ties; find \"$DATA_IN\" -type f | head -40; cat $(find \"$DATA_IN\" -name games.txt) | sed \"s/^/DONE /\"; python3 strict/missing.py long/games/e10.in 5 7 $(find \"$DATA_IN\" -name games.txt) > /tmp/rest.in; wc -l /tmp/rest.in; cut -c1-6 /tmp/rest.in; timeout 9900 /tmp/strict long/shapes.txt 10 /tmp/rest.in 12 20000 1 0 99 3000000 > \"$OUT/games.txt\" || true; sed \"s/^/NEW /\" \"$OUT/games.txt\""
  },
  {
-  "name": "strict10-6",
-  "commit": "b8a11807c4480ec50679caacbc916020a775c497",
+  "name": "strict10b-6",
+  "commit": "223bb78aa586690d67f0e806b9ea4c9c748102f8",
+  "data": 52771596568,
+  "pattern": "out-strict10-*",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; timeout 9600 /tmp/strict long/shapes.txt 10 long/games/e10.in 12 50000 1 48 8 > \"$OUT/games.txt\" || true; wc -l \"$OUT/games.txt\""
- },
- {
-  "name": "strict10-7",
-  "commit": "b8a11807c4480ec50679caacbc916020a775c497",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; timeout 9600 /tmp/strict long/shapes.txt 10 long/games/e10.in 12 50000 1 56 8 > \"$OUT/games.txt\" || true; wc -l \"$OUT/games.txt\""
- },
- {
-  "name": "strict10-8",
-  "commit": "b8a11807c4480ec50679caacbc916020a775c497",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; timeout 9600 /tmp/strict long/shapes.txt 10 long/games/e10.in 12 50000 1 64 8 > \"$OUT/games.txt\" || true; wc -l \"$OUT/games.txt\""
- },
- {
-  "name": "strict10-9",
-  "commit": "b8a11807c4480ec50679caacbc916020a775c497",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; timeout 9600 /tmp/strict long/shapes.txt 10 long/games/e10.in 12 50000 1 72 8 > \"$OUT/games.txt\" || true; wc -l \"$OUT/games.txt\""
- },
- {
-  "name": "strict10-10",
-  "commit": "b8a11807c4480ec50679caacbc916020a775c497",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; timeout 9600 /tmp/strict long/shapes.txt 10 long/games/e10.in 12 50000 1 80 8 > \"$OUT/games.txt\" || true; wc -l \"$OUT/games.txt\""
- },
- {
-  "name": "strict10-11",
-  "commit": "b8a11807c4480ec50679caacbc916020a775c497",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; timeout 9600 /tmp/strict long/shapes.txt 10 long/games/e10.in 12 50000 1 88 8 > \"$OUT/games.txt\" || true; wc -l \"$OUT/games.txt\""
- },
- {
-  "name": "strict10-12",
-  "commit": "b8a11807c4480ec50679caacbc916020a775c497",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; timeout 9600 /tmp/strict long/shapes.txt 10 long/games/e10.in 12 50000 1 96 8 > \"$OUT/games.txt\" || true; wc -l \"$OUT/games.txt\""
+  "run": "cd research/ties; find \"$DATA_IN\" -type f | head -40; cat $(find \"$DATA_IN\" -name games.txt) | sed \"s/^/DONE /\"; python3 strict/missing.py long/games/e10.in 6 7 $(find \"$DATA_IN\" -name games.txt) > /tmp/rest.in; wc -l /tmp/rest.in; cut -c1-6 /tmp/rest.in; timeout 9900 /tmp/strict long/shapes.txt 10 /tmp/rest.in 12 20000 1 0 99 3000000 > \"$OUT/games.txt\" || true; sed \"s/^/NEW /\" \"$OUT/games.txt\""
  }
 ]
