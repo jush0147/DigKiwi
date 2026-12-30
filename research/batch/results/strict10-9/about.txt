@@ -1,0 +1,7 @@
+commit b8a11807c4480ec50679caacbc916020a775c497
+build g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict
+run cd research/ties; timeout 9600 /tmp/strict long/shapes.txt 10 long/games/e10.in 12 50000 1 72 8 > "$OUT/games.txt" || true; wc -l "$OUT/games.txt"
+seconds 9600
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
