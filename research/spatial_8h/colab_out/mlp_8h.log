@@ -1,0 +1,22 @@
+Loaded /content/data8h/part_0.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49532
+Loaded /content/data8h/part_1.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49550
+Loaded /content/data8h/part_2.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49524
+Loaded /content/data8h/part_3.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49524
+Loaded /content/data8h/part_4.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49532
+Loaded /content/data8h/part_5.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49538
+Loaded /content/data8h/part_6.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49523
+Loaded /content/data8h/part_7.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49540
+Dataset ready on cuda: train=18,998,824, val=999,896 | target_var=0.27830, shipped_net_mse=0.18552
+Model mlp_8h: 1,249,921 params (4882.5 KB)
+[mlp_8h] step 1855/18553 (1.6x, 10.4s) tr_loss=0.20739 val_mse=0.20651 val_mirror=0.20355 (vs shipped 0.18552, delta=+0.02099)
+[mlp_8h] step 3710/18553 (3.2x, 20.4s) tr_loss=0.18721 val_mse=0.18739 val_mirror=0.18343 (vs shipped 0.18552, delta=+0.00187)
+[mlp_8h] step 5565/18553 (4.8x, 30.5s) tr_loss=0.17752 val_mse=0.17858 val_mirror=0.17423 (vs shipped 0.18552, delta=-0.00693)
+[mlp_8h] step 7420/18553 (6.4x, 40.6s) tr_loss=0.17112 val_mse=0.17359 val_mirror=0.16897 (vs shipped 0.18552, delta=-0.01193)
+[mlp_8h] step 9275/18553 (8.0x, 50.7s) tr_loss=0.16671 val_mse=0.17043 val_mirror=0.16551 (vs shipped 0.18552, delta=-0.01509)
+[mlp_8h] step 11130/18553 (9.6x, 60.7s) tr_loss=0.16306 val_mse=0.16834 val_mirror=0.16320 (vs shipped 0.18552, delta=-0.01718)
+[mlp_8h] step 12985/18553 (11.2x, 70.8s) tr_loss=0.16047 val_mse=0.16714 val_mirror=0.16163 (vs shipped 0.18552, delta=-0.01838)
+[mlp_8h] step 14840/18553 (12.8x, 80.7s) tr_loss=0.15831 val_mse=0.16646 val_mirror=0.16068 (vs shipped 0.18552, delta=-0.01906)
+[mlp_8h] step 16695/18553 (14.4x, 90.8s) tr_loss=0.15707 val_mse=0.16616 val_mirror=0.16016 (vs shipped 0.18552, delta=-0.01936)
+[mlp_8h] step 18550/18553 (16.0x, 100.9s) tr_loss=0.15663 val_mse=0.16605 val_mirror=0.15994 (vs shipped 0.18552, delta=-0.01947)
+[mlp_8h] step 18553/18553 (16.0x, 101.0s) tr_loss=0.15667 val_mse=0.16604 val_mirror=0.15994 (vs shipped 0.18552, delta=-0.01947)
+Exported research/spatial_8h/colab_out/mlp_8h.bin (4882.5 KB)
