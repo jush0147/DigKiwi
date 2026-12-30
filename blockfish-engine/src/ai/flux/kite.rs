@@ -33,6 +33,12 @@ struct Item {
     d: u8,
 }
 
+/// Research only: EVEN_FUTURES=1 spreads the sampled futures evenly.
+fn even_futures() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("EVEN_FUTURES").is_some())
+}
+
 // A bit identifies a first placement, not a continuation. All states
 // at the same depth see the same next piece. Equal (cap, hand, digs)
 // therefore have the same suffix problem in one sampled world.
@@ -712,6 +718,22 @@ impl Pilot {
             // Deal every world before searching any, so that the order of the
             // dice does not depend on the number of threads.
             let mut dealt = Vec::with_capacity(worlds);
+            let even = even_futures();
+            // EVEN_FUTURES (research only): the first unseen piece is dealt out evenly already. This also spreads
+            // the pieces after it, within each first piece, and the first two hidden holes, over all worlds.
+            let first = if mask == 0 { 7 } else { mask.count_ones() as usize };
+            let mut spots = [vec![], vec![]];
+            if even {
+                for spot in &mut spots {
+                    *spot = (0..worlds).collect::<Vec<_>>();
+                    for i in (1..worlds).rev() {
+                        rng ^= rng << 13;
+                        rng ^= rng >> 7;
+                        rng ^= rng << 17;
+                        spot.swap(i, (rng >> 32) as usize % (i + 1));
+                    }
+                }
+            }
             for i in 0..worlds {
                 let mut roll = || {
                     rng ^= rng << 13;
@@ -720,6 +742,13 @@ impl Pilot {
                     (rng >> 32) as u32
                 };
                 let mut m = mask;
+                let group = (worlds - i % first).div_ceil(first);
+                let mut place = 0.;
+                let mut grain = 1.;
+                if even {
+                    place = ((i / first) as f64 + roll() as f64 / 4294967296.) / group as f64;
+                    grain = 1e-9;
+                }
                 for j in n..=horizon {
                     if m == 0 {
                         m = 127
@@ -727,6 +756,13 @@ impl Pilot {
                     let mut p = m;
                     let idx = if j == n {
                         i as u32 % m.count_ones()
+                    } else if grain < 1e-3 {
+                        let c = m.count_ones();
+                        place *= c as f64;
+                        grain *= c as f64;
+                        let k = (place as u32).min(c - 1);
+                        place -= k as f64;
+                        k
                     } else {
                         roll() % m.count_ones()
                     };
@@ -738,6 +774,31 @@ impl Pilot {
                 }
                 // Jstris rounded ten-column weights, rejecting adjacent repeats.
                 for j in g..20 {
+                    if even && j < g + 2 {
+                        // The same weights, the last hole left out, read off at an evenly spread height.
+                        let weight = |x: u32| {
+                            if holes[j - 1] == 1u64 << x {
+                                0.
+                            } else if x == 0 || x == 9 {
+                                1.
+                            } else {
+                                2.
+                            }
+                        };
+                        let all: f64 = (0..10).map(weight).sum();
+                        let mut at = (spots[j - g][i] as f64 + roll() as f64 / 4294967296.) / worlds as f64 * all;
+                        let mut x = 0;
+                        while x < 9 && at >= weight(x) || weight(x) == 0. {
+                            at -= weight(x);
+                            x += 1;
+                            if x == 10 {
+                                x = if holes[j - 1] == 1 << 9 { 8 } else { 9 };
+                                break;
+                            }
+                        }
+                        holes[j] = 1u64 << x;
+                        continue;
+                    }
                     loop {
                         let x = (roll() % 18 + 1) / 2;
                         let col = 1u64 << x;
