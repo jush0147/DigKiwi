@@ -328,6 +328,7 @@ pub struct Pilot {
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
+    final_net: Option<usize>,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -347,6 +348,7 @@ impl Pilot {
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
+            final_net: None,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -380,6 +382,12 @@ impl Pilot {
     }
     pub(crate) fn set_funnel(&mut self, on: bool) {
         self.funnel = on;
+    }
+    pub(crate) fn set_beam_override(&mut self, widths: Option<(usize, usize)>) {
+        self.narrow = widths;
+    }
+    pub(crate) fn set_final_net(&mut self, n: Option<usize>) {
+        self.final_net = n;
     }
     pub(crate) fn set_selective_v2(&mut self, on: bool) {
         self.selective_v2 = on;
@@ -750,6 +758,7 @@ impl Pilot {
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
             let use_funnel = self.funnel && rem > 12;
+            let final_k = self.final_net.unwrap_or(if use_funnel { 24 } else { FINAL });
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
@@ -806,7 +815,7 @@ impl Pilot {
                 }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
-                    layer.truncate(if use_funnel { 24 } else { FINAL });
+                    layer.truncate(final_k);
                     let r0 = layer[0].roots;
                     let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {

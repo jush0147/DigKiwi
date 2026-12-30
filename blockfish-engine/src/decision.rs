@@ -390,6 +390,18 @@ impl Engine {
         }
     }
 
+    pub fn set_beam_override(&mut self, widths: Option<(usize, usize)>) {
+        if let Some(p) = &mut self.pilot {
+            p.set_beam_override(widths)
+        }
+    }
+
+    pub fn set_final_net(&mut self, n: Option<usize>) {
+        if let Some(p) = &mut self.pilot {
+            p.set_final_net(n)
+        }
+    }
+
     pub fn selective_stats(&self) -> (usize, usize) {
         self.pilot.as_ref().map_or((0, 0), |p| p.selective_stats())
     }
