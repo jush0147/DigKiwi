@@ -377,6 +377,13 @@ impl Engine {
         }
     }
 
+    /// Scales the primary `net.bin` weight (1.0 by default) for cross-architecture ensembling.
+    pub fn set_net_weight(&mut self, weight: f32) {
+        if let Some(p) = &mut self.pilot {
+            p.set_net_weight(weight)
+        }
+    }
+
     /// Adds a weighted additive residual leaf value network on top of shipped `leaf.bin + net.bin`.
     pub fn add_weighted_net_bytes(&mut self, bytes: &[u8], weight: f32) {
         if let Some(p) = &mut self.pilot {

@@ -244,6 +244,7 @@ pub(super) struct Search {
     leaf: Option<std::sync::Arc<leaf::Leaf>>,
     /// The slower and better part of that correction, for final boards only.
     net: Option<std::sync::Arc<net::Net>>,
+    net_weight: f32,
     /// Optional weighted additive residual networks evaluated on top of `net`.
     res_nets: Vec<(std::sync::Arc<net::Net>, f32)>,
     pub nodes: usize,
@@ -304,6 +305,7 @@ impl Search {
             weights,
             leaf: None,
             net: None,
+            net_weight: 1.0,
             res_nets: Vec::new(),
             beam: vec![],
             next: vec![],

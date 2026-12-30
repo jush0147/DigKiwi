@@ -405,6 +405,9 @@ impl Pilot {
         }
         self.flux.net = Some(Arc::new(super::net::Net::from_bytes(bytes)));
     }
+    pub(crate) fn set_net_weight(&mut self, weight: f32) {
+        self.flux.net_weight = weight;
+    }
     pub(crate) fn add_weighted_net_bytes(&mut self, bytes: &[u8], weight: f32) {
         if self.flux.leaf.is_none() {
             self.flux.leaf = Some(Arc::new(super::leaf::Leaf::new()));
@@ -834,10 +837,11 @@ impl Pilot {
                                 (x.cap, x.hand, &world.holes[d..(d + 8).min(world.holes.len())])
                             })
                             .collect();
+                        let nw = flux.net_weight;
                         net.values(&mut work.room, &boards, work.bag, |i, v| {
                             let x = &mut layer[i];
                             let fade = ((rem - x.d as usize) as f32 / 10.).min(1.);
-                            x.cost += (1000. * fade * v) as i32
+                            x.cost += (1000. * fade * nw * v) as i32
                         });
                         for (res_net, w) in &flux.res_nets {
                             let w = *w;

@@ -165,17 +165,24 @@ fn main() {
         run_bench_colnet();
         return;
     }
+    let is_blend = args.iter().any(|a| a == "--blend");
     let is_diff = args.iter().any(|a| a == "--diff");
     let is_res = args.iter().any(|a| a == "--res");
     let pos: Vec<&String> = args[1..]
         .iter()
-        .filter(|a| *a != "--res" && *a != "--diff")
+        .filter(|a| *a != "--res" && *a != "--diff" && *a != "--blend")
         .collect();
 
     let mut eng = Engine::new(Strategy::WideV2).expect("WideV2");
     eng.sample(4, 4);
     let arm: String;
-    if is_diff {
+    if is_blend {
+        let bytes = fs::read(pos[0]).expect("read blend net");
+        arm = pos[1].clone();
+        eng.learn();
+        eng.set_net_weight(0.5);
+        eng.add_weighted_net_bytes(&bytes, 0.5);
+    } else if is_diff {
         let b_pos = fs::read(pos[0]).expect("read pos net");
         let b_neg = fs::read(pos[1]).expect("read neg net");
         arm = pos[2].clone();
