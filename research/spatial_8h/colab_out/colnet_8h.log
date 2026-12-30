@@ -1,0 +1,22 @@
+Loaded /content/data8h/part_0.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49532
+Loaded /content/data8h/part_1.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49550
+Loaded /content/data8h/part_2.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49524
+Loaded /content/data8h/part_3.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49524
+Loaded /content/data8h/part_4.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49532
+Loaded /content/data8h/part_5.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49538
+Loaded /content/data8h/part_6.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49523
+Loaded /content/data8h/part_7.bin: 2,499,996 raw, 2,374,853 train, 124,987 val, pace=0.49540
+Dataset ready on cuda: train=18,998,824, val=999,896 | target_var=0.27830, shipped_net_mse=0.18552
+Model colnet_8h: 74,241 params (290.0 KB)
+[colnet_8h] step 1855/18553 (1.6x, 110.0s) tr_loss=0.19677 val_mse=0.19641 val_mirror=0.19328 (vs shipped 0.18552, delta=+0.01089)
+[colnet_8h] step 3710/18553 (3.2x, 221.5s) tr_loss=0.18151 val_mse=0.18184 val_mirror=0.17838 (vs shipped 0.18552, delta=-0.00368)
+[colnet_8h] step 5565/18553 (4.8x, 332.6s) tr_loss=0.17547 val_mse=0.17584 val_mirror=0.17218 (vs shipped 0.18552, delta=-0.00968)
+[colnet_8h] step 7420/18553 (6.4x, 443.6s) tr_loss=0.17163 val_mse=0.17226 val_mirror=0.16855 (vs shipped 0.18552, delta=-0.01326)
+[colnet_8h] step 9275/18553 (8.0x, 555.0s) tr_loss=0.16917 val_mse=0.17002 val_mirror=0.16627 (vs shipped 0.18552, delta=-0.01550)
+[colnet_8h] step 11130/18553 (9.6x, 666.3s) tr_loss=0.16722 val_mse=0.16853 val_mirror=0.16475 (vs shipped 0.18552, delta=-0.01699)
+[colnet_8h] step 12985/18553 (11.2x, 776.9s) tr_loss=0.16622 val_mse=0.16743 val_mirror=0.16360 (vs shipped 0.18552, delta=-0.01809)
+[colnet_8h] step 14840/18553 (12.8x, 887.5s) tr_loss=0.16484 val_mse=0.16682 val_mirror=0.16291 (vs shipped 0.18552, delta=-0.01870)
+[colnet_8h] step 16695/18553 (14.4x, 998.5s) tr_loss=0.16450 val_mse=0.16647 val_mirror=0.16251 (vs shipped 0.18552, delta=-0.01905)
+[colnet_8h] step 18550/18553 (16.0x, 1109.9s) tr_loss=0.16408 val_mse=0.16633 val_mirror=0.16233 (vs shipped 0.18552, delta=-0.01919)
+[colnet_8h] step 18553/18553 (16.0x, 1111.5s) tr_loss=0.16414 val_mse=0.16633 val_mirror=0.16233 (vs shipped 0.18552, delta=-0.01919)
+Exported research/spatial_8h/colab_out/colnet_8h.bin (290.0 KB)
