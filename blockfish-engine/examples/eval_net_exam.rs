@@ -165,13 +165,33 @@ fn main() {
         run_bench_colnet();
         return;
     }
-    let net_path = args.get(1).expect("net_path");
-    let arm = args.get(2).expect("arm_name");
-    let bytes = fs::read(net_path).expect("read net bytes");
+    let is_diff = args.iter().any(|a| a == "--diff");
+    let is_res = args.iter().any(|a| a == "--res");
+    let pos: Vec<&String> = args[1..]
+        .iter()
+        .filter(|a| *a != "--res" && *a != "--diff")
+        .collect();
 
     let mut eng = Engine::new(Strategy::WideV2).expect("WideV2");
     eng.sample(4, 4);
-    eng.set_net_bytes(&bytes);
+    let arm: String;
+    if is_diff {
+        let b_pos = fs::read(pos[0]).expect("read pos net");
+        let b_neg = fs::read(pos[1]).expect("read neg net");
+        arm = pos[2].clone();
+        eng.learn();
+        eng.add_weighted_net_bytes(&b_pos, 1.0);
+        eng.add_weighted_net_bytes(&b_neg, -1.0);
+    } else {
+        let bytes = fs::read(pos[0]).expect("read net bytes");
+        arm = pos[1].clone();
+        if is_res {
+            eng.learn();
+            eng.add_weighted_net_bytes(&bytes, 1.0);
+        } else {
+            eng.set_net_bytes(&bytes);
+        }
+    }
 
     let stdin = io::stdin();
     let mut out = io::BufWriter::new(io::stdout());

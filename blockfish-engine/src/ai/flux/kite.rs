@@ -405,6 +405,17 @@ impl Pilot {
         }
         self.flux.net = Some(Arc::new(super::net::Net::from_bytes(bytes)));
     }
+    pub(crate) fn add_weighted_net_bytes(&mut self, bytes: &[u8], weight: f32) {
+        if self.flux.leaf.is_none() {
+            self.flux.leaf = Some(Arc::new(super::leaf::Leaf::new()));
+        }
+        if self.flux.net.is_none() {
+            self.flux.net = Some(Arc::new(super::net::Net::new()));
+        }
+        self.flux
+            .res_nets
+            .push((Arc::new(super::net::Net::from_bytes(bytes)), weight));
+    }
     #[cfg(feature = "slack-study")]
     pub(crate) fn study(strategy: Strategy) -> Self {
         let mut pilot = Self::new(false);
@@ -828,6 +839,14 @@ impl Pilot {
                             let fade = ((rem - x.d as usize) as f32 / 10.).min(1.);
                             x.cost += (1000. * fade * v) as i32
                         });
+                        for (res_net, w) in &flux.res_nets {
+                            let w = *w;
+                            res_net.values(&mut work.room, &boards, work.bag, |i, v| {
+                                let x = &mut layer[i];
+                                let fade = ((rem - x.d as usize) as f32 / 10.).min(1.);
+                                x.cost += (1000. * fade * w * v) as i32
+                            });
+                        }
                         layer.sort_unstable_by_key(|x| x.cost);
                     }
                 }

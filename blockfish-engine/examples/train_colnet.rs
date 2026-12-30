@@ -693,10 +693,12 @@ fn main() {
     let batch: usize = args.get(5).and_then(|s| s.parse().ok()).unwrap_or(512);
     let lr0: f32 = args.get(6).and_then(|s| s.parse().ok()).unwrap_or(2e-3);
     let threads: usize = args.get(7).and_then(|s| s.parse().ok()).unwrap_or(4);
-    let h_count = match arm {
-        "col4" => 4usize,
-        "col8" => 8usize,
-        _ => panic!("arm must be col4 or col8"),
+    let (h_count, residual_mode) = match arm {
+        "col4" => (4usize, false),
+        "col8" => (8usize, false),
+        "col4_res" => (4usize, true),
+        "col8_res" => (8usize, true),
+        _ => panic!("arm must be col4, col8, col4_res, or col8_res"),
     };
 
     let raw = fs::read(data_path).expect("read data.bin");
@@ -711,7 +713,12 @@ fn main() {
     }
     drop(raw);
 
-    let (y, keep, pace) = compute_td_targets(&recs, 0.7);
+    let (mut y, keep, pace) = compute_td_targets(&recs, 0.7);
+    if residual_mode {
+        for t in 0..n {
+            y[t] -= recs[t].net_val;
+        }
+    }
     let cut = (n * 95) / 100;
     let tr_idx: Vec<usize> = (0..cut).filter(|&i| keep[i]).collect();
     let te_idx: Vec<usize> = (cut..n).filter(|&i| keep[i]).collect();
@@ -719,7 +726,8 @@ fn main() {
     let shipped_mse: f64 = te_idx
         .iter()
         .map(|&i| {
-            let d = recs[i].net_val as f64 - y[i] as f64;
+            let base_pred = if residual_mode { 0.0 } else { recs[i].net_val as f64 };
+            let d = base_pred - y[i] as f64;
             d * d
         })
         .sum::<f64>()

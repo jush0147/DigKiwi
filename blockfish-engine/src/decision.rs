@@ -377,6 +377,13 @@ impl Engine {
         }
     }
 
+    /// Adds a weighted additive residual leaf value network on top of shipped `leaf.bin + net.bin`.
+    pub fn add_weighted_net_bytes(&mut self, bytes: &[u8], weight: f32) {
+        if let Some(p) = &mut self.pilot {
+            p.add_weighted_net_bytes(bytes, weight)
+        }
+    }
+
     /// Thinks longer about a lock while the game is expected to end within `line` locks, for at most about `limit` more, and then
     /// prefers what may still reach `target` over what is best on average (study #285). Call it after `learn`, without which it
     /// does nothing. Threads change the time only, unless the limit is reached.
