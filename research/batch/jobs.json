@@ -1,56 +1,62 @@
 [
  {
-  "name": "last8-0",
-  "commit": "8d15af3d4803565c9f2f4f7090295a0eefb14d3b",
+  "name": "even4-0",
+  "commit": "6f6d7271875c0f2013f002aad339cd5f5012fa65",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; grep -E \"^(981035|981070|981080|981081) \" long/games/e8.in > /tmp/part.in; wc -l /tmp/part.in; timeout 10000 /tmp/strict long/shapes.txt 8 /tmp/part.in 16 20000 1 0 99 1000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%1==0\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=300 EVEN=1 timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 4 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
  },
  {
-  "name": "k64-0",
-  "commit": "8d15af3d4803565c9f2f4f7090295a0eefb14d3b",
+  "name": "even16-0",
+  "commit": "6f6d7271875c0f2013f002aad339cd5f5012fa65",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%8==0\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%3==0\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=300 EVEN=1 timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 16 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
  },
  {
-  "name": "k64-1",
-  "commit": "8d15af3d4803565c9f2f4f7090295a0eefb14d3b",
+  "name": "even16-1",
+  "commit": "6f6d7271875c0f2013f002aad339cd5f5012fa65",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%8==1\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%3==1\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=300 EVEN=1 timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 16 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
  },
  {
-  "name": "k64-2",
-  "commit": "8d15af3d4803565c9f2f4f7090295a0eefb14d3b",
+  "name": "even16-2",
+  "commit": "6f6d7271875c0f2013f002aad339cd5f5012fa65",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%8==2\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%3==2\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=300 EVEN=1 timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 16 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
  },
  {
-  "name": "k64-3",
-  "commit": "8d15af3d4803565c9f2f4f7090295a0eefb14d3b",
+  "name": "even64-0",
+  "commit": "6f6d7271875c0f2013f002aad339cd5f5012fa65",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%8==3\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%6==0\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=300 EVEN=1 timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
  },
  {
-  "name": "k64-4",
-  "commit": "8d15af3d4803565c9f2f4f7090295a0eefb14d3b",
+  "name": "even64-1",
+  "commit": "6f6d7271875c0f2013f002aad339cd5f5012fa65",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%8==4\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%6==1\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=300 EVEN=1 timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
  },
  {
-  "name": "k64-5",
-  "commit": "8d15af3d4803565c9f2f4f7090295a0eefb14d3b",
+  "name": "even64-2",
+  "commit": "6f6d7271875c0f2013f002aad339cd5f5012fa65",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%8==5\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%6==2\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=300 EVEN=1 timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
  },
  {
-  "name": "k64-6",
-  "commit": "8d15af3d4803565c9f2f4f7090295a0eefb14d3b",
+  "name": "even64-3",
+  "commit": "6f6d7271875c0f2013f002aad339cd5f5012fa65",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%8==6\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%6==3\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=300 EVEN=1 timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
  },
  {
-  "name": "k64-7",
-  "commit": "8d15af3d4803565c9f2f4f7090295a0eefb14d3b",
+  "name": "even64-4",
+  "commit": "6f6d7271875c0f2013f002aad339cd5f5012fa65",
   "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%8==7\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%6==4\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=300 EVEN=1 timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+ },
+ {
+  "name": "even64-5",
+  "commit": "6f6d7271875c0f2013f002aad339cd5f5012fa65",
+  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
+  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk \"NR%6==5\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=300 EVEN=1 timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
  }
 ]
