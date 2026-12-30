@@ -1,5 +1,6 @@
 // front.cpp MODE SHAPES HOLES FILE MOST [TOP]     The first HOLES holes from the start of a game, true pieces and holes known (not a live result). FILE: "id pieces holes found", with the locks of a play already found.
 //   fewest   real moves, eleven rows: asks for one lock less until that is impossible. Prints id,holes,found,bound by shape,bound with the order,fewest (0: MOST states were not enough),best,states,seconds
+//   rise     the same minimum from the bound upwards; the number found is not used
 //   bounds   by shape, with the order as one group, with the order and the ties          throw, keep   the game without support or way in, up to row TOP; pieces may be thrown away, or not
 #define main order_main
 #include "../order.cpp"
@@ -22,6 +23,7 @@ int main(int n,char**v){ if(n<6)return 1; forms(); load_shapes(v[2]); string mod
   auto all=[&](auto job){ atomic<size_t> at{0}; vector<thread> th; for(int t=0;t<4;t++)th.emplace_back([&]{ for(size_t i;(i=at++)<T.size();)job(T[i],i); }); for(auto&x:th)x.join(); }; mutex m;
   if(mode=="bounds"){ vector<array<int,3>> o(T.size()); for(int k=0;k<3;k++){ ALONE=k==1; all([&](Q&q,size_t i){Plan p; p.order=k>0; o[i][k]=least(p,q.c,D,60);}); } double z[3]={}; int more=0; for(auto&x:o){for(int k=0;k<3;k++)z[k]+=x[k]; more+=x[2]>x[1];} printf("%d holes, %zu games: shape %.2f, order as one group %.2f, order and ties %.2f, higher on %d\n",D,T.size(),z[0]/T.size(),z[1]/T.size(),z[2]/T.size(),more); return 0; }
   all([&](Q&q,size_t){ auto t0=chrono::steady_clock::now(); Plan p; p.order=false; int b0=least(p,q.c,D,60); p.order=true; int b=least(p,q.c,D,60),best=q.found,r=0; long states=0; auto show=[&]{ double sec=chrono::duration<double>(chrono::steady_clock::now()-t0).count(); lock_guard<mutex> l(m); printf("%s,%d,%d,%d,%d,%d,%d,%ld,%.2f\n",q.id,D,q.found,b0,b,r,best,states,sec); fflush(stdout); };
-    if(mode=="fewest"){ Tall w; w.most=most; w.c=&q.c; w.D=D; for(bool sure=false;!sure;){ if(best<=b){r=best;break;} w.N=best-1; w.no.clear(); w.seen=0; bool ok=w.can(0,0,0,q.c.q[0]); states+=w.seen; if(ok)best--; else if(w.seen>most)break; else {sure=true; r=best;} } }
+    if(mode=="rise"){ Tall w; w.most=most; w.c=&q.c; w.D=D; for(w.N=b;;w.N++){ w.no.clear(); w.seen=0; bool ok=w.can(0,0,0,q.c.q[0]); states+=w.seen; if(ok){r=best=w.N;break;} if(w.seen>most)break; } }
+    else if(mode=="fewest"){ Tall w; w.most=most; w.c=&q.c; w.D=D; for(bool sure=false;!sure;){ if(best<=b){r=best;break;} w.N=best-1; w.no.clear(); w.seen=0; bool ok=w.can(0,0,0,q.c.q[0]); states+=w.seen; if(ok)best--; else if(w.seen>most)break; else {sure=true; r=best;} } }
     else { Truth w; w.aid=1; w.most=most; w.c=&q.c; w.D=D; for(w.N=b;;w.N++){ w.no.clear(); w.seen=0; bool ok=w.can(vector<int>{},0,0,q.c.q[0]); states+=w.seen; if(ok){r=best=w.N;break;} if(w.seen>most)break; } } show(); }); }
 #endif
