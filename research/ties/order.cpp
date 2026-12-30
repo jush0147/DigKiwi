@@ -24,9 +24,13 @@ void forms(){ vector<vector<pair<int,int>>> base={{{0,0},{0,1},{0,2},{0,3}},{{0,
 struct Case{A r; vector<int> q,h,took; int game; A then[5]; int hold[5];};
 struct Bill{int locks,odd;}; // preparations by the groups, and the odd runs, of the rows gone
 bool ALONE=false; // one group for all, as in the bank of #352
-Bill bill(const A&r,uint32_t gone){ if(!gone)return{0,0}; int Z=32-__builtin_clz(gone); int R[96],Y[96],id[96],n=0,from[17],odd=0; for(int y=0;y<Z;y++){from[y]=n; int m=FULL&~r[y]; while(m){int q=m&-m,e=(m+q)&~m; if(gone>>y&1)odd+=pc(e-q)&1; R[n]=e-q; Y[n]=y; id[n]=n; n++; m&=~(e-1);} } from[Z]=n;
+Bill slow_bill(const A&r,uint32_t gone){ if(!gone)return{0,0}; int Z=32-__builtin_clz(gone); int R[96],Y[96],id[96],n=0,from[17],odd=0; for(int y=0;y<Z;y++){from[y]=n; int m=FULL&~r[y]; while(m){int q=m&-m,e=(m+q)&~m; if(gone>>y&1)odd+=pc(e-q)&1; R[n]=e-q; Y[n]=y; id[n]=n; n++; m&=~(e-1);} } from[Z]=n;
   auto root=[&](int a){while(id[a]!=a)a=id[a]=id[id[a]]; return a;}; for(int a=0;a<n;a++)for(int b=from[Y[a]+1];b<n;b++)if(ALONE||(R[a]&R[b])){int x=root(a),y=root(b); if(x!=y)id[max(x,y)]=min(x,y);}
   int s=0; for(int g=0;g<n;g++)if(id[g]==g){int k=0,most=0,per=0,at=-1; for(int a=g;a<n;a++)if((gone>>Y[a]&1)&&root(a)==g){k+=pc(R[a]); if(Y[a]!=at)per=0,at=Y[a]; most=max(most,++per);} s+=max((k+3)/4,most);} return{s,odd}; }
+// The same numbers, faster (bill_same.cpp compares them): two runs that share a column are in one group, so the groups are disjoint sets of columns.
+struct Odd{unsigned char n[1024]; Odd(){for(int m=0;m<1024;m++){n[m]=0; for(int x=m;x;){int q=x&-x,e=(x+q)&~x; n[m]+=pc(e-q)&1; x&=~(e-1);}}}}; const Odd odd_runs;
+Bill bill(const A&r,uint32_t gone){ if(!gone)return{0,0}; if(ALONE)return slow_bill(r,gone); int Z=32-__builtin_clz(gone),g[11],n=0,odd=0,s=0; for(int y=0;y<Z;y++){ int m=FULL&~r[y]; if(gone>>y&1)odd+=odd_runs.n[m]; while(m){ int q=m&-m,e=(m+q)&~m,run=e-q; m&=~(e-1); for(int i=n;i--;)if(g[i]&run){run|=g[i]; g[i]=g[--n];} g[n++]=run; } }
+  for(int i=0;i<n;i++){ int k=0,most=0; for(uint32_t z=gone;z;z&=z-1){ int x=~r[__builtin_ctz(z)]&g[i]; k+=pc(x); most=max(most,pc(x&~(x<<1))); } s+=max((k+3)/4,most); } return{s,odd}; }
 uint64_t mix(uint64_t h,uint64_t v){h^=v+0x9e3779b97f4a7c15ull+(h<<6)+(h>>2); return h*0xff51afd7ed558ccdull;}
 struct Plan{ // earliest locks T[r] at which j digs are done and r is in Hold
   typedef array<signed char,7> E; const int*q; const int*h; int L,D,N; int V[64],nx[64][7]; unordered_map<uint64_t,char> no; bool order=true;
