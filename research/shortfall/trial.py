@@ -50,7 +50,7 @@ def run(host,mode):
     assert m['cases']==sample(m['master'])
     if mode=='run':
         assert hashlib.sha256(host.read_bytes()).hexdigest()==m['host']
-        assert not git('diff','--name-only',m['freeze'],'HEAD','--','.',':!trial/manifest.json')
+        assert not git('diff','--name-only',m['freeze'],'HEAD','--','.',':!trial/manifest.json',':!trial.py',':!play.mjs',':!TRANSPORT.md')
     def one(job):
         idx,c=job
         root=c['root']

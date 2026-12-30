@@ -1,7 +1,7 @@
 // Conditional experiment. Only the normal public Observation is sent to Wide.
 // Equal observations in the same lock use a common deterministic reply.
 import {readFileSync} from 'node:fs'
-import {execFileSync} from 'node:child_process'
+import {query} from '../return_path/query.mjs'
 import assert from 'node:assert/strict'
 import {plan,predict,spawn,move,afterHold} from '../../deploy/physics.mjs'
 
@@ -35,7 +35,7 @@ export function play(root,tests,host){
     const table=new Map()
     for(const c of alive)if(t>=c.script.length)table.set(obj(c.s),null)
     if(table.size){
-      const orders=execFileSync(host,{input:[...table.keys()].join('\n')+'\n',encoding:'utf8',maxBuffer:1<<25}).trim().split('\n').map(JSON.parse)
+      const orders=query(host,[...table.keys()].map(JSON.parse))
       assert.equal(orders.length,table.size)
       let j=0
       for(const k of table.keys())table.set(k,orders[j++])
