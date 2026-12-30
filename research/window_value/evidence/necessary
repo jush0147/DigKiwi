@@ -1,0 +1,18 @@
+core 77 Counter({'Q': 51, 'X': 26}) 26634
+lost [(1, 305), (2, 3)]
+optional [(2442, 41, 2037), (2454, 8, 92), (2618, 2, 4), (2636, 4, 6), (2665, 1, 2), (2770, 212, 12406), (2825, 3, 135), (2840, 3, 132), (2853, 8, 264), (2915, 8, 77), (2918, 8, 41), (2922, 4, 8), (2943, 8, 88), (2985, 1, 1)]
+77 308 696932 optimal counts 1 1
+78 96 206788 optimal counts 1 1
+79 55 111996 optimal counts 1 1
+80 47 93500 optimal counts 5 1
+81 39 77316 optimal counts 10 2
+82 31 61132 optimal counts 10 1
+83 23 46240 optimal counts 5 1
+84 15 32368 optimal counts 1 1
+85 11 23120 optimal counts 2 1
+86 7 16184 optimal counts 1 1
+87 5 11560 optimal counts 1 1
+88 4 9248 optimal counts 3 3
+89 2 4624 optimal counts 1 1
+90 1 2312 optimal counts 2 2
+91 0 0 optimal counts 1 1

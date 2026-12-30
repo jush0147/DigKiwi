@@ -1,0 +1,12 @@
+state 0 308 4 307 307 2 features 147
+state 1 308 4 307 694620 2 features 147
+board 0 308 5 307 307 2 features 86
+board 1 308 5 307 694620 2 features 86
+bottom4 0 308 5 307 307 2 features 54
+bottom4 1 308 5 307 694620 2 features 54
+bottom3 0 308 19 295 295 43 features 56
+bottom3 1 308 19 295 666876 43 features 56
+bottom2 0 308 40 280 280 972 features 52
+bottom2 1 308 40 280 632196 972 features 52
+bottom1 0 213 150 116 116 1766 features 14
+bottom1 1 213 150 116 262276 1777 features 14
