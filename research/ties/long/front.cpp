@@ -10,12 +10,14 @@
 #include <chrono>
 #include <mutex>
 // The exact search of order.cpp with eleven rows above the garbage.
-struct Tall{ Plan p; const Case*c; int D,N; long seen,most; unordered_map<uint64_t,char> no; static constexpr const char*T="IJLOSTZ"; int to[7]; Tall(){for(int k=0;k<7;k++)to[k]=strchr(T,NAME[k])-T;}
+struct Tall{ Plan p; const Case*c; int D,N; long seen,most; unordered_map<uint64_t,char> no; static constexpr const char*T="IJLOSTZ"; int to[7]; bool guided=false; // guided: the moves that leave the least to fill above the next holes are tried first (the answer is the same, a play is found sooner)
+  int fill_up(U cap,int j){ A r=rows(cap); int last[10],cur=0,s=0; fill(last,last+10,-1); for(int i=j;i<D&&i<j+4;i++){int x=c->h[i],y=max(cur,last[x]+1); while(y<H&&(r[y]>>x&1))y++; cur=y; last[x]=y; int n=0; for(int z=0;z<min(y,H);z++)n+=10-pc(r[z]); s+=n;} for(int z=0;z<11;z++)s+=pc(r[z])*z/4; return s; } Tall(){for(int k=0;k<7;k++)to[k]=strchr(T,NAME[k])-T;}
   static A rows(U a){ A r; r.fill(0); for(int y=0;y<11;y++)r[y]=int(a>>(10*y)&1023); return r; }
   bool hope(U cap,int j,int t,int hand){ if(N-t<D-j)return false; if(j==D)return true; A r=rows(cap); int last[10],cur=0; fill(last,last+10,-1); for(int i=j;i<D;i++){int x=c->h[i],y=max(cur,last[x]+1); while(y<H&&(r[y]>>x&1))y++; cur=y; last[x]=y; int n=0; for(int z=0;z<min(y,H);z++)n+=10-pc(r[z]); if(n>4*(N-t-(D-j))+3*(i-j))return false;}
     int s[64],n=1; s[0]=hand; for(int i=t+1;i<(int)c->q.size();i++)s[n++]=c->q[i]; return p.within(r,s,n,c->h.data()+j,D-j,N-t); }
   bool can(U cap,int j,int t,int hand){ if(j==D)return true; if(++seen>most)return false; uint64_t k=mix(mix(mix(uint64_t(cap),uint64_t(cap>>64)),hand*1000+t),j); if(no.count(k))return false; if(!hope(cap,j,t,hand)){no[k]=1;return false;} int in=c->q[t+1]; struct S{U cap;int keep;}; vector<S> dig,put; const U s=cap<<10|(U)(1023&~(1<<c->h[j]));
     for(int w=0;w<(hand==in?1:2);w++){int kind=w?hand:in,keep=w?in:hand; locks(s,to[kind],[&](U cells,int b){ int high=0; for(U x=cells;x;x>>=10)high++; if(b+high>ROWS)return; (b?put:dig).push_back({drop_full(s|cells<<(10*b))>>10,keep}); });}
+    if(guided)for(int w=0;w<2;w++){auto&l=w?put:dig; vector<pair<int,int>> o; for(size_t i=0;i<l.size();i++)o.push_back({fill_up(l[i].cap,j+!w),int(i)}); sort(o.begin(),o.end()); vector<S> z; for(auto&x:o)z.push_back(l[x.second]); l.swap(z);}
     for(int w=0;w<2;w++)for(auto&x:w?put:dig)if(can(x.cap,j+!w,t+1,x.keep))return true; if(seen<=most)no[k]=1; return false; }
   int find(const Case&q,int d,int cap,int from){ c=&q; D=d; U a=0; for(int y=0;y<11;y++)a|=(U)q.r[y]<<(10*y); for(N=from;N<=cap;N++){no.clear(); seen=0; if(can(a,0,0,q.q[0]))return N; if(seen>most)return -1;} return cap+1; } };
 #ifndef PARTS // strict/strict.cpp takes the parts above
