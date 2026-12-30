@@ -1,0 +1,65 @@
+== the truth found with the area bound only
+1 holes: 20000 boards, 19994 solved, 0 need more than 6, 6 given up. truth mean 0.208
+   area (#55)             exact 97.0%, mean 0.174, above 0
+   area, reach            exact 97.8%, mean 0.184, above 0
+   bank (#352)            exact 97.8%, mean 0.184, above 0
+   tied                   exact 99.1%, mean 0.195, above 0
+   tied, reach (formula)  exact 99.9%, mean 0.207, above 0
+   digs laid, tied        exact 100.0%, mean 0.207, above 0
+2 holes: 12000 boards, 11949 solved, 3 need more than 5, 48 given up. truth mean 0.495
+   area (#55)             exact 88.2%, mean 0.369, above 0
+   area, reach            exact 88.7%, mean 0.378, above 0
+   bank (#352)            exact 94.0%, mean 0.433, above 0
+   tied                   exact 98.8%, mean 0.478, above 0
+   tied, reach (formula)  exact 99.3%, mean 0.486, above 0
+   digs laid, tied        exact 99.8%, mean 0.492, above 0
+3 holes: 3000 boards, 2955 solved, 3 need more than 4, 42 given up. truth mean 0.772
+   area (#55)             exact 77.2%, mean 0.522, above 0
+   area, reach            exact 77.7%, mean 0.529, above 0
+   bank (#352)            exact 90.3%, mean 0.671, above 0
+   tied                   exact 95.8%, mean 0.723, above 0
+   tied, reach (formula)  exact 96.3%, mean 0.730, above 0
+   digs laid, tied        exact 99.4%, mean 0.765, above 0
+4 holes: 600 boards, 584 solved, 8 need more than 3, 8 given up. truth mean 0.937
+   area (#55)             exact 70.0%, mean 0.594, above 0
+   area, reach            exact 70.4%, mean 0.599, above 0
+   bank (#352)            exact 87.2%, mean 0.801, above 0
+   tied                   exact 90.9%, mean 0.834, above 0
+   tied, reach (formula)  exact 91.3%, mean 0.839, above 0
+   digs laid, tied        exact 98.8%, mean 0.923, above 0
+== with the last bound, more holes
+4 holes: 6000 boards, 5975 solved, 1 need more than 8, 24 given up. truth mean 1.035
+   area (#55)             exact 67.7%, mean 0.660, above 0
+   area, reach            exact 68.1%, mean 0.667, above 0
+   bank (#352)            exact 86.9%, mean 0.896, above 0
+   tied                   exact 89.7%, mean 0.916, above 0
+   tied, reach (formula)  exact 90.0%, mean 0.921, above 0
+   digs laid, tied        exact 98.8%, mean 1.022, above 0
+5 holes: 4000 boards, 3968 solved, 1 need more than 8, 31 given up. truth mean 1.249
+   area (#55)             exact 60.3%, mean 0.762, above 0
+   area, reach            exact 60.7%, mean 0.769, above 0
+   bank (#352)            exact 83.9%, mean 1.078, above 0
+   tied                   exact 82.0%, mean 1.036, above 0
+   tied, reach (formula)  exact 82.3%, mean 1.041, above 0
+   digs laid, tied        exact 98.2%, mean 1.230, above 0
+6 holes: 600 boards, 597 solved, 0 need more than 8, 3 given up. truth mean 1.374
+   area (#55)             exact 55.6%, mean 0.821, above 0
+   area, reach            exact 55.6%, mean 0.822, above 0
+   bank (#352)            exact 82.9%, mean 1.194, above 0
+   tied                   exact 75.5%, mean 1.092, above 0
+   tied, reach (formula)  exact 75.5%, mean 1.094, above 0
+   digs laid, tied        exact 98.0%, mean 1.353, above 0
+7 holes: 300 boards, 298 solved, 0 need more than 8, 2 given up. truth mean 1.534
+   area (#55)             exact 53.0%, mean 0.909, above 0
+   area, reach            exact 53.0%, mean 0.909, above 0
+   bank (#352)            exact 81.2%, mean 1.326, above 0
+   tied                   exact 69.1%, mean 1.181, above 0
+   tied, reach (formula)  exact 69.1%, mean 1.181, above 0
+   digs laid, tied        exact 96.0%, mean 1.493, above 0
+8 holes: 300 boards, 297 solved, 0 need more than 8, 3 given up. truth mean 1.697
+   area (#55)             exact 50.5%, mean 0.997, above 0
+   area, reach            exact 50.5%, mean 0.997, above 0
+   bank (#352)            exact 82.2%, mean 1.495, above 0
+   tied                   exact 64.6%, mean 1.263, above 0
+   tied, reach (formula)  exact 64.6%, mean 1.263, above 0
+   digs laid, tied        exact 96.6%, mean 1.663, above 0
