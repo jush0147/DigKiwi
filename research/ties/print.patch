@@ -1,0 +1,61 @@
+diff --git a/blockfish-engine/src/ai/flux.rs b/blockfish-engine/src/ai/flux.rs
+index c2f8d9b5..87eff832 100644
+--- a/blockfish-engine/src/ai/flux.rs
++++ b/blockfish-engine/src/ai/flux.rs
+@@ -800,6 +800,56 @@ mod tests {
+     use crate::{Input, StackerExt};
+     use block_stacker::{Config, Ruleset, Stacker};
+ 
++    /// Tables and sample answers of the V2 landing rule, for the copy in research/ties/legal.h.
++    #[test]
++    #[ignore]
++    fn print_landing_tables() {
++        use std::io::Write;
++        let mut geom = Search::new(&FastShapeTable::jstris_180());
++        for s in &mut geom.shapes {
++            s.v2 = true
++        }
++        let dir = std::env::var("LANDING_OUT").unwrap();
++        let mut t = std::fs::File::create(format!("{dir}/tables.txt")).unwrap();
++        for p in &geom.shapes {
++            writeln!(t, "{} {} {} {} {}", p.forms.len(), p.ind[0], p.ind[1], p.ind[2], p.ind[3]).unwrap();
++            for f in &p.forms {
++                writeln!(t, "{} {} {} {} {} {} {}", f.mask, f.range, f.shifts[0], f.shifts[1], f.shifts[2], f.shifts[3], f.dig).unwrap()
++            }
++            for turn in p.turns.iter().flatten() {
++                writeln!(t, "{} {}", turn.n, turn.to).unwrap();
++                for d in &turn.delta[..turn.n] {
++                    writeln!(t, "{} {} {} {}", d.mask, d.columns, d.offset, d.delta).unwrap()
++                }
++            }
++        }
++        let mut t = std::io::BufWriter::new(std::fs::File::create(format!("{dir}/samples.txt")).unwrap());
++        let mut x = 88172645463325252u64;
++        let mut roll = || {
++            x ^= x << 13;
++            x ^= x >> 7;
++            x ^= x << 17;
++            x
++        };
++        for i in 0..200_000 {
++            let (h, thin) = (roll() % 6 + 1, roll() % 3);
++            let mut cap = 0;
++            for y in 0..h {
++                let mut r = roll() >> 20 & ROW;
++                for _ in 0..thin {
++                    r |= roll() >> 20 & ROW
++                }
++                if r == ROW {
++                    r ^= 1 << (roll() >> 20) % 10
++                }
++                cap |= r << (10 * y)
++            }
++            let (hole, p) = (1u64 << (roll() >> 20) % 10, i % 7);
++            let l = geom.shapes[p].landings(cap, hole);
++            writeln!(t, "{cap} {hole} {p} {} {} {} {} {}", l[0], l[1], l[2], l[3], sift(cap | (roll() & ROW) << 10)).unwrap();
++        }
++    }
++
+     #[test]
+     fn compact_clear_matches_row_filter() {
+         let mut a = 3u64;
