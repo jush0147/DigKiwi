@@ -1,0 +1,7 @@
+commit 2a6920c0b21be71cc175d85d15d61deecc52f84e
+build cargo build --locked --release -p blockfish --features "endless-study,block-stacker" --example siblings
+run for p in 0 1 2 3; do S=$(python3 -c "import hashlib; print(int(hashlib.sha256('945012998429672 siblings 9 '.encode() + b'$p').hexdigest()[:15], 16))"); echo $S >> "$OUT/seeds.txt"; timeout 9600 $BIN/siblings $S 150 0.6 5 4 128 44 "$OUT/lessons-$p.bin" > "$OUT/count-$p.txt" 2> "$OUT/err-$p.txt" & done; wait; cat "$OUT"/count-*.txt; gzip -9 "$OUT"/lessons-*.bin
+seconds 9001
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
