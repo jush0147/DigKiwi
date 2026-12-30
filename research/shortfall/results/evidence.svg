@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 392" font-family="system-ui, sans-serif" fill="#162841">
+<title>Two ways to dig once after lock 100 and the extra cost of a two-lock commitment in four positions</title>
+<rect x="0" y="0" width="950" height="392" fill="#f7f9fc" rx="12"/>
+<text x="22" y="33" font-size="19" fill="#162841" font-weight="700" text-anchor="start">Lock 100  ·  after two moves</text>
+<text x="22" y="57" font-size="15" fill="#455d73" font-weight="450" text-anchor="start">Both dig once and leave S in Hold.</text>
+<text x="22" y="83" font-size="15" fill="#00695f" font-weight="700" text-anchor="start">P0    Open column 3</text>
+<rect x="22" y="168" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="47" y="168" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="72" y="168" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="97" y="168" width="23" height="23" fill="#fdcf60" rx="3"/>
+<rect x="122" y="168" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="147" y="168" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="172" y="168" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="197" y="168" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="222" y="168" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="247" y="168" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="22" y="143" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="47" y="143" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="72" y="143" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="97" y="143" width="23" height="23" fill="#fdcf60" rx="3"/>
+<rect x="122" y="143" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="147" y="143" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="172" y="143" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="197" y="143" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="222" y="143" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="247" y="143" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="22" y="118" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="47" y="118" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="72" y="118" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="97" y="118" width="23" height="23" fill="#fdcf60" rx="3"/>
+<rect x="122" y="118" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="147" y="118" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="172" y="118" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="197" y="118" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="222" y="118" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="247" y="118" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="22" y="93" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="47" y="93" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="72" y="93" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="97" y="93" width="23" height="23" fill="#fdcf60" rx="3"/>
+<rect x="122" y="93" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="147" y="93" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="172" y="93" width="23" height="23" fill="#00695f" rx="3"/>
+<rect x="197" y="93" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="222" y="93" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="247" y="93" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<text x="286" y="184" font-size="14" fill="#455d73" font-weight="450" text-anchor="start">hole 3</text>
+<text x="286" y="158" font-size="14" fill="#455d73" font-weight="450" text-anchor="start">cap</text>
+<text x="22" y="230" font-size="15" fill="#a53d14" font-weight="700" text-anchor="start">G     Three separate gaps</text>
+<rect x="22" y="315" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="47" y="315" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="72" y="315" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="97" y="315" width="23" height="23" fill="#fdcf60" rx="3"/>
+<rect x="122" y="315" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="147" y="315" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="172" y="315" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="197" y="315" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="222" y="315" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="247" y="315" width="23" height="23" fill="#61798e" rx="3"/>
+<rect x="22" y="290" width="23" height="23" fill="#a53d14" rx="3"/>
+<rect x="47" y="290" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="72" y="290" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="97" y="290" width="23" height="23" fill="#a53d14" rx="3"/>
+<rect x="122" y="290" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="147" y="290" width="23" height="23" fill="#a53d14" rx="3"/>
+<rect x="172" y="290" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="197" y="290" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="222" y="290" width="23" height="23" fill="#a53d14" rx="3"/>
+<rect x="247" y="290" width="23" height="23" fill="#a53d14" rx="3"/>
+<rect x="22" y="265" width="23" height="23" fill="#a53d14" rx="3"/>
+<rect x="47" y="265" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="72" y="265" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="97" y="265" width="23" height="23" fill="#fdcf60" rx="3"/>
+<rect x="122" y="265" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="147" y="265" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="172" y="265" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="197" y="265" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="222" y="265" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<rect x="247" y="265" width="23" height="23" fill="#e1e7f0" rx="3"/>
+<text x="286" y="331" font-size="14" fill="#455d73" font-weight="450" text-anchor="start">hole 3</text>
+<text x="286" y="305" font-size="14" fill="#455d73" font-weight="450" text-anchor="start">cap</text>
+<text x="22" y="370" font-size="14" fill="#455d73" font-weight="450" text-anchor="start">Top garbage row shown in grey.</text>
+<path d="M355 18 L355 374" stroke="#dce2eb" stroke-width="1" stroke-linecap="round"/>
+<text x="378" y="33" font-size="19" fill="#162841" font-weight="700" text-anchor="start">Extra pieces to finish on the same futures</text>
+<text x="378" y="57" font-size="15" fill="#455d73" font-weight="450" text-anchor="start">Positive values favor the historical choice.</text>
+<path d="M382 82 L402 82" stroke="#a53d14" stroke-width="3" stroke-linecap="round"/>
+<text x="411" y="87" font-size="14" fill="#a53d14" font-weight="650" text-anchor="start">Fix two moves</text>
+<path d="M558 82 L578 82" stroke="#00695f" stroke-width="3" stroke-linecap="round"/>
+<text x="587" y="87" font-size="14" fill="#00695f" font-weight="650" text-anchor="start">Fix first move only</text>
+<path d="M494 110 L494 333" stroke="#9caab8" stroke-width="1" stroke-linecap="round"/>
+<text x="494" y="107" font-size="13" fill="#455d73" font-weight="500" text-anchor="middle">0</text>
+<path d="M590 110 L590 333" stroke="#dce2eb" stroke-width="1" stroke-linecap="round"/>
+<text x="590" y="107" font-size="13" fill="#455d73" font-weight="500" text-anchor="middle">2</text>
+<path d="M686 110 L686 333" stroke="#dce2eb" stroke-width="1" stroke-linecap="round"/>
+<text x="686" y="107" font-size="13" fill="#455d73" font-weight="500" text-anchor="middle">4</text>
+<path d="M782 110 L782 333" stroke="#dce2eb" stroke-width="1" stroke-linecap="round"/>
+<text x="782" y="107" font-size="13" fill="#455d73" font-weight="500" text-anchor="middle">6</text>
+<path d="M878 110 L878 333" stroke="#dce2eb" stroke-width="1" stroke-linecap="round"/>
+<text x="878" y="107" font-size="13" fill="#455d73" font-weight="500" text-anchor="middle">8</text>
+<text x="378" y="137" font-size="15" fill="#162841" font-weight="700" text-anchor="start">88</text>
+<path d="M564.5 123 L673.25 123" stroke="#a53d14" stroke-width="3" stroke-linecap="round"/>
+<circle cx="617.75" cy="123" r="5" fill="#a53d14"/>
+<text x="681.25" y="128" font-size="13" fill="#a53d14" font-weight="650" text-anchor="start">2.58</text>
+<path d="M564.5 141 L673.25 141" stroke="#00695f" stroke-width="3" stroke-linecap="round"/>
+<circle cx="617.75" cy="141" r="5" fill="#00695f"/>
+<text x="681.25" y="146" font-size="13" fill="#00695f" font-weight="650" text-anchor="start">2.58</text>
+<text x="378" y="182" font-size="15" fill="#162841" font-weight="700" text-anchor="start">100</text>
+<path d="M774.5 168 L872.75 168" stroke="#a53d14" stroke-width="3" stroke-linecap="round"/>
+<circle cx="824.75" cy="168" r="5" fill="#a53d14"/>
+<text x="880.75" y="173" font-size="13" fill="#a53d14" font-weight="650" text-anchor="start">6.89</text>
+<path d="M509.0 186 L598.25 186" stroke="#00695f" stroke-width="3" stroke-linecap="round"/>
+<circle cx="552.5" cy="186" r="5" fill="#00695f"/>
+<text x="606.25" y="191" font-size="13" fill="#00695f" font-weight="650" text-anchor="start">1.22</text>
+<text x="378" y="227" font-size="15" fill="#162841" font-weight="700" text-anchor="start">114</text>
+<path d="M540.5 213 L631.25 213" stroke="#a53d14" stroke-width="3" stroke-linecap="round"/>
+<circle cx="584.0" cy="213" r="5" fill="#a53d14"/>
+<text x="639.25" y="218" font-size="13" fill="#a53d14" font-weight="650" text-anchor="start">1.88</text>
+<path d="M540.5 231 L631.25 231" stroke="#00695f" stroke-width="3" stroke-linecap="round"/>
+<circle cx="584.0" cy="231" r="5" fill="#00695f"/>
+<text x="639.25" y="236" font-size="13" fill="#00695f" font-weight="650" text-anchor="start">1.88</text>
+<text x="378" y="272" font-size="15" fill="#162841" font-weight="700" text-anchor="start">133</text>
+<path d="M612.5 258 L665.0 258" stroke="#a53d14" stroke-width="3" stroke-linecap="round"/>
+<circle cx="638.0" cy="258" r="5" fill="#a53d14"/>
+<text x="673.0" y="263" font-size="13" fill="#a53d14" font-weight="650" text-anchor="start">3.00</text>
+<path d="M480.5 276 L544.25 276" stroke="#00695f" stroke-width="3" stroke-linecap="round"/>
+<circle cx="512.75" cy="276" r="5" fill="#00695f"/>
+<text x="552.25" y="281" font-size="13" fill="#00695f" font-weight="650" text-anchor="start">0.39</text>
+<text x="378" y="317" font-size="15" fill="#162841" font-weight="700" text-anchor="start">All four</text>
+<path d="M377 288 L924 288" stroke="#c9d2dc" stroke-width="1" stroke-linecap="round"/>
+<path d="M643.81 303 L689.0 303" stroke="#a53d14" stroke-width="3" stroke-linecap="round"/>
+<circle cx="666.13" cy="303" r="5" fill="#a53d14"/>
+<text x="697.0" y="308" font-size="13" fill="#a53d14" font-weight="650" text-anchor="start">3.59</text>
+<path d="M544.63 321 L589.81 321" stroke="#00695f" stroke-width="3" stroke-linecap="round"/>
+<circle cx="566.75" cy="321" r="5" fill="#00695f"/>
+<text x="597.81" y="326" font-size="13" fill="#00695f" font-weight="650" text-anchor="start">1.52</text>
+<text x="378" y="354" font-size="14" fill="#455d73" font-weight="450" text-anchor="start">95% block bootstrap intervals. Four fixed historical states,</text>
+<text x="378" y="374" font-size="14" fill="#455d73" font-weight="450" text-anchor="start">16 independent blocks per state. No new game starts.</text>
+</svg>

@@ -1,0 +1,250 @@
+{
+  "panel": {
+    "windows": 432,
+    "games": 63,
+    "rejoins": 17,
+    "curve": [
+      {
+        "lock": 2,
+        "actual": 0.636574,
+        "gated": 1.159722,
+        "ahead": 33,
+        "equal": 157,
+        "behind": 242,
+        "differences": {
+          "-2": 17,
+          "-1": 225,
+          "0": 157,
+          "1": 33
+        }
+      },
+      {
+        "lock": 3,
+        "actual": 1.414352,
+        "gated": 1.6875,
+        "ahead": 68,
+        "equal": 195,
+        "behind": 169,
+        "differences": {
+          "-3": 2,
+          "-2": 16,
+          "-1": 151,
+          "0": 195,
+          "1": 65,
+          "2": 3
+        }
+      },
+      {
+        "lock": 4,
+        "actual": 2.180556,
+        "gated": 2.041667,
+        "ahead": 139,
+        "equal": 189,
+        "behind": 104,
+        "differences": {
+          "-2": 14,
+          "-1": 90,
+          "0": 189,
+          "1": 100,
+          "2": 39
+        }
+      },
+      {
+        "lock": 5,
+        "actual": 2.918981,
+        "gated": 2.428241,
+        "ahead": 193,
+        "equal": 171,
+        "behind": 68,
+        "differences": {
+          "-2": 8,
+          "-1": 60,
+          "0": 171,
+          "1": 118,
+          "2": 55,
+          "3": 20
+        }
+      },
+      {
+        "lock": 6,
+        "actual": 3.606481,
+        "gated": 2.844907,
+        "ahead": 228,
+        "equal": 164,
+        "behind": 40,
+        "differences": {
+          "-2": 4,
+          "-1": 36,
+          "0": 164,
+          "1": 123,
+          "2": 72,
+          "3": 26,
+          "4": 7
+        }
+      }
+    ],
+    "strict": 167,
+    "strictGames": 59,
+    "losses": {
+      "1": 101,
+      "2": 45,
+      "3": 17,
+      "4": 4
+    },
+    "largest": [
+      [
+        30,
+        78
+      ],
+      [
+        38,
+        152
+      ],
+      [
+        49,
+        37
+      ],
+      [
+        50,
+        23
+      ]
+    ],
+    "excludedByRelaxation": 160,
+    "visits": 2689117,
+    "relaxedNeedsIllegalPair": 3
+  },
+  "flux": [
+    {
+      "t": 88,
+      "gate": 5,
+      "worlds": 6,
+      "ahead": 5,
+      "equal": 1,
+      "p0Sum": 30,
+      "gateSum": 25,
+      "commonPrefix": [
+        6,
+        4
+      ],
+      "bySix": [
+        [
+          0,
+          1,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "t": 100,
+      "gate": 1,
+      "worlds": 20,
+      "ahead": 20,
+      "equal": 0,
+      "p0Sum": 116,
+      "gateSum": 52,
+      "commonPrefix": [
+        6,
+        2
+      ],
+      "bySix": [
+        [
+          1,
+          2,
+          3,
+          3,
+          4
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "t": 114,
+      "gate": 2,
+      "worlds": 20,
+      "ahead": 8,
+      "equal": 12,
+      "p0Sum": 102,
+      "gateSum": 94,
+      "commonPrefix": [
+        6,
+        6
+      ],
+      "bySix": [
+        [
+          1,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          2,
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "t": 133,
+      "gate": 1,
+      "worlds": 42,
+      "ahead": 42,
+      "equal": 0,
+      "p0Sum": 186,
+      "gateSum": 126,
+      "commonPrefix": [
+        6,
+        6
+      ],
+      "bySix": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          3,
+          3
+        ]
+      ]
+    }
+  ],
+  "relaxedTests": 290,
+  "relaxedVisits": 42223043,
+  "sharedWitnessLocks": 1241,
+  "split": {
+    "success": [
+      "IO",
+      "OI",
+      "OS",
+      "OJ",
+      "OL",
+      "SO",
+      "JO",
+      "LO"
+    ],
+    "witnessLocks": 72
+  }
+}
