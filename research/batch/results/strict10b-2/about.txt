@@ -1,0 +1,7 @@
+commit 223bb78aa586690d67f0e806b9ea4c9c748102f8
+build g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict
+run cd research/ties; find "$DATA_IN" -type f | head -40; cat $(find "$DATA_IN" -name games.txt) | sed "s/^/DONE /"; python3 strict/missing.py long/games/e10.in 2 7 $(find "$DATA_IN" -name games.txt) > /tmp/rest.in; wc -l /tmp/rest.in; cut -c1-6 /tmp/rest.in; timeout 9900 /tmp/strict long/shapes.txt 10 /tmp/rest.in 12 20000 1 0 99 3000000 > "$OUT/games.txt" || true; sed "s/^/NEW /" "$OUT/games.txt"
+seconds 9900
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
