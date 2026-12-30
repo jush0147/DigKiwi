@@ -9,3 +9,5 @@ Meaning if the slope settles near 1.7: a whole game near 170 is possible with Ne
 
 Seen before the 8 and 10 hole runs: 60 games of 6 holes lose 0.15 on average; five games of 8 holes with 8 futures (13 12 11 12 14 against 12 12 11 11 12).
 Runs: 6, 8 and 10 holes on the 100 games of #141. All games kept. 12 holes only if 10 takes less than an hour of cloud time.
+
+2026-12-30T16:30Z, added while the ten-hole games were still running (6 and 8 holes seen, 10 holes not): V2 Wide plays the same 100 games, told that the whole game has only 6, 8, 10 or 12 holes (short.py), so that both players want the same thing and see the same (with 6 and 8 holes exactly: all holes are visible). Seen: at 8 holes it needs 0.21 locks more than the solver on 82 games. Question for 10 holes: does the gap keep growing (0.05, 0.21, ...)? Prediction: about 0.45 at 10 holes. If it stays near 0.2, V2 Wide loses only a fixed amount and little is left in Next-5; if it grows by 0.12 a hole, 100 holes would leave about 12 locks.
