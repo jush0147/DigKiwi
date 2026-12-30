@@ -1,0 +1,133 @@
+{
+  "windows": 3677,
+  "stats": {
+    "letters": 16162,
+    "locks": 180626,
+    "first": 180622,
+    "tested": 8821735,
+    "paths": 8757101,
+    "proofs": 180622,
+    "clears": 4231,
+    "provedClear": 4231,
+    "digs": 5064,
+    "provedDig": 5064,
+    "bothShared": 647,
+    "fallback": 31,
+    "cheap": 1050,
+    "attempts": 53616,
+    "supported": 38317,
+    "survive": 7341104,
+    "privateNext": 180622,
+    "pairNext": 180578,
+    "any_ends": 7343100,
+    "any_shared": 1411480,
+    "any_max": 4,
+    "any_live": 180622,
+    "any_one": 180622,
+    "any_min1": 180622,
+    "any_two": 180622,
+    "any_forced": 180622,
+    "any_min": 180622,
+    "dig_ends": 403384,
+    "dig_shared": 1191,
+    "dig_max": 4,
+    "dig_live": 102947,
+    "dig_one": 102304,
+    "dig_min1": 102307,
+    "dig_two": 102309,
+    "dig_forced": 102309,
+    "dig_min": 102312,
+    "both_ends": 5058,
+    "both_shared": 0,
+    "both_max": 1,
+    "both_live": 2886,
+    "both_one": 2886,
+    "both_min1": 2886,
+    "both_two": 2886,
+    "both_forced": 2886,
+    "both_min": 2886,
+    "clean_ends": 86951,
+    "clean_shared": 1098,
+    "clean_max": 4,
+    "clean_live": 34539,
+    "clean_one": 33336,
+    "clean_min1": 33558,
+    "clean_two": 33366,
+    "clean_forced": 33366,
+    "clean_min": 33562
+  },
+  "locks_replayed": 196,
+  "covers_checked": 2566,
+  "dig": {
+    "returns": {
+      "0": 142,
+      "4": 3,
+      "3": 5
+    },
+    "games": 61,
+    "hit_games": 8,
+    "stages": {
+      "pairs": 150,
+      "inventory": 149,
+      "rows": 149,
+      "nonnegative": 132,
+      "packed": 76
+    },
+    "supported": 15,
+    "legal": 8,
+    "Wide": [
+      3677,
+      3412,
+      3262,
+      2943
+    ],
+    "Flux159": [
+      44,
+      42,
+      40,
+      39
+    ],
+    "affected": [
+      88,
+      133
+    ]
+  },
+  "clean": {
+    "returns": {
+      "0": 415,
+      "4": 5,
+      "3": 8,
+      "5": 3,
+      "6": 1
+    },
+    "games": 63,
+    "hit_games": 16,
+    "stages": {
+      "pairs": 432,
+      "inventory": 421,
+      "rows": 421,
+      "nonnegative": 380,
+      "packed": 215
+    },
+    "supported": 21,
+    "legal": 17,
+    "Wide": [
+      3677,
+      2784,
+      2352,
+      2003
+    ],
+    "Flux159": [
+      44,
+      37,
+      33,
+      30
+    ],
+    "affected": [
+      88,
+      100,
+      114,
+      133
+    ]
+  }
+}
