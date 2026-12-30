@@ -74,3 +74,5 @@ for d in 6 8 10; do ./front fewest shapes.txt $d games/e$d.in 6000000 > d.$d; do
 ./front fewest shapes.txt 12 games/e12.in 6000000 > d.12                              # 約一小時，4 執行緒
 python3 an.py games answers
 ~~~
+
+[答案](answers)的欄位：局、洞數、先前找到的、形狀下界、加順序下界、真正最少（0 是沒算完）、最好的走法、搜尋的盤面數、秒數。[分析輸出](results.txt)。[hurry11.txt](hurry11.txt) 是 [ORDER.md](../ORDER.md) 補量用的 11 行結果。
