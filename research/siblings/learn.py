@@ -64,9 +64,42 @@ def plain(X, Y):
     rough = (top[:, 1:] - top[:, :-1]).abs().sum(1)
     return torch.cat([torch.stack([cells / 10, top.amax(1) / 3, (top.sum(1) - cells) / 5, rough / 8, (9 - seen) / 3, dig * (9 - seen) / 3], 1), over / 3, cover / 3, Y * torch.tensor([2., 10., 1.], device=X.device)], 1)
 
+def picture(X):
+    """The well as a picture of 15 rows (six of cells, nine of garbage) by 10: after the lock and before it, each as what is filled and what is not known; and the walls."""
+    b, a = (X[:, i:i + 60].reshape(-1, 6, 10).flip(1).float() for i in (60, 0))
+    h = X[:, 120:210].reshape(-1, 9, 10).float()
+    g = torch.where(X[:, 273].float()[:, None, None] > 0, torch.cat([h[:, 1:], h[:, :1] * 0], 1), h)
+    out = []
+    for cells, holes in ((a, g), (b, h)):
+        seen = holes.sum(2, keepdim=True).expand(-1, -1, 10)
+        out += [torch.cat([cells, seen - holes], 1), torch.cat([cells * 0, 1 - seen], 1)]
+    x = torch.nn.functional.pad(torch.stack(out, 1), (1, 1))
+    wall = torch.zeros_like(x[:, :1]); wall[..., 0] = wall[..., -1] = 1
+    return torch.cat([x, wall], 1)
+
+class Look(torch.nn.Module):
+    """`c64x4`: four layers of 64 shapes, three by three, each added to what came before."""
+    def __init__(s, word):
+        super().__init__()
+        c, d = map(int, word[1:].split('x'))
+        s.i = torch.nn.Conv2d(5, c, 3, padding=1)
+        s.m = torch.nn.ModuleList(torch.nn.Conv2d(c, c, 3, padding=1) for _ in range(d - 1))
+        s.e = torch.nn.Conv2d(c, 8, 1)
+        s.n = 8 * 15 * 12
+    def forward(s, X):
+        h = torch.relu(s.i(picture(X)))
+        for l in s.m:
+            h = h + torch.relu(l(h))
+        return torch.relu(s.e(h)).flatten(1)
+
 class Net(torch.nn.Module):
+    """`wide`: the sizes of the layers; a first word such as `c64x4` puts a look at the shapes before them."""
     def __init__(s, n, wide):
         super().__init__()
+        s.n, s.look = n, None
+        if isinstance(wide[0], str):
+            s.look, wide = Look(wide[0]), wide[1:]
+            n += s.look.n
         z = [n, *wide]
         s.l = torch.nn.ModuleList(torch.nn.Linear(a, b) for a, b in zip(z, z[1:]))
         s.o = torch.nn.Linear(z[-1], 1)
@@ -74,7 +107,7 @@ class Net(torch.nn.Module):
         s.a = torch.nn.Parameter(torch.tensor([.7, 0., 0.]))
         s.drop = torch.nn.Dropout(.1)
     def forward(s, X, Y):
-        h = torch.cat([X.float(), plain(X, Y)], 1)
+        h = torch.cat([X.float(), plain(X, Y)] + ([s.look(X)] if s.look else []), 1)
         for l in s.l:
             h = s.drop(torch.relu(l(h)))
         return s.o(h)[:, 0] + (Y * s.a).sum(1)
@@ -142,7 +175,7 @@ def say(nets, X, Y):
     out = 0
     for f in nets:
         f.eval()
-        out = out + sum(torch.cat([f(U[i:i + 65536], Y[i:i + 65536]) for i in range(0, len(U), 65536)]) for U in (X, Z))
+        out = out + sum(torch.cat([f(U[i:i + 8192], Y[i:i + 8192]) for i in range(0, len(U), 8192)]) for U in (X, Z))
     return out.numpy() / 2 / len(nets)
 
 def grade(nets, E, note=''):
@@ -195,7 +228,7 @@ class Lessons:
         """On the kept out boards: error inside a board, the same for the bare word, rows saved a board, how often another lock."""
         f.eval()
         e = z = g = c = m = 0
-        for q in np.array_split(s.kept, max(1, len(s.kept) // 16384)):
+        for q in np.array_split(s.kept, max(1, len(s.kept) // 4096)):
             i, w, n = s.batch(q)
             v, y = f(s.X[i], s.Y[i]), s.y[i]
             t = inside(y, w, n)
@@ -209,6 +242,8 @@ class Lessons:
         torch.manual_seed(seed); r = np.random.default_rng(seed); t0 = time.time()
         f = Net(s.X.shape[1] + 19, wide).to(s.dev)
         o = torch.optim.AdamW(f.parameters(), lr=rate, weight_decay=decay)
+        fast = s.dev == 'cuda'
+        scale = torch.amp.GradScaler('cuda', enabled=fast)
         learn = s.learn if part >= 1 else np.sort(np.random.default_rng(0).permutation(s.learn)[:int(part * len(s.learn))])
         n = len(learn) // size + 1
         sch = torch.optim.lr_scheduler.OneCycleLR(o, rate, total_steps=epochs * n)
@@ -220,8 +255,10 @@ class Lessons:
                 x = s.X[i]
                 x = x[:, s.flip] if r.random() < .5 else x
                 o.zero_grad(set_to_none=True)
-                (((inside(f(x, s.Y[i]), w, b) - inside(s.y[i], w, b)) ** 2).sum() / (len(i) - b)).backward()
-                o.step(); sch.step()
+                with torch.autocast(s.dev, torch.float16, enabled=fast):
+                    v = f(x, s.Y[i])
+                scale.scale(((inside(v.float(), w, b) - inside(s.y[i], w, b)) ** 2).sum() / (len(i) - b)).backward()
+                scale.step(o); scale.update(); sch.step()
             v = s.judge(f)
             if v[0] < best[0]:
                 best = (*v, ep + 1, {n: x.clone() for n, x in f.state_dict().items()})
@@ -233,26 +270,26 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('what', choices=['fit', 'exam']); p.add_argument('files', nargs='+'); p.add_argument('--out')
     p.add_argument('--epochs', type=int, default=12); p.add_argument('--futures', type=int, default=4); p.add_argument('--seeds', type=int, default=3)
-    p.add_argument('--sizes', default='256,64;512,128;1024,256;1024,512,128'); p.add_argument('--decays', default='0.05,1'); p.add_argument('--parts', default='0.1,0.3')
+    p.add_argument('--sizes', default='256,64;512,128;1024,256;1024,512,128;2048,1024,256;c64x4,256;c96x4,256'); p.add_argument('--decays', default='0.05,1'); p.add_argument('--parts', default='0.1,0.3')
     a = p.parse_args()
     torch.set_num_threads(4)
     if a.what == 'exam':
         nets = []
         for z in torch.load(a.files[0], map_location='cpu', weights_only=True):
-            f = Net(z['net']['l.0.weight'].shape[1], z['wide']); f.load_state_dict(z['net']); nets.append(f)
+            f = Net(z['n'], z['wide']); f.load_state_dict(z['net']); nets.append(f)
         grade(nets, exam(a.files[1]))
         return
     L = Lessons(a.files, a.futures, 'cuda' if torch.cuda.is_available() else 'cpu')
-    sizes, decays = [[int(v) for v in x.split(',')] for x in a.sizes.split(';')], [float(x) for x in a.decays.split(',')]
+    sizes, decays = [[int(v) if v.isdigit() else v for v in x.split(',')] for x in a.sizes.split(';')], [float(x) for x in a.decays.split(',')]
     print('which size', flush=True)
-    tried = [(L.fit(w, d, 0, a.epochs), w, d) for w in sizes for d in decays]
+    tried = [(L.fit(w, d, 0, a.epochs), w, d) for w in sizes for d in (decays if isinstance(w[0], int) else decays[:1])]
     (_, f), w, d = min(tried, key=lambda x: x[0][0])
     print(f'chosen: {w}, decay {d}\nfewer lessons', flush=True)
     for q in [float(x) for x in a.parts.split(',') if x]:
         L.fit(w, d, 0, a.epochs, q)
     print('the rest', flush=True)
     nets = [f] + [L.fit(w, d, s, a.epochs)[1] for s in range(1, a.seeds)]
-    torch.save([{'wide': w, 'net': {n: v.cpu() for n, v in f.state_dict().items()}} for f in nets], a.out)
+    torch.save([{'wide': w, 'n': f.n, 'net': {n: v.cpu() for n, v in f.state_dict().items()}} for f in nets], a.out)
 
 if __name__ == '__main__':
     main()
