@@ -1,0 +1,110 @@
+[
+  {
+    "case": "Wide147",
+    "replays": 1944,
+    "supported": 174,
+    "legal": 30,
+    "gravityRoutes": 30,
+    "gravityBest": 82
+  },
+  {
+    "case": "Wide148",
+    "replays": 880,
+    "supported": 72,
+    "legal": 12,
+    "gravityRoutes": 12,
+    "gravityBest": 80
+  },
+  {
+    "case": "Wide149",
+    "replays": 60,
+    "supported": 8,
+    "legal": 8,
+    "gravityRoutes": 8,
+    "gravityBest": 6
+  },
+  {
+    "case": "Wide150",
+    "replays": 0,
+    "supported": 0,
+    "legal": 0,
+    "gravityRoutes": 0,
+    "gravityBest": 0
+  },
+  {
+    "case": "Wide151",
+    "replays": 0
+  },
+  {
+    "case": "Wide152",
+    "replays": 0
+  },
+  {
+    "case": "Wide153",
+    "replays": 0
+  },
+  {
+    "case": "Wide154",
+    "replays": 0
+  },
+  {
+    "case": "Wide155",
+    "replays": 0
+  },
+  {
+    "case": "Flux150",
+    "replays": 108,
+    "supported": 2,
+    "legal": 2,
+    "gravityRoutes": 2,
+    "gravityBest": 12
+  },
+  {
+    "case": "Flux151",
+    "replays": 48
+  },
+  {
+    "case": "Flux152",
+    "replays": 14
+  },
+  {
+    "case": "Flux153",
+    "replays": 6
+  },
+  {
+    "case": "Flux154",
+    "replays": 5
+  },
+  {
+    "case": "Flux155",
+    "replays": 4
+  },
+  {
+    "case": "Flux156",
+    "replays": 3
+  },
+  {
+    "case": "Flux157",
+    "replays": 2
+  },
+  {
+    "case": "Flux158",
+    "replays": 1
+  },
+  {
+    "case": "Panel55183",
+    "replays": 35,
+    "supported": 116,
+    "legal": 15,
+    "gravityRoutes": 15,
+    "gravityBest": 5
+  },
+  {
+    "case": "Panel33176",
+    "replays": 91,
+    "supported": 59,
+    "legal": 31,
+    "gravityRoutes": 31,
+    "gravityBest": 5
+  }
+]

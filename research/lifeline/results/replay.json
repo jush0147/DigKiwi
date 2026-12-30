@@ -1,0 +1,35 @@
+{
+  "trace": {
+    "locks": 160,
+    "keys": 933
+  },
+  "wide": [
+    {
+      "name": "Wide",
+      "t": 147,
+      "forced": null,
+      "prefixes": 88154,
+      "transitions": 51,
+      "supportedOrders": 80,
+      "completions": 67200
+    },
+    {
+      "name": "Wide",
+      "t": 147,
+      "forced": "3/1/8/2",
+      "prefixes": 90386,
+      "transitions": 70,
+      "supportedOrders": 82,
+      "completions": 68880
+    },
+    {
+      "name": "Flux",
+      "t": 150,
+      "forced": null,
+      "prefixes": 13223,
+      "transitions": 22,
+      "supportedOrders": 12,
+      "completions": 10080
+    }
+  ]
+}
