@@ -1,8 +1,9 @@
-"""learn.py LESSONS.. --exam DIR [--out NET] [--epochs N] [--part F] [--wide A,B]
+"""learn.py fit LESSONS.. --out NETS        learn; the size is chosen by the lessons kept out, never by the exam. Uses a GPU if there is one.
+learn.py exam NETS DIR                    grade once
 Learn how far apart the first locks of ONE board really are, from the lessons of `siblings`, and grade the corrected word on boards that were measured with 48 futures each (`headroom`, never learned from).
 The net sees what the player sees: the board before and after the lock, Hold, Current and Next, the bag, the holes in sight and V2 Wide's own word. Only differences inside a board count, so nothing is wasted on
 how dear a board is as such. Every tenth file is kept out of the learning; it decides when to stop. DIR holds main.csv many.tsv check.csv cmany.tsv of #212."""
-import argparse, json, struct, sys, time
+import argparse, gzip, json, struct, sys, time
 import numpy as np, torch
 PACE, GAP, FAN = .54, .6, 5
 MIRROR = np.array([0, 1, 2, 4, 3, 6, 5])          # I O T S Z J L
@@ -10,7 +11,7 @@ bits = lambda v, n: ((v[:, None] >> np.arange(n, dtype=np.uint64)) & np.uint64(1
 
 def read(path, futures=4):
     """Arrays: per board (cells, second word), per lock (board number, first word, word, costs)."""
-    b = open(path, 'rb').read()
+    b = gzip.open(path).read() if path.endswith('.gz') else open(path, 'rb').read()
     head, lock, p, n = [], [], 0, len(b)
     size = 10 + 2 * futures
     while p + 16 <= n:
@@ -51,17 +52,17 @@ def mirror(X):
 def plain(X, Y):
     """A few plain numbers of the board after the lock, from the bits."""
     b = X[:, :60].reshape(-1, 6, 10).float()
-    r = torch.arange(1, 7, dtype=torch.float32)[None, :, None]
+    r = torch.arange(1, 7, dtype=torch.float32, device=X.device)[None, :, None]
     top = (b * r).amax(1)
     cells = b.sum((1, 2))
     h = X[:, 120:210].reshape(-1, 9, 10).float()
-    dig = X[:, 280].float()
+    dig = X[:, 273].float()
     seen = h.sum((1, 2))
     # the holes that count after the lock
     h = torch.where(dig[:, None, None] > 0, torch.cat([h[:, 1:], h[:, :1] * 0], 1), h)[:, :5]
     over, cover = (h * top[:, None]).sum(2), (h * b.sum(1)[:, None]).sum(2)
     rough = (top[:, 1:] - top[:, :-1]).abs().sum(1)
-    return torch.cat([torch.stack([cells / 10, top.amax(1) / 3, (top.sum(1) - cells) / 5, rough / 8, (9 - seen) / 3, dig * (9 - seen) / 3], 1), over / 3, cover / 3, Y * torch.tensor([2., 10., 1.])], 1)
+    return torch.cat([torch.stack([cells / 10, top.amax(1) / 3, (top.sum(1) - cells) / 5, rough / 8, (9 - seen) / 3, dig * (9 - seen) / 3], 1), over / 3, cover / 3, Y * torch.tensor([2., 10., 1.], device=X.device)], 1)
 
 class Net(torch.nn.Module):
     def __init__(s, n, wide):
@@ -80,8 +81,8 @@ class Net(torch.nn.Module):
 
 def inside(v, at, n):
     """What is left once the mean of each board is taken off."""
-    k = torch.zeros(n).index_add_(0, at, torch.ones_like(v))
-    return v - (torch.zeros(n).index_add_(0, at, v) / k)[at]
+    z = torch.zeros(n, device=v.device)
+    return v - (z.index_add(0, at, v) / z.index_add(0, at, torch.ones_like(v)))[at]
 
 def starts(k):
     return np.r_[0, np.cumsum(k)]
@@ -164,71 +165,95 @@ def grade(nets, E, note=''):
         v, r = np.array(interval(np.array(G), W)) * 100 / PACE, np.array(r).sum(0)
         print(f'{note}{name}: another lock on {100 * n / len(G):.1f}% of {len(G)} boards, saves {v[0]:+.2f}% [{v[1]:+.2f}, {v[2]:+.2f}] of the pace; error of the word {(r[0] / r[2]) ** .5:.3f} -> {(r[1] / r[2]) ** .5:.3f} rows', flush=True)
 
+class Lessons:
+    """All lessons on the device, with every tenth walk kept out."""
+    def __init__(s, files, futures, dev):
+        t0, out = time.time(), []
+        files = sorted(files)
+        for i, f in enumerate(files):
+            h, k, one, said, cost = read(f, futures)
+            # with too few files the last tenth of each is kept out instead
+            held = np.arange(len(k)) >= .9 * len(k) if len(files) < 10 else np.full(len(k), i % 10 == 0)
+            out.append((h, k, one, said, cost, held))
+        h, k, one, said, cost, held = (np.concatenate(v) for v in zip(*out))
+        at, first = np.repeat(np.arange(len(k)), k), starts(k)
+        # a lost game costs twenty rows; cut, so that one of them does not outweigh a thousand boards
+        cost = np.minimum(cost, np.minimum.reduceat(cost, first[:-1])[at] + 3.)
+        X, Y = inputs(h, at, one, said)
+        s.flip = torch.from_numpy(mirror(X)).to(dev)
+        s.X, s.Y, s.y = (torch.from_numpy(v).to(dev) for v in (X, Y, cost.mean(1).astype(np.float32)))
+        s.first, s.k, s.dev = torch.from_numpy(first).to(dev), torch.from_numpy(k).to(dev), dev
+        s.learn, s.kept = np.flatnonzero(~held), np.flatnonzero(held)
+        print(f'{len(s.learn)} boards to learn from, {len(s.kept)} kept out, {len(at) / len(k):.2f} locks each, on {dev}, {time.time() - t0:.0f} s to read', flush=True)
+    def batch(s, b):
+        b = torch.from_numpy(np.sort(b)).to(s.dev)
+        n = s.k[b]
+        at = torch.repeat_interleave(torch.arange(len(b), device=s.dev), n)
+        ends = n.cumsum(0)
+        return (s.first[b] - ends + n)[at] + torch.arange(len(at), device=s.dev), at, len(b)
+    @torch.no_grad()
+    def judge(s, f):
+        """On the kept out boards: error inside a board, the same for the bare word, rows saved a board, how often another lock."""
+        f.eval()
+        e = z = g = c = m = 0
+        for q in np.array_split(s.kept, max(1, len(s.kept) // 16384)):
+            i, w, n = s.batch(q)
+            v, y = f(s.X[i], s.Y[i]), s.y[i]
+            t = inside(y, w, n)
+            e += ((inside(v, w, n) - t) ** 2).sum().item(); z += ((inside(.7 * s.Y[i, 0], w, n) - t) ** 2).sum().item(); m += len(i) - n
+            low = torch.full((n,), 1e9, device=s.dev).scatter_reduce(0, w, v, 'amin')
+            pick, own = v == low[w], s.Y[i, 2] > 0
+            none = torch.zeros(n, device=s.dev)
+            g += (none.index_add(0, w, own * y) - none.index_add(0, w, pick * y) / none.index_add(0, w, pick.float())).sum().item(); c += (pick & ~own).sum().item()
+        return e / m, z / m, g / len(s.kept), c / len(s.kept)
+    def fit(s, wide, decay, seed, epochs, part=1., rate=2e-3, size=1024):
+        torch.manual_seed(seed); r = np.random.default_rng(seed); t0 = time.time()
+        f = Net(s.X.shape[1] + 19, wide).to(s.dev)
+        o = torch.optim.AdamW(f.parameters(), lr=rate, weight_decay=decay)
+        learn = s.learn if part >= 1 else np.sort(np.random.default_rng(0).permutation(s.learn)[:int(part * len(s.learn))])
+        n = len(learn) // size + 1
+        sch = torch.optim.lr_scheduler.OneCycleLR(o, rate, total_steps=epochs * n)
+        best = (1e9,)
+        for ep in range(epochs):
+            f.train()
+            for q in np.array_split(r.permutation(learn), n):
+                i, w, b = s.batch(q)
+                x = s.X[i]
+                x = x[:, s.flip] if r.random() < .5 else x
+                o.zero_grad(set_to_none=True)
+                (((inside(f(x, s.Y[i]), w, b) - inside(s.y[i], w, b)) ** 2).sum() / (len(i) - b)).backward()
+                o.step(); sch.step()
+            v = s.judge(f)
+            if v[0] < best[0]:
+                best = (*v, ep + 1, {n: x.clone() for n, x in f.state_dict().items()})
+        f.load_state_dict(best[5])
+        print(f'  {wide} decay {decay} part {part} seed {seed}: kept out {best[0]:.5f} at epoch {best[4]} of {epochs}, bare word {best[1]:.5f}; saves {100 * best[2]:+.3f} hundredths of a row a board with a choice, another lock on {best[3]:.1%}; {time.time() - t0:.0f} s', flush=True)
+        return best[0], f
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('lessons', nargs='+'); p.add_argument('--exam'); p.add_argument('--out'); p.add_argument('--epochs', type=int, default=12)
-    p.add_argument('--part', type=float, default=1); p.add_argument('--wide', default='512,128'); p.add_argument('--seeds', type=int, default=1); p.add_argument('--futures', type=int, default=4)
-    p.add_argument('--decay', type=float, default=.05); p.add_argument('--rate', type=float, default=1e-3)
+    p.add_argument('what', choices=['fit', 'exam']); p.add_argument('files', nargs='+'); p.add_argument('--out')
+    p.add_argument('--epochs', type=int, default=12); p.add_argument('--futures', type=int, default=4); p.add_argument('--seeds', type=int, default=3)
+    p.add_argument('--sizes', default='256,64;512,128;1024,256;1024,512,128'); p.add_argument('--decays', default='0.05,1'); p.add_argument('--parts', default='0.1,0.3')
     a = p.parse_args()
     torch.set_num_threads(4)
-    t0 = time.time()
-    H, K, ONE, SAID, COST, HELD = [], [], [], [], [], []
-    for i, f in enumerate(sorted(a.lessons)):
-        h, k, one, said, cost = read(f, a.futures)
-        # one long walk a file: its last tenth is kept out when there are too few files to keep whole ones out
-        held = np.arange(len(k)) >= .9 * len(k) if len(a.lessons) < 10 else np.full(len(k), i % 10 == 0)
-        if a.part < 1:
-            n = int(a.part * len(k)); keep = held | (np.arange(len(k)) < n); lk = np.repeat(keep, k); h, k, held, one, said, cost = h[keep], k[keep], held[keep], one[lk], said[lk], cost[lk]
-        H.append(h); K.append(k); ONE.append(one); SAID.append(said); COST.append(cost); HELD.append(held)
-    h, k, one, said, cost, held = (np.concatenate(v) for v in (H, K, ONE, SAID, COST, HELD))
-    # a lost game costs twenty rows; cut, so that one of them does not outweigh a thousand boards
-    at, s = np.repeat(np.arange(len(k)), k), starts(k)
-    low = np.minimum.reduceat(cost, s[:-1]); cost = np.minimum(cost, low[at] + 3.)
-    X, Y = inputs(h, at, one, said)
-    y = cost.mean(1).astype(np.float32)
-    ix = torch.from_numpy(mirror(X)); XT, YT, yt = torch.from_numpy(X), torch.from_numpy(Y), torch.from_numpy(y)
-    lk, kt = torch.from_numpy(s), torch.from_numpy(k)
-    tr, te = np.flatnonzero(~held), np.flatnonzero(held)
-    print(f'{len(tr)} boards to learn from, {len(te)} kept out, {len(at) / len(k):.2f} locks each, {time.time() - t0:.0f} s to read', flush=True)
-    def batch(b):
-        b = torch.from_numpy(np.sort(b)); n = kt[b]
-        i = torch.repeat_interleave(lk[b] - torch.cat([torch.zeros(1, dtype=torch.long), n.cumsum(0)[:-1]]), n) + torch.arange(int(n.sum()))
-        return i, torch.repeat_interleave(torch.arange(len(b)), n), len(b)
-    def held_out(f):
-        f.eval()
-        with torch.no_grad():
-            e = z = g = c = m = 0
-            for q in np.array_split(te, max(1, len(te) // 8192)):
-                i, w, n = batch(q)
-                v = f(XT[i], YT[i]); t = inside(yt[i], w, n)
-                e += ((inside(v, w, n) - t) ** 2).sum().item(); z += ((inside(.7 * YT[i, 0], w, n) - t) ** 2).sum().item(); m += len(i) - n
-                v, u, at0 = v.numpy(), yt[i].numpy(), starts(kt[torch.from_numpy(np.sort(q))].numpy())
-                for x, o in zip(at0, at0[1:]):
-                    j = v[x:o].argmin(); g += u[x] - u[x + j]; c += j > 0
-        return e / m, z / m, g / len(te), c / len(te)
-    nets = []
-    E = exam(a.exam) if a.exam else None
-    for seed in range(a.seeds):
-        torch.manual_seed(seed); r = np.random.default_rng(seed)
-        f = Net(X.shape[1] + 19, [int(v) for v in a.wide.split(',')])
-        o = torch.optim.AdamW(f.parameters(), lr=a.rate, weight_decay=a.decay)
-        size = 1024; steps = a.epochs * (len(tr) // size + 1); sch = torch.optim.lr_scheduler.OneCycleLR(o, a.rate * 2, total_steps=steps)
-        best = (1e9, None)
-        for ep in range(a.epochs):
-            f.train()
-            for q in np.array_split(r.permutation(tr), len(tr) // size + 1):
-                i, w, n = batch(q)
-                x = XT[i]; x = x[:, ix] if r.random() < .5 else x
-                o.zero_grad(); loss = ((inside(f(x, YT[i]), w, n) - inside(yt[i], w, n)) ** 2).sum() / (len(i) - n); loss.backward(); o.step(); sch.step()
-            e, z, g, c = held_out(f)
-            if e < best[0]:
-                best = e, {n: v.clone() for n, v in f.state_dict().items()}
-            print(f'  net {seed} epoch {ep + 1}: kept out {e:.5f}, word alone {z:.5f}; saves {g:+.5f} rows a board with a choice, another lock on {c:.1%}; {time.time() - t0:.0f} s', flush=True)
-        f.load_state_dict(best[1]); nets.append(f)
-    if a.out:
-        torch.save([f.state_dict() for f in nets], a.out)
-    if E:
-        grade(nets, E)
+    if a.what == 'exam':
+        nets = []
+        for z in torch.load(a.files[0], map_location='cpu', weights_only=True):
+            f = Net(z['net']['l.0.weight'].shape[1], z['wide']); f.load_state_dict(z['net']); nets.append(f)
+        grade(nets, exam(a.files[1]))
+        return
+    L = Lessons(a.files, a.futures, 'cuda' if torch.cuda.is_available() else 'cpu')
+    sizes, decays = [[int(v) for v in x.split(',')] for x in a.sizes.split(';')], [float(x) for x in a.decays.split(',')]
+    print('which size', flush=True)
+    tried = [(L.fit(w, d, 0, a.epochs), w, d) for w in sizes for d in decays]
+    (_, f), w, d = min(tried, key=lambda x: x[0][0])
+    print(f'chosen: {w}, decay {d}\nfewer lessons', flush=True)
+    for q in [float(x) for x in a.parts.split(',') if x]:
+        L.fit(w, d, 0, a.epochs, q)
+    print('the rest', flush=True)
+    nets = [f] + [L.fit(w, d, s, a.epochs)[1] for s in range(1, a.seeds)]
+    torch.save([{'wide': w, 'net': {n: v.cpu() for n, v in f.state_dict().items()}} for f in nets], a.out)
 
 if __name__ == '__main__':
     main()
