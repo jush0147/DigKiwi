@@ -390,6 +390,12 @@ impl Engine {
         }
     }
 
+    pub fn set_nc_mode(&mut self, mode: crate::ai::kite::NcMode) {
+        if let Some(p) = &mut self.pilot {
+            p.set_nc_mode(mode)
+        }
+    }
+
     pub fn selective_stats(&self) -> (usize, usize) {
         self.pilot.as_ref().map_or((0, 0), |p| p.selective_stats())
     }

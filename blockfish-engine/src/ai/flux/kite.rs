@@ -24,9 +24,25 @@ use std::sync::{
 /// Final boards of every sampled future that the learned network orders again.
 const FINAL: usize = 64;
 
+/// Native anti-strategy-fusion aggregation mode over prefix ancestors across sampled worlds.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum NcMode {
+    #[default]
+    Off,
+    /// max_{b in prefix(r)} E_w[credit(b, w)] (lower bound, zero clairvoyance)
+    Commit,
+    /// E_{q[n]}[ max_{b in prefix(r)} E_{w|q[n]}[credit(b, w)] ] (1-reveal expectimax)
+    Reveal1,
+    /// 50% Commit + 50% Clairvoyant (sandwich midpoint)
+    Blend50Commit,
+    /// 50% Reveal1 + 50% Clairvoyant (sandwich midpoint)
+    Blend50Reveal1,
+}
+
 #[derive(Clone, Copy, Default)]
 struct Item {
     roots: u128,
+    anc: [u64; 4],
     cap: u64,
     cost: i32,
     hand: u8,
@@ -255,6 +271,7 @@ impl Scratch {
                             hand,
                             cost,
                             roots,
+                            anc: if depth == 1 { [0; 4] } else { parent.anc },
                         });
                         if self.buf.len() >= w * 2 + w / 2 && depth != 1 {
                             self.buf.select_nth_unstable_by_key(w * 2, |x| x.cost);
@@ -283,6 +300,10 @@ impl Scratch {
             if let Some(y) = dst.get_mut(*slot) {
                 if y.cap == x.cap && y.hand == x.hand && y.d == x.d {
                     y.roots |= x.roots;
+                    y.anc[0] |= x.anc[0];
+                    y.anc[1] |= x.anc[1];
+                    y.anc[2] |= x.anc[2];
+                    y.anc[3] |= x.anc[3];
                     continue;
                 }
             }
@@ -328,6 +349,7 @@ pub struct Pilot {
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
+    nc_mode: NcMode,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -347,6 +369,7 @@ impl Pilot {
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
+            nc_mode: NcMode::Off,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -380,6 +403,9 @@ impl Pilot {
     }
     pub(crate) fn set_funnel(&mut self, on: bool) {
         self.funnel = on;
+    }
+    pub(crate) fn set_nc_mode(&mut self, mode: NcMode) {
+        self.nc_mode = mode;
     }
     pub(crate) fn set_selective_v2(&mut self, on: bool) {
         self.selective_v2 = on;
@@ -750,13 +776,21 @@ impl Pilot {
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
             let use_funnel = self.funnel && rem > 12;
+            let use_nc = self.nc_mode != NcMode::Off && rem > 12 && !target;
+            let start_w = if use_funnel { 192 } else { width };
+            let n_pref = prefix.len().min(start_w).min(256);
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
                 let mut tmp = std::mem::take(&mut work.next);
                 layer.clear();
-                let start_w = if use_funnel { 192 } else { width };
                 layer.extend_from_slice(&prefix[..prefix.len().min(start_w)]);
+                if use_nc {
+                    for (b, item) in layer.iter_mut().take(n_pref).enumerate() {
+                        item.anc = [0; 4];
+                        item.anc[b >> 6] = 1u64 << (b & 63);
+                    }
+                }
                 let funnel_widths = [192usize, 128, 96, 64, 48];
                 for (step_idx, depth) in (shared + 1..=horizon).enumerate() {
                     let cur_w = if use_funnel {
@@ -808,7 +842,7 @@ impl Pilot {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
                     layer.truncate(if use_funnel { 24 } else { FINAL });
                     let r0 = layer[0].roots;
-                    let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
+                    let same_roots = !use_nc && !tilted_world && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {
                         let boards: Vec<_> = layer
                             .iter()
@@ -828,9 +862,18 @@ impl Pilot {
                     .take_while(|x| x.cost < best + MARGIN)
                     .map(|x| (x.cost, x.roots))
                     .collect::<Vec<_>>();
+                let anc_near = if use_nc {
+                    layer
+                        .iter()
+                        .take_while(|x| x.cost < best + MARGIN)
+                        .map(|x| (x.cost, x.anc))
+                        .collect::<Vec<_>>()
+                } else {
+                    Vec::new()
+                };
                 work.layer = layer;
                 work.next = tmp;
-                (best, near)
+                (best, near, anc_near)
             };
             #[allow(unused_mut)]
             let mut start = 0;
@@ -841,7 +884,7 @@ impl Pilot {
                 start = 12;
                 outcomes = spread(&mut self.work, &mut self.crew, &dealt[..start], search);
                 let mut votes = [0u8; 128];
-                for (_, moves) in &outcomes {
+                for (_, moves, _) in &outcomes {
                     let mut roots = moves[0].1;
                     while roots != 0 {
                         votes[roots.trailing_zeros() as usize] += 1;
@@ -856,8 +899,12 @@ impl Pilot {
             for other in &mut self.crew {
                 self.work.nodes += std::mem::take(&mut other.nodes)
             }
-            let anchor = outcomes.iter().map(|(c, _)| *c).min()?;
-            for (top, moves) in outcomes {
+            let anchor = outcomes.iter().map(|(c, _, _)| *c).min()?;
+            let n_buckets = (mask.count_ones() as usize).max(1);
+            let mut pref_sum = [0i64; 256];
+            let mut buck_sum = [[0i64; 256]; 7];
+            let mut buck_w = [0i64; 7];
+            for (wi, (top, moves, anc_moves)) in outcomes.into_iter().enumerate() {
                 // Approximate the value of an extra dig in a rare favorable
                 // continuation. Center before exponentiating. Never tilt votes
                 // across terminal and nonterminal scores.
@@ -892,6 +939,83 @@ impl Pilot {
                         }
                     }
                     seen |= roots;
+                }
+                if use_nc {
+                    let bk = wi % n_buckets;
+                    buck_w[bk] += weight;
+                    let mut seen_anc = [0u64; 4];
+                    for (cost, anc) in anc_moves {
+                        let add = weight * i64::from(MARGIN - (cost - top));
+                        for w_i in 0..4 {
+                            let mut fresh = anc[w_i] & !seen_anc[w_i];
+                            while fresh != 0 {
+                                let bit = fresh.trailing_zeros() as usize;
+                                fresh &= fresh - 1;
+                                let b = (w_i << 6) | bit;
+                                pref_sum[b] += add;
+                                buck_sum[bk][b] += add;
+                            }
+                            seen_anc[w_i] |= anc[w_i];
+                        }
+                    }
+                }
+            }
+            if use_nc && !has_success && samples > 0 {
+                let mut nc_scores = [0i64; 128];
+                match self.nc_mode {
+                    NcMode::Commit | NcMode::Blend50Commit => {
+                        for b in 0..n_pref {
+                            let mut r = prefix[b].roots;
+                            let v = pref_sum[b];
+                            while r != 0 {
+                                let idx = r.trailing_zeros() as usize;
+                                r &= r - 1;
+                                if v > nc_scores[idx] {
+                                    nc_scores[idx] = v;
+                                }
+                            }
+                        }
+                    }
+                    NcMode::Reveal1 | NcMode::Blend50Reveal1 => {
+                        let mut root_bk_best = [[0i64; 7]; 128];
+                        for b in 0..n_pref {
+                            let mut r = prefix[b].roots;
+                            while r != 0 {
+                                let idx = r.trailing_zeros() as usize;
+                                r &= r - 1;
+                                for bk in 0..n_buckets {
+                                    let v = buck_sum[bk][b];
+                                    if v > root_bk_best[idx][bk] {
+                                        root_bk_best[idx][bk] = v;
+                                    }
+                                }
+                            }
+                        }
+                        for idx in 0..first.len().min(128) {
+                            let mut avg = 0.0f64;
+                            let mut active_bk = 0usize;
+                            for bk in 0..n_buckets {
+                                if buck_w[bk] > 0 {
+                                    avg += root_bk_best[idx][bk] as f64 / buck_w[bk] as f64;
+                                    active_bk += 1;
+                                }
+                            }
+                            if active_bk > 0 {
+                                nc_scores[idx] =
+                                    ((avg / active_bk as f64) * samples as f64).round() as i64;
+                            }
+                        }
+                    }
+                    NcMode::Off => {}
+                }
+                for idx in 0..first.len().min(128) {
+                    match self.nc_mode {
+                        NcMode::Commit | NcMode::Reveal1 => scores[idx] = nc_scores[idx],
+                        NcMode::Blend50Commit | NcMode::Blend50Reveal1 => {
+                            scores[idx] = (scores[idx] + nc_scores[idx]) / 2;
+                        }
+                        NcMode::Off => {}
+                    }
                 }
             }
         }
