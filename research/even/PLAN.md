@@ -19,3 +19,11 @@ Second test, on the exam of #212 (3,206 boards, 2,422 with a choice, prices from
 * Also: e12 minus r12 (should agree in sign with the whole games), r192 minus r48 (what four times the futures would give), e192 minus r192.
 * Predictions: e12 - r12 +0.15%, e48 - r48 +0.04%, r192 - r48 +0.08%, e192 - r192 +0.01%.
 * Checked first: with the usual draw r48 plays the lock of the shipped player on 160 of 160 boards, and the seed 12345 game still gives 190.
+
+## Third test: whole games with the player in use (registered 2026-12-31T03:40Z, after the second test, before any of these games)
+
+The second test came out at e48 - r48 = +0.057% of the pace [+0.028, +0.088]: above zero, so by its rule evenly spread futures make the player in use better at no cost in time. That is worth about 0.10 locks over 100 holes, half of what four times the futures give (+0.102%).
+
+7,000 fresh seeds (sha256 of "even futures 3 i"), both ways on each, offline, `--strategy wide_v2 --samples 4 --leaf` (V2 Wide 48 Net). All games kept. With 6.3 locks of spread per pair the standard error is about 0.075, so this **cannot** confirm a gain of 0.10 by itself. It is a safety check of the whole program: a bug or a harm that boards from the middle of the game do not show.
+* Rule: if the 95% interval lies above zero (more locks), the change is not proposed. Otherwise the second test stands and the change can be proposed to the user, with this estimate next to it.
+* Prediction: -0.10.
