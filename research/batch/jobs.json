@@ -1,86 +1,86 @@
 [
  {
-  "name": "nine-0",
-  "commit": "a7c42c9797d2b6a8469b48e94184310eb30f1213",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E \"^[0-9]+\\.0[0-3] \" > /tmp/all.in; awk \"NR%14==0\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "name": "even-exam-0",
+  "commit": "96e42757cdadbba2a1deebeeab3e4a51a6e519ec",
+  "build": "cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==0\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
  },
  {
-  "name": "nine-1",
-  "commit": "a7c42c9797d2b6a8469b48e94184310eb30f1213",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E \"^[0-9]+\\.0[0-3] \" > /tmp/all.in; awk \"NR%14==1\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "name": "even-exam-1",
+  "commit": "96e42757cdadbba2a1deebeeab3e4a51a6e519ec",
+  "build": "cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==1\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
  },
  {
-  "name": "nine-2",
-  "commit": "a7c42c9797d2b6a8469b48e94184310eb30f1213",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E \"^[0-9]+\\.0[0-3] \" > /tmp/all.in; awk \"NR%14==2\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "name": "even-exam-2",
+  "commit": "96e42757cdadbba2a1deebeeab3e4a51a6e519ec",
+  "build": "cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==2\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
  },
  {
-  "name": "nine-3",
-  "commit": "a7c42c9797d2b6a8469b48e94184310eb30f1213",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E \"^[0-9]+\\.0[0-3] \" > /tmp/all.in; awk \"NR%14==3\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "name": "even-exam-3",
+  "commit": "96e42757cdadbba2a1deebeeab3e4a51a6e519ec",
+  "build": "cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==3\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
  },
  {
-  "name": "nine-4",
-  "commit": "a7c42c9797d2b6a8469b48e94184310eb30f1213",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E \"^[0-9]+\\.0[0-3] \" > /tmp/all.in; awk \"NR%14==4\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "name": "even-exam-4",
+  "commit": "96e42757cdadbba2a1deebeeab3e4a51a6e519ec",
+  "build": "cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==4\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
  },
  {
-  "name": "nine-5",
-  "commit": "a7c42c9797d2b6a8469b48e94184310eb30f1213",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E \"^[0-9]+\\.0[0-3] \" > /tmp/all.in; awk \"NR%14==5\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "name": "even-exam-5",
+  "commit": "96e42757cdadbba2a1deebeeab3e4a51a6e519ec",
+  "build": "cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==5\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
  },
  {
-  "name": "nine-6",
-  "commit": "a7c42c9797d2b6a8469b48e94184310eb30f1213",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E \"^[0-9]+\\.0[0-3] \" > /tmp/all.in; awk \"NR%14==6\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "name": "even-exam-6",
+  "commit": "96e42757cdadbba2a1deebeeab3e4a51a6e519ec",
+  "build": "cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==6\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
  },
  {
-  "name": "nine-7",
-  "commit": "a7c42c9797d2b6a8469b48e94184310eb30f1213",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E \"^[0-9]+\\.0[0-3] \" > /tmp/all.in; awk \"NR%14==7\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "name": "even-exam-7",
+  "commit": "96e42757cdadbba2a1deebeeab3e4a51a6e519ec",
+  "build": "cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==7\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
  },
  {
-  "name": "nine-8",
-  "commit": "a7c42c9797d2b6a8469b48e94184310eb30f1213",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E \"^[0-9]+\\.0[0-3] \" > /tmp/all.in; awk \"NR%14==8\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "name": "even-exam-8",
+  "commit": "96e42757cdadbba2a1deebeeab3e4a51a6e519ec",
+  "build": "cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==8\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
  },
  {
-  "name": "nine-9",
-  "commit": "a7c42c9797d2b6a8469b48e94184310eb30f1213",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E \"^[0-9]+\\.0[0-3] \" > /tmp/all.in; awk \"NR%14==9\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "name": "even-exam-9",
+  "commit": "96e42757cdadbba2a1deebeeab3e4a51a6e519ec",
+  "build": "cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==9\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
  },
  {
-  "name": "nine-10",
-  "commit": "a7c42c9797d2b6a8469b48e94184310eb30f1213",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E \"^[0-9]+\\.0[0-3] \" > /tmp/all.in; awk \"NR%14==10\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "name": "even-exam-10",
+  "commit": "96e42757cdadbba2a1deebeeab3e4a51a6e519ec",
+  "build": "cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==10\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
  },
  {
-  "name": "nine-11",
-  "commit": "a7c42c9797d2b6a8469b48e94184310eb30f1213",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E \"^[0-9]+\\.0[0-3] \" > /tmp/all.in; awk \"NR%14==11\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "name": "even-exam-11",
+  "commit": "96e42757cdadbba2a1deebeeab3e4a51a6e519ec",
+  "build": "cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==11\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
  },
  {
-  "name": "nine-12",
-  "commit": "a7c42c9797d2b6a8469b48e94184310eb30f1213",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E \"^[0-9]+\\.0[0-3] \" > /tmp/all.in; awk \"NR%14==12\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "name": "even-exam-12",
+  "commit": "96e42757cdadbba2a1deebeeab3e4a51a6e519ec",
+  "build": "cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==12\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
  },
  {
-  "name": "nine-13",
-  "commit": "a7c42c9797d2b6a8469b48e94184310eb30f1213",
-  "build": "g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict",
-  "run": "cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E \"^[0-9]+\\.0[0-3] \" > /tmp/all.in; awk \"NR%14==13\" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > \"$OUT/games.txt\" || true; cat \"$OUT/games.txt\""
+  "name": "even-exam-13",
+  "commit": "96e42757cdadbba2a1deebeeab3e4a51a6e519ec",
+  "build": "cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==13\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
  }
 ]
