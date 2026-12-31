@@ -754,7 +754,7 @@ mod tests {
             p.seats[0].eye.each(&x, race.q[1], race.holes[0], |x| tried.push((x, 0.)));
             assert!(tried.len() > 2 && !tried[0].0.same(&tried[1].0));
             let jobs = [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)];
-            p.play(&race, &tried, &jobs, 5).into_iter().flatten().map(f64::to_bits).collect::<Vec<_>>()
+            play(&mut p.seats, &race, &tried, &jobs, 5, &Memo::default()).into_iter().flatten().map(f64::to_bits).collect::<Vec<_>>()
         };
         let one = prices(1);
         assert_eq!(one, prices(3));
