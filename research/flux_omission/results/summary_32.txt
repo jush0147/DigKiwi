@@ -1,0 +1,8 @@
+SUMMARY games=16 locks=2945 topouts=0 cap_ge5=203 (6.893%) cap_ge6=46 (1.562%) flux_fp=0 legal_moves=137857
+OMITTED_MOVES horiz_I_y5=97 transient_gt6=2 lands_gt6_clears=0 stays_gt6=4681
+OMITTED_LOCKS horiz_I_y5=41 (1.392%) transient_gt6=1 (0.034%) lands_gt6_clears=0 (0.000%) stays_gt6=1007 (34.194%, ge5=203/203)
+VALUE_LE6 evaled=87 ov=0 beats_any=0 beats_sig_2se=0 (0.0000%) beats_sig_50mr=0 (0.0000%) sum_pos_mr/lock=0.0000 sum_sig_mr/lock=0.0000 best_gain_mr=0.00
+SUMMARY games=16 locks=2977 topouts=0 cap_ge5=247 (8.297%) cap_ge6=68 (2.284%) flux_fp=0 legal_moves=138015
+OMITTED_MOVES horiz_I_y5=102 transient_gt6=0 lands_gt6_clears=0 stays_gt6=5185
+OMITTED_LOCKS horiz_I_y5=42 (1.411%) transient_gt6=0 (0.000%) lands_gt6_clears=0 (0.000%) stays_gt6=1056 (35.472%, ge5=247/247)
+VALUE_LE6 evaled=84 ov=34 beats_any=0 beats_sig_2se=0 (0.0000%) beats_sig_50mr=0 (0.0000%) sum_pos_mr/lock=0.0000 sum_sig_mr/lock=0.0000 best_gain_mr=0.00
