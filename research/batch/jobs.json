@@ -1,86 +1,254 @@
 [
  {
-  "name": "reveal-0",
-  "commit": "25eb5cabb535a6c07066f6607793e9aec481f06c",
-  "build": "cargo build --release --locked -p blockfish --features exit-study --example reveal",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 155770985728738 32904152307660 60003401571624 197599277439998; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep \"#\" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/pairs.tsv.gz\""
+  "name": "fill-game-0",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(0, 1200)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
  },
  {
-  "name": "reveal-1",
-  "commit": "25eb5cabb535a6c07066f6607793e9aec481f06c",
-  "build": "cargo build --release --locked -p blockfish --features exit-study --example reveal",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 44886170649648 100864233654455 169011760500659 176572193049255; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep \"#\" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/pairs.tsv.gz\""
+  "name": "fill-game-1",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(1200, 2400)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
  },
  {
-  "name": "reveal-2",
-  "commit": "25eb5cabb535a6c07066f6607793e9aec481f06c",
-  "build": "cargo build --release --locked -p blockfish --features exit-study --example reveal",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 96017485701242 1703747460452 16203780401631 87572147972341; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep \"#\" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/pairs.tsv.gz\""
+  "name": "fill-game-2",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(2400, 3600)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
  },
  {
-  "name": "reveal-3",
-  "commit": "25eb5cabb535a6c07066f6607793e9aec481f06c",
-  "build": "cargo build --release --locked -p blockfish --features exit-study --example reveal",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 247919499220795 260663029860280 154459460952129 192373246261185; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep \"#\" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/pairs.tsv.gz\""
+  "name": "fill-game-3",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(3600, 4800)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
  },
  {
-  "name": "reveal-4",
-  "commit": "25eb5cabb535a6c07066f6607793e9aec481f06c",
-  "build": "cargo build --release --locked -p blockfish --features exit-study --example reveal",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 126169781708681 143845117367005 43054807438242 248203234017846; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep \"#\" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/pairs.tsv.gz\""
+  "name": "fill-game-4",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(4800, 6000)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
  },
  {
-  "name": "reveal-5",
-  "commit": "25eb5cabb535a6c07066f6607793e9aec481f06c",
-  "build": "cargo build --release --locked -p blockfish --features exit-study --example reveal",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 241043363651005 170392567141671 227395451128300 168843493550203; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep \"#\" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/pairs.tsv.gz\""
+  "name": "fill-game-5",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(6000, 7200)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
  },
  {
-  "name": "reveal-6",
-  "commit": "25eb5cabb535a6c07066f6607793e9aec481f06c",
-  "build": "cargo build --release --locked -p blockfish --features exit-study --example reveal",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 133193151217984 214600617231081 153490829162906 52713914544023; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep \"#\" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/pairs.tsv.gz\""
+  "name": "fill-game-6",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(7200, 8400)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
  },
  {
-  "name": "reveal-7",
-  "commit": "25eb5cabb535a6c07066f6607793e9aec481f06c",
-  "build": "cargo build --release --locked -p blockfish --features exit-study --example reveal",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 261089090400801 16903638861537 84383566363868 196069485761986; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep \"#\" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/pairs.tsv.gz\""
+  "name": "fill-game-7",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(8400, 9600)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
  },
  {
-  "name": "reveal-8",
-  "commit": "25eb5cabb535a6c07066f6607793e9aec481f06c",
-  "build": "cargo build --release --locked -p blockfish --features exit-study --example reveal",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 11463574055930 273534635839559 171761880383095 53046798491083; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep \"#\" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/pairs.tsv.gz\""
+  "name": "fill-game-8",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(9600, 10800)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
  },
  {
-  "name": "reveal-9",
-  "commit": "25eb5cabb535a6c07066f6607793e9aec481f06c",
-  "build": "cargo build --release --locked -p blockfish --features exit-study --example reveal",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 38189691491237 150332533027772 279258096559452 10573858393076; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep \"#\" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/pairs.tsv.gz\""
+  "name": "fill-game-9",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(10800, 12000)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
  },
  {
-  "name": "reveal-10",
-  "commit": "25eb5cabb535a6c07066f6607793e9aec481f06c",
-  "build": "cargo build --release --locked -p blockfish --features exit-study --example reveal",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 168323305636129 132935168270332 20074519281688 170828136079855; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep \"#\" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/pairs.tsv.gz\""
+  "name": "fill-game-10",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(12000, 13200)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
  },
  {
-  "name": "reveal-11",
-  "commit": "25eb5cabb535a6c07066f6607793e9aec481f06c",
-  "build": "cargo build --release --locked -p blockfish --features exit-study --example reveal",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 230263844004373 276733319937422 66399229955473 9007040833417; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep \"#\" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/pairs.tsv.gz\""
+  "name": "fill-game-11",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(13200, 14400)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
  },
  {
-  "name": "reveal-12",
-  "commit": "25eb5cabb535a6c07066f6607793e9aec481f06c",
-  "build": "cargo build --release --locked -p blockfish --features exit-study --example reveal",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 221209468882073 75517333884000 275579766347643 15843813928394; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep \"#\" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/pairs.tsv.gz\""
+  "name": "fill-game-12",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(14400, 15600)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
  },
  {
-  "name": "reveal-13",
-  "commit": "25eb5cabb535a6c07066f6607793e9aec481f06c",
-  "build": "cargo build --release --locked -p blockfish --features exit-study --example reveal",
-  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 100693187826679 190696758615488 70830472613223 248152354178447; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep \"#\" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/pairs.tsv.gz\""
+  "name": "fill-game-13",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(15600, 16800)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-14",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(16800, 18000)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-15",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(18000, 19200)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-16",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(19200, 20400)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-17",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(20400, 21600)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-18",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(21600, 22800)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-19",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(22800, 24000)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-20",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(24000, 25200)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-21",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(25200, 26400)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-22",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(26400, 27600)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-23",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(27600, 28800)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-24",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(28800, 30000)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-25",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(30000, 31200)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-26",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(31200, 32400)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-27",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(32400, 33600)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-28",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(33600, 34800)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-29",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(34800, 36000)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-30",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(36000, 37200)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-31",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(37200, 38400)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-32",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(38400, 39600)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-33",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(39600, 40800)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-34",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(40800, 42000)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-35",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(42000, 43200)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-36",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(43200, 44400)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-37",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(44400, 45600)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-38",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(45600, 46800)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-39",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(46800, 48000)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-40",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(48000, 49200)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
+ },
+ {
+  "name": "fill-game-41",
+  "commit": "a084ac3d33808d07bf50568153ae7e38971d1b1b",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
+  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'fill first 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(49200, 50400)]\" > /tmp/seeds; export EVEN_FUTURES=1; export P=$BIN/../digkiwi-play; xargs -P 4 -I @ sh -c 'a=$($P --seed @ --strategy wide_v2 | tail -1); b=$(FILL_FIRST=.07,.04,.01 $P --seed @ --strategy wide_v2 | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\"; awk '{d=$3-$2;s+=d;q+=d*d;a+=$2;n++} END{print n,a/n,s/n,sqrt(q/n)}' \"$OUT/games.txt\""
  }
 ]
