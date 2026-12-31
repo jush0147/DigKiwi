@@ -1,0 +1,281 @@
+{
+  "runs": {
+    "full131": {
+      "t": 131,
+      "omitted": null,
+      "reachable": {
+        "S": 17,
+        "L": 34
+      },
+      "supported_other": 51,
+      "finished_other": 51,
+      "unfinished": null,
+      "visits": 98298039,
+      "projected": 356736369,
+      "complete": true,
+      "expanded": 5317367,
+      "reused": 1000246
+    },
+    "r130": {
+      "t": 130,
+      "omitted": [
+        2,
+        3,
+        1,
+        -1
+      ],
+      "reachable": {
+        "T": 37,
+        "L": 34
+      },
+      "supported_other": 71,
+      "finished_other": 71,
+      "unfinished": null,
+      "visits": 248164829,
+      "projected": 464466323,
+      "complete": true,
+      "expanded": 11727140,
+      "reused": 2843304
+    },
+    "r129": {
+      "t": 129,
+      "omitted": [
+        4,
+        1,
+        4,
+        -1
+      ],
+      "reachable": {
+        "L": 35,
+        "Z": 17
+      },
+      "supported_other": 51,
+      "finished_other": 0,
+      "unfinished": [
+        6,
+        2,
+        4,
+        -1
+      ],
+      "visits": 191207690,
+      "projected": 800000001,
+      "complete": false,
+      "expanded": 8369146,
+      "reused": 1525729
+    },
+    "ab40": {
+      "t": 131,
+      "omitted": [
+        6,
+        2,
+        6,
+        0
+      ],
+      "reachable": {
+        "S": 17,
+        "L": 34
+      },
+      "supported_other": 50,
+      "finished_other": 2,
+      "unfinished": [
+        3,
+        0,
+        7,
+        1
+      ],
+      "visits": 80000001,
+      "projected": 63738765,
+      "complete": false,
+      "expanded": 8952174,
+      "reused": 2040551
+    },
+    "ab41": {
+      "t": 131,
+      "omitted": [
+        6,
+        2,
+        6,
+        0
+      ],
+      "reachable": {
+        "S": 17,
+        "L": 34
+      },
+      "supported_other": 50,
+      "finished_other": 2,
+      "unfinished": [
+        3,
+        0,
+        7,
+        1
+      ],
+      "visits": 80000001,
+      "projected": 56212292,
+      "complete": false,
+      "expanded": 22665185,
+      "reused": 2386915
+    },
+    "ab50": {
+      "t": 131,
+      "omitted": [
+        6,
+        2,
+        6,
+        0
+      ],
+      "reachable": {
+        "S": 17,
+        "L": 34
+      },
+      "supported_other": 50,
+      "finished_other": 2,
+      "unfinished": [
+        3,
+        0,
+        7,
+        1
+      ],
+      "visits": 39709970,
+      "projected": 140000001,
+      "complete": false,
+      "expanded": 2614041,
+      "reused": 262410
+    },
+    "ab51": {
+      "t": 131,
+      "omitted": [
+        6,
+        2,
+        6,
+        0
+      ],
+      "reachable": {
+        "S": 17,
+        "L": 34
+      },
+      "supported_other": 50,
+      "finished_other": 50,
+      "unfinished": null,
+      "visits": 76262535,
+      "projected": 134078159,
+      "complete": true,
+      "expanded": 4346201,
+      "reused": 538752
+    },
+    "nocache": {
+      "t": 131,
+      "omitted": [
+        6,
+        2,
+        6,
+        0
+      ],
+      "reachable": {
+        "S": 17,
+        "L": 34
+      },
+      "supported_other": 50,
+      "finished_other": 14,
+      "unfinished": [
+        3,
+        1,
+        1,
+        2
+      ],
+      "visits": 80000001,
+      "projected": 76447765,
+      "complete": false,
+      "expanded": 4783577,
+      "reused": 0
+    },
+    "static": {
+      "t": 131,
+      "omitted": [
+        6,
+        2,
+        6,
+        0
+      ],
+      "reachable": {
+        "S": 17,
+        "L": 34
+      },
+      "supported_other": 50,
+      "finished_other": 19,
+      "unfinished": [
+        6,
+        0,
+        6,
+        1
+      ],
+      "visits": 1198840,
+      "projected": 140000001,
+      "complete": false,
+      "expanded": 73254,
+      "reused": 14606
+    }
+  },
+  "examples": {
+    "survivors": {
+      "6": [
+        359,
+        263,
+        173,
+        91,
+        37,
+        10,
+        0
+      ],
+      "5": [
+        48,
+        46,
+        42,
+        32,
+        19,
+        9,
+        0
+      ]
+    },
+    "examples": 19,
+    "routes": 96,
+    "js_replays": 85
+  },
+  "controls": {
+    "40": {
+      "cases": 827,
+      "positive": 147,
+      "routes": 352995,
+      "nodes": 869179,
+      "expanded": 329245,
+      "reuse": 5144,
+      "work": 1147071
+    },
+    "41": {
+      "cases": 827,
+      "positive": 147,
+      "routes": 352995,
+      "nodes": 868588,
+      "expanded": 329245,
+      "reuse": 5144,
+      "work": 1037579
+    },
+    "50": {
+      "cases": 827,
+      "positive": 147,
+      "routes": 352995,
+      "nodes": 857511,
+      "expanded": 323895,
+      "reuse": 2555,
+      "work": 1328130
+    },
+    "51": {
+      "cases": 827,
+      "positive": 147,
+      "routes": 352995,
+      "nodes": 857011,
+      "expanded": 323895,
+      "reuse": 2555,
+      "work": 1218332
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "locks": 1,
+      "words": 7,
+      "questions": 19,
+      "automatic_prefix": 4,
+      "can_saturate": 15
+    },
+    {
+      "locks": 2,
+      "words": 37,
+      "questions": 217,
+      "automatic_prefix": 20,
+      "can_saturate": 159
+    },
+    {
+      "locks": 3,
+      "words": 175,
+      "questions": 2251,
+      "automatic_prefix": 95,
+      "can_saturate": 1535
+    },
+    {
+      "locks": 4,
+      "words": 781,
+      "questions": 21871,
+      "automatic_prefix": 401,
+      "can_saturate": 13991
+    },
+    {
+      "locks": 5,
+      "words": 3367,
+      "questions": 204337,
+      "automatic_prefix": 1540,
+      "can_saturate": 123187
+    },
+    {
+      "locks": 6,
+      "words": 14197,
+      "questions": 1858501,
+      "automatic_prefix": 5530,
+      "can_saturate": 1060559
+    }
+  ],
+  "observed": {
+    "suffix": 393,
+    "single": 12,
+    "equal_first_pair": 2
+  },
+  "late": {
+    "suffix": 19
+  }
+}
