@@ -67,3 +67,12 @@ I had read the narrow tables at one width instead of along the width. With K=2, 
 
 11. The ratio (no holes)/(no Hold) rises with every column at fixed H, and is higher at H=4 than at H=3. Refuted if it falls anywhere by more than the error.
 12. The cost of not knowing the second hole rises with every column.
+
+## Stage 4: the ten-column judge as a sum of products (2026-12-31, before the games)
+
+`anchors.py` takes the engine's own price (table, small net and large net) of 4,000 of the 96,000 boards of #351 in 3,010 settings (Hold, next four holes, bag). Between boards the mean price varies by 0.55 rows and the rest by 0.68. The best 1, 3, 5, 10, 20 products hold 24, 50, 65, 83, 89% of the rest; on boards and settings not used for the fit 10 products hold 82%. At W=4 and 5 with one known piece 10 products hold 91 to 93% of the rest.
+
+`ten_rank.sh` plays with it: six pieces searched, each last board known only by R numbers. Seeds 2001 to 2100, paired. Only seed 99 was looked at (R=41: 161 pieces, R=1: 182). Registered, share of the gap between R=1 and the full judge:
+
+13. R=6 closes 50 to 75%, R=11 at least 75%, R=21 at least 90%. Prediction 4 is refuted if R=21 closes less than 90%.
+14. The averages of stage 2 use 28 to 70 settings. With four times as many, `h1`, `h0` and `-4` change by less than 1 point each, and `h0` still costs more than `-4`. If not, the refutation of predictions 8 and 9 was an artefact.

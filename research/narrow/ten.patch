@@ -1,8 +1,8 @@
 diff --git a/blockfish-engine/src/ai/flux/kite.rs b/blockfish-engine/src/ai/flux/kite.rs
-index f20f8322..017174a5 100644
+index f20f8322..7b255f87 100644
 --- a/blockfish-engine/src/ai/flux/kite.rs
 +++ b/blockfish-engine/src/ai/flux/kite.rs
-@@ -24,6 +24,55 @@ use std::sync::{
+@@ -24,6 +24,109 @@ use std::sync::{
  /// Final boards of every sampled future that the learned network orders again.
  const FINAL: usize = 64;
  
@@ -29,16 +29,31 @@ index f20f8322..017174a5 100644
 +    let mut r = 0x2545f4914f6cdd1du64;
 +    let mut roll = |n: u64| { r ^= r << 13; r ^= r >> 7; r ^= r << 17; (r >> 33) % n };
 +    // The same settings for every board: each Hold, each next hole, or each Hold with each next hole.
-+    let many: u64 = match (hold, holes) { (_, 0) => 70, (false, _) => 35, (true, 4) => 14, _ => 28 };
++    let many: u64 = match (hold, holes) { (_, 0) => 70, (false, _) => 35, (true, 4) => 14, _ => 28 } * std::env::var("JUDGE_MANY").map_or(1, |x| x.parse().unwrap());
 +    let settings: Vec<(u8, [u64; 4], u8, [u64; 8])> = (0..many).map(|i| {
 +        let mut h = [i % 10; 4];
 +        for j in 1..4 { h[j] = (h[j - 1] + 1 + roll(9)) % 10 }
 +        let mut m = 127u8;
 +        for _ in 0..roll(7) { loop { let p = 1 << roll(7); if m & p != 0 { m ^= p; break } } }
-+        (if holes == 0 { i / 10 } else { i % 7 } as u8, h, m, [0; 8].map(|_: u64| roll(9)))
++        (if holes == 0 { i / 10 % 7 } else { i % 7 } as u8, h, m, [0; 8].map(|_: u64| roll(9)))
 +    }).collect();
 +    let part = |cap: u64, hand: u8, bag: u8, h: &[u64]| predict(cap, hand, h, &flux.weights) + 50 * (cap >> 30).count_ones() as i32 + 5 * cap.count_ones() as i32
 +        + flux.leaf.as_ref().unwrap().value_milli(cap, hand, bag, h, 1000);
++    if let Ok(f) = std::env::var("MATRIX") {
++        // One value for each board of the file in each setting, as floats, for the study of its structure.
++        let caps: Vec<u64> = std::fs::read_to_string(f).unwrap().lines().map(|x| x.parse().unwrap()).collect();
++        let mut out = vec![];
++        for (hand, h, m, _) in &settings {
++            let g = h.map(|x| 1u64 << x);
++            let all: Vec<super::net::Board> = caps.iter().map(|c| (*c, *hand, &g[..])).collect();
++            let mut v: Vec<f32> = caps.iter().map(|c| part(*c, *hand, *m, &g) as f32).collect();
++            net.values(room, &all, *m, |i, x| v[i] += 1000. * x);
++            out.extend(v.iter().flat_map(|x| x.to_le_bytes()));
++            eprintln!("{} {:?} {}", hand, h, m);
++        }
++        std::fs::write(std::env::var("MATRIX_OUT").unwrap(), out).unwrap();
++        std::process::exit(0)
++    }
 +    let mut sum = vec![0f64; boards.len()];
 +    for (hand, h, m, jump) in &settings {
 +        let seen: Vec<[u64; 4]> = boards.iter().map(|b| {
@@ -55,10 +70,49 @@ index f20f8322..017174a5 100644
 +    boards.iter().zip(sum).map(|(b, s)| (s / many as f64) as i32 - part(b.0, b.1, bag, b.2)).collect()
 +}
 +
++/// Milli-rows to add so that each board is known only by R numbers, sums of its prices in 300 fixed settings (JUDGE_RANK=DIR:R, files of anchors.py).
++/// The setting at hand is a sum of those, fitted on other boards.
++fn ranked(flux: &Search, net: &super::net::Net, room: &mut super::net::Room, boards: &[super::net::Board], bag: u8) -> Vec<i32> {
++    struct Ranked { refs: Vec<u64>, anchors: Vec<(u8, [u64; 4], u8)>, fit: Vec<f32>, mix: Vec<f32> }
++    static ONCE: std::sync::OnceLock<Ranked> = std::sync::OnceLock::new();
++    let k = ONCE.get_or_init(|| {
++        let v = std::env::var("JUDGE_RANK").unwrap();
++        let (dir, r) = v.split_once(':').unwrap();
++        let read = |f: String| std::fs::read_to_string(f).unwrap();
++        let floats = |f: String| std::fs::read(f).unwrap().chunks(4).map(|x| f32::from_le_bytes([x[0], x[1], x[2], x[3]])).collect::<Vec<f32>>();
++        Ranked {
++            mix: floats(format!("{dir}/mix{r}.bin")),
++            refs: read(format!("{dir}/refs.txt")).lines().map(|x| x.parse().unwrap()).collect(),
++            anchors: read(format!("{dir}/anchors.txt")).lines().map(|x| { let v: Vec<u64> = x.split(' ').map(|x| x.parse().unwrap()).collect(); (v[0] as u8, [1 << v[1], 1 << v[2], 1 << v[3], 1 << v[4]], v[5] as u8) }).collect(),
++            fit: floats(format!("{dir}/fit{r}.bin")),
++        }
++    });
++    let part = |cap: u64, hand: u8, bag: u8, h: &[u64]| predict(cap, hand, h, &flux.weights) + 50 * (cap >> 30).count_ones() as i32 + 5 * cap.count_ones() as i32
++        + flux.leaf.as_ref().unwrap().value_milli(cap, hand, bag, h, 1000);
++    let mut price = |caps: &[u64], hand: u8, h: &[u64], bag: u8| {
++        let all: Vec<super::net::Board> = caps.iter().map(|c| (*c, hand, h)).collect();
++        let mut v: Vec<f32> = caps.iter().map(|c| part(*c, hand, bag, h) as f32 / 1000.).collect();
++        net.values(room, &all, bag, |i, x| v[i] += x);
++        v
++    };
++    let caps: Vec<u64> = boards.iter().map(|b| b.0).collect();
++    let prices: Vec<Vec<f32>> = k.anchors.iter().map(|(p, h, m)| price(&caps, *p, h, *m)).collect();
++    let numbers: Vec<Vec<f32>> = k.mix.chunks(k.anchors.len()).map(|w| (0..caps.len()).map(|i| w.iter().zip(&prices).map(|(w, p)| w * p[i]).sum()).collect()).collect();
++    let mut fits: std::collections::HashMap<(u8, Vec<u64>), Vec<f32>> = Default::default();
++    boards.iter().enumerate().map(|(i, b)| {
++        let c = fits.entry((b.1, b.2.to_vec())).or_insert_with(|| {
++            let t = price(&k.refs, b.1, b.2, bag);
++            k.fit.chunks(t.len()).map(|w| w.iter().zip(&t).map(|(a, b)| a * b).sum()).collect()
++        });
++        let v = c[0] + c[1..].iter().zip(&numbers).map(|(c, n)| c * n[i]).sum::<f32>();
++        (1000. * v) as i32 - part(b.0, b.1, bag, b.2)
++    }).collect()
++}
++
  #[derive(Clone, Copy, Default)]
  struct Item {
      roots: u128,
-@@ -578,6 +627,14 @@ impl Pilot {
+@@ -578,6 +681,14 @@ impl Pilot {
          if let (Some(narrow), true) = (self.narrow, rem > 12) {
              (w, width) = narrow
          }
@@ -73,7 +127,7 @@ index f20f8322..017174a5 100644
          let target = left <= horizon && rem <= left;
          if target {
              horizon = left
-@@ -814,7 +871,7 @@ impl Pilot {
+@@ -814,7 +925,7 @@ impl Pilot {
                  }
                  if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                      // Too slow for every board, so it only orders the best ones. The rest get no vote.
@@ -82,11 +136,16 @@ index f20f8322..017174a5 100644
                      let r0 = layer[0].roots;
                      let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
                      if !same_roots {
-@@ -822,11 +879,18 @@ impl Pilot {
+@@ -822,11 +933,23 @@ impl Pilot {
                              .iter()
                              .map(|x| (x.cap, x.hand, &world.holes[x.d as usize..x.d as usize + 4]))
                              .collect();
-+                        if let Some((_, told)) = judge.filter(|j| j.1 != Told::All) {
++                        if judge.is_some() && std::env::var_os("JUDGE_RANK").is_some() {
++                            let bag = work.bag;
++                            for (x, p) in layer.iter_mut().zip(ranked(flux, net, &mut work.room, &boards, bag)) {
++                                x.cost += p
++                            }
++                        } else if let Some((_, told)) = judge.filter(|j| j.1 != Told::All) {
 +                            let bag = work.bag;
 +                            for (x, p) in layer.iter_mut().zip(untold(flux, net, &mut work.room, &boards, bag, told)) {
 +                                x.cost += p

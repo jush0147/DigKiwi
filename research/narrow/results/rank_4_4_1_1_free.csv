@@ -1,0 +1,18 @@
+# W 4 H 4 K 1 M 1 free: 41371 boards, 28 situations, 0.2395 digs a piece, 4.1757 pieces a hole, emptied 5.5e-03, rows 2.17, empty cells 4.20, boards for 99% of play 1584
+# variance between boards: one number 0.7354, rest 0.3073. Share of the rest in the first products: [0.194 0.385 0.557 0.668 0.737 0.79  0.838 0.88  0.906 0.931 0.941 0.95 ]
+model,moves looked ahead,numbers a board,share of variance,loss,se,pieces a hole,share of the gap closed
+products,0,1,0.000,0.115310,0.000125,8.0536,0.0000
+products,0,2,0.194,0.090782,0.000131,6.7251,0.2127
+products,0,3,0.385,0.069841,0.000109,5.8949,0.3943
+products,0,4,0.557,0.055219,0.000087,5.4271,0.5211
+products,0,6,0.737,0.037748,0.000058,4.9571,0.6726
+products,0,8,0.838,0.023349,0.000041,4.6269,0.7975
+products,0,11,0.931,0.010835,0.000030,4.3736,0.9060
+products,0,16,0.972,0.004231,0.000013,4.2509,0.9633
+products,0,21,0.989,0.001680,0.000008,4.2052,0.9854
+products,0,31,1.000,0.000000,0.000000,4.1757,1.0000
+hole1,0,4,0.338,0.080056,0.000119,6.2727,0.3057
+Hold,0,7,0.539,0.052265,0.000095,5.3415,0.5467
+hole1+Hold,0,10,0.878,0.018359,0.000045,4.5225,0.8408
+hole1*Hold+Hold,0,28,1.000,0.000000,0.000000,4.1757,1.0000
+hole1*Hold,0,28,1.000,0.000000,0.000000,4.1757,1.0000

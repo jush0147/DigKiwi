@@ -1,0 +1,9 @@
+4000 boards, 3010 settings; between boards: one number 0.5540, rest 0.6776 rows
+best products, share of the rest: {1: 0.235, 2: 0.394, 3: 0.499, 5: 0.649, 10: 0.829, 15: 0.87, 20: 0.894, 30: 0.922, 50: 0.949, 100: 0.973}
+1 numbers a board, unseen boards and settings: share -0.001
+2 numbers a board, unseen boards and settings: share 0.223
+3 numbers a board, unseen boards and settings: share 0.381
+6 numbers a board, unseen boards and settings: share 0.641
+11 numbers a board, unseen boards and settings: share 0.822
+21 numbers a board, unseen boards and settings: share 0.881
+41 numbers a board, unseen boards and settings: share 0.921
