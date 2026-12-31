@@ -1,0 +1,1 @@
+rand 10 4 3 10000 32 | cases 10000 refuted 0 | without rows between: higher 99 refuted 0 | unfinished 3867 | solved 0 exact 0 mean 0.000

@@ -1,0 +1,1 @@
+file 4 1000 | cases 1000 refuted 0 | without rows between: higher 0 refuted 0 | unfinished 28 | solved 972 exact 958 mean 0.944

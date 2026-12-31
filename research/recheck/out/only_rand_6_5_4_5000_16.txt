@@ -1,0 +1,7 @@
+without the rows between: REFUTED: bound 4 holes 1 0 3 4
+X.XXXX
+X.X.X.
+.X....
+XXXX.X
+X..XX.
+rand 6 5 4 5000 16 | cases 5000 refuted 0 | without rows between: higher 44 refuted 1 | unfinished 45 | solved 0 exact 0 mean 0.000

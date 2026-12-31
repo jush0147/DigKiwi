@@ -95,7 +95,8 @@ int main(int c, char** a) {
                         if (done) return; if (total - k - 1 < N - j2 || (k + 1 == rush && j2 < by)) return; if (j2 == N) { if (by && j2 < by) return; done = true; next.assign(1, pack(n, j2, h2)); return; }
                         next.push_back(pack(n, j2, h2)); }); if (done) break; if (next.size() > 2 * sorted + 40000000) tidy(); }
                 if (done) { layer.push_back(next); answer = k + 1; break; }
-                tidy(); size_t t = 0; for (auto& s : next) { Board b; int j, h; unpack(s, b, j, h); if (w.ok(b, j, k + 1, h, total - k - 1 - (N - j))) next[t++] = s; } next.resize(t); next.shrink_to_fit();
+                tidy(); size_t t = 0; for (auto& s : next) { Board b; int j, h; unpack(s, b, j, h); if (!w.ok(b, j, k + 1, h, total - k - 1 - (N - j))) continue;
+                    if (j < by) { int all = N; N = by; bool can = w.ok(b, j, k + 1, h, rush - k - 1 - (by - j)); N = all; if (!can) continue; } next[t++] = s; } next.resize(t); next.shrink_to_fit();
                 states += t; if (t > CAP) full = true; layer.push_back(move(next)); }
             if (!full && answer < 0) out = total;
         }

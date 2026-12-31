@@ -1,0 +1,1 @@
+rand 10 2 1 200000 30 | cases 200000 refuted 0 | without rows between: higher 44 refuted 0 | unfinished 3304 | solved 0 exact 0 mean 0.000 | #377 equal 176679
