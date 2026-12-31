@@ -1,0 +1,21 @@
+without the rows between: REFUTED: bound 3 holes 4 0
+X.X..
+.X...
+XX.X.
+without the rows between: REFUTED: bound 3 holes 2 1
+.XX..
+...X.
+X.XX.
+without the rows between: REFUTED: bound 3 holes 2 1
+.XX..
+...X.
+X.XXX
+without the rows between: REFUTED: bound 3 holes 2 1
+.XX..
+...XX
+X.XXX
+without the rows between: REFUTED: bound 2 holes 4 0
+XXX..
+.X...
+XX.X.
+all 5 3 2 | cases 558000 refuted 0 | without rows between: higher 3028 refuted 636 | unfinished 0 | solved 0 exact 0 mean 0.000
