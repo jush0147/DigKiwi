@@ -196,15 +196,19 @@ impl Table {
         let lite = lite.map_or(net.clone(), |x| Arc::new(Net::lite(x)));
         Some(Self { seat: Seat::new(leaf, net, &lite, form) })
     }
-    /// For every lock and future, what `Seat::play` says with the luck off.
-    pub fn costs(&mut self, o: &Observation, list: &[(u64, u8, bool)], futures: std::ops::Range<u64>, salt: u64) -> Vec<Vec<f64>> {
+    /// For every lock and future, what `Seat::play` says with the luck off and left in.
+    pub fn pairs(&mut self, o: &Observation, list: &[(u64, u8, bool)], futures: std::ops::Range<u64>, salt: u64) -> Vec<Vec<[f64; 2]>> {
         let race = Race::read(o).unwrap();
         let mut all = vec![];
         self.seat.eye.each(&Pos { cap: race.cap, hand: race.q[0], ..Default::default() }, race.q[1], race.holes[0], |x| all.push(x));
         let memo = Memo::default();
         list.iter().map(|t| {
             let x = *all.iter().find(|x| (x.cap, x.hand, x.dig) == *t).unwrap();
-            futures.clone().map(|f| self.seat.play(&race, &x, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25), &memo)[0]).collect()
+            futures.clone().map(|f| self.seat.play(&race, &x, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25), &memo)).collect()
         }).collect()
+    }
+    /// The same with the luck off only.
+    pub fn costs(&mut self, o: &Observation, list: &[(u64, u8, bool)], futures: std::ops::Range<u64>, salt: u64) -> Vec<Vec<f64>> {
+        self.pairs(o, list, futures, salt).into_iter().map(|x| x.into_iter().map(|c| c[0]).collect()).collect()
     }
 }

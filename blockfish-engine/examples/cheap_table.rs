@@ -1,5 +1,5 @@
 //! cheap_table FUTURES EVERY AT [NET FORM] < boards     Costs of the measured first locks of `headroom_boards` in FUTURES dealt futures, for every EVERY-th board from AT on:
-//! seed, lock, then for every first lock its costs in rows. SALT=n deals other futures.
+//! seed, lock, then for every first lock its costs in rows with the luck off. SALT=n deals other futures. BOTH=1: a colon and the cost with the luck left in follow.
 //! NET is a small network or `-`, FORM locks:beam:beam:futures:ahead:last:luck:top:end:end:lite, by default 4:128:44:12:10:64:8:6:64:16:0.
 use blockfish::decision::{Engine, SteadyForm, Strategy, USUAL};
 use std::{io::BufRead, time::Instant};
@@ -15,6 +15,7 @@ fn main() {
     e.learn();
     let mut t = e.steady_table(form, lite.as_deref());
     let salt = 0x2545f4914f6cdd1d ^ std::env::var("SALT").map_or(0, |x| x.parse::<u64>().unwrap() << 40);
+    let both = std::env::var_os("BOTH").is_some();
     let (mut n, start) = (0, Instant::now());
     for (_, l) in std::io::stdin().lock().lines().enumerate().filter(|x| x.0 as u64 % a[1] == a[2]) {
         let l = l.unwrap();
@@ -23,9 +24,9 @@ fn main() {
             let v: Vec<&str> = x.split(',').collect();
             (v[0].parse().unwrap(), v[1].parse().unwrap(), v[2] == "1")
         }).collect();
-        let c = t.costs(&serde_json::from_str(p[3]).unwrap(), &list, 0..a[0], salt);
+        let c = t.pairs(&serde_json::from_str(p[3]).unwrap(), &list, 0..a[0], salt);
         n += c.iter().map(|x| x.len()).sum::<usize>();
-        let c: Vec<String> = c.iter().map(|x| x.iter().map(|v| format!("{v:.5}")).collect::<Vec<_>>().join(",")).collect();
+        let c: Vec<String> = c.iter().map(|x| x.iter().map(|v| if both { format!("{:.3}:{:.3}", v[0], v[1]) } else { format!("{:.5}", v[0]) }).collect::<Vec<_>>().join(",")).collect();
         println!("{}\t{}\t{}", p[0], p[1], c.join("\t"))
     }
     eprintln!("{n} plays, {:.2} ms each", start.elapsed().as_secs_f64() * 1000. / n as f64)
