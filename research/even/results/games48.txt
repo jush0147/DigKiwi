@@ -1,0 +1,6 @@
+7000 pairs; usual 183.163, evenly spread 183.107; difference -0.056 [-0.187, +0.074], se 0.0666; spread of a game 4.83 and 4.77
+games of 166 locks or fewer: 0 and 0, difference 95% [0. 0.]
+games of 170 locks or fewer: 33 and 19, difference 95% [-28.  -1.]
+games of 172 locks or fewer: 97 and 83, difference 95% [-37.  11.]
+games of 175 locks or fewer: 382 and 385, difference 95% [-43.  51.]
+games of 178 locks or fewer: 1168 and 1189, difference 95% [-54.  94.]

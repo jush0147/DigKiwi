@@ -27,3 +27,22 @@ The second test came out at e48 - r48 = +0.057% of the pace [+0.028, +0.088]: ab
 7,000 fresh seeds (sha256 of "even futures 3 i"), both ways on each, offline, `--strategy wide_v2 --samples 4 --leaf` (V2 Wide 48 Net). All games kept. With 6.3 locks of spread per pair the standard error is about 0.075, so this **cannot** confirm a gain of 0.10 by itself. It is a safety check of the whole program: a bug or a harm that boards from the middle of the game do not show.
 * Rule: if the 95% interval lies above zero (more locks), the change is not proposed. Otherwise the second test stands and the change can be proposed to the user, with this estimate next to it.
 * Prediction: -0.10.
+
+## Result of the third test (2026-12-31T08:25Z, [run](https://github.com/jush0147/DigKiwi/actions/runs/52894764728))
+
+7,000 of 7,000 pairs, every game 100 holes, no game left out: **-0.056 locks [-0.187, +0.074]** (183.163 with drawn futures, 183.107 with evenly spread ones). The interval does not lie above zero, so by the rule the second test stands.
+
+Not registered, but it matters because the bot hunts records: games of 170 locks or fewer were 33 with drawn futures and 19 with evenly spread ones. In the first test they were 32 and 26. Together 65 and 45, which luck alone gives about one time in fourteen (two-sided 0.07). For 175 or fewer there is no difference (382 and 385). Several limits were looked at, so this is a hint and no more, but it points the wrong way.
+
+## Fourth test: the exam of the games that go well (registered 2026-12-31T08:25Z, before any of its picks)
+
+Whole games cannot settle it: 170 or fewer is one game in 200. The exam of #271 can: 6,456 boards that copies of a player reached in endless garbage with the lucky ones copied on, 4,646 with a choice, where the locks were priced by 48 futures played on without peeking, the luck left in. In a game that goes well the price of a lock is -log(mean(exp(-T c)))/T, with T = 1.35 for a goal of 165 locks and 1.67 for 156 (#143, #285).
+
+The boards are rebuilt by `lucky_words .. boards` (research/opus/headroom f6489c58, same seeds and dice; the words of the locks are checked against the stored ones). Each player picks on every board under 48 draws of its futures: r48:4:1:0:48 e48:4:1:1:48. Scored by `lucky_exam.py`, written and tried on two boards, on which both players always agree, before this was registered.
+
+* Main: e48 minus r48 at T = 1.35, percent of the pace, 95% by whole seeds.
+  * All below zero: evenly spread futures hurt the games that go well, and the change is not proposed for hunting records (Luck).
+  * Not all below zero, and all above -0.10% (a record at most 1.11 times rarer): the change can be proposed for all players, with both estimates next to it.
+  * Otherwise: reported as undecided, and not proposed for hunting records.
+* Also: T = 1.67, T = 0.6 and the mean (T = 0), and the two halves of the seeds.
+* Predictions: T = 1.35 +0.04%, T = 1.67 +0.03%, mean +0.05%.
