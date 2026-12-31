@@ -64,3 +64,15 @@ Nearly all of the gain is at three to five rows (+0.072% of the +0.088%). The pa
 * Also: games of 172 or fewer.
 * Prediction: -0.06 (the exam says 0.16 locks a game; a third to a half is what is usually left).
 * Not covered: the rule was priced with 48 futures and the net, these games have 12 without. Luck is not to use it (above), the Trial was not looked at.
+
+## Result of the whole games (2026-12-31T22:30Z; `games.py`, `results/games.txt`)
+
+Run 52973428232, all 42 jobs and all 50,400 registered seeds, none left out ([`fill-game-0..41`](https://github.com/jush0147/DigKiwi/tree/5e7728c0abe0eca148ec2a239e92e9cd1723d29f/research/batch/results)).
+
+**The rule passes: -0.114 locks a game [-0.149, -0.078]**, 184.783 -> 184.669 (predicted -0.06, so I was too low by three standard errors). By the registration it goes to V2 Wide 48 Net along with the evenly spread futures.
+
+* The same count in 45.7% of the pairs, which is why the standard error is 0.018 and not the 0.028 I had reckoned with.
+* Halves of the seeds -0.069 +- 0.025 and -0.158 +- 0.026: both below zero, further apart than usual (2.5 standard errors).
+* Games of 172 or fewer 355 -> 356, change +0.2 in 10,000 [-6.9, +7.3]. Not registered: 170 or fewer 105 -> 104, 175 or fewer 1,590 -> 1,690 (+20 in 10,000 [+5, +35]). So it helps the mean and the fairly good games; at the lengths that matter for a record nothing is seen, and nothing large is ruled out.
+* Of the 0.16 locks a game that the exam promised about 70% is left, more than the usual third to a half.
+* Still not covered: 48 futures with the net, together with the cheap trials of #411, the Trial, the i5-1135G7 (it costs no time: one comparison a lock).
