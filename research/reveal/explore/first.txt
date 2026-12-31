@@ -1,0 +1,18 @@
+2422 3206 {'dig': 1201, 'put': 936, 'clear': 285}
+3274 pairs dig against put with the top lock in it
+word of put minus word of dig -1.00 to -0.40  212  dig costs more by +0.652 rows [+0.612, +0.697]
+word of put minus word of dig -0.40 to -0.20   95  dig costs more by +0.300 rows [+0.257, +0.342]
+word of put minus word of dig -0.20 to -0.10   64  dig costs more by +0.155 rows [+0.109, +0.206]
+word of put minus word of dig -0.10 to -0.03   53  dig costs more by +0.087 rows [+0.050, +0.126]
+word of put minus word of dig -0.03 to  0.03  223  dig costs more by -0.000 rows [-0.011, +0.010]
+word of put minus word of dig  0.03 to  0.10  121  dig costs more by -0.003 rows [-0.024, +0.020]
+word of put minus word of dig  0.10 to  0.20  165  dig costs more by -0.050 rows [-0.081, -0.020]
+word of put minus word of dig  0.20 to  0.40  344  dig costs more by -0.181 rows [-0.202, -0.160]
+word of put minus word of dig  0.40 to  1.00 1993  dig costs more by -0.629 rows [-0.646, -0.612]
+visible rows 3 4
+visible rows 4   13  dig costs more by +0.123 rows [+0.029, +0.227]
+visible rows 5   15  dig costs more by +0.025 rows [-0.036, +0.094]
+visible rows 6   52  dig costs more by +0.048 rows [+0.016, +0.083]
+visible rows 7   74  dig costs more by +0.011 rows [-0.007, +0.032]
+visible rows 8   84  dig costs more by +0.000 rows [-0.021, +0.023]
+visible rows 9  155  dig costs more by -0.013 rows [-0.027, +0.000]

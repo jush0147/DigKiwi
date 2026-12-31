@@ -1741,6 +1741,71 @@ pub fn headroom(net: &std::sync::Arc<Net>, x: &Trial2, seed: u64, every: u64, bo
         race.lock(&own)
     }
 }
+/// A first lock that clears nothing and so fills the garbage up to nine rows, against the best one that clears a row.
+pub struct Pair {
+    pub lock: u64,
+    pub seen: crate::decision::Observation,
+    /// Ordinary board, piece left in Hold, digs; the one that clears nothing first.
+    pub tried: [(u64, u8, bool); 2],
+    /// Word of the one that clears nothing less the word of the other, in rows.
+    pub gap: f64,
+    /// The one that clears nothing is ranked first, which decides an exact tie.
+    pub first: bool,
+    /// Some second lock after each of them leads to the same board, Hold and rows dug: only the order differs.
+    pub same: bool,
+    /// Costs of both in the same futures, the luck taken off and left in.
+    pub costs: [Vec<[f64; 2]>; 2],
+}
+/// Do V2 Wide's words miss what an early look at new garbage is worth? The player in use walks through endless garbage. Where its best lock that clears
+/// nothing is `from` to `to` rows behind (above zero) or ahead of its best lock that clears a row, both are played on through `worlds` futures by V2 Wide
+/// with twelve futures, which sees no more than a player. Boards that show nine rows already, where nothing is revealed, are taken one time in three.
+/// `emit` gets the locks walked so far and the pair; None after every other lock. It returns whether to go on.
+pub fn reveals(net: &std::sync::Arc<Net>, quick: &crate::ai::Quick, seed: u64, (from, to): (f64, f64), worlds: u64, mut emit: impl FnMut(u64, Option<Pair>) -> bool) {
+    let x = Trial2 { worlds: 4, lean: 1, value: (64, 32), most: 0, locks: 8, fan: 16, gap: 1., trust: 0., sure: 2.5 };
+    let (mut race, mut e) = (Race::new(seed), Elder::new(net, &x));
+    e.hurry(quick);
+    let mut t = 0;
+    loop {
+        t += 1;
+        if e.root.decide(&race.observe(), None).is_err() || e.root.ranked().is_empty() {
+            race.reset();
+            continue;
+        }
+        let own = race.result(&e.p.geom, e.root.ranked()[0]);
+        if t > 60 {
+            let tried = e.tried(net, &race, 0);
+            let best = |put: bool| tried.iter().find(|x| (!x.0.dig && !x.0.lines) == put).map(|x| (x.0, x.1));
+            let mut pair = None;
+            if let (Some((a, v)), Some((b, w))) = (best(true), best(false)) {
+                if v - w >= from && v - w <= to && (race.holes.len() < 9 || t % 3 == 0) {
+                    let after = |r: &Root| {
+                        let mut sim = race.clone();
+                        sim.lock(r);
+                        let mut all = std::collections::HashSet::new();
+                        for (piece, hand) in [(sim.q[0], sim.q[1]), (sim.q[1], sim.q[0])] {
+                            let shape = &e.p.geom.shapes[piece as usize];
+                            for (form, bits) in shape.forms.iter().zip(shape.landings(sim.cap, sim.holes[0])) {
+                                for i in (0..60).filter(|i| bits >> i & 1 != 0) {
+                                    let cap = sift(if i < 10 { sim.cap | (form.mask >> 10) << i } else { sim.cap | form.mask << (i - 10) });
+                                    all.insert((cap, hand, r.dig as u8 + (i < 10) as u8));
+                                }
+                            }
+                        }
+                        all
+                    };
+                    let same = !after(&a).is_disjoint(&after(&b));
+                    let salt = (seed ^ t << 40).wrapping_mul(0xd1342543de82ef95);
+                    let costs = [a, b].map(|r| (0..worlds).map(|f| e.play_two(&race, &r, net, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25))).collect());
+                    pair = Some(Pair { lock: t, seen: race.observe(), tried: [a, b].map(|r| (r.cap, r.hand as u8, r.dig)), gap: v - w, first: tried.iter().position(|x| x.0.cap == a.cap && x.0.hand == a.hand) < tried.iter().position(|x| x.0.cap == b.cap && x.0.hand == b.hand), same, costs })
+                }
+            }
+            if !emit(t - 60, pair) {
+                return;
+            }
+        }
+        race.lock(&own)
+    }
+}
 /// The boards of `headroom` again, without playing anything out: what the player sees, and the first locks that were tried, in the same order, as the
 /// ordinary board, the piece left in Hold and whether it digs, with V2 Wide's word.
 pub fn headroom_boards(net: &std::sync::Arc<Net>, x: &Trial2, seed: u64, every: u64, boards: u64, mut emit: impl FnMut(u64, crate::decision::Observation, Vec<(u64, u8, bool, f64)>)) {
