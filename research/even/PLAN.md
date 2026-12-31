@@ -46,3 +46,20 @@ The boards are rebuilt by `lucky_words .. boards` (research/opus/headroom f6489c
   * Otherwise: reported as undecided, and not proposed for hunting records.
 * Also: T = 1.67, T = 0.6 and the mean (T = 0), and the two halves of the seeds.
 * Predictions: T = 1.35 +0.04%, T = 1.67 +0.03%, mean +0.05%.
+
+## Result of the fourth test (2026-12-31T09:47Z, [run](https://github.com/jush0147/DigKiwi/actions/runs/52931458358))
+
+All 6,456 boards rebuilt with the stored words, 4,646 of 4,646 picked on. e48 minus r48 at T = 1.35: **+0.023% [-0.007, +0.052]**. Not all below zero and all above -0.10%, so by the rule the change can be proposed for all players. T = 1.67 +0.022% [-0.010, +0.053], T = 0.6 +0.026% [-0.002, +0.053], mean +0.029% [+0.002, +0.055]; the halves of the seeds +0.005% and +0.041%. All gains smaller than predicted (+0.04%, +0.03%, +0.05%). The fewer games of 170 or less in the third test are therefore not a harm that these boards show. A loss of up to 0.007% (a record 1.01 times rarer) is not excluded; the 33 against 19 would need far more.
+
+## Fifth test: Luck itself (registered 2026-12-31T09:50Z, before any of its picks on these boards but the 12 used to time it)
+
+The recheck of the second Opus ([comment](https://github.com/jush0147/DigKiwi/issues/400#issuecomment-8250198159)) found no error and one gap: nobody has priced Luck (`--patience`) with evenly spread futures. Luck starts from V2 Wide's own vote, plays up to six of its locks on in futures of its own, and weighs the two by numbers fitted to the usual, noisier vote. The fourth test only covers that first vote.
+
+The same 4,646 boards and prices. Each Luck picks on every board under 8 draws of the vote: lr:4:1:0:8:165 le:4:1:1:8:165 (target 165, thinks on every board, no clock; its own futures depend only on the board, so they are the same for both). Scored by the same `lucky_exam.py`.
+
+* Main: le minus lr at T = 1.35, 95% by whole seeds.
+  * All below zero: Luck keeps the usual futures; the change is proposed for Net and Trial only.
+  * Not all below zero, and all above -0.10%: proposed for Luck too.
+  * Otherwise: undecided, and Luck keeps the usual futures.
+* Also: T = 1.67, 0.6 and the mean, and lr minus r48 (what Luck adds; its numbers were fitted to boards of this kind, so that line flatters it).
+* Prediction: le minus lr +0.015%, smaller than for the vote alone because Luck's own futures correct part of the same mistakes.

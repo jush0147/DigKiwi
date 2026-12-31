@@ -1,8 +1,8 @@
 //! even_exam ARMS.. < exam boards     How often a player picks each lock of a board, over many draws of its imagined futures.
-//! ARMS: name:times:learned(0/1):even(0/1):draws. A line a board: seed, lock, the measured locks, the observation, then for each arm `name=ms count*decision|count*decision..`.
+//! ARMS: name:times:learned(0/1):even(0/1):draws, and :target for Luck (`--patience`) with that target, thinking on every board and without a clock. A line a board: seed, lock, the measured locks, the observation, then for each arm `name=ms count*decision|count*decision..`.
 //! Only public information goes in; no game is played.
 use blockfish::{ai::kite::{DRAW, EVEN}, decision::{Engine, Observation, Strategy}};
-use std::{collections::BTreeMap, io::{BufRead, Write}, sync::atomic::Ordering::Relaxed, time::Instant};
+use std::{collections::BTreeMap, io::{BufRead, Write}, sync::atomic::Ordering::Relaxed, time::{Duration, Instant}};
 fn main() {
     let threads = std::env::var("THREADS").map_or(1, |x| x.parse().unwrap());
     let mut arms: Vec<(String, Engine, bool, u64)> = std::env::args().skip(1).map(|a| {
@@ -10,6 +10,7 @@ fn main() {
         let mut e = Engine::new(Strategy::WideV2).unwrap();
         e.sample(f[1].parse().unwrap(), threads);
         if f[2] == "1" { e.learn() }
+        if let Some(t) = f.get(5) { e.aim(t.parse().unwrap()); e.patience(u16::MAX, t.parse().unwrap(), threads, Duration::MAX) }
         (f[0].into(), e, f[3] == "1", f[4].parse().unwrap())
     }).collect();
     let out = std::io::stdout();
