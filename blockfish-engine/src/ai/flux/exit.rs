@@ -466,6 +466,8 @@ pub struct Planner {
     plain: bool,
     /// Study fresh: where this player may go, and whether it starts from nothing.
     zone: fresh::Zone,
+    /// Study fresh: rows left in the game, for a player that ends it by itself.
+    pub left: Option<usize>,
     /// Differences between boards count this many times what the net says. LEAN sets it.
     lean: f32,
     ends: Vec<(Pos, u8)>,
@@ -486,7 +488,7 @@ impl Planner {
         geom.enable_v2_landings();
         let zone = fresh::Zone::read(&geom);
         let near = std::env::var("NEAR").map_or(0, |x| x.parse().unwrap());
-        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, soft: std::env::var("SOFT").map_or(0., |x| x.parse().unwrap()), plain: false, zone, blind: std::env::var("BLIND").map_or(false, |x| x == "1"), lean: std::env::var("LEAN").map_or(1., |x| x.parse().unwrap()), ends: vec![], ranked: vec![], told: [0.; 7] }
+        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, soft: std::env::var("SOFT").map_or(0., |x| x.parse().unwrap()), plain: false, zone, left: None, blind: std::env::var("BLIND").map_or(false, |x| x == "1"), lean: std::env::var("LEAN").map_or(1., |x| x.parse().unwrap()), ends: vec![], ranked: vec![], told: [0.; 7] }
     }
     /// In rows: a board's cost under Flux plus the learned correction.
     fn value(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -507,6 +509,15 @@ impl Planner {
             predict(a, hand, &pad, &self.geom.weights) + 50 * (a >> 30).count_ones() as i32 + 5 * a.count_ones() as i32
         };
         self.lean * (base as f32 / 1000. + net.residual(a, hand, bag, h)) + (1. - self.lean) * USUAL + noise(a, hand, h, false)
+    }
+    /// The price of a board with `left - dug` rows to go: the part that is about later rows fades over the last ten, and a finished game is best.
+    #[inline]
+    fn ending(&self, v: f32, dug: usize) -> f32 {
+        match self.left.map(|n| n.saturating_sub(dug)) {
+            None => v,
+            Some(0) => -50.,
+            Some(n) => (v - self.zone.level) * (n as f32 / self.zone.fade).min(1.),
+        }
     }
     /// What the second part of a net changes about the value of a board.
     fn finish(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -566,7 +577,7 @@ impl Planner {
                             let a = sift(placed);
                             let dd = d + dig as usize;
                             let tax = p.tax + self.zone.toll(a, hand, &holes[dd..]);
-                            let v = self.value(net, a, hand, bag, &holes[dd..]) + tax;
+                            let v = self.ending(self.value(net, a, hand, bag, &holes[dd..]), dd) + tax;
                             let cost = v - dd as f32 + pace * depth as f32;
                             if cost >= bound {
                                 continue;
@@ -703,6 +714,17 @@ impl Planner {
                 let depth = (x.hand >> 3) as usize;
                 let x = Pos { hand: x.hand & 7, ..*x };
                 seen |= x.roots;
+                if self.left == Some(x.digs as usize) {
+                    // The game is over there, whatever comes next.
+                    let mut roots = x.roots;
+                    while roots != 0 {
+                        for slot in &mut plans[roots.trailing_zeros() as usize] {
+                            slot.0 = slot.0.min(x.cost)
+                        }
+                        roots &= roots - 1
+                    }
+                    continue;
+                }
                 let mut old = None;
                 for piece in (0..7u8).filter(|p| bag >> p & 1 != 0) {
                     let hit = if known {
@@ -776,7 +798,7 @@ impl Planner {
                     spots &= spots - 1;
                     let dig = (i < 10) as usize;
                     let a = sift(if dig == 1 { x.cap | (form.mask >> 10) << i } else { x.cap | form.mask << (i - 10) });
-                    let v = self.value(net, a, hand, bag, &rest[dig..]) + x.tax + self.zone.toll(a, hand, &rest[dig..]) - (d + dig) as f32;
+                    let v = self.ending(self.value(net, a, hand, bag, &rest[dig..]), d + dig) + x.tax + self.zone.toll(a, hand, &rest[dig..]) - (d + dig) as f32;
                     let mut i = keep;
                     while i > 0 && v < top[i - 1].0 {
                         if i < keep {

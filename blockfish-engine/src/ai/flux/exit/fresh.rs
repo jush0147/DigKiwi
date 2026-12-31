@@ -32,6 +32,10 @@ pub struct Zone {
     pub scratch: bool,
     pub rule: Rule,
     toll: f32,
+    /// LEVEL: what a usual board costs under the net in use. Only the last ten rows of a game need it.
+    pub level: f32,
+    /// FADE: so many rows from the end the part about later rows starts to fade.
+    pub fade: f32,
     /// Piece, place of its cell in the hole and the cells above, for every way to dig.
     digs: [(u8, u8, u64); 16],
 }
@@ -59,7 +63,7 @@ impl Zone {
                 n += 1
             }
         }
-        Self { scratch: std::env::var("SCRATCH").is_ok(), rule, toll: std::env::var("TOLL").map_or(30., |x| x.parse().unwrap()), digs }
+        Self { scratch: std::env::var("SCRATCH").is_ok(), rule, toll: std::env::var("TOLL").map_or(30., |x| x.parse().unwrap()), level: std::env::var("LEVEL").map_or(0., |x| x.parse().unwrap()), fade: std::env::var("FADE").map_or(10., |x| x.parse().unwrap()), digs }
     }
     /// How many of the seven pieces can be dropped straight into a hole in column `col`.
     pub fn fits(&self, a: u64, col: u32) -> u32 {
@@ -102,4 +106,19 @@ impl Zone {
         };
         if out { self.toll } else { 0. }
     }
+}
+/// Mean price of the boards a player steers toward, for LEVEL.
+pub fn level(net: &Net, seed: u64, locks: u64, width: usize) -> f32 {
+    let (mut race, mut p, mut sum) = (Race::new(seed), Planner::new(width, 0), 0.);
+    for _ in 0..locks {
+        match race.plan(&mut p, net, 0.) {
+            Some((_, r, leaves)) => {
+                let x = &leaves[0];
+                sum += p.value(net, x.cap, x.hand, x.bag, &x.holes[..x.seen]);
+                race.lock(&r)
+            }
+            None => race.reset(),
+        }
+    }
+    sum / locks as f32
 }

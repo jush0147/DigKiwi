@@ -10,6 +10,7 @@
 //! exit_value aim START lambda NET=LOG..   (writes LOG.aim: what a second part on top of the tables of START should say)
 //! exit_value miss lambda NET=LOG.. (error of the NET that made the LOG, then of NET2, on the last twentieth, NET2 from OTHER)
 //! exit_value measure NET|flux width chance locks_per_thread seed
+//! exit_value level NET   (mean price of the boards it steers toward)
 //! exit_value disagree NET width locks_per_thread seed NET NET..   (squared disagreement on the last boards of a search)
 use blockfish::ai::exit::{disagree, limit, log, measure, targets, train, Kind, Net, Rec, Tally};
 use std::{sync::atomic::{AtomicU32, Ordering::Relaxed}, time::Instant};
@@ -198,6 +199,10 @@ fn main() {
             }
             net.save(&a[1]);
         }
+        return;
+    }
+    if a[0] == "level" {
+        println!("{:.3}", blockfish::ai::exit::fresh::level(&Net::open(&a[1]), 7, 5000, 8));
         return;
     }
     let training = a[0] == "train";

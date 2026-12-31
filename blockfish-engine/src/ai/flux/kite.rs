@@ -601,7 +601,9 @@ impl Pilot {
         if let Some(x) = &mut self.flux.exit {
             x.1 = mask;
             let net = x.0.clone();
-            if let (Some(planner), true) = (&mut self.solo, rem > 12) {
+            let own = std::env::var("LEVEL").is_ok();
+            if let (Some(planner), true) = (&mut self.solo, rem > 12 || own) {
+                planner.left = if own && rem <= 24 { Some(rem) } else { None };
                 let r = planner.root(&net, cap, &q[..n], mask, &holes[..g], s.hold.is_some());
                 if let Some((m, cost)) = r {
                     let fp = self.placement(m, g);

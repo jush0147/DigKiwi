@@ -1,0 +1,22 @@
+free1 16 211.30 0.19
+free2 16 206.13 0.27
+low-out 16 211.42 0.23
+ready-out 16 208.22 0.22
+left-out 16 209.17 0.22
+open2-out 16 204.90 0.19
+deep-out 16 204.55 0.19
+hill-out 16 207.06 0.23
+valley-out 16 208.92 0.23
+keep-out 16 205.25 0.19
+open-out 16 206.17 0.19
+low 16 227.46 0.34 0.257333 free2-outside 0
+ready 16 218.60 0.36 0.293 free2-outside 0
+left 16 230.47 0.43 0.424333 free2-outside 0
+open2 16 213.29 0.23 0.484667 free2-outside 0
+deep 16 220.74 0.34 0.477667 free2-outside 0
+hill 16 222.70 0.28 0.637667 free2-outside 0
+valley 16 225.94 0.28 0.306 free2-outside 0
+keep 16 215.45 0.31 0.220667 free2-outside 0
+open 16 212.06 0.25 0.157333 free2-outside 0
+flux 16 205.84 0.25
+small 16 199.79 0.21
