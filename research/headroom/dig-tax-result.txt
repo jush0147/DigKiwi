@@ -1,0 +1,10 @@
+exam 3206 boards, 80 walks; b 0.78
+  beta 0.0103           : another lock on 49 boards (1.5%), saves +0.059% [-0.006, +0.135], se 0.036
+  beta 0.0205 (measured): another lock on 67 boards (2.1%), saves +0.085% [+0.004, +0.173], se 0.044
+  beta 0.0307           : another lock on 80 boards (2.5%), saves +0.100% [+0.001, +0.207], se 0.053
+  beta 0.0410           : another lock on 94 boards (2.9%), saves +0.117% [+0.009, +0.229], se 0.057
+check 2003 boards, 48 walks; b 0.786
+  beta 0.0110           : another lock on 33 boards (1.6%), saves -0.019% [-0.106, +0.067], se 0.044
+  beta 0.0220 (measured): another lock on 52 boards (2.6%), saves -0.049% [-0.174, +0.073], se 0.062
+  beta 0.0330           : another lock on 67 boards (3.3%), saves -0.053% [-0.192, +0.081], se 0.070
+  beta 0.0440           : another lock on 83 boards (4.1%), saves -0.019% [-0.175, +0.142], se 0.081
