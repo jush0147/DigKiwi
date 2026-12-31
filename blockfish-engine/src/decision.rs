@@ -117,6 +117,8 @@ impl FromStr for Strategy {
     }
 }
 
+#[cfg(feature = "convert-study")]
+pub use crate::ai::patient::steady::Spend as SteadySpend;
 /// Fresh spawn before any inputs, with Hold available. Bottom row first,
 /// least significant bit on the left. Exclude the active piece and ghost.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -302,6 +304,8 @@ pub struct Engine {
     #[cfg(feature = "convert-study")]
     patient: Option<crate::ai::patient::Patient>,
     #[cfg(feature = "convert-study")]
+    steady: Option<crate::ai::patient::steady::Steady>,
+    #[cfg(feature = "convert-study")]
     leave: Option<crate::ai::patient::Leave>,
 }
 
@@ -358,6 +362,8 @@ impl Engine {
             #[cfg(feature = "convert-study")]
             patient: None,
             #[cfg(feature = "convert-study")]
+            steady: None,
+            #[cfg(feature = "convert-study")]
             leave: None,
         })
     }
@@ -408,6 +414,11 @@ impl Engine {
         if let Some(p) = &mut self.pilot {
             p.aim(goal)
         }
+    }
+    /// Tries first locks out in dealt futures and plays the best on average (study #212, `research/cheap_trials`). After `learn`.
+    #[cfg(feature = "convert-study")]
+    pub fn steady(&mut self, x: SteadySpend) {
+        self.steady = self.pilot.as_ref().and_then(|p| crate::ai::patient::steady::Steady::new(p, x))
     }
 
     pub fn set_funnel(&mut self, on: bool) {
@@ -493,6 +504,18 @@ impl Engine {
         #[cfg(feature = "convert-study")]
         if let (Some(patient), Some(pilot)) = (&mut self.patient, &self.pilot) {
             if let Some(other) = patient.other(obs, pilot.ranked()) {
+                let place = pilot.placement(other, obs.garbage_rows as usize);
+                if let Some(keys) = self.ai.inputs_for_place(&s.matrix, place) {
+                    (m, inputs) = (place, keys)
+                }
+            }
+        }
+        // A game that may be a record is the lucky player's alone.
+        #[cfg(feature = "convert-study")]
+        let near = self.steady.is_some() && self.patient.as_mut().map_or(false, |p| p.near(obs));
+        #[cfg(feature = "convert-study")]
+        if let (Some(steady), Some(pilot), false) = (&mut self.steady, &self.pilot, near) {
+            if let Some(other) = steady.other(obs, pilot.ranked()) {
                 let place = pilot.placement(other, obs.garbage_rows as usize);
                 if let Some(keys) = self.ai.inputs_for_place(&s.matrix, place) {
                     (m, inputs) = (place, keys)

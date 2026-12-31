@@ -26,6 +26,8 @@ pub(super) struct Net {
     layers: Vec<Layer>,
     last: (Vec<f32>, f32),
     use_avx2: bool,
+    /// Answers in place of the layers above.
+    lite: Option<Lite>,
 }
 /// Inputs that are on, with their values.
 type On = Vec<(u32, f32)>;
@@ -77,7 +79,12 @@ impl Net {
             layers,
             last,
             use_avx2,
+            lite: None,
         }
+    }
+    /// A small network that was taught the words of the shipped one (`research/cheap_trials/teach.py`).
+    pub fn lite(bytes: &[u8]) -> Self {
+        Self { layers: vec![], last: (vec![], 0.), use_avx2: false, lite: Some(Lite::new(bytes)) }
     }
 
     /// Rows to add to the cost of each board. `bag` holds the pieces not seen yet.
@@ -88,6 +95,9 @@ impl Net {
         bag: u8,
         mut told: impl FnMut(usize, f32),
     ) {
+        if let Some(lite) = &self.lite {
+            return lite.values(boards, bag, told);
+        }
         let Room { on, x, y } = room;
         let n = boards.len();
         on.resize_with(on.len().max(n), Vec::new);
@@ -155,6 +165,81 @@ impl Net {
                         .map(|&(i, x)| x * self.last.0[i as usize])
                         .sum::<f32>(),
             )
+        }
+    }
+}
+
+const H1: usize = 128;
+const H2: usize = 32;
+/// The same 118 bits, 128 numbers between 0 and 1, 32 positive ones and the value.
+struct Lite {
+    first: Vec<[f32; H1]>,
+    second: Vec<[f32; H2]>,
+    b: ([f32; H1], [f32; H2], f32),
+    last: [f32; H2],
+    fast: bool,
+}
+impl Lite {
+    fn new(bytes: &[u8]) -> Self {
+        let words: Vec<u32> = bytes.chunks_exact(4).map(|b| u32::from_le_bytes(b.try_into().unwrap())).collect();
+        assert_eq!(words[..2], [H1 as u32, H2 as u32]);
+        let v: Vec<f32> = words[2..].iter().map(|&x| f32::from_bits(x)).collect();
+        let (w1, v) = v.split_at(BITS * H1);
+        let (b1, v) = v.split_at(H1);
+        let (w2, v) = v.split_at(H1 * H2);
+        let (b2, v) = v.split_at(H2);
+        assert_eq!(v.len(), H2 + 1);
+        #[cfg(target_arch = "x86_64")]
+        let fast = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
+        #[cfg(not(target_arch = "x86_64"))]
+        let fast = false;
+        Self {
+            first: w1.chunks_exact(H1).map(|x| x.try_into().unwrap()).collect(),
+            second: w2.chunks_exact(H2).map(|x| x.try_into().unwrap()).collect(),
+            b: (b1.try_into().unwrap(), b2.try_into().unwrap(), v[H2]),
+            last: v[..H2].try_into().unwrap(),
+            fast,
+        }
+    }
+    fn values(&self, boards: &[Board], bag: u8, told: impl FnMut(usize, f32)) {
+        #[cfg(target_arch = "x86_64")]
+        if self.fast {
+            // SAFETY: looked up in `new`.
+            return unsafe { self.wide(boards, bag, told) };
+        }
+        self.plain::<false>(boards, bag, told)
+    }
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx2,fma")]
+    unsafe fn wide(&self, boards: &[Board], bag: u8, told: impl FnMut(usize, f32)) {
+        self.plain::<true>(boards, bag, told)
+    }
+    #[inline(always)]
+    fn plain<const FUSED: bool>(&self, boards: &[Board], bag: u8, mut told: impl FnMut(usize, f32)) {
+        let mut base = self.b.0;
+        let add = |x: &mut [f32; H1], i: usize| x.iter_mut().zip(&self.first[i]).for_each(|(x, w)| *x += w);
+        (0..7).filter(|p| bag >> p & 1 != 0).for_each(|p| add(&mut base, 111 + p));
+        for (k, &(cap, hand, holes)) in boards.iter().enumerate() {
+            let mut x = base;
+            let mut bits = cap & ((1 << 60) - 1);
+            while bits != 0 {
+                add(&mut x, bits.trailing_zeros() as usize);
+                bits &= bits - 1
+            }
+            for i in 0..4 {
+                add(&mut x, 60 + 11 * i + holes.get(i).filter(|&&h| h != 0).map_or(10, |h| h.trailing_zeros() as usize))
+            }
+            add(&mut x, 104 + hand as usize);
+            let mut y = self.b.1;
+            for (x, w) in x.iter().zip(&self.second) {
+                let x = x.max(0.).min(1.);
+                if x > 0. {
+                    for (y, w) in y.iter_mut().zip(w) {
+                        *y = if FUSED { x.mul_add(*w, *y) } else { *y + x * w }
+                    }
+                }
+            }
+            told(k, self.b.2 + y.iter().zip(&self.last).map(|(y, w)| y.max(0.) * w).sum::<f32>())
         }
     }
 }

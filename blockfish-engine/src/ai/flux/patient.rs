@@ -12,10 +12,13 @@ use crate::{ai::fast::idx_to_color, decision::Observation};
 use std::{
     sync::{
         atomic::{AtomicU64, AtomicUsize, Ordering::Relaxed},
-        Arc,
+        Arc, Mutex,
     },
     time::{Duration, Instant},
 };
+
+/// The same for the average game.
+pub mod steady;
 
 /// Rows an average lock digs.
 const PACE: f32 = 0.535;
@@ -202,19 +205,24 @@ struct Eye {
     geom: Search,
     leaf: Arc<Leaf>,
     net: Arc<Net>,
+    /// The one that reads the luck. A bad one costs noise, never a bias.
+    quick: Arc<Net>,
     room: Room,
     layer: Vec<Pos>,
     next: Vec<Pos>,
     /// Boards where the search stops, and after how many locks.
     ends: Vec<(Pos, u8)>,
     table: Vec<u64>,
+    /// Beam of `look`, and boards per parent for the network in `replies`.
+    narrow: usize,
+    top: usize,
 }
 impl Eye {
     fn new(leaf: &Arc<Leaf>, net: &Arc<Net>) -> Self {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
         let (leaf, net) = (leaf.clone(), net.clone());
-        Self { geom, leaf, net, room: Default::default(), layer: vec![], next: vec![], ends: vec![], table: vec![0; 4096] }
+        Self { geom, leaf, quick: net.clone(), net, room: Default::default(), layer: vec![], next: vec![], ends: vec![], table: vec![0; 4096], narrow: 8, top: 6 }
     }
     /// Without the network, which is too slow for every board.
     fn value(&self, cap: u64, hand: u8, bag: u8, holes: &[u64]) -> f32 {
@@ -262,7 +270,7 @@ impl Eye {
                     top[k] = (v, y.cap, y.hand, dd, i)
                 }
             });
-            some.extend(top.iter().filter(|x| x.0 < f32::MAX))
+            some.extend(top[..self.top].iter().filter(|x| x.0 < f32::MAX))
         }
         let boards: Vec<Board> = some.iter().map(|x| (x.1, x.2, &holes[x.3..])).collect();
         let mut best = vec![f32::MAX; ends.len()];
@@ -398,11 +406,14 @@ impl Eye {
     /// Best cost for every piece of `bag` that may follow `q`, by a narrow look, and their mean.
     fn look(&mut self, race: &Race, bag: u8, holes: &[u64]) -> ([f32; 7], f32) {
         let q = &race.q[..6];
-        self.beam(race.cap, q, bag, holes, PACE, 8, None);
+        self.beam(race.cap, q, bag, holes, PACE, self.narrow, None);
         let layer = std::mem::take(&mut self.layer);
         let mut best = [LOST; 7];
         for p in pieces(bag) {
-            for v in self.replies(&layer, p, after(bag, p), holes) {
+            std::mem::swap(&mut self.net, &mut self.quick);
+            let told = self.replies(&layer, p, after(bag, p), holes);
+            std::mem::swap(&mut self.net, &mut self.quick);
+            for v in told {
                 best[p as usize] = best[p as usize].min(v + PACE * q.len() as f32)
             }
         }
@@ -411,30 +422,91 @@ impl Eye {
     }
     /// Rows won by luck in the reveal that made `race`, which showed `known` holes before it: what the last piece was worth more than
     /// the usual one, and the new garbage more than other garbage. Zero on average, however wrong the prices are.
-    fn luck(&mut self, race: &Race, known: usize, dice: &mut u64) -> f64 {
+    fn luck(&mut self, race: &Race, known: usize, dice: &mut u64, memo: &Memo) -> f64 {
         let last = race.q[6];
         let bag = if race.bag == 127 { 0 } else { race.bag } | 1 << last;
-        let (each, mean) = self.look(race, bag, &race.holes);
+        let mut look = |holes: &[u64]| {
+            let seen = Seen::new(race.cap, &race.q[..6], bag, holes);
+            let known = memo.lock().unwrap().look.get(&seen).copied();
+            known.unwrap_or_else(|| {
+                let x = self.look(race, bag, holes);
+                memo.lock().unwrap().look.insert(seen, x);
+                x
+            })
+        };
+        let (each, mean) = look(&race.holes);
         let mut won = (mean - each[last as usize]) as f64;
         if race.holes.len() > known {
             let mut other = race.clone();
             other.holes.truncate(known);
             other.hole_dice = (roll(dice, 1 << 31) as u64) << 32 | roll(dice, 1 << 31) as u64;
             other.garbage(race.holes.len());
-            won += (self.look(race, bag, &other.holes).1 - mean) as f64
+            won += (look(&other.holes).1 - mean) as f64
         }
         won
     }
 }
 
+/// Everything a search reads of a board: ordinary rows, queue, unseen bag and visible holes.
+#[derive(PartialEq, Eq, Hash, Clone, Copy)]
+struct Seen {
+    cap: u64,
+    /// Three bits a piece, the bag above them.
+    q: u32,
+    /// Four bits a hole, bottom first, 15 where there is none.
+    holes: u64,
+}
+impl Seen {
+    fn new(cap: u64, q: &[u8], bag: u8, holes: &[u64]) -> Self {
+        let q = q.iter().fold(1, |x, &p| x << 3 | p as u32);
+        let holes = holes.iter().fold(1, |x, h| x << 4 | h.trailing_zeros() as u64);
+        Self { cap, q: q << 7 | bag as u32, holes }
+    }
+}
+/// Answers already worked out during a decision. Futures meet the same boards again and again, and an answer depends on what is seen only.
+#[derive(Default)]
+struct Notes {
+    look: std::collections::HashMap<Seen, ([f32; 7], f32)>,
+    plan: std::collections::HashMap<Seen, Option<f32>>,
+    first: std::collections::HashMap<Seen, Option<Move>>,
+}
+type Memo = Mutex<Notes>;
+
 /// What one thread needs to play futures on.
 struct Seat {
     hand: Pilot,
     eye: Eye,
+    form: Form,
 }
+/// How a future is played out: locks after the first one, the follower's beams before and after the reveal, its futures, locks looked ahead
+/// and final boards for the network, the beam that reads the luck, final boards per parent for the network, and the beam that prices the end.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Form {
+    pub locks: usize,
+    pub beams: (usize, usize),
+    pub worlds: usize,
+    pub ahead: usize,
+    pub last: usize,
+    pub luck: usize,
+    pub top: usize,
+    pub end: (usize, usize),
+    /// Where the small network answers: 1 for the luck, 2 for the follower, 4 for the price of the end.
+    pub lite: u8,
+}
+/// The one of studies #212 and #285.
+pub const USUAL: Form = Form { locks: LOCKS, beams: (128, 44), worlds: 12, ahead: 10, last: 64, luck: 8, top: 6, end: (64, 16), lite: 0 };
 impl Seat {
+    fn new(leaf: &Arc<Leaf>, net: &Arc<Net>, lite: &Arc<Net>, form: Form) -> Self {
+        let which = |bit: u8| if form.lite & bit != 0 { lite } else { net };
+        let mut hand = Pilot::follower(leaf, which(2), form.beams);
+        hand.shrink((form.worlds, form.ahead, form.last));
+        let mut eye = Eye::new(leaf, which(4));
+        eye.quick = which(1).clone();
+        (eye.narrow, eye.top) = (form.luck, form.top.clamp(1, 6));
+        Self { hand, eye, form }
+    }
     /// Rows paid for the first lock `x` in the future `s`, with the luck of the reveals taken off and left in.
-    fn play(&mut self, race: &Race, x: &Lock, s: u64) -> [f64; 2] {
+    fn play(&mut self, race: &Race, x: &Lock, s: u64, memo: &Memo) -> [f64; 2] {
         let mut sim = Race { dice: s, hole_dice: !s, ..race.clone() };
         // The numbers that #285 dealt another opening with are passed over, so that it plays exactly like the player measured there.
         let mut dice = s ^ 0x5851f42d4c957f2d;
@@ -444,17 +516,24 @@ impl Seat {
         deal.draw();
         dice = deal.dice;
         let (mut x, mut paid) = (*x, [0.; 2]);
-        for i in 0..=LOCKS {
+        for i in 0..=self.form.locks {
             let known = sim.holes.len() - x.dig as usize;
             sim.lock(&x);
             let own = PACE as f64 - x.dig as u8 as f64;
-            let luck = self.eye.luck(&sim, known, &mut dice);
+            let luck = self.eye.luck(&sim, known, &mut dice, memo);
             paid = [paid[0] + own + luck, paid[1] + own];
-            if i == LOCKS {
-                let v = self.eye.plan(&sim, PACE, 64, 16).unwrap_or(LOST) as f64;
+            if i == self.form.locks {
+                let seen = Seen::new(sim.cap, &sim.q, sim.bag, &sim.holes);
+                let known = memo.lock().unwrap().plan.get(&seen).copied();
+                let v = known.unwrap_or_else(|| {
+                    let v = self.eye.plan(&sim, PACE, self.form.end.0, self.form.end.1);
+                    memo.lock().unwrap().plan.insert(seen, v);
+                    v
+                });
+                let v = v.unwrap_or(LOST) as f64;
                 return paid.map(|p| p + v);
             }
-            let first = if sim.cap >> 60 != 0 { None } else { self.first(&sim) };
+            let first = if sim.cap >> 60 != 0 { None } else { self.first(&sim, memo) };
             match first {
                 Some(mv) => x = sim.result(&self.eye.geom, mv),
                 None => break,
@@ -462,14 +541,20 @@ impl Seat {
         }
         paid.map(|p| p + LOST as f64)
     }
-    fn first(&mut self, sim: &Race) -> Option<Move> {
+    fn first(&mut self, sim: &Race, memo: &Memo) -> Option<Move> {
+        let seen = Seen::new(sim.cap, &sim.q, sim.bag, &sim.holes);
+        if let Some(&x) = memo.lock().unwrap().first.get(&seen) {
+            return x;
+        }
         let o = sim.observe();
         let ctx = GameContext {
             garbage_rows: Some(o.garbage_rows),
             remaining_garbage: Some(o.remaining),
             next_bag_mask: Some(o.bag_mask().unwrap()),
         };
-        self.hand.first(&o.snapshot().unwrap(), ctx, o.locked as usize)
+        let x = self.hand.first(&o.snapshot().unwrap(), ctx, o.locked as usize);
+        memo.lock().unwrap().first.insert(seen, x);
+        x
     }
 }
 
@@ -495,22 +580,25 @@ impl Patient {
     /// None for a player without the learned scores. `target` is the count that would be a success.
     pub fn new(player: &Pilot, line: u16, target: u16, threads: usize, limit: Duration) -> Option<Self> {
         let (leaf, net) = player.learned()?;
-        let seat = || Seat { hand: Pilot::follower(leaf, net, (128, 44)), eye: Eye::new(leaf, net) };
+        let seat = || Seat::new(leaf, net, net, USUAL);
         let prior = if target <= 160 { &FAR } else { &NEAR };
         Some(Self { seats: (0..threads.max(1)).map(|_| seat()).collect(), prior, line: line as f64, limit })
+    }
+    /// Whether the game is expected to end within the line, so that `other` is worth its time.
+    pub fn near(&mut self, o: &Observation) -> bool {
+        o.remaining >= UNTIL && Race::read(o).map_or(false, |race| {
+            let cost = self.seats[0].eye.plan(&race, 0.525, 32, 32).unwrap_or(LOST) as f64;
+            o.locked as f64 + MORE[0] + MORE[1] * o.remaining as f64 + MORE[2] * cost <= self.line
+        })
     }
     /// A better first lock than the player's own, whose `ranked` locks these are.
     pub fn other(&mut self, o: &Observation, ranked: &[(Move, f64)]) -> Option<Move> {
         let start = Instant::now();
-        if o.remaining < UNTIL {
+        if !self.near(o) {
             return None;
         }
         let race = Race::read(o)?;
         let eye = &mut self.seats[0].eye;
-        let cost = eye.plan(&race, 0.525, 32, 32).unwrap_or(LOST) as f64;
-        if o.locked as f64 + MORE[0] + MORE[1] * o.remaining as f64 + MORE[2] * cost > self.line {
-            return None;
-        }
         let best = ranked.first()?.1;
         let mut tried: Vec<(Lock, f64)> = vec![];
         for &(m, v) in ranked.iter().take_while(|x| x.1 <= best + 1.) {
@@ -534,6 +622,7 @@ impl Patient {
     fn choose(&mut self, race: &Race, tried: &[(Lock, f64)], salt: u64, start: Instant) -> usize {
         let (k, (tilt, prior)) = (tried.len(), self.prior);
         let p = |i: usize| &prior[(tried[i].1 >= 0.1) as usize + (tried[i].1 >= 0.4) as usize];
+        let memo = Memo::default();
         let mut cost: Vec<Vec<[f64; 2]>> = vec![vec![]; k];
         let mut mean: Vec<f64> = (0..k).map(|i| if i == 0 { 0. } else { p(i)[0] * tried[i].1 + p(i)[1] }).collect();
         let mut noise: Vec<[f64; 3]> = (0..k).map(|i| [p(i)[11], p(i)[12], p(i)[13]]).collect();
@@ -561,7 +650,7 @@ impl Patient {
             }
             let n = cost[i].len();
             let jobs: Vec<(usize, usize)> = (cost[0].len()..(n + STEP).max(cost[0].len())).map(|f| (0, f)).chain((n..n + STEP).map(|f| (i, f))).collect();
-            for (&(j, _), v) in jobs.iter().zip(self.play(race, tried, &jobs, salt)) {
+            for (&(j, _), v) in jobs.iter().zip(play(&mut self.seats, race, tried, &jobs, salt, &memo)) {
                 cost[j].push(v)
             }
             plays += fresh;
@@ -589,29 +678,29 @@ impl Patient {
         }
         (0..k).min_by(|&a, &b| mean[a].total_cmp(&mean[b])).unwrap()
     }
-    /// Plays the given futures of the given locks, each thread one at a time. The numbers do not depend on the threads.
-    fn play(&mut self, race: &Race, tried: &[(Lock, f64)], jobs: &[(usize, usize)], salt: u64) -> Vec<[f64; 2]> {
-        let next = AtomicUsize::new(0);
-        let out: Vec<[AtomicU64; 2]> = jobs.iter().map(|_| Default::default()).collect();
-        let run = &|seat: &mut Seat| {
-            loop {
-                let j = next.fetch_add(1, Relaxed);
-                let Some(&(i, f)) = jobs.get(j) else { break };
-                let s = !(salt ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
-                for (o, c) in out[j].iter().zip(seat.play(race, &tried[i].0, s)) {
-                    o.store(c.to_bits(), Relaxed)
-                }
+}
+/// Plays the given futures of the given locks, each thread one at a time. The numbers do not depend on the threads.
+fn play(seats: &mut [Seat], race: &Race, tried: &[(Lock, f64)], jobs: &[(usize, usize)], salt: u64, memo: &Memo) -> Vec<[f64; 2]> {
+    let next = AtomicUsize::new(0);
+    let out: Vec<[AtomicU64; 2]> = jobs.iter().map(|_| Default::default()).collect();
+    let run = &|seat: &mut Seat| {
+        loop {
+            let j = next.fetch_add(1, Relaxed);
+            let Some(&(i, f)) = jobs.get(j) else { break };
+            let s = !(salt ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
+            for (o, c) in out[j].iter().zip(seat.play(race, &tried[i].0, s, memo)) {
+                o.store(c.to_bits(), Relaxed)
             }
-        };
-        let (first, rest) = self.seats.split_first_mut().unwrap();
-        std::thread::scope(|s| {
-            for seat in rest {
-                s.spawn(move || run(seat));
-            }
-            run(first)
-        });
-        out.into_iter().map(|x| x.map(|c| f64::from_bits(c.into_inner()))).collect()
-    }
+        }
+    };
+    let (first, rest) = seats.split_first_mut().unwrap();
+    std::thread::scope(|s| {
+        for seat in rest {
+            s.spawn(move || run(seat));
+        }
+        run(first)
+    });
+    out.into_iter().map(|x| x.map(|c| f64::from_bits(c.into_inner()))).collect()
 }
 
 #[cfg(test)]
@@ -668,7 +757,7 @@ mod tests {
             p.seats[0].eye.each(&x, race.q[1], race.holes[0], |x| tried.push((x, 0.)));
             assert!(tried.len() > 2 && !tried[0].0.same(&tried[1].0));
             let jobs = [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)];
-            p.play(&race, &tried, &jobs, 5).into_iter().flatten().map(f64::to_bits).collect::<Vec<_>>()
+            play(&mut p.seats, &race, &tried, &jobs, 5, &Memo::default()).into_iter().flatten().map(f64::to_bits).collect::<Vec<_>>()
         };
         let one = prices(1);
         assert_eq!(one, prices(3));

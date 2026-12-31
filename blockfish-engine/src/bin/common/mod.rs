@@ -16,6 +16,8 @@ pub struct Options {
     pub trial_wide: bool,
     /// Think longer while the count expected in the end is at most the first number, for about so many milliseconds a lock.
     pub patience: Option<(u16, u64)>,
+    /// Try the best locks out in cheap futures (#411), starting no more of them after so many milliseconds, 0 for no clock. With `patience` only until that takes over.
+    pub steady: Option<u64>,
     /// Leave games unlikely to make the bound's target, given locks a second and the least seconds from one start to the next.
     pub leave: Option<(f64, f64)>,
     pub bound: Option<Bound>,
@@ -36,6 +38,7 @@ impl Default for Options {
             trial: false,
             trial_wide: false,
             patience: None,
+            steady: None,
             leave: None,
             bound: None,
             seed: None,
@@ -65,6 +68,10 @@ pub fn engine(opt: &Options) -> std::io::Result<Engine> {
     if let Some((line, ms)) = opt.patience {
         let target = opt.bound.map_or(165, |b| b.target);
         engine.patience(line, target, opt.threads, std::time::Duration::from_millis(ms))
+    }
+    #[cfg(feature = "convert-study")]
+    if let Some(ms) = opt.steady {
+        engine.steady(blockfish::decision::SteadySpend { ms, threads: opt.threads, ..blockfish::decision::SteadySpend::CHEAP })
     }
     #[cfg(feature = "convert-study")]
     if let (Some((pps, every)), Some(bound)) = (opt.leave, opt.bound) {
@@ -103,6 +110,9 @@ impl Options {
                     if opt.patience.is_none() {
                         return Err("patience takes PIECES:MILLISECONDS");
                     }
+                }
+                "--steady" => {
+                    opt.steady = Some(args.next().and_then(|x| x.parse().ok()).filter(|x| *x <= 10000).ok_or("steady takes milliseconds")?)
                 }
                 "--leave" => {
                     opt.leave = args
@@ -156,7 +166,7 @@ impl Options {
                     } else {
                         ""
                     };
-                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--even] [--leaf] [--trial | --trial-wide | --patience PIECES:MILLISECONDS] [--leave PPS:SECONDS]", usage, extra);
+                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--even] [--leaf] [--trial | --trial-wide | --patience PIECES:MILLISECONDS] [--steady MILLISECONDS] [--leave PPS:SECONDS]", usage, extra);
                     std::process::exit(0);
                 }
                 _ => return Err("unknown option, see --help"),
@@ -164,6 +174,9 @@ impl Options {
         }
         if opt.patience.is_some() && !(cfg!(feature = "convert-study") && opt.leaf && opt.strategy == "wide_v2".parse()?) {
             return Err("patience is for wide_v2 with --leaf");
+        }
+        if opt.steady.is_some() && !(cfg!(feature = "convert-study") && opt.leaf && opt.strategy == "wide_v2".parse()? && !opt.trial && !opt.trial_wide) {
+            return Err("steady is for wide_v2 with --leaf and goes without trial");
         }
         if opt.leave.is_some() {
             if !(cfg!(feature = "convert-study") && opt.leaf && opt.strategy == "wide_v2".parse()?) {

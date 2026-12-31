@@ -363,6 +363,8 @@ pub struct Pilot {
     even: bool,
     /// Beams before and after the reveal while more than twelve rows remain, in place of the usual ones.
     narrow: Option<(usize, usize)>,
+    /// Then also: futures, locks looked ahead and final boards for the network.
+    small: (usize, usize, usize),
     /// First locks of the last decision, best first, and how many rows each of them loses against the best plan
     /// of the imagined futures, up to a constant.
     ranked: Vec<(Move, f64)>,
@@ -410,6 +412,7 @@ impl Pilot {
             times: 1,
             even: false,
             narrow: None,
+            small: (12, 10, FINAL),
             ranked: vec![],
         }
     }
@@ -421,6 +424,10 @@ impl Pilot {
         pilot.flux.net = Some(net.clone());
         pilot.narrow = Some(narrow);
         pilot
+    }
+    #[cfg(feature = "convert-study")]
+    pub(super) fn shrink(&mut self, small: (usize, usize, usize)) {
+        self.small = small
     }
     /// The learned scores, if this player has them.
     #[cfg(feature = "convert-study")]
@@ -631,7 +638,8 @@ impl Pilot {
         }
         worlds *= self.times;
         if let (Some(narrow), true) = (self.narrow, rem > 12) {
-            (w, width) = narrow
+            (w, width) = narrow;
+            (worlds, horizon) = (self.small.0, self.small.1)
         }
         let target = left <= horizon && rem <= left;
         if target {
@@ -822,6 +830,7 @@ impl Pilot {
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
             let use_funnel = self.funnel && rem > 12;
+            let last = if self.narrow.is_some() && rem > 12 { self.small.2 } else { FINAL };
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
@@ -878,7 +887,7 @@ impl Pilot {
                 }
                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
-                    layer.truncate(if use_funnel { 24 } else { FINAL });
+                    layer.truncate(if use_funnel { 24 } else { last });
                     let r0 = layer[0].roots;
                     let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {
