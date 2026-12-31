@@ -1,0 +1,3 @@
+no drift: drift 0.0000 a lock; a game makes it 1 in 18687, 75% of the hits kept; of 9413 still going after lock 20: 2815, 60: 705, 100: 218, 150: 27; hits expected in all with 184 games at 6 a minute and 809 played to the proof: 0.57, none 56%
+1 in 6,100: drift 0.0095 a lock; a game makes it 1 in 8080, 75% of the hits kept; of 9413 still going after lock 20: 2815, 60: 705, 100: 228, 150: 40; hits expected in all with 184 games at 6 a minute and 809 played to the proof: 1.32, none 27%
+1.39e-4: drift 0.0076 a lock; a game makes it 1 in 9533, 75% of the hits kept; of 9413 still going after lock 20: 2815, 60: 705, 100: 226, 150: 37; hits expected in all with 184 games at 6 a minute and 809 played to the proof: 1.12, none 33%
