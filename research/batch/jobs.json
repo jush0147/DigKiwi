@@ -1,86 +1,86 @@
 [
  {
-  "name": "trial-exam-0",
-  "commit": "92ac5322ca2fc595c9e9a9136a9b99a3fb25e426",
-  "build": "cargo build --release --locked -p blockfish --features convert-study --example trial_exam",
-  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==0\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
+  "name": "even-lucky-0",
+  "commit": "2b7e4291ae92ad981d33fefcb1172f8c63b7cb28",
+  "build": "git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 140830335307373:348 167064129185036:512 270563521582974:512 32092579666866:784; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > \"$OUT/boards.tsv.gz\"; date; grep \";\" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\""
  },
  {
-  "name": "trial-exam-1",
-  "commit": "92ac5322ca2fc595c9e9a9136a9b99a3fb25e426",
-  "build": "cargo build --release --locked -p blockfish --features convert-study --example trial_exam",
-  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==1\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
+  "name": "even-lucky-1",
+  "commit": "2b7e4291ae92ad981d33fefcb1172f8c63b7cb28",
+  "build": "git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 266835962390634:356 120647933681161:512 203685316234607:516 213920137201847:764; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > \"$OUT/boards.tsv.gz\"; date; grep \";\" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\""
  },
  {
-  "name": "trial-exam-2",
-  "commit": "92ac5322ca2fc595c9e9a9136a9b99a3fb25e426",
-  "build": "cargo build --release --locked -p blockfish --features convert-study --example trial_exam",
-  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==2\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
+  "name": "even-lucky-2",
+  "commit": "2b7e4291ae92ad981d33fefcb1172f8c63b7cb28",
+  "build": "git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 217422301579644:368 93427639079825:508 217249179814469:516 33875924676710:736; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > \"$OUT/boards.tsv.gz\"; date; grep \";\" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\""
  },
  {
-  "name": "trial-exam-3",
-  "commit": "92ac5322ca2fc595c9e9a9136a9b99a3fb25e426",
-  "build": "cargo build --release --locked -p blockfish --features convert-study --example trial_exam",
-  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==3\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
+  "name": "even-lucky-3",
+  "commit": "2b7e4291ae92ad981d33fefcb1172f8c63b7cb28",
+  "build": "git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 161487373109067:380 133426266520846:504 252407748024235:516 267626712210296:720; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > \"$OUT/boards.tsv.gz\"; date; grep \";\" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\""
  },
  {
-  "name": "trial-exam-4",
-  "commit": "92ac5322ca2fc595c9e9a9136a9b99a3fb25e426",
-  "build": "cargo build --release --locked -p blockfish --features convert-study --example trial_exam",
-  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==4\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
+  "name": "even-lucky-4",
+  "commit": "2b7e4291ae92ad981d33fefcb1172f8c63b7cb28",
+  "build": "git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 71916297009587:388 102211127674168:504 260590109622055:516 139079545055060:720; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > \"$OUT/boards.tsv.gz\"; date; grep \";\" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\""
  },
  {
-  "name": "trial-exam-5",
-  "commit": "92ac5322ca2fc595c9e9a9136a9b99a3fb25e426",
-  "build": "cargo build --release --locked -p blockfish --features convert-study --example trial_exam",
-  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==5\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
+  "name": "even-lucky-5",
+  "commit": "2b7e4291ae92ad981d33fefcb1172f8c63b7cb28",
+  "build": "git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 69810274306475:392 24540235048633:500 131299869346257:524 271968286694883:684; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > \"$OUT/boards.tsv.gz\"; date; grep \";\" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\""
  },
  {
-  "name": "trial-exam-6",
-  "commit": "92ac5322ca2fc595c9e9a9136a9b99a3fb25e426",
-  "build": "cargo build --release --locked -p blockfish --features convert-study --example trial_exam",
-  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==6\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
+  "name": "even-lucky-6",
+  "commit": "2b7e4291ae92ad981d33fefcb1172f8c63b7cb28",
+  "build": "git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 21410730533986:396 158187537707664:500 30147904093654:524 93942191593558:644; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > \"$OUT/boards.tsv.gz\"; date; grep \";\" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\""
  },
  {
-  "name": "trial-exam-7",
-  "commit": "92ac5322ca2fc595c9e9a9136a9b99a3fb25e426",
-  "build": "cargo build --release --locked -p blockfish --features convert-study --example trial_exam",
-  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==7\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
+  "name": "even-lucky-7",
+  "commit": "2b7e4291ae92ad981d33fefcb1172f8c63b7cb28",
+  "build": "git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 122022191541779:412 112034291015427:500 124632631224268:536 227323789435833:620; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > \"$OUT/boards.tsv.gz\"; date; grep \";\" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\""
  },
  {
-  "name": "trial-exam-8",
-  "commit": "92ac5322ca2fc595c9e9a9136a9b99a3fb25e426",
-  "build": "cargo build --release --locked -p blockfish --features convert-study --example trial_exam",
-  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==8\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
+  "name": "even-lucky-8",
+  "commit": "2b7e4291ae92ad981d33fefcb1172f8c63b7cb28",
+  "build": "git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 73503838061447:416 57261957230482:492 180025932759876:540 89971120402738:588; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > \"$OUT/boards.tsv.gz\"; date; grep \";\" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\""
  },
  {
-  "name": "trial-exam-9",
-  "commit": "92ac5322ca2fc595c9e9a9136a9b99a3fb25e426",
-  "build": "cargo build --release --locked -p blockfish --features convert-study --example trial_exam",
-  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==9\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
+  "name": "even-lucky-9",
+  "commit": "2b7e4291ae92ad981d33fefcb1172f8c63b7cb28",
+  "build": "git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 228427098184568:420 241266123380895:492 25788264319907:540 279003731131794:584; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > \"$OUT/boards.tsv.gz\"; date; grep \";\" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\""
  },
  {
-  "name": "trial-exam-10",
-  "commit": "92ac5322ca2fc595c9e9a9136a9b99a3fb25e426",
-  "build": "cargo build --release --locked -p blockfish --features convert-study --example trial_exam",
-  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==10\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
+  "name": "even-lucky-10",
+  "commit": "2b7e4291ae92ad981d33fefcb1172f8c63b7cb28",
+  "build": "git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 144202873973094:444 250353537774364:484 269385858329228:544 96113824849785:568; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > \"$OUT/boards.tsv.gz\"; date; grep \";\" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\""
  },
  {
-  "name": "trial-exam-11",
-  "commit": "92ac5322ca2fc595c9e9a9136a9b99a3fb25e426",
-  "build": "cargo build --release --locked -p blockfish --features convert-study --example trial_exam",
-  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==11\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
+  "name": "even-lucky-11",
+  "commit": "2b7e4291ae92ad981d33fefcb1172f8c63b7cb28",
+  "build": "git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 139344742642935:448 218660235998144:484 118581029153454:552 168099332723495:568; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > \"$OUT/boards.tsv.gz\"; date; grep \";\" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\""
  },
  {
-  "name": "trial-exam-12",
-  "commit": "92ac5322ca2fc595c9e9a9136a9b99a3fb25e426",
-  "build": "cargo build --release --locked -p blockfish --features convert-study --example trial_exam",
-  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==12\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
+  "name": "even-lucky-12",
+  "commit": "2b7e4291ae92ad981d33fefcb1172f8c63b7cb28",
+  "build": "git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 104904178851411:460 213415596046502:484 129988001017505:552 152491361797394:564; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > \"$OUT/boards.tsv.gz\"; date; grep \";\" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\""
  },
  {
-  "name": "trial-exam-13",
-  "commit": "92ac5322ca2fc595c9e9a9136a9b99a3fb25e426",
-  "build": "cargo build --release --locked -p blockfish --features convert-study --example trial_exam",
-  "run": "zcat research/even/exam/boards.tsv.gz | awk \"NR%14==13\" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\"; python3 research/even/exam.py /tmp/all || true"
+  "name": "even-lucky-13",
+  "commit": "2b7e4291ae92ad981d33fefcb1172f8c63b7cb28",
+  "build": "git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam",
+  "run": "R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 183819475528897:460 78780649310766:472 222468535182378:556 107620777136736:560; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > \"$OUT/boards.tsv.gz\"; date; grep \";\" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > \"$OUT/picks.tsv.gz\""
  }
 ]
