@@ -9,7 +9,7 @@ V2 Wide Net draws 48 futures a lock and already deals the first unseen piece eve
 Test: 16,800 fresh seeds (sha256 of "even futures 1 i"), both ways on each, offline, `--strategy wide_v2`, one thread. All games kept.
 Prediction: 0.1 locks fewer over 100 holes (four times the futures give 0.63, #107, and the first piece is even already). Two-sided 95% interval by pairs. Better only if the interval is below zero; otherwise reported as no gain found.
 
-## Correction and second test: the player in use (2026-12-31T02:20Z, before any price was looked at)
+## Correction and second test: the player in use (2026-12-31T02:07Z, before any price was looked at)
 
 The first test runs `--strategy wide_v2`, which draws **12** futures and has no net. The text above calls it the player with 48, which is wrong. At the time of writing 12 of its 14 jobs are done and show about -0.2 locks; the two others still run. The player in use (V2 Wide 48 Net) draws 48, so its noise is smaller and the gain should be too.
 
