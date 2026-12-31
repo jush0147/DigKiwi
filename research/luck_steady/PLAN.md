@@ -19,3 +19,5 @@ Does it make 165 pieces likelier than Luck alone?
 * If the main reading passes: the same seeds played to the end with 36 copies, as a check that the gain does not vanish behind the line. Its error is about 0.17, so it can only catch a large failure.
 * Seen before this was written: one trial of the program with 4 copies (seed 12, `luck` 2.8e-4 at the line, near the 2.56e-4 of #285), nothing of `both`.
 * Not covered: the clock (100 ms in the console draft), the rule that leaves games early, goals other than 165.
+
+Sent 15:04Z: run 52987105718, jobs `luck-steady-line-0..27`, commit `8493c4e7a81e95acb4f88a06c66475b7fbedf0f2`. Two trials of the program came before: 4 copies (seeds 11 and 12, `luck` only) and 2 copies (seed 13: `luck` 2.0e-4, `both` 5.5e-4, the same with one thread and with two for `luck`). They say nothing about the answer and are not counted.
