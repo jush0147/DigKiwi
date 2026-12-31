@@ -41,3 +41,13 @@ Luck thinks only once a game is expected at 177 or fewer. Before that it plays l
 At most 40 trials a decision instead of 80, the same boards and four draws: 15.1 trials a board with a choice instead of 23.0, and +0.308% [+0.184, +0.431] at T = 1.35, +0.341% [+0.242, +0.441] at T = 0 (`results/good-games-cap40.txt`). About four fifths of the gain stays, so a clock that cuts trials on a slower computer should not cost much. The two were not compared directly.
 
 Time on four cloud cores, six games each (seeds 101 to 106), four threads, whole decision: V2 Wide 48 Net 65 ms a lock, longest 124; the cheap player without a clock 94, longest 381, 3.0% over 250; with no new round after 100 ms 87, longest 221. The i5-1135G7 is not measured.
+
+## Result of 2, whole games on fresh starts (2026-12-31T22:30Z, `results/whole-games.txt`)
+
+Run 52981867592, 20 jobs ([`steady-game-0..19`](https://github.com/jush0147/DigKiwi/tree/5e7728c0abe0eca148ec2a239e92e9cd1723d29f/research/batch/results)). **5,408 of the 5,600 registered seeds were played.** The other 192 were never begun: eleven jobs on slower machines reached the limit of 160 minutes, after which the program starts no new seed. It finishes the ones it has begun, and the order was fixed beforehand, so the outcome of a game had no part in it. No game topped out.
+
+**Confirmed: -0.466 locks a game [-0.586, -0.343]** with 0.7 of the luck off (predicted -0.50), 183.191 -> 182.791. As it was dealt -0.400 [-0.550, -0.246].
+
+* #411 had -0.742 +- 0.145 on 1,000 games, 1.8 standard errors more. Weighted by their errors the two give -0.51 +- 0.06.
+* Where it is saved, luck off: 100 to 60 rows left -0.153 [-0.229, -0.077], 60 to 20 -0.240 [-0.342, -0.136], last 20 -0.073 [-0.152, +0.007]. The first is new: #411 could not tell it from nothing.
+* Games of 175 or fewer 5.47% -> 5.70%, +0.22 points [-0.57, +1.02] (predicted 6.3%): not seen, not ruled out. 170 or fewer 26 -> 20 games. Not registered: 180 or fewer 1,578 -> 1,732 (+2.8 points +- 0.8), spread 4.81 -> 4.69 (change -0.13 [-0.25, -0.01]). It makes bad games rarer more than it makes great games commoner, which is what a player that thinks about the mean should do. For a record it is the joined player that counts (`research/luck_steady` on `research/opus/luck-steady`).
