@@ -16,11 +16,11 @@ index 230720dc..c655430b 100644
 +required-features = ["convert-study", "block-stacker"]
 diff --git a/blockfish-engine/examples/audit_even.rs b/blockfish-engine/examples/audit_even.rs
 new file mode 100644
-index 00000000..dfd99623
+index 00000000..63d48d83
 --- /dev/null
 +++ b/blockfish-engine/examples/audit_even.rs
-@@ -0,0 +1,53 @@
-+//! audit_even deal TIMES DRAWS EVEN | loss REF DRAWS | goal REF DRAWS (the last locks before a target)     < observations (JSON a line, first column a label, tab)
+@@ -0,0 +1,68 @@
++//! audit_even deal TIMES DRAWS EVEN | loss REF DRAWS | goal REF DRAWS (the last locks before a target) | gap 0 DRAWS (vote between two locks)     < observations (JSON a line, first column a label, tab)
 +use blockfish::{ai::kite::{DEALT, DRAW, WON}, decision::{Engine, Observation, Strategy}};
 +use std::{io::{BufRead, Write}, sync::atomic::Ordering::Relaxed};
 +fn main() {
@@ -61,6 +61,21 @@ index 00000000..dfd99623
 +            if goal { v.iter_mut().zip(&*WON.lock().unwrap()).for_each(|(x, w)| x.1 = -w) }
 +            v
 +        };
++        if a[0] == "gap" {
++            let two = pick(4, false, 1_000_003);
++            if two.len() < 2 || two[1].1 - two[0].1 > 0.6 { continue }
++            let mut line = format!("{row}\t{label}\t{:.5}", two[1].1 - two[0].1);
++            for even in [false, true] {
++                let v: Vec<_> = (0..n(2) as u64).map(|d| {
++                    let v = pick(4, even, d);
++                    let f = |k: u32| v.iter().find(|x| x.0 == k).map_or(f64::NAN, |x| x.1);
++                    format!("{:.5}", f(two[1].0) - f(two[0].0))
++                }).collect();
++                line += &format!("\t{}", v.join(","))
++            }
++            writeln!(out, "{line}").unwrap();
++            continue;
++        }
 +        let truth = pick(n(1), false, 1_000_003);
 +        if truth.len() < 2 || goal && !(-0.95..=-0.05).contains(&truth[0].1) { continue }
 +        let find = |k: u32| truth.iter().find(|x| x.0 == k).map_or(f64::NAN, |x| x.1 - truth[0].1);

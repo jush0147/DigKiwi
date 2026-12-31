@@ -1,0 +1,1 @@
+330 boards with a second lock within 600: noise of the gap 48.0 usual, 37.2 even; variance ratio 0.60 [0.56, 0.64]; mean gap 201.9 and 202.1, difference +0.12 [-1.25, +1.48]; board by board largest |z| 3.1
