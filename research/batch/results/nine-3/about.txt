@@ -1,0 +1,8 @@
+commit a7c42c9797d2b6a8469b48e94184310eb30f1213
+build g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict
+run cd research/ties; python3 strict/again.py long/games/e6.in 10 1 | grep -E "^[0-9]+\.0[0-3] " > /tmp/all.in; awk "NR%14==3" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; BOUND=100 EVEN=1 QUICK=1 timeout 9900 /tmp/strict long/shapes.txt 9 /tmp/part.in 32 100000 1 0 9999 20000000 > "$OUT/games.txt" || true; cat "$OUT/games.txt"
+seconds 5452
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      131%
