@@ -1,0 +1,4 @@
+v2        games 200 finished 200 mean 183.19 sd 4.85 best 168  minus v2 +0.00 [+0.00, +0.00]  better/same/worse 0/200/0
+deep-out  games 200 finished 200 mean 188.28 sd 5.33 best 170  minus v2 +5.09 [+4.19, +5.97]  better/same/worse 39/8/153
+deep      games 200 finished 200 mean 202.95 sd 6.87 best 186  minus v2 +19.77 [+18.70, +20.82]  better/same/worse 0/1/199
+low       games 200 finished 200 mean 203.40 sd 7.39 best 185  minus v2 +20.21 [+19.04, +21.38]  better/same/worse 0/1/199
