@@ -18,7 +18,7 @@ The exam of #212 (2,422 boards with a choice) and that of the games that go well
 
 So the idea looks right, and the more rows are revealed the more it is worth. As a rule (fill up first when it is at most so far behind) it would give about +0.05% to +0.11% of the pace on both, but it was thought of after a look at the first of the two, and its size chosen after both.
 
-## Test on fresh boards (registered 2026-12-31T10:15Z, before any of them)
+## Test on fresh boards (registered 2026-12-31T10:08Z, before any of them)
 
 56 fresh seeds (sha256 of "reveal first 1 i"), endless garbage. V2 Wide 48 Net walks. Wherever its best lock that clears nothing (F) is 0.1 rows ahead to 0.2 rows behind its best lock that clears a row (D), both are played on in the same 24 futures by V2 Wide with 12 futures and the net for eight more locks, seeing no more than a player. Boards that show nine rows already are taken one time in three: a control, since nothing can be revealed there. 100 minutes a seed. `blockfish-engine/examples/reveal.rs`, scored by `exam.py`; both written and tried on two dozen pairs before this.
 
