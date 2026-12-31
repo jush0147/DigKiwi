@@ -435,6 +435,8 @@ struct Pos {
     digs: u8,
     /// First locks that reach this board.
     roots: u128,
+    /// Study fresh: what the rule has taken on the way here.
+    tax: f32,
 }
 #[derive(Clone, Copy, Default)]
 struct Root {
@@ -563,12 +565,13 @@ impl Planner {
                             let placed = if dig { p.cap | (form.mask >> 10) << i } else { p.cap | form.mask << (i - 10) };
                             let a = sift(placed);
                             let dd = d + dig as usize;
-                            let v = self.value(net, a, hand, bag, &holes[dd..]) + self.zone.toll(a, hand, &holes[dd..]);
+                            let tax = p.tax + self.zone.toll(a, hand, &holes[dd..]);
+                            let v = self.value(net, a, hand, bag, &holes[dd..]) + tax;
                             let cost = v - dd as f32 + pace * depth as f32;
                             if cost >= bound {
                                 continue;
                             }
-                            let mut node = Pos { cap: a, cost, hand, digs: dd as u8, roots: p.roots };
+                            let mut node = Pos { cap: a, cost, hand, digs: dd as u8, roots: p.roots, tax };
                             if depth == 1 {
                                 if self.roots.len() == 128 {
                                     continue;
@@ -773,7 +776,7 @@ impl Planner {
                     spots &= spots - 1;
                     let dig = (i < 10) as usize;
                     let a = sift(if dig == 1 { x.cap | (form.mask >> 10) << i } else { x.cap | form.mask << (i - 10) });
-                    let v = self.value(net, a, hand, bag, &rest[dig..]) + self.zone.toll(a, hand, &rest[dig..]) - (d + dig) as f32;
+                    let v = self.value(net, a, hand, bag, &rest[dig..]) + x.tax + self.zone.toll(a, hand, &rest[dig..]) - (d + dig) as f32;
                     let mut i = keep;
                     while i > 0 && v < top[i - 1].0 {
                         if i < keep {
@@ -918,6 +921,8 @@ impl Race {
 
 pub struct Tally {
     pub locks: u64,
+    /// Study fresh: rows paid to the rule.
+    pub tax: f64,
     pub digs: u64,
     pub resets: u64,
 }
@@ -925,11 +930,12 @@ pub struct Tally {
 pub fn measure(net: &Net, seed: u64, locks: u64, width: usize, chance: usize, pace: f32) -> Tally {
     let mut race = Race::new(seed);
     let mut p = Planner::new(width, chance);
-    let mut t = Tally { locks, digs: 0, resets: 0 };
+    let mut t = Tally { locks, tax: 0., digs: 0, resets: 0 };
     for _ in 0..locks {
         match race.plan(&mut p, net, pace) {
             Some((_, r, _)) => {
                 t.digs += r.dig as u64;
+                t.tax += p.zone.toll(r.cap, r.hand, &race.holes[r.dig as usize..]) as f64;
                 race.lock(&r)
             }
             None => {
@@ -983,9 +989,10 @@ pub fn train(net: &Net, pace: &AtomicU32, seed: u64, locks: u64, width: usize, c
     const SPAN: usize = 12;
     let mut race = Race::new(seed);
     let mut p = Planner::new(width, chance);
-    let mut t = Tally { locks, digs: 0, resets: 0 };
+    let mut t = Tally { locks, tax: 0., digs: 0, resets: 0 };
     let mut trail: std::collections::VecDeque<(Vec<Leaf>, f32)> = Default::default();
     let mut before: Option<(f32, Vec<Leaf>, f32)> = None;
+    // With a tax, `dug` and the pace are what is left after it.
     // A player that knows nothing yet would learn that not digging is normal. FLOOR keeps the pace it is measured against up.
     let floor = std::env::var("FLOOR").map_or(0., |x| x.parse().unwrap());
     for _ in 0..locks {
@@ -1020,9 +1027,10 @@ pub fn train(net: &Net, pace: &AtomicU32, seed: u64, locks: u64, width: usize, c
         }
         match now {
             Some((cost, r, leaf)) => {
-                before = Some((cost, leaf, r.dig as u8 as f32));
+                let net_dig = r.dig as u8 as f32 - p.zone.toll(r.cap, r.hand, &race.holes[r.dig as usize..]);
+                before = Some((cost, leaf, net_dig));
                 t.digs += r.dig as u64;
-                add(pace, 2e-5 * (r.dig as u8 as f32 - get(pace)));
+                add(pace, 2e-5 * (net_dig - get(pace)));
                 race.lock(&r)
             }
             None => {
@@ -1311,7 +1319,7 @@ pub fn regret(net: &Net, seed: u64, x: &Plan2) -> (Vec<Trial>, Tally) {
     let mut p = Planner::new(x.width, x.width);
     let mut race = Race::new(seed);
     let mut out = vec![];
-    let mut t = Tally { locks: 0, digs: 0, resets: 0 };
+    let mut t = Tally { locks: 0, tax: 0., digs: 0, resets: 0 };
     let mut wait = 60;
     let mut board = 0;
     while board < x.boards {
@@ -1588,7 +1596,7 @@ pub fn price(net: &Net, seed: u64, x: &Plan2, own: bool, checks: [usize; 2]) -> 
     let mut q = Planner::new(x.width, x.width);
     let mut race = Race::new(seed);
     let mut out = vec![];
-    let mut t = Tally { locks: 0, digs: 0, resets: 0 };
+    let mut t = Tally { locks: 0, tax: 0., digs: 0, resets: 0 };
     let (mut wait, mut board) = (60, 0);
     let mut top = |race: &Race, geom: &Search, n: usize| -> Vec<Root> {
         if engine.decide(&race.observe(), None).is_err() {
@@ -1683,7 +1691,7 @@ pub fn autopsy(net: &Net, seed: u64, x: &Plan2, least: f64, variants: &mut [crat
     }
     let mut race = Race::new(seed);
     let mut out = vec![];
-    let mut t = Tally { locks: 0, digs: 0, resets: 0 };
+    let mut t = Tally { locks: 0, tax: 0., digs: 0, resets: 0 };
     let (mut wait, mut board) = (60, 0);
     while board < x.boards {
         let mut roots = top(&mut engine, &race, &crew[0].geom, x.candidates);

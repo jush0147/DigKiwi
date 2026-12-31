@@ -19,7 +19,7 @@ fn report(name: &str, ts: &[Tally], start: Instant) {
     let r: Vec<f64> = ts.iter().map(|t| t.digs as f64 / t.locks as f64).collect();
     let m = r.iter().sum::<f64>() / r.len() as f64;
     let se = (r.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (r.len() * (r.len() - 1)) as f64).sqrt();
-    println!("{} rows/lock {:.5} se {:.5} pieces/100 {:.2} se {:.2} resets {} secs {:.0}", name, m, se, 100. / m, 100. * se / m / m, ts.iter().map(|t| t.resets).sum::<u64>(), start.elapsed().as_secs_f64());
+    println!("{} rows/lock {:.5} se {:.5} pieces/100 {:.2} se {:.2} resets {} tax {:.4} secs {:.0}", name, m, se, 100. / m, 100. * se / m / m, ts.iter().map(|t| t.resets).sum::<u64>(), ts.iter().map(|t| t.tax).sum::<f64>() / ts.iter().map(|t| t.locks).sum::<u64>() as f64, start.elapsed().as_secs_f64());
 }
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();

@@ -124,7 +124,7 @@ impl Eye {
                             if cost >= bound && depth > 1 {
                                 continue;
                             }
-                            let mut node = Pos { cap: a, cost, hand, digs: dd as u8, roots: x.roots };
+                            let mut node = Pos { cap: a, cost, hand, digs: dd as u8, roots: x.roots, tax: 0. };
                             if depth == 1 {
                                 if self.roots.len() == 128 {
                                     continue;
@@ -460,7 +460,7 @@ impl Planner {
                     let a = sift(if i < 10 { x.cap | (form.mask >> 10) << i } else { x.cap | form.mask << (i - 10) });
                     let done = last && dd == holes.len();
                     let v = if done { k.end } else { self.value(net, a, hand, bag, &holes[dd..]) };
-                    emit(Pos { cap: a, cost: v - dd as f32 + k.pace * depth as f32, hand, digs: dd as u8, roots: x.roots }, done)
+                    emit(Pos { cap: a, cost: v - dd as f32 + k.pace * depth as f32, hand, digs: dd as u8, roots: x.roots, tax: 0. }, done)
                 }
             }
             if piece == hand {
@@ -921,7 +921,7 @@ fn clean(net: &Net, seed: u64, locks: usize, width: usize, pace: &AtomicU32, mut
     let mut race = Race::new(seed);
     let mut dice = Race::new(!seed);
     let mut eye = Eye::new(width);
-    let mut t = Tally { locks: locks as u64, digs: 0, resets: 0 };
+    let mut t = Tally { locks: locks as u64, tax: 0., digs: 0, resets: 0 };
     let mut before: Option<(f32, Leaf, f32, usize)> = None;
     for _ in 0..locks {
         let last = race.q[6];

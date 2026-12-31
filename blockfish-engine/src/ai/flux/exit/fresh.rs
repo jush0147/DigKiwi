@@ -1,8 +1,8 @@
 //! Study fresh: players that learn from nothing, some of them under a rule of their own.
 use super::*;
 
-/// A rule about the boards a player may leave. A lock onto a board outside costs TOLL rows in the search only: a player goes there
-/// when nothing else is left, and what it learns is the true cost of living by the rule.
+/// A rule about the boards a player leaves. Every lock onto a board outside costs TOLL rows, 30 if nothing is said, as if it were a rule of
+/// the game: it is paid in the search, in the pace and in what the player learns, so its values are the true ones of a game with that tax.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Rule {
     Free,
@@ -24,11 +24,14 @@ pub enum Rule {
     Keep,
     /// At least four of the six pieces that can dig fit the next hole from straight above.
     Ready,
+    /// At least fourteen ordinary cells.
+    Deep,
 }
 #[derive(Clone, Copy)]
 pub struct Zone {
     pub scratch: bool,
     pub rule: Rule,
+    toll: f32,
     /// Piece, place of its cell in the hole and the cells above, for every way to dig.
     digs: [(u8, u8, u64); 16],
 }
@@ -42,13 +45,12 @@ pub fn prior(a: u64) -> i32 {
     let turns = ((a ^ (a >> 1)) & (COL * 511)).count_ones();
     (300 * gaps + 100 * turns + 50 * (a >> 10).count_ones() + 100 * (a >> 20).count_ones() + 200 * (a >> 30).count_ones()) as i32
 }
-const TOLL: f32 = 30.;
 impl Zone {
     /// SCRATCH=1 takes the hand-made score away. ZONE names the rule.
     pub fn read(geom: &Search) -> Self {
         use Rule::*;
         let name = std::env::var("ZONE").unwrap_or("free".into());
-        let rule = *[Free, Clean, Low, Open, Open2, Left, Valley, Hill, Keep, Ready].iter().find(|r| format!("{r:?}").to_lowercase() == name).expect("no such ZONE");
+        let rule = *[Free, Clean, Low, Open, Open2, Left, Valley, Hill, Keep, Ready, Deep].iter().find(|r| format!("{r:?}").to_lowercase() == name).expect("no such ZONE");
         let mut digs = [(7, 0, 0); 16];
         let mut n = 0;
         for (p, piece) in geom.shapes.iter().enumerate() {
@@ -57,7 +59,7 @@ impl Zone {
                 n += 1
             }
         }
-        Self { scratch: std::env::var("SCRATCH").is_ok(), rule, digs }
+        Self { scratch: std::env::var("SCRATCH").is_ok(), rule, toll: std::env::var("TOLL").map_or(30., |x| x.parse().unwrap()), digs }
     }
     /// How many of the seven pieces can be dropped straight into a hole in column `col`.
     pub fn fits(&self, a: u64, col: u32) -> u32 {
@@ -95,8 +97,9 @@ impl Zone {
             Rule::Valley => over(0x78, 1),
             Rule::Hill => over(0x387, 1),
             Rule::Keep => matches!(hand, 1 | 3 | 4),
+            Rule::Deep => a.count_ones() < 14,
             Rule::Ready => h.get(0).map_or(false, |&x| x != 0 && self.fits(a, x.trailing_zeros()) < 4),
         };
-        if out { TOLL } else { 0. }
+        if out { self.toll } else { 0. }
     }
 }
