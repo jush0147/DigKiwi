@@ -1,0 +1,1 @@
+file 3 2000 | cases 2000 refuted 0 | without rows between: higher 0 refuted 0 | unfinished 31 | solved 1969 exact 1954 mean 0.765

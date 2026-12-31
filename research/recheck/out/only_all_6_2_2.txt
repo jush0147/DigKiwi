@@ -1,0 +1,1 @@
+all 6 2 2 | cases 115320 refuted 0 | without rows between: higher 0 refuted 0 | unfinished 0 | solved 0 exact 0 mean 0.000

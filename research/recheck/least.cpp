@@ -22,7 +22,7 @@ struct Dig { int type, n; int m[3]; };       // layers above the hole, columns s
 vector<Dig> digs;
 void make_digs() { for (int p = 0; p < 7; ++p) for (int r = 0; r < 4; ++r) { auto t = rules::T.s[p][r]; int lo = 9; for (auto& c : t.c) lo = min(lo, c[0]); int n = 0, x = 0; for (auto& c : t.c) if (c[0] == lo) ++n, x = c[1]; if (n > 1) continue;
     Dig d{p, 0, {}}; for (auto& c : t.c) if (c[0] > lo) { int k = c[0] - lo - 1; d.m[k] |= 1 << (c[1] - x + 3); d.n = max(d.n, k + 1); } bool old = false; for (auto& o : digs) old |= o.type == p && !memcmp(o.m, d.m, sizeof d.m); if (!old) digs.push_back(d); } }
-constexpr int ALL = H + 6, SPARE = 12;
+constexpr int ALL = H + 14, SPARE = 12;
 struct Bound {
     int e[ALL], j0, k0, s; u16 at[128];          // k0 pieces used so far, j0 holes dug
     struct Hands { u16 full[SPARE + 1]; bool bare[SPARE + 1]; };   // by spare pieces used: which types Hold may have; whether it may still be empty
@@ -79,10 +79,12 @@ template <class F> void moves(const Board& b, int j, int hold, int k, F f) {
     if (hold != 7) { if (hold != a && a >= 0) put(hold, a); } else if (a >= 0 && piece(d + 1) >= 0) put(piece(d + 1), a);
 }
 int main(int c, char** a) {
-    for (int i = 0; i < 7; ++i) kind[(int)NAMES[i]] = i; N = atoi(a[1]); ROWS = atoi(a[2]); CAP = atof(a[3]); AREA = string(a[4]) == "area"; make_digs(); if (digs.size() != 10) return 1; bool start = getenv("START");
+    for (int i = 0; i < 7; ++i) kind[(int)NAMES[i]] = i; N = atoi(a[1]); ROWS = atoi(a[2]); CAP = atof(a[3]); AREA = string(a[4]) == "area"; make_digs(); if (digs.size() != 10) return 1; bool start = getenv("START"); if (getenv("CEILING")) CEILING = atoi(getenv("CEILING"));
     string line; Bound w; while (getline(cin, line)) {
         istringstream in(line); string id, hs; Board b0; int hold0 = 7; in >> id; if (start) { string h; in >> h; hold0 = h == "-" ? 7 : kind[(int)h[0]]; if (id != "-") { char* q = id.data(); for (int y = 0; *q; ++y) { b0.r[y] = strtol(q, &q, 10); if (*q) ++q; } } }
-        in >> Q >> hs; hole.clear(); for (char x : hs) hole.push_back(x - '0'); if ((int)hole.size() < N) continue;
+        int by = 0, rush = 0; in >> Q >> hs; if (start) { in >> by >> rush; if (hold0 != 7) Q = NAMES[hold0] + Q; } // the held piece counts as already drawn
+          // optional: the first BY holes must be dug by lock RUSH
+        hole.clear(); for (char x : hs) hole.push_back(x - '0'); if ((int)hole.size() < N) continue;
         auto t0 = chrono::steady_clock::now(); size_t states = 0; int answer = -1, out = 0; vector<vector<State>> layer; bool full = false;
         for (int total = N; total <= (int)Q.size() - 1 && answer < 0 && !full; ++total) {
             layer.assign(1, {}); if (w.ok(b0, 0, 0, hold0, total - N)) layer[0].push_back(pack(b0, 0, hold0));
@@ -90,7 +92,7 @@ int main(int c, char** a) {
                 vector<State> next; size_t sorted = 0; auto tidy = [&] { sort(next.begin(), next.end()); next.erase(unique(next.begin(), next.end()), next.end()); sorted = next.size(); };
                 bool done = false;
                 for (auto& s : layer[k]) { Board b; int j, h; unpack(s, b, j, h); moves(b, j, h, k, [&](const Board& n, int j2, int h2, const Cells&) {
-                        if (done) return; if (total - k - 1 < N - j2) return; if (j2 == N) { done = true; next.assign(1, pack(n, j2, h2)); return; }
+                        if (done) return; if (total - k - 1 < N - j2 || (k + 1 == rush && j2 < by)) return; if (j2 == N) { if (by && j2 < by) return; done = true; next.assign(1, pack(n, j2, h2)); return; }
                         next.push_back(pack(n, j2, h2)); }); if (done) break; if (next.size() > 2 * sorted + 40000000) tidy(); }
                 if (done) { layer.push_back(next); answer = k + 1; break; }
                 tidy(); size_t t = 0; for (auto& s : next) { Board b; int j, h; unpack(s, b, j, h); if (w.ok(b, j, k + 1, h, total - k - 1 - (N - j))) next[t++] = s; } next.resize(t); next.shrink_to_fit();

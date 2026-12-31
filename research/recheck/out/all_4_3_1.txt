@@ -1,5 +1,6 @@
+without the rows between: REFUTED: bound 3 holes 0
 without the rows between: REFUTED: bound 2 holes 0
+without the rows between: REFUTED: bound 3 holes 3
 without the rows between: REFUTED: bound 2 holes 0
 without the rows between: REFUTED: bound 2 holes 3
-without the rows between: REFUTED: bound 2 holes 3
-all 4 3 1 | cases 11760 refuted 0 | without rows between: higher 16 refuted 4 | unfinished 0 | solved 11760 exact 8344 mean 1.430 | #377 equal 9352
+all 4 3 1 | cases 11760 refuted 0 | without rows between: higher 24 refuted 6 | unfinished 0 | solved 11760 exact 8580 mean 1.430 | #377 equal 9492

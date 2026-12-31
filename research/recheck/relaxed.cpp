@@ -14,7 +14,7 @@
 #include <unordered_map>
 #include <vector>
 using namespace std; typedef uint32_t u32; typedef uint64_t u64;
-int W, FULL; constexpr int TOP = 24; int CAP = 9; u64 LIMIT = 3000000;
+int W, FULL; constexpr int TOP = 30; int CAP = 9; u64 LIMIT = 3000000;
 struct Piece { int n; int m[4]; };
 vector<Piece> any_, digs; // digs: layers above the hole, columns relative to it, stored shifted by 3
 void shapes() {
@@ -36,7 +36,9 @@ int groups(const int* empty, u32 must, bool through) { // rows' empty cells; mus
     int total = 0; for (int g = 0; g < n; ++g) if (find(g) == g) { int cells = 0, most = 0, per[TOP + 8] = {}; for (int k = 0; k < n; ++k) if (find(k) == g && must >> row[k] & 1) { cells += __builtin_popcount(seg[k]); most = max(most, ++per[row[k]]); } total += max((cells + 3) / 4, most); }
     return total;
 }
+// rows only join the list upwards, and those already there still have to go, so the largest need on the way up counts too
 int next_hole(const vector<int>& b, int h) { int e[TOP]; u32 m = 0; for (int y = 0; y < (int)b.size() && b[y] >> h & 1; ++y) { e[y] = FULL & ~b[y]; m |= 1u << y; } return groups(e, m, true); }
+
 struct Plan { int e[TOP], D; const int* h; bool through; int best;
     void dig(int j, u32 gone, int cost) {
         if (cost >= best) return; if (j == D) { best = cost; return; }
@@ -50,7 +52,7 @@ struct Plan { int e[TOP], D; const int* h; bool through; int best;
         if (k == s.n) {
             int c = max(cost, groups(e, gone, through)); if (c >= best) return;
             for (int i = 0; i < k; ++i) e[y[i]] &= ~m[i]; dig(j + 1, gone, c); for (int i = 0; i < k; ++i) e[y[i]] |= m[i]; return; }
-        for (int r = k ? y[k - 1] + 1 : 0; r < TOP; ++r) { if (gone >> r & 1) continue; if ((e[r] & m[k]) == m[k]) { y[k] = r; rec(j, gone, cost, s, m, y, k + 1); } gone |= 1u << r; if (r > 12) break; }
+        for (int r = k ? y[k - 1] + 1 : 0; r < TOP; ++r) { if (gone >> r & 1) continue; if ((e[r] & m[k]) == m[k]) { y[k] = r; rec(j, gone, cost, s, m, y, k + 1); } gone |= 1u << r; cost = max(cost, groups(e, gone, through)); if (cost >= best) return; }
     }
 };
 int several(const vector<int>& b, const vector<int>& h, bool through) { Plan p; for (int y = 0; y < TOP; ++y) p.e[y] = FULL & ~(y < (int)b.size() ? b[y] : 0); p.D = h.size(); p.h = h.data(); p.through = through; p.best = 99; p.dig(0, 0, 0); return p.best; }
@@ -80,6 +82,8 @@ void one(vector<int> b, const vector<int>& h, bool exact) {
 }
 int main(int c, char** a) {
     string mode = a[1]; if (getenv("LIMIT")) LIMIT = atoll(getenv("LIMIT")); bool exact = !getenv("ONLY");
+    if (mode == "bound") { // bound D < boards: the bounds alone, a line per board
+        W = 10; FULL = 1023; shapes(); int D = atoi(a[2]); string l; while (getline(cin, l)) { size_t p = l.find(' '); vector<int> b, h; string s = l.substr(0, p); if (s != "-") for (char* q = s.data(); *q;) { b.push_back(strtol(q, &q, 10)); if (*q) ++q; } for (char x : l.substr(p + 1)) if (isdigit(x) && (int)h.size() < D) h.push_back(x - '0'); while (b.size() && !b.back()) b.pop_back(); if ((int)h.size() == D) printf("%d\n", several(b, h, true)); } return 0; }
     if (mode == "file") {
         W = 10; FULL = 1023; shapes(); int D = atoi(a[2]), N = atoi(a[3]); string l; while (N && getline(cin, l)) { size_t p = l.find(' '); vector<int> b, h; string s = l.substr(0, p); if (s != "-") for (char* q = s.data(); *q;) { b.push_back(strtol(q, &q, 10)); if (*q) ++q; } for (char x : l.substr(p + 1)) if (isdigit(x) && (int)h.size() < D) h.push_back(x - '0'); if ((int)h.size() == D) { one(b, h, exact); --N; } }
     } else {

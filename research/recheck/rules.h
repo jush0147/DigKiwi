@@ -38,6 +38,8 @@ inline u16 moved(unsigned m, int d) { return d >= 0 ? m << d : m >> -d; }
 
 // Every distinct set of cells in which piece p can come to rest and lock. It enters above everything in any column.
 // AIR false: as in the engine's place.rs, the piece falls to the floor after every move and turn. AIR true: it may also move and turn on the way down.
+// CEILING: a piece may not even stand or turn above this many rows on the way, as in the engine's fast movement table (not in place.rs or the game).
+inline int CEILING = 99;       // with a ceiling, a flat I on the top row is left out too: that table has no such landing
 template <bool AIR = false> inline void landings(const Board& b, int hole, int p, std::vector<Cells>& out) {
     using namespace rules;
     static thread_local u16 open[4][SPAN], seen[4][SPAN]; out.clear();
@@ -46,7 +48,8 @@ template <bool AIR = false> inline void landings(const Board& b, int hole, int p
     for (int r = 0; r < 4; ++r) for (int i = 0; i < SPAN; ++i) {
         unsigned v = 0x1fff; for (auto& c : T.s[p][r].c) v &= empty(i + LOW + c[0]) >> c[1]; open[r][i] = v; seen[r][i] = 0; }
     struct Job { int8_t r, i; u16 m; }; static thread_local std::vector<Job> todo; todo.clear();
-    auto mark = [&](int r, int i, unsigned m) { m &= ~seen[r][i]; if (m) { seen[r][i] |= m; todo.push_back({(int8_t)r, (int8_t)i, (u16)m}); } };
+    int high[4]; for (int r = 0; r < 4; ++r) { high[r] = 0; for (auto& c : T.s[p][r].c) high[r] = std::max(high[r], c[0]); }
+    auto mark = [&](int r, int i, unsigned m) { if (i + LOW + high[r] >= CEILING || (p == 0 && r % 2 == 0 && i + LOW + high[r] == CEILING - 1)) return; m &= ~seen[r][i]; if (m) { seen[r][i] |= m; todo.push_back({(int8_t)r, (int8_t)i, (u16)m}); } };
     auto add = [&](int r, int i, unsigned m) {
         m &= open[r][i];
         if (AIR) { mark(r, i, m); return; }
@@ -62,7 +65,7 @@ template <bool AIR = false> inline void landings(const Board& b, int hole, int p
             for (int k = 0; k < n && left; ++k) {
                 const int* d = p == 1 ? JLSTZ[0][0][0] : way == 2 ? HALF[r][k] : p == 0 ? BAR[way][to][k] : JLSTZ[way][to][k];
                 int j = i + d[0]; if (j < 0 || j >= SPAN) continue;
-                unsigned got = moved(left, d[1]) & open[to][j] & 0x1fff; add(to, j, got); left &= ~(d[1] >= 0 ? got >> d[1] : got << -d[1]);
+                unsigned got = moved(left, d[1]) & open[to][j] & 0x1fff; if (j + LOW + high[to] < CEILING) add(to, j, got); left &= ~(d[1] >= 0 ? got >> d[1] : got << -d[1]);
             }
         }
     }

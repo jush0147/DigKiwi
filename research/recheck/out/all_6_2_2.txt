@@ -1,1 +1,0 @@
-all 6 2 2 | cases 115320 refuted 0 | without rows between: higher 0 refuted 0 | unfinished 0 | solved 115320 exact 90634 mean 1.948

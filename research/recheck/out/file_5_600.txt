@@ -1,0 +1,1 @@
+file 5 600 | cases 600 refuted 0 | without rows between: higher 0 refuted 0 | unfinished 26 | solved 574 exact 561 mean 1.138

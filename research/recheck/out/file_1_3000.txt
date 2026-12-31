@@ -1,0 +1,1 @@
+file 1 3000 | cases 3000 refuted 0 | without rows between: higher 0 refuted 0 | unfinished 1 | solved 2999 exact 2997 mean 0.216 | #377 equal 2978
