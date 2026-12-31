@@ -12,6 +12,12 @@ fn light() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| std::env::var("LIGHT").is_ok())
 }
+/// OPEN=1: every hole of the game is on the screen from the start. A gift to the player, so what no
+/// player can beat with it, no player can beat without it; only pieces are then left to be priced.
+fn open(total: usize) -> usize {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    if *ON.get_or_init(|| std::env::var("OPEN").is_ok()) { total } else { total.min(9) }
+}
 /// Everything a game will reveal.
 pub struct Tape {
     pub pieces: Vec<u8>,
@@ -46,6 +52,8 @@ pub struct Knobs {
     /// Outcomes of one reveal are kept within this many rows of their median, so that a board the
     /// value misjudges badly cannot earn a fortune. Zero keeps them as they are.
     pub cap: f32,
+    /// Another number draws other futures.
+    pub salt: u64,
 }
 #[derive(Clone, Copy)]
 struct At {
@@ -339,7 +347,7 @@ impl Eye {
         let mut six = vec![hand];
         six.extend(&tape.pieces[t + 1..t + 6]);
         let bag = tape.bag(t + 6);
-        let dice = (t as u64 + 1).wrapping_mul(0xd1342543de82ef95);
+        let dice = (t as u64 + 1).wrapping_mul(0xd1342543de82ef95) ^ k.salt;
         let mut luck = [0f32; 2];
         // Any judge may price any reveal. Garbage matters less and has more outcomes.
         let cheap = &if k.worlds == 0 || light() { Knobs { worlds: 0, ahead: 0, soft: [0.; 2], ..*k } } else { *k };
@@ -505,7 +513,7 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
     let total = tape.holes.len();
     let mut eye = Eye::new(k.eye.max(1));
     let stay = Move { pos: 0, rot: 0, piece: 0, swap: false };
-    let mut layer = vec![At { cap: 0, hand: tape.pieces[0], digs: 0, seen: total.min(9) as u8, paid: 0., score: 0., from: 0, mv: stay }];
+    let mut layer = vec![At { cap: 0, hand: tape.pieces[0], digs: 0, seen: open(total) as u8, paid: 0., score: 0., from: 0, mv: stay }];
     let mut trail: Vec<Vec<(u32, Move, f32)>> = vec![];
     let mut best: Option<(f32, usize, u32, Move)> = None;
     let mut boards = 0;
@@ -571,7 +579,7 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
                         seen += 1
                     }
                 } else if !r.lines {
-                    seen = (digs as usize + 9).min(total) as u8
+                    seen = seen.max((digs as usize + 9).min(total) as u8)
                 }
                 let score = t as f32 * k.pace + x.paid - x.digs as f32 + k.trust * v;
                 let y = At { cap: r.cap, hand: r.hand, digs, seen, paid: x.paid, score, from: from as u32, mv: r.mv };
@@ -631,6 +639,49 @@ impl Found {
     }
 }
 
+/// How well do judges agree on the luck of the next piece? A game is played by the first judge; at
+/// every lock its `next` best boards are priced by every judge. One row per lock: for each judge the
+/// luck of the piece on each of the boards.
+pub fn grain(judges: &[(&Net, Knobs)], tape: &Tape, next: usize, skip: usize) -> Vec<Vec<f32>> {
+    let mut eyes: Vec<Eye> = judges.iter().map(|j| Eye::new(j.1.eye)).collect();
+    let total = tape.holes.len();
+    let (mut cap, mut hand, mut d, mut seen) = (0u64, tape.pieces[0], 0usize, open(total));
+    let mut out = vec![];
+    for t in 0..tape.pieces.len() - 8 {
+        let (net, k) = judges[0];
+        let mut six = vec![hand];
+        six.extend(&tape.pieces[t + 1..t + 6]);
+        eyes[0].look(net, &k, t as u64, cap, &six, tape.bag(t + 6), &tape.holes[d..seen], seen == total);
+        let mut kids = eyes[0].kids(tape.pieces[t + 6]);
+        kids.sort_by(|a, b| a.0.total_cmp(&b.0));
+        kids.truncate(next);
+        let Some(&(v, r)) = kids.first() else { break };
+        if v >= 20. || d + r.dig as usize == total {
+            break;
+        }
+        if t % skip == 0 && kids.len() == next && kids.iter().all(|x| x.0 < 20. && d + (x.1.dig as usize) < total) {
+            let mut row = vec![];
+            for (eye, (net, k)) in eyes.iter_mut().zip(judges) {
+                for (_, x) in &kids {
+                    let dd = d + x.dig as usize;
+                    row.push(eye.price(net, k, tape, t + 1, (x.cap, x.hand, dd, seen), seen).0[0]);
+                }
+            }
+            out.push(row);
+        }
+        cap = r.cap;
+        hand = r.hand;
+        d += r.dig as usize;
+        if r.dig {
+            if seen - d < 3 && seen < total {
+                seen += 1
+            }
+        } else if !r.lines {
+            seen = seen.max((d + 9).min(total))
+        }
+    }
+    out
+}
 /// Reads the luck of a game somebody else plays.
 pub struct Gauge {
     eye: Eye,
@@ -720,7 +771,7 @@ pub fn doubts(player: (&Net, usize, usize), judges: &[(&Net, Knobs)], seed: u64,
 /// Self-play like `log`, with the luck of each reveal taken off the surprise.
 /// `emit` gets the board steered toward and the surprise, which is NaN when the player got stuck.
 fn clean(net: &Net, seed: u64, locks: usize, width: usize, pace: &AtomicU32, mut emit: impl FnMut(Leaf, f32)) -> Tally {
-    let mut k = Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: get(pace), end: 0., soft: [0.; 2], cap: 0. };
+    let mut k = Knobs { width: 0, fan: 0, eye: width, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: get(pace), end: 0., soft: [0.; 2], cap: 0., salt: 0 };
     let mut race = Race::new(seed);
     let mut dice = Race::new(!seed);
     let mut eye = Eye::new(width);
@@ -801,7 +852,7 @@ pub fn clean_train(net: &Net, pace: &AtomicU32, seed: u64, locks: usize, width: 
 /// once the luck is off. What both futures agree on is the error of the value on that board.
 /// Contradictions count by `lambda` to the power of the reveals before them.
 pub fn shift(net: &Net, seed: u64, boards: usize, more: &[usize], width: usize, eye: usize, lambda: &[f32]) -> Vec<Vec<[f32; 2]>> {
-    let k = Knobs { width: 0, fan: 0, eye, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: 0.525, end: 0., soft: [0.; 2], cap: 0. };
+    let k = Knobs { width: 0, fan: 0, eye, worlds: 0, ahead: 0, thin: 0, deep: 9, fee: [1.; 2], trust: 1., pace: 0.525, end: 0., soft: [0.; 2], cap: 0., salt: 0 };
     let mut race = Race::new(seed);
     let mut p = Planner::new(16, 0);
     let mut far = Planner::new(width, 0);

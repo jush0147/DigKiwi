@@ -14,7 +14,7 @@
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::exit::{
-        limit::{doubts, noise, search, shift, Found, Gauge, Knobs, Tape},
+        limit::{doubts, grain, noise, search, shift, Found, Gauge, Knobs, Tape},
         Net,
     },
     decision::{Decision, Engine, Observation, Strategy},
@@ -71,8 +71,10 @@ fn observe(st: &Stacker, dug: u16, locked: usize) -> Observation {
 }
 fn judge(x: &str) -> Knobs {
     // The last three, in hundredths of a row, are optional.
-    let v: Vec<usize> = x.split(':').map(|x| x.parse().unwrap()).chain([0; 3]).collect();
-    Knobs { width: 0, fan: 0, eye: v[0], deep: v[1], worlds: v[2], ahead: v[3], thin: v[4], fee: [1.; 2], trust: 1., pace: 0.535, end: 0., soft: [v[5] as f32 / 100., v[6] as f32 / 100.], cap: v[7] as f32 / 100. }
+    let mut v: Vec<usize> = x.split(':').map(|x| x.parse().unwrap()).collect();
+    let salt = if v.len() > 8 { v.pop().unwrap() as u64 } else { 0 };
+    v.resize(8, 0);
+    Knobs { width: 0, fan: 0, eye: v[0], deep: v[1], worlds: v[2], ahead: v[3], thin: v[4], fee: [1.; 2], trust: 1., pace: 0.535, end: 0., soft: [v[5] as f32 / 100., v[6] as f32 / 100.], cap: v[7] as f32 / 100., salt }
 }
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
@@ -123,6 +125,17 @@ fn main() {
         for seed in seeds {
             for row in noise(&net, seed, n(2), n(3), n(4), n(5), n(6)) {
                 println!("{}", row.iter().flatten().map(|x| format!("{:.4}", x)).collect::<Vec<_>>().join(","))
+            }
+        }
+        return;
+    }
+    // limit NET grain BOARDS SKIP NET=JUDGE.. < seeds     A ninth number in a judge draws other futures.
+    if a[1] == "grain" {
+        let nets: Vec<(Net, Knobs)> = a[4..].iter().map(|x| x.split_once('=').unwrap()).map(|(n, j)| (Net::open(n), judge(j))).collect();
+        let judges: Vec<_> = nets.iter().map(|x| (&x.0, x.1)).collect();
+        for seed in seeds {
+            for row in grain(&judges, &tape(seed), a[2].parse().unwrap(), a[3].parse().unwrap()) {
+                println!("{}", row.iter().map(|x| format!("{:.4}", x)).collect::<Vec<_>>().join(","))
             }
         }
         return;
