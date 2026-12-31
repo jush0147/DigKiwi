@@ -118,7 +118,7 @@ impl FromStr for Strategy {
 }
 
 #[cfg(feature = "convert-study")]
-pub use crate::ai::patient::steady::Spend as SteadySpend;
+pub use crate::ai::patient::{steady::Spend as SteadySpend, Form as SteadyForm, USUAL};
 /// Fresh spawn before any inputs, with Hold available. Bottom row first,
 /// least significant bit on the left. Exclude the active piece and ghost.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -413,8 +413,8 @@ impl Engine {
         self.steady = self.pilot.as_ref().and_then(|p| crate::ai::patient::steady::Steady::new(p, x))
     }
     #[cfg(feature = "convert-study")]
-    pub fn steady_table(&self) -> crate::ai::patient::steady::Table {
-        crate::ai::patient::steady::Table::new(self.pilot.as_ref().unwrap()).unwrap()
+    pub fn steady_table(&self, form: SteadyForm, lite: Option<&[u8]>) -> crate::ai::patient::steady::Table {
+        crate::ai::patient::steady::Table::new(self.pilot.as_ref().unwrap(), form, lite).unwrap()
     }
     /// Plays, other locks, decisions with a choice, decisions.
     #[cfg(feature = "convert-study")]

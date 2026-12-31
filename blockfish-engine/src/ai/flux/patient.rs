@@ -211,13 +211,16 @@ struct Eye {
     /// Boards where the search stops, and after how many locks.
     ends: Vec<(Pos, u8)>,
     table: Vec<u64>,
+    /// Beam of `look`, and boards per parent for the network in `replies`.
+    narrow: usize,
+    top: usize,
 }
 impl Eye {
     fn new(leaf: &Arc<Leaf>, net: &Arc<Net>) -> Self {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
         let (leaf, net) = (leaf.clone(), net.clone());
-        Self { geom, leaf, net, room: Default::default(), layer: vec![], next: vec![], ends: vec![], table: vec![0; 4096] }
+        Self { geom, leaf, net, room: Default::default(), layer: vec![], next: vec![], ends: vec![], table: vec![0; 4096], narrow: 8, top: 6 }
     }
     /// Without the network, which is too slow for every board.
     fn value(&self, cap: u64, hand: u8, bag: u8, holes: &[u64]) -> f32 {
@@ -265,7 +268,7 @@ impl Eye {
                     top[k] = (v, y.cap, y.hand, dd, i)
                 }
             });
-            some.extend(top.iter().filter(|x| x.0 < f32::MAX))
+            some.extend(top[..self.top].iter().filter(|x| x.0 < f32::MAX))
         }
         let boards: Vec<Board> = some.iter().map(|x| (x.1, x.2, &holes[x.3..])).collect();
         let mut best = vec![f32::MAX; ends.len()];
@@ -401,7 +404,7 @@ impl Eye {
     /// Best cost for every piece of `bag` that may follow `q`, by a narrow look, and their mean.
     fn look(&mut self, race: &Race, bag: u8, holes: &[u64]) -> ([f32; 7], f32) {
         let q = &race.q[..6];
-        self.beam(race.cap, q, bag, holes, PACE, 8, None);
+        self.beam(race.cap, q, bag, holes, PACE, self.narrow, None);
         let layer = std::mem::take(&mut self.layer);
         let mut best = [LOST; 7];
         for p in pieces(bag) {
@@ -468,8 +471,31 @@ type Memo = Mutex<Notes>;
 struct Seat {
     hand: Pilot,
     eye: Eye,
+    form: Form,
 }
+/// How a future is played out: locks after the first one, the follower's beams before and after the reveal, its futures, locks looked ahead
+/// and final boards for the network, the beam that reads the luck, final boards per parent for the network, and the beam that prices the end.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Form {
+    pub locks: usize,
+    pub beams: (usize, usize),
+    pub worlds: usize,
+    pub ahead: usize,
+    pub last: usize,
+    pub luck: usize,
+    pub top: usize,
+    pub end: (usize, usize),
+}
+/// The one of studies #212 and #285.
+pub const USUAL: Form = Form { locks: LOCKS, beams: (128, 44), worlds: 12, ahead: 10, last: 64, luck: 8, top: 6, end: (64, 16) };
 impl Seat {
+    fn new(leaf: &Arc<Leaf>, net: &Arc<Net>, form: Form) -> Self {
+        let mut hand = Pilot::follower(leaf, net, form.beams);
+        hand.shrink((form.worlds, form.ahead, form.last));
+        let mut eye = Eye::new(leaf, net);
+        (eye.narrow, eye.top) = (form.luck, form.top.clamp(1, 6));
+        Self { hand, eye, form }
+    }
     /// Rows paid for the first lock `x` in the future `s`, with the luck of the reveals taken off and left in.
     fn play(&mut self, race: &Race, x: &Lock, s: u64, memo: &Memo) -> [f64; 2] {
         let mut sim = Race { dice: s, hole_dice: !s, ..race.clone() };
@@ -481,17 +507,17 @@ impl Seat {
         deal.draw();
         dice = deal.dice;
         let (mut x, mut paid) = (*x, [0.; 2]);
-        for i in 0..=LOCKS {
+        for i in 0..=self.form.locks {
             let known = sim.holes.len() - x.dig as usize;
             sim.lock(&x);
             let own = PACE as f64 - x.dig as u8 as f64;
             let luck = self.eye.luck(&sim, known, &mut dice, memo);
             paid = [paid[0] + own + luck, paid[1] + own];
-            if i == LOCKS {
+            if i == self.form.locks {
                 let seen = Seen::new(sim.cap, &sim.q, sim.bag, &sim.holes);
                 let known = memo.lock().unwrap().plan.get(&seen).copied();
                 let v = known.unwrap_or_else(|| {
-                    let v = self.eye.plan(&sim, PACE, 64, 16);
+                    let v = self.eye.plan(&sim, PACE, self.form.end.0, self.form.end.1);
                     memo.lock().unwrap().plan.insert(seen, v);
                     v
                 });
@@ -545,7 +571,7 @@ impl Patient {
     /// None for a player without the learned scores. `target` is the count that would be a success.
     pub fn new(player: &Pilot, line: u16, target: u16, threads: usize, limit: Duration) -> Option<Self> {
         let (leaf, net) = player.learned()?;
-        let seat = || Seat { hand: Pilot::follower(leaf, net, (128, 44)), eye: Eye::new(leaf, net) };
+        let seat = || Seat::new(leaf, net, USUAL);
         let prior = if target <= 160 { &FAR } else { &NEAR };
         Some(Self { seats: (0..threads.max(1)).map(|_| seat()).collect(), prior, line: line as f64, limit })
     }

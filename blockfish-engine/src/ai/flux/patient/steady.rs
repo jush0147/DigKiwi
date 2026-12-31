@@ -36,7 +36,7 @@ pub struct Steady {
 impl Steady {
     pub(crate) fn new(player: &Pilot, x: Spend) -> Option<Self> {
         let (leaf, net) = player.learned()?;
-        let seat = || Seat { hand: Pilot::follower(leaf, net, (128, 44)), eye: Eye::new(leaf, net) };
+        let seat = || Seat::new(leaf, net, USUAL);
         Some(Self { x, line: FOUR, seats: (0..x.threads.max(1)).map(|_| seat()).collect(), count: [0; 4] })
     }
     /// A better first lock than the player's own, whose `ranked` locks these are.
@@ -119,9 +119,10 @@ pub struct Table {
     seat: Seat,
 }
 impl Table {
-    pub(crate) fn new(player: &Pilot) -> Option<Self> {
+    pub(crate) fn new(player: &Pilot, form: Form, lite: Option<&[u8]>) -> Option<Self> {
         let (leaf, net) = player.learned()?;
-        Some(Self { seat: Seat { hand: Pilot::follower(leaf, net, (128, 44)), eye: Eye::new(leaf, net) } })
+        let net = lite.map_or(net.clone(), |x| Arc::new(Net::lite(x)));
+        Some(Self { seat: Seat::new(leaf, &net, form) })
     }
     /// For every lock and future, what `Seat::play` says with the luck off.
     pub fn costs(&mut self, o: &Observation, list: &[(u64, u8, bool)], futures: std::ops::Range<u64>, salt: u64) -> Vec<Vec<f64>> {
