@@ -33,6 +33,11 @@ struct Item {
     d: u8,
 }
 
+/// Rows that the best lock which clears nothing is worth more than its word says, with three to five rows of garbage in view, six and seven
+/// (study #410). It fills the garbage up to nine rows at once, so new holes are seen one lock earlier; the imagined futures, where every
+/// hole is known, cannot value that.
+const FILL: [f64; 3] = [0.07, 0.04, 0.01];
+
 /// Spreads the imagined futures evenly (study #400): the pieces after the first unseen one within the worlds that share it, which
 /// the usual draw deals evenly already, and the first two hidden holes over all worlds. Every single future is as likely as before.
 struct Even {
@@ -361,6 +366,8 @@ pub struct Pilot {
     times: usize,
     /// See `Even`.
     even: bool,
+    /// See `FILL`.
+    fill: bool,
     /// Beams before and after the reveal while more than twelve rows remain, in place of the usual ones.
     narrow: Option<(usize, usize)>,
     /// Then also: futures, locks looked ahead and final boards for the network.
@@ -411,6 +418,7 @@ impl Pilot {
             crew: vec![],
             times: 1,
             even: false,
+            fill: false,
             narrow: None,
             small: (12, 10, FINAL),
             ranked: vec![],
@@ -447,6 +455,10 @@ impl Pilot {
     /// Spreads the sampled futures evenly, see `Even`.
     pub(crate) fn even(&mut self) {
         self.even = true
+    }
+    /// Likes to fill the garbage up before it digs, see `FILL`.
+    pub(crate) fn fill(&mut self) {
+        self.fill = true
     }
     pub(crate) fn set_funnel(&mut self, on: bool) {
         self.funnel = on;
@@ -1027,6 +1039,16 @@ impl Pilot {
             }
         }
         let unit = samples.max(1) as f64 * 1e5;
+        // Far from the end only: there the futures stop before the last row, and filling up always gives nine rows.
+        if self.fill && (3..=7).contains(&g) && rem > 12 && samples > 0 && !has_success {
+            let puts = |i: usize| first_after.get(i).is_some_and(|x| x.2 == 0 && x.0.count_ones() == cap.count_ones() + 4);
+            if let Some(i) = order.iter().position(|x| puts(x.1)) {
+                order[i].0 .1 += (FILL[g.max(5) - 5] * unit) as i64;
+                // It goes first among equals.
+                order[..=i].rotate_right(1);
+                order.sort_by_key(|x| std::cmp::Reverse(x.0))
+            }
+        }
         self.ranked.extend(order.iter().map(|x| (first[x.1], -(x.0 .1 as f64) / unit)));
         let ai = ai?;
         #[cfg(feature = "slack-study")]

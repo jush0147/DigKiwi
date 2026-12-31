@@ -385,6 +385,14 @@ impl Engine {
         }
     }
 
+    /// Fills the garbage up before it digs when the two are nearly as good, to see new holes one lock earlier (study #410). Only for strategies
+    /// that vote over sampled futures.
+    pub fn fill(&mut self) {
+        if let Some(p) = &mut self.pilot {
+            p.fill()
+        }
+    }
+
     /// Scores boards with the learned correction of study #113 on top. Only for
     /// strategies that vote over sampled futures.
     pub fn learn(&mut self) {

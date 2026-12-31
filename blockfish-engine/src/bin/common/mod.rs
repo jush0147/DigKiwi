@@ -8,6 +8,8 @@ pub struct Options {
     pub threads: usize,
     /// Spread the sampled futures evenly, as measured in #400.
     pub even: bool,
+    /// Fill the garbage up before digging when the two are nearly as good, as measured in #410.
+    pub fill: bool,
     /// Score boards with the learned correction.
     pub leaf: bool,
     /// Narrow the search with depth and try the two best locks out where they are close, as measured in #284.
@@ -34,6 +36,7 @@ impl Default for Options {
             samples: 1,
             threads: 1,
             even: false,
+            fill: false,
             leaf: false,
             trial: false,
             trial_wide: false,
@@ -55,6 +58,9 @@ pub fn engine(opt: &Options) -> std::io::Result<Engine> {
     engine.sample(opt.samples, opt.threads);
     if opt.even {
         engine.even()
+    }
+    if opt.fill {
+        engine.fill()
     }
     if opt.leaf {
         engine.learn()
@@ -100,6 +106,7 @@ impl Options {
                     }
                 }
                 "--even" => opt.even = true,
+                "--fill" => opt.fill = true,
                 "--leaf" => opt.leaf = true,
                 "--trial" => opt.trial = true,
                 "--trial-wide" => opt.trial_wide = true,
@@ -166,7 +173,7 @@ impl Options {
                     } else {
                         ""
                     };
-                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--even] [--leaf] [--trial | --trial-wide | --patience PIECES:MILLISECONDS] [--steady MILLISECONDS] [--leave PPS:SECONDS]", usage, extra);
+                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--even] [--fill] [--leaf] [--trial | --trial-wide | --patience PIECES:MILLISECONDS] [--steady MILLISECONDS] [--leave PPS:SECONDS]", usage, extra);
                     std::process::exit(0);
                 }
                 _ => return Err("unknown option, see --help"),
@@ -177,6 +184,9 @@ impl Options {
         }
         if opt.steady.is_some() && !(cfg!(feature = "convert-study") && opt.leaf && opt.strategy == "wide_v2".parse()? && !opt.trial && !opt.trial_wide) {
             return Err("steady is for wide_v2 with --leaf and goes without trial");
+        }
+        if opt.fill && (opt.strategy != "wide_v2".parse()? || opt.trial || opt.trial_wide || opt.patience.is_some()) {
+            return Err("fill is for wide_v2 and goes without trial and patience");
         }
         if opt.leave.is_some() {
             if !(cfg!(feature = "convert-study") && opt.leaf && opt.strategy == "wide_v2".parse()?) {
