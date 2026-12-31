@@ -1,0 +1,20 @@
+data/tail156.csv 56 groups ['plain', 'price'] missing 0
+  <=156: plain 9.832e-09 +-11% other 1.813e-08  x1.84 [1.31,2.42] without its best 3 x1.44; plain step to one fewer x3.24
+  <=155: plain 3.032e-09 +-11% other 4.656e-09  x1.54 [1.01,2.23] without its best 3 x1.17; plain step to one fewer x2.95
+  <=154: plain 1.028e-09 +-17% other 8.603e-10  x0.84 [0.42,1.42] without its best 3 x0.47; plain step to one fewer x3.09
+  <=153: plain 3.325e-10 +-22% other 3.135e-10  x0.94 [0.41,1.69] without its best 3 x0.46; plain step to one fewer x4.95
+  <=152: plain 6.721e-11 +-41% other 1.714e-12  x0.03 [0.00,0.14] without its best 3 x0.00; plain step to one fewer x2.23
+data/soft.csv.gz 56 groups ['plain', 'soft'] missing 0
+  <=156: plain 1.062e-08 +-9% other 1.635e-08  x1.54 [1.20,1.96] without its best 3 x1.35; plain step to one fewer x3.42
+  <=155: plain 3.109e-09 +-12% other 5.452e-09  x1.75 [1.34,2.28] without its best 3 x1.52; plain step to one fewer x4.06
+  <=154: plain 7.666e-10 +-24% other 1.326e-09  x1.73 [1.04,3.07] without its best 3 x1.45; plain step to one fewer x2.65
+  <=153: plain 2.898e-10 +-24% other 3.884e-10  x1.34 [0.73,2.57] without its best 3 x1.01; plain step to one fewer x6.58
+  <=152: plain 4.406e-11 +-43% other 9.846e-11  x2.23 [0.63,9.43] without its best 3 x0.89; plain step to one fewer x3.54
+  <=151: plain 1.243e-11 +-100% other 3.486e-11  x2.80 [0.00,71386928571428572450368251746853582996571520708657302898183510648663911879680684107597892962092496659225705472383780222264387880941648541943387883829246515235004705574233738930696906018792046410112208121437322998705215522091936607723595193911398770564678752991287161877613206538502239420416.00] without its best 3 x0.00; plain step to one fewer x3.00
+data/near.csv.gz 56 groups ['plain', 'price'] missing 0
+  <=165: plain 1.048e-04 +-5% other 1.650e-04  x1.57 [1.26,1.96] without its best 3 x1.30; plain step to one fewer x2.59
+  <=164: plain 4.044e-05 +-6% other 5.205e-05  x1.29 [1.09,1.50] without its best 3 x1.17; plain step to one fewer x2.34
+  <=163: plain 1.726e-05 +-7% other 2.412e-05  x1.40 [1.12,1.70] without its best 3 x1.24; plain step to one fewer x2.71
+  <=162: plain 6.372e-06 +-10% other 8.436e-06  x1.32 [0.91,1.84] without its best 3 x1.12; plain step to one fewer x2.25
+  <=161: plain 2.837e-06 +-15% other 4.023e-06  x1.42 [0.82,2.28] without its best 3 x1.09; plain step to one fewer x2.50
+  <=160: plain 1.134e-06 +-18% other 1.315e-06  x1.16 [0.51,2.22] without its best 3 x0.67; plain step to one fewer x2.25

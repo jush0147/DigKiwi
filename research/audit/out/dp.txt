@@ -1,0 +1,3 @@
+target 165: gap 10s 4 PPS x1.00 (12.4s) | gap 10s 6 PPS x1.18 (11.3s) | gap 10s 8 PPS x1.29 (10.7s) | gap 5s 4 PPS x1.26 (8.2s) | gap 5s 6 PPS x1.60 (7.1s) | gap 5s 8 PPS x1.86 (6.5s)
+target 160: gap 10s 4 PPS x1.00 (11.2s) | gap 10s 6 PPS x1.12 (10.5s) | gap 10s 8 PPS x1.17 (10.2s) | gap 5s 4 PPS x1.38 (7.0s) | gap 5s 6 PPS x1.67 (6.2s) | gap 5s 8 PPS x1.88 (5.8s)
+target 156: gap 10s 4 PPS x1.00 (10.7s) | gap 10s 6 PPS x1.08 (10.3s) | gap 10s 8 PPS x1.11 (10.1s) | gap 5s 4 PPS x1.47 (6.4s) | gap 5s 6 PPS x1.73 (5.8s) | gap 5s 8 PPS x1.90 (5.5s)

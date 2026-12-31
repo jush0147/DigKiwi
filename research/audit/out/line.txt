@@ -1,0 +1,8 @@
+T 165 drift 0.0059 gap 10 s, slow lock 0.6 s: line 171: x1.13 line 173: x1.23 line 175: x1.33 line 177: x1.41 line 179: x1.44 line 181: x1.37 | best curve x1.48, its line at lock 20/60/100/120: 180/178/176/174
+T 165 drift 0.0059 gap 10 s, slow lock 0.9 s: line 171: x1.13 line 173: x1.23 line 175: x1.31 line 177: x1.36 line 179: x1.33 line 181: x1.17 | best curve x1.41, its line at lock 20/60/100/120: 179/177/175/174
+T 165 drift 0.0059 gap 5 s, slow lock 0.6 s: line 171: x1.13 line 173: x1.23 line 175: x1.33 line 177: x1.40 line 179: x1.43 line 181: x1.34 | best curve x1.47, its line at lock 20/60/100/120: 180/178/175/174
+T 165 drift 0.0059 gap 5 s, slow lock 0.9 s: line 171: x1.13 line 173: x1.23 line 175: x1.31 line 177: x1.35 line 179: x1.30 line 181: x1.13 | best curve x1.39, its line at lock 20/60/100/120: 179/177/175/173
+T 156 drift 0.0053 gap 10 s, slow lock 0.6 s: line 171: x1.46 line 173: x1.57 line 175: x1.69 line 177: x1.81 line 179: x1.89 line 181: x1.86 | best curve x1.96, its line at lock 20/60/100/120: 180/176/172/169
+T 156 drift 0.0053 gap 10 s, slow lock 0.9 s: line 171: x1.46 line 173: x1.57 line 175: x1.69 line 177: x1.78 line 179: x1.82 line 181: x1.68 | best curve x1.89, its line at lock 20/60/100/120: 180/176/172/169
+T 156 drift 0.0053 gap 5 s, slow lock 0.6 s: line 171: x1.46 line 173: x1.58 line 175: x1.70 line 177: x1.81 line 179: x1.88 line 181: x1.83 | best curve x1.94, its line at lock 20/60/100/120: 180/176/172/169
+T 156 drift 0.0053 gap 5 s, slow lock 0.9 s: line 171: x1.46 line 173: x1.57 line 175: x1.69 line 177: x1.78 line 179: x1.80 line 181: x1.64 | best curve x1.87, its line at lock 20/60/100/120: 179/176/171/169

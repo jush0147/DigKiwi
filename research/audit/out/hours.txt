@@ -1,0 +1,17 @@
+#285 follow-up plain 56 1.048e-04 [9.534e-05, 1.147e-04]
+#285 follow-up price 56 1.650e-04 [1.290e-04, 2.086e-04]
+#330 B plain 28 1.139e-04 [9.185e-05, 1.420e-04]
+#330 B price 28 1.453e-04 [1.168e-04, 1.811e-04]
+#330 B price+leave 28 1.270e-04 [1.010e-04, 1.590e-04]
+#330 C plain 14 9.329e-05 [7.639e-05, 1.114e-04]
+#330 C price 14 1.390e-04 [1.015e-04, 1.787e-04]
+#330 C price+leave 14 1.158e-04 [8.065e-05, 1.555e-04]
+all plain 98 1.058e-04 [9.683e-05, 1.159e-04]
+all price/plain 1.47 [1.25, 1.73]
+B hours per <=165, Luck+leave, 12.5 s a try: 27.3 [22.0, 34.5]; with the measured round 9.0 s (5 s gap): not comparable
+C hours per <=165, Luck+leave, 13.4 s a try: 32.1 [23.8, 46.3]; with the measured round 9.0 s (5 s gap): not comparable
+referee at lock 90: plain 2.504e-04 [2.329e-04, 2.689e-04] early 2.487e-04
+referee/direct 2.37
+Neon SMC 5.872e-05 [2.352e-05, 9.943e-05], t-se 2.0e-05
+direct minus Neon in Neon s.e.: 2.35
+expected <=165 in 13227 real games 1.399099152 seen 3

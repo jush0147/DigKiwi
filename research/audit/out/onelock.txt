@@ -1,0 +1,3 @@
+decision error, split half 0.0037 rows [-0.0067, 0.0153] = 0.57% [-1.04, 2.37] of pace
+knowing everything, one lock 0.1303 rows [0.1012, 0.1612] = 20.22% [15.70, 25.01] of pace
+share 2.8% sum of one-lock clairvoyant gains per 100 rows: 30.8 pieces (whole gap to clairvoyant 159: 24.2)
