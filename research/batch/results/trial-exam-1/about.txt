@@ -1,0 +1,8 @@
+commit 92ac5322ca2fc595c9e9a9136a9b99a3fb25e426
+build cargo build --release --locked -p blockfish --features convert-study --example trial_exam
+run zcat research/even/exam/boards.tsv.gz | awk "NR%14==1" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/trial_exam t0:4:1:0:1:0:48 t1:4:1:1:1:0:48 t3:4:1:1:1:1:48 t7:4:1:1:1:7:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > "$OUT/picks.tsv.gz"; python3 research/even/exam.py /tmp/all || true
+seconds 5312
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      131%
