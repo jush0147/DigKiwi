@@ -24,6 +24,15 @@ use std::sync::{
 /// Final boards of every sampled future that the learned network orders again.
 const FINAL: usize = 64;
 
+/// Switches of research/leak, read once from the environment. Nothing set: the shipped player.
+pub struct Leak { pub shared: usize, pub wide: usize, pub worlds: usize, pub prior: i64, pub horizon: usize, pub extra: usize, pub salt: u64, pub net: bool, pub fewer: usize }
+pub fn leak() -> &'static Leak {
+    static L: std::sync::OnceLock<Leak> = std::sync::OnceLock::new();
+    L.get_or_init(|| { let f = |k: &str, d: u64| std::env::var(k).ok().and_then(|x| x.parse().ok()).unwrap_or(d); Leak {
+        shared: f("LEAK_SHARED", 1) as usize, wide: f("LEAK_WIDE", 1) as usize, worlds: f("LEAK_WORLDS", 1) as usize, prior: f("LEAK_PRIOR", 15) as i64,
+        horizon: f("LEAK_HORIZON", 0) as usize, extra: f("LEAK_EXTRA", 0) as usize, salt: f("LEAK_SALT", 0), net: f("LEAK_NET", 1) == 1, fewer: f("LEAK_FEWER", 1) as usize } })
+}
+
 #[derive(Clone, Copy, Default)]
 struct Item {
     roots: u128,
@@ -44,6 +53,9 @@ struct Scratch {
     nodes: usize,
     /// Pieces not seen yet after the queue being searched. Only the learned score reads it.
     bag: u8,
+    /// With LEAK_EXTRA: first locks that finish the game at this depth. They leave the search, which goes on.
+    keep_on: bool,
+    done: u128,
     /// Working space of the learned score.
     room: super::net::Room,
 }
@@ -96,6 +108,8 @@ impl Scratch {
             next: vec![],
             nodes: 0,
             bag: 127,
+            keep_on: false,
+            done: 0,
             room: Default::default(),
         }
     }
@@ -198,6 +212,10 @@ impl Scratch {
                             (a | (shape.mask << (i - 10)), d)
                         };
                         self.nodes += 1;
+                        if dd == rem && self.keep_on {
+                            self.done |= parent.roots;
+                            continue;
+                        }
                         let cap = sift(placed);
                         let cost = if dd == rem {
                             GOAL
@@ -519,7 +537,7 @@ impl Pilot {
         let mut width = 88;
         let mut horizon = 10;
         const MARGIN: i32 = 1100;
-        const PRIOR: i64 = 15;
+        let prior: i64 = leak().prior;
         if rem <= 12 {
             // With the network and 48 futures a deeper look is enough. The wider search and 112 futures
             // cost most of the decisions over 250 ms and saved no pieces (Neon, study #233).
@@ -574,7 +592,12 @@ impl Pilot {
             }
             _ => (),
         }
-        worlds *= self.times;
+        worlds = worlds * self.times * leak().worlds / leak().fewer;
+        w *= leak().shared;
+        width *= leak().wide;
+        if leak().horizon > 0 && rem <= 12 {
+            horizon = leak().horizon
+        }
         if let (Some(narrow), true) = (self.narrow, rem > 12) {
             (w, width) = narrow
         }
@@ -680,7 +703,7 @@ impl Pilot {
         for x in &prefix {
             available |= x.roots
         }
-        let mut rng = 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (rem as u64);
+        let mut rng = 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (rem as u64) ^ leak().salt.wrapping_mul(0xd1342543de82ef95);
         #[cfg(feature = "pivotal-study")]
         if rem > 18
             && !prefix.is_empty()
@@ -765,6 +788,11 @@ impl Pilot {
                 layer.clear();
                 let start_w = if use_funnel { 192 } else { width };
                 layer.extend_from_slice(&prefix[..prefix.len().min(start_w)]);
+                // Which first locks finish how many locks after the earliest one.
+                let extra = if rem <= horizon { leak().extra } else { 0 };
+                work.keep_on = extra > 0;
+                let mut late: Vec<(i32, u128)> = vec![];
+                let mut began = 0;
                 let funnel_widths = [192usize, 128, 96, 64, 48];
                 for (step_idx, depth) in (shared + 1..=horizon).enumerate() {
                     let cur_w = if use_funnel {
@@ -786,6 +814,18 @@ impl Pilot {
                         true,
                         depth == horizon,
                     );
+                    if work.keep_on {
+                        let done = std::mem::take(&mut work.done);
+                        if done != 0 || !late.is_empty() {
+                            if late.is_empty() {
+                                began = depth
+                            }
+                            late.push((GOAL + (MARGIN * (depth - began) as i32) / (extra as i32 + 1), done));
+                            if depth - began == extra {
+                                break;
+                            }
+                        }
+                    }
                     if tmp.is_empty() {
                         break;
                     }
@@ -812,7 +852,13 @@ impl Pilot {
                         );
                     }
                 }
-                if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
+                work.keep_on = false;
+                if !late.is_empty() {
+                    work.layer = layer;
+                    work.next = tmp;
+                    return (GOAL, late);
+                }
+                if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL && leak().net) {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
                     layer.truncate(if use_funnel { 24 } else { FINAL });
                     let r0 = layer[0].roots;
@@ -912,7 +958,7 @@ impl Pilot {
                 fresh &= fresh - 1;
                 let bonus = (i64::from(MARGIN) - (x.cost - prefix[0].cost) as i64).max(0);
                 // A deadline hit takes precedence over every tie-break.
-                let score = scores[idx] * 100 + bonus * (1 + samples * PRIOR);
+                let score = scores[idx] * 100 + bonus * (1 + samples * prior);
                 let wins = if has_success { finishes[idx] } else { 0 };
                 order.push(((wins, score), idx));
             }
@@ -930,7 +976,7 @@ impl Pilot {
             let i2 = order[1].1;
             if let (Some(&m1_after), Some(&m2_after)) = (first_after.get(i1), first_after.get(i2)) {
                 let gap_milli =
-                    (order[0].0 .1 - order[1].0 .1) as f64 / (samples as f64 * (100.0 + PRIOR as f64));
+                    (order[0].0 .1 - order[1].0 .1) as f64 / (samples as f64 * (100.0 + prior as f64));
                 let ctx = selective::Top2Context {
                     rem,
                     g,
@@ -963,7 +1009,7 @@ impl Pilot {
         ) {
             // One input costs ~57 ms outside the search window. Price it
             // at 0.03 or 0.06 of a dig, but never trade a deadline vote for speed.
-            let unit = 1 + samples * (100 + PRIOR);
+            let unit = 1 + samples * (100 + prior);
             let price = if self.study == Some(Strategy::Tempo) {
                 60
             } else {
