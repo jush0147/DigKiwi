@@ -36,8 +36,11 @@ struct Item {
 /// Research only: EVEN_FUTURES=1 spreads the sampled futures evenly.
 fn even_futures() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("EVEN_FUTURES").is_some())
+    *ON.get_or_init(|| std::env::var_os("EVEN_FUTURES").is_some()) || EVEN.load(std::sync::atomic::Ordering::Relaxed)
 }
+/// Research only: the same switch from inside a program, and another draw of the futures (0 is the usual one).
+pub static EVEN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+pub static DRAW: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 
 // A bit identifies a first placement, not a continuation. All states
 // at the same depth see the same next piece. Equal (cap, hand, digs)
@@ -687,6 +690,7 @@ impl Pilot {
             available |= x.roots
         }
         let mut rng = 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (rem as u64);
+        rng ^= DRAW.load(std::sync::atomic::Ordering::Relaxed).wrapping_mul(0xd1b54a32d192ed03);
         #[cfg(feature = "pivotal-study")]
         if rem > 18
             && !prefix.is_empty()
