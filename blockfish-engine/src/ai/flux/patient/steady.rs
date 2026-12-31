@@ -69,6 +69,7 @@ impl Steady {
     fn choose(&mut self, race: &Race, tried: &[(Lock, f64)], salt: u64, start: Instant) -> usize {
         let (k, x, line) = (tried.len(), self.x, self.line);
         let prior = |i: usize| &line[(tried[i].1 >= 0.1) as usize + (tried[i].1 >= 0.4) as usize];
+        let memo = Memo::default();
         let mut cost = vec![vec![]; k];
         let mut mean: Vec<f64> = (0..k).map(|i| if i == 0 { 0. } else { prior(i)[0] * tried[i].1 + prior(i)[1] }).collect();
         // The noise of one future counts as six futures already seen.
@@ -97,7 +98,7 @@ impl Steady {
             }
             let n = cost[i].len();
             let jobs: Vec<(usize, usize)> = (cost[0].len()..(n + x.step).max(cost[0].len())).map(|f| (0, f)).chain((n..n + x.step).map(|f| (i, f))).collect();
-            for (&(j, _), v) in jobs.iter().zip(play(&mut self.seats, race, tried, &jobs, salt)) {
+            for (&(j, _), v) in jobs.iter().zip(play(&mut self.seats, race, tried, &jobs, salt, &memo)) {
                 cost[j].push(v[0])
             }
             plays += fresh;
@@ -127,9 +128,10 @@ impl Table {
         let race = Race::read(o).unwrap();
         let mut all = vec![];
         self.seat.eye.each(&Pos { cap: race.cap, hand: race.q[0], ..Default::default() }, race.q[1], race.holes[0], |x| all.push(x));
+        let memo = Memo::default();
         list.iter().map(|t| {
             let x = *all.iter().find(|x| (x.cap, x.hand, x.dig) == *t).unwrap();
-            futures.clone().map(|f| self.seat.play(&race, &x, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25))[0]).collect()
+            futures.clone().map(|f| self.seat.play(&race, &x, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25), &memo)[0]).collect()
         }).collect()
     }
 }
