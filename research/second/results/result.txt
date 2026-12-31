@@ -1,0 +1,21 @@
+{'boards': 2422, 'b is another lock': 510, 'c is another lock': 246, 'b = c, another lock': 133} of 2422 boards with a choice; 80 walks; futures {40}
+quick   plays on: b        saves +0.786 [+0.419, +1.155] % of the pace
+quick   plays on: c        saves +0.600 [+0.304, +0.913] % of the pace
+quick   plays on: b over c saves +0.186 [-0.163, +0.532] % of the pace
+trials  plays on: b        saves +0.342 [+0.046, +0.636] % of the pace
+trials  plays on: c        saves +0.301 [+0.067, +0.541] % of the pace
+trials  plays on: b over c saves +0.041 [-0.265, +0.334] % of the pace
+b: saving with `trials` over saving with `quick` +0.436 [+0.090, +0.719]   difference -0.443 [-0.728, -0.182] %
+c: saving with `trials` over saving with `quick` +0.502 [+0.170, +0.758]   difference -0.299 [-0.509, -0.114] %
+
+not registered:
+598 boards played; mean cost quick 4.9129 trials 4.8440, trials less quick -0.0690 rows
+  95%: -0.0759 -0.0623
+b 510 boards: saves quick 0.0264 trials 0.0115 rows a board better with quick on 54%, with trials on 52%
+   correlation of the two savings 0.69 spread 0.14358216808504634 0.11887197307881339
+   half 0 244 0.0274 0.0167
+   half 1 266 0.0256 0.0067
+c 246 boards: saves quick 0.0418 trials 0.0210 rows a board better with quick on 59%, with trials on 54%
+   correlation of the two savings 0.67 spread 0.14572483100657602 0.12299208026050822
+   half 0 115 0.0346 0.0091
+   half 1 131 0.0482 0.0314
