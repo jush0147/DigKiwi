@@ -1,0 +1,8 @@
+dump0 124344 futures; orders of three unseen pieces: chi2 per freedom 0.99 over 524, worst z 3.0
+   hidden hole 1 chi2 per freedom 0.75, worst z 2.0
+   hidden hole 2 chi2 per freedom 0.82, worst z 2.6
+   hidden hole 3 chi2 per freedom 0.90, worst z 2.6
+dump1 128681 futures; orders of three unseen pieces: chi2 per freedom 0.61 over 524, worst z 2.7
+   hidden hole 1 chi2 per freedom 0.00, worst z 0.0
+   hidden hole 2 chi2 per freedom 1.15, worst z 2.6
+   hidden hole 3 chi2 per freedom 0.94, worst z 2.5

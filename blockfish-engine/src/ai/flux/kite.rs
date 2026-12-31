@@ -33,6 +33,14 @@ struct Item {
     d: u8,
 }
 
+/// Research only: another draw of all imagined futures (0 is the usual one), and which futures of the trial are spread evenly:
+/// 1 its own, 2 those of the locks played on, 4 those that settle the end.
+pub static DRAW: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub static TRIAL_EVEN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub(super) fn draw() -> u64 {
+    DRAW.load(std::sync::atomic::Ordering::Relaxed).wrapping_mul(0xd1b54a32d192ed03)
+}
+
 /// Spreads the imagined futures evenly (study #400): the pieces after the first unseen one within the worlds that share it, which
 /// the usual draw deals evenly already, and the first two hidden holes over all worlds. Every single future is as likely as before.
 struct Even {
@@ -43,7 +51,7 @@ struct Even {
     spots: [Vec<usize>; 2],
 }
 impl Even {
-    fn new(worlds: usize, firsts: usize, roll: &mut impl FnMut() -> u32) -> Self {
+    pub(super) fn new(worlds: usize, firsts: usize, roll: &mut impl FnMut() -> u32) -> Self {
         let mut spots = [(); 2].map(|_| (0..worlds).collect::<Vec<_>>());
         for spot in &mut spots {
             for i in (1..worlds).rev() {
@@ -53,19 +61,19 @@ impl Even {
         Self { worlds, firsts, spots }
     }
     /// A number from 0 to 1 for the order of the pieces in world `i`.
-    fn order(&self, i: usize, roll: &mut impl FnMut() -> u32) -> f64 {
+    pub(super) fn order(&self, i: usize, roll: &mut impl FnMut() -> u32) -> f64 {
         let group = (self.worlds - i % self.firsts).div_ceil(self.firsts);
         ((i / self.firsts) as f64 + roll() as f64 / 4294967296.) / group as f64
     }
     /// The next piece of `n` by that number, which goes on within the piece.
-    fn piece(order: &mut f64, n: u32) -> u32 {
+    pub(super) fn piece(order: &mut f64, n: u32) -> u32 {
         *order *= n as f64;
         let k = (*order as u32).min(n - 1);
         *order -= k as f64;
         k
     }
     /// Hidden hole `j` (0 or 1) of world `i`: Jstris weights 1, 2, .., 2, 1 without the hole before it.
-    fn hole(&self, j: usize, i: usize, before: u64, roll: &mut impl FnMut() -> u32) -> u64 {
+    pub(super) fn hole(&self, j: usize, i: usize, before: u64, roll: &mut impl FnMut() -> u32) -> u64 {
         let weight = |x: u32| if before == 1 << x { 0. } else if x == 0 || x == 9 { 1. } else { 2. };
         let all: f64 = (0..10).map(weight).sum();
         let mut at = (self.spots[j][i] as f64 + roll() as f64 / 4294967296.) / self.worlds as f64 * all;
@@ -735,7 +743,7 @@ impl Pilot {
         for x in &prefix {
             available |= x.roots
         }
-        let mut rng = 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (rem as u64);
+        let mut rng = 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (rem as u64) ^ draw();
         #[cfg(feature = "pivotal-study")]
         if rem > 18
             && !prefix.is_empty()

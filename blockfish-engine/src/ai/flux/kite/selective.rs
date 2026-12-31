@@ -86,6 +86,43 @@ fn funnel_width(base_width: usize, step_idx: usize) -> usize {
     scaled.max(16)
 }
 
+/// One of the futures below, spread evenly or drawn: the pieces from `n` on (the first is dealt in turn either way), and the holes.
+fn deal(even: &Option<Even>, i: usize, mut m: u8, q: &mut [u8], mut each: impl FnMut(usize, u8), holes: &mut [u64], g: usize, rng: &mut u64) -> u8 {
+    let mut order = even.as_ref().map(|e| e.order(i, &mut || xorshift(rng)));
+    for j in 0..q.len() {
+        if m == 0 {
+            m = 127;
+        }
+        let mut p = m;
+        let idx = if j == 0 {
+            i as u32 % m.count_ones()
+        } else if let (Some(order), true) = (&mut order, j < 7) {
+            Even::piece(order, m.count_ones())
+        } else {
+            xorshift(rng) % m.count_ones()
+        };
+        for _ in 0..idx {
+            p &= p - 1;
+        }
+        q[j] = p.trailing_zeros() as u8;
+        m ^= 1 << q[j];
+        each(j, m)
+    }
+    let mut start = g;
+    if let Some(even) = even {
+        while start < (g + 2).min(holes.len()) {
+            holes[start] = even.hole(start - g, i, holes[start - 1], &mut || xorshift(rng));
+            start += 1
+        }
+    }
+    fill_future_holes(holes, start, rng);
+    m
+}
+fn evenly(what: u64, worlds: usize, mask: u8, rng: &mut u64) -> Option<Even> {
+    let firsts = if mask == 0 { 7 } else { mask.count_ones() as usize };
+    (TRIAL_EVEN.load(std::sync::atomic::Ordering::Relaxed) & what != 0).then(|| Even::new(worlds, firsts, &mut || xorshift(rng)))
+}
+
 fn fill_future_holes(holes: &mut [u64], start: usize, rng: &mut u64) {
     for j in start..holes.len() {
         let prev = if j > 0 { holes[j - 1] } else { 0 };
@@ -208,25 +245,9 @@ fn plan_compact_step(
         let mut w_holes = holes;
         let mut w_q = q;
 
+        let even = evenly(2, spec.inner_worlds, mask, &mut rng);
         for i in 0..spec.inner_worlds {
-            let mut m = mask;
-            for j in n..=horizon {
-                if m == 0 {
-                    m = 127;
-                }
-                let mut p = m;
-                let idx = if j == n {
-                    i as u32 % m.count_ones()
-                } else {
-                    xorshift(&mut rng) % m.count_ones()
-                };
-                for _ in 0..idx {
-                    p &= p - 1;
-                }
-                w_q[j] = p.trailing_zeros() as u8;
-                m ^= 1 << w_q[j];
-            }
-            fill_future_holes(&mut w_holes, g, &mut rng);
+            let m = deal(&even, i, mask, &mut w_q[n..=horizon], |_, _| (), &mut w_holes, g, &mut rng);
             work.bag = if m == 0 { 127 } else { m };
 
             layer.clear();
@@ -382,25 +403,9 @@ fn settle_compact(
     let mut sum_cost = 0.0f64;
     let mut count = 0usize;
 
+    let even = evenly(4, spec.settle_worlds, mask, &mut rng);
     for i in 0..spec.settle_worlds {
-        let mut m = mask;
-        for j in n..=horizon {
-            if m == 0 {
-                m = 127;
-            }
-            let mut p = m;
-            let idx = if j == n {
-                i as u32 % m.count_ones()
-            } else {
-                xorshift(&mut rng) % m.count_ones()
-            };
-            for _ in 0..idx {
-                p &= p - 1;
-            }
-            w_q[j] = p.trailing_zeros() as u8;
-            m ^= 1 << w_q[j];
-        }
-        fill_future_holes(&mut w_holes, g, &mut rng);
+        let m = deal(&even, i, mask, &mut w_q[n..=horizon], |_, _| (), &mut w_holes, g, &mut rng);
         work.bag = if m == 0 { 127 } else { m };
 
         layer.clear();
@@ -531,38 +536,23 @@ impl Pilot {
             ^ ctx.m1_after.0.wrapping_mul(0x9e3779b97f4a7c15)
             ^ ctx.m2_after.0.wrapping_mul(0xbf58476d1ce4e5b9)
             ^ (ctx.rem as u64)
-            ^ spec.seed_salt;
+            ^ spec.seed_salt
+            ^ draw();
         if rng == 0 {
             rng = 0x94d049bb133111ebu64;
         }
 
+        let even = evenly(1, spec.worlds, ctx.raw_mask, &mut rng);
         let mut futures = Vec::with_capacity(spec.worlds);
         for i in 0..spec.worlds {
             let mut q = [0u8; 32];
             let mut mask_after = [0u8; 32];
             q[..7].copy_from_slice(&ctx.q_vis);
-            let mut m = if ctx.raw_mask == 0 { 127 } else { ctx.raw_mask };
+            let m = if ctx.raw_mask == 0 { 127 } else { ctx.raw_mask };
             mask_after[6] = m;
-            for j in 7..32 {
-                if m == 0 {
-                    m = 127;
-                }
-                let mut p = m;
-                let idx = if j == 7 {
-                    i as u32 % m.count_ones()
-                } else {
-                    xorshift(&mut rng) % m.count_ones()
-                };
-                for _ in 0..idx {
-                    p &= p - 1;
-                }
-                q[j] = p.trailing_zeros() as u8;
-                m ^= 1 << q[j];
-                mask_after[j] = if m == 0 { 127 } else { m };
-            }
             let mut holes = [0u64; 32];
             holes[..ctx.g].copy_from_slice(&ctx.holes_vis[..ctx.g]);
-            fill_future_holes(&mut holes, ctx.g, &mut rng);
+            deal(&even, i, m, &mut q[7..], |j, m| mask_after[7 + j] = if m == 0 { 127 } else { m }, &mut holes, ctx.g, &mut rng);
             let settle_seed = ((xorshift(&mut rng) as u64) << 32) | (xorshift(&mut rng) as u64);
             futures.push(FutureWorld {
                 q,
