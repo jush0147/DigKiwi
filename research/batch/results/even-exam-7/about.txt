@@ -1,0 +1,7 @@
+commit 96e42757cdadbba2a1deebeeab3e4a51a6e519ec
+build cargo build --release --locked -p blockfish --features convert-study --example even_exam
+run zcat research/even/exam/boards.tsv.gz | awk "NR%14==7" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; ls /tmp/in.*; for p in 0 1 2 3; do $BIN/even_exam r12:1:0:0:64 e12:1:0:1:64 r48:4:1:0:96 e48:4:1:1:96 r192:16:1:0:8 e192:16:1:1:8 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > "$OUT/picks.tsv.gz"; python3 research/even/exam.py /tmp/all || true
+seconds 4109
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
