@@ -14,7 +14,7 @@
   * Also T = 0, and against Luck (its numbers were fitted on such boards, which flatters it).
   * Prediction: T = 0 +0.40%, T = 1.35 +0.25%, less than Luck by 0.4%.
 
-**2. Whole games on fresh starts.** 5,600 seeds (sha256 of "steady check 1 i", first 15 hex digits), 14 jobs, `cheap_games plain 48:4:80:0.000001:0:18:100:1`, THREADS=1, commit `661300a3870f15e0c282a8612dd17988ed071d43`, graded by its `games.py`. All games kept.
+**2. Whole games on fresh starts.** 5,600 seeds (sha256 of "steady check 1 i", first 15 hex digits), 20 jobs, `cheap_games plain 48:4:80:0.000001:0:18:100:1`, THREADS=1, commit `661300a3870f15e0c282a8612dd17988ed071d43`, graded by its `games.py`. All games kept.
   * Main as in #411: locks, 0.7 of the luck off. All below zero: confirmed. All above -0.3: the effect is much smaller than reported, whatever the sign. Standard error about 0.06.
   * Also: shares of games at 175 and 170 or fewer.
   * Prediction: -0.50; at 175 or fewer 5.4% -> 6.3%.
