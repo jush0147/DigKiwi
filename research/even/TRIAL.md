@@ -1,6 +1,6 @@
 # Plan (Opus): evenly spread futures inside the Trial
 
-2026-12-31T05:45Z, before any price was looked at.
+Written 2026-12-31, committed 05:40Z, before any price was looked at. (The first version said 05:45Z, which was a guess at the clock.)
 
 The Trial (#284, in the console as V2 Wide 48 Trial) plays its two best first locks on for two more locks in 16 imagined futures when they are less than 0.25 rows apart. In each of these it draws 6 futures for each lock played on and 8 to settle the end. It deals the first unseen piece evenly and draws the rest, like V2 Wide did. Sixteen is few, and #212 found that the choice between close locks is mostly lost in noise. So the same change as in #400 may help more here, again at no cost in time.
 
