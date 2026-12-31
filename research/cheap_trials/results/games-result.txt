@@ -1,0 +1,14 @@
+1000 starts finished by all, 0 cut short; topped out plain 0 48:4:80:0.000001:0:18:100:1 0
+plain: mean 183.457, sd 4.81, best 169, at most 175: 51, at most 170: 2; 177 ms a lock, longest 626, 0.0 plays a lock, another lock on 0.0%
+48:4:80:0.000001:0:18:100:1: mean 182.692, sd 4.56, best 169, at most 175: 54, at most 170: 6; 248 ms a lock, longest 1770, 13.4 plays a lock, another lock on 5.4%
+MAIN 48:4:80:0.000001:0:18:100:1 minus plain, luck off 0.7: -0.742 [-1.028, -0.458], error 0.147
+48:4:80:0.000001:0:18:100:1 minus plain, luck off 0.0: -0.765 [-1.105, -0.424], error 0.176
+48:4:80:0.000001:0:18:100:1 minus plain, luck off 1.0: -0.732 [-1.080, -0.387], error 0.178
+  share of games at most 175, points: +0.300 [-1.500, +2.100], error 0.911
+  pieces from 100 to 60 rows left: -0.144 [-0.330, +0.042], error 0.096
+  pieces from 60 to 20: -0.505 [-0.778, -0.229], error 0.139
+  pieces from 20 to 10: -0.124 [-0.295, +0.044], error 0.087
+  pieces from last 10: +0.008 [-0.150, +0.168], error 0.081
+  luck off 0.7, 100 to 60: -0.148 [-0.321, +0.027], error 0.089
+  luck off 0.7, 60 to 20: -0.553 [-0.788, -0.316], error 0.120
+  luck off 0.7, last 20: -0.041 [-0.225, +0.146], error 0.094
