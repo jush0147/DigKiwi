@@ -1,0 +1,28 @@
+6456 boards, 4646 with a choice and picked on, 56 seeds; 0 boards with a choice missing
+r48: 282 ms a lock; picks not among the priced locks 0.00%, other than its most common one 3.3%, other than the first 4.8%, priced in 12 futures only 0.02%
+e48: 279 ms a lock; picks not among the priced locks 0.00%, other than its most common one 2.7%, other than the first 4.5%, priced in 12 futures only 0.01%
+6456 boards, 4646 with a choice and picked on, 56 seeds; 0 boards with a choice missing
+lr: 4555 ms a lock; picks not among the priced locks 0.02%, other than its most common one 5.0%, other than the first 16.7%, priced in 12 futures only 0.02%
+le: 4473 ms a lock; picks not among the priced locks 0.02%, other than its most common one 4.6%, other than the first 16.5%, priced in 12 futures only 0.03%
+cheap: draws a board {4}, 23.0 plays and 0.106 s a board with a choice (one thread), another lock than the first on 9.5% of them
+cheap minus first, T 1.35: +0.497% [+0.313, +0.686] = 1.65 [1.37, 2.00] times
+cheap minus first, T 1.67: +0.508% [+0.302, +0.719] = 1.89 [1.46, 2.46] times
+cheap minus first, T 0.6: +0.480% [+0.335, +0.633] = 1.24 [1.16, 1.33] times
+cheap minus first, T 0.0: +0.482% [+0.354, +0.619]
+cheap minus net, T 1.35: +0.388% [+0.248, +0.524] = 1.48 [1.28, 1.70] times
+cheap minus net, T 1.67: +0.379% [+0.221, +0.529] = 1.61 [1.32, 1.94] times
+cheap minus net, T 0.6: +0.414% [+0.301, +0.528] = 1.20 [1.14, 1.27] times
+cheap minus net, T 0.0: +0.443% [+0.339, +0.549]
+first minus net, T 1.35: -0.109% [-0.242, +0.019] = 0.90 [0.78, 1.02] times
+first minus net, T 1.67: -0.130% [-0.277, +0.013] = 0.85 [0.71, 1.02] times
+first minus net, T 0.6: -0.066% [-0.174, +0.039] = 0.97 [0.92, 1.02] times
+first minus net, T 0.0: -0.040% [-0.135, +0.055]
+luck minus net, T 1.35: +0.739% [+0.540, +0.936] = 2.11 [1.73, 2.58] times
+luck minus net, T 1.67: +0.745% [+0.523, +0.965] = 2.54 [1.92, 3.34] times
+luck minus net, T 0.6: +0.722% [+0.561, +0.883] = 1.38 [1.29, 1.49] times
+luck minus net, T 0.0: +0.712% [+0.562, +0.862]
+cheap minus luck, T 1.35: -0.350% [-0.501, -0.197] = 0.70 [0.60, 0.82] times
+cheap minus luck, T 1.67: -0.366% [-0.535, -0.195] = 0.63 [0.51, 0.78] times
+cheap minus luck, T 0.6: -0.308% [-0.426, -0.190] = 0.87 [0.83, 0.92] times
+cheap minus luck, T 0.0: -0.269% [-0.376, -0.165]
+cheap minus net, T 1.35, two halves of the seeds: +0.452% +0.323%
