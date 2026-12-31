@@ -423,6 +423,22 @@ impl Engine {
             .map(|p| p.eval_topk_crn(ctx, cands, spec))
     }
 
+    #[cfg(feature = "convert-study")]
+    pub fn decision_for_topk(&mut self, obs: &Observation, k: usize) -> Option<Decision> {
+        let pilot = self.pilot.as_ref()?;
+        let mv = pilot.last_topk_move(k)?;
+        let s = obs.snapshot().ok()?;
+        let m = pilot.placement(mv, obs.garbage_rows as usize);
+        let inputs = self.ai.inputs_for_place(&s.matrix, m)?;
+        Some(Decision::Play {
+            piece: idx_to_color(m.color_idx as usize).as_char(),
+            row: m.norm_i,
+            column: m.norm_j,
+            rotation: m.tf.2 as u8,
+            inputs,
+        })
+    }
+
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.
     #[cfg(feature = "pivotal-study")]
     pub fn allocation(&self) -> [i32; 8] {

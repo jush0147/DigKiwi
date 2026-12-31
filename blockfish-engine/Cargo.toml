@@ -303,3 +303,7 @@ required-features = ["convert-study", "block-stacker"]
 [[example]]
 name = "next5_bayes_gap"
 required-features = ["convert-study", "block-stacker"]
+
+[[example]]
+name = "usel100_exam"
+required-features = ["convert-study", "block-stacker"]

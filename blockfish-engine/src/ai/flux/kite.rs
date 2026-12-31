@@ -329,6 +329,7 @@ pub struct Pilot {
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
     last_topk: Vec<((u64, u8, u8), f64)>,
+    last_topk_moves: Vec<Move>,
 }
 impl Pilot {
     pub fn new(tilted: bool) -> Self {
@@ -349,6 +350,7 @@ impl Pilot {
             sel_switches: 0,
             last_top2: None,
             last_topk: vec![],
+            last_topk_moves: vec![],
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -394,6 +396,9 @@ impl Pilot {
     }
     pub(crate) fn last_topk(&self) -> &[((u64, u8, u8), f64)] {
         &self.last_topk
+    }
+    pub(crate) fn last_topk_move(&self, k: usize) -> Option<Move> {
+        self.last_topk_moves.get(k).copied()
     }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
@@ -475,6 +480,7 @@ impl Pilot {
         self.ranked.clear();
         self.last_top2 = None;
         self.last_topk.clear();
+        self.last_topk_moves.clear();
         let plan_t0 = std::time::Instant::now();
         let g = ctx.garbage_rows? as usize;
         let rem = ctx.remaining_garbage? as usize;
@@ -953,6 +959,7 @@ impl Pilot {
                     }
                     if !self.last_topk.iter().any(|(a, _)| *a == after) {
                         self.last_topk.push((after, g_milli));
+                        self.last_topk_moves.push(first[entry.1]);
                     }
                 }
                 if self.selective_v2 && ctx.gap_milli <= 250.0 && ctx.m1_after != ctx.m2_after {
