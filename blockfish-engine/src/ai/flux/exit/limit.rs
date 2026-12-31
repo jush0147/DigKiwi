@@ -7,6 +7,11 @@
 use super::*;
 use std::collections::HashMap;
 
+/// LIGHT=1: garbage is priced without drawn futures, whatever the judge of the pieces does.
+fn light() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var("LIGHT").is_ok())
+}
 /// Everything a game will reveal.
 pub struct Tape {
     pub pieces: Vec<u8>,
@@ -337,7 +342,7 @@ impl Eye {
         let dice = (t as u64 + 1).wrapping_mul(0xd1342543de82ef95);
         let mut luck = [0f32; 2];
         // Any judge may price any reveal. Garbage matters less and has more outcomes.
-        let cheap = &if k.worlds == 0 { Knobs { ahead: 0, soft: [0.; 2], ..*k } } else { *k };
+        let cheap = &if k.worlds == 0 || light() { Knobs { worlds: 0, ahead: 0, soft: [0.; 2], ..*k } } else { *k };
         for j in before..now {
             if j - d >= k.deep {
                 break;

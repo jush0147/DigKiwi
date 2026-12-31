@@ -33,6 +33,13 @@ fn tape(seed: u64) -> Tape {
     let id = |c: char| "IOTSZJL".find(c).unwrap() as u8;
     Tape { pieces: st.peek_future_pieces(420).iter().map(|p| id(*p)).collect(), holes }
 }
+/// "id pieces holes found" (research/ties/strict/again.py): a short game, only the first `n` holes.
+fn short(line: &str, n: usize) -> (String, Tape) {
+    let v: Vec<&str> = line.split_whitespace().collect();
+    let pieces = v[1].chars().map(|c| "IOTSZJL".find(c).unwrap() as u8).collect();
+    let holes = v[2].bytes().take(n).map(|c| 1u64 << (c - b'0')).collect();
+    (v[0].into(), Tape { pieces, holes })
+}
 /// Panics unless the path clears all 100 rows with exactly this many locks.
 fn replay(seed: u64, x: &Found, engine: &mut Engine) {
     let mut st = Stacker::new(Rc::new(Ruleset::jstris_180()), Config::jstris_100l(Some(seed)));
@@ -135,6 +142,19 @@ fn main() {
     }
     let f = |i: usize| a[i].parse::<f32>().unwrap();
     let k = Knobs { width: a[2].parse().unwrap(), fan: a[3].parse().unwrap(), fee: [f(4), f(5)], trust: f(6), ..judge(&a[7]) };
+    // SHORT=n: lines of short games on stdin instead of seeds, n holes each. PACE: rows a lock.
+    if let Ok(n) = std::env::var("SHORT") {
+        drop(seeds);
+        let k = Knobs { pace: std::env::var("PACE").map_or(k.pace, |x| x.parse().unwrap()), ..k };
+        for line in std::io::stdin().lock().lines() {
+            let (id, t) = short(&line.unwrap(), n.parse().unwrap());
+            match search(&net, &t, &k) {
+                Some(x) => println!("{},{},{:.4}", id, x.locks, x.fair),
+                None => println!("{},99,99", id),
+            }
+        }
+        return;
+    }
     for seed in seeds {
         let t = std::time::Instant::now();
         match search(&net, &tape(seed), &k) {
