@@ -205,6 +205,8 @@ struct Eye {
     geom: Search,
     leaf: Arc<Leaf>,
     net: Arc<Net>,
+    /// The one that reads the luck. A bad one costs noise, never a bias.
+    quick: Arc<Net>,
     room: Room,
     layer: Vec<Pos>,
     next: Vec<Pos>,
@@ -220,7 +222,7 @@ impl Eye {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
         let (leaf, net) = (leaf.clone(), net.clone());
-        Self { geom, leaf, net, room: Default::default(), layer: vec![], next: vec![], ends: vec![], table: vec![0; 4096], narrow: 8, top: 6 }
+        Self { geom, leaf, quick: net.clone(), net, room: Default::default(), layer: vec![], next: vec![], ends: vec![], table: vec![0; 4096], narrow: 8, top: 6 }
     }
     /// Without the network, which is too slow for every board.
     fn value(&self, cap: u64, hand: u8, bag: u8, holes: &[u64]) -> f32 {
@@ -408,7 +410,10 @@ impl Eye {
         let layer = std::mem::take(&mut self.layer);
         let mut best = [LOST; 7];
         for p in pieces(bag) {
-            for v in self.replies(&layer, p, after(bag, p), holes) {
+            std::mem::swap(&mut self.net, &mut self.quick);
+            let told = self.replies(&layer, p, after(bag, p), holes);
+            std::mem::swap(&mut self.net, &mut self.quick);
+            for v in told {
                 best[p as usize] = best[p as usize].min(v + PACE * q.len() as f32)
             }
         }
@@ -485,14 +490,18 @@ pub struct Form {
     pub luck: usize,
     pub top: usize,
     pub end: (usize, usize),
+    /// Where the small network answers: 1 for the luck, 2 for the follower, 4 for the price of the end.
+    pub lite: u8,
 }
 /// The one of studies #212 and #285.
-pub const USUAL: Form = Form { locks: LOCKS, beams: (128, 44), worlds: 12, ahead: 10, last: 64, luck: 8, top: 6, end: (64, 16) };
+pub const USUAL: Form = Form { locks: LOCKS, beams: (128, 44), worlds: 12, ahead: 10, last: 64, luck: 8, top: 6, end: (64, 16), lite: 0 };
 impl Seat {
-    fn new(leaf: &Arc<Leaf>, net: &Arc<Net>, form: Form) -> Self {
-        let mut hand = Pilot::follower(leaf, net, form.beams);
+    fn new(leaf: &Arc<Leaf>, net: &Arc<Net>, lite: &Arc<Net>, form: Form) -> Self {
+        let which = |bit: u8| if form.lite & bit != 0 { lite } else { net };
+        let mut hand = Pilot::follower(leaf, which(2), form.beams);
         hand.shrink((form.worlds, form.ahead, form.last));
-        let mut eye = Eye::new(leaf, net);
+        let mut eye = Eye::new(leaf, which(4));
+        eye.quick = which(1).clone();
         (eye.narrow, eye.top) = (form.luck, form.top.clamp(1, 6));
         Self { hand, eye, form }
     }
@@ -571,7 +580,7 @@ impl Patient {
     /// None for a player without the learned scores. `target` is the count that would be a success.
     pub fn new(player: &Pilot, line: u16, target: u16, threads: usize, limit: Duration) -> Option<Self> {
         let (leaf, net) = player.learned()?;
-        let seat = || Seat::new(leaf, net, USUAL);
+        let seat = || Seat::new(leaf, net, net, USUAL);
         let prior = if target <= 160 { &FAR } else { &NEAR };
         Some(Self { seats: (0..threads.max(1)).map(|_| seat()).collect(), prior, line: line as f64, limit })
     }

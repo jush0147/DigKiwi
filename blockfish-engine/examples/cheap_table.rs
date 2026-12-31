@@ -1,6 +1,6 @@
 //! cheap_table FUTURES EVERY AT [NET FORM] < boards     Costs of the measured first locks of `headroom_boards` in FUTURES dealt futures, for every EVERY-th board from AT on:
 //! seed, lock, then for every first lock its costs in rows. SALT=n deals other futures.
-//! NET is a small network or `-`, FORM locks:beam:beam:futures:ahead:last:luck:top:end:end, by default 4:128:44:12:10:64:8:6:64:16.
+//! NET is a small network or `-`, FORM locks:beam:beam:futures:ahead:last:luck:top:end:end:lite, by default 4:128:44:12:10:64:8:6:64:16:0.
 use blockfish::decision::{Engine, SteadyForm, Strategy, USUAL};
 use std::{io::BufRead, time::Instant};
 fn main() {
@@ -9,7 +9,7 @@ fn main() {
     let lite = b.get(3).filter(|x| *x != "-").map(|x| std::fs::read(x).unwrap());
     let form = b.get(4).map_or(USUAL, |x| {
         let v: Vec<usize> = x.split(':').map(|x| x.parse().unwrap()).collect();
-        SteadyForm { locks: v[0], beams: (v[1], v[2]), worlds: v[3], ahead: v[4], last: v[5], luck: v[6], top: v[7], end: (v[8], v[9]) }
+        SteadyForm { locks: v[0], beams: (v[1], v[2]), worlds: v[3], ahead: v[4], last: v[5], luck: v[6], top: v[7], end: (v[8], v[9]), lite: v[10] as u8 }
     });
     let mut e = Engine::new(Strategy::WideV2).unwrap();
     e.learn();
