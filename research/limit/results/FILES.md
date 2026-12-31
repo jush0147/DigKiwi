@@ -1,0 +1,4 @@
+Offline, not live. `python3 ../report.py` prints every number.
+- `dual5.csv`, `dual6.csv`: `dual.cpp` on the 1000 draws of #402 (`again.py ../../ties/long/games/e6.in 10 1`). id, K at the start, penalized least, positions, seconds. Six holes was stopped after 90 minutes; only starts with all ten draws are used.
+- `real.csv`: `PLAYED` in `limit`. width, seed, pieces, own price, boards, seconds, price by playing on, and the luck of the even and of the odd locks in pieces.
+- `dev/`: whole games on development seeds. `O20`, `scan`, `ag`, `mix` have all holes shown (OPEN=1). `hidden-W7-w20` was meant to, but ran an old program that ignores the switch: its holes are hidden. `ag` is a test of `AGAIN` (last columns: the same path priced by seven other judges), `mix` ends with two such prices. `grain-*.csv`: `limit grain`, read by `../grain.py`.
