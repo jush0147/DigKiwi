@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="376" viewBox="0 0 900 376" font-family="Arial, sans-serif">
+<title>Mean locks saved against Wide at equal dig counts, same 51 triggered games</title>
+<desc>The rescue leads by 2.59 locks at dig 7 and trails by 3.10 at dig 8. The deficit persists through dig 15.</desc>
+<rect width="900" height="376" fill="#f9fbfc"/>
+<text x="30" y="35" font-size="23" font-weight="700" fill="#18344a" text-anchor="start">One extra dig reverses the lead</text>
+<text x="30" y="60" font-size="16" font-weight="400" fill="#18344a" text-anchor="start">Mean locks saved vs V2 Wide at the same garbage row  •  51 triggered games</text>
+<path d="M60 299H873" stroke="#e1e8ec"/>
+<text x="46" y="304" font-size="14" font-weight="400" fill="#18344a" text-anchor="end">-4</text>
+<path d="M60 269H873" stroke="#e1e8ec"/>
+<text x="46" y="274" font-size="14" font-weight="400" fill="#18344a" text-anchor="end">-3</text>
+<path d="M60 239H873" stroke="#e1e8ec"/>
+<text x="46" y="244" font-size="14" font-weight="400" fill="#18344a" text-anchor="end">-2</text>
+<path d="M60 209H873" stroke="#e1e8ec"/>
+<text x="46" y="214" font-size="14" font-weight="400" fill="#18344a" text-anchor="end">-1</text>
+<path d="M60 179H873" stroke="#a1b4bd"/>
+<text x="46" y="184" font-size="14" font-weight="400" fill="#18344a" text-anchor="end">0</text>
+<path d="M60 149H873" stroke="#e1e8ec"/>
+<text x="46" y="154" font-size="14" font-weight="400" fill="#18344a" text-anchor="end">1</text>
+<path d="M60 119H873" stroke="#e1e8ec"/>
+<text x="46" y="124" font-size="14" font-weight="400" fill="#18344a" text-anchor="end">2</text>
+<path d="M60 89H873" stroke="#e1e8ec"/>
+<text x="46" y="94" font-size="14" font-weight="400" fill="#18344a" text-anchor="end">3</text>
+<rect x="79" y="167.82" width="42" height="11.18" fill="#007367"/>
+<text x="100" y="160" font-size="15" font-weight="400" fill="#007367" text-anchor="middle">+0.37</text>
+<text x="100" y="324" font-size="16" font-weight="400" fill="#18344a" text-anchor="middle">4</text>
+<rect x="146" y="151.94" width="42" height="27.06" fill="#007367"/>
+<text x="167" y="144" font-size="15" font-weight="400" fill="#007367" text-anchor="middle">+0.90</text>
+<text x="167" y="324" font-size="16" font-weight="400" fill="#18344a" text-anchor="middle">5</text>
+<rect x="213" y="125.47" width="42" height="53.53" fill="#007367"/>
+<text x="234" y="117" font-size="15" font-weight="400" fill="#007367" text-anchor="middle">+1.78</text>
+<text x="234" y="324" font-size="16" font-weight="400" fill="#18344a" text-anchor="middle">6</text>
+<rect x="280" y="101.35" width="42" height="77.65" fill="#007367"/>
+<text x="301" y="93" font-size="15" font-weight="700" fill="#007367" text-anchor="middle">+2.59</text>
+<text x="301" y="324" font-size="16" font-weight="700" fill="#18344a" text-anchor="middle">7</text>
+<rect x="347" y="179.00" width="42" height="92.94" fill="#b5432a"/>
+<text x="368" y="289" font-size="15" font-weight="700" fill="#b5432a" text-anchor="middle">-3.10</text>
+<text x="368" y="324" font-size="16" font-weight="700" fill="#18344a" text-anchor="middle">8</text>
+<rect x="414" y="179.00" width="42" height="86.47" fill="#b5432a"/>
+<text x="435" y="282" font-size="15" font-weight="400" fill="#b5432a" text-anchor="middle">-2.88</text>
+<text x="435" y="324" font-size="16" font-weight="400" fill="#18344a" text-anchor="middle">9</text>
+<rect x="481" y="179.00" width="42" height="97.06" fill="#b5432a"/>
+<text x="502" y="293" font-size="15" font-weight="400" fill="#b5432a" text-anchor="middle">-3.24</text>
+<text x="502" y="324" font-size="16" font-weight="400" fill="#18344a" text-anchor="middle">10</text>
+<rect x="548" y="179.00" width="42" height="101.76" fill="#b5432a"/>
+<text x="569" y="298" font-size="15" font-weight="400" fill="#b5432a" text-anchor="middle">-3.39</text>
+<text x="569" y="324" font-size="16" font-weight="400" fill="#18344a" text-anchor="middle">11</text>
+<rect x="615" y="179.00" width="42" height="103.53" fill="#b5432a"/>
+<text x="636" y="300" font-size="15" font-weight="400" fill="#b5432a" text-anchor="middle">-3.45</text>
+<text x="636" y="324" font-size="16" font-weight="400" fill="#18344a" text-anchor="middle">12</text>
+<rect x="682" y="179.00" width="42" height="96.47" fill="#b5432a"/>
+<text x="703" y="292" font-size="15" font-weight="400" fill="#b5432a" text-anchor="middle">-3.22</text>
+<text x="703" y="324" font-size="16" font-weight="400" fill="#18344a" text-anchor="middle">13</text>
+<rect x="749" y="179.00" width="42" height="95.29" fill="#b5432a"/>
+<text x="770" y="291" font-size="15" font-weight="400" fill="#b5432a" text-anchor="middle">-3.18</text>
+<text x="770" y="324" font-size="16" font-weight="400" fill="#18344a" text-anchor="middle">14</text>
+<rect x="816" y="179.00" width="42" height="92.94" fill="#b5432a"/>
+<text x="837" y="289" font-size="15" font-weight="400" fill="#b5432a" text-anchor="middle">-3.10</text>
+<text x="837" y="324" font-size="16" font-weight="400" fill="#18344a" text-anchor="middle">15</text>
+<text x="460" y="356" font-size="16" font-weight="400" fill="#18344a" text-anchor="middle">Digs since the original window opened</text>
+</svg>

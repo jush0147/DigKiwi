@@ -1,0 +1,207 @@
+{
+  "paths": 127,
+  "caps": 71,
+  "bounds": {
+    "10": 5,
+    "11": 30,
+    "12": 28,
+    "13": 4,
+    "17": 4
+  },
+  "to_eleven": {
+    "attempts": 29820,
+    "strip_survivors": 14700,
+    "three_survivors": 144,
+    "full_survivors": 0
+  },
+  "IL": {
+    "keys": [
+      [
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ]
+    ],
+    "played": "LTOJOSILZ",
+    "digs": [
+      1,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "LI": {
+    "keys": [
+      [
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "CCW",
+        "Left",
+        "HD"
+      ]
+    ],
+    "played": "LTOJOSLZI",
+    "digs": [
+      1,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "optimal": {
+    "IL": [
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Right",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "Right",
+        "CCW",
+        "HD"
+      ],
+      [
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "CCW",
+        "Left",
+        "HD"
+      ]
+    ],
+    "LI": [
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "Left",
+        "HD"
+      ],
+      [
+        "Right",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "Right",
+        "CCW",
+        "HD"
+      ],
+      [
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "HD"
+      ],
+      [
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "Left",
+        "Left",
+        "Left",
+        "CCW",
+        "Left",
+        "HD"
+      ]
+    ]
+  },
+  "tight": [
+    2,
+    3,
+    4,
+    5,
+    12
+  ]
+}
