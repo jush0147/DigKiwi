@@ -38,6 +38,14 @@ fn even_futures() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| std::env::var_os("EVEN_FUTURES").is_some()) || EVEN.load(std::sync::atomic::Ordering::Relaxed)
 }
+/// Research only: FILL_FIRST=a,b,c plays the best lock that clears nothing instead of a better one that clears a row, when its word is at most that
+/// many rows behind and it reveals garbage: a with three to five rows in view, b with six, c with seven. It fills the garbage up to nine rows at once,
+/// so new holes are seen one lock earlier, which the imagined futures, where every hole is known, cannot value.
+fn fill_first(rows: usize) -> Option<f64> {
+    static ON: std::sync::OnceLock<Option<Vec<f64>>> = std::sync::OnceLock::new();
+    let by = ON.get_or_init(|| std::env::var("FILL_FIRST").ok().map(|x| x.split(',').map(|y| y.parse().expect("FILL_FIRST")).collect::<Vec<f64>>()));
+    by.as_ref().filter(|by| by.len() == 3 && (3..=7).contains(&rows)).map(|by| by[rows.max(5) - 5])
+}
 /// Research only: the same switch from inside a program, and another draw of the futures (0 is the usual one).
 pub static EVEN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 pub static DRAW: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
@@ -1019,6 +1027,15 @@ impl Pilot {
             }
         }
         let unit = samples.max(1) as f64 * 1e5;
+        // Far from the end only: there the futures stop before the last row, and filling up always gives nine rows.
+        if let (Some(most), true) = (fill_first(g), rem > 12 && samples > 0 && !has_success) {
+            let puts = |i: usize| first_after.get(i).is_some_and(|x: &(u64, u8, u8)| x.2 == 0 && x.0.count_ones() == cap.count_ones() + 4);
+            if let Some(i) = order.iter().position(|x| puts(x.1)) {
+                if (order[0].0 .1 - order[i].0 .1) as f64 / unit <= most {
+                    order[..=i].rotate_right(1)
+                }
+            }
+        }
         self.ranked.extend(order.iter().map(|x| (first[x.1], -(x.0 .1 as f64) / unit)));
         let ai = ai?;
         #[cfg(feature = "slack-study")]
