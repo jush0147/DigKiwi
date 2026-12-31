@@ -25,7 +25,7 @@ All 14 jobs finished ([run](https://github.com/jush0147/DigKiwi/actions/runs/529
 | t7 - t3, also the 6 and the 8 | -0.000 [-0.014, +0.014] | +0.02 |
 
 * By the rule: better. It is about 0.13 locks per 100 rows on the exam; whole games kept a third to a half of such gains before (#367).
-* Two thirds of it come from the main search, which `--even` already does. Spreading the Trial's own futures adds 0.02 at most 0.05, not told apart from zero, and the 6 and 8 add nothing. So the clean version needs no more code.
+* Two thirds of it come from the main search, which `--even` already does. Spreading the Trial's own futures adds 0.02, 0.05 at most, not told apart from zero, and the 6 and 8 add nothing. So the clean version needs no more code.
 * No cost in time: 530, 519, 522 and 517 ms a lock (one thread, four at a time).
 * I expected more from the 16 futures, because 16 is few. The first unseen piece was dealt evenly already, and that seems to be most of what there is.
-* Whole games of t7 against t0 are not run: 0.05 to 0.1 locks would need some 30,000 pairs.
+* Whole games of t7 against t0 are not run: seeing 0.1 locks takes some 30,000 pairs, seeing 0.05 four times that.
