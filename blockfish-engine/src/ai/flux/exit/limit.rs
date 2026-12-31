@@ -75,6 +75,8 @@ pub struct Found {
     /// Rows charged up to each lock.
     pub paid: Vec<f32>,
     pub boards: u64,
+    /// Ordinary rows, Hold, rows dug and rows shown after every lock but the last.
+    states: Vec<(u64, u8, usize, usize)>,
 }
 /// Values of the locks that follow a public position, by the one piece not seen yet.
 struct Eye {
@@ -508,13 +510,14 @@ impl Tape {
         127 ^ self.pieces[n / 7 * 7..n].iter().fold(0, |m, p| m | 1 << p)
     }
 }
-/// The cheapest penalized game found.
-pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
+/// The cheapest penalized game found. The judges in `more` price every reveal too, and the mean counts.
+pub fn search(net: &Net, tape: &Tape, k: &Knobs, more: &[(Net, Knobs)]) -> Option<Found> {
+    let mut help: Vec<Eye> = more.iter().map(|x| Eye::new(x.1.eye)).collect();
     let total = tape.holes.len();
     let mut eye = Eye::new(k.eye.max(1));
     let stay = Move { pos: 0, rot: 0, piece: 0, swap: false };
     let mut layer = vec![At { cap: 0, hand: tape.pieces[0], digs: 0, seen: open(total) as u8, paid: 0., score: 0., from: 0, mv: stay }];
-    let mut trail: Vec<Vec<(u32, Move, f32)>> = vec![];
+    let mut trail: Vec<Vec<(u32, Move, f32, (u64, u8, usize, usize))>> = vec![];
     let mut best: Option<(f32, usize, u32, Move)> = None;
     let mut boards = 0;
     let mut plans: Vec<Vec<(f32, Root)>> = vec![];
@@ -605,13 +608,21 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
             plans.clear();
             for y in &mut next {
                 let before = layer[y.from as usize].seen as usize;
-                let (luck, got) = eye.price(net, k, tape, t + 1, (y.cap, y.hand, y.digs as usize, y.seen as usize), before);
+                let at = (y.cap, y.hand, y.digs as usize, y.seen as usize);
+                let (mut luck, got) = eye.price(net, k, tape, t + 1, at, before);
+                // Several judges share the price: a board has to fool all of them to earn much.
+                for (eye, (net, k)) in help.iter_mut().zip(more) {
+                    let l = eye.price(net, k, tape, t + 1, at, before).0;
+                    luck[0] += l[0];
+                    luck[1] += l[1]
+                }
+                luck = luck.map(|x| x / (1 + more.len()) as f32);
                 y.paid += k.fee[0] * luck[0] + k.fee[1] * luck[1];
                 y.score = (t + 1) as f32 * k.pace + y.paid - y.digs as f32 + k.trust * got;
                 plans.push(eye.kids(tape.pieces[t + 7]));
             }
         }
-        trail.push(next.iter().map(|x| (x.from, x.mv, x.paid)).collect());
+        trail.push(next.iter().map(|x| (x.from, x.mv, x.paid, (x.cap, x.hand, x.digs as usize, x.seen as usize))).collect());
         layer = next;
         if layer.is_empty() {
             break;
@@ -620,15 +631,18 @@ pub fn search(net: &Net, tape: &Tape, k: &Knobs) -> Option<Found> {
     let (cost, locks, mut at, mv) = best?;
     let mut path = vec![mv];
     let mut paid = vec![];
+    let mut states = vec![];
     for row in trail[..locks - 1].iter().rev() {
-        let (from, mv, sum) = row[at as usize];
+        let (from, mv, sum, state) = row[at as usize];
+        states.push(state);
         path.push(mv);
         paid.push(sum);
         at = from;
     }
     path.reverse();
     paid.reverse();
-    Some(Found { locks, fair: cost / k.pace, path, paid, boards })
+    states.reverse();
+    Some(Found { locks, fair: cost / k.pace, path, paid, boards, states })
 }
 
 impl Found {
@@ -679,6 +693,84 @@ pub fn grain(judges: &[(&Net, Knobs)], tape: &Tape, next: usize, skip: usize) ->
         } else if !r.lines {
             seen = seen.max((d + 9).min(total))
         }
+    }
+    out
+}
+/// Luck of the pieces, in rows, that another judge reads along a path (garbage only if it was hidden).
+pub fn again(net: &Net, k: &Knobs, tape: &Tape, x: &Found) -> Vec<f32> {
+    let mut eye = Eye::new(k.eye);
+    let mut before = open(tape.holes.len());
+    x.states.iter().enumerate().map(|(t, &s)| {
+        let l = eye.price(net, k, tape, t + 1, s, before).0;
+        before = s.3;
+        l[0] + l[1]
+    }).collect()
+}
+/// The luck of every piece along a path, priced by playing on instead of by a judge: a legal player
+/// (`k`) goes on for `steps` locks in `futures` drawn futures for each piece that could have come, and
+/// only then its own estimate settles the rest. Later luck is taken off, which changes no mean.
+/// With all holes shown. The path must not have been chosen with these draws.
+pub fn played(net: &Net, k: &Knobs, tape: &Tape, x: &Found, futures: usize, steps: usize) -> Vec<f32> {
+    let mut eye = Eye::new(k.eye);
+    let total = tape.holes.len();
+    let mut out = vec![];
+    for (t0, &(cap, hand, d, _)) in x.states.iter().enumerate() {
+        let t = t0 + 1;
+        let bag = tape.bag(t + 6);
+        let could: Vec<u8> = (0..7).filter(|c| bag >> c & 1 != 0).collect();
+        if could.len() == 1 {
+            out.push(0.);
+            continue;
+        }
+        let mut sum = [0f32; 7];
+        for f in 0..futures {
+            let mut r = Race::new((t as u64) << 20 ^ (f as u64 + 1).wrapping_mul(0x9fb21c651e98df25) ^ tape.pieces.iter().fold(7, |h: u64, &p| h.wrapping_mul(31) + p as u64));
+            let orders: Vec<Vec<u8>> = (0..4).map(|_| {
+                let mut o: Vec<u8> = (0..7).collect();
+                for i in (1..7).rev() {
+                    o.swap(i, r.roll(i as u32 + 1) as usize)
+                }
+                o
+            }).collect();
+            for &c in &could {
+                let mut sim = Tape { pieces: tape.pieces[..t + 6].to_vec(), holes: tape.holes.clone() };
+                sim.pieces.push(c);
+                sim.pieces.extend(orders[0].iter().filter(|&&p| p != c && bag >> p & 1 != 0));
+                sim.pieces.extend(orders[1..].iter().flatten());
+                let (mut cap, mut hand, mut d, mut cost) = (cap, hand, d, 0f32);
+                for i in 0..=steps {
+                    let u = t + i;
+                    let mut six = vec![hand];
+                    six.extend(&sim.pieces[u + 1..u + 6]);
+                    let k = Knobs { salt: f as u64 + 1000, ..*k };
+                    eye.look(net, &k, (u as u64 + 1).wrapping_mul(0xd1342543de82ef95) ^ k.salt, cap, &six, sim.bag(u + 6), &sim.holes[d..], true);
+                    let (each, mean) = eye.read(sim.bag(u + 6));
+                    let now = sim.pieces[u + 6];
+                    if i > 0 {
+                        cost += mean - each[now as usize]
+                    }
+                    if i == steps {
+                        cost += each[now as usize];
+                        break;
+                    }
+                    let Some((_, r)) = eye.kids(now).into_iter().filter(|x| x.0 < 20.).min_by(|x, y| x.0.total_cmp(&y.0)) else {
+                        cost += 20.;
+                        break;
+                    };
+                    cost += k.pace - r.dig as u8 as f32;
+                    cap = r.cap;
+                    hand = r.hand;
+                    d += r.dig as usize;
+                    if d == total {
+                        cost += k.end;
+                        break;
+                    }
+                }
+                sum[c as usize] += cost / futures as f32
+            }
+        }
+        let mean = could.iter().map(|&c| sum[c as usize]).sum::<f32>() / could.len() as f32;
+        out.push(mean - sum[tape.pieces[t + 6] as usize])
     }
     out
 }

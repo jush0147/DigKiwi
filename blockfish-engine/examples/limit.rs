@@ -14,7 +14,7 @@
 use block_stacker::{Config, Ruleset, Stacker};
 use blockfish::{
     ai::exit::{
-        limit::{doubts, grain, noise, search, shift, Found, Gauge, Knobs, Tape},
+        limit::{again, played, doubts, grain, noise, search, shift, Found, Gauge, Knobs, Tape},
         Net,
     },
     decision::{Decision, Engine, Observation, Strategy},
@@ -155,13 +155,16 @@ fn main() {
     }
     let f = |i: usize| a[i].parse::<f32>().unwrap();
     let k = Knobs { width: a[2].parse().unwrap(), fan: a[3].parse().unwrap(), fee: [f(4), f(5)], trust: f(6), ..judge(&a[7]) };
+    // AGAIN="NET=JUDGE ..": what other judges make of the path found. MIX="NET=JUDGE ..": judges that share the price with the first.
+    let list = |name: &str, k: &Knobs| -> Vec<(Net, Knobs)> { std::env::var(name).map_or(vec![], |x| x.split(' ').map(|x| x.split_once('=').unwrap()).map(|(n, j)| (Net::open(n), Knobs { pace: k.pace, ..judge(j) })).collect()) };
+    let (others, mix) = (list("AGAIN", &k), list("MIX", &k));
     // SHORT=n: lines of short games on stdin instead of seeds, n holes each. PACE: rows a lock.
     if let Ok(n) = std::env::var("SHORT") {
         drop(seeds);
         let k = Knobs { pace: std::env::var("PACE").map_or(k.pace, |x| x.parse().unwrap()), ..k };
         for line in std::io::stdin().lock().lines() {
             let (id, t) = short(&line.unwrap(), n.parse().unwrap());
-            match search(&net, &t, &k) {
+            match search(&net, &t, &k, &mix) {
                 Some(x) => println!("{},{},{:.4}", id, x.locks, x.fair),
                 None => println!("{},99,99", id),
             }
@@ -170,11 +173,20 @@ fn main() {
     }
     for seed in seeds {
         let t = std::time::Instant::now();
-        match search(&net, &tape(seed), &k) {
+        match search(&net, &tape(seed), &k, &mix) {
             Some(x) => {
                 let cpu = t.elapsed().as_secs_f64();
                 replay(seed, &x, &mut engine);
-                println!("{},{},{:.3},{},{:.1}", seed, x.locks, x.fair, x.boards, cpu);
+                // PLAYED="NET=JUDGE FUTURES STEPS": the same path priced by a legal player that plays on.
+                let real = std::env::var("PLAYED").map_or(String::new(), |v| {
+                    let v: Vec<&str> = v.split(' ').collect();
+                    let (n, j) = v[0].split_once('=').unwrap();
+                    let l = played(&Net::open(n), &Knobs { pace: k.pace, ..judge(j) }, &tape(seed), &x, v[1].parse().unwrap(), v[2].parse().unwrap());
+                    let half = |o: usize| l.iter().skip(o).step_by(2).sum::<f32>() / k.pace;
+                    format!(",{:.3},{:.3},{:.3}", x.locks as f32 + half(0) + half(1), half(0), half(1))
+                });
+                let more: String = others.iter().map(|(n, j)| format!(",{:.3}", x.locks as f32 + again(n, j, &tape(seed), &x).iter().sum::<f32>() / k.pace)).collect();
+                println!("{},{},{:.3},{},{:.1}{}{}", seed, x.locks, x.fair, x.boards, cpu, more, real);
                 if std::env::var("TRACE").is_ok() {
                     eprintln!("{}", x.paid.iter().map(|x| format!("{:.3}", x)).collect::<Vec<_>>().join(","))
                 }
