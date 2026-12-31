@@ -1,0 +1,7 @@
+commit 8d15af3d4803565c9f2f4f7090295a0eefb14d3b
+build g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict
+run cd research/ties; python3 strict/again.py long/games/e6.in 10 1 > /tmp/all.in; awk "NR%8==5" /tmp/all.in > /tmp/part.in; wc -l /tmp/part.in; timeout 9900 /tmp/strict long/shapes.txt 6 /tmp/part.in 64 100000 1 > "$OUT/games.txt" || true; cat "$OUT/games.txt"
+seconds 197
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor

@@ -1,0 +1,8 @@
+commit 8d15af3d4803565c9f2f4f7090295a0eefb14d3b
+build g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/strict.cpp -o /tmp/strict
+run cd research/ties; grep -E "^(981035|981070|981080|981081) " long/games/e8.in > /tmp/part.in; wc -l /tmp/part.in; timeout 10000 /tmp/strict long/shapes.txt 8 /tmp/part.in 16 20000 1 0 99 1000000 > "$OUT/games.txt" || true; cat "$OUT/games.txt"
+seconds 10000
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      136%
