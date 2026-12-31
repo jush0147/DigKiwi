@@ -371,6 +371,14 @@ impl Engine {
         }
     }
 
+    /// Spreads the sampled futures evenly over what may come (study #400): the same number of futures, less noise. Only for
+    /// strategies that vote over sampled futures.
+    pub fn even(&mut self) {
+        if let Some(p) = &mut self.pilot {
+            p.even()
+        }
+    }
+
     /// Scores boards with the learned correction of study #113 on top. Only for
     /// strategies that vote over sampled futures.
     pub fn learn(&mut self) {

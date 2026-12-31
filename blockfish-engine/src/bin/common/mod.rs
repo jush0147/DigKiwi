@@ -6,6 +6,8 @@ pub struct Options {
     /// Times as many sampled futures per lock, and threads to search them.
     pub samples: usize,
     pub threads: usize,
+    /// Spread the sampled futures evenly, as measured in #400.
+    pub even: bool,
     /// Score boards with the learned correction.
     pub leaf: bool,
     /// Narrow the search with depth and try the two best locks out where they are close, as measured in #284.
@@ -29,6 +31,7 @@ impl Default for Options {
             strategy: Strategy::default(),
             samples: 1,
             threads: 1,
+            even: false,
             leaf: false,
             trial: false,
             trial_wide: false,
@@ -47,6 +50,9 @@ impl Default for Options {
 pub fn engine(opt: &Options) -> std::io::Result<Engine> {
     let mut engine = Engine::new(opt.strategy)?;
     engine.sample(opt.samples, opt.threads);
+    if opt.even {
+        engine.even()
+    }
     if opt.leaf {
         engine.learn()
     }
@@ -86,6 +92,7 @@ impl Options {
                         opt.threads = n
                     }
                 }
+                "--even" => opt.even = true,
                 "--leaf" => opt.leaf = true,
                 "--trial" => opt.trial = true,
                 "--trial-wide" => opt.trial_wide = true,
@@ -149,7 +156,7 @@ impl Options {
                     } else {
                         ""
                     };
-                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--leaf] [--trial | --trial-wide | --patience PIECES:MILLISECONDS] [--leave PPS:SECONDS]", usage, extra);
+                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--even] [--leaf] [--trial | --trial-wide | --patience PIECES:MILLISECONDS] [--leave PPS:SECONDS]", usage, extra);
                     std::process::exit(0);
                 }
                 _ => return Err("unknown option, see --help"),

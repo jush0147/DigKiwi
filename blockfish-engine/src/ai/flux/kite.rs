@@ -33,6 +33,54 @@ struct Item {
     d: u8,
 }
 
+/// Spreads the imagined futures evenly (study #400): the pieces after the first unseen one within the worlds that share it, which
+/// the usual draw deals evenly already, and the first two hidden holes over all worlds. Every single future is as likely as before.
+struct Even {
+    worlds: usize,
+    /// First unseen pieces, dealt in turn.
+    firsts: usize,
+    /// The place of each world for each of the two holes.
+    spots: [Vec<usize>; 2],
+}
+impl Even {
+    fn new(worlds: usize, firsts: usize, roll: &mut impl FnMut() -> u32) -> Self {
+        let mut spots = [(); 2].map(|_| (0..worlds).collect::<Vec<_>>());
+        for spot in &mut spots {
+            for i in (1..worlds).rev() {
+                spot.swap(i, roll() as usize % (i + 1))
+            }
+        }
+        Self { worlds, firsts, spots }
+    }
+    /// A number from 0 to 1 for the order of the pieces in world `i`.
+    fn order(&self, i: usize, roll: &mut impl FnMut() -> u32) -> f64 {
+        let group = (self.worlds - i % self.firsts).div_ceil(self.firsts);
+        ((i / self.firsts) as f64 + roll() as f64 / 4294967296.) / group as f64
+    }
+    /// The next piece of `n` by that number, which goes on within the piece.
+    fn piece(order: &mut f64, n: u32) -> u32 {
+        *order *= n as f64;
+        let k = (*order as u32).min(n - 1);
+        *order -= k as f64;
+        k
+    }
+    /// Hidden hole `j` (0 or 1) of world `i`: Jstris weights 1, 2, .., 2, 1 without the hole before it.
+    fn hole(&self, j: usize, i: usize, before: u64, roll: &mut impl FnMut() -> u32) -> u64 {
+        let weight = |x: u32| if before == 1 << x { 0. } else if x == 0 || x == 9 { 1. } else { 2. };
+        let all: f64 = (0..10).map(weight).sum();
+        let mut at = (self.spots[j][i] as f64 + roll() as f64 / 4294967296.) / self.worlds as f64 * all;
+        let mut last = 0;
+        for x in (0..10).filter(|&x| weight(x) > 0.) {
+            last = x;
+            if at < weight(x) {
+                break;
+            }
+            at -= weight(x)
+        }
+        1 << last
+    }
+}
+
 // A bit identifies a first placement, not a continuation. All states
 // at the same depth see the same next piece. Equal (cap, hand, digs)
 // therefore have the same suffix problem in one sampled world.
@@ -311,6 +359,8 @@ pub struct Pilot {
     crew: Vec<Scratch>,
     /// Times as many sampled futures as the strategy asks for.
     times: usize,
+    /// See `Even`.
+    even: bool,
     /// Beams before and after the reveal while more than twelve rows remain, in place of the usual ones.
     narrow: Option<(usize, usize)>,
     /// First locks of the last decision, best first, and how many rows each of them loses against the best plan
@@ -358,6 +408,7 @@ impl Pilot {
             work: Scratch::new(),
             crew: vec![],
             times: 1,
+            even: false,
             narrow: None,
             ranked: vec![],
         }
@@ -385,6 +436,10 @@ impl Pilot {
     pub(super) fn first(&mut self, s: &Snapshot, ctx: GameContext, locks: usize) -> Option<Move> {
         self.plan(None, s, ctx, locks);
         self.ranked.first().map(|x| x.0)
+    }
+    /// Spreads the sampled futures evenly, see `Even`.
+    pub(crate) fn even(&mut self) {
+        self.even = true
     }
     pub(crate) fn set_funnel(&mut self, on: bool) {
         self.funnel = on;
@@ -712,13 +767,16 @@ impl Pilot {
             // Deal every world before searching any, so that the order of the
             // dice does not depend on the number of threads.
             let mut dealt = Vec::with_capacity(worlds);
+            let mut roll = || {
+                rng ^= rng << 13;
+                rng ^= rng >> 7;
+                rng ^= rng << 17;
+                (rng >> 32) as u32
+            };
+            let firsts = if mask == 0 { 7 } else { mask.count_ones() as usize };
+            let even = self.even.then(|| Even::new(worlds, firsts, &mut roll));
             for i in 0..worlds {
-                let mut roll = || {
-                    rng ^= rng << 13;
-                    rng ^= rng >> 7;
-                    rng ^= rng << 17;
-                    (rng >> 32) as u32
-                };
+                let mut order = even.as_ref().map(|e| e.order(i, &mut roll));
                 let mut m = mask;
                 for j in n..=horizon {
                     if m == 0 {
@@ -727,6 +785,8 @@ impl Pilot {
                     let mut p = m;
                     let idx = if j == n {
                         i as u32 % m.count_ones()
+                    } else if let Some(order) = &mut order {
+                        Even::piece(order, m.count_ones())
                     } else {
                         roll() % m.count_ones()
                     };
@@ -738,6 +798,10 @@ impl Pilot {
                 }
                 // Jstris rounded ten-column weights, rejecting adjacent repeats.
                 for j in g..20 {
+                    if let Some(even) = even.as_ref().filter(|_| j < g + 2) {
+                        holes[j] = even.hole(j - g, i, holes[j - 1], &mut roll);
+                        continue;
+                    }
                     loop {
                         let x = (roll() % 18 + 1) / 2;
                         let col = 1u64 << x;
@@ -1114,5 +1178,46 @@ impl Pilot {
             return 100. + 0.53 * (6 - (cost - GOAL)) as f64;
         }
         101. - rem as f64 - cost as f64 / 1000. - 0.53 * (q.len() as f64 - 7.)
+    }
+}
+
+#[cfg(test)]
+mod even_tests {
+    use super::Even;
+    #[test]
+    fn evenly_spread_futures_follow_the_law() {
+        let mut x = 1u64;
+        let mut roll = || {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            (x >> 32) as u32
+        };
+        // 48 worlds, four pieces left in the bag: each of the 12 ordered pairs four times, each of the 24 orders of the
+        // first three twice, whatever the dice.
+        for _ in 0..200 {
+            let even = Even::new(48, 4, &mut roll);
+            let (mut pairs, mut orders) = ([0; 12], [0; 24]);
+            for i in 0..48 {
+                let mut order = even.order(i, &mut roll);
+                let pair = i % 4 * 3 + Even::piece(&mut order, 3) as usize;
+                pairs[pair] += 1;
+                orders[pair * 2 + Even::piece(&mut order, 2) as usize] += 1;
+            }
+            assert_eq!((pairs, orders), ([4; 12], [2; 24]));
+            // A hole never repeats the one before it, and each comes within two of its share.
+            for before in 0..10u32 {
+                let mut seen = [0; 10];
+                for i in 0..48 {
+                    seen[even.hole(0, i, 1 << before, &mut roll).trailing_zeros() as usize] += 1
+                }
+                let weight = |c: u32| if c == before { 0. } else if c % 9 == 0 { 1. } else { 2. };
+                let all: f64 = (0..10).map(weight).sum();
+                assert_eq!(seen[before as usize], 0);
+                for c in 0..10 {
+                    assert!((seen[c as usize] as f64 - 48. * weight(c) / all).abs() < 2., "{} {:?}", before, seen)
+                }
+            }
+        }
     }
 }
