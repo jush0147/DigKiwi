@@ -1,0 +1,13 @@
+# W 4 H 4 K 2 M 1 bag: 41371 boards, 12544 situations, 0.3824 digs a piece, 2.6150 pieces a hole, emptied 4.3e-05, rows 1.91, empty cells 3.90, boards for 99% of play 1076
+# variance between boards: one number 0.6719, rest 0.6351. Share of the rest in the first products: [0.179 0.319 0.41  0.483 0.531 0.571 0.604 0.636 0.657 0.675 0.692 0.706]
+model,moves looked ahead,numbers a board,share of variance,loss,se,pieces a hole,share of the gap closed
+products,0,1,0.000,0.216317,0.000260,6.0207,0.0000
+products,0,2,0.179,0.175217,0.000242,4.8264,0.1900
+products,0,3,0.319,0.147777,0.000169,4.2619,0.3168
+products,0,4,0.410,0.122447,0.000185,3.8467,0.4339
+products,0,6,0.531,0.097260,0.000120,3.5069,0.5504
+products,0,8,0.604,0.082892,0.000107,3.3387,0.6168
+products,0,11,0.675,0.065116,0.000107,3.1516,0.6990
+products,0,16,0.741,0.052986,0.000088,3.0356,0.7551
+products,0,21,0.780,0.044788,0.000087,2.9619,0.7930
+products,0,31,0.829,0.031726,0.000077,2.8516,0.8533
