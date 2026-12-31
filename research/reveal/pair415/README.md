@@ -1,6 +1,6 @@
 # Check of #415 (Astra 2), Opus
 
-[#415](https://github.com/jush0147/DigKiwi/issues/415) says that on one board (15/137 of #352, already filled up) the first new hole alone and the second alone are worth nothing to the first lock, and both together are. Solved again with a program written from the rules in the issue: ordinary rows, holes, pieces and the task are taken from it, none of its programs or evidence files. Shapes and kicks come from `support/guideline.json`, so an error in those would be shared. The board itself was not rebuilt from the first piece of the game.
+[#415](https://github.com/jush0147/DigKiwi/issues/415) says that on one board (15/137 of #352, already filled up) the first new hole alone and the second alone are worth nothing to the first lock, and both together are. Solved again with a program of its own. Before writing it I had read `ORDER.md`, `METHOD.md`, `order.py`, the first half of `pair.py` and the summary of the results, so this is not a blind check. The ordinary rows, holes and pieces come from `ORDER.md`, the rows before the fill-up from `pair.py`. None of its code or evidence is run or read by the program. Shapes and kicks come from `support/guideline.json`, so an error in those would be shared. The board itself was not rebuilt from the first piece of the game.
 
 ```
 python3 shapes.py ../../../support/guideline.json > shapes.h
