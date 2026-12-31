@@ -1,0 +1,268 @@
+{
+  "extra_locks": 21679,
+  "overall": {
+    "pairs": 224,
+    "same2": 64,
+    "mean": 188.20982142857142,
+    "best": 175,
+    "target": 0,
+    "hit": 192,
+    "digs": 5.803571428571429,
+    "alive": [
+      192,
+      72,
+      72,
+      70,
+      35,
+      21,
+      15
+    ],
+    "rejoin_FW": 56,
+    "rejoin_CW": 7,
+    "W": {
+      "delta": 2.53125,
+      "wins": 45,
+      "ties": 33,
+      "losses": 146
+    },
+    "F": {
+      "delta": 2.236607142857143,
+      "wins": 42,
+      "ties": 55,
+      "losses": 127
+    }
+  },
+  "roots": [
+    {
+      "game": 2,
+      "pairs": 32,
+      "same2": 0,
+      "mean": 193.59375,
+      "best": 186,
+      "target": 0,
+      "hit": 32,
+      "digs": 6,
+      "alive": [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejoin_FW": 0,
+      "rejoin_CW": 0,
+      "W": {
+        "delta": 3.4375,
+        "wins": 7,
+        "ties": 4,
+        "losses": 21
+      },
+      "F": {
+        "delta": 3.03125,
+        "wins": 6,
+        "ties": 4,
+        "losses": 22
+      }
+    },
+    {
+      "game": 3,
+      "pairs": 32,
+      "same2": 0,
+      "mean": 188.9375,
+      "best": 181,
+      "target": 0,
+      "hit": 32,
+      "digs": 6,
+      "alive": [
+        32,
+        32,
+        32,
+        30,
+        0,
+        0,
+        0
+      ],
+      "rejoin_FW": 2,
+      "rejoin_CW": 1,
+      "W": {
+        "delta": 2.59375,
+        "wins": 7,
+        "ties": 4,
+        "losses": 21
+      },
+      "F": {
+        "delta": 3.5,
+        "wins": 4,
+        "ties": 5,
+        "losses": 23
+      }
+    },
+    {
+      "game": 17,
+      "pairs": 32,
+      "same2": 0,
+      "mean": 186.75,
+      "best": 175,
+      "target": 0,
+      "hit": 32,
+      "digs": 6,
+      "alive": [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejoin_FW": 1,
+      "rejoin_CW": 0,
+      "W": {
+        "delta": 2.40625,
+        "wins": 8,
+        "ties": 1,
+        "losses": 23
+      },
+      "F": {
+        "delta": 0.5625,
+        "wins": 14,
+        "ties": 2,
+        "losses": 16
+      }
+    },
+    {
+      "game": 19,
+      "pairs": 32,
+      "same2": 32,
+      "mean": 188.09375,
+      "best": 182,
+      "target": 0,
+      "hit": 32,
+      "digs": 6,
+      "alive": [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejoin_FW": 26,
+      "rejoin_CW": 1,
+      "W": {
+        "delta": 3.3125,
+        "wins": 6,
+        "ties": 5,
+        "losses": 21
+      },
+      "F": {
+        "delta": 3.625,
+        "wins": 7,
+        "ties": 4,
+        "losses": 21
+      }
+    },
+    {
+      "game": 21,
+      "pairs": 32,
+      "same2": 32,
+      "mean": 183.6875,
+      "best": 177,
+      "target": 0,
+      "hit": 32,
+      "digs": 6,
+      "alive": [
+        32,
+        8,
+        8,
+        8,
+        8,
+        7,
+        4
+      ],
+      "rejoin_FW": 26,
+      "rejoin_CW": 5,
+      "W": {
+        "delta": 2.09375,
+        "wins": 7,
+        "ties": 5,
+        "losses": 20
+      },
+      "F": {
+        "delta": 2.09375,
+        "wins": 5,
+        "ties": 5,
+        "losses": 22
+      }
+    },
+    {
+      "game": 48,
+      "pairs": 32,
+      "same2": 0,
+      "mean": 187.34375,
+      "best": 185,
+      "target": 0,
+      "hit": 13,
+      "digs": 5.40625,
+      "alive": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        10
+      ],
+      "rejoin_FW": 0,
+      "rejoin_CW": 0,
+      "W": {
+        "delta": 0.4375,
+        "wins": 5,
+        "ties": 10,
+        "losses": 17
+      },
+      "F": {
+        "delta": 0.4375,
+        "wins": 3,
+        "ties": 21,
+        "losses": 8
+      }
+    },
+    {
+      "game": 62,
+      "pairs": 32,
+      "same2": 0,
+      "mean": 189.0625,
+      "best": 182,
+      "target": 0,
+      "hit": 19,
+      "digs": 5.21875,
+      "alive": [
+        19,
+        19,
+        19,
+        19,
+        14,
+        1,
+        1
+      ],
+      "rejoin_FW": 1,
+      "rejoin_CW": 0,
+      "W": {
+        "delta": 3.4375,
+        "wins": 5,
+        "ties": 4,
+        "losses": 23
+      },
+      "F": {
+        "delta": 2.40625,
+        "wins": 3,
+        "ties": 14,
+        "losses": 15
+      }
+    }
+  ]
+}

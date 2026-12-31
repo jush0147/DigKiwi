@@ -1,0 +1,217 @@
+{
+  "locks": 42290,
+  "overall": {
+    "pairs": 224,
+    "delta": 0.29464285714285715,
+    "wins": 65,
+    "ties": 82,
+    "losses": 77,
+    "W": {
+      "possible": 8,
+      "hit": 5,
+      "digs": 4.415178571428571,
+      "mean": 185.67857142857142,
+      "best": 174,
+      "target": 0,
+      "unfinished": 0
+    },
+    "F": {
+      "possible": 192,
+      "hit": 15,
+      "digs": 4.366071428571429,
+      "mean": 185.97321428571428,
+      "best": 175,
+      "target": 0,
+      "unfinished": 0
+    }
+  },
+  "se": 0.24216236344633413,
+  "ci": [
+    -0.17999537521195774,
+    0.769281089497672
+  ],
+  "roots": [
+    {
+      "game": 2,
+      "pairs": 32,
+      "delta": 0.40625,
+      "wins": 14,
+      "ties": 1,
+      "losses": 17,
+      "W": {
+        "possible": 0,
+        "hit": 0,
+        "digs": 3.9375,
+        "mean": 190.15625,
+        "best": 183,
+        "target": 0,
+        "unfinished": 0
+      },
+      "F": {
+        "possible": 32,
+        "hit": 0,
+        "digs": 2.5625,
+        "mean": 190.5625,
+        "best": 183,
+        "target": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "game": 3,
+      "pairs": 32,
+      "delta": -0.90625,
+      "wins": 16,
+      "ties": 6,
+      "losses": 10,
+      "W": {
+        "possible": 0,
+        "hit": 0,
+        "digs": 4.90625,
+        "mean": 186.34375,
+        "best": 180,
+        "target": 0,
+        "unfinished": 0
+      },
+      "F": {
+        "possible": 32,
+        "hit": 0,
+        "digs": 4.8125,
+        "mean": 185.4375,
+        "best": 180,
+        "target": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "game": 17,
+      "pairs": 32,
+      "delta": 1.84375,
+      "wins": 8,
+      "ties": 7,
+      "losses": 17,
+      "W": {
+        "possible": 0,
+        "hit": 0,
+        "digs": 4.28125,
+        "mean": 184.34375,
+        "best": 176,
+        "target": 0,
+        "unfinished": 0
+      },
+      "F": {
+        "possible": 32,
+        "hit": 0,
+        "digs": 3.75,
+        "mean": 186.1875,
+        "best": 176,
+        "target": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "game": 19,
+      "pairs": 32,
+      "delta": -0.3125,
+      "wins": 4,
+      "ties": 26,
+      "losses": 2,
+      "W": {
+        "possible": 0,
+        "hit": 0,
+        "digs": 4.875,
+        "mean": 184.78125,
+        "best": 178,
+        "target": 0,
+        "unfinished": 0
+      },
+      "F": {
+        "possible": 32,
+        "hit": 0,
+        "digs": 4.9375,
+        "mean": 184.46875,
+        "best": 175,
+        "target": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "game": 21,
+      "pairs": 32,
+      "delta": 0,
+      "wins": 4,
+      "ties": 26,
+      "losses": 2,
+      "W": {
+        "possible": 8,
+        "hit": 5,
+        "digs": 5.15625,
+        "mean": 181.59375,
+        "best": 174,
+        "target": 0,
+        "unfinished": 0
+      },
+      "F": {
+        "possible": 32,
+        "hit": 4,
+        "digs": 5.09375,
+        "mean": 181.59375,
+        "best": 176,
+        "target": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "game": 48,
+      "pairs": 32,
+      "delta": 0,
+      "wins": 9,
+      "ties": 11,
+      "losses": 12,
+      "W": {
+        "possible": 0,
+        "hit": 0,
+        "digs": 3.65625,
+        "mean": 186.90625,
+        "best": 185,
+        "target": 0,
+        "unfinished": 0
+      },
+      "F": {
+        "possible": 13,
+        "hit": 10,
+        "digs": 5.3125,
+        "mean": 186.90625,
+        "best": 184,
+        "target": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "game": 62,
+      "pairs": 32,
+      "delta": 1.03125,
+      "wins": 10,
+      "ties": 5,
+      "losses": 17,
+      "W": {
+        "possible": 0,
+        "hit": 0,
+        "digs": 4.09375,
+        "mean": 185.625,
+        "best": 182,
+        "target": 0,
+        "unfinished": 0
+      },
+      "F": {
+        "possible": 19,
+        "hit": 1,
+        "digs": 4.09375,
+        "mean": 186.65625,
+        "best": 180,
+        "target": 0,
+        "unfinished": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" role="img" aria-labelledby="title">
+<title id="title">Compared with Wide, completing the local route saves 2.74 pieces by hole six and costs 3.16 by hole seven.</title>
+<rect width="920" height="410" rx="12" fill="#101b2c"/>
+<g font-family="system-ui, sans-serif" fill="#eaf2fe">
+<text x="26" y="39" font-size="24" fill="#eaf2fe" font-weight="700" text-anchor="start">A lead at hole six becomes a deficit at hole seven</text>
+<text x="26" y="68" font-size="15" fill="#aabed5" font-weight="500" text-anchor="start">Mean pieces to reach each hole, forced local route minus Wide   /   224 paired continuations</text>
+<path d="M65 123H891" stroke="#263751" stroke-width="1.5"/>
+<text x="50" y="128" font-size="14" fill="#aabed5" font-weight="500" text-anchor="end">+3</text>
+<path d="M65 156H891" stroke="#263751" stroke-width="1.5"/>
+<text x="50" y="161" font-size="14" fill="#aabed5" font-weight="500" text-anchor="end">+2</text>
+<path d="M65 189H891" stroke="#263751" stroke-width="1.5"/>
+<text x="50" y="194" font-size="14" fill="#aabed5" font-weight="500" text-anchor="end">+1</text>
+<path d="M65 222H891" stroke="#6685a2" stroke-width="1.5"/>
+<text x="50" y="227" font-size="14" fill="#aabed5" font-weight="500" text-anchor="end">0</text>
+<path d="M65 255H891" stroke="#263751" stroke-width="1.5"/>
+<text x="50" y="260" font-size="14" fill="#aabed5" font-weight="500" text-anchor="end">-1</text>
+<path d="M65 288H891" stroke="#263751" stroke-width="1.5"/>
+<text x="50" y="293" font-size="14" fill="#aabed5" font-weight="500" text-anchor="end">-2</text>
+<path d="M65 321H891" stroke="#263751" stroke-width="1.5"/>
+<text x="50" y="326" font-size="14" fill="#aabed5" font-weight="500" text-anchor="end">-3</text>
+<rect x="80.00" y="222.00" width="40" height="27.84" fill="#69dcc2" rx="3"/>
+<text x="100.0" y="352" font-size="15" fill="#aabed5" font-weight="500" text-anchor="middle">1</text>
+<text x="100.0" y="270.84375" font-size="13" fill="#69dcc2" font-weight="500" text-anchor="middle">-0.84</text>
+<rect x="148.70" y="222.00" width="40" height="17.97" fill="#69dcc2" rx="3"/>
+<text x="168.7" y="352" font-size="15" fill="#aabed5" font-weight="500" text-anchor="middle">2</text>
+<text x="168.7" y="260.9732142857143" font-size="13" fill="#69dcc2" font-weight="500" text-anchor="middle">-0.54</text>
+<rect x="217.40" y="222.00" width="40" height="29.91" fill="#69dcc2" rx="3"/>
+<text x="237.4" y="352" font-size="15" fill="#aabed5" font-weight="500" text-anchor="middle">3</text>
+<text x="237.4" y="272.90625" font-size="13" fill="#69dcc2" font-weight="500" text-anchor="middle">-0.91</text>
+<rect x="286.10" y="222.00" width="40" height="34.03" fill="#69dcc2" rx="3"/>
+<text x="306.1" y="352" font-size="15" fill="#aabed5" font-weight="500" text-anchor="middle">4</text>
+<text x="306.1" y="277.03125" font-size="13" fill="#69dcc2" font-weight="500" text-anchor="middle">-1.03</text>
+<rect x="354.80" y="222.00" width="40" height="64.23" fill="#69dcc2" rx="3"/>
+<text x="374.8" y="352" font-size="15" fill="#aabed5" font-weight="500" text-anchor="middle">5</text>
+<text x="374.8" y="307.23214285714283" font-size="13" fill="#69dcc2" font-weight="500" text-anchor="middle">-1.95</text>
+<rect x="423.50" y="222.00" width="40" height="90.46" fill="#69dcc2" rx="3"/>
+<text x="443.5" y="352" font-size="15" fill="#aabed5" font-weight="500" text-anchor="middle">6</text>
+<text x="443.5" y="333.4553571428571" font-size="16" fill="#69dcc2" font-weight="700" text-anchor="middle">-2.74</text>
+<rect x="492.20" y="117.84" width="40" height="104.16" fill="#ffab79" rx="3"/>
+<text x="512.2" y="352" font-size="15" fill="#aabed5" font-weight="500" text-anchor="middle">7</text>
+<text x="512.2" y="108.84375" font-size="16" fill="#ffab79" font-weight="700" text-anchor="middle">+3.16</text>
+<rect x="560.90" y="118.43" width="40" height="103.57" fill="#ffab79" rx="3"/>
+<text x="580.9000000000001" y="352" font-size="15" fill="#aabed5" font-weight="500" text-anchor="middle">8</text>
+<text x="580.9000000000001" y="109.43303571428575" font-size="13" fill="#ffab79" font-weight="500" text-anchor="middle">+3.14</text>
+<rect x="629.60" y="120.35" width="40" height="101.65" fill="#ffab79" rx="3"/>
+<text x="649.6" y="352" font-size="15" fill="#aabed5" font-weight="500" text-anchor="middle">9</text>
+<text x="649.6" y="111.3482142857143" font-size="13" fill="#ffab79" font-weight="500" text-anchor="middle">+3.08</text>
+<rect x="698.30" y="114.90" width="40" height="107.10" fill="#ffab79" rx="3"/>
+<text x="718.3000000000001" y="352" font-size="15" fill="#aabed5" font-weight="500" text-anchor="middle">10</text>
+<text x="718.3000000000001" y="105.89732142857152" font-size="13" fill="#ffab79" font-weight="500" text-anchor="middle">+3.25</text>
+<rect x="767.00" y="119.32" width="40" height="102.68" fill="#ffab79" rx="3"/>
+<text x="787.0" y="352" font-size="15" fill="#aabed5" font-weight="500" text-anchor="middle">11</text>
+<text x="787.0" y="110.3169642857143" font-size="13" fill="#ffab79" font-weight="500" text-anchor="middle">+3.11</text>
+<rect x="835.70" y="126.68" width="40" height="95.32" fill="#ffab79" rx="3"/>
+<text x="855.7" y="352" font-size="15" fill="#aabed5" font-weight="500" text-anchor="middle">12</text>
+<text x="855.7" y="117.6830357142857" font-size="13" fill="#ffab79" font-weight="500" text-anchor="middle">+2.89</text>
+<text x="65" y="386" font-size="15" fill="#aabed5" font-weight="500" text-anchor="start">Garbage rows cleared since the decision</text>
+<text x="888" y="386" font-size="14" fill="#aabed5" font-weight="500" text-anchor="end">Seven selected starts   /   exploratory</text>
+</g></svg>

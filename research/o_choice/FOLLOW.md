@@ -1,0 +1,3 @@
+## Exploratory follow-up, 2026-12-31 00:50 UTC
+
+Decided after examining the registered first-move results. The first intervention allowed 192 local successes and Wide converted 15. Reuse exactly those same 224 pairs as diagnostics. Start C with the identical F opener. Once the seventh source is public, if the goal can be met, execute the first matching continuation in traversal order of the already frozen solve.mjs. Otherwise revert to Wide immediately. Hand back to Wide at route end. No score-dependent route selection. Verify the keys, final states and opportunity counts. Compare all pairs. This is a post hoc control for the handoff. It cannot serve as a new blind sample.

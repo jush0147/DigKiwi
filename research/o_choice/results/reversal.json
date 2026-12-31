@@ -1,0 +1,79 @@
+{
+  "six": {
+    "word": "OTJZSIL",
+    "digs": 6,
+    "states": 291,
+    "endpoints": [
+      {
+        "t": 7,
+        "cap": [
+          361,
+          49,
+          1
+        ],
+        "hold": "O",
+        "paths": 1
+      }
+    ]
+  },
+  "infeasible": [
+    {
+      "word": "OTJZSILI",
+      "digs": 7,
+      "states": 291,
+      "endpoints": []
+    },
+    {
+      "word": "OTJZSILO",
+      "digs": 7,
+      "states": 291,
+      "endpoints": []
+    },
+    {
+      "word": "OTJZSILT",
+      "digs": 7,
+      "states": 291,
+      "endpoints": []
+    },
+    {
+      "word": "OTJZSILS",
+      "digs": 7,
+      "states": 291,
+      "endpoints": []
+    },
+    {
+      "word": "OTJZSILZ",
+      "digs": 7,
+      "states": 291,
+      "endpoints": []
+    },
+    {
+      "word": "OTJZSILJ",
+      "digs": 7,
+      "states": 291,
+      "endpoints": []
+    },
+    {
+      "word": "OTJZSILL",
+      "digs": 7,
+      "states": 291,
+      "endpoints": []
+    },
+    {
+      "word": "OTJZSILOS",
+      "digs": 7,
+      "states": 13421,
+      "endpoints": []
+    }
+  ],
+  "projected_sizes": [
+    13,
+    42,
+    13,
+    0
+  ],
+  "by_time": {
+    "9": 205,
+    "10": 5
+  }
+}
