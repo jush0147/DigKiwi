@@ -417,6 +417,10 @@ impl Engine {
         crate::ai::patient::steady::Table::new(self.pilot.as_ref().unwrap(), form, lite).unwrap()
     }
     #[cfg(feature = "convert-study")]
+    pub fn steady_player(&mut self) -> &mut crate::ai::patient::steady::Steady {
+        self.steady.as_mut().unwrap()
+    }
+    #[cfg(feature = "convert-study")]
     pub fn steady_judge(&self, dice: u64) -> crate::ai::patient::steady::Judge {
         crate::ai::patient::steady::Judge::new(self.pilot.as_ref().unwrap(), dice).unwrap()
     }

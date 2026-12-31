@@ -80,6 +80,16 @@ impl Steady {
         self.count[1] += (i > 0) as u64;
         (i > 0).then(|| tried[i].0.mv)
     }
+    /// The choice among measured first locks (board, Hold, dug, V2 Wide's word), the best by that word first: its place and the plays it took.
+    pub fn choice(&mut self, o: &Observation, list: &[(u64, u8, bool, f64)], salt: u64) -> (usize, u64) {
+        let race = Race::read(o).unwrap();
+        let mut all = vec![];
+        self.seats[0].eye.each(&Pos { cap: race.cap, hand: race.q[0], ..Default::default() }, race.q[1], race.holes[0], |x| all.push(x));
+        let tried: Vec<(Lock, f64)> = list.iter().map(|t| (*all.iter().find(|x| (x.cap, x.hand, x.dig) == (t.0, t.1, t.2)).unwrap(), t.3)).collect();
+        let before = self.count[0];
+        let i = self.choose(&race, &tried, salt, Instant::now());
+        (i, self.count[0] - before)
+    }
     fn choose(&mut self, race: &Race, tried: &[(Lock, f64)], salt: u64, start: Instant) -> usize {
         let (k, x, line) = (tried.len(), self.x, self.line);
         let prior = |i: usize| &line[(tried[i].1 >= 0.1) as usize + (tried[i].1 >= 0.4) as usize];
