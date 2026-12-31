@@ -1,0 +1,77 @@
+diff --git a/blockfish-engine/Cargo.toml b/blockfish-engine/Cargo.toml
+index 230720dc..75b30996 100644
+--- a/blockfish-engine/Cargo.toml
++++ b/blockfish-engine/Cargo.toml
+@@ -299,3 +299,7 @@ required-features = ["convert-study", "block-stacker"]
+ [[example]]
+ name = "selective_bench"
+ required-features = ["convert-study", "block-stacker"]
++
++[[example]]
++name = "audit_even"
++required-features = ["convert-study"]
+diff --git a/blockfish-engine/src/ai/flux/kite.rs b/blockfish-engine/src/ai/flux/kite.rs
+index f3403e98..a0f4ac53 100644
+--- a/blockfish-engine/src/ai/flux/kite.rs
++++ b/blockfish-engine/src/ai/flux/kite.rs
+@@ -42,6 +42,9 @@ struct Even {
+     /// The place of each world for each of the two holes.
+     spots: [Vec<usize>; 2],
+ }
++/// Audit only: another draw of the futures (0 is the usual one), and a copy of the dealt worlds.
++pub static DRAW: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++pub static DEALT: std::sync::Mutex<Option<Vec<(u8, usize, usize, [u8; 16], [u64; 20])>>> = std::sync::Mutex::new(None);
+ impl Even {
+     fn new(worlds: usize, firsts: usize, roll: &mut impl FnMut() -> u32) -> Self {
+         let mut spots = [(); 2].map(|_| (0..worlds).collect::<Vec<_>>());
+@@ -437,6 +440,12 @@ impl Pilot {
+         self.plan(None, s, ctx, locks);
+         self.ranked.first().map(|x| x.0)
+     }
++    pub(crate) fn votes(&self) -> Vec<(u32, f64)> {
++        self.ranked.iter().map(|(m, v)| (((m.pos + 10) as u32) << 8 | (m.rot as u32) << 5 | (m.piece as u32) << 1 | m.swap as u32, *v)).collect()
++    }
++    pub(crate) fn usual(&mut self) {
++        self.even = false
++    }
+     /// Spreads the sampled futures evenly, see `Even`.
+     pub(crate) fn even(&mut self) {
+         self.even = true
+@@ -736,6 +745,7 @@ impl Pilot {
+             available |= x.roots
+         }
+         let mut rng = 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (rem as u64);
++        rng ^= DRAW.load(std::sync::atomic::Ordering::Relaxed).wrapping_mul(0xd1b54a32d192ed03);
+         #[cfg(feature = "pivotal-study")]
+         if rem > 18
+             && !prefix.is_empty()
+@@ -813,6 +823,10 @@ impl Pilot {
+                 }
+                 dealt.push(World { q, holes, bag: m })
+             }
++            if let Some(out) = &mut *DEALT.lock().unwrap() {
++                out.extend(dealt.iter().map(|w| (mask, n, horizon, w.q, w.holes)));
++                return None;
++            }
+             let flux = &self.flux;
+             #[cfg(feature = "tail-study")]
+             let study = self.study;
+diff --git a/blockfish-engine/src/decision.rs b/blockfish-engine/src/decision.rs
+index c252e6bf..4a83c193 100644
+--- a/blockfish-engine/src/decision.rs
++++ b/blockfish-engine/src/decision.rs
+@@ -379,6 +379,14 @@ impl Engine {
+         }
+     }
+ 
++    /// Audit only.
++    pub fn usual(&mut self) {
++        if let Some(p) = &mut self.pilot { p.usual() }
++    }
++    /// Audit only: every first lock with its vote, best first (key, value; lower is better).
++    pub fn votes(&self) -> Vec<(u32, f64)> {
++        self.pilot.as_ref().map_or(vec![], |p| p.votes())
++    }
+     /// Scores boards with the learned correction of study #113 on top. Only for
+     /// strategies that vote over sampled futures.
+     pub fn learn(&mut self) {

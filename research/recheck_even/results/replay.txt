@@ -1,0 +1,2 @@
+16800 pairs; seeds equal to the registered 16800: True
+24 usual and 24 even of 24 games give the same count

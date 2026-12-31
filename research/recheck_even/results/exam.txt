@@ -1,0 +1,27 @@
+overlapping cells 0 ; picks without a price 85 of 813792
+3206 boards 2422 with a choice 80 walks
+e12 minus r12 +0.039% [-0.003, +0.083] of 3206 boards
+e48 minus r48 +0.057% [+0.028, +0.088] of 3206 boards
+e192 minus r192 +0.018% [-0.020, +0.059] of 3206 boards
+r192 minus r48 +0.102% [+0.056, +0.149] of 3206 boards
+e48 minus r192 -0.045% [-0.083, -0.008] of 3206 boards
+e48 minus r48 by kind of board (only those with a choice):
+   stack 1 rows +0.050% [-0.060, +0.160] of 233 boards
+   stack 2 rows +0.093% [+0.033, +0.153] of 841 boards
+   stack 3 rows +0.055% [-0.007, +0.128] of 825 boards
+   stack 4 rows +0.144% [+0.044, +0.256] of 364 boards
+   stack 5 rows -0.108% [-0.374, +0.095] of 126 boards
+   1 unseen in the bag +0.106% [+0.042, +0.174] of 366 boards
+   2 unseen in the bag +0.005% [-0.081, +0.089] of 329 boards
+   3 unseen in the bag +0.113% [+0.007, +0.237] of 331 boards
+   4 unseen in the bag +0.066% [-0.104, +0.276] of 325 boards
+   5 unseen in the bag +0.106% [+0.023, +0.200] of 339 boards
+   6 unseen in the bag +0.060% [-0.043, +0.158] of 383 boards
+   7 unseen in the bag +0.071% [-0.004, +0.152] of 349 boards
+   3 garbage rows +0.146% [+0.010, +0.317] of 67 boards
+   4 garbage rows +0.316% [+0.086, +0.639] of 88 boards
+   5 garbage rows +0.158% [+0.044, +0.278] of 162 boards
+   6 garbage rows +0.072% [-0.017, +0.164] of 291 boards
+   7 garbage rows +0.132% [+0.038, +0.249] of 406 boards
+   8 garbage rows +0.026% [-0.028, +0.081] of 547 boards
+   9 garbage rows +0.036% [-0.037, +0.110] of 861 boards
