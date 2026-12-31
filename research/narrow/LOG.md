@@ -56,3 +56,14 @@ Registered after seeing W=4, H=3 only, before any other width:
 10. From d=3 to 6 the cost of `-0` falls by a factor of 0.45 to 0.7 a piece.
 
 Limits known now: the network was trained as the judge of a deeper search, so at small d it is not the exact value of that player; the beam in front of it still reads Hold and holes.
+
+## Stage 3: first look at ten columns, and a second reading of the narrow tables (2026-12-31 03:40 UTC)
+
+d=6, 100 games an arm (`ten.py`): board only +5.5% (4.5 to 6.6), Hold without holes +5.3% (4.3 to 6.3), Hold and one hole +3.2% (2.2 to 4.2), four holes without Hold +1.6% (0.7 to 2.5). **Predictions 8 and 9 are refuted**: the coming holes matter more than Hold, and the second to fourth hole matter. Prediction 7 stands by its refutation rule but its range (1.5 to 4) was missed.
+
+I had read the narrow tables at one width instead of along the width. With K=2, M=2, H=3 the loss without holes divided by the loss without Hold is 0.52, 0.60, 0.76 at W=4, 5, 6, and knowing only the first of two holes costs 0.9, 1.4, 1.7 points. Both rise with the width. This reading was made after seeing the ten-column result, so it needs new cases.
+
+**Registered before solving them** (K=1, M=2, all widths; not run before):
+
+11. The ratio (no holes)/(no Hold) rises with every column at fixed H, and is higher at H=4 than at H=3. Refuted if it falls anywhere by more than the error.
+12. The cost of not knowing the second hole rises with every column.
