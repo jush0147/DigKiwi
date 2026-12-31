@@ -5,6 +5,7 @@
 #include <climits>
 #include <stdexcept>
 #include <tuple>
+size_t ROOM=12000000; // what is kept to save time is thrown away beyond so many entries; the answers do not change
 bool PEEK=false; int SEE=5; // SEE: length of the preview
 // PEEK=1 in the environment: the first Hold shows one piece more before the piece in play must be placed, as in the game itself. Without it a whole lock is decided at once, as our players do.
 struct Best:Tall{ struct Move{U cap;int keep,dig,held,kind;}; int q[64]; long total=0,limit=0,nodes=0; Case k; unordered_map<uint64_t,double> vv; unordered_map<uint64_t,char> yes;
@@ -16,12 +17,12 @@ struct Best:Tall{ struct Move{U cap;int keep,dig,held,kind;}; int q[64]; long to
     for(int w=0;w<(hand==in?1:2);w++){int kind=w?hand:in,keep=w?in:hand; locks(s,to[kind],[&](U cells,int b){ int high=0; for(U x=cells;x;x>>=10)high++; if(b+high>ROWS)return; (b?put:dig).push_back({drop_full(s|cells<<(10*b))>>10,keep}); });}
     for(int w=0;w<2;w++)for(auto&x:w?put:dig)if(reach(x.cap,j+!w,t+1,x.keep))return true; dead[x]=1; return false; }
   // can the rest be done by lock n? uses only q[..n]
-  bool by(U cap,int j,int t,int hand,int n){ if(j==D)return t<=n; if(n-t<D-j)return false; uint64_t x=key(cap,j,t,hand,n,n+40); auto f=yes.find(x); if(f!=yes.end())return f->second; k.q.assign(q,q+n+1); c=&k; N=n; if(dead.size()>12000000)dead.clear(); tail[n]=n+1; for(int i=n;i-->t;)tail[i]=mix(tail[i+1],q[i+1]+1); seen=0; bool r=reach(cap,j,t,hand); total+=seen; if(total>limit)throw runtime_error("most"); return yes[x]=r; }
+  bool by(U cap,int j,int t,int hand,int n){ if(j==D)return t<=n; if(n-t<D-j)return false; uint64_t x=key(cap,j,t,hand,n,n+40); auto f=yes.find(x); if(f!=yes.end())return f->second; k.q.assign(q,q+n+1); c=&k; N=n; if(dead.size()>ROOM)dead.clear(); if(yes.size()>ROOM)yes.clear(); tail[n]=n+1; for(int i=n;i-->t;)tail[i]=mix(tail[i+1],q[i+1]+1); seen=0; bool r=reach(cap,j,t,hand); total+=seen; if(total>limit)throw runtime_error("most"); return yes[x]=r; }
   // every piece that may stand at place i, given q[0..i-1]
   int left(int i,int*o){ int b=i/7*7,n=0; for(int x=0;x<7;x++){bool in=false; for(int z=b;z<i;z++)in|=q[z]==x; if(!in)o[n++]=x;} return n; }
   // mean over the unseen pieces of min(fewest locks with everything known, cap); q[0..know] fixed, fewer than from is known to be too few. hit: some order reached cap, so the true mean may be higher
   struct Low{double v; bool hit;}; unordered_map<uint64_t,Low> cv;
-  Low known(U cap,int j,int t,int hand,int know,int from,int top){ if(j==D)return{double(t),false}; int n=max(from,t+D-j); for(;n<=know&&n<top;n++)if(by(cap,j,t,hand,n))return{double(n),false}; if(n>=top)return{double(top),true}; uint64_t x=key(cap,j,t,hand,know,top*50); auto f=cv.find(x); if(f!=cv.end())return f->second; int o[7],m=left(know+1,o); Low s{0,false}; for(int i=0;i<m;i++){q[know+1]=o[i]; Low l=known(cap,j,t,hand,know+1,n,top); s.v+=l.v; s.hit|=l.hit;} s.v/=m; return cv[x]=s; }
+  Low known(U cap,int j,int t,int hand,int know,int from,int top){ if(j==D)return{double(t),false}; int n=max(from,t+D-j); for(;n<=know&&n<top;n++)if(by(cap,j,t,hand,n))return{double(n),false}; if(n>=top)return{double(top),true}; if(cv.size()>ROOM/2)cv.clear(); uint64_t x=key(cap,j,t,hand,know,top*50); auto f=cv.find(x); if(f!=cv.end())return f->second; int o[7],m=left(know+1,o); Low s{0,false}; for(int i=0;i<m;i++){q[know+1]=o[i]; Low l=known(cap,j,t,hand,know+1,n,top); s.v+=l.v; s.hit|=l.hit;} s.v/=m; return cv[x]=s; }
   // mean locks of the best legal play; know: last piece seen. Exact when below cut, otherwise some number that is at least cut
   double value(U cap,int j,int t,int hand,bool held,int know,double cut,bool only=false){ if(j==D)return t; if(!only)for(int n=t+D-j;n<=know;n++)if(by(cap,j,t,hand,n))return n; if(!only&&know+1>=cut)return know+1; uint64_t x=key(cap,j,t,hand,know,8+held+2*only); auto f=vv.find(x); if(f!=vv.end())return f->second; nodes++; auto M=moves(cap,j,t,hand,held); const int in=q[t+1]; const bool peek=PEEK&&!held; if(only)erase_if(M,[&](const Move&m){return m.kind!=in;}); if(peek){ erase_if(M,[&](const Move&m){return m.held;}); if(hand==in)M.clear(); M.push_back({cap,hand,0,2,in}); }
     typedef tuple<double,bool,int,int> R; vector<R> r; auto put=[&](int i,int top){auto&m=M[i]; Low l=m.held==2?known(cap,j,t,hand,know,know+1,top):known(m.cap,j+m.dig,t+1,m.keep,know,only?0:know+1,top); r.push_back({l.v,l.hit,top,i}); push_heap(r.begin(),r.end(),greater<R>());}; for(size_t i=0;i<M.size();i++)put(i,know+2);
