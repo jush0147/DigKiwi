@@ -1,0 +1,22 @@
+6 holes, 1000 games, 100 starts: known 8.716, limit 8.851, net 8.917, v2 8.925; top-outs 0; limit below known 0
+   net - known 0.201 [0.151, 0.257] | limit - known 0.135 [0.100, 0.174] | net - limit 0.066 [0.028, 0.112] | v2 - limit 0.074 [0.035, 0.121]
+8 holes, 400 games, 100 starts: known 12.033, limit 12.498, net 12.645, v2 12.688; top-outs 0; limit below known 0
+   net - known 0.613 [0.517, 0.715] | limit - known 0.465 [0.388, 0.550] | net - limit 0.147 [0.058, 0.237] | v2 - limit 0.190 [0.095, 0.290]
+9 holes, 397 games, 100 starts: known 13.592, limit 14.368, net 14.481, v2 14.499; top-outs 0; limit below known 0
+   net - known 0.889 [0.764, 1.020] | limit - known 0.776 [0.651, 0.909] | net - limit 0.113 [-0.018, 0.241] | v2 - limit 0.131 [-0.005, 0.270]
+six holes, exact, 99 starts: best - known 0.108 [0.084, 0.135]
+   net - best 0.095 [0.051, 0.145]
+   v2 - best 0.103 [0.057, 0.155]
+   limit - best 0.027 [0.002, 0.057]
+   64 evenly spread futures - best 0.020 [-0.001, 0.043]
+five holes, exact, 100 starts: best - known 0.017 [0.008, 0.027]
+share of net - known that a legal player could avoid: six holes, exact 47% [32, 59] ; 8 holes, at least 24% [10, 36] ; 9 holes, at least 13% [-1, 25]
+each hole from 6 to 8 (400 games): known 1.673 [1.610, 1.741], limit 1.843 [1.770, 1.926], net 1.884 [1.809, 1.965]; limit - known grows 0.170 [0.131, 0.211], net - limit grows 0.041 [-0.007, 0.090]
+each hole from 6 to 9 (397 games): known 1.637 [1.592, 1.686], limit 1.855 [1.797, 1.918], net 1.871 [1.811, 1.933]; limit - known grows 0.217 [0.177, 0.261], net - limit grows 0.016 [-0.033, 0.063]
+each hole from 8 to 9 (397 games): known 1.567 [1.477, 1.658], limit 1.884 [1.743, 2.030], net 1.849 [1.720, 1.972]; limit - known grows 0.317 [0.190, 0.447], net - limit grows -0.035 [-0.176, 0.096]
+the search that is cut off too early, 7 holes, 514 of 1000 games: net - it -0.016 [-0.125, 0.070]
+the search that is cut off too early, 8 holes, 777 of 1000 games: net - it 0.026 [-0.057, 0.107]; limit - it -0.126 [-0.224, -0.041] 333
+first run, 6 holes, 100 of 100 games: net - it 0.030 [-0.040, 0.100] | v2 - it 0.050 [-0.020, 0.130]
+first run, 8 holes, 98 of 100 games: net - it 0.071 [-0.194, 0.306] | v2 - it 0.102 [-0.173, 0.357]
+first run, 10 holes, 73 of 100 games: net - it 0.164 [-0.110, 0.438] | v2 - it 0.205 [-0.055, 0.466]
+first ten holes of a whole game, net 17.87 and a game of ten holes 16.28
