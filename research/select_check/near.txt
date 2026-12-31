@@ -1,0 +1,5 @@
+3206 boards, 80 walks; the same 2422 with a choice: True ; the ordinary move agrees on 2422
+usel100_4pps_p00 other lock on 190 +0.157% [-0.038, +0.356]
+usel100_4pps_p05 other lock on 160 +0.241% [+0.062, +0.431]
+sel_wide other lock on 211 +0.315% [+0.098, +0.540] ; usel100_4pps_p05 minus it -0.074% [-0.241, +0.106] ; they differ on 73 ; both leave the ordinary move on 151
+sel_v2 other lock on 219 +0.277% [+0.046, +0.514] ; usel100_4pps_p05 minus it -0.036% [-0.215, +0.156] ; they differ on 97 ; both leave the ordinary move on 144
