@@ -1,4 +1,4 @@
-// regret.cpp SHAPES FILE MOST [FIRST COUNT]     For every decision of replay.py: the mean locks of the best legal play from there, the same once the chosen lock is on the board, and their difference, all exact as in ../strict/best.cpp.
+// regret.cpp SHAPES FILE MOST [FIRST COUNT]     For every decision of decisions.py: the mean locks of the best legal play from there, the same once the chosen lock is on the board, and their difference, all exact as in ../strict/best.cpp.
 //   Prints the first three columns of the line, holes left, best, chosen, difference, positions valued, states, seconds. Where the difference is not zero, then for the chosen lock and every one that could be best (as "cap,holes dug,hand"): its exact mean and the mean of the fewest locks if everything were known after it
 //   (the judgement of a player that imagines whole futures); best first, * marks the chosen one. "-" where more than MOST states were needed. " ?" where only the list needed more. Same decisions are worked out once. ROOM in the environment: entries kept, less memory for more time.
 #define MOVES

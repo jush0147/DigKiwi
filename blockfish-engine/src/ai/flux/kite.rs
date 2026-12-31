@@ -42,16 +42,23 @@ struct Scratch {
     layer: Vec<Item>,
     next: Vec<Item>,
     nodes: usize,
+    /// Leaves out boards that end the game, for `LATE`.
+    unfinished: bool,
     /// Pieces not seen yet after the queue being searched. Only the learned score reads it.
     bag: u8,
     /// Working space of the learned score.
     room: super::net::Room,
 }
 /// One sampled future: the queue, the holes and what is left of its last bag.
+/// LATE=1 in the environment: near the end a first lock that ends an imagined game one or two locks after the fastest one gets part of the vote.
+/// LATE=2: also while a target is in reach.
+static WIDE: std::sync::LazyLock<usize> = std::sync::LazyLock::new(|| std::env::var("WIDE").map_or(1, |x| x.parse().unwrap()));
+static LATE: std::sync::LazyLock<u8> = std::sync::LazyLock::new(|| std::env::var("LATE").map_or(0, |x| x.parse().unwrap()));
 struct World {
     q: [u8; 16],
     holes: [u64; 20],
     bag: u8,
+    more: [u8; 2],
 }
 /// Searches every world and keeps their order. The number of helpers changes
 /// the time a decision takes, never the decision.
@@ -95,6 +102,7 @@ impl Scratch {
             layer: vec![],
             next: vec![],
             nodes: 0,
+            unfinished: false,
             bag: 127,
             room: Default::default(),
         }
@@ -199,6 +207,9 @@ impl Scratch {
                         };
                         self.nodes += 1;
                         let cap = sift(placed);
+                        if self.unfinished && dd == rem {
+                            continue;
+                        }
                         let cost = if dd == rem {
                             GOAL
                         } else {
@@ -578,6 +589,8 @@ impl Pilot {
         if let (Some(narrow), true) = (self.narrow, rem > 12) {
             (w, width) = narrow
         }
+        // WIDE=n in the environment: beams n times as wide, for `ties/moves`.
+        (w, width) = (w * *WIDE, width * *WIDE);
         let target = left <= horizon && rem <= left;
         if target {
             horizon = left
@@ -747,7 +760,21 @@ impl Pilot {
                         }
                     }
                 }
-                dealt.push(World { q, holes, bag: m })
+                // Two more pieces from dice of their own, so that the futures stay the same.
+                let (mut more, mut left, mut dice) = ([0; 2], m, rng ^ 0x9e3779b97f4a7c15);
+                for x in &mut more {
+                    if left == 0 {
+                        left = 127
+                    }
+                    dice = dice.wrapping_mul(0xd1342543de82ef95).wrapping_add(1);
+                    let mut p = left;
+                    for _ in 0..(dice >> 33) as u32 % left.count_ones() {
+                        p &= p - 1
+                    }
+                    *x = p.trailing_zeros() as u8;
+                    left ^= 1 << *x
+                }
+                dealt.push(World { q, holes, bag: m, more })
             }
             let flux = &self.flux;
             #[cfg(feature = "tail-study")]
@@ -758,6 +785,7 @@ impl Pilot {
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
             let use_funnel = self.funnel && rem > 12;
+            let late = *LATE;
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
                 let mut layer = std::mem::take(&mut work.layer);
@@ -791,6 +819,28 @@ impl Pilot {
                     }
                     std::mem::swap(&mut tmp, &mut layer);
                     if layer[0].cost == GOAL {
+                        if late > 0 && (!target || late > 1) {
+                            // Study `ties/moves`: first locks that end the game one or two locks later get part of the vote, at the usual
+                            // price of a lock. `tmp` holds the boards before this piece.
+                            let mut rest = vec![];
+                            work.unfinished = true;
+                            work.layer(flux, &tmp, &mut rest, &world.holes, world.q[depth], rem, depth, cur_w, &mut vec![], true, false);
+                            for k in 1..=2 {
+                                if rest.is_empty() || target && depth + k > horizon {
+                                    break;
+                                }
+                                let c = if depth + k <= horizon { world.q[depth + k] } else { world.more[depth + k - horizon - 1] };
+                                work.unfinished = false;
+                                work.layer(flux, &rest, &mut tmp, &world.holes, c, rem, depth + k, cur_w, &mut vec![], true, false);
+                                if tmp.first().map_or(false, |x| x.cost == GOAL) {
+                                    layer.extend(tmp.iter().map(|x| Item { cost: GOAL + 535 * k as i32, ..*x }));
+                                    work.unfinished = true;
+                                    work.layer(flux, &rest, &mut tmp, &world.holes, c, rem, depth + k, cur_w, &mut vec![], true, false);
+                                }
+                                std::mem::swap(&mut rest, &mut tmp)
+                            }
+                            work.unfinished = false
+                        }
                         break;
                     }
                     #[cfg(feature = "tail-study")]

@@ -1,4 +1,4 @@
-"""replay.py SIM TABLES GAMES DRAWS OUT PROGRAM ARGS..     The player on games of six holes (GAMES: lines of ../strict/again.py; the first DRAWS draws of every start). Every line is a decision as regret.cpp reads it:
+"""decisions.py SIM TABLES GAMES DRAWS OUT PROGRAM ARGS..     The player on games of six holes (GAMES: lines of ../strict/again.py; the first DRAWS draws of every start). Every line is a decision as regret.cpp reads it:
 game, locks so far, holes, pieces seen (Hold first), then board above the garbage in hex, holes dug, piece in hand, Hold used (0/1), and the same four for the chosen lock before anything new is seen. SIM: folder of sim.py (research/ruler of #380)."""
 import sys, json, subprocess, multiprocessing as M
 sys.path.insert(0, sys.argv[1]); import sim
