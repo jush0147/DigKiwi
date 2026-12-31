@@ -12,6 +12,16 @@ pub const FOUR: Line = [
     [0.7064, -0.0201, 0.0181, 0.7552, -0.0352, 0.0161, 0.0209, 0.3003],
     [0.7421, -0.0455, 0.0206, 0.8279, -0.0751, 0.0225, 0.0298, 0.3792],
 ];
+/// The small network of `research/cheap_trials/teach.py`.
+static LITE: &[u8] = include_bytes!("../lite.bin");
+/// The cheap way to play a future out: about a fifteenth of the time of the usual one.
+pub const CHEAP: Form = Form { locks: 4, beams: (64, 24), worlds: 4, ahead: 9, last: 16, luck: 8, top: 2, end: (32, 8), lite: 7 };
+/// The same for the cheap way, fitted on the exam of #212 by `research/cheap_trials/spend.py`.
+pub const SMALL: Line = [
+    [0.3011, 0.0016, 0.0070, 0.1503, -0.0041, 0.0069, 0.0140, 0.1937],
+    [0.7064, -0.0201, 0.0181, 0.7262, -0.0385, 0.0171, 0.0294, 0.3458],
+    [0.7421, -0.0455, 0.0206, 0.8419, -0.0872, 0.0216, 0.0406, 0.4211],
+];
 /// How the thinking is spent: each round tries `step` more futures of the lock most likely to change the choice, up to `most` futures a
 /// lock and `cap` plays, and stops when no play is worth `least` rows or after `ms` milliseconds (0: no clock).
 #[derive(Clone, Copy, Debug)]
@@ -25,6 +35,8 @@ pub struct Spend {
     /// Rows that remain at least, and at most.
     pub until: u16,
     pub from: u16,
+    /// Futures are played out the cheap way.
+    pub cheap: bool,
 }
 pub struct Steady {
     x: Spend,
@@ -36,8 +48,10 @@ pub struct Steady {
 impl Steady {
     pub(crate) fn new(player: &Pilot, x: Spend) -> Option<Self> {
         let (leaf, net) = player.learned()?;
-        let seat = || Seat::new(leaf, net, net, USUAL);
-        Some(Self { x, line: FOUR, seats: (0..x.threads.max(1)).map(|_| seat()).collect(), count: [0; 4] })
+        let (form, line) = if x.cheap { (CHEAP, SMALL) } else { (USUAL, FOUR) };
+        let lite = Arc::new(Net::lite(LITE));
+        let seat = || Seat::new(leaf, net, &lite, form);
+        Some(Self { x, line, seats: (0..x.threads.max(1)).map(|_| seat()).collect(), count: [0; 4] })
     }
     /// A better first lock than the player's own, whose `ranked` locks these are.
     pub(crate) fn other(&mut self, o: &Observation, ranked: &[(Move, f64)]) -> Option<Move> {
@@ -111,6 +125,25 @@ impl Steady {
         }
         self.count[0] += plays as u64;
         (0..k).min_by(|&a, &b| mean[a].total_cmp(&mean[b])).unwrap()
+    }
+}
+
+/// Reads the luck of the reveals in a real game, for the side that grades. No player uses it.
+pub struct Judge {
+    eye: Eye,
+    dice: u64,
+}
+impl Judge {
+    pub(crate) fn new(player: &Pilot, dice: u64) -> Option<Self> {
+        let (leaf, net) = player.learned()?;
+        let mut eye = Eye::new(leaf, net);
+        eye.narrow = 16;
+        Some(Self { eye, dice })
+    }
+    /// Rows won by the luck of the last reveal, zero on average. `o` is the board after it and `known` the garbage rows seen before it that are left.
+    pub fn luck(&mut self, o: &Observation, known: usize) -> Option<f64> {
+        let race = Race::read(o)?;
+        Some(self.eye.luck(&race, known, &mut self.dice, &Memo::default()))
     }
 }
 

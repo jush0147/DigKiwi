@@ -416,6 +416,10 @@ impl Engine {
     pub fn steady_table(&self, form: SteadyForm, lite: Option<&[u8]>) -> crate::ai::patient::steady::Table {
         crate::ai::patient::steady::Table::new(self.pilot.as_ref().unwrap(), form, lite).unwrap()
     }
+    #[cfg(feature = "convert-study")]
+    pub fn steady_judge(&self, dice: u64) -> crate::ai::patient::steady::Judge {
+        crate::ai::patient::steady::Judge::new(self.pilot.as_ref().unwrap(), dice).unwrap()
+    }
     /// Plays, other locks, decisions with a choice, decisions.
     #[cfg(feature = "convert-study")]
     pub fn steady_count(&self) -> [u64; 4] {
