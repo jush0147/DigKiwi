@@ -1,0 +1,7 @@
+commit 661300a3870f15e0c282a8612dd17988ed071d43
+build cargo build --locked --release -p blockfish --features convert-study,block-stacker --example cheap_games
+run python3 -c "import hashlib; [print(int(hashlib.sha256(f'steady check 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(560, 840)]" > /tmp/seeds; split -n r/4 -d -a 1 /tmp/seeds /tmp/part.; for p in 0 1 2 3; do MINUTES=160 THREADS=1 $BIN/cheap_games plain 48:4:80:0.000001:0:18:100:1 < /tmp/part.$p > /tmp/g.$p & done; wait; cat /tmp/g.0 /tmp/g.1 /tmp/g.2 /tmp/g.3 > "$OUT/games.csv"; wc -l "$OUT/games.csv"
+seconds 5478
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
