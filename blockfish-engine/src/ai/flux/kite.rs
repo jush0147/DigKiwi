@@ -330,6 +330,9 @@ pub struct Pilot {
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
+    last_topk: Vec<((u64, u8, u8), f64)>,
+    row5_leaves: usize,
+    total_leaves: usize,
 }
 impl Pilot {
     /// The count to finish within. In the last twelve locks before it, first locks are ranked by the imagined futures that
@@ -355,6 +358,9 @@ impl Pilot {
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
+            last_topk: vec![],
+            row5_leaves: 0,
+            total_leaves: 0,
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -397,6 +403,12 @@ impl Pilot {
     }
     pub(crate) fn last_top2(&self) -> Option<selective::Top2Context> {
         self.last_top2
+    }
+    pub(crate) fn last_topk(&self) -> &[((u64, u8, u8), f64)] {
+        &self.last_topk
+    }
+    pub(crate) fn row5_stats(&self) -> (usize, usize) {
+        (self.row5_leaves, self.total_leaves)
     }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
@@ -477,6 +489,7 @@ impl Pilot {
     ) -> Option<(FastPlace, Vec<Input>, i32, usize)> {
         self.ranked.clear();
         self.last_top2 = None;
+        self.last_topk.clear();
         let plan_t0 = std::time::Instant::now();
         let g = ctx.garbage_rows? as usize;
         let rem = ctx.remaining_garbage? as usize;
@@ -943,6 +956,26 @@ impl Pilot {
                     base_ms: plan_t0.elapsed().as_secs_f64() * 1000.0,
                 };
                 self.last_top2 = Some(ctx);
+                for x in &prefix {
+                    self.total_leaves += 1;
+                    if (x.cap >> 50) != 0 {
+                        self.row5_leaves += 1;
+                    }
+                }
+                let denom = samples as f64 * (100.0 + PRIOR as f64);
+                for entry in &order {
+                    if self.last_topk.len() >= 6 {
+                        break;
+                    }
+                    let after = first_after[entry.1];
+                    let g_milli = (order[0].0 .1 - entry.0 .1) as f64 / denom;
+                    if g_milli > 1000.0 && !self.last_topk.is_empty() {
+                        break;
+                    }
+                    if !self.last_topk.iter().any(|(a, _)| *a == after) {
+                        self.last_topk.push((after, g_milli));
+                    }
+                }
                 if self.selective_v2 && ctx.gap_milli <= 250.0 && ctx.m1_after != ctx.m2_after {
                     self.sel_triggers += 1;
                     let res = self.eval_rollout_pair(&ctx, &selective::FROZEN_V2_SPEC);

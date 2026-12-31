@@ -422,6 +422,14 @@ impl Engine {
         self.pilot.as_ref().and_then(|p| p.last_top2())
     }
 
+    pub fn last_topk(&self) -> &[((u64, u8, u8), f64)] {
+        self.pilot.as_ref().map_or(&[], |p| p.last_topk())
+    }
+
+    pub fn row5_stats(&self) -> (usize, usize) {
+        self.pilot.as_ref().map_or((0, 0), |p| p.row5_stats())
+    }
+
     pub fn eval_rollout_pair(
         &mut self,
         ctx: &crate::ai::kite::selective::Top2Context,
@@ -430,6 +438,17 @@ impl Engine {
         self.pilot
             .as_mut()
             .map(|p| p.eval_rollout_pair(ctx, spec))
+    }
+
+    pub fn eval_topk_crn(
+        &mut self,
+        ctx: &crate::ai::kite::selective::Top2Context,
+        cands: &[(u64, u8, u8)],
+        spec: &crate::ai::kite::selective::RolloutSpec,
+    ) -> Option<(Vec<Vec<f64>>, usize)> {
+        self.pilot
+            .as_mut()
+            .map(|p| p.eval_topk_crn(ctx, cands, spec))
     }
 
     /// Read-only diagnostics for offline action comparisons. Never used as a policy input.

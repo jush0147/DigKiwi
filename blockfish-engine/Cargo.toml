@@ -299,3 +299,7 @@ required-features = ["convert-study", "block-stacker"]
 [[example]]
 name = "selective_bench"
 required-features = ["convert-study", "block-stacker"]
+
+[[example]]
+name = "opening_cap6_audit"
+required-features = ["convert-study", "block-stacker"]
