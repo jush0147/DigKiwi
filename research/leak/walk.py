@@ -15,13 +15,22 @@ class Player:
     def close(s): s.p.stdin.close(); s.p.wait()
 def start(l, D): i, q, h, _ = l.split(); h = list(map(int, h))[:D]; return i, sim.Game([], min(9, D), None, q, h, D, 175), h
 def run(a):
-    l, D, cmd, envs = a; i, g, h = start(l, D); P = [Player(cmd, e) for e in envs]; o = []
-    while g.left:
-        assert g.at + 6 <= len(g.q); s = line(i, i[:6], g, h); m = [step(copy(g), p(g)) if k else None for k, p in enumerate(P)]; m[0] = step(g, P[0](g)); o.append(' '.join(s + m))
+    """All games with the same start, one after another: a position seen before is not asked about again."""
+    L, D, cmd, envs = a; P = [Player(cmd, e) for e in envs]; seen = {}; o = []
+    def ask(k, g):
+        key = k, json.dumps(g.see())
+        if key not in seen: seen[key] = P[k](g)
+        return dict(seen[key])
+    for l in L:
+        i, g, h = start(l, D)
+        while g.left:
+            assert g.at + 6 <= len(g.q); s = line(i, i[:6], g, h); m = [step(copy(g), ask(k, g)) if k else None for k in range(len(P))]; m[0] = step(g, ask(0, g)); o.append(' '.join(s + m))
     for p in P: p.close()
     return '\n'.join(o)
 if __name__ == '__main__':
     sim.tables(sys.argv[1]); D = int(sys.argv[3]); envs = [{}] + [dict(x.split('=') for x in e.split(',')) for e in os.environ.get('ASK', '').split()]
     if os.environ.get('SELF'): envs[0] = dict(x.split('=') for x in os.environ['SELF'].split(','))
+    games = {}
+    for l in open(sys.argv[2]): games.setdefault(l[:6], []).append(l)
     with M.Pool(int(os.environ.get('JOBS', 4))) as p, open(sys.argv[4], 'w') as f:
-        for x in p.imap(run, [(l, D, sys.argv[5:], envs) for l in open(sys.argv[2])]): f.write(x + '\n'); f.flush()
+        for x in p.imap_unordered(run, [(L, D, sys.argv[5:], envs) for L in games.values()]): f.write(x + '\n'); f.flush()
