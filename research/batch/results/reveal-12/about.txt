@@ -1,0 +1,7 @@
+commit 25eb5cabb535a6c07066f6607793e9aec481f06c
+build cargo build --release --locked -p blockfish --features exit-study --example reveal
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; for s in 221209468882073 75517333884000 275579766347643 15843813928394; do echo $s | $BIN/reveal small.bin+dense.bin -0.1:0.2 24 100 > /tmp/o.$s & done; wait; cat /tmp/o.* > /tmp/all; grep "#" /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > "$OUT/pairs.tsv.gz"
+seconds 6022
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
