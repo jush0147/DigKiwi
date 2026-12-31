@@ -63,3 +63,11 @@ The same 4,646 boards and prices. Each Luck picks on every board under 8 draws o
   * Otherwise: undecided, and Luck keeps the usual futures.
 * Also: T = 1.67, 0.6 and the mean, and lr minus r48 (what Luck adds; its numbers were fitted to boards of this kind, so that line flatters it).
 * Prediction: le minus lr +0.015%, smaller than for the vote alone because Luck's own futures correct part of the same mistakes.
+
+## Result of the fifth test (2026-12-31T12:25Z, [run](https://github.com/jush0147/DigKiwi/actions/runs/52942672159))
+
+4,646 of 4,646 boards picked on, 14 of 14 jobs, nothing left out. le minus lr at T = 1.35: **-0.023% [-0.075, +0.029]**, that is 0.977 [0.927, 1.030] times as many games at the goal. Not all below zero and all above -0.10%, so by the rule the change *can* be proposed for Luck. T = 1.67 -0.030% [-0.086, +0.026], T = 0.6 -0.010% [-0.055, +0.036], mean -0.003% [-0.047, +0.040]; the halves of the seeds -0.024% and -0.022%. The prediction (+0.015%) had the wrong sign.
+
+**Not recommended for Luck all the same.** The rule only asked whether the harm is small. There is no sign of a gain, and every estimate points slightly down. This is a judgement after the result, on the careful side of the rule.
+
+lr minus r48 at T = 1.35: +0.739% [+0.540, +0.936], 2.1 times. Luck's numbers were fitted to boards of this kind, so this flatters it; its whole games gave 1.5 to 1.8 times (#330).

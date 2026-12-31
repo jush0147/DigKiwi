@@ -1,0 +1,25 @@
+6456 boards, 4646 with a choice and picked on, 56 seeds; 0 boards with a choice missing
+r48: 282 ms a lock; picks not among the priced locks 0.00%, other than its most common one 3.3%, other than the first 4.8%, priced in 12 futures only 0.02%
+e48: 279 ms a lock; picks not among the priced locks 0.00%, other than its most common one 2.7%, other than the first 4.5%, priced in 12 futures only 0.01%
+lr: 4555 ms a lock; picks not among the priced locks 0.02%, other than its most common one 5.0%, other than the first 16.7%, priced in 12 futures only 0.02%
+le: 4473 ms a lock; picks not among the priced locks 0.02%, other than its most common one 4.6%, other than the first 16.5%, priced in 12 futures only 0.03%
+e48 minus r48, T 1.35: +0.023% [-0.007, +0.052] = 1.023 [0.993, 1.054] times
+e48 minus r48, T 1.67: +0.022% [-0.010, +0.053] = 1.028 [0.988, 1.069] times
+e48 minus r48, T 0.6: +0.026% [-0.002, +0.053] = 1.012 [0.999, 1.024] times
+e48 minus r48, T 0.0: +0.029% [+0.002, +0.055]
+   T 1.35, two halves of the seeds: +0.005% +0.041%
+le minus lr, T 1.35: -0.023% [-0.075, +0.029] = 0.977 [0.927, 1.030] times
+le minus lr, T 1.67: -0.030% [-0.086, +0.026] = 0.963 [0.898, 1.034] times
+le minus lr, T 0.6: -0.010% [-0.055, +0.036] = 0.996 [0.975, 1.016] times
+le minus lr, T 0.0: -0.003% [-0.047, +0.040]
+   T 1.35, two halves of the seeds: -0.024% -0.022%
+lr minus r48, T 1.35: +0.739% [+0.540, +0.936] = 2.110 [1.727, 2.575] times
+lr minus r48, T 1.67: +0.745% [+0.523, +0.965] = 2.540 [1.922, 3.343] times
+lr minus r48, T 0.6: +0.722% [+0.561, +0.883] = 1.383 [1.287, 1.487] times
+lr minus r48, T 0.0: +0.712% [+0.562, +0.862]
+   T 1.35, two halves of the seeds: +0.656% +0.824%
+le minus e48, T 1.35: +0.693% [+0.487, +0.900] = 2.015 [1.636, 2.484] times
+le minus e48, T 1.67: +0.693% [+0.463, +0.926] = 2.379 [1.784, 3.183] times
+le minus e48, T 0.6: +0.687% [+0.520, +0.854] = 1.361 [1.263, 1.468] times
+le minus e48, T 0.0: +0.680% [+0.524, +0.837]
+   T 1.35, two halves of the seeds: +0.628% +0.760%
