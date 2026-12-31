@@ -1,0 +1,22 @@
+new pairs 81 native paths 235 first actions 14
+extra [(47, 'O'), (57, 'J'), (57, 'O'), (67, 'J')]
+none U AU BU predicate 108 108 108 108 112
+verified from spawn 112 locks 16016
+47 I Hrrrr<r! llll! r>! l<! rrr<v<! >! rr>!
+47 J Hrrrr<r! llll! r>! l<! rrr<v<! >! rrr>!
+47 O Hrrrr<r! llll! r>! l<! rrr<v<! >! Hrrr>!
+47 S Hrrrr<r! llll! r>! l<! rrr<v<! >! rr>!
+57 I Hrrrr<r! llll! r>! l<! rrr<v<! r>! rr>!
+57 J Hrrrr<r! llll! r>! l<! rrr<v<! r>! rrr>!
+57 O Hrrrr<r! llll! r>! l<! rrr<v<! r>! Hrrr>!
+57 S Hrrrr<r! llll! r>! l<! rrr<v<! r>! Hrrr>!
+67 I Hrrrr<r! llll! r>! l<! rrr<v<! Hr2! rr>!
+67 J Hrrrr<r! llll! r>! l<! rrr<v<! Hr2! rrr>!
+40 I Hrrrr<r! rrrr! r>! l<! rrr<v<! >! lll<l!
+40 J Hrrrr<r! rrrr! r>! l<! rrr<v<! >! lll>l!
+40 O Hrrrr<r! rrrr! r>! l<! rrr<v<! >! Hlll>l!
+40 S Hrrrr<r! rrrr! r>! l<! rrr<v<! >! Hlll>l!
+7 I Hrrrr<r! rrrr! r>! l<! rrr<v<! lll<! rr>!
+7 J Hrrrr<r! rrrr! r>! l<! rrr<v<! lll<! rr2!
+7 O Hrrrr<r! rrrr! r>! l<! rrr<v<! lll<! Hrr2!
+7 S Hrrrr<r! rrrr! r>! l<! rrr<v<! lll<! rr>!
