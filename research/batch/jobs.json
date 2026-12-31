@@ -1,170 +1,272 @@
 [
  {
-  "name": "all-in-0",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(0, 300)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-0",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==0' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-1",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(300, 600)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-1",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==1' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-2",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(600, 900)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-2",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==2' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-3",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(900, 1200)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-3",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==3' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-4",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(1200, 1500)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-4",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==4' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-5",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(1500, 1800)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-5",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==5' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-6",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(1800, 2100)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-6",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==6' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-7",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(2100, 2400)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-7",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==7' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-8",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(2400, 2700)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-8",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==8' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-9",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(2700, 3000)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-9",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==9' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-10",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(3000, 3300)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-10",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==10' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-11",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(3300, 3600)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-11",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==11' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-12",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(3600, 3900)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-12",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==12' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-13",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(3900, 4200)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-13",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==13' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-14",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(4200, 4500)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-14",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==14' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-15",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(4500, 4800)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-15",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==15' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-16",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(4800, 5100)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-16",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==16' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-17",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(5100, 5400)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-17",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==17' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-18",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(5400, 5700)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-18",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==18' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-19",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(5700, 6000)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-19",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==19' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-20",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(6000, 6300)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-20",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==20' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-21",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(6300, 6600)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-21",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==21' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-22",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(6600, 6900)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-22",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==22' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-23",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(6900, 7200)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-23",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==23' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-24",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(7200, 7500)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-24",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==24' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-25",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(7500, 7800)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-25",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==25' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-26",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(7800, 8100)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-26",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==26' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  },
  {
-  "name": "all-in-27",
-  "commit": "ec11695c493ab690691b4fe736807975df4f3b23",
-  "build": "cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play",
-  "run": "python3 -c \"import hashlib; [print(int(hashlib.sha256(f'all in 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(8100, 8400)]\" > /tmp/seeds; export P=\"$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --leaf\"; export MORE=\"--even --fill --steady 0\"; timeout 10200 xargs -P 4 -I @ sh -c 'a=$($P --seed @ | tail -1); b=$($P $MORE --seed @ | tail -1); echo \"$a|$b\"' < /tmp/seeds | sed -E 's/.*\"pieces\":([0-9]+),\"seed\":\"([0-9]+)\".*\\|.*\"pieces\":([0-9]+).*/\\2 \\1 \\3/' > \"$OUT/games.txt\"; wc -l \"$OUT/games.txt\"; tail -3 \"$OUT/games.txt\""
+  "name": "strong-room-27",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==27' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-28",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==28' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-29",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==29' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-30",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==30' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-31",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==31' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-32",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==32' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-33",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==33' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-34",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==34' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-35",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==35' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-36",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==36' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-37",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==37' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-38",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==38' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-39",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==39' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-40",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==40' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-41",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==41' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-42",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==42' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-43",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==43' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+ },
+ {
+  "name": "strong-room-44",
+  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
+  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
+  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==44' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
  }
 ]
