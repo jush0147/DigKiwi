@@ -1,0 +1,7 @@
+commit e30d7e8ffaed43920c0eb99032880a2f7eec70d9
+build cargo build --locked --release -p blockfish --features convert-study --example second_level
+run zcat research/second/boards.tsv.gz | awk 'NR%14==9' | timeout 10200 $BIN/second_level 8 40 4 quick trials > "$OUT/second.tsv"
+seconds 2160
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
