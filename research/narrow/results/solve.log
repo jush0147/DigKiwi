@@ -175,3 +175,216 @@ W 4 H 3 K 4 M 1: 3948 queues, 2955 boards, 23654 moves, 1.3 GB a table
   50: digs per piece 0.38942 to 0.38999
 W 4 H 3 K 2 M 3: 448 queues, 2955 boards, 23654 moves, 2.4 GB a table
   10: digs per piece -0.13029 to 0.73060
+  20: digs per piece 0.37261 to 0.42897
+  30: digs per piece 0.40418 to 0.40704
+  40: digs per piece 0.40527 to 0.40607
+W 4 H 4 K 2 M 1: 448 queues, 41371 boards, 302554 moves, 2.1 GB a table
+  10: digs per piece -0.24097 to 0.58568
+  20: digs per piece 0.35144 to 0.39937
+  30: digs per piece 0.38002 to 0.38446
+  40: digs per piece 0.38167 to 0.38321
+  50: digs per piece 0.38228 to 0.38258
+W 4 H 4 K 1 M 2: 127 queues, 41371 boards, 302554 moves, 2.4 GB a table
+  10: digs per piece -0.11885 to 0.53892
+  20: digs per piece 0.30840 to 0.38737
+  30: digs per piece 0.35915 to 0.36421
+  40: digs per piece 0.36186 to 0.36243
+W 5 H 3 K 1 M 1: 127 queues, 27931 boards, 254250 moves, 0.5 GB a table
+  10: digs per piece -0.01158 to 0.49857
+  20: digs per piece 0.27861 to 0.30371
+  30: digs per piece 0.28934 to 0.29435
+  40: digs per piece 0.29094 to 0.29269
+  50: digs per piece 0.29155 to 0.29205
+W 5 H 3 K 2 M 1: 448 queues, 27931 boards, 254250 moves, 1.8 GB a table
+  10: digs per piece -0.19790 to 0.64651
+  20: digs per piece 0.33663 to 0.36683
+  30: digs per piece 0.34733 to 0.35789
+  40: digs per piece 0.35069 to 0.35454
+  50: digs per piece 0.35176 to 0.35346
+  60: digs per piece 0.35233 to 0.35289
+  70: digs per piece 0.35249 to 0.35273
+W 5 H 3 K 1 M 2: 127 queues, 27931 boards, 254250 moves, 2.5 GB a table
+  10: digs per piece -0.02923 to 0.62476
+  20: digs per piece 0.30298 to 0.34751
+  30: digs per piece 0.32413 to 0.32995
+  40: digs per piece 0.32626 to 0.32798
+  50: digs per piece 0.32686 to 0.32736
+W 4 H 3 K 1 M 2: 1 queues, 2955 boards, 23654 moves, 0.0 GB a table
+  10: digs per piece 0.09496 to 0.21829
+  20: digs per piece 0.17304 to 0.18898
+  30: digs per piece 0.18258 to 0.18477
+  40: digs per piece 0.18376 to 0.18404
+W 4 H 3 K 2 M 2: 7 queues, 2955 boards, 23654 moves, 0.0 GB a table
+  10: digs per piece 0.16796 to 0.35787
+  20: digs per piece 0.30911 to 0.32176
+  30: digs per piece 0.31806 to 0.31911
+W 4 H 3 K 3 M 1: 49 queues, 2955 boards, 23654 moves, 0.0 GB a table
+  10: digs per piece 0.15820 to 0.36531
+  20: digs per piece 0.32825 to 0.33444
+  30: digs per piece 0.33220 to 0.33258
+W 4 H 3 K 3 M 2: 49 queues, 2955 boards, 23654 moves, 0.1 GB a table
+  10: digs per piece 0.14640 to 0.41938
+  20: digs per piece 0.36299 to 0.37489
+  30: digs per piece 0.37224 to 0.37294
+W 4 H 3 K 4 M 2: 343 queues, 2955 boards, 23654 moves, 0.5 GB a table
+  10: digs per piece 0.05692 to 0.47739
+  20: digs per piece 0.38862 to 0.40211
+  30: digs per piece 0.39889 to 0.39958
+W 4 H 3 K 3 M 3: 49 queues, 2955 boards, 23654 moves, 0.3 GB a table
+  10: digs per piece 0.12736 to 0.45558
+  20: digs per piece 0.36738 to 0.38630
+  30: digs per piece 0.38124 to 0.38273
+W 4 H 3 K 5 M 1: 2401 queues, 2955 boards, 23654 moves, 0.8 GB a table
+  10: digs per piece -0.05786 to 0.45917
+  20: digs per piece 0.35724 to 0.36791
+  30: digs per piece 0.36352 to 0.36432
+W 4 H 3 K 4 M 3: 343 queues, 2955 boards, 23654 moves, 1.8 GB a table
+  10: digs per piece 0.04835 to 0.53155
+  20: digs per piece 0.39835 to 0.41659
+  30: digs per piece 0.41247 to 0.41375
+W 4 H 4 K 1 M 1: 1 queues, 41371 boards, 302554 moves, 0.0 GB a table
+  10: digs per piece 0.05135 to 0.26628
+  20: digs per piece 0.22554 to 0.24132
+  30: digs per piece 0.23831 to 0.23969
+  40: digs per piece 0.23917 to 0.23937
+W 4 H 4 K 2 M 1: 7 queues, 41371 boards, 302554 moves, 0.0 GB a table
+  10: digs per piece 0.09620 to 0.35779
+  20: digs per piece 0.32061 to 0.33353
+  30: digs per piece 0.33138 to 0.33209
+W 4 H 4 K 3 M 1: 49 queues, 41371 boards, 302554 moves, 0.2 GB a table
+  10: digs per piece 0.02839 to 0.41256
+  20: digs per piece 0.35189 to 0.36652
+  30: digs per piece 0.36352 to 0.36427
+W 4 H 4 K 1 M 2: 1 queues, 41371 boards, 302554 moves, 0.0 GB a table
+  10: digs per piece 0.03419 to 0.29147
+  20: digs per piece 0.22981 to 0.26152
+  30: digs per piece 0.25186 to 0.25697
+  40: digs per piece 0.25445 to 0.25531
+W 4 H 4 K 2 M 2: 7 queues, 41371 boards, 302554 moves, 0.1 GB a table
+  10: digs per piece 0.08345 to 0.39782
+  20: digs per piece 0.34220 to 0.36644
+  30: digs per piece 0.36156 to 0.36359
+  40: digs per piece 0.36278 to 0.36296
+W 4 H 4 K 2 M 3: 7 queues, 41371 boards, 302554 moves, 0.5 GB a table
+  10: digs per piece 0.07435 to 0.41553
+  20: digs per piece 0.33567 to 0.37668
+  30: digs per piece 0.36543 to 0.36994
+  40: digs per piece 0.36821 to 0.36869
+W 4 H 4 K 3 M 3: 49 queues, 41371 boards, 302554 moves, 3.6 GB a table
+  10: digs per piece 0.01717 to 0.49701
+  20: digs per piece 0.38214 to 0.42220
+  30: digs per piece 0.41355 to 0.41608
+  40: digs per piece 0.41507 to 0.41529
+W 4 H 4 K 4 M 1: 343 queues, 41371 boards, 302554 moves, 1.6 GB a table
+  10: digs per piece -0.06705 to 0.47359
+  20: digs per piece 0.36491 to 0.38325
+  30: digs per piece 0.37895 to 0.37998
+W 4 H 5 K 1 M 1: 1 queues, 579195 boards, 3883890 moves, 0.1 GB a table
+  10: digs per piece -0.01273 to 0.28980
+  20: digs per piece 0.22653 to 0.26399
+  30: digs per piece 0.25871 to 0.26250
+  40: digs per piece 0.26151 to 0.26202
+W 4 H 5 K 2 M 1: 7 queues, 579195 boards, 3883890 moves, 0.5 GB a table
+  10: digs per piece -0.01271 to 0.37596
+  20: digs per piece 0.31142 to 0.34413
+  30: digs per piece 0.34054 to 0.34231
+W 4 H 5 K 2 M 2: 7 queues, 579195 boards, 3883890 moves, 1.8 GB a table
+  10: digs per piece -0.01660 to 0.42059
+  20: digs per piece 0.33221 to 0.37811
+  30: digs per piece 0.37118 to 0.37471
+  40: digs per piece 0.37381 to 0.37409
+W 5 H 3 K 1 M 1: 1 queues, 27931 boards, 254250 moves, 0.0 GB a table
+  10: digs per piece 0.08562 to 0.18607
+  20: digs per piece 0.15726 to 0.16197
+  30: digs per piece 0.15959 to 0.15989
+W 5 H 3 K 2 M 1: 7 queues, 27931 boards, 254250 moves, 0.0 GB a table
+  10: digs per piece 0.14604 to 0.32260
+  20: digs per piece 0.26176 to 0.27129
+  30: digs per piece 0.26649 to 0.26778
+  40: digs per piece 0.26703 to 0.26728
+W 5 H 3 K 2 M 2: 7 queues, 27931 boards, 254250 moves, 0.1 GB a table
+  10: digs per piece 0.13446 to 0.36683
+  20: digs per piece 0.28884 to 0.30962
+  30: digs per piece 0.30148 to 0.30360
+  40: digs per piece 0.30269 to 0.30286
+W 5 H 3 K 3 M 1: 49 queues, 27931 boards, 254250 moves, 0.2 GB a table
+  10: digs per piece 0.14296 to 0.41676
+  20: digs per piece 0.30540 to 0.31867
+  30: digs per piece 0.31176 to 0.31411
+  40: digs per piece 0.31268 to 0.31326
+W 5 H 3 K 3 M 2: 49 queues, 27931 boards, 254250 moves, 1.0 GB a table
+  10: digs per piece 0.13099 to 0.50789
+  20: digs per piece 0.34443 to 0.36851
+  30: digs per piece 0.35754 to 0.36050
+  40: digs per piece 0.35876 to 0.35923
+W 5 H 4 K 1 M 1: 1 queues, 837931 boards, 7066334 moves, 0.1 GB a table
+  10: digs per piece 0.00888 to 0.27881
+  20: digs per piece 0.21776 to 0.23620
+  30: digs per piece 0.23101 to 0.23246
+W 5 H 4 K 2 M 1: 7 queues, 837931 boards, 7066334 moves, 0.8 GB a table
+  10: digs per piece 0.01377 to 0.38192
+  20: digs per piece 0.29661 to 0.31791
+  30: digs per piece 0.31006 to 0.31243
+  40: digs per piece 0.31109 to 0.31153
+W 5 H 4 K 1 M 2: 1 queues, 837931 boards, 7066334 moves, 0.6 GB a table
+  10: digs per piece -0.01615 to 0.29983
+  20: digs per piece 0.22811 to 0.25654
+  30: digs per piece 0.24856 to 0.25275
+  40: digs per piece 0.25124 to 0.25177
+W 5 H 4 K 2 M 2: 7 queues, 837931 boards, 7066334 moves, 4.1 GB a table
+  10: digs per piece -0.00239 to 0.42932
+  20: digs per piece 0.32537 to 0.35454
+  30: digs per piece 0.34445 to 0.34833
+  40: digs per piece 0.34637 to 0.34685
+W 6 H 3 K 1 M 1: 1 queues, 242235 boards, 2855536 moves, 0.0 GB a table
+  10: digs per piece 0.06656 to 0.25094
+  20: digs per piece 0.17357 to 0.18703
+  30: digs per piece 0.17974 to 0.18263
+  40: digs per piece 0.18076 to 0.18155
+  50: digs per piece 0.18102 to 0.18126
+W 6 H 3 K 2 M 1: 7 queues, 242235 boards, 2855536 moves, 0.3 GB a table
+  10: digs per piece 0.07778 to 0.40862
+  20: digs per piece 0.26888 to 0.28484
+  30: digs per piece 0.27638 to 0.28071
+  40: digs per piece 0.27777 to 0.27928
+  50: digs per piece 0.27826 to 0.27881
+  60: digs per piece 0.27844 to 0.27864
+W 6 H 3 K 3 M 1: 49 queues, 242235 boards, 2855536 moves, 2.0 GB a table
+  10: digs per piece 0.05397 to 0.47906
+  20: digs per piece 0.30707 to 0.33270
+  30: digs per piece 0.31624 to 0.32469
+  40: digs per piece 0.31853 to 0.32221
+  50: digs per piece 0.31962 to 0.32119
+  60: digs per piece 0.32004 to 0.32071
+  70: digs per piece 0.32024 to 0.32052
+W 6 H 3 K 2 M 2: 7 queues, 242235 boards, 2855536 moves, 1.7 GB a table
+  10: digs per piece 0.07239 to 0.47702
+  20: digs per piece 0.30158 to 0.32539
+  30: digs per piece 0.31496 to 0.31833
+  40: digs per piece 0.31636 to 0.31720
+  50: digs per piece 0.31663 to 0.31690
+W 7 H 3 K 1 M 1: 1 queues, 2016379 boards, 30348028 moves, 0.4 GB a table
+  10: digs per piece -0.00269 to 0.33149
+  20: digs per piece 0.16455 to 0.19763
+  30: digs per piece 0.17599 to 0.18787
+  40: digs per piece 0.17945 to 0.18449
+  50: digs per piece 0.18088 to 0.18306
+  60: digs per piece 0.18152 to 0.18241
+  70: digs per piece 0.18179 to 0.18217
+W 7 H 3 K 2 M 1: 7 queues, 2016379 boards, 30348028 moves, 2.8 GB a table
+  10: digs per piece -0.03576 to 0.43235
+  20: digs per piece 0.25256 to 0.28741
+  30: digs per piece 0.26364 to 0.27824
+  40: digs per piece 0.26728 to 0.27472
+  50: digs per piece 0.26903 to 0.27295
+  60: digs per piece 0.27004 to 0.27186
+  70: digs per piece 0.27046 to 0.27144
+  80: digs per piece 0.27072 to 0.27119
+  90: digs per piece 0.27084 to 0.27108
+W 7 H 3 K 1 M 2: 1 queues, 2016379 boards, 30348028 moves, 2.8 GB a table
+  10: digs per piece -0.04272 to 0.40160
+  20: digs per piece 0.18623 to 0.22501
+  30: digs per piece 0.20361 to 0.21238
+  40: digs per piece 0.20656 to 0.20947
+  50: digs per piece 0.20746 to 0.20846
+  60: digs per piece 0.20776 to 0.20813

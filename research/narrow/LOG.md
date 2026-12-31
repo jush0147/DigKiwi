@@ -33,9 +33,10 @@
 
 推翻條件：第 1 項差超過 0.3 顆；第 2 項不到一半；第 3 項 5 個數字不到九成，或個數增加得比欄數快；第 4 項 10 欄需要的個數超過 20。
 
-## Stage 1: solver checked, first table (2026-12-31 00:50 UTC)
+## Stage 1: solver checked, first table (2026-12-31 00:48 UTC)
 
 - `board.hpp` finds final positions by walking (SRS, 180 kicks, soft drop). `-DTELEPORT` allows any supported place instead, the rule of #22. With it and #22's reset price the solver gives 3.6504 to 3.6530 and 2.9560 to 2.9573 pieces a line at W=4, H=3, and 4.3202 to 4.3237 at W=6, H=2; #22 has 3.6516, 2.9567, 4.3219. Reproduced.
+- At W=10 the final positions equal those of the ten-column code used in #386 on 20,000 random boards (482,521 positions).
 - Values so far are in `results/solve.csv`: order, W, H, K (pieces known, current included, Hold not counted), M (holes known), boards, digs a piece (lower, upper), pieces a hole (lower, upper).
 
 Registered after seeing W=4, H=3 only, before any other width:
