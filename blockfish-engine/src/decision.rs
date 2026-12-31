@@ -371,6 +371,13 @@ impl Engine {
         }
     }
 
+    /// Beams `times` as wide once at most twelve rows remain (study `ties/moves`). Slower there, the same everywhere else.
+    pub fn widen(&mut self, times: usize) {
+        if let Some(p) = &mut self.pilot {
+            p.widen(times)
+        }
+    }
+
     /// Scores boards with the learned correction of study #113 on top. Only for
     /// strategies that vote over sampled futures.
     pub fn learn(&mut self) {

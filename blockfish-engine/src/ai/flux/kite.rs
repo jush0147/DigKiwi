@@ -49,11 +49,12 @@ struct Scratch {
     /// Working space of the learned score.
     room: super::net::Room,
 }
-/// One sampled future: the queue, the holes and what is left of its last bag.
+/// WIDE=n in the environment: `Pilot::widen` for programs that do not call it.
+static WIDE: std::sync::LazyLock<usize> = std::sync::LazyLock::new(|| std::env::var("WIDE").map_or(1, |x| x.parse().unwrap()));
 /// LATE=1 in the environment: near the end a first lock that ends an imagined game one or two locks after the fastest one gets part of the vote.
 /// LATE=2: also while a target is in reach.
-static WIDE: std::sync::LazyLock<usize> = std::sync::LazyLock::new(|| std::env::var("WIDE").map_or(1, |x| x.parse().unwrap()));
 static LATE: std::sync::LazyLock<u8> = std::sync::LazyLock::new(|| std::env::var("LATE").map_or(0, |x| x.parse().unwrap()));
+/// One sampled future: the queue, the holes and what is left of its last bag.
 struct World {
     q: [u8; 16],
     holes: [u64; 20],
@@ -324,6 +325,8 @@ pub struct Pilot {
     times: usize,
     /// Beams before and after the reveal while more than twelve rows remain, in place of the usual ones.
     narrow: Option<(usize, usize)>,
+    /// Times as wide are the beams once at most twelve rows remain. See `widen`.
+    wide: usize,
     /// First locks of the last decision, best first, and how many rows each of them loses against the best plan
     /// of the imagined futures, up to a constant.
     ranked: Vec<(Move, f64)>,
@@ -343,6 +346,10 @@ pub struct Pilot {
     last_top2: Option<selective::Top2Context>,
 }
 impl Pilot {
+    /// Beams `times` as wide once at most twelve rows remain.
+    pub fn widen(&mut self, times: usize) {
+        self.wide = times
+    }
     /// The count to finish within. In the last twelve locks before it, first locks are ranked by the imagined futures that
     /// finish in time.
     pub fn aim(&mut self, goal: u16) {
@@ -370,6 +377,7 @@ impl Pilot {
             crew: vec![],
             times: 1,
             narrow: None,
+            wide: *WIDE,
             ranked: vec![],
         }
     }
@@ -589,8 +597,10 @@ impl Pilot {
         if let (Some(narrow), true) = (self.narrow, rem > 12) {
             (w, width) = narrow
         }
-        // WIDE=n in the environment: beams n times as wide, for `ties/moves`.
-        (w, width) = (w * *WIDE, width * *WIDE);
+        // Study `ties/moves`: wider beams while a game is about to end. The usual width is not enough there to find every fast finish.
+        if rem <= 12 {
+            (w, width) = (w * self.wide, width * self.wide);
+        }
         let target = left <= horizon && rem <= left;
         if target {
             horizon = left
