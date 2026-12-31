@@ -584,18 +584,21 @@ impl Patient {
         let prior = if target <= 160 { &FAR } else { &NEAR };
         Some(Self { seats: (0..threads.max(1)).map(|_| seat()).collect(), prior, line: line as f64, limit })
     }
+    /// Whether the game is expected to end within the line, so that `other` is worth its time.
+    pub fn near(&mut self, o: &Observation) -> bool {
+        o.remaining >= UNTIL && Race::read(o).map_or(false, |race| {
+            let cost = self.seats[0].eye.plan(&race, 0.525, 32, 32).unwrap_or(LOST) as f64;
+            o.locked as f64 + MORE[0] + MORE[1] * o.remaining as f64 + MORE[2] * cost <= self.line
+        })
+    }
     /// A better first lock than the player's own, whose `ranked` locks these are.
     pub fn other(&mut self, o: &Observation, ranked: &[(Move, f64)]) -> Option<Move> {
         let start = Instant::now();
-        if o.remaining < UNTIL {
+        if !self.near(o) {
             return None;
         }
         let race = Race::read(o)?;
         let eye = &mut self.seats[0].eye;
-        let cost = eye.plan(&race, 0.525, 32, 32).unwrap_or(LOST) as f64;
-        if o.locked as f64 + MORE[0] + MORE[1] * o.remaining as f64 + MORE[2] * cost > self.line {
-            return None;
-        }
         let best = ranked.first()?.1;
         let mut tried: Vec<(Lock, f64)> = vec![];
         for &(m, v) in ranked.iter().take_while(|x| x.1 <= best + 1.) {

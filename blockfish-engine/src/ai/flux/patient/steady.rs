@@ -38,6 +38,10 @@ pub struct Spend {
     /// Futures are played out the cheap way.
     pub cheap: bool,
 }
+impl Spend {
+    /// The player of the whole games of #411, without a clock.
+    pub const CHEAP: Spend = Spend { most: 48, step: 4, cap: 80, least: 0.000001, ms: 0, threads: 1, until: 18, from: 100, cheap: true };
+}
 pub struct Steady {
     x: Spend,
     line: Line,

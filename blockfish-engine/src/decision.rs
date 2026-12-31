@@ -519,8 +519,11 @@ impl Engine {
                 }
             }
         }
+        // A game that may be a record is the lucky player's alone.
         #[cfg(feature = "convert-study")]
-        if let (Some(steady), Some(pilot)) = (&mut self.steady, &self.pilot) {
+        let near = self.steady.is_some() && self.patient.as_mut().map_or(false, |p| p.near(obs));
+        #[cfg(feature = "convert-study")]
+        if let (Some(steady), Some(pilot), false) = (&mut self.steady, &self.pilot, near) {
             if let Some(other) = steady.other(obs, pilot.ranked()) {
                 let place = pilot.placement(other, obs.garbage_rows as usize);
                 if let Some(keys) = self.ai.inputs_for_place(&s.matrix, place) {
