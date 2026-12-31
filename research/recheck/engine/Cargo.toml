@@ -1,0 +1,16 @@
+[package]
+name = "recheck-engine"
+version = "0.1.0"
+edition = "2021"
+[workspace]
+[dependencies]
+blockfish = { path = "../../../blockfish-engine", features = ["block-stacker"] }
+block-stacker = { path = "../../../block-stacker" }
+[profile.release]
+debug = false
+[[bin]]
+name = "recheck-engine"
+path = "src/main.rs"
+[[bin]]
+name = "replay"
+path = "src/bin_replay.rs"
