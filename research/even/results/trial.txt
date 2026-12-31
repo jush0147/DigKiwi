@@ -1,0 +1,9 @@
+3206 boards, 2422 with a choice, 80 walks
+t0: 530 ms a lock; against the lock V2 Wide 48 Net plays with its usual draw +0.159% [+0.004, +0.324]; picks without a price 0.00%; picks other than its most common one 5.8%
+t1: 519 ms a lock; against the lock V2 Wide 48 Net plays with its usual draw +0.206% [+0.044, +0.377]; picks without a price 0.00%; picks other than its most common one 5.6%
+t3: 522 ms a lock; against the lock V2 Wide 48 Net plays with its usual draw +0.229% [+0.067, +0.400]; picks without a price 0.00%; picks other than its most common one 5.2%
+t7: 517 ms a lock; against the lock V2 Wide 48 Net plays with its usual draw +0.229% [+0.068, +0.400]; picks without a price 0.00%; picks other than its most common one 5.1%
+t7 minus t0: +0.070% [+0.037, +0.104]
+t1 minus t0: +0.047% [+0.024, +0.072]
+t3 minus t1: +0.023% [-0.003, +0.049]
+t7 minus t3: -0.000% [-0.014, +0.014]

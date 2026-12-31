@@ -12,3 +12,20 @@ Exam of #212 (3,206 boards, 2,422 with a choice), 48 draws of all futures a boar
 
 Main: t7 - t0, percent of the pace, 95% by whole walks. Above zero: better, worth whole games. Otherwise the estimate is reported. Also: t1 - t0, t3 - t1, t7 - t3.
 Predictions: t7 - t0 +0.12%; t1 - t0 +0.04%; t3 - t1 +0.06%; t7 - t3 +0.02%.
+
+## Result (2026-12-31, 08:10Z)
+
+All 14 jobs finished ([run](https://github.com/jush0147/DigKiwi/actions/runs/52910253863)), 2,422 of 2,422 boards, none left out. Raw lines: `results/trial-picks.tsv.gz`; `python3 research/even/exam.py FILE` (unpacked) prints `results/trial.txt`.
+
+| | saves, % of the pace [95%] | predicted |
+|---|---:|---:|
+| **t7 - t0, all of the Trial's draws spread (main)** | **+0.070 [+0.037, +0.104]** | +0.12 |
+| t1 - t0, the main search only (what `--even` does) | +0.047 [+0.024, +0.072] | +0.04 |
+| t3 - t1, also the 16 futures of the trial | +0.023 [-0.003, +0.049] | +0.06 |
+| t7 - t3, also the 6 and the 8 | -0.000 [-0.014, +0.014] | +0.02 |
+
+* By the rule: better. It is about 0.13 locks per 100 rows on the exam; whole games kept a third to a half of such gains before (#367).
+* Two thirds of it come from the main search, which `--even` already does. Spreading the Trial's own futures adds 0.02 at most 0.05, not told apart from zero, and the 6 and 8 add nothing. So the clean version needs no more code.
+* No cost in time: 530, 519, 522 and 517 ms a lock (one thread, four at a time).
+* I expected more from the 16 futures, because 16 is few. The first unseen piece was dealt evenly already, and that seems to be most of what there is.
+* Whole games of t7 against t0 are not run: 0.05 to 0.1 locks would need some 30,000 pairs.
