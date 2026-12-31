@@ -76,3 +76,9 @@ I had read the narrow tables at one width instead of along the width. With K=2, 
 
 13. R=6 closes 50 to 75%, R=11 at least 75%, R=21 at least 90%. Prediction 4 is refuted if R=21 closes less than 90%.
 14. The averages of stage 2 use 28 to 70 settings. With four times as many, `h1`, `h0` and `-4` change by less than 1 point each, and `h0` still costs more than `-4`. If not, the refutation of predictions 8 and 9 was an artefact.
+
+## Results (2026-12-31 12:50 UTC)
+
+Predictions 1, 2, 5, 10, 11, 12 and 14 hold. 3, 4, 8 and 9 are refuted. 7 missed its range without reaching its refutation line. 13 holds for R=6 (57%) and fails for R=11 (65%) and R=21 (64%). Numbers in README.md.
+
+The second reading of the narrow tables (stage 3) came after the ten-column result, so only the new widths (predictions 11 and 12) count as a test of it.
