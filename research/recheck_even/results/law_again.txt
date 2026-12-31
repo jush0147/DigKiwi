@@ -1,0 +1,40 @@
+d_even_x1_new: 281376 futures, 21048 decisions, [12, 28] futures each, first piece dealt in turn: True
+  bag sizes {2: 40320, 3: 40032, 4: 38928, 5: 39984, 6: 40992, 7: 81120} ; unseen pieces up to 6
+  impossible pieces or repeated holes: 0; 233 tables, 6324 shares, mean z^2 1.034 (1 expected), largest |z| 3.91
+    bag 2: piece 3 with hidden hole 3: largest |z| 3.25 of 70
+    bag 6: piece 3 with hidden hole 2: largest |z| 2.27 of 40
+    bag 6: pieces 2,3,4: largest |z| 2.42 of 60
+    bag 7: pieces 4,5: largest |z| 2.12 of 12
+    pieces alone: 1574 shares, mean z^2 1.006, largest |z| 3.45 (bag 6: pieces 1,3)
+    holes alone: 490 shares, mean z^2 1.048, largest |z| 3.22 (hidden hole 1)
+    pieces with holes: 4260 shares, mean z^2 1.042, largest |z| 3.91 (bag 5: piece 6 with hidden hole 1)
+d_even_x3_new: 351720 futures, 8770 decisions, [36, 84] futures each, first piece dealt in turn: True
+  bag sizes {2: 50400, 3: 50040, 4: 48660, 5: 49980, 6: 51240, 7: 101400} ; unseen pieces up to 6
+  impossible pieces or repeated holes: 0; 227 tables, 6292 shares, mean z^2 0.986 (1 expected), largest |z| 3.80
+    bag 2: piece 3 with hidden hole 3: largest |z| 3.32 of 70
+    bag 6: piece 3 with hidden hole 2: largest |z| 2.82 of 40
+    bag 6: pieces 2,3,4: largest |z| 1.77 of 60
+    bag 7: pieces 4,5: largest |z| 2.14 of 12
+    pieces alone: 1542 shares, mean z^2 1.066, largest |z| 3.48 (bag 5: pieces 1,2)
+    holes alone: 490 shares, mean z^2 0.871, largest |z| 2.88 (hidden holes 1,3)
+    pieces with holes: 4260 shares, mean z^2 0.971, largest |z| 3.80 (bag 7: piece 5 with hidden hole 3)
+d_even_x16_new: 673536 futures, 3508 decisions, [192] futures each, first piece dealt in turn: True
+  bag sizes {2: 96768, 3: 96000, 4: 95616, 5: 96384, 6: 96000, 7: 192768} ; unseen pieces up to 6
+  impossible pieces or repeated holes: 0; 222 tables, 6273 shares, mean z^2 0.980 (1 expected), largest |z| 4.26
+    bag 2: piece 3 with hidden hole 3: largest |z| 2.60 of 70
+    bag 6: piece 3 with hidden hole 2: largest |z| 1.98 of 40
+    bag 6: pieces 2,3,4: largest |z| 2.06 of 60
+    bag 7: pieces 4,5: largest |z| 2.09 of 12
+    pieces alone: 1524 shares, mean z^2 0.928, largest |z| 4.13 (bag 7: pieces 1,5)
+    holes alone: 490 shares, mean z^2 1.017, largest |z| 3.03 (hidden holes 1,3)
+    pieces with holes: 4259 shares, mean z^2 0.995, largest |z| 4.26 (bag 4: piece 6 with hidden hole 2)
+d_usual_x16: 1010304 futures, 5262 decisions, [192] futures each, first piece dealt in turn: True
+  bag sizes {2: 145152, 3: 144000, 4: 143424, 5: 144576, 6: 144000, 7: 289152} ; unseen pieces up to 6
+  impossible pieces or repeated holes: 0; 233 tables, 6326 shares, mean z^2 1.012 (1 expected), largest |z| 3.74
+    bag 2: piece 3 with hidden hole 3: largest |z| 2.90 of 70
+    bag 6: piece 3 with hidden hole 2: largest |z| 2.66 of 40
+    bag 6: pieces 2,3,4: largest |z| 2.82 of 60
+    bag 7: pieces 4,5: largest |z| 2.06 of 12
+    pieces alone: 1576 shares, mean z^2 0.996, largest |z| 3.74 (bag 3: pieces 1,6)
+    holes alone: 490 shares, mean z^2 1.019, largest |z| 3.12 (hidden holes 1,3)
+    pieces with holes: 4260 shares, mean z^2 1.017, largest |z| 3.61 (bag 5: piece 3 with hidden hole 1)

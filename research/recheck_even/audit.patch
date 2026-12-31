@@ -1,8 +1,8 @@
 diff --git a/blockfish-engine/Cargo.toml b/blockfish-engine/Cargo.toml
-index 230720dc..75b30996 100644
+index 230720dc..c655430b 100644
 --- a/blockfish-engine/Cargo.toml
 +++ b/blockfish-engine/Cargo.toml
-@@ -299,3 +299,7 @@ required-features = ["convert-study", "block-stacker"]
+@@ -299,3 +299,11 @@ required-features = ["convert-study", "block-stacker"]
  [[example]]
  name = "selective_bench"
  required-features = ["convert-study", "block-stacker"]
@@ -10,21 +10,128 @@ index 230720dc..75b30996 100644
 +[[example]]
 +name = "audit_even"
 +required-features = ["convert-study"]
++
++[[example]]
++name = "audit_finish"
++required-features = ["convert-study", "block-stacker"]
+diff --git a/blockfish-engine/examples/audit_even.rs b/blockfish-engine/examples/audit_even.rs
+new file mode 100644
+index 00000000..dfd99623
+--- /dev/null
++++ b/blockfish-engine/examples/audit_even.rs
+@@ -0,0 +1,53 @@
++//! audit_even deal TIMES DRAWS EVEN | loss REF DRAWS | goal REF DRAWS (the last locks before a target)     < observations (JSON a line, first column a label, tab)
++use blockfish::{ai::kite::{DEALT, DRAW, WON}, decision::{Engine, Observation, Strategy}};
++use std::{io::{BufRead, Write}, sync::atomic::Ordering::Relaxed};
++fn main() {
++    let a: Vec<String> = std::env::args().skip(1).collect();
++    let n = |i: usize| a[i].parse::<usize>().unwrap();
++    let mut e = Engine::new(Strategy::WideV2).unwrap();
++    e.learn();
++    let mut out = std::io::BufWriter::new(std::io::stdout().lock());
++    for (row, l) in std::io::stdin().lock().lines().map(|x| x.unwrap()).enumerate() {
++        let (label, o) = l.split_once('\t').unwrap();
++        let o: Observation = serde_json::from_str(o).unwrap();
++        if a[0] == "deal" {
++            e.sample(n(1), 1);
++            if n(3) == 1 { e.even() } else { e.usual() }
++            for d in 0..n(2) as u64 {
++                DRAW.store(d, Relaxed);
++                *DEALT.lock().unwrap() = Some(vec![]);
++                let _ = e.decide(&o, None);
++                for (i, (mask, n, horizon, q, h)) in DEALT.lock().unwrap().take().unwrap().into_iter().enumerate() {
++                    let g = o.garbage_rows as usize;
++                    let q: Vec<_> = q[n..=horizon.max(n - 1)].iter().map(|x| x.to_string()).collect();
++                    let h: Vec<_> = h[g - 1..g + 4].iter().map(|x| x.trailing_zeros().to_string()).collect();
++                    writeln!(out, "{row} {d} {i} {mask} {} {}", q.join(""), h.join("")).unwrap()
++                }
++            }
++            continue;
++        }
++        if a[0] == "goal" {
++            e.aim(o.locked + 12.min((1.6 * o.remaining as f64).round() as u16 + 1))
++        }
++        let goal = a[0] == "goal";
++        let mut pick = |times: usize, even: bool, d: u64| {
++            e.sample(times, 1);
++            if even { e.even() } else { e.usual() }
++            DRAW.store(d, Relaxed);
++            let _ = e.decide(&o, None).unwrap();
++            let mut v = e.votes();
++            if goal { v.iter_mut().zip(&*WON.lock().unwrap()).for_each(|(x, w)| x.1 = -w) }
++            v
++        };
++        let truth = pick(n(1), false, 1_000_003);
++        if truth.len() < 2 || goal && !(-0.95..=-0.05).contains(&truth[0].1) { continue }
++        let find = |k: u32| truth.iter().find(|x| x.0 == k).map_or(f64::NAN, |x| x.1 - truth[0].1);
++        let mut line = format!("{row}\t{label}\t{}", truth.len());
++        for even in [false, true] {
++            let v: Vec<_> = (0..n(2) as u64).map(|d| format!("{:.5}", find(pick(4, even, d)[0].0))).collect();
++            line += &format!("\t{}", v.join(","))
++        }
++        writeln!(out, "{line}").unwrap();
++        out.flush().unwrap()
++    }
++}
+diff --git a/blockfish-engine/examples/audit_finish.rs b/blockfish-engine/examples/audit_finish.rs
+new file mode 100644
+index 00000000..124c6273
+--- /dev/null
++++ b/blockfish-engine/examples/audit_finish.rs
+@@ -0,0 +1,36 @@
++//! audit_finish SEED FROM    The quick V2 Wide plays until FROM rows are left; from there V2 Wide 48 Net finishes the same game with the usual and with the even futures.
++use block_stacker::{Config, Ruleset, Stacker};
++use blockfish::{decision::{Decision, Engine, Observation, Strategy}, Input, StackerExt};
++use std::convert::TryInto;
++fn play(st: &mut Stacker, e: &mut Engine, rem: &mut u16, lock: &mut u16, until: u16) -> bool {
++    while *rem > until {
++        if st.is_top_out() { return false }
++        let mut rows = [0u16; 20];
++        for ((i, j), _) in st.matrix() { rows[i as usize] |= 1 << j }
++        let o = Observation { current: st.current_piece_type().unwrap(), next: st.next().try_into().unwrap(), hold: st.held(), garbage_rows: st.garbage_rows() as u16, remaining: *rem, locked: *lock, rows };
++        let Decision::Play { mut inputs, .. } = e.decide(&o, None).unwrap() else { return false };
++        assert_eq!(inputs.pop(), Some(Input::HD));
++        st.run(inputs);
++        *rem -= st.hard_drop().1 as u16;
++        *lock += 1
++    }
++    true
++}
++fn main() {
++    let a: Vec<u64> = std::env::args().skip(1).map(|x| x.parse().unwrap()).collect();
++    let mut cfg = Config::jstris_100l(Some(a[0]));
++    cfg.jstris_first_bag = true;
++    let mut st = Stacker::new(Ruleset::jstris_180().into(), cfg);
++    let (mut rem, mut lock) = (100, 0);
++    assert!(play(&mut st, &mut Engine::new(Strategy::WideV2).unwrap(), &mut rem, &mut lock, a[1] as u16));
++    let mut out = format!("{} {rem} {lock}", a[0]);
++    for even in [false, true] {
++        let mut e = Engine::new(Strategy::WideV2).unwrap();
++        e.sample(4, 1);
++        if even { e.even() }
++        e.learn();
++        let (mut s, mut r, mut l) = (st.clone(), rem, lock);
++        out += &if play(&mut s, &mut e, &mut r, &mut l, 0) { format!(" {}", l - lock) } else { " lost".into() }
++    }
++    println!("{out}")
++}
 diff --git a/blockfish-engine/src/ai/flux/kite.rs b/blockfish-engine/src/ai/flux/kite.rs
-index f3403e98..a0f4ac53 100644
+index f3403e98..85e14dbb 100644
 --- a/blockfish-engine/src/ai/flux/kite.rs
 +++ b/blockfish-engine/src/ai/flux/kite.rs
-@@ -42,6 +42,9 @@ struct Even {
+@@ -42,6 +42,11 @@ struct Even {
      /// The place of each world for each of the two holes.
      spots: [Vec<usize>; 2],
  }
 +/// Audit only: another draw of the futures (0 is the usual one), and a copy of the dealt worlds.
 +pub static DRAW: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 +pub static DEALT: std::sync::Mutex<Option<Vec<(u8, usize, usize, [u8; 16], [u64; 20])>>> = std::sync::Mutex::new(None);
++/// Audit only: the share of futures in which each ranked lock finishes in time.
++pub static WON: std::sync::Mutex<Vec<f64>> = std::sync::Mutex::new(vec![]);
  impl Even {
      fn new(worlds: usize, firsts: usize, roll: &mut impl FnMut() -> u32) -> Self {
          let mut spots = [(); 2].map(|_| (0..worlds).collect::<Vec<_>>());
-@@ -437,6 +440,12 @@ impl Pilot {
+@@ -437,6 +442,12 @@ impl Pilot {
          self.plan(None, s, ctx, locks);
          self.ranked.first().map(|x| x.0)
      }
@@ -37,7 +144,7 @@ index f3403e98..a0f4ac53 100644
      /// Spreads the sampled futures evenly, see `Even`.
      pub(crate) fn even(&mut self) {
          self.even = true
-@@ -736,6 +745,7 @@ impl Pilot {
+@@ -736,6 +747,7 @@ impl Pilot {
              available |= x.roots
          }
          let mut rng = 0x519633d25dcd4e1u64 ^ cap.wrapping_mul(0x9e3779b97f4a7c15) ^ (rem as u64);
@@ -45,7 +152,7 @@ index f3403e98..a0f4ac53 100644
          #[cfg(feature = "pivotal-study")]
          if rem > 18
              && !prefix.is_empty()
-@@ -813,6 +823,10 @@ impl Pilot {
+@@ -813,6 +825,10 @@ impl Pilot {
                  }
                  dealt.push(World { q, holes, bag: m })
              }
@@ -56,6 +163,14 @@ index f3403e98..a0f4ac53 100644
              let flux = &self.flux;
              #[cfg(feature = "tail-study")]
              let study = self.study;
+@@ -1018,6 +1034,7 @@ impl Pilot {
+             }
+         }
+         let unit = samples.max(1) as f64 * 1e5;
++        *WON.lock().unwrap() = order.iter().map(|x| x.0 .0 as f64 * 1000. / samples.max(1) as f64).collect();
+         self.ranked.extend(order.iter().map(|x| (first[x.1], -(x.0 .1 as f64) / unit)));
+         let ai = ai?;
+         #[cfg(feature = "slack-study")]
 diff --git a/blockfish-engine/src/decision.rs b/blockfish-engine/src/decision.rs
 index c252e6bf..4a83c193 100644
 --- a/blockfish-engine/src/decision.rs
