@@ -1,0 +1,7 @@
+high boards, 1 holes | height 5: 0 of 569 lower, 0 locks (0 unsolved); height 6: 0 of 101 lower, 0 locks (0 unsolved); height all: 0 of 670 lower, 0 locks (0 unsolved)
+high boards, 2 holes | height 5: 0 of 569 lower, 0 locks (0 unsolved); height 6: 0 of 101 lower, 0 locks (0 unsolved); height all: 0 of 670 lower, 0 locks (0 unsolved)
+high boards, 3 holes | height 5: 0 of 569 lower, 0 locks (0 unsolved); height 6: 0 of 101 lower, 0 locks (0 unsolved); height all: 0 of 670 lower, 0 locks (0 unsolved)
+high boards, 4 holes | height 5: 1 of 569 lower, 1 locks (0 unsolved); height 6: 0 of 101 lower, 0 locks (0 unsolved); height all: 1 of 670 lower, 1 locks (0 unsolved)
+high boards, 5 holes | height 5: 3 of 568 lower, 4 locks (1 unsolved); height 6: 2 of 101 lower, 2 locks (0 unsolved); height all: 5 of 669 lower, 6 locks (1 unsolved)
+high boards, 6 holes | height 5: 8 of 567 lower, 12 locks (2 unsolved); height 6: 1 of 101 lower, 1 locks (0 unsolved); height all: 9 of 668 lower, 13 locks (2 unsolved)
+all boards, 4 holes | height 1: 0 of 995 lower, 0 locks (0 unsolved); height 2: 3 of 3405 lower, 5 locks (11 unsolved); height 3: 5 of 3423 lower, 6 locks (18 unsolved); height 4: 0 of 1619 lower, 0 locks (4 unsolved); height 5: 1 of 569 lower, 1 locks (0 unsolved); height 6: 0 of 101 lower, 0 locks (0 unsolved); height all: 9 of 10112 lower, 12 locks (33 unsolved)
