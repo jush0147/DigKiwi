@@ -473,3 +473,7 @@ required-features = ["exit-study"]
 [[example]]
 name = "soft_probe"
 required-features = ["exit-study"]
+
+[[example]]
+name = "fresh_play"
+required-features = ["exit-study"]

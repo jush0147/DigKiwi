@@ -482,8 +482,9 @@ impl Planner {
     pub fn new(width: usize, chance: usize) -> Self {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
+        let zone = fresh::Zone::read(&geom);
         let near = std::env::var("NEAR").map_or(0, |x| x.parse().unwrap());
-        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, soft: std::env::var("SOFT").map_or(0., |x| x.parse().unwrap()), plain: false, zone: fresh::Zone::read(), blind: std::env::var("BLIND").map_or(false, |x| x == "1"), lean: std::env::var("LEAN").map_or(1., |x| x.parse().unwrap()), ends: vec![], ranked: vec![], told: [0.; 7] }
+        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, soft: std::env::var("SOFT").map_or(0., |x| x.parse().unwrap()), plain: false, zone, blind: std::env::var("BLIND").map_or(false, |x| x == "1"), lean: std::env::var("LEAN").map_or(1., |x| x.parse().unwrap()), ends: vec![], ranked: vec![], told: [0.; 7] }
     }
     /// In rows: a board's cost under Flux plus the learned correction.
     fn value(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {

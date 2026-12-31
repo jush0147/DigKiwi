@@ -204,7 +204,7 @@ fn main() {
     let net = &if training { Net::sized(true, kind) } else if a[1] == "flux" { Net::new(false) } else { Net::open(&a[1]) };
     if training {
         if let Some(x) = a.get(9) { net.load(x) }
-        let pace = &AtomicU32::new(0.53f32.to_bits());
+        let pace = &AtomicU32::new(std::env::var("PACE").map_or(0.53f32, |x| x.parse().unwrap()).to_bits());
         for round in 0..n(7) as u64 {
             let ts: Vec<Tally> = std::thread::scope(|s| {
                 let hs: Vec<_> = (0..THREADS).map(|k| {
