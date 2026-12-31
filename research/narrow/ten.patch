@@ -1,8 +1,8 @@
 diff --git a/blockfish-engine/src/ai/flux/kite.rs b/blockfish-engine/src/ai/flux/kite.rs
-index f20f8322..7b255f87 100644
+index f20f8322..c188aaac 100644
 --- a/blockfish-engine/src/ai/flux/kite.rs
 +++ b/blockfish-engine/src/ai/flux/kite.rs
-@@ -24,6 +24,109 @@ use std::sync::{
+@@ -24,6 +24,116 @@ use std::sync::{
  /// Final boards of every sampled future that the learned network orders again.
  const FINAL: usize = 64;
  
@@ -95,16 +95,23 @@ index f20f8322..7b255f87 100644
 +        net.values(room, &all, bag, |i, x| v[i] += x);
 +        v
 +    };
-+    let caps: Vec<u64> = boards.iter().map(|b| b.0).collect();
++    // The R numbers of a board never change, so each board is measured once a game.
++    static KNOWN: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<u64, Vec<f32>>>> = std::sync::OnceLock::new();
++    let mut known = KNOWN.get_or_init(Default::default).lock().unwrap();
++    let mut caps: Vec<u64> = boards.iter().map(|b| b.0).filter(|c| !known.contains_key(c)).collect();
++    caps.sort_unstable();
++    caps.dedup();
 +    let prices: Vec<Vec<f32>> = k.anchors.iter().map(|(p, h, m)| price(&caps, *p, h, *m)).collect();
-+    let numbers: Vec<Vec<f32>> = k.mix.chunks(k.anchors.len()).map(|w| (0..caps.len()).map(|i| w.iter().zip(&prices).map(|(w, p)| w * p[i]).sum()).collect()).collect();
++    for (i, c) in caps.iter().enumerate() {
++        known.insert(*c, k.mix.chunks(k.anchors.len()).map(|w| w.iter().zip(&prices).map(|(w, p)| w * p[i]).sum()).collect());
++    }
 +    let mut fits: std::collections::HashMap<(u8, Vec<u64>), Vec<f32>> = Default::default();
-+    boards.iter().enumerate().map(|(i, b)| {
++    boards.iter().map(|b| {
 +        let c = fits.entry((b.1, b.2.to_vec())).or_insert_with(|| {
 +            let t = price(&k.refs, b.1, b.2, bag);
 +            k.fit.chunks(t.len()).map(|w| w.iter().zip(&t).map(|(a, b)| a * b).sum()).collect()
 +        });
-+        let v = c[0] + c[1..].iter().zip(&numbers).map(|(c, n)| c * n[i]).sum::<f32>();
++        let v = c[0] + c[1..].iter().zip(&known[&b.0]).map(|(c, n)| c * n).sum::<f32>();
 +        (1000. * v) as i32 - part(b.0, b.1, bag, b.2)
 +    }).collect()
 +}
@@ -112,7 +119,7 @@ index f20f8322..7b255f87 100644
  #[derive(Clone, Copy, Default)]
  struct Item {
      roots: u128,
-@@ -578,6 +681,14 @@ impl Pilot {
+@@ -578,6 +688,14 @@ impl Pilot {
          if let (Some(narrow), true) = (self.narrow, rem > 12) {
              (w, width) = narrow
          }
@@ -127,7 +134,7 @@ index f20f8322..7b255f87 100644
          let target = left <= horizon && rem <= left;
          if target {
              horizon = left
-@@ -814,7 +925,7 @@ impl Pilot {
+@@ -814,7 +932,7 @@ impl Pilot {
                  }
                  if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
                      // Too slow for every board, so it only orders the best ones. The rest get no vote.
@@ -136,7 +143,7 @@ index f20f8322..7b255f87 100644
                      let r0 = layer[0].roots;
                      let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
                      if !same_roots {
-@@ -822,11 +933,23 @@ impl Pilot {
+@@ -822,11 +940,23 @@ impl Pilot {
                              .iter()
                              .map(|x| (x.cap, x.hand, &world.holes[x.d as usize..x.d as usize + 4]))
                              .collect();
