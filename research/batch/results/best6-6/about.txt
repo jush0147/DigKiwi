@@ -1,0 +1,7 @@
+commit 8fe9fc2fd4903e7c79d72a3056d6f700e2f318e5
+build g++ -O3 -march=native -std=c++20 -pthread research/ties/strict/best.cpp -o /tmp/best
+run cd research/ties; awk "NR%13==6" long/games/e6.in > /tmp/part.in; wc -l /tmp/part.in; timeout 9900 /tmp/best long/shapes.txt 6 /tmp/part.in 100000000000 > "$OUT/games.txt" || true; cat "$OUT/games.txt"
+seconds 532
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
