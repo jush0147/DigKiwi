@@ -118,7 +118,7 @@ impl FromStr for Strategy {
 }
 
 #[cfg(feature = "convert-study")]
-pub use crate::ai::patient::{steady::Spend as SteadySpend, Form as SteadyForm, USUAL};
+pub use crate::ai::patient::{steady::{Judge as SteadyJudge, Spend as SteadySpend}, Form as SteadyForm, USUAL};
 /// Fresh spawn before any inputs, with Hold available. Bottom row first,
 /// least significant bit on the left. Exclude the active piece and ghost.
 #[derive(Debug, Clone, Serialize, Deserialize)]

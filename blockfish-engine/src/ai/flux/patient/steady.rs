@@ -154,6 +154,31 @@ impl Judge {
         eye.narrow = 16;
         Some(Self { eye, dice })
     }
+    /// For every piece the last of Next could have been, the cost in rows of the board with it, as `Patient::near` sees it. While Hold is empty the
+    /// current piece counts as held, which is the same. For the guided simulation, which chooses reveals and no lock.
+    pub fn forecast(&mut self, o: &Observation) -> Option<Vec<(char, f64)>> {
+        let mut o = o.clone();
+        let empty = o.hold.is_none();
+        if empty {
+            o.hold = Some(o.current);
+            o.locked += 6
+        }
+        let mut race = Race::read(&o)?;
+        if empty {
+            race.q.remove(0);
+        }
+        let real = *race.q.last().unwrap();
+        let could = if race.bag == 127 { 0 } else { race.bag } | 1 << real;
+        Some(pieces(could).map(|x| {
+            let mut r = race.clone();
+            *r.q.last_mut().unwrap() = x;
+            r.bag = could ^ 1 << x;
+            if r.bag == 0 {
+                r.bag = 127
+            }
+            (idx_to_color(x as usize).as_char(), self.eye.plan(&r, 0.525, 32, 32).unwrap_or(LOST) as f64)
+        }).collect())
+    }
     /// Rows won by the luck of the last reveal, zero on average. `o` is the board after it and `known` the garbage rows seen before it that are left.
     pub fn luck(&mut self, o: &Observation, known: usize) -> Option<f64> {
         let race = Race::read(o)?;

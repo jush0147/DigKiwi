@@ -1,0 +1,21 @@
+# Cheap trials before Luck takes over, Opus
+
+Joins two players: the cheap slow player of [#411](https://github.com/jush0147/DigKiwi/issues/411) from the first lock, and Luck ([#285](https://github.com/jush0147/DigKiwi/issues/285)) once a game is expected at 177 pieces or fewer. Until now Luck played like V2 Wide 48 Net before that line. `--patience 177:MS --steady MS` in the programs; `Patient::near` decides which of the two may speak. With only one of them on, the games are the old ones (four games, every lock compared).
+
+## Question
+
+Does it make 165 pieces likelier than Luck alone?
+
+## Registered before any number (2026-12-31T15:00Z)
+
+`blockfish-engine/examples/tail_whole.rs`, the guided simulation of #95 and #285 (offline: it chooses the reveals and undoes that by weights), now with each player playing from the first lock.
+
+* Players `luck` and `both`, goal 165, judge fit `-8.370,1.8660,1.363,0.7540,0.5299`, 64 copies until the judge expects 177, no clock, 112 seeds (sha256 of "luck steady i", first 15 hex digits), 28 jobs.
+* **Main: the chance at the line** (`luck:start` and `both:start`), ratio of the means, 95% by whole seeds (10,000 draws). After the line both are the same player, so what they reach there decides. Weak point: the judge must be equally right about the boards of both. It was fitted on V2 Wide 48 Net.
+  * All above 1: the joined player replaces Luck in the plan for the console, after whole games and the time on the i5-1135G7. The time costs no games: a lock stays under the 250 ms of 4 PPS.
+  * All below 1.05: not worth it. Otherwise reported and left open.
+* Prediction: 1.09. The line comes after 59 locks and 36 rows of such games (#285), so only a third of the game changes; the boards of the good games gave +0.388% at T = 1.35 (#411), and such exams shrink to about half in whole games.
+* Expected standard error 0.03: #285 had a spread of 20% a seed there.
+* If the main reading passes: the same seeds played to the end with 36 copies, as a check that the gain does not vanish behind the line. Its error is about 0.17, so it can only catch a large failure.
+* Seen before this was written: one trial of the program with 4 copies (seed 12, `luck` 2.8e-4 at the line, near the 2.56e-4 of #285), nothing of `both`.
+* Not covered: the clock (100 ms in the console draft), the rule that leaves games early, goals other than 165.
