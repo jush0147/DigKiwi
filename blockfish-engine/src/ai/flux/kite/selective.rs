@@ -603,4 +603,81 @@ impl Pilot {
             elapsed_ms,
         }
     }
+
+    /// Evaluates up to K candidate post-move states on `spec.worlds` shared CRN futures in parallel.
+    /// Returns `(costs_by_world_then_cand, first_unseen_piece_by_world, total_overflows)`.
+    pub fn eval_topk_crn(
+        &mut self,
+        ctx: &Top2Context,
+        cands: &[(u64, u8, u8)],
+        spec: &RolloutSpec,
+    ) -> (Vec<Vec<f64>>, Vec<u8>, usize) {
+        let mut rng = 0x519633d25dcd4e1u64
+            ^ ctx.m1_after.0.wrapping_mul(0x9e3779b97f4a7c15)
+            ^ ctx.m2_after.0.wrapping_mul(0xbf58476d1ce4e5b9)
+            ^ (ctx.rem as u64)
+            ^ spec.seed_salt;
+        if rng == 0 {
+            rng = 0x94d049bb133111ebu64;
+        }
+
+        let mut futures = Vec::with_capacity(spec.worlds);
+        let mut q7s = Vec::with_capacity(spec.worlds);
+        for i in 0..spec.worlds {
+            let mut q = [0u8; 32];
+            let mut mask_after = [0u8; 32];
+            q[..7].copy_from_slice(&ctx.q_vis);
+            let mut m = if ctx.raw_mask == 0 { 127 } else { ctx.raw_mask };
+            mask_after[6] = m;
+            for j in 7..32 {
+                if m == 0 {
+                    m = 127;
+                }
+                let mut p = m;
+                let idx = if j == 7 {
+                    i as u32 % m.count_ones()
+                } else {
+                    xorshift(&mut rng) % m.count_ones()
+                };
+                for _ in 0..idx {
+                    p &= p - 1;
+                }
+                q[j] = p.trailing_zeros() as u8;
+                m ^= 1 << q[j];
+                mask_after[j] = if m == 0 { 127 } else { m };
+            }
+            q7s.push(q[7]);
+            let mut holes = [0u64; 32];
+            holes[..ctx.g].copy_from_slice(&ctx.holes_vis[..ctx.g]);
+            fill_future_holes(&mut holes, ctx.g, &mut rng);
+            let settle_seed = ((xorshift(&mut rng) as u64) << 32) | (xorshift(&mut rng) as u64);
+            futures.push(FutureWorld {
+                q,
+                mask_after,
+                holes,
+                settle_seed,
+            });
+        }
+
+        let flux = &self.flux;
+        let rem = ctx.rem;
+        let results = spread(&mut self.work, &mut self.crew, &futures, |work, fut| {
+            let mut row = Vec::with_capacity(cands.len());
+            let mut ov = 0usize;
+            for &cand in cands {
+                let (c, o) = rollout_one(flux, work, cand, rem, fut, spec);
+                row.push(c);
+                ov += usize::from(o);
+            }
+            (row, ov)
+        });
+
+        let mut costs = Vec::with_capacity(results.len());
+        let mut total_ov = 0usize;
+        for (row, ov) in results {
+            costs.push(row);
+            total_ov += ov;
+        }
+        (costs, q7s, total_ov)
+    }
 }
