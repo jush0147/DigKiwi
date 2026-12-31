@@ -5,6 +5,7 @@ use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 
 pub mod arena;
 pub mod atlas;
+pub mod fresh;
 mod dense;
 pub mod limit;
 pub mod mix;
@@ -461,6 +462,8 @@ pub struct Planner {
     pub blind: bool,
     /// Leaves the correction in MEND out.
     plain: bool,
+    /// Study fresh: where this player may go, and whether it starts from nothing.
+    zone: fresh::Zone,
     /// Differences between boards count this many times what the net says. LEAN sets it.
     lean: f32,
     ends: Vec<(Pos, u8)>,
@@ -480,7 +483,7 @@ impl Planner {
         let mut geom = Search::new(&FastShapeTable::jstris_180());
         geom.enable_v2_landings();
         let near = std::env::var("NEAR").map_or(0, |x| x.parse().unwrap());
-        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, soft: std::env::var("SOFT").map_or(0., |x| x.parse().unwrap()), plain: false, blind: std::env::var("BLIND").map_or(false, |x| x == "1"), lean: std::env::var("LEAN").map_or(1., |x| x.parse().unwrap()), ends: vec![], ranked: vec![], told: [0.; 7] }
+        Self { geom, layer: vec![], next: vec![], roots: vec![], table: vec![0; 4096], width, chance, near, soft: std::env::var("SOFT").map_or(0., |x| x.parse().unwrap()), plain: false, zone: fresh::Zone::read(), blind: std::env::var("BLIND").map_or(false, |x| x == "1"), lean: std::env::var("LEAN").map_or(1., |x| x.parse().unwrap()), ends: vec![], ranked: vec![], told: [0.; 7] }
     }
     /// In rows: a board's cost under Flux plus the learned correction.
     fn value(&self, net: &Net, a: u64, hand: u8, bag: u8, h: &[u64]) -> f32 {
@@ -495,9 +498,11 @@ impl Planner {
             Some(d) if self.blind => d.face(a),
             _ => a,
         };
-        let base = predict(a, hand, &pad, &self.geom.weights)
-            + 50 * (a >> 30).count_ones() as i32
-            + 5 * a.count_ones() as i32;
+        let base = if self.zone.scratch {
+            fresh::prior(a)
+        } else {
+            predict(a, hand, &pad, &self.geom.weights) + 50 * (a >> 30).count_ones() as i32 + 5 * a.count_ones() as i32
+        };
         self.lean * (base as f32 / 1000. + net.residual(a, hand, bag, h)) + (1. - self.lean) * USUAL + noise(a, hand, h, false)
     }
     /// What the second part of a net changes about the value of a board.
@@ -557,7 +562,7 @@ impl Planner {
                             let placed = if dig { p.cap | (form.mask >> 10) << i } else { p.cap | form.mask << (i - 10) };
                             let a = sift(placed);
                             let dd = d + dig as usize;
-                            let v = self.value(net, a, hand, bag, &holes[dd..]);
+                            let v = self.value(net, a, hand, bag, &holes[dd..]) + self.zone.toll(a, hand, &holes[dd..]);
                             let cost = v - dd as f32 + pace * depth as f32;
                             if cost >= bound {
                                 continue;
@@ -767,7 +772,7 @@ impl Planner {
                     spots &= spots - 1;
                     let dig = (i < 10) as usize;
                     let a = sift(if dig == 1 { x.cap | (form.mask >> 10) << i } else { x.cap | form.mask << (i - 10) });
-                    let v = self.value(net, a, hand, bag, &rest[dig..]) - (d + dig) as f32;
+                    let v = self.value(net, a, hand, bag, &rest[dig..]) + self.zone.toll(a, hand, &rest[dig..]) - (d + dig) as f32;
                     let mut i = keep;
                     while i > 0 && v < top[i - 1].0 {
                         if i < keep {
@@ -980,14 +985,20 @@ pub fn train(net: &Net, pace: &AtomicU32, seed: u64, locks: u64, width: usize, c
     let mut t = Tally { locks, digs: 0, resets: 0 };
     let mut trail: std::collections::VecDeque<(Vec<Leaf>, f32)> = Default::default();
     let mut before: Option<(f32, Vec<Leaf>, f32)> = None;
+    // A player that knows nothing yet would learn that not digging is normal. FLOOR keeps the pace it is measured against up.
+    let floor = std::env::var("FLOOR").map_or(0., |x| x.parse().unwrap());
     for _ in 0..locks {
-        let rho = get(pace);
+        let rho = get(pace).max(floor);
         let now = race.plan(&mut p, net, rho);
         // Boxed in: worth far more than any ordinary board.
         let cost = now.as_ref().map_or(20., |x| x.0);
         let boxed = now.is_none();
         if let Some((old, leaf, dug)) = before.take() {
-            let delta = (rho - dug + cost - old).max(-4.).min(4.);
+            let mut delta = (rho - dug + cost - old).max(-4.).min(4.);
+            // The level of a value learned from nothing wanders, so a lost game is always a bad surprise and never a cheap way out.
+            if boxed && p.zone.scratch {
+                delta = 4.
+            }
             trail.push_back((leaf, 0.));
             let mut k = 1.;
             for x in trail.iter_mut().rev() {
@@ -1010,7 +1021,7 @@ pub fn train(net: &Net, pace: &AtomicU32, seed: u64, locks: u64, width: usize, c
             Some((cost, r, leaf)) => {
                 before = Some((cost, leaf, r.dig as u8 as f32));
                 t.digs += r.dig as u64;
-                add(pace, 2e-5 * (r.dig as u8 as f32 - rho));
+                add(pace, 2e-5 * (r.dig as u8 as f32 - get(pace)));
                 race.lock(&r)
             }
             None => {
