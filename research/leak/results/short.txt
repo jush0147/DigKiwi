@@ -1,0 +1,21 @@
+99 starts, 990 games, 8824 locks, 42 locks without a price
+itself                                       loses 0.0694 [+0.0378, +0.1071]   against itself +0.0000 [+0.0000, +0.0000]   locks that lose 292, other move 0
+other dice                                   loses 0.0707 [+0.0392, +0.1090]   against itself +0.0014 [-0.0037, +0.0080]   locks that lose 301, other move 56
+12 futures                                   loses 0.0857 [+0.0528, +0.1253]   against itself +0.0163 [+0.0055, +0.0284]   locks that lose 390, other move 173
+192 futures                                  loses 0.0676 [+0.0369, +0.1061]   against itself -0.0017 [-0.0050, +0.0004]   locks that lose 266, other move 49
+beams x4                                     loses 0.0437 [+0.0179, +0.0774]   against itself -0.0256 [-0.0514, -0.0057]   locks that lose 215, other move 513
+beams x16                                    loses 0.0212 [+0.0078, +0.0371]   against itself -0.0481 [-0.0795, -0.0233]   locks that lose 200, other move 568
+horizon 14                                   loses 0.0667 [+0.0357, +0.1041]   against itself -0.0027 [-0.0072, +0.0005]   locks that lose 289, other move 48
+mean locks (extra 3, horizon 14)             loses 0.0928 [+0.0567, +0.1331]   against itself +0.0234 [+0.0087, +0.0412]   locks that lose 359, other move 116
+no 15% prior                                 loses 0.0704 [+0.0388, +0.1092]   against itself +0.0010 [-0.0018, +0.0053]   locks that lose 283, other move 65
+mean locks + no prior                        loses 0.0701 [+0.0371, +0.1096]   against itself +0.0007 [-0.0045, +0.0071]   locks that lose 265, other move 98
+no net                                       loses 0.0694 [+0.0389, +0.1060]   against itself +0.0000 [+0.0000, +0.0000]   locks that lose 292, other move 0
+mean + no prior + beams x4                   loses 0.0323 [+0.0166, +0.0514]   against itself -0.0371 [-0.0629, -0.0164]   locks that lose 231, other move 555
+full solve, takes all as known (F)           loses 0.0044 [+0.0004, +0.0104]   against itself -0.0650 [-0.1025, -0.0328]   locks that lose 62, other move 0
+full solve, most often fastest (W)           loses 0.0048 [+0.0006, +0.0107]   against itself -0.0646 [-0.1021, -0.0326]   locks that lose 73, other move 0
+by lock: 0:0.0348 1:0.0227 2:0.0074 3:0.0022 4:0.0024 5:0.0000 6:0.0000 7:0.0000 8:0.0000 9:0.0000 10:0.0000 11:0.0000 12:0.0000
+starts that lose most: 981030:0.94 981076:0.88 981064:0.84 981088:0.66 981043:0.39 981022:0.26 981034:0.25 981009:0.25 981057:0.22 981020:0.21 981056:0.20 981068:0.20
+192fut share recovered 0.025 [-0.005, 0.085]
+x4 share recovered 0.37 [0.098, 0.651]
+x16 share recovered 0.694 [0.514, 0.854]
+F share recovered 0.937 [0.812, 0.995]

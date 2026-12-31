@@ -1,0 +1,11 @@
+1200 games, shipped mean 183.104
+x4 -0.0425 [-0.0900, +0.0042]  better 122 worse 87 same 991  sd 0.73
+x16 -0.0458 [-0.1042, +0.0117]  better 152 worse 121 same 927  sd 0.89
+first 400
+400 games, shipped mean 183.015
+x4 -0.0775 [-0.1425, -0.0150]  better 40 worse 23 same 337  sd 0.66
+x16 -0.0725 [-0.1500, +0.0025]  better 51 worse 37 same 312  sd 0.79
+last 800
+800 games, shipped mean 183.149
+x4 -0.0250 [-0.0775, +0.0275]  better 82 worse 64 same 654  sd 0.76
+x16 -0.0325 [-0.0975, +0.0312]  better 101 worse 84 same 615  sd 0.93

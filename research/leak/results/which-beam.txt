@@ -1,0 +1,7 @@
+84 positions, itself 0.0694
+LEAK_SHARED=4                                                0.0511  unpriced 0
+LEAK_WIDE=4                                                  0.0685  unpriced 0
+LEAK_SHARED=4,LEAK_WIDE=4                                    0.0426  unpriced 0
+LEAK_SHARED=16                                               0.0475  unpriced 0
+LEAK_WIDE=16                                                 0.0681  unpriced 0
+LEAK_SHARED=16,LEAK_WIDE=16                                  0.0194  unpriced 0
