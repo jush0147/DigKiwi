@@ -398,6 +398,11 @@ impl Pilot {
     pub(crate) fn last_top2(&self) -> Option<selective::Top2Context> {
         self.last_top2
     }
+
+    #[cfg(feature = "convert-study")]
+    pub(crate) fn flux_landings(&self, piece: u8, cap: u64, hole: u64) -> [u64; 4] {
+        self.flux.piece_landings(piece, cap, hole)
+    }
     pub(crate) fn sample(&mut self, times: usize, threads: usize) {
         self.times = times.max(1);
         self.crew = (1..threads).map(|_| Scratch::new()).collect();

@@ -422,6 +422,11 @@ impl Engine {
         self.pilot.as_ref().and_then(|p| p.last_top2())
     }
 
+    #[cfg(feature = "convert-study")]
+    pub fn flux_landings(&self, piece: u8, cap: u64, hole: u64) -> Option<[u64; 4]> {
+        self.pilot.as_ref().map(|p| p.flux_landings(piece, cap, hole))
+    }
+
     pub fn eval_rollout_pair(
         &mut self,
         ctx: &crate::ai::kite::selective::Top2Context,

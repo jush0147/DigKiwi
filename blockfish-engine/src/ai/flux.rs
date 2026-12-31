@@ -254,6 +254,11 @@ impl Search {
         }
     }
 
+    #[cfg(feature = "convert-study")]
+    pub(super) fn piece_landings(&self, piece: u8, cap: u64, hole: u64) -> [u64; 4] {
+        self.shapes[piece as usize].landings(cap, hole)
+    }
+
     pub fn new(fst: &FastShapeTable) -> Self {
         let shapes = std::array::from_fn(|p| {
             let mut shapes = vec![];
