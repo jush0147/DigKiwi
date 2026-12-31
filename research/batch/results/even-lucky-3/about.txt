@@ -1,0 +1,7 @@
+commit 2b7e4291ae92ad981d33fefcb1172f8c63b7cb28
+build git fetch -q --depth 1 origin f6489c58f8dd5f05c3ad8dec26df104648acef8c && git worktree add -q ../h f6489c58f8dd5f05c3ad8dec26df104648acef8c && (cd ../h && cargo build --release --locked -p blockfish --features exit-study --example lucky_words) && cargo build --release --locked -p blockfish --features convert-study --example even_exam
+run R=$PWD/../batch/research/batch/results; gunzip -c $R/nets-self/small.bin.gz > small.bin; cp $R/gpu-1024-512-512-512-64/net.bin dense.bin; k=0; for x in 161487373109067:380 133426266520846:504 252407748024235:516 267626712210296:720; do echo ${x%:*} | $BIN/lucky_words small.bin+dense.bin boards 1.67 48:2:70 60:4 ${x#*:} > /tmp/b.$k & k=$((k+1)); done; wait; cat /tmp/b.0 /tmp/b.1 /tmp/b.2 /tmp/b.3 > /tmp/boards; wc -l /tmp/boards; gzip -9c /tmp/boards > "$OUT/boards.tsv.gz"; date; grep ";" /tmp/boards > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam r48:4:1:0:48 e48:4:1:1:48 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > "$OUT/picks.tsv.gz"
+seconds 3499
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
