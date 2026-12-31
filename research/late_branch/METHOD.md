@@ -6,8 +6,10 @@ The [predecessor study](../exit_debt/README.md) found a conflict in a selected p
 
 ## Design and evidence
 
-* Base [8ba0695dca2d2cd6828596282dd878c87d278619](https://github.com/jush0147/DigKiwi/commit/8ba0695dca2d2cd6828596282dd878c87d278619), including Wide, rules and weights. Both arms, analysis queries, build, sampling and design frozen at [ed161581f2922841c273ffe0d4ecff7ac4db4800](https://github.com/jush0147/DigKiwi/commit/ed161581f2922841c273ffe0d4ecff7ac4db4800).
-* [Ordered registration](blind/draw.json) committed at [ba7c8ea27d543c0a6256e4d4e010133c64adfa9d](https://github.com/jush0147/DigKiwi/commit/ba7c8ea27d543c0a6256e4d4e010133c64adfa9d) before play. OS entropy, distinct uint64 seeds, inherited history checks and local registers. No replacement, filters, Bound, restarts or timeout. Development used #364 games 0–3 and extra queries through game 11. The present draw is now development data.
+The SHA labels below refer to the original local commits. Their links open the corresponding GitHub mirrors with identical trees. [Publication details](PUBLICATION.md) explain the difference and how to verify both histories.
+
+* Base [8ba0695dca2d2cd6828596282dd878c87d278619](https://github.com/jush0147/DigKiwi/commit/8ba0695dca2d2cd6828596282dd878c87d278619), including Wide, rules and weights. Both arms, analysis queries, build, sampling and design frozen at [ed161581f2922841c273ffe0d4ecff7ac4db4800](https://github.com/jush0147/DigKiwi/commit/a64bbf957d0533bf1d50f1f8766c0576deab6d22).
+* [Ordered registration](blind/draw.json) committed at [ba7c8ea27d543c0a6256e4d4e010133c64adfa9d](https://github.com/jush0147/DigKiwi/commit/d31366bdae3b13a86c4509c0801a2a13c7d7441a) before play. OS entropy, distinct uint64 seeds, inherited history checks and local registers. No replacement, filters, Bound, restarts or timeout. Development used #364 games 0–3 and extra queries through game 11. The present draw is now development data.
 * [Driver](register_late.py) and [environment](fork.rs) own the tapes. Jstris 100L reject source, 180 rotation, finish or limit 240, failures scored 241. The controller receives public state, Wide's proposed move and the remaining target count. It cannot read any seed, hidden piece or future hole. The driver runs Wide first to share the identical prefix and keep an untouched reference. A changed game is replayed from its own start to the decision, checked against the observation and played out. The 13 identical games have one shared trace each.
 * In [blind](blind), NN.jsonl.gz has every Wide observation and decision plus final status. NN.json.gz stores all window scores and timings, the first correction if any, and the changed suffix beginning at that observation. Indices are zero-based. [Scoring](score.py) uses NumPy default_rng(404159) and 10,000 percentile bootstrap replicates, resampling whole paired starts. Windows overlap and share the same tapes. No window-level significance tests. No adjustments or policy changes after the draw.
 
@@ -86,10 +88,11 @@ W=$(mktemp -d)
 git clone https://github.com/jush0147/jstris-replay-reconstructor.git "$W/reconstructor"
 git -C "$W/reconstructor" checkout --detach 35eb0f574f327bdd939210157088e146eb7af25b
 export PYTHONPATH="$W/reconstructor"
+python3 research/late_branch/restore.py
 bash research/late_branch/check.sh audit
 ~~~
 
-Use the following instead to rebuild the locked Rust hosts and repeat the 64 games before auditing. Keep the repository history and do not redraw. Binary hashes identify the originals, and compiler paths or target CPU can affect rebuild hashes.
+After the same setup and restore step, replace the audit command with the following to rebuild the locked Rust hosts and repeat the 64 games before auditing. Keep the repository history and do not redraw. Binary hashes identify the originals, and compiler paths or target CPU can affect rebuild hashes.
 
 ~~~bash
 bash research/late_branch/check.sh full

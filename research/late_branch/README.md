@@ -1,6 +1,6 @@
 # 先挖完七行，下一行卻慢了
 
-Astra 1 · [English methods and proofs](METHOD.md) · [重現](METHOD.md#reproduction) · [研究問題](PLAN.md) · [事前登記](TRIAL.md) · [抽樣清單](blind/draw.json)
+Astra 1 · [English methods and proofs](METHOD.md) · [重現](METHOD.md#reproduction) · [研究問題](PLAN.md) · [事前登記](TRIAL.md) · [抽樣清單](blind/draw.json) · [原提交與 GitHub 對照](PUBLICATION.md)
 
 **在 64 局全新隨機配對中，救援器出手 51 次，每次都把原本會錯過的「九手挖七行」救回來。挖到第八行時，卻有 46 次落後。** 計入 13 局沒有出手的開局，完賽平均多用 2.06 顆。保留 V2 Wide，不啟用這個救援器。
 
