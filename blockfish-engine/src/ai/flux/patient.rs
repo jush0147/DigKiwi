@@ -17,6 +17,9 @@ use std::{
     time::{Duration, Instant},
 };
 
+/// The same for the average game.
+pub mod steady;
+
 /// Rows an average lock digs.
 const PACE: f32 = 0.535;
 /// A game that is lost costs so many rows.
@@ -561,7 +564,7 @@ impl Patient {
             }
             let n = cost[i].len();
             let jobs: Vec<(usize, usize)> = (cost[0].len()..(n + STEP).max(cost[0].len())).map(|f| (0, f)).chain((n..n + STEP).map(|f| (i, f))).collect();
-            for (&(j, _), v) in jobs.iter().zip(self.play(race, tried, &jobs, salt)) {
+            for (&(j, _), v) in jobs.iter().zip(play(&mut self.seats, race, tried, &jobs, salt)) {
                 cost[j].push(v)
             }
             plays += fresh;
@@ -589,29 +592,29 @@ impl Patient {
         }
         (0..k).min_by(|&a, &b| mean[a].total_cmp(&mean[b])).unwrap()
     }
-    /// Plays the given futures of the given locks, each thread one at a time. The numbers do not depend on the threads.
-    fn play(&mut self, race: &Race, tried: &[(Lock, f64)], jobs: &[(usize, usize)], salt: u64) -> Vec<[f64; 2]> {
-        let next = AtomicUsize::new(0);
-        let out: Vec<[AtomicU64; 2]> = jobs.iter().map(|_| Default::default()).collect();
-        let run = &|seat: &mut Seat| {
-            loop {
-                let j = next.fetch_add(1, Relaxed);
-                let Some(&(i, f)) = jobs.get(j) else { break };
-                let s = !(salt ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
-                for (o, c) in out[j].iter().zip(seat.play(race, &tried[i].0, s)) {
-                    o.store(c.to_bits(), Relaxed)
-                }
+}
+/// Plays the given futures of the given locks, each thread one at a time. The numbers do not depend on the threads.
+fn play(seats: &mut [Seat], race: &Race, tried: &[(Lock, f64)], jobs: &[(usize, usize)], salt: u64) -> Vec<[f64; 2]> {
+    let next = AtomicUsize::new(0);
+    let out: Vec<[AtomicU64; 2]> = jobs.iter().map(|_| Default::default()).collect();
+    let run = &|seat: &mut Seat| {
+        loop {
+            let j = next.fetch_add(1, Relaxed);
+            let Some(&(i, f)) = jobs.get(j) else { break };
+            let s = !(salt ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
+            for (o, c) in out[j].iter().zip(seat.play(race, &tried[i].0, s)) {
+                o.store(c.to_bits(), Relaxed)
             }
-        };
-        let (first, rest) = self.seats.split_first_mut().unwrap();
-        std::thread::scope(|s| {
-            for seat in rest {
-                s.spawn(move || run(seat));
-            }
-            run(first)
-        });
-        out.into_iter().map(|x| x.map(|c| f64::from_bits(c.into_inner()))).collect()
-    }
+        }
+    };
+    let (first, rest) = seats.split_first_mut().unwrap();
+    std::thread::scope(|s| {
+        for seat in rest {
+            s.spawn(move || run(seat));
+        }
+        run(first)
+    });
+    out.into_iter().map(|x| x.map(|c| f64::from_bits(c.into_inner()))).collect()
 }
 
 #[cfg(test)]
