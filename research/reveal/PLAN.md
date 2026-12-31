@@ -28,3 +28,14 @@ So the idea looks right, and the more rows are revealed the more it is worth. As
 * Predictions: rule +0.09% (T = 0) and +0.07% (T = 1.35); exact ties: digging first costs +0.06 rows more at 3 to 5, +0.03 at 6, 0 at 7 and 8, and -0.01 at 9.
 
 Exam gains have shrunk to a third or a half in whole games before (#367, #284, #212), so a pass is not yet a better player.
+
+## Luck already does it (2026-12-31T12:25Z, not registered, before the result of the test above; `explore/luckfill.py`)
+
+Luck (#285) plays its best locks on in futures of its own where the holes stay hidden, so it can feel what an early look is worth. On the 4,646 boards of the games that go well, where the best lock of either kind is within 0.1 rows by V2 Wide's word, it clears nothing first in 58% with three to five rows in view and 45% with six; V2 Wide 48 Net in 32% and 26%.
+
+| The rule above put on top of | Changed boards of 6,456 | T = 0 | T = 1.35 |
+|---|---:|---:|---:|
+| V2 Wide 48 Net | 211 | +0.111% [+0.035, +0.190] | +0.083% [-0.000, +0.170] |
+| Luck | 163 | -0.086% [-0.142, -0.030] | -0.085% [-0.150, -0.021] |
+
+So the rule is for Net (and perhaps the Trial, not looked at), never for Luck: where Luck still digs first it is mostly right. Luck's numbers were fitted to prices of these boards, which flatters it, and the rule was chosen on them too, which flatters the first line.
