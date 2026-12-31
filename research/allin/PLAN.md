@@ -14,7 +14,7 @@ How they meet: the bonus of `--fill` goes into the list of first locks that the 
 
 Time on four cloud cores, seeds 101 and 102, four threads: V2 Wide 48 Net 48 ms a lock, longest 79; joined with the 100 ms clock 64, longest 174; without a clock 68, longest 245.
 
-## Registered before any game of it (2026-12-31T23:25Z)
+## Registered before any game of it (2026-12-31T23:12Z)
 
 8,400 fresh seeds (sha256 of "all in 1 i", first 15 hex digits), 28 jobs of 300, each seed played by V2 Wide 48 Net (`--strategy wide_v2 --samples 4 --leaf`) and by the same with `--even --fill --steady 0`. All games that were played are kept; a job has 170 minutes, which should be enough on every machine (some 60 s a pair on one thread here). The luck is not read, so 95% by pairs. A pair of the cheap player spread by 5.7 locks, which gives a standard error of 0.062. `games.py`.
 
@@ -23,3 +23,5 @@ Time on four cloud cores, seeds 101 and 102, four threads: V2 Wide 48 Net 48 ms 
 * Prediction: -0.55; 175 or fewer 5.5% -> 6.3%.
 * Seen before: eight games on seeds 101 to 105 and four pairs on seeds of a trial of the job (not among the 8,400). They say nothing.
 * Not covered: the clock of 100 ms, the wider beams of the last twelve rows (#416; they act where these three are silent, so they are left to their own test), the Trial, Luck.
+
+Sent at once: run 53053719786, commit `ec11695c493ab690691b4fe736807975df4f3b23`. The time above was first written as 23:25Z, ahead of the clock; it is that of the commit now.
