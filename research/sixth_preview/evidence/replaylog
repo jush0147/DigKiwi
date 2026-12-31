@@ -1,0 +1,11 @@
+A U IJLOSTZ native tables 474 visits [1, 26, 65, 39, 32, 15] routes 5 maximal ['J', 'ILST', 'Z']
+B U IJLOSTZ native tables 590 visits [1, 43, 63, 51, 35, 23] routes 8 maximal ['IJ', 'JLST']
+C U IJLOSTZ native tables 474 visits [1, 26, 65, 39, 32, 15] routes 5 maximal ['L', 'S', 'IJTZ']
+D U JLTZ native tables 2291 visits [1, 38, 129, 220, 188, 224] routes 5 maximal ['J', 'L']
+E U JLOZ native tables 1003 visits [1, 43, 33, 60, 104, 82] routes 27 maximal ['J', 'L']
+F U IJLOSTZ native tables 1535 visits [1, 73, 207, 397, 27, 12] routes 11 maximal ['IL', 'T']
+G U IJLOSTZ native tables 853 visits [1, 68, 189, 106, 15, 8] routes 3 maximal ['IJLST', 'Z']
+H U IJLOSTZ native tables 853 visits [1, 68, 189, 106, 15, 8] routes 3 maximal ['S', 'IJLTZ']
+I U IJLOSTZ native tables 1164 visits [1, 51, 81, 327, 41, 17] routes 6 maximal ['L', 'IJTZ']
+K U IJLOSTZ native tables 1164 visits [1, 51, 81, 327, 41, 17] routes 6 maximal ['J', 'ILST']
+from spawn 132 9126

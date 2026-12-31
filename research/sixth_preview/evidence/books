@@ -1,0 +1,35 @@
+cross {'gamespots': 282, 'roots': 10595, 'tall': 14, 'upper': 0}
+pre {'nonempty': 1472, 'need2': 5} roots with conflict 4
+forbid ['JL', 'LT', 'LZ', 'SZ'] min 2 count 4 ['ILS/JOTZ', 'ILOS/JTZ', 'IJTZ/LOS', 'IJOTZ/LS']
+post {'nonempty': 3399, 'need2': 6} roots with conflict 5
+forbid ['JL', 'IZ', 'LZ', 'SZ', 'TZ'] min 2 count 2 ['ILST/JOZ', 'ILOST/JZ']
+joint {'nonempty': 1472, 'need2': 8} roots with conflict 6
+forbid ['JL', 'LT', 'IZ', 'LZ', 'SZ', 'TZ'] min 3 count 24 ['IL/JST/OZ', 'IL/JOST/Z', 'IL/JZ/OST', 'IL/JOZ/ST', 'ILO/JST/Z', 'ILO/JZ/ST', 'ILS/JT/OZ', 'ILS/JOT/Z', 'ILS/JZ/OT', 'ILS/JOZ/T', 'ILOS/JT/Z', 'ILOS/JZ/T']
+seven {'gamespots': 282, 'roots': 10595, 'tall': 14, 'upper': 0}
+pre {'nonempty': 1555, 'need2': 7} roots with conflict 6
+forbid ['JL', 'LT', 'LZ', 'SZ'] min 2 count 4 ['ILS/JOTZ', 'ILOS/JTZ', 'IJTZ/LOS', 'IJOTZ/LS']
+post {'nonempty': 3602, 'need2': 14} roots with conflict 9
+forbid ['IJ', 'JL', 'JS', 'JT', 'LT', 'IZ', 'LZ', 'SZ', 'TZ'] min 3 count 12 ['IL/JZ/OST', 'IL/JOZ/ST', 'ILO/JZ/ST', 'ILS/JZ/OT', 'ILS/JOZ/T', 'ILOS/JZ/T', 'IT/JZ/LOS', 'IT/JOZ/LS', 'IOT/JZ/LS', 'IST/JZ/LO', 'IST/JOZ/L', 'IOST/JZ/L']
+joint {'nonempty': 1555, 'need2': 13} roots with conflict 8
+forbid ['IJ', 'JL', 'LT', 'IZ', 'LZ', 'SZ', 'TZ'] min 3 count 18 ['IL/JST/OZ', 'IL/JOST/Z', 'IL/JZ/OST', 'IL/JOZ/ST', 'ILO/JST/Z', 'ILO/JZ/ST', 'ILS/JT/OZ', 'ILS/JOT/Z', 'ILS/JZ/OT', 'ILS/JOZ/T', 'ILOS/JT/Z', 'ILOS/JZ/T']
+old {'gamespots': 1918, 'roots': 79839, 'tall': 1485, 'upper': 48}
+pre {'nonempty': 609, 'need2': 1} roots with conflict 1
+forbid ['SZ'] min 2 count 32 ['IS/JLOTZ', 'IJS/LOTZ', 'ILS/JOTZ', 'IJLS/OTZ', 'IOS/JLTZ', 'IJOS/LTZ', 'ILOS/JTZ', 'IJLOS/TZ', 'IST/JLOZ', 'IJST/LOZ', 'ILST/JOZ', 'IJLST/OZ']
+post {'nonempty': 2065, 'need2': 4} roots with conflict 3
+forbid ['JL', 'IS', 'JS'] min 2 count 8 ['IJ/LOSTZ', 'IJO/LSTZ', 'IJT/LOSZ', 'IJOT/LSZ', 'IJZ/LOST', 'IJOZ/LST', 'IJTZ/LOS', 'IJOTZ/LS']
+joint {'nonempty': 609, 'need2': 2} roots with conflict 2
+forbid ['JL', 'SZ'] min 2 count 16 ['IJS/LOTZ', 'ILS/JOTZ', 'IJOS/LTZ', 'ILOS/JTZ', 'IJST/LOZ', 'ILST/JOZ', 'IJOST/LZ', 'ILOST/JZ', 'IJZ/LOST', 'ILZ/JOST', 'IJOZ/LST', 'ILOZ/JST']
+combined {'gamespots': 2200, 'roots': 90434, 'tall': 1499, 'upper': 48}
+pre {'nonempty': 2081, 'need2': 6} roots with conflict 5
+forbid ['JL', 'LT', 'LZ', 'SZ'] min 2 count 4 ['ILS/JOTZ', 'ILOS/JTZ', 'IJTZ/LOS', 'IJOTZ/LS']
+post {'nonempty': 5464, 'need2': 10} roots with conflict 8
+forbid ['JL', 'IS', 'JS', 'IZ', 'LZ', 'SZ', 'TZ'] min 3 count 18 ['I/JZ/LOST', 'I/JOZ/LST', 'IJ/LST/OZ', 'IJ/LOST/Z', 'IL/JZ/OST', 'IL/JOZ/ST', 'IO/JZ/LST', 'IJO/LST/Z', 'ILO/JZ/ST', 'IT/JZ/LOS', 'IT/JOZ/LS', 'IJT/LS/OZ']
+joint {'nonempty': 2081, 'need2': 10} roots with conflict 8
+forbid ['JL', 'LT', 'IZ', 'LZ', 'SZ', 'TZ'] min 3 count 24 ['IL/JST/OZ', 'IL/JOST/Z', 'IL/JZ/OST', 'IL/JOZ/ST', 'ILO/JST/Z', 'ILO/JZ/ST', 'ILS/JT/OZ', 'ILS/JOT/Z', 'ILS/JZ/OT', 'ILS/JOZ/T', 'ILOS/JT/Z', 'ILOS/JZ/T']
+shuffle {'gamespots': 720, 'roots': 24240, 'tall': 0, 'upper': 0}
+pre {'nonempty': 21122, 'need2': 67} roots with conflict 54
+forbid ['IJ', 'IL', 'JL', 'IS', 'JS', 'LS', 'JT', 'LT', 'ST', 'IZ', 'LZ', 'SZ', 'TZ'] min 4 count 4 ['IT/JZ/L/OS', 'IT/JZ/LO/S', 'IT/JOZ/L/S', 'IOT/JZ/L/S']
+post {'nonempty': 52243, 'need2': 90, 'need3': 1} roots with conflict 54
+forbid ['IJ', 'IL', 'JL', 'IS', 'JS', 'IT', 'JT', 'LT', 'IZ', 'JZ', 'LZ', 'SZ', 'TZ'] min 5 count 10 ['I/J/L/OST/Z', 'I/J/L/OZ/ST', 'I/J/LO/ST/Z', 'I/J/LS/OT/Z', 'I/J/LS/OZ/T', 'I/J/LOS/T/Z', 'I/JO/L/ST/Z', 'I/JO/LS/T/Z', 'IO/J/L/ST/Z', 'IO/J/LS/T/Z']
+joint {'nonempty': 21122, 'need2': 100, 'need3': 1} roots with conflict 79
+forbid ['IJ', 'IL', 'JL', 'IS', 'JS', 'LS', 'JT', 'LT', 'ST', 'IZ', 'JZ', 'LZ', 'SZ', 'TZ'] min 5 count 5 ['IT/J/L/OS/Z', 'IT/J/L/OZ/S', 'IT/J/LO/S/Z', 'IT/JO/L/S/Z', 'IOT/J/L/S/Z']
