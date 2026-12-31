@@ -196,6 +196,13 @@ impl Table {
         let lite = lite.map_or(net.clone(), |x| Arc::new(Net::lite(x)));
         Some(Self { seat: Seat::new(leaf, net, &lite, form) })
     }
+    /// The futures are played on by a whole player instead of the quick follower: V2 Wide 48 Net, or with `trials` the player of #411,
+    /// which tries its first locks out before each of them. It draws its own futures and never sees the one it is in.
+    pub fn follow(&mut self, player: &Pilot, trials: bool) {
+        let (leaf, net) = player.learned().unwrap();
+        self.seat.hand = Pilot::whole(leaf, net);
+        self.seat.boss = trials.then(|| Box::new(Steady::new(player, Spend::CHEAP).unwrap()))
+    }
     /// For every lock and future, what `Seat::play` says with the luck off.
     pub fn costs(&mut self, o: &Observation, list: &[(u64, u8, bool)], futures: std::ops::Range<u64>, salt: u64) -> Vec<Vec<f64>> {
         let race = Race::read(o).unwrap();

@@ -477,6 +477,8 @@ struct Seat {
     hand: Pilot,
     eye: Eye,
     form: Form,
+    /// Tries first locks out itself while it plays a future on (study `second`). No shipped player does that.
+    boss: Option<Box<steady::Steady>>,
 }
 /// How a future is played out: locks after the first one, the follower's beams before and after the reveal, its futures, locks looked ahead
 /// and final boards for the network, the beam that reads the luck, final boards per parent for the network, and the beam that prices the end.
@@ -503,7 +505,7 @@ impl Seat {
         let mut eye = Eye::new(leaf, which(4));
         eye.quick = which(1).clone();
         (eye.narrow, eye.top) = (form.luck, form.top.clamp(1, 6));
-        Self { hand, eye, form }
+        Self { hand, eye, form, boss: None }
     }
     /// Rows paid for the first lock `x` in the future `s`, with the luck of the reveals taken off and left in.
     fn play(&mut self, race: &Race, x: &Lock, s: u64, memo: &Memo) -> [f64; 2] {
@@ -552,7 +554,10 @@ impl Seat {
             remaining_garbage: Some(o.remaining),
             next_bag_mask: Some(o.bag_mask().unwrap()),
         };
-        let x = self.hand.first(&o.snapshot().unwrap(), ctx, o.locked as usize);
+        let mut x = self.hand.first(&o.snapshot().unwrap(), ctx, o.locked as usize);
+        if let Some(boss) = &mut self.boss {
+            x = boss.other(&o, self.hand.ranked()).or(x)
+        }
         memo.lock().unwrap().first.insert(seen, x);
         x
     }

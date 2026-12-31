@@ -416,6 +416,13 @@ impl Engine {
     pub fn steady_table(&self, form: SteadyForm, lite: Option<&[u8]>) -> crate::ai::patient::steady::Table {
         crate::ai::patient::steady::Table::new(self.pilot.as_ref().unwrap(), form, lite).unwrap()
     }
+    /// `steady_table` with futures that a whole player plays on (study `second`).
+    #[cfg(feature = "convert-study")]
+    pub fn steady_table_by(&self, form: SteadyForm, trials: bool) -> crate::ai::patient::steady::Table {
+        let mut t = self.steady_table(form, None);
+        t.follow(self.pilot.as_ref().unwrap(), trials);
+        t
+    }
     #[cfg(feature = "convert-study")]
     pub fn steady_player(&mut self) -> &mut crate::ai::patient::steady::Steady {
         self.steady.as_mut().unwrap()

@@ -374,6 +374,14 @@ impl Pilot {
         pilot.narrow = Some(narrow);
         pilot
     }
+    /// V2 Wide 48 Net on one thread, as it is shipped.
+    #[cfg(feature = "convert-study")]
+    pub(super) fn whole(leaf: &Arc<super::leaf::Leaf>, net: &Arc<super::net::Net>) -> Self {
+        let mut pilot = Self::follower(leaf, net, (0, 0));
+        pilot.narrow = None;
+        pilot.sample(4, 1);
+        pilot
+    }
     #[cfg(feature = "convert-study")]
     pub(super) fn shrink(&mut self, small: (usize, usize, usize)) {
         self.small = small
