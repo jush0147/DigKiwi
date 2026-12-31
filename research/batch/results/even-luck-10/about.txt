@@ -1,0 +1,7 @@
+commit 6f34055191fbf5232feaf089ad391bc4b9aab101
+build cargo build --release --locked -p blockfish --features convert-study --example even_exam
+run gunzip -c $PWD/../batch/research/batch/results/even-lucky-10/boards.tsv.gz | grep ";" > /tmp/in; wc -l /tmp/in; split -n r/4 -d -a 1 /tmp/in /tmp/in.; for p in 0 1 2 3; do $BIN/even_exam lr:4:1:0:8:165 le:4:1:1:8:165 < /tmp/in.$p > /tmp/o.$p & done; wait; cat /tmp/o.0 /tmp/o.1 /tmp/o.2 /tmp/o.3 > /tmp/all; wc -l /tmp/all; gzip -9c /tmp/all > "$OUT/picks.tsv.gz"
+seconds 5378
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
