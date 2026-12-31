@@ -1,0 +1,118 @@
+diff --git a/blockfish-engine/src/ai/flux/kite.rs b/blockfish-engine/src/ai/flux/kite.rs
+index f20f8322..017174a5 100644
+--- a/blockfish-engine/src/ai/flux/kite.rs
++++ b/blockfish-engine/src/ai/flux/kite.rs
+@@ -24,6 +24,55 @@ use std::sync::{
+ /// Final boards of every sampled future that the learned network orders again.
+ const FINAL: usize = 64;
+ 
++/// What the last word on a board may read besides the board itself.
++#[derive(Clone, Copy, PartialEq, Debug)]
++enum Told {
++    All,
++    /// Hold or not, and how many of the coming holes. Never the bag.
++    Some(bool, usize),
++}
++/// JUDGE=depth:told, told is `all` or h/- and a number of holes, such as `h1`.
++fn judge() -> Option<(usize, Told)> {
++    static ONCE: std::sync::OnceLock<Option<(usize, Told)>> = std::sync::OnceLock::new();
++    *ONCE.get_or_init(|| {
++        let v = std::env::var("JUDGE").ok()?;
++        let (d, t) = v.split_once(':').unwrap();
++        let told = if t == "all" { Told::All } else { Told::Some(&t[..1] == "h", t[1..].parse().unwrap()) };
++        Some((d.parse().unwrap(), told))
++    })
++}
++/// Milli-rows to add to each board so that its price is the mean over many settings of all that is not told.
++fn untold(flux: &Search, net: &super::net::Net, room: &mut super::net::Room, boards: &[super::net::Board], bag: u8, told: Told) -> Vec<i32> {
++    let Told::Some(hold, holes) = told else { unreachable!() };
++    let mut r = 0x2545f4914f6cdd1du64;
++    let mut roll = |n: u64| { r ^= r << 13; r ^= r >> 7; r ^= r << 17; (r >> 33) % n };
++    // The same settings for every board: each Hold, each next hole, or each Hold with each next hole.
++    let many: u64 = match (hold, holes) { (_, 0) => 70, (false, _) => 35, (true, 4) => 14, _ => 28 };
++    let settings: Vec<(u8, [u64; 4], u8, [u64; 8])> = (0..many).map(|i| {
++        let mut h = [i % 10; 4];
++        for j in 1..4 { h[j] = (h[j - 1] + 1 + roll(9)) % 10 }
++        let mut m = 127u8;
++        for _ in 0..roll(7) { loop { let p = 1 << roll(7); if m & p != 0 { m ^= p; break } } }
++        (if holes == 0 { i / 10 } else { i % 7 } as u8, h, m, [0; 8].map(|_: u64| roll(9)))
++    }).collect();
++    let part = |cap: u64, hand: u8, bag: u8, h: &[u64]| predict(cap, hand, h, &flux.weights) + 50 * (cap >> 30).count_ones() as i32 + 5 * cap.count_ones() as i32
++        + flux.leaf.as_ref().unwrap().value_milli(cap, hand, bag, h, 1000);
++    let mut sum = vec![0f64; boards.len()];
++    for (hand, h, m, jump) in &settings {
++        let seen: Vec<[u64; 4]> = boards.iter().map(|b| {
++            let mut g = [0u64; 4];
++            for j in 0..4 {
++                g[j] = if j < holes { b.2[j] } else if j == 0 { 1 << h[0] } else if holes == 0 { 1 << h[j] } else { 1 << ((g[j - 1].trailing_zeros() as u64 + 1 + jump[j]) % 10) }
++            }
++            g
++        }).collect();
++        let all: Vec<super::net::Board> = boards.iter().zip(&seen).map(|(b, g)| (b.0, if hold { b.1 } else { *hand }, &g[..])).collect();
++        for (s, x) in sum.iter_mut().zip(&all) { *s += part(x.0, x.1, *m, x.2) as f64 }
++        net.values(room, &all, *m, |i, v| sum[i] += 1000. * v as f64);
++    }
++    boards.iter().zip(sum).map(|(b, s)| (s / many as f64) as i32 - part(b.0, b.1, bag, b.2)).collect()
++}
++
+ #[derive(Clone, Copy, Default)]
+ struct Item {
+     roots: u128,
+@@ -578,6 +627,14 @@ impl Pilot {
+         if let (Some(narrow), true) = (self.narrow, rem > 12) {
+             (w, width) = narrow
+         }
++        // Study of narrow boards: how far the search looks while more than twelve rows remain.
++        let judge = if rem > 12 { judge() } else { None };
++        if let Some((h, _)) = judge {
++            horizon = h;
++            if h <= 6 {
++                worlds = 1
++            }
++        }
+         let target = left <= horizon && rem <= left;
+         if target {
+             horizon = left
+@@ -814,7 +871,7 @@ impl Pilot {
+                 }
+                 if let (Some(net), true) = (&flux.net, layer[0].cost != GOAL) {
+                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
+-                    layer.truncate(if use_funnel { 24 } else { FINAL });
++                    layer.truncate(if use_funnel { 24 } else if judge.is_some() { 160 } else { FINAL });
+                     let r0 = layer[0].roots;
+                     let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
+                     if !same_roots {
+@@ -822,11 +879,18 @@ impl Pilot {
+                             .iter()
+                             .map(|x| (x.cap, x.hand, &world.holes[x.d as usize..x.d as usize + 4]))
+                             .collect();
++                        if let Some((_, told)) = judge.filter(|j| j.1 != Told::All) {
++                            let bag = work.bag;
++                            for (x, p) in layer.iter_mut().zip(untold(flux, net, &mut work.room, &boards, bag, told)) {
++                                x.cost += p
++                            }
++                        } else {
+                         net.values(&mut work.room, &boards, work.bag, |i, v| {
+                             let x = &mut layer[i];
+                             let fade = ((rem - x.d as usize) as f32 / 10.).min(1.);
+                             x.cost += (1000. * fade * v) as i32
+                         });
++                        }
+                         layer.sort_unstable_by_key(|x| x.cost);
+                     }
+                 }
+diff --git a/blockfish-engine/src/bin/play.rs b/blockfish-engine/src/bin/play.rs
+index f19dd321..b43a466f 100644
+--- a/blockfish-engine/src/bin/play.rs
++++ b/blockfish-engine/src/bin/play.rs
+@@ -21,6 +21,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+         if st.is_top_out() {
+             break "topout";
+         }
++        // Study of narrow boards: only the endless part of the game counts.
++        if remaining <= 12 && std::env::var_os("JUDGE").is_some() {
++            break "part";
++        }
+         if remaining == 0 {
+             break "finish";
+         }

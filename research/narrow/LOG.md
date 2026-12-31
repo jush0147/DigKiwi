@@ -43,3 +43,16 @@ Registered after seeing W=4, H=3 only, before any other width:
 
 5. A crude value in front of exact look-ahead loses less by a fixed factor for every move looked ahead (observed 0.4 a move with one piece known). Prediction: this factor stays below 0.6 for every solved width, and rises with W by less than 0.1 a column. Refuted if it goes above 0.8.
 6. Prediction 3 in its registered form is already in trouble at W=4, H=3: five products close 57% of the gap for K=2, not 90%. The larger widths decide it.
+
+## Stage 2: what the last word on a board must know (2026-12-31 01:55 UTC)
+
+`search.cpp` plays the way real players do: every known piece is searched to the end, only the last board is judged. The judge is the exact value averaged over whatever it is not told. Extra digs lost against a judge that is told everything (free pieces, W=4, H=4): board only 61.8% with one known piece, 27.5% with two, 15.3% with three; Hold but no hole 23.3, 12.7, 8.1; holes but no Hold 49.6, 20.4, 10.8; Hold and the next hole 1.0 to 1.1. Widths 5 and 6 give nearly the same numbers (`results/search.csv`). At W=4, H=3 a fourth piece takes 18.0 to 10.4, so each further known piece roughly halves the loss.
+
+**Registered before the ten-column run.** `ten.patch` gives the engine the same rule: search d pieces, then judge the best 160 boards by the engine's network, told Hold or not (`h`, `-`) and so many holes, averaged over the rest. First 88 rows of a 100-row game, seeds 2001 to 2100, the same for every arm. Only seed 99 was looked at. Pieces a hole against `h4`, d=6 (current piece and Next-5):
+
+7. Board only (`-0`) costs 2.5% (range 1.5 to 4). Refuted below 0.8% or above 6%.
+8. Holes without Hold (`-4`) costs 2% and more than Hold without holes (`h0`), 1%. Refuted if `h0` costs clearly more than `-4`.
+9. Hold and the next hole (`h1`) costs at most 0.5%.
+10. From d=3 to 6 the cost of `-0` falls by a factor of 0.45 to 0.7 a piece.
+
+Limits known now: the network was trained as the judge of a deeper search, so at small d it is not the exact value of that player; the beam in front of it still reads Hold and holes.
