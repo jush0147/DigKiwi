@@ -39,3 +39,28 @@ Luck (#285) plays its best locks on in futures of its own where the holes stay h
 | Luck | 163 | -0.086% [-0.142, -0.030] | -0.085% [-0.150, -0.021] |
 
 So the rule is for Net (and perhaps the Trial, not looked at), never for Luck: where Luck still digs first it is mostly right. Luck's numbers were fitted to prices of these boards, which flatters it, and the rule was chosen on them too, which flatters the first line.
+
+## Result of the test on fresh boards (run 52945304607, 56 of 56 seeds, none left out; `results/fresh.txt`)
+
+58,569 locks walked, 8,747 pairs. **The rule passes: +0.088% [+0.054, +0.120] of the pace, all above zero**, as predicted (+0.09%). At T = 1.35 +0.062% [+0.031, +0.095] (predicted +0.07%). Halves of the seeds +0.063% and +0.112%. It changes 2.1% of the locks and saves 0.022 rows [0.014, 0.031] on each of those. A bonus chosen on one half of the seeds and priced on the other: +0.076% [+0.036, +0.116].
+
+Exact ties where only the order differs, digging first costs more by (rows):
+
+| Rows in view | Ties per 1,000 locks | V2 Wide digs first | T = 0 | T = 1.35 | Predicted |
+|---|---:|---:|---:|---:|---:|
+| 3 to 5 | 1.8 | 61 of 108 | +0.074 [+0.042, +0.109] | +0.063 [+0.035, +0.092] | +0.06 |
+| 6 | 3.2 | 119 of 189 | +0.009 [-0.008, +0.026] | +0.025 [+0.010, +0.042] | +0.03 |
+| 7 | 5.4 | 208 of 319 | +0.003 [-0.008, +0.015] | +0.003 [-0.004, +0.010] | 0 |
+| 8 | 9.3 | 381 of 546 | -0.004 [-0.011, +0.003] | -0.002 [-0.008, +0.004] | 0 |
+| 9, nothing to reveal | 11.4 | 104 of 223 | -0.013 [-0.023, -0.004] | -0.017 [-0.026, -0.009] | -0.01 |
+
+Nearly all of the gain is at three to five rows (+0.072% of the +0.088%). The parts at six (+0.013% [-0.001, +0.027]) and seven rows (+0.003% [-0.009, +0.015]) do not stand by themselves at T = 0. This split and the one by rows were not registered.
+
+## Whole games (registered 2026-12-31T13:29Z, before any of them)
+
+50,400 fresh seeds (sha256 of "fill first 1 i"), each played with and without the rule, evenly spread futures in both, `--strategy wide_v2` (12 futures, no net: what 50,000 pairs can be paid for), commit `a084ac3d33808d07bf50568153ae7e38971d1b1b` of `research/opus/reveal-games`, `FILL_FIRST=.07,.04,.01`. 42 jobs. All games kept, 95% by pairs. With 6.3 locks of spread a pair the standard error is about 0.028.
+
+* Main: mean locks with the rule less without. All below zero: it goes to V2 Wide 48 Net along with the evenly spread futures. All above zero: dropped. Otherwise reported as it is and left out of the player: it is not worth a setting that cannot be seen in 50,000 games.
+* Also: games of 172 or fewer.
+* Prediction: -0.06 (the exam says 0.16 locks a game; a third to a half is what is usually left).
+* Not covered: the rule was priced with 48 futures and the net, these games have 12 without. Luck is not to use it (above), the Trial was not looked at.
