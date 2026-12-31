@@ -13,3 +13,13 @@ They have never been played together. All three speak about the same choices bet
 How they meet: the bonus of `--fill` goes into the list of first locks that the trials start from, so a lock that digs has to make up for it there too. The trials play on without peeking and may overrule it. `--fill` gives the same games as the switch used in the 50,400 pairs, every lock compared on 24 of those seeds. One and four threads give the same game (one seed).
 
 Time on four cloud cores, seeds 101 and 102, four threads: V2 Wide 48 Net 48 ms a lock, longest 79; joined with the 100 ms clock 64, longest 174; without a clock 68, longest 245.
+
+## Registered before any game of it (2026-12-31T23:25Z)
+
+8,400 fresh seeds (sha256 of "all in 1 i", first 15 hex digits), 28 jobs of 300, each seed played by V2 Wide 48 Net (`--strategy wide_v2 --samples 4 --leaf`) and by the same with `--even --fill --steady 0`. All games that were played are kept; a job has 170 minutes, which should be enough on every machine (some 60 s a pair on one thread here). The luck is not read, so 95% by pairs. A pair of the cheap player spread by 5.7 locks, which gives a standard error of 0.062. `games.py`.
+
+* Main: mean locks, joined less V2 Wide 48 Net. All below zero: the parts may be installed together, once the i5-1135G7 has been timed. All above -0.3: they get in each other's way, and which one has to be found. The cheap trials alone gave -0.40 as dealt and -0.47 with the luck off; this test cannot tell the joined player from them (that would take about 0.15).
+* Also: 175 or fewer (5.5% before).
+* Prediction: -0.55; 175 or fewer 5.5% -> 6.3%.
+* Seen before: eight games on seeds 101 to 105 and four pairs on seeds of a trial of the job (not among the 8,400). They say nothing.
+* Not covered: the clock of 100 ms, the wider beams of the last twelve rows (#416; they act where these three are silent, so they are left to their own test), the Trial, Luck.
