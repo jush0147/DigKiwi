@@ -35,3 +35,9 @@ All 4,646 boards with a choice, four draws each, none left out. **The main readi
 * The scorer had a variable overwritten and stopped before any number of the cheap player; mended, nothing else changed.
 
 Luck thinks only once a game is expected at 177 or fewer. Before that it plays like V2 Wide 48 Net. The two fit together: this player first, Luck behind the line. Not tried yet.
+
+## Half as many trials (not registered, for the i5-1135G7)
+
+At most 40 trials a decision instead of 80, the same boards and four draws: 15.1 trials a board with a choice instead of 23.0, and +0.308% [+0.184, +0.431] at T = 1.35, +0.341% [+0.242, +0.441] at T = 0 (`results/good-games-cap40.txt`). About four fifths of the gain stays, so a clock that cuts trials on a slower computer should not cost much. The two were not compared directly.
+
+Time on four cloud cores, six games each (seeds 101 to 106), four threads, whole decision: V2 Wide 48 Net 65 ms a lock, longest 124; the cheap player without a clock 94, longest 381, 3.0% over 250; with no new round after 100 ms 87, longest 221. The i5-1135G7 is not measured.
