@@ -1,0 +1,8 @@
+even, research and install version, exam boards: 0 of 2422 differ
+even, research and install version, whole-game boards: 0 of 587 differ
+even, 4 threads and 1: 0 of 587 differ
+without --even, main and install version: 0 of 587 differ
+(for scale) usual and even: 20 of 587 differ
+Trial without --even, main and install version: 0 of 587 differ
+Trial with --even, 4 threads and 1: 0 of 587 differ
+(for scale) Trial usual and even: 14 of 587 differ

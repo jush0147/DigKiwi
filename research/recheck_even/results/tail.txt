@@ -1,0 +1,18 @@
+12 futures 16800 pairs; spread of a game [5.006 4.999] ; correlation in a pair 0.2
+  at most     166   167   168   169   170   171   172   173   174   175   176   177   178   179   180
+  usual         4     4    11    15    32    53    95   182   295   499   746  1109  1711  2274  3177
+  even          1     3     5    11    26    55   108   203   330   548   823  1222  1784  2357  3324
+  z          -1.3  -0.4  -1.5  -0.8  -0.8   0.2   0.9   1.1   1.5   1.6   2.1   2.6   1.4   1.4   2.2
+  shortfall at 170 alone: 0.269 by chance (one side); lowest z at any threshold -1.50: 0.423 by chance
+48 with the net 7000 pairs; spread of a game [4.834 4.765] ; correlation in a pair 0.33
+  at most     166   167   168   169   170   171   172   173   174   175   176   177   178   179   180
+  usual         0     3    11    18    33    64    97   176   249   382   561   835  1168  1495  2056
+  even          0     1     4     8    19    42    83   158   243   385   555   823  1189  1528  2100
+  z           0.0  -1.0  -1.9  -2.0  -2.0  -2.3  -1.1  -1.1  -0.3   0.1  -0.2  -0.4   0.5   0.8   0.9
+  shortfall at 170 alone: 0.029 by chance (one side); lowest z at any threshold -2.32: 0.087 by chance
+both 23800 pairs; spread of a game [5.022 4.988] ; correlation in a pair 0.26
+  at most     166   167   168   169   170   171   172   173   174   175   176   177   178   179   180
+  usual         4     7    22    33    65   117   192   358   544   881  1307  1944  2879  3769  5233
+  even          1     4     9    19    45    97   191   361   573   933  1378  2045  2973  3885  5424
+  z          -1.3  -0.9  -2.4  -2.0  -1.9  -1.4  -0.1   0.1   0.9   1.3   1.5   1.8   1.4   1.6   2.3
+  shortfall at 170 alone: 0.029 by chance (one side); lowest z at any threshold -2.41: 0.078 by chance
