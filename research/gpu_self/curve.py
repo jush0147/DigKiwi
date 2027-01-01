@@ -1,0 +1,66 @@
+"""curve.py OUT [NAME=VALUE ..]     As win.py with rare=1: from random numbers, scored by winning or losing only, against its own past results. But every lock teaches it all KINDS targets at once, not only the one it is playing for:
+a race done in 62 pieces has won against 62 and more and lost against 61 and less. So it learns the whole curve 'chance to be done within b pieces', each b with its own best lock: for a target b the lock that is best for b counts,
+whatever was played, and what really happened later counts only as long as the locks played were the best ones for b too. The board is read once; the target only enters at the end, as a question put to what was read.
+mirror=1: half of the lessons are seen in a mirror."""
+import os, time, json, functools
+import numpy as np, jax, jax.numpy as jnp
+from jax import lax
+import learn as M, cheese as C
+P = M.P; OUT = M.OUT; pick = M.pick; MOST = 500; KINDS = 16; SHARE = 0.5 ** ((KINDS - 0.5 - jnp.arange(KINDS)) / 2)
+def clock(left, p): left, p = jnp.broadcast_arrays(left, p); a, b = left.astype(jnp.float32), p.astype(jnp.float32); s = b - a; return jnp.stack([a / 50, b / 100, s / 50, jnp.log1p(a), jnp.log1p(jnp.maximum(s, 0)), s / (a + 3), jnp.sqrt(a) / 5, s / jnp.sqrt(a + 1) / 5], -1)
+def start(key): w = M.start(key); g = lambda i, *d: jax.random.normal(jax.random.fold_in(key, 77 + i), d); return dict(w, ask1=g(0, 8, 64) * 0.5, ask2=g(1, 64) * 0.5, ask3=g(2, 64, P.mid) * 0.02, ask4=jnp.zeros(8))
+def read(w, x): x = jax.nn.relu(x); x = jax.nn.relu(x @ w['w1'] + w['b1']); return x + jax.nn.relu(x @ w['w2'] + w['b2'])
+def ask(w, left, b): c = clock(left, b); return jax.nn.relu(c @ w['ask1'] + w['ask2']) @ w['ask3'] + w['w3'], c @ w['ask4'] + w['b3']       # what to ask for a target, and how easy it is as such
+def chance(w, k, b):
+    """log odds to be done within b more pieces, after a lock. b: one for every position, or several (last axis)"""
+    one = b.ndim == k['left'].ndim; b = b[..., None] if one else b; h = read(w, M.public(w, k) + M.cells(w, k['board'], k['rows'], k['left'])); u, e = ask(w, k['left'][..., None], b); v = (u @ h[..., None])[..., 0] + e; return v[..., 0] if one else v
+def chances(w, s, m, b):
+    """The same for every choice (positions, choices, targets). Won and lost games are known."""
+    one = b.ndim == 1; b = b[:, None] if one else b; n = s['hand'].shape[0]; four = dict(board=jnp.zeros((n, 4, 1), jnp.int32), dig=jnp.broadcast_to(jnp.array([0, 0, 1, 1]), (n, 4)), swap=jnp.broadcast_to(jnp.array([0, 1, 0, 1]), (n, 4)), lines=jnp.zeros((n, 4), jnp.int32))
+    x = jnp.take_along_axis(M.public(w, C.known(s, four)), (m['dig'] * 2 + m['swap'])[..., None], 1); left = s['left'][:, None] - m['dig']; h = read(w, x + M.cells(w, m['board'], C.refill(s['rows'][:, None], m['lines'], m['dig'], left), left))
+    def side(d): u, e = ask(w, s['left'][:, None] - d, b - 1); return h @ u.swapaxes(1, 2) + e[:, None]
+    v = jnp.where(m['dig'][..., None] > 0, side(1), side(0)).astype(jnp.float32); out = m['dead'][..., None] | (left[..., None] > b[:, None] - 1); won = jnp.broadcast_to((left == 0)[..., None], v.shape)
+    v = jnp.where(m['real'][..., None], jnp.where(out, -40, jnp.where(won, 40, jnp.clip(v, -30, 30))), -99); return (v[..., 0], out[..., 0], won[..., 0]) if one else (v, out, won)
+def deal(key, n, T, top):
+    """New games: rows, the pieces given, and how many more or fewer each of the other targets would give."""
+    a, b, c, d = jax.random.split(key, 4); j = jax.random.randint(d, (n,), 0, KINDS); L = jax.random.randint(a, (n,), 1, top + 1); G = jnp.maximum(L[:, None], jnp.floor(T[L] + jax.random.uniform(c, (n, 1))).astype(jnp.int32)); g = pick(G, j[:, None])[:, 0]
+    return C.fresh(b, n, L), g, L * KINDS + j, jnp.where(L == P.race, jnp.clip(g, 0, MOST - 1), 0), G - g[:, None]
+def step(w, z, key, T, top):
+    s, p, L, B, D = z; a, b = jax.random.split(key); m, cut = C.choices(s, P.places, P.rounds); v, out, won = chances(w, s, m, p[:, None] + D); j = (L % KINDS)[:, None]; i = jnp.argmax(jnp.take_along_axis(v, j[:, None], 2)[..., 0], 1)[:, None]
+    best = v.max(1); v, out, won = (pick(x, i)[:, 0] for x in (v, out, won)); won = won & ~out; m = jax.tree.map(lambda x: pick(x, i)[:, 0], m); k = jax.tree.map(lambda x: x[:, 0], C.known(s, jax.tree.map(lambda x: x[:, None], m))); n = C.reveal(a, k); q = p - 1; f = deal(b, p.shape[0], T, top)
+    mine = lambda x: jnp.take_along_axis(x, j, 1)[:, 0]; lost, mywon = mine(out), mine(won); end = lost | mywon; g = jax.tree.map(lambda x, y: jnp.where(end.reshape((-1,) + (1,) * (x.ndim - 1)), x, y), f, (n, q, L, B, D))
+    return g, dict(k=k, b=q[:, None] + D, worth=jax.nn.sigmoid(best), v=jax.nn.sigmoid(v), same=v >= best - 1e-4, won=won, out=out, end=end, mywon=mywon, dead=m['dead'], dig=m['dig'], L=L, B=B, cut=cut, tops=(k['board'] != 0).sum(-1))
+def aims(t):
+    """What the chance after lock i should have been, for every target: what the next decision looked like, and as far as the lock played was the best one for this target, what came after it."""
+    def back(z, x): worth, v, same, won, out, end = x; real = jnp.where(won, 1.0, jnp.where(out, 0.0, jnp.where(end[:, None], v, z))); return (1 - P.lam) * worth + P.lam * jnp.where(same, real, worth), z
+    return lax.scan(back, t['v'][-1], tuple(t[x] for x in ('worth', 'v', 'same', 'won', 'out', 'end')), reverse=True)[1]
+def loss(w, k, b, aim, on): v = chance(w, k, b).astype(jnp.float32); return ((jax.nn.softplus(v) - aim * v) * on).sum() / jnp.maximum(on.sum(), 1)
+@functools.partial(jax.jit, donate_argnums=(0, 1))
+def turn(w, o, z, T, top, tally, n, key, rate):
+    a, b, c = jax.random.split(key, 3); z, t = lax.scan(lambda z, k: step(w, z, k, T, top), z, jax.random.split(a, P.steps)); aim = aims(t); end = t['end']
+    flat = jax.tree.map(lambda x: x[:-1].reshape((-1,) + x.shape[2:]), dict(k=t['k'], b=t['b'])); y = aim[:-1].reshape(-1, KINDS); on = (~end[:-1].reshape(-1)[:, None] & (flat['k']['left'][:, None] <= flat['b'])).astype(jnp.float32); m = y.shape[0] // P.batch
+    if P.mirror: h = jax.random.bernoulli(c, 0.5, (y.shape[0],)); flat['k'] = jax.tree.map(lambda x, f: jnp.where(h.reshape((-1,) + (1,) * (x.ndim - 1)), f, x), flat['k'], {x: v.astype(flat['k'][x].dtype) for x, v in M.flip(flat['k']).items()} | {x: flat['k'][x] for x in flat['k'] if x not in M.flip(flat['k'])})
+    def learn(z, i):
+        w, o, n = z; k = jax.tree.map(lambda x: x[i], flat); l, d = jax.value_and_grad(loss)(w, k['k'], k['b'], y[i], on[i]); n = n + 1
+        o = jax.tree.map(lambda o, d: (0.9 * o[0] + 0.1 * d, 0.999 * o[1] + 0.001 * d * d), o, d, is_leaf=lambda x: isinstance(x, tuple))
+        w = jax.tree.map(lambda w, o: w - rate * (o[0] / (1 - 0.9 ** n)) / (jnp.sqrt(o[1] / (1 - 0.999 ** n)) + 1e-8), w, o, is_leaf=lambda x: isinstance(x, tuple)); return (w, o, n), l
+    at = jnp.concatenate([jax.random.permutation(k, y.shape[0])[:m * P.batch].reshape(m, P.batch) for k in jax.random.split(b, P.passes)]); (w, o, n), l = lax.scan(learn, (w, o, n), at)
+    add = lambda x: jnp.zeros((P.race + 1) * KINDS).at[t['L'].reshape(-1)].add(x.reshape(-1).astype(jnp.float32)).reshape(P.race + 1, KINDS); games, wins = add(end), add(t['mywon']); r = jnp.arange(P.race + 1)[:, None]
+    most = r * P.slack + 10; T = jnp.clip(T * jnp.exp(0.01 * (SHARE * games - wins)), r, most); tally = tally + jnp.stack([games[top].sum(), wins[top].sum()]); full = tally[0] >= 100; up = full & (tally[1] >= 0.9 * SHARE.mean() * tally[0]) & (top < P.race); tally = jnp.where(full, 0, tally)
+    T = jnp.where(up & (r == top + 1), jnp.minimum(most, T[top] * (top + 1) / top + 3), T); seen = lambda x: jnp.zeros(MOST).at[t['B'].reshape(-1)].add(x.reshape(-1).astype(jnp.float32)).at[0].set(0)
+    return w, o, z, T, top + up, tally, n, dict(full=seen(end), fwon=seen(t['mywon']), loss=l.mean(), games=games, wins=wins, dead=t['dead'].mean(), dug=t['dig'].mean(), cut=t['cut'].mean(), high=t['tops'].mean(), same=(t['same'] * (t['b'] >= t['k']['left'][..., None])).sum() / (t['b'] >= t['k']['left'][..., None]).sum())
+def main():
+    key = jax.random.key(int(P.seed)); w = start(key); o = {k: (jnp.zeros_like(v), jnp.zeros_like(v)) for k, v in w.items()}; T = jnp.repeat((jnp.arange(P.race + 1) * P.slack + 10)[:, None], KINDS, 1); top = jnp.int32(1); tally = jnp.zeros(2); n, done, i, spent = 0, 0, 0, 0.0; full = np.zeros((2, MOST))
+    if os.path.exists(OUT + '.npz'):
+        f = np.load(OUT + '.npz'); rest = json.loads(str(f['rest'])); w, p, q = ({k[2:]: jnp.asarray(f[k]) for k in f if k.startswith(x)} for x in ('w.', 'm.', 'q.')); o = {k: (p[k], q[k]) for k in w}; T = jnp.array(rest['T']); top = jnp.int32(rest['top']); n, done, i, spent = (rest[x] for x in ('n', 'done', 'i', 'spent')); full = np.array(rest['full'])
+    z = deal(jax.random.fold_in(key, 7 + i), P.games, T, top); n = jnp.float32(n); log = open(OUT + '.log', 'a'); t0 = lap = saved = time.time(); sums = []; print(json.dumps(M.S), jax.devices(), file=log, flush=True)
+    pack = lambda: dict(full=full.tolist(), top=int(top), T=np.asarray(T).tolist(), n=float(n), done=done, i=i, spent=spent + time.time() - t0, S=M.S, g=0.5)
+    while done < P.locks and time.time() - t0 < 60 * P.minutes:
+        rate = P.low + (P.lr - P.low) * 0.5 * (1 + np.cos(np.pi * min(1, done / P.locks))); w, o, z, T, top, tally, n, r = turn(w, o, z, T, top, tally, n, jax.random.fold_in(key, 1000 + i), jnp.float32(rate)); i += 1; done += P.games * P.steps; sums.append(r)
+        if i % P.every == 0:
+            m = {k: np.mean([np.asarray(x[k]) for x in sums], 0) for k in r}; now = np.stack([m['full'], m['fwon']]) * len(sums); full = full + now; few = lambda h, q: int(np.searchsorted(np.cumsum(h), q * h.sum())) if h.sum() else 0; sums = []; t = np.asarray(T); G, W = m['games'], m['wins']; part = lambda a, b: f"{100 * W[a:b].sum() / max(G[a:b].sum(), 1e-9):.0f}%"
+            line = f"{done / 1e6:.2f}M locks, {spent + time.time() - t0:.0f} s, {P.games * P.steps * P.every / (time.time() - lap) / 1e3:.1f}k a second, up to {int(top)} rows, pieces beaten in 3 games of 10 for 1 5 20 50 100 rows {' '.join(f'{t[x, 12]:.1f}' if x <= int(top) else '-' for x in (1, 5, 20, 50, 100) if x <= P.race)}, for the longest {t[min(int(top), P.race), 12]:.1f} and the rarest {t[min(int(top), P.race), 0]:.1f}, whole races {int(now[0].sum())} fewest won with {few(now[1], 1e-9)} (ever {few(full[1], 1e-9)}), won of 1-5 {part(1, 6)} 6-30 {part(6, 31)} 31- {part(31, P.race + 1)}, per 100 rows {100 / max(m['dug'], 1e-3):.1f}, lost per 1000 locks {1000 * m['dead']:.2f}, loss {m['loss']:.4f}, height {m['high']:.2f}, left out {m['cut']:.4f}, best for the other targets too {m['same']:.3f}"
+            lap = time.time(); print(line, file=log, flush=True); print(line, flush=True)
+            if time.time() - saved > 120: M.save(OUT, w, o, None, pack()); saved = time.time()
+    M.save(OUT, w, o, None, pack())
+if __name__ == '__main__': main()

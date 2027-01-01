@@ -2,8 +2,8 @@
 Prints how many were done within x pieces, for every x told: the row that was told x should be the best one in the column x. Also, on the way: how often the same position gets another lock when the player is told 20 pieces less,
 how often it thinks its chances fall with one piece more (which cannot be), and for a network of learn.py (told nothing) the same columns."""
 import sys, time; T = [int(x) for a in sys.argv[3:] if a.startswith('tell=') for x in a[5:].split(',')]; K = int(([a[6:] for a in sys.argv[3:] if a.startswith('times=')] or ['1'])[0]); net = sys.argv[2]; sys.argv = ['x', sys.argv[1], *[a for a in sys.argv[3:] if not a.startswith(('tell=', 'times='))]]
-import numpy as np, jax, jax.numpy as jnp, win as W, learn as M, cheese as C
-P = M.P; w, r = M.net(net); told = 'clock' in w; key = jax.random.key(int(P.seed) + 99); R = jnp.arange(P.games)
+import numpy as np, jax, jax.numpy as jnp, win, curve, learn as M, cheese as C
+P = M.P; w, r = M.net(net); W = curve if 'ask1' in w else win; told = 'clock' in w or 'ask1' in w; key = jax.random.key(int(P.seed) + 99); R = jnp.arange(P.games)
 def lock(s, p, key):
     if not told: s, o = M.step(w, s, key, r['g'], 0.0 if P.pure else float(P.far), 0.0); return s, o['done'], o['dead'], jnp.zeros((3, P.games))
     m, _ = C.choices(s, P.places, P.rounds); pick = lambda v: jnp.argmax(v, 1)[:, None]; (v, out, won), (u, no, _) = W.chances(w, s, m, p), W.chances(w, s, m, p - 20); i, j = pick(v), pick(u)

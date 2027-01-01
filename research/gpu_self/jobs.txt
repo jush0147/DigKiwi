@@ -35,6 +35,11 @@ told-short-win told.py short-win tell=44,46,48,50,52,55,60,65,70 times=16 race=3
 told-short-mean told.py short-mean tell=44,46,48,50,52,55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
 told-short-rare told.py short-rare tell=44,46,48,50,52,55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
 # 21:08 UTC: average 1.23% within 60 pieces, rare 0.44%, its own past drawn evenly 0.31%. The same once more from another random beginning. The long one (self2) waits until winning is learned faster.
+# 21:20 UTC: winning only, but every lock teaches all 16 targets at once (curve.py). And the average without its two extras, mirrored and half hidden lessons, which win.py does not have.
+short-curve curve.py race=30 rare=1 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=1.5e8 seed=1
+told-short-curve told.py short-curve tell=44,46,48,50,52,55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
+short-plain race=30 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 near=0.1 far=0.005 mirror=0 hide=0 locks=1.5e8 seed=1
+told-short-plain told.py short-plain tell=44,46,48,50,52,55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
 short-rare-2 win.py race=30 rare=1 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=1.5e8 seed=2
 short-win-2 win.py race=30 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=1.5e8 seed=2
 short-mean-2 race=30 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 near=0.1 far=0.005 locks=1.5e8 seed=2
