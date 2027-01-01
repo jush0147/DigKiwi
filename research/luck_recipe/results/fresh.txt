@@ -1,0 +1,2 @@
+base        time 1.00  noise of one 0.213 | endless 0.507 [0.45, 0.57] | 16 futures 0.358 | time of 16 0.358 | time of 8 0.276
+endwide2    time 1.14  noise of one 0.201 | endless 0.532 [0.48, 0.59] | 16 futures 0.379 less base +0.021 [+0.015, +0.028] | time of 16 0.364 less base +0.007 [+0.001, +0.013] | time of 8 0.277 less base +0.001 [-0.004, +0.006]
