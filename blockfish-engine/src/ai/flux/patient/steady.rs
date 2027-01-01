@@ -211,7 +211,7 @@ impl Table {
         let race = Race::read(o).unwrap();
         let mut all = vec![];
         self.seat.eye.each(&Pos { cap: race.cap, hand: race.q[0], ..Default::default() }, race.q[1], race.holes[0], |x| all.push(x));
-        let most = looks.iter().map(|x| x.0).max().unwrap();
+        let most = looks.iter().map(|x| x.0).max().unwrap_or(0);
         list.iter().map(|t| {
             let x = *all.iter().find(|x| (x.cap, x.hand, x.dig) == *t).unwrap();
             futures.clone().map(|f| {

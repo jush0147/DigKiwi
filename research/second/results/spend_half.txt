@@ -1,0 +1,21 @@
+1944 boards with a choice, 80 walks; savings a board with a choice, in % of the locks a row costs
+  luck taken off: whole
+    [0.5520, -0.0052, 0.0099, 0.1479, -0.0044, 0.0082, 0.0147, 0.1965],
+    [0.7343, -0.0331, 0.0228, 0.7681, -0.0484, 0.0193, 0.0299, 0.3502],
+    [0.8349, -0.0732, 0.0295, 0.8395, -0.0797, 0.0263, 0.0378, 0.4271],
+quick  prices, whole luck off: saves +0.737% [+0.335, +1.165], trials 27.7 a board, other lock 17.3%
+  luck taken off: half
+    [0.5520, -0.0052, 0.0099, 0.1583, -0.0039, 0.0083, 0.0149, 0.1343],
+    [0.7343, -0.0331, 0.0228, 0.7664, -0.0471, 0.0196, 0.0300, 0.2460],
+    [0.8349, -0.0732, 0.0295, 0.8393, -0.0811, 0.0271, 0.0384, 0.3057],
+quick  prices, half  luck off: saves +0.985% [+0.556, +1.440], trials 28.4 a board, other lock 17.2%
+  luck taken off: none
+    [0.5520, -0.0052, 0.0099, 0.1686, -0.0033, 0.0085, 0.0149, 0.1766],
+    [0.7343, -0.0331, 0.0228, 0.7646, -0.0458, 0.0199, 0.0299, 0.3391],
+    [0.8349, -0.0732, 0.0295, 0.8391, -0.0826, 0.0279, 0.0386, 0.4316],
+quick  prices, none  luck off: saves +0.945% [+0.509, +1.402], trials 28.9 a board, other lock 16.9%
+quick  prices: half less whole +0.248% [+0.083, +0.431]
+trials prices, whole luck off: saves +0.308% [+0.028, +0.597], trials 20.1 a board, other lock 9.5%
+trials prices, half  luck off: saves +0.393% [+0.114, +0.677], trials 20.6 a board, other lock 9.4%
+trials prices, none  luck off: saves +0.331% [+0.056, +0.613], trials 21.2 a board, other lock 8.6%
+trials prices: half less whole +0.085% [+0.002, +0.177]
