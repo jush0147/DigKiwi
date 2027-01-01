@@ -1,5 +1,5 @@
 // OFFLINE. How long the parts of research/opus/all-in think on this computer. Simulated games only: no browser, no account, no network.
-// node time.mjs PLAY whole|end|luck [GAMES [THREADS]]    PLAY is digkiwi-play
+// node time.mjs PLAY now|whole|end|luck [GAMES [THREADS]]    PLAY is digkiwi-play
 import { execFileSync } from 'node:child_process'
 import { cpus } from 'node:os'
 
@@ -17,6 +17,8 @@ const show = (name, v) => {
   console.log(`  ${name.padEnd(30)} ${String(v.length).padStart(5)} locks  mean ${(v.reduce((a, b) => a + b, 0) / v.length).toFixed(1)} ms  half ${q(0.5)}  95% ${q(0.95)}  longest ${q(1)}  over 250 ms ${v.filter((x) => x > 250).length}`)
 }
 const parts = {
+  // The build that is installed today, which knows none of the new options. The same openings as `whole`.
+  now: [9801, [['Net, installed', []], ['Trial, installed', ['--trial-wide']]]],
   whole: [9801, [['Net, now', ['--even']], ['joined, clock 100 ms', all], ['joined, no clock', ['--even', '--fill', '--steady', '0']]]],
   end: [9821, [['end 1x', ['--even']], ['end 2x', ['--even', '--end-width', '2']], ['end 4x', ['--even', '--end-width', '4']]]],
   luck: [9841, [['Luck, now', ['--bound', '165', '--leave', '4:5', '--patience', '177:2500']], ['cheap trials, then Luck', ['--bound', '165', '--leave', '4:5', '--patience', '177:2500', '--steady', '100']]]],
