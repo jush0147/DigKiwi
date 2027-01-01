@@ -1,272 +1,1346 @@
 [
  {
-  "name": "strong-room-0",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==0' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-0",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 815011694002512787 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-1",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==1' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-0",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 815011694002512787 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-2",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==2' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-1",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 521298333714307735 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-3",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==3' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-1",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 521298333714307735 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-4",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==4' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-2",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 698394103275000513 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-5",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==5' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-2",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 698394103275000513 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-6",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==6' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-3",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 542540663356364603 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-7",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==7' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-3",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 542540663356364603 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-8",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==8' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-4",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1026670675418364433 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-9",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==9' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-4",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1026670675418364433 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-10",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==10' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-5",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 246235082641629627 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-11",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==11' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-5",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 246235082641629627 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-12",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==12' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-6",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 460564015034945050 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-13",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==13' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-6",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 460564015034945050 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-14",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==14' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-7",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1029242816177074839 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-15",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==15' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-7",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1029242816177074839 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-16",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==16' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-8",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 994091465833272167 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-17",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==17' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-8",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 994091465833272167 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-18",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==18' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-9",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1015854318399718491 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-19",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==19' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-9",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1015854318399718491 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-20",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==20' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-10",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 488960688454999176 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-21",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==21' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-10",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 488960688454999176 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-22",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==22' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-11",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 709887305139093206 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-23",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==23' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-11",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 709887305139093206 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-24",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==24' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-12",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 409312384230715316 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-25",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==25' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-12",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 409312384230715316 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-26",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==26' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-13",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 673289882792669296 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-27",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==27' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-13",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 673289882792669296 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-28",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==28' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-14",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 423467401075087461 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-29",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==29' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-14",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 423467401075087461 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-30",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==30' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-15",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 693888872313201881 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-31",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==31' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-15",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 693888872313201881 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-32",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==32' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-16",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 437318752064538949 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-33",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==33' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-16",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 437318752064538949 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-34",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==34' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-17",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 153343165158906285 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-35",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==35' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-17",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 153343165158906285 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-36",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==36' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-18",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1044968860520432076 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-37",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==37' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-18",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1044968860520432076 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-38",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==38' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-19",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 292389098365484863 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-39",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==39' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-19",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 292389098365484863 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-40",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==40' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-20",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 454664133190333650 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-41",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==41' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-20",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 454664133190333650 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-42",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==42' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-21",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 196868887814950505 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-43",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==43' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-both-21",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 196868887814950505 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  },
  {
-  "name": "strong-room-44",
-  "commit": "3c4744695d6f5f3e7826f598882a729e61a18854",
-  "build": "cargo build --locked --release -p blockfish --features convert-study --example second_level",
-  "run": "zcat research/second/boards-all.tsv.gz | awk 'NR%45==44' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > \"$OUT/second.tsv\""
+  "name": "luck-steady-end-luck-22",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 882223433393240409 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-22",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 882223433393240409 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-23",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 295631625119222972 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-23",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 295631625119222972 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-24",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 70790385852206294 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-24",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 70790385852206294 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-25",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 514623550448262532 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-25",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 514623550448262532 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-26",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 321302804633746382 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-26",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 321302804633746382 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-27",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 111745052845473507 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-27",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 111745052845473507 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-28",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1109161091601686007 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-28",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1109161091601686007 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-29",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 809370404454283056 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-29",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 809370404454283056 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-30",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 332107771539502096 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-30",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 332107771539502096 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-31",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 142072184198119592 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-31",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 142072184198119592 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-32",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1121663728858126807 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-32",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1121663728858126807 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-33",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 990082272239426697 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-33",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 990082272239426697 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-34",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 920135037631808756 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-34",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 920135037631808756 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-35",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 373273000442555917 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-35",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 373273000442555917 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-36",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 186959754121489918 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-36",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 186959754121489918 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-37",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1032161819981806118 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-37",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1032161819981806118 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-38",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 514721019526071095 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-38",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 514721019526071095 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-39",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 168929748001898739 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-39",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 168929748001898739 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-40",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1129199979485875664 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-40",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1129199979485875664 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-41",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 305794329522529059 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-41",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 305794329522529059 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-42",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 706827670958949551 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-42",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 706827670958949551 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-43",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 529444887591150020 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-43",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 529444887591150020 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-44",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1061681601157728738 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-44",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1061681601157728738 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-45",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 352241114927100439 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-45",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 352241114927100439 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-46",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 448456508239716404 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-46",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 448456508239716404 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-47",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 642337088702936391 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-47",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 642337088702936391 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-48",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 811229236289979920 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-48",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 811229236289979920 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-49",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 708277217841966007 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-49",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 708277217841966007 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-50",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 469843083739332664 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-50",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 469843083739332664 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-51",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 926767771475022612 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-51",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 926767771475022612 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-52",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1111419575115242803 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-52",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1111419575115242803 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-53",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 302101754334997052 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-53",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 302101754334997052 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-54",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 903949260599830841 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-54",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 903949260599830841 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-55",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 10622267815983358 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-55",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 10622267815983358 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-56",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 311216828617952194 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-56",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 311216828617952194 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-57",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 639657454206741079 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-57",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 639657454206741079 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-58",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 996925034707235389 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-58",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 996925034707235389 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-59",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 940535419529531530 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-59",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 940535419529531530 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-60",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 682596940556670700 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-60",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 682596940556670700 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-61",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1061562569967528635 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-61",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1061562569967528635 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-62",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1020895567157343309 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-62",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1020895567157343309 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-63",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 954475375293940027 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-63",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 954475375293940027 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-64",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 430398684563854659 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-64",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 430398684563854659 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-65",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 467458595482879056 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-65",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 467458595482879056 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-66",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 766048672425958026 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-66",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 766048672425958026 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-67",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 670744108056880448 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-67",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 670744108056880448 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-68",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 416912811396294042 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-68",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 416912811396294042 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-69",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 176574022108053267 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-69",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 176574022108053267 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-70",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 81895943400138317 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-70",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 81895943400138317 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-71",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 131990636616460328 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-71",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 131990636616460328 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-72",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 189620026150997761 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-72",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 189620026150997761 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-73",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1052419219650051881 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-73",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1052419219650051881 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-74",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 25232125482235811 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-74",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 25232125482235811 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-75",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 513025132556064274 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-75",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 513025132556064274 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-76",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 326408709837493278 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-76",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 326408709837493278 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-77",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 245259595091931438 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-77",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 245259595091931438 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-78",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1084385118657498257 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-78",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1084385118657498257 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-79",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 120583727304378591 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-79",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 120583727304378591 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-80",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1138113747632280571 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-80",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1138113747632280571 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-81",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 511545148235600668 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-81",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 511545148235600668 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-82",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 161738225541445775 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-82",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 161738225541445775 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-83",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 371044913538708663 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-83",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 371044913538708663 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-84",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 36436791716707589 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-84",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 36436791716707589 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-85",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 71748588639379740 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-85",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 71748588639379740 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-86",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 980165125840710108 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-86",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 980165125840710108 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-87",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 21187945848249276 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-87",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 21187945848249276 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-88",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 474352513662885492 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-88",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 474352513662885492 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-89",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 756292352659742104 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-89",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 756292352659742104 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-90",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 40267209411526177 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-90",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 40267209411526177 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-91",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 222585263611609927 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-91",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 222585263611609927 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-92",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1085222261750561929 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-92",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 1085222261750561929 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-93",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 896151589083857951 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-93",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 896151589083857951 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-94",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 794577584044673596 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-94",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 794577584044673596 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-95",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 718670960526569308 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-95",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 718670960526569308 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-96",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 870675173549330403 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-96",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 870675173549330403 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-97",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 19084250628863357 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-97",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 19084250628863357 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-98",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 407197377434140992 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-98",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 407197377434140992 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-99",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 596946357425739139 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-99",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 596946357425739139 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-100",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 835742693105806225 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-100",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 835742693105806225 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-101",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 738955343238479114 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-101",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 738955343238479114 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-102",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 407054562744372386 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-102",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 407054562744372386 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-103",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 548699619727615867 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-103",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 548699619727615867 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-104",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 410707739068769041 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-104",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 410707739068769041 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-105",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 365655946171185375 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-105",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 365655946171185375 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-106",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 771244894688758228 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-106",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 771244894688758228 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-107",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 602265823880391261 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-107",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 602265823880391261 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-108",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 896051372036436889 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-108",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 896051372036436889 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-109",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 871688909295952205 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-109",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 871688909295952205 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-110",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 556426671353258832 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-110",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 556426671353258832 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-luck-111",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 744121032935351644 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 luck > \"$OUT/tail.csv\""
+ },
+ {
+  "name": "luck-steady-end-both-111",
+  "commit": "3a6cadc73ab1cdcf204d7dd4f8f167a45a406fe8",
+  "build": "cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole",
+  "run": "echo 744121032935351644 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:36 4 both > \"$OUT/tail.csv\""
  }
 ]
