@@ -1,0 +1,2 @@
+3.28M locks, 71 s, 46.2k a second, per 100 rows 433.2, lost per 1000 locks 31.23, races done 0.1%, a new race is worth 0.00, loss 0.1715, spread 1.144, height 5.75, left out 0.1178
+6.55M locks, 116 s, 73.3k a second, per 100 rows 369.6, lost per 1000 locks 4.83, races done 13.2%, a new race is worth 0.00, loss 0.2271, spread 1.175, height 3.82, left out 0.0236
