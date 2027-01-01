@@ -90,12 +90,13 @@ def holes_after(key, holes, seen, want):
     ks = jax.random.split(key, 9); out = [jnp.where((seen > 0) | (want < 1), holes[:, 0], (jax.random.randint(ks[0], seen.shape, 0, 18) + 1) // 2)]
     for i in range(1, 9): out.append(jnp.where((i >= seen) & (i < want), hole_after(ks[i], jnp.clip(out[-1], 0, 9)), holes[:, i]))
     return jnp.stack(out, 1)
-def fresh(key, n):
-    """A new endless race: nine rows of garbage, a piece in Hold, Current and Next-5. (The very first Hold of a game is taken as done.)"""
+ENDLESS = 9999
+def fresh(key, n, race=ENDLESS):
+    """A new race of so many rows (endless if not given): at most nine rows of garbage on the screen, a piece in Hold, Current and Next-5. (The very first Hold of a game is taken as done.)"""
     k = jax.random.split(key, 9); bag = jnp.zeros(n, jnp.int32); q = []
     for i in range(7): p, bag = draw(k[i], bag); q.append(p)
-    holes = holes_after(k[8], jnp.zeros((n, 9), jnp.int32), jnp.zeros(n, jnp.int32), jnp.full(n, 9)); board = jnp.zeros((n, R), jnp.int32).at[:, 0].set(FULL ^ (1 << holes[:, 0]))
-    return dict(board=board, holes=holes, rows=jnp.full(n, 9), hand=q[0], queue=jnp.stack(q[1:], 1), bag=bag)
+    left = jnp.broadcast_to(race, (n,)); rows = jnp.minimum(left, 9); holes = holes_after(k[8], jnp.zeros((n, 9), jnp.int32), jnp.zeros(n, jnp.int32), rows); holes = jnp.where(jnp.arange(9) < rows[:, None], holes, 10); board = jnp.zeros((n, R), jnp.int32).at[:, 0].set(FULL ^ (1 << holes[:, 0]))
+    return dict(board=board, holes=holes, rows=rows, left=left, hand=q[0], queue=jnp.stack(q[1:], 1), bag=bag)
 LOW = H + 1                                                                   # places are looked for up to this row
 def choices(s, K, rounds=3):
     """Every legal lock of every game, at most K (the lowest ones): boards after it, whether it digs, rows cleared, whether Hold was pressed, which are real, and how many were left out."""
@@ -107,15 +108,15 @@ def choices(s, K, rounds=3):
     b, lines, dig = lock(s['board'][:, None], jnp.where(w == 1, s['hand'][:, None], s['queue'][:, :1]), r, y, x)
     none = ~real[:, :1]                                                       # nothing below the limit: lost, whatever it does
     return dict(board=b.at[..., 0].set(0), dig=dig.astype(jnp.int32), lines=lines, swap=w, real=real.at[:, 0].set(True), dead=(b[..., H + 1:] != 0).any(-1) | none), jnp.maximum(c[:, -1] - K, 0)
-def refill(rows, lines, dig):                                                 # rows on the screen once the garbage has come up
-    left = rows - dig; return jnp.where(lines == 0, 9, jnp.where((dig == 1) & (left < 3), left + 1, left))
+def refill(rows, lines, dig, goal):                                           # rows on the screen once the garbage has come up; goal: rows still to be dug after this lock
+    left = rows - dig; return jnp.minimum(goal, jnp.where(lines == 0, 9, jnp.where((dig == 1) & (left < 3), left + 1, left)))
 def known(s, a):
     """What is public right after a lock, before the next piece and new garbage show: a has [N, ..] locks."""
     d = a['dig']; e = (slice(None),) + (None,) * (d.ndim - 1); left = s['rows'][e] - d
     i = jnp.arange(9) + d[..., None]; h = jnp.take_along_axis(jnp.broadcast_to(s['holes'][e], d.shape + (9,)), jnp.minimum(i, 8), -1)
-    return dict(board=a['board'], holes=jnp.where(jnp.arange(9) < left[..., None], h, 10), rows=refill(s['rows'][e], a['lines'], d),
+    return dict(board=a['board'], holes=jnp.where(jnp.arange(9) < left[..., None], h, 10), rows=refill(s['rows'][e], a['lines'], d, s['left'][e] - d), left=s['left'][e] - d,
                 hand=jnp.where(a['swap'] == 1, s['queue'][:, 0][e], s['hand'][e]), queue=jnp.broadcast_to(s['queue'][:, 1:][e], d.shape + (5,)), bag=jnp.broadcast_to(s['bag'][e], d.shape))
 def reveal(key, k):
     """The next piece and the new garbage rows come."""
     a, b = jax.random.split(key); seen = (k['holes'] < 10).sum(-1); p, bag = draw(a, k['bag']); holes = holes_after(b, jnp.where(k['holes'] < 10, k['holes'], 0), seen, k['rows'])
-    return dict(board=k['board'].at[:, 0].set(FULL ^ (1 << holes[:, 0])), holes=holes, rows=k['rows'], hand=k['hand'], queue=jnp.concatenate([k['queue'], p[:, None]], 1), bag=bag)
+    return dict(board=k['board'].at[:, 0].set(FULL ^ (1 << holes[:, 0])), holes=holes, rows=k['rows'], left=k['left'], hand=k['hand'], queue=jnp.concatenate([k['queue'], p[:, None]], 1), bag=bag)
