@@ -4,5 +4,12 @@ speed2 games=8192 steps=16 wide=512 mid=256 batch=8192 every=10 locks=1e9 minute
 # 16:33 UTC: speed1 gives 300k locks a second. Short trials of the settings first (200 million locks), then the long ones with several seeds.
 try1 games=4096 steps=16 wide=512 mid=256 batch=2048 every=20 locks=2e8
 try2 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=20 locks=2e8 minutes=40
-# So that the card is not idle if nobody looks. Will be changed once the short trials are read.
-free1 games=4096 steps=16 wide=512 mid=256 batch=2048 every=100 locks=3e9 seed=1
+# 17:05 UTC: the same network with and without thinking the known pieces through. Nothing is learned here.
+play-0 play.py try1 games=4096 steps=16 beam=0 turns=100
+play-4x3 play.py try1 games=2048 steps=16 beam=4 depth=3 turns=40
+play-8x6 play.py try1 games=1024 steps=16 beam=8 depth=6 turns=30
+# Second stage: learn without thinking but with lessons that hide the last pieces (half of them), then go on from that network and think before each lock. Then other random beginnings.
+free1 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=50 locks=4e8 seed=1
+think1 origin=free1 games=2048 steps=16 wide=512 mid=256 batch=1024 passes=2 every=20 near=0.02 lr=3e-4 low=3e-5 beam=4 depth=3 locks=1e8 seed=1
+free2 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=50 locks=4e8 seed=2
+free3 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=50 locks=4e8 seed=3
