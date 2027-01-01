@@ -204,6 +204,59 @@ impl Table {
         self.seat.boss = trials.then(|| Box::new(Steady::new(player, Spend::CHEAP).unwrap()))
     }
     /// For every lock and future, what `Seat::play` says with the luck off.
+    /// The same locks in the same futures, but played by a small search that sees the whole future: for each of `looks` (locks after the
+    /// first one, boards kept), the best cost it finds. Offline only. Its mean over many futures is known well and cheaply, so that what
+    /// it says of one future can be taken off a trial in that future without a bias (study `second`, part three).
+    pub fn foresight(&mut self, o: &Observation, list: &[(u64, u8, bool)], futures: std::ops::Range<u64>, salt: u64, looks: &[(usize, usize)]) -> Vec<Vec<Vec<f32>>> {
+        let race = Race::read(o).unwrap();
+        let mut all = vec![];
+        self.seat.eye.each(&Pos { cap: race.cap, hand: race.q[0], ..Default::default() }, race.q[1], race.holes[0], |x| all.push(x));
+        let most = looks.iter().map(|x| x.0).max().unwrap();
+        list.iter().map(|t| {
+            let x = *all.iter().find(|x| (x.cap, x.hand, x.dig) == *t).unwrap();
+            futures.clone().map(|f| {
+                let s = !(salt ^ f).wrapping_mul(0x9fb21c651e98df25);
+                let mut sim = Race { dice: s, hole_dice: !s, ..race.clone() };
+                // The whole queue and garbage of this future, then the first lock.
+                let mut q = sim.q.clone();
+                while q.len() < most + 2 {
+                    sim.q.remove(0);
+                    sim.draw();
+                    q.push(*sim.q.last().unwrap())
+                }
+                sim.garbage(race.holes.len() + 9);
+                let holes = sim.holes[x.dig as usize..].to_vec();
+                q[1] = x.hand;
+                looks.iter().map(|&(locks, width)| {
+                    self.seat.eye.beam(x.cap, &q[1..locks + 2], 127, &holes, PACE, width, Some(1));
+                    self.seat.eye.ends.iter().map(|e| e.0.cost).fold(LOST, f32::min) - x.dig as u8 as f32
+                }).collect()
+            }).collect()
+        }).collect()
+    }
+    /// `costs` with the luck of the reveals taken off, and left in.
+    pub fn both(&mut self, o: &Observation, list: &[(u64, u8, bool)], futures: std::ops::Range<u64>, salt: u64) -> Vec<Vec<[f64; 2]>> {
+        let race = Race::read(o).unwrap();
+        let mut all = vec![];
+        self.seat.eye.each(&Pos { cap: race.cap, hand: race.q[0], ..Default::default() }, race.q[1], race.holes[0], |x| all.push(x));
+        let memo = Memo::default();
+        list.iter().map(|t| {
+            let x = *all.iter().find(|x| (x.cap, x.hand, x.dig) == *t).unwrap();
+            futures.clone().map(|f| self.seat.play(&race, &x, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25), &memo)).collect()
+        }).collect()
+    }
+    /// What `costs` deals: the eight pieces after the preview and the six holes below the garbage in view.
+    pub fn deals(&self, o: &Observation, futures: std::ops::Range<u64>, salt: u64) -> Vec<([u8; 8], Vec<u16>)> {
+        let race = Race::read(o).unwrap();
+        futures.map(|f| {
+            let s = !(salt ^ f).wrapping_mul(0x9fb21c651e98df25);
+            let mut sim = Race { dice: s, hole_dice: !s, ..race.clone() };
+            let seen = sim.holes.len();
+            let pieces = std::array::from_fn(|_| { sim.q.remove(0); sim.draw(); *sim.q.last().unwrap() });
+            sim.garbage(seen + 6);
+            (pieces, sim.holes[seen..].iter().map(|x| x.trailing_zeros() as u16).collect())
+        }).collect()
+    }
     pub fn costs(&mut self, o: &Observation, list: &[(u64, u8, bool)], futures: std::ops::Range<u64>, salt: u64) -> Vec<Vec<f64>> {
         let race = Race::read(o).unwrap();
         let mut all = vec![];
