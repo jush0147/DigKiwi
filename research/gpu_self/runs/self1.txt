@@ -1,0 +1,1 @@
+6.55M locks, 110 s, 59.6k a second, up to 17 rows, pieces given by the middle one for 1 5 20 50 100 rows 1.0 10.2 - - -, by the best for the longest 58.5, won of 1-5 77% 6-30 53% 31- 0%, per 100 rows 326.8, lost per 1000 locks 6.91, loss 0.3074, height 6.13, left out 0.0001
