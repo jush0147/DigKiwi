@@ -1,0 +1,32 @@
+{
+  "fixed": {
+    "total": {
+      "base": 5622,
+      "low": 5848,
+      "high": 6051,
+      "any": 6114,
+      "full": 6301
+    },
+    "counts": {
+      "base_low": 14,
+      "low_high": 10,
+      "high_any": 10,
+      "any_full": 16
+    }
+  },
+  "window": {
+    "total": {
+      "base": 2846,
+      "low": 2862,
+      "high": 2934,
+      "any": 2949,
+      "full": 2983
+    },
+    "counts": {
+      "base_low": 4,
+      "low_high": 4,
+      "high_any": 7,
+      "any_full": 9
+    }
+  }
+}
