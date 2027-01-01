@@ -27,6 +27,8 @@ pub struct Options {
     /// The same for every unseen piece instead of the first.
     pub steady_each: bool,
     pub steady_half: bool,
+    /// No such trials before so many locks (Neon, #434).
+    pub steady_after: u16,
     /// Leave games unlikely to make the bound's target, given locks a second and the least seconds from one start to the next.
     pub leave: Option<(f64, f64)>,
     pub bound: Option<Bound>,
@@ -53,6 +55,7 @@ impl Default for Options {
             steady_even: false,
             steady_each: false,
             steady_half: false,
+            steady_after: 0,
             leave: None,
             bound: None,
             seed: None,
@@ -90,7 +93,7 @@ pub fn engine(opt: &Options) -> std::io::Result<Engine> {
     #[cfg(feature = "convert-study")]
     if let Some(ms) = opt.steady {
         use blockfish::decision::SteadySpread;
-        engine.steady(blockfish::decision::SteadySpend { ms, threads: opt.threads, even: opt.steady_even || opt.steady_each, spread: if opt.steady_each { SteadySpread::Each } else if opt.steady_even { SteadySpread::First } else { SteadySpread::No }, half: opt.steady_half, ..blockfish::decision::SteadySpend::CHEAP })
+        engine.steady(blockfish::decision::SteadySpend { ms, threads: opt.threads, even: opt.steady_even || opt.steady_each, spread: if opt.steady_each { SteadySpread::Each } else if opt.steady_even { SteadySpread::First } else { SteadySpread::No }, half: opt.steady_half, after: opt.steady_after, ..blockfish::decision::SteadySpend::CHEAP })
     }
     #[cfg(feature = "convert-study")]
     if let (Some((pps, every)), Some(bound)) = (opt.leave, opt.bound) {
@@ -140,6 +143,7 @@ impl Options {
                 "--steady-even" => opt.steady_even = true,
                 "--steady-each" => opt.steady_each = true,
                 "--steady-half" => opt.steady_half = true,
+                "--steady-after" => opt.steady_after = args.next().and_then(|x| x.parse().ok()).ok_or("steady-after takes locks")?,
                 "--leave" => {
                     opt.leave = args
                         .next()
@@ -192,7 +196,7 @@ impl Options {
                     } else {
                         ""
                     };
-                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--even] [--fill] [--end-width TIMES] [--leaf] [--trial | --trial-wide | --patience PIECES:MILLISECONDS] [--steady MILLISECONDS [--steady-even | --steady-each] [--steady-half]] [--leave PPS:SECONDS]", usage, extra);
+                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--even] [--fill] [--end-width TIMES] [--leaf] [--trial | --trial-wide | --patience PIECES:MILLISECONDS] [--steady MILLISECONDS [--steady-even | --steady-each] [--steady-half] [--steady-after LOCKS]] [--leave PPS:SECONDS]", usage, extra);
                     std::process::exit(0);
                 }
                 _ => return Err("unknown option, see --help"),
@@ -204,8 +208,8 @@ impl Options {
         if opt.steady.is_some() && !(cfg!(feature = "convert-study") && opt.leaf && opt.strategy == "wide_v2".parse()? && !opt.trial && !opt.trial_wide) {
             return Err("steady is for wide_v2 with --leaf and goes without trial");
         }
-        if opt.steady.is_none() && (opt.steady_even || opt.steady_each || opt.steady_half) {
-            return Err("steady-even, steady-each and steady-half go with steady");
+        if opt.steady.is_none() && (opt.steady_even || opt.steady_each || opt.steady_half || opt.steady_after > 0) {
+            return Err("steady-even, steady-each, steady-half and steady-after go with steady");
         }
         if opt.fill && (opt.strategy != "wide_v2".parse()? || opt.trial || opt.trial_wide || opt.patience.is_some()) {
             return Err("fill is for wide_v2 and goes without trial and patience");

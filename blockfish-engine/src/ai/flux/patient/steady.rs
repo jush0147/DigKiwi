@@ -41,6 +41,8 @@ pub struct Spend {
     pub cheap: bool,
     /// The follower spreads its own four futures evenly (Neon, #433).
     pub even: bool,
+    /// Locks made before the first trials (Neon's `min_locked`, #434).
+    pub after: u16,
     /// How the futures of the trials are spread.
     pub spread: Spread,
     /// Take half of the luck of the reveals off a cheap trial instead of all of it: 1.4 times less variance (part three of research/second/PLAN.md, #417).
@@ -48,7 +50,7 @@ pub struct Spend {
 }
 impl Spend {
     /// The player of the whole games of #411, without a clock.
-    pub const CHEAP: Spend = Spend { most: 48, step: 4, cap: 80, least: 0.000001, ms: 0, threads: 1, until: 18, from: 100, cheap: true, even: false, spread: Spread::No, half: false };
+    pub const CHEAP: Spend = Spend { most: 48, step: 4, cap: 80, least: 0.000001, ms: 0, threads: 1, until: 18, from: 100, cheap: true, even: false, after: 0, spread: Spread::No, half: false };
 }
 pub struct Steady {
     x: Spend,
@@ -70,7 +72,7 @@ impl Steady {
     /// A better first lock than the player's own, whose `ranked` locks these are.
     pub(crate) fn other(&mut self, o: &Observation, ranked: &[(Move, f64)]) -> Option<Move> {
         let start = Instant::now();
-        if o.remaining < self.x.until || o.remaining > self.x.from {
+        if o.remaining < self.x.until || o.remaining > self.x.from || o.locked < self.x.after {
             return None;
         }
         let race = Race::read(o)?;
