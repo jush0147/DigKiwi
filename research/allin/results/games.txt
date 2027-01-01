@@ -1,0 +1,10 @@
+8306 pairs in 28 files; V2 Wide 48 Net 183.186, joined 182.603
+MAIN joined less V2 Wide 48 Net -0.584 [-0.711, -0.456], standard error 0.065
+at 165 or fewer: 0 -> 1, +0.01 points [-0.01, +0.04]
+at 168 or fewer: 7 -> 11, +0.05 points [-0.05, +0.14]
+at 170 or fewer: 39 -> 43, +0.05 points [-0.15, +0.25]
+at 172 or fewer: 102 -> 120, +0.22 points [-0.11, +0.55]
+at 175 or fewer: 465 -> 563, +1.18 points [+0.49, +1.86]
+at 178 or fewer: 1411 -> 1629, +2.62 points [+1.54, +3.71]
+half 1 -0.533 +- 0.091
+half 2 -0.635 +- 0.092

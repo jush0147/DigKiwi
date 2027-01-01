@@ -47,3 +47,15 @@ Offline games, six threads, the Windows build of run 53069335062 (the engine of 
 Everything measured in the cloud had no clock. The user does not insist on exactly 4 a second. For whole games that settles it: no clock, as tested, and 4 times as wide at the end, at some 3.6 a second.
 
 **For records time counts as well.** A guess, not registered: the next lock comes 250 ms after the last, or when thinking and some 100 ms for the keys are over. 100 ms fits the one offline browser game of the Trial (3.89 a second against 3.94 of Net; the guess says 3.95 against 4.00). Then Luck makes 4.00 a second now, 3.90 with a clock of 40 ms, 3.83 with 60, 3.74 with 100, 3.52 without. A round live takes some 9 s, 2 of them to start (#330), so rounds get longer by 2%, 3%, 5% and 11%. Against the 1.12 times of the chance a game that leaves 1.01 times as many hits an hour without a clock, 1.06 with 100 ms if nothing of the gain is lost, and some 1.07 with 40 ms if four fifths of it stay (#411, half the trials). The interval of the 1.12 alone is +-0.04, so the clocks between 40 and 100 cannot be told apart here. Most rounds end at lock 12, so trials early in a game cost the most time.
+
+## Result (2027-01-01T05:44Z, `results/games.txt`)
+
+Run 53053719786, all 28 jobs collected ([`all-in-0..27`](https://github.com/jush0147/DigKiwi/tree/a56eab071651d145a59f6cdba5802d5a57b62afe/research/batch/results)). Five of them met their 170 minutes: 94 of the 8,400 seeds are missing, 74 never begun and 20 cut off while being played. 8,306 pairs, all kept.
+
+**The main reading passes: -0.584 [-0.711, -0.456] locks, 183.186 -> 182.603** (predicted -0.55). Halves -0.53 and -0.64, standard error 0.09 each. All below zero, and not all above -0.3: the parts do not get in each other's way.
+
+175 or fewer: 465 -> 563, 5.6% -> 6.8%, +1.18 points [+0.49, +1.86] (predicted 5.5% -> 6.3%). 170 or fewer: 39 -> 43, no difference seen. Spread of the games 4.83 -> 4.72.
+
+The cheap trials alone gave -0.400 as dealt, the three apart sum to -0.64 to -0.77. So the joined player has about what could be hoped for, but this test cannot say how much the two smaller parts add.
+
+Installed nowhere yet. What the console draft plays on top of this, 4 times as wide over the last twelve rows, has its own whole games (#416) and was not played together with the rest.
