@@ -93,6 +93,8 @@ struct Race {
     q: Vec<u8>,
     bag: u8,
     holes: Vec<u64>,
+    /// Pieces and holes that come before the dice are asked, the last one first.
+    told: (Vec<u8>, Vec<u64>),
 }
 fn roll(dice: &mut u64, n: u32) -> u32 {
     *dice = dice.wrapping_add(0x9e3779b97f4a7c15);
@@ -129,6 +131,7 @@ impl Race {
             q: [o.hold.unwrap(), o.current].iter().chain(&o.next).map(|&c| id(c)).collect(),
             bag: o.bag_mask().ok()?,
             holes: (0..g).map(|d| ROW & !(o.rows[g - 1 - d] as u64)).collect(),
+            told: Default::default(),
         })
     }
     /// The same public view the full engine gets, far from either end.
@@ -165,8 +168,13 @@ impl Race {
     fn draw(&mut self) {
         while self.q.len() < 7 {
             let mut p = self.bag;
-            for _ in 0..roll(&mut self.dice, self.bag.count_ones()) {
-                p &= p - 1
+            if let Some(x) = self.told.0.pop() {
+                p = self.bag & 1 << x;
+                assert!(p != 0)
+            } else {
+                for _ in 0..roll(&mut self.dice, self.bag.count_ones()) {
+                    p &= p - 1
+                }
             }
             self.q.push(p.trailing_zeros() as u8);
             self.bag ^= p & p.wrapping_neg();
@@ -177,7 +185,7 @@ impl Race {
     }
     fn garbage(&mut self, rows: usize) {
         while self.holes.len() < rows {
-            let x = 1 << ((roll(&mut self.hole_dice, 18) + 1) / 2);
+            let x = self.told.1.pop().unwrap_or_else(|| 1 << ((roll(&mut self.hole_dice, 18) + 1) / 2));
             if self.holes.last() != Some(&x) {
                 self.holes.push(x)
             }
@@ -438,6 +446,7 @@ impl Eye {
         let mut won = (mean - each[last as usize]) as f64;
         if race.holes.len() > known {
             let mut other = race.clone();
+            other.told = Default::default();
             other.holes.truncate(known);
             other.hole_dice = (roll(dice, 1 << 31) as u64) << 32 | roll(dice, 1 << 31) as u64;
             other.garbage(race.holes.len());
@@ -507,7 +516,14 @@ impl Seat {
     }
     /// Rows paid for the first lock `x` in the future `s`, with the luck of the reveals taken off and left in.
     fn play(&mut self, race: &Race, x: &Lock, s: u64, memo: &Memo) -> [f64; 2] {
+        self.play_told(race, x, s, memo, None)
+    }
+    /// The same in a future that starts as `told`.
+    fn play_told(&mut self, race: &Race, x: &Lock, s: u64, memo: &Memo, told: Option<&super::kite::Future>) -> [f64; 2] {
         let mut sim = Race { dice: s, hole_dice: !s, ..race.clone() };
+        if let Some(f) = told {
+            sim.told = (f.pieces.iter().rev().copied().collect(), f.holes.iter().rev().copied().collect())
+        }
         // The numbers that #285 dealt another opening with are passed over, so that it plays exactly like the player measured there.
         let mut dice = s ^ 0x5851f42d4c957f2d;
         let mut deal = Race { hole_dice: dice, holes: vec![], q: vec![], bag: 127, ..race.clone() };

@@ -48,6 +48,25 @@ pub struct Steady {
     seats: Vec<Seat>,
 }
 impl Steady {
+    /// For every one of these first locks: its word, and in every future of the last search of `player` what a trial pays (the luck off and left in) and how far
+    /// the search had the lock behind its best there. Study `shared_futures`.
+    pub(crate) fn shared(&mut self, player: &Pilot, o: &Observation, list: &[(u64, u8, bool)], salt: u64) -> Option<Vec<(f64, Vec<[f64; 3]>)>> {
+        let race = Race::read(o)?;
+        let seat = &mut self.seats[0];
+        let ranked: Vec<(Lock, f64)> = player.ranked().iter().map(|&(m, v)| (race.result(&seat.eye.geom, m), v)).collect();
+        let memo = Memo::default();
+        list.iter()
+            .map(|t| {
+                let r = ranked.iter().position(|x| (x.0.cap, x.0.hand, x.0.dig) == *t)?;
+                let trials = player.futures().iter().enumerate();
+                let trials = trials.map(|(f, x)| {
+                    let [off, seen] = seat.play_told(&race, &ranked[r].0, salt ^ (f as u64).wrapping_mul(0x9e3779b97f4a7c15), &memo, Some(x));
+                    [off, seen, x.behind[r] as f64]
+                });
+                Some((ranked[r].1 - ranked[0].1, trials.collect()))
+            })
+            .collect()
+    }
     pub(crate) fn new(player: &Pilot, x: Spend) -> Option<Self> {
         let (leaf, net) = player.learned()?;
         let (form, line) = if x.cheap { (CHEAP, SMALL) } else { (USUAL, FOUR) };

@@ -435,6 +435,15 @@ impl Engine {
     pub fn steady(&mut self, x: SteadySpend) {
         self.steady = self.pilot.as_ref().and_then(|p| crate::ai::patient::steady::Steady::new(p, x))
     }
+    /// See `Steady::shared`. Plays nothing.
+    #[cfg(feature = "convert-study")]
+    pub fn shared(&mut self, obs: &Observation, list: &[(u64, u8, bool)], salt: u64) -> Option<Vec<(f64, Vec<[f64; 3]>)>> {
+        self.pilot.as_mut()?.keep();
+        let steady = self.steady.take();
+        self.decide(obs, None).ok()?;
+        self.steady = steady;
+        self.steady.as_mut()?.shared(self.pilot.as_ref()?, obs, list, salt)
+    }
 
     pub fn set_funnel(&mut self, on: bool) {
         if let Some(p) = &mut self.pilot {

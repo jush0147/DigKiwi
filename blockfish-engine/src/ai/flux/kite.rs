@@ -101,6 +101,14 @@ struct Scratch {
     room: super::net::Room,
 }
 /// One sampled future: the queue, the holes and what is left of its last bag.
+/// One of them as others may use it: the unseen pieces and the hidden holes in the order they come, and how many rows each first lock of
+/// `ranked` ends behind the best one there, at most the margin of the vote.
+#[derive(Clone, Debug)]
+pub(crate) struct Future {
+    pub pieces: Vec<u8>,
+    pub holes: Vec<u64>,
+    pub behind: Vec<f32>,
+}
 struct World {
     q: [u8; 16],
     holes: [u64; 20],
@@ -377,6 +385,8 @@ pub struct Pilot {
     /// First locks of the last decision, best first, and how many rows each of them loses against the best plan
     /// of the imagined futures, up to a constant.
     ranked: Vec<(Move, f64)>,
+    /// The imagined futures of the last search, kept on demand.
+    dealt: Option<Vec<Future>>,
     tilted: bool,
     /// See `aim`.
     goal: u16,
@@ -425,6 +435,7 @@ impl Pilot {
             wide: 1,
             small: (12, 10, FINAL),
             ranked: vec![],
+            dealt: None,
         }
     }
     /// The quick player that plays an imagined future on: V2 Wide with twelve futures of its own and narrow beams.
@@ -446,6 +457,13 @@ impl Pilot {
         self.flux.leaf.as_ref().zip(self.flux.net.as_ref())
     }
     #[cfg(feature = "convert-study")]
+    /// Keeps the futures of every search from now on.
+    pub(crate) fn keep(&mut self) {
+        self.dealt = Some(vec![])
+    }
+    pub(crate) fn futures(&self) -> &[Future] {
+        self.dealt.as_deref().unwrap_or(&[])
+    }
     pub(crate) fn ranked(&self) -> &[(Move, f64)] {
         &self.ranked
     }
@@ -557,6 +575,9 @@ impl Pilot {
         locks: usize,
     ) -> Option<(FastPlace, Vec<Input>, i32, usize)> {
         self.ranked.clear();
+        if let Some(x) = &mut self.dealt {
+            x.clear()
+        }
         self.last_top2 = None;
         let plan_t0 = std::time::Instant::now();
         let g = ctx.garbage_rows? as usize;
@@ -960,6 +981,20 @@ impl Pilot {
             for other in &mut self.crew {
                 self.work.nodes += std::mem::take(&mut other.nodes)
             }
+            if let Some(kept) = &mut self.dealt {
+                // `behind` is in the order of `first` here and put into that of `ranked` below.
+                kept.extend(dealt.iter().zip(&outcomes).map(|(x, (top, moves))| {
+                    let mut behind = vec![MARGIN as f32 / 1000.; first.len()];
+                    for (cost, roots) in moves.iter().rev() {
+                        let mut roots = *roots;
+                        while roots != 0 {
+                            behind[roots.trailing_zeros() as usize] = (cost - top) as f32 / 1000.;
+                            roots &= roots - 1
+                        }
+                    }
+                    Future { pieces: x.q[7..=horizon].to_vec(), holes: x.holes[g..].to_vec(), behind }
+                }))
+            }
             let anchor = outcomes.iter().map(|(c, _)| *c).min()?;
             for (top, moves) in outcomes {
                 // Approximate the value of an extra dig in a rare favorable
@@ -1061,6 +1096,9 @@ impl Pilot {
             }
         }
         self.ranked.extend(order.iter().map(|x| (first[x.1], -(x.0 .1 as f64) / unit)));
+        for x in self.dealt.iter_mut().flatten() {
+            x.behind = order.iter().map(|o| x.behind[o.1]).collect()
+        }
         let ai = ai?;
         #[cfg(feature = "slack-study")]
         if matches!(

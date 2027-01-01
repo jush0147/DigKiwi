@@ -40,6 +40,10 @@ name = "digkiwi-play"
 path = "src/bin/play.rs"
 required-features = ["decision", "block-stacker"]
 
+[[example]]
+name = "shared_futures"
+required-features = ["convert-study", "block-stacker"]
+
 [features]
 # Portable policy API. Historical profiling and research runners are opt-in.
 decision = []
