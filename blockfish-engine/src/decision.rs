@@ -436,6 +436,11 @@ impl Engine {
         self.steady = self.pilot.as_ref().and_then(|p| crate::ai::patient::steady::Steady::new(p, x))
     }
 
+    #[cfg(feature = "convert-study")]
+    pub fn steady_plays(&self) -> u64 {
+        self.steady.as_ref().map_or(0, |s| s.plays)
+    }
+
     pub fn set_funnel(&mut self, on: bool) {
         if let Some(p) = &mut self.pilot {
             p.set_funnel(on)
