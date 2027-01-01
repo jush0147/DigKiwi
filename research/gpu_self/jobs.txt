@@ -8,14 +8,11 @@ try2 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=20 locks=2e8
 play-0 play.py try1 games=4096 steps=16 beam=0 turns=100
 play-4x3 play.py try1 games=2048 steps=16 beam=4 depth=3 turns=40
 play-8x6 play.py try1 games=1024 steps=16 beam=8 depth=6 turns=30
-# Second stage: learn without thinking but with lessons that hide the last pieces (half of them), then go on from that network and think before each lock. Then other random beginnings.
+# Lessons that hide the last pieces (half of them).
 free1 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=50 locks=4e8 seed=1
-think1 origin=free1 games=2048 steps=16 wide=512 mid=256 batch=1024 passes=2 every=20 near=0.02 lr=3e-4 low=3e-5 beam=4 depth=3 locks=1e8 seed=1
-# 18:17 UTC: what learning while thinking gave, with the same thinking for both networks; then more thinking.
+# think1 (going on from free1, thinking 4x3 before each lock) was taken off at 18:45 UTC after about 30 of 100 million locks: 211.5 against 211.8 at the start, and 194.3 +- 0.6 against 194.8 +- 0.7 when both think 8x6. No gain.
 play-f1-8x6 play.py free1 games=1024 steps=16 beam=8 depth=6 turns=30
-play-t1-4x3 play.py think1 games=2048 steps=16 beam=4 depth=3 turns=40
-play-t1-8x6 play.py think1 games=1024 steps=16 beam=8 depth=6 turns=30
 play-f1-32x6 play.py free1 games=512 steps=16 beam=32 depth=6 turns=20
-play-t1-32x6 play.py think1 games=512 steps=16 beam=32 depth=6 turns=20
+# Other random beginnings.
 free2 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=50 locks=4e8 seed=2
 free3 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=50 locks=4e8 seed=3
