@@ -91,12 +91,13 @@ def holes_after(key, holes, seen, want):
     for i in range(1, 9): out.append(jnp.where((i >= seen) & (i < want), hole_after(ks[i], jnp.clip(out[-1], 0, 9)), holes[:, i]))
     return jnp.stack(out, 1)
 ENDLESS = 9999
+OPEN = np.array([(a, b) for a in range(7) for b in range(7) if a != b and {NAMES[a], NAMES[b]} != {'S', 'Z'}])       # Jstris deals the first bag again until it does not begin with S and Z
 def fresh(key, n, race=ENDLESS):
     """A new race of so many rows (endless if not given): at most nine rows of garbage on the screen, and six pieces: Current and Next-5. Hold is empty.
     With an empty Hold, to lock Current or to press Hold and lock the first of Next is the same as with Current in Hold and the first of Next in play. So that is how it is written down; the one thing that differs is that the last of the
     six pieces after it has not come yet. It stands as 8 (not shown, and Hold is empty). Whoever locks the first of Next has used Hold and sees one piece more from then on."""
-    k = jax.random.split(key, 9); bag = jnp.zeros(n, jnp.int32); q = []
-    for i in range(6): p, bag = draw(k[i], bag); q.append(p)
+    k = jax.random.split(key, 9); two = jnp.asarray(OPEN)[jax.random.randint(k[0], (n,), 0, len(OPEN))]; bag = 127 & ~(1 << two[:, 0]) & ~(1 << two[:, 1]); q = [two[:, 0], two[:, 1]]
+    for i in range(2, 6): p, bag = draw(k[i], bag); q.append(p)
     q.append(jnp.full(n, 8))
     left = jnp.broadcast_to(race, (n,)); rows = jnp.minimum(left, 9); holes = holes_after(k[8], jnp.zeros((n, 9), jnp.int32), jnp.zeros(n, jnp.int32), rows); holes = jnp.where(jnp.arange(9) < rows[:, None], holes, 10); board = jnp.zeros((n, R), jnp.int32).at[:, 0].set(FULL ^ (1 << holes[:, 0]))
     return dict(board=board, holes=holes, rows=rows, left=left, hand=q[0], queue=jnp.stack(q[1:], 1), bag=bag)

@@ -14,13 +14,13 @@ import numpy as np, jax, jax.numpy as jnp
 from jax import lax
 os.environ.setdefault('TALL', next((a[5:] for a in sys.argv if a.startswith('tall=')), '10'))
 import cheese as C
-S = dict(games=512, steps=32, places=80, wide=256, mid=128, lam=0.8, lr=1e-3, low=1e-4, locks=3e6, batch=4096, passes=1, near=0.1, far=0.02, ramp=0.3, seed=1, every=20, rounds=3, hide=0.5, beam=0, depth=6, deal=0, race=0, stray=0.0, heat=0.3, pure=0, mixed=0, mirror=1, tall=10, rate=0.0, rare=0, table=0, whole=0, slack=12.0, minutes=1e9, stop=1e18, go=0, origin='')
+S = dict(games=512, steps=32, places=80, wide=256, mid=128, lam=0.8, lr=1e-3, low=1e-4, locks=3e6, batch=4096, passes=1, near=0.1, far=0.02, ramp=0.3, seed=1, every=20, rounds=3, hide=0.5, beam=0, depth=6, deal=0, race=0, stray=0.0, heat=0.3, pure=0, mixed=0, mirror=1, tall=10, rate=0.0, rare=0, table=0, whole=0, slack=12.0, soon=32, minutes=1e9, stop=1e18, go=0, origin='')
 jax.config.update('jax_default_matmul_precision', 'tensorfloat32')             # enough for prices, twice as fast where the card can do it
 OUT = sys.argv[1]
 for a in sys.argv[2:]: k, v = a.split('='); S[k] = v if k == 'origin' else type(S[k])(float(v))
 P = type('P', (), S)
 MIRROR = jnp.array([0, 1, 2, 4, 3, 6, 5])
-SOON = 32                                                                      # rows still to be dug: every number below this has its own entry, the last one means 'many'
+SOON = P.soon                                                                  # rows still to be dug: every number below this has its own entry, the last one means 'many'
 def start(key):
     k = jax.random.split(key, 12); g = lambda i, *d: jax.random.normal(k[i], d)
     return dict(cell=g(0, C.H * 10, P.wide) * 0.1, hole=g(1, 9, 11, P.wide) * 0.2, rows=g(2, 10, P.wide) * 0.2, hand=g(3, 7, P.wide) * 0.3, queue=g(4, 5, 8, P.wide) * 0.3, bag=g(5, 7, P.wide) * 0.1, b0=jnp.zeros(P.wide),
