@@ -20,7 +20,7 @@ export const examples = [
   ['wide_v2', '3674775034044664793', 184, 840, 85, 'e9ae2961534ea05f'],
   // From the simulator, not from the published table.
   ['wide_v2_48', pairedOpening, 183, 842, 87, 'c6b5d1c3a95671e9'],
-  ['wide_v2_48_net', pairedOpening, 177, 821, 91, '69b88b6e36dc225c'],
+  ['wide_v2_48_net', pairedOpening, 180, 814, 87, '36e5c179d8bdf3e0'],
   ['wide_v2_48_trial', pairedOpening, 173, 798, 92, 'ebc874158a3ab0e6'],
 ]
 
