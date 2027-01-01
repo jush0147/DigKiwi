@@ -1,0 +1,15 @@
+E0101 17:21:47.377481   22392 slow_operation_alarm.cc:73] Constant folding an instruction is taking > 1s:
+
+  %gather.1285 = f32[32768,1,512]{2,1,0} gather(%constant.7539, %broadcast.4163), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,512}, metadata={op_name="jit(go)/while/body/eval_jaxpr/gather" stack_frame_id=1841}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+E0101 17:21:47.617603   22327 slow_operation_alarm.cc:140] The operation took 1.24028668s
+Constant folding an instruction is taking > 1s:
+
+  %gather.1285 = f32[32768,1,512]{2,1,0} gather(%constant.7539, %broadcast.4163), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,512}, metadata={op_name="jit(go)/while/body/eval_jaxpr/gather" stack_frame_id=1841}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
