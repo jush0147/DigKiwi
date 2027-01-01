@@ -385,6 +385,13 @@ impl Engine {
         }
     }
 
+    /// Beams `times` as wide once at most twelve rows remain (study #416). Slower there, the same everywhere else.
+    pub fn widen(&mut self, times: usize) {
+        if let Some(p) = &mut self.pilot {
+            p.widen(times)
+        }
+    }
+
     /// Fills the garbage up before it digs when the two are nearly as good, to see new holes one lock earlier (study #410). Only for strategies
     /// that vote over sampled futures.
     pub fn fill(&mut self) {

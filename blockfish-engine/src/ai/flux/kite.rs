@@ -370,6 +370,8 @@ pub struct Pilot {
     fill: bool,
     /// Beams before and after the reveal while more than twelve rows remain, in place of the usual ones.
     narrow: Option<(usize, usize)>,
+    /// Times as wide are the beams once at most twelve rows remain (study #416).
+    wide: usize,
     /// Then also: futures, locks looked ahead and final boards for the network.
     small: (usize, usize, usize),
     /// First locks of the last decision, best first, and how many rows each of them loses against the best plan
@@ -420,6 +422,7 @@ impl Pilot {
             even: false,
             fill: false,
             narrow: None,
+            wide: 1,
             small: (12, 10, FINAL),
             ranked: vec![],
         }
@@ -455,6 +458,10 @@ impl Pilot {
     /// Spreads the sampled futures evenly, see `Even`.
     pub(crate) fn even(&mut self) {
         self.even = true
+    }
+    /// Beams `times` as wide once at most twelve rows remain.
+    pub(crate) fn widen(&mut self, times: usize) {
+        self.wide = times
     }
     /// Likes to fill the garbage up before it digs, see `FILL`.
     pub(crate) fn fill(&mut self) {
@@ -652,6 +659,10 @@ impl Pilot {
         if let (Some(narrow), true) = (self.narrow, rem > 12) {
             (w, width) = narrow;
             (worlds, horizon) = (self.small.0, self.small.1)
+        }
+        // The usual width is not enough there to find every fast finish.
+        if rem <= 12 {
+            (w, width) = (w * self.wide, width * self.wide)
         }
         let target = left <= horizon && rem <= left;
         if target {

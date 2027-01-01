@@ -10,6 +10,8 @@ pub struct Options {
     pub even: bool,
     /// Fill the garbage up before digging when the two are nearly as good, as measured in #410.
     pub fill: bool,
+    /// Times as wide are the beams over the last twelve rows, as measured in #416.
+    pub end_width: usize,
     /// Score boards with the learned correction.
     pub leaf: bool,
     /// Narrow the search with depth and try the two best locks out where they are close, as measured in #284.
@@ -37,6 +39,7 @@ impl Default for Options {
             threads: 1,
             even: false,
             fill: false,
+            end_width: 1,
             leaf: false,
             trial: false,
             trial_wide: false,
@@ -62,6 +65,7 @@ pub fn engine(opt: &Options) -> std::io::Result<Engine> {
     if opt.fill {
         engine.fill()
     }
+    engine.widen(opt.end_width);
     if opt.leaf {
         engine.learn()
     }
@@ -107,6 +111,9 @@ impl Options {
                 }
                 "--even" => opt.even = true,
                 "--fill" => opt.fill = true,
+                "--end-width" => {
+                    opt.end_width = args.next().and_then(|x| x.parse().ok()).filter(|x| (1..=8).contains(x)).ok_or("end-width takes 1 to 8")?
+                }
                 "--leaf" => opt.leaf = true,
                 "--trial" => opt.trial = true,
                 "--trial-wide" => opt.trial_wide = true,
@@ -173,7 +180,7 @@ impl Options {
                     } else {
                         ""
                     };
-                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--even] [--fill] [--leaf] [--trial | --trial-wide | --patience PIECES:MILLISECONDS] [--steady MILLISECONDS] [--leave PPS:SECONDS]", usage, extra);
+                    println!("{} [--strategy bc4|flux|kite|tilt{}] [--bound TARGET] [--samples TIMES] [--threads N] [--even] [--fill] [--end-width TIMES] [--leaf] [--trial | --trial-wide | --patience PIECES:MILLISECONDS] [--steady MILLISECONDS] [--leave PPS:SECONDS]", usage, extra);
                     std::process::exit(0);
                 }
                 _ => return Err("unknown option, see --help"),
@@ -187,6 +194,9 @@ impl Options {
         }
         if opt.fill && (opt.strategy != "wide_v2".parse()? || opt.trial || opt.trial_wide || opt.patience.is_some()) {
             return Err("fill is for wide_v2 and goes without trial and patience");
+        }
+        if opt.end_width > 1 && opt.strategy != "wide_v2".parse()? {
+            return Err("end-width is for wide_v2");
         }
         if opt.leave.is_some() {
             if !(cfg!(feature = "convert-study") && opt.leaf && opt.strategy == "wide_v2".parse()?) {
