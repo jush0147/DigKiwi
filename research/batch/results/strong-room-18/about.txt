@@ -1,0 +1,7 @@
+commit 3c4744695d6f5f3e7826f598882a729e61a18854
+build cargo build --locked --release -p blockfish --features convert-study --example second_level
+run zcat research/second/boards-all.tsv.gz | awk 'NR%45==18' | ALL=1 SALT=1 timeout 10200 $BIN/second_level 8 48 4 quick trials > "$OUT/second.tsv"
+seconds 3327
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
