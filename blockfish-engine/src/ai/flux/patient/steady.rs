@@ -18,10 +18,12 @@ static LITE: &[u8] = include_bytes!("../lite.bin");
 pub const CHEAP: Form = Form { locks: 4, beams: (64, 24), worlds: 4, ahead: 9, last: 16, luck: 8, top: 2, end: (32, 8), lite: 7 };
 /// The same for the cheap way, fitted on the exam of #212 by `research/cheap_trials/spend.py`; the noise with half of the luck taken off.
 pub const SMALL: Line = [
-    [0.3011, 0.0016, 0.0070, 0.1503, -0.0041, 0.0069, 0.0140, 0.1324],
-    [0.7064, -0.0201, 0.0181, 0.7262, -0.0385, 0.0171, 0.0294, 0.2429],
-    [0.7421, -0.0455, 0.0206, 0.8419, -0.0872, 0.0216, 0.0406, 0.3014],
+    [0.3011, 0.0016, 0.0070, 0.1503, -0.0041, 0.0069, 0.0140, 0.1937],
+    [0.7064, -0.0201, 0.0181, 0.7262, -0.0385, 0.0171, 0.0294, 0.3458],
+    [0.7421, -0.0455, 0.0206, 0.8419, -0.0872, 0.0216, 0.0406, 0.4211],
 ];
+/// The noise of one cheap future, the last column of `SMALL`, when only half of the luck comes off.
+const HALF: [f64; 3] = [0.1324, 0.2429, 0.3014];
 /// How the thinking is spent: each round tries `step` more futures of the lock most likely to change the choice, up to `most` futures a
 /// lock and `cap` plays, and stops when no play is worth `least` rows or after `ms` milliseconds (0: no clock).
 #[derive(Clone, Copy, Debug)]
@@ -39,10 +41,12 @@ pub struct Spend {
     pub cheap: bool,
     /// Stratify inner 4-world follower and outer 1st-piece/1st-hole trial deals.
     pub even: bool,
+    /// Take half of the luck of the reveals off a cheap trial instead of all of it: 1.4 times less variance (part three of research/second/PLAN.md, #417).
+    pub half: bool,
 }
 impl Spend {
     /// The player of the whole games of #411, without a clock.
-    pub const CHEAP: Spend = Spend { most: 48, step: 4, cap: 80, least: 0.000001, ms: 0, threads: 1, until: 18, from: 100, cheap: true, even: false };
+    pub const CHEAP: Spend = Spend { most: 48, step: 4, cap: 80, least: 0.000001, ms: 0, threads: 1, until: 18, from: 100, cheap: true, even: false, half: false };
 }
 pub struct Steady {
     x: Spend,
@@ -53,7 +57,10 @@ pub struct Steady {
 impl Steady {
     pub(crate) fn new(player: &Pilot, x: Spend) -> Option<Self> {
         let (leaf, net) = player.learned()?;
-        let (form, line) = if x.cheap { (CHEAP, SMALL) } else { (USUAL, FOUR) };
+        let (form, mut line) = if x.cheap { (CHEAP, SMALL) } else { (USUAL, FOUR) };
+        if x.cheap && x.half {
+            line.iter_mut().zip(HALF).for_each(|(l, one)| l[7] = one)
+        }
         let lite = Arc::new(Net::lite(LITE));
         let seat = || Seat::new_with_even(leaf, net, &lite, form, x.even);
         Some(Self { x, line, seats: (0..x.threads.max(1)).map(|_| seat()).collect(), plays: 0 })
@@ -115,8 +122,7 @@ impl Steady {
             let n = cost[i].len();
             let jobs: Vec<(usize, usize)> = (cost[0].len()..(n + x.step).max(cost[0].len())).map(|f| (0, f)).chain((n..n + x.step).map(|f| (i, f))).collect();
             for (&(j, _), v) in jobs.iter().zip(play_mode(&mut self.seats, race, tried, &jobs, salt, &memo, x.even)) {
-                // Half of the luck comes off: all of it or none leaves 1.4 times the variance (part three of research/second/PLAN.md, #417).
-                cost[j].push(if x.cheap { (v[0] + v[1]) / 2. } else { v[0] })
+                cost[j].push(if x.cheap && x.half { (v[0] + v[1]) / 2. } else { v[0] })
             }
             plays += fresh;
             let [a, o, _, a4, o4, c, v, one] = *prior(i);
