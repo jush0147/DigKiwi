@@ -1,0 +1,1 @@
+race1 beam 0 depth 6 deal 0: 4096 of 4096 races of 100 rows, lost locks 0, pieces 243.67 +- 0.22, sd 13.79, best 199, slowest 316, 104254 locks a second
