@@ -13,7 +13,9 @@ N=96
 def check(m):
     seeds=m['seeds']
     assert len(set(seeds))==len(seeds)==N
-    old['old'].prev.disjoint(seeds,m['freeze'])
+    # The inherited exclusion checker accepts exactly 64 entries.
+    for batch in (seeds[:64],seeds[-64:]):
+        old['old'].prev.disjoint(batch,m['freeze'])
     for f in [*root.parent.glob('*/blind/draw.json'),root.parent/'stream_cost/confirm/draw.json']:
         if f.parent!=src:
             assert set(seeds).isdisjoint(map(str,json.loads(f.read_bytes()).get('seeds',[]))),f
@@ -23,9 +25,9 @@ def draw(binary):
     m=dict(freeze=git('rev-parse','HEAD').decode().strip(),
            utc=datetime.now(timezone.utc).isoformat(),binary=sha256(binary.read_bytes()).hexdigest(),
            seeds=[str(secrets.randbits(64))for _ in range(N)])
-    check(m)
     src.mkdir()
     (src/'draw.json').write_text(json.dumps(m,indent=2)+'\n')
+    check(m)
 
 def read(k):
     return [json.loads(row)for row in gzip.open(src/(k+'.jsonl.gz'))]
