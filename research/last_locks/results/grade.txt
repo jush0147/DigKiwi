@@ -1,0 +1,38 @@
+544 games, 11424 futures, 2593 boards solved, 1209 with a chance, 1 cut short
+  10 rows at twelve locks: weight 0.856, 6528 futures, in time: Luck 0.435%, best 0.435%, all-seeing 0.435%
+   9 rows at twelve locks: weight 0.126, 3264 futures, in time: Luck 6.124%, best 6.261%, all-seeing 6.277%
+   8 rows at twelve locks: weight 0.016, 1088 futures, in time: Luck 31.463%, best 31.859%, all-seeing 31.945%
+   7 rows at twelve locks: weight 0.002, 544 futures, in time: Luck 75.779%, best 76.097%, all-seeing 76.176%
+MAIN: Luck / best: 0.9866 [0.9774, 0.9940]
+best / all-seeing: 0.9980 [0.9961, 0.9993]
+at the ceiling
+solver, one thread: median 0.04 s, 95% 2.6 s, longest 822 s
+28 boards where Luck does less than the best (locks, rows, Luck, best, all-seeing, orders):
+    safe_finish/116:8:1 8 6 0 2 2 6
+    after_success/96:7:0 8 5 0 7 7 7
+    essential_moves/48:9:4 8 7 8 12 12 12
+    essential_moves/68:9:4 8 6 3 4 4 30
+    essential_moves/92:8:0 8 7 0 1 1 7
+    safe_finish/81:7:0 8 5 13 22 22 42
+    after_success/21:9:0 8 6 0 6 6 42
+    after_success/21:8:0 8 5 0 28 28 30
+    after_success/29:8:1 8 6 0 25 25 42
+    essential_moves/120:7:0 8 6 0 6 6 12
+    essential_moves/57:7:0 8 5 4 10 10 30
+    third_hole/102:8:0 8 6 4 6 6 6
+    third_hole/49:8:1 8 6 5 24 24 30
+    after_success/14:9:0 8 6 0 16 20 42
+    after_success/14:9:1 8 6 30 32 32 42
+    after_success/14:9:4 8 6 36 40 40 42
+    after_success/54:9:0 8 6 2 18 18 20
+    after_success/54:9:2 8 6 2 3 3 20
+    essential_moves/02:8:0 8 6 2 5 5 12
+    essential_moves/54:8:1 8 5 40 41 42 42
+    essential_moves/66:9:1 8 6 0 11 12 12
+    safe_finish/51:9:3 8 6 0 29 29 30
+    safe_finish/51:8:1 8 5 4 11 11 20
+    safe_finish/59:7:0 8 5 28 29 29 30
+    essential_moves/31:8:0 8 6 15 38 38 42
+    essential_moves/67:9:2 8 6 5 16 16 20
+    essential_moves/67:9:5 8 7 16 19 19 20
+    essential_moves/99:8:1 8 6 5 10 10 30
