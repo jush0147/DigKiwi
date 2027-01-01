@@ -1,0 +1,7 @@
+base        time 1.00  noise of one 0.209 | endless 0.475 [0.42, 0.53] | 16 futures 0.334 | time of 16 0.334 | time of 8 0.257
+endbig      time 1.30  noise of one 0.232 | endless 0.502 [0.45, 0.56] | 16 futures 0.345 less base +0.011 [+0.001, +0.020] | time of 16 0.315 less base -0.019 [-0.029, -0.009] | time of 8 0.230 less base -0.028 [-0.036, -0.020]
+endbigwide  time 1.58  noise of one 0.217 | endless 0.538 [0.48, 0.60] | 16 futures 0.374 less base +0.040 [+0.027, +0.053] | time of 16 0.318 less base -0.016 [-0.028, -0.003] | time of 8 0.226 less base -0.031 [-0.042, -0.022]
+followbig   time 1.68  noise of one 0.210 | endless 0.488 [0.44, 0.54] | 16 futures 0.338 less base +0.005 [-0.006, +0.016] | time of 16 0.280 less base -0.054 [-0.065, -0.042] | time of 8 0.197 less base -0.061 [-0.070, -0.051]
+worlds12    time 1.73  noise of one 0.205 | endless 0.477 [0.43, 0.53] | 16 futures 0.331 less base -0.003 [-0.017, +0.009] | time of 16 0.270 less base -0.064 [-0.079, -0.050] | time of 8 0.189 less base -0.069 [-0.081, -0.058]
+wide        time 2.07  noise of one 0.219 | endless 0.546 [0.49, 0.60] | 16 futures 0.362 less base +0.028 [+0.003, +0.052] | time of 16 0.266 less base -0.068 [-0.092, -0.046] | time of 8 0.176 less base -0.081 [-0.100, -0.064]
+locks8      time 1.97  noise of one 0.394 | endless 0.590 [0.54, 0.65] | 16 futures 0.325 less base -0.009 [-0.034, +0.014] | time of 16 0.227 less base -0.107 [-0.135, -0.082] | time of 8 0.140 less base -0.117 [-0.140, -0.096]

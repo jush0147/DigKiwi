@@ -44,6 +44,10 @@ required-features = ["decision", "block-stacker"]
 name = "trial_even"
 required-features = ["convert-study", "block-stacker"]
 
+[[example]]
+name = "trial_steps"
+required-features = ["convert-study", "block-stacker"]
+
 [features]
 # Portable policy API. Historical profiling and research runners are opt-in.
 decision = []

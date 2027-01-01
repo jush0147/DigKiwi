@@ -434,6 +434,11 @@ impl Eye {
     /// Rows won by luck in the reveal that made `race`, which showed `known` holes before it: what the last piece was worth more than
     /// the usual one, and the new garbage more than other garbage. Zero on average, however wrong the prices are.
     fn luck(&mut self, race: &Race, known: usize, dice: &mut u64, memo: &Memo) -> f64 {
+        let [piece, hole, _] = self.lucks(race, known, dice, memo);
+        piece + hole
+    }
+    /// The luck of the last piece, that of the new garbage, and what the board looks worth with both known.
+    fn lucks(&mut self, race: &Race, known: usize, dice: &mut u64, memo: &Memo) -> [f64; 3] {
         let last = race.q[6];
         let bag = if race.bag == 127 { 0 } else { race.bag } | 1 << last;
         let mut look = |holes: &[u64]| {
@@ -446,13 +451,13 @@ impl Eye {
             })
         };
         let (each, mean) = look(&race.holes);
-        let mut won = (mean - each[last as usize]) as f64;
+        let mut won = [(mean - each[last as usize]) as f64, 0., each[last as usize] as f64];
         if race.holes.len() > known {
             let mut other = race.clone();
             other.holes.truncate(known);
             other.hole_dice = (roll(dice, 1 << 31) as u64) << 32 | roll(dice, 1 << 31) as u64;
             other.garbage(race.holes.len());
-            won += (look(&other.holes).1 - mean) as f64
+            won[1] = (look(&other.holes).1 - mean) as f64
         }
         won
     }
@@ -488,6 +493,8 @@ struct Seat {
     hand: Pilot,
     eye: Eye,
     form: Form,
+    /// For studies: of every lock of the last trial whether it dug, the luck of the piece and of the holes and the look of the board; then the price of the end.
+    trace: Option<Vec<[f64; 4]>>,
 }
 /// How a future is played out: locks after the first one, the follower's beams before and after the reveal, its futures, locks looked ahead
 /// and final boards for the network, the beam that reads the luck, final boards per parent for the network, and the beam that prices the end.
@@ -520,7 +527,7 @@ impl Seat {
         let mut eye = Eye::new(leaf, which(4));
         eye.quick = which(1).clone();
         (eye.narrow, eye.top) = (form.luck, form.top.clamp(1, 6));
-        Self { hand, eye, form }
+        Self { hand, eye, form, trace: None }
     }
     /// Rows paid for the first lock `x` in the future `s`, with the luck of the reveals taken off and left in.
     fn play(&mut self, race: &Race, x: &Lock, s: u64, memo: &Memo) -> [f64; 2] {
@@ -547,7 +554,11 @@ impl Seat {
             let known = sim.holes.len() - x.dig as usize;
             sim.lock(&x);
             let own = PACE as f64 - x.dig as u8 as f64;
-            let luck = self.eye.luck(&sim, known, &mut dice, memo);
+            let [piece, hole, look] = self.eye.lucks(&sim, known, &mut dice, memo);
+            let luck = piece + hole;
+            if let Some(t) = &mut self.trace {
+                t.push([x.dig as u8 as f64, piece, hole, look])
+            }
             paid = [paid[0] + own + luck, paid[1] + own];
             if i == self.form.locks {
                 let seen = Seen::new(sim.cap, &sim.q, sim.bag, &sim.holes);
@@ -558,6 +569,9 @@ impl Seat {
                     v
                 });
                 let v = v.unwrap_or(LOST) as f64;
+                if let Some(t) = &mut self.trace {
+                    t.push([v, 0., 0., 0.])
+                }
                 return paid.map(|p| p + v);
             }
             let first = if sim.cap >> 60 != 0 { None } else { self.first(&sim, memo) };
@@ -565,6 +579,9 @@ impl Seat {
                 Some(mv) => x = sim.result(&self.eye.geom, mv),
                 None => break,
             }
+        }
+        if let Some(t) = &mut self.trace {
+            t.push([LOST as f64, 0., 0., 0.])
         }
         paid.map(|p| p + LOST as f64)
     }

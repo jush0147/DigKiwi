@@ -438,6 +438,13 @@ impl Engine {
         self.steady = self.pilot.as_ref().and_then(|p| crate::ai::patient::steady::Steady::new(p, x))
     }
 
+    /// The same with trials played out another way: the numbers of `Form` in their order.
+    #[cfg(feature = "convert-study")]
+    pub fn bench_form(&self, x: [usize; 11], outer: SteadySpread) -> Option<crate::ai::patient::steady::Bench> {
+        let [locks, wide, narrow, worlds, ahead, last, luck, top, end, full, lite] = x;
+        let form = crate::ai::patient::Form { locks, beams: (wide, narrow), worlds, ahead, last, luck, top, end: (end, full), lite: lite as u8 };
+        crate::ai::patient::steady::Bench::with(self.pilot.as_ref()?, form, outer)
+    }
     #[cfg(feature = "convert-study")]
     pub fn bench(&self, inner: bool, outer: SteadySpread) -> Option<crate::ai::patient::steady::Bench> {
         crate::ai::patient::steady::Bench::new(self.pilot.as_ref()?, inner, outer)

@@ -152,8 +152,18 @@ impl Bench {
         let (leaf, net) = player.learned()?;
         Some(Self { seat: Seat::new_with_even(leaf, net, &Arc::new(Net::lite(LITE)), CHEAP, inner), outer })
     }
+    /// The same trials played out another way, for `research/luck_recipe`.
+    pub(crate) fn with(player: &Pilot, form: Form, outer: Spread) -> Option<Self> {
+        let (leaf, net) = player.learned()?;
+        Some(Self { seat: Seat::new_with_even(leaf, net, &Arc::new(Net::lite(LITE)), form, false), outer })
+    }
     /// For every lock and future, what a trial pays with the luck of the reveals taken off, and left in.
     pub fn both(&mut self, o: &Observation, list: &[(u64, u8, bool)], futures: std::ops::Range<u64>, salt: u64) -> Vec<Vec<[f64; 2]>> {
+        self.steps(o, list, futures, salt).into_iter().map(|x| x.into_iter().map(|x| x.0).collect()).collect()
+    }
+    /// The same with every step of the trial: whether the lock dug, the luck of the piece and of the holes and the look of the board; last the price of the end.
+    #[allow(clippy::type_complexity)]
+    pub fn steps(&mut self, o: &Observation, list: &[(u64, u8, bool)], futures: std::ops::Range<u64>, salt: u64) -> Vec<Vec<([f64; 2], Vec<[f64; 4]>)>> {
         let race = Race::read(o).unwrap();
         let mut all = vec![];
         self.seat.eye.each(&Pos { cap: race.cap, hand: race.q[0], ..Default::default() }, race.q[1], race.holes[0], |x| all.push(x));
@@ -161,7 +171,9 @@ impl Bench {
         let own = salt ^ race.cap.wrapping_mul(0x9e3779b97f4a7c15);
         let mut one = |t: &(u64, u8, bool), f: u64| {
             let x = all.iter().find(|x| (x.cap, x.hand, x.dig) == *t).unwrap();
-            self.seat.play_stratified(&race, x, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25), spread(self.outer, &race, own, f as usize), &memo)
+            self.seat.trace = Some(vec![]);
+            let paid = self.seat.play_stratified(&race, x, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25), spread(self.outer, &race, own, f as usize), &memo);
+            (paid, self.seat.trace.take().unwrap())
         };
         list.iter().map(|t| futures.clone().map(|f| one(t, f)).collect()).collect()
     }
