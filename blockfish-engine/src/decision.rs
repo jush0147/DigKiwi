@@ -119,6 +119,8 @@ impl FromStr for Strategy {
 
 #[cfg(feature = "convert-study")]
 pub use crate::ai::patient::steady::Spend as SteadySpend;
+#[cfg(feature = "convert-study")]
+pub use crate::ai::patient::Spread as SteadySpread;
 /// Fresh spawn before any inputs, with Hold available. Bottom row first,
 /// least significant bit on the left. Exclude the active piece and ghost.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -437,7 +439,7 @@ impl Engine {
     }
 
     #[cfg(feature = "convert-study")]
-    pub fn bench(&self, inner: bool, outer: bool) -> Option<crate::ai::patient::steady::Bench> {
+    pub fn bench(&self, inner: bool, outer: SteadySpread) -> Option<crate::ai::patient::steady::Bench> {
         crate::ai::patient::steady::Bench::new(self.pilot.as_ref()?, inner, outer)
     }
     #[cfg(feature = "convert-study")]

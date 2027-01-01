@@ -93,8 +93,7 @@ struct Race {
     q: Vec<u8>,
     bag: u8,
     holes: Vec<u64>,
-    first_piece: Option<u8>,
-    first_hole: Option<u64>,
+    told: Told,
 }
 fn roll(dice: &mut u64, n: u32) -> u32 {
     *dice = dice.wrapping_add(0x9e3779b97f4a7c15);
@@ -131,8 +130,7 @@ impl Race {
             q: [o.hold.unwrap(), o.current].iter().chain(&o.next).map(|&c| id(c)).collect(),
             bag: o.bag_mask().ok()?,
             holes: (0..g).map(|d| ROW & !(o.rows[g - 1 - d] as u64)).collect(),
-            first_piece: None,
-            first_hole: None,
+            told: Told::default(),
         })
     }
     /// The same public view the full engine gets, far from either end.
@@ -168,7 +166,7 @@ impl Race {
     }
     fn draw(&mut self) {
         while self.q.len() < 7 {
-            if let Some(piece) = self.first_piece.take() {
+            if let Some(piece) = self.told.piece() {
                 self.q.push(piece);
                 self.bag = after(self.bag, piece);
                 continue;
@@ -186,7 +184,7 @@ impl Race {
     }
     fn garbage(&mut self, rows: usize) {
         while self.holes.len() < rows {
-            if let Some(h) = self.first_hole.take() {
+            if let Some(h) = self.told.hole() {
                 self.holes.push(h);
                 continue;
             }
@@ -526,21 +524,20 @@ impl Seat {
     }
     /// Rows paid for the first lock `x` in the future `s`, with the luck of the reveals taken off and left in.
     fn play(&mut self, race: &Race, x: &Lock, s: u64, memo: &Memo) -> [f64; 2] {
-        self.play_stratified(race, x, s, None, None, memo)
+        self.play_stratified(race, x, s, Told::default(), memo)
     }
     fn play_stratified(
         &mut self,
         race: &Race,
         x: &Lock,
         s: u64,
-        first_piece: Option<u8>,
-        first_hole: Option<u64>,
+        told: Told,
         memo: &Memo,
     ) -> [f64; 2] {
-        let mut sim = Race { dice: s, hole_dice: !s, first_piece, first_hole, ..race.clone() };
+        let mut sim = Race { dice: s, hole_dice: !s, told, ..race.clone() };
         // The numbers that #285 dealt another opening with are passed over, so that it plays exactly like the player measured there.
         let mut dice = s ^ 0x5851f42d4c957f2d;
-        let mut deal = Race { hole_dice: dice, holes: vec![], q: vec![], bag: 127, first_piece: None, first_hole: None, ..race.clone() };
+        let mut deal = Race { hole_dice: dice, holes: vec![], q: vec![], bag: 127, told: Told::default(), ..race.clone() };
         deal.garbage(9);
         deal.dice = deal.hole_dice;
         deal.draw();
@@ -709,55 +706,79 @@ impl Patient {
         (0..k).min_by(|&a, &b| mean[a].total_cmp(&mean[b])).unwrap()
     }
 }
-fn stratified_first(race: &Race, salt: u64, f: usize) -> (Option<u8>, Option<u64>) {
-    // Exact Fisher-Yates permutation over remaining 7-bag pieces per cycle.
-    let mut rem = [0u8; 7];
-    let mut n_p = 0usize;
-    for p in pieces(race.bag) {
-        rem[n_p] = p;
-        n_p += 1;
+/// The first unseen pieces and holes of a dealt future that are not left to the dice, last first.
+#[derive(Clone, Copy, Default)]
+struct Told {
+    pieces: [u8; 14],
+    holes: [u64; 4],
+    left: (usize, usize),
+}
+impl Told {
+    fn piece(&mut self) -> Option<u8> {
+        self.left.0 = self.left.0.checked_sub(1)?;
+        Some(self.pieces[self.left.0])
     }
-    let first_piece = if n_p > 0 {
-        let cyc = (f / n_p) as u64;
-        let mut d = (salt ^ cyc.wrapping_mul(0x9e3779b97f4a7c15)).wrapping_mul(0xbf58476d1ce4e5b9);
-        for i in (1..n_p).rev() {
-            let j = roll(&mut d, (i + 1) as u32) as usize;
-            rem.swap(i, j);
-        }
-        Some(rem[f % n_p])
-    } else {
-        None
-    };
-
-    // Exact Fisher-Yates permutation over the legal Jstris 18-slot hole wheel per cycle.
-    let prev = race.holes.last().copied().unwrap_or(0);
-    let mut wheel = [0u64; 18];
-    let mut n_h = 0usize;
-    for k in 0..18u32 {
-        let h = 1u64 << ((k + 1) / 2);
-        if h != prev {
-            wheel[n_h] = h;
-            n_h += 1;
-        }
+    fn hole(&mut self) -> Option<u64> {
+        self.left.1 = self.left.1.checked_sub(1)?;
+        Some(self.holes[self.left.1])
     }
-    let first_hole = if n_h > 0 {
-        let cyc = (f / n_h) as u64;
-        let mut d = (!salt ^ cyc.wrapping_mul(0x94d049bb133111eb)).wrapping_mul(0x9fb21c651e98df25);
-        for i in (1..n_h).rev() {
-            let j = roll(&mut d, (i + 1) as u32) as usize;
-            wheel.swap(i, j);
-        }
-        Some(wheel[f % n_h])
-    } else {
-        None
+}
+fn shuffled<const N: usize>(mut x: [u8; N], n: usize, mut dice: u64) -> [u8; N] {
+    for i in (1..n).rev() {
+        x.swap(i, roll(&mut dice, (i + 1) as u32) as usize)
+    }
+    x
+}
+/// Future `f` of a row of futures that are spread evenly. `First`, Neon's (#433): each `m` futures in a row see each of the `m` pieces left in
+/// the bag once as the first unseen one, and each 16 or 17 each legal slot of the wheel once as the first unseen hole. `Each`: that holds for
+/// every place of this bag and the next, as in a Latin square, and about so for the first four holes. Every single future still follows the law.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Spread {
+    No,
+    First,
+    Each,
+}
+fn spread(how: Spread, race: &Race, salt: u64, f: usize) -> Told {
+    let mut told = Told::default();
+    let (bags, holes) = match how {
+        Spread::No => return told,
+        Spread::First => (1, 1),
+        Spread::Each => (2, 4),
     };
-
-    (first_piece, first_hole)
+    let mut row = vec![];
+    for b in 0..bags {
+        let (mut rem, mut m) = ([0u8; 7], 0);
+        for p in pieces(if b == 0 { race.bag } else { 127 }) {
+            rem[m] = p;
+            m += 1
+        }
+        let dice = (salt ^ ((f / m) as u64 + ((b as u64) << 32)).wrapping_mul(0x9e3779b97f4a7c15)).wrapping_mul(0xbf58476d1ce4e5b9);
+        let rem = shuffled(rem, m, dice);
+        row.extend((0..if how == Spread::First { 1 } else { m }).map(|i| rem[(f + i) % m]))
+    }
+    row.iter().rev().enumerate().for_each(|(i, &p)| told.pieces[i] = p);
+    told.left = (row.len(), holes);
+    let mut prev = race.holes.last().copied().unwrap_or(0);
+    for j in 0..holes {
+        // The first one goes around the slots that are legal; for the others the one before it differs from future to future, so a slot that repeats it is passed over.
+        let (mut wheel, mut n) = ([0u8; 18], 0);
+        for k in 0..18u8 {
+            if j > 0 || 1u64 << ((k + 1) / 2) != prev {
+                wheel[n] = (k + 1) / 2;
+                n += 1
+            }
+        }
+        let dice = (!salt ^ ((f / n) as u64 + ((j as u64) << 32)).wrapping_mul(0x94d049bb133111eb)).wrapping_mul(0x9fb21c651e98df25);
+        let wheel = shuffled(wheel, n, dice);
+        prev = (0..n).map(|i| 1u64 << wheel[(f + i) % n]).find(|&h| h != prev).unwrap();
+        told.holes[holes - 1 - j] = prev
+    }
+    told
 }
 
 /// Plays the given futures of the given locks, each thread one at a time. The numbers do not depend on the threads.
 fn play(seats: &mut [Seat], race: &Race, tried: &[(Lock, f64)], jobs: &[(usize, usize)], salt: u64, memo: &Memo) -> Vec<[f64; 2]> {
-    play_mode(seats, race, tried, jobs, salt, memo, false)
+    play_mode(seats, race, tried, jobs, salt, memo, Spread::No)
 }
 
 fn play_mode(
@@ -767,7 +788,7 @@ fn play_mode(
     jobs: &[(usize, usize)],
     salt: u64,
     memo: &Memo,
-    even: bool,
+    how: Spread,
 ) -> Vec<[f64; 2]> {
     let next = AtomicUsize::new(0);
     let out: Vec<[AtomicU64; 2]> = jobs.iter().map(|_| Default::default()).collect();
@@ -776,8 +797,8 @@ fn play_mode(
             let j = next.fetch_add(1, Relaxed);
             let Some(&(i, f)) = jobs.get(j) else { break };
             let s = !(salt ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
-            let (fp, fh) = if even { stratified_first(race, salt, f) } else { (None, None) };
-            for (o, c) in out[j].iter().zip(seat.play_stratified(race, &tried[i].0, s, fp, fh, memo)) {
+            let told = spread(how, race, salt, f);
+            for (o, c) in out[j].iter().zip(seat.play_stratified(race, &tried[i].0, s, told, memo)) {
                 o.store(c.to_bits(), Relaxed)
             }
         }
@@ -871,6 +892,59 @@ mod tests {
     #[test]
     fn a_player_without_the_learned_scores_has_no_patience() {
         assert!(Patient::new(&Pilot::study(Strategy::WideV2), 177, 165, 1, Duration::MAX).is_none());
+    }
+
+    #[test]
+    fn evenly_spread_trials_follow_the_law() {
+        for bag in [0b0101101, 0b1000000, 127] {
+            let race = Race { bag, ..Race::read(&board()).unwrap() };
+            let (m, last) = (race.bag.count_ones() as usize, *race.holes.last().unwrap());
+            let (mut pair, mut hole, rows) = (vec![[0u32; 7]; 7], [0u32; 10], 42 * 400);
+            for salt in 0..400u64 {
+                let salt = salt.wrapping_mul(0xd1342543de82ef95);
+                let told: Vec<Told> = (0..42).map(|f| spread(Spread::Each, &race, salt, f)).collect();
+                let first: Vec<Told> = (0..42).map(|f| spread(Spread::First, &race, salt, f)).collect();
+                for (f, t) in told.iter().enumerate() {
+                    assert_eq!(t.left, (m + 7, 4));
+                    assert_eq!((t.pieces[m + 6], t.holes[3]), (first[f].pieces[0], first[f].holes[0]));
+                    let mut t = *t;
+                    let (mut bag, mut prev, mut seen) = (race.bag, last, vec![]);
+                    for _ in 0..m + 7 {
+                        let p = t.piece().unwrap();
+                        assert!(bag >> p & 1 == 1);
+                        bag = after(bag, p);
+                        seen.push(p as usize)
+                    }
+                    for i in 0..4 {
+                        let h = t.hole().unwrap();
+                        assert!(h != prev && h.count_ones() == 1 && h < 1024);
+                        prev = h;
+                        if i == 1 {
+                            hole[h.trailing_zeros() as usize] += 1
+                        }
+                    }
+                    assert!(t.piece().is_none() && t.hole().is_none());
+                    pair[seen[m]][seen[m + 2]] += 1
+                }
+                // Seven futures in a row see every piece once at each place of the next bag, and as many as there are left once at each place of this one.
+                for i in 0..m + 7 {
+                    let n = if i < 7 { 7 } else { m };
+                    told.chunks(n).filter(|c| c.len() == n).for_each(|c| assert_eq!(c.iter().fold(0, |x, t| x | 1u32 << t.pieces[i]).count_ones() as usize, n))
+                }
+            }
+            // Two places of a bag hold any two different pieces alike, and the second hole falls in the middle columns twice as often as at the walls.
+            for (a, x) in pair.iter().enumerate() {
+                x.iter().enumerate().for_each(|(b, &n)| assert!(if a == b { n == 0 } else { (n as f64 - rows as f64 / 42.).abs() < 100. }, "{} {} {}", a, b, n))
+            }
+            let wall = last.trailing_zeros() % 9 == 0;
+            // The chance of column c after a first hole drawn beside `last`, from the wheel.
+            let weight = |c: usize| if c % 9 == 0 { 1. } else { 2. };
+            let (q, all) = (last.trailing_zeros() as usize, if wall { 17. } else { 16. });
+            for c in 0..10 {
+                let chance: f64 = (0..10).filter(|&x| x != q && x != c).map(|x| weight(x) / all * weight(c) / (18. - weight(x))).sum();
+                assert!((hole[c] as f64 - chance * rows as f64).abs() < 5. * (chance * rows as f64).sqrt(), "{} {} {}", c, hole[c], chance * rows as f64)
+            }
+        }
     }
 }
 

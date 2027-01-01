@@ -49,12 +49,12 @@ fn make_engine(arm: &str, threads: usize) -> Engine {
         "even_steady_80" => {
             e.even();
             e.fill();
-            e.steady(SteadySpend { even: true, threads, ..SteadySpend::CHEAP });
+            e.steady(SteadySpend { even: true, spread: blockfish::decision::SteadySpread::First, threads, ..SteadySpend::CHEAP });
         }
         "even_steady_36" => {
             e.even();
             e.fill();
-            e.steady(SteadySpend { cap: 36, even: true, threads, ..SteadySpend::CHEAP });
+            e.steady(SteadySpend { cap: 36, even: true, spread: blockfish::decision::SteadySpread::First, threads, ..SteadySpend::CHEAP });
         }
         other => panic!("unknown arm: {other}"),
     }

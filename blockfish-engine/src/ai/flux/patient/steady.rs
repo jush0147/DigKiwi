@@ -39,14 +39,16 @@ pub struct Spend {
     pub from: u16,
     /// Futures are played out the cheap way.
     pub cheap: bool,
-    /// Stratify inner 4-world follower and outer 1st-piece/1st-hole trial deals.
+    /// The follower spreads its own four futures evenly (Neon, #433).
     pub even: bool,
+    /// How the futures of the trials are spread.
+    pub spread: Spread,
     /// Take half of the luck of the reveals off a cheap trial instead of all of it: 1.4 times less variance (part three of research/second/PLAN.md, #417).
     pub half: bool,
 }
 impl Spend {
     /// The player of the whole games of #411, without a clock.
-    pub const CHEAP: Spend = Spend { most: 48, step: 4, cap: 80, least: 0.000001, ms: 0, threads: 1, until: 18, from: 100, cheap: true, even: false, half: false };
+    pub const CHEAP: Spend = Spend { most: 48, step: 4, cap: 80, least: 0.000001, ms: 0, threads: 1, until: 18, from: 100, cheap: true, even: false, spread: Spread::No, half: false };
 }
 pub struct Steady {
     x: Spend,
@@ -121,7 +123,7 @@ impl Steady {
             }
             let n = cost[i].len();
             let jobs: Vec<(usize, usize)> = (cost[0].len()..(n + x.step).max(cost[0].len())).map(|f| (0, f)).chain((n..n + x.step).map(|f| (i, f))).collect();
-            for (&(j, _), v) in jobs.iter().zip(play_mode(&mut self.seats, race, tried, &jobs, salt, &memo, x.even)) {
+            for (&(j, _), v) in jobs.iter().zip(play_mode(&mut self.seats, race, tried, &jobs, salt, &memo, x.spread)) {
                 cost[j].push(if x.cheap && x.half { (v[0] + v[1]) / 2. } else { v[0] })
             }
             plays += fresh;
@@ -140,11 +142,11 @@ impl Steady {
 /// Trials of measured first locks (board, Hold, dug) in dealt futures, for `research/trial_even`. No player uses it.
 pub struct Bench {
     seat: Seat,
-    outer: bool,
+    outer: Spread,
 }
 impl Bench {
-    /// `inner`: the follower spreads its own futures evenly. `outer`: the first unseen piece and hole of the trials are spread evenly. Together they are Neon's `even_steady` (#433).
-    pub(crate) fn new(player: &Pilot, inner: bool, outer: bool) -> Option<Self> {
+    /// `inner`: the follower spreads its own futures evenly. `outer`: how the futures of the trials are spread. `inner` with `First` is Neon's `even_steady` (#433).
+    pub(crate) fn new(player: &Pilot, inner: bool, outer: Spread) -> Option<Self> {
         let (leaf, net) = player.learned()?;
         Some(Self { seat: Seat::new_with_even(leaf, net, &Arc::new(Net::lite(LITE)), CHEAP, inner), outer })
     }
@@ -157,8 +159,7 @@ impl Bench {
         let own = salt ^ race.cap.wrapping_mul(0x9e3779b97f4a7c15);
         let mut one = |t: &(u64, u8, bool), f: u64| {
             let x = all.iter().find(|x| (x.cap, x.hand, x.dig) == *t).unwrap();
-            let (piece, hole) = if self.outer { stratified_first(&race, own, f as usize) } else { (None, None) };
-            self.seat.play_stratified(&race, x, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25), piece, hole, &memo)
+            self.seat.play_stratified(&race, x, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25), spread(self.outer, &race, own, f as usize), &memo)
         };
         list.iter().map(|t| futures.clone().map(|f| one(t, f)).collect()).collect()
     }
