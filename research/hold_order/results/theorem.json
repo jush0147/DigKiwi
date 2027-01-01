@@ -1,0 +1,79 @@
+[
+  {
+    "m": 1,
+    "scripts": 2,
+    "matches": 2,
+    "orders": 1,
+    "decisions": 4,
+    "outcomes": 3,
+    "lifts": 2,
+    "strict": 0,
+    "tied": 0
+  },
+  {
+    "m": 2,
+    "scripts": 10,
+    "matches": 16,
+    "orders": 2,
+    "decisions": 24,
+    "outcomes": 18,
+    "lifts": 12,
+    "strict": 4,
+    "tied": 2
+  },
+  {
+    "m": 3,
+    "scripts": 54,
+    "matches": 144,
+    "orders": 6,
+    "decisions": 192,
+    "outcomes": 150,
+    "lifts": 72,
+    "strict": 42,
+    "tied": 6
+  },
+  {
+    "m": 4,
+    "scripts": 336,
+    "matches": 1536,
+    "orders": 24,
+    "decisions": 1920,
+    "outcomes": 1560,
+    "lifts": 480,
+    "strict": 336,
+    "tied": 24
+  },
+  {
+    "m": 5,
+    "scripts": 2400,
+    "matches": 19200,
+    "orders": 120,
+    "decisions": 23040,
+    "outcomes": 19320,
+    "lifts": 3600,
+    "strict": 2760,
+    "tied": 120
+  },
+  {
+    "m": 6,
+    "scripts": 19440,
+    "matches": 276480,
+    "orders": 720,
+    "decisions": 322560,
+    "outcomes": 277200,
+    "lifts": 30240,
+    "strict": 24480,
+    "tied": 720
+  },
+  {
+    "m": 7,
+    "scripts": 176400,
+    "matches": 4515840,
+    "orders": 5040,
+    "decisions": 5160960,
+    "outcomes": 4520880,
+    "lifts": 282240,
+    "strict": 236880,
+    "tied": 5040
+  }
+]

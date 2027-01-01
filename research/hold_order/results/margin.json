@@ -1,0 +1,736 @@
+{
+  "locks": 490235,
+  "scenarios": 47040,
+  "totals": {
+    "naive": 972,
+    "routed": 1016,
+    "informed": 1016,
+    "tight": 3076,
+    "expanded": 3272,
+    "second": 3423,
+    "third": 3511,
+    "full": 3549,
+    "oracle": 3610
+  },
+  "case13": {
+    "upper": 76,
+    "paths": {
+      "ZJIL": 6,
+      "ZJLI": 12,
+      "JZIL": 15,
+      "JZLI": 24,
+      "JLIZ": 87,
+      "JLZI": 45,
+      "LJIZ": 18,
+      "LJZI": 12
+    },
+    "discrete": {
+      "lock 11 T": 219
+    },
+    "gravity": {
+      "lock 11 T": 219
+    }
+  },
+  "rows": [
+    {
+      "i": 7,
+      "t": 80,
+      "h": "S",
+      "paths": [
+        2169,
+        5184,
+        8279,
+        11497
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 84,
+      "expanded": 112,
+      "second": 147,
+      "third": 147,
+      "full": 147,
+      "oracle": 147
+    },
+    {
+      "i": 7,
+      "t": 80,
+      "h": "T",
+      "paths": [
+        684,
+        1719,
+        2942,
+        4321
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 12,
+      "expanded": 16,
+      "second": 91,
+      "third": 116,
+      "full": 116,
+      "oracle": 116
+    },
+    {
+      "i": 9,
+      "t": 108,
+      "h": "I",
+      "paths": [
+        323,
+        610,
+        968,
+        1325
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 0,
+      "expanded": 0,
+      "second": 0,
+      "third": 0,
+      "full": 0,
+      "oracle": 0
+    },
+    {
+      "i": 9,
+      "t": 108,
+      "h": "J",
+      "paths": [
+        422,
+        1190,
+        1796,
+        2177
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 0,
+      "expanded": 0,
+      "second": 0,
+      "third": 14,
+      "full": 28,
+      "oracle": 56
+    },
+    {
+      "i": 9,
+      "t": 108,
+      "h": "L",
+      "paths": [
+        446,
+        670,
+        886,
+        1095
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 0,
+      "expanded": 0,
+      "second": 0,
+      "third": 0,
+      "full": 0,
+      "oracle": 0
+    },
+    {
+      "i": 9,
+      "t": 108,
+      "h": "O",
+      "paths": [
+        5900,
+        11243,
+        16247,
+        20745
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 0,
+      "expanded": 0,
+      "second": 32,
+      "third": 54,
+      "full": 60,
+      "oracle": 65
+    },
+    {
+      "i": 11,
+      "t": 87,
+      "h": "O",
+      "paths": [
+        272,
+        326,
+        544,
+        858
+      ],
+      "naive": 20,
+      "routed": 32,
+      "informed": 32,
+      "tight": 24,
+      "expanded": 36,
+      "second": 36,
+      "third": 44,
+      "full": 44,
+      "oracle": 60
+    },
+    {
+      "i": 11,
+      "t": 87,
+      "h": "S",
+      "paths": [
+        84,
+        108,
+        144,
+        208
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 0,
+      "expanded": 0,
+      "second": 0,
+      "third": 8,
+      "full": 16,
+      "oracle": 16
+    },
+    {
+      "i": 13,
+      "t": 10,
+      "h": "Z",
+      "paths": [
+        78,
+        147,
+        261,
+        423
+      ],
+      "naive": 48,
+      "routed": 68,
+      "informed": 68,
+      "tight": 48,
+      "expanded": 68,
+      "second": 68,
+      "third": 68,
+      "full": 68,
+      "oracle": 68
+    },
+    {
+      "i": 22,
+      "t": 66,
+      "h": "O",
+      "paths": [
+        4489,
+        9319,
+        14684,
+        21278
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 136,
+      "expanded": 140,
+      "second": 140,
+      "third": 140,
+      "full": 140,
+      "oracle": 140
+    },
+    {
+      "i": 22,
+      "t": 66,
+      "h": "S",
+      "paths": [
+        1679,
+        3165,
+        4706,
+        6288
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 168,
+      "expanded": 168,
+      "second": 168,
+      "third": 168,
+      "full": 168,
+      "oracle": 168
+    },
+    {
+      "i": 22,
+      "t": 66,
+      "h": "T",
+      "paths": [
+        1002,
+        1813,
+        2702,
+        3653
+      ],
+      "naive": 168,
+      "routed": 168,
+      "informed": 168,
+      "tight": 168,
+      "expanded": 168,
+      "second": 168,
+      "third": 168,
+      "full": 168,
+      "oracle": 168
+    },
+    {
+      "i": 22,
+      "t": 115,
+      "h": "O",
+      "paths": [
+        265,
+        526,
+        695,
+        780
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 72,
+      "expanded": 84,
+      "second": 84,
+      "third": 84,
+      "full": 84,
+      "oracle": 84
+    },
+    {
+      "i": 22,
+      "t": 115,
+      "h": "S",
+      "paths": [
+        58,
+        115,
+        154,
+        183
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 0,
+      "expanded": 0,
+      "second": 0,
+      "third": 0,
+      "full": 0,
+      "oracle": 0
+    },
+    {
+      "i": 25,
+      "t": 31,
+      "h": "O",
+      "paths": [
+        486,
+        1178,
+        2234,
+        3646
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 0,
+      "expanded": 0,
+      "second": 0,
+      "third": 0,
+      "full": 10,
+      "oracle": 10
+    },
+    {
+      "i": 25,
+      "t": 31,
+      "h": "Z",
+      "paths": [
+        86,
+        268,
+        432,
+        556
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 0,
+      "expanded": 0,
+      "second": 0,
+      "third": 0,
+      "full": 0,
+      "oracle": 0
+    },
+    {
+      "i": 25,
+      "t": 59,
+      "h": "I",
+      "paths": [
+        318,
+        454,
+        550,
+        634
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 168,
+      "expanded": 168,
+      "second": 168,
+      "third": 168,
+      "full": 168,
+      "oracle": 168
+    },
+    {
+      "i": 25,
+      "t": 59,
+      "h": "L",
+      "paths": [
+        282,
+        408,
+        516,
+        624
+      ],
+      "naive": 12,
+      "routed": 16,
+      "informed": 16,
+      "tight": 96,
+      "expanded": 120,
+      "second": 120,
+      "third": 120,
+      "full": 120,
+      "oracle": 120
+    },
+    {
+      "i": 25,
+      "t": 59,
+      "h": "O",
+      "paths": [
+        3251,
+        4835,
+        6303,
+        7743
+      ],
+      "naive": 12,
+      "routed": 12,
+      "informed": 12,
+      "tight": 96,
+      "expanded": 96,
+      "second": 96,
+      "third": 104,
+      "full": 104,
+      "oracle": 110
+    },
+    {
+      "i": 25,
+      "t": 59,
+      "h": "Z",
+      "paths": [
+        366,
+        636,
+        828,
+        960
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 96,
+      "expanded": 96,
+      "second": 96,
+      "third": 96,
+      "full": 96,
+      "oracle": 96
+    },
+    {
+      "i": 29,
+      "t": 150,
+      "h": "O",
+      "paths": [
+        37214,
+        72645,
+        106959,
+        140871
+      ],
+      "naive": 96,
+      "routed": 96,
+      "informed": 96,
+      "tight": 128,
+      "expanded": 134,
+      "second": 138,
+      "third": 138,
+      "full": 138,
+      "oracle": 144
+    },
+    {
+      "i": 29,
+      "t": 150,
+      "h": "S",
+      "paths": [
+        10310,
+        19874,
+        27900,
+        34854
+      ],
+      "naive": 168,
+      "routed": 168,
+      "informed": 168,
+      "tight": 168,
+      "expanded": 168,
+      "second": 168,
+      "third": 168,
+      "full": 168,
+      "oracle": 168
+    },
+    {
+      "i": 29,
+      "t": 150,
+      "h": "T",
+      "paths": [
+        3831,
+        6857,
+        9467,
+        11868
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 168,
+      "expanded": 168,
+      "second": 168,
+      "third": 168,
+      "full": 168,
+      "oracle": 168
+    },
+    {
+      "i": 29,
+      "t": 150,
+      "h": "Z",
+      "paths": [
+        10024,
+        17021,
+        23225,
+        29171
+      ],
+      "naive": 24,
+      "routed": 24,
+      "informed": 24,
+      "tight": 168,
+      "expanded": 168,
+      "second": 168,
+      "third": 168,
+      "full": 168,
+      "oracle": 168
+    },
+    {
+      "i": 33,
+      "t": 73,
+      "h": "O",
+      "paths": [
+        159,
+        411,
+        600,
+        733
+      ],
+      "naive": 24,
+      "routed": 24,
+      "informed": 24,
+      "tight": 136,
+      "expanded": 138,
+      "second": 140,
+      "third": 140,
+      "full": 140,
+      "oracle": 140
+    },
+    {
+      "i": 33,
+      "t": 73,
+      "h": "S",
+      "paths": [
+        39,
+        75,
+        86,
+        86
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 0,
+      "expanded": 0,
+      "second": 0,
+      "third": 0,
+      "full": 0,
+      "oracle": 0
+    },
+    {
+      "i": 39,
+      "t": 17,
+      "h": "O",
+      "paths": [
+        923,
+        3097,
+        5763,
+        8401
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 140,
+      "expanded": 142,
+      "second": 143,
+      "third": 143,
+      "full": 143,
+      "oracle": 143
+    },
+    {
+      "i": 39,
+      "t": 17,
+      "h": "S",
+      "paths": [
+        120,
+        369,
+        720,
+        1056
+      ],
+      "naive": 144,
+      "routed": 152,
+      "informed": 152,
+      "tight": 144,
+      "expanded": 152,
+      "second": 152,
+      "third": 152,
+      "full": 152,
+      "oracle": 152
+    },
+    {
+      "i": 41,
+      "t": 101,
+      "h": "J",
+      "paths": [
+        1508,
+        2716,
+        3475,
+        3896
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 28,
+      "expanded": 56,
+      "second": 56,
+      "third": 56,
+      "full": 56,
+      "oracle": 56
+    },
+    {
+      "i": 41,
+      "t": 101,
+      "h": "O",
+      "paths": [
+        8912,
+        21191,
+        31754,
+        40065
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 96,
+      "expanded": 108,
+      "second": 108,
+      "third": 108,
+      "full": 108,
+      "oracle": 108
+    },
+    {
+      "i": 41,
+      "t": 101,
+      "h": "Z",
+      "paths": [
+        3184,
+        5736,
+        7342,
+        8278
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 84,
+      "expanded": 112,
+      "second": 114,
+      "third": 114,
+      "full": 114,
+      "oracle": 114
+    },
+    {
+      "i": 54,
+      "t": 45,
+      "h": "I",
+      "paths": [
+        434,
+        845,
+        1224,
+        1662
+      ],
+      "naive": 112,
+      "routed": 112,
+      "informed": 112,
+      "tight": 168,
+      "expanded": 168,
+      "second": 168,
+      "third": 168,
+      "full": 168,
+      "oracle": 168
+    },
+    {
+      "i": 54,
+      "t": 45,
+      "h": "L",
+      "paths": [
+        413,
+        924,
+        1453,
+        2034
+      ],
+      "naive": 60,
+      "routed": 60,
+      "informed": 60,
+      "tight": 144,
+      "expanded": 150,
+      "second": 150,
+      "third": 153,
+      "full": 153,
+      "oracle": 153
+    },
+    {
+      "i": 54,
+      "t": 45,
+      "h": "T",
+      "paths": [
+        839,
+        1570,
+        2238,
+        2944
+      ],
+      "naive": 84,
+      "routed": 84,
+      "informed": 84,
+      "tight": 168,
+      "expanded": 168,
+      "second": 168,
+      "third": 168,
+      "full": 168,
+      "oracle": 168
+    },
+    {
+      "i": 54,
+      "t": 45,
+      "h": "Z",
+      "paths": [
+        1219,
+        2267,
+        3230,
+        4226
+      ],
+      "naive": 0,
+      "routed": 0,
+      "informed": 0,
+      "tight": 168,
+      "expanded": 168,
+      "second": 168,
+      "third": 168,
+      "full": 168,
+      "oracle": 168
+    }
+  ]
+}

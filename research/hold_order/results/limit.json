@@ -1,0 +1,55 @@
+{
+  "O": {
+    "IZJOI": {
+      "output": "TIJLTLIZJSI",
+      "reserve": "S",
+      "end": "O,3,882,480"
+    },
+    "IZJOT": {
+      "output": "TIJLTLIZJST",
+      "reserve": "S",
+      "end": "O,3,882,480"
+    },
+    "IZJOS": {
+      "output": "TIJLTLIZJSS",
+      "reserve": "S",
+      "end": "O,3,882,480"
+    },
+    "IZJOJ": {
+      "output": "TIJLTLIZJSJ",
+      "reserve": "S",
+      "end": "O,3,882,480"
+    },
+    "IZJOL": {
+      "output": "TIJLTLIZJSL",
+      "reserve": "S",
+      "end": "O,3,882,480"
+    },
+    "IJZOI": {
+      "output": "TIJLSLIJZTI",
+      "reserve": "T",
+      "end": "O,3,977,688"
+    },
+    "IJZOT": {
+      "output": "TIJLSLIJZTT",
+      "reserve": "T",
+      "end": "O,3,977,688"
+    },
+    "IJZOS": {
+      "output": "TIJLSLIJZTS",
+      "reserve": "T",
+      "end": "O,3,977,688"
+    },
+    "IJZOJ": {
+      "output": "TIJLSLIJZTJ",
+      "reserve": "T",
+      "end": "O,3,977,688"
+    },
+    "IJZOL": {
+      "output": "TIJLSLIJZTL",
+      "reserve": "T",
+      "end": "O,3,977,688"
+    }
+  },
+  "Z": {}
+}
