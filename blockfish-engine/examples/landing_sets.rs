@@ -1,6 +1,6 @@
 //! landing_sets COUNT SEED     Random boards above one garbage row with every resting place the engine finds, to check other move generators.
 //! Output: piece hole rows(10, bottom first, comma) then for each distinct form index the cells as row:mask pairs, one place per word (cells sorted).
-use blockfish::ai::fast::{FastBoard, FastPlaceGen, FastShapeTable};
+use blockfish::ai::fast::{FastBoard, FastPlaceGen, FastShapeTable, EMPTY_ROW};
 fn main() {
     let mut a = std::env::args().skip(1).map(|x| x.parse::<u64>().unwrap());
     let (n, mut s) = (a.next().unwrap(), a.next().unwrap());
@@ -20,7 +20,7 @@ fn main() {
         let dense = 1 + next() % 8;
         let mut b = FastBoard::empty();
         b.garbage_rows = 1;
-        b.data[0] = 1023 ^ (1 << hole);
+        b.data[0] = EMPTY_ROW | 1023 ^ (1 << hole);
         b.rows = 1;
         for y in 0..high {
             let mut r = 0u16;
@@ -35,7 +35,7 @@ fn main() {
             if r == 0 {
                 break;
             }
-            b.data[y + 1] = r;
+            b.data[y + 1] = EMPTY_ROW | r;
             b.rows = (y + 2) as u8;
         }
         for p in 0..7u8 {
@@ -52,7 +52,7 @@ fn main() {
                 .collect();
             words.sort();
             words.dedup();
-            let rows: Vec<String> = b.data[1..=10].iter().map(|x| x.to_string()).collect();
+            let rows: Vec<String> = b.data[1..=10].iter().map(|x| (x & 1023).to_string()).collect();
             println!("{} {} {} {}", p, hole, rows.join(","), words.join(" "));
         }
     }
