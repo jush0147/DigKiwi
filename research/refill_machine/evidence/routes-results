@@ -1,0 +1,21 @@
+routes {'contexts': 1440, 'paths': 20831, 'unlimited': 1748} unlimited score 11341
+state vertices internal edges
+path 58051 37220 56611
+board 57611 36972 56336
+flat 46423 30824 48893
+action 36607 30816 48210
+type 21119 15328 22506
+global action 23436 21448 37688 roots 1183
+global type 9159 7171 13112 roots 1027
+M state masks score incremental-set incremental-score cumulative-set cumulative-score
+1 path 1832 11311 17 17 17 17
+1 board 1832 11311 0 0 17 17
+1 flat 1832 11311 0 0 17 17
+1 action 1832 11311 0 0 17 17
+1 type 1829 11311 3 0 17 17
+2 path 1748 11341 0 0 0 0
+2 board 1748 11341 0 0 0 0
+2 flat 1748 11341 0 0 0 0
+2 action 1748 11341 0 0 0 0
+2 type 1748 11341 0 0 0 0
+sum after choosing z [4344, 4344, 4344, 4344, 4344, 4364, 4436]

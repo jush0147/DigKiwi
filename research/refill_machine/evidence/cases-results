@@ -1,0 +1,20 @@
+cases {'contexts': 16909, 'paths': 454654, 'unlimited': 20632} unlimited score 274932
+state vertices internal edges
+path 920831 466177 903922
+board 910955 461253 896786
+flat 716115 385961 753874
+action 537404 385953 749307
+type 403496 252045 472717
+global action 76062 72573 199679 roots 10583
+global type 30227 26738 99885 roots 8177
+M state masks score incremental-set incremental-score cumulative-set cumulative-score
+1 path 23954 273742 920 674 920 674
+1 board 23970 273734 8 8 928 682
+1 flat 24062 273732 24 2 932 684
+1 action 24062 273732 0 0 932 684
+1 type 24523 273315 191 189 1116 868
+2 path 20632 274932 0 0 0 0
+2 board 20632 274932 0 0 0 0
+2 flat 20632 274932 0 0 0 0
+2 action 20632 274932 0 0 0 0
+2 type 20632 274932 0 0 0 0

@@ -1,0 +1,5 @@
+cases contexts 16909 root types 8177 reuse 8732
+programs 10785 instructions 68619
+exact states 76062 type states 30227 decoder pairs 153720
+positive tests 344161 locks 1332632
+json bytes 11185890

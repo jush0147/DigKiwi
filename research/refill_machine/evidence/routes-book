@@ -1,0 +1,5 @@
+routes contexts 1440 root types 1027 reuse 413
+programs 1328 instructions 8152
+exact states 23436 type states 9159 decoder pairs 29395
+positive tests 16367 locks 65542
+json bytes 1977053
