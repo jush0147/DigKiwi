@@ -1,0 +1,9 @@
+1800 seeds, 7200 endings, 0 other lines; topped out 0 0 0 0
+usual width: mean 20.720416666666665 locks to the end
+four times as wide, change in locks: -0.0512 [-0.0693, -0.0338] shorter 782 longer 522
+aiming at 19 locks: within 19 0.2758333333333333 -> 0.2773611111111111 ratio 1.0055 [0.9906, 1.0210]
+not aiming: within 19 0.27166666666666667 -> 0.27555555555555555 ratio 1.0143 [0.9985, 1.0307]
+usual seconds a lock on one thread 0.202 longest 0.938
+four times seconds a lock on one thread 0.733 longest 2.677
+usual, aiming seconds a lock on one thread 0.192 longest 0.913
+four times, aiming seconds a lock on one thread 0.666 longest 2.669
