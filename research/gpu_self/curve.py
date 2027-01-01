@@ -3,6 +3,7 @@ a race done in 62 pieces has won against 62 and more and lost against 61 and les
 whatever was played, and what really happened later counts only as long as the locks played were the best ones for b too. The board is read once; the target only enters at the end, as a question put to what was read.
 table=1: points by difficulty instead of one target a game. A race that is done within line k gets as many points as games it usually takes to do so once (1 / SHARE: 1.2 points for the usual ones, 215 for what it does
 once in 215 games), and every lock is played for the most points to be expected. The table is made of its own results, for every number of rows, and moves with them. Its chances are then those of this one way of playing.
+whole=1: once it has got as far as whole races, it plays nothing but those.
 mirror=1, hide: half of the lessons are seen in a mirror, and in this share of them the last pieces are not shown, as in learn.py."""
 import os, time, json, functools
 import numpy as np, jax, jax.numpy as jnp
@@ -40,7 +41,7 @@ def think(w, s, b, table):
         twin = ((code[:, :, None] == code[:, None, :]) & (jnp.arange(code.shape[1])[None, None, :] < jnp.arange(code.shape[1])[None, :, None])).any(-1); t, j = lax.top_k(jnp.where(twin, 2 * BAD, t), K); i = pick(i, j); root = pick(first, i); lost = (t <= BAD).reshape(-1); z = M.ahead(jax.tree.map(lambda a: pick(a, j).reshape((-1,) + a.shape[2:]), full))
 def deal(key, n, T, top):
     """New games: rows, the pieces given, and how many more or fewer each of the other targets would give."""
-    a, b, c, d = jax.random.split(key, 4); j = jnp.full(n, KINDS - 1) if P.table else jax.random.randint(d, (n,), 0, KINDS); L = jax.random.randint(a, (n,), 1, top + 1); G = jnp.maximum(L[:, None], jnp.floor(T[L] + jax.random.uniform(c, (n, 1))).astype(jnp.int32)); g = pick(G, j[:, None])[:, 0]
+    a, b, c, d = jax.random.split(key, 4); j = jnp.full(n, KINDS - 1) if P.table else jax.random.randint(d, (n,), 0, KINDS); L = jax.random.randint(a, (n,), 1, top + 1); L = jnp.where(top == P.race, P.race, L) if P.whole else L; G = jnp.maximum(L[:, None], jnp.floor(T[L] + jax.random.uniform(c, (n, 1))).astype(jnp.int32)); g = pick(G, j[:, None])[:, 0]
     return C.fresh(b, n, L), g, L * KINDS + j, jnp.where(L == P.race, jnp.clip(g, 0, MOST - 1), 0), G - g[:, None]
 def step(w, z, key, T, top):
     s, p, L, B, D = z; a, b = jax.random.split(key); m, cut = C.choices(s, P.places, P.rounds); v, out, won = chances(w, s, m, p[:, None] + D); j = (L % KINDS)[:, None]; i = jnp.argmax(points(v, D) if P.table else jnp.take_along_axis(v, j[:, None], 2)[..., 0], 1)[:, None]
