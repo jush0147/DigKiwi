@@ -20,12 +20,5 @@ whole-r1-direct play.py race1 race=100 games=4096 steps=16 beam=0 turns=30
 whole-r1-8x6 play.py race1 race=100 games=1024 steps=16 beam=8 depth=6 turns=18
 whole-r1-8x6-4 play.py race1 race=100 games=1024 steps=16 beam=8 depth=6 deal=4 turns=18
 whole-r1-32x6 play.py race1 race=100 games=512 steps=16 beam=32 depth=6 turns=18
-# 19:03 UTC: the exact goal last. The discount only helped to learn to walk: go on from race1 with no discount at all and a lost game begun again.
-exact1 origin=race1 pure=1 race=100 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=50 lr=3e-4 low=3e-5 hide=0.5 locks=1.5e8 seed=1
-whole-e1-direct play.py exact1 pure=1 race=100 games=4096 steps=16 beam=0 turns=30
-whole-e1-8x6 play.py exact1 pure=1 race=100 games=1024 steps=16 beam=8 depth=6 turns=18
-# 19:00 UTC: nothing but the rules and the goal (pure): no discount, no fine for losing but having to begin again, the real field of 20 rows, left and right not told to be alike, nothing hidden, no thinking.
-pure-full pure=1 mixed=0 race=100 tall=17 hide=0 mirror=0 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=1.5e8 minutes=12 seed=1
-pure-any pure=1 mixed=1 race=100 tall=17 hide=0 mirror=0 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=1.5e8 minutes=12 seed=1
 # A bigger network from another random beginning.
 big2 race=100 games=4096 steps=16 wide=1024 mid=512 batch=1024 passes=2 every=50 locks=4e8 seed=2

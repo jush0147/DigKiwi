@@ -13,7 +13,7 @@ import numpy as np, jax, jax.numpy as jnp
 from jax import lax
 os.environ.setdefault('TALL', next((a[5:] for a in sys.argv if a.startswith('tall=')), '10'))
 import cheese as C
-S = dict(games=512, steps=32, places=80, wide=256, mid=128, lam=0.8, lr=1e-3, low=1e-4, locks=3e6, batch=4096, passes=1, near=0.1, far=0.02, ramp=0.3, seed=1, every=20, rounds=3, hide=0.5, beam=0, depth=6, deal=0, race=0, stray=0.0, heat=0.3, pure=0, mixed=0, mirror=1, tall=10, minutes=1e9, origin='')
+S = dict(games=512, steps=32, places=80, wide=256, mid=128, lam=0.8, lr=1e-3, low=1e-4, locks=3e6, batch=4096, passes=1, near=0.1, far=0.02, ramp=0.3, seed=1, every=20, rounds=3, hide=0.5, beam=0, depth=6, deal=0, race=0, stray=0.0, heat=0.3, pure=0, mixed=0, mirror=1, tall=10, rate=0.1, slack=12.0, minutes=1e9, origin='')
 jax.config.update('jax_default_matmul_precision', 'tensorfloat32')             # enough for prices, twice as fast where the card can do it
 OUT = sys.argv[1]
 for a in sys.argv[2:]: k, v = a.split('='); S[k] = v if k == 'origin' else type(S[k])(float(v))
