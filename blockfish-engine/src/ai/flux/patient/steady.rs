@@ -49,6 +49,7 @@ pub struct Steady {
     line: Line,
     seats: Vec<Seat>,
     pub plays: u64,
+    pub switches: u64,
 }
 impl Steady {
     pub(crate) fn new(player: &Pilot, x: Spend) -> Option<Self> {
@@ -56,7 +57,7 @@ impl Steady {
         let (form, line) = if x.cheap { (CHEAP, SMALL) } else { (USUAL, FOUR) };
         let lite = Arc::new(Net::lite(LITE));
         let seat = || Seat::new(leaf, net, &lite, form);
-        Some(Self { x, line, seats: (0..x.threads.max(1)).map(|_| seat()).collect(), plays: 0 })
+        Some(Self { x, line, seats: (0..x.threads.max(1)).map(|_| seat()).collect(), plays: 0, switches: 0 })
     }
     /// A better first lock than the player's own, whose `ranked` locks these are.
     pub(crate) fn other(&mut self, o: &Observation, ranked: &[(Move, f64)]) -> Option<Move> {
@@ -80,7 +81,12 @@ impl Steady {
         let q = race.q.iter().fold(o.remaining as u64, |x, &p| x * 7 + p as u64);
         let salt = race.cap.wrapping_mul(0x9e3779b97f4a7c15) ^ q.wrapping_mul(0xd1342543de82ef95) ^ 0x6a09e667f3bcc909;
         let i = self.choose(&race, &tried, salt, start);
-        (i > 0).then(|| tried[i].0.mv)
+        if i > 0 {
+            self.switches += 1;
+            Some(tried[i].0.mv)
+        } else {
+            None
+        }
     }
     fn choose(&mut self, race: &Race, tried: &[(Lock, f64)], salt: u64, start: Instant) -> usize {
         let (k, x, line) = (tried.len(), self.x, self.line);

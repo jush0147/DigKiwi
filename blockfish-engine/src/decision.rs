@@ -441,6 +441,11 @@ impl Engine {
         self.steady.as_ref().map_or(0, |s| s.plays)
     }
 
+    #[cfg(feature = "convert-study")]
+    pub fn steady_switches(&self) -> u64 {
+        self.steady.as_ref().map_or(0, |s| s.switches)
+    }
+
     pub fn set_funnel(&mut self, on: bool) {
         if let Some(p) = &mut self.pilot {
             p.set_funnel(on)

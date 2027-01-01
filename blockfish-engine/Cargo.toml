@@ -115,6 +115,10 @@ name = "opening_skip_audit"
 required-features = ["convert-study", "block-stacker"]
 
 [[example]]
+name = "skip20_large_audit"
+required-features = ["convert-study", "block-stacker"]
+
+[[example]]
 name = "bounded"
 required-features = ["bounded"]
 
