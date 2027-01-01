@@ -1,0 +1,1 @@
+try1 beam 0 depth 6: per 100 rows 265.56 +- 0.11, lost per 1000 locks 0.003, 149987 locks a second
