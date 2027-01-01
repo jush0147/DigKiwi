@@ -102,7 +102,8 @@ def turn(w, o, s, g, c, n, key, rate):
     at = jnp.concatenate([jax.random.permutation(k, y.shape[0])[:m * P.batch].reshape(m, P.batch) for k in jax.random.split(b, P.passes)])
     (w, o, n), l = lax.scan(learn, (w, o, n), (at, jax.random.bernoulli(b, 0.5 if P.mirror else 0.0, (at.shape[0],))))
     dug = t['dig'].mean(); ok = on.sum(); return w, o, s, n, dict(loss=l.mean(), dug=dug, dead=t['dead'].mean(), done=t['done'].mean(), v0=jnp.float32(v0), cut=t['cut'].mean(), spread=jnp.std(y), high=t['tops'].mean())
-def whole(w): return dict(w, queue=jnp.pad(w['queue'], ((0, 0), (0, 8 - w['queue'].shape[1]), (0, 0))), left=w.get('left', jnp.zeros((SOON, w['cell'].shape[1]))))      # networks from before 'piece not known yet' and 'rows still to be dug'
+def many(x): n = P.race + 1 if P.pure else 0; return jnp.concatenate([x, jnp.repeat(x[-1:], max(0, n - x.shape[0]), 0)])      # the goal without discount needs an entry for every number of rows left
+def whole(w): return dict(w, queue=jnp.pad(w['queue'], ((0, 0), (0, 8 - w['queue'].shape[1]), (0, 0))), left=many(w.get('left', jnp.zeros((SOON, w['cell'].shape[1])))))      # networks from before 'piece not known yet' and 'rows still to be dug'
 def net(n):                                                                    # a file, or the name of a finished job next to this checkout (worker.py)
     z = np.load(n if os.path.exists(n) else os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../runs/research/gpu_self/runs', n + '.npz')); w = {k[2:]: jnp.asarray(z[k]) for k in z if k.startswith('w.')}; return whole(w), json.loads(str(z['rest']))
 def save(f, w, o, s, rest): np.savez(f + '.part.npz', **{'w.' + k: np.asarray(v) for k, v in w.items()}, **{'m.' + k: np.asarray(v[0]) for k, v in o.items()}, **{'q.' + k: np.asarray(v[1]) for k, v in o.items()}, rest=json.dumps(rest)); os.replace(f + '.part.npz', f + '.npz')
