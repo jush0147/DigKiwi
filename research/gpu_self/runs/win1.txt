@@ -1,0 +1,4 @@
+3.28M locks, 58 s, 56.6k a second, up to 11 rows, pieces given for 1 5 20 50 100 rows 1.0 5.0 - - -, won of 1-5 74% 6-30 25% 31- 0%, per 100 rows 357.7, lost per 1000 locks 14.46, loss 0.3088, height 8.14, left out 0.0003
+6.55M locks, 80 s, 150.7k a second, up to 19 rows, pieces given for 1 5 20 50 100 rows 1.0 7.6 - - -, won of 1-5 65% 6-30 32% 31- 0%, per 100 rows 404.2, lost per 1000 locks 1.49, loss 0.4008, height 3.37, left out 0.0000
+9.83M locks, 101 s, 152.9k a second, up to 24 rows, pieces given for 1 5 20 50 100 rows 1.0 7.1 79.3 - -, won of 1-5 65% 6-30 31% 31- 0%, per 100 rows 406.4, lost per 1000 locks 0.86, loss 0.3821, height 3.28, left out 0.0000
+13.11M locks, 122 s, 154.0k a second, up to 28 rows, pieces given for 1 5 20 50 100 rows 1.0 7.8 68.0 - -, won of 1-5 66% 6-30 31% 31- 0%, per 100 rows 405.0, lost per 1000 locks 0.74, loss 0.3677, height 3.32, left out 0.0000
