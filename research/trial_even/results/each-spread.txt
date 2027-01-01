@@ -1,0 +1,13 @@
+7094 locks, 80 walks
+  both     one future   variance 0.2747, against both 1.000 [1.000, 1.000]
+  both     mean of 4    variance 0.0630, against both 1.000 [1.000, 1.000]
+  both     mean of 8    variance 0.0295, against both 1.000 [1.000, 1.000]
+  both     mean of 16   variance 0.0139, against both 1.000 [1.000, 1.000]
+  each     one future   variance 0.2739, against both 0.997 [0.991, 1.003]
+  each     mean of 4    variance 0.0606, against both 0.963 [0.950, 0.976]
+  each     mean of 8    variance 0.0270, against both 0.913 [0.895, 0.931]
+  each     mean of 16   variance 0.0123, against both 0.886 [0.860, 0.913]
+  none     one future   variance 0.2765, against both 1.007 [0.998, 1.016]
+  none     mean of 4    variance 0.0707, against both 1.123 [1.105, 1.141]
+  none     mean of 8    variance 0.0337, against both 1.140 [1.117, 1.164]
+  none     mean of 16   variance 0.0162, against both 1.162 [1.129, 1.196]
