@@ -1,0 +1,1834 @@
+[
+  {
+    "id": 0,
+    "i": 5,
+    "t": 103,
+    "level": 64,
+    "common": [
+      [
+        "SD",
+        "Left",
+        "CCW",
+        "HD"
+      ]
+    ],
+    "unit": 544,
+    "early": [
+      12800
+    ],
+    "late": [
+      4164
+    ],
+    "moves": [
+      {
+        "key": 4164,
+        "piece": "O",
+        "rotation": 0,
+        "x": 2,
+        "y": 3,
+        "early": 0,
+        "late": 408
+      },
+      {
+        "key": 4322,
+        "piece": "O",
+        "rotation": 0,
+        "x": 7,
+        "y": 1,
+        "early": 0,
+        "late": 272
+      },
+      {
+        "key": 4354,
+        "piece": "O",
+        "rotation": 0,
+        "x": 8,
+        "y": 1,
+        "early": 0,
+        "late": 306
+      },
+      {
+        "key": 12800,
+        "piece": "S",
+        "rotation": 1,
+        "x": 0,
+        "y": -1,
+        "early": 306,
+        "late": 306
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "3/32"
+  },
+  {
+    "id": 1,
+    "i": 5,
+    "t": 124,
+    "level": 76,
+    "common": [
+      [
+        "SD",
+        "Left",
+        "Left",
+        "Left",
+        "CW",
+        "HD"
+      ]
+    ],
+    "unit": 4352,
+    "early": [
+      9888
+    ],
+    "late": [
+      12960
+    ],
+    "moves": [
+      {
+        "key": 9888,
+        "piece": "T",
+        "rotation": 3,
+        "x": 5,
+        "y": -1,
+        "early": 68,
+        "late": 198
+      },
+      {
+        "key": 12960,
+        "piece": "S",
+        "rotation": 1,
+        "x": 5,
+        "y": -1,
+        "early": 0,
+        "late": 436
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "1/128"
+  },
+  {
+    "id": 2,
+    "i": 9,
+    "t": 141,
+    "level": 86,
+    "common": [],
+    "unit": 26112,
+    "early": [
+      12960
+    ],
+    "late": [
+      704
+    ],
+    "moves": [
+      {
+        "key": 704,
+        "piece": "I",
+        "rotation": 1,
+        "x": 6,
+        "y": -1,
+        "early": 0,
+        "late": 2342
+      },
+      {
+        "key": 12960,
+        "piece": "S",
+        "rotation": 1,
+        "x": 5,
+        "y": -1,
+        "early": 792,
+        "late": 1606
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "23/1632"
+  },
+  {
+    "id": 3,
+    "i": 39,
+    "t": 157,
+    "level": 90,
+    "common": [
+      [
+        "Hold",
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "Right",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "CW",
+        "HD"
+      ]
+    ],
+    "unit": 272,
+    "early": [
+      21184
+    ],
+    "late": [
+      8896
+    ],
+    "moves": [
+      {
+        "key": 8292,
+        "piece": "T",
+        "rotation": 0,
+        "x": 3,
+        "y": 3,
+        "early": 0,
+        "late": 16
+      },
+      {
+        "key": 8324,
+        "piece": "T",
+        "rotation": 0,
+        "x": 4,
+        "y": 3,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 8356,
+        "piece": "T",
+        "rotation": 0,
+        "x": 5,
+        "y": 3,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 8835,
+        "piece": "T",
+        "rotation": 1,
+        "x": 4,
+        "y": 2,
+        "early": 0,
+        "late": 16
+      },
+      {
+        "key": 8868,
+        "piece": "T",
+        "rotation": 1,
+        "x": 5,
+        "y": 3,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 8896,
+        "piece": "T",
+        "rotation": 1,
+        "x": 6,
+        "y": -1,
+        "early": 0,
+        "late": 144
+      },
+      {
+        "key": 9315,
+        "piece": "T",
+        "rotation": 2,
+        "x": 3,
+        "y": 2,
+        "early": 0,
+        "late": 16
+      },
+      {
+        "key": 9348,
+        "piece": "T",
+        "rotation": 2,
+        "x": 4,
+        "y": 3,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 9379,
+        "piece": "T",
+        "rotation": 2,
+        "x": 5,
+        "y": 2,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 9860,
+        "piece": "T",
+        "rotation": 3,
+        "x": 4,
+        "y": 3,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 9891,
+        "piece": "T",
+        "rotation": 3,
+        "x": 5,
+        "y": 2,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 20580,
+        "piece": "J",
+        "rotation": 0,
+        "x": 3,
+        "y": 3,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 20612,
+        "piece": "J",
+        "rotation": 0,
+        "x": 4,
+        "y": 3,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 20644,
+        "piece": "J",
+        "rotation": 0,
+        "x": 5,
+        "y": 3,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 20993,
+        "piece": "J",
+        "rotation": 1,
+        "x": 0,
+        "y": 0,
+        "early": 0,
+        "late": 128
+      },
+      {
+        "key": 21122,
+        "piece": "J",
+        "rotation": 1,
+        "x": 4,
+        "y": 1,
+        "early": 0,
+        "late": 16
+      },
+      {
+        "key": 21156,
+        "piece": "J",
+        "rotation": 1,
+        "x": 5,
+        "y": 3,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 21184,
+        "piece": "J",
+        "rotation": 1,
+        "x": 6,
+        "y": -1,
+        "early": 32,
+        "late": 80
+      },
+      {
+        "key": 21604,
+        "piece": "J",
+        "rotation": 2,
+        "x": 3,
+        "y": 3,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 21635,
+        "piece": "J",
+        "rotation": 2,
+        "x": 4,
+        "y": 2,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 21667,
+        "piece": "J",
+        "rotation": 2,
+        "x": 5,
+        "y": 2,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 22148,
+        "piece": "J",
+        "rotation": 3,
+        "x": 4,
+        "y": 3,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 22180,
+        "piece": "J",
+        "rotation": 3,
+        "x": 5,
+        "y": 3,
+        "early": 0,
+        "late": 48
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "1/17"
+  },
+  {
+    "id": 4,
+    "i": 41,
+    "t": 8,
+    "level": 11,
+    "common": [
+      [
+        "Hold",
+        "Left",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "Right",
+        "CW",
+        "Right",
+        "HD"
+      ]
+    ],
+    "unit": 4352,
+    "early": [
+      9728
+    ],
+    "late": [
+      22210
+    ],
+    "moves": [
+      {
+        "key": 8421,
+        "piece": "T",
+        "rotation": 0,
+        "x": 7,
+        "y": 4,
+        "early": 0,
+        "late": 68
+      },
+      {
+        "key": 9445,
+        "piece": "T",
+        "rotation": 2,
+        "x": 7,
+        "y": 4,
+        "early": 0,
+        "late": 68
+      },
+      {
+        "key": 9728,
+        "piece": "T",
+        "rotation": 3,
+        "x": 0,
+        "y": -1,
+        "early": 68,
+        "late": 200
+      },
+      {
+        "key": 9957,
+        "piece": "T",
+        "rotation": 3,
+        "x": 7,
+        "y": 4,
+        "early": 0,
+        "late": 68
+      },
+      {
+        "key": 20677,
+        "piece": "J",
+        "rotation": 0,
+        "x": 6,
+        "y": 4,
+        "early": 0,
+        "late": 238
+      },
+      {
+        "key": 20709,
+        "piece": "J",
+        "rotation": 0,
+        "x": 7,
+        "y": 4,
+        "early": 0,
+        "late": 238
+      },
+      {
+        "key": 21091,
+        "piece": "J",
+        "rotation": 1,
+        "x": 3,
+        "y": 2,
+        "early": 0,
+        "late": 170
+      },
+      {
+        "key": 21122,
+        "piece": "J",
+        "rotation": 1,
+        "x": 4,
+        "y": 1,
+        "early": 0,
+        "late": 34
+      },
+      {
+        "key": 21253,
+        "piece": "J",
+        "rotation": 1,
+        "x": 8,
+        "y": 4,
+        "early": 0,
+        "late": 238
+      },
+      {
+        "key": 21701,
+        "piece": "J",
+        "rotation": 2,
+        "x": 6,
+        "y": 4,
+        "early": 0,
+        "late": 238
+      },
+      {
+        "key": 21732,
+        "piece": "J",
+        "rotation": 2,
+        "x": 7,
+        "y": 3,
+        "early": 0,
+        "late": 238
+      },
+      {
+        "key": 22115,
+        "piece": "J",
+        "rotation": 3,
+        "x": 3,
+        "y": 2,
+        "early": 0,
+        "late": 102
+      },
+      {
+        "key": 22210,
+        "piece": "J",
+        "rotation": 3,
+        "x": 6,
+        "y": 1,
+        "early": 0,
+        "late": 270
+      },
+      {
+        "key": 22245,
+        "piece": "J",
+        "rotation": 3,
+        "x": 7,
+        "y": 4,
+        "early": 0,
+        "late": 238
+      },
+      {
+        "key": 22277,
+        "piece": "J",
+        "rotation": 3,
+        "x": 8,
+        "y": 4,
+        "early": 0,
+        "late": 238
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "1/128"
+  },
+  {
+    "id": 5,
+    "i": 84,
+    "t": 146,
+    "level": 85,
+    "common": [],
+    "unit": 30464,
+    "early": [
+      16992
+    ],
+    "late": [
+      17025
+    ],
+    "moves": [
+      {
+        "key": 16992,
+        "piece": "Z",
+        "rotation": 1,
+        "x": 3,
+        "y": -1,
+        "early": 952,
+        "late": 3434
+      },
+      {
+        "key": 17025,
+        "piece": "Z",
+        "rotation": 1,
+        "x": 4,
+        "y": 0,
+        "early": 0,
+        "late": 4216
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "23/1792"
+  },
+  {
+    "id": 6,
+    "i": 85,
+    "t": 160,
+    "level": 91,
+    "common": [
+      [
+        "Left",
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ]
+    ],
+    "unit": 544,
+    "early": [
+      640
+    ],
+    "late": [
+      4098,
+      4354
+    ],
+    "moves": [
+      {
+        "key": 194,
+        "piece": "I",
+        "rotation": 0,
+        "x": 6,
+        "y": 1,
+        "early": 0,
+        "late": 170
+      },
+      {
+        "key": 514,
+        "piece": "I",
+        "rotation": 1,
+        "x": 0,
+        "y": 1,
+        "early": 0,
+        "late": 340
+      },
+      {
+        "key": 640,
+        "piece": "I",
+        "rotation": 1,
+        "x": 4,
+        "y": -1,
+        "early": 68,
+        "late": 204
+      },
+      {
+        "key": 706,
+        "piece": "I",
+        "rotation": 1,
+        "x": 6,
+        "y": 1,
+        "early": 0,
+        "late": 306
+      },
+      {
+        "key": 738,
+        "piece": "I",
+        "rotation": 1,
+        "x": 7,
+        "y": 1,
+        "early": 0,
+        "late": 238
+      },
+      {
+        "key": 770,
+        "piece": "I",
+        "rotation": 1,
+        "x": 8,
+        "y": 1,
+        "early": 0,
+        "late": 238
+      },
+      {
+        "key": 802,
+        "piece": "I",
+        "rotation": 1,
+        "x": 9,
+        "y": 1,
+        "early": 0,
+        "late": 306
+      },
+      {
+        "key": 4098,
+        "piece": "O",
+        "rotation": 0,
+        "x": 0,
+        "y": 1,
+        "early": 0,
+        "late": 374
+      },
+      {
+        "key": 4129,
+        "piece": "O",
+        "rotation": 0,
+        "x": 1,
+        "y": 0,
+        "early": 0,
+        "late": 340
+      },
+      {
+        "key": 4290,
+        "piece": "O",
+        "rotation": 0,
+        "x": 6,
+        "y": 1,
+        "early": 0,
+        "late": 340
+      },
+      {
+        "key": 4322,
+        "piece": "O",
+        "rotation": 0,
+        "x": 7,
+        "y": 1,
+        "early": 0,
+        "late": 340
+      },
+      {
+        "key": 4354,
+        "piece": "O",
+        "rotation": 0,
+        "x": 8,
+        "y": 1,
+        "early": 0,
+        "late": 374
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "1/16",
+    "aliases": [
+      {
+        "i": 85,
+        "t": 161,
+        "common": [
+          [
+            "Right",
+            "Right",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          [
+            "Hold",
+            "Right",
+            "Right",
+            "CW",
+            "HD"
+          ]
+        ],
+        "rootUnchanged": true
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "i": 85,
+    "t": 162,
+    "level": 91,
+    "common": [
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ]
+    ],
+    "unit": 544,
+    "early": [
+      640
+    ],
+    "late": [
+      514,
+      802
+    ],
+    "moves": [
+      {
+        "key": 194,
+        "piece": "I",
+        "rotation": 0,
+        "x": 6,
+        "y": 1,
+        "early": 0,
+        "late": 238
+      },
+      {
+        "key": 514,
+        "piece": "I",
+        "rotation": 1,
+        "x": 0,
+        "y": 1,
+        "early": 0,
+        "late": 442
+      },
+      {
+        "key": 640,
+        "piece": "I",
+        "rotation": 1,
+        "x": 4,
+        "y": -1,
+        "early": 68,
+        "late": 306
+      },
+      {
+        "key": 706,
+        "piece": "I",
+        "rotation": 1,
+        "x": 6,
+        "y": 1,
+        "early": 0,
+        "late": 408
+      },
+      {
+        "key": 738,
+        "piece": "I",
+        "rotation": 1,
+        "x": 7,
+        "y": 1,
+        "early": 0,
+        "late": 306
+      },
+      {
+        "key": 770,
+        "piece": "I",
+        "rotation": 1,
+        "x": 8,
+        "y": 1,
+        "early": 0,
+        "late": 306
+      },
+      {
+        "key": 802,
+        "piece": "I",
+        "rotation": 1,
+        "x": 9,
+        "y": 1,
+        "early": 0,
+        "late": 442
+      },
+      {
+        "key": 4098,
+        "piece": "O",
+        "rotation": 0,
+        "x": 0,
+        "y": 1,
+        "early": 0,
+        "late": 374
+      },
+      {
+        "key": 4129,
+        "piece": "O",
+        "rotation": 0,
+        "x": 1,
+        "y": 0,
+        "early": 0,
+        "late": 340
+      },
+      {
+        "key": 4290,
+        "piece": "O",
+        "rotation": 0,
+        "x": 6,
+        "y": 1,
+        "early": 0,
+        "late": 340
+      },
+      {
+        "key": 4322,
+        "piece": "O",
+        "rotation": 0,
+        "x": 7,
+        "y": 1,
+        "early": 0,
+        "late": 340
+      },
+      {
+        "key": 4354,
+        "piece": "O",
+        "rotation": 0,
+        "x": 8,
+        "y": 1,
+        "early": 0,
+        "late": 374
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "1/16"
+  },
+  {
+    "id": 8,
+    "i": 91,
+    "t": 141,
+    "level": 84,
+    "common": [
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "Right",
+        "Right",
+        "SD",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "SD",
+        "CW",
+        "HD"
+      ]
+    ],
+    "unit": 544,
+    "early": [
+      21216
+    ],
+    "late": [
+      4163,
+      4195,
+      21664
+    ],
+    "moves": [
+      {
+        "key": 4163,
+        "piece": "O",
+        "rotation": 0,
+        "x": 2,
+        "y": 2,
+        "early": 0,
+        "late": 374
+      },
+      {
+        "key": 4195,
+        "piece": "O",
+        "rotation": 0,
+        "x": 3,
+        "y": 2,
+        "early": 0,
+        "late": 374
+      },
+      {
+        "key": 4355,
+        "piece": "O",
+        "rotation": 0,
+        "x": 8,
+        "y": 2,
+        "early": 0,
+        "late": 306
+      },
+      {
+        "key": 20547,
+        "piece": "J",
+        "rotation": 0,
+        "x": 2,
+        "y": 2,
+        "early": 0,
+        "late": 102
+      },
+      {
+        "key": 20707,
+        "piece": "J",
+        "rotation": 0,
+        "x": 7,
+        "y": 2,
+        "early": 0,
+        "late": 102
+      },
+      {
+        "key": 21091,
+        "piece": "J",
+        "rotation": 1,
+        "x": 3,
+        "y": 2,
+        "early": 0,
+        "late": 170
+      },
+      {
+        "key": 21122,
+        "piece": "J",
+        "rotation": 1,
+        "x": 4,
+        "y": 1,
+        "early": 0,
+        "late": 170
+      },
+      {
+        "key": 21216,
+        "piece": "J",
+        "rotation": 1,
+        "x": 7,
+        "y": -1,
+        "early": 34,
+        "late": 34
+      },
+      {
+        "key": 21250,
+        "piece": "J",
+        "rotation": 1,
+        "x": 8,
+        "y": 1,
+        "early": 0,
+        "late": 102
+      },
+      {
+        "key": 21539,
+        "piece": "J",
+        "rotation": 2,
+        "x": 1,
+        "y": 2,
+        "early": 0,
+        "late": 68
+      },
+      {
+        "key": 21570,
+        "piece": "J",
+        "rotation": 2,
+        "x": 2,
+        "y": 1,
+        "early": 0,
+        "late": 102
+      },
+      {
+        "key": 21664,
+        "piece": "J",
+        "rotation": 2,
+        "x": 5,
+        "y": -1,
+        "early": 0,
+        "late": 374
+      },
+      {
+        "key": 21698,
+        "piece": "J",
+        "rotation": 2,
+        "x": 6,
+        "y": 1,
+        "early": 0,
+        "late": 102
+      },
+      {
+        "key": 21731,
+        "piece": "J",
+        "rotation": 2,
+        "x": 7,
+        "y": 2,
+        "early": 0,
+        "late": 102
+      },
+      {
+        "key": 22083,
+        "piece": "J",
+        "rotation": 3,
+        "x": 2,
+        "y": 2,
+        "early": 0,
+        "late": 102
+      },
+      {
+        "key": 22115,
+        "piece": "J",
+        "rotation": 3,
+        "x": 3,
+        "y": 2,
+        "early": 0,
+        "late": 170
+      },
+      {
+        "key": 22275,
+        "piece": "J",
+        "rotation": 3,
+        "x": 8,
+        "y": 2,
+        "early": 0,
+        "late": 102
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "1/32",
+    "aliases": [
+      {
+        "i": 91,
+        "t": 142,
+        "common": [
+          [
+            "Right",
+            "Right",
+            "SD",
+            "Right",
+            "CW",
+            "HD"
+          ],
+          [
+            "SD",
+            "CW",
+            "HD"
+          ]
+        ],
+        "rootUnchanged": true
+      },
+      {
+        "i": 91,
+        "t": 143,
+        "common": [
+          [
+            "SD",
+            "CW",
+            "HD"
+          ]
+        ],
+        "rootUnchanged": true
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "i": 96,
+    "t": 126,
+    "level": 75,
+    "common": [
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Rot180",
+        "HD"
+      ],
+      [
+        "SD",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ]
+    ],
+    "unit": 544,
+    "early": [
+      16992
+    ],
+    "late": [
+      4324,
+      4356
+    ],
+    "moves": [
+      {
+        "key": 4324,
+        "piece": "O",
+        "rotation": 0,
+        "x": 7,
+        "y": 3,
+        "early": 0,
+        "late": 136
+      },
+      {
+        "key": 4356,
+        "piece": "O",
+        "rotation": 0,
+        "x": 8,
+        "y": 3,
+        "early": 0,
+        "late": 136
+      },
+      {
+        "key": 16580,
+        "piece": "Z",
+        "rotation": 0,
+        "x": 6,
+        "y": 3,
+        "early": 0,
+        "late": 68
+      },
+      {
+        "key": 16612,
+        "piece": "Z",
+        "rotation": 0,
+        "x": 7,
+        "y": 3,
+        "early": 0,
+        "late": 68
+      },
+      {
+        "key": 16992,
+        "piece": "Z",
+        "rotation": 1,
+        "x": 3,
+        "y": -1,
+        "early": 68,
+        "late": 68
+      },
+      {
+        "key": 17156,
+        "piece": "Z",
+        "rotation": 1,
+        "x": 8,
+        "y": 3,
+        "early": 0,
+        "late": 68
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "1/16"
+  },
+  {
+    "id": 10,
+    "i": 109,
+    "t": 176,
+    "level": 95,
+    "common": [
+      [
+        "CW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "CCW",
+        "HD"
+      ]
+    ],
+    "unit": 4352,
+    "early": [
+      26240
+    ],
+    "late": [
+      25760
+    ],
+    "moves": [
+      {
+        "key": 4162,
+        "piece": "O",
+        "rotation": 0,
+        "x": 2,
+        "y": 1,
+        "early": 0,
+        "late": 276
+      },
+      {
+        "key": 4194,
+        "piece": "O",
+        "rotation": 0,
+        "x": 3,
+        "y": 1,
+        "early": 0,
+        "late": 272
+      },
+      {
+        "key": 4226,
+        "piece": "O",
+        "rotation": 0,
+        "x": 4,
+        "y": 1,
+        "early": 0,
+        "late": 238
+      },
+      {
+        "key": 4289,
+        "piece": "O",
+        "rotation": 0,
+        "x": 6,
+        "y": 0,
+        "early": 0,
+        "late": 170
+      },
+      {
+        "key": 25760,
+        "piece": "L",
+        "rotation": 2,
+        "x": 5,
+        "y": -1,
+        "early": 0,
+        "late": 946
+      },
+      {
+        "key": 26240,
+        "piece": "L",
+        "rotation": 3,
+        "x": 4,
+        "y": -1,
+        "early": 34,
+        "late": 884
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "1/256"
+  },
+  {
+    "id": 11,
+    "i": 110,
+    "t": 96,
+    "level": 58,
+    "common": [
+      [
+        "Hold",
+        "Right",
+        "Right",
+        "CW",
+        "HD"
+      ]
+    ],
+    "unit": 4352,
+    "early": [
+      8704
+    ],
+    "late": [
+      16896
+    ],
+    "moves": [
+      {
+        "key": 8355,
+        "piece": "T",
+        "rotation": 0,
+        "x": 5,
+        "y": 2,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 8387,
+        "piece": "T",
+        "rotation": 0,
+        "x": 6,
+        "y": 2,
+        "early": 0,
+        "late": 116
+      },
+      {
+        "key": 8419,
+        "piece": "T",
+        "rotation": 0,
+        "x": 7,
+        "y": 2,
+        "early": 0,
+        "late": 66
+      },
+      {
+        "key": 8704,
+        "piece": "T",
+        "rotation": 1,
+        "x": 0,
+        "y": -1,
+        "early": 168,
+        "late": 506
+      },
+      {
+        "key": 8899,
+        "piece": "T",
+        "rotation": 1,
+        "x": 6,
+        "y": 2,
+        "early": 0,
+        "late": 116
+      },
+      {
+        "key": 8930,
+        "piece": "T",
+        "rotation": 1,
+        "x": 7,
+        "y": 1,
+        "early": 0,
+        "late": 116
+      },
+      {
+        "key": 8963,
+        "piece": "T",
+        "rotation": 1,
+        "x": 8,
+        "y": 2,
+        "early": 0,
+        "late": 166
+      },
+      {
+        "key": 9379,
+        "piece": "T",
+        "rotation": 2,
+        "x": 5,
+        "y": 2,
+        "early": 0,
+        "late": 48
+      },
+      {
+        "key": 9410,
+        "piece": "T",
+        "rotation": 2,
+        "x": 6,
+        "y": 1,
+        "early": 0,
+        "late": 116
+      },
+      {
+        "key": 9443,
+        "piece": "T",
+        "rotation": 2,
+        "x": 7,
+        "y": 2,
+        "early": 0,
+        "late": 66
+      },
+      {
+        "key": 9891,
+        "piece": "T",
+        "rotation": 3,
+        "x": 5,
+        "y": 2,
+        "early": 0,
+        "late": 216
+      },
+      {
+        "key": 9922,
+        "piece": "T",
+        "rotation": 3,
+        "x": 6,
+        "y": 1,
+        "early": 0,
+        "late": 116
+      },
+      {
+        "key": 9955,
+        "piece": "T",
+        "rotation": 3,
+        "x": 7,
+        "y": 2,
+        "early": 0,
+        "late": 116
+      },
+      {
+        "key": 9986,
+        "piece": "T",
+        "rotation": 3,
+        "x": 8,
+        "y": 1,
+        "early": 0,
+        "late": 166
+      },
+      {
+        "key": 16515,
+        "piece": "Z",
+        "rotation": 0,
+        "x": 4,
+        "y": 2,
+        "early": 0,
+        "late": 102
+      },
+      {
+        "key": 16579,
+        "piece": "Z",
+        "rotation": 0,
+        "x": 6,
+        "y": 2,
+        "early": 0,
+        "late": 102
+      },
+      {
+        "key": 16611,
+        "piece": "Z",
+        "rotation": 0,
+        "x": 7,
+        "y": 2,
+        "early": 0,
+        "late": 68
+      },
+      {
+        "key": 16896,
+        "piece": "Z",
+        "rotation": 1,
+        "x": 0,
+        "y": -1,
+        "early": 50,
+        "late": 536
+      },
+      {
+        "key": 17091,
+        "piece": "Z",
+        "rotation": 1,
+        "x": 6,
+        "y": 2,
+        "early": 0,
+        "late": 102
+      },
+      {
+        "key": 17122,
+        "piece": "Z",
+        "rotation": 1,
+        "x": 7,
+        "y": 1,
+        "early": 0,
+        "late": 102
+      },
+      {
+        "key": 17155,
+        "piece": "Z",
+        "rotation": 1,
+        "x": 8,
+        "y": 2,
+        "early": 0,
+        "late": 136
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "15/4352"
+  },
+  {
+    "id": 12,
+    "i": 116,
+    "t": 112,
+    "level": 67,
+    "common": [],
+    "unit": 194208,
+    "early": [
+      21568
+    ],
+    "late": [
+      21120
+    ],
+    "moves": [
+      {
+        "key": 17058,
+        "piece": "Z",
+        "rotation": 1,
+        "x": 5,
+        "y": 1,
+        "early": 0,
+        "late": 32504
+      },
+      {
+        "key": 17091,
+        "piece": "Z",
+        "rotation": 1,
+        "x": 6,
+        "y": 2,
+        "early": 0,
+        "late": 136
+      },
+      {
+        "key": 21120,
+        "piece": "J",
+        "rotation": 1,
+        "x": 4,
+        "y": -1,
+        "early": 0,
+        "late": 38750
+      },
+      {
+        "key": 21568,
+        "piece": "J",
+        "rotation": 2,
+        "x": 2,
+        "y": -1,
+        "early": 8364,
+        "late": 36862
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "59/12138"
+  },
+  {
+    "id": 13,
+    "i": 116,
+    "t": 113,
+    "level": 67,
+    "common": [],
+    "unit": 27744,
+    "early": [
+      16992
+    ],
+    "late": [
+      12864
+    ],
+    "moves": [
+      {
+        "key": 12864,
+        "piece": "S",
+        "rotation": 1,
+        "x": 2,
+        "y": -1,
+        "early": 0,
+        "late": 4488
+      },
+      {
+        "key": 16992,
+        "piece": "Z",
+        "rotation": 1,
+        "x": 3,
+        "y": -1,
+        "early": 1020,
+        "late": 2498
+      },
+      {
+        "key": 17057,
+        "piece": "Z",
+        "rotation": 1,
+        "x": 5,
+        "y": 0,
+        "early": 0,
+        "late": 4216
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "5/272"
+  },
+  {
+    "id": 14,
+    "i": 122,
+    "t": 67,
+    "level": 40,
+    "common": [
+      [
+        "Left",
+        "Left",
+        "Left",
+        "CCW",
+        "HD"
+      ]
+    ],
+    "unit": 544,
+    "early": [
+      21152
+    ],
+    "late": [
+      672
+    ],
+    "moves": [
+      {
+        "key": 672,
+        "piece": "I",
+        "rotation": 1,
+        "x": 5,
+        "y": -1,
+        "early": 0,
+        "late": 306
+      },
+      {
+        "key": 21152,
+        "piece": "J",
+        "rotation": 1,
+        "x": 5,
+        "y": -1,
+        "early": 68,
+        "late": 204
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "1/16"
+  },
+  {
+    "id": 15,
+    "i": 122,
+    "t": 68,
+    "level": 41,
+    "common": [],
+    "unit": 4352,
+    "early": [
+      21152
+    ],
+    "late": [
+      672
+    ],
+    "moves": [
+      {
+        "key": 672,
+        "piece": "I",
+        "rotation": 1,
+        "x": 5,
+        "y": -1,
+        "early": 0,
+        "late": 1184
+      },
+      {
+        "key": 21152,
+        "piece": "J",
+        "rotation": 1,
+        "x": 5,
+        "y": -1,
+        "early": 68,
+        "late": 710
+      },
+      {
+        "key": 21249,
+        "piece": "J",
+        "rotation": 1,
+        "x": 8,
+        "y": 0,
+        "early": 0,
+        "late": 68
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "1/128"
+  },
+  {
+    "id": 16,
+    "i": 125,
+    "t": 8,
+    "level": 11,
+    "common": [
+      [
+        "Hold",
+        "CCW",
+        "HD"
+      ],
+      [
+        "Hold",
+        "Left",
+        "CCW",
+        "HD"
+      ]
+    ],
+    "unit": 544,
+    "early": [
+      21216
+    ],
+    "late": [
+      20481
+    ],
+    "moves": [
+      {
+        "key": 20481,
+        "piece": "J",
+        "rotation": 0,
+        "x": 0,
+        "y": 0,
+        "early": 0,
+        "late": 374
+      },
+      {
+        "key": 21090,
+        "piece": "J",
+        "rotation": 1,
+        "x": 3,
+        "y": 1,
+        "early": 0,
+        "late": 102
+      },
+      {
+        "key": 21123,
+        "piece": "J",
+        "rotation": 1,
+        "x": 4,
+        "y": 2,
+        "early": 0,
+        "late": 102
+      },
+      {
+        "key": 21216,
+        "piece": "J",
+        "rotation": 1,
+        "x": 7,
+        "y": -1,
+        "early": 102,
+        "late": 102
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "3/32"
+  },
+  {
+    "id": 17,
+    "i": 125,
+    "t": 9,
+    "level": 11,
+    "common": [
+      [
+        "Hold",
+        "Left",
+        "CCW",
+        "HD"
+      ]
+    ],
+    "unit": 544,
+    "early": [
+      21216
+    ],
+    "late": [
+      20481
+    ],
+    "moves": [
+      {
+        "key": 20481,
+        "piece": "J",
+        "rotation": 0,
+        "x": 0,
+        "y": 0,
+        "early": 0,
+        "late": 272
+      },
+      {
+        "key": 21090,
+        "piece": "J",
+        "rotation": 1,
+        "x": 3,
+        "y": 1,
+        "early": 0,
+        "late": 68
+      },
+      {
+        "key": 21123,
+        "piece": "J",
+        "rotation": 1,
+        "x": 4,
+        "y": 2,
+        "early": 0,
+        "late": 68
+      },
+      {
+        "key": 21216,
+        "piece": "J",
+        "rotation": 1,
+        "x": 7,
+        "y": -1,
+        "early": 102,
+        "late": 170
+      }
+    ],
+    "rootUnchanged": true,
+    "loss": "3/32"
+  }
+]
