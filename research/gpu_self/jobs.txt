@@ -40,10 +40,10 @@ short-curve curve.py race=30 rare=1 tall=17 places=128 games=4096 steps=16 wide=
 told-short-curve told.py short-curve tell=44,46,48,50,52,55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
 short-plain race=30 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 near=0.1 far=0.005 mirror=0 hide=0 locks=1.5e8 seed=1
 told-short-plain told.py short-plain tell=44,46,48,50,52,55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
-short-rare-2 win.py race=30 rare=1 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=1.5e8 seed=2
+short-rare-b win.py race=30 rare=1 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=1.5e8 seed=2
 short-win-2 win.py race=30 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=1.5e8 seed=2
 short-mean-2 race=30 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 near=0.1 far=0.005 locks=1.5e8 seed=2
-told-short-rare-2 told.py short-rare-2 tell=55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
+told-short-rare-b told.py short-rare-b tell=55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
 told-short-win-2 told.py short-win-2 tell=55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
 told-short-mean-2 told.py short-mean-2 tell=55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
 # A bigger network from another random beginning.
