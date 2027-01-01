@@ -1,3 +1,6 @@
 # NAME, then the settings of learn.py. See worker.py. First the speed of the machine, then the real ones.
 speed1 games=4096 steps=16 wide=256 mid=128 batch=8192 every=10 locks=1e9 minutes=3
 speed2 games=8192 steps=16 wide=512 mid=256 batch=8192 every=10 locks=1e9 minutes=3
+# 16:33 UTC: speed1 gives 300k locks a second. Short trials of the settings first (200 million locks), then the long ones with several seeds.
+try1 games=4096 steps=16 wide=512 mid=256 batch=2048 every=20 locks=2e8
+try2 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=20 locks=2e8 minutes=40
