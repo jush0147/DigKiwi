@@ -1,0 +1,11 @@
+1944 boards with a choice, 80 walks
+prices by the strong follower (#411)
+  half                   saves +0.393% [+0.114, +0.677], trials 20.6, other lock 9.4%
+  half, both             saves +0.557% [+0.293, +0.834], trials 21.5, other lock 11.5%; less half: +0.164% [-0.015, +0.355]
+  whole                  saves +0.308% [+0.028, +0.597], trials 20.1, other lock 9.5%; less half: -0.085% [-0.177, -0.002]
+  whole, both            saves +0.484% [+0.242, +0.748], trials 21.2, other lock 10.9%; less half: +0.091% [-0.105, +0.295]
+prices by the quick follower
+  half                   saves +0.985% [+0.556, +1.440], trials 28.4, other lock 17.2%
+  half, both             saves +1.151% [+0.737, +1.619], trials 29.3, other lock 18.3%; less half: +0.166% [-0.082, +0.426]
+  whole                  saves +0.737% [+0.335, +1.165], trials 27.7, other lock 17.3%; less half: -0.248% [-0.431, -0.083]
+  whole, both            saves +0.996% [+0.653, +1.399], trials 29.6, other lock 17.6%; less half: +0.011% [-0.268, +0.294]
