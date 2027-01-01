@@ -39,3 +39,8 @@
 124.52M locks, 857 s, 149.5k a second, per 100 rows 243.8, lost per 1000 locks 0.00, loss 0.2685, spread 0.936, height 3.26, left out 0.0000
 127.80M locks, 879 s, 149.5k a second, per 100 rows 243.7, lost per 1000 locks 0.00, loss 0.2681, spread 0.937, height 3.24, left out 0.0000
 131.07M locks, 901 s, 149.5k a second, per 100 rows 243.8, lost per 1000 locks 0.00, loss 0.2677, spread 0.936, height 3.25, left out 0.0000
+134.35M locks, 923 s, 149.5k a second, per 100 rows 243.7, lost per 1000 locks 0.00, loss 0.2696, spread 0.937, height 3.24, left out 0.0000
+137.63M locks, 945 s, 149.4k a second, per 100 rows 243.4, lost per 1000 locks 0.00, loss 0.2689, spread 0.939, height 3.24, left out 0.0000
+140.90M locks, 967 s, 149.5k a second, per 100 rows 243.8, lost per 1000 locks 0.00, loss 0.2690, spread 0.944, height 3.24, left out 0.0000
+144.18M locks, 989 s, 149.6k a second, per 100 rows 243.4, lost per 1000 locks 0.00, loss 0.2671, spread 0.933, height 3.25, left out 0.0000
+147.46M locks, 1011 s, 149.5k a second, per 100 rows 243.6, lost per 1000 locks 0.00, loss 0.2676, spread 0.938, height 3.26, left out 0.0000
