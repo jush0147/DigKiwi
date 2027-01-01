@@ -27,7 +27,7 @@ def start(key):
                 w1=g(6, P.wide, P.mid) / P.wide ** .5, b1=jnp.zeros(P.mid), w2=g(7, P.mid, P.mid) / P.mid ** .5 * .5, b2=jnp.zeros(P.mid), w3=jnp.zeros(P.mid), b3=jnp.zeros(()), left=jnp.zeros((P.race + 1 if P.pure else SOON, P.wide)))
 def bits(a, n, like): return (a[..., None] >> jnp.arange(n) & 1).astype(like.dtype)
 def public(w, k):                                                             # first layer, the part that does not depend on where the piece went
-    return w['hand'][k['hand']] + w['b0'] + bits(k['bag'], 7, w['bag']) @ w['bag'] + sum(w['hole'][i][k['holes'][..., i]] for i in range(9)) + sum(w['queue'][i][k['queue'][..., i]] for i in range(5))
+    return w['hand'][k['hand']] + w['b0'] + bits(k['bag'], 7, w['bag']) @ w['bag'] + sum(w['hole'][i][k['holes'][..., i]] for i in range(9)) + sum(w['queue'][i][jnp.minimum(k['queue'][..., i], 7)] for i in range(5))
 def rest(w, x): x = jax.nn.relu(x); x = jax.nn.relu(x @ w['w1'] + w['b1']); x = x + jax.nn.relu(x @ w['w2'] + w['b2']); return x @ w['w3'] + w['b3']
 def cells(w, board, rows, left): b = board[..., 1:C.H + 1]; return bits(b, 10, w['cell']).reshape(b.shape[:-1] + (C.H * 10,)) @ w['cell'] + w['rows'][rows] + w['left'][jnp.clip(left, 0, w['left'].shape[0] - 1)]
 def price(w, k): return rest(w, public(w, k) + cells(w, k['board'], k['rows'], k['left']))
@@ -38,12 +38,12 @@ def prices(w, s, m):
     return jnp.where(left == 0, 0, rest(w, x + cells(w, m['board'], C.refill(s['rows'][:, None], m['lines'], m['dig'], left), left)))
 def flip(k):
     b = k['board']; m = sum((b >> i & 1) << (9 - i) for i in range(10)); bag = sum((k['bag'] >> i & 1) << MIRROR[i] for i in range(7))
-    return dict(board=m, holes=jnp.where(k['holes'] < 10, 9 - k['holes'], 10), rows=k['rows'], left=k['left'], hand=MIRROR[k['hand']], queue=jnp.append(MIRROR, 7)[k['queue']], bag=bag)
+    return dict(board=m, holes=jnp.where(k['holes'] < 10, 9 - k['holes'], 10), rows=k['rows'], left=k['left'], hand=MIRROR[k['hand']], queue=jnp.append(MIRROR, jnp.array([7, 8]))[k['queue']], bag=bag)
 def cover(k, j, m):
     """The same moment with the last j pieces of Next and the last m garbage rows not known yet: pieces go back into the bag, rows lose their hole."""
     bag, q = k['bag'], k['queue']
     for i in range(4, -1, -1):
-        out = i >= 5 - j; back = bag | 1 << jnp.minimum(q[:, i], 6); bag = jnp.where(out, jnp.where(back == 127, 0, back), bag); q = q.at[:, i].set(jnp.where(out, 7, q[:, i]))
+        out = (i >= 5 - j) & (q[:, i] < 7); back = bag | 1 << jnp.minimum(q[:, i], 6); bag = jnp.where(out, jnp.where(back == 127, 0, back), bag); q = q.at[:, i].set(jnp.where(out, 7, q[:, i]))
     return dict(k, queue=q, bag=bag, holes=jnp.where(jnp.arange(9) < ((k['holes'] < 10).sum(-1) - m)[:, None], k['holes'], 10))
 def conceal(key, k):
     a, b, c = jax.random.split(key, 3); n = k['hand'].shape; j = jnp.where(jax.random.uniform(a, n) < P.hide, jax.random.randint(b, n, 1, 6), 0); return cover(k, j, jnp.floor(jax.random.uniform(c, n) * (j + 1)).astype(jnp.int32))
@@ -63,17 +63,18 @@ def think(w, s, g, c, v0=0.0):
         t, i = lax.top_k(v, min(3 * K, v.shape[1])); par = i // P.places; q = jax.tree.map(lambda a: pick(a, i).reshape((-1, 1) + a.shape[2:]), m); z = {x: y.reshape((n, -1) + y.shape[1:])[jnp.arange(n)[:, None], par].reshape((-1,) + y.shape[1:]) for x, y in z.items()}
         full = jax.tree.map(lambda a: a.reshape((n, -1) + a.shape[2:]), C.known(z, q)); code = (jnp.concatenate([full['board'], full['holes']], -1) * jnp.asarray(CODE, jnp.int32)).sum(-1) ^ (full['hand'] * 40503 + full['rows'] * 7919)
         twin = ((code[:, :, None] == code[:, None, :]) & (jnp.arange(code.shape[1])[None, None, :] < jnp.arange(code.shape[1])[None, :, None])).any(-1); t, j = lax.top_k(jnp.where(twin, 2 * BAD, t), K); return jax.tree.map(lambda a: pick(a, j), full), pick(i, j), t
-    z, had, root, lost = s, jnp.zeros(n), None, None
+    z, had, root, lost = s, jnp.zeros(n), None, None; far = jnp.zeros(n, bool); near = best, top
     for d in range(P.depth):
+        far = z['queue'].reshape(n, -1)[:, 0] > 6                            # Hold is empty and the piece of this lock is not known: the best plan up to here counts
         m, _ = C.choices(z, P.places, P.rounds); gain, v, over = grade(z, m, had, d); v = v if lost is None else jnp.where(lost[:, None], 3 * BAD, v); over = over & (v > BAD)
         gain, v, over = (x.reshape(n, -1) for x in (gain, v, over)); first = jnp.broadcast_to(jnp.arange(P.places), v.shape) if root is None else jnp.repeat(root, P.places, 1); m = jax.tree.map(lambda a: a.reshape((n, -1) + a.shape[2:]), m)
         e = jnp.where(over, v, 3 * BAD); i = jnp.argmax(e, 1)[:, None]; e = pick(e, i)[:, 0]; best = jnp.where(e > top, pick(first, i)[:, 0], best); top = jnp.maximum(top, e); v = jnp.where(over, 3 * BAD, v)
-        if d == P.depth - 1 and not P.deal: i = jnp.argmax(v, 1)[:, None]; e = pick(v, i)[:, 0]; return jnp.where(e > top, pick(first, i)[:, 0], best), jnp.maximum(e, top)
-        k, i, t = keep(z, m, v, P.beam if d < P.depth - 1 else P.deal); root = pick(first, i); had = pick(gain, i).reshape(-1); lost = (t <= BAD).reshape(-1); z = ahead(jax.tree.map(lambda a: a.reshape((-1,) + a.shape[2:]), k))
+        if d == P.depth - 1 and not P.deal: i = jnp.argmax(v, 1)[:, None]; e = jnp.where(far, near[1], pick(v, i)[:, 0]); return jnp.where(e > top, jnp.where(far, near[0], pick(first, i)[:, 0]), best), jnp.maximum(e, top)
+        k, i, t = keep(z, m, v, P.beam if d < P.depth - 1 else P.deal); root = pick(first, i); near = (root[:, 0], t[:, 0]) if d < P.depth - 1 else near; had = pick(gain, i).reshape(-1); lost = (t <= BAD).reshape(-1); z = ahead(jax.tree.map(lambda a: a.reshape((-1,) + a.shape[2:]), k))
     bag = jnp.where(z['bag'] == 0, 127, z['bag']); total = 0
     for p in range(7):
         y = dict(z, queue=z['queue'].at[:, 0].set(p), bag=bag & ~(1 << p)); m, _ = C.choices(y, P.places, P.rounds); _, v, _ = grade(y, m, had, P.depth); total = total + (bag >> p & 1) * jnp.maximum(v.max(1), had + (1 - c) ** P.depth * lost_worth(z['left'], g, c, v0))
-    v = jnp.where(lost, 3 * BAD, total / bits(bag, 7, total).sum(-1)).reshape(n, -1); i = jnp.argmax(v, 1)[:, None]; e = pick(v, i)[:, 0]; return jnp.where(e > top, pick(root, i)[:, 0], best), jnp.maximum(e, top)
+    v = jnp.where(lost, 3 * BAD, total / bits(bag, 7, total).sum(-1)).reshape(n, -1); i = jnp.argmax(v, 1)[:, None]; e = jnp.where(far, near[1], pick(v, i)[:, 0]); return jnp.where(e > top, jnp.where(far, near[0], pick(root, i)[:, 0]), best), jnp.maximum(e, top)
 def step(w, s, key, g, c, v0=0.0):
     a, b, z = jax.random.split(key, 3); m, cut = C.choices(s, P.places, P.rounds)
     off = jnp.zeros(cut.shape, bool)

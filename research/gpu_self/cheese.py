@@ -92,17 +92,20 @@ def holes_after(key, holes, seen, want):
     return jnp.stack(out, 1)
 ENDLESS = 9999
 def fresh(key, n, race=ENDLESS):
-    """A new race of so many rows (endless if not given): at most nine rows of garbage on the screen, a piece in Hold, Current and Next-5. (The very first Hold of a game is taken as done.)"""
+    """A new race of so many rows (endless if not given): at most nine rows of garbage on the screen, and six pieces: Current and Next-5. Hold is empty.
+    With an empty Hold, to lock Current or to press Hold and lock the first of Next is the same as with Current in Hold and the first of Next in play. So that is how it is written down; the one thing that differs is that the last of the
+    six pieces after it has not come yet. It stands as 8 (not shown, and Hold is empty). Whoever locks the first of Next has used Hold and sees one piece more from then on."""
     k = jax.random.split(key, 9); bag = jnp.zeros(n, jnp.int32); q = []
-    for i in range(7): p, bag = draw(k[i], bag); q.append(p)
+    for i in range(6): p, bag = draw(k[i], bag); q.append(p)
+    q.append(jnp.full(n, 8))
     left = jnp.broadcast_to(race, (n,)); rows = jnp.minimum(left, 9); holes = holes_after(k[8], jnp.zeros((n, 9), jnp.int32), jnp.zeros(n, jnp.int32), rows); holes = jnp.where(jnp.arange(9) < rows[:, None], holes, 10); board = jnp.zeros((n, R), jnp.int32).at[:, 0].set(FULL ^ (1 << holes[:, 0]))
     return dict(board=board, holes=holes, rows=rows, left=left, hand=q[0], queue=jnp.stack(q[1:], 1), bag=bag)
 LOW = H + 1                                                                   # places are looked for up to this row
 def high(b): return (jnp.where(b[..., 1:] != 0, jnp.arange(1, R), 0)).max(-1)
 def choices(s, K, rounds=3):
     """Every legal lock of every game, at most K (the lowest ones): boards after it, whether it digs, rows cleared, whether Hold was pressed, which are real, and how many were left out."""
-    n = s['hand'].shape[0]; two = jnp.concatenate([s['queue'][:, 0], s['hand']]); rest = resting(jnp.concatenate([s['board']] * 2), two, rounds)[:, :, :LOW]
-    bit = (rest[..., None] >> jnp.arange(10) & 1).reshape(2, n, 4, LOW, 10); bit = bit.at[1].multiply((s['hand'] != s['queue'][:, 0])[:, None, None, None])
+    n = s['hand'].shape[0]; far = s['queue'][:, 0] > 6; two = jnp.concatenate([jnp.minimum(s['queue'][:, 0], 6), s['hand']]); rest = resting(jnp.concatenate([s['board']] * 2), two, rounds)[:, :, :LOW]
+    bit = (rest[..., None] >> jnp.arange(10) & 1).reshape(2, n, 4, LOW, 10); bit = bit.at[1].multiply((s['hand'] != s['queue'][:, 0])[:, None, None, None]) * ~far[:, None, None, None]        # a piece nobody knows yet cannot be locked
     flat = bit.transpose(1, 3, 0, 2, 4).reshape(n, -1).astype(jnp.int32); c = HOLD(jnp.cumsum(flat, 1))
     at = jax.vmap(lambda a: jnp.searchsorted(a, jnp.arange(1, K + 1)))(c); real = at < flat.shape[1]; at = jnp.minimum(at, flat.shape[1] - 1)
     at, real = HOLD((at, real)); y, w, r, x = HOLD((at // 80, at // 40 % 2, at // 10 % 4, at % 10))
@@ -113,11 +116,11 @@ def refill(rows, lines, dig, goal):                                           # 
     left = rows - dig; return jnp.minimum(goal, jnp.where(lines == 0, 9, jnp.where((dig == 1) & (left < 3), left + 1, left)))
 def known(s, a):
     """What is public right after a lock, before the next piece and new garbage show: a has [N, ..] locks."""
-    d = a['dig']; e = (slice(None),) + (None,) * (d.ndim - 1); left = s['rows'][e] - d
+    q = s['queue'][:, 1:]; d = a['dig']; e = (slice(None),) + (None,) * (d.ndim - 1); left = s['rows'][e] - d
     i = jnp.arange(9) + d[..., None]; h = jnp.take_along_axis(jnp.broadcast_to(s['holes'][e], d.shape + (9,)), jnp.minimum(i, 8), -1)
     return dict(board=a['board'], holes=jnp.where(jnp.arange(9) < left[..., None], h, 10), rows=refill(s['rows'][e], a['lines'], d, s['left'][e] - d), left=s['left'][e] - d,
-                hand=jnp.where(a['swap'] == 1, s['queue'][:, 0][e], s['hand'][e]), queue=jnp.broadcast_to(s['queue'][:, 1:][e], d.shape + (5,)), bag=jnp.broadcast_to(s['bag'][e], d.shape))
+                hand=jnp.where(a['swap'] == 1, s['queue'][:, 0][e], s['hand'][e]), queue=jnp.concatenate([jnp.broadcast_to(q[:, :4][e], d.shape + (4,)), jnp.where((q[:, 4][e] == 8) & (a['swap'] == 0), 7, q[:, 4][e])[..., None]], -1), bag=jnp.broadcast_to(s['bag'][e], d.shape))
 def reveal(key, k):
-    """The next piece and the new garbage rows come."""
-    a, b = jax.random.split(key); seen = (k['holes'] < 10).sum(-1); p, bag = draw(a, k['bag']); holes = holes_after(b, jnp.where(k['holes'] < 10, k['holes'], 0), seen, k['rows'])
+    """The next piece and the new garbage rows come. With Hold empty until now (last of Next 7 or 8) the piece that was still missing comes, and one more if Hold has just been used (7)."""
+    a, b = jax.random.split(key); last = k['queue'][:, -1]; x, rest = draw(jax.random.fold_in(a, 1), k['bag']); k = dict(k, queue=k['queue'].at[:, -1].set(jnp.where(last > 6, x, last)), bag=jnp.where(last > 6, rest, k['bag'])); seen = (k['holes'] < 10).sum(-1); p, bag = draw(a, k['bag']); p, bag = jnp.where(last == 8, 8, p), jnp.where(last == 8, k['bag'], bag); holes = holes_after(b, jnp.where(k['holes'] < 10, k['holes'], 0), seen, k['rows'])
     return dict(board=k['board'].at[:, 0].set(FULL ^ (1 << holes[:, 0])), holes=holes, rows=k['rows'], left=k['left'], hand=k['hand'], queue=jnp.concatenate([k['queue'], p[:, None]], 1), bag=bag)

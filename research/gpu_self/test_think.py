@@ -6,10 +6,11 @@ ch = jax.jit(lambda s: C.choices(s, 80)[0]); ah = jax.jit(L.ahead); kn = jax.jit
 one = lambda m, i: jax.tree.map(lambda x: L.pick(x, i[:, None]), m); flat = lambda k: jax.tree.map(lambda x: x[:, 0], k)
 for t in range(40):
     key, a, b, d = jax.random.split(key, 4); m = ch(s); alive = m['real'] & ~m['dead'] & (s['left'][:, None] > m['dig']); i = jnp.argmax(jnp.where(alive, m['dig'] * 2 + m['lines'] + jax.random.uniform(a, alive.shape) - (m['board'] != 0).sum(-1), -99), 1); ok = alive.any(1); k = flat(kn(s, one(m, i)))
-    real, plan = rv(b, k), ah(k); mr, mp = ch(real), ch(plan); ok = ok & (real['queue'][:, 0] == plan['queue'][:, 0]) & (k['holes'][:, 0] < 10); assert (np.asarray(mr['board'])[np.asarray(ok)] == np.asarray(mp['board'])[np.asarray(ok)]).all()
+    real, plan = rv(b, k), ah(k); mr, mp = ch(real), ch(plan); ok = ok & (real['queue'][:, 0] == plan['queue'][:, 0]) & (k['holes'][:, 0] < 10); full = s['queue'][:, 5] < 7          # not compared while Hold is empty: then two pieces can come at once (test_hold.py)
+    assert (np.asarray(mr['board'])[np.asarray(ok)] == np.asarray(mp['board'])[np.asarray(ok)]).all()
     live = mr['real'] & ~mr['dead'] & (real['left'][:, None] > mr['dig']); j = jnp.argmax(jnp.where(live, jax.random.uniform(d, live.shape), -1), 1); ok = ok & live.any(1); kr, kp = flat(kn(real, one(mr, j))), flat(kn(plan, one(mp, j))); m2 = (kr['holes'] < 10).sum(-1) - (kp['holes'] < 10).sum(-1); kr = cv(kr, jnp.ones(n, int), m2)
-    for x in kr: assert (np.asarray(kr[x])[np.asarray(ok)] == np.asarray(kp[x])[np.asarray(ok)]).all(), x
-    total += int(ok.sum()); dead = ~np.asarray(ok); f = C.fresh(d, n, RACE); s = jax.tree.map(lambda x, y: jnp.where(jnp.asarray(dead).reshape((-1,) + (1,) * (x.ndim - 1)), x, y), f, real)
+    for x in kr: assert (np.asarray(kr[x])[np.asarray(ok & full)] == np.asarray(kp[x])[np.asarray(ok & full)]).all(), x
+    total += int((ok & full).sum()); dead = ~np.asarray(ok); f = C.fresh(d, n, RACE); s = jax.tree.map(lambda x, y: jnp.where(jnp.asarray(dead).reshape((-1,) + (1,) * (x.ndim - 1)), x, y), f, real)
 print('plans and real moments that agree', total)
 L.P.beam = 80; i, v = jax.jit(lambda s: L.think(w, s, g, c))(s); m = ch(s); best = np.full(n, -1e9); arg = np.zeros(n, int); ends = 0; second = jax.jit(lambda s, m, a: (lambda z: (lambda q: jnp.where(q['real'] & ~q['dead'], (q['dig'] - g) * (1 - c) + (1 - c) ** 2 * L.prices(w, z, q), -1e9).max(1))(C.choices(z, 80)[0]))(L.ahead(flat(C.known(s, one(m, a))))))
 for a in range(80):
