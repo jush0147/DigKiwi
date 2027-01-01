@@ -29,3 +29,12 @@ All 28 jobs, all 112 seeds, none left out ([`luck-steady-line-0..27`](https://gi
 **The main reading passes: the chance of 165 at the line is 1.119 times that of Luck [1.076, 1.164]** (predicted 1.09), 2.88e-4 against 2.58e-4, 85 of 112 seeds in favour. Halves of the seeds 1.10 and 1.14; without the five heaviest seeds 1.13. The line comes after 61.5 locks and 36.6 rows (Luck alone 61.1 and 36.5). Luck alone was 2.56e-4 in #285.
 
 So the joined player goes into the plan for the console in place of Luck. Still to come, as registered: the same 112 seeds played to the end with 36 copies, and the time on the i5-1135G7. The games to the end cost some two hours a seed on four cores, so they wait until the runs in the cloud now are through; they can only catch a large failure.
+
+## The games to the end, written down before they are sent (2027-01-01T07:24Z)
+
+As registered: the same 112 seeds, 36 copies from the line on, no clock. One small change: a job holds one seed and one player (224 jobs), since a slow machine would not get through both within the time limit. The numbers at the line stay the same, which is a check; behind the line both players now draw the same dice, not different ones.
+
+* Read by `read.py`, `both` against `luck`, games of at most 165 pieces, 95% by whole seeds.
+* All below 1: the gain is lost behind the line, and the cheap trials leave the lucky player of the console. Otherwise the result at the line stands, with this one beside it. The error is about 0.17, so this cannot confirm the gain.
+* Prediction: 1.10. Nothing of these seeds behind the line has been seen. One timing trial came before (seed 777, 8 and 4 copies, not counted): about an hour a player and seed here.
+* A job that runs into the time limit loses its seed for both players, and is reported.
