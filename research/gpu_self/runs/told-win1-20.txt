@@ -1,0 +1,7 @@
+win1 race 20 told 32: 32768 races, done 0.0005, mean of those 31.06, best 29, within 32:0.00049, another lock with 20 less 0.0000, chances fall with one more 0.0000, 22 s
+win1 race 20 told 35: 32768 races, done 0.0043, mean of those 33.99, best 30, within 32:0.00055 35:0.00430, another lock with 20 less 0.0000, chances fall with one more 0.0000, 10 s
+win1 race 20 told 38: 32768 races, done 0.0179, mean of those 36.51, best 28, within 32:0.00064 35:0.00470 38:0.01794, another lock with 20 less 0.0000, chances fall with one more 0.0000, 10 s
+win1 race 20 told 41: 32768 races, done 0.0497, mean of those 38.98, best 28, within 32:0.00049 35:0.00397 38:0.01657 41:0.04965, another lock with 20 less 0.4724, chances fall with one more 0.0000, 11 s
+win1 race 20 told 45: 32768 races, done 0.1428, mean of those 42.18, best 28, within 32:0.00040 35:0.00339 38:0.01572 41:0.04675 45:0.14279, another lock with 20 less 0.4867, chances fall with one more 0.0000, 12 s
+win1 race 20 told 50: 32768 races, done 0.3383, mean of those 45.83, best 28, within 32:0.00052 35:0.00253 38:0.01233 41:0.04114 45:0.13644 50:0.33832, another lock with 20 less 0.3963, chances fall with one more 0.0000, 14 s
+win1 race 20 told 60: 32768 races, done 0.7330, mean of those 51.74, best 30, within 32:0.00021 35:0.00150 38:0.00745 41:0.02560 45:0.09842 50:0.28595 60:0.73297, another lock with 20 less 0.2527, chances fall with one more 0.0012, 17 s
