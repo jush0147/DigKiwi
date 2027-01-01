@@ -1,5 +1,5 @@
 // OFFLINE. How long the parts of research/opus/all-in think on this computer. Simulated games only: no browser, no account, no network.
-// node time.mjs PLAY now|whole|end|luck [GAMES [THREADS]]    PLAY is digkiwi-play
+// node time.mjs PLAY now|whole|end|luck|clock|even [GAMES [THREADS]]    PLAY is digkiwi-play
 import { execFileSync } from 'node:child_process'
 import { cpus } from 'node:os'
 
@@ -22,6 +22,10 @@ const parts = {
   whole: [9801, [['Net, now', ['--even']], ['joined, clock 100 ms', all], ['joined, no clock', ['--even', '--fill', '--steady', '0']]]],
   end: [9821, [['end 1x', ['--even']], ['end 2x', ['--even', '--end-width', '2']], ['end 4x', ['--even', '--end-width', '4']]]],
   luck: [9841, [['Luck, now', ['--bound', '165', '--leave', '4:5', '--patience', '177:2500']], ['cheap trials, then Luck', ['--bound', '165', '--leave', '4:5', '--patience', '177:2500', '--steady', '100']]]],
+  // Luck up to where it begins to think, with shorter clocks for the cheap trials. The thirteen openings of `luck` that never get there.
+  clock: [9841, [0, 40, 60, 80, 100].map((ms) => [ms ? `clock ${ms} ms` : 'Luck, now', ['--bound', '165', '--leave', '4:5', '--patience', '177:2500', ...(ms ? ['--steady', String(ms)] : [])]])],
+  // The joined player with shorter clocks, whole games.
+  even: [9801, [60, 80].map((ms) => [`joined, clock ${ms} ms`, ['--even', '--fill', '--steady', String(ms)]])],
 }
 const [from, modes] = parts[part], got = modes.map(() => []), ends = modes.map(() => [])
 // Another player starts each time, so that a computer that warms up is fair to all.
@@ -34,7 +38,7 @@ for (let k = 0; k < Number(games); k++)
 console.log(`${cpus()[0].model.trim()}, ${cpus().length} threads, players use ${threads}; ${part}, ${games} games each`)
 modes.forEach(([name], j) => {
   if (part !== 'end') show(name, got[j].map((x) => x.ms))
-  if (part !== 'luck') show(name + ', last 12 rows', got[j].filter((x) => x.rows <= 12).map((x) => x.ms))
+  if (!['luck', 'clock'].includes(part)) show(name + ', last 12 rows', got[j].filter((x) => x.rows <= 12).map((x) => x.ms))
   if (part !== 'end') show(name + ', before', got[j].filter((x) => x.rows > 12).map((x) => x.ms))
   console.log(`    ${ends[j].join(' ')}`)
 })
