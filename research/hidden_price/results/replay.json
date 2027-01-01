@@ -1,0 +1,9 @@
+{
+  "starts": 128,
+  "baselineLocks": 23615,
+  "replayedScriptLocks": 94492,
+  "winningBranches": 6356,
+  "programEntries": 32833,
+  "forkLocks": 10063,
+  "arms": 98
+}
