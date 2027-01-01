@@ -93,6 +93,8 @@ struct Race {
     q: Vec<u8>,
     bag: u8,
     holes: Vec<u64>,
+    first_piece: Option<u8>,
+    first_hole: Option<u64>,
 }
 fn roll(dice: &mut u64, n: u32) -> u32 {
     *dice = dice.wrapping_add(0x9e3779b97f4a7c15);
@@ -129,6 +131,8 @@ impl Race {
             q: [o.hold.unwrap(), o.current].iter().chain(&o.next).map(|&c| id(c)).collect(),
             bag: o.bag_mask().ok()?,
             holes: (0..g).map(|d| ROW & !(o.rows[g - 1 - d] as u64)).collect(),
+            first_piece: None,
+            first_hole: None,
         })
     }
     /// The same public view the full engine gets, far from either end.
@@ -164,6 +168,11 @@ impl Race {
     }
     fn draw(&mut self) {
         while self.q.len() < 7 {
+            if let Some(piece) = self.first_piece.take() {
+                self.q.push(piece);
+                self.bag = after(self.bag, piece);
+                continue;
+            }
             let mut p = self.bag;
             for _ in 0..roll(&mut self.dice, self.bag.count_ones()) {
                 p &= p - 1
@@ -177,6 +186,10 @@ impl Race {
     }
     fn garbage(&mut self, rows: usize) {
         while self.holes.len() < rows {
+            if let Some(h) = self.first_hole.take() {
+                self.holes.push(h);
+                continue;
+            }
             let x = 1 << ((roll(&mut self.hole_dice, 18) + 1) / 2);
             if self.holes.last() != Some(&x) {
                 self.holes.push(x)
@@ -497,9 +510,15 @@ pub struct Form {
 pub const USUAL: Form = Form { locks: LOCKS, beams: (128, 44), worlds: 12, ahead: 10, last: 64, luck: 8, top: 6, end: (64, 16), lite: 0 };
 impl Seat {
     fn new(leaf: &Arc<Leaf>, net: &Arc<Net>, lite: &Arc<Net>, form: Form) -> Self {
+        Self::new_with_even(leaf, net, lite, form, false)
+    }
+    fn new_with_even(leaf: &Arc<Leaf>, net: &Arc<Net>, lite: &Arc<Net>, form: Form, even: bool) -> Self {
         let which = |bit: u8| if form.lite & bit != 0 { lite } else { net };
         let mut hand = Pilot::follower(leaf, which(2), form.beams);
         hand.shrink((form.worlds, form.ahead, form.last));
+        if even {
+            hand.even();
+        }
         let mut eye = Eye::new(leaf, which(4));
         eye.quick = which(1).clone();
         (eye.narrow, eye.top) = (form.luck, form.top.clamp(1, 6));
@@ -507,10 +526,21 @@ impl Seat {
     }
     /// Rows paid for the first lock `x` in the future `s`, with the luck of the reveals taken off and left in.
     fn play(&mut self, race: &Race, x: &Lock, s: u64, memo: &Memo) -> [f64; 2] {
-        let mut sim = Race { dice: s, hole_dice: !s, ..race.clone() };
+        self.play_stratified(race, x, s, None, None, memo)
+    }
+    fn play_stratified(
+        &mut self,
+        race: &Race,
+        x: &Lock,
+        s: u64,
+        first_piece: Option<u8>,
+        first_hole: Option<u64>,
+        memo: &Memo,
+    ) -> [f64; 2] {
+        let mut sim = Race { dice: s, hole_dice: !s, first_piece, first_hole, ..race.clone() };
         // The numbers that #285 dealt another opening with are passed over, so that it plays exactly like the player measured there.
         let mut dice = s ^ 0x5851f42d4c957f2d;
-        let mut deal = Race { hole_dice: dice, holes: vec![], q: vec![], bag: 127, ..race.clone() };
+        let mut deal = Race { hole_dice: dice, holes: vec![], q: vec![], bag: 127, first_piece: None, first_hole: None, ..race.clone() };
         deal.garbage(9);
         deal.dice = deal.hole_dice;
         deal.draw();
@@ -679,8 +709,66 @@ impl Patient {
         (0..k).min_by(|&a, &b| mean[a].total_cmp(&mean[b])).unwrap()
     }
 }
+fn stratified_first(race: &Race, salt: u64, f: usize) -> (Option<u8>, Option<u64>) {
+    // Exact Fisher-Yates permutation over remaining 7-bag pieces per cycle.
+    let mut rem = [0u8; 7];
+    let mut n_p = 0usize;
+    for p in pieces(race.bag) {
+        rem[n_p] = p;
+        n_p += 1;
+    }
+    let first_piece = if n_p > 0 {
+        let cyc = (f / n_p) as u64;
+        let mut d = (salt ^ cyc.wrapping_mul(0x9e3779b97f4a7c15)).wrapping_mul(0xbf58476d1ce4e5b9);
+        for i in (1..n_p).rev() {
+            let j = roll(&mut d, (i + 1) as u32) as usize;
+            rem.swap(i, j);
+        }
+        Some(rem[f % n_p])
+    } else {
+        None
+    };
+
+    // Exact Fisher-Yates permutation over the legal Jstris 18-slot hole wheel per cycle.
+    let prev = race.holes.last().copied().unwrap_or(0);
+    let mut wheel = [0u64; 18];
+    let mut n_h = 0usize;
+    for k in 0..18u32 {
+        let h = 1u64 << ((k + 1) / 2);
+        if h != prev {
+            wheel[n_h] = h;
+            n_h += 1;
+        }
+    }
+    let first_hole = if n_h > 0 {
+        let cyc = (f / n_h) as u64;
+        let mut d = (!salt ^ cyc.wrapping_mul(0x94d049bb133111eb)).wrapping_mul(0x9fb21c651e98df25);
+        for i in (1..n_h).rev() {
+            let j = roll(&mut d, (i + 1) as u32) as usize;
+            wheel.swap(i, j);
+        }
+        Some(wheel[f % n_h])
+    } else {
+        None
+    };
+
+    (first_piece, first_hole)
+}
+
 /// Plays the given futures of the given locks, each thread one at a time. The numbers do not depend on the threads.
 fn play(seats: &mut [Seat], race: &Race, tried: &[(Lock, f64)], jobs: &[(usize, usize)], salt: u64, memo: &Memo) -> Vec<[f64; 2]> {
+    play_mode(seats, race, tried, jobs, salt, memo, false)
+}
+
+fn play_mode(
+    seats: &mut [Seat],
+    race: &Race,
+    tried: &[(Lock, f64)],
+    jobs: &[(usize, usize)],
+    salt: u64,
+    memo: &Memo,
+    even: bool,
+) -> Vec<[f64; 2]> {
     let next = AtomicUsize::new(0);
     let out: Vec<[AtomicU64; 2]> = jobs.iter().map(|_| Default::default()).collect();
     let run = &|seat: &mut Seat| {
@@ -688,7 +776,8 @@ fn play(seats: &mut [Seat], race: &Race, tried: &[(Lock, f64)], jobs: &[(usize, 
             let j = next.fetch_add(1, Relaxed);
             let Some(&(i, f)) = jobs.get(j) else { break };
             let s = !(salt ^ f as u64).wrapping_mul(0x9fb21c651e98df25);
-            for (o, c) in out[j].iter().zip(seat.play(race, &tried[i].0, s, memo)) {
+            let (fp, fh) = if even { stratified_first(race, salt, f) } else { (None, None) };
+            for (o, c) in out[j].iter().zip(seat.play_stratified(race, &tried[i].0, s, fp, fh, memo)) {
                 o.store(c.to_bits(), Relaxed)
             }
         }

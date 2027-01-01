@@ -37,23 +37,26 @@ pub struct Spend {
     pub from: u16,
     /// Futures are played out the cheap way.
     pub cheap: bool,
+    /// Stratify inner 4-world follower and outer 1st-piece/1st-hole trial deals.
+    pub even: bool,
 }
 impl Spend {
     /// The player of the whole games of #411, without a clock.
-    pub const CHEAP: Spend = Spend { most: 48, step: 4, cap: 80, least: 0.000001, ms: 0, threads: 1, until: 18, from: 100, cheap: true };
+    pub const CHEAP: Spend = Spend { most: 48, step: 4, cap: 80, least: 0.000001, ms: 0, threads: 1, until: 18, from: 100, cheap: true, even: false };
 }
 pub struct Steady {
     x: Spend,
     line: Line,
     seats: Vec<Seat>,
+    pub plays: u64,
 }
 impl Steady {
     pub(crate) fn new(player: &Pilot, x: Spend) -> Option<Self> {
         let (leaf, net) = player.learned()?;
         let (form, line) = if x.cheap { (CHEAP, SMALL) } else { (USUAL, FOUR) };
         let lite = Arc::new(Net::lite(LITE));
-        let seat = || Seat::new(leaf, net, &lite, form);
-        Some(Self { x, line, seats: (0..x.threads.max(1)).map(|_| seat()).collect() })
+        let seat = || Seat::new_with_even(leaf, net, &lite, form, x.even);
+        Some(Self { x, line, seats: (0..x.threads.max(1)).map(|_| seat()).collect(), plays: 0 })
     }
     /// A better first lock than the player's own, whose `ranked` locks these are.
     pub(crate) fn other(&mut self, o: &Observation, ranked: &[(Move, f64)]) -> Option<Move> {
@@ -111,7 +114,7 @@ impl Steady {
             }
             let n = cost[i].len();
             let jobs: Vec<(usize, usize)> = (cost[0].len()..(n + x.step).max(cost[0].len())).map(|f| (0, f)).chain((n..n + x.step).map(|f| (i, f))).collect();
-            for (&(j, _), v) in jobs.iter().zip(play(&mut self.seats, race, tried, &jobs, salt, &memo)) {
+            for (&(j, _), v) in jobs.iter().zip(play_mode(&mut self.seats, race, tried, &jobs, salt, &memo, x.even)) {
                 cost[j].push(v[0])
             }
             plays += fresh;
@@ -122,6 +125,7 @@ impl Steady {
             noise[i] = (6. * one + gap.iter().map(|x| (x - m).powi(2)).sum::<f64>()) / (5. + n);
             mean[i] = a * tried[i].1 + o + c / (v + noise[i] / n) * (m - a4 * tried[i].1 - o4)
         }
+        self.plays += plays as u64;
         (0..k).min_by(|&a, &b| mean[a].total_cmp(&mean[b])).unwrap()
     }
 }
