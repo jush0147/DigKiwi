@@ -1,0 +1,6 @@
+both:start / luck:start: 1.119 [1.076, 1.164]  112 seeds, 2.884e-04 and 2.576e-04, seeds in favour 85
+both / luck: 1.242 [1.030, 1.488]  112 seeds, 1.757e-04 and 1.414e-04, seeds in favour 68
+both 112 seeds, seconds a lock 1.63 seconds 1916
+both:start 112 seeds, seconds a lock 0.71 seconds 797 pieces and rows at the line 61.5 36.6
+luck 112 seeds, seconds a lock 1.61 seconds 1899
+luck:start 112 seeds, seconds a lock 0.56 seconds 635 pieces and rows at the line 61.1 36.5

@@ -38,3 +38,12 @@ As registered: the same 112 seeds, 36 copies from the line on, no clock. One sma
 * All below 1: the gain is lost behind the line, and the cheap trials leave the lucky player of the console. Otherwise the result at the line stands, with this one beside it. The error is about 0.17, so this cannot confirm the gain.
 * Prediction: 1.10. Nothing of these seeds behind the line has been seen. One timing trial came before (seed 777, 8 and 4 copies, not counted): about an hour a player and seed here.
 * A job that runs into the time limit loses its seed for both players, and is reported.
+
+## Result of the games to the end (2027-01-01T20:02Z, `results/end.txt`)
+
+All 224 jobs, all 112 seeds, no job ran into the time limit ([`luck-steady-end-{luck,both}-0..111`](https://github.com/jush0147/DigKiwi/tree/9d8b2155ca476cc8b5c19ffddd74a0ec35d3bf2c/research/batch/results)). At the line the numbers are the earlier ones (1.119 [1.076, 1.164], 85 of 112).
+
+**Games of at most 165 pieces: 1.242 times Luck alone [1.030, 1.488]**, 1.757e-4 against 1.414e-4, 68 of 112 seeds in favour (predicted 1.10). By the registered rule the gain is not lost behind the line, and the result at the line stands with this one beside it.
+
+* The size is uncertain. Halves of the seeds 1.20 and 1.28; without the five heaviest seeds 1.15, without the ten heaviest 1.08. Behind the line alone the ratio is 1.11 [0.93, 1.32], which is no evidence of a further gain: both are the same player there. The line, 1.12, is the better estimate.
+* Offline, guided simulation with weights, no clock, no games left early, goal 165 only.
