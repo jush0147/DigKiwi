@@ -1,0 +1,6 @@
+372 locks, 48 futures
+sd of a gap: whole 0.616, half 0.526, behind 0.403 ; half with behind: r 0.433, best share 0.565, left 0.474
+free shares of (luck, behind): 0.3440632304579826 0.6634360510737174 left 0.465  variance against half: 1.28 against whole 1.76
+  word 0 to 0.1: 31 locks, r 0.413, share 0.579
+  word 0.1 to 0.4: 80 locks, r 0.474, share 0.562
+  word 0.4 to 1.1: 259 locks, r 0.422, share 0.566
