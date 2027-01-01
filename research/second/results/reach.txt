@@ -1,0 +1,31 @@
+quick: gap = 0.71 word -0.083 rows if #411 takes the lock, true spread around it 0.154 rows, noise of one trial 0.74, so a trial is worth 23 for half the truth
+trials: gap = 0.72 word -0.062 rows if #411 takes the lock, true spread around it 0.144 rows, noise of one trial 0.76, so a trial is worth 28 for half the truth
+the lock of #411 saves +0.25% [+0.03, +0.46] over V2 Wide 48 Net
+
+choosing from the word of V2 Wide and the trials
+quick   0 trials a lock: another lock on  0.0% of the boards, saves +0.00% [+0.00, +0.00] ; over #411 -0.25% [-0.46, -0.03]
+quick   4 trials a lock: another lock on  6.0% of the boards, saves +0.01% [-0.11, +0.15] ; over #411 -0.23% [-0.41, -0.04]
+quick   8 trials a lock: another lock on  7.5% of the boards, saves +0.05% [-0.09, +0.20] ; over #411 -0.20% [-0.36, -0.02]
+quick  16 trials a lock: another lock on  9.1% of the boards, saves +0.11% [-0.06, +0.30] ; over #411 -0.13% [-0.31, +0.05]
+quick  24 trials a lock: another lock on 10.0% of the boards, saves +0.21% [+0.01, +0.42] ; over #411 -0.04% [-0.23, +0.16]
+quick  36 trials a lock: another lock on 10.8% of the boards, saves +0.27% [+0.04, +0.52] ; over #411 +0.03% [-0.20, +0.26]
+trials  0 trials a lock: another lock on  0.0% of the boards, saves +0.00% [+0.00, +0.00] ; over #411 -0.25% [-0.46, -0.03]
+trials  4 trials a lock: another lock on  5.1% of the boards, saves +0.07% [-0.05, +0.20] ; over #411 -0.18% [-0.36, +0.01]
+trials  8 trials a lock: another lock on  6.2% of the boards, saves +0.15% [+0.02, +0.30] ; over #411 -0.10% [-0.27, +0.08]
+trials 16 trials a lock: another lock on  7.3% of the boards, saves +0.26% [+0.11, +0.43] ; over #411 +0.02% [-0.14, +0.19]
+trials 24 trials a lock: another lock on  8.0% of the boards, saves +0.36% [+0.19, +0.55] ; over #411 +0.12% [-0.05, +0.30]
+trials 36 trials a lock: another lock on  8.6% of the boards, saves +0.50% [+0.31, +0.70] ; over #411 +0.25% [+0.05, +0.47]
+
+choosing from the word, the lock of #411 and the trials
+quick   0 trials a lock: another lock on  6.1% of the boards, saves +0.17% [-0.02, +0.36] ; over #411 -0.07% [-0.21, +0.05]
+quick   4 trials a lock: another lock on  9.5% of the boards, saves +0.11% [-0.06, +0.29] ; over #411 -0.13% [-0.26, -0.01]
+quick   8 trials a lock: another lock on 10.6% of the boards, saves +0.05% [-0.13, +0.24] ; over #411 -0.20% [-0.35, -0.04]
+quick  16 trials a lock: another lock on 11.4% of the boards, saves +0.14% [-0.06, +0.35] ; over #411 -0.11% [-0.27, +0.06]
+quick  24 trials a lock: another lock on 11.9% of the boards, saves +0.13% [-0.09, +0.35] ; over #411 -0.12% [-0.31, +0.08]
+quick  36 trials a lock: another lock on 12.5% of the boards, saves +0.25% [+0.02, +0.48] ; over #411 +0.00% [-0.21, +0.22]
+trials  0 trials a lock: another lock on  5.3% of the boards, saves +0.20% [+0.02, +0.38] ; over #411 -0.05% [-0.20, +0.10]
+trials  4 trials a lock: another lock on  8.1% of the boards, saves +0.17% [+0.01, +0.34] ; over #411 -0.08% [-0.23, +0.07]
+trials  8 trials a lock: another lock on  8.6% of the boards, saves +0.20% [+0.05, +0.37] ; over #411 -0.04% [-0.18, +0.10]
+trials 16 trials a lock: another lock on  9.4% of the boards, saves +0.28% [+0.10, +0.46] ; over #411 +0.03% [-0.12, +0.20]
+trials 24 trials a lock: another lock on  9.8% of the boards, saves +0.39% [+0.20, +0.59] ; over #411 +0.14% [-0.03, +0.33]
+trials 36 trials a lock: another lock on 10.0% of the boards, saves +0.53% [+0.31, +0.76] ; over #411 +0.29% [+0.07, +0.52]
