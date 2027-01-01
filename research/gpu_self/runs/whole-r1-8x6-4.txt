@@ -13,3 +13,4 @@ Constant folding an instruction is taking > 1s:
 This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
 
 If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+race1 beam 8 depth 6 deal 4: 1024 of 1024 races of 100 rows, lost locks 0, pieces 191.21 +- 0.18, sd 5.60, best 174, slowest 209, 1936 locks a second
