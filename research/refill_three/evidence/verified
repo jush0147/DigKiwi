@@ -1,0 +1,26 @@
+native positive rows 2452 opening ['ll<!', 'Hl>!', 'Hlll>l!', 'rrrr!', 'r<v<!', 'rr2!', 'Hr>!', 'Hrrr!', 'H<v2!', 'Hlll!', 'l<!', 'Hrrr>r!', 'Hlll<!', 'Hrrrr<r!', 'Hllll!', 'Hlvl!', 'rrr<v2!', 'H<!', 'Hr>!', 'rrr2!', 'Hll<!', 'l!', 'Hrr<!', 'rrrr<!', 'Hrrr<!', '>!', 'Hlll<!', 'Hrrr>r!', 'Hr2!', 'Hrr!', 'l<!', 'rrrr>v2<!', 'lll!', 'll<!', 'H2!', 'Hlll<!', 'H>!', 'Hrrrr>!', 'Hll<!', 'l!', 'Hrrr!', 'Hlll2!', 'Hlll!']
+U L three-state plan
+A <! Hrrrr2! lll<! r>! [47, 48, 49, 57, 58, 59, 74, 75, 84, 85, 94, 95]
+A <! Hrrrr2! lll<! Hrrr2! [49, 54, 59, 94, 95]
+B <! Hrrrr2! ! r>! [71, 72, 75, 78, 79]
+B <! Hrrrr2! ! Hrrr2! [91, 92, 95, 96, 97, 98]
+C <! Hrrrr2! rr>! [45, 48, 49, 54, 58, 59, 84, 85, 94, 95]
+D <! Hrrrr2! Hrr<! [47, 48, 49, 74, 78, 79, 84, 87, 94, 97, 98]
+E <! Hrrrr2! Hrrr2! [41, 42, 43, 46, 47, 48, 49, 54, 59, 91, 92, 93, 94, 95, 96, 97, 98]
+U T three-state plan
+A <! Hrrrr2! lll<! r>! [47, 48, 49, 57, 58, 59, 74, 75, 84, 85, 94, 95]
+A <! Hrrrr2! lll<! Hrr<! [47, 48, 49, 78, 79, 97, 98]
+B <! Hrrrr2! ! r>! [71, 72, 78, 79]
+B <! Hrrrr2! ! Hrrr2! [91, 92, 95, 96, 97, 98]
+C <! Hrrrr2! rr>! [45, 48, 49, 54, 58, 59, 84, 85, 94, 95]
+D <! Hrrrr2! Hrr<! [47, 48, 49, 74, 78, 79, 84, 87, 97, 98]
+E <! Hrrrr2! Hrrr2! [41, 42, 43, 46, 47, 48, 49, 91, 92, 93, 94, 95, 96, 97, 98]
+U Z three-state plan
+A <! Hrrrr2! lll<! r>! [47, 48, 57, 58, 74, 84, 94]
+A <! Hrrrr2! lll<! Hrr<! [47, 48, 78, 97]
+B <! Hrrrr2! ! r>! [71, 78]
+B <! Hrrrr2! ! Hrrr2! [91, 95, 96, 97]
+C <! Hrrrr2! rr>! [45, 48, 49, 54, 58, 59, 84, 85, 94, 95]
+D <! Hrrrr2! Hrr<! [47, 48, 74, 78, 79, 84, 87, 97]
+E <! Hrrrr2! Hrrr2! [41, 42, 43, 46, 47, 49, 91, 92, 94, 95, 96, 97]
+verified 8198 locks 401534
