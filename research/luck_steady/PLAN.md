@@ -21,3 +21,11 @@ Does it make 165 pieces likelier than Luck alone?
 * Not covered: the clock (100 ms in the console draft), the rule that leaves games early, goals other than 165.
 
 Sent 15:04Z: run 52987105718, jobs `luck-steady-line-0..27`, commit `8493c4e7a81e95acb4f88a06c66475b7fbedf0f2`. Two trials of the program came before: 4 copies (seeds 11 and 12, `luck` only) and 2 copies (seed 13: `luck` 2.0e-4, `both` 5.5e-4, the same with one thread and with two for `luck`). They say nothing about the answer and are not counted.
+
+## Result at the line (2027-01-01T01:18Z, `results/line.txt`)
+
+All 28 jobs, all 112 seeds, none left out ([`luck-steady-line-0..27`](https://github.com/jush0147/DigKiwi/tree/405d5e4341f6b5113f591de58db91f65c165dd28/research/batch/results)).
+
+**The main reading passes: the chance of 165 at the line is 1.119 times that of Luck [1.076, 1.164]** (predicted 1.09), 2.88e-4 against 2.58e-4, 85 of 112 seeds in favour. Halves of the seeds 1.10 and 1.14; without the five heaviest seeds 1.13. The line comes after 61.5 locks and 36.6 rows (Luck alone 61.1 and 36.5). Luck alone was 2.56e-4 in #285.
+
+So the joined player goes into the plan for the console in place of Luck. Still to come, as registered: the same 112 seeds played to the end with 36 copies, and the time on the i5-1135G7. The games to the end cost some two hours a seed on four cores, so they wait until the runs in the cloud now are through; they can only catch a large failure.
