@@ -1,0 +1,57 @@
+{
+  "groups": {
+    "all": {
+      "windows": 4575,
+      "earlyAtRisk": 2955,
+      "earlyRiskTicks": 341472,
+      "earlyPositive": 186,
+      "earlyLossTicks": 14802,
+      "lateAtRisk": 2375,
+      "lateRiskTicks": 399000,
+      "latePositive": 336,
+      "lateLossTicks": 56448,
+      "earlyFractionLost": 0.04334762440258645,
+      "lateFractionLost": 0.1414736842105263,
+      "lateShare": 0.7922526315789473
+    },
+    "firstPerJob": {
+      "windows": 3205,
+      "earlyAtRisk": 2205,
+      "earlyRiskTicks": 253528,
+      "earlyPositive": 139,
+      "earlyLossTicks": 10806,
+      "lateAtRisk": 1726,
+      "lateRiskTicks": 289968,
+      "latePositive": 239,
+      "lateLossTicks": 40152,
+      "earlyFractionLost": 0.042622511123031774,
+      "lateFractionLost": 0.1384704519119351,
+      "lateShare": 0.7879430118921464
+    },
+    "firstPerDeadline": {
+      "windows": 1968,
+      "earlyAtRisk": 973,
+      "earlyRiskTicks": 94324,
+      "earlyPositive": 68,
+      "earlyLossTicks": 4938,
+      "lateAtRisk": 507,
+      "lateRiskTicks": 85176,
+      "latePositive": 69,
+      "lateLossTicks": 11592,
+      "earlyFractionLost": 0.05235146940333319,
+      "lateFractionLost": 0.13609467455621302,
+      "lateShare": 0.7012704174228676
+    }
+  },
+  "msSummedPerActiveMove": {
+    "n": 3217,
+    "sum": 2663.146980000017,
+    "q": [
+      0.05457599999999729,
+      3.9567842000000324,
+      16.57301547999976,
+      60.64922699999988
+    ],
+    "over250": 0
+  }
+}
