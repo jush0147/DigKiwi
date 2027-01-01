@@ -1,0 +1,6 @@
+soft drop to the floor, within 8 locks, of 210 orders:
+  J turn 1 column 2 row +1 prepares: 30
+3284490 boards searched, 37319 landings tables
+soft drop cell by cell, within 8 locks, of 210 orders:
+  J turn 1 column 2 row +1 prepares: 30
+3286680 boards searched, 37334 landings tables

@@ -1,0 +1,6 @@
+bound 0 | --strategy wide_v2
+  first lock ["('J', 1, 1, 5)"]  within 197: 0  within 198: 181  within 199: 204  within 200: 210  given up: 0  of 210
+bound 197 | --strategy wide_v2 --samples 4 --leaf --patience 177:2500 --steady 40
+  first lock ["('J', 1, 2, 7)"]  within 197: 30  within 198: 30  within 199: 30  within 200: 30  given up: 180  of 210
+bound 198 | --strategy wide_v2 --samples 4 --leaf --patience 177:2500 --steady 40
+  first lock ["('J', 1, 1, 5)"]  within 197: 0  within 198: 184  within 199: 184  within 200: 184  given up: 26  of 210

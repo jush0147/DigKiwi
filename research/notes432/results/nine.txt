@@ -1,0 +1,25 @@
+soft drop to the floor, within 9 locks, of 210 orders:
+  J turn 0 column 0 row +3 prepares: 31
+  J turn 1 column 0 row +3 prepares: 68
+  J turn 1 column 1 row -1 digs    : 184
+  J turn 1 column 2 row +1 prepares: 63
+  J turn 3 column 0 row +3 prepares: 68
+  J turn 3 column 2 row +1 prepares: 66
+  L turn 0 column 7 row +1 prepares: 29
+  L turn 1 column 0 row +3 prepares: 4
+  L turn 2 column 0 row +3 prepares: 5
+  L turn 3 column 8 row +1 prepares: 59
+133621748 boards searched, 1408738 landings tables
+
+soft drop cell by cell, within 9 locks, of 210 orders:
+  J turn 0 column 0 row +3 prepares: 31
+  J turn 1 column 0 row +3 prepares: 68
+  J turn 1 column 1 row -1 digs    : 184
+  J turn 1 column 2 row +1 prepares: 63
+  J turn 3 column 0 row +3 prepares: 68
+  J turn 3 column 2 row +1 prepares: 66
+  L turn 0 column 7 row +1 prepares: 29
+  L turn 1 column 0 row +3 prepares: 4
+  L turn 2 column 0 row +3 prepares: 5
+  L turn 3 column 8 row +1 prepares: 59
+133930316 boards searched, 1410422 landings tables

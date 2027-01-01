@@ -1,0 +1,6 @@
+start 98, end-width 1: {"action":"play","column":5,"inputs":["Right","Right","HD"],"piece":"S","rotation":0,"row":5}
+start 98, end-width 4: {"action":"play","column":5,"inputs":["Right","Right","HD"],"piece":"S","rotation":0,"row":5}
+start 98, end-width 8: {"action":"play","column":5,"inputs":["Right","Right","HD"],"piece":"S","rotation":0,"row":5}
+start 62, end-width 1: {"action":"play","column":0,"inputs":["Left","Left","Left","Left","HD"],"piece":"O","rotation":0,"row":6}
+start 62, end-width 4: {"action":"play","column":6,"inputs":["Right","Right","HD"],"piece":"O","rotation":0,"row":6}
+start 62, end-width 8: {"action":"play","column":6,"inputs":["Right","Right","HD"],"piece":"O","rotation":0,"row":6}

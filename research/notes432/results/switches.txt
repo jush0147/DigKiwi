@@ -1,0 +1,25 @@
+start 14, 189 locked, 6 rows, deadline 197, sure for every future: False
+    V2 Wide            5/1/1/-1 (Wide's own)
+    V2 Wide 48 Net     5/1/1/-1 (Wide's own)
+    Luck, target 197   5/1/2/1 (the change)
+    Luck, target 198   5/1/1/-1 (Wide's own)
+start 62, 182 locked, 4 rows, deadline 189, sure for every future: False
+    V2 Wide            1/0/0/2 (Wide's own)
+    V2 Wide 48 Net     1/0/0/2 (Wide's own)
+    Luck, target 189   1/0/0/2 (Wide's own)
+    Luck, target 190   1/0/0/2 (Wide's own)
+start 98, 186 locked, 4 rows, deadline 191, sure for every future: True
+    V2 Wide            3/0/5/1 (Wide's own)
+    V2 Wide 48 Net     3/0/5/1 (Wide's own)
+    Luck, target 191   3/0/5/1 (Wide's own)
+    Luck, target 192   3/0/5/1 (Wide's own)
+start 105, 176 locked, 6 rows, deadline 183, sure for every future: False
+    V2 Wide            6/3/8/3 (Wide's own)
+    V2 Wide 48 Net     6/3/8/3 (Wide's own)
+    Luck, target 183   6/0/4/2 (the change)
+    Luck, target 184   6/3/8/3 (Wide's own)
+start 149, 177 locked, 6 rows, deadline 185, sure for every future: False
+    V2 Wide            3/0/7/2 (Wide's own)
+    V2 Wide 48 Net     3/0/7/2 (Wide's own)
+    Luck, target 185   6/3/7/2 (the change)
+    Luck, target 186   3/0/7/2 (Wide's own)
