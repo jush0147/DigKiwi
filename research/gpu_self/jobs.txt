@@ -22,7 +22,17 @@ whole-r1-8x6-4 play.py race1 race=100 games=1024 steps=16 beam=8 depth=6 deal=4 
 whole-r1-32x6 play.py race1 race=100 games=512 steps=16 beam=32 depth=6 turns=18
 # 19:22 UTC: a player that only ever learns whether it won, against its own earlier play, from nothing. Its games grow longer as it wins them.
 win1 win.py race=100 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 rate=0.3 locks=2e8 minutes=20 seed=1
-# 19:35 UTC: the opponent is its own past, a result drawn at random from all it has played for this many rows (no share of wins set by hand). From nothing, bigger, and long.
-self1 win.py race=100 tall=17 places=128 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=100 locks=1e9 seed=1
+# 19:55 UTC, after the other researchers' answers in #440. Does win1 use the pieces it is told (the same opening boards for every number)? race1 is the average player. Nothing is learned here.
+told-win1-100 told.py win1 tell=230,240,250,260,280,300 times=4 race=100 tall=17 places=128 games=4096 seed=3
+told-win1-20 told.py win1 tell=32,35,38,41,45,50,60 times=8 race=20 tall=17 places=128 games=4096 seed=3
+told-race1-100 told.py race1 tell=200,210,220,230,240,250,260,280,300 times=4 race=100 games=4096 seed=3
+told-race1-20 told.py race1 tell=32,35,38,41,45,50,60 times=8 race=20 games=4096 seed=3
+# Short races first (Neon): 30 rows, where both can get close to their best. The same network, the same number of locks, both from nothing: the average (short-mean) against winning only (short-win, against its own past).
+short-win win.py race=30 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=1.5e8 seed=1
+short-mean race=30 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 near=0.1 far=0.005 locks=1.5e8 seed=1
+told-short-win told.py short-win tell=44,46,48,50,52,55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
+told-short-mean told.py short-mean tell=44,46,48,50,52,55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
+# The long one: the opponent is its own past, a result drawn at random from all it has played for this many rows (no share of wins set by hand). From nothing. It was called self1 before; now it also counts the whole races it is given and wins, by pieces.
+self2 win.py race=100 tall=17 places=128 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=100 locks=1e9 seed=1
 # A bigger network from another random beginning.
 mean2 race=100 games=4096 steps=16 wide=1024 mid=512 batch=1024 passes=2 every=50 locks=4e8 seed=2
