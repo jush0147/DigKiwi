@@ -26,6 +26,18 @@ def chances(w, s, m, b):
 def points(v, D):
     """Points to be expected from every choice. D: the lines, less any number. Lines that stand at the fewest pieces possible (equal to the first) count as the easiest one of them."""
     keep = jnp.concatenate([D[:, 1:] != D[:, :1], jnp.ones_like(D[:, :1], bool)], 1); return jnp.where(v[..., 0] > -90, (jax.nn.sigmoid(v) * (POINTS * keep)[:, None]).sum(-1), -1)
+def think(w, s, b, table):
+    """The first lock of the best plan over the known pieces, as learn.py thinks, judged by the chance to be done in time (b: one target a position) or by the points (table: all lines). Keeps the best P.beam boards, P.depth locks far."""
+    b = b[:, None] if b.ndim == 1 else b; n = b.shape[0]; BAD = -1e6; K = P.beam; top = jnp.full(n, 3 * BAD); best = jnp.zeros(n, jnp.int32); z, root, lost = s, None, None
+    for d in range(P.depth):
+        m, _ = C.choices(z, P.places, P.rounds); y = jnp.repeat(b, z['hand'].shape[0] // n, 0) - d; v, out, won = chances(w, z, m, y); over = won.any(-1) & m['real'] & ~m['dead'] & ~out.all(-1)
+        v = jnp.where(m['real'], jnp.where(out.all(-1), BAD, points(v, y) if table else v[..., 0]), 3 * BAD); v = v if lost is None else jnp.where(lost[:, None], 3 * BAD, v); over = over & (v > BAD); v, over = v.reshape(n, -1), over.reshape(n, -1)
+        first = jnp.broadcast_to(jnp.arange(P.places), v.shape) if root is None else jnp.repeat(root, P.places, 1); m = jax.tree.map(lambda a: a.reshape((n, -1) + a.shape[2:]), m)
+        e = jnp.where(over, v, 3 * BAD); i = jnp.argmax(e, 1)[:, None]; e = pick(e, i)[:, 0]; best = jnp.where(e > top, pick(first, i)[:, 0], best); top = jnp.maximum(top, e); v = jnp.where(over, 3 * BAD, v)
+        if d == P.depth - 1: i = jnp.argmax(v, 1)[:, None]; e = pick(v, i)[:, 0]; return jnp.where(e > top, pick(first, i)[:, 0], best)
+        t, i = lax.top_k(v, min(3 * K, v.shape[1])); par = i // P.places; q = jax.tree.map(lambda a: pick(a, i).reshape((-1, 1) + a.shape[2:]), m); z = {x: a.reshape((n, -1) + a.shape[1:])[jnp.arange(n)[:, None], par].reshape((-1,) + a.shape[1:]) for x, a in z.items()}
+        full = jax.tree.map(lambda a: a.reshape((n, -1) + a.shape[2:]), C.known(z, q)); code = (jnp.concatenate([full['board'], full['holes']], -1) * jnp.asarray(M.CODE, jnp.int32)).sum(-1) ^ (full['hand'] * 40503 + full['rows'] * 7919)
+        twin = ((code[:, :, None] == code[:, None, :]) & (jnp.arange(code.shape[1])[None, None, :] < jnp.arange(code.shape[1])[None, :, None])).any(-1); t, j = lax.top_k(jnp.where(twin, 2 * BAD, t), K); i = pick(i, j); root = pick(first, i); lost = (t <= BAD).reshape(-1); z = M.ahead(jax.tree.map(lambda a: pick(a, j).reshape((-1,) + a.shape[2:]), full))
 def deal(key, n, T, top):
     """New games: rows, the pieces given, and how many more or fewer each of the other targets would give."""
     a, b, c, d = jax.random.split(key, 4); j = jnp.full(n, KINDS - 1) if P.table else jax.random.randint(d, (n,), 0, KINDS); L = jax.random.randint(a, (n,), 1, top + 1); G = jnp.maximum(L[:, None], jnp.floor(T[L] + jax.random.uniform(c, (n, 1))).astype(jnp.int32)); g = pick(G, j[:, None])[:, 0]
