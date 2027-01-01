@@ -1,0 +1,6 @@
+{"games": 4096, "steps": 16, "places": 80, "wide": 512, "mid": 256, "lam": 0.8, "lr": 0.0003, "low": 3e-05, "locks": 150000000.0, "batch": 1024, "passes": 2, "near": 0.02, "far": 0.02, "ramp": 0.3, "seed": 1, "every": 50, "rounds": 3, "hide": 0.5, "beam": 0, "depth": 6, "deal": 0, "race": 100, "stray": 0.0, "heat": 0.3, "minutes": 1000000000.0, "origin": "free1"} [CudaDevice(id=0)]
+3.28M locks, 46 s, 70.6k a second, per 100 rows 245.8, lost per 1000 locks 0.00, loss 0.2706, spread 0.933, height 3.25, left out 0.0000
+6.55M locks, 68 s, 149.0k a second, per 100 rows 246.9, lost per 1000 locks 0.00, loss 0.2715, spread 0.937, height 3.26, left out 0.0000
+9.83M locks, 90 s, 149.4k a second, per 100 rows 246.5, lost per 1000 locks 0.00, loss 0.2714, spread 0.935, height 3.26, left out 0.0000
+13.11M locks, 112 s, 149.9k a second, per 100 rows 247.0, lost per 1000 locks 0.00, loss 0.2720, spread 0.939, height 3.26, left out 0.0000
+16.38M locks, 134 s, 149.7k a second, per 100 rows 246.6, lost per 1000 locks 0.00, loss 0.2713, spread 0.940, height 3.26, left out 0.0000
