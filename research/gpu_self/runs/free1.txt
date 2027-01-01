@@ -1,0 +1,4 @@
+3.28M locks, 58 s, 56.6k a second, per 100 rows 459.3, lost per 1000 locks 30.76, loss 0.1725, spread 1.075, height 5.78, left out 0.1099
+6.55M locks, 80 s, 151.4k a second, per 100 rows 385.5, lost per 1000 locks 5.68, loss 0.2368, spread 1.178, height 3.87, left out 0.0271
+9.83M locks, 101 s, 151.6k a second, per 100 rows 351.4, lost per 1000 locks 2.55, loss 0.2262, spread 1.122, height 3.69, left out 0.0112
+13.11M locks, 123 s, 152.1k a second, per 100 rows 336.4, lost per 1000 locks 1.59, loss 0.2212, spread 1.120, height 3.69, left out 0.0086
