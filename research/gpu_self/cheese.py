@@ -31,34 +31,38 @@ TO = np.array([[(r + 1) % 4, (r + 3) % 4, (r + 2) % 4] for r in range(4)])
 LIST = [(r, t, k) for r in range(4) for t in range(3) for k in range(5 if t < 2 else 2)]
 FROM = np.array([r for r, _, _ in LIST]); GOAL = np.array([TO[r, t] for r, t, _ in LIST]); ORDER = np.array([k for _, _, k in LIST]); KICKS = np.stack([KICK[:, r, t, k] for r, t, k in LIST], 1)
 def side(a, x): return jnp.where(x >= 0, (a << jnp.maximum(x, 0)) & FULL, a >> jnp.maximum(-x, 0))       # every column + x
+def rows_up(a, dy, values):                                                 # every row + dy, dy one of a few values: plain shifts and a choice are much faster than looking up
+    o = jnp.zeros_like(a)
+    for v in values: o = jnp.where(dy[..., None] == v, up(a, v) if v > 0 else down(a, -v) if v < 0 else a, o)
+    return HOLD(o)
+STEPS = sorted(set(KICKS[..., 0].ravel())); BACK = sorted(-v for v in STEPS)
 def up(a, s): return jnp.concatenate([jnp.zeros_like(a[..., :s]), a[..., :-s]], -1)                     # every row + s
 def down(a, s): return jnp.concatenate([a[..., s:], jnp.zeros_like(a[..., :s])], -1)
+HOLD = lax.optimization_barrier                                              # without it XLA works the same things out again and again (8 times slower)
 LEFT, RIGHT = (lambda z, n: z >> n), (lambda z, n: (z << n) & FULL)
 def smear(s, v, f):
     """Everything reached from s by steps of f inside v."""
-    for n in (1, 2, 4, 8): s = s | (v & f(s, n)); v = v & f(v, n)
+    for n in (1, 2, 4, 8): s, v = HOLD((s | (v & f(s, n)), v & f(v, n)))
     return s
 def resting(board, piece, rounds=4):
     """[N, R] boards, [N] pieces -> [N, 4, Y] bits: lowest left corner of the shape in rotation r at row y where it can lock. Equal shapes are given once.
     As in the engine a piece falls all the way after every key, so it only moves on from places where it rests. Few rounds can only miss places."""
-    free = ~board & FULL; c = jnp.asarray(CELL)[piece]                       # N 4 4 2
-    shelf = jnp.stack([free[:, d:d + Y] for d in range(4)], 1)               # N 4 Y
-    valid = jnp.full((board.shape[0], 4, Y), FULL)
-    for k in range(4): valid &= jnp.take_along_axis(shelf, c[:, :, k, 0][:, :, None], 1) >> c[:, :, k, 1][:, :, None]
+    board = board.astype(jnp.int16); free = ~board & FULL; c = jnp.asarray(CELL, jnp.int16)[piece]      # N 4 4 2
+    valid = jnp.full((board.shape[0], 4, Y), FULL, jnp.int16); wide = jnp.broadcast_to(free[:, None], (board.shape[0], 4, R))
+    for k in range(4): valid &= rows_up(wide, -c[:, :, k, 0], range(-3, 1))[..., :Y] >> c[:, :, k, 1][:, :, None]
     top = Y - jnp.argmax((board[:, Y - 1::-1] != 0), 1)                      # rows up to the highest cell
-    rest = valid & ~up(valid, 1)
+    valid = HOLD(valid); rest = HOLD(valid & ~up(valid, 1))
     def fall(a): return smear(a & valid, valid, down) & rest
-    s = fall(jnp.where(jnp.arange(Y)[None] >= top[:, None], FULL, 0)[:, None])
-    K = jnp.asarray(KICKS)[piece]; dy, dx = K[..., 0], K[..., 1]             # N 54
-    def move(a, dy, dx):                                                     # a [N, k, Y], dy dx [N, k]: every spot + (dy, dx)
-        at = jnp.arange(Y) - dy[..., None]; return side(jnp.where((at >= 0) & (at < Y), jnp.take_along_axis(a, jnp.clip(at, 0, Y - 1), 2), 0), dx[..., None])
-    fits = jnp.where(K[..., 2:] == 1, move(valid[:, GOAL], -dy, -dx), 0)      # spots of the source from which kick k fits
+    s = fall(jnp.where(jnp.arange(Y)[None] >= top[:, None], FULL, 0).astype(jnp.int16)[:, None])
+    K = jnp.asarray(KICKS, jnp.int16)[piece]; dy, dx = K[..., 0], K[..., 1]             # N 54
+    def move(a, dy, dx, values=STEPS): return side(rows_up(a, dy, values), dx[..., None])     # a [N, k, Y], dy dx [N, k]: every spot + (dy, dx)
+    fits = HOLD(jnp.where(K[..., 2:] == 1, move(valid[:, GOAL], -dy, -dx, BACK), 0))      # spots of the source from which kick k fits
     before = jnp.stack([jnp.zeros_like(fits[:, 0])] * len(FROM), 1)           # and from which an earlier kick of the same turn did
     for j in range(1, 5): before = before | jnp.where((ORDER >= j)[None, :, None], fits[:, np.maximum(np.arange(len(FROM)) - j, 0)], 0)
-    fits = fits & ~before
+    fits = HOLD(fits & ~before)
     def turn(s):
-        s = smear(s, rest, LEFT) | smear(s, rest, RIGHT); new = move(s[:, FROM] & fits, dy, dx)
-        return s | fall(LEFT(s, 1) | RIGHT(s, 1) | jnp.stack([jnp.bitwise_or.reduce(new[:, GOAL == q], axis=1) for q in range(4)], 1))
+        s = HOLD(smear(s, rest, LEFT) | smear(s, rest, RIGHT)); new = HOLD(move(s[:, FROM] & fits, dy, dx))
+        return s | fall(HOLD(LEFT(s, 1) | RIGHT(s, 1) | jnp.stack([jnp.bitwise_or.reduce(new[:, GOAL == q], axis=1) for q in range(4)], 1)))
     if rounds:
         for _ in range(rounds): s = turn(s)
     else: s = lax.while_loop(lambda z: (z[0] != z[1]).any(), lambda z: (z[1], turn(z[1])), (s, turn(s)))[1]
@@ -70,10 +74,11 @@ def lock(board, piece, r, y, x):
     m = jnp.asarray(MASK)[piece, r] << x[..., None]                          # .. 4
     at = jnp.arange(R) - y[..., None]
     b = board | jnp.where((at >= 0) & (at < 4), jnp.take_along_axis(m, jnp.clip(at, 0, 3), -1), 0)
-    full = b == FULL; dig = full[..., 0]
-    keep = ~full.at[..., 0].set(False)                                       # row 0 is replaced by the next garbage row, not dropped
-    order = jnp.argsort(jnp.where(keep, 0, R) + jnp.arange(R), -1)
-    return jnp.where(jnp.take_along_axis(keep, order, -1), jnp.take_along_axis(b, order, -1), 0), full.sum(-1), dig
+    b = HOLD(b); full = HOLD(b == FULL); dig = full[..., 0]
+    gone = full.at[..., 0].set(False); row = jnp.arange(R)                    # row 0 is replaced by the next garbage row, not dropped
+    for j in (3, 2, 1, 0):
+        cut = jnp.take_along_axis(gone, jnp.minimum(y + j, R - 1)[..., None], -1); b = HOLD(jnp.where(cut & (row >= (y + j)[..., None]), down(b, 1), b))
+    return b, full.sum(-1), dig
 WEIGHT = np.array([1, 2, 2, 2, 2, 2, 2, 2, 2, 1.0]); NEXT = np.tile(WEIGHT, (10, 1)) * (1 - np.eye(10)); NEXT = np.cumsum(NEXT / NEXT.sum(1, keepdims=True), 1)
 def hole_after(key, last):                                                    # Jstris: round(9 * u) again until it is another column than the row before
     return jnp.minimum((jax.random.uniform(key, last.shape)[..., None] >= jnp.asarray(NEXT)[last]).sum(-1), 9)
@@ -96,9 +101,9 @@ def choices(s, K, rounds=3):
     """Every legal lock of every game, at most K (the lowest ones): boards after it, whether it digs, rows cleared, whether Hold was pressed, which are real, and how many were left out."""
     n = s['hand'].shape[0]; two = jnp.concatenate([s['queue'][:, 0], s['hand']]); rest = resting(jnp.concatenate([s['board']] * 2), two, rounds)[:, :, :LOW]
     bit = (rest[..., None] >> jnp.arange(10) & 1).reshape(2, n, 4, LOW, 10); bit = bit.at[1].multiply((s['hand'] != s['queue'][:, 0])[:, None, None, None])
-    flat = bit.transpose(1, 3, 0, 2, 4).reshape(n, -1); c = jnp.cumsum(flat, 1)
+    flat = bit.transpose(1, 3, 0, 2, 4).reshape(n, -1).astype(jnp.int32); c = HOLD(jnp.cumsum(flat, 1))
     at = jax.vmap(lambda a: jnp.searchsorted(a, jnp.arange(1, K + 1)))(c); real = at < flat.shape[1]; at = jnp.minimum(at, flat.shape[1] - 1)
-    y, w, r, x = at // 80, at // 40 % 2, at // 10 % 4, at % 10
+    at, real = HOLD((at, real)); y, w, r, x = HOLD((at // 80, at // 40 % 2, at // 10 % 4, at % 10))
     b, lines, dig = lock(s['board'][:, None], jnp.where(w == 1, s['hand'][:, None], s['queue'][:, :1]), r, y, x)
     none = ~real[:, :1]                                                       # nothing below the limit: lost, whatever it does
     return dict(board=b.at[..., 0].set(0), dig=dig.astype(jnp.int32), lines=lines, swap=w, real=real.at[:, 0].set(True), dead=(b[..., H + 1:] != 0).any(-1) | none), jnp.maximum(c[:, -1] - K, 0)

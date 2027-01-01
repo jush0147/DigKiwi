@@ -1,11 +1,12 @@
 """learn.py OUT [NAME=VALUE ..]     A player that starts from random numbers and learns the cheese race by playing against itself only, all of it on one accelerator.
 It prices what is public after a lock: every cell, Hold, Next-5, the garbage holes on the screen and the rest of the bag. V = rows still to be dug, later rows counting a little less (each lock 1 - c, c from near to far), minus the
-usual value, so that a lost game is worth -pace / c. It picks the lock with the best (row dug + V). TD(lambda) towards the player's own later prices. Nothing about good play is given: no features, no search, no other player."""
+usual value, so that a lost game is worth -pace / c. It picks the lock with the best (row dug + V). TD(lambda) towards the player's own later prices. Nothing about good play is given: no features, no search, no other player.
+low_roof: school in steps. A game is lost above that many rows at first, so it is played on boards that can still be saved; the roof rises to its real place during the first roof_at of the locks."""
 import sys, time, json, os, functools
 import numpy as np, jax, jax.numpy as jnp
 from jax import lax
 import cheese as C
-S = dict(games=512, steps=32, places=80, wide=256, mid=128, lam=0.8, lr=1e-3, low=1e-4, locks=3e6, batch=4096, passes=1, near=0.1, far=0.02, ramp=0.3, noise=0.0, seed=1, every=20, rounds=3, minutes=1e9)
+S = dict(games=512, steps=32, places=80, wide=256, mid=128, lam=0.8, lr=1e-3, low=1e-4, locks=3e6, batch=4096, passes=1, near=0.1, far=0.02, ramp=0.3, low_roof=10, roof_at=0.2, noise=0.0, seed=1, every=20, rounds=3, minutes=1e9)
 OUT = sys.argv[1]
 for a in sys.argv[2:]: k, v = a.split('='); S[k] = type(S[k])(float(v))
 P = type('P', (), S)
@@ -23,8 +24,8 @@ def flip(k):
     b = k['board']; m = sum((b >> i & 1) << (9 - i) for i in range(10)); bag = sum((k['bag'] >> i & 1) << MIRROR[i] for i in range(7))
     return dict(board=m, holes=jnp.where(k['holes'] < 10, 9 - k['holes'], 10), rows=k['rows'], hand=MIRROR[k['hand']], queue=MIRROR[k['queue']], bag=bag)
 def half(w): return jax.tree.map(lambda a: a.astype(jnp.bfloat16), w) if jax.default_backend() != 'cpu' else w
-def step(w, s, key, g, c):
-    a, b, z = jax.random.split(key, 3); m, cut = C.choices(s, P.places, P.rounds); k = C.known(s, m); v = price(w, k).astype(jnp.float32)
+def step(w, s, key, g, c, roof):
+    a, b, z = jax.random.split(key, 3); m, cut = C.choices(s, P.places, P.rounds); m['dead'] = m['dead'] | (jnp.where(jnp.arange(C.R) > roof, m['board'], 0) != 0).any(-1); k = C.known(s, m); v = price(w, k).astype(jnp.float32)
     score = jnp.where(m['dead'], -g / c, m['dig'] - g + (1 - c) * v); score = jnp.where(m['real'], score, -1e9)
     if P.noise: score = score + P.noise * jax.random.gumbel(z, score.shape)
     i = jnp.argmax(score, 1); take = lambda z: jnp.take_along_axis(z, i.reshape((-1, 1) + (1,) * (z.ndim - 2)), 1)[:, 0]
@@ -37,8 +38,8 @@ def aims(t, g, c):                                                            # 
     return lax.scan(back, t['v'][-1], (t['v'], t['dig'], t['dead']), reverse=True)[1]
 def loss(w, k, aim, on): return (jnp.square(price(w, k).astype(jnp.float32) - aim) * on).sum() / on.sum()
 @functools.partial(jax.jit, donate_argnums=(0, 1, 2))
-def turn(w, o, s, g, c, n, key, rate):
-    a, b = jax.random.split(key); fast = half(w); s, t = lax.scan(lambda s, k: step(fast, s, k, g, c), s, jax.random.split(a, P.steps)); aim = aims(t, g, c)
+def turn(w, o, s, g, c, n, key, rate, roof):
+    a, b = jax.random.split(key); fast = half(w); s, t = lax.scan(lambda s, k: step(fast, s, k, g, c, roof), s, jax.random.split(a, P.steps)); aim = aims(t, g, c)
     flat = jax.tree.map(lambda x: x[:-1].reshape((-1,) + x.shape[2:]), t['k']); y = aim[:-1].reshape(-1); on = (~t['dead'][:-1]).reshape(-1).astype(jnp.float32); m = y.shape[0] // P.batch
     def learn(z, i):
         w, o, n = z; i, side = i; k = jax.tree.map(lambda x: x[i], flat); k = jax.tree.map(lambda p, q: jnp.where(side, p, q), flip(k), k); l, d = jax.value_and_grad(loss)(w, k, y[i], on[i]); n = n + 1
@@ -54,7 +55,7 @@ def main():
         z = np.load(OUT + '.npz'); rest = json.loads(str(z['rest'])); w = {k: jnp.asarray(z['w.' + k]) for k in w}; o = {k: (jnp.asarray(z['m.' + k]), jnp.asarray(z['q.' + k])) for k in w}; g, n, done, i, spent = (rest[x] for x in ('g', 'n', 'done', 'i', 'spent'))
     s = C.fresh(jax.random.fold_in(key, 7 + i), P.games); n = jnp.float32(n); log = open(OUT + '.log', 'a'); t0 = time.time(); sums = []; print(json.dumps(S), jax.devices(), file=log, flush=True); saved = time.time()
     while done < P.locks and time.time() - t0 < 60 * P.minutes:
-        c = P.near * (P.far / P.near) ** min(1, done / (P.ramp * P.locks)); rate = P.low + (P.lr - P.low) * 0.5 * (1 + np.cos(np.pi * min(1, done / P.locks))); w, o, s, n, r = turn(w, o, s, jnp.float32(g), jnp.float32(c), n, jax.random.fold_in(key, 1000 + i), jnp.float32(rate)); i += 1; done += P.games * P.steps
+        c = P.near * (P.far / P.near) ** min(1, done / (P.ramp * P.locks)); rate = P.low + (P.lr - P.low) * 0.5 * (1 + np.cos(np.pi * min(1, done / P.locks))); w, o, s, n, r = turn(w, o, s, jnp.float32(g), jnp.float32(c), n, jax.random.fold_in(key, 1000 + i), jnp.float32(rate), min(C.H, P.low_roof + int((C.H + 1 - P.low_roof) * done / (P.roof_at * P.locks)))); i += 1; done += P.games * P.steps
         sums.append(r)
         if i % P.every == 0:
             m = {k: float(np.mean([float(x[k]) for x in sums])) for k in r}; sums = []; g += 0.3 * (m['dug'] - g) if i > P.every else m['dug'] - g
