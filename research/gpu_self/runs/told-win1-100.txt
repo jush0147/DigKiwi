@@ -1,0 +1,3 @@
+win1 race 100 told 230: 16384 races, done 0.0000, mean of those 0.00, best 0, within 230:0.00000, another lock with 20 less 0.2852, chances fall with one more 0.0000, 45 s
+win1 race 100 told 240: 16384 races, done 0.0001, mean of those 238.00, best 237, within 230:0.00000 240:0.00012, another lock with 20 less 0.2795, chances fall with one more 0.0000, 33 s
+win1 race 100 told 250: 16384 races, done 0.0026, mean of those 245.33, best 228, within 230:0.00006 240:0.00037 250:0.00256, another lock with 20 less 0.2667, chances fall with one more 0.0000, 34 s
