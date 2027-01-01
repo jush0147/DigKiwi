@@ -3,7 +3,7 @@ a race done in 62 pieces has won against 62 and more and lost against 61 and les
 whatever was played, and what really happened later counts only as long as the locks played were the best ones for b too. The board is read once; the target only enters at the end, as a question put to what was read.
 table=1: points by difficulty instead of one target a game. A race that is done within line k gets as many points as games it usually takes to do so once (1 / SHARE: 1.2 points for the usual ones, 215 for what it does
 once in 215 games), and every lock is played for the most points to be expected. The table is made of its own results, for every number of rows, and moves with them. Its chances are then those of this one way of playing.
-mirror=1: half of the lessons are seen in a mirror."""
+mirror=1, hide: half of the lessons are seen in a mirror, and in this share of them the last pieces are not shown, as in learn.py."""
 import os, time, json, functools
 import numpy as np, jax, jax.numpy as jnp
 from jax import lax
@@ -46,7 +46,7 @@ def turn(w, o, z, T, top, tally, n, key, rate):
     flat = jax.tree.map(lambda x: x[:-1].reshape((-1,) + x.shape[2:]), dict(k=t['k'], b=t['b'])); y = aim[:-1].reshape(-1, KINDS); on = (~end[:-1].reshape(-1)[:, None] & (flat['k']['left'][:, None] <= flat['b'])).astype(jnp.float32); m = y.shape[0] // P.batch
     if P.mirror: h = jax.random.bernoulli(c, 0.5, (y.shape[0],)); flat['k'] = jax.tree.map(lambda x, f: jnp.where(h.reshape((-1,) + (1,) * (x.ndim - 1)), f, x), flat['k'], {x: v.astype(flat['k'][x].dtype) for x, v in M.flip(flat['k']).items()} | {x: flat['k'][x] for x in flat['k'] if x not in M.flip(flat['k'])})
     def learn(z, i):
-        w, o, n = z; k = jax.tree.map(lambda x: x[i], flat); l, d = jax.value_and_grad(loss)(w, k['k'], k['b'], y[i], on[i]); n = n + 1
+        w, o, n = z; k = jax.tree.map(lambda x: x[i], flat); k['k'] = M.conceal(jax.random.fold_in(c, n.astype(jnp.int32)), k['k']) if P.hide else k['k']; l, d = jax.value_and_grad(loss)(w, k['k'], k['b'], y[i], on[i]); n = n + 1
         o = jax.tree.map(lambda o, d: (0.9 * o[0] + 0.1 * d, 0.999 * o[1] + 0.001 * d * d), o, d, is_leaf=lambda x: isinstance(x, tuple))
         w = jax.tree.map(lambda w, o: w - rate * (o[0] / (1 - 0.9 ** n)) / (jnp.sqrt(o[1] / (1 - 0.999 ** n)) + 1e-8), w, o, is_leaf=lambda x: isinstance(x, tuple)); return (w, o, n), l
     at = jnp.concatenate([jax.random.permutation(k, y.shape[0])[:m * P.batch].reshape(m, P.batch) for k in jax.random.split(b, P.passes)]); (w, o, n), l = lax.scan(learn, (w, o, n), at)
