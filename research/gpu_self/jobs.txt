@@ -15,24 +15,11 @@ play-f1-8x6 play.py free1 games=1024 steps=16 beam=8 depth=6 turns=30
 play-f1-32x6 play.py free1 games=512 steps=16 beam=32 depth=6 turns=20
 # 18:50 UTC: from here on real races of 100 rows: it sees how many rows are left, and the race ends. First free1 goes on with them, then whole races can be counted.
 race1 origin=free1 race=100 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=50 near=0.02 lr=3e-4 low=3e-5 locks=1.5e8 seed=1
+# 19:00 UTC: nothing but the rules and the goal (pure): no discount, no fine for losing but having to begin again, the real field of 20 rows, left and right not told to be alike, nothing hidden, no thinking.
+pure-full pure=1 mixed=0 race=100 tall=17 hide=0 mirror=0 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=1.5e8 minutes=25 seed=1
+pure-any pure=1 mixed=1 race=100 tall=17 hide=0 mirror=0 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=1.5e8 minutes=25 seed=1
 whole-f1-8x6 play.py free1 race=100 games=1024 steps=16 beam=8 depth=6 turns=18
 whole-r1-direct play.py race1 race=100 games=4096 steps=16 beam=0 turns=30
 whole-r1-8x6 play.py race1 race=100 games=1024 steps=16 beam=8 depth=6 turns=18
 whole-r1-8x6-4 play.py race1 race=100 games=1024 steps=16 beam=8 depth=6 deal=4 turns=18
 whole-r1-32x6 play.py race1 race=100 games=512 steps=16 beam=32 depth=6 turns=18
-# How to learn: small networks from nothing, one thing changed at a time, judged by whole races thinking 8x6.
-how-base race=100 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=2e8 seed=1 
-whole-base play.py how-base race=100 games=1024 steps=16 beam=8 depth=6 turns=18
-how-stray race=100 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=2e8 seed=1 stray=0.03
-whole-stray play.py how-stray race=100 games=1024 steps=16 beam=8 depth=6 turns=18
-how-lam9 race=100 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=2e8 seed=1 lam=0.9
-whole-lam9 play.py how-lam9 race=100 games=1024 steps=16 beam=8 depth=6 turns=18
-how-lam6 race=100 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=2e8 seed=1 lam=0.6
-whole-lam6 play.py how-lam6 race=100 games=1024 steps=16 beam=8 depth=6 turns=18
-how-far1 race=100 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=2e8 seed=1 far=0.01
-whole-far1 play.py how-far1 race=100 games=1024 steps=16 beam=8 depth=6 turns=18
-how-far4 race=100 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=2e8 seed=1 far=0.04
-whole-far4 play.py how-far4 race=100 games=1024 steps=16 beam=8 depth=6 turns=18
-# Other random beginnings and a bigger network. To be changed when the trials are read.
-big2 race=100 games=4096 steps=16 wide=1024 mid=512 batch=1024 passes=2 every=50 locks=4e8 seed=2
-big3 race=100 games=4096 steps=16 wide=1024 mid=512 batch=1024 passes=2 every=50 locks=4e8 seed=3

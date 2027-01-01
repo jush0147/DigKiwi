@@ -4,7 +4,7 @@ import json, os
 import numpy as np, jax, jax.numpy as jnp
 from jax import lax
 HERE = os.path.dirname(os.path.abspath(__file__))
-NAMES = 'IOTSZJL'; H = 10; Y = H + 6; R = Y + 3; FULL = 1023          # H: rows of stack allowed above the garbage
+NAMES = 'IOTSZJL'; H = int(os.environ.get('TALL', 10)); Y = H + 6; R = Y + 3; FULL = 1023          # H: rows of stack allowed above the garbage. Above 10: the real field, garbage and stack together at most 20 rows
 def tables(path=None):
     G = json.load(open(path or os.path.join(HERE, '../../support/guideline.json')))['minos']
     cell = np.zeros((7, 4, 4, 2), int); kick = np.zeros((7, 4, 3, 5, 3), int); same = np.zeros((7, 4), int)
@@ -42,7 +42,7 @@ HOLD = lax.optimization_barrier                                              # w
 LEFT, RIGHT = (lambda z, n: z >> n), (lambda z, n: (z << n) & FULL)
 def smear(s, v, f):
     """Everything reached from s by steps of f inside v."""
-    for n in (1, 2, 4, 8): s, v = HOLD((s | (v & f(s, n)), v & f(v, n)))
+    for n in (1, 2, 4, 8) + (16,) * (v.shape[-1] > 16 and f is down): s, v = HOLD((s | (v & f(s, n)), v & f(v, n)))
     return s
 def resting(board, piece, rounds=4):
     """[N, R] boards, [N] pieces -> [N, 4, Y] bits: lowest left corner of the shape in rotation r at row y where it can lock. Equal shapes are given once.
@@ -98,6 +98,7 @@ def fresh(key, n, race=ENDLESS):
     left = jnp.broadcast_to(race, (n,)); rows = jnp.minimum(left, 9); holes = holes_after(k[8], jnp.zeros((n, 9), jnp.int32), jnp.zeros(n, jnp.int32), rows); holes = jnp.where(jnp.arange(9) < rows[:, None], holes, 10); board = jnp.zeros((n, R), jnp.int32).at[:, 0].set(FULL ^ (1 << holes[:, 0]))
     return dict(board=board, holes=holes, rows=rows, left=left, hand=q[0], queue=jnp.stack(q[1:], 1), bag=bag)
 LOW = H + 1                                                                   # places are looked for up to this row
+def high(b): return (jnp.where(b[..., 1:] != 0, jnp.arange(1, R), 0)).max(-1)
 def choices(s, K, rounds=3):
     """Every legal lock of every game, at most K (the lowest ones): boards after it, whether it digs, rows cleared, whether Hold was pressed, which are real, and how many were left out."""
     n = s['hand'].shape[0]; two = jnp.concatenate([s['queue'][:, 0], s['hand']]); rest = resting(jnp.concatenate([s['board']] * 2), two, rounds)[:, :, :LOW]
@@ -107,7 +108,7 @@ def choices(s, K, rounds=3):
     at, real = HOLD((at, real)); y, w, r, x = HOLD((at // 80, at // 40 % 2, at // 10 % 4, at % 10))
     b, lines, dig = lock(s['board'][:, None], jnp.where(w == 1, s['hand'][:, None], s['queue'][:, :1]), r, y, x)
     none = ~real[:, :1]                                                       # nothing below the limit: lost, whatever it does
-    return dict(board=b.at[..., 0].set(0), dig=dig.astype(jnp.int32), lines=lines, swap=w, real=real.at[:, 0].set(True), dead=(b[..., H + 1:] != 0).any(-1) | none), jnp.maximum(c[:, -1] - K, 0)
+    return dict(board=b.at[..., 0].set(0), dig=dig.astype(jnp.int32), lines=lines, swap=w, real=real.at[:, 0].set(True), dead=(b[..., H + 1:] != 0).any(-1) | none | (H > 10 and high(b) > 20 - refill(s['rows'][:, None], lines, dig, s['left'][:, None] - dig))), jnp.maximum(c[:, -1] - K, 0)
 def refill(rows, lines, dig, goal):                                           # rows on the screen once the garbage has come up; goal: rows still to be dug after this lock
     left = rows - dig; return jnp.minimum(goal, jnp.where(lines == 0, 9, jnp.where((dig == 1) & (left < 3), left + 1, left)))
 def known(s, a):
