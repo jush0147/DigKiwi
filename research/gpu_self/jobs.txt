@@ -23,4 +23,4 @@ whole-r1-32x6 play.py race1 race=100 games=512 steps=16 beam=32 depth=6 turns=18
 # 19:22 UTC: a player that only ever learns whether it won, against its own earlier play, from nothing. Its games grow longer as it wins them.
 win1 win.py race=100 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 rate=0.3 locks=2e8 minutes=20 seed=1
 # A bigger network from another random beginning.
-big2 race=100 games=4096 steps=16 wide=1024 mid=512 batch=1024 passes=2 every=50 locks=4e8 seed=2
+mean2 race=100 games=4096 steps=16 wide=1024 mid=512 batch=1024 passes=2 every=50 locks=4e8 seed=2
