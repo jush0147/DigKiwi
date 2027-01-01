@@ -1,0 +1,22 @@
+('J', 840, 460, 268) [4, 5, 10, 14, 15, 40, 41, 50, 51]
+('J', 888, 268, 268) [7, 10, 17]
+('T', 872, 332, 268) [4, 7, 24, 27, 40, 41, 47]
+('T', 968, 332, 268) [4, 5, 24, 25, 40, 41, 42]
+('T', 1000, 268, 268) [4, 24, 40, 41]
+one to five actions [9, 13, 15, 16, 16]
+free [35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35]
+fixed [13, 13, 13, 13, 16, 16, 13, 13, 16, 16, 13, 13]
+routes 1022 1330 [(1, 34020), (2, 1897), (3, 6)] 0 0
+cases 16909 20632 [(1, 1413691), (2, 143478), (3, 114)] 0 0
+two states and both resets (3, 645, 39, 'L') 29 28
+two states and both resets (3, 645, 39, 'T') 29 28
+two states and both resets (3, 645, 39, 'Z') 25 24
+first 135 374 [(1, 19184), (2, 138)] 3 3
+two states and both resets (3, 2382, 23, 'I') 34 33
+two states and both resets (3, 2382, 23, 'J') 31 29
+two states and both resets (3, 2382, 23, 'L') 31 30
+two states and both resets (3, 2382, 23, 'S') 27 25
+two states and both resets (3, 2382, 23, 'T') 31 29
+two states and both resets (3, 2382, 23, 'Z') 24 22
+second 92 92 [(1, 8167), (2, 172)] 6 10
+local message counts [(1, 1475062), (2, 145685), (3, 120)]
