@@ -3,7 +3,7 @@ a race done in 62 pieces has won against 62 and more and lost against 61 and les
 whatever was played, and what really happened later counts only as long as the locks played were the best ones for b too. The board is read once; the target only enters at the end, as a question put to what was read.
 table=1: points by difficulty instead of one target a game. A race that is done within line k gets as many points as games it usually takes to do so once (1 / SHARE: 1.2 points for the usual ones, 215 for what it does
 once in 215 games), and every lock is played for the most points to be expected. The table is made of its own results, for every number of rows, and moves with them. Its chances are then those of this one way of playing.
-whole=1: once it has got as far as whole races, it plays nothing but those.
+whole=1: once it has got as far as whole races, it plays nothing but those. Their lines start from the pace of its shorter races and move by the share won, not by the number of games.
 mirror=1, hide: half of the lessons are seen in a mirror, and in this share of them the last pieces are not shown, as in learn.py."""
 import os, time, json, functools
 import numpy as np, jax, jax.numpy as jnp
@@ -65,8 +65,11 @@ def turn(w, o, z, T, top, tally, n, key, rate):
         w = jax.tree.map(lambda w, o: w - rate * (o[0] / (1 - 0.9 ** n)) / (jnp.sqrt(o[1] / (1 - 0.999 ** n)) + 1e-8), w, o, is_leaf=lambda x: isinstance(x, tuple)); return (w, o, n), l
     at = jnp.concatenate([jax.random.permutation(k, y.shape[0])[:m * P.batch].reshape(m, P.batch) for k in jax.random.split(b, P.passes)]); (w, o, n), l = lax.scan(learn, (w, o, n), at)
     add = lambda x: jnp.zeros((P.race + 1) * KINDS).at[t['L'].reshape(-1)].add(x.reshape(-1).astype(jnp.float32)).reshape(P.race + 1, KINDS); each = lambda x: jnp.zeros((P.race + 1, KINDS)).at[(t['L'] // KINDS).reshape(-1)].add(x.reshape(-1, KINDS).astype(jnp.float32)); games, wins = (each(jnp.broadcast_to(end[..., None], t['won'].shape)), each(t['won'])) if P.table else (add(end), add(t['mywon'])); r = jnp.arange(P.race + 1)[:, None]
-    most = r * P.slack + 10; T = jnp.clip(T * jnp.exp((0.002 if P.table else 0.01) * (SHARE * games - wins)), r, most); tally = tally + jnp.stack([games[top].sum(), wins[top].sum()]); full = tally[0] >= 100; up = full & (tally[1] >= 0.9 * SHARE.mean() * tally[0]) & (top < P.race); tally = jnp.where(full, 0, tally)
+    most = r * P.slack + 10; go = (0.002 if P.table else 0.01) * (SHARE * games - wins)
+    if P.whole: go = jnp.where(r == P.race, jnp.clip(0.0005 * (SHARE * games - wins) / jnp.maximum(games, 1) / (SHARE * (1 - SHARE)), -0.003, 0.003), go)         # many whole races end at once, long after their line was set: a step by the number of games would swing for ever (lines.py)
+    T = jnp.clip(T * jnp.exp(go), r, most); tally = tally + jnp.stack([games[top].sum(), wins[top].sum()]); full = tally[0] >= 100; up = full & (tally[1] >= 0.9 * SHARE.mean() * tally[0]) & (top < P.race); tally = jnp.where(full, 0, tally)
     T = jnp.where(up & (r == top + 1), jnp.minimum(most, T[top] * (top + 1) / top + 3), T); seen = lambda x: jnp.zeros(MOST).at[t['B'].reshape(-1)].add(x.reshape(-1).astype(jnp.float32)).at[0].set(0)
+    if P.whole: x = jnp.arange(P.race // 2, P.race); T = T.at[P.race].set(jnp.where(up & (top == P.race - 1), jnp.maximum(lax.cummax((T[x] * P.race / x[:, None]).min(0)), P.race), T[P.race]))         # the first lines for whole races: the best pace of its races half as long and longer
     return w, o, z, T, top + up, tally, n, dict(full=seen(end), fwon=seen(t['mywon']), loss=l.mean(), games=games, wins=wins, dead=t['dead'].mean(), dug=t['dig'].mean(), cut=t['cut'].mean(), high=t['tops'].mean(), same=(t['same'] * (t['b'] >= t['k']['left'][..., None])).sum() / (t['b'] >= t['k']['left'][..., None]).sum())
 def main():
     key = jax.random.key(int(P.seed)); w = start(key); o = {k: (jnp.zeros_like(v), jnp.zeros_like(v)) for k, v in w.items()}; T = jnp.repeat((jnp.arange(P.race + 1) * P.slack + 10)[:, None], KINDS, 1); top = jnp.int32(1); tally = jnp.zeros(2); n, done, i, spent = 0, 0, 0, 0.0; full = np.zeros((2, MOST))

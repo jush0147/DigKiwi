@@ -42,16 +42,16 @@ told-short-curve told.py short-curve tell=44,46,48,50,52,55,60,65,70 times=16 ra
 short-table curve.py race=30 rare=1 table=1 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=1.5e8 seed=1
 told-short-table told.py short-table tell=44,46,48,50,52,55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
 # 21:35 UTC: all of them in full, whole races of 100 rows, from nothing, the same network and the same number of locks (the user: with enough power there is no need to choose). First up to 550 million, an exam, then on to 1000 million.
-long-curve-a3 curve.py race=100 tall=17 places=128 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=100 locks=1e9 seed=1 rare=1 stop=5.5e8 origin=long-curve-a2 go=1 whole=1 rounds=6
-told-long-curve-a3 told.py long-curve-a3 tell=190,195,200,205,210,215,220,230 times=16 race=100 tall=17 places=128 games=4096 seed=3 rounds=0
-think-long-curve-a3 told.py long-curve-a3 tell=175,180,185,190 times=4 race=100 tall=17 places=128 games=1024 beam=8 depth=6 seed=3 rounds=6
+long-curve-a4 curve.py race=100 tall=17 places=128 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=100 locks=1e9 seed=1 rare=1 stop=5.5e8 origin=long-curve-a go=1 whole=1 rounds=6
+told-long-curve-a4 told.py long-curve-a4 tell=190,195,200,205,210,215,220,230 times=16 race=100 tall=17 places=128 games=4096 seed=3 rounds=0
+think-long-curve-a4 told.py long-curve-a4 tell=175,180,185,190 times=4 race=100 tall=17 places=128 games=1024 beam=8 depth=6 seed=3 rounds=6
 long-table-a curve.py race=100 tall=17 places=128 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=100 locks=1e9 seed=1 rare=1 table=1 stop=5.5e8 whole=1 rounds=6
 told-long-table-a told.py long-table-a tell=190,195,200,205,210,215,220,230 times=16 race=100 tall=17 places=128 games=4096 seed=3 rounds=0
 think-long-table-a told.py long-table-a tell=165,170,175,180,185,190,195,200 times=4 race=100 tall=17 places=128 games=1024 beam=8 depth=6 seed=3 rounds=6
 long-mean-a race=100 tall=17 places=128 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=100 locks=1e9 seed=1 near=0.1 far=0.005 stop=5.5e8 rounds=6
 told-long-mean-a told.py long-mean-a tell=190,195,200,205,210,215,220,230 times=16 race=100 tall=17 places=128 games=4096 seed=3 rounds=0
 think-long-mean-a told.py long-mean-a tell=165,170,175,180,185,190,195,200 times=4 race=100 tall=17 places=128 games=1024 beam=8 depth=6 seed=3 rounds=6
-long-curve-b curve.py race=100 tall=17 places=128 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=100 locks=1e9 seed=1 rare=1 origin=long-curve-a3 go=1 whole=1 rounds=6
+long-curve-b curve.py race=100 tall=17 places=128 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=100 locks=1e9 seed=1 rare=1 origin=long-curve-a4 go=1 whole=1 rounds=6
 told-long-curve-b told.py long-curve-b tell=190,195,200,205,210,215,220,230 times=16 race=100 tall=17 places=128 games=4096 seed=3 rounds=0
 think-long-curve-b told.py long-curve-b tell=175,180,185,190 times=4 race=100 tall=17 places=128 games=1024 beam=8 depth=6 seed=3 rounds=6
 long-table-b curve.py race=100 tall=17 places=128 games=4096 steps=16 wide=512 mid=256 batch=1024 passes=2 every=100 locks=1e9 seed=1 rare=1 table=1 origin=long-table-a go=1 whole=1 rounds=6
