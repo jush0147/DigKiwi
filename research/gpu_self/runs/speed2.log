@@ -1,0 +1,15 @@
+{"games": 8192, "steps": 16, "places": 80, "wide": 512, "mid": 256, "lam": 0.8, "lr": 0.001, "low": 0.0001, "locks": 1000000000.0, "batch": 8192, "passes": 1, "near": 0.1, "far": 0.02, "ramp": 0.3, "noise": 0.0, "seed": 1, "every": 10, "rounds": 3, "minutes": 3.0} [CudaDevice(id=0)]
+1.31M locks, 37 s, 35.0k a second, per 100 rows 574.1, lost per 1000 locks 51.73, loss 0.1135, spread 0.796, height 7.34, left out 0.0695
+2.62M locks, 45 s, 168.5k a second, per 100 rows 441.5, lost per 1000 locks 71.83, loss 0.1408, spread 0.932, height 7.07, left out 0.0697
+3.93M locks, 53 s, 168.2k a second, per 100 rows 333.7, lost per 1000 locks 87.67, loss 0.1409, spread 1.032, height 6.14, left out 0.0995
+5.24M locks, 61 s, 168.0k a second, per 100 rows 349.8, lost per 1000 locks 76.32, loss 0.1543, spread 1.042, height 6.29, left out 0.1346
+6.55M locks, 69 s, 167.6k a second, per 100 rows 373.4, lost per 1000 locks 63.82, loss 0.1753, spread 1.119, height 6.43, left out 0.2158
+7.86M locks, 76 s, 167.6k a second, per 100 rows 353.2, lost per 1000 locks 60.74, loss 0.2006, spread 1.153, height 5.97, left out 0.2632
+9.18M locks, 84 s, 167.3k a second, per 100 rows 327.0, lost per 1000 locks 59.29, loss 0.2278, spread 1.169, height 5.41, left out 0.2027
+10.49M locks, 92 s, 167.2k a second, per 100 rows 333.4, lost per 1000 locks 51.17, loss 0.2434, spread 1.178, height 5.22, left out 0.1742
+11.80M locks, 100 s, 166.8k a second, per 100 rows 360.0, lost per 1000 locks 41.62, loss 0.2489, spread 1.213, height 5.32, left out 0.1941
+13.11M locks, 108 s, 166.5k a second, per 100 rows 361.9, lost per 1000 locks 36.35, loss 0.2600, spread 1.212, height 4.99, left out 0.1820
+14.42M locks, 116 s, 166.7k a second, per 100 rows 385.3, lost per 1000 locks 28.53, loss 0.2673, spread 1.231, height 4.73, left out 0.1393
+15.73M locks, 124 s, 166.9k a second, per 100 rows 387.5, lost per 1000 locks 23.21, loss 0.2889, spread 1.207, height 4.27, left out 0.1125
+17.04M locks, 131 s, 166.8k a second, per 100 rows 393.5, lost per 1000 locks 18.70, loss 0.2937, spread 1.178, height 3.94, left out 0.0732
+18.35M locks, 139 s, 167.3k a second, per 100 rows 398.3, lost per 1000 locks 14.57, loss 0.3011, spread 1.144, height 3.62, left out 0.0445
