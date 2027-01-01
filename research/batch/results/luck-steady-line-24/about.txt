@@ -1,0 +1,7 @@
+commit 8493c4e7a81e95acb4f88a06c66475b7fbedf0f2
+build cargo build --locked --release -p blockfish --features convert-study,split-study --example tail_whole
+run printf '%s\n' 870675173549330403 19084250628863357 407197377434140992 596946357425739139 | timeout 10200 $BIN/tail_whole -8.370,1.8660,1.363,0.7540,0.5299 165 64:177:0 4 luck both > "$OUT/tail.csv"
+seconds 7962
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
