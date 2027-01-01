@@ -7,13 +7,14 @@ race: rows in a race; it sees how many are left, and the race ends with the last
 stray: this share of the locks is drawn at random around the best one (heat), to see other boards too.
 pure: nothing but the goal, the fewest pieces to finish a race. No row counts less for being far away (c = 0), and a lost game is simply begun again: what was dug is gone, the pieces stay used (v0: the worth of a new race).
       With c = 0 the point for a dug row changes no decision: every finished race has the same number of them. mixed: new games are of any length up to race. mirror=0: it is not told that left and right are alike. tall=17: the real field of 20 rows, garbage included, in place of at most 10 rows of stack.
-origin: begin with the network of an earlier run of this program instead of random numbers."""
+origin: begin with the network of an earlier run of this program instead of random numbers. go=1: go on with that run exactly where it stopped (same settings).
+locks: the whole plan. stop: end here for now, for an exam on the way."""
 import sys, time, json, os, functools
 import numpy as np, jax, jax.numpy as jnp
 from jax import lax
 os.environ.setdefault('TALL', next((a[5:] for a in sys.argv if a.startswith('tall=')), '10'))
 import cheese as C
-S = dict(games=512, steps=32, places=80, wide=256, mid=128, lam=0.8, lr=1e-3, low=1e-4, locks=3e6, batch=4096, passes=1, near=0.1, far=0.02, ramp=0.3, seed=1, every=20, rounds=3, hide=0.5, beam=0, depth=6, deal=0, race=0, stray=0.0, heat=0.3, pure=0, mixed=0, mirror=1, tall=10, rate=0.0, rare=0, table=0, slack=12.0, minutes=1e9, origin='')
+S = dict(games=512, steps=32, places=80, wide=256, mid=128, lam=0.8, lr=1e-3, low=1e-4, locks=3e6, batch=4096, passes=1, near=0.1, far=0.02, ramp=0.3, seed=1, every=20, rounds=3, hide=0.5, beam=0, depth=6, deal=0, race=0, stray=0.0, heat=0.3, pure=0, mixed=0, mirror=1, tall=10, rate=0.0, rare=0, table=0, slack=12.0, minutes=1e9, stop=1e18, go=0, origin='')
 jax.config.update('jax_default_matmul_precision', 'tensorfloat32')             # enough for prices, twice as fast where the card can do it
 OUT = sys.argv[1]
 for a in sys.argv[2:]: k, v = a.split('='); S[k] = v if k == 'origin' else type(S[k])(float(v))
@@ -106,14 +107,16 @@ def many(x): n = P.race + 1 if P.pure else 0; return jnp.concatenate([x, jnp.rep
 def whole(w): return dict(w, queue=jnp.pad(w['queue'], ((0, 0), (0, 8 - w['queue'].shape[1]), (0, 0))), left=many(w.get('left', jnp.zeros((SOON, w['cell'].shape[1])))))      # networks from before 'piece not known yet' and 'rows still to be dug'
 def net(n):                                                                    # a file, or the name of a finished job next to this checkout (worker.py)
     z = np.load(n if os.path.exists(n) else os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../runs/research/gpu_self/runs', n + '.npz')); w = {k[2:]: jnp.asarray(z[k]) for k in z if k.startswith('w.')}; return whole(w), json.loads(str(z['rest']))
+def found():                                                                   # the file to go on from: this run's own, or with go=1 the one of origin
+    f = OUT + '.npz'; return f if os.path.exists(f) else (P.origin if os.path.exists(P.origin) else os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../runs/research/gpu_self/runs', P.origin + '.npz')) if P.go else ''
 def save(f, w, o, s, rest): np.savez(f + '.part.npz', **{'w.' + k: np.asarray(v) for k, v in w.items()}, **{'m.' + k: np.asarray(v[0]) for k, v in o.items()}, **{'q.' + k: np.asarray(v[1]) for k, v in o.items()}, rest=json.dumps(rest)); os.replace(f + '.part.npz', f + '.npz')
 def main():
     key = jax.random.key(int(P.seed)); w = start(key); o = {k: (jnp.zeros_like(v), jnp.zeros_like(v)) for k, v in w.items()}; g, n, done, i, spent = 0.05, 0, 0, 0, 0.0
     if P.origin: w, rest = net(P.origin); g = rest['g']
-    if os.path.exists(OUT + '.npz'):
-        z = np.load(OUT + '.npz'); rest = json.loads(str(z['rest'])); w, p, q = (whole({k[2:]: jnp.asarray(z[k]) for k in z if k.startswith(x)}) for x in ('w.', 'm.', 'q.')); o = {k: (p[k], q[k]) for k in w}; g, n, done, i, spent = (rest[x] for x in ('g', 'n', 'done', 'i', 'spent'))
+    if found():
+        z = np.load(found()); rest = json.loads(str(z['rest'])); w, p, q = (whole({k[2:]: jnp.asarray(z[k]) for k in z if k.startswith(x)}) for x in ('w.', 'm.', 'q.')); o = {k: (p[k], q[k]) for k in w}; g, n, done, i, spent = (rest[x] for x in ('g', 'n', 'done', 'i', 'spent'))
     s = C.fresh(jax.random.fold_in(key, 7 + i), P.games, jax.random.randint(jax.random.fold_in(key, 8 + i), (P.games,), 1, P.race + 1) if P.race else C.ENDLESS); n = jnp.float32(n); log = open(OUT + '.log', 'a'); t0 = lap = time.time(); sums = []; print(json.dumps(S), jax.devices(), file=log, flush=True); saved = time.time()
-    while done < P.locks and time.time() - t0 < 60 * P.minutes:
+    while done < min(P.locks, P.stop) and time.time() - t0 < 60 * P.minutes:
         c = 0.0 if P.pure else P.near * (P.far / P.near) ** min(1, done / (P.ramp * P.locks)); rate = P.low + (P.lr - P.low) * 0.5 * (1 + np.cos(np.pi * min(1, done / P.locks))); w, o, s, n, r = turn(w, o, s, jnp.float32(g), jnp.float32(c), n, jax.random.fold_in(key, 1000 + i), jnp.float32(rate)); i += 1; done += P.games * P.steps
         sums.append(r)
         if i % P.every == 0:

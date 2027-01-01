@@ -56,11 +56,11 @@ def turn(w, o, z, T, top, tally, n, key, rate):
     return w, o, z, T, top + up, tally, n, dict(full=seen(end), fwon=seen(t['mywon']), loss=l.mean(), games=games, wins=wins, dead=t['dead'].mean(), dug=t['dig'].mean(), cut=t['cut'].mean(), high=t['tops'].mean(), same=(t['same'] * (t['b'] >= t['k']['left'][..., None])).sum() / (t['b'] >= t['k']['left'][..., None]).sum())
 def main():
     key = jax.random.key(int(P.seed)); w = start(key); o = {k: (jnp.zeros_like(v), jnp.zeros_like(v)) for k, v in w.items()}; T = jnp.repeat((jnp.arange(P.race + 1) * P.slack + 10)[:, None], KINDS, 1); top = jnp.int32(1); tally = jnp.zeros(2); n, done, i, spent = 0, 0, 0, 0.0; full = np.zeros((2, MOST))
-    if os.path.exists(OUT + '.npz'):
-        f = np.load(OUT + '.npz'); rest = json.loads(str(f['rest'])); w, p, q = ({k[2:]: jnp.asarray(f[k]) for k in f if k.startswith(x)} for x in ('w.', 'm.', 'q.')); o = {k: (p[k], q[k]) for k in w}; T = jnp.array(rest['T']); top = jnp.int32(rest['top']); n, done, i, spent = (rest[x] for x in ('n', 'done', 'i', 'spent')); full = np.array(rest['full'])
+    if M.found():
+        f = np.load(M.found()); rest = json.loads(str(f['rest'])); w, p, q = ({k[2:]: jnp.asarray(f[k]) for k in f if k.startswith(x)} for x in ('w.', 'm.', 'q.')); o = {k: (p[k], q[k]) for k in w}; T = jnp.array(rest['T']); top = jnp.int32(rest['top']); n, done, i, spent = (rest[x] for x in ('n', 'done', 'i', 'spent')); full = np.array(rest['full'])
     z = deal(jax.random.fold_in(key, 7 + i), P.games, T, top); n = jnp.float32(n); log = open(OUT + '.log', 'a'); t0 = lap = saved = time.time(); sums = []; print(json.dumps(M.S), jax.devices(), file=log, flush=True)
     pack = lambda: dict(full=full.tolist(), top=int(top), T=np.asarray(T).tolist(), n=float(n), done=done, i=i, spent=spent + time.time() - t0, S=M.S, g=0.5)
-    while done < P.locks and time.time() - t0 < 60 * P.minutes:
+    while done < min(P.locks, P.stop) and time.time() - t0 < 60 * P.minutes:
         rate = P.low + (P.lr - P.low) * 0.5 * (1 + np.cos(np.pi * min(1, done / P.locks))); w, o, z, T, top, tally, n, r = turn(w, o, z, T, top, tally, n, jax.random.fold_in(key, 1000 + i), jnp.float32(rate)); i += 1; done += P.games * P.steps; sums.append(r)
         if i % P.every == 0:
             m = {k: np.mean([np.asarray(x[k]) for x in sums], 0) for k in r}; now = np.stack([m['full'], m['fwon']]) * len(sums); full = full + now; few = lambda h, q: int(np.searchsorted(np.cumsum(h), q * h.sum())) if h.sum() else 0; sums = []; t = np.asarray(T); G, W = m['games'], m['wins']; part = lambda a, b: f"{100 * W[a:b].sum() / max(G[a:b].sum(), 1e-9):.0f}%"
