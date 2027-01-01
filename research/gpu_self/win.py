@@ -2,6 +2,7 @@
 A game: so many rows (1 to top, any number equally often) and so many pieces. top starts at 1 and grows by one whenever it wins nearly its share of 100 of its longest games, up to race. All rows dug with the pieces given: won. Lost on the board, or out of pieces: lost. Nothing else is ever scored, nothing is discounted.
 Its opponent is its own past: a game is given as many pieces as a past game of its own took for these rows; as many or fewer wins. The past is kept as KINDS results for every number of rows, from its
 best to its worst; each shrinks when it wins against it and grows when it loses, so that against the j-th of them it wins (j + 1/2) / KINDS of the games, which is what a past self drawn at random would give.
+rare=1: the past results are drawn by how rare they are, not evenly: the 16 are beaten in 84% of the games, 59%, 42%, 30% .. down to 0.5% (each 0.71 times the one before), so rare results are played for as often as usual ones.
 rate > 0: one opponent instead, the one it beats with this share. slack: pieces a row at the very beginning.
 It sees the board, the pieces, the garbage, the rows still to dig and the pieces left, and prices them by the chance to win. TD(lambda) towards its own later chances."""
 import os, sys, time, json, functools
@@ -18,7 +19,7 @@ def chances(w, s, m, p):
     left = s['left'][:, None] - jnp.array([0, 0, 1, 1]); x = M.public(w, C.known(s, four)) + clock(left, p[:, None] - 1) @ w['clock']; x = jnp.take_along_axis(x, (m['dig'] * 2 + m['swap'])[..., None], 1); left = s['left'][:, None] - m['dig']
     v = M.rest(w, x + M.cells(w, m['board'], C.refill(s['rows'][:, None], m['lines'], m['dig'], left), left)).astype(jnp.float32); out = m['dead'] | (left > p[:, None] - 1); return jnp.where(m['real'], jnp.where(out, -40, jnp.where(left == 0, 40, jnp.clip(v, -30, 30))), -99), out, left == 0
 MOST = 500                                                                    # a whole race: how many were played and won with so many pieces (the last entry: that many or more)
-KINDS = 1 if P.rate else 16; SHARE = jnp.array([P.rate]) if P.rate else (jnp.arange(KINDS) + 0.5) / KINDS
+KINDS = 1 if P.rate else 16; SHARE = jnp.array([P.rate]) if P.rate else 0.5 ** ((KINDS - 0.5 - jnp.arange(KINDS)) / 2) if P.rare else (jnp.arange(KINDS) + 0.5) / KINDS
 def deal(key, n, T, top, full=False):
     """New games: rows, and the pieces given for them (rounded up or down at random)."""
     a, b, c, d = jax.random.split(key, 4); j = jax.random.randint(d, (n,), 0, KINDS); L = jnp.full(n, P.race) if full else jax.random.randint(a, (n,), 1, top + 1); return C.fresh(b, n, L), jnp.maximum(L, (give := jnp.floor(T[L, j] + jax.random.uniform(c, (n,))).astype(jnp.int32))), L * KINDS + j, jnp.where(L == P.race, jnp.clip(give, 0, MOST - 1), 0)
