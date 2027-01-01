@@ -1,0 +1,5 @@
+short-rare race 30 told 44: 65536 races, done 0.0000, mean of those 0.00, best 0, within 44:0.00000, another lock with 20 less 0.0000, chances fall with one more 0.0000, 38 s
+short-rare race 30 told 46: 65536 races, done 0.0000, mean of those 0.00, best 0, within 44:0.00000 46:0.00000, another lock with 20 less 0.0000, chances fall with one more 0.0000, 25 s
+short-rare race 30 told 48: 65536 races, done 0.0000, mean of those 0.00, best 0, within 44:0.00000 46:0.00000 48:0.00000, another lock with 20 less 0.0000, chances fall with one more 0.0000, 26 s
+short-rare race 30 told 50: 65536 races, done 0.0000, mean of those 0.00, best 0, within 44:0.00000 46:0.00000 48:0.00000 50:0.00000, another lock with 20 less 0.6249, chances fall with one more 0.0000, 28 s
+short-rare race 30 told 52: 65536 races, done 0.0000, mean of those 50.00, best 49, within 44:0.00000 46:0.00000 48:0.00000 50:0.00002 52:0.00003, another lock with 20 less 0.4895, chances fall with one more 0.0000, 29 s
