@@ -16,11 +16,11 @@ pub const FOUR: Line = [
 static LITE: &[u8] = include_bytes!("../lite.bin");
 /// The cheap way to play a future out: about a fifteenth of the time of the usual one.
 pub const CHEAP: Form = Form { locks: 4, beams: (64, 24), worlds: 4, ahead: 9, last: 16, luck: 8, top: 2, end: (32, 8), lite: 7 };
-/// The same for the cheap way, fitted on the exam of #212 by `research/cheap_trials/spend.py`.
+/// The same for the cheap way, fitted on the exam of #212 by `research/cheap_trials/spend.py`; the noise with half of the luck taken off.
 pub const SMALL: Line = [
-    [0.3011, 0.0016, 0.0070, 0.1503, -0.0041, 0.0069, 0.0140, 0.1937],
-    [0.7064, -0.0201, 0.0181, 0.7262, -0.0385, 0.0171, 0.0294, 0.3458],
-    [0.7421, -0.0455, 0.0206, 0.8419, -0.0872, 0.0216, 0.0406, 0.4211],
+    [0.3011, 0.0016, 0.0070, 0.1503, -0.0041, 0.0069, 0.0140, 0.1324],
+    [0.7064, -0.0201, 0.0181, 0.7262, -0.0385, 0.0171, 0.0294, 0.2429],
+    [0.7421, -0.0455, 0.0206, 0.8419, -0.0872, 0.0216, 0.0406, 0.3014],
 ];
 /// How the thinking is spent: each round tries `step` more futures of the lock most likely to change the choice, up to `most` futures a
 /// lock and `cap` plays, and stops when no play is worth `least` rows or after `ms` milliseconds (0: no clock).
@@ -112,7 +112,8 @@ impl Steady {
             let n = cost[i].len();
             let jobs: Vec<(usize, usize)> = (cost[0].len()..(n + x.step).max(cost[0].len())).map(|f| (0, f)).chain((n..n + x.step).map(|f| (i, f))).collect();
             for (&(j, _), v) in jobs.iter().zip(play(&mut self.seats, race, tried, &jobs, salt, &memo)) {
-                cost[j].push(v[0])
+                // Half of the luck comes off: all of it or none leaves 1.4 times the variance (part three of research/second/PLAN.md, #417).
+                cost[j].push(if x.cheap { (v[0] + v[1]) / 2. } else { v[0] })
             }
             plays += fresh;
             let [a, o, _, a4, o4, c, v, one] = *prior(i);
