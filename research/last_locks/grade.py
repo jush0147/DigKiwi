@@ -1,13 +1,13 @@
 """grade.py MADE SOLVED FINISHED [NAME=FINISHED..]   The registered reading of PLAN.md."""
 import sys, numpy as np
 W = lambda r: np.exp(-((165 - 12 - 8.126 + 1.8588 * r - 183.1) ** 2) / 2 / (.2073 * (100 - r))); TIMES = 10000
-made = [l.split() for l in open(sys.argv[1])]; solved = {l.split()[0]: l.split() for l in open(sys.argv[2])}; took = {l.split()[0]: int(l.split()[1]) for l in open(sys.argv[3])}
+made = [l.split() for l in open(sys.argv[1])]; solved = {l.split()[0]: l.split() for l in open(sys.argv[2])}; took = {l.split()[0]: int(l.split()[1]) for l in open(sys.argv[3])}; assert all(took[i] == int(s[8]) for i, s in solved.items())
 key = lambda i: (i.split(':')[0], int(i.split(':')[1])); games = sorted({key(m[0])[0] for m in made}); at = {g: k for k, g in enumerate(games)}; rows = sorted({key(m[0])[1] for m in made}, reverse=True)
 N = np.zeros((len(games), len(rows))); V = np.zeros((len(games), len(rows), 3)); cut = 0; lost = []
 for m in made:
     g, r = key(m[0]); i, j = at[g], rows.index(r); N[i, j] += 1
     if m[1] == 'dead': continue
-    s = solved[m[0]]; n, some, best = int(s[3]), int(s[4]), s[5]; cut += best == 'cut'; best = some if best == 'cut' else int(best); a = took.get(m[0], 0); assert a <= best or s[5] == 'cut', (s, a); V[i, j] += np.array([a, best, some]) / n
+    s = solved[m[0]]; n, some, best = int(s[3]), int(s[4]), s[5]; cut += best == 'cut'; best = some if best == 'cut' else int(best); a = took[m[0]]; assert a <= best or s[5] == 'cut', (s, a); V[i, j] += np.array([a, best, some]) / n
     if a < best: lost.append((m[0], s[1], s[2], a, best, some, n))
 w = np.array([W(r) for r in rows]); w /= w.sum(); rng = np.random.default_rng(1); D = rng.multinomial(len(games), np.ones(len(games)) / len(games), TIMES)
 print(f'{len(games)} games, {len(made)} futures, {len(solved)} boards solved, {sum(x[4] != "0" for x in solved.values())} with a chance, {cut} cut short')
