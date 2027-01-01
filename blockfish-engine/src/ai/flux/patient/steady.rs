@@ -37,23 +37,26 @@ pub struct Spend {
     pub from: u16,
     /// Futures are played out the cheap way.
     pub cheap: bool,
+    /// Stratify inner 4-world follower and outer 1st-piece/1st-hole trial deals.
+    pub even: bool,
 }
 impl Spend {
     /// The player of the whole games of #411, without a clock.
-    pub const CHEAP: Spend = Spend { most: 48, step: 4, cap: 80, least: 0.000001, ms: 0, threads: 1, until: 18, from: 100, cheap: true };
+    pub const CHEAP: Spend = Spend { most: 48, step: 4, cap: 80, least: 0.000001, ms: 0, threads: 1, until: 18, from: 100, cheap: true, even: false };
 }
 pub struct Steady {
     x: Spend,
     line: Line,
     seats: Vec<Seat>,
+    pub plays: u64,
 }
 impl Steady {
     pub(crate) fn new(player: &Pilot, x: Spend) -> Option<Self> {
         let (leaf, net) = player.learned()?;
         let (form, line) = if x.cheap { (CHEAP, SMALL) } else { (USUAL, FOUR) };
         let lite = Arc::new(Net::lite(LITE));
-        let seat = || Seat::new(leaf, net, &lite, form);
-        Some(Self { x, line, seats: (0..x.threads.max(1)).map(|_| seat()).collect() })
+        let seat = || Seat::new_with_even(leaf, net, &lite, form, x.even);
+        Some(Self { x, line, seats: (0..x.threads.max(1)).map(|_| seat()).collect(), plays: 0 })
     }
     /// A better first lock than the player's own, whose `ranked` locks these are.
     pub(crate) fn other(&mut self, o: &Observation, ranked: &[(Move, f64)]) -> Option<Move> {
@@ -111,7 +114,7 @@ impl Steady {
             }
             let n = cost[i].len();
             let jobs: Vec<(usize, usize)> = (cost[0].len()..(n + x.step).max(cost[0].len())).map(|f| (0, f)).chain((n..n + x.step).map(|f| (i, f))).collect();
-            for (&(j, _), v) in jobs.iter().zip(play(&mut self.seats, race, tried, &jobs, salt, &memo)) {
+            for (&(j, _), v) in jobs.iter().zip(play_mode(&mut self.seats, race, tried, &jobs, salt, &memo, x.even)) {
                 // Half of the luck comes off: all of it or none leaves 1.4 times the variance (part three of research/second/PLAN.md, #417).
                 cost[j].push(if x.cheap { (v[0] + v[1]) / 2. } else { v[0] })
             }
@@ -123,6 +126,34 @@ impl Steady {
             noise[i] = (6. * one + gap.iter().map(|x| (x - m).powi(2)).sum::<f64>()) / (5. + n);
             mean[i] = a * tried[i].1 + o + c / (v + noise[i] / n) * (m - a4 * tried[i].1 - o4)
         }
+        self.plays += plays as u64;
         (0..k).min_by(|&a, &b| mean[a].total_cmp(&mean[b])).unwrap()
+    }
+}
+
+/// Trials of measured first locks (board, Hold, dug) in dealt futures, for `research/trial_even`. No player uses it.
+pub struct Bench {
+    seat: Seat,
+    outer: bool,
+}
+impl Bench {
+    /// `inner`: the follower spreads its own futures evenly. `outer`: the first unseen piece and hole of the trials are spread evenly. Together they are Neon's `even_steady` (#433).
+    pub(crate) fn new(player: &Pilot, inner: bool, outer: bool) -> Option<Self> {
+        let (leaf, net) = player.learned()?;
+        Some(Self { seat: Seat::new_with_even(leaf, net, &Arc::new(Net::lite(LITE)), CHEAP, inner), outer })
+    }
+    /// For every lock and future, what a trial pays with the luck of the reveals taken off, and left in.
+    pub fn both(&mut self, o: &Observation, list: &[(u64, u8, bool)], futures: std::ops::Range<u64>, salt: u64) -> Vec<Vec<[f64; 2]>> {
+        let race = Race::read(o).unwrap();
+        let mut all = vec![];
+        self.seat.eye.each(&Pos { cap: race.cap, hand: race.q[0], ..Default::default() }, race.q[1], race.holes[0], |x| all.push(x));
+        let memo = Memo::default();
+        let own = salt ^ race.cap.wrapping_mul(0x9e3779b97f4a7c15);
+        let mut one = |t: &(u64, u8, bool), f: u64| {
+            let x = all.iter().find(|x| (x.cap, x.hand, x.dig) == *t).unwrap();
+            let (piece, hole) = if self.outer { stratified_first(&race, own, f as usize) } else { (None, None) };
+            self.seat.play_stratified(&race, x, !(salt ^ f).wrapping_mul(0x9fb21c651e98df25), piece, hole, &memo)
+        };
+        list.iter().map(|t| futures.clone().map(|f| one(t, f)).collect()).collect()
     }
 }

@@ -40,6 +40,10 @@ name = "digkiwi-play"
 path = "src/bin/play.rs"
 required-features = ["decision", "block-stacker"]
 
+[[example]]
+name = "trial_even"
+required-features = ["convert-study", "block-stacker"]
+
 [features]
 # Portable policy API. Historical profiling and research runners are opt-in.
 decision = []
@@ -109,6 +113,10 @@ required-features = ["block-stacker", "zero-profile"]
 [[example]]
 name = "flux_screen"
 required-features = ["flux"]
+
+[[example]]
+name = "allin_4pps_audit"
+required-features = ["convert-study", "block-stacker"]
 
 [[example]]
 name = "bounded"
