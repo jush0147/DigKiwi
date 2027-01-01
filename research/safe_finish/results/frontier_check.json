@@ -1,0 +1,31 @@
+[
+  {
+    "first": [
+      "Hold",
+      "SD",
+      "Left",
+      "CW",
+      "HD"
+    ],
+    "prefixes": 370,
+    "actual": false,
+    "locks": 537,
+    "early": 30,
+    "wins": 63
+  },
+  {
+    "first": [
+      "Hold",
+      "SD",
+      "Left",
+      "Left",
+      "CW",
+      "HD"
+    ],
+    "prefixes": 1152,
+    "actual": true,
+    "locks": 1656,
+    "early": 0,
+    "wins": 184
+  }
+]
