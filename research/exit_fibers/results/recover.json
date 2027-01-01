@@ -1,0 +1,30 @@
+{
+  "checked": {
+    "starts": 192,
+    "locks": 35518,
+    "contexts": 25826,
+    "queries": 3240
+  },
+  "more": {
+    "repeat2": {
+      "total": 44.05726064322788,
+      "loss": 3,
+      "starts": 2
+    },
+    "repeat3": {
+      "total": 44.06767730989455,
+      "loss": 0,
+      "starts": 0
+    },
+    "atR": {
+      "total": 41.98257107070769,
+      "loss": 97,
+      "starts": 53
+    },
+    "oneEarlier": {
+      "total": 43.47482055322129,
+      "loss": 37,
+      "starts": 25
+    }
+  }
+}

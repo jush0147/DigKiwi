@@ -1,0 +1,308 @@
+[
+  {
+    "i": 2,
+    "source": "exit_fibers",
+    "t": 148,
+    "unit": 130560,
+    "values": {
+      "full": 17946,
+      "cut": 17946,
+      "k1": 17348,
+      "k2": 17946,
+      "k3": 17946,
+      "k4": 17946,
+      "k5": 17946,
+      "k6": 17946,
+      "k7": 17946,
+      "k8": 17946,
+      "k9": 17946
+    },
+    "repeated": {
+      "repeat2": 17946,
+      "repeat3": 17946,
+      "atR": 17946,
+      "oneEarlier": 17946
+    },
+    "proof": {
+      "pairs": 81,
+      "visits": 143689,
+      "paths": 2524,
+      "legal": 1969,
+      "entries": 781,
+      "locks": 13944,
+      "scripts": 1743
+    }
+  },
+  {
+    "i": 13,
+    "source": "exit_fibers",
+    "t": 13,
+    "unit": 4352,
+    "values": {
+      "full": 1688,
+      "cut": 1520,
+      "k1": 1452,
+      "k2": 1620,
+      "k3": 1688,
+      "k4": 1688,
+      "k5": 1688,
+      "k6": 1688,
+      "k7": 1688,
+      "k8": 1688,
+      "k9": 1688
+    },
+    "repeated": {
+      "repeat2": 1688,
+      "repeat3": 1688,
+      "atR": 1520,
+      "oneEarlier": 1688
+    },
+    "proof": {
+      "pairs": 81,
+      "paths": 2163,
+      "legal": 1870,
+      "visits": 85197,
+      "entries": 194,
+      "locks": 3345,
+      "scripts": 559
+    }
+  },
+  {
+    "i": 37,
+    "source": "hidden_price",
+    "t": 86,
+    "unit": 21760,
+    "values": {
+      "full": 4766,
+      "cut": 4246,
+      "k1": 3322,
+      "k2": 4314,
+      "k3": 4732,
+      "k4": 4766,
+      "k5": 4766,
+      "k6": 4766,
+      "k7": 4766,
+      "k8": 4766,
+      "k9": 4766
+    },
+    "repeated": {
+      "repeat2": 4766,
+      "repeat3": 4766,
+      "atR": 3662,
+      "oneEarlier": 3910
+    },
+    "proof": {
+      "pairs": 81,
+      "paths": 520,
+      "legal": 505,
+      "visits": 28213,
+      "entries": 313,
+      "locks": 4053,
+      "scripts": 579
+    }
+  },
+  {
+    "i": 73,
+    "source": "safe_finish",
+    "t": 114,
+    "unit": 4352,
+    "values": {
+      "full": 1178,
+      "cut": 1078,
+      "k1": 816,
+      "k2": 1112,
+      "k3": 1178,
+      "k4": 1178,
+      "k5": 1178,
+      "k6": 1178,
+      "k7": 1178,
+      "k8": 1178,
+      "k9": 1178
+    },
+    "repeated": {
+      "repeat2": 1178,
+      "repeat3": 1178,
+      "atR": 912,
+      "oneEarlier": 980
+    },
+    "proof": {
+      "pairs": 81,
+      "visits": 70893,
+      "paths": 207,
+      "legal": 191,
+      "entries": 101,
+      "locks": 954,
+      "scripts": 159
+    }
+  },
+  {
+    "i": 83,
+    "source": "exit_fibers",
+    "t": 101,
+    "unit": 4352,
+    "values": {
+      "full": 580,
+      "cut": 500,
+      "k1": 434,
+      "k2": 532,
+      "k3": 564,
+      "k4": 580,
+      "k5": 580,
+      "k6": 580,
+      "k7": 580,
+      "k8": 580,
+      "k9": 580
+    },
+    "repeated": {
+      "repeat2": 580,
+      "repeat3": 580,
+      "atR": 498,
+      "oneEarlier": 580
+    },
+    "proof": {
+      "pairs": 81,
+      "paths": 244,
+      "legal": 220,
+      "visits": 56063,
+      "entries": 122,
+      "locks": 976,
+      "scripts": 164
+    }
+  },
+  {
+    "i": 94,
+    "source": "safe_finish",
+    "t": 56,
+    "unit": 32368,
+    "values": {
+      "full": 5252,
+      "cut": 4436,
+      "k1": 3450,
+      "k2": 4436,
+      "k3": 4844,
+      "k4": 5048,
+      "k5": 5252,
+      "k6": 5252,
+      "k7": 5252,
+      "k8": 5252,
+      "k9": 5252
+    },
+    "repeated": {
+      "repeat2": 5252,
+      "repeat3": 5252,
+      "atR": 3586,
+      "oneEarlier": 3688
+    },
+    "proof": {
+      "pairs": 81,
+      "visits": 67796,
+      "paths": 134,
+      "legal": 134,
+      "entries": 95,
+      "locks": 938,
+      "scripts": 134
+    }
+  },
+  {
+    "i": 107,
+    "source": "exit_fibers",
+    "t": 76,
+    "unit": 4352,
+    "values": {
+      "full": 1680,
+      "cut": 1594,
+      "k1": 1594,
+      "k2": 1594,
+      "k3": 1680,
+      "k4": 1680,
+      "k5": 1680,
+      "k6": 1680,
+      "k7": 1680,
+      "k8": 1680,
+      "k9": 1680
+    },
+    "repeated": {
+      "repeat2": 1680,
+      "repeat3": 1680,
+      "atR": 1594,
+      "oneEarlier": 1680
+    },
+    "proof": {
+      "pairs": 81,
+      "paths": 427,
+      "legal": 362,
+      "visits": 83938,
+      "entries": 94,
+      "locks": 1854,
+      "scripts": 309
+    }
+  },
+  {
+    "i": 110,
+    "source": "exit_fibers",
+    "t": 81,
+    "unit": 13056,
+    "values": {
+      "full": 884,
+      "cut": 612,
+      "k1": 340,
+      "k2": 612,
+      "k3": 884,
+      "k4": 884,
+      "k5": 884,
+      "k6": 884,
+      "k7": 884,
+      "k8": 884,
+      "k9": 884
+    },
+    "repeated": {
+      "repeat2": 816,
+      "repeat3": 884,
+      "atR": 544,
+      "oneEarlier": 884
+    },
+    "proof": {
+      "pairs": 81,
+      "visits": 82803,
+      "paths": 174,
+      "legal": 161,
+      "entries": 153,
+      "locks": 1127,
+      "scripts": 161
+    }
+  },
+  {
+    "i": 115,
+    "source": "safe_finish",
+    "t": 67,
+    "unit": 13056,
+    "values": {
+      "full": 7008,
+      "cut": 6566,
+      "k1": 5802,
+      "k2": 6804,
+      "k3": 7008,
+      "k4": 7008,
+      "k5": 7008,
+      "k6": 7008,
+      "k7": 7008,
+      "k8": 7008,
+      "k9": 7008
+    },
+    "repeated": {
+      "repeat2": 7008,
+      "repeat3": 7008,
+      "atR": 5802,
+      "oneEarlier": 6278
+    },
+    "proof": {
+      "pairs": 81,
+      "paths": 5594,
+      "legal": 2623,
+      "visits": 393818,
+      "entries": 1421,
+      "locks": 21280,
+      "scripts": 3040
+    }
+  }
+]
