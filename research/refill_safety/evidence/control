@@ -1,0 +1,3 @@
+control 1 {'checked': 4, 'contested': 4, 'edges': 40, 'first1': 3, 'live': 5, 'local_gap': 3, 'parents': 5, 'root_gap': 3, 'round0': 35, 'round1': 2, 'tasks': 12, 'uniform_gap': 3, 'unresolved': 3}
+control 2 {'edges': 56, 'live': 4, 'parents': 4, 'round0': 56, 'tasks': 12}
+control 3 {'edges': 94, 'live': 3, 'parents': 7, 'round0': 94, 'tasks': 12}

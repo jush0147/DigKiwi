@@ -1,0 +1,3 @@
+double 1 {'edges': 2694, 'live': 620, 'parents': 638, 'round0': 2694, 'tasks': 620}
+double 2 {'checked': 620, 'contested': 620, 'edges': 3688, 'live': 620, 'parents': 656, 'round0': 2284, 'round1': 1404, 'tasks': 620, 'unresolved': 0}
+double 3 {'tasks': 620}

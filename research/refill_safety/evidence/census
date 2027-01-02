@@ -1,0 +1,12 @@
+second 1 {'edges': 570, 'live': 71, 'parents': 79, 'round0': 570, 'tasks': 92}
+second 2 {'checked': 58, 'contested': 58, 'edges': 1202, 'live': 84, 'parents': 91, 'round0': 1026, 'round1': 176, 'tasks': 92, 'unresolved': 0}
+second 3 {'edges': 7313, 'live': 77, 'parents': 441, 'round0': 7313, 'tasks': 92}
+first 1 {'edges': 1337, 'live': 74, 'parents': 96, 'round0': 1337, 'tasks': 135}
+first 2 {'checked': 36, 'contested': 36, 'edges': 2035, 'live': 54, 'parents': 66, 'round0': 1871, 'round1': 164, 'tasks': 135, 'unresolved': 0}
+first 3 {'edges': 13604, 'live': 54, 'parents': 686, 'round0': 13604, 'tasks': 135}
+routes 1 {'edges': 3634, 'live': 448, 'parents': 514, 'round0': 3634, 'tasks': 1022}
+routes 2 {'checked': 2, 'contested': 2, 'edges': 3121, 'live': 302, 'parents': 349, 'round0': 3118, 'round1': 3, 'tasks': 1022, 'unresolved': 0}
+routes 3 {'edges': 8625, 'live': 225, 'parents': 647, 'round0': 8625, 'tasks': 1022}
+cases 1 {'checked': 2, 'contested': 2, 'edges': 74495, 'live': 8099, 'parents': 8829, 'round0': 74493, 'round1': 2, 'tasks': 16909, 'unresolved': 0}
+cases 2 {'checked': 1732, 'contested': 1732, 'edges': 77055, 'live': 3504, 'paired': 16, 'parents': 3504, 'round0': 66825, 'round1': 10196, 'round2': 12, 'round3': 6, 'tasks': 16909, 'unresolved': 0}
+cases 3 {'checked': 24, 'contested': 24, 'edges': 760744, 'live': 3223, 'parents': 30526, 'round0': 760712, 'round1': 32, 'tasks': 16909, 'unresolved': 0}
