@@ -3,7 +3,7 @@ OUT.boards.txt: the stacks (seven rows) the first 256 games passed through, one 
 With race=100: the locks of the first whole race of every game instead. Give enough turns for the slowest."""
 import sys, time; L = [a for a in sys.argv[3:] if not a.startswith('turns=')]; T = int([a for a in sys.argv[3:] if a.startswith('turns=')][0][6:]); net = sys.argv[2]; sys.argv = ['x', sys.argv[1], *L]
 import numpy as np, jax, jax.numpy as jnp, learn as M, cheese as C
-w, r = M.net(net); g, c = r['g'], 0.0 if M.P.pure else float(M.P.far); key = jax.random.key(int(M.P.seed) + 99); s = C.fresh(key, M.P.games, M.P.race or C.ENDLESS)
+w, r = M.net(net); g, c = r['g'], M.its(r); key = jax.random.key(int(M.P.seed) + 99); s = C.fresh(key, M.P.games, M.P.race or C.ENDLESS)
 v0 = M.begin(w, key, g) if M.P.pure else 0.0
 @jax.jit
 def go(s, k):

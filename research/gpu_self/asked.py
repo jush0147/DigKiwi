@@ -10,8 +10,8 @@ def position(o):
 s = [position(q['observation']) for q in Q]; s = {k: jnp.array([x[k] for x in s], jnp.int32) for k in s[0]}; told = np.array([q['budgets'] for q in Q]); m, cut = C.choices(s, P.places, P.rounds); assert not int(cut.sum())
 def lock(b):
     if 'ask1' in w: return curve.think(w, s, b, 0) if P.beam else jnp.argmax(curve.chances(w, s, m, b)[0], 1)
-    if P.beam: return M.think(w, s, r['g'], float(P.far))[0]
-    c = float(P.far); return jnp.argmax(jnp.where(m['real'], jnp.where(m['dead'], -1e6, m['dig'] - r['g'] + (1 - c) * M.prices(w, s, m)), -1e9), 1)
+    if P.beam: return M.think(w, s, r['g'], M.its(r))[0]
+    c = M.its(r); return jnp.argmax(jnp.where(m['real'], jnp.where(m['dead'], -1e6, m['dig'] - r['g'] + (1 - c) * M.prices(w, s, m)), -1e9), 1)
 def key(i):                                                                   # the same lock in their numbers: found again by trying every place, so that a board and a piece say which one it is
     k = np.asarray(i); out = []
     rest = [np.asarray(C.resting(s['board'], p, P.rounds)) for p in (s['queue'][:, 0], s['hand'])]; a = {x: np.asarray(m[x])[np.arange(len(k)), k] for x in ('board', 'dig', 'swap', 'lines')}

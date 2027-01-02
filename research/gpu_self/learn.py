@@ -9,13 +9,14 @@ pure: nothing but the goal, the fewest pieces to finish a race. No row counts le
       With c = 0 the point for a dug row changes no decision: every finished race has the same number of them. mixed: new games are of any length up to race. mirror=0: it is not told that left and right are alike. tall=17: the real field of 20 rows, garbage included, in place of at most 10 rows of stack.
 origin: begin with the network of an earlier run of this program instead of random numbers. go=1: go on with that run exactly where it stopped (same settings).
 pack: price only the real places, at most so many for each decision on average (much faster with a big network; the same prices).
+half: the places are priced with half the digits, as rough as a card likes it. What is learned keeps all of them.
 locks: the whole plan. stop: end here for now, for an exam on the way."""
 import sys, time, json, os, functools
 import numpy as np, jax, jax.numpy as jnp
 from jax import lax
 os.environ.setdefault('TALL', next((a[5:] for a in sys.argv if a.startswith('tall=')), '10'))
 import cheese as C
-S = dict(games=512, steps=32, places=80, wide=256, mid=128, lam=0.8, lr=1e-3, low=1e-4, locks=3e6, batch=4096, passes=1, near=0.1, far=0.02, ramp=0.3, seed=1, every=20, rounds=3, hide=0.5, beam=0, depth=6, deal=0, race=0, stray=0.0, heat=0.3, pure=0, mixed=0, mirror=1, tall=10, rate=0.0, rare=0, table=0, whole=0, slack=12.0, soon=32, pack=0, minutes=1e9, stop=1e18, go=0, origin='')
+S = dict(games=512, steps=32, places=80, wide=256, mid=128, lam=0.8, lr=1e-3, low=1e-4, locks=3e6, batch=4096, passes=1, near=0.1, far=0.02, ramp=0.3, seed=1, every=20, rounds=3, hide=0.5, beam=0, depth=6, deal=0, race=0, stray=0.0, heat=0.3, pure=0, mixed=0, mirror=1, tall=10, rate=0.0, rare=0, table=0, whole=0, slack=12.0, soon=32, pack=0, half=0, minutes=1e9, stop=1e18, go=0, origin='')
 jax.config.update('jax_default_matmul_precision', 'tensorfloat32')             # enough for prices, twice as fast where the card can do it
 OUT = sys.argv[1]
 for a in sys.argv[2:]: k, v = a.split('='); S[k] = v if k == 'origin' else type(S[k])(float(v))
@@ -29,10 +30,12 @@ def start(key):
 def bits(a, n, like): return (a[..., None] >> jnp.arange(n) & 1).astype(like.dtype)
 def public(w, k):                                                             # first layer, the part that does not depend on where the piece went
     return w['hand'][k['hand']] + w['b0'] + bits(k['bag'], 7, w['bag']) @ w['bag'] + sum(w['hole'][i][k['holes'][..., i]] for i in range(9)) + sum(w['queue'][i][jnp.minimum(k['queue'][..., i], 7)] for i in range(5))
-def rest(w, x): x = jax.nn.relu(x); x = jax.nn.relu(x @ w['w1'] + w['b1']); x = x + jax.nn.relu(x @ w['w2'] + w['b2']); return x @ w['w3'] + w['b3']
+def rest(w, x): x = jax.nn.relu(x); x = jax.nn.relu(x @ w['w1'] + w['b1']); x = x + jax.nn.relu(x @ w['w2'] + w['b2']); return x.astype(jnp.float32) @ w['w3'].astype(jnp.float32) + w['b3'].astype(jnp.float32)
 def cells(w, board, rows, left): b = board[..., 1:C.H + 1]; return bits(b, 10, w['cell']).reshape(b.shape[:-1] + (C.H * 10,)) @ w['cell'] + w['rows'][rows] + w['left'][jnp.clip(left, 0, w['left'].shape[0] - 1)]
 def price(w, k): return rest(w, public(w, k) + cells(w, k['board'], k['rows'], k['left']))
 def prices(w, s, m):
+    return prices_(jax.tree.map(lambda x: x.astype(jnp.float16), w) if P.half else w, s, m)
+def prices_(w, s, m):
     """price of every choice, nothing for a finished race. What is public is the same for all of them but for the four ways to dig or not and to press Hold or not."""
     n = s['hand'].shape[0]; four = dict(board=jnp.zeros((n, 4, 1), jnp.int32), dig=jnp.broadcast_to(jnp.array([0, 0, 1, 1]), (n, 4)), swap=jnp.broadcast_to(jnp.array([0, 1, 0, 1]), (n, 4)), lines=jnp.zeros((n, 4), jnp.int32))
     x = public(w, C.known(s, four)); left = s['left'][:, None] - m['dig']
@@ -113,6 +116,8 @@ def many(x): n = P.race + 1 if P.pure else 0; return jnp.concatenate([x, jnp.rep
 def whole(w): return dict(w, queue=jnp.pad(w['queue'], ((0, 0), (0, 8 - w['queue'].shape[1]), (0, 0))), left=many(w.get('left', jnp.zeros((SOON, w['cell'].shape[1])))))      # networks from before 'piece not known yet' and 'rows still to be dug'
 def net(n):                                                                    # a file, or the name of a finished job next to this checkout (worker.py)
     z = np.load(n if os.path.exists(n) else os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../runs/research/gpu_self/runs', n + '.npz')); w = {k[2:]: jnp.asarray(z[k]) for k in z if k.startswith('w.')}; return whole(w), json.loads(str(z['rest']))
+def its(r):                                                                    # the discount a saved network was playing with when it was saved. Exams must use this one, not the setting of the exam (Neon, #440)
+    S, far = r['S'], lambda S: S['near'] * (S['far'] / S['near']) ** min(1, r['done'] / (S.get('ramp', 0.3) * S['locks'])); assert bool(S.get('pure')) == bool(P.pure), 'pure=1 belongs to this network, or not'; return 0.0 if P.pure else far(S)
 def found():                                                                   # the file to go on from: this run's own, or with go=1 the one of origin
     f = OUT + '.npz'; return f if os.path.exists(f) else (P.origin if os.path.exists(P.origin) else os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../runs/research/gpu_self/runs', P.origin + '.npz')) if P.go else ''
 def save(f, w, o, s, rest): np.savez(f + '.part.npz', **{'w.' + k: np.asarray(v) for k, v in w.items()}, **{'m.' + k: np.asarray(v[0]) for k, v in o.items()}, **{'q.' + k: np.asarray(v[1]) for k, v in o.items()}, rest=json.dumps(rest)); os.replace(f + '.part.npz', f + '.npz')

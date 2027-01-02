@@ -8,7 +8,7 @@ def lock(s, p, key):
     if table:                                                                 # the lines of its table for a whole race, less the pieces used (p: 9999 less those)
         m, _ = C.choices(s, P.places, P.rounds); b = jnp.maximum(P.race, jnp.floor(lines + 0.5)).astype(jnp.int32)[None] + p[:, None] - 9999; v, _, won = curve.chances(w, s, m, b); i = (curve.think(w, s, b, 1) if P.beam else jnp.argmax(curve.points(v, b), 1))[:, None]; a = jax.tree.map(lambda x: M.pick(x, i)[:, 0], m)
         return C.reveal(key, jax.tree.map(lambda x: x[:, 0], C.known(s, jax.tree.map(lambda x: x[:, None], a)))), M.pick(won, i)[:, 0, 0] & ~a['dead'], a['dead'], jnp.zeros((3, P.games))
-    if not told: s, o = M.step(w, s, key, r['g'], 0.0 if P.pure else float(P.far), 0.0); return s, o['done'], o['dead'], jnp.zeros((3, P.games))
+    if not told: s, o = M.step(w, s, key, r['g'], M.its(r), 0.0); return s, o['done'], o['dead'], jnp.zeros((3, P.games))
     m, _ = C.choices(s, P.places, P.rounds); pick = lambda v: jnp.argmax(v, 1)[:, None]; (v, out, won), (u, no, _) = W.chances(w, s, m, p), W.chances(w, s, m, p - 20); i, j = curve.think(w, s, p, 0)[:, None] if P.beam else pick(v), pick(u)
     one = lambda i: jax.tree.map(lambda x: M.pick(x, i)[:, 0], m); a, b = one(i), one(j); both = ~M.pick(no, j)[:, 0] & ~M.pick(out, i)[:, 0]; other = (a['board'] != b['board']).any(-1) | (a['dig'] != b['dig']) | (a['swap'] != b['swap'])
     k = jax.tree.map(lambda x: x[:, 0], C.known(s, jax.tree.map(lambda x: x[:, None], a))); fall = W.chance(w, k, p) < W.chance(w, k, p - 1); return C.reveal(key, k), M.pick(won, i)[:, 0] & ~a['dead'], a['dead'], jnp.stack([both, both & other, both & fall]).astype(jnp.float32)
