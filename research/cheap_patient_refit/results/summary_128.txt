@@ -1,0 +1,8 @@
+Complete pairs: 128 (unique seeds: 128)
+  steady_36        | mean=182.750 sd=4.95 min=169 <=170:2 <=175:10 <=180:39 Tail0.72=174.805 Tail0.89=173.890 topouts=0 ms/lock(1t)=309.6 plays/lock=0.00
+  cheap_refit_36   | mean=182.422 sd=4.87 min=172 <=170:0 <=175:11 <=180:41 Tail0.72=176.680 Tail0.89=176.044 topouts=0 ms/lock(1t)=304.7 plays/lock=7.59
+
+Paired (cheap_refit_36 - steady_36; negative = cheap_refit_36 better):
+  Mean     : -0.328 [-1.266, +0.602] pcs (W/T/L = 57/23/48, exact_same=0)
+  Tail0.72 : +1.875 [-0.284, +3.379] pcs (T=1.35 * 0.535)
+  Tail0.89 : +2.154 [-0.191, +3.722] pcs (T=1.67 * 0.535)
