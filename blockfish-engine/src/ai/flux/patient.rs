@@ -55,6 +55,18 @@ const NEAR: (f64, Prior) = (1.35, [
     [0.8900, -0.0584, 0.8661, -0.0494, 0.8382, -0.0457, 0.0187, 0.0229, 0.0261, 0.0282, 0.0235, 0.3199, 0.4748, 0.0879],
     [1.0842, -0.1697, 1.0856, -0.1551, 1.0928, -0.1782, 0.0384, 0.0444, 0.0453, 0.0573, 0.0452, 0.3844, 0.5640, 0.1039],
 ]);
+/// Refitted for CHEAP (lite.bin) trials, tilt 1.67, p[0..2] anchored to #285 FAR, p[2..14] fitted on 422 boards (24 dev seeds).
+const CHEAP_FAR: (f64, Prior) = (1.67, [
+    [0.4764, -0.0014, 0.3131, 0.0262, 0.6353, 0.0053, 0.0143, 0.0150, 0.0203, 0.0257, 0.0211, 0.1602, 0.2115, 0.0662],
+    [0.9008, -0.0608, 0.7072, -0.0430, 0.6831, -0.0436, 0.0170, 0.0184, 0.0275, 0.0288, 0.0231, 0.3037, 0.4794, 0.1379],
+    [1.0819, -0.1670, 1.1451, -0.2350, 1.1592, -0.2545, 0.0372, 0.0504, 0.0517, 0.0676, 0.0506, 0.4012, 0.6114, 0.1960],
+]);
+/// Refitted for CHEAP (lite.bin) trials, tilt 1.35, p[0..2] anchored to #285 NEAR, p[2..14] fitted on 422 boards (24 dev seeds).
+const CHEAP_NEAR: (f64, Prior) = (1.35, [
+    [0.4880, -0.0017, 0.3131, 0.0262, 0.6098, 0.0077, 0.0140, 0.0147, 0.0203, 0.0244, 0.0211, 0.1602, 0.1835, 0.0669],
+    [0.8900, -0.0584, 0.7072, -0.0430, 0.6958, -0.0467, 0.0172, 0.0170, 0.0275, 0.0261, 0.0234, 0.3037, 0.4344, 0.1395],
+    [1.0842, -0.1697, 1.1451, -0.2350, 1.1528, -0.2481, 0.0377, 0.0470, 0.0517, 0.0620, 0.0506, 0.4012, 0.5579, 0.1975],
+]);
 
 #[derive(Clone, Copy, Default)]
 struct Pos {
@@ -610,6 +622,64 @@ impl Patient {
             cap,
             plays: 0,
         })
+    }
+    /// 15x faster Cheap Patient using lite.bin CHEAP trials with refitted CHEAP_NEAR / CHEAP_FAR priors.
+    pub fn new_cheap_refit(player: &Pilot, line: u16, target: u16, step: usize, cap: usize, threads: usize, limit: Duration) -> Option<Self> {
+        let (leaf, net) = player.learned()?;
+        let lite = Arc::new(Net::lite(steady::LITE));
+        let seat = || Seat::new(leaf, net, &lite, steady::CHEAP);
+        let prior = if target <= 160 { &CHEAP_FAR } else { &CHEAP_NEAR };
+        Some(Self {
+            seats: (0..threads.max(1)).map(|_| seat()).collect(),
+            prior,
+            line: line as f64,
+            limit,
+            step,
+            cap,
+            plays: 0,
+        })
+    }
+    /// Offline calibration helper: evaluates every candidate lock on `n_cheap` CHEAP futures and `n_usual` independent USUAL futures.
+    pub fn probe_both(
+        player: &Pilot,
+        o: &Observation,
+        ranked: &[(Move, f64)],
+        n_cheap: usize,
+        n_usual: usize,
+        threads: usize,
+    ) -> Option<Vec<(f64, Vec<[f64; 2]>, Vec<[f64; 2]>)>> {
+        let (leaf, net) = player.learned()?;
+        let race = Race::read(o)?;
+        let lite = Arc::new(Net::lite(steady::LITE));
+        let mut cheap_seats: Vec<Seat> = (0..threads.max(1)).map(|_| Seat::new(leaf, net, &lite, steady::CHEAP)).collect();
+        let mut usual_seats: Vec<Seat> = (0..threads.max(1)).map(|_| Seat::new(leaf, net, net, USUAL)).collect();
+        let best = ranked.first()?.1;
+        let mut tried: Vec<(Lock, f64)> = vec![];
+        for &(m, v) in ranked.iter().take_while(|x| x.1 <= best + 1.) {
+            let x = race.result(&cheap_seats[0].eye.geom, m);
+            if tried.len() < FAN && x.cap >> 60 == 0 && !tried.iter().any(|y| y.0.same(&x)) {
+                tried.push((x, v - best))
+            }
+        }
+        if tried.len() < 2 || !race.result(&cheap_seats[0].eye.geom, ranked[0].0).same(&tried[0].0) {
+            return None;
+        }
+        let q = race.q.iter().fold(o.remaining as u64, |x, &p| x * 7 + p as u64);
+        let salt = race.cap.wrapping_mul(0x9e3779b97f4a7c15) ^ q.wrapping_mul(0xd1342543de82ef95) ^ 0x6a09e667f3bcc909;
+        let k = tried.len();
+        let cheap_jobs: Vec<(usize, usize)> = (0..k).flat_map(|i| (0..n_cheap).map(move |f| (i, f))).collect();
+        let cheap_flat = play(&mut cheap_seats, &race, &tried, &cheap_jobs, salt, &Memo::default());
+        let usual_jobs: Vec<(usize, usize)> = (0..k).flat_map(|i| (0..n_usual).map(move |f| (i, f))).collect();
+        let usual_flat = play(&mut usual_seats, &race, &tried, &usual_jobs, salt ^ 0xA5A5_5A5A_F0F0_0F0F, &Memo::default());
+        Some(
+            (0..k)
+                .map(|i| {
+                    let c = cheap_flat[i * n_cheap..(i + 1) * n_cheap].to_vec();
+                    let u = usual_flat[i * n_usual..(i + 1) * n_usual].to_vec();
+                    (tried[i].1, c, u)
+                })
+                .collect(),
+        )
     }
     /// Whether the game is expected to end within the line, so that `other` is worth its time.
     pub fn near(&mut self, o: &Observation) -> bool {

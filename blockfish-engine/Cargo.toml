@@ -303,3 +303,7 @@ required-features = ["convert-study", "block-stacker"]
 [[example]]
 name = "selective_bench"
 required-features = ["convert-study", "block-stacker"]
+
+[[example]]
+name = "cheap_patient_cal"
+required-features = ["convert-study", "block-stacker"]

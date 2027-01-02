@@ -422,6 +422,11 @@ impl Engine {
     }
 
     #[cfg(feature = "convert-study")]
+    pub fn patience_cheap_refit(&mut self, line: u16, target: u16, step: usize, cap: usize, threads: usize, limit: std::time::Duration) {
+        self.patient = self.pilot.as_ref().and_then(|p| crate::ai::patient::Patient::new_cheap_refit(p, line, target, step, cap, threads, limit))
+    }
+
+    #[cfg(feature = "convert-study")]
     pub fn patient_plays(&self) -> u64 {
         self.patient.as_ref().map_or(0, |p| p.plays)
     }
@@ -444,6 +449,19 @@ impl Engine {
     #[cfg(feature = "convert-study")]
     pub fn steady(&mut self, x: SteadySpend) {
         self.steady = self.pilot.as_ref().and_then(|p| crate::ai::patient::steady::Steady::new(p, x))
+    }
+
+    /// Offline calibration helper: evaluates the last ranked candidates on CHEAP and independent USUAL futures.
+    #[cfg(feature = "convert-study")]
+    pub fn probe_cheap_and_usual(
+        &self,
+        obs: &Observation,
+        n_cheap: usize,
+        n_usual: usize,
+        threads: usize,
+    ) -> Option<Vec<(f64, Vec<[f64; 2]>, Vec<[f64; 2]>)>> {
+        let pilot = self.pilot.as_ref()?;
+        crate::ai::patient::Patient::probe_both(pilot, obs, pilot.ranked(), n_cheap, n_usual, threads)
     }
 
     pub fn set_funnel(&mut self, on: bool) {
