@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="688" viewBox="0 0 1040 688" font-family="DejaVu Sans,sans-serif" role="img" aria-labelledby="title">
+<title id="title">Requiring tight successes forces columns two and six to be distinguished</title>
+<rect x="0" y="0" width="1040" height="688" rx="18" fill="#EFF4F7"/>
+<text x="34" y="49" font-size="31" font-weight="700" text-anchor="start" fill="#132F45">One earlier deadline forces a third label</text>
+<text x="34" y="84" font-size="19" font-weight="400" text-anchor="start" fill="#466479">An edge means the two columns of the second hole must receive different early labels.</text>
+<rect x="32" y="112" width="477" height="306" rx="14" fill="white"/>
+<text x="270" y="151" font-size="22" font-weight="700" text-anchor="middle" fill="#132F45">7 digs in 8 locks</text>
+<path d="M166 328 L270 200" stroke="#466479" stroke-width="4"/>
+<path d="M270 200 L374 328" stroke="#466479" stroke-width="4"/>
+<circle cx="166" cy="328" r="28" fill="#006C63"/>
+<text x="166" y="336" font-size="23" font-weight="700" text-anchor="middle" fill="white">2</text>
+<circle cx="270" cy="200" r="28" fill="#275BAB"/>
+<text x="270" y="208" font-size="23" font-weight="700" text-anchor="middle" fill="white">5</text>
+<circle cx="374" cy="328" r="28" fill="#006C63"/>
+<text x="374" y="336" font-size="23" font-weight="700" text-anchor="middle" fill="white">6</text>
+<text x="270" y="393" font-size="20" font-weight="700" text-anchor="middle" fill="#006C63">Two labels suffice</text>
+<rect x="531" y="112" width="477" height="306" rx="14" fill="white"/>
+<text x="769" y="151" font-size="22" font-weight="700" text-anchor="middle" fill="#132F45">7 digs in 7 or 8 locks</text>
+<path d="M665 328 L769 200" stroke="#466479" stroke-width="4"/>
+<path d="M665 328 L873 328" stroke="#AC421D" stroke-width="4"/>
+<path d="M769 200 L873 328" stroke="#466479" stroke-width="4"/>
+<circle cx="665" cy="328" r="28" fill="#006C63"/>
+<text x="665" y="336" font-size="23" font-weight="700" text-anchor="middle" fill="white">2</text>
+<circle cx="769" cy="200" r="28" fill="#275BAB"/>
+<text x="769" y="208" font-size="23" font-weight="700" text-anchor="middle" fill="white">5</text>
+<circle cx="873" cy="328" r="28" fill="#AC421D"/>
+<text x="873" y="336" font-size="23" font-weight="700" text-anchor="middle" fill="white">6</text>
+<text x="769" y="393" font-size="20" font-weight="700" text-anchor="middle" fill="#AC421D">Three labels required</text>
+<text x="36" y="459" font-size="22" font-weight="700" text-anchor="start" fill="#132F45">Three tests for the same board</text>
+<text x="36" y="490" font-size="17" font-weight="400" text-anchor="start" fill="#466479">Each row asks one policy to win all three continuations. The extra queue letters are S then O.</text>
+<text x="39" y="525" font-size="16" font-weight="700" text-anchor="start" fill="#466479">Merge columns</text>
+<text x="260" y="525" font-size="16" font-weight="700" text-anchor="start" fill="#466479">First target</text>
+<text x="480" y="525" font-size="16" font-weight="700" text-anchor="start" fill="#466479">Second target</text>
+<text x="701" y="525" font-size="16" font-weight="700" text-anchor="start" fill="#466479">Third target</text>
+<text x="39" y="555" font-size="18" font-weight="700" text-anchor="start" fill="#132F45">2 and 5</text>
+<text x="260" y="555" font-size="18" font-weight="400" text-anchor="start" fill="#132F45">(1, 2) in 8 locks</text>
+<text x="480" y="555" font-size="18" font-weight="400" text-anchor="start" fill="#132F45">(1, 5) in 8 locks</text>
+<text x="701" y="555" font-size="18" font-weight="400" text-anchor="start" fill="#132F45">(0, 8) in 8 locks</text>
+<text x="39" y="587" font-size="18" font-weight="700" text-anchor="start" fill="#AC421D">2 and 6</text>
+<text x="260" y="587" font-size="18" font-weight="400" text-anchor="start" fill="#132F45">(1, 2) in 8 locks</text>
+<text x="480" y="587" font-size="18" font-weight="400" text-anchor="start" fill="#132F45">(1, 6) in 8 locks</text>
+<text x="701" y="587" font-size="18" font-weight="700" text-anchor="start" fill="#AC421D">(5, 0) in 7 locks</text>
+<text x="39" y="619" font-size="18" font-weight="700" text-anchor="start" fill="#132F45">5 and 6</text>
+<text x="260" y="619" font-size="18" font-weight="400" text-anchor="start" fill="#132F45">(1, 5) in 8 locks</text>
+<text x="480" y="619" font-size="18" font-weight="400" text-anchor="start" fill="#132F45">(1, 6) in 8 locks</text>
+<text x="701" y="619" font-size="18" font-weight="400" text-anchor="start" fill="#132F45">(0, 8) in 8 locks</text>
+<text x="36" y="663" font-size="16" font-weight="400" text-anchor="start" fill="#466479">Pairs show (first hole, second hole), zero-based. Each merge loses one target. Start 99 after 152 locks.</text>
+</svg>

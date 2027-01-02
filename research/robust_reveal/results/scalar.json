@@ -1,0 +1,41 @@
+{
+  "viable": 259,
+  "summary": {
+    "moves": [
+      743,
+      78
+    ],
+    "loose": [
+      303,
+      78
+    ],
+    "sweep": [
+      308,
+      78
+    ],
+    "looseLoss": [
+      53,
+      36
+    ],
+    "sweepLoss": [
+      51,
+      36
+    ],
+    "frontLoss": [
+      45,
+      27
+    ],
+    "bonusLoss": [
+      43,
+      26
+    ],
+    "naturalLoss": [
+      43,
+      26
+    ]
+  },
+  "missing": {
+    "1": 50,
+    "3": 1
+  }
+}
