@@ -61,3 +61,5 @@ big race=100 tall=17 places=112 rounds=0 games=4096 steps=16 batch=1024 passes=2
 big-8x6 told.py big tell=165,170,175,180,185,190,195,200 times=2 race=100 tall=17 places=112 rounds=0 seed=3 pack=64 games=1024 beam=8 depth=6
 race1-8x6 told.py race1 tell=165,170,175,180,185,190,195,200 times=2 race=100 tall=10 places=112 rounds=0 seed=3 pack=64 games=1024 beam=8 depth=6
 big-straight told.py big tell=190,195,200,205,210,215,220,230 times=4 race=100 tall=17 places=112 rounds=0 seed=3 pack=64 games=4096
+# 08:39 UTC: how fast the big one learns when it thinks 4x3 before each lock. Only the speed counts, the network is thrown away.
+think-speed race=100 tall=17 places=112 rounds=0 games=2048 steps=16 batch=1024 passes=6 pack=64 near=0.005 far=0.005 soon=101 mirror=0 seed=2 wide=2048 mid=512 every=20 locks=1e9 lr=3e-4 low=3e-5 half=1 origin=big beam=4 depth=3 minutes=5
