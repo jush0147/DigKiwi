@@ -1,0 +1,1 @@
+0.66M locks, 108 s, 6.1k a second, per 100 rows 207.5, lost per 1000 locks 0.00, races done 100.0%, a new race is worth 0.00, loss 0.3035, spread 1.095, height 3.09, left out 0.0000, places 46.6, card busy 65%, 56 W
