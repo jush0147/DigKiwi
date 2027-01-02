@@ -55,19 +55,8 @@ size-2048-half race=100 tall=17 places=112 rounds=0 games=4096 steps=16 batch=10
 size-1024-half race=100 tall=17 places=112 rounds=0 games=4096 steps=16 batch=1024 passes=2 pack=64 near=0.1 far=0.005 soon=101 mirror=0 seed=1 wide=1024 mid=512 every=50 locks=6e8 minutes=6 lr=5e-4 low=5e-5 half=1
 # 06:03 UTC: Neon (#440) saw that exams of average players used the discount of the exam's settings (0.02), not the one they had learned with (0.005). Once more with the right one.
 told-short-mean-right told.py short-mean tell=44,46,48,50,52,55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
-told-short-plain-right told.py short-plain tell=44,46,48,50,52,55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
-told-short-mean-2-right told.py short-mean-2 tell=55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
 big1 race=100 tall=17 places=112 rounds=0 games=4096 steps=16 batch=1024 passes=2 pack=64 near=0.1 far=0.005 soon=101 mirror=0 seed=1 wide=2048 mid=512 every=100 locks=6e8 lr=5e-4 low=5e-5 half=1
-told-mirror-curve-a told.py full-curve-a tell=190,195,200,205,210,215,220,230 times=16 race=100 tall=17 places=128 games=4096 seed=3 rounds=0
-think-mirror-curve-a told.py full-curve-a tell=175,180,185,190 times=4 race=100 tall=17 places=128 games=1024 beam=8 depth=6 seed=3 rounds=6
-# The rest of the short races.
-short-plain race=30 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 near=0.1 far=0.005 mirror=0 hide=0 locks=1.5e8 seed=1
-told-short-plain told.py short-plain tell=44,46,48,50,52,55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
-short-rare-b win.py race=30 rare=1 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=1.5e8 seed=2
-short-win-2 win.py race=30 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 locks=1.5e8 seed=2
-short-mean-2 race=30 tall=17 places=128 games=4096 steps=16 wide=256 mid=128 batch=1024 passes=2 every=50 near=0.1 far=0.005 locks=1.5e8 seed=2
-told-short-rare-b told.py short-rare-b tell=55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
-told-short-win-2 told.py short-win-2 tell=55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
-told-short-mean-2 told.py short-mean-2 tell=55,60,65,70 times=16 race=30 tall=17 places=128 games=4096 seed=3
-# A bigger network from another random beginning.
-mean2 race=100 games=4096 steps=16 wide=1024 mid=512 batch=1024 passes=2 every=50 locks=4e8 seed=2
+# The exams of it: whole races, straight, then thinking six locks. race1 (the small one, 550 million locks, older rules) sits the same exam.
+big1-8x6 told.py big1 tell=165,170,175,180,185,190,195,200 times=2 race=100 tall=17 places=112 rounds=0 seed=3 pack=64 games=1024 beam=8 depth=6
+race1-8x6 told.py race1 tell=165,170,175,180,185,190,195,200 times=2 race=100 tall=10 places=112 rounds=0 seed=3 pack=64 games=1024 beam=8 depth=6
+big1-straight told.py big1 tell=190,195,200,205,210,215,220,230 times=4 race=100 tall=17 places=112 rounds=0 seed=3 pack=64 games=4096
