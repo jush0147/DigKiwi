@@ -1,0 +1,57 @@
+{
+  "counts": {
+    "opt": {
+      "total": 318,
+      "windows": 302,
+      "starts": 82
+    },
+    "scalar": {
+      "total": 400,
+      "windows": 302,
+      "starts": 82
+    },
+    "size": {
+      "total": 320,
+      "windows": 302,
+      "starts": 82
+    },
+    "extra": {
+      "total": 2,
+      "windows": 2,
+      "starts": 2
+    },
+    "multi": {
+      "total": 15,
+      "windows": 15,
+      "starts": 11
+    },
+    "warning": {
+      "total": 17,
+      "windows": 17,
+      "starts": 12
+    }
+  },
+  "larger": [
+    [
+      13,
+      143,
+      1
+    ],
+    [
+      88,
+      141,
+      1
+    ]
+  ],
+  "timing": {
+    "sum": 1565.7046310000023,
+    "quantiles": [
+      0.08686000000000149,
+      1.9268309999999502,
+      15.353990160000015,
+      127.79454600000008
+    ],
+    "over250": 0,
+    "perGame": 12.232067429687518
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "games": 128,
+  "locks": 23649,
+  "windows": 2193,
+  "paths": 860739,
+  "boxes": 906,
+  "cuts": 1030,
+  "direct": 418,
+  "identicalFamily": 37,
+  "lossWitnesses": 12,
+  "corner": 2,
+  "boundedFamily": 2
+}
