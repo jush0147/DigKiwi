@@ -58,7 +58,7 @@ def think(w, s, g, c, v0=0.0):
     deal: the best so many plans are judged one lock further, over every piece that may come next, each answered as well as possible."""
     n = s['hand'].shape[0]; BAD = -1e6; top = jnp.full(n, 3 * BAD); best = jnp.zeros(n, jnp.int32)
     def grade(z, m, had, far):                                                # rows less locks up to and with this lock, worth of the plan, and is the race over
-        v = prices(w, z, m).astype(jnp.float32); gain = had[:, None] + (1 - c) ** far * (m['dig'] - g); return gain, jnp.where(m['real'], jnp.where(m['dead'], BAD, gain + (1 - c) ** (far + 1) * v), 3 * BAD), m['real'] & ~m['dead'] & (z['left'][:, None] == m['dig'])
+        v = prices(w, z, m).astype(jnp.float32); gain = had[:, None] + (1 - c) ** far * (m['dig'] - g); return gain, jnp.where(m['real'], jnp.where(m['dead'], BAD, gain + (1 - c) ** (far + 1) * v), 3 * BAD), m['real'] & ~m['dead'] & ((z['left'][:, None] == m['dig']) | C.blind(z, m))
     def keep(z, m, v, K):                                                     # the K best different boards, in full
         t, i = lax.top_k(v, min(3 * K, v.shape[1])); par = i // P.places; q = jax.tree.map(lambda a: pick(a, i).reshape((-1, 1) + a.shape[2:]), m); z = {x: y.reshape((n, -1) + y.shape[1:])[jnp.arange(n)[:, None], par].reshape((-1,) + y.shape[1:]) for x, y in z.items()}
         full = jax.tree.map(lambda a: a.reshape((n, -1) + a.shape[2:]), C.known(z, q)); code = (jnp.concatenate([full['board'], full['holes']], -1) * jnp.asarray(CODE, jnp.int32)).sum(-1) ^ (full['hand'] * 40503 + full['rows'] * 7919)

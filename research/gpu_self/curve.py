@@ -32,7 +32,7 @@ def think(w, s, b, table):
     b = b[:, None] if b.ndim == 1 else b; n = b.shape[0]; BAD = -1e6; K = P.beam; top = jnp.full(n, 3 * BAD); best = jnp.zeros(n, jnp.int32); z, root, lost = s, None, None; near = best, top
     for d in range(P.depth):
         far = z['queue'].reshape(n, -1)[:, 0] > 6                            # Hold is empty and the piece of this lock is not known: the best plan up to here counts
-        m, _ = C.choices(z, P.places, P.rounds); y = jnp.repeat(b, z['hand'].shape[0] // n, 0) - d; v, out, won = chances(w, z, m, y); over = won.any(-1) & m['real'] & ~m['dead'] & ~out.all(-1)
+        m, _ = C.choices(z, P.places, P.rounds); y = jnp.repeat(b, z['hand'].shape[0] // n, 0) - d; v, out, won = chances(w, z, m, y); over = (won.any(-1) | C.blind(z, m)) & m['real'] & ~m['dead'] & ~out.all(-1)
         v = jnp.where(m['real'], jnp.where(out.all(-1), BAD, points(v, y) if table else v[..., 0]), 3 * BAD); v = v if lost is None else jnp.where(lost[:, None], 3 * BAD, v); over = over & (v > BAD); v, over = v.reshape(n, -1), over.reshape(n, -1)
         first = jnp.broadcast_to(jnp.arange(P.places), v.shape) if root is None else jnp.repeat(root, P.places, 1); m = jax.tree.map(lambda a: a.reshape((n, -1) + a.shape[2:]), m)
         e = jnp.where(over, v, 3 * BAD); i = jnp.argmax(e, 1)[:, None]; e = pick(e, i)[:, 0]; best = jnp.where(e > top, pick(first, i)[:, 0], best); top = jnp.maximum(top, e); v = jnp.where(over, 3 * BAD, v)

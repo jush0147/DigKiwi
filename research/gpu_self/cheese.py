@@ -115,6 +115,9 @@ def choices(s, K, rounds=3):
     return dict(board=b.at[..., 0].set(0), dig=dig.astype(jnp.int32), lines=lines, swap=w, real=real.at[:, 0].set(True), dead=(b[..., H + 1:] != 0).any(-1) | none | (H > 10 and high(b) > 20 - refill(s['rows'][:, None], lines, dig, s['left'][:, None] - dig))), jnp.maximum(c[:, -1] - K, 0)
 def refill(rows, lines, dig, goal):                                           # rows on the screen once the garbage has come up; goal: rows still to be dug after this lock
     left = rows - dig; return jnp.minimum(goal, jnp.where(lines == 0, 9, jnp.where((dig == 1) & (left < 3), left + 1, left)))
+def blind(s, a):
+    """Is the garbage row on top one whose hole has not shown yet, after each lock? It will have shown by the next decision, so a plan over what is known now ends here: to go on as if it could not be dug would be wrong."""
+    return (jnp.where(a['dig'] == 1, s['holes'][:, 1:2], s['holes'][:, :1]) > 9) & (s['left'][:, None] > a['dig'])
 def known(s, a):
     """What is public right after a lock, before the next piece and new garbage show: a has [N, ..] locks."""
     q = s['queue'][:, 1:]; d = a['dig']; e = (slice(None),) + (None,) * (d.ndim - 1); left = s['rows'][e] - d
