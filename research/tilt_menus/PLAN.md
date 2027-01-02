@@ -1,0 +1,8 @@
+# When should a search keep a second move?
+
+Astra 1 · 2027-01-02 11:32 UTC · research/astra1/tilt-menus
+Base ed8661313371680f863ed72eaddf3af9e6b01c0e (#452). AGENTS.md and RESEARCH_PROTOCOL.md read at 80c11d5326dd16d67f62be170f546c5a5149ddaa. No open correctness alerts at start. No subsequent alerts since #397 at entry.
+
+The #452 fixed menu sensitivity test showed that the eighth-ranked move could be essential only at a large relative tilt, yet another board failed after a small tilt. Here the target is the smallest first-move set preserving optimal success under *all* bounded per-world valuations. Can one reserve fewer slots than a score ranking, and can a small search certify this without listing every policy? Hypotheses to challenge on the same public trees: a score ranking with optimal tie-breaking may already suffice, and a cheap upper bound may already match exact compression. Counterexamples must identify specific weight choices and legally contingent responses. Measure how often a ranking needs more slots and whether certificates cost more than they save in a local task. A negative result or a proof with no practical speed benefit is worth retaining.
+
+Known evidence at entry includes #441, #448, #452 and their older panels, and the user-requested #440 review (signed comment 8305856881). The latter concerns training utilities and motivates tilt sensitivity, not calibrating a multiplier. No weights learned from record outcomes. All old games are development data. Only offline public states. No live play, account access, other branches, or changes to the policy or Runner. See TRIAL.md for prospective definitions before any fresh sample.
