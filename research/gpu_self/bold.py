@@ -8,16 +8,16 @@ V is now what a sure thing would have to be worth: (1 / bold) log E exp(bold * r
 what came later is mixed (aims), and the loss, whose lowest point is this mean and not the plain one: exp(x) - x - 1 with x = bold * (aim - V), straight on beyond x = TOP.
 TOP = 5: with 3 a rare stroke of luck counted for too little, one in 20 or rarer (all three reviews, #440; one certain new piece and one new hole together are never rarer than 1 in 119 = e^-4.8).
 Not exact: a row far away still counts a little less (c), as in learn.py, which can turn round two plans a piece apart. near and far of 1e-4 do away with that."""
-import sys, math; BOLD = next((float(a[5:]) for a in sys.argv if a.startswith('bold=')), 1.35); EVEN = 'even=1' in sys.argv; sys.argv = [a for a in sys.argv if not a.startswith(('bold=', 'even='))]
+import sys, math; BOLD = next((float(a[5:]) for a in sys.argv if a.startswith('bold=')), 1.35); EVEN = 'even=1' in sys.argv; TOP = next((float(a[4:]) for a in sys.argv if a.startswith('top=')), 5.0); sys.argv = [a for a in sys.argv if not a.startswith(('bold=', 'even=', 'top='))]
 import jax, jax.numpy as jnp, learn as M
 from jax import lax
-P = M.P; TOP = 5.0; PIECE = math.log(2) / BOLD if BOLD else 0
+P = M.P; PIECE = math.log(2) / BOLD if BOLD else 0
 def mix(a, b): return jnp.logaddexp(jnp.log(1 - P.lam) + BOLD * a, jnp.log(P.lam) + BOLD * b) / BOLD
 def aims(t, g, c):
     def back(z, x): worth, dig, dead, done, fall = x; return jnp.where(dead, fall, mix(worth, dig - g + (1 - c) * jnp.where(done, 0, z))), z
     return lax.scan(back, t['v'][-1].astype(jnp.float32), tuple(t[x] for x in ('worth', 'dig', 'dead', 'done', 'fall')), reverse=True)[1]
 def cost(x): y = jnp.minimum(x, TOP); return 2 / BOLD ** 2 * (jnp.exp(y) * (1 + x - y) - x - 1)      # 2: as steep as the square for small x
 def loss(w, k, aim, on): return (cost(BOLD * (aim - M.price(w, k).astype(jnp.float32))) * on).sum() / on.sum()
-if BOLD: assert not (P.pure or P.stray or P.deal), 'not thought about'; M.aims, M.loss = aims, loss; M.S['bold'] = BOLD
+if BOLD: assert not (P.pure or P.stray or P.deal), 'not thought about'; M.aims, M.loss = aims, loss; M.S['bold'] = BOLD; M.S['top'] = TOP
 if BOLD and EVEN: turn, save = M.turn, M.save; M.turn = lambda w, o, s, g, *a: turn(w, o, s, jnp.float32(PIECE), *a); M.save = lambda f, w, o, s, rest: save(f, w, o, s, dict(rest, g=PIECE))
 if __name__ == '__main__': M.main()
