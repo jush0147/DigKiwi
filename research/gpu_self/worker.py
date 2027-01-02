@@ -1,5 +1,5 @@
 """worker.py     Runs on the Colab machine. Takes the jobs in jobs.txt of the code branch one after the other (NAME, then the settings of learn.py), and pushes logs and networks to the runs
-branch every few minutes, so that the experiments can be steered from GitHub. A job that is taken out of jobs.txt while it runs is stopped. Ends after IDLE minutes without work, or at a line STOP."""
+branch every few minutes, so that the experiments can be steered from GitHub. A job that is taken out of jobs.txt while it runs is stopped. Ends after IDLE minutes without work, or at a line STOP. A job left over from a worker that broke off is ended first."""
 import os, subprocess as sp, sys, time, shutil
 CODE, RUNS = 'research/opus/gpu-self', 'research/opus/gpu-self-runs'; URL = os.environ.get('REMOTE', 'https://github.com/jush0147/DigKiwi.git'); IDLE = float(os.environ.get('IDLE', 40)); BEAT = float(os.environ.get('BEAT', 150))
 HERE = os.path.abspath(os.environ.get('ROOM', 'room')); code, runs, out = (os.path.join(HERE, x) for x in ('code', 'runs', 'out'))
@@ -29,7 +29,7 @@ def setup():
         if sp.run(['git', 'clone', '-q', '--depth', '1', '--branch', RUNS, URL, runs], capture_output=True).returncode: sp.run(['git', 'clone', '-q', '--depth', '1', '--branch', CODE, URL, runs], check=True)
     for k in ('user.name', 'user.email'): git(runs, 'config', k, os.environ[k.replace('.', '_').upper()])
 def main():
-    setup(); d = os.path.join(runs, 'research/gpu_self/runs'); quiet = time.time()
+    sp.run(['pkill', '-f', out + '/']); time.sleep(3); setup(); d = os.path.join(runs, 'research/gpu_self/runs'); quiet = time.time()
     while True:
         L = jobs() or []
         if any(n == 'STOP' for n, _ in L): print('told to stop'); break
@@ -44,8 +44,10 @@ def main():
         while p.poll() is None:
             t = time.time()
             while p.poll() is None and time.time() - t < BEAT: time.sleep(2)
-            beat += 1; push([n], beat % 8 == 0, 'Progress of ' + n); now = jobs()
-            if os.path.exists(os.path.join(out, n + '.log')): print(open(os.path.join(out, n + '.log')).read().splitlines()[-1][:150], flush=True)
+            beat += 1; now = None
+            try:                                                              # nothing that goes wrong here may end the whole run
+                push([n], beat % 8 == 0, 'Progress of ' + n); now = jobs(); log = os.path.join(out, n + '.log'); last = open(log).read().splitlines()[-1:] if os.path.exists(log) else []; print(*[x[:150] for x in last] or ['no line yet'], flush=True)
+            except Exception as e: print('trouble, going on:', repr(e)[:300], flush=True)
             if p.poll() is None and now is not None and n not in [x for x, _ in now]: print('taken off the list:', n, flush=True); p.terminate(); p.wait(); cut = True
         os.makedirs(d, exist_ok=True); open(os.path.join(d, n + '.done'), 'w').write('stopped\n' if cut else f'{p.returncode}\n'); push([n], True, 'Result of ' + n); quiet = time.time()
 if __name__ == '__main__': main()
