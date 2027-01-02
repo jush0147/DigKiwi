@@ -1,0 +1,19 @@
+# The same three kinds four times as long (24M locks, two starts each; the second starts of bold and even were cut off at 19M and went on from the saved file). lmean: learn.py. lbold: bold.py, TOP=5, pace of the player. leven: bold.py with even=1.
+lmean1: lmean1.npz race 10 told -: 16384 races, done 0.9995, mean of those 29.24, best 10, within 14:0.00513 16:0.02185 18:0.06879 20:0.13873 22:0.22180 24:0.31836 26:0.42938 28:0.53967 30:0.63281 35:0.80652 40:0.90021 50:0.97595, 273 s
+lmean2: lmean2.npz race 10 told -: 16384 races, done 0.9997, mean of those 29.04, best 10, within 14:0.00555 16:0.02441 18:0.07074 20:0.13904 22:0.22363 24:0.32764 26:0.43915 28:0.55493 30:0.64459 35:0.81525 40:0.90698 50:0.97504, 307 s
+lbold1: lbold1.npz race 10 told -: 16384 races, done 0.9858, mean of those 33.18, best 10, within 14:0.00598 16:0.02472 18:0.06714 20:0.13110 22:0.20355 24:0.28815 26:0.38806 28:0.48065 30:0.56140 35:0.73059 40:0.82617 50:0.92047, 1389 s
+lbold2: lbold2.npz race 10 told -: 16384 races, done 0.9902, mean of those 31.94, best 10, within 14:0.00574 16:0.02313 18:0.06268 20:0.12524 22:0.19910 24:0.28650 26:0.38745 28:0.48669 30:0.56586 35:0.72968 40:0.83069 50:0.92932, 1156 s
+leven1: leven1.npz race 10 told -: 16384 races, done 0.9374, mean of those 50.25, best 10, within 14:0.00415 16:0.01526 18:0.03925 20:0.07202 22:0.11072 24:0.16028 26:0.22052 28:0.28363 30:0.34509 35:0.48395 40:0.59082 50:0.71942, 1400 s
+leven2: leven2.npz race 10 told -: 16384 races, done 0.9184, mean of those 48.32, best 11, within 14:0.00446 16:0.01703 18:0.04572 20:0.08514 22:0.13062 24:0.19037 26:0.25549 28:0.31689 30:0.37506 35:0.50134 40:0.59369 50:0.70410, 1149 s
+14: lmean1+lmean2 175 | lbold1+lbold2 98+94 1.10 [0.89, 1.35] | leven1+leven2 68+73 0.81 [0.64, 1.01] 
+16: lmean1+lmean2 758 | lbold1+lbold2 405+379 1.03 [0.93, 1.15] | leven1+leven2 250+279 0.70 [0.62, 0.78] 
+18: lmean1+lmean2 2286 | lbold1+lbold2 1100+1027 0.93 [0.88, 0.99] | leven1+leven2 643+749 0.61 [0.57, 0.65] 
+20: lmean1+lmean2 4551 | lbold1+lbold2 2148+2052 0.92 [0.88, 0.96] | leven1+leven2 1180+1395 0.57 [0.54, 0.59] 
+22: lmean1+lmean2 7298 | lbold1+lbold2 3335+3262 0.90 [0.87, 0.94] | leven1+leven2 1814+2140 0.54 [0.52, 0.56] 
+24: lmean1+lmean2 10584 | lbold1+lbold2 4721+4694 0.89 [0.86, 0.92] | leven1+leven2 2626+3119 0.54 [0.53, 0.56] 
+26: lmean1+lmean2 14230 | lbold1+lbold2 6358+6348 0.89 [0.87, 0.91] | leven1+leven2 3613+4186 0.55 [0.53, 0.56] 
+28: lmean1+lmean2 17934 | lbold1+lbold2 7875+7974 0.88 [0.86, 0.90] | leven1+leven2 4647+5192 0.55 [0.54, 0.56] 
+30: lmean1+lmean2 20929 | lbold1+lbold2 9198+9271 0.88 [0.86, 0.90] | leven1+leven2 5654+6145 0.56 [0.55, 0.58] 
+35: lmean1+lmean2 26571 | lbold1+lbold2 11970+11955 0.90 [0.88, 0.92] | leven1+leven2 7929+8214 0.61 [0.60, 0.62] 
+40: lmean1+lmean2 29609 | lbold1+lbold2 13536+13610 0.92 [0.90, 0.93] | leven1+leven2 9680+9727 0.66 [0.64, 0.67] 
+50: lmean1+lmean2 31965 | lbold1+lbold2 15081+15226 0.95 [0.93, 0.96] | leven1+leven2 11787+11536 0.73 [0.72, 0.74] 
