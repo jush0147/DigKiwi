@@ -121,7 +121,18 @@ def its(r):                                                                    #
 def found():                                                                   # the file to go on from: this run's own, or with go=1 the one of origin
     f = OUT + '.npz'; return f if os.path.exists(f) else (P.origin if os.path.exists(P.origin) else os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../runs/research/gpu_self/runs', P.origin + '.npz')) if P.go else ''
 def save(f, w, o, s, rest): np.savez(f + '.part.npz', **{'w.' + k: np.asarray(v) for k, v in w.items()}, **{'m.' + k: np.asarray(v[0]) for k, v in o.items()}, **{'q.' + k: np.asarray(v[1]) for k, v in o.items()}, rest=json.dumps(rest)); os.replace(f + '.part.npz', f + '.npz')
+BUSY = []
+def watch():                                                                   # how busy the card is, asked every five seconds while a run goes on
+    import subprocess, threading
+    def go():
+        while True:
+            try: BUSY.append([float(x) for x in subprocess.run(['nvidia-smi', '--query-gpu=utilization.gpu,power.draw', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=5).stdout.split('\n')[0].split(',')])
+            except Exception: return
+            time.sleep(5)
+    threading.Thread(target=go, daemon=True).start()
+def busy(): a = np.array(BUSY or [[np.nan, np.nan]]).mean(0); BUSY.clear(); return f"card busy {a[0]:.0f}%, {a[1]:.0f} W"
 def main():
+    watch()
     key = jax.random.key(int(P.seed)); w = start(key); o = {k: (jnp.zeros_like(v), jnp.zeros_like(v)) for k, v in w.items()}; g, n, done, i, spent = 0.05, 0, 0, 0, 0.0
     if P.origin: w, rest = net(P.origin); g = rest['g']
     if found():
@@ -132,7 +143,7 @@ def main():
         sums.append(r)
         if i % P.every == 0:
             m = {k: float(np.mean([float(x[k]) for x in sums])) for k in r}; sums = []; g += 0.3 * (m['dug'] - g) if i > P.every or P.origin else m['dug'] - g
-            line = f"{done / 1e6:.2f}M locks, {spent + time.time() - t0:.0f} s, {P.games * P.steps * P.every / (time.time() - lap) / 1e3:.1f}k a second, per 100 rows {100 / max(m['dug'], 1e-3):.1f}, lost per 1000 locks {1000 * m['dead']:.2f}, races done {100 * m['done'] / max(m['done'] + m['dead'], 1e-9):.1f}%, a new race is worth {m['v0']:.2f}, loss {m['loss']:.4f}, spread {m['spread']:.3f}, height {m['high']:.2f}, left out {m['cut']:.4f}, places {m['crowd']:.1f}"
+            line = f"{done / 1e6:.2f}M locks, {spent + time.time() - t0:.0f} s, {P.games * P.steps * P.every / (time.time() - lap) / 1e3:.1f}k a second, per 100 rows {100 / max(m['dug'], 1e-3):.1f}, lost per 1000 locks {1000 * m['dead']:.2f}, races done {100 * m['done'] / max(m['done'] + m['dead'], 1e-9):.1f}%, a new race is worth {m['v0']:.2f}, loss {m['loss']:.4f}, spread {m['spread']:.3f}, height {m['high']:.2f}, left out {m['cut']:.4f}, places {m['crowd']:.1f}, {busy()}"
             lap = time.time(); print(line, file=log, flush=True); print(line, flush=True)
             if time.time() - saved > 120: save(OUT, w, o, s, dict(g=g, n=float(n), done=done, i=i, spent=spent + time.time() - t0, S=S)); saved = time.time()
     save(OUT, w, o, s, dict(g=g, n=float(n), done=done, i=i, spent=spent + time.time() - t0, S=S))
