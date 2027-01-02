@@ -120,7 +120,9 @@ impl FromStr for Strategy {
 }
 
 #[cfg(feature = "convert-study")]
-pub use crate::ai::patient::steady::Spend as SteadySpend;
+pub use crate::ai::patient::steady::{
+    wish_mean_price, SoftRule, Spend as SteadySpend, COEF_135,
+};
 /// Fresh spawn before any inputs, with Hold available. Bottom row first,
 /// least significant bit on the left. Exclude the active piece and ghost.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -308,6 +310,8 @@ pub struct Engine {
     #[cfg(feature = "convert-study")]
     steady: Option<crate::ai::patient::steady::Steady>,
     #[cfg(feature = "convert-study")]
+    soft: Option<crate::ai::patient::steady::SoftGate>,
+    #[cfg(feature = "convert-study")]
     leave: Option<crate::ai::patient::Leave>,
 }
 
@@ -365,6 +369,8 @@ impl Engine {
             patient: None,
             #[cfg(feature = "convert-study")]
             steady: None,
+            #[cfg(feature = "convert-study")]
+            soft: None,
             #[cfg(feature = "convert-study")]
             leave: None,
         })
@@ -458,6 +464,22 @@ impl Engine {
         self.steady = self.pilot.as_ref().and_then(|p| crate::ai::patient::steady::Steady::new(p, x))
     }
 
+    /// Enables full-net SOFT tail-spread (#285/5ebffe45) after `rule.line`, standalone or fused with `steady`. Call after `learn`.
+    #[cfg(feature = "convert-study")]
+    pub fn soft(&mut self, rule: SoftRule) {
+        self.soft = self.pilot.as_ref().and_then(|p| crate::ai::patient::steady::SoftGate::new(p, rule))
+    }
+
+    #[cfg(feature = "convert-study")]
+    pub fn steady_stats(&self) -> (u64, u64, u64) {
+        self.steady.as_ref().map_or((0, 0, 0), |s| (s.calls, s.switches, s.plays))
+    }
+
+    #[cfg(feature = "convert-study")]
+    pub fn soft_stats(&self) -> (u64, u64) {
+        self.soft.as_ref().map_or((0, 0), |s| (s.calls, s.switches))
+    }
+
     /// Offline calibration helper: evaluates the last ranked candidates on CHEAP and independent USUAL futures.
     #[cfg(feature = "convert-study")]
     pub fn probe_cheap_and_usual(
@@ -469,6 +491,28 @@ impl Engine {
     ) -> Option<Vec<(f64, Vec<[f64; 2]>, Vec<[f64; 2]>)>> {
         let pilot = self.pilot.as_ref()?;
         crate::ai::patient::Patient::probe_both(pilot, obs, pilot.ranked(), n_cheap, n_usual, threads)
+    }
+
+    /// Offline dev-calibration helper: runs Pilot with `(times, funnel)` and returns deduplicated `(cap, hand, dig, gap, wishes)`.
+    #[cfg(feature = "convert-study")]
+    pub fn probe_wishes(
+        &mut self,
+        obs: &Observation,
+        times: usize,
+        funnel: bool,
+    ) -> Option<Vec<(u64, u8, bool, f64, Vec<i32>)>> {
+        let mask = obs.validate().ok()?;
+        let s = obs.snapshot().ok()?;
+        let ctx = GameContext {
+            garbage_rows: Some(obs.garbage_rows),
+            remaining_garbage: Some(obs.remaining),
+            next_bag_mask: Some(mask),
+        };
+        let pilot = self.pilot.as_mut()?;
+        pilot.set_soft_override(Some((times, funnel)));
+        let _ = pilot.decide(&mut self.ai, &s, ctx, obs.locked as usize);
+        pilot.set_soft_override(None);
+        crate::ai::patient::steady::SoftGate::probe_candidates(obs, pilot.ranked(), pilot.ranked_wishes())
     }
 
     pub fn set_funnel(&mut self, on: bool) {
@@ -539,6 +583,16 @@ impl Engine {
             remaining_garbage: Some(obs.remaining),
             next_bag_mask: Some(mask),
         };
+        #[cfg(feature = "convert-study")]
+        let soft_near = self.soft.as_mut().map_or(false, |sg| sg.near(obs));
+        #[cfg(feature = "convert-study")]
+        if let Some(pilot) = &mut self.pilot {
+            if let (Some(sg), true) = (&self.soft, soft_near) {
+                pilot.set_soft_override(Some((sg.rule.times, sg.rule.funnel)));
+            } else {
+                pilot.set_soft_override(None);
+            }
+        }
         let result = match &mut self.pilot {
             Some(pilot) => pilot
                 .decide(&mut self.ai, &s, ctx, obs.locked as usize)
@@ -548,6 +602,10 @@ impl Engine {
                 .search_with_ctx(&s, ctx)
                 .map(|r| (r.best_place, r.inputs)),
         };
+        #[cfg(feature = "convert-study")]
+        if let Some(pilot) = &mut self.pilot {
+            pilot.set_soft_override(None);
+        }
         let Some((mut m, mut inputs)) = result else {
             return Ok(Decision::NoMove);
         };
@@ -564,7 +622,25 @@ impl Engine {
         #[cfg(feature = "convert-study")]
         let near = self.steady.is_some() && self.patient.as_mut().map_or(false, |p| p.near(obs));
         #[cfg(feature = "convert-study")]
-        if let (Some(steady), Some(pilot), false) = (&mut self.steady, &self.pilot, near) {
+        if let (Some(sg), Some(pilot), true) = (&mut self.soft, &self.pilot, soft_near && !near) {
+            if sg.rule.skip_steady || self.steady.is_none() {
+                if let Some(other) = sg.pick(obs, pilot.ranked(), pilot.ranked_wishes()) {
+                    let place = pilot.placement(other, obs.garbage_rows as usize);
+                    if let Some(keys) = self.ai.inputs_for_place(&s.matrix, place) {
+                        (m, inputs) = (place, keys)
+                    }
+                }
+            } else if let Some(steady) = &mut self.steady {
+                sg.calls += 1;
+                if let Some(other) = steady.other_with_soft(obs, pilot.ranked(), pilot.ranked_wishes(), Some(&sg.rule)) {
+                    sg.switches += 1;
+                    let place = pilot.placement(other, obs.garbage_rows as usize);
+                    if let Some(keys) = self.ai.inputs_for_place(&s.matrix, place) {
+                        (m, inputs) = (place, keys)
+                    }
+                }
+            }
+        } else if let (Some(steady), Some(pilot), false) = (&mut self.steady, &self.pilot, near) {
             if let Some(other) = steady.other(obs, pilot.ranked()) {
                 let place = pilot.placement(other, obs.garbage_rows as usize);
                 if let Some(keys) = self.ai.inputs_for_place(&s.matrix, place) {

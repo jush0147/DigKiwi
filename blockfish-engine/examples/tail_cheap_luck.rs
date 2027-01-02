@@ -12,7 +12,7 @@
 //!   GUIDE_LITE=1 tail_cheap_luck -8.92,1.8660,1.363,0.7540,0.5299 165 32:177:32 4 allin allin cheap_luck usual_luck*1 < seeds
 use block_stacker::{Config, PieceType, Ruleset, Stacker};
 use blockfish::{
-    decision::{Decision, Engine, Guide, Observation, SteadySpend, Strategy},
+    decision::{Decision, Engine, Guide, Observation, SoftRule, SteadySpend, Strategy, COEF_135},
     Input, StackerExt,
 };
 use std::{
@@ -163,6 +163,45 @@ fn make_engine(spec: &str, target: u16, line: u16) -> Engine {
         }
         "usual_luck_plain" => {
             e.patience(line, target, 1, Duration::ZERO);
+        }
+        "soft_only_96" => {
+            e.even();
+            e.fill();
+            e.steady(SteadySpend { ms: 0, threads: 1, ..SteadySpend::CHEAP });
+            e.soft(SoftRule::soft_only_96(line));
+        }
+        "soft_spread_96" => {
+            e.even();
+            e.fill();
+            e.steady(SteadySpend { ms: 0, threads: 1, ..SteadySpend::CHEAP });
+            e.soft(SoftRule {
+                scale: 0.5,
+                pure_spread: true,
+                coef: COEF_135,
+                ..SoftRule::soft_steady_96(line)
+            });
+        }
+        "soft_spread_96_c36" => {
+            e.even();
+            e.fill();
+            e.steady(SteadySpend { cap: 36, ms: 0, threads: 1, ..SteadySpend::CHEAP });
+            e.soft(SoftRule {
+                scale: 0.5,
+                pure_spread: true,
+                coef: COEF_135,
+                ..SoftRule::soft_steady_96(line)
+            });
+        }
+        "soft_prior_96" => {
+            e.even();
+            e.fill();
+            e.steady(SteadySpend { ms: 0, threads: 1, ..SteadySpend::CHEAP });
+            e.soft(SoftRule {
+                scale: 0.6,
+                pure_spread: false,
+                coef: COEF_135,
+                ..SoftRule::soft_steady_96(line)
+            });
         }
         other => panic!("unknown arm spec: {}", other),
     }
@@ -401,10 +440,22 @@ fn run_group(
         }
         let (mut calls, mut switches, mut plays) = (0u64, 0u64, 0u64);
         for s in &seats {
-            let (c, sw, pl) = s.engine.patient_stats();
-            calls += c;
-            switches += sw;
-            plays += pl;
+            let (pc, psw, ppl) = s.engine.patient_stats();
+            let (sc, ssw) = s.engine.soft_stats();
+            let (stc, stsw, stpl) = s.engine.steady_stats();
+            if pc > 0 {
+                calls += pc;
+                switches += psw;
+                plays += ppl;
+            } else if sc > 0 {
+                calls += sc;
+                switches += ssw;
+                plays += stpl;
+            } else {
+                calls += stc;
+                switches += stsw;
+                plays += stpl;
+            }
         }
         (
             norm,
@@ -496,7 +547,7 @@ fn verify_parity() {
 
     let guide = Guide::new(true, 16, 8);
     let fit = Fit([-8.92, 1.8660, 1.363, 0.7540, 0.5299]);
-    let arms = vec!["cheap_luck".to_string()];
+    let arms = vec!["soft_spread_96".to_string(), "soft_only_96".to_string()];
     let r1 = run_group(42, fit, 175, 2, 180.0, 2, 1, "allin", &arms, &guide, false);
     let r4 = run_group(42, fit, 175, 2, 180.0, 2, 4, "allin", &arms, &guide, false);
     for (a, b) in r1.iter().zip(&r4) {

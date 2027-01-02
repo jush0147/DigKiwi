@@ -391,6 +391,10 @@ pub struct Pilot {
     sel_triggers: usize,
     sel_switches: usize,
     last_top2: Option<selective::Top2Context>,
+    /// Optional per-call override `(times, funnel)` for recording per-world full-net wishes (#285/5ebffe45 SOFT).
+    soft_override: Option<(usize, bool)>,
+    /// Aligned 1-to-1 with `ranked` (for candidates within 1.05 rows of best): per-world milli-row cost in each sampled future.
+    ranked_wishes: Vec<Vec<i32>>,
 }
 impl Pilot {
     /// The count to finish within. In the last twelve locks before it, first locks are ranked by the imagined futures that
@@ -416,6 +420,8 @@ impl Pilot {
             sel_triggers: 0,
             sel_switches: 0,
             last_top2: None,
+            soft_override: None,
+            ranked_wishes: vec![],
             work: Scratch::new(),
             crew: vec![],
             times: 1,
@@ -448,6 +454,14 @@ impl Pilot {
     #[cfg(feature = "convert-study")]
     pub(crate) fn ranked(&self) -> &[(Move, f64)] {
         &self.ranked
+    }
+    #[cfg(feature = "convert-study")]
+    pub(crate) fn ranked_wishes(&self) -> &[Vec<i32>] {
+        &self.ranked_wishes
+    }
+    #[cfg(feature = "convert-study")]
+    pub(crate) fn set_soft_override(&mut self, cfg: Option<(usize, bool)>) {
+        self.soft_override = cfg;
     }
     /// The first lock it would play, without the keys for it.
     #[cfg(feature = "convert-study")]
@@ -557,6 +571,7 @@ impl Pilot {
         locks: usize,
     ) -> Option<(FastPlace, Vec<Input>, i32, usize)> {
         self.ranked.clear();
+        self.ranked_wishes.clear();
         self.last_top2 = None;
         let plan_t0 = std::time::Instant::now();
         let g = ctx.garbage_rows? as usize;
@@ -655,7 +670,8 @@ impl Pilot {
             }
             _ => (),
         }
-        worlds *= self.times;
+        let soft_active = self.soft_override.filter(|_| rem >= 18 && s.hold.is_some());
+        worlds *= soft_active.map_or(self.times, |(t, _)| t);
         if let (Some(narrow), true) = (self.narrow, rem > 12) {
             (w, width) = narrow;
             (worlds, horizon) = (self.small.0, self.small.1)
@@ -793,6 +809,8 @@ impl Pilot {
         let mut samples = 0;
         let mut finishes = [0i64; 128];
         let mut has_success = false;
+        let record_wishes = soft_active.is_some();
+        let mut wishes: Vec<Vec<i32>> = if record_wishes { Vec::with_capacity(worlds) } else { Vec::new() };
         let mut outcomes = Vec::with_capacity(worlds);
         if available.count_ones() > 1 && prefix[0].cost != GOAL {
             // Deal every world before searching any, so that the order of the
@@ -852,7 +870,7 @@ impl Pilot {
                 || (rem > 18 && matches!(self.study, Some(Strategy::Crest | Strategy::Surge)));
             #[cfg(not(feature = "tail-study"))]
             let tilted_world = self.tilted;
-            let use_funnel = self.funnel && rem > 12;
+            let use_funnel = soft_active.map_or(self.funnel, |(_, f)| f) && rem > 12;
             let last = if self.narrow.is_some() && rem > 12 { self.small.2 } else { FINAL };
             let search = |work: &mut Scratch, world: &World| {
                 work.bag = if world.bag == 0 { 127 } else { world.bag };
@@ -912,7 +930,7 @@ impl Pilot {
                     // Too slow for every board, so it only orders the best ones. The rest get no vote.
                     layer.truncate(if use_funnel { 24 } else { last });
                     let r0 = layer[0].roots;
-                    let same_roots = !tilted_world && layer.iter().all(|x| x.roots == r0);
+                    let same_roots = !tilted_world && !record_wishes && layer.iter().all(|x| x.roots == r0);
                     if !same_roots {
                         let boards: Vec<_> = layer
                             .iter()
@@ -962,6 +980,19 @@ impl Pilot {
             }
             let anchor = outcomes.iter().map(|(c, _)| *c).min()?;
             for (top, moves) in outcomes {
+                if record_wishes {
+                    // A lock that the search dropped in this future is at least MARGIN behind top.
+                    let mut row = vec![top + MARGIN; first.len()];
+                    for &(cost, roots) in moves.iter().rev() {
+                        let mut r = roots;
+                        while r != 0 {
+                            let idx = r.trailing_zeros() as usize;
+                            r &= r - 1;
+                            row[idx] = cost;
+                        }
+                    }
+                    wishes.push(row);
+                }
                 // Approximate the value of an extra dig in a rare favorable
                 // continuation. Center before exponentiating. Never tilt votes
                 // across terminal and nonterminal scores.
@@ -1061,6 +1092,12 @@ impl Pilot {
             }
         }
         self.ranked.extend(order.iter().map(|x| (first[x.1], -(x.0 .1 as f64) / unit)));
+        if !wishes.is_empty() && !has_success {
+            self.ranked_wishes.reserve(order.len());
+            for &(_, idx) in &order {
+                self.ranked_wishes.push(wishes.iter().map(|row| row[idx]).collect());
+            }
+        }
         let ai = ai?;
         #[cfg(feature = "slack-study")]
         if matches!(

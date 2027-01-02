@@ -311,3 +311,7 @@ required-features = ["convert-study", "block-stacker"]
 [[example]]
 name = "tail_cheap_luck"
 required-features = ["convert-study", "split-study"]
+
+[[example]]
+name = "soft_steady_dev"
+required-features = ["convert-study", "block-stacker"]
