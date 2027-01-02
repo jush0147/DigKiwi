@@ -1,0 +1,8 @@
+8028 openings; mean [182.555 182.51  182.553] sd [4.65 4.72 4.7 ]
+MAIN 1: improved less today: -0.045 [-0.158, +0.074], fewer/same/more 3493/1060/3475
+MAIN 2: none before lock 20 less improved: +0.043 [-0.040, +0.126], fewer/same/more 1431/5125/1472
+none before lock 20 less today: -0.002 [-0.120, +0.120], fewer/same/more 3520/985/3523
+  within 165: 0 0 0
+  within 170: 35 48 37
+  within 175: 491 571 541
+  within 180: 2659 2715 2682
