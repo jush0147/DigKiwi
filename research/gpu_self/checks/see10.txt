@@ -1,0 +1,25 @@
+# The marker who sees the future (see.py), 10 rows, 6M locks, the exam of bold10.txt
+mean1: mean1.npz race 10 told -: 16384 races, done 0.9966, mean of those 37.33, best 10, within 14:0.00171 16:0.00891 18:0.02893 20:0.05780 22:0.09290 24:0.14404 26:0.21069 28:0.28918 30:0.36023 35:0.53564 40:0.67981 50:0.85168, 361 s
+mean2: mean2.npz race 10 told -: 16384 races, done 0.9963, mean of those 37.86, best 11, within 14:0.00183 16:0.00818 18:0.02655 20:0.05499 22:0.08746 24:0.13550 26:0.20172 28:0.27985 30:0.35101 35:0.52191 40:0.66272 50:0.84570, 323 s
+see1: see1.npz race 10 told -: 16384 races, done 0.9968, mean of those 37.20, best 10, within 14:0.00220 16:0.00928 18:0.02802 20:0.05573 22:0.09125 24:0.14282 26:0.20544 28:0.28510 30:0.35913 35:0.54028 40:0.68408 50:0.85999, 505 s
+see2: see2.npz race 10 told -: 16384 races, done 0.9966, mean of those 37.06, best 10, within 14:0.00171 16:0.00861 18:0.02765 20:0.05682 22:0.09644 24:0.14624 26:0.20996 28:0.28503 30:0.36194 35:0.54053 40:0.68610 50:0.86456, 461 s
+14: mean1+mean2 58 | see1+see2 36+28 1.10 [0.77, 1.59] 
+16: mean1+mean2 280 | see1+see2 152+141 1.05 [0.89, 1.24] 
+18: mean1+mean2 909 | see1+see2 459+453 1.00 [0.91, 1.10] 
+20: mean1+mean2 1848 | see1+see2 913+931 1.00 [0.93, 1.07] 
+22: mean1+mean2 2955 | see1+see2 1495+1580 1.04 [0.99, 1.10] 
+24: mean1+mean2 4580 | see1+see2 2340+2396 1.03 [0.99, 1.08] 
+26: mean1+mean2 6757 | see1+see2 3366+3440 1.01 [0.97, 1.04] 
+28: mean1+mean2 9323 | see1+see2 4671+4670 1.00 [0.97, 1.03] 
+30: mean1+mean2 11653 | see1+see2 5884+5930 1.01 [0.99, 1.04] 
+35: mean1+mean2 17327 | see1+see2 8852+8856 1.02 [1.00, 1.04] 
+40: mean1+mean2 21996 | see1+see2 11208+11241 1.02 [1.00, 1.04] 
+50: mean1+mean2 27810 | see1+see2 14090+14165 1.02 [1.00, 1.03] 
+
+# marks.py, 512 games, seed 9
+see1.npz: lesson less price 1.159, with the luck off 1.183; marker less lesson 1.265; luck 0.160, goes with the surprise 0.00
+see2.npz: lesson less price 1.324, with the luck off 1.351; marker less lesson 1.464; luck 0.168, goes with the surprise 0.00
+
+# lucky.py, 512 games, 16 futures each, seed 9
+see1.npz: surprise 1.141 = luck 0.131 (+-0.008) + error of the price 1.010. The next 8 pieces and holes settle 98% of the luck
+lmean1.npz: surprise 0.724 = luck 0.091 (+-0.006) + error of the price 0.632. The next 8 pieces and holes settle 99% of the luck
