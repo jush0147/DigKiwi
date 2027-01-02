@@ -179,3 +179,6 @@
 116.65M locks, 11777 s, 9.9k a second, per 100 rows 203.2, lost per 1000 locks 0.00, races done 99.9%, a new race is worth 0.00, loss 0.2971, spread 1.208, height 3.14, left out 0.0000, places 46.5, card busy 100%, 71 W
 117.31M locks, 11843 s, 9.9k a second, per 100 rows 202.9, lost per 1000 locks 0.00, races done 100.0%, a new race is worth 0.00, loss 0.2851, spread 0.957, height 3.13, left out 0.0000, places 46.6, card busy 100%, 72 W
 117.96M locks, 11909 s, 9.9k a second, per 100 rows 202.9, lost per 1000 locks 0.00, races done 100.0%, a new race is worth 0.00, loss 0.2792, spread 0.886, height 3.14, left out 0.0000, places 46.6, card busy 100%, 72 W
+118.62M locks, 11975 s, 9.9k a second, per 100 rows 202.6, lost per 1000 locks 0.00, races done 100.0%, a new race is worth 0.00, loss 0.2797, spread 0.996, height 3.12, left out 0.0000, places 46.5, card busy 100%, 71 W
+119.28M locks, 12041 s, 10.0k a second, per 100 rows 202.5, lost per 1000 locks 0.00, races done 100.0%, a new race is worth 0.00, loss 0.2791, spread 0.943, height 3.12, left out 0.0000, places 46.6, card busy 100%, 72 W
+119.93M locks, 12107 s, 9.9k a second, per 100 rows 202.4, lost per 1000 locks 0.00, races done 100.0%, a new race is worth 0.00, loss 0.2783, spread 0.972, height 3.12, left out 0.0000, places 46.5, card busy 100%, 71 W
