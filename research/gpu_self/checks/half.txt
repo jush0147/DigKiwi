@@ -1,0 +1,4 @@
+big.npz boards 7680 largest inside each layer and price [ 43.  142.6 233.7  21.9] of 65504
+big.npz largest gap rough against exact 0.0146 nan 0
+big-think.npz boards 7680 largest inside each layer and price [124.4 635.2 635.2  81.1] of 65504
+big-think.npz largest gap rough against exact 0.076 nan 0

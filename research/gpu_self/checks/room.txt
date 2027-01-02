@@ -1,0 +1,12 @@
+# room.py, learning with thinking: big-think at 35.4M locks, games=24 beam=4 depth=3 seed=4, 185 locks
+races done 0.0
+calls (185, 5)
+mean per board by depth (0 = the lock itself), over all locks [45.9 46.4 46.4]
+largest mean of one lock number, by depth [52.8 52.6 51.6] at lock [ 26 168  95]
+spread between games by depth [11.  10.7]
+# room.py, the exam: big, games=8 beam=8 depth=6 seed=3, 185 locks
+races done 0.125
+calls (185, 11)
+mean per board by depth (0 = the lock itself), over all locks [45.7 45.2 45.5 45.6 45.6 45.2]
+largest mean of one lock number, by depth [55.5 53.4 54.5 55.  55.4 55. ] at lock [17 46 23 44 21 20]
+spread between games by depth [9.9 9.4 9.2 9.3 9.6]
