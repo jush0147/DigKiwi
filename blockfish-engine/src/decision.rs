@@ -13,6 +13,8 @@ use serde::{Deserialize, Serialize};
 use std::{convert::TryFrom, str::FromStr, sync::Arc};
 
 mod combo;
+#[cfg(feature = "convert-study")]
+pub use crate::ai::patient::Guide;
 
 #[derive(Debug, Copy, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -429,6 +431,11 @@ impl Engine {
     #[cfg(feature = "convert-study")]
     pub fn patient_plays(&self) -> u64 {
         self.patient.as_ref().map_or(0, |p| p.plays)
+    }
+
+    #[cfg(feature = "convert-study")]
+    pub fn patient_stats(&self) -> (u64, u64, u64) {
+        self.patient.as_ref().map_or((0, 0, 0), |p| (p.calls, p.switches, p.plays))
     }
 
     /// Leaves games that are unlikely to be done in `target` locks once a new one is the better use of time, with `pps` locks a

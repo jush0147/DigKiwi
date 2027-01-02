@@ -589,6 +589,8 @@ pub(crate) struct Patient {
     limit: Duration,
     step: usize,
     cap: usize,
+    pub calls: u64,
+    pub switches: u64,
     pub plays: u64,
 }
 impl Patient {
@@ -604,6 +606,8 @@ impl Patient {
             limit,
             step: STEP,
             cap: PLAYS,
+            calls: 0,
+            switches: 0,
             plays: 0,
         })
     }
@@ -620,6 +624,8 @@ impl Patient {
             limit,
             step,
             cap,
+            calls: 0,
+            switches: 0,
             plays: 0,
         })
     }
@@ -636,6 +642,8 @@ impl Patient {
             limit,
             step,
             cap,
+            calls: 0,
+            switches: 0,
             plays: 0,
         })
     }
@@ -700,6 +708,7 @@ impl Patient {
         if !self.near(o) {
             return None;
         }
+        self.calls += 1;
         let race = Race::read(o)?;
         let eye = &mut self.seats[0].eye;
         let best = ranked.first()?.1;
@@ -719,7 +728,12 @@ impl Patient {
         let q = race.q.iter().fold(o.remaining as u64, |x, &p| x * 7 + p as u64);
         let salt = race.cap.wrapping_mul(0x9e3779b97f4a7c15) ^ q.wrapping_mul(0xd1342543de82ef95) ^ 0x6a09e667f3bcc909;
         let i = self.choose(&race, &tried, salt, start);
-        (i > 0).then(|| tried[i].0.mv)
+        if i > 0 {
+            self.switches += 1;
+            Some(tried[i].0.mv)
+        } else {
+            None
+        }
     }
     /// Spends plays where they promise most, always on another lock and the first one in the same futures, and names the best.
     fn choose(&mut self, race: &Race, tried: &[(Lock, f64)], salt: u64, start: Instant) -> usize {
@@ -973,3 +987,73 @@ fn erfc(x: f64) -> f64 {
     let t = 1. / (1. + 0.3275911 * x);
     t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * (-x * x).exp()
 }
+
+/// Offline-only guiding forecast for unbiased SMC importance sampling (#285 tail.rs).
+/// Never seen by any player; its accuracy affects only weight variance, never unbiasedness.
+pub struct Guide {
+    leaf: Arc<Leaf>,
+    net: Arc<Net>,
+    eye: Eye,
+    width: usize,
+    wide: usize,
+}
+impl Guide {
+    pub fn new(use_lite: bool, width: usize, wide: usize) -> Self {
+        let leaf = Arc::new(Leaf::new());
+        let net = Arc::new(if use_lite { Net::lite(steady::LITE) } else { Net::new() });
+        let mut eye = Eye::new(&leaf, &net);
+        eye.top = if use_lite { 2 } else { 6 };
+        Self { leaf, net, eye, width, wide }
+    }
+    pub fn clone_seat(&self) -> Self {
+        let mut eye = Eye::new(&self.leaf, &self.net);
+        eye.top = self.eye.top;
+        Self { leaf: self.leaf.clone(), net: self.net.clone(), eye, width: self.width, wide: self.wide }
+    }
+    fn race_for(o: &Observation) -> Option<Race> {
+        let mut o = o.clone();
+        let empty = o.hold.is_none();
+        if empty {
+            o.hold = Some(o.current);
+            o.locked += 6;
+        }
+        let mut race = Race::read(&o)?;
+        if empty {
+            race.q.remove(0);
+        }
+        Some(race)
+    }
+    /// Cost of this single observation (shared 1-beam look for openings).
+    pub fn cost(&mut self, o: &Observation) -> Option<f64> {
+        let v = self.forecast(o)?;
+        Some(v.iter().find(|x| x.0 == o.next[4]).unwrap().1)
+    }
+    /// Cost for every legal piece `x` that could have been revealed as `o.next[4]`, sharing one beam search across all `x`.
+    pub fn forecast(&mut self, o: &Observation) -> Option<Vec<(char, f64)>> {
+        let race = Self::race_for(o)?;
+        let real = *race.q.last().unwrap();
+        let could = if race.bag == 127 { 0 } else { race.bag } | (1 << real);
+        let prefix_q = &race.q[..race.q.len() - 1];
+        self.eye.beam(race.cap, prefix_q, could, &race.holes, 0.525, self.width, None);
+        let mut layer = std::mem::take(&mut self.eye.layer);
+        if layer.len() > self.wide {
+            layer.truncate(self.wide);
+        }
+        let add = 0.525 * prefix_q.len() as f32;
+        let out: Vec<(char, f64)> = (0..7u8)
+            .filter(|x| could >> x & 1 != 0)
+            .map(|x| {
+                let best = self
+                    .eye
+                    .replies(&layer, x, after(could, x), &race.holes)
+                    .into_iter()
+                    .fold(LOST, f32::min);
+                let c = if best < LOST { best + add } else { LOST };
+                (idx_to_color(x as usize).as_char(), c as f64)
+            })
+            .collect();
+        self.eye.layer = layer;
+        Some(out)
+    }
+}
+
