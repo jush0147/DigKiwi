@@ -8,13 +8,14 @@ stray: this share of the locks is drawn at random around the best one (heat), to
 pure: nothing but the goal, the fewest pieces to finish a race. No row counts less for being far away (c = 0), and a lost game is simply begun again: what was dug is gone, the pieces stay used (v0: the worth of a new race).
       With c = 0 the point for a dug row changes no decision: every finished race has the same number of them. mixed: new games are of any length up to race. mirror=0: it is not told that left and right are alike. tall=17: the real field of 20 rows, garbage included, in place of at most 10 rows of stack.
 origin: begin with the network of an earlier run of this program instead of random numbers. go=1: go on with that run exactly where it stopped (same settings).
+pack: price only the real places, at most so many for each decision on average (much faster with a big network; the same prices).
 locks: the whole plan. stop: end here for now, for an exam on the way."""
 import sys, time, json, os, functools
 import numpy as np, jax, jax.numpy as jnp
 from jax import lax
 os.environ.setdefault('TALL', next((a[5:] for a in sys.argv if a.startswith('tall=')), '10'))
 import cheese as C
-S = dict(games=512, steps=32, places=80, wide=256, mid=128, lam=0.8, lr=1e-3, low=1e-4, locks=3e6, batch=4096, passes=1, near=0.1, far=0.02, ramp=0.3, seed=1, every=20, rounds=3, hide=0.5, beam=0, depth=6, deal=0, race=0, stray=0.0, heat=0.3, pure=0, mixed=0, mirror=1, tall=10, rate=0.0, rare=0, table=0, whole=0, slack=12.0, soon=32, minutes=1e9, stop=1e18, go=0, origin='')
+S = dict(games=512, steps=32, places=80, wide=256, mid=128, lam=0.8, lr=1e-3, low=1e-4, locks=3e6, batch=4096, passes=1, near=0.1, far=0.02, ramp=0.3, seed=1, every=20, rounds=3, hide=0.5, beam=0, depth=6, deal=0, race=0, stray=0.0, heat=0.3, pure=0, mixed=0, mirror=1, tall=10, rate=0.0, rare=0, table=0, whole=0, slack=12.0, soon=32, pack=0, minutes=1e9, stop=1e18, go=0, origin='')
 jax.config.update('jax_default_matmul_precision', 'tensorfloat32')             # enough for prices, twice as fast where the card can do it
 OUT = sys.argv[1]
 for a in sys.argv[2:]: k, v = a.split('='); S[k] = v if k == 'origin' else type(S[k])(float(v))
@@ -34,7 +35,11 @@ def price(w, k): return rest(w, public(w, k) + cells(w, k['board'], k['rows'], k
 def prices(w, s, m):
     """price of every choice, nothing for a finished race. What is public is the same for all of them but for the four ways to dig or not and to press Hold or not."""
     n = s['hand'].shape[0]; four = dict(board=jnp.zeros((n, 4, 1), jnp.int32), dig=jnp.broadcast_to(jnp.array([0, 0, 1, 1]), (n, 4)), swap=jnp.broadcast_to(jnp.array([0, 1, 0, 1]), (n, 4)), lines=jnp.zeros((n, 4), jnp.int32))
-    x = public(w, C.known(s, four)); x = jnp.take_along_axis(x, (m['dig'] * 2 + m['swap'])[..., None], 1); left = s['left'][:, None] - m['dig']
+    x = public(w, C.known(s, four)); left = s['left'][:, None] - m['dig']
+    if P.pack:                                                                # a decision has about 46 places, and room for twice as many: only the real ones are priced. If there were more than pack for each on average, the rest would not be played (crowd counts them)
+        K = m['dig'].shape[1]; at = jnp.nonzero(m['real'].reshape(-1), size=min(n * P.pack, n * K), fill_value=n * K)[0]; i = jnp.minimum(at, n * K - 1); r = i // K; f = lambda a: a.reshape((n * K,) + a.shape[2:])[i]; l = f(left)
+        v = rest(w, x[r, f(m['dig']) * 2 + f(m['swap'])] + cells(w, f(m['board']), C.refill(s['rows'][r], f(m['lines']), f(m['dig']), s['left'][r] - f(m['dig'])), l)); return jnp.full(n * K + 1, -1e5, jnp.float32).at[at].set(jnp.where(l == 0, 0, v).astype(jnp.float32))[:n * K].reshape(n, K)
+    x = jnp.take_along_axis(x, (m['dig'] * 2 + m['swap'])[..., None], 1)
     return jnp.where(left == 0, 0, rest(w, x + cells(w, m['board'], C.refill(s['rows'][:, None], m['lines'], m['dig'], left), left)))
 def flip(k):
     b = k['board']; m = sum((b >> i & 1) << (9 - i) for i in range(10)); bag = sum((k['bag'] >> i & 1) << MIRROR[i] for i in range(7))
@@ -77,7 +82,7 @@ def think(w, s, g, c, v0=0.0):
     v = jnp.where(lost, 3 * BAD, total / bits(bag, 7, total).sum(-1)).reshape(n, -1); i = jnp.argmax(v, 1)[:, None]; e = jnp.where(far, near[1], pick(v, i)[:, 0]); return jnp.where(e > top, jnp.where(far, near[0], pick(root, i)[:, 0]), best), jnp.maximum(e, top)
 def step(w, s, key, g, c, v0=0.0):
     a, b, z = jax.random.split(key, 3); m, cut = C.choices(s, P.places, P.rounds)
-    off = jnp.zeros(cut.shape, bool)
+    off = jnp.zeros(cut.shape, bool); m_all = m['real'].sum(1)
     if P.beam: i, worth = think(w, s, g, c, v0); worth = jnp.maximum(worth, lost_worth(s['left'], g, c, v0))
     else:
         v = prices(w, s, m).astype(jnp.float32); fall = lost_worth(s['left'], g, c, v0); score = jnp.where(m['dead'], fall[:, None], m['dig'] - g + (1 - c) * v); score = jnp.where(m['real'], score, -1e9)
@@ -85,7 +90,7 @@ def step(w, s, key, g, c, v0=0.0):
         if P.stray: y, z = jax.random.split(z); off = jax.random.uniform(y, off.shape) < P.stray; i = jnp.where(off, jnp.argmax(score + P.heat * jax.random.gumbel(z, score.shape), 1), i)
     m = jax.tree.map(lambda x: pick(x, i[:, None])[:, 0], m); k = jax.tree.map(lambda x: x[:, 0], C.known(s, jax.tree.map(lambda x: x[:, None], m))); dead, dig = m['dead'], m['dig']; done = (k['left'] == 0) & ~dead; n = C.reveal(a, k); b, y = jax.random.split(b); f = C.fresh(b, dead.shape[0], jax.random.randint(y, dead.shape, 1, P.race + 1) if P.mixed else P.race or C.ENDLESS); k = k if P.race else dict(k, left=k['left'] * 0 + C.ENDLESS)
     s = jax.tree.map(lambda x, y: jnp.where((dead | done).reshape((-1,) + (1,) * (x.ndim - 1)), x, y), f, n)
-    fall = lost_worth(k['left'] + dig, g, c, v0); return s, dict(k=k, worth=worth, fall=fall, v=price(w, k), dig=dig, dead=dead, done=done, off=off, cut=cut, tops=(k['board'] != 0).sum(-1))
+    fall = lost_worth(k['left'] + dig, g, c, v0); return s, dict(k=k, worth=worth, fall=fall, v=price(w, k), dig=dig, dead=dead, done=done, off=off, cut=cut, crowd=m_all, tops=(k['board'] != 0).sum(-1))
 def begin(w, key, g):                                                         # what a new race is worth before its first lock
     s = C.fresh(key, 1024, P.race); m, _ = C.choices(s, P.places, P.rounds); return jnp.where(m['real'] & ~m['dead'], m['dig'] - g + prices(w, s, m).astype(jnp.float32), -1e9).max(1).mean()
 def aims(t, g, c):                                                            # what the price after lock i should have been: worth = what the next decision looked like to it. Nothing flows back over a lock it did not think best (off)
@@ -103,7 +108,7 @@ def turn(w, o, s, g, c, n, key, rate):
         w = jax.tree.map(lambda w, o: w - rate * (o[0] / (1 - 0.9 ** n)) / (jnp.sqrt(o[1] / (1 - 0.999 ** n)) + 1e-8), w, o, is_leaf=lambda x: isinstance(x, tuple)); return (w, o, n), l
     at = jnp.concatenate([jax.random.permutation(k, y.shape[0])[:m * P.batch].reshape(m, P.batch) for k in jax.random.split(b, P.passes)])
     (w, o, n), l = lax.scan(learn, (w, o, n), (at, jax.random.bernoulli(b, 0.5 if P.mirror else 0.0, (at.shape[0],))))
-    dug = t['dig'].mean(); ok = on.sum(); return w, o, s, n, dict(loss=l.mean(), dug=dug, dead=t['dead'].mean(), done=t['done'].mean(), v0=jnp.float32(v0), cut=t['cut'].mean(), spread=jnp.std(y), high=t['tops'].mean())
+    dug = t['dig'].mean(); ok = on.sum(); return w, o, s, n, dict(loss=l.mean(), dug=dug, dead=t['dead'].mean(), done=t['done'].mean(), v0=jnp.float32(v0), cut=t['cut'].mean(), crowd=t['crowd'].sum(1).max() / P.games, spread=jnp.std(y), high=t['tops'].mean())
 def many(x): n = P.race + 1 if P.pure else 0; return jnp.concatenate([x, jnp.repeat(x[-1:], max(0, n - x.shape[0]), 0)])      # the goal without discount needs an entry for every number of rows left
 def whole(w): return dict(w, queue=jnp.pad(w['queue'], ((0, 0), (0, 8 - w['queue'].shape[1]), (0, 0))), left=many(w.get('left', jnp.zeros((SOON, w['cell'].shape[1])))))      # networks from before 'piece not known yet' and 'rows still to be dug'
 def net(n):                                                                    # a file, or the name of a finished job next to this checkout (worker.py)
@@ -122,7 +127,7 @@ def main():
         sums.append(r)
         if i % P.every == 0:
             m = {k: float(np.mean([float(x[k]) for x in sums])) for k in r}; sums = []; g += 0.3 * (m['dug'] - g) if i > P.every or P.origin else m['dug'] - g
-            line = f"{done / 1e6:.2f}M locks, {spent + time.time() - t0:.0f} s, {P.games * P.steps * P.every / (time.time() - lap) / 1e3:.1f}k a second, per 100 rows {100 / max(m['dug'], 1e-3):.1f}, lost per 1000 locks {1000 * m['dead']:.2f}, races done {100 * m['done'] / max(m['done'] + m['dead'], 1e-9):.1f}%, a new race is worth {m['v0']:.2f}, loss {m['loss']:.4f}, spread {m['spread']:.3f}, height {m['high']:.2f}, left out {m['cut']:.4f}"
+            line = f"{done / 1e6:.2f}M locks, {spent + time.time() - t0:.0f} s, {P.games * P.steps * P.every / (time.time() - lap) / 1e3:.1f}k a second, per 100 rows {100 / max(m['dug'], 1e-3):.1f}, lost per 1000 locks {1000 * m['dead']:.2f}, races done {100 * m['done'] / max(m['done'] + m['dead'], 1e-9):.1f}%, a new race is worth {m['v0']:.2f}, loss {m['loss']:.4f}, spread {m['spread']:.3f}, height {m['high']:.2f}, left out {m['cut']:.4f}, places {m['crowd']:.1f}"
             lap = time.time(); print(line, file=log, flush=True); print(line, flush=True)
             if time.time() - saved > 120: save(OUT, w, o, s, dict(g=g, n=float(n), done=done, i=i, spent=spent + time.time() - t0, S=S)); saved = time.time()
     save(OUT, w, o, s, dict(g=g, n=float(n), done=done, i=i, spent=spent + time.time() - t0, S=S))
