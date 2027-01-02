@@ -86,3 +86,8 @@ told-s30-mean2 told.py s30-mean2 tell=44,46,48,50,52,54,56,58,60,62,65,70 times=
 told-s30-bold2 told.py s30-bold2 tell=44,46,48,50,52,54,56,58,60,62,65,70 times=16 race=30 tall=17 places=112 rounds=0 seed=3 pack=112 games=4096
 told-s30-more1 told.py s30-more1 tell=44,46,48,50,52,54,56,58,60,62,65,70 times=16 race=30 tall=17 places=112 rounds=0 seed=3 pack=112 games=4096
 told-s30-turn1 told.py s30-turn1 tell=44,46,48,50,52,54,56,58,60,62,65,70 times=16 race=30 tall=17 places=112 rounds=0 seed=3 pack=112 games=4096
+# 2027-01-02T14:30Z: is the network too small? s30-mean1 and 2 again with four times the width (the size of big), as many locks. At the end of the list: nothing before it moves.
+s30-wide1 race=30 tall=17 places=112 rounds=0 games=4096 steps=16 batch=1024 passes=2 pack=64 near=0.1 far=0.005 soon=101 mirror=0 wide=2048 mid=512 every=50 locks=1.5e8 lr=1e-3 low=1e-4 half=1 seed=1
+s30-wide2 race=30 tall=17 places=112 rounds=0 games=4096 steps=16 batch=1024 passes=2 pack=64 near=0.1 far=0.005 soon=101 mirror=0 wide=2048 mid=512 every=50 locks=1.5e8 lr=1e-3 low=1e-4 half=1 seed=2
+told-s30-wide1 told.py s30-wide1 tell=44,46,48,50,52,54,56,58,60,62,65,70 times=16 race=30 tall=17 places=112 rounds=0 seed=3 pack=112 games=4096
+told-s30-wide2 told.py s30-wide2 tell=44,46,48,50,52,54,56,58,60,62,65,70 times=16 race=30 tall=17 places=112 rounds=0 seed=3 pack=112 games=4096
