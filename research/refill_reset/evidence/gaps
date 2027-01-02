@@ -1,0 +1,30 @@
+turn old mask 0x18c000022380e6f98c009c260 30 minimal losses [[14], [40], [30, 31], [5, 6, 9, 15, 16, 19, 35, 36, 45, 46, 50, 51, 59, 60, 61, 65, 69, 90, 91, 95, 96]]
+turn minimal examples 42 size 4
+turn 14 (('S', 865), ('O', 865, 96, 96), ('T', 877, 100, 96))
+turn 30 (('S', 865), ('O', 865, 96, 96), ('T', 871, 100, 96))
+turn 40 (('S', 865), ('O', 865, 96, 96), ('T', 879, 96, 96))
+turn keep to match score [[1, 2]] to match all [[1, 2]] 16 optima [29, 29, 29, 30, 29, 29, 29, 30, 29, 29, 29, 30, 29, 29, 29, 30]
+minimal examples {'[[2]]': 42}
+delay old mask 0x37ed3d4f13003c3d4f49f77d0 54 minimal losses [[4], [46, 64], [47, 74], [7, 76, 87]]
+delay old mask 0x34ed3d4f13003c7d4040f47d0 45 minimal losses [[4], [46, 64], [47, 74], [7, 76, 87]]
+delay minimal examples 12 size 4
+delay 04 (('Z', 787), ('O', 799, 12), ('J', 12), ('L', 236))
+delay 64 (('Z', 787), ('O', 799, 12), ('J', 927, 396), ('T', 428))
+delay 74 (('Z', 787), ('O', 799, 12), ('J', 12), ('T', 108, 32))
+delay 87 (('Z', 787), ('O', 799, 12), ('J', 12), ('L', 44, 48))
+delay keep to match score [[1, 2, 3]] to match all [[1, 2, 3]] 16 optima [53, 53, 53, 53, 53, 53, 53, 54, 53, 53, 53, 53, 53, 53, 53, 54]
+minimal examples {'[[2, 3]]': 12}
+three old mask 0xc03100000c6f010000000000 14 minimal losses [[40], [50], [53, 54]]
+three minimal examples 2 size 3
+three 40 (('L', 193, 192), ('O', 961, 960), ('T', 973, 968))
+three 50 (('L', 193, 192), ('O', 961, 960), ('T', 985, 968))
+three 53 (('L', 193, 192), ('O', 961, 960), ('T', 989, 960))
+three keep to match score [[1]] to match all [[1, 2]] 16 optima [19, 21, 20, 21, 19, 21, 20, 21, 19, 21, 20, 21, 19, 21, 20, 21]
+minimal examples {'[[2]]': 2}
+seam old mask 0x723c972ecbc2f000000 29 minimal losses [[42], [45, 46], [43, 47, 49]]
+seam minimal examples 6 size 3
+seam 42 (('I', 17, 3, 3), ('T', 31, 3, 3), ('J', 255, 3, 3), ('S', 259, 3), ('L', 371, 3))
+seam 43 (('I', 17, 3, 3), ('T', 31, 3, 3), ('J', 255, 3, 3), ('S', 259, 3), ('Z', 307, 35))
+seam 45 (('I', 17, 3, 3), ('T', 31, 3, 3), ('J', 255, 3, 3), ('S', 259, 3), ('L', 275, 27))
+seam keep to match score [[4]] to match all [[4]] 16 optima [28, 28, 28, 28, 28, 28, 28, 28, 29, 29, 29, 29, 29, 29, 29, 29]
+minimal examples {'[[4]]': 6}

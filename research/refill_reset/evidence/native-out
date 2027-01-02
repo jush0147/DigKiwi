@@ -1,0 +1,8 @@
+turn native 25 3338 164 opening ['Hlll<l!', 'r2!', 'll<!', 'l<!', 'rrrr2!', '>!']
+turn verified 164 locks 2132
+delay native 25 8235 594 opening ['Hlll<l!', 'll2!', 'rrrr2!', 'rr>!', '>!', 'll<!']
+delay verified 594 locks 7722
+three native 40 24356 661 opening ['Hlll<l!', 'll<!', 'l<!', 'rrr>!', 'r>!', '>!']
+three verified 661 locks 8590
+seam native 25 3472 69 opening ['Hlll<l!', 'lll>!', 'vl2!', 'r>!', 'rrrr2!', '<!']
+seam verified 69 locks 897

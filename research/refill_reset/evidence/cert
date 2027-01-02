@@ -1,0 +1,16 @@
+turn 16 available 9 scores [[9, 9, 9], [9, 9, 9], [9, 9, 9], [9, 9, 9], [9, 9, 9]]
+turn 18 available 9 scores [[9, 9, 9], [9, 9, 9], [9, 9, 9], [9, 9, 9], [9, 9, 9]]
+turn 21 available 20 scores [[20, 20, 20], [20, 20, 20], [20, 20, 20], [20, 20, 20], [20, 20, 20]]
+turn 24 available 30 scores [[29, 30, 30], [29, 30, 30], [29, 30, 30], [29, 29, 29], [29, 29, 29]]
+global turn [('old', 30, 3), ('flow', 30, 3), ('erase', 30, 3), ('reload', 29, 6), ('both', 29, 6)] certificates 44 worlds 880
+delay 16 available 6 scores [[6, 6, 6], [6, 6, 6], [6, 6, 6], [6, 6, 6], [6, 6, 6]]
+delay 24 available 55 scores [[53, 54, 54], [53, 54, 54], [53, 54, 54], [53, 53, 53], [53, 53, 53]]
+global delay [('old', 54, 18), ('flow', 54, 18), ('erase', 54, 18), ('reload', 53, 20), ('both', 53, 20)] certificates 148 worlds 6926
+three 32 available 12 scores [[12, 12, 12], [12, 12, 12], [12, 12, 12], [12, 12, 12], [12, 12, 12]]
+three 36 available 13 scores [[13, 13, 13], [13, 13, 13], [13, 13, 13], [13, 13, 13], [13, 13, 13]]
+three 37 available 21 scores [[19, 21, 21], [19, 21, 21], [19, 21, 21], [19, 21, 21], [19, 21, 21]]
+three 38 available 14 scores [[13, 14, 14], [13, 14, 14], [13, 14, 14], [13, 13, 13], [13, 13, 13]]
+global three [('old', 21, 4), ('flow', 21, 4), ('erase', 21, 4), ('reload', 21, 6), ('both', 21, 6)] certificates 68 worlds 964
+seam 16 available 29 scores [[29, 29, 29], [28, 29, 29], [28, 28, 28], [28, 29, 29], [28, 28, 28]]
+seam 17 available 20 scores [[20, 20, 20], [20, 20, 20], [20, 20, 20], [20, 20, 20], [20, 20, 20]]
+global seam [('old', 29, 2), ('flow', 29, 2), ('erase', 28, 4), ('reload', 29, 2), ('both', 28, 4)] certificates 28 worlds 704
