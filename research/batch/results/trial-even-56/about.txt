@@ -1,0 +1,7 @@
+commit dcd6443ec1d16a9849dc5121b68e7e74f8498baa
+build cargo build --locked --release -p blockfish --features convert-study,block-stacker --bin digkiwi-play
+run python3 -c "import hashlib; [print(int(hashlib.sha256(f'trial even 1 {i}'.encode()).hexdigest()[:15], 16)) for i in range(6160, 6270)]" > /tmp/seeds; export P="$BIN/../digkiwi-play --strategy wide_v2 --samples 4 --even --leaf --fill --steady 0 --end-width 4"; export M="--steady-each --steady-half"; one() { $P "$@" | tail -1 | sed -E 's/.*"pieces":([0-9]+).*"status":"finish".*/\1/'; }; export -f one; timeout 10200 xargs -P 4 -I @ bash -c 'a=$(one --seed @); b=$(one $M --seed @); c=$(one $M --steady-after 20 --seed @); echo "@ $a $b $c"' < /tmp/seeds > "$OUT/games.txt" || echo "stopped by the time limit"; wc -l "$OUT/games.txt"; tail -3 "$OUT/games.txt"
+seconds 4749
+rustc 1.97.0 (2d8144b78 2026-07-07)
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
