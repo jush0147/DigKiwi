@@ -1,0 +1,10 @@
+Complete groups: 20 / 20 (target=165, arms=['allin', 'cheap_luck'])
+  start: reach_line=4.2327e-04, avg_lock=60.9, avg_dug=36.0, total_wall=2166s
+  allin             : wall=  2824s (0.386s/lock 1t), locks= 29202, eff_roots= 1.1, noise=   16, switch=0.0% (0/0), plays/call=0.0
+  cheap_luck        : wall=  2804s (0.381s/lock 1t), locks= 29297, eff_roots= 1.2, noise=   43, switch=12.6% (2204/17505), plays/call=14.0
+
+Unbiased P(locks <= k) and Paired Ratios [95% group bootstrap CI]:
+  <= 165: allin 1.829e-04 (±21%, 18/20) | cheap_luck 1.103e-04 (±20%, 19/20) | cheap_luck/allin = 0.603× [0.357, 1.050]
+  <= 164: allin 6.772e-05 (±23%, 15/20) | cheap_luck 6.125e-05 (±28%, 14/20) | cheap_luck/allin = 0.904× [0.386, 1.950]
+  <= 163: allin 3.253e-05 (±39%, 9/20) | cheap_luck 1.283e-05 (±53%, 7/20) | cheap_luck/allin = 0.394× [0.072, 1.673]
+  <= 162: allin 1.040e-05 (±62%, 4/20) | cheap_luck 3.765e-07 (±98%, 1/20) | cheap_luck/allin = 0.036× [0.000, 0.464]
