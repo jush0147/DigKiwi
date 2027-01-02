@@ -17,3 +17,19 @@ leven2: leven2.npz race 10 told -: 16384 races, done 0.9184, mean of those 48.32
 35: lmean1+lmean2 26571 | lbold1+lbold2 11970+11955 0.90 [0.88, 0.92] | leven1+leven2 7929+8214 0.61 [0.60, 0.62] 
 40: lmean1+lmean2 29609 | lbold1+lbold2 13536+13610 0.92 [0.90, 0.93] | leven1+leven2 9680+9727 0.66 [0.64, 0.67] 
 50: lmean1+lmean2 31965 | lbold1+lbold2 15081+15226 0.95 [0.93, 0.96] | leven1+leven2 11787+11536 0.73 [0.72, 0.74] 
+
+# The old limit, TOP=3, as long (24M)
+ltop1: ltop1.npz race 10 told -: 16384 races, done 0.9879, mean of those 31.98, best 10, within 14:0.00568 16:0.02484 18:0.06976 20:0.13397 22:0.21173 24:0.31238 26:0.41376 28:0.51404 30:0.59760 35:0.76422 40:0.85718 50:0.93323, 1330 s
+ltop2: ltop2.npz race 10 told -: 16384 races, done 0.9900, mean of those 32.59, best 10, within 14:0.00598 16:0.02466 18:0.07080 20:0.13757 22:0.21198 24:0.30383 26:0.40887 28:0.50507 30:0.58441 35:0.74493 40:0.83527 50:0.92255, 1337 s
+14: lmean1+lmean2 175 | ltop1+ltop2 93+98 1.09 [0.89, 1.35] 
+16: lmean1+lmean2 758 | ltop1+ltop2 407+404 1.07 [0.97, 1.18] 
+18: lmean1+lmean2 2286 | ltop1+ltop2 1143+1160 1.01 [0.95, 1.07] 
+20: lmean1+lmean2 4551 | ltop1+ltop2 2195+2254 0.98 [0.94, 1.02] 
+22: lmean1+lmean2 7298 | ltop1+ltop2 3469+3473 0.95 [0.92, 0.98] 
+24: lmean1+lmean2 10584 | ltop1+ltop2 5118+4978 0.95 [0.93, 0.98] 
+26: lmean1+lmean2 14230 | ltop1+ltop2 6779+6699 0.95 [0.92, 0.97] 
+28: lmean1+lmean2 17934 | ltop1+ltop2 8422+8275 0.93 [0.91, 0.95] 
+30: lmean1+lmean2 20929 | ltop1+ltop2 9791+9575 0.93 [0.91, 0.94] 
+35: lmean1+lmean2 26571 | ltop1+ltop2 12521+12205 0.93 [0.91, 0.95] 
+40: lmean1+lmean2 29609 | ltop1+ltop2 14044+13685 0.94 [0.92, 0.95] 
+50: lmean1+lmean2 31965 | ltop1+ltop2 15290+15115 0.95 [0.94, 0.97] 
