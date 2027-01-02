@@ -1,0 +1,9 @@
+player games boards height cells gaps bump lean mid
+v2 48 5280 2.92 12.19 0.26 6.28 3.89 -0.29
+big 24 2640 2.84 11.61 0.13 6.32 3.66 -0.25
+think 24 2640 3.04 12.35 0.22 6.66 3.86 -0.29
+
+distance, on the diagonal between random halves of one player
+v2           0.14 0.13 0.13
+big          0.13 0.17 0.15
+think        0.13 0.15 0.20
