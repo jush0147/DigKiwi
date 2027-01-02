@@ -8,6 +8,11 @@ for sd in (0.3, 0.6, 0.9):
     x = jnp.array(rng.normal(0, sd, 400000), jnp.float32); v = 0.0; g = jax.jit(jax.grad(lambda v: B.cost(T * (x - v)).mean()))
     for _ in range(300): v = v - 0.2 * g(v)
     say(f'lowest point of the loss, noise {sd} rows', float(v), float(np.log(np.exp(T * np.asarray(x, np.float64)).mean()) / T), 0.03 if sd > 0.8 else 0.01)
+for p, y in ((0.01, 5.0), (1 / 34, 5.0), (1 / 119, 4.0)):                       # the examples of Astra 2 and Astra 1 (#440): something good that is rare
+    v = 0.0; g = jax.jit(jax.grad(lambda v: (1 - p) * B.cost(-T * v) + p * B.cost(T * (y - v))))
+    for _ in range(4000): v = v - 0.05 * g(v)
+    say(f'{y} rows once in {1 / p:.0f}', float(v), float(np.log(1 - p + p * np.exp(T * y)) / T), 0.01)
+say('points for a piece less', float(np.exp(T * B.PIECE)), 2, 1e-6)
 # 2. the mean of the mixed aims, in points, is the mix of the means: a chain of five locks with known digs
 n = 200000; c = 0.0; g = 0.5; dig = rng.integers(0, 2, (6, n)); w = rng.normal(0, 0.4, (6, n)); v = rng.normal(0, 0.4, (6, n)); dead = np.zeros((6, n), bool); done = np.zeros((6, n), bool); done[3, :50] = True; dead[4, 50:90] = True
 t = {k: jnp.array(x, jnp.float32 if x.dtype == float else None) for k, x in dict(v=v, worth=w, dig=dig, dead=dead, done=done, fall=np.full((6, n), -g / 0.005)).items()}; out = np.asarray(B.aims(t, g, c), np.float64)
