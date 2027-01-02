@@ -497,7 +497,7 @@ Neon 在 07:42Z 看完 pack、half、its、think 和 blind，結論是現行設�
 
 ## 走到的盤面像不像 V2 Wide（2027-01-02T10:40Z）
 
-使用者怕最後又是一個 v3 wide，所以直接量。stacks.py 讓 big 和練到約 5,400 萬手的 big-think 各打 24 場（CPU，先想 8×6，只記前 140 手），用 #406 的 boards.py 和以前存下的 48 場 V2 Wide 48 Net 比第 30 到 140 手的盤面。離線，輸出在 checks/boards.txt。
+使用者怕最後又是一個 v3 wide，所以直接量。stacks.py 讓 big 和練到 6,029 萬手的 big-think 各打 24 場（CPU，先想 8×6，只記前 140 手），用 #406 的 boards.py 和以前存下的 48 場 V2 Wide 48 Net 比第 30 到 140 手的盤面。離線，輸出在 checks/boards.txt。
 
 | 和 V2 Wide 48 Net 的距離 | |
 |---|---:|
