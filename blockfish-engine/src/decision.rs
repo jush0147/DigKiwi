@@ -416,6 +416,16 @@ impl Engine {
         self.patient = self.pilot.as_ref().and_then(|p| crate::ai::patient::Patient::new(p, line, target, threads, limit))
     }
 
+    #[cfg(feature = "convert-study")]
+    pub fn patience_cheap(&mut self, line: u16, target: u16, step: usize, cap: usize, threads: usize, limit: std::time::Duration) {
+        self.patient = self.pilot.as_ref().and_then(|p| crate::ai::patient::Patient::new_cheap(p, line, target, step, cap, threads, limit))
+    }
+
+    #[cfg(feature = "convert-study")]
+    pub fn patient_plays(&self) -> u64 {
+        self.patient.as_ref().map_or(0, |p| p.plays)
+    }
+
     /// Leaves games that are unlikely to be done in `target` locks once a new one is the better use of time, with `pps` locks a
     /// second and `every` seconds at least from one start to the next. Call it after `learn`, without which it does nothing.
     #[cfg(feature = "convert-study")]

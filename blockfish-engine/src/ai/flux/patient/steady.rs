@@ -13,7 +13,7 @@ pub const FOUR: Line = [
     [0.7421, -0.0455, 0.0206, 0.8279, -0.0751, 0.0225, 0.0298, 0.3792],
 ];
 /// The small network of `research/cheap_trials/teach.py`.
-static LITE: &[u8] = include_bytes!("../lite.bin");
+pub(super) static LITE: &[u8] = include_bytes!("../lite.bin");
 /// The cheap way to play a future out: about a fifteenth of the time of the usual one.
 pub const CHEAP: Form = Form { locks: 4, beams: (64, 24), worlds: 4, ahead: 9, last: 16, luck: 8, top: 2, end: (32, 8), lite: 7 };
 /// The same for the cheap way, fitted on the exam of #212 by `research/cheap_trials/spend.py`.

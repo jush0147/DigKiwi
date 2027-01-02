@@ -575,6 +575,9 @@ pub(crate) struct Patient {
     /// Thinks while the count expected in the end is at most this.
     line: f64,
     limit: Duration,
+    step: usize,
+    cap: usize,
+    pub plays: u64,
 }
 impl Patient {
     /// None for a player without the learned scores. `target` is the count that would be a success.
@@ -582,11 +585,41 @@ impl Patient {
         let (leaf, net) = player.learned()?;
         let seat = || Seat::new(leaf, net, net, USUAL);
         let prior = if target <= 160 { &FAR } else { &NEAR };
-        Some(Self { seats: (0..threads.max(1)).map(|_| seat()).collect(), prior, line: line as f64, limit })
+        Some(Self {
+            seats: (0..threads.max(1)).map(|_| seat()).collect(),
+            prior,
+            line: line as f64,
+            limit,
+            step: STEP,
+            cap: PLAYS,
+            plays: 0,
+        })
+    }
+    /// 15x faster Cheap Patient using lite.bin CHEAP trials with Patient's exponential-tilt objective.
+    pub fn new_cheap(player: &Pilot, line: u16, target: u16, step: usize, cap: usize, threads: usize, limit: Duration) -> Option<Self> {
+        let (leaf, net) = player.learned()?;
+        let lite = Arc::new(Net::lite(steady::LITE));
+        let seat = || Seat::new(leaf, net, &lite, steady::CHEAP);
+        let prior = if target <= 160 { &FAR } else { &NEAR };
+        Some(Self {
+            seats: (0..threads.max(1)).map(|_| seat()).collect(),
+            prior,
+            line: line as f64,
+            limit,
+            step,
+            cap,
+            plays: 0,
+        })
     }
     /// Whether the game is expected to end within the line, so that `other` is worth its time.
     pub fn near(&mut self, o: &Observation) -> bool {
-        o.remaining >= UNTIL && Race::read(o).map_or(false, |race| {
+        if o.remaining < UNTIL {
+            return false;
+        }
+        if self.line >= 900.0 {
+            return true;
+        }
+        Race::read(o).map_or(false, |race| {
             let cost = self.seats[0].eye.plan(&race, 0.525, 32, 32).unwrap_or(LOST) as f64;
             o.locked as f64 + MORE[0] + MORE[1] * o.remaining as f64 + MORE[2] * cost <= self.line
         })
@@ -627,17 +660,19 @@ impl Patient {
         let mut mean: Vec<f64> = (0..k).map(|i| if i == 0 { 0. } else { p(i)[0] * tried[i].1 + p(i)[1] }).collect();
         let mut noise: Vec<[f64; 3]> = (0..k).map(|i| [p(i)[11], p(i)[12], p(i)[13]]).collect();
         let mut plays = 0;
-        while start.elapsed() < self.limit {
+        let step = self.step;
+        let cap = self.cap;
+        while self.limit.is_zero() || start.elapsed() < self.limit {
             let mut pick = (LEAST, 0, 0);
             for i in 1..k {
                 let n = cost[i].len();
-                let fresh = STEP + (n + STEP).saturating_sub(cost[0].len());
-                if n + STEP > MOST || plays + fresh > PLAYS {
+                let fresh = step + (n + step).saturating_sub(cost[0].len());
+                if n + step > MOST || plays + fresh > cap {
                     continue;
                 }
                 let g = [p(i)[6], p(i)[7]];
                 let told = |n: usize| if n == 0 { 0. } else { form(g, &p(i)[8..11], &noise[i], n, g) };
-                let d = (told(n + STEP) - told(n)).max(1e-12).sqrt();
+                let d = (told(n + step) - told(n)).max(1e-12).sqrt();
                 let other = (0..k).filter(|&j| j != i).map(|j| mean[j]).fold(f64::MAX, f64::min);
                 let worth = d * above((mean[i] - other).abs() / d) / fresh as f64;
                 if worth > pick.0 {
@@ -649,7 +684,7 @@ impl Patient {
                 break;
             }
             let n = cost[i].len();
-            let jobs: Vec<(usize, usize)> = (cost[0].len()..(n + STEP).max(cost[0].len())).map(|f| (0, f)).chain((n..n + STEP).map(|f| (i, f))).collect();
+            let jobs: Vec<(usize, usize)> = (cost[0].len()..(n + step).max(cost[0].len())).map(|f| (0, f)).chain((n..n + step).map(|f| (i, f))).collect();
             for (&(j, _), v) in jobs.iter().zip(play(&mut self.seats, race, tried, &jobs, salt, &memo)) {
                 cost[j].push(v)
             }
@@ -676,6 +711,7 @@ impl Patient {
             let off = [seen[0] - p[2] * w - p[3], seen[1] - p[4] * w - p[5]];
             mean[i] = p[0] * w + p[1] + form([p[6], p[7]], &p[8..11], &noise[i], cost[i].len(), off)
         }
+        self.plays += plays as u64;
         (0..k).min_by(|&a, &b| mean[a].total_cmp(&mean[b])).unwrap()
     }
 }
