@@ -68,3 +68,7 @@ big-think race=100 tall=17 places=112 rounds=0 games=2048 steps=16 batch=1024 pa
 big-think-8x6 told.py big-think tell=165,170,175,180,185,190,195,200 times=2 race=100 tall=17 places=112 rounds=0 seed=3 pack=64 games=1024 beam=8 depth=6
 big-more race=100 tall=17 places=112 rounds=0 games=4096 steps=16 batch=1024 passes=2 pack=64 near=0.005 far=0.005 soon=101 mirror=0 seed=2 wide=2048 mid=512 every=100 locks=1.11e9 lr=3e-4 low=3e-5 half=1 origin=big
 big-more-8x6 told.py big-more tell=165,170,175,180,185,190,195,200 times=2 race=100 tall=17 places=112 rounds=0 seed=3 pack=64 games=1024 beam=8 depth=6
+# 10:14 UTC: the same exam thinking seven locks: all seven known pieces, and every piece that may come next. Extra, the choice between the two is still made with six as written before. pack=112: in the seventh lock all boards get the same new piece at once, so some rounds have many more places than the average.
+big-7 told.py big tell=165,170,175,180,185,190,195,200 times=4 race=100 tall=17 places=112 rounds=0 seed=3 pack=112 games=512 beam=8 depth=6 deal=4
+big-think-7 told.py big-think tell=165,170,175,180,185,190,195,200 times=4 race=100 tall=17 places=112 rounds=0 seed=3 pack=112 games=512 beam=8 depth=6 deal=4
+big-more-7 told.py big-more tell=165,170,175,180,185,190,195,200 times=4 race=100 tall=17 places=112 rounds=0 seed=3 pack=112 games=512 beam=8 depth=6 deal=4
