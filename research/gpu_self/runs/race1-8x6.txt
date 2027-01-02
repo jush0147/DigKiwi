@@ -1,0 +1,16 @@
+E0102 08:38:09.601095   70952 slow_operation_alarm.cc:73] Constant folding an instruction is taking > 1s:
+
+  %gather.1030 = f32[32768,1,512]{2,1,0} gather(%constant.1620, %broadcast.4650), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,512}, metadata={op_name="jit(run)/while/body/gather" stack_frame_id=641}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+E0102 08:38:09.828849   70883 slow_operation_alarm.cc:140] The operation took 1.227896785s
+Constant folding an instruction is taking > 1s:
+
+  %gather.1030 = f32[32768,1,512]{2,1,0} gather(%constant.1620, %broadcast.4650), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,512}, metadata={op_name="jit(run)/while/body/gather" stack_frame_id=641}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+race1 race 100 thinks 8x6 told -: 2048 races, done 1.0000, mean of those 192.05, best 172, within 165:0.00000 170:0.00000 175:0.00391 180:0.02734 185:0.14404 190:0.39893 195:0.71777 200:0.92090, 127 s
